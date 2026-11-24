@@ -4,7 +4,8 @@
   "date": "2026-11-24",
   "history": [
     "2026-11-24: first pass, built while the owner was away: a bakelite moulding with a copper wire, a discharge tube at each corner, a laboratory bench, and violet as the accent.",
-    "2026-11-24: the owner reviewed it and was not impressed; he had pictured the rail as one long bottle of lightning. The frame was repainted as glass tubes of blue-white lightning joined by copper pipe elbows; he approved the tubes and asked for coils in place of the elbows, so the frame was painted once more with the first tube frame attached as its reference. The corner pieces, the bakelite frame and both laboratory paintings were removed, the scenery was repainted as a workshop of coils and bottled lightning, and the accent moved from violet to the lightning's blue."
+    "2026-11-24: the owner reviewed it and was not impressed; he had pictured the rail as one long bottle of lightning. The frame was repainted as glass tubes of blue-white lightning joined by copper pipe elbows; he approved the tubes and asked for coils in place of the elbows, so the frame was painted once more with the first tube frame attached as its reference. The corner pieces, the bakelite frame and both laboratory paintings were removed, the scenery was repainted as a workshop of coils and bottled lightning, and the accent moved from violet to the lightning's blue.",
+    "2026-11-24: the owner asked whether the lightning should be whiter. The tube was one strong blue from wall to wall and read as a patterned ribbon, so a small sharp script (.theme-preview/art-src/white-bolt.mjs, not shipped) took the brightest blue pixels of the frame to white and the rest to deep navy, leaving the copper and enamel alone: a white-hot bolt in dark glass, with blue only as its glow."
   ],
   "assets": [
     {
