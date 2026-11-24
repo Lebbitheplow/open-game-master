@@ -218,12 +218,12 @@ export const APPEARANCE_THEMES = [
     // The rail is a black lacquer band between two nickel beads in the outer
     // 10% of the frame; its mitre ends at 10%, so the slice sits just past it.
     frameSlice: 11,
-    // The lacquer rail and the corner block serve both modes. Night is the
+    // The lacquer rail serves both modes and meets in a plain mitre: the
+    // theme has no corner piece. Night is the
     // office by streetlight through the blinds, on black blotter.
     art: {
       texture: "/assets/themes/noir/black-blotter-v1.webp",
       frame: "/assets/themes/noir/ebony-nickel-frame-v1.webp",
-      corner: "/assets/themes/noir/deco-corner-block-v1.webp",
       backdrop: "/assets/themes/noir/office-by-streetlamp-v1.webp",
     },
     // Day is the same office on an overcast morning: white bond paper and

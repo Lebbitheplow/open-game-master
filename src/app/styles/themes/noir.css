@@ -1,7 +1,7 @@
 /* noir: both brightness palettes, then its materials. See docs/appearance-themes.md.
    Black and white, light through the blinds, one red. One set of fittings
-   serves both modes: a black lacquer rail between nickel beads, and a
-   lacquer corner block with one red enamel band. Night is black with
+   serves both modes: a black lacquer rail between nickel beads, meeting
+   in a plain mitre with no corner piece. Night is black with
    slatted streetlight; day is white paper and grey ink under the shadows
    of the same blinds.
    Both ramps are exact neutrals (red = green = blue), so the theme adds no
@@ -11,9 +11,8 @@
    the lit key by night and the ink key by day, focus is a ring set off
    from the control, a disabled key has a dashed edge, and a healthy
    health bar is grey so that only low health is red.
-   The theme's red (#b3122d, hue 350, a deep carmine) is paint, never a
-   state: it is in the corner blocks, in the scenery's one rose and on the
-   lobby's crest, and on nothing that is pressed, read or measured. The
+   The theme's one red is the rose in the scenery's painting and nowhere
+   else: nothing the interface draws is red. The
    app's danger red (hue 0 to 6), warning amber and success green are left
    as they are and nothing here competes with them: on this theme, red on a
    control or a word is always the app's danger.
@@ -143,8 +142,6 @@
   --theme-night-amber-50: #ffffff;
   --material-metal-finish: linear-gradient(135deg, #f4f4f4, #8e8e8e 44%, #dcdcdc 52%, #5e5e5e);
   --material-metal-ink: #111111;
-  /* The one red, for paint only: see the header comment. */
-  --noir-red: #b3122d;
   --material-fitting-radius: 3px;
   --material-control-radius: 3px;
   --material-panel-radius: 2px;
@@ -153,12 +150,6 @@
   --material-chip-radius: 2px;
   --material-sigil-radius: 2px;
   --appearance-corner: 0.15rem;
-  /* The corner piece is a solid lacquer block in the top-left 58% of its
-     image, so it is sized by how far the block may reach into the page. */
-  --theme-table-corner-size: 64px;
-  --theme-table-corner-size-small: 30px;
-  --theme-lobby-corner-size: 128px;
-  --theme-lobby-corner-size-small: 60px;
 }
 /* Square-cut corner brackets where a flat panel keeps the app's own. Each
    bracket thickens its own two sides, so neither closes into a box. */
@@ -171,12 +162,13 @@ html[data-appearance="noir"] .ornate::after { border-width: 0 2px 2px 0; }
 [data-appearance="noir"][data-theme="dark"] .theme-ornaments > span {
   filter: drop-shadow(0 0 1px #ffffff59);
 }
-/* The lobby's crest is the one painted red among the nickel fittings. It is
-   decoration (hidden from assistive technology, never pressed). */
+/* The lobby's crest is black lacquer in a nickel rim, like the rail. A red
+   one read as a button. It is decoration (hidden from assistive technology,
+   never pressed). */
 html[data-appearance="noir"][data-theme-ornaments="true"][data-theme] .theme-crest {
-  background: linear-gradient(135deg, #c41a38, var(--noir-red) 55%, #8a0d22);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 2px #ffffff59, 0 4px 10px #0006;
+  background: linear-gradient(135deg, #2a2a2a, #0b0b0b 55%, #000000);
+  color: #ececec;
+  box-shadow: inset 0 0 0 2px #c8c8c8, 0 4px 10px #0006;
 }
 /* Pure white labels on the lit and the ink keys: the shared cream would be
    a tint. */
