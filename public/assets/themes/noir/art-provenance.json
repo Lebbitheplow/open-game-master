@@ -7,7 +7,8 @@
     "2026-11-24: the first corner block had the red band between two nickel bands. At phone size (a 17px block) the three bands ran together into pink, so the block was repainted before it shipped with the red band alone in black lacquer, the first painting attached as the reference for its size and placement.",
     "2026-11-24: the theme picker shows a frame without its corner piece, so the first Noir card had no red in it. A small copy of the corner block was set on each mitre of the frame; everywhere else the full-size block covers it.",
     "2026-11-24: the frame's rails were first eased back into the painting over 4 percent before each mitre; the mitre's highlight then showed as a notch at every repeat of a tiled rail, so each rail is now its average cross-section from mitre to mitre.",
-    "2026-11-24: the owner reviewed the theme and found the corner blocks ridiculous. The corner piece (deco-corner-block-v1.webp) and its small copies on the frame's mitres were removed: the rail now meets in a plain mitre, the lobby crest is black lacquer in a nickel rim, and the rose in the scenery is the theme's only red."
+    "2026-11-24: the owner reviewed the theme and found the corner blocks ridiculous. The corner piece (deco-corner-block-v1.webp) and its small copies on the frame's mitres were removed: the rail now meets in a plain mitre, the lobby crest is black lacquer in a nickel rim, and the rose in the scenery is the theme's only red.",
+    "2026-11-24: the painting is lit from the top left, so only that mitre carried a glare and the right-hand corners looked missing; the owner asked why and chose all four lit. The top-left corner (the first 113px each way) is mirrored into the other three by a small sharp script (.theme-preview/art-src/light-corners.mjs, not shipped)."
   ],
   "assets": [
     {
