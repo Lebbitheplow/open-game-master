@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -211,6 +211,28 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/gaslight/green-baize-v1.webp",
       corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
       backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+    },
+  },
+  {
+    id: "galvanic", name: "Galvanic", description: "Dark bakelite, copper coils and white ceramic, lit by a violet arc.", icon: "zap", suits: ["steampunk"],
+    // The rail is one plain bakelite moulding with a copper wire along its
+    // inner edge, about 10% of the frame wide; its inner corner curve ends at
+    // 11.5%, so the slice sits just past it.
+    frameSlice: 13,
+    // Night is the laboratory at work: bakelite under the panels, the
+    // discharge tube at each corner lit, arcs over the bench.
+    art: {
+      texture: "/assets/themes/galvanic/dark-bakelite-v1.webp",
+      frame: "/assets/themes/galvanic/bakelite-copper-frame-v1.webp",
+      corner: "/assets/themes/galvanic/discharge-tube-lit-corner-v1.webp",
+      backdrop: "/assets/themes/galvanic/laboratory-night-v1.webp",
+    },
+    // Day is the same bench with everything switched off: the same moulding
+    // round pale beech, the tube unlit, the room in morning light.
+    artDay: {
+      texture: "/assets/themes/galvanic/pale-beech-v1.webp",
+      corner: "/assets/themes/galvanic/discharge-tube-unlit-corner-v1.webp",
+      backdrop: "/assets/themes/galvanic/laboratory-morning-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
