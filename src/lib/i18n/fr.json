@@ -10734,6 +10734,7 @@
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Verre noir, enseignes au néon magenta et cyan, et acier brossé.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Arceau d’acier, pneus crantés et chaînes : la route du désert le jour, les feux du convoi la nuit.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Noyer sombre, laiton poli et feutre vert à la lueur du gaz.",
+    "Black lacquer and nickel, light through the blinds, and one red rose.": "Laque noire et nickel, la lumière à travers les stores, et une seule rose rouge.",
     "Rolls {expression}": "Jet de {expression}",
     "{duration} passes:": "{duration} s’écoule :",
     "{duration} passes.": "{duration} s’écoule.",
@@ -11836,6 +11837,9 @@
     },
     "Gaslight": {
       "appearance.theme.gaslight": "Bec de gaz"
+    },
+    "Noir": {
+      "appearance.theme.noir": "Film noir"
     },
     "Light": {
       "appearance.brightness.light": "Clair"

@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "blinds"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -211,6 +211,26 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/gaslight/green-baize-v1.webp",
       corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
       backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+    },
+  },
+  {
+    id: "noir", name: "Noir", description: "Black lacquer and nickel, light through the blinds, and one red rose.", icon: "blinds", suits: ["mystery", "cyberpunk"],
+    // The rail is a black lacquer band between two nickel beads in the outer
+    // 10% of the frame; its mitre ends at 10%, so the slice sits just past it.
+    frameSlice: 11,
+    // The lacquer rail and the corner block serve both modes. Night is the
+    // office by streetlight through the blinds, on black blotter.
+    art: {
+      texture: "/assets/themes/noir/black-blotter-v1.webp",
+      frame: "/assets/themes/noir/ebony-nickel-frame-v1.webp",
+      corner: "/assets/themes/noir/deco-corner-block-v1.webp",
+      backdrop: "/assets/themes/noir/office-by-streetlamp-v1.webp",
+    },
+    // Day is the same office on an overcast morning: white bond paper and
+    // the blinds' shadows in grey.
+    artDay: {
+      texture: "/assets/themes/noir/white-bond-v1.webp",
+      backdrop: "/assets/themes/noir/office-by-morning-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
