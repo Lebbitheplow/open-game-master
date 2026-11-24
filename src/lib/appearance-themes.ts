@@ -214,25 +214,24 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "galvanic", name: "Galvanic", description: "Dark bakelite, copper coils and white ceramic, lit by a violet arc.", icon: "zap", suits: ["steampunk"],
-    // The rail is one plain bakelite moulding with a copper wire along its
-    // inner edge, about 10% of the frame wide; its inner corner curve ends at
-    // 11.5%, so the slice sits just past it.
-    frameSlice: 13,
-    // Night is the laboratory at work: bakelite under the panels, the
-    // discharge tube at each corner lit, arcs over the bench.
+    id: "galvanic", name: "Galvanic", description: "Lightning bottled in glass, between coils of copper wire.", icon: "zap", suits: ["steampunk"],
+    // Each rail is a glass tube of lightning about 5% of the frame wide and
+    // the coil at each corner fills 9% of the side, so a tiled rail repeats
+    // only every nine rail widths. The frame has no separate corner piece
+    // and serves both modes.
+    frameSlice: 9,
+    // Night is the workshop at work: bakelite under the panels, lightning
+    // jumping between the coils.
     art: {
       texture: "/assets/themes/galvanic/dark-bakelite-v1.webp",
-      frame: "/assets/themes/galvanic/bakelite-copper-frame-v1.webp",
-      corner: "/assets/themes/galvanic/discharge-tube-lit-corner-v1.webp",
-      backdrop: "/assets/themes/galvanic/laboratory-night-v1.webp",
+      frame: "/assets/themes/galvanic/lightning-tube-frame-v1.webp",
+      backdrop: "/assets/themes/galvanic/storm-workshop-night-v1.webp",
     },
-    // Day is the same bench with everything switched off: the same moulding
-    // round pale beech, the tube unlit, the room in morning light.
+    // Day is the same room with the coils quiet: pale beech under the
+    // panels, the lightning still in its tubes.
     artDay: {
       texture: "/assets/themes/galvanic/pale-beech-v1.webp",
-      corner: "/assets/themes/galvanic/discharge-tube-unlit-corner-v1.webp",
-      backdrop: "/assets/themes/galvanic/laboratory-morning-v1.webp",
+      backdrop: "/assets/themes/galvanic/storm-workshop-morning-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
