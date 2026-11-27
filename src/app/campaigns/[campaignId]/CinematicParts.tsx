@@ -11,7 +11,8 @@ import type { CampaignMember } from "@/lib/campaign-types";
 import type { InputKind } from "@/lib/campaign-types";
 import { MODE_GLYPHS } from "@/app/campaigns/[campaignId]/sessionGlyphs";
 import { cn } from "@/lib/cn";
-import { campaignPlaceholder, characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { campaignPlaceholder, characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { enemyFace } from "@/lib/enemy-face-logic";
 import type { CampaignCover } from "@/lib/campaign-types";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { recapParagraphs } from "@/lib/recap";
@@ -110,7 +111,7 @@ export function facesFor(
     return [entry.kind === "npc" ? entry.face : null, npcPlaceholder(null, entry.name)];
   }
   const enemy = enemies?.find((candidate) => candidate.id === entry.id);
-  return [enemy ? monsterPlaceholder(enemy.type, { cr: enemy.cr, genre, seed: enemy.name, slug: enemy.slug, name: enemy.name, race: enemy.race, gender: enemy.gender, revealed: enemy.revealed }) : null];
+  return [enemy ? enemyFace(enemy, genre) : null];
 }
 
 // ---- the initiative ribbon along the top ----

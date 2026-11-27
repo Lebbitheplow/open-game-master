@@ -1282,6 +1282,60 @@ const revealTables = {};
   }
 }
 
+// A person's horror table in a fight with a villain planned ahead in the
+// Cast, per viewport: Sister Anne has a stat block to fight with and a face
+// painted for her, and the table has neither met her nor heard her name. The
+// face stands in for one the image model painted: a picture the tree
+// already ships, so the scenario needs no image backend.
+const castPortraitTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const npcs = await import("../../src/lib/db/npcs.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { normalizeNpcDraft } = await import("../../src/lib/npcs/forge.ts");
+  // A Cast portrait is a path under /uploads (src/lib/uploads.ts), so the
+  // stand-in is copied to where a painted or uploaded face is kept.
+  const portrait = "/uploads/seeded-cast-portrait.webp";
+  const publicDir = path.resolve(import.meta.dirname, "../../public");
+  fs.mkdirSync(path.join(publicDir, "uploads"), { recursive: true });
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-priest.webp"), path.join(publicDir, portrait));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Cast Portrait Table (${viewport})`,
+      description: "A horror table whose sister was painted before the fight.",
+      theme: "horror",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human", genre: "horror" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the cast portrait table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Wren Hale", class: "fighter", level: 5 }));
+    const draft = normalizeNpcDraft({ name: "Sister Anne", attitude: "hostile", statBlock: "werewolf", race: "elf", gender: "Female" });
+    if (!("draft" in draft)) {
+      throw new Error(`the cast portrait table's villain was refused: ${draft.error}`);
+    }
+    const anne = npcs.createNpcFromDraft(table.id, draft.draft);
+    npcs.setNpcPortrait(anne.id, portrait);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "Sister Anne" }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the cast portrait table's fight did not start: ${started.error}`);
+    }
+    const enemy = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id).find((entry) => entry.npcId === anne.id);
+    if (!enemy) {
+      throw new Error("Sister Anne did not join the fight as her Cast record");
+    }
+    castPortraitTables[viewport] = { id: table.id, name: "Sister Anne", npcId: anne.id, enemyId: enemy.id, portrait };
+  }
+}
+
 // A person's table in a fight, per viewport (issue #621): one goblin on an
 // open board, its action unspent, for the Monster Hand's Dash, Disengage
 // and Dodge cards and the roster's "N ft left · Dashed".
@@ -4900,6 +4954,7 @@ const ids = {
   fightInBuilding,
   enemyTurns,
   revealTables,
+  castPortraitTables,
   enemyMoves,
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
@@ -5009,6 +5064,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
   },
