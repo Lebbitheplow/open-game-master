@@ -936,6 +936,15 @@ const REVEALED_ENEMY_PLATES = [
   { id: "post-apocalyptic-blood-baron-revealed", subject: "a gaunt wasteland warlord wired into a dialysis rig, blood bags strapped to a leather coat" },
 ];
 
+// A creature turned to mist (mistPlaceholder in src/lib/placeholders.ts):
+// Gaseous Form and Wind Walk on anyone, and the vampire's own mist. Hand-picked
+// art like the plates above; the prompts and originals are recorded in
+// docs/art/mist-plates-2026-11-27.json.
+const MIST_PLATES = [
+  { id: "mist-form", subject: "a creature turned to mist, a swirling column of pale grey vapour with the faint outline of a head and shoulders" },
+  { id: "vampire-mist", subject: "a vampire turned to mist, a column of dark red vapour with two burning red eyes" },
+];
+
 // Threat, which a creature type cannot express. Once the bestiary carries a
 // type, the fourteen plates above answer "what is it" for all 576 roster
 // entries; they still cannot say "this one is the centrepiece", so a CR 18
@@ -1083,6 +1092,9 @@ export function placeholderJobs() {
     portrait("monster", token.id, token.subject, "creature");
   }
   for (const plate of REVEALED_ENEMY_PLATES) {
+    portrait("monster", plate.id, plate.subject, "creature");
+  }
+  for (const plate of MIST_PLATES) {
     portrait("monster", plate.id, plate.subject, "creature");
   }
   for (const role of ENEMY_NPC_VARIANT_ROLES) {

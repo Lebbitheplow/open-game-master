@@ -13,19 +13,33 @@
 //
 // Pure, so the screens and their tests read one rule. An enemy's form is
 // drawn by enemyFace (src/lib/enemy-face-logic.ts).
-import { formPlaceholder } from "@/lib/placeholders";
+import { formPlaceholder, mistPlaceholder } from "@/lib/placeholders";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 // What a screen needs of a sheet to ask: the sheet's own fields.
 export type FormSheet = {
   name: string;
   wildShape?: { form: string; type?: string } | null;
+  conditions?: readonly string[] | null;
 };
+
+// Whether a creature is a cloud of mist just now. Gaseous Form (the spell
+// and the potion) and Wind Walk are kept as conditions, on a character and
+// on an enemy alike, and the engine already reads them there for the walk,
+// the flight and what the creature may do.
+export function inMist(conditions: readonly string[] | null | undefined): boolean {
+  return (conditions ?? []).some((entry) => isConditionNamed(entry, "gaseous form", "wind walk"));
+}
 
 // The plate of the form a character is in, or null in their own body. It
 // goes before their portrait: a painted face is the character's own form,
 // and returns with it. A form recorded before its type was kept, and a
-// beast the form table does not list, read as a beast.
+// beast the form table does not list, read as a beast. Mist goes before
+// both: a wolf turned to mist is mist.
 export function sheetFormFace(sheet: FormSheet, genre?: string | null): string | null {
+  if (inMist(sheet.conditions)) {
+    return mistPlaceholder();
+  }
   const shape = sheet.wildShape;
   return shape ? formPlaceholder(shape.form, shape.type || "beast", { genre: genre ?? undefined, seed: sheet.name }) : null;
 }

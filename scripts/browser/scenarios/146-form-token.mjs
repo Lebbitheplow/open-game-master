@@ -4,7 +4,8 @@
 // the ogre. A druid's Wild Shape was words on the sheet and the party card,
 // and the board and the tracker drew her portrait on a wolf. Now both draw
 // the form on every screen of the fight, and their own picture again when the
-// form ends. The seed's Form Table, one per viewport.
+// form ends. Mist (Gaseous Form) draws the cloud over either the same way.
+// The seed's Form Table, one per viewport.
 import { check, eventually, untilStill } from "../lib.mjs";
 
 const GOAT = '[src*="/monster/goat.webp"]';
@@ -74,5 +75,19 @@ export default {
     await eventually(async () => (await seen(OWN)) > 0, { timeoutMs: 30_000, label: "the druid's own portrait once she is back" });
     await eventually(async () => (await seen(WOLF)) === 0, { label: "the wolf gone with the shape" });
     await bothThemes("own");
+
+    // Both turned to mist (Gaseous Form): the cloud over the portrait and
+    // over the ogre, and each back again when it lifts.
+    const MIST = '[src*="/monster/mist-form.webp"]';
+    await invoke("set_condition", { characterId: table.druidId, condition: "gaseous form", reason: "a potion of gaseous form", rounds: 10 });
+    await invoke("set_condition", { enemyId: table.enemyId, condition: "gaseous form", reason: "a potion of gaseous form", rounds: 10 });
+    await eventually(async () => (await seen(MIST)) > 1, { timeoutMs: 30_000, label: "the druid and the ogre drawn as mist" });
+    await eventually(async () => (await seen(OGRE)) === 0, { label: "the ogre gone into the mist" });
+    await eventually(async () => (await seen(OWN)) === 0, { label: "the druid's portrait gone into the mist" });
+    await bothThemes("mist");
+    await invoke("clear_condition", { characterId: table.druidId, condition: "gaseous form" });
+    await invoke("clear_condition", { enemyId: table.enemyId, condition: "gaseous form" });
+    await eventually(async () => (await seen(MIST)) === 0, { timeoutMs: 30_000, label: "the mist gone" });
+    await eventually(async () => (await seen(OGRE)) > 0 && (await seen(OWN)) > 0, { timeoutMs: 30_000, label: "the ogre and the portrait after the mist" });
   },
 };

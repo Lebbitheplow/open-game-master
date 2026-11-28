@@ -162,4 +162,68 @@ await test("a Circle of the Moon druid of 10th level draws the elemental, and a 
   assert.match(sheetFormFace(world.sheet(fighter.id), world.campaign().genre), /\/monster\/brown-bear\.webp$/);
 });
 
+await test("a character under Gaseous Form draws the mist over their portrait and over a beast form, and their own picture when the spell ends", async () => {
+  const world = await openWorld();
+  const wizard = world.addHero(caster("wizard", "int", ["Gaseous Form", "Bless"], [], 7));
+  const fighter = world.addHero({ class: "fighter", level: 7, maxHp: 60, name: "Kell Brand", portrait: { url: PORTRAIT } });
+  const genre = world.campaign().genre;
+  assert.equal(sheetFormFace(world.sheet(fighter.id), genre), null);
+  const cast = await world.invoke("cast_buff", { characterId: wizard.id, spell: "Gaseous Form", targetCharacterIds: [fighter.id] });
+  assert.equal(cast.ok, true, cast.error);
+  assert.match(sheetFormFace(world.sheet(fighter.id), genre), /\/monster\/mist-form\.webp$/);
+  // The caster concentrates on something else, and the mist goes.
+  const bless = await world.invoke("cast_buff", { characterId: wizard.id, spell: "Bless", targetCharacterIds: [wizard.id] });
+  assert.equal(bless.ok, true, bless.error);
+  assert.equal(sheetFormFace(world.sheet(fighter.id), genre), null, "the mist outlived the spell");
+
+  // A wolf turned to mist is mist, and a wolf again after.
+  assert.match(sheetFormFace({ name: "Wren Hale", wildShape: { form: "Wolf", type: "beast" }, conditions: ["gaseous form"] }, genre), /\/monster\/mist-form\.webp$/);
+  assert.match(sheetFormFace({ name: "Wren Hale", wildShape: { form: "Wolf", type: "beast" }, conditions: ["Wind Walk"] }, genre), /\/monster\/mist-form\.webp$/);
+  assert.match(sheetFormFace({ name: "Wren Hale", wildShape: { form: "Wolf", type: "beast" }, conditions: [] }, genre), /\/monster\/wolf\.webp$/);
+});
+
+await test("an enemy turned to mist draws the cloud, a vampire its own red one, and a vampire behind another face gives nothing away", async () => {
+  // One world a fight: two vampires are more than the harness's party may meet.
+  const fight = async (enemies) => {
+    const world = await openWorld({ campaign: { theme: "horror" }, gameSettings: { genre: "horror" } });
+    for (let hero = 0; hero < 3; hero += 1) world.addHero({ class: "fighter", level: 12, maxHp: 120 });
+    await world.beginFight(enemies);
+    const genre = world.campaign().genre;
+    const face = (id) => enemyFace(activePublicEncounter(world.campaignId, { enemyNumbers: false }).enemies.find((entry) => entry.id === id), genre);
+    const mist = async (id) => {
+      const out = await world.invoke("set_condition", { enemyId: id, condition: "gaseous form", reason: "test", rounds: 10 });
+      assert.equal(out.ok, true, out.error);
+    };
+    const clear = async (id) => {
+      const out = await world.invoke("clear_condition", { enemyId: id, condition: "gaseous form" });
+      assert.equal(out.ok, true, out.error);
+    };
+    return { world, face, mist, clear, enemies: world.enemies() };
+  };
+
+  const open = await fight([{ monster: "vampire", name: "Vampire" }, { monster: "ogre", name: "Ogre" }]);
+  const [vampire, ogre] = open.enemies;
+  assert.match(open.face(vampire.id), /\/monster\/vampire\.webp$/);
+  await open.mist(vampire.id);
+  await open.mist(ogre.id);
+  assert.match(open.face(vampire.id), /\/monster\/vampire-mist\.webp$/);
+  assert.match(open.face(ogre.id), /\/monster\/mist-form\.webp$/);
+  await open.clear(vampire.id);
+  await open.clear(ogre.id);
+  assert.match(open.face(vampire.id), /\/monster\/vampire\.webp$/);
+  assert.match(open.face(ogre.id), /\/monster\/ogre\.webp$/);
+
+  const hidden = await fight([{ monster: "vampire", name: "The Old Family", race: "human", gender: "male" }]);
+  const [family] = hidden.enemies;
+  assert.doesNotMatch(hidden.face(family.id), /vampire/);
+  await hidden.mist(family.id);
+  assert.match(hidden.face(family.id), /\/monster\/mist-form\.webp$/, "the mist gave the disguised vampire away");
+  // Seen for what it is, its mist is the vampire's.
+  const revealed = await hidden.world.invoke("reveal_enemy", { enemyId: family.id });
+  assert.equal(revealed.ok, true, revealed.error);
+  assert.match(hidden.face(family.id), /\/monster\/vampire-mist\.webp$/);
+  await hidden.clear(family.id);
+  assert.match(hidden.face(family.id), /\/monster\/vampire\.webp$/);
+});
+
 finish();

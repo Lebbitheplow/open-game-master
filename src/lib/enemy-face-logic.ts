@@ -15,8 +15,9 @@
 // while one holds (`form`), and it is drawn before anything else.
 //
 // Pure, so the view, the screens and their tests read one rule.
+import { inMist } from "@/lib/form-face-logic";
 import { textKey } from "@/lib/language/text-logic";
-import { formPlaceholder, monsterPlaceholder } from "@/lib/placeholders";
+import { formPlaceholder, mistPlaceholder, monsterPlaceholder } from "@/lib/placeholders";
 
 // The Cast portrait an enemy may show, or "" for none.
 //
@@ -65,6 +66,7 @@ export type EnemyFaceFields = {
   revealed?: boolean | null;
   face?: string;
   form?: string;
+  conditions?: readonly string[];
 };
 
 // The picture a screen draws for an enemy: the form a spell holds it in,
@@ -78,7 +80,16 @@ export type EnemyFaceFields = {
 // whoever it was, so a disguise, a painted face and a reveal all wait under
 // it and show again when the view stops carrying the form. `type` is already
 // the form's (the view reads it off the swapped block).
+//
+// Mist is over all of it. A creature under Gaseous Form or Wind Walk (the
+// conditions the view already carries) is a cloud, and the picture it would
+// have drawn only decides which cloud: the vampire's own, or the plain one.
 export function enemyFace(enemy: EnemyFaceFields, genre: string | null | undefined): string {
+  const own = ownFace(enemy, genre);
+  return inMist(enemy.conditions) ? mistPlaceholder(own) : own;
+}
+
+function ownFace(enemy: EnemyFaceFields, genre: string | null | undefined): string {
   if (enemy.form) {
     return formPlaceholder(enemy.form, enemy.type, { genre: genre ?? undefined, seed: enemy.name });
   }

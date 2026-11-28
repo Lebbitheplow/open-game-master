@@ -243,7 +243,7 @@ export function BattleMapPanel({
   const faceOfRef = useCallback(
     (refId: string): Array<string | null | undefined> => {
       const sheet = sheetsById.get(refId);
-      return [sheet?.wildShape ? null : sheet?.portrait?.url, faces.get(refId), sheet ? familyIconPath(`class-${sheet.class}`) : null];
+      return [sheet && sheetFormFace(sheet, genre) ? null : sheet?.portrait?.url, faces.get(refId), sheet ? familyIconPath(`class-${sheet.class}`) : null];
     },
     [sheetsById, faces],
   );

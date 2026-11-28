@@ -771,6 +771,9 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
   lemure: "lemure",
   nightmare: "nightmare",
   succubusincubus: "succubusincubus",
+  // The name its stat block carries, "Succubus/Incubus", which a form is
+  // found by: the slash keys as a hyphen and missed the slug above.
+  "succubus-incubus": "succubusincubus",
   couatl: "couatl",
   deva: "deva",
   planetar: "planetar",
@@ -1329,6 +1332,17 @@ export function formPlaceholder(
     return `${BASE}/monster/${family}.webp`;
   }
   return monsterPlaceholder(type ?? "beast", { genre: options.genre, seed: options.seed || form });
+}
+
+// A creature turned to mist (Gaseous Form, Wind Walk) is a cloud to look at,
+// whoever it was and whatever shape a spell had already put it in. `own` is
+// the picture it would draw otherwise: a creature drawn as the vampire is
+// the one creature with a mist of its own (SRD 5.1, the vampire's
+// Shapechanger and Misty Escape), and its cloud is the red one. A vampire
+// behind a disguise, a portrait or another name draws the plain cloud, so
+// the mist gives nothing away that its token had not.
+export function mistPlaceholder(own?: string | null): string {
+  return `${BASE}/monster/${own?.endsWith("/monster/vampire.webp") ? "vampire-mist" : "mist-form"}.webp`;
 }
 
 // ---- campaigns, maps and the workshop ----

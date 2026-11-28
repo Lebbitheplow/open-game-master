@@ -385,6 +385,31 @@ for (const [slug, name] of [["swamp-gulper", "The Thing in the Well"], ["custom"
       failures.push(`the beast form ${form.name} has no plate of its own`);
     }
   }
+  // A form whose name carries a slash keys as two words, and the slug it
+  // ships under has none: a character shapechanged into one drew the bare
+  // fiend.
+  expectPlate("the form Succubus/Incubus", R.formPlaceholder("Succubus/Incubus", "fiend", { genre: "high_fantasy" }), "succubusincubus");
+  // Every form the table lists whose own slug has a plate draws that plate,
+  // however its name is punctuated.
+  for (const form of SHAPE_FORMS) {
+    const own = R.MONSTER_FAMILIES[form.slug];
+    if (own) {
+      expectPlate(`the form ${form.name}`, R.formPlaceholder(form.name, form.type), own);
+    }
+  }
+  // Mist (Gaseous Form, Wind Walk): the plain cloud for anyone, whatever
+  // they were drawn as, and the red one only for a creature drawn as the
+  // vampire. A vampire behind another face is the plain cloud.
+  for (const genre of ["", ...GENRES]) {
+    const vampire = R.monsterPlaceholder("undead", { cr: 13, genre, slug: "vampire", name: "Vampire" });
+    expectPlate(`${genre || "no genre"}: a vampire`, vampire, "vampire");
+    expectPlate(`${genre || "no genre"}: a vampire as mist`, R.mistPlaceholder(vampire), "vampire-mist");
+    check(R.mistPlaceholder(vampire), `${genre || "no genre"}: a vampire as mist`);
+  }
+  for (const own of [undefined, null, "", "/uploads/a-painted-face.webp", R.monsterPlaceholder("undead", { cr: 5, slug: "vampire-spawn", name: "Vampire Spawn" }), R.monsterPlaceholder("undead", { cr: 13, genre: "horror", slug: "vampire", name: "The Old Family" }), R.formPlaceholder("Wolf", "beast")]) {
+    expectPlate(`mist over ${own}`, R.mistPlaceholder(own), "mist-form");
+    check(R.mistPlaceholder(own), `mist over ${own}`);
+  }
 }
 // Every revealed plate is named by an enemy its genre's bestiary ships, so
 // the table cannot keep a plate no card can reach.
