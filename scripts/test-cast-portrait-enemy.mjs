@@ -15,7 +15,7 @@ import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 const { test, finish } = suite("test-cast-portrait-enemy");
 const world = await openWorld({ campaign: { theme: "horror" }, gameSettings: { genre: "horror" } });
 const kit = await combatKit(world);
-const { renameEnemy } = await import("../src/lib/db/encounters.ts");
+const { patchEnemyHp, renameEnemy } = await import("../src/lib/db/encounters.ts");
 const { createNpcFromDraft, getNpcById, markNpcMet, setNpcArchived, setNpcPortrait, upsertNpc } = await import("../src/lib/db/npcs.ts");
 const { castToPaint, paintFightingCast } = await import("../src/lib/dm/fight-portraits.ts");
 const { normalizeNpcDraft } = await import("../src/lib/npcs/forge.ts");
@@ -199,6 +199,15 @@ await test("a group under a shared name, and a person put away, are nobody in th
   setNpcArchived(gone.id, true);
   const [sexton] = await added([{ monster: "bandit", name: "Old Sexton" }]);
   assert.equal(sexton.npcId ?? "", "", "an archived person is not brought back by a name");
+  // One who died is not brought back by a name either, and the creature
+  // fielded under it joins the fight as it always did.
+  const tam = upsertNpc({ campaignId: world.campaignId, name: "Old Tam" });
+  const [first] = await added([{ monster: "bandit", name: "Old Tam" }]);
+  assert.equal(first.npcId, tam.id);
+  patchEnemyHp(first.id, 0, "dead");
+  const [second] = await added([{ monster: "bandit", name: "Old Tam" }]);
+  assert.equal(second.npcId ?? "", "", "a creature under a dead person's name is its own");
+  setNpcPortrait(tam.id, "/uploads/old-tam.webp");
 });
 
 await test("a Cast member who takes the field with no face is sent to the painter, once", async () => {

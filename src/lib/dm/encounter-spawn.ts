@@ -264,18 +264,23 @@ export function resolveEnemyRequests(
     // one with a stat block (toldLook). A count above one is a group under a
     // shared label, never one person.
     const named = campaignId && count === 1 ? castMemberNamed(everyone, request.name ?? request.monster) : null;
-    if (named && campaignId) {
+    // Where they were last seen fighting. One who died there is not brought
+    // back by a name: a creature under a dead person's name is a creature
+    // of its own, as it was before names linked anybody (a fight a name
+    // used to start is never refused for it).
+    const last = named && campaignId ? lastAppearanceOfNpc(campaignId, named.id) : null;
+    const lastRow = last ? (latestAppearance(last.id) ?? last) : null;
+    if (named && lastRow?.status !== "dead") {
       // One person, as above: once in a call, and back from their last
-      // fight as it left them (so one already standing here, or dead, is
-      // refused as a Cast member with a stat block is, foe-return.ts).
-      const last = lastAppearanceOfNpc(campaignId, named.id);
+      // fight as it left them (so one already standing here is refused as
+      // a Cast member with a stat block is, foe-return.ts).
       if (!resolved.some((entry) => entry.npcId === named.id)) {
         field({
           slug: match?.slug ?? "custom",
           name: displayName,
           stats,
           npcId: named.id,
-          ...(last ? { returning: latestAppearance(last.id)?.id ?? last.id } : {}),
+          ...(lastRow ? { returning: lastRow.id } : {}),
         }, request, group);
       }
       continue;
