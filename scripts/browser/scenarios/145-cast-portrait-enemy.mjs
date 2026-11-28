@@ -7,6 +7,8 @@
 // the table has not met, and draws it, with no reload, once the story names
 // her; and a reveal makes her the werewolf on every seat. The seed's Cast
 // Portrait Table, one per viewport, left in her disguise for a second run.
+// Beside her stands Brother Malk, whom the AI GM's own tool registered with
+// no stat block: fielded under his name, he wears his Cast face too.
 import { check, eventually, hydrated, newContext, settle, signIn, untilStill } from "../lib.mjs";
 
 const WOLF = '[src*="/monster/werewolf.webp"]';
@@ -53,6 +55,15 @@ export default {
       const listed = (await row.count()) > 0;
       if (listed) {
         check((await row.locator(PAINTED).count()) > 0, "her row in the fight's list does not draw her portrait");
+      }
+      // Brother Malk: registered through the AI GM's own door, with no stat
+      // block, and fielded as a cultist under his name. He is his Cast
+      // record all the same, and wears the face it holds.
+      const NAMED = `[src*="${table.namedPortrait}"]`;
+      await eventually(async () => (await seen(NAMED)) > 0, { timeoutMs: 30_000, label: "Brother Malk's Cast portrait in the fight" });
+      const namedRow = page.locator(`${root}[data-enemy-row="${table.namedEnemyId}"]`).locator("visible=true");
+      if ((await namedRow.count()) > 0) {
+        check((await namedRow.locator(NAMED).count()) > 0, "his row in the fight's list does not draw his portrait");
       }
       await bothThemes("portrait");
 

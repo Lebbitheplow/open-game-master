@@ -37,6 +37,17 @@ export function castPortraitFor(
   return known && textKey(enemy.displayName) === textKey(npc.name) ? npc.portraitUrl : "";
 }
 
+// Whether a Cast member taking the field is painted a face
+// (src/lib/dm/fight-portraits.ts): they have none, and the table has pictures
+// on and lets them be drawn unasked. Nobody chose this painting, so both of
+// the table's switches have to allow it.
+export function fightPortraitWanted(
+  settings: { imageGenerationEnabled: boolean; autoImages: boolean },
+  npc: { portraitUrl: string } | null,
+): boolean {
+  return Boolean(npc && !npc.portraitUrl && settings.imageGenerationEnabled && settings.autoImages);
+}
+
 // What a screen needs of an enemy to draw it: the fields the fight's view
 // carries (PublicEncounter's enemies).
 export type EnemyFaceFields = {

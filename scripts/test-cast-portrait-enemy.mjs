@@ -16,13 +16,14 @@ const { test, finish } = suite("test-cast-portrait-enemy");
 const world = await openWorld({ campaign: { theme: "horror" }, gameSettings: { genre: "horror" } });
 const kit = await combatKit(world);
 const { renameEnemy } = await import("../src/lib/db/encounters.ts");
-const { createNpcFromDraft, getNpcById, markNpcMet, setNpcPortrait } = await import("../src/lib/db/npcs.ts");
+const { createNpcFromDraft, getNpcById, markNpcMet, setNpcArchived, setNpcPortrait, upsertNpc } = await import("../src/lib/db/npcs.ts");
+const { castToPaint, paintFightingCast } = await import("../src/lib/dm/fight-portraits.ts");
 const { normalizeNpcDraft } = await import("../src/lib/npcs/forge.ts");
 const { castForSeat } = await import("../src/lib/dm/cast.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { getBattleMapForEncounter, getTokenByRef, setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { subscribe } = await import("../src/lib/events.ts");
-const { castPortraitFor, enemyFace } = await import("../src/lib/enemy-face-logic.ts");
+const { castPortraitFor, enemyFace, fightPortraitWanted } = await import("../src/lib/enemy-face-logic.ts");
 
 const PAINTED = "/uploads/sister-anne.webp";
 const REPAINTED = "/uploads/sister-anne-older.webp";
@@ -158,6 +159,70 @@ await test("an enemy who is nobody in the Cast draws what it drew before", () =>
     assert.equal(Object.hasOwn(seen, "face"), false);
     assert.match(drawn(seen), /\/assets\/placeholders\//);
   }
+});
+
+// The AI GM's own door into the Cast (set_npc) writes a name and a look and
+// no stat block, so the villain it registered and then fielded under their
+// name was a stranger to their own Cast record.
+const MALK = "/uploads/brother-malk.webp";
+const malk = upsertNpc({ campaignId: world.campaignId, name: "Brother Malk", attitude: "hostile", race: "dwarf", gender: "Male" });
+const added = async (enemies) => {
+  const before = new Set(world.enemies().map((enemy) => enemy.id));
+  const out = await world.invoke("add_enemies", { enemies });
+  assert.ok(out.ok, JSON.stringify(out));
+  return world.enemies().filter((enemy) => !before.has(enemy.id));
+};
+
+await test("one enemy fielded under a Cast member's name is that person, stat block or not", async () => {
+  const [brother, ...others] = await added([{ monster: "cultist", name: "Brother Malk" }]);
+  assert.equal(others.length, 0);
+  assert.equal(brother.npcId, malk.id, "linked to the Cast record the AI GM registered");
+  assert.equal(brother.slug, "cultist", "fighting with the block the request named");
+  assert.equal(gmSees(brother.id).race, "hill_dwarf", "his look is the Cast's");
+  setNpcPortrait(malk.id, MALK);
+  assert.equal(drawn(gmSees(brother.id)), MALK, "a face painted for him shows on the person running the fight");
+  assert.equal(Object.hasOwn(tableSees(brother.id), "face"), false, "and on no player's seat before the table knows him");
+  markNpcMet(malk.id);
+  assert.equal(drawn(tableSees(brother.id)), MALK);
+  // Named again while he is here: one person, not two.
+  const again = await world.invoke("add_enemies", { enemies: [{ monster: "cultist", name: "Brother Malk" }] });
+  assert.match(String(again.error), /already in this fight/);
+  assert.equal(world.enemies().filter((enemy) => enemy.npcId === malk.id).length, 1);
+});
+
+await test("a group under a shared name, and a person put away, are nobody in the Cast", async () => {
+  upsertNpc({ campaignId: world.campaignId, name: "Gravedigger" });
+  const pair = await added([{ monster: "bandit", name: "Gravedigger", count: 2 }]);
+  assert.equal(pair.length, 2);
+  assert.deepEqual(pair.map((enemy) => enemy.npcId ?? ""), ["", ""], "two of them are a group, not one person");
+  const gone = upsertNpc({ campaignId: world.campaignId, name: "Old Sexton" });
+  setNpcArchived(gone.id, true);
+  const [sexton] = await added([{ monster: "bandit", name: "Old Sexton" }]);
+  assert.equal(sexton.npcId ?? "", "", "an archived person is not brought back by a name");
+});
+
+await test("a Cast member who takes the field with no face is sent to the painter, once", async () => {
+  const campaign = world.campaign();
+  assert.equal(campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, true, "the table's defaults: pictures on, drawn unasked");
+  const witch = upsertNpc({ campaignId: world.campaignId, name: "Mother Hesp", trait: "milk-white eyes", race: "human", gender: "Female" });
+  const [hesp] = await added([{ monster: "cultist", name: "Mother Hesp" }]);
+  assert.equal(hesp.npcId, witch.id);
+  const fielded = world.enemies();
+  assert.deepEqual(castToPaint(campaign, fielded).map((npc) => npc.name), ["Mother Hesp"], "the one with no face; Sister Anne and Brother Malk have theirs");
+  const off = (settings) => ({ ...campaign, settings: { ...campaign.settings, ...settings } });
+  assert.deepEqual(castToPaint(off({ imageGenerationEnabled: false }), fielded), [], "pictures off at this table");
+  assert.deepEqual(castToPaint(off({ autoImages: false }), fielded), [], "no pictures drawn unasked at this table");
+  // The fight's own call asked already (a host with no image backend queues
+  // nothing, src/lib/portrait.ts), so the list is cleared to watch one.
+  globalThis.__odmFightPortraits?.clear();
+  const sent = [];
+  const painter = (_campaign, npc) => sent.push(npc);
+  paintFightingCast(campaign, fielded, painter);
+  paintFightingCast(campaign, fielded, painter);
+  assert.equal(sent.length, 1, "queued once, however often she is fielded before it lands");
+  assert.deepEqual({ id: sent[0].id, gender: sent[0].gender, race: sent[0].race, trait: sent[0].trait }, { id: witch.id, gender: "Female", race: "human", trait: "milk-white eyes" });
+  assert.equal(fightPortraitWanted(campaign.settings, null), false, "nobody in the Cast");
+  assert.equal(fightPortraitWanted(campaign.settings, { portraitUrl: MALK }), false, "already painted");
 });
 
 await test("the rule itself: who is shown a Cast portrait", () => {

@@ -59,6 +59,7 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { fightingParty, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
+import { paintFightingCast } from "@/lib/dm/fight-portraits";
 import { carriedIndexes, enemyRequestSchema, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
@@ -518,6 +519,8 @@ function handleStartEncounter(
   );
   initLegendaryPools(encounter, enemies, args.lair === true, kept);
   saveEncounter(encounter);
+  // A Cast member fielded with no face is painted one (fight-portraits.ts).
+  paintFightingCast(campaign, enemies);
   // Whoever travels with the party is at its fight, on its side
   // (src/lib/dm/party-npcs-fight.ts): the captain, her guards, the prisoners
   // on the cart, struck and striking like anyone on the board.

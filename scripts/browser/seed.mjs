@@ -1299,13 +1299,17 @@ const castPortraitTables = {};
   const publicDir = path.resolve(import.meta.dirname, "../../public");
   fs.mkdirSync(path.join(publicDir, "uploads"), { recursive: true });
   fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-priest.webp"), path.join(publicDir, portrait));
+  // A second person, registered through the AI GM's own door (upsertNpc: a
+  // name and a look, no stat block) and fielded under his name.
+  const namedPortrait = "/uploads/seeded-cast-portrait-named.webp";
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-cult-elder.webp"), path.join(publicDir, namedPortrait));
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
       title: `Cast Portrait Table (${viewport})`,
       description: "A horror table whose sister was painted before the fight.",
       theme: "horror",
       maxPlayers: 6,
-      startingLevel: 5,
+      startingLevel: 8,
       difficulty: "normal",
       gameSettings: { ttsEnabled: false, dmMode: "human", genre: "horror" },
     });
@@ -1314,25 +1318,32 @@ const castPortraitTables = {};
       throw new Error(`could not seat the player at the cast portrait table: ${seated.error}`);
     }
     campaigns.setCampaignStatus(table.id, "active");
-    sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Wren Hale", class: "fighter", level: 5 }));
+    sheets.createSheet(table.id, player.id, 8, heroInput({ name: "Wren Hale", class: "fighter", level: 8 }));
     const draft = normalizeNpcDraft({ name: "Sister Anne", attitude: "hostile", statBlock: "werewolf", race: "elf", gender: "Female" });
     if (!("draft" in draft)) {
       throw new Error(`the cast portrait table's villain was refused: ${draft.error}`);
     }
     const anne = npcs.createNpcFromDraft(table.id, draft.draft);
     npcs.setNpcPortrait(anne.id, portrait);
+    const malk = npcs.upsertNpc({ campaignId: table.id, name: "Brother Malk", attitude: "hostile", race: "human", gender: "Male" });
+    npcs.setNpcPortrait(malk.id, namedPortrait);
     const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
       name: "start_encounter",
-      args: { enemies: [{ monster: "Sister Anne" }] },
+      args: { enemies: [{ monster: "Sister Anne" }, { monster: "cultist", name: "Brother Malk" }] },
     });
     if (!started.ok) {
       throw new Error(`the cast portrait table's fight did not start: ${started.error}`);
     }
-    const enemy = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id).find((entry) => entry.npcId === anne.id);
+    const fielded = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id);
+    const enemy = fielded.find((entry) => entry.npcId === anne.id);
     if (!enemy) {
       throw new Error("Sister Anne did not join the fight as her Cast record");
     }
-    castPortraitTables[viewport] = { id: table.id, name: "Sister Anne", npcId: anne.id, enemyId: enemy.id, portrait };
+    const named = fielded.find((entry) => entry.npcId === malk.id);
+    if (!named) {
+      throw new Error("Brother Malk, fielded under his name, did not join the fight as his Cast record");
+    }
+    castPortraitTables[viewport] = { id: table.id, name: "Sister Anne", npcId: anne.id, enemyId: enemy.id, portrait, namedEnemyId: named.id, namedPortrait };
   }
 }
 
