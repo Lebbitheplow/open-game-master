@@ -18,7 +18,10 @@ export default {
     const { page, root, ids, api, base, viewport } = t;
     const table = ids.formTables[viewport];
     const campaign = `${base}/api/campaigns/${table.id}`;
-    const OWN = `[src*="${table.portrait}"]`;
+    // An uploaded picture is fetched with the player's token in the apps and
+    // drawn from an object URL; the shell keeps the address it asked for
+    // beside it.
+    const OWN = `:is([src*="${table.portrait}"], [data-odm-src*="${table.portrait}"])`;
     const seen = (selector) => page.locator(`${root}${selector}`).count();
     const invoke = async (name, args) => {
       const response = await api.post(`${campaign}/dm/invoke`, { data: { name, args } });
