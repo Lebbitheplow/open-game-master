@@ -38,7 +38,10 @@
 //                   id: a whole sentence, so each language orders it as it
 //                   does. Its ability is said by its three letters, what
 //                   forces it as a cast is, and the creatures it names
-//                   (who rolls it, whose effect it is) as targets are;
+//                   (who rolls it, whose effect it is) as targets are. A
+//                   condition it ends or keeps off is one of the engine's
+//                   own by its id (ROLL_CONDITIONS), and any other as it
+//                   was named;
 //   a note          one of the engine's own (ROLL_NOTES), by its id, so the
 //                   dictionary can find it; a typed note is shown as
 //                   written;
@@ -99,6 +102,17 @@ export const ACTION_WORDS_VERSION = 2;
 // nothing new is still made in the first version, and reads there as its
 // sentence did: the spell by its key, the note in the reader's language.
 export const CAST_WORDS_VERSION = 3;
+
+// The version of the words a saving throw makes where it is said in a way the
+// third version did not have: one of the sentences added with the saves no
+// cast forces (LATER_SAVES), or a creature named alone where the third named
+// whose effect a thing was ("to stay on Warhorse"). A build that knows only
+// the first three shows such a roll by its stored sentence ("WIS save to end
+// frightened"), where its own reader would say every sentence it does not
+// know as the plainest of them ("WIS save against frightened"). A save that
+// says nothing new is still made in the third version: a creature's hit says
+// its save in a sentence that version has ("CON save vs Wolf's Bite").
+export const SAVE_WORDS_VERSION = 4;
 
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
@@ -176,6 +190,8 @@ export const ROLL_EFFECTS = {
   effect: "Effect",
   // What a save is against where neither the GM nor a creature's use names it.
   the_effect: "the effect",
+  // An area a pet was caught in beside its owner, where nothing names it.
+  the_area: "the area",
 } as const;
 export type RollEffectId = keyof typeof ROLL_EFFECTS;
 
@@ -184,7 +200,7 @@ export type RollEffectId = keyof typeof ROLL_EFFECTS;
 // each language orders it as it does. `{ability}` is the save's ability by
 // its three letters ("DEX", a word of the dictionaries too), `{source}` what
 // forces the save.
-export const SAVE_WORDS = {
+const CAST_SAVES = {
   against: "{ability} save against {source}",
   vs: "{ability} save vs {source}",
   keep: "{ability} save to keep concentrating",
@@ -192,7 +208,46 @@ export const SAVE_WORDS = {
   fissure: "{ability} save against a fissure of {source}",
   violet_ray: "{ability} save against {source}'s violet ray",
 } as const;
+
+// The sentences of the saves no cast forces, which the third version of the
+// words did not have: the save that ends a condition, the one damage forces
+// on a concentrating caster, the one a GM asks before a binding condition
+// lands, a rider's to stay mounted, a creature's own traits, and the death
+// save, which names no ability.
+const LATER_SAVES = {
+  // A save that says no more than its ability: a character fighting the
+  // party whose save a site recorded no words for.
+  plain: "{ability} save",
+  end: "{ability} save to end {source}",
+  // The same, when being hurt lets the creature roll it again.
+  end_hurt: "{ability} save to end {source}, hurt",
+  keep_on: "{ability} save to keep concentration ({source})",
+  // A creature's, which names the spell first.
+  concentration: "concentration on {source} ({ability} save)",
+  concentration_slain: "concentration on {source} ({ability} save, Mage Slayer: disadvantage)",
+  being: "{ability} save against being {source}",
+  saddle: "{ability} save to stay in the saddle",
+  stay_on: "{ability} save to stay on {source}",
+  fortitude: "Undead Fortitude ({ability} save)",
+  swallowed: "holding down what it swallowed ({ability} save)",
+  death: "death save",
+} as const;
+
+export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES } as const;
 export type RollSaveId = keyof typeof SAVE_WORDS;
+
+// Whether a save is said in a way the third version of the words did not
+// have, so it is made in the fourth (src/lib/roll-parts.ts forcedSaveParts).
+export function isLaterSave(save: { say: string; from?: unknown; of?: unknown }): boolean {
+  return Object.hasOwn(LATER_SAVES, save.say) || (Boolean(save.of) && !save.from);
+}
+
+// The conditions the engine itself enforces (src/lib/bestiary/kit.ts
+// CONDITIONS, which scripts/test-roll-words.mjs holds this list to), each a
+// word of the dictionaries: what a save ends or keeps off is one of these by
+// its id, or a name a person or the model gave, shown as written. Written
+// out here so this module stays light enough for a client component.
+export const ROLL_CONDITIONS = ["blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "incapacitated", "invisible", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"] as const;
 
 // What forces a save, where it is someone's: "Goblin's Web".
 const OWNED_WORDS = "{owner}'s {thing}";
@@ -240,7 +295,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -258,6 +313,11 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // The engine's own name, by its id: a word of the dictionaries. An id
     // this build does not know reads as it was stored.
     return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
+  }
+  if (used.kind === "condition") {
+    // One of the engine's own, by its id, where it is named by that word
+    // alone: "poisoned" is, and "poisoned (1 hour)" is shown as written.
+    return used.key && textKey(used.name) === used.key && (ROLL_CONDITIONS as readonly string[]).includes(used.key) ? t(used.key) : used.name;
   }
   if (!table || !used.key || textKey(used.name) !== used.key) {
     return used.name;
@@ -332,7 +392,9 @@ const opening = (words: string) => `${words.charAt(0).toLocaleUpperCase()}${word
 function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): string {
   const code = parts.used?.kind === "ability" && parts.used.key ? parts.used.key.toUpperCase() : "";
   const thing = save.from ? usedWords(t, save.from) : "";
-  const source = save.of ? t(OWNED_WORDS, { owner: targetWords(t, save.of), thing }) : thing;
+  // A creature named alone is the source itself: "to stay on Warhorse".
+  const owner = save.of ? targetWords(t, save.of) : "";
+  const source = save.of ? (thing ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
   // An id this build does not know (a row a newer server stored) is said as
   // the plainest of them.
   const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;

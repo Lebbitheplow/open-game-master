@@ -25,6 +25,7 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { mergeAdvantage, rollDerivation, removeConditions, wakesOnDamage, type ConditionMeta } from "@/lib/dm/condition-logic";
 import { rollEnemySave, settleFailedSave, type SaveOrigin } from "@/lib/dm/forced-save";
+import { saveSaid, trapUsed } from "@/lib/roll-parts";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { enemyExhaustion } from "@/lib/dm/monster-abilities";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
@@ -168,7 +169,7 @@ export function springOnEnemy(
     ...(trap.condition ? { against: trap.condition } : {}),
     ...(origin ? { origin } : {}),
     ...(trap.damage ? { damageType: trap.damage.type } : {}),
-    record: { turn, detail: `${start.displayName}: ${ability.toUpperCase()} save against ${name}` },
+    record: { turn, save: saveSaid("against", trapUsed(name)) },
   });
   row.save = save.autoFailed ? `failed outright (${save.notes.join("; ")})` : `${save.total} vs DC ${dc}`;
   row.saved = save.success;

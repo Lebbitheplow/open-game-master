@@ -30,6 +30,7 @@ import { endSpellZones } from "@/lib/dm/zone-store";
 import { endSpellSummons } from "@/lib/dm/summon-store";
 import { authoredConcentrationGuard } from "@/lib/srd/authored-effects-more";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
+import { saveSaid } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { mindSharpenerSave } from "@/lib/dm/infusion-charges";
 
@@ -479,7 +480,7 @@ export function concentrationDamageHook(
     fresh,
     "con",
     dc,
-    `CON save to keep concentration (${spell})`,
+    saveSaid("keep_on", spell),
     undefined,
     null,
     warCaster || focus ? { advantage: "advantage", reason: `${warCaster ? "War Caster" : focus}: advantage to keep concentration` } : redundant ? { advantage: "advantage", reason: "Redundant Systems: advantage to keep concentration" } : null,

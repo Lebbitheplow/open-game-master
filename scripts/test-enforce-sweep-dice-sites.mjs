@@ -108,7 +108,7 @@ const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { ABILITIES, rollAbility, rollKeepsConcentration, rollPhysical, rollSkill, rollWeaponRow } = await import("../src/lib/roll-parts.ts");
-const { makesWords, ROLL_EFFECTS, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
+const { makesWords, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
 const { UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
 const { spellFactsFor } = await import("../src/lib/content/index.ts");
@@ -484,16 +484,20 @@ function partsGaps(roll) {
 // hazard's: those say their dice in their words, and wait for their own
 // family).
 const CASTS = "casts, areas and the saves they force";
+// The saves no cast forces: a death save, the one damage forces on a
+// concentrating caster, the one that ends a condition, a creature's hit's.
+const SAVES = "the saves no cast forces";
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
 const FAMILY_ROLLS = {
   "a character's attacks and their damage": (said) => strike(said) && (said.attacker ? said.attacker.kind === "sheet" && said.attacker.id === hero.id : said.characterId === hero.id),
   "creatures' attacks and their damage": (said) => strike(said) && (said.attacker?.kind === "enemy" || said.attacker?.kind === "pet"),
   [CASTS]: (said) => said.kind === "saving_throw" || (said.kind === "damage" && Boolean(said.attacker) && said.attacker.kind !== "hazard"),
+  [SAVES]: (said) => said.kind === "saving_throw",
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
 // it forces.
-const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"] };
+const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"] };
 // The rows whose call makes such an attack, by its family: its attack and
 // damage rolls there say their words in fields.
 const WORDED_ROWS = {
@@ -506,6 +510,8 @@ const WORDED_ROWS = {
   "cast_at_enemy.save_spell": CASTS,
   "cast_at_player.enemy": CASTS,
   "aoe_damage.enemy_breath": CASTS,
+  "death_save.turn_pass": SAVES,
+  "concentration.damage": SAVES,
 };
 // The tables a part's key is checked against, by what it names. A skill's
 // or an ability's key is held by `parts` above.
@@ -516,11 +522,13 @@ const WORDED_ROWS = {
 // A cast's key is made from the name the spell was cast under, whether or not
 // the content has that spell (roll-parts.ts spellUsed): a spell of the
 // table's own is still what was cast. What nobody named has the id of the
-// engine's own name for it.
+// engine's own name for it, and a condition a save ends or keeps off the id
+// of one the engine enforces.
 const REAL_KEY = {
   weapon: (key) => key === UNARMED_STRIKE_KEY || Boolean(weaponNamed(key)),
-  spell: (key, used, family) => Boolean(spellFactsFor(key)) || (family === CASTS && key === textKey(used.name)),
+  spell: (key, used, family) => Boolean(spellFactsFor(key)) || ((family === CASTS || family === SAVES) && key === textKey(used.name)),
   effect: (key) => Object.hasOwn(ROLL_EFFECTS, key),
+  condition: (key) => ROLL_CONDITIONS.includes(key),
   skill: () => true,
   ability: () => true,
   action: (key, used) => textKey(used.name).endsWith(` ${key}`),
@@ -555,6 +563,11 @@ function wordsGaps(said, family) {
     }
   }
   for (const note of parts.notes ?? []) {
+    // A death save's one note is what rode it, joined as its site joined it
+    // (roll-parts.ts deathSaveParts): the only typed note the engine writes.
+    if ("typed" in note && parts.save?.say === "death") {
+      continue;
+    }
     if (!(note.engine in ROLL_NOTES)) {
       gaps.push(`its note ${JSON.stringify(note)} is not one of the engine's own (src/lib/roll-words.ts ROLL_NOTES): nothing here is typed by a person`);
     }

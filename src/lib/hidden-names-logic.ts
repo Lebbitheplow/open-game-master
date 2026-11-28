@@ -67,21 +67,32 @@ function saveSeen(save: Record<string, unknown>, seen: (target: unknown) => unkn
 // a creature's name can be in, and stay whatever a creature is called: a
 // note's id ("hurt", a ray's "red"), the two aims, and the key of what was
 // used where its kind has a closed list of them (an ability's "dex", a
-// skill, the engine's name for what nobody named). Replaced, a hidden "Dex"
+// skill, the engine's name for what nobody named, a condition the engine
+// enforces). Replaced, a hidden "Dex"
 // made every Dexterity save read "SOMEONE UNSEEN save". A key made from a
 // name (a spell's, a weapon's, an action's) is read as that name is: it may
 // hold what a person typed. Undefined for a field that is none of these.
-const CLOSED_KINDS: ReadonlySet<string> = new Set(["ability", "skill", "effect"]);
+const CLOSED_KINDS: ReadonlySet<string> = new Set(["ability", "skill", "effect", "condition"]);
 function engineIds(key: string, value: unknown, rest: (value: unknown) => unknown): unknown {
   if (key === "aim" && (value === "vs" || value === "on")) {
     return value;
   }
   if (key === "notes" && Array.isArray(value)) {
-    return value.map((note) => (note && typeof note === "object" && typeof (note as Record<string, unknown>).engine === "string" ? note : rest(note)));
+    // A typed note stands in brackets after the roll's words and never opens
+    // them: a name replaced at its start is in lower case there, as it was
+    // when the sentence itself was read.
+    return value.map((note) => (note && typeof note === "object" && typeof (note as Record<string, unknown>).engine === "string" ? note : midSentence(rest(note), note, "typed")));
   }
   if ((key === "used" || key === "from") && value && typeof value === "object" && !Array.isArray(value)) {
     const used = value as Record<string, unknown>;
     if (typeof used.kind === "string" && CLOSED_KINDS.has(used.kind) && typeof used.key === "string") {
+      // A condition has a key only where it is held under the engine's own
+      // word alone (roll-parts.ts conditionUsed), so its name is that word
+      // too: with a creature named "Prone" kept from the table, a save still
+      // ends "prone".
+      if (used.kind === "condition") {
+        return value;
+      }
       return Object.fromEntries(Object.entries(used).map(([field, inner]) => [field, field === "key" || field === "kind" ? inner : rest(inner)]));
     }
   }
@@ -89,14 +100,14 @@ function engineIds(key: string, value: unknown, rest: (value: unknown) => unknow
 }
 // The same words where they open a sentence (the walk below writes them).
 const OPENING_UNSEEN = "Someone unseen";
-function midSentence(sent: unknown, kept: unknown): unknown {
-  const name = sent && typeof sent === "object" ? (sent as Record<string, unknown>).name : undefined;
-  const was = kept && typeof kept === "object" ? (kept as Record<string, unknown>).name : undefined;
+function midSentence(sent: unknown, kept: unknown, field: "name" | "typed" = "name"): unknown {
+  const name = sent && typeof sent === "object" ? (sent as Record<string, unknown>)[field] : undefined;
+  const was = kept && typeof kept === "object" ? (kept as Record<string, unknown>)[field] : undefined;
   // A source whose own words open so (a GM wrote them) keeps them as written.
   if (typeof name !== "string" || name === was || !name.startsWith(OPENING_UNSEEN) || (typeof was === "string" && was.startsWith(OPENING_UNSEEN))) {
     return sent;
   }
-  return { ...(sent as Record<string, unknown>), name: `${UNSEEN_NAME}${name.slice(OPENING_UNSEEN.length)}` };
+  return { ...(sent as Record<string, unknown>), [field]: `${UNSEEN_NAME}${name.slice(OPENING_UNSEEN.length)}` };
 }
 
 // Only whom a roll is against, by id: for a payload no hidden name is in.

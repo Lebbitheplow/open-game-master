@@ -43,9 +43,13 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a pet's save, src/lib/dm/pet-save-roll.ts) is on
-// neither list: the helper is counted where it hands the words on, and the
-// file is held like any other that writes no sentence to a door.
+// that takes its words (a check's, src/lib/dm/contest-roll.ts
+// rollCharacterCheck) is on neither list: the helper is counted where it
+// hands the words on, and the file is held like any other that writes no
+// sentence to a door. So is a moved family's file the wider scan cannot
+// hold, because it writes a `reason` of another kind (why a save's
+// advantage was claimed): a sentence it hands a door again makes it a file
+// that is not on the ledger, and fails.
 //
 // And everywhere: what a person named in their own words (`namedUsed(...)`)
 // with words in the code, which is a phrase of a sentence put where a name

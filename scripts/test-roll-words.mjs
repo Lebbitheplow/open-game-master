@@ -51,13 +51,14 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, damageNote, effectUsed, foeTarget, forcedSaveParts, keptTarget, namedUsed, noted, riderNote, rollAbility, rollKeepsConcentration, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, conditionUsed, damageNote, deathSaveParts, effectUsed, foeTarget, forcedSaveParts, keptTarget, namedUsed, noted, riderNote, rollAbility, rollKeepsConcentration, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
+const { CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, cardLine, cardReason, makesWords, PHYSICAL, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, cardLine, cardReason, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -280,7 +281,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: CAST_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: SAVE_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1037,7 +1038,7 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 });
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
-  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "fissure", "keep", "keep_in", "violet_ray", "vs"]);
+  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "saddle", "stay_on", "swallowed", "violet_ray", "vs"]);
   // Every one has its French and its Spanish, so none reads half translated.
   for (const [id, sentence] of Object.entries(SAVE_WORDS)) {
     assert.notEqual(translate("fr", sentence), sentence, `${id}, in French`);
@@ -1183,6 +1184,253 @@ test("two of the family's sentences differ from the old ones, where the old ones
   // parts make, whole, where the old doors kept 120 and 200 characters.
   const long = "A".repeat(150);
   assert.equal(rollSentence({ parts: castParts(long, foeTarget(GOBLIN)) }), `${long} vs Goblin`);
+});
+
+// ---- the fourth family, its saves: the saves no cast forces ----
+
+const WOLF = { id: "a-wolf", displayName: "Wolf" };
+const WOLF_OWNS = foeTarget(WOLF);
+const wolfBite = { name: "Bite" };
+const STEED = keptTarget("mount", { name: "Shadowfax" });
+// A pet's and a mount's save, as their doors make them: the creature is
+// named in front, as a creature of the fight is.
+const petSave = (ability, said) => forcedSaveParts(saveParts(ability), said, REX);
+const mountSave = (ability, said) => forcedSaveParts(saveParts(ability), said, STEED);
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, the parts it hands its door now, and the version of the
+// words they make: the third where the save is said as a cast's is, the
+// fourth where it is said in a way that version did not have.
+const LATER_SAVE_SITES = [
+  ["enemy-hit.ts, a creature's hit on a character", `${"Aria"}: ${"con".toUpperCase()} save vs ${"Wolf"}'s ${"Bite"}`, characterSave("con", saveSaid("vs", actionUsed(wolfBite), { of: WOLF_OWNS, named: true })), CAST_WORDS_VERSION],
+  ["enemy-hit-rows.ts, a creature's hit on a creature", `${"Goblin"}: ${"con".toUpperCase()} save vs ${"Wolf"}'s ${"Bite"}`, creatureSave("con", saveSaid("vs", actionUsed(wolfBite), { of: WOLF_OWNS })), CAST_WORDS_VERSION],
+  ["pet-strike.ts, a creature's hit on a pet", `${"Rex"}: ${"con".toUpperCase()} save vs ${`${"Wolf"}'s ${"Bite"}`}`, petSave("con", saveSaid("vs", actionUsed(wolfBite), { of: WOLF_OWNS })), CAST_WORDS_VERSION],
+  ["mount-blow.ts, a creature's hit on a mount", `${"Shadowfax"}: ${"str".toUpperCase()} save against ${"Wolf"}'s ${"Bite"}`, mountSave("str", saveSaid("against", actionUsed(wolfBite), { of: WOLF_OWNS })), CAST_WORDS_VERSION],
+  ["natural-onhit.ts, a beast form's hit", `${"Goblin"}: ${"con".toUpperCase()} save vs ${"Wolf Bite"}`, creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Wolf Bite"))), CAST_WORDS_VERSION],
+  ["natural-onhit.ts, a pet's hit", `${"Goblin"}: ${"con".toUpperCase()} save vs ${"Rex's Bite"}`, creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Rex's Bite"))), CAST_WORDS_VERSION],
+  ["natural-onhit.ts, a weapon's rider", `${"Goblin"}: ${"con".toUpperCase()} save vs ${"Longsword"}`, creatureSave("con", saveSaid("vs", swingUsed({ weapon: "Longsword", base: "Longsword" }))), CAST_WORDS_VERSION],
+  ["condition-tick.ts, a creature's save to end a condition", `${"Goblin"}: ${"wis".toUpperCase()} save to end ${"frightened"}`, creatureSave("wis", saveSaid("end", conditionUsed("frightened"))), SAVE_WORDS_VERSION],
+  ["condition-tick.ts, a character's", `${"wis".toUpperCase()} save to end ${"frightened"}`, characterSave("wis", saveSaid("end", conditionUsed("frightened"))), SAVE_WORDS_VERSION],
+  ["condition-tick.ts, a spell's own hold", `${"wis".toUpperCase()} save to end ${"Hideous Laughter"}`, characterSave("wis", saveSaid("end", conditionUsed("Hideous Laughter"))), SAVE_WORDS_VERSION],
+  ["pet-conditions.ts, a pet's", `${"Rex"}: ${"wis".toUpperCase()} save to end ${"frightened"}`, petSave("wis", saveSaid("end", conditionUsed("frightened"))), SAVE_WORDS_VERSION],
+  ["pet-tools.ts, a pet hurt under a hold", `${"Rex"}: ${"wis".toUpperCase()} save to end ${"Hideous Laughter"}, hurt`, petSave("wis", saveSaid("end_hurt", conditionUsed("Hideous Laughter"))), SAVE_WORDS_VERSION],
+  ["effect-saves.ts, a creature's save to end an effect", `${"Goblin"}: ${"con".toUpperCase()} save to end ${"Curse of Weakness"}`, creatureSave("con", saveSaid("end", namedUsed("Curse of Weakness"))), SAVE_WORDS_VERSION],
+  ["effect-saves.ts, a character's", `${"con".toUpperCase()} save to end ${"Curse of Weakness"}`, characterSave("con", saveSaid(true ? "end" : "plain", true ? namedUsed("Curse of Weakness") : null)), SAVE_WORDS_VERSION],
+  ["effect-saves.ts, an effect nobody has noticed", `${"con".toUpperCase()} save`, characterSave("con", saveSaid(false ? "end" : "plain", false ? namedUsed("Curse of Weakness") : null)), SAVE_WORDS_VERSION],
+  ["forced-save.ts, a character fighting the party whose site said no words", `${"Aria"}: ${"dex".toUpperCase()} save`, characterSave("dex", saveSaid("plain", null, { named: true })), SAVE_WORDS_VERSION],
+  ["concentration.ts, a character hurt while concentrating", `CON save to keep concentration (${"Bless"})`, characterSave("con", saveSaid("keep_on", "Bless"), "concentration"), SAVE_WORDS_VERSION],
+  ["enemy-damage.ts, a creature hurt while concentrating", `${"Goblin"}: concentration on ${"Bless"} (CON save${false ? ", Mage Slayer: disadvantage" : ""})`, creatureSave("con", saveSaid(false ? "concentration_slain" : "concentration", "Bless"), "concentration"), SAVE_WORDS_VERSION],
+  ["enemy-damage.ts, by a Mage Slayer", `${"Goblin"}: concentration on ${"Bless"} (CON save${true ? ", Mage Slayer: disadvantage" : ""})`, creatureSave("con", saveSaid(true ? "concentration_slain" : "concentration", "Bless"), "concentration"), SAVE_WORDS_VERSION],
+  ["enemy-damage.ts, Undead Fortitude", `${"Goblin"}: Undead Fortitude (CON save)`, creatureSave("con", saveSaid("fortitude")), SAVE_WORDS_VERSION],
+  ["swallow.ts, a swallower hurt from inside", `${"Goblin"}: holding down what it swallowed (CON save)`, creatureSave("con", saveSaid("swallowed")), SAVE_WORDS_VERSION],
+  ["ai-gate.ts, the save an AI GM's binding condition asks of a character", `${"wis".toUpperCase()} save against being ${"paralyzed"}`, characterSave("wis", saveSaid("being", conditionUsed("paralyzed"))), SAVE_WORDS_VERSION],
+  ["encounter-tools-extra.ts, the same asked of a creature", `${"Goblin"}: ${"wis".toUpperCase()} save against being ${"paralyzed"}`, creatureSave("wis", saveSaid("being", conditionUsed("paralyzed"))), SAVE_WORDS_VERSION],
+  ["enemy-trap.ts, a trap sprung on a creature", `${"Goblin"}: ${"dex".toUpperCase()} save against ${"Poison Needle"}`, creatureSave("dex", saveSaid("against", trapUsed("Poison Needle"))), CAST_WORDS_VERSION],
+  ["mount-thrown.ts, a rider's save to stay mounted", `${"Aria"}: DEX save to stay in the saddle`, characterSave("dex", saveSaid("saddle", null, { named: true })), SAVE_WORDS_VERSION],
+  ["enemy-rider-falls.ts, a creature's", `${"Goblin"}: DEX save to stay on ${"Wolf"}`, creatureSave("dex", saveSaid("stay_on", null, { of: WOLF_OWNS })), SAVE_WORDS_VERSION],
+  ["pet-zones.ts, a pet in a standing zone", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"Web"}`, petSave("dex", saveSaid("vs", zoneUsed({ spell: "Web" }, {}))), CAST_WORDS_VERSION],
+  ["pet-zones.ts, a zone gear laid", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"Caltrops"}`, petSave("dex", saveSaid("vs", zoneUsed({ spell: "Caltrops" }, { mundane: true }))), CAST_WORDS_VERSION],
+  ["zone-quake.ts, a pet on shaking ground", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"Earthquake"}`, petSave("dex", saveSaid("vs", "Earthquake")), CAST_WORDS_VERSION],
+  ["aoe-characters.ts, a pet in an area the GM named", `${"Rex"}: ${"dex".toUpperCase()} save vs ${("a burst pipe" ?? "Fireball" ?? "Fire Breath" ?? "the area").slice(0, 120)}`, petSave("dex", saveSaid("vs", namedUsed("a burst pipe".slice(0, 120)))), CAST_WORDS_VERSION],
+  ["aoe-characters.ts, in a spell's area", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"Fireball"}`, petSave("dex", saveSaid("vs", "Fireball")), CAST_WORDS_VERSION],
+  ["aoe-characters.ts, in a creature's", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"Fire Breath"}`, petSave("dex", saveSaid("vs", actionUsed({ name: "Fire Breath" }))), CAST_WORDS_VERSION],
+  ["aoe-characters.ts, in an area nothing names", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"the area"}`, petSave("dex", saveSaid("vs", effectUsed("the_area"))), CAST_WORDS_VERSION],
+  ["pet-save.ts, a creature's use aimed at a pet", `${"Rex"}: ${"dex".toUpperCase()} save vs ${`${"Goblin"}'s ${"Web"}`}`, petSave("dex", saveSaid("vs", actionUsed({ name: "Web" }), { of: GOBLIN_SAVES })), CAST_WORDS_VERSION],
+  ["pet-save.ts, a source the GM named", `${"Rex"}: ${"dex".toUpperCase()} save vs ${" a dart ".trim()}`, petSave("dex", saveSaid("vs", namedUsed("a dart"), { of: null })), CAST_WORDS_VERSION],
+  ["pet-save.ts, a source nobody named", `${"Rex"}: ${"dex".toUpperCase()} save vs ${"the effect"}`, petSave("dex", saveSaid("vs", effectUsed("the_effect"), { of: null })), CAST_WORDS_VERSION],
+  ["mount-area.ts, a mount in an area the GM named", `${"Shadowfax"}: DEX save vs ${"a burst pipe"}`, mountSave("dex", saveSaid("vs", namedUsed("a burst pipe"))), CAST_WORDS_VERSION],
+  ["mount-area.ts, in an area nobody named", `${"Shadowfax"}: DEX save vs ${"area effect"}`, mountSave("dex", saveSaid("vs", effectUsed("area"))), CAST_WORDS_VERSION],
+];
+
+test("each save no cast forces stores the sentence its site wrote by hand before, word for word", () => {
+  for (const [site, before, parts] of LATER_SAVE_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    const roll = { kind: "saving_throw", detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · Saving throw (${before})`, site);
+    assert.equal(rollCardLabel(en, roll, undefined), `Saving throw (${before})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // A death save names no ability; what rode it is said after it, as its
+  // site joined it.
+  const rode = ["Bless: +1d4", "Beacon of Hope: advantage"];
+  assert.equal(rollSentence({ parts: deathSaveParts([]) }), "death save");
+  assert.equal(rollSentence({ parts: deathSaveParts(rode) }), `death save${rode.length ? ` (${rode.join("; ")})` : ""}`);
+  assert.equal(rollCardLabel(en, { kind: "saving_throw", detail: "death save", attacker: null, parts: deathSaveParts([]) }, "Aria"), "Aria · Saving throw (death save)");
+});
+
+test("a save no cast forces keeps what a rule reads back of it, read by its fields or by its old sentence", () => {
+  for (const [site, before, parts] of LATER_SAVE_SITES) {
+    const stored = { detail: before, parts };
+    assert.equal(parts.used.kind, "ability", site);
+    assert.equal(rollAbility(stored), parts.used.key, site);
+    assert.equal(rollAbility({ detail: before, parts: null }), parts.used.key, `${site}, read as a row from before its fields`);
+    assert.equal(rollKeepsConcentration(stored), /concentration/.test(before), site);
+  }
+  // A death save has no ability to read, by its fields as by its sentence.
+  const death = deathSaveParts(["Bless: +1d4"]);
+  assert.equal(death.used, undefined);
+  assert.equal(rollAbility({ detail: rollSentence({ parts: death }), parts: death }), null);
+  assert.equal(rollKeepsConcentration({ detail: rollSentence({ parts: death }), parts: death }), false);
+  assert.deepEqual(death, { save: { say: "death" }, notes: [{ typed: "Bless: +1d4" }], worded: SAVE_WORDS_VERSION });
+  assert.deepEqual(deathSaveParts([]), { save: { say: "death" }, worded: SAVE_WORDS_VERSION });
+});
+
+test("a save is the fourth version of the words only where it is said in a way the third did not have", () => {
+  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION], [1, 2, 3, 4]);
+  const third = new Set(["against", "fissure", "keep", "keep_in", "violet_ray", "vs"]);
+  for (const [site, , parts, version] of LATER_SAVE_SITES) {
+    assert.equal(parts.worded, version, site);
+    assert.equal(makesWords(parts), true, site);
+    // The third version's reader says a sentence it does not know as the
+    // plainest of them, and a creature named with nothing of its own as
+    // "'s": such a save is made in the fourth, so that reader shows its
+    // stored sentence.
+    const knows = third.has(parts.save.say) && !(parts.save.of && !parts.save.from);
+    assert.equal(version === CAST_WORDS_VERSION, knows, site);
+    assert.equal(isLaterSave(parts.save), !knows, site);
+  }
+  assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
+  // A build that does not know the fourth version shows the stored sentence.
+  const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: SAVE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+});
+
+test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
+  assert.deepEqual([...ROLL_CONDITIONS], [...CONDITIONS], "src/lib/bestiary/kit.ts CONDITIONS");
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  for (const id of ROLL_CONDITIONS) {
+    assert.deepEqual(conditionUsed(id), { kind: "condition", key: id, name: id });
+    assert.equal(typeof catalogs.fr[id], "string", `${id}, in French`);
+    assert.equal(typeof catalogs.es[id], "string", `${id}, in Spanish`);
+  }
+  // Held under another case, it is still the engine's; with more than the
+  // word, or under a name of the table's own, it is as it was written.
+  assert.deepEqual(conditionUsed("Frightened"), { kind: "condition", key: "frightened", name: "Frightened" });
+  assert.deepEqual(conditionUsed("poisoned (1 hour)"), { kind: "condition", name: "poisoned (1 hour)" });
+  assert.deepEqual(conditionUsed("Hideous Laughter"), { kind: "condition", name: "Hideous Laughter" });
+  const ends = (name, t) => rollWords(t, characterSave("con", saveSaid("end", conditionUsed(name))));
+  assert.equal(ends("poisoned", fr), `jet de sauvegarde de CON pour mettre fin à ${translate("fr", "poisoned")}`);
+  assert.equal(ends("poisoned", fr), "jet de sauvegarde de CON pour mettre fin à empoisonné");
+  assert.equal(ends("Frightened", fr), "jet de sauvegarde de CON pour mettre fin à effrayé");
+  assert.equal(ends("poisoned (1 hour)", fr), "jet de sauvegarde de CON pour mettre fin à poisoned (1 hour)");
+  assert.equal(ends("Hideous Laughter", fr), "jet de sauvegarde de CON pour mettre fin à Hideous Laughter");
+  // A key this build does not know (a newer server's row) reads as stored.
+  assert.equal(rollWords(fr, characterSave("con", saveSaid("end", { kind: "condition", key: "dazed", name: "dazed" }))), "jet de sauvegarde de CON pour mettre fin à dazed");
+  assert.deepEqual(trapUsed("Poison Needle"), { kind: "trap", name: "Poison Needle" });
+});
+
+test("a French table reads the saves no cast forces in French", () => {
+  const [con, dex, wis] = ["CON", "DEX", "WIS"].map((code) => translate("fr", code));
+  const bless = contentName("spells", "Bless", "fr");
+  const morsure = contentName("actions", "Bite", "fr");
+  assert.notEqual(bless, "Bless");
+  assert.notEqual(morsure, "Bite");
+  const read = (site) => rollWords(fr, LATER_SAVE_SITES.find(([name]) => name === site)[2]);
+  assert.equal(read("enemy-hit.ts, a creature's hit on a character"), `Aria : jet de sauvegarde de ${con} contre ${morsure} de Wolf`);
+  assert.equal(read("pet-strike.ts, a creature's hit on a pet"), `Rex : jet de sauvegarde de ${con} contre ${morsure} de Wolf`);
+  assert.equal(read("mount-blow.ts, a creature's hit on a mount"), `Shadowfax : jet de sauvegarde de ${translate("fr", "STR")} contre ${morsure} de Wolf`);
+  assert.equal(read("natural-onhit.ts, a beast form's hit"), `Goblin : jet de sauvegarde de ${con} contre Wolf ${morsure}`);
+  assert.equal(read("condition-tick.ts, a creature's save to end a condition"), `Goblin : jet de sauvegarde de ${wis} pour mettre fin à effrayé`);
+  assert.equal(read("condition-tick.ts, a character's"), `jet de sauvegarde de ${wis} pour mettre fin à effrayé`);
+  assert.equal(read("pet-tools.ts, a pet hurt under a hold"), `Rex : jet de sauvegarde de ${wis} pour mettre fin à Hideous Laughter, blessé`);
+  assert.equal(read("effect-saves.ts, an effect nobody has noticed"), `jet de sauvegarde de ${con}`);
+  assert.equal(read("forced-save.ts, a character fighting the party whose site said no words"), `Aria : jet de sauvegarde de ${dex}`);
+  assert.equal(read("concentration.ts, a character hurt while concentrating"), `jet de sauvegarde de ${con} pour maintenir la concentration (${bless})`);
+  assert.equal(read("enemy-damage.ts, a creature hurt while concentrating"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con})`);
+  assert.equal(read("enemy-damage.ts, by a Mage Slayer"), `Goblin : concentration sur ${bless} (jet de sauvegarde de ${con}, Mage Slayer : désavantage)`);
+  assert.equal(read("enemy-damage.ts, Undead Fortitude"), `Goblin : Robustesse de la non-vie (jet de sauvegarde de ${con})`);
+  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin : garde ce qu’il a avalé (jet de sauvegarde de ${con})`);
+  assert.equal(read("ai-gate.ts, the save an AI GM's binding condition asks of a character"), `jet de sauvegarde de ${wis} pour ne pas être paralysé`);
+  assert.equal(read("enemy-trap.ts, a trap sprung on a creature"), `Goblin : jet de sauvegarde de ${dex} contre Poison Needle`);
+  assert.equal(read("mount-thrown.ts, a rider's save to stay mounted"), `Aria : jet de sauvegarde de ${dex} pour rester en selle`);
+  assert.equal(read("enemy-rider-falls.ts, a creature's"), `Goblin : jet de sauvegarde de ${dex} pour rester sur Wolf`);
+  assert.equal(read("aoe-characters.ts, in an area nothing names"), `Rex : jet de sauvegarde de ${dex} contre la zone`);
+  assert.equal(read("mount-area.ts, in an area nobody named"), `Shadowfax : jet de sauvegarde de ${dex} contre effet de zone`);
+  assert.equal(rollWords(fr, deathSaveParts([])), "jet de sauvegarde contre la mort");
+  // What rode a death save is the engine's English until the features say
+  // theirs in fields: shown as written.
+  assert.equal(rollWords(fr, deathSaveParts(["Bless: +1d4"])), "jet de sauvegarde contre la mort (Bless: +1d4)");
+  assert.equal(saveCard(deathSaveParts([]), fr, "Aria"), `Aria · ${translate("fr", "Saving throw")} (jet de sauvegarde contre la mort)`);
+});
+
+test("a Spanish table reads the saves no cast forces in Spanish, with a spell and a creature's attack by their English names", () => {
+  const [con, dex, wis] = ["CON", "DEX", "WIS"].map((code) => translate("es", code));
+  const read = (site) => rollWords(es, LATER_SAVE_SITES.find(([name]) => name === site)[2]);
+  assert.equal(read("enemy-hit.ts, a creature's hit on a character"), `Aria: salvación de ${con} contra Bite de Wolf`);
+  assert.equal(read("condition-tick.ts, a character's"), `salvación de ${wis} para terminar asustado`);
+  assert.equal(read("pet-tools.ts, a pet hurt under a hold"), `Rex: salvación de ${wis} para terminar Hideous Laughter, herido`);
+  assert.equal(read("concentration.ts, a character hurt while concentrating"), `salvación de ${con} para mantener la concentración (Bless)`);
+  assert.equal(read("enemy-damage.ts, by a Mage Slayer"), `Goblin: concentración en Bless (salvación de ${con}, Mage Slayer: desventaja)`);
+  assert.equal(read("enemy-damage.ts, Undead Fortitude"), `Goblin: Fortaleza de muerto viviente (salvación de ${con})`);
+  assert.equal(read("swallow.ts, a swallower hurt from inside"), `Goblin: retiene lo que tragó (salvación de ${con})`);
+  assert.equal(read("ai-gate.ts, the save an AI GM's binding condition asks of a character"), `salvación de ${wis} para no quedar paralizado`);
+  assert.equal(read("mount-thrown.ts, a rider's save to stay mounted"), `Aria: salvación de ${dex} para mantenerse en la silla`);
+  assert.equal(read("enemy-rider-falls.ts, a creature's"), `Goblin: salvación de ${dex} para mantenerse sobre Wolf`);
+  assert.equal(read("aoe-characters.ts, in an area nothing names"), `Rex: salvación de ${dex} contra el área`);
+  assert.equal(rollWords(es, deathSaveParts([])), "tirada de salvación contra muerte");
+});
+
+test("a creature kept from the table that a save no cast forces names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const sent = (parts) => hideNames({ roll: { id: "r", kind: "saving_throw", detail: rollSentence({ parts }), attacker: null, parts } }, ["Bandit"], { ids: hidden, reword: seatSentences }).roll;
+  // Whose hit it is: the hidden creature's, and a seen one whose name holds its name.
+  const bitten = (by) => sent(forcedSaveParts(saveParts("con"), saveSaid("vs", actionUsed(wolfBite), { of: foeTarget(by), named: true }), ARIA_STRUCK));
+  assert.deepEqual(bitten(bandit).parts.save.of, { kind: "unseen" });
+  assert.equal(bitten(bandit).detail, "Aria: CON save vs someone unseen's Bite");
+  assert.equal(JSON.stringify(bitten(bandit)).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+  assert.equal(JSON.stringify(bitten(bandit)).includes("Bandit"), false, "the hidden creature's name rode the roll");
+  assert.equal(bitten(captain).detail, "Aria: CON save vs Bandit Captain's Bite");
+  assert.equal(rollCardLabel(fr, bitten(bandit), "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria : jet de sauvegarde de CON contre ${contentName("actions", "Bite", "fr")} de quelqu’un hors de vue)`);
+  // A pet's and a mount's save against it.
+  assert.equal(sent(petSave("con", saveSaid("vs", actionUsed(wolfBite), { of: foeTarget(bandit) }))).detail, "Rex: CON save vs someone unseen's Bite");
+  assert.equal(sent(mountSave("str", saveSaid("against", actionUsed(wolfBite), { of: foeTarget(bandit) }))).detail, "Shadowfax: STR save against someone unseen's Bite");
+  // The mount a rider saves to stay on, named with nothing of its own; and the rider.
+  const rides = (rider, mount) => sent(forcedSaveParts(saveParts("dex"), saveSaid("stay_on", null, { of: foeTarget(mount) }), foeTarget(rider)));
+  assert.deepEqual(rides(captain, bandit).parts.save.of, { kind: "unseen" });
+  assert.equal(rides(captain, bandit).detail, "Bandit Captain: DEX save to stay on someone unseen");
+  assert.equal(rides(bandit, captain).detail, "Someone unseen: DEX save to stay on Bandit Captain");
+  assert.equal(rollCardLabel(fr, rides(captain, bandit), undefined), `${translate("fr", "Saving throw")} (Bandit Captain : jet de sauvegarde de DEX pour rester sur quelqu’un hors de vue)`);
+  // A hidden creature that rolls one of the later sentences.
+  const fortitude = sent(forcedSaveParts(saveParts("con"), saveSaid("fortitude"), foeTarget(bandit)));
+  assert.equal(fortitude.detail, "Someone unseen: Undead Fortitude (CON save)");
+  // A trap or a hazard a GM named after it is read as any text is, and never
+  // opens the sentence.
+  const snare = sent(creatureSave("dex", saveSaid("against", trapUsed("Bandit's snare"))));
+  assert.equal(snare.detail, "Goblin: DEX save against someone unseen's snare");
+  assert.equal(snare.parts.save.from.name, "someone unseen's snare");
+  // A condition's id stays whatever a creature is called: with a creature
+  // named "Prone" kept from the table, the save still ends "prone".
+  const ends = characterSave("dex", saveSaid("end", conditionUsed("prone")));
+  const prone = hideNames({ roll: { id: "r", kind: "saving_throw", detail: rollSentence({ parts: ends }), attacker: null, parts: ends } }, ["Prone"], { ids: new Set(["prone-1"]), reword: seatSentences }).roll;
+  assert.deepEqual(prone.parts.save, { say: "end", from: { kind: "condition", key: "prone", name: "prone" } });
+  assert.equal(prone.detail, "DEX save to end prone");
+  assert.equal(rollWords(fr, prone.parts), `jet de sauvegarde de DEX pour mettre fin à ${translate("fr", "prone")}`);
+  // One held under a name of the table's own is text, read as any is.
+  const held = characterSave("wis", saveSaid("end", conditionUsed("Bandit's grip")));
+  assert.equal(sent(held).detail, "WIS save to end someone unseen's grip");
+  // What rode a death save is text, read as any is.
+  assert.equal(sent(deathSaveParts(["Bandit's curse: disadvantage"])).detail, "death save (someone unseen's curse: disadvantage)");
+});
+
+test("the waiting card of a save no cast forces is sent the fields that make its words", () => {
+  const kept = forcedSaveParts({ ...saveParts("con", "concentration"), resists: "poison" }, saveSaid("keep_on", "Bless"), null);
+  const sent = wordParts(kept);
+  assert.deepEqual(sent, { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "keep_on", from: { kind: "spell", key: "bless", name: "Bless" } }, worded: SAVE_WORDS_VERSION });
+  const pending = { kind: "saving_throw", detail: rollSentence({ parts: kept }), reason: rollSentence({ parts: kept }), parts: sent };
+  assert.equal(pendingWords(en, pending), "CON save to keep concentration (Bless)");
+  assert.equal(pendingWords(fr, pending), `jet de sauvegarde de CON pour maintenir la concentration (${contentName("spells", "Bless", "fr")})`);
+  assert.equal(pendingReason(fr, pending, true), "");
+  const death = deathSaveParts([]);
+  const dying = { kind: "saving_throw", detail: "death save", reason: "death save", parts: wordParts(death) };
+  assert.deepEqual(dying.parts, { save: { say: "death" }, worded: SAVE_WORDS_VERSION });
+  assert.equal(pendingWords(fr, dying), "jet de sauvegarde contre la mort");
+  // A rider's save names the mount by name only.
+  const rides = forcedSaveParts(saveParts("dex"), saveSaid("stay_on", null, { of: WOLF_OWNS }), GOBLIN_SAVES);
+  assert.deepEqual(wordParts(rides).save, { say: "stay_on", of: { kind: "enemy", name: "Wolf" }, who: { kind: "enemy", name: "Goblin" } });
 });
 
 console.log(`\n${passed} roll words tests passed`);

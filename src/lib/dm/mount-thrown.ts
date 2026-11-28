@@ -22,6 +22,7 @@ import { getMounts, setMount } from "@/lib/db/mounts";
 import { getSheetById } from "@/lib/db/sheets";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
+import { saveSaid } from "@/lib/roll-parts";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -95,7 +96,7 @@ export function saddleSave(
   why: "knocked prone" | "mount moved",
 ): SaddleSave {
   const braced = ridesMilitarySaddle(sheet) ? { advantage: "advantage" as const, reason: "Military saddle: advantage to remain mounted" } : null;
-  const save = rollCharacterSave(campaign, turn, sheet, "dex", DISMOUNT_SAVE_DC, `${sheet.name}: DEX save to stay in the saddle`, { against: "dismount" }, null, braced);
+  const save = rollCharacterSave(campaign, turn, sheet, "dex", DISMOUNT_SAVE_DC, saveSaid("saddle", null, { named: true }), { against: "dismount" }, null, braced);
   const total = save.total ?? (save.success ? "made" : "failed with no roll");
   const how = why === "knocked prone" ? `was knocked prone while riding ${mount.name}` : `was on ${mount.name} as it was moved against its will`;
   if (save.success) {

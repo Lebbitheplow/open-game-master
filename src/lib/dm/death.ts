@@ -15,6 +15,7 @@ import { insertCharacterEvent } from "@/lib/db/character-events";
 import { noteDeathMoment } from "@/lib/dm/revival";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { deathSaveParts } from "@/lib/roll-parts";
 import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import type { CharacterSheet, DeathSaves, FullPatchSheetInput } from "@/lib/schemas/sheet";
@@ -438,7 +439,7 @@ export function rollDeathSave(campaign: Campaign, characterId: string, turnId: s
     kind: "saving_throw",
     tag: { roller: "hero", kind: "death_save", who: sheet.name },
     expression: resolved.expression,
-    detail: "death save",
+    parts: deathSaveParts([]),
     dc: 10,
     // A held die is added only to a death save it turns into a success.
     settle: (thrown) => (waits ? settleHeldDie(campaign.id, sheet.id, thrown, 10, true) : thrown),
@@ -457,7 +458,7 @@ export function rollDeathSave(campaign: Campaign, characterId: string, turnId: s
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: `death save${notes.length ? ` (${notes.join("; ")})` : ""}`.slice(0, 200),
+    parts: deathSaveParts(notes),
     dc: 10,
     ...(advantage === "none" ? {} : { advantage }),
     result: outcome,

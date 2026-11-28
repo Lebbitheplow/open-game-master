@@ -9,7 +9,7 @@
 // in here; cast_at_player and cast_at_enemy are meant to.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { foeTarget, forcedSaveParts, saveParts, sheetTarget, type RollParts, type RollPurpose, type SaveSaid } from "@/lib/roll-parts";
+import { foeTarget, forcedSaveParts, saveParts, saveSaid, sheetTarget, type RollParts, type RollPurpose, type SaveSaid } from "@/lib/roll-parts";
 import { rollSentence } from "@/lib/roll-words";
 import { magnumOpusBinds } from "@/lib/dm/genre-gb-alchemy";
 import { ruinsInitiative } from "@/lib/dm/genre-gb-ruins";
@@ -608,7 +608,7 @@ export function rollEnemySave(
       asSheet,
       ability,
       dc,
-      record && "save" in record ? { ...record.save, named: true } : (sentence ?? `${asSheet.name}: ${ability.toUpperCase()} save`),
+      record && "save" in record ? { ...record.save, named: true } : (sentence ?? saveSaid("plain", null, { named: true })),
       {
         ...(against ? { against } : {}),
         ...(options.magical ? { magical: true } : {}),

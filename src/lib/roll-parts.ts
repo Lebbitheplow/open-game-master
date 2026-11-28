@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, isDamageNote, isLaterNote, PHYSICAL, ROLL_EFFECTS, WORDS_VERSION, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, isDamageNote, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -49,8 +49,11 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 // words say in the reader's language, and its name is those words in English.
 // With no key it is what a person named in words of their own, shown as
 // written.
+// A condition a save ends or keeps off has a kind of its own: its key is the
+// condition's id where it is one the engine enforces (roll-words.ts
+// ROLL_CONDITIONS), and one a person or the model named has none.
 export type RollUsed = {
-  kind: "weapon" | "spell" | "feature" | "item" | "trap" | "skill" | "ability" | "tool" | "action" | "effect";
+  kind: "weapon" | "spell" | "feature" | "item" | "trap" | "skill" | "ability" | "tool" | "action" | "effect" | "condition";
   key?: string;
   name: string;
 };
@@ -95,7 +98,9 @@ export type RollNote = { engine: RollNoteId } | { typed: string };
 // front (`who`: every creature's save, and a character's where its site
 // wrote the name). The save's ability stays what was used, as a rule reads
 // it back (rollAbility). `who` and `of` are creatures as a target is: one
-// kept from the table is "someone unseen" to a seat not owed it.
+// kept from the table is "someone unseen" to a seat not owed it. A creature
+// with no `from` beside it is the source itself: the mount a rider saves to
+// stay on.
 export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget };
 
 export type RollParts = {
@@ -128,7 +133,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -227,6 +232,23 @@ export function namedUsed(name: string): RollUsed {
   return { kind: "effect", name };
 }
 
+// A condition as what a save ends or keeps off ("to end frightened",
+// "against being paralyzed"), by the name it is held under. One the engine
+// enforces has its id as its key, so the words say it in the reader's
+// language; any other (a spell's own hold, a GM's word) has none and is shown
+// as written.
+export function conditionUsed(name: string): RollUsed {
+  const key = textKey(name);
+  return (ROLL_CONDITIONS as readonly string[]).includes(key) ? { kind: "condition", key, name } : { kind: "condition", name };
+}
+
+// A trap or a hazard as what a save is against, by the name its rolls carry
+// in front: a bundled trap's, or the words a GM gave. It has no key and is
+// shown as written.
+export function trapUsed(name: string): RollUsed {
+  return { kind: "trap", name };
+}
+
 // What a cast or an area was made with: a spell by its name, or what its
 // site says it is where that is no spell (a creature's own action that makes
 // an area, a zone of gear such as caltrops, what nobody named).
@@ -273,11 +295,21 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 
 // The parts of a forced save that says its words in fields: `base` is what a
 // rule reads back of it (saveParts: its ability, its purpose, what it
-// resists), `who` its roller where the sentence names them. Always the third
-// version of the words: no earlier reader has a save's.
+// resists; nothing for a death save, which has no ability), `who` its roller
+// where the sentence names them. The third version of the words, since no
+// earlier reader has a save's, or the fourth where it is said in a way the
+// third did not have (roll-words.ts isLaterSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
   const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
-  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: CAST_WORDS_VERSION };
+  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+}
+
+// A death save: a saving throw tied to no ability, so no rule reads one back
+// of it. What rode it (a condition's note, the feature behind its advantage)
+// is the engine's sentences joined as its site joined them, in English until
+// the features say theirs in fields: one note, shown as written.
+export function deathSaveParts(rode: readonly string[]): WordedParts {
+  return forcedSaveParts({}, saveSaid("death", null, { notes: rode.length ? [{ typed: rode.join("; ") }] : [] }), null);
 }
 
 // A damage type as a note, where a roll says one ("Fireball (fire) on ..."):
