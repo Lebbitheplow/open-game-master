@@ -17,7 +17,7 @@ import { rollExpression, type RollOptions, type RollResult } from "@/lib/dice";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { attackOn, thrownOn, type Thrown } from "@/lib/roll-labels";
-import { castParts, effectUsed, type NamedTarget, type RollParts, type WordedParts } from "@/lib/roll-parts";
+import { actionUsed, castParts, effectUsed, spellUsed, type NamedTarget, type RollParts, type WordedParts } from "@/lib/roll-parts";
 import { effectSource, gmSource } from "@/lib/roll-sources";
 
 // `turn` is the DM turn the card belongs to, when the site holds one; inside
@@ -189,7 +189,11 @@ export function castDamage(
 ): RollResult {
   const characterId = on.kind === "sheet" ? (on.id ?? null) : null;
   if (by.kind !== "hazard") {
-    return wordedCard(campaign, turn, characterId, "damage", castParts(spell || effectUsed("effect"), on), thrown.dice, by);
+    // A creature's use is its own action by the name its use gives, a spell
+    // it casts among them: the save it forces says it the same way
+    // (cast-at-player.ts), and so does an area it makes (aoe-damage.ts).
+    const used = !spell ? effectUsed("effect") : by.kind === "enemy" ? actionUsed({ name: spell }) : spellUsed(spell);
+    return wordedCard(campaign, turn, characterId, "damage", castParts(used, on), thrown.dice, by);
   }
   const note = spell && by.hazard !== "effect" ? spell : undefined;
   return sourceDamage(campaign, turn, by, { characterId, names: [on.name] }, { ...thrown, note });

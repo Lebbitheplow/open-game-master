@@ -45,13 +45,29 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
 
 // A saving throw's own words name creatures too (src/lib/roll-parts.ts
 // RollSave): who rolls it (`who`) and whose effect it is against (`of`).
-// Each is hidden as a target is. The rest of it (how it is said, what forces
-// it) is the engine's vocabulary and a spell's name, and stays.
+// Each is hidden as a target is. How it is said (`say`) is the id of one of
+// the engine's sentences, and stays whatever a creature is called. What
+// forces it (`from`) is read as any text is, since a GM may have named it
+// in words that name a creature ("Bandit's poisoned dart"); it never opens
+// the save's sentence, so a name replaced at its start is in lower case
+// there, as it was when the sentence itself was read.
 function isSave(key: string, value: unknown): value is Record<string, unknown> {
   return key === "save" && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
 }
 function saveSeen(save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(save).map(([key, inner]) => [key, key === "who" || key === "of" ? seen(inner) : rest(inner)]));
+  return Object.fromEntries(
+    Object.entries(save).map(([key, inner]) => [key, key === "who" || key === "of" ? seen(inner) : key === "say" ? inner : key === "from" ? midSentence(rest(inner), inner) : rest(inner)]),
+  );
+}
+// The same words where they open a sentence (the walk below writes them).
+const OPENING_UNSEEN = "Someone unseen";
+function midSentence(sent: unknown, kept: unknown): unknown {
+  const name = sent && typeof sent === "object" ? (sent as Record<string, unknown>).name : undefined;
+  const was = kept && typeof kept === "object" ? (kept as Record<string, unknown>).name : undefined;
+  if (typeof name !== "string" || name === was || !name.startsWith(OPENING_UNSEEN)) {
+    return sent;
+  }
+  return { ...(sent as Record<string, unknown>), name: `${UNSEEN_NAME}${name.slice(OPENING_UNSEEN.length)}` };
 }
 
 // Only whom a roll is against, by id: for a payload no hidden name is in.

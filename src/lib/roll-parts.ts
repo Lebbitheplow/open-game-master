@@ -239,14 +239,15 @@ export function castParts(cast: string | RollUsed, target: RollTarget | null, ..
   return wordedParts(castUsed(cast), target ? [target] : [], "vs", saidNotes(notes));
 }
 
-// A zone of gear (caltrops, a net of razor wire) as what a roll was made
-// with: no spell, so it has no key and is shown as its row names it.
+// A zone that is no spell (gear such as caltrops, a creature's own cloud)
+// as what a roll was made with: it has no key and is shown as its row names
+// it.
 export function gearUsed(name: string): RollUsed {
   return { kind: "item", name };
 }
 
-// What a standing zone's roll was made with: the spell the zone is, or the
-// gear that laid it (src/lib/battlemap/zones.ts ZoneRow `mundane`).
+// What a standing zone's roll was made with: the spell the zone is, or what
+// its row says is none (src/lib/battlemap/zones.ts ZoneRow `mundane`).
 export function zoneUsed(zone: { spell: string }, row: { mundane?: boolean }): RollUsed {
   return row.mundane ? gearUsed(zone.spell) : spellUsed(zone.spell);
 }

@@ -23,6 +23,8 @@
 //   - a `record: { detail }` option, in any call (a creature's forced save);
 //   - the words handed by position to rollCard, secretRoll, dmRoll,
 //     castersDamage, rollOwnDice or rollOwnDiceStored;
+//   - what is handed to rollCharacterSave in the place of its sentence,
+//     unless it is a call to saveSaid, which says the save in fields;
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -74,6 +76,10 @@ const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-p
 const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall"]);
 // Doors handed the words by position.
 const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+// A door handed, at one place, a sentence or what its site says of the roll
+// in fields: a call to the builder of those fields is fields, and anything
+// else there is counted as a sentence (one held in a variable too).
+const BY_SAID = { rollCharacterSave: { at: 5, fields: "saveSaid" } };
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
@@ -132,6 +138,12 @@ function handedElsewhere(node) {
   const call = literal && ts.isObjectLiteralExpression(literal) ? literal.parent : null;
   return Boolean(call && ts.isCallExpression(call) && call.arguments.includes(literal) && ts.isIdentifier(call.expression) && OWN_REASON.has(call.expression.text));
 }
+// Whether a call hands such a door a sentence where it could hand fields.
+function handsSentence(node) {
+  const door = ts.isIdentifier(node.expression) ? BY_SAID[node.expression.text] : null;
+  const said = door ? node.arguments[door.at] : null;
+  return Boolean(said) && !(ts.isCallExpression(said) && ts.isIdentifier(said.expression) && said.expression.text === door.fields);
+}
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 
 function sentencesIn(file, text, key) {
@@ -162,6 +174,9 @@ function sentencesIn(file, text, key) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text in BY_PLACE && node.arguments.length > BY_PLACE[node.expression.text]) {
         count += 1;
       }
+      if (ts.isCallExpression(node) && handsSentence(node)) {
+        count += 1;
+      }
       ts.forEachChild(node, visit);
       return;
     }
@@ -171,6 +186,9 @@ function sentencesIn(file, text, key) {
         count += 1;
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
+        count += 1;
+      }
+      if (handsSentence(node)) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {

@@ -25,7 +25,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
-    "lib/hidden-names-logic.ts#str-eq": [["key",6,"the field that lists whom a roll is against and a target's kind (src/lib/roll-parts.ts RollTarget), and the field that holds a saving throw's own words with the two in it that name a creature (RollSave who, of): the engine's own vocabulary. An object's name is a person's words and keeps its place, a creature kept from the table is replaced whole"]],
+    "lib/hidden-names-logic.ts#str-eq": [["key",8,"the field that lists whom a roll is against and a target's kind (src/lib/roll-parts.ts RollTarget), and the field that holds a saving throw's own words with the fields in it by their names (RollSave who and of, which name a creature; say, an id left as it is; from, read as text): the engine's own vocabulary. An object's name is a person's words and keeps its place, a creature kept from the table is replaced whole"]],
     "lib/roll-words.ts#toLocaleUpperCase": [["display",1,"the capital a creature kept from the table takes where its words open a save's sentence (\"Someone unseen: DEX save ...\"): the engine's own words in the reader's language, shown and never compared"]],
     "lib/roll-words.ts#toUpperCase": [["key",1,"a save's ability as its three letters (\"DEX\"), from the id its roll stored: the engine's own code, which is the dictionaries' key"]],
     "lib/roll-words.ts#str-eq": [["key",3,"a roll's kind, among the kinds a waiting card's line has a sentence for: the engine's own ids, never words a person wrote"]],

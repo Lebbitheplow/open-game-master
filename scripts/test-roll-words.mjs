@@ -1097,4 +1097,68 @@ test("a save's waiting card is sent the fields that make its words, with the cre
   assert.equal(cardReason({ kind: "saving_throw", parts }), "Aria: DEX save vs Goblin's Web");
 });
 
+test("what forces a save is read for a hidden creature's name as any text is, and never opens the sentence; how the save is said is an id and stays whatever a creature is called", () => {
+  const hidden = new Set(["bandit-1"]);
+  const sentAs = (parts, names) => hideNames({ roll: { id: "r", kind: "saving_throw", detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids: hidden, reword: seatSentences }).roll;
+  // A source the GM named in words that name the creature.
+  const dart = characterSave("con", saveSaid("vs", namedUsed("Bandit's poisoned dart"), { named: true }));
+  assert.equal(rollSentence({ parts: dart }), "Aria: CON save vs Bandit's poisoned dart");
+  const sent = sentAs(dart, ["Bandit"]);
+  // Lower case, as its name replaced in the old sentence read: it is in the
+  // middle of the words.
+  assert.equal(sent.detail, "Aria: CON save vs someone unseen's poisoned dart");
+  assert.equal(sent.parts.save.from.name, "someone unseen's poisoned dart");
+  assert.equal(JSON.stringify(sent).includes("Bandit"), false);
+  // A source that only holds the name further in keeps its own opening.
+  const trap = sentAs(characterSave("dex", saveSaid("vs", namedUsed("The Bandit's snare"), { named: true })), ["Bandit"]);
+  assert.equal(trap.detail, "Aria: DEX save vs The someone unseen's snare");
+  // A hidden creature called by a word the engine uses as an id.
+  const keep = sentAs(creatureSave("con", saveSaid("keep"), "concentration"), ["Keep"]);
+  assert.equal(keep.parts.save.say, "keep");
+  assert.equal(keep.detail, "Goblin: CON save to keep concentrating");
+  // A waiting card names creatures by name only: one that is, whole, a hidden
+  // creature's name is hidden as the owner of what the save is against too.
+  const card = wordParts(characterSave("dex", saveSaid("vs", actionUsed({ name: "Web" }), { of: foeTarget({ id: "bandit-1", displayName: "Bandit" }), named: true })));
+  const dealt = hideNames({ pending: { kind: "saving_throw", detail: "Aria: DEX save vs Bandit's Web", reason: "Aria: DEX save vs Bandit's Web", parts: card } }, ["Bandit"], { ids: hidden, reword: seatSentences }).pending;
+  assert.deepEqual(dealt.parts.save.of, { kind: "unseen" });
+  assert.equal(dealt.detail, "Aria: DEX save vs someone unseen's Web");
+  assert.equal(dealt.reason, "Aria: DEX save vs someone unseen's Web");
+});
+
+test("a creature's use is its own action wherever a roll says it, so its damage and the save it forces read through the same names; a character's spell reads through the spells' names alone", () => {
+  // A use named for an attack of the creature attack names, and one named
+  // like a weapon, which the reader of sentences looked up among the weapons.
+  for (const [use, french] of [["Bite", "Morsure"], ["Net", contentName("weapons", "Net", "fr")], ["Sacred Flame", contentName("spells", "Sacred Flame", "fr")]]) {
+    assert.notEqual(french, use, use);
+    const damage = castParts(actionUsed({ name: use }), ARIA_STRUCK);
+    const save = characterSave("dex", saveSaid("vs", actionUsed({ name: use }), { of: GOBLIN_SAVES, named: true }));
+    assert.equal(rollWords(fr, damage), `${french} c/ Aria`, use);
+    assert.equal(rollWords(fr, save), `Aria : jet de sauvegarde de DEX contre ${french} de Goblin`, use);
+    // Where the reader of sentences put the damage's use into French (a
+    // weapon's name, a spell's), the fields read the same.
+    const bySentence = rollCardLabel(fr, { kind: "damage", detail: rollSentence({ parts: damage }), attacker: GOBLIN_ROLLS, parts: null }, undefined);
+    if (bySentence.includes(french)) {
+      assert.equal(rollCardLabel(fr, { kind: "damage", detail: rollSentence({ parts: damage }), attacker: GOBLIN_ROLLS, parts: damage }, undefined), bySentence, use);
+    } else {
+      assert.equal(use, "Bite");
+    }
+  }
+  // A character's cast is a spell, read by the spells' names and no other: one
+  // named like a weapon is shown as written.
+  assert.equal(rollWords(fr, castParts("Net", ARIA_STRUCK)), "Net c/ Aria");
+});
+
+test("two of the family's sentences differ from the old ones, where the old ones were malformed: a cast with an empty name, and a damage type with a space in front", () => {
+  // The old template wrote the space in front of "vs" whatever came before it.
+  assert.equal(rollAgainst("", "Goblin"), " vs Goblin");
+  assert.equal(rollSentence({ parts: castParts("", foeTarget(GOBLIN)) }), "vs Goblin");
+  // And a type as it was typed, between its brackets.
+  assert.equal(rollOn(`Fireball (${" fire"})`, ["Aria"]), "Fireball ( fire) on Aria");
+  assert.equal(rollSentence({ parts: areaParts("Fireball", [ARIA_STRUCK], damageNote(" fire")) }), "Fireball (fire) on Aria");
+  // Neither door cuts a worded roll's sentence to a length: it is the one its
+  // parts make, whole, where the old doors kept 120 and 200 characters.
+  const long = "A".repeat(150);
+  assert.equal(rollSentence({ parts: castParts(long, foeTarget(GOBLIN)) }), `${long} vs Goblin`);
+});
+
 console.log(`\n${passed} roll words tests passed`);

@@ -492,11 +492,8 @@ export function handleCastAtPlayer(
   // written, a creature's use as that creature's, else the engine's own name
   // for what nobody named.
   const typedSource = args.source?.trim();
-  const savedFrom = typedSource
-    ? saveSaid("vs", namedUsed(typedSource), { named: true })
-    : use && args.source === undefined
-      ? saveSaid("vs", actionUsed({ name: use.name }), { of: foeTarget(use.enemy), named: true })
-      : saveSaid("vs", effectUsed("the_effect"), { named: true });
+  const usedBy = !typedSource && args.source === undefined ? use : null;
+  const savedFrom = typedSource ? namedUsed(typedSource) : usedBy ? actionUsed({ name: usedBy.name }) : effectUsed("the_effect");
   // The save a requested roll would be (src/lib/dm/forced-save.ts):
   // conditions, exhaustion, a nearby paladin's aura, the lasting effects on
   // saves, the traits keyed to what it resists, and a held Bardic
@@ -534,7 +531,7 @@ export function handleCastAtPlayer(
     sheet,
     ability,
     dc,
-    savedFrom,
+    saveSaid("vs", savedFrom, { of: usedBy ? foeTarget(usedBy.enemy) : null, named: true }),
     saveAgainst({
       condition: conditionName,
       damageType,
