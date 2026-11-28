@@ -125,7 +125,7 @@ const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { entryDice, rollExpression } = await import("../src/lib/dice.ts");
 const { isHeldPark, parkHeldCall, registerNamedHeldRunner, runHeld, takeDecided } = await import("../src/lib/dm/held-call.ts");
 const { recordRoll, revealRolls } = await import("../src/lib/dm/roll-record.ts");
-const { attackParts, checkParts, rollPhysical, rollSkill, saveParts } = await import("../src/lib/roll-parts.ts");
+const { attackParts, checkParts, namedUsed, rollPhysical, rollSkill, saveParts, saveSaid } = await import("../src/lib/roll-parts.ts");
 const { dmRoll, rollCard, secretRoll } = await import("../src/lib/dm/roll-card.ts");
 const { rollCharacterCheck, rollFeatureSave } = await import("../src/lib/dm/contest-roll.ts");
 const { characterSave } = await import("../src/lib/dm/between-io.ts");
@@ -410,7 +410,7 @@ await test("a pet's save handed no turn is on the call's turn, once, and outside
   const summoned = await world.invoke("summon_pet", { characterId: hero.id, kind: "other", form: "wolf", name: "Patch" });
   assert.equal(summoned.ok, true, `refused: ${summoned.error}`);
   const owner = () => world.sheet(hero.id);
-  const save = (turn, source) => rollPetSave(campaign(), turn, owner(), owner().pets[0], { ability: "dex", dc: 10, magical: false, source });
+  const save = (turn, source) => rollPetSave(campaign(), turn, owner(), owner().pets[0], { ability: "dex", dc: 10, magical: false, said: saveSaid("vs", namedUsed(source)) });
   const turn = newTurn();
   const mark = rollMark();
   runHeld(campaign(), turn, SPEC, () => {

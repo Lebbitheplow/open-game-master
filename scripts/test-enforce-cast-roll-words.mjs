@@ -533,7 +533,7 @@ await test("cast_at_player with no creature behind it: a source in the GM's own 
   thrown(unnamed.made[1], { kind: "hazard", id: null, name: "the effect", hazard: "gm" });
 });
 
-await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them; on a character's pet it names the pet, whose own save is still a sentence its site wrote", async () => {
+await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them; on a character's pet it names the pet, whose own save names the pet in front", async () => {
   const { world, kit, heroes: [druid, aria], foes: { Goblin: goblin } } = await table([caster("Wren", "druid", "wis", 5, ["Moonbeam"]), fighter("Aria")], [{ name: "Goblin" }]);
   // The character's pet stands where they stand.
   world.patch(aria.id, { pets: [pet("Rex")] });
@@ -565,11 +565,14 @@ await test("a standing zone at a turn's start: a character's save against the sp
     french: `${spellFr("Moonbeam")} c/ ${aria.name}`,
     total: 10,
   });
-  // The pet's save is its own site's, which has not moved: a sentence, with
-  // parts that make no words. The beam's damage on it names the pet, which
-  // has a name and no id, and is on no sheet (pet-zones.ts).
+  // The pet's save is its own site's, which moved with the saves no cast
+  // forces (scripts/test-enforce-save-roll-words.mjs holds it): the pet in
+  // front, by the name its owner's sheet keeps it under. The beam's damage
+  // on it names the pet, which has a name and no id, and is on no sheet
+  // (pet-zones.ts).
   assert.equal(onCharacter.made[2].detail, "Rex: CON save vs Moonbeam");
-  assert.equal(makesWords(onCharacter.made[2].parts), false, "a pet's save is said in fields, which its site does not do yet");
+  assert.equal(makesWords(onCharacter.made[2].parts), true, "a pet's save is a sentence its site wrote");
+  assert.deepEqual(onCharacter.made[2].parts.save, { say: "vs", from: spell("Moonbeam"), who: { kind: "pet", name: "Rex" } });
   holdsDamage(onCharacter.made[3], {
     before: rollAgainst(zone.spell, "Rex"),
     used: spell("Moonbeam"),

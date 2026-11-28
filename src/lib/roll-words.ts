@@ -394,7 +394,7 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
   const thing = save.from ? usedWords(t, save.from) : "";
   // A creature named alone is the source itself: "to stay on Warhorse".
   const owner = save.of ? targetWords(t, save.of) : "";
-  const source = save.of ? (thing ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
+  const source = save.of ? (save.from ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
   // An id this build does not know (a row a newer server stored) is said as
   // the plainest of them.
   const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;

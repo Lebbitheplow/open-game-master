@@ -1252,6 +1252,9 @@ test("each save no cast forces stores the sentence its site wrote by hand before
     assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
     assert.equal(rollChronicleLead(en, roll, undefined), before, site);
   }
+  // A stat block's attack with no name still says whose it is, as its
+  // sentence did: only a creature named with nothing beside it stands alone.
+  assert.equal(rollSentence({ parts: characterSave("con", saveSaid("vs", actionUsed({ name: "" }), { of: WOLF_OWNS, named: true })) }), `${"Aria"}: ${"con".toUpperCase()} save vs ${"Wolf"}'s ${""}`);
   // A death save names no ability; what rode it is said after it, as its
   // site joined it.
   const rode = ["Bless: +1d4", "Beacon of Hope: advantage"];
