@@ -545,6 +545,30 @@ await test("a pet hurt under a hold that gives a save when hurt: the save says s
   });
 });
 
+await test("a character hurt under a hold that gives a save when hurt: the save is against the spell, with the character in front and that they were hurt as a note, as a creature's is", async () => {
+  const { world, heroes: [aria] } = await table([fighter("Aria")]);
+  // The hold, laid by hand as its spell lays it on a character.
+  const hold = { spell: "Hideous Laughter", source: aria.id, rounds: 10, saveOnDamage: { ability: "wis", dc: 13, advantage: true } };
+  world.patch(aria.id, { conditions: ["incapacitated"], conditionMeta: { incapacitated: hold } });
+  // A flat 3 rolls no dice; the save it gives is at advantage, two d20s.
+  const { made } = await rolled(world, [1, 1], () => world.invoke("apply_damage", { characterId: aria.id, amount: 3, type: "force", reason: "a thrown stone" }));
+  assert.deepEqual(kinds(made), ["saving_throw"]);
+  // The clock's and an affliction's door (between-io.ts characterSave) took
+  // the site's fields: its other callers still hand it their sentences.
+  holdsSave(made[0], {
+    before: `${aria.name}: ${"wis".toUpperCase()} save against ${hold.spell ?? "incapacitated"} (hurt)`,
+    ability: "wis",
+    say: "against",
+    from: spell("Hideous Laughter"),
+    who: asSheet(aria),
+    notes: [{ engine: "hurt" }],
+    worded: CAST_WORDS_VERSION,
+    sheet: aria,
+    french: `${inFrontFr(aria.name, `jet de sauvegarde de SAG contre ${spellFr("Hideous Laughter")}`)} (blessé)`,
+    spanish: "Aria: salvación de SAB contra Hideous Laughter (herido)",
+  });
+});
+
 await test("the save a lasting effect offers at a turn's end: a character's says the effect by the GM's name for it, as written in French too; against an effect the table cannot see it says no more than its ability; and a creature's names the creature in front", async () => {
   const { world, heroes: [, aria], foes: { Goblin: goblin } } = await table([fighter("Borin"), fighter("Aria")], [{ name: "Goblin" }]);
   const curse = { name: "Curse of Weakness", field: "attack", mode: "add", value: -2, duration: "manual", saveAbility: "con", saveDc: 13 };

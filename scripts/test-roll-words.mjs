@@ -1255,6 +1255,15 @@ test("each save no cast forces stores the sentence its site wrote by hand before
   // A stat block's attack with no name still says whose it is, as its
   // sentence did: only a creature named with nothing beside it stands alone.
   assert.equal(rollSentence({ parts: characterSave("con", saveSaid("vs", actionUsed({ name: "" }), { of: WOLF_OWNS, named: true })) }), `${"Aria"}: ${"con".toUpperCase()} save vs ${"Wolf"}'s ${""}`);
+  // A worded save is stored whole: the old doors kept 200 characters of a
+  // pet's and a mount's, which a GM's long words for an area could pass.
+  const long = "a burst pipe ".repeat(20).trim();
+  assert.equal(rollSentence({ parts: mountSave("dex", saveSaid("vs", namedUsed(long))) }), `${"Shadowfax"}: DEX save vs ${long}`);
+  // A character hurt under a spell's hold says the save as a creature does
+  // (afflictions.ts, through the clock's door): a sentence the casts have.
+  const hurt = characterSave("wis", saveSaid("against", "Hideous Laughter", { named: true, notes: ["hurt"] }));
+  assert.equal(rollSentence({ parts: hurt }), `${"Aria"}: ${"wis".toUpperCase()} save against ${"Hideous Laughter"} (hurt)`);
+  assert.equal(hurt.worded, CAST_WORDS_VERSION);
   // A death save names no ability; what rode it is said after it, as its
   // site joined it.
   const rode = ["Bless: +1d4", "Beacon of Hope: advantage"];

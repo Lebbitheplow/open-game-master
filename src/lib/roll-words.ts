@@ -216,7 +216,8 @@ const CAST_SAVES = {
 // save, which names no ability.
 const LATER_SAVES = {
   // A save that says no more than its ability: a character fighting the
-  // party whose save a site recorded no words for.
+  // party whose save a site recorded no words for, and a save against an
+  // effect the table has not noticed, which is not named to it.
   plain: "{ability} save",
   end: "{ability} save to end {source}",
   // The same, when being hurt lets the creature roll it again.

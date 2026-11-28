@@ -641,7 +641,10 @@ function indomitable(campaign: Campaign, turnId: string, sheet: CharacterSheet):
 // Bulwark (Banneret 18): with an Intelligence, Wisdom or Charisma save
 // rerolled and the fighter not incapacitated, one ally in range that failed
 // the same save rerolls it too, and an effect that save ends lets go. Of
-// several such allies it is the one who failed it last.
+// several such allies it is the one who failed it last. An ally is a
+// character: a creature's save and a pet's are on no sheet, and say their
+// ability as a character's does, so one failed after the ally's was taken
+// for the ally's and Bulwark did nothing.
 function bulwarkReroll(campaign: Campaign, sheet: CharacterSheet, ability: Ability, dc: number, against: string | undefined): { bulwark?: string } {
   const held = activeAuthored(sheet, "indomitable_ally")[0];
   if (!held || !["int", "wis", "cha"].includes(ability) || incapacitatedBy(sheet.conditions)) {
@@ -649,10 +652,10 @@ function bulwarkReroll(campaign: Campaign, sheet: CharacterSheet, ability: Abili
   }
   const encounter = getActiveEncounter(campaign.id);
   const failed = latestRoll(campaign.id, 60, (roll) => {
-    if (roll.characterId === sheet.id || roll.kind !== "saving_throw" || roll.dc !== dc || roll.total >= dc) {
+    if (!roll.characterId || roll.characterId === sheet.id || roll.kind !== "saving_throw" || roll.dc !== dc || roll.total >= dc) {
       return false;
     }
-    return rollAbility(roll) === ability && (!encounter || withinFeet(encounter.id, sheet.id, roll.characterId ?? "", held.effect.rangeFt));
+    return rollAbility(roll) === ability && (!encounter || withinFeet(encounter.id, sheet.id, roll.characterId, held.effect.rangeFt));
   });
   const ally = failed?.characterId ? getSheetById(failed.characterId) : null;
   if (!ally || ally.campaignId !== campaign.id) {

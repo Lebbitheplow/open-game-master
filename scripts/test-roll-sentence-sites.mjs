@@ -18,8 +18,10 @@
 // "Hands words to a door" is read from the syntax tree, and is one of:
 //
 //   - a `detail` in what is handed to recordRoll, createPendingRoll,
-//     rollCharacterD20, rollCharacterDice or parkHeldCall, written there or
-//     in a literal spread into it (a door that takes parts or a sentence);
+//     rollCharacterD20, rollCharacterDice, parkHeldCall or characterSave
+//     (the clock's and an affliction's save, src/lib/dm/between-io.ts),
+//     written there or in a literal spread into it (a door that takes parts
+//     or a sentence);
 //   - a `record: { detail }` option, in any call (a creature's forced save);
 //   - the words handed by position to rollCard, secretRoll, dmRoll,
 //     castersDamage, rollOwnDice or rollOwnDiceStored;
@@ -79,7 +81,7 @@ const root = path.join(import.meta.dirname, "..", "src");
 const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-parts-sites.json"), "utf8"));
 
 // Doors handed an object that may say `detail`.
-const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall"]);
+const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave"]);
 // Doors handed the words by position.
 const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
 // A door handed, at one place, a sentence or what its site says of the roll
