@@ -38,31 +38,43 @@
 //     character's pet (pet-save.ts), by a source the GM named in words of
 //     their own, and by nothing named (cast-at-player.ts, roll-card.ts
 //     castDamage);
-//   - a standing zone at a turn's start, on a character and on a creature,
-//     and a zone gear laid (zone-triggers.ts);
-//   - an aura at a turn's start (spell-aura.ts);
+//   - a standing zone at a turn's start, on a character, on a character's
+//     pet and on a creature, and a zone gear laid (zone-triggers.ts,
+//     pet-zones.ts);
+//   - an aura at a turn's start, on a creature (spell-aura.ts);
 //   - Prismatic Spray: the saves, a ray's damage by its color, and the
-//     violet ray's save as its caster's turn starts (prismatic.ts,
-//     prismatic-violet.ts);
+//     violet ray's save as its caster's turn starts, a creature's and a
+//     character's (prismatic.ts, prismatic-violet.ts);
 //   - what a spell deals again at a turn's end, and the save it asks there
 //     (spell-turn-end.ts);
-//   - a retort and the save one forces (spell-retort.ts), and a curse's
-//     extra damage;
+//   - a retort and the save one forces (spell-retort.ts), a curse's extra
+//     damage, and the curse of will's save at a turn's start (spell-aura.ts);
 //   - Sanctuary's save, against the warded character's spell
 //     (spell-defenses.ts);
 //   - a save made again when the creature is hurt (spell-effects.ts);
 //   - a storm that shakes a spell loose: the save to keep concentrating
-//     (spell-riders.ts);
+//     (spell-riders.ts), and the same asked by the storm's standing zone
+//     (zone-triggers.ts);
 //   - a zone that shakes: the save to keep a spell up in it, and the save
 //     at a fissure's edge (zone-quake.ts);
 //   - what a casting costs its own caster (spell-self.ts);
+//   - a character fighting the party: their own save through the creature's
+//     door (forced-save.ts), the save of a spell cast on the unwilling
+//     (hostile-buffs.ts), and the party's aura on them (spell-aura.ts);
+//   - a creature's and a character's save to break a spell's hold
+//     (spell-escape.ts);
+//   - a spell that holds and hurts at a turn's start: its save and its
+//     damage, on a character and on a creature (spell-aura.ts);
+//   - Heat Metal's save to keep hold (spell-riders.ts), and the second throw
+//     of a formula's damage (cast-at-enemy-damage.ts);
 //   - an area that catches a creature the GM keeps off the board: its
 //     damage roll names the creatures the table sees, and the hidden one's
 //     save reaches no player's seat.
 //
 // Every stat block here is written out and set by hand, and every spell is
-// one the bundled rules know, so the suite reads the same with and without a
-// content pack.
+// one the bundled rules know or one a case writes itself, so the suite reads
+// the same with and without a content pack. Where the bundled rules and a
+// pack call a spell by two names, its hold is laid by hand under one.
 import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -77,6 +89,7 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { saveEncounter, setEnemyConcentration } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
+const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { skipCurrentTurn } = await import("../src/lib/dm/encounter-tools.ts");
 const { layOnEnemy } = await import("../src/lib/dm/spell-riders.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
@@ -107,6 +120,9 @@ const caster = (name, cls, ability, level, prepared, cantrips = [], more = {}) =
   ...more,
   spellcasting: { ability, slots: slotsOf(FULL_CASTER_SLOTS[level - 1]), known: [], prepared, cantrips },
 });
+
+// A character's own creature, kept on their sheet.
+const pet = (name) => ({ name, kind: "other", form: "mastiff", hp: 300, maxHp: 300, ac: 10, speed: 40, attacks: [], notes: "" });
 
 const forget = (world) => {
   getDatabase().prepare("DELETE FROM pending_rolls WHERE campaign_id = ?").run(world.campaignId);
@@ -458,7 +474,7 @@ await test("cast_at_player by a creature's spell: the character's save names the
   // The same spell at the character's own creature, a round on: the pet's
   // d20, then the d8. The damage names the pet, which has a name and no id,
   // and is on no sheet (pet-save.ts). The pet's save is its own site's.
-  world.patch(aria.id, { pets: [{ name: "Rex", kind: "other", form: "mastiff", hp: 300, maxHp: 300, ac: 10, speed: 40, attacks: [], notes: "" }] });
+  world.patch(aria.id, { pets: [pet("Rex")] });
   kit.freshRound();
   kit.enemyTurn(shaman.id);
   const atPet = await rolled(world, [1, 4], () => world.invoke("cast_at_player", { characterId: aria.id, petName: "Rex", casterEnemyId: shaman.id, spell: "Sacred Flame", dc: 12 }));
@@ -517,8 +533,10 @@ await test("cast_at_player with no creature behind it: a source in the GM's own 
   thrown(unnamed.made[1], { kind: "hazard", id: null, name: "the effect", hazard: "gm" });
 });
 
-await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them", async () => {
+await test("a standing zone at a turn's start: a character's save against the spell has no name in front and a creature's has the creature, and the damage on each is the zone's caster's roll of the spell against them; on a character's pet it names the pet, whose own save is still a sentence its site wrote", async () => {
   const { world, kit, heroes: [druid, aria], foes: { Goblin: goblin } } = await table([caster("Wren", "druid", "wis", 5, ["Moonbeam"]), fighter("Aria")], [{ name: "Goblin" }]);
+  // The character's pet stands where they stand.
+  world.patch(aria.id, { pets: [pet("Rex")] });
   kit.place(druid.id, 2, 2);
   kit.place(goblin.id, 8, 2);
   kit.place(aria.id, 8, 3);
@@ -528,9 +546,9 @@ await test("a standing zone at a turn's start: a character's save against the sp
   assert.ok(zone, "the beam does not stand");
 
   // The druid's turn ends and the character's starts in the beam: their d20,
-  // then the beam's 2d10.
-  const onCharacter = await rolled(world, [1, 5, 5], () => nextTurn(world));
-  assert.deepEqual(kinds(onCharacter.made), ["saving_throw", "damage"]);
+  // then the beam's 2d10; then the same for the pet beside them.
+  const onCharacter = await rolled(world, [1, 5, 5, 1, 5, 5], () => nextTurn(world));
+  assert.deepEqual(kinds(onCharacter.made), ["saving_throw", "damage", "saving_throw", "damage"]);
   holdsSave(onCharacter.made[0], {
     before: `${"con".toUpperCase()} save against ${zone.spell}`,
     ability: "con",
@@ -545,6 +563,20 @@ await test("a standing zone at a turn's start: a character's save against the sp
     attacker: asSheet(druid),
     characterId: aria.id,
     french: `${spellFr("Moonbeam")} c/ ${aria.name}`,
+    total: 10,
+  });
+  // The pet's save is its own site's, which has not moved: a sentence, with
+  // parts that make no words. The beam's damage on it names the pet, which
+  // has a name and no id, and is on no sheet (pet-zones.ts).
+  assert.equal(onCharacter.made[2].detail, "Rex: CON save vs Moonbeam");
+  assert.equal(makesWords(onCharacter.made[2].parts), false, "a pet's save is said in fields, which its site does not do yet");
+  holdsDamage(onCharacter.made[3], {
+    before: rollAgainst(zone.spell, "Rex"),
+    used: spell("Moonbeam"),
+    targets: [{ kind: "pet", name: "Rex" }],
+    attacker: asSheet(druid),
+    characterId: null,
+    french: `${spellFr("Moonbeam")} c/ Rex`,
     total: 10,
   });
 
@@ -623,19 +655,21 @@ await test("an aura at a turn's start: the creature's save against the spell and
   });
 });
 
-await test("Prismatic Spray: every save against the spray, a ray's damage with its color as a note of the engine's own, in the third version of the words, and the violet ray's save as its caster's next turn starts", async () => {
-  const { world, kit, heroes: [wizard, aria], foes: { Goblin: goblin, Orc: orc } } = await table([caster("Merle", "wizard", "int", 13, ["Prismatic Spray"]), fighter("Aria")], [{ name: "Goblin" }, { name: "Orc" }]);
+await test("Prismatic Spray: every save against the spray, a ray's damage with its color as a note of the engine's own, in the third version of the words, and the violet ray's save as its caster's next turn starts, a creature's with the creature in front and a character's with no name", async () => {
+  const { world, kit, heroes: [wizard, aria, borin], foes: { Goblin: goblin, Orc: orc } } = await table([caster("Merle", "wizard", "int", 13, ["Prismatic Spray"]), fighter("Aria"), fighter("Borin")], [{ name: "Goblin" }, { name: "Orc" }]);
   kit.place(wizard.id, 2, 2);
   kit.place(goblin.id, 4, 2);
   kit.place(orc.id, 5, 2);
   kit.place(aria.id, 4, 3);
-  // Each creature in turn, then the character: the d20 of its save (a 1
+  kit.place(borin.id, 5, 3);
+  // Each creature in turn, then each character: the d20 of its save (a 1
   // fails), the d8 that picks its ray, and a damaging ray's 10d6. The goblin
-  // draws the red ray (1), the orc the violet (7), the character the yellow (3).
-  const faces = [1, 1, ...new Array(10).fill(2), 1, 7, 1, 3, ...new Array(10).fill(2)];
-  const { made } = await rolled(world, faces, () => world.invoke("aoe_damage", { casterCharacterId: wizard.id, spell: "Prismatic Spray", level: 7, enemyIds: [goblin.id, orc.id], characterIds: [aria.id] }));
+  // draws the red ray (1), the orc the violet (7), one character the yellow
+  // (3) and the other the violet.
+  const faces = [1, 1, ...new Array(10).fill(2), 1, 7, 1, 3, ...new Array(10).fill(2), 1, 7];
+  const { made } = await rolled(world, faces, () => world.invoke("aoe_damage", { casterCharacterId: wizard.id, spell: "Prismatic Spray", level: 7, enemyIds: [goblin.id, orc.id], characterIds: [aria.id, borin.id] }));
   // The d8 that picks a ray is a card of its own, which is no part of this family.
-  assert.deepEqual(kinds(made), ["saving_throw", "custom", "damage", "saving_throw", "custom", "saving_throw", "custom", "damage"]);
+  assert.deepEqual(kinds(made), ["saving_throw", "custom", "damage", "saving_throw", "custom", "saving_throw", "custom", "damage", "saving_throw", "custom"]);
   const spray = spellFr("Prismatic Spray");
   for (const [roll, foe] of [[made[0], goblin], [made[3], orc]]) {
     holdsSave(roll, {
@@ -674,21 +708,31 @@ await test("Prismatic Spray: every save against the spray, a ray's damage with i
   assert.notEqual(noteFr("red"), "red", "the ray's color has no French");
 
   // The round comes back to the caster: the character before them ends their
-  // turn, the creatures between end theirs unplayed, and the orc the violet
-  // ray blinded makes its Wisdom save (a 1 fails).
-  kit.giveTurn(aria.id);
-  const violet = await rolled(world, [1], () => {
+  // turn, the creatures between end theirs unplayed, and the two the violet
+  // ray blinded make their Wisdom saves (a 1 fails), the orc and then the
+  // character.
+  kit.giveTurn(borin.id);
+  const violet = await rolled(world, [1, 1], () => {
     nextTurn(world);
     kit.handOnEnemies();
   });
-  assert.deepEqual(kinds(violet.made), ["saving_throw"]);
-  holdsSave(violet.made[0], {
+  assert.deepEqual(kinds(violet.made), ["saving_throw", "saving_throw"]);
+  const violetFr = saveFr("{ability} save against {source}'s violet ray", "wis", spray);
+  holdsSave(saveOf(violet.made, null, "violet_ray"), {
     before: `${orc.displayName}: WIS save against Prismatic Spray's violet ray`,
     ability: "wis",
     say: "violet_ray",
     from: spell("Prismatic Spray"),
     who: asEnemy(orc),
-    french: inFrontFr(orc.displayName, saveFr("{ability} save against {source}'s violet ray", "wis", spray)),
+    french: inFrontFr(orc.displayName, violetFr),
+  });
+  holdsSave(saveOf(violet.made, borin, "violet_ray"), {
+    before: "WIS save against Prismatic Spray's violet ray",
+    ability: "wis",
+    say: "violet_ray",
+    from: spell("Prismatic Spray"),
+    sheet: borin,
+    french: violetFr,
   });
 });
 
@@ -820,6 +864,23 @@ await test("Bestow Curse: the creature's save against the curse, and the extra d
     french: `${spellFr("Bestow Curse")} c/ ${goblin.displayName}`,
     total: 3,
   });
+
+  // The curse cast again as the one of will (a 1 fails): the creature saves
+  // against it at the start of each of its turns, with no GM call around the
+  // roll (spell-aura.ts).
+  kit.freshTurn();
+  const will = await rolled(world, [1], () => world.invoke("cast_at_enemy", { characterId: priest.id, targetEnemyId: goblin.id, spell: "Bestow Curse", condition: "will", level: 3 }));
+  assert.deepEqual(kinds(will.made), ["saving_throw"]);
+  assert.ok(kit.enemy(goblin.id).conditions.includes("cursed (will)"), "the curse of will did not land");
+  const start = await rolled(world, [1], () => nextTurn(world));
+  assert.deepEqual(kinds(start.made), ["saving_throw"]);
+  holdsSave(start.made[0], {
+    before: `${goblin.displayName}: WIS save against Bestow Curse`,
+    ability: "wis",
+    from: spell("Bestow Curse"),
+    who: asEnemy(goblin),
+    french: inFrontFr(goblin.displayName, saveFr(AGAINST, "wis", spellFr("Bestow Curse"))),
+  });
 });
 
 await test("Sanctuary: a creature that attacks the warded character saves against that character's Sanctuary, the character by their id as whose it is, and a French table reads \"Sanctuary of Aria\" in its own order", async () => {
@@ -908,6 +969,48 @@ await test("a storm that shakes a spell loose: a creature and a character holdin
     french: inFrontFr(aria.name, keepFr),
   });
   assert.notEqual(keepFr, "CON save to keep concentrating", "the sentence has no French");
+
+  // The storm stands, and asks the same of whoever starts a turn in it: the
+  // save against it, then the save to keep a spell up in it, which names the
+  // storm (zone-triggers.ts). Both lost their spells and their feet above;
+  // each holds one again and stands.
+  assert.ok(kit.map().spellZones.some((zone) => zone.spell === "Sleet Storm"), "the storm does not stand");
+  world.patch(aria.id, { concentratingOn: "Bless", conditions: [], conditionMeta: {} });
+  kit.setEnemy(goblin.id, { conditions: [], conditionMeta: {} });
+  setEnemyConcentration(goblin.id, "Hold Person");
+  const keepInFr = saveFr("{ability} save to keep concentration in {source}", "con", spellFr("Sleet Storm"));
+  // The wizard's turn ends and the character's starts: two d20s.
+  const onCharacter = await rolled(world, [1, 1], () => nextTurn(world));
+  assert.deepEqual(kinds(onCharacter.made), ["saving_throw", "saving_throw"]);
+  holdsSave(onCharacter.made[0], { before: saveAgainstWas("dex", "Sleet Storm"), ability: "dex", from: spell("Sleet Storm"), sheet: aria, french: `${DEX_AGAINST} ${spellFr("Sleet Storm")}` });
+  holdsSave(onCharacter.made[1], {
+    before: `CON save to keep concentration in ${"Sleet Storm"}`,
+    ability: "con",
+    say: "keep_in",
+    from: spell("Sleet Storm"),
+    purpose: "concentration",
+    sheet: aria,
+    french: keepInFr,
+  });
+  // The character's turn ends and the creature's starts.
+  const onCreature = await rolled(world, [1, 1], () => nextTurn(world));
+  assert.deepEqual(kinds(onCreature.made), ["saving_throw", "saving_throw"]);
+  holdsSave(onCreature.made[0], {
+    before: inFront(goblin.displayName, saveAgainstWas("dex", "Sleet Storm")),
+    ability: "dex",
+    from: spell("Sleet Storm"),
+    who: asEnemy(goblin),
+    french: inFrontFr(goblin.displayName, `${DEX_AGAINST} ${spellFr("Sleet Storm")}`),
+  });
+  holdsSave(onCreature.made[1], {
+    before: `${goblin.displayName}: CON save to keep concentration in ${"Sleet Storm"}`,
+    ability: "con",
+    say: "keep_in",
+    from: spell("Sleet Storm"),
+    who: asEnemy(goblin),
+    purpose: "concentration",
+    french: inFrontFr(goblin.displayName, keepInFr),
+  });
 });
 
 await test("a zone that shakes: the save against the quake, the save to keep a spell up in it, which a rule reads back as the one that keeps concentration, and the save at a fissure's edge, each with a creature in front and a character not", async () => {
@@ -977,6 +1080,238 @@ await test("what a casting costs its own caster: Contact Other Plane's save says
   holdsSave(made[0], { before: `INT save against ${named}`, ability: "int", from: spell(named), sheet: wizard, french: saveFr(AGAINST, "int", spellFr(named)) });
   // The site wrote the spell's name and nothing else.
   holdsDamage(made[1], { before: named, used: spell(named), targets: [], attacker: asSheet(wizard), characterId: wizard.id, french: spellFr(named), total: 6 });
+});
+
+await test("a character fighting the party: a spell cast at them as at a foe asks their own save, named in front and theirs by id as a character; a spell cast on the unwilling asks the save its text gives, named in front; and the party's aura at their turn's start asks one with no name in front and deals its caster's roll against them", async () => {
+  const { world, kit, heroes: [priest, wizard, aldric], foes: { Goblin: goblin } } = await table(
+    [caster("Odo", "cleric", "wis", 9, ["Spirit Guardians"], ["Sacred Flame"]), caster("Merle", "wizard", "int", 9, ["Polymorph"]), fighter("Aldric")],
+    [{ name: "Goblin" }],
+  );
+  const turned = moveToSide(world.campaign(), aldric.id, "foe", { quiet: true });
+  assert.equal(turned.ok, true, `the character did not change sides: ${JSON.stringify(turned).slice(0, 200)}`);
+  kit.place(priest.id, 5, 5);
+  kit.place(wizard.id, 4, 5);
+  kit.place(aldric.id, 5, 6);
+  kit.place(goblin.id, 12, 8);
+
+  // The priest's Sacred Flame at the turncoat, as at any foe: the save is
+  // the character's own, through the creature's door (forced-save.ts), a 1,
+  // then the cantrip's 2d8.
+  const flame = await rolled(world, [1, 4, 4], () => world.invoke("cast_at_enemy", { characterId: priest.id, targetEnemyId: aldric.id, spell: "Sacred Flame" }));
+  assert.deepEqual(kinds(flame.made), ["saving_throw", "damage"]);
+  holdsSave(flame.made[0], {
+    before: `${aldric.name}: ${"dex".toUpperCase()} save against ${"Sacred Flame"}`,
+    ability: "dex",
+    from: spell("Sacred Flame"),
+    who: asSheet(aldric),
+    sheet: aldric,
+    french: inFrontFr(aldric.name, `${DEX_AGAINST} ${spellFr("Sacred Flame")}`),
+  });
+  holdsDamage(flame.made[1], {
+    before: rollAgainst("Sacred Flame", aldric.name),
+    used: spell("Sacred Flame"),
+    targets: [asSheet(aldric)],
+    attacker: asSheet(priest),
+    characterId: priest.id,
+    french: `${spellFr("Sacred Flame")} c/ ${aldric.name}`,
+    total: 8,
+  });
+
+  // The priest's next turn: the aura goes up, with nothing to roll.
+  kit.freshTurn();
+  const aura = await rolled(world, [], () => world.invoke("cast_buff", { characterId: priest.id, spell: "Spirit Guardians", level: 3 }));
+  assert.deepEqual(kinds(aura.made), []);
+
+  // The wizard's turn: Polymorph on the unwilling turncoat, who makes the
+  // Wisdom save its text gives (a 20) and keeps their shape (hostile-buffs.ts).
+  kit.giveTurn(wizard.id);
+  const shape = await rolled(world, [20], () => world.invoke("cast_buff", { characterId: wizard.id, spell: "Polymorph", variant: "Wolf", targetCharacterIds: [aldric.id] }));
+  assert.deepEqual(kinds(shape.made), ["saving_throw"]);
+  holdsSave(shape.made[0], {
+    before: `${aldric.name}: ${"wis".toUpperCase()} save against ${"Polymorph"}`,
+    ability: "wis",
+    from: spell("Polymorph"),
+    who: asSheet(aldric),
+    sheet: aldric,
+    french: inFrontFr(aldric.name, saveFr(AGAINST, "wis", spellFr("Polymorph"))),
+  });
+
+  // The wizard's turn ends and the turncoat's starts in the priest's aura:
+  // their d20 (a 1 fails), then the aura's 3d8 (spell-aura.ts).
+  const inAura = await rolled(world, [1, 4, 4, 4], () => nextTurn(world));
+  assert.deepEqual(kinds(inAura.made), ["saving_throw", "damage"]);
+  holdsSave(inAura.made[0], {
+    before: `${"wis".toUpperCase()} save against ${"Spirit Guardians"}`,
+    ability: "wis",
+    from: spell("Spirit Guardians"),
+    sheet: aldric,
+    french: saveFr(AGAINST, "wis", spellFr("Spirit Guardians")),
+  });
+  holdsDamage(inAura.made[1], {
+    before: rollAgainst("Spirit Guardians", aldric.name),
+    used: spell("Spirit Guardians"),
+    targets: [asSheet(aldric)],
+    attacker: asSheet(priest),
+    characterId: aldric.id,
+    french: `${spellFr("Spirit Guardians")} c/ ${aldric.name}`,
+    total: 12,
+  });
+});
+
+await test("breaking a spell's hold with a save: a creature's action and a character's each buy the save against the spell that holds them, the creature's with the creature in front and the character's with no name", async () => {
+  const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([fighter("Aria")], [{ name: "Goblin" }]);
+  kit.place(aria.id, 5, 5);
+  kit.place(goblin.id, 5, 7);
+  // The dance, laid by hand on each as its cast lays it: the bundled rules
+  // and a content pack call this spell by two names, and the save says the
+  // one its condition was laid under.
+  const dance = { spell: "Irresistible Dance", source: aria.id, rounds: 10 };
+  assert.deepEqual(layOnEnemy(goblin.id, [["dancing", dance]]), ["dancing"]);
+  world.patch(aria.id, { conditions: ["dancing"], conditionMeta: { dancing: dance } });
+  const danceFr = saveFr(AGAINST, "wis", spellFr("Irresistible Dance"));
+
+  // The character's action on their own turn: their d20 (a 1 fails).
+  const own = await rolled(world, [1], () => world.invoke("take_action", { characterId: aria.id, action: "escape" }));
+  assert.deepEqual(kinds(own.made), ["saving_throw"]);
+  holdsSave(own.made[0], {
+    before: `${"wis".toUpperCase()} save against ${dance.spell}`,
+    ability: "wis",
+    from: spell("Irresistible Dance"),
+    sheet: aria,
+    french: danceFr,
+  });
+
+  // The creature's action on its turn.
+  kit.enemyTurn(goblin.id);
+  const its = await rolled(world, [1], () => world.invoke("take_action", { action: "escape", escapingEnemyId: goblin.id }));
+  assert.deepEqual(kinds(its.made), ["saving_throw"]);
+  holdsSave(its.made[0], {
+    before: `${goblin.displayName}: ${"wis".toUpperCase()} save against ${dance.spell}`,
+    ability: "wis",
+    from: spell("Irresistible Dance"),
+    who: asEnemy(goblin),
+    french: inFrontFr(goblin.displayName, danceFr),
+  });
+});
+
+await test("a spell that holds a creature and hurts it as its turn starts: the save against it and its damage, on a character with no name in front and on a creature with the creature, by a spell of the table's own making, whose name a French table reads as written", async () => {
+  const { world, kit, heroes: [wizard, aria], foes: { Goblin: goblin } } = await table([caster("Merle", "wizard", "int", 9, []), fighter("Aria")], [{ name: "Goblin" }]);
+  kit.place(wizard.id, 2, 2);
+  kit.place(goblin.id, 8, 2);
+  kit.place(aria.id, 8, 5);
+  // No published spell asks a save at a turn's start to stop its damage, so
+  // the table writes one: its player's own spell, with its rule written out.
+  world.signIn({ id: wizard.userId });
+  const brewed = await call(await world.route("homebrew"), "POST", {
+    kind: "spell",
+    name: "Night Terror",
+    data: { desc: "A dream that bites until it is mastered.", level: 2, mech: { resolution: "save", save: "wis", condition: { name: "frightened", rounds: 10, turnStart: { dice: "2d6", baseLevel: 2, type: "psychic" } } } },
+  });
+  assert.equal(brewed.status, 201, JSON.stringify(brewed.json).slice(0, 200));
+  // Its hold, laid by hand on each as its cast lays it, by the wizard.
+  const terror = { spell: "Night Terror", source: wizard.id, rounds: 10 };
+  assert.deepEqual(layOnEnemy(goblin.id, [["frightened", terror]]), ["frightened"]);
+  world.patch(aria.id, { conditions: ["frightened"], conditionMeta: { frightened: terror } });
+  // A spell no content row names has a key of its own name and no French.
+  const used = spell("Night Terror");
+  assert.equal(contentName("spells", "Night Terror", "fr"), "Night Terror");
+
+  // The wizard's turn ends and the character's starts: their d20 (a 1
+  // fails), then the spell's 2d6.
+  const onCharacter = await rolled(world, [1, 3, 3], () => nextTurn(world));
+  assert.deepEqual(kinds(onCharacter.made), ["saving_throw", "damage"]);
+  holdsSave(onCharacter.made[0], {
+    before: `${"wis".toUpperCase()} save against ${"Night Terror"}`,
+    ability: "wis",
+    from: used,
+    sheet: aria,
+    french: saveFr(AGAINST, "wis", "Night Terror"),
+  });
+  holdsDamage(onCharacter.made[1], {
+    before: rollAgainst("Night Terror", aria.name),
+    used,
+    targets: [asSheet(aria)],
+    attacker: asSheet(wizard),
+    characterId: aria.id,
+    french: `Night Terror c/ ${aria.name}`,
+    total: 6,
+  });
+
+  // The character's turn ends and the creature's starts.
+  const onCreature = await rolled(world, [1, 3, 3], () => nextTurn(world));
+  assert.deepEqual(kinds(onCreature.made), ["saving_throw", "damage"]);
+  holdsSave(onCreature.made[0], {
+    before: `${goblin.displayName}: ${"wis".toUpperCase()} save against ${"Night Terror"}`,
+    ability: "wis",
+    from: used,
+    who: asEnemy(goblin),
+    french: inFrontFr(goblin.displayName, saveFr(AGAINST, "wis", "Night Terror")),
+  });
+  // The roll concerns the character whose spell it is.
+  holdsDamage(onCreature.made[1], {
+    before: rollAgainst("Night Terror", goblin.displayName),
+    used,
+    targets: [asEnemy(goblin)],
+    attacker: asSheet(wizard),
+    characterId: wizard.id,
+    french: `Night Terror c/ ${goblin.displayName}`,
+    total: 6,
+  });
+});
+
+await test("cast_at_enemy's other rolls: Heat Metal's holder saves against the spell to keep hold of the searing thing, and an alchemist's Catalyst Stone throws a formula's damage a second time, each throw a roll of the spell against the creature", async () => {
+  const { world, kit, heroes: [druid, alchemist], foes: { Goblin: goblin, Orc: orc } } = await table(
+    [
+      caster("Wren", "druid", "wis", 5, ["Heat Metal"]),
+      { name: "Alma", class: "alchemist", level: 15, maxHp: 300, abilities: { int: 18 }, proficiencies: TRAINED, spellcasting: { ability: "int", slots: {}, known: [], prepared: [], cantrips: ["Acid Splash"] } },
+    ],
+    [{ name: "Goblin" }, { name: "Orc" }],
+  );
+  kit.place(druid.id, 5, 5);
+  kit.place(alchemist.id, 4, 5);
+  kit.place(goblin.id, 5, 7);
+  kit.place(orc.id, 4, 7);
+
+  // Heat Metal hits with no roll: its 2d8, then the holder's d20 (a 1 fails)
+  // to keep hold (spell-riders.ts).
+  const heat = await rolled(world, [4, 4, 1], () => world.invoke("cast_at_enemy", { characterId: druid.id, targetEnemyId: goblin.id, spell: "Heat Metal", level: 2 }));
+  assert.deepEqual(kinds(heat.made), ["damage", "saving_throw"]);
+  holdsDamage(heat.made[0], {
+    before: rollAgainst("Heat Metal", goblin.displayName),
+    used: spell("Heat Metal"),
+    targets: [asEnemy(goblin)],
+    attacker: asSheet(druid),
+    characterId: druid.id,
+    french: `${spellFr("Heat Metal")} c/ ${goblin.displayName}`,
+    total: 8,
+  });
+  holdsSave(heat.made[1], {
+    before: `${goblin.displayName}: ${"con".toUpperCase()} save against ${"Heat Metal"}`,
+    ability: "con",
+    from: spell("Heat Metal"),
+    who: asEnemy(goblin),
+    french: inFrontFr(goblin.displayName, saveFr(AGAINST, "con", spellFr("Heat Metal"))),
+  });
+
+  // The alchemist's turn: the stone's reroll card, then Acid Splash, 3d6 at
+  // 15th level. The creature's d20 (a 1 fails), three 1s, and the stone's
+  // second throw, three 6s (cast-at-enemy-damage.ts).
+  assert.ok(world.sheet(alchemist.id).features.some((feature) => feature.name === "Stone of the Magnum Opus"), "the alchemist holds no Stone of the Magnum Opus");
+  kit.giveTurn(alchemist.id);
+  const card = await world.invoke("use_resource", { characterId: alchemist.id, resource: "Catalyst Stone (reroll)", reason: "the formula must not fail" });
+  assert.equal(card.ok, true, `refused: ${card.error}`);
+  const splash = await rolled(world, [1, 1, 1, 1, 6, 6, 6], () => world.invoke("cast_at_enemy", { characterId: alchemist.id, targetEnemyId: orc.id, spell: "Acid Splash" }));
+  assert.deepEqual(kinds(splash.made), ["saving_throw", "damage", "damage"]);
+  const thrown = {
+    before: rollAgainst("Acid Splash", orc.displayName),
+    used: spell("Acid Splash"),
+    targets: [asEnemy(orc)],
+    attacker: asSheet(alchemist),
+    characterId: alchemist.id,
+    french: `${spellFr("Acid Splash")} c/ ${orc.displayName}`,
+  };
+  holdsDamage(splash.made[1], { ...thrown, total: 3 });
+  holdsDamage(splash.made[2], { ...thrown, total: 18 });
 });
 
 await test("an area that catches a creature the GM keeps off the board: its damage roll names the creatures the table sees and leaves the hidden one out, as its site did, and the hidden creature's save is a GM's row that reaches no player's seat, on a reload or by GET /rolls; the seat that reads the GM's rows without the whole map is sent it as \"someone unseen\"", async () => {
