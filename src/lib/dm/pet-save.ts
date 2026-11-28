@@ -19,6 +19,7 @@
 // failed save's condition is laid on the pet as on a character
 // (pet-condition-lay.ts) and ends on the pet's clock (pet-conditions.ts).
 
+import { keptTarget } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -247,7 +248,7 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     // A hazard with no creature behind it is the roll of the source the GM
     // named, else of its spell, else the GM's own dice (cast-at-player.ts).
     const caster = use ? enemyAttacker(use.enemy) : castSource(args.source, castName);
-    const outcome = castDamage(campaign, turn, caster, castName, { name: pet.name }, { dice: damage, type: damageType });
+    const outcome = castDamage(campaign, turn, caster, castName, keptTarget("pet", pet), { dice: damage, type: damageType });
     // A creature's effect of two types: each share meets the pet's defenses
     // on its own (src/lib/dm/cast-at-player.ts does the same for a character).
     const secondType = byBlock ? use?.secondType : undefined;

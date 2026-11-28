@@ -497,7 +497,8 @@ await test("The helpers that put a source's roll on record word it from what it 
   // Dice a site threw itself are worded the same way.
   sourceDamageThrown(campaign, null, gmSource(), { names: ["Goblin 1", "Goblin 2"] }, { dice: "2d6", type: "fire" }, rollExpression("2d6"));
   // A cast with no creature behind it: the named source says its spell, the spell alone says what it throws, and so do the GM's own dice.
-  const on = { characterId: fighter.id, name: "Aria" };
+  // A character, as a roll is against one (src/lib/roll-parts.ts sheetTarget).
+  const on = { kind: "sheet", id: fighter.id, name: "Aria" };
   castDamage(campaign, null, castSource("a glyph on the door", "Burning Hands"), "Burning Hands", on, { dice: "3d6", type: "fire" });
   castDamage(campaign, null, castSource(undefined, "Burning Hands"), "Burning Hands", on, { dice: "3d6", type: "fire" });
   castDamage(campaign, null, castSource("a gout of flame", undefined), undefined, on, { dice: "2d6", type: "fire" });

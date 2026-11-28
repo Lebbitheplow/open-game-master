@@ -105,7 +105,7 @@ const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { ABILITIES, rollAbility, rollKeepsConcentration, rollPhysical, rollSkill, rollWeaponRow } = await import("../src/lib/roll-parts.ts");
-const { makesWords, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
+const { makesWords, ROLL_EFFECTS, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
 const { UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
 const { spellFactsFor } = await import("../src/lib/content/index.ts");
@@ -397,6 +397,7 @@ const UNTAGGED_OTHER_SITES = new Set([
   "lib/dm/roll-gates.ts#rollContest",
   "lib/dm/action-common.ts#rollEnemyContest",
   "lib/dm/roll-card.ts#rollCard",
+  "lib/dm/roll-card.ts#wordedCard",
   "lib/dm/roll-card.ts#dmRoll",
   "lib/dm/social-tools.ts#handleNpcReaction",
 ]);
@@ -474,12 +475,19 @@ function partsGaps(roll) {
 }
 
 // The families that have moved (scripts/roll-parts-sites.json `moved`), each
-// by whose attack and damage rolls it moved: the seat's own, or a
-// creature's.
+// by whose attack and damage rolls it moved: the seat's own, a creature's,
+// or the damage of a cast or an area, which is whoever's cast it is and
+// never a source's (a trap's, a hazard's: those say their dice in their
+// words, and wait for their own family).
+const CASTS = "casts, areas and the saves they force";
 const FAMILY_ROLLS = {
   "a character's attacks and their damage": (said) => (said.attacker ? said.attacker.kind === "sheet" && said.attacker.id === hero.id : said.characterId === hero.id),
   "creatures' attacks and their damage": (said) => said.attacker?.kind === "enemy" || said.attacker?.kind === "pet",
+  [CASTS]: (said) => said.kind === "damage" && Boolean(said.attacker) && said.attacker.kind !== "hazard",
 };
+// The kind of roll a row of a family must store, to be a row of it: an
+// attack, but for a cast's row, which stores its damage.
+const FAMILY_KIND = { [CASTS]: "damage" };
 // The rows whose call makes such an attack, by its family: its attack and
 // damage rolls there say their words in fields.
 const WORDED_ROWS = {
@@ -489,6 +497,8 @@ const WORDED_ROWS = {
   "opportunity.enemy_walks_off": "a character's attacks and their damage",
   "opportunity.enemy_flees": "a character's attacks and their damage",
   "enemy_attack.rider_save": "creatures' attacks and their damage",
+  "cast_at_enemy.save_spell": CASTS,
+  "aoe_damage.enemy_breath": CASTS,
 };
 // The tables a part's key is checked against, by what it names. A skill's
 // or an ability's key is held by `parts` above.
@@ -496,9 +506,14 @@ const WORDED_ROWS = {
 // A creature's action has no table of rows: it is stored by its stat block's
 // name, and has a key only where it is carried under more than that name
 // ("Wolf Bite"), which then ends with the attack the key names.
+// A cast's key is made from the name the spell was cast under, whether or not
+// the content has that spell (roll-parts.ts spellUsed): a spell of the
+// table's own is still what was cast. What nobody named has the id of the
+// engine's own name for it.
 const REAL_KEY = {
   weapon: (key) => key === UNARMED_STRIKE_KEY || Boolean(weaponNamed(key)),
-  spell: (key) => Boolean(spellFactsFor(key)),
+  spell: (key, used, family) => Boolean(spellFactsFor(key)) || (family === CASTS && key === textKey(used.name)),
+  effect: (key) => Object.hasOwn(ROLL_EFFECTS, key),
   skill: () => true,
   ability: () => true,
   action: (key, used) => textKey(used.name).endsWith(` ${key}`),
@@ -518,7 +533,7 @@ function wordsGaps(said, family) {
     gaps.push(`its stored sentence is not the one its parts make, "${rollSentence(said)}"`);
   }
   const used = parts.used;
-  if (used?.key && !(REAL_KEY[used.kind] ?? (() => false))(used.key, used)) {
+  if (used?.key && !(REAL_KEY[used.kind] ?? (() => false))(used.key, used, family)) {
     gaps.push(`its key "${used.key}" is no row of what it says it is (${used.kind})`);
   }
   for (const note of parts.notes ?? []) {
@@ -548,8 +563,9 @@ function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, f
     const dealt = { kind: card.kind, characterId: hero.id, detail: kept?.detail ?? "", parts: typeof kept?.parts_json === "string" ? JSON.parse(kept.parts_json) : null };
     problems.words.push(...wordsGaps(dealt, family).map((gap) => `the ${card.kind} card "${dealt.detail}": ${gap}`));
   }
-  if (family && !rolls.some((roll) => roll.kind === "attack" && FAMILY_ROLLS[family](roll))) {
-    problems.words.push(`the row is listed as one of "${family}" and stored no attack roll of that family's`);
+  const kind = FAMILY_KIND[family] ?? "attack";
+  if (family && !rolls.some((roll) => roll.kind === kind && FAMILY_ROLLS[family](roll))) {
+    problems.words.push(`the row is listed as one of "${family}" and stored no ${kind} roll of that family's`);
   }
   const marked = [];
   const mine = (roll) => roll.characterId === hero.id || roll.attacker?.id === hero.id;
@@ -888,7 +904,7 @@ const SITES = {
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",
   "lib/dm/prismatic.ts#rollRays": "D",
-  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#secretRoll": "F",
+  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#wordedCard": "D the same helper for a roll that says its words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
   "lib/dm/roll-gates.ts#rollContest": "F",
   "lib/dm/slow-cast.ts#slowHoldsCast": "H the d20 a slowed caster rolls",
   "lib/dm/social-tools.ts#handleNpcReaction": "F",

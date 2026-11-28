@@ -21,7 +21,7 @@ import { lashOut } from "@/lib/dm/confusion";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf } from "@/lib/dm/combatant";
 import { sheetSpellAuthors } from "@/lib/dm/spell-authors";
-import { dmRoll, rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { dmRoll, rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, listEnemies, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -43,7 +43,7 @@ import { healDeathHook } from "@/lib/dm/death";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castParts, foeTarget, sheetTarget } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor } from "@/lib/dm/acting-party";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
@@ -127,7 +127,7 @@ function auraHits(campaign: Campaign, encounter: Encounter, enemy: EncounterEnem
         record: { detail: `${live.displayName}: ${ring.save.toUpperCase()} save against ${aura.name}` },
       });
       // Each creature's damage is its own roll, and its own card.
-      const rolled = rollCard(campaign, null, caster.id, "damage", rollAgainst(aura.name, live.displayName), dice, sheetAttacker(caster)).total;
+      const rolled = wordedCard(campaign, null, caster.id, "damage", castParts(aura.name, foeTarget(live)), dice, sheetAttacker(caster)).total;
       const amount = save.success ? (ring.halfOnSave ? Math.floor(rolled / 2) : 0) : rolled;
       lines.push(
         `${live.displayName} starts its turn in ${caster.name}'s ${aura.name}: ${ring.save.toUpperCase()} save ${save.success ? "made" : "failed"} (DC ${dc}).`,
@@ -164,7 +164,7 @@ function characterAuraHits(campaign: Campaign, encounter: Encounter, target: Cha
       const turn = openStandInTurn(campaign.id);
       try {
         const save = rollCharacterSave(campaign, turn, live, ring.save, dc, `${ring.save.toUpperCase()} save against ${aura.name}`, { magical: true });
-        const rolled = rollCard(campaign, turn, live.id, "damage", rollAgainst(aura.name, live.name), dice, sheetAttacker(caster)).total;
+        const rolled = wordedCard(campaign, turn, live.id, "damage", castParts(aura.name, sheetTarget(live)), dice, sheetAttacker(caster)).total;
         const amount = save.success ? (ring.halfOnSave ? Math.floor(rolled / 2) : 0) : rolled;
         lines.push(`${live.name} starts their turn in ${caster.name}'s ${aura.name}: ${ring.save.toUpperCase()} save ${save.success ? "made" : "failed"} (DC ${dc}).`);
         if (amount > 0) {
@@ -265,7 +265,7 @@ function turnStartDamage(campaign: Campaign, encounter: Encounter, enemy: Encoun
         continue;
       }
     }
-    const rolled = rollCard(campaign, null, hold.casterSheetId, "damage", rollAgainst(hold.spell, live.displayName), hold.dice, hold.attacker).total;
+    const rolled = wordedCard(campaign, null, hold.casterSheetId, "damage", castParts(hold.spell, foeTarget(live)), hold.dice, hold.attacker).total;
     lines.push(withActor(hold.casterSheetId ? { kind: "sheet", ref: hold.casterSheetId } : null, () => hurtEnemy(campaign, encounter, live, rolled, hold.type, hold.spell)));
     lines.push(...runningSpellKill(campaign, encounter, live, hold.casterSheetId, { spell: hold.spell }));
   }
@@ -298,7 +298,7 @@ function characterTurnStartDamage(campaign: Campaign, sheet: CharacterSheet, lin
           continue;
         }
       }
-      const amount = rollCard(campaign, turn, live.id, "damage", rollAgainst(hold.spell, live.name), hold.dice, hold.attacker).total;
+      const amount = wordedCard(campaign, turn, live.id, "damage", castParts(hold.spell, sheetTarget(live)), hold.dice, hold.attacker).total;
       applyPcDamage(campaign, turn.id, live, { amount, type: hold.type, magical: true, spell: true, reason: hold.spell });
       lines.push(`${live.name} takes ${amount} ${hold.type} damage from ${hold.spell}.`);
     }

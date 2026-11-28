@@ -11049,6 +11049,7 @@
     "half on a miss": "moitié sur un raté",
     "someone unseen": "quelqu’un hors de vue",
     "an object": "un objet",
+    "area effect": "effet de zone",
     "{used} attack against {target}": "{used} : attaque contre {target}",
     "{used} damage against {target}": "{used} : dégâts contre {target}",
     "{used} half damage against {target}": "{used} : demi-dégâts contre {target}",
@@ -11263,6 +11264,30 @@
     },
     "rider": {
       "roll.note": "effet additionnel"
+    },
+    "second burn": {
+      "roll.note": "seconde brûlure"
+    },
+    "red": {
+      "roll.note": "rouge"
+    },
+    "orange": {
+      "roll.note": "orange"
+    },
+    "yellow": {
+      "roll.note": "jaune"
+    },
+    "green": {
+      "roll.note": "vert"
+    },
+    "blue": {
+      "roll.note": "bleu"
+    },
+    "indigo": {
+      "roll.note": "indigo"
+    },
+    "violet": {
+      "roll.note": "violet"
     },
     "Hidden": {
       "quests.status.hidden": "Masquée"

@@ -77,6 +77,15 @@ export const WORDS_VERSION = 1;
 // Bite"), which that build shows as written with its note in French.
 export const ACTION_WORDS_VERSION = 2;
 
+// The version of the words a roll makes where it says something the second
+// version did not have: a note added since (LATER_NOTES). A build that knows
+// only the first two shows such a roll by its stored sentence, which says
+// the note in English ("Acid Arrow (second burn) vs Goblin"), where its own
+// reader would show the note's id. A cast's or an area's roll that says
+// nothing new is still made in the first version, and reads there as its
+// sentence did: the spell by its key, the note in the reader's language.
+export const CAST_WORDS_VERSION = 3;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
@@ -104,6 +113,20 @@ const DAMAGE_NOTES = {
   thunder: "thunder",
 } as const;
 
+// The notes added with the casts and areas, which the second version of the
+// words did not have: what a spell deals again later, and the ray of a
+// Prismatic Spray by its color ("Prismatic Spray (red) vs Aria").
+const LATER_NOTES = {
+  second_burn: "second burn",
+  red: "red",
+  orange: "orange",
+  yellow: "yellow",
+  green: "green",
+  blue: "blue",
+  indigo: "indigo",
+  violet: "violet",
+} as const;
+
 // The engine's own notes, each by its id. The words are English and are the
 // dictionaries' key, as the app's other words are. A site names a note by
 // its id and never writes its words, so the list is closed: the dice-site
@@ -117,8 +140,26 @@ export const ROLL_NOTES = {
   // block names no damage type for it.
   rider: "rider",
   ...DAMAGE_NOTES,
+  ...LATER_NOTES,
 } as const;
 export type RollNoteId = keyof typeof ROLL_NOTES;
+
+// Whether a note is one the second version of the words did not have, so a
+// roll that says it is made in the third (src/lib/roll-parts.ts).
+export function isLaterNote(note: RollNote): boolean {
+  return "engine" in note && Object.hasOwn(LATER_NOTES, note.engine);
+}
+
+// The engine's own name for what a roll was made with where nobody named it:
+// an area a creature made with no spell or action behind it, the effect a
+// cast that names no spell throws. Stored as what was used with the kind
+// "effect" and one of these ids as its key (src/lib/roll-parts.ts
+// effectUsed); the words are English and are the dictionaries' key.
+export const ROLL_EFFECTS = {
+  area: "area effect",
+  effect: "Effect",
+} as const;
+export type RollEffectId = keyof typeof ROLL_EFFECTS;
 
 // Whether a damage type is one of the engine's own, and so a note's id.
 export function isDamageNote(type: string): type is keyof typeof DAMAGE_NOTES {
@@ -158,7 +199,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -171,6 +212,11 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
   }
   if (used.kind === "action") {
     return actionWords(used, locale);
+  }
+  if (used.kind === "effect") {
+    // The engine's own name, by its id: a word of the dictionaries. An id
+    // this build does not know reads as it was stored.
+    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
   }
   if (!table || !used.key || textKey(used.name) !== used.key) {
     return used.name;

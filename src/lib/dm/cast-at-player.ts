@@ -1,3 +1,4 @@
+import { sheetTarget } from "@/lib/roll-parts";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -285,7 +286,7 @@ function autoSpellAtPlayer(
   // the spell itself. The hit's record below is handed the same value.
   const caster = use ? ({ kind: "enemy", id: use.enemy.id, name: use.enemy.displayName } as const) : castSource(cast.source, spell, cast.trap);
   const hitLog = openLastHit(campaign.id, sheet.id);
-  const outcome = castDamage(campaign, turn, caster, spell, { characterId: sheet.id, name: sheet.name }, { dice: cast.damage, type: cast.damageType });
+  const outcome = castDamage(campaign, turn, caster, spell, sheetTarget(sheet), { dice: cast.damage, type: cast.damageType });
   const shielded = isNamed(spell, "magic missile") && (getSheetById(sheet.id) ?? sheet).conditions.some((entry) => isConditionNamed(entry, "shielded"));
   const dealt = shielded ? 0 : Math.max(0, outcome.total);
   // A spell of two types: each part meets the character's defences on its
@@ -566,7 +567,7 @@ export function handleCastAtPlayer(
     // (a trap, when the call says it is one), else of its spell, else the
     // GM's own dice.
     const caster = use ? enemyAttacker(use.enemy) : (by ?? castSource(args.source, args.spell, args.hazard === "trap", source));
-    const outcome = castDamage(campaign, turn, caster, use?.name || args.spell, { characterId: sheet.id, name: sheet.name }, { dice: damage, type: damageType });
+    const outcome = castDamage(campaign, turn, caster, use?.name || args.spell, sheetTarget(sheet), { dice: damage, type: damageType });
     // The one save-for-half rule every path shares, Evasion included
     // (src/lib/srd/trait-rules.ts).
     const taken = saveDamageTaken({ total: outcome.total, saved, halfOnSave, ability, sheet });

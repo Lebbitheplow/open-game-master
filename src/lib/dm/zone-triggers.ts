@@ -26,9 +26,9 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import type { RollAttacker } from "@/lib/db/rolls";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castParts, foeTarget, sheetTarget, zoneUsed } from "@/lib/roll-parts";
 import { getActiveEncounter, getEnemy, patchEnemyConditions, setEnemyConcentration, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
@@ -202,7 +202,7 @@ function strike(
     }
     let dealt = 0;
     if (dice && (failed || (trigger.half && !trigger.damageOnFail))) {
-      const thrown = rollCard(campaign, null, zone.casterKind === "pc" ? zone.casterId : null, "damage", rollAgainst(zone.spell, enemy.displayName), dice, by);
+      const thrown = wordedCard(campaign, null, zone.casterKind === "pc" ? zone.casterId : null, "damage", castParts(zoneUsed(zone, row), foeTarget(enemy)), dice, by);
       // Spell Bombardment on a character's standing spell (src/lib/dm/ar-ws-bombardment.ts).
       const caster = zone.casterKind === "pc" ? getSheetById(zone.casterId) : null;
       const rolled = ((caster ? spellBombardment({ campaign, turn: null, sheet: caster, outcome: thrown, spell: zone.spell }) : null)?.outcome ?? thrown).total;
@@ -259,7 +259,7 @@ function strike(
       lines.push(`${sheet.name} ${failed ? "fails" : "makes"} the ${trigger.save.toUpperCase()} save against ${zone.spell} (DC ${dc}).`);
     }
     if (dice && (failed || (trigger.half && !trigger.damageOnFail))) {
-      const rolled = rollCard(campaign, turn, sheet.id, "damage", rollAgainst(zone.spell, sheet.name), dice, by).total;
+      const rolled = wordedCard(campaign, turn, sheet.id, "damage", castParts(zoneUsed(zone, row), sheetTarget(sheet)), dice, by).total;
       // The one save-for-half rule, Evasion included (src/lib/srd/trait-rules.ts).
       const taken = trigger.save
         ? saveDamageTaken({ total: rolled, saved: !failed, halfOnSave: Boolean(trigger.half && !trigger.damageOnFail), ability: trigger.save, sheet })

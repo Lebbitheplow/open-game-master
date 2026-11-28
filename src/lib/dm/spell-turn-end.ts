@@ -34,7 +34,7 @@ import { lastCastSlot } from "@/lib/dm/spell-effects";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
 import { castersDamage } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castParts, foeTarget } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor, withTurnOf } from "@/lib/dm/acting-party";
 
@@ -78,7 +78,7 @@ function acidArrowBurn(campaign: Campaign, enemy: EncounterEnemy, meta: Conditio
   const slot = meta.slotLevel ?? (meta.source ? lastCastSlot(meta.source, "Acid Arrow") : null) ?? 2;
   const dice = addDice("2d4", "1d4", Math.max(0, slot - 2));
   const caster = meta.source ? getSheetById(meta.source) : null;
-  const burn = castersDamage(campaign, null, caster, rollAgainst("Acid Arrow (second burn)", enemy.displayName), "Acid Arrow", enemy.displayName, { note: "second burn", dice, type: "acid" }, castingFoe(meta, caster)).total;
+  const burn = castersDamage(campaign, null, caster, castParts("Acid Arrow", foeTarget(enemy), "second_burn"), "Acid Arrow", enemy.displayName, { note: "second burn", dice, type: "acid" }, castingFoe(meta, caster)).total;
   const line = hurtHeld(campaign, encounter, enemy, burn, "acid", "Acid Arrow's acid");
   // The burn killed it (Grim Harvest, ar-ws-harvest.ts).
   return [line, ...runningSpellKill(campaign, encounter, enemy, caster?.id, { spell: "Acid Arrow", slotLevel: slot })].join(" ");
@@ -156,7 +156,7 @@ function saveAtTurnEnd(campaign: Campaign, enemy: EncounterEnemy, meta: Conditio
   if (!dice) {
     return null;
   }
-  const hurt = castersDamage(campaign, null, caster, rollAgainst(resolved.name, enemy.displayName), resolved.name, enemy.displayName, { dice, type: edge.type ?? "psychic" }, castingFoe(meta, caster)).total;
+  const hurt = castersDamage(campaign, null, caster, castParts(resolved.name, foeTarget(enemy)), resolved.name, enemy.displayName, { dice, type: edge.type ?? "psychic" }, castingFoe(meta, caster)).total;
   return hurtHeld(campaign, encounter, enemy, hurt, edge.type ?? "psychic", resolved.name);
 }
 

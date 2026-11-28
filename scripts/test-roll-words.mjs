@@ -51,13 +51,13 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { actionParts, actionUsed, attackParts, checkParts, foeTarget, keptTarget, noted, riderNote, sheetTarget, strikeParts, swingParts, swingUsed } = await import("../src/lib/roll-parts.ts");
+const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, damageNote, effectUsed, foeTarget, keptTarget, noted, riderNote, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, cardLine, cardReason, makesWords, PHYSICAL, ROLL_NOTES, rollSentence, rollWords, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, cardLine, cardReason, makesWords, PHYSICAL, ROLL_NOTES, rollSentence, rollWords, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -280,7 +280,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: ACTION_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: CAST_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -735,8 +735,9 @@ test("a hidden creature a creature attacks is \"someone unseen\" to a seat not o
 // ---- the notes ----
 
 test("an engine's note is one of the engine's own, by its id; a typed note is shown as written; a roll says more than one in order", () => {
-  // The first family's two, the second's two, and the thirteen damage types.
-  assert.deepEqual(Object.keys(ROLL_NOTES).sort(), ["crit", "half_on_miss", "opportunity", "rider", ...DAMAGE_TYPES].sort());
+  // The first family's two, the second's two, the thirteen damage types, and
+  // the third family's: a second burn and the seven rays of a Prismatic Spray.
+  assert.deepEqual(Object.keys(ROLL_NOTES).sort(), ["crit", "half_on_miss", "opportunity", "rider", ...DAMAGE_TYPES, "second_burn", "red", "orange", "yellow", "green", "blue", "indigo", "violet"].sort());
   const base = attackParts(longsword, foeTarget(GOBLIN));
   assert.equal(rollWords(en, { ...base, notes: [{ typed: "from the rafters" }] }), "Longsword (from the rafters) vs Goblin");
   // A person's words are theirs: the dictionary is not asked, even for a
@@ -759,6 +760,149 @@ test("an area's roll joins its creatures with the other aim, and a roll that nam
   assert.equal(rollWords(fr, fireball), "Boule de feu sur Goblin 1, Goblin 2");
   assert.equal(rollWords(en, { used: { kind: "spell", name: "Fireball" }, aim: "on", worded: WORDS_VERSION }), "Fireball");
   assert.equal(rollWords(en, {}), "");
+});
+
+// ---- the third family: the damage of a cast and of an area ----
+
+const rollOn = (what, targets) => (targets.length ? `${what} on ${targets.join(", ")}` : what);
+const RAY_COLORS = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"];
+// Each row: the site, the sentence it built by hand before, the parts it
+// hands the door now, and the version of the words they make.
+const CAST_SITES = [
+  ["cast_at_enemy, a spell's damage on the creature it is cast at (cast-at-enemy-damage.ts)", rollAgainst("Sacred Flame", "Goblin"), castParts("Sacred Flame", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["the same, for a spell only its caster's table knows", rollAgainst("Ember Lash", "Goblin"), castParts("Ember Lash", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["a creature's cast at a character (roll-card.ts castDamage)", rollAgainst("Sacred Flame" || "Effect", "Aria"), castParts("Sacred Flame", ARIA_STRUCK), WORDS_VERSION],
+  ["the same, where the cast names no spell", rollAgainst(null || "Effect", "Aria"), castParts(effectUsed("effect"), ARIA_STRUCK), WORDS_VERSION],
+  ["a creature's cast at a pet (pet-save.ts, through castDamage)", rollAgainst("Sacred Flame", "Rex"), castParts("Sacred Flame", REX), WORDS_VERSION],
+  ["an aura's damage on a creature that starts its turn in it (spell-aura.ts)", rollAgainst("Spirit Guardians", "Goblin"), castParts("Spirit Guardians", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["the same on a character, and a hold's damage (spell-aura.ts)", rollAgainst("Spirit Guardians", "Aria"), castParts("Spirit Guardians", ARIA_STRUCK), WORDS_VERSION],
+  ["a standing zone's damage on a creature and on a character (zone-triggers.ts)", rollAgainst("Spike Growth", "Goblin"), castParts(zoneUsed({ spell: "Spike Growth" }, {}), foeTarget(GOBLIN)), WORDS_VERSION],
+  ["the same on a pet (pet-zones.ts)", rollAgainst("Spike Growth", "Rex"), castParts(zoneUsed({ spell: "Spike Growth" }, {}), REX), WORDS_VERSION],
+  ["a zone that gear laid, which is no spell (zone-triggers.ts)", rollAgainst("Caltrops", "Goblin"), castParts(zoneUsed({ spell: "Caltrops" }, { mundane: true }), foeTarget(GOBLIN)), WORDS_VERSION],
+  ["Fire Shield burning who struck its bearer (spell-retort.ts)", rollAgainst("Fire Shield", "Goblin"), castParts("Fire Shield", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["Bestow Curse's extra damage (spell-retort.ts, through castersDamage)", rollAgainst("Bestow Curse", "Goblin"), castParts("Bestow Curse", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["Acid Arrow's second burn (spell-turn-end.ts)", rollAgainst("Acid Arrow (second burn)", "Goblin"), castParts("Acid Arrow", foeTarget(GOBLIN), "second_burn"), CAST_WORDS_VERSION],
+  ["what a spell deals at the end of its target's turn (spell-turn-end.ts)", rollAgainst("Phantasmal Killer", "Goblin"), castParts("Phantasmal Killer", foeTarget(GOBLIN)), WORDS_VERSION],
+  ...RAY_COLORS.map((color) => [`a Prismatic Spray's ${color} ray (prismatic.ts)`, rollAgainst(`Prismatic Spray (${color})`, "Aria"), castParts("Prismatic Spray", ARIA_STRUCK, color), CAST_WORDS_VERSION]),
+  ["what a casting costs its own caster, which names nobody (spell-self.ts)", "Contact Other Plane", castParts("Contact Other Plane", null), WORDS_VERSION],
+  ["aoe_damage, a spell's area (aoe-damage.ts)", rollOn("Fireball", ["Goblin", "Aria"]), areaParts("Fireball", [foeTarget(GOBLIN), ARIA_STRUCK], false && damageNote("fire")), WORDS_VERSION],
+  ["the same, one roll of a spell of two damage types", rollOn(`Meteor Swarm (${"fire"})`, ["Goblin", "Aria"]), areaParts("Meteor Swarm", [foeTarget(GOBLIN), ARIA_STRUCK], true && damageNote("fire")), WORDS_VERSION],
+  ["an area nobody named, with its damage type", rollOn(`${null ?? "area effect"} (${"fire"})`, ["Aria"]), areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote("fire")), WORDS_VERSION],
+  ["the same, with a type that is none of the engine's", rollOn(`${null ?? "area effect"} (${"shadow"})`, ["Aria"]), areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote("shadow")), WORDS_VERSION],
+  ["the same, with no type", rollOn(`${null ?? "area effect"}`, ["Aria"]), areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote(undefined)), WORDS_VERSION],
+  ["an area that caught nobody the table can see", rollOn("Fireball", []), areaParts("Fireball", []), WORDS_VERSION],
+  ["a creature's own action that makes an area", rollOn("Fire Breath", ["Aria"]), areaParts(actionUsed({ name: "Fire Breath" }), [ARIA_STRUCK]), ACTION_WORDS_VERSION],
+];
+
+test("each site of the third family's damage stores the sentence it wrote by hand before, word for word", () => {
+  for (const [site, before, parts] of CAST_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    const roll = { kind: "damage", detail: rollSentence({ parts }), attacker: ARIA, parts };
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · Damage (${before})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, "Aria"), `Aria · ${before}`, site);
+  }
+});
+
+test("a cast is stored as the spell it was cast as, its key made from that name; what nobody named by the engine's own name for it; gear and a creature's action as what they are", () => {
+  assert.deepEqual(spellUsed("Sacred Flame"), { kind: "spell", key: "sacred flame", name: "Sacred Flame" });
+  assert.deepEqual(castParts("Sacred Flame", foeTarget(GOBLIN)), { used: { kind: "spell", key: "sacred flame", name: "Sacred Flame" }, targets: [{ kind: "enemy", id: "a-goblin", name: "Goblin" }], aim: "vs", worded: WORDS_VERSION });
+  assert.deepEqual(areaParts("Fireball", [ARIA_STRUCK], damageNote("fire")), { used: { kind: "spell", key: "fireball", name: "Fireball" }, targets: [ARIA_STRUCK], aim: "on", notes: [{ engine: "fire" }], worded: WORDS_VERSION });
+  assert.deepEqual(effectUsed("area"), { kind: "effect", key: "area", name: "area effect" });
+  assert.deepEqual(effectUsed("effect"), { kind: "effect", key: "effect", name: "Effect" });
+  assert.deepEqual(zoneUsed({ spell: "Caltrops" }, { mundane: true }), { kind: "item", name: "Caltrops" });
+  assert.deepEqual(zoneUsed({ spell: "Spike Growth" }, {}), spellUsed("Spike Growth"));
+  // A type as a note: the engine's own by its id, another as written, none for none.
+  assert.deepEqual(damageNote("fire"), { engine: "fire" });
+  assert.deepEqual(damageNote(" fire "), { engine: "fire" });
+  assert.deepEqual(damageNote("shadow"), { typed: "shadow" });
+  assert.deepEqual(damageNote("toString"), { typed: "toString" });
+  assert.equal(damageNote(""), null);
+  assert.equal(damageNote(null), null);
+  // A note that does not hold is left out, and a cast with no target names none.
+  assert.deepEqual(areaParts("Fireball", [ARIA_STRUCK], false, null, undefined).notes, undefined);
+  assert.deepEqual(castParts("Contact Other Plane", null).targets, []);
+});
+
+const castCard = (parts, t = fr) => rollCardLabel(t, { kind: "damage", detail: rollSentence({ parts }), attacker: ARIA, parts }, "Aria");
+
+test("a French table reads a cast's and an area's damage in French: the spell by the spells' names, the engine's own words by the dictionary", () => {
+  const damage = translate("fr", "Damage");
+  assert.equal(contentName("spells", "Fireball", "fr"), "Boule de feu");
+  assert.equal(castCard(areaParts("Fireball", [foeTarget(GOBLIN), ARIA_STRUCK])), `Aria · ${damage} (Boule de feu sur Goblin, Aria)`);
+  assert.equal(rollWords(fr, areaParts("Fireball", [ARIA_STRUCK], damageNote("fire"))), "Boule de feu (feu) sur Aria");
+  assert.equal(rollWords(fr, areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote("fire"))), "effet de zone (feu) sur Aria");
+  assert.equal(rollWords(fr, areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote("shadow"))), "effet de zone (shadow) sur Aria");
+  assert.equal(rollWords(fr, castParts(effectUsed("effect"), ARIA_STRUCK)), "Effet c/ Aria");
+  assert.equal(rollWords(fr, castParts("Acid Arrow", foeTarget(GOBLIN), "second_burn")), "Flèche acide (seconde brûlure) c/ Goblin");
+  const spray = contentName("spells", "Prismatic Spray", "fr");
+  assert.notEqual(spray, "Prismatic Spray");
+  const french = { red: "rouge", orange: "orange", yellow: "jaune", green: "vert", blue: "bleu", indigo: "indigo", violet: "violet" };
+  for (const color of RAY_COLORS) {
+    assert.equal(rollWords(fr, castParts("Prismatic Spray", ARIA_STRUCK, color)), `${spray} (${french[color]}) c/ Aria`, color);
+  }
+  // A spell the spells' names do not have, and a zone gear laid, read as written.
+  assert.equal(rollWords(fr, castParts("Ember Lash", foeTarget(GOBLIN))), "Ember Lash c/ Goblin");
+  assert.equal(rollWords(fr, castParts(zoneUsed({ spell: "Caltrops" }, { mundane: true }), foeTarget(GOBLIN))), "Caltrops c/ Goblin");
+  // Gear is no spell: a zone of gear named like one is not read as the spell.
+  assert.equal(rollWords(fr, castParts(zoneUsed({ spell: "Fireball" }, { mundane: true }), foeTarget(GOBLIN))), "Fireball c/ Goblin");
+  // What nobody named is the engine's word by its id, never its stored name looked up.
+  assert.equal(rollWords(fr, { used: { kind: "effect", key: "a_later_effect", name: "Close" }, worded: WORDS_VERSION }), "Close");
+  assert.equal(rollWords(fr, { used: { kind: "effect", key: "toString", name: "area effect" }, worded: WORDS_VERSION }), "area effect");
+  assert.equal(rollWords(fr, { used: { kind: "effect", name: "Effect" }, worded: WORDS_VERSION }), "Effect");
+});
+
+test("a Spanish table reads a cast's spell by its English name, as Spanish has no spells' names, and the engine's own words in Spanish", () => {
+  assert.equal(rollWords(es, areaParts("Fireball", [foeTarget(GOBLIN), ARIA_STRUCK], damageNote("fire"))), "Fireball (fuego) sobre Goblin, Aria");
+  assert.equal(rollWords(es, areaParts(effectUsed("area"), [ARIA_STRUCK])), "efecto de área sobre Aria");
+  assert.equal(rollWords(es, castParts(effectUsed("effect"), ARIA_STRUCK)), "Efecto contra Aria");
+  assert.equal(rollWords(es, castParts("Acid Arrow", foeTarget(GOBLIN), "second_burn")), "Acid Arrow (segunda quemadura) contra Goblin");
+  assert.equal(rollWords(es, castParts("Prismatic Spray", ARIA_STRUCK, "red")), "Prismatic Spray (rojo) contra Aria");
+});
+
+test("a cast's roll that says nothing new stays in the first version of the words, and reads there as the reader of sentences read it; one with a note added since makes the third", () => {
+  assert.equal(CAST_WORDS_VERSION, 3);
+  for (const [site, before, parts, version] of CAST_SITES) {
+    assert.equal(parts.worded, version, site);
+    assert.equal(makesWords(parts), true, site);
+    // A build that knows a version takes the words from the parts; one that
+    // does not shows the sentence. Either way a French table reads no less
+    // than the reader of sentences gave it: the spell in front of the joining
+    // word, by the spells' names.
+    const sentence = rollCardLabel(fr, { kind: "damage", detail: before, attacker: ARIA, parts: null }, "Aria");
+    const fields = castCard(parts);
+    if (version === WORDS_VERSION && !parts.notes && parts.used.kind === "spell") {
+      assert.equal(fields, sentence, site);
+    }
+    // Where the reader of sentences put what was used into French, the
+    // fields say that name too.
+    const what = (label) => label.slice(label.indexOf("(") + 1).replace(/\)$/, "").split(/ (?:c\/|sur|vs|on) /)[0];
+    const was = what(sentence);
+    if (was !== what(rollCardLabel(en, { kind: "damage", detail: before, attacker: ARIA, parts: null }, "Aria"))) {
+      assert.ok(fields.includes(was), `${site}: read "${sentence}", reads "${fields}"`);
+    }
+  }
+  // The third version is for a note the second did not have, and nothing else.
+  for (const [site, , parts, version] of CAST_SITES) {
+    const later = (parts.notes ?? []).some((note) => ["second_burn", ...RAY_COLORS].includes(note.engine));
+    assert.equal(version === CAST_WORDS_VERSION, later, site);
+  }
+  // The earlier families' rolls are made as they were.
+  for (const [site, , parts] of [...SITES, ...CREATURE_SITES]) {
+    assert.notEqual(parts.worded, CAST_WORDS_VERSION, site);
+  }
+});
+
+test("a creature an area caught that is kept from the table is \"someone unseen\" to a seat not owed it, and the others keep their names", () => {
+  const parts = areaParts("Fireball", [foeTarget({ id: "bandit-1", displayName: "Bandit" }), foeTarget({ id: "captain-1", displayName: "Bandit Captain" }), ARIA_STRUCK], damageNote("fire"));
+  const roll = { id: "r", kind: "damage", detail: rollSentence({ parts }), attacker: ARIA, parts };
+  assert.equal(roll.detail, "Fireball (fire) on Bandit, Bandit Captain, Aria");
+  const sent = hideNames({ roll }, ["Bandit"], { ids: new Set(["bandit-1"]), reword: seatSentences }).roll;
+  assert.deepEqual(sent.parts.targets, [{ kind: "unseen" }, { kind: "enemy", id: "captain-1", name: "Bandit Captain" }, ARIA_STRUCK]);
+  assert.equal(sent.detail, "Fireball (fire) on someone unseen, Bandit Captain, Aria");
+  assert.equal(JSON.stringify(sent).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+  assert.equal(rollCardLabel(fr, sent, "Aria"), `Aria · ${translate("fr", "Damage")} (Boule de feu (feu) sur quelqu’un hors de vue, Bandit Captain, Aria)`);
 });
 
 console.log(`\n${passed} roll words tests passed`);
