@@ -49,6 +49,7 @@ import { conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
 import { usePackArt } from "@/lib/worlds/use-pack-art";
 import { textKey } from "@/lib/language/text-logic";
+import { sheetFormFace } from "@/lib/form-face-logic";
 import { heroFell, livingHero, switchesHeroes } from "@/lib/characters/fallen-logic";
 import { speciesAndClassWords } from "@/lib/characters/class-words";
 import { REAL_DICE_SCOPE } from "@/lib/dice/held-rolls";
@@ -562,7 +563,9 @@ export function PartyPanel({
                 className="party-card-heading flex min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40 motion-press"
               >
               <CharacterPortrait
-                url={sheet.portrait?.url}
+                // In another form the card draws the form, as the board and
+                // the tracker do, beside the line that names it below.
+                url={sheetFormFace(sheet, companionGenre) ?? sheet.portrait?.url}
                 fallback={packArt.characterUrl({ race: sheet.race, class: sheet.class })}
                 look={{ race: sheet.race, class: sheet.class, gender: sheet.gender }}
                 alt={sheet.name}

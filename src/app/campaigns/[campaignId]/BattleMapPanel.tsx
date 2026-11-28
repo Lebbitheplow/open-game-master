@@ -68,6 +68,7 @@ import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { sheetFormFace } from "@/lib/form-face-logic";
 import { usePaintedMap } from "@/app/campaigns/[campaignId]/usePaintedMap";
 import { useDocked, useShortWindow } from "@/app/campaigns/[campaignId]/useDocked";
 import {
@@ -215,10 +216,11 @@ export function BattleMapPanel({
   // A face for every token: the character's plate by lineage and class (an
   // uploaded portrait overrides it in the grid), a monster's plate by creature
   // type and setting. The DM's ad hoc NPCs and props keep their initial.
+  // A character in another form (Wild Shape, Polymorph) is the form's plate.
   const faces = useMemo(() => {
     const byRef = new Map<string, string>();
     for (const sheet of sheets) {
-      byRef.set(sheet.id, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }));
+      byRef.set(sheet.id, sheetFormFace(sheet, genre) ?? characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }));
     }
     for (const enemy of encounter?.enemies ?? []) {
       byRef.set(enemy.id, enemyFace(enemy, genre));
@@ -235,11 +237,13 @@ export function BattleMapPanel({
   }, [sheets, encounter?.enemies, genre, view.tokens]);
   const sheetsById = useMemo(() => new Map(sheets.map((sheet) => [sheet.id, sheet])), [sheets]);
   // The pictures to try for one combatant, best first: their own portrait,
-  // their plate, then the class emblem; the initial is what is left.
+  // their plate, then the class emblem; the initial is what is left. A
+  // portrait is the character's own body, so it waits while they are in
+  // another form, whose plate `faces` holds.
   const faceOfRef = useCallback(
     (refId: string): Array<string | null | undefined> => {
       const sheet = sheetsById.get(refId);
-      return [sheet?.portrait?.url, faces.get(refId), sheet ? familyIconPath(`class-${sheet.class}`) : null];
+      return [sheet?.wildShape ? null : sheet?.portrait?.url, faces.get(refId), sheet ? familyIconPath(`class-${sheet.class}`) : null];
     },
     [sheetsById, faces],
   );

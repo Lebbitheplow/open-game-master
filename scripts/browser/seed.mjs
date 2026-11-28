@@ -1347,6 +1347,66 @@ const castPortraitTables = {};
   }
 }
 
+// A person's table in a fight where two combatants are in another form, per
+// viewport: a druid with a portrait of her own who went into the fight as a
+// wolf (Wild Shape), and an ogre a Polymorph turned into a goat. The ogre's
+// swap is the two writes the cast makes on a failed save
+// (src/lib/dm/enemy-polymorph.ts), so the seed rolls no save and holds no
+// turn. The portrait stands in for an uploaded one, as the Cast's does above.
+const formTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { writeEnemyForm } = await import("../../src/lib/db/enemy-form.ts");
+  const { beastEnemyStats } = await import("../../src/lib/dm/enemy-polymorph-logic.ts");
+  const { layOnEnemy } = await import("../../src/lib/dm/spell-riders.ts");
+  const { findBeastForm } = await import("../../src/lib/srd/beast-forms.ts");
+  const portrait = "/uploads/seeded-druid-portrait.webp";
+  const publicDir = path.resolve(import.meta.dirname, "../../public");
+  fs.mkdirSync(path.join(publicDir, "uploads"), { recursive: true });
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-priest.webp"), path.join(publicDir, portrait));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Form Table (${viewport})`,
+      description: "A table whose druid fights as a wolf and whose ogre was turned into a goat.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 4,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the form table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const druid = sheets.createSheet(table.id, player.id, 4, heroInput({ name: "Wren Hale", class: "druid", level: 4, portrait: { url: portrait } }));
+    // A second hero, so one ogre is within the party's budget.
+    sheets.createSheet(table.id, world.owner.id, 4, heroInput({ name: "Kell Brand", class: "fighter", level: 4 }));
+    const gm = { kind: "human", userId: world.owner.id };
+    const shaped = await invokeEngine(campaigns.getCampaignById(table.id), gm, {
+      name: "use_resource",
+      args: { characterId: druid.id, resource: "Wild Shape", form: "wolf" },
+    });
+    if (!shaped.ok) {
+      throw new Error(`the form table's druid did not take the wolf's shape: ${shaped.error}`);
+    }
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), gm, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "ogre" }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the form table's fight did not start: ${started.error}`);
+    }
+    const [ogre] = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id);
+    writeEnemyForm(ogre.id, beastEnemyStats(findBeastForm("goat"), ogre.stats, "Polymorph", { ac: ogre.ac, maxHp: ogre.maxHp, currentHp: ogre.currentHp }));
+    if (!layOnEnemy(ogre.id, [["polymorphed", { rounds: 600, spell: "Polymorph" }]]).length) {
+      throw new Error("the form table's ogre did not take the polymorphed condition");
+    }
+    formTables[viewport] = { id: table.id, druidId: druid.id, enemyId: ogre.id, portrait };
+  }
+}
+
 // A person's table in a fight, per viewport (issue #621): one goblin on an
 // open board, its action unspent, for the Monster Hand's Dash, Disengage
 // and Dodge cards and the roster's "N ft left · Dashed".
@@ -4966,6 +5026,7 @@ const ids = {
   enemyTurns,
   revealTables,
   castPortraitTables,
+  formTables,
   enemyMoves,
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
@@ -5076,6 +5137,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
   },

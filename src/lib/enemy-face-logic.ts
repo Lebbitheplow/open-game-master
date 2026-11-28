@@ -9,9 +9,14 @@
 // who is a Cast member now wears that portrait until the table has seen what
 // they really are (reveal_enemy), and the creature from then on.
 //
+// A Polymorph swaps the row's stat block (src/lib/db/enemy-form.ts) and
+// leaves its slug and name alone, and the plate is found by slug and name, so
+// an ogre turned into a goat still drew the ogre. The view now names the form
+// while one holds (`form`), and it is drawn before anything else.
+//
 // Pure, so the view, the screens and their tests read one rule.
 import { textKey } from "@/lib/language/text-logic";
-import { monsterPlaceholder } from "@/lib/placeholders";
+import { formPlaceholder, monsterPlaceholder } from "@/lib/placeholders";
 
 // The Cast portrait an enemy may show, or "" for none.
 //
@@ -59,14 +64,24 @@ export type EnemyFaceFields = {
   gender?: string;
   revealed?: boolean | null;
   face?: string;
+  form?: string;
 };
 
-// The picture a screen draws for an enemy: the creature once revealed, else
-// their Cast portrait when the view carries one, else the plate their stat
-// block, name, race and gender pick. The reveal is asked first here as well
-// as on the server, so a view from just before the reveal cannot keep the
-// person's face on a creature the table has already seen.
+// The picture a screen draws for an enemy: the form a spell holds it in,
+// else the creature once revealed, else their Cast portrait when the view
+// carries one, else the plate their stat block, name, race and gender pick.
+// The reveal is asked before the portrait here as well as on the server, so
+// a view from just before the reveal cannot keep the person's face on a
+// creature the table has already seen.
+//
+// The form is asked first: a polymorphed creature is the beast to look at,
+// whoever it was, so a disguise, a painted face and a reveal all wait under
+// it and show again when the view stops carrying the form. `type` is already
+// the form's (the view reads it off the swapped block).
 export function enemyFace(enemy: EnemyFaceFields, genre: string | null | undefined): string {
+  if (enemy.form) {
+    return formPlaceholder(enemy.form, enemy.type, { genre: genre ?? undefined, seed: enemy.name });
+  }
   if (enemy.face && !enemy.revealed) {
     return enemy.face;
   }

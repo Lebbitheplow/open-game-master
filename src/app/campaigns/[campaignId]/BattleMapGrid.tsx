@@ -169,9 +169,11 @@ export const BattleMapGrid = memo(
     const palette = PALETTES[view.theme] ?? PALETTES.field;
     const portraitsByRef = useMemo(() => {
       const byRef = new Map(faces ?? []);
-      // An uploaded portrait always wins over a plate.
+      // An uploaded portrait always wins over a plate, except the plate of
+      // another form the character is in (a druid as a wolf), which `faces`
+      // already holds: the portrait is their own body.
       for (const sheet of sheets) {
-        if (sheet.portrait) byRef.set(sheet.id, sheet.portrait.url);
+        if (sheet.portrait && !sheet.wildShape) byRef.set(sheet.id, sheet.portrait.url);
       }
       return byRef;
     }, [faces, sheets]);

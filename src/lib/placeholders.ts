@@ -1308,6 +1308,29 @@ export function monsterPlaceholder(
   return `${BASE}/monster/${kind}.webp`;
 }
 
+// ---- a creature in another form ----
+
+// The picture of a creature while a spell or a feature holds it in another
+// form (Polymorph, True Polymorph, Shapechange, Wild Shape): the form's own
+// plate, else the plate of the form's creature type. `form` is the name the
+// form table gives it (src/lib/srd/beast-forms.ts: "Brown Bear"), and it is
+// the creature itself, so its plate is drawn in every genre: an ogre turned
+// into a goat is a goat in a cyberpunk alley too. Nothing of what it was is
+// asked, which is why this is not monsterPlaceholder with more options: the
+// token, the race, the boss plate and the reveal all belong to the creature
+// under the form, and they are what drew an ogre on a goat.
+export function formPlaceholder(
+  form: string | null | undefined,
+  type: string | null | undefined,
+  options: Pick<MonsterLook, "genre" | "seed"> = {},
+): string {
+  const family = familyOf(form);
+  if (family) {
+    return `${BASE}/monster/${family}.webp`;
+  }
+  return monsterPlaceholder(type ?? "beast", { genre: options.genre, seed: options.seed || form });
+}
+
 // ---- campaigns, maps and the workshop ----
 
 // Three plates per genre, picked by a hash of the campaign id so a table keeps
