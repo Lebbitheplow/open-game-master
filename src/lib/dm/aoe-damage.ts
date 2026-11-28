@@ -21,7 +21,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { sourceDamageThrown } from "@/lib/dm/roll-card";
 import { harmSource } from "@/lib/roll-sources";
 import { getBattleMapForEncounter, listHiddenRefIds } from "@/lib/db/battle-maps";
-import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, sheetTarget, spellUsed, type NamedTarget } from "@/lib/roll-parts";
+import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression, rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
@@ -691,7 +691,7 @@ export function handleAoeDamage(
           // (Corona of Light: fire and radiant).
           ...(plan ? { damageType: [args.type, plan.secondType ?? plan.mech?.secondType].filter(Boolean).join(", ") } : {}),
           ...(plan ? spellSaveOptions(plan.mech, enemy) : {}),
-          ...(plan ? { record: { turn, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${plan.spell}` } } : {}),
+          ...(plan ? { record: { turn, save: saveSaid("against", plan.spell) } } : {}),
         });
     const success = untouched ? true : save ? save.success : false;
     const taken = partsTaken(blastFor(index), success ? (halfOnSave ? "half" : "none") : "full");

@@ -11050,6 +11050,15 @@
     "someone unseen": "quelqu’un hors de vue",
     "an object": "un objet",
     "area effect": "effet de zone",
+    "{ability} save against {source}": "jet de sauvegarde de {ability} contre {source}",
+    "{ability} save vs {source}": "jet de sauvegarde de {ability} contre {source}",
+    "{ability} save to keep concentrating": "jet de sauvegarde de {ability} pour maintenir la concentration",
+    "{ability} save to keep concentration in {source}": "jet de sauvegarde de {ability} pour maintenir la concentration dans {source}",
+    "{ability} save against a fissure of {source}": "jet de sauvegarde de {ability} contre une fissure de {source}",
+    "{ability} save against {source}'s violet ray": "jet de sauvegarde de {ability} contre le rayon violet de {source}",
+    "{owner}'s {thing}": "{thing} de {owner}",
+    "{who}: {words}": "{who} : {words}",
+    "the effect": "l’effet",
     "{used} attack against {target}": "{used} : attaque contre {target}",
     "{used} damage against {target}": "{used} : dégâts contre {target}",
     "{used} half damage against {target}": "{used} : demi-dégâts contre {target}",
@@ -11267,6 +11276,9 @@
     },
     "second burn": {
       "roll.note": "seconde brûlure"
+    },
+    "hurt": {
+      "roll.note": "blessé"
     },
     "red": {
       "roll.note": "rouge"

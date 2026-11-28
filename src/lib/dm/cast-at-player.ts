@@ -1,4 +1,4 @@
-import { sheetTarget } from "@/lib/roll-parts";
+import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -488,6 +488,15 @@ export function handleCastAtPlayer(
   }
 
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
+  // The same source in fields, for the save's own words: the GM's words as
+  // written, a creature's use as that creature's, else the engine's own name
+  // for what nobody named.
+  const typedSource = args.source?.trim();
+  const savedFrom = typedSource
+    ? saveSaid("vs", namedUsed(typedSource), { named: true })
+    : use && args.source === undefined
+      ? saveSaid("vs", actionUsed({ name: use.name }), { of: foeTarget(use.enemy), named: true })
+      : saveSaid("vs", effectUsed("the_effect"), { named: true });
   // The save a requested roll would be (src/lib/dm/forced-save.ts):
   // conditions, exhaustion, a nearby paladin's aura, the lasting effects on
   // saves, the traits keyed to what it resists, and a held Bardic
@@ -525,7 +534,7 @@ export function handleCastAtPlayer(
     sheet,
     ability,
     dc,
-    `${sheet.name}: ${ability.toUpperCase()} save vs ${source}`,
+    savedFrom,
     saveAgainst({
       condition: conditionName,
       damageType,

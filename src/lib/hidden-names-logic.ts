@@ -43,6 +43,17 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
   return Boolean(since) && typeof record.createdAt === "string" && record.createdAt < (since as string);
 }
 
+// A saving throw's own words name creatures too (src/lib/roll-parts.ts
+// RollSave): who rolls it (`who`) and whose effect it is against (`of`).
+// Each is hidden as a target is. The rest of it (how it is said, what forces
+// it) is the engine's vocabulary and a spell's name, and stays.
+function isSave(key: string, value: unknown): value is Record<string, unknown> {
+  return key === "save" && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
+}
+function saveSeen(save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(save).map(([key, inner]) => [key, key === "who" || key === "of" ? seen(inner) : rest(inner)]));
+}
+
 // Only whom a roll is against, by id: for a payload no hidden name is in.
 function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, since?: string): T {
   let changed = false;
@@ -55,17 +66,16 @@ function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, s
         return value;
       }
       const out: Record<string, unknown> = {};
+      const byId = (target: unknown): unknown => {
+        const id = target && typeof target === "object" ? (target as Record<string, unknown>).id : undefined;
+        if (typeof id === "string" && ids.has(id)) {
+          changed = true;
+          return { kind: "unseen" };
+        }
+        return target;
+      };
       for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = key === "targets" && Array.isArray(inner)
-          ? inner.map((target) => {
-              const id = target && typeof target === "object" ? (target as Record<string, unknown>).id : undefined;
-              if (typeof id === "string" && ids.has(id)) {
-                changed = true;
-                return { kind: "unseen" };
-              }
-              return target;
-            })
-          : walk(inner);
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(byId) : isSave(key, inner) ? saveSeen(inner, byId, walk) : walk(inner);
       }
       reworded(out, value as Record<string, unknown>, reword);
       return out;
@@ -157,7 +167,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : walk(inner);
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : isSave(key, inner) ? saveSeen(inner, target, walk) : walk(inner);
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

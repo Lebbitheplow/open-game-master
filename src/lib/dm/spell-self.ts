@@ -11,7 +11,7 @@
 // The cast guard calls casterCost once the spend has gone through.
 
 import type { Campaign } from "@/lib/db/campaigns";
-import { castParts } from "@/lib/roll-parts";
+import { castParts, saveSaid } from "@/lib/roll-parts";
 import { closeStandInTurn, openStandInTurn } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
@@ -32,7 +32,7 @@ export function casterCost(campaign: Campaign, sheet: CharacterSheet, spell: str
   }
   const turn = openStandInTurn(campaign.id);
   try {
-    const save = rollCharacterSave(campaign, turn, sheet, "int", 15, `INT save against ${named}`);
+    const save = rollCharacterSave(campaign, turn, sheet, "int", 15, saveSaid("against", named));
     if (save.success) {
       return { casterCost: `${sheet.name}'s mind holds against the other plane (INT save ${save.total} against DC 15).` };
     }

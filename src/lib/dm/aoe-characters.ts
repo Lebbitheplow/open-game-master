@@ -5,6 +5,7 @@
 // pets beside each character make their own saves. Split from
 // aoe-damage.ts, which rolls the blast once and calls this with it.
 
+import { effectUsed, saveSaid } from "@/lib/roll-parts";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { droneEvades } from "@/lib/dm/genre-cc-a-drones";
@@ -93,7 +94,7 @@ export function aoeOnCharacters(input: {
       sheet,
       ability,
       input.dc,
-      `${ability.toUpperCase()} save vs area effect`,
+      saveSaid("vs", effectUsed("area")),
       // What the save resists, so a trait keyed to it applies (a dwarf
       // against poison, a gnome against a spell); an enemy's spell names its
       // caster's type (Holy Nimbus).

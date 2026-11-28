@@ -14,6 +14,7 @@
 // This module must not import mutations.ts, cast-tools.ts or
 // enemy-damage.ts (they import it).
 
+import { saveSaid } from "@/lib/roll-parts";
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { getEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { addConditionInstance, instancesOf, isIncapacitated, removeConditionInstances, removeConditions, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -222,7 +223,7 @@ export function spellEffectsOnEnemyDamage(enemyId: string): string[] {
       resist: true,
       advantage,
       against: name,
-      record: { detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${entry.spell ?? name} (hurt)` },
+      record: { save: saveSaid("against", entry.spell ?? name, { notes: ["hurt"] }) },
     });
     lines.push(
       outcome.success

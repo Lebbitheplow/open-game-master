@@ -18,7 +18,8 @@
 // "Hands words to a door" is read from the syntax tree, and is one of:
 //
 //   - a `detail` in what is handed to recordRoll, createPendingRoll,
-//     rollCharacterD20, rollCharacterDice or parkHeldCall;
+//     rollCharacterD20, rollCharacterDice or parkHeldCall, written there or
+//     in a literal spread into it (a door that takes parts or a sentence);
 //   - a `record: { detail }` option, in any call (a creature's forced save);
 //   - the words handed by position to rollCard, secretRoll, dmRoll,
 //     castersDamage, rollOwnDice or rollOwnDiceStored;
@@ -91,6 +92,13 @@ function walk(dir, out = []) {
 
 const named = (property) => (property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) ? property.name.text : null);
 const says = (literal, name) => literal.properties.some((property) => named(property) === name);
+// The same, and in a literal spread into it, whichever arm of a choice it is
+// in: `...(parts ? { parts } : { detail })`, as a door that takes either
+// writes it.
+function saysWithin(literal, name) {
+  const arms = (node) => (ts.isParenthesizedExpression(node) ? arms(node.expression) : ts.isConditionalExpression(node) ? [...arms(node.whenTrue), ...arms(node.whenFalse)] : [node]);
+  return says(literal, name) || literal.properties.some((property) => ts.isSpreadAssignment(property) && arms(property.expression).some((arm) => ts.isObjectLiteralExpression(arm) && says(arm, name)));
+}
 
 const MOVED = new Set(Object.values(ledger.moved).flat());
 const typedByHand = [];
@@ -159,7 +167,7 @@ function sentencesIn(file, text, key) {
     }
     if (ts.isCallExpression(node)) {
       const callee = ts.isIdentifier(node.expression) ? node.expression.text : null;
-      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && says(argument, "detail"))) {
+      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && saysWithin(argument, "detail"))) {
         count += 1;
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {

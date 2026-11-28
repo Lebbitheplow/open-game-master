@@ -28,7 +28,7 @@ import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds
 import type { RollAttacker } from "@/lib/db/rolls";
 import { wordedCard } from "@/lib/dm/roll-card";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
-import { castParts, foeTarget, sheetTarget, zoneUsed } from "@/lib/roll-parts";
+import { castParts, foeTarget, saveSaid, sheetTarget, zoneUsed } from "@/lib/roll-parts";
 import { getActiveEncounter, getEnemy, patchEnemyConditions, setEnemyConcentration, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
@@ -194,7 +194,7 @@ function strike(
     }
     const immune = immuneSucceeds(trigger, [enemy.stats.immune ?? "", ...petrifiedImmunities(enemy.conditions)].join(", "));
     const save = trigger.save && !immune && !held
-      ? rollEnemySave(campaign.id, enemy, trigger.save, dc, { magical: !row.mundane, resist: Boolean(trigger.condition) && bindsWorthResisting([trigger.condition ?? ""]), against: trigger.condition ?? [], record: { detail: `${enemy.displayName}: ${trigger.save.toUpperCase()} save against ${zone.spell}` } })
+      ? rollEnemySave(campaign.id, enemy, trigger.save, dc, { magical: !row.mundane, resist: Boolean(trigger.condition) && bindsWorthResisting([trigger.condition ?? ""]), against: trigger.condition ?? [], record: { save: saveSaid("against", zoneUsed(zone, row)) } })
       : null;
     const failed = !held && (trigger.save ? !immune && !save?.success : true);
     if (trigger.save && !held) {
@@ -225,7 +225,7 @@ function strike(
     // Sleet Storm's concentration save is its own, whatever the DEX save did.
     const holding = getEnemy(enemy.id);
     if (trigger.concentrationSave && holding?.status === "alive" && holding.concentration) {
-      const kept = rollEnemySave(campaign.id, holding, "con", dc, { magical: true, record: { detail: `${holding.displayName}: CON save to keep concentration in ${zone.spell}`, purpose: "concentration" } });
+      const kept = rollEnemySave(campaign.id, holding, "con", dc, { magical: true, record: { save: saveSaid("keep_in", zoneUsed(zone, row)), purpose: "concentration" } });
       if (!kept.success) {
         const spell = holding.concentration;
         setEnemyConcentration(holding.id, null);
@@ -252,7 +252,7 @@ function strike(
   const immune = immuneSucceeds(trigger, pcImmunities(sheet));
   return withZoneTurn(campaign.id, (turn) => {
     const save = trigger.save && !held && !immune
-      ? rollCharacterSave(campaign, turn, sheet, trigger.save, dc, `${trigger.save.toUpperCase()} save against ${zone.spell}`, saveAgainst({ damageType: trigger.type, magical: !row.mundane }))
+      ? rollCharacterSave(campaign, turn, sheet, trigger.save, dc, saveSaid("against", zoneUsed(zone, row)), saveAgainst({ damageType: trigger.type, magical: !row.mundane }))
       : null;
     const failed = !held && (trigger.save ? !immune && !save?.success : true);
     if (trigger.save && !held) {
@@ -289,7 +289,7 @@ function strike(
     // Sleet Storm's concentration save is its own, whatever the DEX save did.
     const holding = getSheetById(sheet.id);
     if (trigger.concentrationSave && holding?.concentratingOn && !holding.deathSaves?.dead) {
-      const kept = rollCharacterSave(campaign, turn, holding, "con", dc, `CON save to keep concentration in ${zone.spell}`, undefined, null, null, false, { purpose: "concentration" });
+      const kept = rollCharacterSave(campaign, turn, holding, "con", dc, saveSaid("keep_in", zoneUsed(zone, row)), undefined, null, null, false, { purpose: "concentration" });
       if (!kept.success) {
         const spell = breakConcentration(campaign, turn.id, holding.id, `lost in ${zone.spell}`);
         if (spell) {

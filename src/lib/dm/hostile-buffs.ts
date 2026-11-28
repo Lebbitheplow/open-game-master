@@ -14,6 +14,7 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { hostileTo } from "@/lib/dm/combatant";
@@ -57,7 +58,7 @@ export function unwillingResist(
     if (target.id === caster.id || !hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: target.id })) {
       continue;
     }
-    const save = rollCharacterSave(campaign, turn, target, ability, dc, `${target.name}: ${ability.toUpperCase()} save against ${spell.name}`);
+    const save = rollCharacterSave(campaign, turn, target, ability, dc, saveSaid("against", spell.name, { named: true }));
     if (save.success) {
       resisted.set(target.id, `${target.name} resists ${spell.name} (${ability.toUpperCase()} save ${save.total ?? "made"} vs DC ${dc}): the spell has no effect on them.`);
     }

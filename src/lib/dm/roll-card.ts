@@ -205,6 +205,34 @@ export function castersDamage(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
   caster: { id: string; name: string } | null | undefined,
+  detail: string,
+  spell: string,
+  target: string,
+  thrown: Dice,
+  foe?: { id: string; displayName: string } | null,
+): RollResult {
+  return castersRoll(campaign, turn, caster, detail, spell, target, thrown, foe);
+}
+
+// The same for a site whose family says its words in fields (issue #1064):
+// it hands the roll's parts, and writes no sentence.
+export function castersWordedDamage(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  caster: { id: string; name: string } | null | undefined,
+  parts: WordedParts,
+  spell: string,
+  target: string,
+  thrown: Dice,
+  foe?: { id: string; displayName: string } | null,
+): RollResult {
+  return castersRoll(campaign, turn, caster, parts, spell, target, thrown, foe);
+}
+
+function castersRoll(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  caster: { id: string; name: string } | null | undefined,
   said: string | WordedParts,
   spell: string,
   target: string,

@@ -32,7 +32,7 @@ import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
 import { rollCard } from "@/lib/dm/action-common";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { wordedCard } from "@/lib/dm/roll-card";
-import { castParts, foeTarget, sheetTarget, type RollTarget } from "@/lib/roll-parts";
+import { castParts, foeTarget, type RollTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import type { RollNoteId } from "@/lib/roll-words";
 import { layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -111,7 +111,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
       continue;
     }
     // The cone starts at the caster: cover between them counts (SRD 5.1, Cover).
-    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, origin: { ref: caster.id }, record: { turn, detail: `${enemy.displayName}: DEX save against Prismatic Spray` } });
+    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, origin: { ref: caster.id }, record: { turn, save: saveSaid("against", "Prismatic Spray") } });
     const rays = rollRays(rayDie(input, caster.id, enemy.displayName));
     const row: Record<string, unknown> = { target: enemy.displayName, save: save.total, success: save.success, rays: rays.map((ray) => RAYS[ray - 1].color) };
     const notes: string[] = [];
@@ -155,7 +155,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
     if (sheet.deathSaves?.dead) {
       continue;
     }
-    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, "DEX save against Prismatic Spray", { magical: true }, undefined, undefined, undefined, { origin: { ref: caster.id } });
+    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, saveSaid("against", "Prismatic Spray"), { magical: true }, undefined, undefined, undefined, { origin: { ref: caster.id } });
     const rays = rollRays(rayDie(input, sheet.id, sheet.name));
     const notes: string[] = [];
     for (const ray of rays) {
