@@ -66,7 +66,7 @@ import { TurnHoldNote, turnHeldLine, useTurnHeld } from "@/app/campaigns/[campai
 import type { CameraEvent, SceneState } from "@/lib/scene/state";
 import { SkyLayer } from "@/components/SkyLayer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
 import { enemyFace } from "@/lib/enemy-face-logic";
 import { usePaintedMap } from "@/app/campaigns/[campaignId]/usePaintedMap";
 import { useDocked, useShortWindow } from "@/app/campaigns/[campaignId]/useDocked";
