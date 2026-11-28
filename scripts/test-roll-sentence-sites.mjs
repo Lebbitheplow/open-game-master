@@ -47,7 +47,9 @@
 // neither list: the helper is counted where it hands the words on, and the
 // file is held like any other that writes no sentence to a door.
 //
-// And everywhere: a note written as typed (`notes: [{ typed: ... }]`) with
+// And everywhere: what a person named in their own words (`namedUsed(...)`)
+// with words in the code, which is a phrase of a sentence put where a name
+// goes; and a note written as typed (`notes: [{ typed: ... }]`) with
 // words in the code. A typed note is what a person or the model typed, so it holds a
 // value handed in; words the engine writes are one of its own notes, by
 // their id (src/lib/roll-words.ts ROLL_NOTES).
@@ -108,6 +110,7 @@ function saysWithin(literal, name) {
 
 const MOVED = new Set(Object.values(ledger.moved).flat());
 const typedByHand = [];
+const namedByHand = [];
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -152,6 +155,11 @@ function sentencesIn(file, text, key) {
   let count = 0;
   const strict = MOVED.has(key);
   const visit = (node) => {
+    // What a person named in their own words (roll-parts.ts namedUsed), with
+    // words written in the code: a sentence's phrase put where a name goes.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "namedUsed" && node.arguments[0] && literalWords(node.arguments[0])) {
+      namedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
     // A typed note with the engine's words in it, in any file.
     if (ts.isPropertyAssignment(node) && named(node) === "typed" && literalWords(node.initializer) && inNotes(node)) {
       typedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
@@ -257,6 +265,9 @@ if (ledger.total !== total) {
 }
 for (const where of typedByHand) {
   problems.push(`${where}: a typed note with words written in the code. A typed note holds what a person or the model typed; the engine's own words are a note of its own, by its id (src/lib/roll-words.ts ROLL_NOTES), so the dictionaries can find them.`);
+}
+for (const where of namedByHand) {
+  problems.push(`${where}: namedUsed with words written in the code. It holds what a GM or the model named in words of their own; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
 }
 assert.deepEqual(problems, [], problems.join("\n"));
 console.log(`test-roll-sentence-sites: ${movedFiles.size} files in ${Object.keys(ledger.moved).length} moved families, none writes a sentence; ${Object.keys(ledger.sites).length} files still do, ${total} times`);

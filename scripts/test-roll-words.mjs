@@ -1112,10 +1112,34 @@ test("what forces a save is read for a hidden creature's name as any text is, an
   // A source that only holds the name further in keeps its own opening.
   const trap = sentAs(characterSave("dex", saveSaid("vs", namedUsed("The Bandit's snare"), { named: true })), ["Bandit"]);
   assert.equal(trap.detail, "Aria: DEX save vs The someone unseen's snare");
-  // A hidden creature called by a word the engine uses as an id.
+  // A hidden creature called by a word the engine uses as an id: how a save
+  // is said, a note's id, an ability's letters, an aim. The ids stay, and the
+  // words read as they would for any other name.
   const keep = sentAs(creatureSave("con", saveSaid("keep"), "concentration"), ["Keep"]);
   assert.equal(keep.parts.save.say, "keep");
   assert.equal(keep.detail, "Goblin: CON save to keep concentrating");
+  const hurt = sentAs(creatureSave("dex", saveSaid("against", "Fireball", { notes: ["hurt"] })), ["Hurt", "Dex", "Against"]);
+  assert.deepEqual(hurt.parts.notes, [{ engine: "hurt" }]);
+  assert.equal(hurt.parts.used.key, "dex");
+  assert.equal(hurt.detail, "Goblin: DEX save against Fireball (hurt)");
+  assert.equal(rollCardLabel(fr, hurt, undefined), `${translate("fr", "Saving throw")} (Goblin : jet de sauvegarde de DEX contre Boule de feu (blessé))`);
+  const ray = hideNames({ roll: { id: "r", kind: "damage", detail: "Prismatic Spray (red) vs Aria", attacker: ARIA, parts: castParts("Prismatic Spray", ARIA_STRUCK, "red") } }, ["Red", "Vs"], { ids: hidden, reword: seatSentences }).roll;
+  assert.deepEqual(ray.parts.notes, [{ engine: "red" }]);
+  assert.equal(ray.parts.aim, "vs");
+  assert.equal(ray.detail, "Prismatic Spray (red) vs Aria");
+  const area = hideNames({ roll: { id: "r", kind: "saving_throw", detail: "DEX save vs area effect", attacker: null, parts: characterSave("dex", saveSaid("vs", effectUsed("area"))) } }, ["Area"], { ids: hidden, reword: seatSentences }).roll;
+  assert.equal(area.parts.save.from.key, "area");
+  assert.equal(rollWords(fr, area.parts), "jet de sauvegarde de DEX contre effet de zone");
+  // A key made from a name is read as the name is: a spell of the table's
+  // own named for a hidden creature gives it away in neither.
+  const curse = sentAs(creatureSave("wis", saveSaid("against", "Bandit's Curse")), ["Bandit"]);
+  assert.equal(JSON.stringify(curse).toLowerCase().includes("bandit"), false);
+  // A typed note is a person's words, and is read for the name.
+  const typed = hideNames({ roll: { id: "r", kind: "damage", detail: "area effect (Bandit fire) on Aria", attacker: ARIA, parts: areaParts(effectUsed("area"), [ARIA_STRUCK], damageNote("Bandit fire")) } }, ["Bandit"], { ids: hidden, reword: seatSentences }).roll;
+  assert.equal(JSON.stringify(typed).includes("Bandit"), false);
+  // A source whose own words open with the engine's keeps its capital.
+  const own = sentAs(characterSave("con", saveSaid("vs", namedUsed("Someone unseen's snare, set by Bandit"), { named: true })), ["Bandit"]);
+  assert.equal(own.detail, "Aria: CON save vs Someone unseen's snare, set by someone unseen");
   // A waiting card names creatures by name only: one that is, whole, a hidden
   // creature's name is hidden as the owner of what the save is against too.
   const card = wordParts(characterSave("dex", saveSaid("vs", actionUsed({ name: "Web" }), { of: foeTarget({ id: "bandit-1", displayName: "Bandit" }), named: true })));
@@ -1148,7 +1172,7 @@ test("a creature's use is its own action wherever a roll says it, so its damage 
   assert.equal(rollWords(fr, castParts("Net", ARIA_STRUCK)), "Net c/ Aria");
 });
 
-test("two of the family's sentences differ from the old ones, where the old ones were malformed: a cast with an empty name, and a damage type with a space in front", () => {
+test("two of the family's sentences differ from the old ones, where the old ones were malformed: a cast with an empty name, and a damage type with a space in front; and a sentence made from parts is whole, where the old doors cut theirs to a length", () => {
   // The old template wrote the space in front of "vs" whatever came before it.
   assert.equal(rollAgainst("", "Goblin"), " vs Goblin");
   assert.equal(rollSentence({ parts: castParts("", foeTarget(GOBLIN)) }), "vs Goblin");
