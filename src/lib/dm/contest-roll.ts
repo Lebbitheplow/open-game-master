@@ -16,7 +16,8 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts } from "@/lib/roll-parts";
+import { checkParts, saidCheckParts, sheetTarget, type CheckSaid, type RollParts } from "@/lib/roll-parts";
+import { rollSentence } from "@/lib/roll-words";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { withSpellCheckBonus } from "@/lib/dm/ar-ws-spell-check";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
@@ -78,19 +79,27 @@ export function checkCeiling(campaign: Campaign, stale: CharacterSheet, check: C
 
 // `turn`: the turn the caller holds, whose cards the check joins. Inside a GM
 // call the check joins the call's own turn whether or not one is handed in.
+// `said`: the check's words. What its site says of it in fields, where its
+// family has moved (issue #1064, src/lib/roll-parts.ts checkSaid), else the
+// sentence the site wrote. Either way the skill's or the ability's id is
+// written after them, as it always was ("Aria: Stealth to hide: stealth").
 export function rollCharacterCheck(
   campaign: Campaign,
   stale: CharacterSheet,
   check: CheckAsked,
-  detail: string,
+  said: string | CheckSaid,
   turn: DmTurn | null = null,
 ): CharacterCheck {
   const sheet = getSheetById(stale.id) ?? stale;
   const waits = heldDieWaits(sheet, check.dc);
   const resolved = resolveCheck(campaign, sheet, check, waits);
+  // A check said in fields is made into its parts from what a rule reads
+  // back of it: the skill or the ability the resolver says it is.
+  const worded = (base: RollParts) => (typeof said === "string" ? null : saidCheckParts(base, said, said.named ? sheetTarget(sheet) : null, true));
   if ("error" in resolved) {
     // An unknown skill: fall back to the plain ability, never to nothing.
-    const outcome = rollCard(campaign, turn, sheet.id, check.skill ? "skill_check" : "ability_check", `${detail}: ${check.skill ?? check.ability ?? "check"}`, d20Expression(0, check.advantage ?? "none"), null, undefined, checkParts(check));
+    const parts = worded(checkParts(check));
+    const outcome = rollCard(campaign, turn, sheet.id, check.skill ? "skill_check" : "ability_check", parts ? rollSentence({ parts }) : `${said}: ${check.skill ?? check.ability ?? "check"}`, d20Expression(0, check.advantage ?? "none"), null, undefined, parts ?? checkParts(check));
     return { total: outcome.total, expression: "1d20", notes: [resolved.error] };
   }
   if ("autoFail" in resolved) {
@@ -98,13 +107,13 @@ export function rollCharacterCheck(
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   const kind = check.skill ? "skill_check" : "ability_check";
+  const parts = worded(resolved.parts ?? checkParts(check));
   // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
   // they roll it, and a roll that falls short waits on what they hold.
   const outcome = rollCharacterD20(campaign, sheet, {
     kind,
     expression: resolved.expression,
-    detail: `${detail}: ${resolved.detail}`.slice(0, 120),
-    parts: resolved.parts,
+    ...(parts ? { parts } : { detail: `${said}: ${resolved.detail}`.slice(0, 120), parts: resolved.parts }),
     dc: check.dc ?? null,
     ...(check.advantage ? { advantage: check.advantage } : {}),
     settleHeldDie: waits,
@@ -114,8 +123,7 @@ export function rollCharacterCheck(
     characterId: sheet.id,
     requestedBy: "dm",
     kind,
-    detail: `${detail}: ${resolved.detail}`.slice(0, 120),
-    parts: resolved.parts,
+    ...(parts ? { parts } : { detail: `${said}: ${resolved.detail}`.slice(0, 120), parts: resolved.parts }),
     ...(check.dc ? { dc: check.dc } : {}),
     result: outcome,
     turn,

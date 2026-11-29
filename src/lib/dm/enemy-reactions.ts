@@ -19,7 +19,8 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { findMonsterSpell, slotFor, spellUsesLeft, spendSlot, spendSpellUse, type AbilityLedger } from "@/lib/dm/monster-abilities";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 
 // The AC a block's Parry adds, or null when it has none.
@@ -188,7 +189,7 @@ export function enemyCounterspell(
       const score = enemy.stats.abilities?.[ability] ?? 10;
       const mod = Math.floor((score - 10) / 2);
       const dc = 10 + level;
-      const rolled = dmRoll(campaignId, turn, "ability_check", `${enemy.displayName}: Counterspell against ${spell} (${ability.toUpperCase()} check, DC ${dc})`, `1d20${mod >= 0 ? "+" : ""}${mod}`);
+      const rolled = wordedDmRoll(campaignId, turn, "ability_check", foeCheckParts(enemy, { ability }, checkSaid("counterspell_dc", { from: spell, dc })), `1d20${mod >= 0 ? "+" : ""}${mod}`);
       countered = rolled.total >= dc;
       check = ` (${ability.toUpperCase()} check ${rolled.total} against DC ${dc})`;
     }

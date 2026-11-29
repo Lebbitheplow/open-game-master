@@ -50,15 +50,21 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
 // forces it (`from`) is read as any text is, since a GM may have named it
 // in words that name a creature ("Bandit's poisoned dart"); it never opens
 // the save's sentence, so a name replaced at its start is in lower case
-// there, as it was when the sentence itself was read.
+// there, as it was when the sentence itself was read. A check's own words
+// (RollCheck) name creatures in the same places and are read the same way.
 function isSave(key: string, value: unknown): value is Record<string, unknown> {
-  return key === "save" && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
+  return (key === "save" || key === "check") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
 }
+// One sentence is nothing but what it is against (roll-words.ts CHECK_WORDS
+// `named`: a scene's check under the GM's own title), so there `from` does
+// open the words where nobody is named in front, and keeps its capital.
+const SOURCE_ALONE = "named";
 function saveSeen(save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
+  const opens = save.say === SOURCE_ALONE && !save.who;
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,
-      key === "who" || key === "of" ? seen(inner) : key === "say" ? inner : key === "from" ? midSentence(engineIds(key, inner, rest) ?? rest(inner), inner) : rest(inner),
+      key === "who" || key === "of" ? seen(inner) : key === "say" ? inner : key === "from" ? (opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner)) : rest(inner),
     ]),
   );
 }

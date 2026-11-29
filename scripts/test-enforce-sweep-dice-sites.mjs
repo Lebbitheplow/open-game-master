@@ -402,6 +402,7 @@ const UNTAGGED_OTHER_SITES = new Set([
   "lib/dm/roll-card.ts#rollCard",
   "lib/dm/roll-card.ts#wordedCard",
   "lib/dm/roll-card.ts#dmRoll",
+  "lib/dm/roll-card.ts#wordedDmRoll",
   "lib/dm/social-tools.ts#handleNpcReaction",
 ]);
 
@@ -487,17 +488,22 @@ const CASTS = "casts, areas and the saves they force";
 // The saves no cast forces: a death save, the one damage forces on a
 // concentrating caster, the one that ends a condition, a creature's hit's.
 const SAVES = "the saves no cast forces";
+// The checks a tool rolls inside itself: a hide, a grapple and its escape, a
+// search, an improvised action, a scene's check, and a creature's side of
+// each.
+const TOOL_CHECKS = "the checks a tool rolls inside itself";
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
 const FAMILY_ROLLS = {
   "a character's attacks and their damage": (said) => strike(said) && (said.attacker ? said.attacker.kind === "sheet" && said.attacker.id === hero.id : said.characterId === hero.id),
   "creatures' attacks and their damage": (said) => strike(said) && (said.attacker?.kind === "enemy" || said.attacker?.kind === "pet"),
   [CASTS]: (said) => said.kind === "saving_throw" || (said.kind === "damage" && Boolean(said.attacker) && said.attacker.kind !== "hazard"),
   [SAVES]: (said) => said.kind === "saving_throw",
+  [TOOL_CHECKS]: (said) => said.kind === "skill_check" || said.kind === "ability_check",
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
 // it forces.
-const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"] };
+const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"], [TOOL_CHECKS]: ["skill_check", "ability_check"] };
 // The rows whose call makes such an attack, by its family: its attack and
 // damage rolls there say their words in fields.
 const WORDED_ROWS = {
@@ -512,6 +518,14 @@ const WORDED_ROWS = {
   "aoe_damage.enemy_breath": CASTS,
   "death_save.turn_pass": SAVES,
   "concentration.damage": SAVES,
+  "take_action.hide": TOOL_CHECKS,
+  "take_action.search": TOOL_CHECKS,
+  "take_action.grapple": TOOL_CHECKS,
+  "take_action.shove": TOOL_CHECKS,
+  "take_action.escape": TOOL_CHECKS,
+  "take_action.pin": TOOL_CHECKS,
+  "take_action.improvise": TOOL_CHECKS,
+  "scene_check.skill": TOOL_CHECKS,
 };
 // The tables a part's key is checked against, by what it names. A skill's
 // or an ability's key is held by `parts` above.
@@ -526,7 +540,7 @@ const WORDED_ROWS = {
 // of one the engine enforces.
 const REAL_KEY = {
   weapon: (key) => key === UNARMED_STRIKE_KEY || Boolean(weaponNamed(key)),
-  spell: (key, used, family) => Boolean(spellFactsFor(key)) || ((family === CASTS || family === SAVES) && key === textKey(used.name)),
+  spell: (key, used, family) => Boolean(spellFactsFor(key)) || ((family === CASTS || family === SAVES || family === TOOL_CHECKS) && key === textKey(used.name)),
   effect: (key) => Object.hasOwn(ROLL_EFFECTS, key),
   condition: (key) => ROLL_CONDITIONS.includes(key),
   skill: () => true,
@@ -551,15 +565,16 @@ function wordsGaps(said, family) {
   if (used?.key && !(REAL_KEY[used.kind] ?? (() => false))(used.key, used, family)) {
     gaps.push(`its key "${used.key}" is no row of what it says it is (${used.kind})`);
   }
-  // A save's own words: what forces it has a real key too, and whoever it
-  // names is in its sentence.
-  const from = parts.save?.from;
+  // A save's own words, and a check's: what it is against has a real key
+  // too, and whoever it names is in its sentence.
+  const saidIn = parts.save ?? parts.check;
+  const from = saidIn?.from;
   if (from?.key && !(REAL_KEY[from.kind] ?? (() => false))(from.key, from, family)) {
-    gaps.push(`what its save is against has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
+    gaps.push(`what its save or its check is against has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
   }
-  for (const named of [parts.save?.who, parts.save?.of]) {
+  for (const named of [saidIn?.who, saidIn?.of]) {
     if (named && named.kind !== "unseen" && (!named.name || !said.detail.includes(named.name))) {
-      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save names`);
+      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save or its check names`);
     }
   }
   for (const note of parts.notes ?? []) {
@@ -936,7 +951,7 @@ const SITES = {
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",
   "lib/dm/prismatic.ts#rollRays": "D",
-  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#wordedCard": "D the same helper for a roll that says its words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
+  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#wordedDmRoll": "F the same for a creature's check that says its words in fields", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#wordedCard": "D the same helper for a roll that says its words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
   "lib/dm/roll-gates.ts#rollContest": "F",
   "lib/dm/slow-cast.ts#slowHoldsCast": "H the d20 a slowed caster rolls",
   "lib/dm/social-tools.ts#handleNpcReaction": "F",

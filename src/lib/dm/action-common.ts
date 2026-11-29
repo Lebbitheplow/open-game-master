@@ -4,6 +4,7 @@
 // modules can use them without importing the take_action handler.
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { foeCheckParts, namedCheck, type CheckSaid } from "@/lib/roll-parts";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
@@ -80,7 +81,8 @@ export function rollEnemyContest(
   turn: DmTurn,
   enemy: EncounterEnemy,
   which: "either" | "athletics",
-  detail: string,
+  // The check's words, in fields (src/lib/roll-parts.ts checkSaid).
+  said: CheckSaid,
   // A feature of the creature it contests that hinders the roll (Immovable:
   // "your grapples escape at disadvantage").
   hindered = false,
@@ -91,7 +93,7 @@ export function rollEnemyContest(
   if (asSheet) {
     const skills = computeSheetDerived(asSheet).skills;
     const skill = which === "either" && (skills.acrobatics ?? 0) > (skills.athletics ?? 0) ? "acrobatics" : "athletics";
-    const checked = rollCharacterCheck(campaign, asSheet, { skill, ...(hindered ? { advantage: "disadvantage" as const } : {}) }, detail, turn);
+    const checked = rollCharacterCheck(campaign, asSheet, { skill, ...(hindered ? { advantage: "disadvantage" as const } : {}) }, namedCheck(said), turn);
     return checked.autoFailed ? 0 : checked.total;
   }
   const worn = enemyExhaustion(enemy.conditions) >= 1;
@@ -104,7 +106,9 @@ export function rollEnemyContest(
     characterId: null,
     requestedBy: "dm",
     kind: "skill_check",
-    detail,
+    // Athletics where the contest names it; the better of two skills has no
+    // one skill to say.
+    parts: foeCheckParts(enemy, which === "athletics" ? { skill: "athletics" } : {}, said),
     result: outcome,
     turn,
     // Thrown here, on the server's dice.

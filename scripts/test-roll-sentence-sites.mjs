@@ -26,7 +26,10 @@
 //   - the words handed by position to rollCard, secretRoll, dmRoll,
 //     castersDamage, rollOwnDice or rollOwnDiceStored;
 //   - what is handed to rollCharacterSave in the place of its sentence,
-//     unless it is a call to saveSaid, which says the save in fields;
+//     unless it is a call to saveSaid, which says the save in fields; and
+//     the same for a check's doors (rollCharacterCheck, and a creature's
+//     rollEnemyContest and rollEnemyAbilityCheck), unless it is a call to
+//     checkSaid or namedCheck;
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -45,8 +48,8 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a check's, src/lib/dm/contest-roll.ts
-// rollCharacterCheck) is on neither list: the helper is counted where it
+// that takes its words (a feature's save, src/lib/dm/contest-roll.ts
+// rollFeatureSave) is on neither list: the helper is counted where it
 // hands the words on, and the file is held like any other that writes no
 // sentence to a door. So is a moved family's file the wider scan cannot
 // hold, because it writes a `reason` of another kind (why a save's
@@ -62,8 +65,8 @@
 //
 // What this cannot see, in a file that has not moved: a sentence spread into
 // a door's argument or held in a variable first, a door called by another
-// name, and the callers of a helper that takes words from them (a save's, a
-// check's): such a helper is counted once, where it hands the words on. A
+// name, and the callers of a helper that takes words from them (a feature's
+// save): such a helper is counted once, where it hands the words on. A
 // family that moves lists its files under `moved`, where the wider scan
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they
@@ -87,7 +90,15 @@ const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, roll
 // A door handed, at one place, a sentence or what its site says of the roll
 // in fields: a call to the builder of those fields is fields, and anything
 // else there is counted as a sentence (one held in a variable too).
-const BY_SAID = { rollCharacterSave: { at: 5, fields: "saveSaid" } };
+// A check's doors take what checkSaid builds, or the same with its roller
+// named (namedCheck), which a creature's door hands on to a character's.
+const CHECK_FIELDS = ["checkSaid", "namedCheck"];
+const BY_SAID = {
+  rollCharacterSave: { at: 5, fields: ["saveSaid"] },
+  rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
+  rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
+  rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },
+};
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
@@ -148,10 +159,13 @@ function handedElsewhere(node) {
   return Boolean(call && ts.isCallExpression(call) && call.arguments.includes(literal) && ts.isIdentifier(call.expression) && OWN_REASON.has(call.expression.text));
 }
 // Whether a call hands such a door a sentence where it could hand fields.
+// A choice between two ways of saying it in fields is fields: each arm is
+// held to the builder.
 function handsSentence(node) {
-  const door = ts.isIdentifier(node.expression) ? BY_SAID[node.expression.text] : null;
+  const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
   const said = door ? node.arguments[door.at] : null;
-  return Boolean(said) && !(ts.isCallExpression(said) && ts.isIdentifier(said.expression) && said.expression.text === door.fields);
+  const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
+  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text));
 }
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 

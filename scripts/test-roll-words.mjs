@@ -51,14 +51,14 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, conditionUsed, damageNote, deathSaveParts, effectUsed, foeTarget, forcedSaveParts, keptTarget, namedUsed, noted, riderNote, rollAbility, rollKeepsConcentration, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, foeCheckParts, foeTarget, forcedSaveParts, keptTarget, namedCheck, namedUsed, noted, riderNote, rollAbility, rollKeepsConcentration, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
 const { CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, cardLine, cardReason, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -281,7 +281,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: SAVE_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: CHECK_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1304,9 +1304,9 @@ test("a save is the fourth version of the words only where it is said in a way t
     assert.equal(isLaterSave(parts.save), !knows, site);
   }
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
-  // A build that does not know the fourth version shows the stored sentence.
+  // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: SAVE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: CHECK_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1443,6 +1443,262 @@ test("the waiting card of a save no cast forces is sent the fields that make its
   // A rider's save names the mount by name only.
   const rides = forcedSaveParts(saveParts("dex"), saveSaid("stay_on", null, { of: WOLF_OWNS }), GOBLIN_SAVES);
   assert.deepEqual(wordParts(rides).save, { say: "stay_on", of: { kind: "enemy", name: "Wolf" }, who: { kind: "enemy", name: "Goblin" } });
+});
+
+// ---- the fourth family, its checks: the checks a tool rolls inside itself ----
+
+const ABILITY_NAMES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
+const BORIN = sheetTarget({ id: "borin", name: "Borin" });
+// A character's check goes through one helper (contest-roll.ts
+// rollCharacterCheck), which wrote the resolver's id after the site's words
+// and kept 120 characters of the whole.
+const viaHelper = (words, id) => `${words}: ${id}`.slice(0, 120);
+const characterCheck = (check, said) => saidCheckParts(checkParts(check), said, said.named ? ARIA_STRUCK : null, true);
+// A creature's is recorded by its site, with the creature named in front.
+const creatureCheck = (check, said) => foeCheckParts(GOBLIN, check, said);
+const checkKind = (parts) => (parts.used?.kind === "ability" ? "ability_check" : "skill_check");
+const improvised = (check) => ("skill" in check ? "Athletics" : ABILITY_NAMES[check.ability]);
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, and the parts it hands its door now.
+const CHECK_SITES = [
+  ["combat-actions.ts, hiding", viaHelper(`${"Aria"}: Stealth to hide`, "stealth"), characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }))],
+  ["combat-actions.ts, a grapple", viaHelper(`${"Aria"}: Athletics to ${"grapple"} ${"Goblin"}`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("grapple", { of: GOBLIN_SAVES, named: true }))],
+  ["combat-actions.ts, a shove", viaHelper(`${"Aria"}: Athletics to ${"shove"} ${"Goblin"}`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("shove", { of: GOBLIN_SAVES, named: true }))],
+  ["combat-actions.ts, a shove rolled again", viaHelper(`${"Aria"}: Athletics to ${"shove"} ${"Goblin"}, rolled again`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("shove", { of: GOBLIN_SAVES, named: true, again: true }))],
+  ["combat-actions.ts, the creature's side of a grapple", `${"Goblin"}: contest against the ${"grapple"}`, creatureCheck({}, checkSaid("against_grapple"))],
+  ["combat-actions.ts, the creature's side of a shove", `${"Goblin"}: contest against the ${"shove"}`, creatureCheck({}, checkSaid("against_shove"))],
+  ["combat-actions.ts, the creature's side rolled again", `${"Goblin"}: contest against the ${"shove"}, rolled again`, creatureCheck({}, checkSaid("against_shove", { again: true }))],
+  ["action-common.ts, a character fighting the party on that side", viaHelper(`${"Aria"}: contest against the ${"shove"}`, "acrobatics"), characterCheck({ skill: "acrobatics" }, namedCheck(checkSaid("against_shove")))],
+  ["grapple.ts, an escape against a creature's printed number", viaHelper(`${"Aria"}: ${"acrobatics"} to escape ${"Goblin"}'s grapple (DC ${13})`, "acrobatics"), characterCheck({ skill: "acrobatics" }, checkSaid("escape_from", { of: GOBLIN_SAVES, dc: 13, named: true }))],
+  ["grapple.ts, an escape in a contest", viaHelper(`${"Aria"}: ${"athletics"} to escape the grapple`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("escape", { named: true }))],
+  ["grapple.ts, an escape rolled again", viaHelper(`${"Aria"}: ${"athletics"} to escape the grapple, rolled again`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("escape", { named: true, again: true }))],
+  ["grapple.ts, a character holding on", viaHelper(`${"Aria"}: Athletics to hold the grapple`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("hold", { named: true }))],
+  ["grapple.ts, a creature holding on", `${"Goblin"}: Athletics to hold the grapple`, creatureCheck({ skill: "athletics" }, checkSaid("hold"))],
+  ["grapple.ts, a creature holding on, rolled again", `${"Goblin"}: Athletics to hold the grapple, rolled again`, creatureCheck({ skill: "athletics" }, checkSaid("hold", { again: true }))],
+  ["grapple.ts, a creature's own escape", `${"Goblin"}: escape the grapple`, creatureCheck({}, checkSaid("escape_grapple"))],
+  ["grappler-pin.ts, a pin", viaHelper(`${"Aria"}: Athletics to pin ${"Goblin"}`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("pin", { of: GOBLIN_SAVES, named: true }))],
+  ["grappler-pin.ts, a pin rolled again", viaHelper(`${"Aria"}: Athletics to pin ${"Goblin"}, rolled again`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("pin", { of: GOBLIN_SAVES, named: true, again: true }))],
+  ["grappler-pin.ts, the creature's side", `${"Goblin"}: contest against the pin`, creatureCheck({}, checkSaid("against_pin"))],
+  ["grappler-pin.ts, the creature's side rolled again", `${"Goblin"}: contest against the pin, rolled again`, creatureCheck({}, checkSaid("against_pin", { again: true }))],
+  ["improvise.ts, by a skill", viaHelper(`${"Aria"}: ${improvised({ skill: "athletics" })} to improvise`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("improvise", { named: true }))],
+  ["improvise.ts, by a bare ability", viaHelper(`${"Aria"}: ${improvised({ ability: "str" })} to improvise`, "str"), characterCheck({ ability: "str" }, checkSaid("improvise", { named: true }))],
+  ["improvise.ts, against a creature", viaHelper(`${"Aria"}: ${improvised({ skill: "athletics" })} to improvise against ${"Goblin"}`, "athletics"), characterCheck({ skill: "athletics" }, checkSaid("improvise_against", { of: GOBLIN_SAVES, named: true }))],
+  ["jump-move.ts, landing a jump", viaHelper(`${"Aria"}: Acrobatics to land the jump (DC 10)`, "acrobatics"), characterCheck({ skill: "acrobatics" }, checkSaid("land_jump", { dc: 10, named: true }))],
+  ["manacles.ts, picking the lock on another character", viaHelper(`${"Aria"}: DEX check with thieves' tools to pick the manacles on ${"Borin"}`, "dex"), characterCheck({ ability: "dex" }, checkSaid("pick_manacles", { of: BORIN, named: true }))],
+  ["manacles.ts, slipping out", viaHelper(`${"Aria"}: ${"dex".toUpperCase()} check to ${"slip"} the manacles`, "dex"), characterCheck({ ability: "dex" }, checkSaid("slip_manacles", { named: true }))],
+  ["manacles.ts, breaking them", viaHelper(`${"Aria"}: ${"str".toUpperCase()} check to ${"break"} the manacles`, "str"), characterCheck({ ability: "str" }, checkSaid("break_manacles", { named: true }))],
+  ["manacles.ts, a creature breaking them", `${"Goblin"}: ${"str".toUpperCase()} check to ${"break"} the manacles`, creatureCheck({ ability: "str" }, checkSaid("break_manacles"))],
+  ["net-hold.ts, a character in a net", viaHelper(`${"Aria"}: STR check to break free of the net`, "str"), characterCheck({ ability: "str" }, checkSaid("net", { named: true }))],
+  ["net-hold.ts, a creature in a net", `${"Goblin"}: STR check to break free of the net`, creatureCheck({ ability: "str" }, checkSaid("net"))],
+  ["trap-escape.ts, a character a trap holds", viaHelper(`${"Aria"}: ${"str".toUpperCase()} check to break free of the ${"Bear Trap"}`, "str"), characterCheck({ ability: "str" }, checkSaid("break_free_the", { from: trapUsed("Bear Trap"), named: true }))],
+  ["enemy-trap.ts, a creature a trap holds", `${"Goblin"}: ${"str".toUpperCase()} check to break free of the ${"Bear Trap"}`, creatureCheck({ ability: "str" }, checkSaid("break_free_the", { from: trapUsed("Bear Trap") }))],
+  ["creature-hold.ts, a character a creature's hold restrains", viaHelper(`${"Aria"}: ${"str".toUpperCase()} check to break free of the ${"webbing"}`, "str"), characterCheck({ ability: "str" }, checkSaid("break_free_the", { from: namedUsed("webbing"), named: true }))],
+  ["creature-hold.ts, a creature it restrains", `${"Goblin"}: ${"str".toUpperCase()} check to break free of the ${"webbing"}`, creatureCheck({ ability: "str" }, checkSaid("break_free_the", { from: namedUsed("webbing") }))],
+  ["spell-escape.ts, a character a spell holds", viaHelper(`${"Aria"}: ${"str".toUpperCase()} check to break free of ${"Web"}`, "str"), characterCheck({ ability: "str" }, checkSaid("break_free", { from: "Web", named: true }))],
+  ["spell-escape.ts, a creature a spell holds", `${"Goblin"}: breaking free of ${"Web"}`, creatureCheck({}, checkSaid("breaking_free", { from: "Web" }))],
+  ["gear-weapon-hit.ts, a character putting out the flames", viaHelper(`${"Aria"}: DEX check to put out the alchemist's fire (DC ${10})`, "dex"), characterCheck({ ability: "dex" }, checkSaid("put_out", { dc: 10, named: true }))],
+  ["gear-weapon-hit.ts, a creature putting them out", `${"Goblin"}: DEX check to put out the alchemist's fire (DC ${10})`, creatureCheck({ ability: "dex" }, checkSaid("put_out", { dc: 10 }))],
+  ["object-actions.ts, a search by Perception", viaHelper(`${"Aria"}: Search (${true ? "Perception" : "Investigation"})`, "perception"), characterCheck({ skill: "perception" }, checkSaid("search", { named: true }))],
+  ["object-actions.ts, a search by Investigation", viaHelper(`${"Aria"}: Search (${false ? "Perception" : "Investigation"})`, "investigation"), characterCheck({ skill: "investigation" }, checkSaid("search", { named: true }))],
+  ["sword-wounding.ts, closing a creature's wounds", viaHelper(`${"Aria"}: Medicine to close ${"Goblin"}'s wounds`, "medicine"), characterCheck({ skill: "medicine" }, checkSaid("close_wounds", { of: GOBLIN_SAVES, named: true }))],
+  ["reaction-spells.ts, a character's Counterspell", viaHelper(`${"Aria"}: Counterspell against ${"Fireball"}`, "int"), characterCheck({ ability: "int" }, checkSaid("counterspell", { from: "Fireball", named: true }))],
+  ["enemy-reactions.ts, a creature's Counterspell", `${"Goblin"}: Counterspell against ${"Fireball"} (${"int".toUpperCase()} check, DC ${13})`, creatureCheck({ ability: "int" }, checkSaid("counterspell_dc", { from: "Fireball", dc: 13 }))],
+  ["dispel.ts, the check to dispel a spell", viaHelper(`Check to dispel ${"Bless"}`, "wis"), characterCheck({ ability: "wis" }, checkSaid("dispel", { from: "Bless" }))],
+  ["roll-gates.ts, a character's side of a contest, by a skill", viaHelper(`${"Aria"}: ${"Insight"} (contest)`, "insight"), characterCheck({ skill: "insight" }, checkSaid(true ? "contest" : "contest_ability", { named: true }))],
+  ["roll-gates.ts, the same by a bare ability", viaHelper(`${"Aria"}: ${"str".toUpperCase()} (contest)`, "str"), characterCheck({ ability: "str" }, checkSaid(false ? "contest" : "contest_ability", { named: true }))],
+  ["roll-gates.ts, a creature's side, by a skill", `${"Goblin"}: ${"Sleight of Hand"} (contest)`.slice(0, 200), saidCheckParts(checkParts({ skill: "sleight_of_hand" }), checkSaid("contest"), { kind: "enemy", id: GOBLIN.id, name: GOBLIN.displayName })],
+  ["roll-gates.ts, a creature's side, by a bare ability", `${"Goblin"}: ${"str".toUpperCase()} (contest)`.slice(0, 200), saidCheckParts(checkParts({ ability: "str" }), checkSaid("contest_ability"), { kind: "enemy", id: GOBLIN.id, name: GOBLIN.displayName })],
+  ["roll-gates.ts, a monster named out of a fight", `${"Owlbear"}: ${"Perception"} (contest)`.slice(0, 200), saidCheckParts(checkParts({ skill: "perception" }), checkSaid("contest"), { kind: "enemy", name: "Owlbear" })],
+  ["scene-tools.ts, a scene's check under the GM's own title", viaHelper(`${"Storm the gate"}${" (through the sewers)"}`.slice(0, 80), "sleight_of_hand"), characterCheck({ skill: "sleight_of_hand" }, checkSaid("named", { from: namedUsed(`${"Storm the gate"}${" (through the sewers)"}`.slice(0, 80)) }))],
+];
+
+test("each check a tool rolls stores the sentence its site wrote by hand before, word for word", () => {
+  assert.equal(CHECK_SITES.length, 49);
+  for (const [site, before, parts] of CHECK_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    const kind = checkKind(parts);
+    const label = kind === "ability_check" ? "Ability check" : "Skill check";
+    const roll = { kind, detail: rollSentence({ parts }), attacker: null, parts };
+    // A card shows a skill's id with its underscores as spaces, as it did.
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · ${label} (${before.replaceAll("_", " ")})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // Every sentence of the table is held by a site above.
+  const said = new Set(CHECK_SITES.map(([, , parts]) => parts.check.say));
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !said.has(id)), []);
+  // A skill the list does not have (the helper's fallback for an unknown
+  // skill) is said as it was handed, and its id is what was handed too.
+  assert.equal(rollSentence({ parts: characterCheck({ skill: "lockpicking" }, checkSaid("improvise", { named: true })) }), viaHelper(`${"Aria"}: ${"lockpicking"} to improvise`, "lockpicking"));
+  // A worded check is stored whole: the helper kept 120 characters.
+  const long = "A long title for a scene ".repeat(6).trim();
+  assert.equal(rollSentence({ parts: characterCheck({ skill: "stealth" }, checkSaid("named", { from: namedUsed(long) })) }), `${long}: stealth`);
+});
+
+test("a check a tool rolls keeps what a rule reads back of it, read by its fields or by its old sentence", () => {
+  for (const [site, before, parts] of CHECK_SITES) {
+    const stored = { detail: before, parts };
+    const used = parts.used;
+    assert.equal(rollSkill(stored), used?.kind === "skill" ? used.key : null, site);
+    assert.equal(rollAbility(stored), used?.kind === "ability" ? used.key : null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(parts.purpose, undefined, site);
+  }
+  // What the resolver says of a character's check is kept whole beside the
+  // check's words: its skill, as the door stored it before.
+  assert.deepEqual(characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true })), { used: { kind: "skill", key: "stealth", name: "Stealth" }, check: { say: "hide", who: ARIA_STRUCK, tail: true }, worded: CHECK_WORDS_VERSION });
+  // A creature's side that takes the better of two skills names neither.
+  assert.deepEqual(creatureCheck({}, checkSaid("against_shove")), { check: { say: "against_shove", who: GOBLIN_SAVES }, worded: CHECK_WORDS_VERSION });
+  assert.deepEqual(creatureCheck({ ability: "str" }, checkSaid("net")), { used: { kind: "ability", key: "str", name: "Strength" }, check: { say: "net", who: GOBLIN_SAVES }, worded: CHECK_WORDS_VERSION });
+});
+
+test("every check is the fifth version of the words, which no earlier reader has", () => {
+  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION], [1, 2, 3, 4, 5]);
+  for (const [site, , parts] of CHECK_SITES) {
+    assert.equal(parts.worded, CHECK_WORDS_VERSION, site);
+    assert.equal(makesWords(parts), true, site);
+  }
+  // A build that does not know a version shows the stored sentence.
+  const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: CHECK_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  // A sentence this build does not know (a newer server's row) is said as
+  // the check's name, with what the fields say around it.
+  assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
+});
+
+test("a French table reads the checks a tool rolls in French, a skill by the name a French sheet shows", () => {
+  const SKILLS = JSON.parse(readFileSync(new URL("../src/lib/srd/skills.json", import.meta.url), "utf8")).skills;
+  const skill = (id) => SKILLS.find((entry) => entry.id === id).fr;
+  for (const entry of SKILLS) {
+    assert.equal(typeof entry.fr, "string", `${entry.id} has a French name`);
+  }
+  const [str, dex, int, wis] = ["STR", "DEX", "INT", "WIS"].map((code) => translate("fr", code));
+  const web = contentName("spells", "Web", "fr");
+  const fireball = contentName("spells", "Fireball", "fr");
+  assert.notEqual(web, "Web");
+  const read = (site) => rollWords(fr, CHECK_SITES.find(([name]) => name === site)[2]);
+  assert.equal(read("combat-actions.ts, hiding"), `Aria : ${skill("stealth")} pour se cacher : ${skill("stealth")}`);
+  assert.equal(read("combat-actions.ts, a shove"), `Aria : ${skill("athletics")} pour bousculer Goblin : ${skill("athletics")}`);
+  assert.equal(read("combat-actions.ts, a shove rolled again"), `Aria : ${skill("athletics")} pour bousculer Goblin, relancé : ${skill("athletics")}`);
+  assert.equal(read("combat-actions.ts, the creature's side of a grapple"), "Goblin : test opposé à l’empoignade");
+  assert.equal(read("grapple.ts, an escape against a creature's printed number"), `Aria : ${skill("acrobatics")} pour se libérer de l’empoignade de Goblin (DD 13) : ${skill("acrobatics")}`);
+  assert.equal(read("grapple.ts, a creature holding on, rolled again"), `Goblin : ${skill("athletics")} pour maintenir l’empoignade, relancé`);
+  assert.equal(read("grapple.ts, a creature's own escape"), "Goblin : se libérer de l’empoignade");
+  assert.equal(read("grappler-pin.ts, a pin"), `Aria : ${skill("athletics")} pour immobiliser Goblin : ${skill("athletics")}`);
+  assert.equal(read("improvise.ts, by a bare ability"), `Aria : ${translate("fr", "Strength")} pour improviser : ${str}`);
+  assert.equal(read("jump-move.ts, landing a jump"), `Aria : ${skill("acrobatics")} pour réussir la réception du saut (DD 10) : ${skill("acrobatics")}`);
+  assert.equal(read("manacles.ts, picking the lock on another character"), `Aria : test de ${dex} avec des outils de voleur pour crocheter les menottes de Borin : ${dex}`);
+  assert.equal(read("manacles.ts, a creature breaking them"), `Goblin : test de ${str} pour briser les menottes`);
+  assert.equal(read("net-hold.ts, a creature in a net"), `Goblin : test de ${str} pour se libérer du filet`);
+  assert.equal(read("enemy-trap.ts, a creature a trap holds"), `Goblin : test de ${str} pour se libérer de Bear Trap`);
+  assert.equal(read("spell-escape.ts, a character a spell holds"), `Aria : test de ${str} pour se libérer de ${web} : ${str}`);
+  assert.equal(read("spell-escape.ts, a creature a spell holds"), `Goblin : se libère de ${web}`);
+  assert.equal(read("gear-weapon-hit.ts, a creature putting them out"), `Goblin : test de ${dex} pour éteindre le feu grégeois (DD 10)`);
+  assert.equal(read("object-actions.ts, a search by Investigation"), `Aria : Chercher (${skill("investigation")}) : ${skill("investigation")}`);
+  assert.equal(read("sword-wounding.ts, closing a creature's wounds"), `Aria : ${skill("medicine")} pour refermer les plaies de Goblin : ${skill("medicine")}`);
+  assert.equal(read("reaction-spells.ts, a character's Counterspell"), `Aria : Contresort contre ${fireball} : ${int}`);
+  assert.equal(read("enemy-reactions.ts, a creature's Counterspell"), `Goblin : Contresort contre ${fireball} (test de ${int}, DD 13)`);
+  assert.equal(read("dispel.ts, the check to dispel a spell"), `Test pour dissiper ${contentName("spells", "Bless", "fr")} : ${wis}`);
+  assert.equal(read("roll-gates.ts, a creature's side, by a skill"), `Goblin : ${skill("sleight_of_hand")} (test opposé)`);
+  assert.equal(read("roll-gates.ts, a creature's side, by a bare ability"), `Goblin : ${str} (test opposé)`);
+  // A GM's own words are shown as written; only the skill after them is not.
+  assert.equal(read("scene-tools.ts, a scene's check under the GM's own title"), `Storm the gate (through the sewers) : ${skill("sleight_of_hand")}`);
+  // The card: French has no underscores to turn into spaces, and none is lost.
+  const hide = CHECK_SITES[0][2];
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: rollSentence({ parts: hide }), attacker: null, parts: hide }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria : ${skill("stealth")} pour se cacher : ${skill("stealth")})`);
+  // Dice rolled at the table.
+  assert.equal(rollWords(fr, atDoor(hide, true)), `Aria : ${skill("stealth")} pour se cacher : ${skill("stealth")} (${translate("fr", "physical", { context: "roll.dice" })})`);
+});
+
+test("a Spanish table reads the checks a tool rolls in Spanish, with a skill and a spell by their English names", () => {
+  const [str, dex, int] = ["STR", "DEX", "INT"].map((code) => translate("es", code));
+  const read = (site) => rollWords(es, CHECK_SITES.find(([name]) => name === site)[2]);
+  assert.equal(read("combat-actions.ts, hiding"), "Aria: Stealth para esconderse: Stealth");
+  assert.equal(read("combat-actions.ts, a shove rolled again"), "Aria: Athletics para empujar a Goblin, repetida: Athletics");
+  assert.equal(read("combat-actions.ts, the creature's side of a shove"), "Goblin: prueba enfrentada contra el empujón");
+  assert.equal(read("grapple.ts, an escape against a creature's printed number"), "Aria: Acrobatics para zafarse del agarre de Goblin (CD 13): Acrobatics");
+  assert.equal(read("improvise.ts, by a bare ability"), `Aria: ${translate("es", "Strength")} para improvisar: ${str}`);
+  assert.equal(read("manacles.ts, picking the lock on another character"), `Aria: prueba de ${dex} con herramientas de ladrón para abrir los grilletes de Borin: ${dex}`);
+  assert.equal(read("net-hold.ts, a creature in a net"), `Goblin: prueba de ${str} para liberarse de la red`);
+  assert.equal(read("spell-escape.ts, a creature a spell holds"), "Goblin: se libera de Web");
+  assert.equal(read("enemy-reactions.ts, a creature's Counterspell"), `Goblin: Contrahechizo contra Fireball (prueba de ${int}, CD 13)`);
+  assert.equal(read("roll-gates.ts, a creature's side, by a skill"), "Goblin: Sleight of Hand (prueba enfrentada)");
+});
+
+test("every sentence a check says has its line in French and in Spanish", () => {
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  // A GM's own words are no sentence of the engine's, and have no line.
+  const sentences = [...Object.entries(CHECK_WORDS).filter(([id]) => id !== "named").map(([, sentence]) => sentence), "{words}, rolled again", "{words}: {id}"];
+  assert.equal(CHECK_WORDS.named, "{source}");
+  for (const sentence of sentences) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[sentence];
+      assert.equal(typeof line, "string", `${sentence}, in ${locale}`);
+      // Each slot the English has is in the line, and no other.
+      const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+      assert.deepEqual(slots(line), slots(sentence), `${sentence}, in ${locale}`);
+    }
+  }
+});
+
+test("a creature kept from the table that a check names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const sent = (parts, names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind: checkKind(parts), detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  // Whom a shove is against: the hidden creature, and a seen one whose name
+  // holds its name.
+  const shoves = (foe) => sent(characterCheck({ skill: "athletics" }, checkSaid("shove", { of: foeTarget(foe), named: true })));
+  assert.deepEqual(shoves(bandit).parts.check.of, { kind: "unseen" });
+  assert.equal(shoves(bandit).detail, "Aria: Athletics to shove someone unseen: athletics");
+  assert.equal(JSON.stringify(shoves(bandit)).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+  assert.equal(JSON.stringify(shoves(bandit)).includes("Bandit"), false, "the hidden creature's name rode the roll");
+  assert.equal(shoves(captain).detail, "Aria: Athletics to shove Bandit Captain: athletics");
+  assert.deepEqual(shoves(captain).parts.check.of, foeTarget(captain));
+  assert.equal(rollCardLabel(fr, shoves(bandit), "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria : Athlétisme pour bousculer quelqu’un hors de vue : Athlétisme)`);
+  // Whose grapple a character escapes.
+  const escapes = (foe) => sent(characterCheck({ skill: "athletics" }, checkSaid("escape_from", { of: foeTarget(foe), dc: 13, named: true })));
+  assert.equal(escapes(bandit).detail, "Aria: athletics to escape someone unseen's grapple (DC 13): athletics");
+  assert.equal(escapes(captain).detail, "Aria: athletics to escape Bandit Captain's grapple (DC 13): athletics");
+  // A hidden creature that rolls: it opens the sentence.
+  const strains = (foe) => sent(foeCheckParts(foe, { ability: "str" }, checkSaid("net")));
+  assert.deepEqual(strains(bandit).parts.check.who, { kind: "unseen" });
+  assert.equal(strains(bandit).detail, "Someone unseen: STR check to break free of the net");
+  assert.equal(JSON.stringify(strains(bandit)).includes("bandit-1"), false);
+  assert.equal(strains(captain).detail, "Bandit Captain: STR check to break free of the net");
+  assert.equal(rollCardLabel(fr, strains(bandit), undefined), `${translate("fr", "Ability check")} (Quelqu’un hors de vue : test de FOR pour se libérer du filet)`);
+  // A trap or a hold a GM named after it is read as any text is, and never
+  // opens the sentence.
+  const snared = sent(characterCheck({ ability: "str" }, checkSaid("break_free_the", { from: trapUsed("Bandit's snare"), named: true })));
+  assert.equal(snared.detail, "Aria: STR check to break free of the someone unseen's snare: str");
+  assert.equal(snared.parts.check.from.name, "someone unseen's snare");
+  // A scene a GM named after it.
+  const scene = sent(characterCheck({ skill: "stealth" }, checkSaid("named", { from: namedUsed("Bandit camp (quietly)") })));
+  assert.equal(scene.detail, "Someone unseen camp (quietly): stealth");
+  // The check's own id stays whatever a creature is called: with a creature
+  // named "Stealth" or "Str" kept from the table, the check is still said.
+  const stealth = sent(characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true })), ["Stealth"], new Set(["s-1"]));
+  assert.equal(stealth.detail, "Aria: Stealth to hide: stealth");
+  assert.equal(stealth.parts.used.key, "stealth");
+  const strength = sent(foeCheckParts(captain, { ability: "str" }, checkSaid("net")), ["Str"], new Set(["s-1"]));
+  assert.equal(strength.detail, "Bandit Captain: STR check to break free of the net");
+  // A monster named out of a fight has no id: it is hidden when its name is,
+  // whole, a hidden creature's, and never for a name inside its own.
+  const contests = (name) => sent(saidCheckParts(checkParts({ skill: "perception" }), checkSaid("contest"), { kind: "enemy", name }));
+  assert.equal(contests("Bandit").detail, "Someone unseen: Perception (contest)");
+  assert.equal(contests("Bandit Captain").detail, "Bandit Captain: Perception (contest)");
+});
+
+test("the waiting card of a check a tool rolls is sent the fields that make its words", () => {
+  const kept = characterCheck({ skill: "athletics" }, checkSaid("escape_from", { of: GOBLIN_SAVES, dc: 13, named: true }));
+  const sent = wordParts(kept);
+  assert.deepEqual(sent, { used: { kind: "skill", key: "athletics", name: "Athletics" }, check: { say: "escape_from", of: { kind: "enemy", name: "Goblin" }, who: { kind: "sheet", name: "Aria" }, dc: 13, tail: true }, worded: CHECK_WORDS_VERSION });
+  const pending = { kind: "skill_check", detail: rollSentence({ parts: kept }), reason: rollSentence({ parts: kept }), parts: sent };
+  assert.equal(pendingWords(en, pending), "Aria: athletics to escape Goblin's grapple (DC 13): athletics");
+  assert.equal(pendingWords(fr, pending), "Aria : Athlétisme pour se libérer de l’empoignade de Goblin (DD 13) : Athlétisme");
+  assert.equal(pendingReason(fr, pending, true), "");
 });
 
 console.log(`\n${passed} roll words tests passed`);

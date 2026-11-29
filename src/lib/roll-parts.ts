@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, isDamageNote, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, isDamageNote, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -103,9 +103,21 @@ export type RollNote = { engine: RollNoteId } | { typed: string };
 // stay on.
 export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget };
 
+// A check's own words (roll-words.ts CHECK_WORDS), for a check a tool rolls
+// inside itself: how it is said, by the id of one of the engine's sentences;
+// what it is against, whose that is and who rolls it, as a save says them
+// (a creature named alone is the source itself: "to shove Goblin"). `dc` is
+// the number the sentence says, where it says one. `again`: a side of a
+// contest thrown a second time. `tail`: the skill's or the ability's id
+// written after the sentence, as the helper every character's check goes
+// through writes it (src/lib/dm/contest-roll.ts). The check itself stays
+// what was used, as a rule reads it back (rollSkill, rollAbility).
+export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; who?: RollTarget; dc?: number; again?: true; tail?: true };
+
 export type RollParts = {
   used?: RollUsed;
   save?: RollSave;
+  check?: RollCheck;
   targets?: RollTarget[];
   // One creature struck ("Club vs Aria") or everyone an area caught
   // ("Fireball on Goblin 1, Goblin 2"). "vs" where it is left out.
@@ -133,7 +145,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -310,6 +322,41 @@ export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarge
 // the features say theirs in fields: one note, shown as written.
 export function deathSaveParts(rode: readonly string[]): WordedParts {
   return forcedSaveParts({}, saveSaid("death", null, { notes: rode.length ? [{ typed: rode.join("; ") }] : [] }), null);
+}
+
+// What a site says of a check it rolls inside a tool, for the door that
+// rolls it (src/lib/dm/contest-roll.ts rollCharacterCheck, and a creature's
+// doors beside it): how it is said, what it is against and whose that is.
+// `named`: a character's check whose sentence names the character in front;
+// a creature's always does, so its door says so itself.
+export type CheckSaid = { say: RollCheckId; from?: RollUsed; of?: NamedTarget; dc?: number; again?: boolean; named?: boolean };
+
+// The same, built: `from` a spell by the name it was cast under, or what the
+// site says it is (trapUsed, actionUsed, namedUsed).
+export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | null; of?: NamedTarget | null; dc?: number | null; again?: boolean; named?: boolean } = {}): CheckSaid {
+  return { say, ...(more.from ? { from: castUsed(more.from) } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}), ...(more.again ? { again: true } : {}), ...(more.named ? { named: true } : {}) };
+}
+
+// The parts of a check that says its words in fields: `base` is what a rule
+// reads back of it (checkParts: its skill or its ability; nothing where a
+// creature's roll is the better of two skills), `who` its roller where the
+// sentence names them, `tail` whether its id is written after the sentence.
+// The fifth version of the words, since no earlier reader has a check's.
+export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
+  const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}) };
+  return { ...base, check, worded: CHECK_WORDS_VERSION };
+}
+
+// The same check with its roller named in front: a character fighting the
+// party, whose check a creature's door hands on to the character's.
+export function namedCheck(said: CheckSaid): CheckSaid {
+  return { ...said, named: true };
+}
+
+// A creature's check, said in fields: by its skill or its ability where the
+// roll is one (`check`), and always with the creature named in front.
+export function foeCheckParts(foe: { id: string; displayName: string; slug?: string }, check: { skill?: string | null; ability?: Ability | null }, said: CheckSaid): WordedParts {
+  return saidCheckParts(checkParts(check), said, foeTarget(foe));
 }
 
 // A damage type as a note, where a roll says one ("Fireball (fire) on ..."):

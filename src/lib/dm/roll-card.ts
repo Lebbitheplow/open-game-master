@@ -281,6 +281,21 @@ export function dmRoll(
   return outcome;
 }
 
+// The same for a roll that says its words in fields (issue #1064,
+// src/lib/roll-parts.ts): a creature's check, whose site writes no sentence.
+export function wordedDmRoll(
+  campaignId: string,
+  turn: DmTurn | null,
+  kind: Exclude<RollKind, "attack" | "damage">,
+  parts: WordedParts,
+  expression: string,
+  purpose?: RollTag,
+) {
+  const outcome = rollExpression(expression, undefined, { purpose });
+  recordRoll({ campaignId, characterId: null, requestedBy: "dm", kind, parts, result: outcome, visibility: "dm", turn, landing: null, send: false });
+  return outcome;
+}
+
 // A roll that is a storyteller secret (issue 503: a recruiter's Persuasion,
 // a pact member's Deception, a player's secret action): stored "secret", so
 // only the storyteller and the player whose character it is for ever read

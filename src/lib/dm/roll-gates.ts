@@ -19,6 +19,7 @@ import { authoredStealthAtNormal, type AuthoredSheet } from "@/lib/srd/authored-
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkParts, checkSaid, saidCheckParts } from "@/lib/roll-parts";
 import { observersDisadvantaged } from "@/lib/dm/genre-cc-a-checks";
 import { charmedBy } from "@/lib/dm/enemy-profile";
 import { getSheetById } from "@/lib/db/sheets";
@@ -187,7 +188,7 @@ export function rollContest(
       campaign,
       asSheet,
       { ...(theirs ? { skill: theirs } : { ability }), ...(charmer && input.roller ? { charmedTarget: input.roller.name } : {}), ...(hardToCatch ? { advantage: "disadvantage" as const } : {}) },
-      `${opponent.name}: ${label} (contest)`,
+      checkSaid(theirs ? "contest" : "contest_ability", { named: true }),
       turn,
     );
     const total = checked.autoFailed ? 0 : checked.total;
@@ -221,7 +222,9 @@ export function rollContest(
       characterId: null,
       requestedBy: "dm",
       kind: "skill_check",
-      detail: `${opponent.name}: ${label} (contest)`.slice(0, 200),
+      // A creature of the fight by its id; a monster named out of one by its
+      // name alone.
+      parts: saidCheckParts(checkParts(theirs ? { skill: theirs } : { ability }), checkSaid(theirs ? "contest" : "contest_ability"), { kind: "enemy", ...(opponent.enemyId ? { id: opponent.enemyId } : {}), name: opponent.name }),
       ...(advantage === "none" ? {} : { advantage }),
       result: outcome,
       visibility: "dm",

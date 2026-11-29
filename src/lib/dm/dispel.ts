@@ -15,6 +15,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { publishPersisted } from "@/lib/events";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid } from "@/lib/roll-parts";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { MECH_OVERRIDES } from "@/lib/srd/spell-mechanics";
 import { applyDmMutation } from "@/lib/dm/mutations";
@@ -188,7 +189,7 @@ export function handleDispelMagic(
     const dc = 10 + level;
     // An ability check like any other (src/lib/dm/contest-roll.ts): Jack of
     // All Trades, Guidance, exhaustion, a held die and Lucky ride it.
-    const outcome = rollCharacterCheck(campaign, caster, { ability, dc, spell: "Dispel Magic" }, `Check to dispel ${entry.spell}`, turn);
+    const outcome = rollCharacterCheck(campaign, caster, { ability, dc, spell: "Dispel Magic" }, checkSaid("dispel", { from: entry.spell }), turn);
     if (!outcome.autoFailed && outcome.total >= dc) {
       ended.push(...entry.conditions);
       endedKeys.add(entry.key);
