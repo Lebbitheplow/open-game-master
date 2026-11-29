@@ -51,14 +51,14 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, foeCheckParts, foeTarget, forcedSaveParts, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
 const { CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, isAskedSave, isLaterCheck, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, FEATURE_WORDS_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -281,7 +281,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: ASKED_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: FEATURE_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -738,8 +738,8 @@ test("a hidden creature a creature attacks is \"someone unseen\" to a seat not o
 test("an engine's note is one of the engine's own, by its id; a typed note is shown as written; a roll says more than one in order", () => {
   // The first family's two, the second's two, the thirteen damage types, and
   // the third family's: a second burn, a save made again when hurt, and the
-  // seven rays of a Prismatic Spray.
-  assert.deepEqual(Object.keys(ROLL_NOTES).sort(), ["crit", "half_on_miss", "opportunity", "rider", ...DAMAGE_TYPES, "second_burn", "hurt", "red", "orange", "yellow", "green", "blue", "indigo", "violet"].sort());
+  // seven rays of a Prismatic Spray; and what failing a feature's save does.
+  assert.deepEqual(Object.keys(ROLL_NOTES).sort(), ["crit", "half_on_miss", "opportunity", "rider", ...DAMAGE_TYPES, "second_burn", "hurt", "red", "orange", "yellow", "green", "blue", "indigo", "violet", "banished"].sort());
   const base = attackParts(longsword, foeTarget(GOBLIN));
   assert.equal(rollWords(en, { ...base, notes: [{ typed: "from the rafters" }] }), "Longsword (from the rafters) vs Goblin");
   // A person's words are theirs: the dictionary is not asked, even for a
@@ -1038,7 +1038,7 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 });
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
-  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "asked", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "saddle", "stay_on", "swallowed", "violet_ray", "vs"]);
+  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "asked", "aura", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "rerolled", "saddle", "shot", "stay_on", "swallowed", "violet_ray", "vs", "whole", "with"]);
   // Every one has its French and its Spanish, so none reads half translated.
   // A save asked for by name is its ability's id alone: one slot, with no
   // word of its own to put into a language.
@@ -1308,7 +1308,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1534,9 +1534,10 @@ test("each check a tool rolls stores the sentence its site wrote by hand before,
     assert.equal(rollChronicleLead(en, roll, undefined), before, site);
   }
   // Every sentence of the fifth version is held by a site above; the ones
-  // added since are held by the sites of the rolls asked for by name, below.
+  // added since are held by the sites of the rolls asked for by name and of
+  // a feature's checks, below.
   const said = new Set(CHECK_SITES.map(([, , parts]) => parts.check.say));
-  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !isLaterCheck({ say: id }) && !said.has(id)), []);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !isLaterCheck({ say: id }) && !isFeatureCheck({ say: id }) && !said.has(id)), []);
   // A skill the list does not have (the helper's fallback for an unknown
   // skill) is said as it was handed, and its id is what was handed too.
   assert.equal(rollSentence({ parts: characterCheck({ skill: "lockpicking" }, checkSaid("improvise", { named: true })) }), viaHelper(`${"Aria"}: ${"lockpicking"} to improvise`, "lockpicking"));
@@ -1574,7 +1575,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1643,12 +1644,14 @@ test("every sentence a check says has its line in French and in Spanish", () => 
   const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
   // A GM's own words are no sentence of the engine's, and have no line; nor
   // has a sentence that is one slot alone (a roll asked for by name, said by
-  // its id), which has no word of its own to put into a language.
+  // its id; a check a feature rolls under its own name), which has no word of
+  // its own to put into a language.
   const slotAlone = (sentence) => /^\{[a-z]+\}$/.test(sentence);
   const sentences = [...Object.values(CHECK_WORDS).filter((sentence) => !slotAlone(sentence)), "{words}, rolled again", "{words}: {id}"];
-  assert.deepEqual(Object.entries(CHECK_WORDS).filter(([, sentence]) => slotAlone(sentence)).map(([id]) => id), ["named", "asked"]);
+  assert.deepEqual(Object.entries(CHECK_WORDS).filter(([, sentence]) => slotAlone(sentence)).map(([id]) => id), ["named", "asked", "feature"]);
   assert.equal(CHECK_WORDS.named, "{source}");
   assert.equal(CHECK_WORDS.asked, "{id}");
+  assert.equal(CHECK_WORDS.feature, "{source}");
   for (const sentence of sentences) {
     for (const [locale, messages] of Object.entries(catalogs)) {
       const line = messages[sentence];
@@ -1848,7 +1851,7 @@ test("a roll asked for by name keeps what a rule reads back of it, and the resol
 });
 
 test("a roll asked for by name is the sixth version of the words, and a check that says nothing new is still the fifth", () => {
-  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION, ASKED_WORDS_VERSION], [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION, ASKED_WORDS_VERSION, FEATURE_WORDS_VERSION], [1, 2, 3, 4, 5, 6, 7]);
   for (const [site, , parts] of ASKED_SITES) {
     assert.equal(parts.worded, ASKED_WORDS_VERSION, site);
     assert.equal(makesWords(parts), true, site);
@@ -1870,7 +1873,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2035,6 +2038,523 @@ test("the waiting card of a roll asked for by name is sent the fields that make 
   const ambush = ASKED_SITES.find(([site]) => site === "encounter-open.ts, the party lying in wait")[2];
   assert.equal(ambush.purpose, "surprise");
   assert.equal("purpose" in wordParts(ambush), false);
+});
+
+// ---- the fifth family, its first part: a feature's saves and checks ----
+
+// Most of the family is a creature's save against a feature, through the
+// creature's door (src/lib/dm/forced-save.ts rollEnemySave), which names the
+// creature in front: it is said as a cast's save is, with the feature by its
+// name where the spell was.
+const against = (feature, more) => saveSaid("against", featureUsed(feature), more);
+// A save a feature has its own character roll goes through one helper
+// (contest-roll.ts rollFeatureSave), which wrote the character and the
+// ability in front of its site's words and kept 120 characters of the whole.
+const viaFeatureSave = (ability, words) => `${"Aria"}: ${ability.toUpperCase()} save, ${words}`.slice(0, 120);
+// It names the character still, whatever its site says, and what the
+// resolver says the save resists rides beside its words.
+const featureSave = (ability, said, resists) => forcedSaveParts({ ...saveParts(ability), ...(resists ? { resists } : {}) }, said, ARIA_STRUCK);
+// The contest's site named each skill by its id with a capital, and its
+// creature's side went through the plain card (roll-card.ts rollCard), which
+// kept 120 characters.
+const skillLabel = (skill) => `${skill[0].toUpperCase()}${skill.slice(1)}`;
+const viaCard = (words) => words.slice(0, 120);
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, the parts it hands its door now, and the kind of its roll.
+const FEATURE_SITES = [
+  // A creature's save against a feature, by the feature's name.
+  ["ar-wbf-feat-doors.ts, Telekinetic's shove", `${"Goblin"}: STR save against Telekinetic`, creatureSave("str", against("Telekinetic")), "saving_throw"],
+  ["ar-wbf-warlock-ward.ts, an attacker against a warlock's ward", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Among the Dead"}`, creatureSave("wis", against("Among the Dead")), "saving_throw"],
+  ["ar-ws-alter-memories.ts, Alter Memories", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Alter Memories"}`, creatureSave("wis", against("Alter Memories")), "saving_throw"],
+  ["ar-ws-wild-surge.ts, a creature a surge's burst caught", `${"Goblin"}: ${"con".toUpperCase()} save against ${"Wild Magic Surge"}`, creatureSave("con", against("Wild Magic Surge")), "saving_throw"],
+  ["authored-reactions.ts, a reaction that sends a blow back", `${"Goblin"}: ${"dex".toUpperCase()} save against ${"Vigilant Rebuke"}`, creatureSave("dex", against("Vigilant Rebuke")), "saving_throw"],
+  ["authored-reactions.ts, a reaction that strikes back", `${"Goblin"}: ${"con".toUpperCase()} save against ${"Flashfire Litany"}`, creatureSave("con", against("Flashfire Litany")), "saving_throw"],
+  ["authored-reactions.ts, a reaction that lays a condition", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Beguiling Defenses"}`, creatureSave("wis", against("Beguiling Defenses")), "saving_throw"],
+  ["authored-reactions.ts, a reaction that turns an attack on another", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Instinctive Charm"}`, creatureSave("wis", against("Instinctive Charm")), "saving_throw"],
+  ["authored-spend-divine-clr.ts, Read Thoughts", `${"Goblin"}: WIS save against ${"Read Thoughts"}`, creatureSave("wis", against("Read Thoughts")), "saving_throw"],
+  ["authored-spend-effects.ts, a spend's own save", `${"Goblin"}: ${"dex".toUpperCase()} save against ${"The Burned Bridge"}`, creatureSave("dex", against("The Burned Bridge")), "saving_throw"],
+  ["authored-spend-effects.ts, the burst of a spend's buff", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Fury of the Small"}`, creatureSave("wis", against("Fury of the Small")), "saving_throw"],
+  ["authored-spend-effects.ts, a spend's area", `${"Goblin"}: ${"con".toUpperCase()} save against ${"Thunderous Roar"}`, creatureSave("con", against("Thunderous Roar")), "saving_throw"],
+  ["authored-spend-more.ts, a swarm's push", `${"Goblin"}: STR save against ${"Gathered Swarm"}`, creatureSave("str", against("Gathered Swarm")), "saving_throw"],
+  ["channel-fear.ts, a Channel Divinity that frightens", `${"Goblin"}: WIS save against ${"Abjure Enemy"}`, creatureSave("wis", against("Abjure Enemy")), "saving_throw"],
+  ["command-undead.ts, Control Undead", `${"Goblin"}: WIS save against Control Undead`, creatureSave("wis", against("Control Undead")), "saving_throw"],
+  ["counter-saves.ts, a counter's save", `${"Goblin"}: ${"dex".toUpperCase()} save against ${"Breath Weapon"}`, creatureSave("dex", against("Breath Weapon")), "saving_throw"],
+  ["death-strike.ts, Death Strike", `${"Goblin"}: CON save against Death Strike`, creatureSave("con", against("Death Strike")), "saving_throw"],
+  ["draconic-spends.ts, Draconic Presence", `${"Goblin"}: WIS save against Draconic Presence`, creatureSave("wis", against("Draconic Presence")), "saving_throw"],
+  ["feature-spends.ts, a turning beyond Turn Undead", `${"Goblin"}: WIS save against ${"Turn the Faithless"}`, creatureSave("wis", against("Turn the Faithless")), "saving_throw"],
+  ["genre-a-dark-fantasy-spends.ts, a brand on every foe", `${"Goblin"}: WIS save against ${"The Flame That Judges"}`, creatureSave("wis", against("The Flame That Judges")), "saving_throw"],
+  ["genre-b-kills.ts, a kill that frightens", `${"Goblin"}: WIS save against ${"Message Sent"}`, creatureSave("wis", against("Message Sent")), "saving_throw"],
+  ["genre-b-mystery-spends.ts, a medium's spend", `${"Goblin"}: ${"cha".toUpperCase()} save against ${"The Quiet Court"}`, creatureSave("cha", against("The Quiet Court")), "saving_throw"],
+  ["genre-b-post-apocalyptic-pack.ts, Coordinated Takedown", `${"Goblin"}: STR save against Coordinated Takedown`, creatureSave("str", against("Coordinated Takedown")), "saving_throw"],
+  ["genre-b-post-apocalyptic-pack.ts, Legend of the Pack", `${"Goblin"}: WIS save against Legend of the Pack`, creatureSave("wis", against("Legend of the Pack")), "saving_throw"],
+  ["mt-mr-dragon.ts, Explosive Fury", `${"Goblin"}: DEX save against Explosive Fury`, creatureSave("dex", against("Explosive Fury")), "saving_throw"],
+  ["mt-mr-dragon.ts, Aspect of the Wyrm", `${"Goblin"}: WIS save against Aspect of the Wyrm`, creatureSave("wis", against("Aspect of the Wyrm")), "saving_throw"],
+  ["mt-mr-spends.ts, a mind rent", `${"Goblin"}: WIS save against ${"Rend Mind"}`, creatureSave("wis", against("Rend Mind")), "saving_throw"],
+  ["mt-species-spends.ts, Necrotic Shroud", `${"Goblin"}: CHA save against Necrotic Shroud`, creatureSave("cha", against("Necrotic Shroud")), "saving_throw"],
+  ["srd-feature-spends.ts, Quivering Palm", `${"Goblin"}: CON save against Quivering Palm`, creatureSave("con", against("Quivering Palm")), "saving_throw"],
+  // A creature's save said another way, or against more than a name.
+  ["attack-blow.ts, a maneuver's rider, recorded by its site", `${"Goblin"}: ${"str".toUpperCase()} save vs ${"Trip Attack"}`, forcedSaveParts(saveParts("str"), saveSaid("vs", featureUsed("Trip Attack")), foeTarget(GOBLIN)), "saving_throw"],
+  ["aura-menace.ts, the aura a creature begins its turn in", `${"Goblin"}: ${"wis".toUpperCase()} save against ${"Aura of Menace"}'s aura`, creatureSave("wis", saveSaid("aura", featureUsed("Aura of Menace"))), "saving_throw"],
+  ["authored-mote.ts, a mote's burst", `${"Goblin"}: CON save against the mote's burst`, creatureSave("con", saveSaid("against", effectUsed("motes_burst"))), "saving_throw"],
+  ["mortal-bulwark.ts, Mortal Bulwark", `${"Goblin"}: CHA save against ${"Aria"}'s Mortal Bulwark (banished on a failure)`, creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK, notes: ["banished"] })), "saving_throw"],
+  ["mt-fb-arcane-shot.ts, an arcane shot", `${"Goblin"}: save against the ${"Grasping Arrow"}`, creatureSave("dex", saveSaid("shot", featureUsed("Grasping Arrow"))), "saving_throw"],
+  ["mt-fb-wild-surge.ts, shadowy tendrils", `${"Goblin"}: ${"con".toUpperCase()} save against ${"the tendrils"}`, creatureSave("con", saveSaid("against", effectUsed("tendrils"))), "saving_throw"],
+  ["mt-fb-wild-surge.ts, a spirit's burst", `${"Goblin"}: ${"dex".toUpperCase()} save against ${"the spirit's burst"}`, creatureSave("dex", saveSaid("against", effectUsed("spirits_burst"))), "saving_throw"],
+  ["mt-fb-wild-surge.ts, a bolt of light", `${"Goblin"}: ${"con".toUpperCase()} save against ${"the bolt of light"}`, creatureSave("con", saveSaid("against", effectUsed("bolt_of_light"))), "saving_throw"],
+  ["magic-users-nemesis.ts, Magic-User's Nemesis", `${"Goblin"}: WIS save against ${"Aria"}'s ${"Magic-User's Nemesis"}`, creatureSave("wis", against("Magic-User's Nemesis", { of: ARIA_STRUCK })), "saving_throw"],
+  ["srd-defenses.ts, Nature's Sanctuary", `${"Goblin"}: WIS save against ${"Aria"}'s Nature's Sanctuary`, creatureSave("wis", against("Nature's Sanctuary", { of: ARIA_STRUCK })), "saving_throw"],
+  ["spell-thief.ts, Spell Thief", `${"Goblin"}: ${ABILITY_NAMES.wis} save against ${"Aria"}'s Spell Thief`, creatureSave("wis", saveSaid("whole", featureUsed("Spell Thief"), { of: ARIA_STRUCK })), "saving_throw"],
+  // A character's saves.
+  ["ar-ws-wild-surge.ts, a friend a surge's burst caught", `${"Aria"}: ${"con".toUpperCase()} save against ${"Wild Magic Surge"}`, characterSave("con", against("Wild Magic Surge", { named: true })), "saving_throw"],
+  ["pc-damage.ts, Relentless Rage", viaFeatureSave("con", "Relentless Rage"), featureSave("con", saveSaid("with", featureUsed("Relentless Rage"))), "saving_throw"],
+  ["pc-damage.ts, Strength of the Grave", viaFeatureSave("cha", "Strength of the Grave"), featureSave("cha", saveSaid("with", featureUsed("Strength of the Grave"))), "saving_throw"],
+  ["feature-spends.ts, Indomitable", viaFeatureSave("wis", "Indomitable reroll"), featureSave("wis", saveSaid("rerolled", featureUsed("Indomitable")), "frightened"), "saving_throw"],
+  ["feature-spends.ts, Bulwark", viaFeatureSave("wis", "Bulwark reroll"), featureSave("wis", saveSaid("rerolled", featureUsed("Bulwark")), "frightened"), "saving_throw"],
+  ["authored-spend-more.ts, a spend that rolls the last failed save again", viaFeatureSave("dex", `${"Fanatical Focus"} reroll`), featureSave("dex", saveSaid("rerolled", featureUsed("Fanatical Focus"))), "saving_throw"],
+  ["genre-gh-horror-plays.ts, a play that rolls a failed save again", viaFeatureSave("wis", `${"Peer Review"} reroll`), featureSave("wis", saveSaid("rerolled", featureUsed("Peer Review")), "frightened"), "saving_throw"],
+  // The checks.
+  ["authored-spend-effects.ts, the character's side of a feature's contest", viaHelper(`${"Aria"}: ${skillLabel("insight")} against ${"Goblin"}'s ${skillLabel("deception")}`, "insight"), characterCheck({ skill: "insight" }, checkSaid("against_skill", { from: skillUsed("deception"), of: foeTarget(GOBLIN), named: true })), "skill_check"],
+  ["authored-spend-effects.ts, the creature's side of it", viaCard(`${"Goblin"}: ${skillLabel("deception")} against ${"Aria"}'s ${skillLabel("insight")}`), foeCheckParts(GOBLIN, { skill: "deception" }, checkSaid("against_skill", { from: skillUsed("insight"), of: ARIA_STRUCK })), "skill_check"],
+  ["genre-a-cyberpunk-spends.ts, a failed check rolled again by its skill", viaHelper(`${"Grease the Wheels"} reroll`, "persuasion"), characterCheck({ skill: "persuasion" }, checkSaid("rerolled", { from: featureUsed("Grease the Wheels") })), "skill_check"],
+  ["genre-a-cyberpunk-spends.ts, the same by bare Charisma", viaHelper(`${"Grease the Wheels"} reroll`, "cha"), characterCheck({ ability: "cha" }, checkSaid("rerolled", { from: featureUsed("Grease the Wheels") })), "ability_check"],
+  ["genre-cc-a-checks.ts, a failed check of a feature's skills rolled again", viaHelper(`${"Silver Tongue"} reroll`, "deception"), characterCheck({ skill: "deception" }, checkSaid("rerolled", { from: featureUsed("Silver Tongue") })), "skill_check"],
+  ["genre-gb-aeronaut.ts, Grapnel Ace", viaHelper("Grapnel Ace", "athletics"), characterCheck({ skill: "athletics" }, checkSaid("feature", { from: featureUsed("Grapnel Ace") })), "skill_check"],
+  ["genre-gh-horror-plays.ts, Rite of Severance", viaHelper("Rite of Severance: Wisdom, with advantage", "wis"), characterCheck({ ability: "wis" }, checkSaid("feature_advantage", { from: featureUsed("Rite of Severance") })), "ability_check"],
+];
+const featureSite = (site) => FEATURE_SITES.find(([name]) => name === site);
+// The engine's own names added with the family for what a feature's save is
+// against, and the save sentences and the note the third version of the
+// words has not.
+const FEATURE_EFFECT_IDS = ["motes_burst", "tendrils", "spirits_burst", "bolt_of_light"];
+
+test("each save and check of a feature stores the sentence its site wrote by hand before, word for word", () => {
+  // A row for each call that moved: the barbarian's surge by the three that
+  // go through its one helper, and the fixer's reroll by each arm of its
+  // line, a skill's and bare Charisma's.
+  assert.equal(FEATURE_SITES.length, 54);
+  assert.equal(new Set(FEATURE_SITES.map(([site]) => site)).size, 54);
+  for (const [site, before, parts, kind] of FEATURE_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    // A character's own roll may be on the player's own dice.
+    if ((parts.save ?? parts.check).who?.kind !== "enemy") {
+      assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    }
+    const roll = { kind, detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · ${KIND_LABELS[kind]} (${before})`, site);
+    assert.equal(rollCardLabel(en, roll, undefined), `${KIND_LABELS[kind]} (${before})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // A character fighting the party saves through the character's door, which
+  // the creature's hands the same words with the character named in front
+  // (forced-save.ts rollEnemySave): the sentence a creature's save says.
+  assert.equal(rollSentence({ parts: characterSave("wis", { ...against("Turn the Faithless"), named: true }) }), `${"Aria"}: WIS save against ${"Turn the Faithless"}`);
+  // The Swashbuckler's contest is the same two lines by other skills.
+  assert.equal(rollSentence({ parts: characterCheck({ skill: "persuasion" }, checkSaid("against_skill", { from: skillUsed("insight"), of: foeTarget(GOBLIN), named: true })) }), viaHelper(`${"Aria"}: ${skillLabel("persuasion")} against ${"Goblin"}'s ${skillLabel("insight")}`, "persuasion"));
+  assert.equal(rollSentence({ parts: foeCheckParts(GOBLIN, { skill: "insight" }, checkSaid("against_skill", { from: skillUsed("persuasion"), of: ARIA_STRUCK })) }), viaCard(`${"Goblin"}: ${skillLabel("insight")} against ${"Aria"}'s ${skillLabel("persuasion")}`));
+});
+
+test("every sentence, the note and the engine's names added with a feature's saves and checks are held by a site", () => {
+  const saves = FEATURE_SITES.filter(([, , parts]) => parts.save).map(([, , parts]) => parts);
+  const checks = FEATURE_SITES.filter(([, , parts]) => parts.check).map(([, , parts]) => parts);
+  assert.equal(saves.length, 47);
+  assert.equal(checks.length, 7);
+  assert.deepEqual(Object.keys(SAVE_WORDS).filter((id) => isFeatureSave({ say: id })), ["aura", "shot", "whole", "with", "rerolled"]);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isFeatureCheck({ say: id })), ["against_skill", "rerolled", "feature", "feature_advantage"]);
+  const savesSaid = new Set(saves.map((parts) => parts.save.say));
+  const checksSaid = new Set(checks.map((parts) => parts.check.say));
+  assert.deepEqual(Object.keys(SAVE_WORDS).filter((id) => isFeatureSave({ say: id }) && !savesSaid.has(id)), []);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isFeatureCheck({ say: id }) && !checksSaid.has(id)), []);
+  // The family's other saves say the two sentences a cast's save has.
+  assert.deepEqual([...savesSaid].filter((id) => !isFeatureSave({ say: id })).sort(), ["against", "vs"]);
+  // The one note, and the four names.
+  assert.deepEqual([...new Set(saves.flatMap((parts) => (parts.notes ?? []).map((note) => note.engine)))], ["banished"]);
+  assert.equal(ROLL_NOTES.banished, "banished on a failure");
+  const names = saves.map((parts) => parts.save.from).filter((from) => from.kind === "effect");
+  assert.deepEqual(names.map((from) => from.key), FEATURE_EFFECT_IDS);
+  assert.deepEqual(names.map((from) => from.name), ["the mote's burst", "the tendrils", "the spirit's burst", "the bolt of light"]);
+  for (const id of FEATURE_EFFECT_IDS) {
+    assert.deepEqual(effectUsed(id), { kind: "effect", key: id, name: ROLL_EFFECTS[id] });
+  }
+  // Every other save of the family is against a feature by its name.
+  assert.equal(saves.filter((parts) => parts.save.from.kind === "feature").length, 43);
+});
+
+test("a feature is named as it was written, with no key, and is never put into another language; the other side's skill of a contest is named by its id", () => {
+  assert.deepEqual(featureUsed("Turn Undead"), { kind: "feature", name: "Turn Undead" });
+  assert.deepEqual(against("Turn Undead"), { say: "against", from: { kind: "feature", name: "Turn Undead" } });
+  // The features' names have no table a bare name is looked up in: one named
+  // like a word of the interface, a spell or a weapon is shown as written.
+  for (const name of ["Log", "Turn", "Close", "Hide", "Light", "Bite", "Fireball", "Longbow"]) {
+    assert.equal(rollWords(fr, creatureSave("wis", against(name))), `Goblin : jet de sauvegarde de SAG contre ${name}`, `a feature called ${name}`);
+    assert.equal(rollWords(es, creatureSave("wis", against(name))), `Goblin: salvación de SAB contra ${name}`, `a feature called ${name}`);
+  }
+  assert.equal(translate("fr", "Log"), "Journal");
+  assert.notEqual(contentName("spells", "Fireball", "fr"), "Fireball");
+  assert.deepEqual(skillUsed("deception"), { kind: "skill", key: "deception", name: "Deception" });
+  assert.deepEqual(skillUsed("sleight_of_hand"), { kind: "skill", key: "sleight_of_hand", name: "Sleight of Hand" });
+  // A skill the list lacks is said as it was handed.
+  assert.deepEqual(skillUsed("lockpicking"), { kind: "skill", key: "lockpicking", name: "lockpicking" });
+  assert.equal(rollWords(fr, characterCheck({ skill: "insight" }, checkSaid("against_skill", { from: skillUsed("lockpicking"), of: foeTarget(GOBLIN), named: true }))), "Aria : Perspicacité contre lockpicking de Goblin : Perspicacité");
+});
+
+test("a feature's save or check keeps what a rule reads back of it: its ability, its skill, and what a save rolled again resists", () => {
+  for (const [site, before, parts, kind] of FEATURE_SITES) {
+    const stored = { detail: before, parts };
+    const used = parts.used;
+    assert.equal(kind, parts.save ? "saving_throw" : used.kind === "skill" ? "skill_check" : "ability_check", site);
+    assert.equal(rollSkill(stored), used.kind === "skill" ? used.key : null, site);
+    assert.equal(rollAbility(stored), used.kind === "ability" ? used.key : null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+    assert.equal(parts.purpose, undefined, site);
+  }
+  // The same rows read by their old sentences alone, as one stored before
+  // these fields is: the two readings agree, but for two rows where the
+  // fields say what the sentence did not. An arcane shot's sentence names no
+  // ability; and the contest's names two skills, of which its reader took
+  // the other side's.
+  const shot = "mt-fb-arcane-shot.ts, an arcane shot";
+  const contest = "authored-spend-effects.ts, the character's side of a feature's contest";
+  for (const [site, before, parts] of FEATURE_SITES.filter(([name]) => name !== shot && name !== contest)) {
+    const old = { detail: before, parts: null };
+    assert.equal(parts.used.kind === "skill" ? rollSkill(old) : rollAbility(old), parts.used.key, `${site}, read as a row from before its fields`);
+  }
+  assert.equal(rollAbility({ detail: featureSite(shot)[1], parts: null }), null);
+  assert.equal(rollAbility({ detail: featureSite(shot)[1], parts: featureSite(shot)[2] }), "dex");
+  assert.equal(rollSkill({ detail: featureSite(contest)[1], parts: null }), "deception");
+  assert.equal(rollSkill({ detail: featureSite(contest)[1], parts: featureSite(contest)[2] }), "insight");
+  // A creature's save, as its door makes it.
+  assert.deepEqual(featureSite("death-strike.ts, Death Strike")[2], { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "against", from: { kind: "feature", name: "Death Strike" }, who: GOBLIN_SAVES }, worded: CAST_WORDS_VERSION });
+  assert.deepEqual(featureSite("mortal-bulwark.ts, Mortal Bulwark")[2], { used: { kind: "ability", key: "cha", name: "Charisma" }, save: { say: "against", from: { kind: "feature", name: "Mortal Bulwark" }, of: ARIA_STRUCK, who: GOBLIN_SAVES }, notes: [{ engine: "banished" }], worded: FEATURE_WORDS_VERSION });
+  // A save a feature rolls again: what the first one resisted, where the
+  // resolver was told it, is on the new row too, for a feature that rolls
+  // that one again (Indomitable, then Bulwark) and the traits keyed to it.
+  const again = featureSite("feature-spends.ts, Indomitable")[2];
+  assert.deepEqual(again, { used: { kind: "ability", key: "wis", name: "Wisdom" }, resists: "frightened", save: { say: "rerolled", from: { kind: "feature", name: "Indomitable" }, who: ARIA_STRUCK }, worded: FEATURE_WORDS_VERSION });
+  assert.equal(rollResists({ detail: "", parts: again }), "frightened");
+  assert.equal(rollResists({ detail: "", parts: featureSite("authored-spend-more.ts, a spend that rolls the last failed save again")[2] }), undefined);
+  assert.equal(rollResists({ detail: "", parts: featureSite("pc-damage.ts, Relentless Rage")[2] }), undefined);
+  // The contest: each side's own skill is the roll's, the other's is what
+  // the sentence names beside it.
+  assert.deepEqual(featureSite(contest)[2], { used: { kind: "skill", key: "insight", name: "Insight" }, check: { say: "against_skill", from: { kind: "skill", key: "deception", name: "Deception" }, of: GOBLIN_SAVES, who: ARIA_STRUCK, tail: true }, worded: FEATURE_WORDS_VERSION });
+  assert.deepEqual(featureSite("authored-spend-effects.ts, the creature's side of it")[2], { used: { kind: "skill", key: "deception", name: "Deception" }, check: { say: "against_skill", from: { kind: "skill", key: "insight", name: "Insight" }, of: ARIA_STRUCK, who: GOBLIN_SAVES }, worded: FEATURE_WORDS_VERSION });
+  assert.equal(rollSkill({ detail: "", parts: featureSite("authored-spend-effects.ts, the creature's side of it")[2] }), "deception");
+  // A check a feature rolls again or under its own name names nobody in
+  // front, as its sentence did not.
+  assert.deepEqual(featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2], { used: { kind: "skill", key: "athletics", name: "Athletics" }, check: { say: "feature", from: { kind: "feature", name: "Grapnel Ace" }, tail: true }, worded: FEATURE_WORDS_VERSION });
+});
+
+test("a feature's save that says nothing new is still the third version of the words, and one said in a way added with them, and each of their checks, is the seventh", () => {
+  assert.equal(FEATURE_WORDS_VERSION, 7);
+  for (const [site, , parts] of FEATURE_SITES) {
+    assert.equal(makesWords(parts), true, site);
+    // The third version's reader has the two sentences a cast's save says,
+    // shows a feature's name as written, and says whose it is. It would say
+    // a sentence it does not know as the plainest of them, a note it does
+    // not know by its id, and one of the four names in English whatever the
+    // language: such a save is made in the seventh, so that reader shows its
+    // stored sentence. No earlier reader has any of these checks.
+    const save = parts.save;
+    const knows = Boolean(save) && ["against", "vs"].includes(save.say) && !(save.from.kind === "effect" && FEATURE_EFFECT_IDS.includes(save.from.key)) && !(parts.notes ?? []).some((note) => note.engine === "banished");
+    assert.equal(parts.worded, knows ? CAST_WORDS_VERSION : FEATURE_WORDS_VERSION, site);
+    assert.equal(save ? isFeatureSave(save, parts.notes ?? []) : isFeatureCheck(parts.check), !knows, site);
+  }
+  const third = FEATURE_SITES.filter(([, , parts]) => parts.worded === CAST_WORDS_VERSION);
+  const seventh = FEATURE_SITES.filter(([, , parts]) => parts.worded === FEATURE_WORDS_VERSION);
+  assert.equal(third.length, 33);
+  assert.equal(seventh.length, 21);
+  // The third's: every creature's save against a feature by its name alone,
+  // and these four.
+  assert.deepEqual(third.filter(([, , parts]) => parts.save.say !== "against" || parts.save.of || parts.save.who.kind !== "enemy").map(([site]) => site), [
+    "attack-blow.ts, a maneuver's rider, recorded by its site",
+    "magic-users-nemesis.ts, Magic-User's Nemesis",
+    "srd-defenses.ts, Nature's Sanctuary",
+    "ar-ws-wild-surge.ts, a friend a surge's burst caught",
+  ]);
+  // The seventh's: fourteen saves and the seven checks.
+  assert.deepEqual(seventh.filter(([, , parts]) => parts.save).map(([site]) => site), [
+    "aura-menace.ts, the aura a creature begins its turn in",
+    "authored-mote.ts, a mote's burst",
+    "mortal-bulwark.ts, Mortal Bulwark",
+    "mt-fb-arcane-shot.ts, an arcane shot",
+    "mt-fb-wild-surge.ts, shadowy tendrils",
+    "mt-fb-wild-surge.ts, a spirit's burst",
+    "mt-fb-wild-surge.ts, a bolt of light",
+    "spell-thief.ts, Spell Thief",
+    "pc-damage.ts, Relentless Rage",
+    "pc-damage.ts, Strength of the Grave",
+    "feature-spends.ts, Indomitable",
+    "feature-spends.ts, Bulwark",
+    "authored-spend-more.ts, a spend that rolls the last failed save again",
+    "genre-gh-horror-plays.ts, a play that rolls a failed save again",
+  ]);
+  assert.equal(seventh.filter(([, , parts]) => parts.check).length, 7);
+  // The note alone makes a save the seventh, and so does one of the names.
+  assert.equal(creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK })).worded, CAST_WORDS_VERSION);
+  assert.equal(creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK, notes: ["hurt"] })).worded, CAST_WORDS_VERSION);
+  assert.equal(creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK, notes: ["banished"] })).worded, FEATURE_WORDS_VERSION);
+  assert.equal(characterSave("dex", saveSaid("vs", effectUsed("tendrils"))).worded, FEATURE_WORDS_VERSION);
+  // The engine's earlier names, and the earlier sentences, stay where they were.
+  assert.equal(characterSave("dex", saveSaid("vs", effectUsed("area"))).worded, CAST_WORDS_VERSION);
+  assert.equal(characterSave("wis", saveSaid("end", conditionUsed("frightened"))).worded, SAVE_WORDS_VERSION);
+  assert.equal(forcedSaveParts(saveParts("dex"), saveSaid("asked"), null).worded, ASKED_WORDS_VERSION);
+  for (const [site, , parts] of [...CHECK_SITES, ...ASKED_SITES.filter(([, , made]) => made.check)]) {
+    assert.equal(isFeatureCheck(parts.check), false, site);
+  }
+  for (const [site, , parts] of [...SAVE_SITES, ...LATER_SAVE_SITES]) {
+    assert.equal(isFeatureSave(parts.save, parts.notes ?? []), false, site);
+  }
+  assert.equal(isFeatureSave({ say: "toString" }), false, "an id that is no sentence of the engine's is none of the feature's");
+  assert.equal(isFeatureSave({ say: "against", from: { kind: "effect", key: "toString", name: "toString" } }), false);
+  assert.equal(isFeatureSave({ say: "against" }, [{ engine: "toString" }, { typed: "banished" }]), false);
+  assert.equal(isFeatureCheck({ say: "toString" }), false);
+  // A build that does not know the seventh version shows the stored sentence.
+  const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
+  assert.equal(makesWords({ ...tendrils, worded: FEATURE_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: FEATURE_WORDS_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+});
+
+test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
+  const [str, dex, con, wis, cha] = ["STR", "DEX", "CON", "WIS", "CHA"].map((code) => translate("fr", code));
+  assert.deepEqual([str, wis], ["FOR", "SAG"]);
+  const read = (site) => rollWords(fr, featureSite(site)[2]);
+  // Against a feature, as a cast's save is said.
+  assert.equal(read("feature-spends.ts, a turning beyond Turn Undead"), "Goblin : jet de sauvegarde de SAG contre Turn the Faithless");
+  assert.equal(read("death-strike.ts, Death Strike"), `Goblin : jet de sauvegarde de ${con} contre Death Strike`);
+  assert.equal(read("ar-ws-wild-surge.ts, a friend a surge's burst caught"), `Aria : jet de sauvegarde de ${con} contre Wild Magic Surge`);
+  assert.equal(read("attack-blow.ts, a maneuver's rider, recorded by its site"), "Goblin : jet de sauvegarde de FOR contre Trip Attack");
+  // Whose it is: the owner's name as written, after the thing.
+  assert.equal(read("magic-users-nemesis.ts, Magic-User's Nemesis"), "Goblin : jet de sauvegarde de SAG contre Magic-User's Nemesis de Aria");
+  assert.equal(read("srd-defenses.ts, Nature's Sanctuary"), "Goblin : jet de sauvegarde de SAG contre Nature's Sanctuary de Aria");
+  // The note.
+  assert.equal(read("mortal-bulwark.ts, Mortal Bulwark"), `Goblin : jet de sauvegarde de ${cha} contre Mortal Bulwark de Aria (banni en cas d’échec)`);
+  // The sentences added with the family.
+  assert.equal(read("aura-menace.ts, the aura a creature begins its turn in"), "Goblin : jet de sauvegarde de SAG contre l’aura de Aura of Menace");
+  assert.equal(read("mt-fb-arcane-shot.ts, an arcane shot"), "Goblin : jet de sauvegarde contre Grasping Arrow");
+  // The ability by its whole name, as the sentence says it.
+  assert.equal(read("spell-thief.ts, Spell Thief"), "Goblin : jet de sauvegarde de Sagesse contre Spell Thief de Aria");
+  assert.equal(rollWords(fr, creatureSave("cha", saveSaid("whole", featureUsed("Spell Thief"), { of: ARIA_STRUCK }))), `Goblin : jet de sauvegarde de ${translate("fr", "Charisma")} contre Spell Thief de Aria`);
+  assert.equal(read("pc-damage.ts, Relentless Rage"), `Aria : jet de sauvegarde de ${con}, Relentless Rage`);
+  assert.equal(read("pc-damage.ts, Strength of the Grave"), `Aria : jet de sauvegarde de ${cha}, Strength of the Grave`);
+  assert.equal(read("feature-spends.ts, Indomitable"), "Aria : jet de sauvegarde de SAG, relance de Indomitable");
+  assert.equal(read("authored-spend-more.ts, a spend that rolls the last failed save again"), `Aria : jet de sauvegarde de ${dex}, relance de Fanatical Focus`);
+  // The engine's own names for a part of a feature, each by its id.
+  assert.equal(read("authored-mote.ts, a mote's burst"), `Goblin : jet de sauvegarde de ${con} contre l’explosion de la particule`);
+  assert.equal(read("mt-fb-wild-surge.ts, shadowy tendrils"), `Goblin : jet de sauvegarde de ${con} contre les vrilles`);
+  assert.equal(read("mt-fb-wild-surge.ts, a spirit's burst"), `Goblin : jet de sauvegarde de ${dex} contre l’explosion de l’esprit`);
+  assert.equal(read("mt-fb-wild-surge.ts, a bolt of light"), `Goblin : jet de sauvegarde de ${con} contre le trait de lumière`);
+  // The contest: both skills by the names a French sheet shows.
+  assert.equal(read("authored-spend-effects.ts, the character's side of a feature's contest"), "Aria : Perspicacité contre Tromperie de Goblin : Perspicacité");
+  assert.equal(read("authored-spend-effects.ts, the creature's side of it"), "Goblin : Tromperie contre Perspicacité de Aria");
+  // A check rolled again, and one under its feature's name.
+  assert.equal(read("genre-cc-a-checks.ts, a failed check of a feature's skills rolled again"), "relance de Silver Tongue : Tromperie");
+  assert.equal(read("genre-a-cyberpunk-spends.ts, the same by bare Charisma"), `relance de Grease the Wheels : ${cha}`);
+  assert.equal(read("genre-gb-aeronaut.ts, Grapnel Ace"), "Grapnel Ace : Athlétisme");
+  assert.equal(read("genre-gh-horror-plays.ts, Rite of Severance"), "Rite of Severance : Sagesse, avec avantage : SAG");
+  // The cards, and dice rolled at the table.
+  const rage = featureSite("pc-damage.ts, Relentless Rage")[2];
+  assert.equal(saveCard(rage, fr, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria : jet de sauvegarde de ${con}, Relentless Rage)`);
+  assert.equal(saveCard(featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2]), `${translate("fr", "Saving throw")} (Goblin : jet de sauvegarde de ${con} contre les vrilles)`);
+  assert.equal(rollWords(fr, atDoor(rage, true)), `Aria : jet de sauvegarde de ${con}, Relentless Rage (${translate("fr", "physical", { context: "roll.dice" })})`);
+  const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: rollSentence({ parts: grapnel }), attacker: null, parts: grapnel }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace : Athlétisme)`);
+});
+
+test("a Spanish table reads a feature's saves and checks in Spanish, with a skill by its English name", () => {
+  const [str, dex, con, wis, cha] = ["STR", "DEX", "CON", "WIS", "CHA"].map((code) => translate("es", code));
+  assert.deepEqual([str, dex, wis, cha], ["FUE", "DES", "SAB", "CAR"]);
+  const read = (site) => rollWords(es, featureSite(site)[2]);
+  assert.equal(read("feature-spends.ts, a turning beyond Turn Undead"), "Goblin: salvación de SAB contra Turn the Faithless");
+  assert.equal(read("attack-blow.ts, a maneuver's rider, recorded by its site"), "Goblin: salvación de FUE contra Trip Attack");
+  assert.equal(read("magic-users-nemesis.ts, Magic-User's Nemesis"), "Goblin: salvación de SAB contra Magic-User's Nemesis de Aria");
+  assert.equal(read("mortal-bulwark.ts, Mortal Bulwark"), "Goblin: salvación de CAR contra Mortal Bulwark de Aria (desterrado si falla)");
+  assert.equal(read("aura-menace.ts, the aura a creature begins its turn in"), "Goblin: salvación de SAB contra el aura de Aura of Menace");
+  assert.equal(read("mt-fb-arcane-shot.ts, an arcane shot"), "Goblin: salvación contra Grasping Arrow");
+  assert.equal(read("spell-thief.ts, Spell Thief"), "Goblin: salvación de Sabiduría contra Spell Thief de Aria");
+  assert.equal(read("pc-damage.ts, Relentless Rage"), `Aria: salvación de ${con}, Relentless Rage`);
+  assert.equal(read("feature-spends.ts, Indomitable"), "Aria: salvación de SAB, nueva tirada de Indomitable");
+  assert.equal(read("authored-mote.ts, a mote's burst"), `Goblin: salvación de ${con} contra el estallido de la mota`);
+  assert.equal(read("mt-fb-wild-surge.ts, shadowy tendrils"), `Goblin: salvación de ${con} contra los zarcillos`);
+  assert.equal(read("mt-fb-wild-surge.ts, a spirit's burst"), "Goblin: salvación de DES contra el estallido del espíritu");
+  assert.equal(read("mt-fb-wild-surge.ts, a bolt of light"), `Goblin: salvación de ${con} contra el rayo de luz`);
+  assert.equal(read("authored-spend-effects.ts, the character's side of a feature's contest"), "Aria: Insight contra Deception de Goblin: Insight");
+  assert.equal(read("authored-spend-effects.ts, the creature's side of it"), "Goblin: Deception contra Insight de Aria");
+  assert.equal(read("genre-a-cyberpunk-spends.ts, a failed check rolled again by its skill"), "nueva tirada de Grease the Wheels: Persuasion");
+  assert.equal(read("genre-gb-aeronaut.ts, Grapnel Ace"), "Grapnel Ace: Athletics");
+  assert.equal(read("genre-gh-horror-plays.ts, Rite of Severance"), "Rite of Severance: Sabiduría, con ventaja: SAB");
+});
+
+test("every sentence, the note and the engine's names added with a feature's saves and checks have their line in French and in Spanish", () => {
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  // A check a feature rolls under its own name is one slot alone, with no
+  // word of its own to put into a language.
+  const sentences = [
+    ...Object.entries(SAVE_WORDS).filter(([id]) => isFeatureSave({ say: id })),
+    ...Object.entries(CHECK_WORDS).filter(([id]) => isFeatureCheck({ say: id }) && id !== "feature"),
+  ].map(([, sentence]) => sentence);
+  assert.equal(sentences.length, 8);
+  const words = [...sentences, ROLL_NOTES.banished, ...FEATURE_EFFECT_IDS.map((id) => ROLL_EFFECTS[id])];
+  for (const english of words) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.notEqual(line, english, `${english}, in ${locale}`);
+      // Each slot the English has is in the line, and no other.
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+});
+
+test("a creature kept from the table that a feature's save or check names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const sent = (parts, kind = "saving_throw", names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind, detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit(?! Captain)/.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // A hidden creature that rolls a feature's save, and a seen one whose name
+  // holds its name.
+  const turned = (foe) => sent(forcedSaveParts(saveParts("wis"), against("Turn the Faithless"), foeTarget(foe)));
+  assert.deepEqual(clean(turned(bandit)).parts.save.who, { kind: "unseen" });
+  assert.equal(turned(bandit).detail, "Someone unseen: WIS save against Turn the Faithless");
+  assert.equal(turned(captain).detail, "Bandit Captain: WIS save against Turn the Faithless");
+  assert.deepEqual(turned(captain).parts.save.who, foeTarget(captain));
+  assert.equal(rollCardLabel(fr, turned(bandit), undefined), `${translate("fr", "Saving throw")} (Quelqu’un hors de vue : jet de sauvegarde de SAG contre Turn the Faithless)`);
+  // One of the sentences added with the family, and the engine's own name.
+  const shot = (foe) => sent(forcedSaveParts(saveParts("dex"), saveSaid("shot", featureUsed("Grasping Arrow")), foeTarget(foe)));
+  assert.equal(clean(shot(bandit)).detail, "Someone unseen: save against the Grasping Arrow");
+  assert.equal(shot(captain).detail, "Bandit Captain: save against the Grasping Arrow");
+  const caught = (foe) => sent(forcedSaveParts(saveParts("con"), saveSaid("against", effectUsed("tendrils")), foeTarget(foe)));
+  assert.equal(clean(caught(bandit)).detail, "Someone unseen: CON save against the tendrils");
+  assert.equal(rollWords(fr, caught(bandit).parts), "Quelqu’un hors de vue : jet de sauvegarde de CON contre les vrilles");
+  // With no name to hide (the hidden creature shares a seen one's name), its id still is.
+  assert.equal(sent(forcedSaveParts(saveParts("wis"), against("Turn the Faithless"), foeTarget(bandit)), "saving_throw", []).detail, "Someone unseen: WIS save against Turn the Faithless");
+  // A character fighting the party, kept from the table, whose feature a
+  // creature saves against.
+  const warded = sent(creatureSave("cha", against("Mortal Bulwark", { of: sheetTarget({ id: "bandit-1", name: "Bandit" }), notes: ["banished"] })));
+  assert.deepEqual(clean(warded).parts.save.of, { kind: "unseen" });
+  assert.equal(warded.detail, "Goblin: CHA save against someone unseen's Mortal Bulwark (banished on a failure)");
+  assert.deepEqual(warded.parts.notes, [{ engine: "banished" }]);
+  // The contest: the hidden creature whose skill a character's is against,
+  // and a seen one whose name holds its name.
+  const reads = (foe) => sent(characterCheck({ skill: "insight" }, checkSaid("against_skill", { from: skillUsed("deception"), of: foeTarget(foe), named: true })), "skill_check");
+  assert.deepEqual(clean(reads(bandit)).parts.check.of, { kind: "unseen" });
+  assert.equal(reads(bandit).detail, "Aria: Insight against someone unseen's Deception: insight");
+  assert.equal(reads(captain).detail, "Aria: Insight against Bandit Captain's Deception: insight");
+  assert.deepEqual(reads(captain).parts.check.of, foeTarget(captain));
+  assert.equal(rollCardLabel(fr, reads(bandit), "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria : Perspicacité contre Tromperie de quelqu’un hors de vue : Perspicacité)`);
+  // Its own side of it: it opens the sentence.
+  const lies = (foe) => sent(foeCheckParts(foe, { skill: "deception" }, checkSaid("against_skill", { from: skillUsed("insight"), of: ARIA_STRUCK })), "skill_check");
+  assert.deepEqual(clean(lies(bandit)).parts.check.who, { kind: "unseen" });
+  assert.equal(lies(bandit).detail, "Someone unseen: Deception against Aria's Insight");
+  assert.equal(lies(captain).detail, "Bandit Captain: Deception against Aria's Insight");
+  // A feature's name is text, read as any is, and never opens a save's sentence.
+  const bane = sent(creatureSave("wis", against("Bandit's Bane")));
+  assert.equal(clean(bane).detail, "Goblin: WIS save against someone unseen's Bane");
+  assert.equal(bane.parts.save.from.name, "someone unseen's Bane");
+  // The engine's own ids stay whatever a creature is called: with a creature
+  // named "Aura", "Tendrils", "Banished" or "Insight" kept from the table,
+  // the roll is still said.
+  const other = new Set(["s-1"]);
+  const aura = sent(creatureSave("wis", saveSaid("aura", featureUsed("Aura of Menace"))), "saving_throw", ["Aura"], other);
+  assert.equal(aura.parts.save.say, "aura");
+  const tendrils = sent(creatureSave("con", saveSaid("against", effectUsed("tendrils"))), "saving_throw", ["Tendrils"], other);
+  assert.equal(tendrils.parts.save.from.key, "tendrils");
+  assert.equal(rollWords(fr, tendrils.parts), "Goblin : jet de sauvegarde de CON contre les vrilles");
+  const banished = sent(creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK, notes: ["banished"] })), "saving_throw", ["Banished"], other);
+  assert.deepEqual(banished.parts.notes, [{ engine: "banished" }]);
+  assert.equal(banished.detail, "Goblin: CHA save against Aria's Mortal Bulwark (banished on a failure)");
+  const insight = sent(characterCheck({ skill: "insight" }, checkSaid("against_skill", { from: skillUsed("deception"), of: foeTarget(GOBLIN), named: true })), "skill_check", ["Insight"], other);
+  assert.equal(insight.parts.used.key, "insight");
+  assert.equal(insight.parts.check.from.key, "deception");
+  assert.equal(insight.detail, "Aria: Insight against Goblin's Deception: insight");
+  // A feature's check that opens with the feature's name: one named after
+  // the hidden creature keeps the capital its sentence opened with, as the
+  // sentence read whole did, and takes none where a roller is named in front.
+  const luck = sent(characterCheck({ skill: "persuasion" }, checkSaid("rerolled", { from: featureUsed("Bandit's Luck") })), "skill_check");
+  assert.equal(luck.detail, "Someone unseen's Luck reroll: persuasion");
+  clean(luck);
+  const ace = sent(characterCheck({ skill: "athletics" }, checkSaid("feature", { from: featureUsed("Bandit Ace") })), "skill_check");
+  assert.equal(ace.detail, "Someone unseen Ace: athletics");
+  const rite = sent(characterCheck({ ability: "wis" }, checkSaid("feature_advantage", { from: featureUsed("Bandit Rite") })), "ability_check");
+  assert.equal(rite.detail, "Someone unseen Rite: Wisdom, with advantage: wis");
+  const named = sent(characterCheck({ skill: "persuasion" }, checkSaid("rerolled", { from: featureUsed("Bandit's Luck"), named: true })), "skill_check");
+  assert.equal(named.detail, "Aria: someone unseen's Luck reroll: persuasion");
+});
+
+test("the waiting card of a feature's save and of a feature's check is sent the fields that make its words", () => {
+  // A save a feature rolls again: what it resists stays on the server until
+  // the roll lands.
+  const kept = featureSite("feature-spends.ts, Indomitable")[2];
+  assert.equal(kept.resists, "frightened");
+  const sent = wordParts(kept);
+  assert.deepEqual(sent, { used: { kind: "ability", key: "wis", name: "Wisdom" }, save: { say: "rerolled", from: { kind: "feature", name: "Indomitable" }, who: { kind: "sheet", name: "Aria" } }, worded: FEATURE_WORDS_VERSION });
+  const pending = { kind: "saving_throw", detail: rollSentence({ parts: kept }), reason: rollSentence({ parts: kept }), parts: sent };
+  assert.equal(pendingWords(en, pending), "Aria: WIS save, Indomitable reroll");
+  assert.equal(pendingWords(fr, pending), "Aria : jet de sauvegarde de SAG, relance de Indomitable");
+  // Its reason is its words again, not shown under a title that says them.
+  assert.equal(pendingReason(fr, pending, true), "");
+  assert.equal(cardReason({ kind: "saving_throw", parts: kept }), "Aria: WIS save, Indomitable reroll");
+  // The contest's: the creature whose skill it is against, by name only.
+  const contest = featureSite("authored-spend-effects.ts, the character's side of a feature's contest")[2];
+  const dealt = wordParts(contest);
+  assert.deepEqual(dealt, { used: { kind: "skill", key: "insight", name: "Insight" }, check: { say: "against_skill", from: { kind: "skill", key: "deception", name: "Deception" }, of: { kind: "enemy", name: "Goblin" }, who: { kind: "sheet", name: "Aria" }, tail: true }, worded: FEATURE_WORDS_VERSION });
+  assert.equal(JSON.stringify(dealt).includes("a-goblin"), false);
+  const waiting = { kind: "skill_check", detail: rollSentence({ parts: contest }), reason: rollSentence({ parts: contest }), parts: dealt };
+  assert.equal(pendingWords(en, waiting), "Aria: Insight against Goblin's Deception: insight");
+  assert.equal(pendingWords(fr, waiting), "Aria : Perspicacité contre Tromperie de Goblin : Perspicacité");
+  assert.equal(pendingReason(fr, waiting, true), "");
+  // A check under its feature's name.
+  const rite = featureSite("genre-gh-horror-plays.ts, Rite of Severance")[2];
+  assert.deepEqual(wordParts(rite), { used: { kind: "ability", key: "wis", name: "Wisdom" }, check: { say: "feature_advantage", from: { kind: "feature", name: "Rite of Severance" }, tail: true }, worded: FEATURE_WORDS_VERSION });
+  assert.equal(pendingWords(fr, { kind: "ability_check", detail: rollSentence({ parts: rite }), reason: "", parts: wordParts(rite) }), "Rite of Severance : Sagesse, avec avantage : SAG");
+  // The card and the landed roll are worded from the same fields.
+  for (const [site, , made] of FEATURE_SITES) {
+    for (const t of [en, fr, es]) {
+      assert.equal(rollWords(t, wordParts(atDoor(made, true))), rollWords(t, atDoor(made, true)), site);
+    }
+  }
+});
+
+test("the family's sentences differ from the old ones in two ways: a contest says a skill of several words as the skills' list names it, and a sentence made from parts is whole, where the old helpers cut theirs to a length", () => {
+  // The contest's site gave a skill's id a capital and kept its underscore.
+  // Both features that roll it name skills of one word, so no sentence a
+  // table has seen changes.
+  const tames = characterCheck({ skill: "animal_handling" }, checkSaid("against_skill", { from: skillUsed("sleight_of_hand"), of: foeTarget(GOBLIN), named: true }));
+  assert.equal(viaHelper(`${"Aria"}: ${skillLabel("animal_handling")} against ${"Goblin"}'s ${skillLabel("sleight_of_hand")}`, "animal_handling"), "Aria: Animal_handling against Goblin's Sleight_of_hand: animal_handling");
+  assert.equal(rollSentence({ parts: tames }), "Aria: Animal Handling against Goblin's Sleight of Hand: animal_handling");
+  const palms = foeCheckParts(GOBLIN, { skill: "sleight_of_hand" }, checkSaid("against_skill", { from: skillUsed("animal_handling"), of: ARIA_STRUCK }));
+  assert.equal(viaCard(`${"Goblin"}: ${skillLabel("sleight_of_hand")} against ${"Aria"}'s ${skillLabel("animal_handling")}`), "Goblin: Sleight_of_hand against Aria's Animal_handling");
+  assert.equal(rollSentence({ parts: palms }), "Goblin: Sleight of Hand against Aria's Animal Handling");
+  // The feature's own helper kept 120 characters of a save's sentence
+  // (contest-roll.ts rollFeatureSave), the check's helper 120 of a check's
+  // (rollCharacterCheck), and the plain card 120 of the creature's side of
+  // the contest: a worded roll's sentence is the one its parts make, whole.
+  const long = "A feature of a table's own with a long name ".repeat(4).trim();
+  assert.ok(long.length > 120);
+  const save = featureSave("con", saveSaid("rerolled", featureUsed(long)));
+  assert.equal(rollSentence({ parts: save }), `${"Aria"}: CON save, ${long} reroll`);
+  assert.equal(viaFeatureSave("con", `${long} reroll`), `${"Aria"}: CON save, ${long} reroll`.slice(0, 120));
+  assert.notEqual(rollSentence({ parts: save }), viaFeatureSave("con", `${long} reroll`));
+  const check = characterCheck({ skill: "persuasion" }, checkSaid("rerolled", { from: featureUsed(long) }));
+  assert.equal(rollSentence({ parts: check }), `${long} reroll: persuasion`);
+  assert.notEqual(rollSentence({ parts: check }), viaHelper(`${long} reroll`, "persuasion"));
+  const named = { id: "a-goblin", displayName: long };
+  const side = foeCheckParts(named, { skill: "deception" }, checkSaid("against_skill", { from: skillUsed("insight"), of: ARIA_STRUCK }));
+  assert.equal(rollSentence({ parts: side }), `${long}: Deception against Aria's Insight`);
+  assert.notEqual(rollSentence({ parts: side }), viaCard(`${long}: ${skillLabel("deception")} against ${"Aria"}'s ${skillLabel("insight")}`));
+  // And a creature's save against a feature, of which its door kept 200.
+  const wide = creatureSave("wis", against(`${long} ${long}`));
+  assert.equal(rollSentence({ parts: wide }), `${"Goblin"}: WIS save against ${long} ${long}`);
+  assert.ok(rollSentence({ parts: wide }).length > 200);
 });
 
 console.log(`\n${passed} roll words tests passed`);

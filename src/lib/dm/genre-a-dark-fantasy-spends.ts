@@ -3,6 +3,7 @@
 // (authored-spend-effects.ts resolveSpendEffect) with what the text adds, so a
 // refusal there still spends nothing. The row names its play
 // (src/lib/srd/genre-a-dark-fantasy-plays.ts).
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter, getEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { resolveSpendEffect, type SpendContext } from "@/lib/dm/authored-spend-effects";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
@@ -235,7 +236,7 @@ function massBrand(ctx: SpendContext): Resolution {
   const conditions = [...ctx.sheet.conditions];
   const lines: string[] = [];
   for (const foe of foes) {
-    const save = rollEnemySave(ctx.campaign.id, foe, "wis", dc, { magical: true, record: { turn: ctx.turn ?? undefined, detail: `${foe.displayName}: WIS save against ${ctx.spend.name}` } });
+    const save = rollEnemySave(ctx.campaign.id, foe, "wis", dc, { magical: true, record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) } });
     if (save.success) {
       lines.push(`${foe.displayName} resists (WIS ${save.total} vs DC ${dc}).`);
       continue;

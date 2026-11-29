@@ -16,6 +16,7 @@
 //
 // Called by authored-spend-effects.ts resolveSpendEffect (kind strip_memory).
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -77,7 +78,7 @@ export function stripMemory(ctx: SpendContext, does: Does, stale: EncounterEnemy
   const save = rollEnemySave(ctx.campaign.id, enemy, does.save, dc, {
     magical: true,
     origin: { ref: ctx.sheet.id },
-    record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: ${does.save.toUpperCase()} save against ${ctx.spend.name}` },
+    record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
   });
   const result: Record<string, unknown> = { target: enemy.displayName, save: save.total, dc, saved: save.success };
   if (save.success) {

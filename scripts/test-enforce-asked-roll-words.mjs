@@ -106,6 +106,7 @@ const { listOpenItemProposals } = await import("../src/lib/db/item-proposals.ts"
 const { listNpcs, patchNpcAgency } = await import("../src/lib/db/npcs.ts");
 const { insertPact, listPacts, savePact } = await import("../src/lib/db/pacts.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
+const shops = await import("../src/lib/db/shops.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { CONTENT } = await import("../src/lib/dm/conscience-logic.ts");
 const { ensureInitiativeProgress } = await import("../src/lib/dm/encounter-tools.ts");
@@ -1263,20 +1264,21 @@ await test("the resolver hands what a roll asked for by name says beside the fie
   assert.equal(custom.parts, undefined);
   assert.deepEqual(custom.said, { detail: "the weather" });
 
-  // A caller that has not moved: Indomitable rolls the save failed last
-  // again through the resolver, and writes its own sentence beside the
-  // resolver's fields. The save's d20 (a 2 fails), then the reroll's.
-  await rolled(world, [2], () => world.invoke("request_roll", { characterId: aria.id, kind: "saving_throw", ability: "wis", dc: 15, against: "frightened", reason: "a howl" }));
-  const again = await rolled(world, [18], () => world.invoke("use_resource", { characterId: aria.id, resource: "Indomitable" }), { keep: true });
-  assert.deepEqual(kinds(again.made), ["saving_throw"]);
-  const [reroll] = again.made;
-  const ability = "wis";
-  assert.equal(reroll.detail, `${sheet.name}: ${ability.toUpperCase()} save, Indomitable reroll`);
-  assert.deepEqual(reroll.parts, { used: byAbility("wis"), resists: "frightened" }, "the caller's roll carries more than the fields a rule reads back");
-  assert.equal(makesWords(reroll.parts), false, "a caller's own sentence was replaced by words made from the resolver's fields");
-  assert.deepEqual([reroll.characterId, reroll.dc, reroll.total], [aria.id, 15, 18]);
+  // A caller that has not moved: haggling at a shop rolls its check through
+  // the resolver, and writes its own sentence beside the resolver's fields.
+  // (A feature's reroll of a save, which stood here, says its words in
+  // fields now: scripts/test-enforce-feature-roll-words.mjs.)
+  const shop = shops.insertShop(world.campaignId, { name: "The Brass Scale", kind: "general", size: "town", markup: 1, stock: [{ itemName: "Rope", qty: 5, priceCp: 100, note: "" }] });
+  const haggled = await rolled(world, [18], () => world.invoke("haggle", { characterId: aria.id, shop: shop.id }));
+  assert.equal(haggled.out.ok, true, JSON.stringify(haggled.out));
+  assert.deepEqual(kinds(haggled.made), ["skill_check"]);
+  const [haggle] = haggled.made;
+  assert.equal(haggle.detail, `${sheet.name}: haggling at The Brass Scale (Persuasion)`);
+  assert.deepEqual(haggle.parts, { used: bySkill("persuasion") }, "the caller's roll carries more than the fields a rule reads back");
+  assert.equal(makesWords(haggle.parts), false, "a caller's own sentence was replaced by words made from the resolver's fields");
+  assert.equal(haggle.characterId, aria.id);
   // It is shown by its sentence, as written, in every language.
-  assert.equal(rollCardLabel(fr, reroll, aria.name), "Aria · Jet de sauvegarde (Aria: WIS save, Indomitable reroll)");
+  assert.equal(rollCardLabel(fr, haggle, aria.name), "Aria · Test de compétence (Aria: haggling at The Brass Scale (Persuasion))");
 });
 
 // ---- a creature the table has not seen ----

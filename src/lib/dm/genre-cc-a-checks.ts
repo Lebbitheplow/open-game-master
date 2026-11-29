@@ -17,7 +17,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { latestRoll } from "@/lib/db/rolls";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { rollSkill } from "@/lib/roll-parts";
+import { checkSaid, featureUsed, rollSkill } from "@/lib/roll-parts";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
 import { findSkill } from "@/lib/srd";
@@ -31,7 +31,7 @@ export function rerollFailedCheck(campaign: Campaign, sheet: CharacterSheet, lab
     return { error: `${sheet.name}'s last check that failed was no ${list} check, so ${label} has nothing to reroll. Nothing was spent.`, refused: "rules" };
   }
   const dc = failed.dc!;
-  const again = rollCharacterCheck(campaign, sheet, { skill, dc }, `${label} reroll`);
+  const again = rollCharacterCheck(campaign, sheet, { skill, dc }, checkSaid("rerolled", { from: featureUsed(label) }));
   const made = again.total >= dc;
   return { result: { reroll: `${label}: the ${findSkill(skill)?.name ?? skill} check is rolled again, ${again.total} against DC ${dc}: ${made ? "it succeeds" : "it fails again"}.` } };
 }

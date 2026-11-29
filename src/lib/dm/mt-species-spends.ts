@@ -39,6 +39,7 @@
 //
 // Called from the use_resource arm of src/lib/dm/mutations.ts before the
 // generic path; must not import mutations.ts.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { holdsTinker, tinker } from "@/lib/dm/rock-gnome-tinker";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
@@ -277,7 +278,7 @@ function celestialRevelation(campaign: Campaign, turnId: string, sheet: Characte
     if (enemy.status !== "alive" || (apart !== null && apart * 5 > SHROUD_FEET)) {
       continue;
     }
-    const save = rollEnemySave(campaign.id, enemy, "cha", dc, { record: { ...(turn ? { turn } : {}), detail: `${enemy.displayName}: CHA save against Necrotic Shroud` } });
+    const save = rollEnemySave(campaign.id, enemy, "cha", dc, { record: { ...(turn ? { turn } : {}), save: saveSaid("against", featureUsed("Necrotic Shroud")) } });
     if (save.success) {
       held.push(enemy.displayName);
       continue;

@@ -13,6 +13,7 @@
 // spends nothing.
 //
 // Must not import mutations.ts.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { fitsOneCone } from "@/lib/dm/cone-logic";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -147,7 +148,7 @@ export function resolveCounterSave(campaign: Campaign, sheet: CharacterSheet, sp
       resist: Boolean(spec.condition) && bindsWorthResisting([spec.condition ?? ""]),
       against: spec.condition,
       origin: { ref: sheet.id },
-      record: { turn: turn ?? undefined, detail: `${enemy.displayName}: ${spec.save.toUpperCase()} save against ${spec.name}` },
+      record: { turn: turn ?? undefined, save: saveSaid("against", featureUsed(spec.name)) },
     });
     saves.push({ target: enemy.displayName, save: save.total ?? 0, dc: spec.dc, saved: save.success });
     const amount = spec.dice ? (save.success ? (spec.half ? Math.floor(rolled / 2) : 0) : rolled) : 0;

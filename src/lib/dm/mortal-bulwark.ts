@@ -9,6 +9,7 @@
 // authored-effects-data2.ts). Called from the damage stage both dice paths
 // run (attack-blow.ts landSwingBlow), so a hit by real dice asks it too.
 
+import { featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import { getEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -62,7 +63,7 @@ export function bulwarkBanish(scene: SwingScene, damage: number): string | null 
     magical: true,
     resist: true,
     against: "banished",
-    record: { turn, detail: `${enemy.displayName}: CHA save against ${sheet.name}'s Mortal Bulwark (banished on a failure)` },
+    record: { turn, save: saveSaid("against", featureUsed("Mortal Bulwark"), { of: sheetTarget(sheet), notes: ["banished"] }) },
   });
   if (save.success) {
     const kept = enemy.conditions.filter((entry) => textKey(entry) !== BULWARK_WITHSTOOD);

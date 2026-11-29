@@ -10,6 +10,7 @@
 //     save DC of 8 + WIS + proficiency (spell-defenses.ts sanctuaryRefusal
 //     reads tranquilityDc for a caster with no spell save DC of their own).
 
+import { featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, patchEnemyConditions, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -41,7 +42,7 @@ export function naturesSanctuaryRefusal(campaignId: string, enemy: EncounterEnem
   const dc = computeSheetDerived(target).spellSaveDc ?? 13;
   const save = rollEnemySave(campaignId, enemy, "wis", dc, {
     magical: true,
-    record: { detail: `${enemy.displayName}: WIS save against ${target.name}'s Nature's Sanctuary` },
+    record: { save: saveSaid("against", featureUsed("Nature's Sanctuary"), { of: sheetTarget(target) }) },
   });
   if (save.success) {
     const fresh = getEnemy(enemy.id) ?? enemy;

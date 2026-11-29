@@ -16,7 +16,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, saidCheckParts, sheetTarget, type CheckSaid, type RollParts } from "@/lib/roll-parts";
+import { checkParts, type CheckSaid, forcedSaveParts, type RollParts, saidCheckParts, saveParts, type SaveSaid, sheetTarget } from "@/lib/roll-parts";
 import { rollSentence } from "@/lib/roll-words";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { withSpellCheckBonus } from "@/lib/dm/ar-ws-spell-check";
@@ -155,13 +155,15 @@ export function contestShift(campaignId: string, mine: ContestSide, theirs: Cont
 
 // A saving throw a feature makes the character roll outside any tool that
 // holds a DM turn (Relentless Rage inside the damage path, Indomitable's
-// reroll): the same resolver and the same record as a forced save.
+// reroll): the same resolver and the same record as a forced save. `said`:
+// the save's words in fields (src/lib/roll-parts.ts saveSaid); the character
+// is always named in front of them ("Aria: CON save, Relentless Rage").
 export function rollFeatureSave(
   campaign: Campaign,
   stale: CharacterSheet,
   ability: Ability,
   dc: number,
-  detail: string,
+  said: SaveSaid,
   against?: string,
 ): { success: boolean; total: number | null; notes: string[] } {
   const sheet = getSheetById(stale.id) ?? stale;
@@ -180,15 +182,16 @@ export function rollFeatureSave(
     return { success: false, total: null, notes: resolved.notes };
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
-  const said = `${sheet.name}: ${ability.toUpperCase()} save, ${detail}`.slice(0, 120);
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, detail: said, parts: resolved.parts, dc, settleHeldDie: waits });
+  // What a rule reads back of the save (its ability, what it resists), with
+  // how it is said beside them.
+  const parts = forcedSaveParts(resolved.parts ?? saveParts(ability), said, sheetTarget(sheet));
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, parts, dc, settleHeldDie: waits });
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: said,
-    parts: resolved.parts,
+    parts,
     dc,
     result: outcome,
   });

@@ -34,7 +34,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { latestRoll } from "@/lib/db/rolls";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import type { SpendDoes } from "@/lib/srd/authored-effects-types";
-import { rollAbility, rollSkill } from "@/lib/roll-parts";
+import { checkSaid, featureUsed, rollAbility, rollSkill } from "@/lib/roll-parts";
 
 export type CyberSpend = "ghost_protocol" | "lazarus" | "whirl" | "synaptic" | "grease";
 export const SPELL_HIT = "spell-hit:";
@@ -179,7 +179,7 @@ function grease({ campaign, sheet, label }: Ctx): Out {
     return refuse(`${sheet.name}'s last check that failed was no Charisma-based check, so ${label} has nothing to reroll.`);
   }
   const dc = failed.dc!;
-  const again = rollCharacterCheck(campaign, sheet, skill ? { skill, dc } : { ability: "cha", dc }, `${label} reroll`);
+  const again = rollCharacterCheck(campaign, sheet, skill ? { skill, dc } : { ability: "cha", dc }, checkSaid("rerolled", { from: featureUsed(label) }));
   const made = again.total >= dc;
   return { result: { reroll: `${label}: the ${skill ?? "Charisma"} check is rolled again, ${again.total} against DC ${dc}: ${made ? "it succeeds" : "it fails again"}.` } };
 }

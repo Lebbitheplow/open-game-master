@@ -56,7 +56,7 @@ import { CHANNEL_FEAR, channelFear } from "@/lib/dm/channel-fear";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
 import { classSaveDc, controlUndead } from "@/lib/dm/command-undead";
 import { openFailedSave, turnFailedSave } from "@/lib/dm/save-turned";
-import { rollAbility, rollResists } from "@/lib/roll-parts";
+import { featureUsed, rollAbility, rollResists, saveSaid } from "@/lib/roll-parts";
 
 type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
 
@@ -418,7 +418,7 @@ function turnUndead(
       continue;
     }
     // Turned: a legendary creature spends a resistance to stand its ground.
-    const save = rollEnemySave(campaign.id, enemy, "wis", dc, { channel: true, resist: true, advantage: Boolean(defence.advantage), disadvantage: Boolean(defence.disadvantage), ...(kind.beyond ? { magical: true, against: TURNED, record: { detail: `${enemy.displayName}: WIS save against ${kind.name}` } } : {}) });
+    const save = rollEnemySave(campaign.id, enemy, "wis", dc, { channel: true, resist: true, advantage: Boolean(defence.advantage), disadvantage: Boolean(defence.disadvantage), ...(kind.beyond ? { magical: true, against: TURNED, record: { save: saveSaid("against", featureUsed(kind.name)) } } : {}) });
     const lean = [defence.advantage ? `advantage from ${defence.advantage}` : "", defence.disadvantage ? `disadvantage from ${defence.disadvantage}` : ""].filter(Boolean).join(", ");
     if (save.success) {
       outcomes.push(`${enemy.displayName} resists (WIS ${save.total ?? "failed outright"} vs DC ${dc}${lean ? `, ${lean}` : ""})${save.legendaryResistance ? " with Legendary Resistance" : ""}.`);
@@ -606,7 +606,7 @@ function indomitable(campaign: Campaign, turnId: string, sheet: CharacterSheet):
   }
   const dc = failed.dc!;
   const against = rollResists(failed);
-  const save = rollFeatureSave(campaign, sheet, ability, dc, "Indomitable reroll", against);
+  const save = rollFeatureSave(campaign, sheet, ability, dc, saveSaid("rerolled", featureUsed("Indomitable")), against);
   const bulwark = bulwarkReroll(campaign, sheet, ability, dc, against);
   if (!save.success) {
     return { result: { indomitable: `The reroll fails too (${ability.toUpperCase()} ${save.total ?? "failed"} vs DC ${dc}); the failure stands.`, ...bulwark } };
@@ -661,7 +661,7 @@ function bulwarkReroll(campaign: Campaign, sheet: CharacterSheet, ability: Abili
   if (!ally || ally.campaignId !== campaign.id) {
     return {};
   }
-  const save = rollFeatureSave(campaign, ally, ability, dc, "Bulwark reroll", against);
+  const save = rollFeatureSave(campaign, ally, ability, dc, saveSaid("rerolled", featureUsed("Bulwark")), against);
   if (!save.success) {
     return { bulwark: `Bulwark: ${ally.name} rerolls too and fails again (${save.total ?? "failed"} vs DC ${dc}).` };
   }

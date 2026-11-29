@@ -14,6 +14,7 @@
 // (4, 5) are authored effects gated on the condition; 6 is a ward laid on the
 // barbarian and the allies within 10 feet as it begins; 7 an aura on the
 // board that costs their enemies double (zones-mt-fb.ts).
+import { effectUsed, saveSaid } from "@/lib/roll-parts";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -79,11 +80,13 @@ function oneFoe(scene: Scene): EncounterEnemy | null {
   return [...near].sort((a, b) => (tilesBetween(encounter.id, scene.sheet.id, a.id) ?? 0) - (tilesBetween(encounter.id, scene.sheet.id, b.id) ?? 0))[0] ?? null;
 }
 
-function saves(scene: Scene, enemy: EncounterEnemy, ability: "con" | "dex", what: string, condition?: string): boolean {
+// `what`: the part of the surge the save is against, one of the engine's own
+// names by its id (src/lib/roll-words.ts ROLL_EFFECTS).
+function saves(scene: Scene, enemy: EncounterEnemy, ability: "con" | "dex", what: "tendrils" | "spirits_burst" | "bolt_of_light", condition?: string): boolean {
   return rollEnemySave(scene.campaign.id, enemy, ability, saveDc(scene.sheet), {
     magical: true,
     ...(condition ? { resist: true, against: condition } : {}),
-    record: { turn: scene.turn ?? undefined, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${what}` },
+    record: { turn: scene.turn ?? undefined, save: saveSaid("against", effectUsed(what)) },
   }).success;
 }
 
@@ -153,7 +156,7 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
       const chosen = new Set(scene.args.targetEnemyIds ?? []);
       const foes = foesWithin(scene, sheet.id, 30).filter((enemy) => !chosen.size || chosen.has(enemy.id));
       const damage = foes.length ? d(scene, "Wild Surge, shadowy tendrils", "1d12") : 0;
-      const lines = foes.map((enemy) => (saves(scene, enemy, "con", "the tendrils") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "necrotic")));
+      const lines = foes.map((enemy) => (saves(scene, enemy, "con", "tendrils") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "necrotic")));
       const temp = d(scene, "Wild Surge, temporary hit points", "1d12");
       const now = getSheetById(sheet.id) ?? sheet;
       if (temp > now.tempHp) {
@@ -177,7 +180,7 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
       }
       const caught = foesWithin(scene, target.id, 5);
       const damage = d(scene, "Wild Surge, the spirit's burst", "1d6");
-      const lines = caught.map((enemy) => (saves(scene, enemy, "dex", "the spirit's burst") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "force")));
+      const lines = caught.map((enemy) => (saves(scene, enemy, "dex", "spirits_burst") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "force")));
       publishEncounter(campaign.id);
       return { surge: `3: a spirit appears beside ${target.displayName} and bursts, 1d6 force (${damage}) to each creature within 5 feet of it that fails a Dexterity save (DC ${dc}). On later turns of this rage a bonus action calls it again (use_resource Wild Surge Spirit).`, burst: lines };
     }
@@ -209,7 +212,7 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
       const struck = hurt(scene, target, damage, "radiant");
       const fresh = getEnemy(target.id);
       let blinded = `${target.displayName} saves against the blindness (DC ${dc}).`;
-      if (fresh && fresh.status === "alive" && !saves(scene, fresh, "con", "the bolt of light", "blinded")) {
+      if (fresh && fresh.status === "alive" && !saves(scene, fresh, "con", "bolt_of_light", "blinded")) {
         const live = getEnemy(target.id) ?? fresh;
         if (immuneToCondition(live, "blinded")) {
           blinded = `${target.displayName} cannot be blinded.`;

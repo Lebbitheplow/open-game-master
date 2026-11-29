@@ -11,6 +11,7 @@
 // comes here: its door takes a list of creatures and wards none of them.
 // Whether a ward stands at all (the creature's type, the immunity a made save
 // or the warlock's own attack left) is authored-hooks.ts authoredIncomingAttack.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { patchEnemyConditions, type EncounterEnemy } from "@/lib/db/encounters";
@@ -35,7 +36,7 @@ export function authoredWardSave(
   }
   const save = rollEnemySave(campaign.id, attacker, ward.save as "wis", ward.dc, {
     magical: true,
-    record: { turn, detail: `${attacker.displayName}: ${ward.save.toUpperCase()} save against ${ward.feature}` },
+    record: { turn, save: saveSaid("against", featureUsed(ward.feature)) },
   });
   if (!save.success) {
     const act = what === "spell" ? `cast at ${target.name}; the spell is lost` : `attack ${target.name}; the attack is lost`;

@@ -55,13 +55,14 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
 function isSaid(key: string, value: unknown): value is Record<string, unknown> {
   return (key === "save" || key === "check") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
 }
-// One of a check's sentences is nothing but what it is against (roll-words.ts
-// CHECK_WORDS `named`: a scene's check under the GM's own title), so there
-// `from` does open the words where nobody is named in front, and keeps its
-// capital. No save has such a sentence.
-const SOURCE_ALONE = "named";
+// Some of a check's sentences open with what they name (roll-words.ts
+// CHECK_WORDS: `named`, a scene's check under the GM's own title, and a
+// feature's check under the feature's name, `rerolled`, `feature` and
+// `feature_advantage`), so there `from` does open the words where nobody
+// is named in front, and keeps its capital. No save has such a sentence.
+const SOURCE_OPENS: ReadonlySet<unknown> = new Set(["named", "rerolled", "feature", "feature_advantage"]);
 function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
-  const opens = field === "check" && save.say === SOURCE_ALONE && !save.who;
+  const opens = field === "check" && SOURCE_OPENS.has(save.say) && !save.who;
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,

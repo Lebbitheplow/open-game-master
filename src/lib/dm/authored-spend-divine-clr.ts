@@ -2,6 +2,7 @@
 // (src/lib/srd/authored-effects-w2-divine-clr.ts rows), resolved from
 // src/lib/dm/authored-spend-effects.ts resolveSpendEffect like every authored
 // spend: a refusal returns before anything is paid.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import { getActiveEncounter, getEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { foesOfSheet, resolveTargetFoe } from "@/lib/dm/sheet-foe";
@@ -75,7 +76,7 @@ function readThoughts(ctx: SpendContext, rangeFt: number): Resolution {
   const dc = classSaveDc(sheet, "wis");
   const save = rollEnemySave(campaign.id, enemy, "wis", dc, {
     magical: true,
-    record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: WIS save against ${ctx.spend.name}` },
+    record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
   });
   if (save.success) {
     return { result: { target: enemy.displayName, save: save.total, dc, saved: true, applied: `${enemy.displayName}'s thoughts stay closed to ${sheet.name}.` } };

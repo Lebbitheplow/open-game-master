@@ -5,6 +5,7 @@
 //
 // Called from feature-spends.ts, whose spend() checks, charges the turn and spends
 // the use around it, so a refusal here costs nothing. Must not import mutations.ts.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -128,7 +129,7 @@ export function channelFear(
       resist: true,
       against: "frightened",
       disadvantage: Boolean(option.abjures && (containsPhrase(type, "fiend") || containsPhrase(type, "undead"))),
-      record: { detail: `${enemy.displayName}: WIS save against ${option.name}` },
+      record: { save: saveSaid("against", featureUsed(option.name)) },
     });
     // No spell tag: this is no spell for Dispel Magic to end.
     const lasting: ConditionMeta = { source: sheet.id, rounds: 10, ...(option.abjures ? { endsOnDamage: true } : {}) };

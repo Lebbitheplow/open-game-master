@@ -2,6 +2,7 @@
 // has checked the gate, the pool and the turn). Each resolver refuses before
 // it writes; the caller then spends the pool and the turn.
 
+import { checkSaid, featureUsed, foeCheckParts, foeTarget, saveSaid, sheetTarget, skillUsed } from "@/lib/roll-parts";
 import { familiarWork } from "@/lib/dm/genre-gb-familiars";
 import { genreCcSpend } from "@/lib/dm/genre-cc-a-spends";
 import { memoryOffBoard, stripMemory } from "@/lib/dm/ar-ws-alter-memories";
@@ -65,7 +66,7 @@ import { companionGoes, companionOf, healOne, healRefusal, layLunarWard, veil } 
 import { summonGenreCompanion } from "@/lib/dm/genre-a-summons";
 import { horrorMarkCondition } from "@/lib/dm/genre-a-horror-marks";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
 import { rollAgainst } from "@/lib/roll-labels";
 import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
@@ -552,7 +553,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         against: does.condition,
         // A DEX save takes the cover between the character and it.
         origin: { ref: ctx.sheet.id },
-        record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${ctx.spend.name}` },
+        record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
       });
       const result: Record<string, unknown> = { target: enemy.displayName, save: save.total, dc, saved: save.success };
       const dice = does.perUnit ? addUnits(does.perUnit, does.perUnit, ctx.units - 1) : does.dice ? formula(ctx, does.dice) : null;
@@ -800,8 +801,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       }
       const mine = does.mine ?? "insight";
       const theirs = does.theirs ?? "deception";
-      const label = (skill: string) => `${skill[0].toUpperCase()}${skill.slice(1)}`;
-      const insight = rollCharacterCheck(campaign, sheet, { skill: mine }, `${sheet.name}: ${label(mine)} against ${enemy.displayName}'s ${label(theirs)}`);
+      const insight = rollCharacterCheck(campaign, sheet, { skill: mine }, checkSaid("against_skill", { from: skillUsed(theirs), of: foeTarget(enemy), named: true }));
       const skills = enemy.stats.skills as Record<string, number> | undefined;
       const theirAbility = theirs === "insight" ? enemy.stats.abilities?.wis : enemy.stats.abilities?.cha;
       const deceptionMod = Number(skills?.[theirs] ?? Math.floor(((theirAbility ?? 10) - 10) / 2));
@@ -809,7 +809,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       // (action-common.ts). An enemy that charmed the character lies to them
       // with advantage (SRD 5.1, Charmed: the charmer's social checks).
       const charmer = theirs === "deception" && charmedBy(sheet.conditions, sheet.conditionMeta as Parameters<typeof charmedBy>[1], enemy.id);
-      const deception = rollCard(ctx.campaign, ctx.turn, null, "skill_check", `${enemy.displayName}: ${label(theirs)} against ${sheet.name}'s ${label(mine)}`, d20Expression(deceptionMod, charmer ? "advantage" : "none"), null).total;
+      const deception = wordedCard(ctx.campaign, ctx.turn, null, "skill_check", foeCheckParts(enemy, { skill: theirs }, checkSaid("against_skill", { from: skillUsed(mine), of: sheetTarget(sheet) })), d20Expression(deceptionMod, charmer ? "advantage" : "none"), null).total;
       if (insight.total <= deception) {
         return { result: { [mine]: insight.total, [theirs]: deception, read: does.goads ? `${enemy.displayName} is not taken in; nothing holds it.` : `${enemy.displayName} gives nothing away; no Sneak Attack edge.` } };
       }
@@ -1003,7 +1003,7 @@ function burst(ctx: SpendContext, spec: NonNullable<Extract<SpendDoes, { kind: "
       resist: Boolean(spec.condition) && bindsWorthResisting([spec.condition ?? ""]),
       against: spec.condition,
       origin: { ref: ctx.sheet.id },
-      record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: ${spec.save.toUpperCase()} save against ${ctx.spend.name}` },
+      record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
     });
     if (save.success) {
       lines.push(`${enemy.displayName} resists (${spec.save.toUpperCase()} ${save.total} vs DC ${dc}).`);
@@ -1111,7 +1111,7 @@ function saveAreaSaves(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save
       resist: Boolean(does.condition) && bindsWorthResisting([does.condition ?? ""]),
       against: does.condition,
       origin: { ref: sheet.id },
-      record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: ${does.save.toUpperCase()} save against ${ctx.spend.name}` },
+      record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
     });
     const resisted = save.legendaryResistance ? "with Legendary Resistance" : `(${does.save.toUpperCase()} ${save.total} vs DC ${dc})`;
     const fresh = () => resolveTargetFoe(campaign.id, encounter, enemy.id) ?? enemy;

@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, isAskedSave, isDamageNote, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -151,7 +151,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -260,6 +260,21 @@ export function conditionUsed(name: string): RollUsed {
   return (ROLL_CONDITIONS as readonly string[]).includes(key) ? { kind: "condition", key, name } : { kind: "condition", name };
 }
 
+// A feature as what a save or a check is against, or the one that rolls it
+// again, by the name its row or its code gives it ("Turn Undead"). It has no
+// key: the features' names have no table a bare name can be looked up in (a
+// class feature's French name is kept under its class), so it is shown as
+// written in every language, as an item is.
+export function featureUsed(name: string): RollUsed {
+  return { kind: "feature", name };
+}
+
+// A skill as what a sentence names beside the roll's own: the other side's
+// in a contest ("against Goblin's Deception"), by its id.
+export function skillUsed(skill: string): RollUsed {
+  return { kind: "skill", key: skill, name: findSkill(skill)?.name ?? skill };
+}
+
 // A trap or a hazard as what a save is against, by the name its rolls carry
 // in front: a bundled trap's, or the words a GM gave. It has no key and is
 // shown as written.
@@ -317,10 +332,11 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 // where the sentence names them. The third version of the words, since no
 // earlier reader has a save's, the fourth where it is said in a way the
 // third did not have (roll-words.ts isLaterSave), or the sixth for a save
-// asked for by name (isAskedSave).
+// asked for by name (isAskedSave), or the seventh for one said in a way
+// added with a feature's saves (isFeatureSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
   const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
-  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
 }
 
 // A death save: a saving throw tied to no ability, so no rule reads one back
@@ -350,10 +366,11 @@ export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | n
 // sentence names them, `tail` whether its id is written after the sentence.
 // The fifth version of the words, since no earlier reader has a check's, or
 // the sixth where it is said in a way the fifth did not have (roll-words.ts
-// isLaterCheck).
+// isLaterCheck), or the seventh for one added with a feature's checks
+// (isFeatureCheck).
 export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
   const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
-  return { ...base, check, worded: isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+  return { ...base, check, worded: isFeatureCheck(check) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
 }
 
 // A roll asked for by name (request_roll, a player's own from their sheet),

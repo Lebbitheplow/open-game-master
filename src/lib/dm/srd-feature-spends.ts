@@ -19,6 +19,7 @@
 // generic path; must not import mutations.ts. The action-pricing helpers are
 // combat-features.ts's.
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { spellStoringItemSpend } from "@/lib/dm/spell-storing-item";
 import { infuseItemSpend } from "@/lib/dm/infuse-item";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
@@ -212,7 +213,7 @@ function quiveringPalm(campaign: Campaign, turnId: string, sheet: CharacterSheet
   const rest = { ...meta };
   delete rest[QUIVERING];
   patchEnemyConditions(enemy.id, cleared, rest as typeof enemy.conditionMeta);
-  const save = rollEnemySave(campaign.id, enemy, "con", dc, { resist: true, record: { detail: `${enemy.displayName}: CON save against Quivering Palm` } });
+  const save = rollEnemySave(campaign.id, enemy, "con", dc, { resist: true, record: { save: saveSaid("against", featureUsed("Quivering Palm")) } });
   price.commit();
   const live = listEnemies(encounter.id).find((entry) => entry.id === enemy.id) ?? enemy;
   const amount = save.success ? rollCard(campaign, null, sheet.id, "damage", rollAgainst("Quivering Palm", live.displayName), "10d10", sheetAttacker(sheet)).total : live.currentHp;

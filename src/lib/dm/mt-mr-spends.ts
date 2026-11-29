@@ -3,6 +3,7 @@
 // authored-spends.ts has checked the gate, the need, the pool and the turn;
 // each resolver here refuses before it writes, as every resolver does.
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -251,7 +252,7 @@ function rendMind(ctx: SpendContext): Resolution {
     resist: bindsWorthResisting(["stunned"]),
     against: "stunned",
     origin: { ref: ctx.sheet.id },
-    record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: WIS save against ${ctx.spend.name}` },
+    record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
   });
   if (save.success) {
     return { result: { save: `${enemy.displayName} resists (WIS ${save.total} vs DC ${dc}).` } };
