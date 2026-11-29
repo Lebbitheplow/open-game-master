@@ -4491,6 +4491,30 @@ const bench2Titles = {};
     turnOf(table, maren.id);
     bench2.mountCard[viewport] = { id: table.id, rider: maps.getTokenByRef(board.id, maren.id).id, steed: { id: steed.id, name: steed.name } };
   }
+  // autofail-line (153): a human on an unlit board, asked by the AI GM for a
+  // Perception check by sight, fails it with no dice, and the engine's own
+  // line says so where the card would have been. One table per viewport.
+  bench2.autofail = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Dark Peek Table (${viewport})`, world.owner, player);
+    const wren = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Wren Ashby", class: "fighter", race: "human", level: 5, maxHp: 44 }));
+    const { board, rows, place } = await fightAt(table, world.owner, [{ monster: "goblin", count: 1 }]);
+    [[wren.id, -2, 0], [named(rows, "goblin").id, 5, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+    maps.setBattleMapOutdoors(board.id, false);
+    getDatabase().prepare(`UPDATE battle_maps SET ambient = 'dark', lights_json = '[]', zones_json = '[]' WHERE id = ?`).run(board.id);
+    for (const token of maps.listTokens(board.id)) {
+      maps.setTokenLight(token.id, 0);
+    }
+    const { clearLitTilesCache } = await import("../../src/lib/battlemap/lit-cache.ts");
+    clearLitTilesCache();
+    turnOf(table, wren.id);
+    const turn = createDmTurn(table.id, [], "ai");
+    const peek = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "ai", turnId: turn.id }, { name: "request_roll", args: { characterId: wren.id, kind: "skill_check", skill: "perception", by: "sight", difficulty: "moderate", reason: "the chamber past the gap" } });
+    if (!peek.ok || !(peek.result?.autoFailed ?? peek.autoFailed)) {
+      throw new Error(`Wren's look in the dark did not fail outright: ${JSON.stringify(peek).slice(0, 300)}`);
+    }
+    bench2.autofail[viewport] = { id: table.id, name: wren.name };
+  }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
   // plate still has to say whose stats it shows.

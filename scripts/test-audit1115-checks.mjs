@@ -324,6 +324,17 @@ await test("K08: a check by sight reads the light on what is looked at, where th
   const blind = await ai("request_roll", look, human);
   assert.equal(blind.autoFailed, true, "the staging: by sight in the dark, with nothing named, the check fails");
   assert.match(blind.result?.note ?? blind.note ?? "", /seenIn/, "the model is told it may name the light of what is looked at");
+  // No dice, so no card: the table is shown the check and why it failed,
+  // where it saw nothing at all and took it for the GM refusing to roll.
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const lines = () => listRecentMessages(world.campaignId, 20).filter((message) => message.authorType === "system");
+  const shown = lines().at(-1);
+  assert.match(shown?.content ?? "", /'s Perception check fails automatically, with no dice to roll: darkness/, `the table sees the failure: ${shown?.content}`);
+  // A roll behind the screen leaves nothing at the table.
+  const before = lines().length;
+  const hidden = await world.invoke("request_roll", { ...look, visibility: "dm" });
+  assert.equal(hidden.result?.autoFailed ?? hidden.autoFailed, true, `the staging: the screened roll fails too: ${JSON.stringify(hidden).slice(0, 200)}`);
+  assert.equal(lines().length, before, "a screened check posts no line");
   const lit = await forced([12], () => ai("request_roll", { ...look, seenIn: "bright" }, human));
   assert.equal(lit.ok, true, lit.error);
   assert.notEqual(lit.autoFailed, true, `a lit chamber seen from the dark is seen: ${JSON.stringify(lit).slice(0, 200)}`);
