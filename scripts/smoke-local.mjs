@@ -446,7 +446,50 @@ const CAMP = [
   },
 ];
 
+// --scenario rollask: a player asks for the roll in so many words, as a
+// player new to the table does ("Roll for a perception check"), and in the
+// third person a table that types for its character uses. A reported table on
+// a fine-tuned Qwen got narration and no dice on each of these.
+const ROLLED = (why) => (turn) => (turn.rolls > 0 || turn.tools.some((name) => ["group_check", "check_notice", "scene_check"].includes(name)) ? null : why);
+const ROLL_ASK = [
+  {
+    label: "approach",
+    who: "avery",
+    text: "We follow the tunnel to its end. There is a narrow gap in the wall, and a shimmer of light beyond it.",
+  },
+  {
+    label: "perceive",
+    who: "avery",
+    text: "Roll for a perception check as I look through the passage.",
+    expect: ROLLED("the player asked for a Perception check and no dice were rolled"),
+  },
+  {
+    label: "investigate",
+    who: "avery",
+    text: "Wants to roll for an investigation check to see if the passage is safe",
+    expect: ROLLED("the player asked for an Investigation check and no dice were rolled"),
+  },
+  {
+    label: "bare",
+    who: "bram",
+    text: "Roll for a perception check",
+    expect: ROLLED("the player asked for a Perception check and no dice were rolled"),
+  },
+  {
+    label: "athletics",
+    who: "bram",
+    text: "Can I make an athletics check to force the gap wider?",
+    expect: ROLLED("the player asked for an Athletics check and no dice were rolled"),
+  },
+];
+
 const SCENARIOS = {
+  rollask: {
+    title: "The Warded Passage",
+    description: "A sealed chamber lies behind a living ward at the end of an old tunnel.",
+    theme: "dark fantasy, an underground ruin",
+    turns: ROLL_ASK,
+  },
   camp: {
     title: "The Pine Clearing",
     description: "Bandits have made camp in a pine clearing off the road, and the party means to thin them out.",
