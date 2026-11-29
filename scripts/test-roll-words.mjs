@@ -51,14 +51,14 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { actionParts, actionUsed, areaParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, foeCheckParts, foeTarget, forcedSaveParts, keptTarget, namedCheck, namedUsed, noted, riderNote, rollAbility, rollKeepsConcentration, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, foeCheckParts, foeTarget, forcedSaveParts, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
 const { CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, isAskedSave, isLaterCheck, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -281,7 +281,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: CHECK_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: ASKED_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1038,9 +1038,11 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 });
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
-  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "saddle", "stay_on", "swallowed", "violet_ray", "vs"]);
+  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "asked", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "saddle", "stay_on", "swallowed", "violet_ray", "vs"]);
   // Every one has its French and its Spanish, so none reads half translated.
-  for (const [id, sentence] of Object.entries(SAVE_WORDS)) {
+  // A save asked for by name is its ability's id alone: one slot, with no
+  // word of its own to put into a language.
+  for (const [id, sentence] of Object.entries(SAVE_WORDS).filter(([id]) => id !== "asked")) {
     assert.notEqual(translate("fr", sentence), sentence, `${id}, in French`);
     assert.notEqual(translate("es", sentence), sentence, `${id}, in Spanish`);
   }
@@ -1306,7 +1308,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: CHECK_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1531,9 +1533,10 @@ test("each check a tool rolls stores the sentence its site wrote by hand before,
     assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
     assert.equal(rollChronicleLead(en, roll, undefined), before, site);
   }
-  // Every sentence of the table is held by a site above.
+  // Every sentence of the fifth version is held by a site above; the ones
+  // added since are held by the sites of the rolls asked for by name, below.
   const said = new Set(CHECK_SITES.map(([, , parts]) => parts.check.say));
-  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !said.has(id)), []);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !isLaterCheck({ say: id }) && !said.has(id)), []);
   // A skill the list does not have (the helper's fallback for an unknown
   // skill) is said as it was handed, and its id is what was handed too.
   assert.equal(rollSentence({ parts: characterCheck({ skill: "lockpicking" }, checkSaid("improvise", { named: true })) }), viaHelper(`${"Aria"}: ${"lockpicking"} to improvise`, "lockpicking"));
@@ -1563,7 +1566,7 @@ test("a check a tool rolls keeps what a rule reads back of it, read by its field
   assert.deepEqual(creatureCheck({ ability: "str" }, checkSaid("net")), { used: { kind: "ability", key: "str", name: "Strength" }, check: { say: "net", who: GOBLIN_SAVES }, worded: CHECK_WORDS_VERSION });
 });
 
-test("every check is the fifth version of the words, which no earlier reader has", () => {
+test("every check a tool rolls is the fifth version of the words, which no earlier reader has", () => {
   assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION], [1, 2, 3, 4, 5]);
   for (const [site, , parts] of CHECK_SITES) {
     assert.equal(parts.worded, CHECK_WORDS_VERSION, site);
@@ -1571,7 +1574,7 @@ test("every check is the fifth version of the words, which no earlier reader has
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: CHECK_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1638,9 +1641,14 @@ test("a Spanish table reads the checks a tool rolls in Spanish, with a skill and
 
 test("every sentence a check says has its line in French and in Spanish", () => {
   const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
-  // A GM's own words are no sentence of the engine's, and have no line.
-  const sentences = [...Object.entries(CHECK_WORDS).filter(([id]) => id !== "named").map(([, sentence]) => sentence), "{words}, rolled again", "{words}: {id}"];
+  // A GM's own words are no sentence of the engine's, and have no line; nor
+  // has a sentence that is one slot alone (a roll asked for by name, said by
+  // its id), which has no word of its own to put into a language.
+  const slotAlone = (sentence) => /^\{[a-z]+\}$/.test(sentence);
+  const sentences = [...Object.values(CHECK_WORDS).filter((sentence) => !slotAlone(sentence)), "{words}, rolled again", "{words}: {id}"];
+  assert.deepEqual(Object.entries(CHECK_WORDS).filter(([, sentence]) => slotAlone(sentence)).map(([id]) => id), ["named", "asked"]);
   assert.equal(CHECK_WORDS.named, "{source}");
+  assert.equal(CHECK_WORDS.asked, "{id}");
   for (const sentence of sentences) {
     for (const [locale, messages] of Object.entries(catalogs)) {
       const line = messages[sentence];
@@ -1712,6 +1720,296 @@ test("the waiting card of a check a tool rolls is sent the fields that make its 
   assert.equal(pendingWords(en, pending), "Aria: athletics to escape Goblin's grapple (DC 13): athletics");
   assert.equal(pendingWords(fr, pending), "Aria : Athlétisme pour se libérer de l’empoignade de Goblin (DD 13) : Athlétisme");
   assert.equal(pendingReason(fr, pending, true), "");
+});
+
+// ---- the fourth family, its checks: the checks a GM or a tool asks for by name ----
+
+const MIRA = sheetTarget({ id: "mira", name: "Mira" });
+const NPC_MIRA = npcTarget({ name: "Mira" });
+// What the resolver says a roll asked for by name is (src/lib/dm/rolls.ts):
+// its skill or its ability as a rule reads it back, and a save's with what
+// it resists.
+const resolverCheck = (check) => checkParts(check);
+// A check a tool rolls from the resolver's fields, with a sentence beside.
+const toolCheck = (check, said, who = ARIA_STRUCK) => saidCheckParts(resolverCheck(check), said, who);
+// The ability and the skill a creature's own line names, as its site wrote
+// them: the ability's name, and the skill with a capital on each word.
+const lineCheck = (ability, skill) => `${ABILITY_NAMES[ability]}${skill ? ` (${skill.replace(/\b\w/g, (letter) => letter.toUpperCase())})` : ""}`;
+// The skills' names as the secret action's site wrote them.
+const SECRET_SKILL_WORD = { stealth: "Stealth", sleight_of_hand: "Sleight of Hand", deception: "Deception" };
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, the parts it hands its door now, and the kind of its roll.
+const ASKED_SITES = [
+  ["rolls.ts, a skill check asked for by name", "athletics", askedParts("skill_check", resolverCheck({ skill: "athletics" })), "skill_check"],
+  ["rolls.ts, a skill whose id is two words", "sleight_of_hand", askedParts("skill_check", resolverCheck({ skill: "sleight_of_hand" })), "skill_check"],
+  ["rolls.ts, an ability check asked for by name", "dex", askedParts("ability_check", resolverCheck({ ability: "dex" })), "ability_check"],
+  ["rolls.ts, a save asked for by name", "dex", askedParts("saving_throw", saveParts("dex")), "saving_throw"],
+  ["rolls.ts, a save asked against something the traits read", "wis", askedParts("saving_throw", { ...saveParts("wis"), resists: "frightened" }), "saving_throw"],
+  ["rolls.ts, initiative asked for by name", "initiative", initiativeParts(), "initiative"],
+  ["encounter-tools.ts, initiative the fight rolls for those left out", "initiative", initiativeParts(), "initiative"],
+  ["companion-tools.ts, a companion who joins a fight under way", "initiative", initiativeParts(), "initiative"],
+  ["combat-sides.ts, a character who changes side in a fight", `${"Aria"}: initiative`, initiativeParts(ARIA_STRUCK), "initiative"],
+  ["initiative.ts, a creature rolling again", `${"Goblin"}: initiative`, initiativeParts(GOBLIN_SAVES), "initiative"],
+  ["encounter-spawn.ts, a creature alone", `${"Goblin 1"}: initiative`, initiativeParts(nameTarget("enemy", "Goblin 1")), "initiative"],
+  ["encounter-spawn.ts, a group that rolls as one", `${"Goblin"} (${3}): initiative`, initiativeParts(nameTarget("enemy", "Goblin"), 3), "initiative"],
+  ["summon-store.ts, summoned creatures", `${"Wolf"}: initiative`, initiativeParts(nameTarget("sheet", "Wolf")), "initiative"],
+  ["check-tools.ts, a group check by a skill", `${"Aria"}: group ${"stealth" ?? undefined} check`, toolCheck({ skill: "stealth" }, checkSaid("group")), "skill_check"],
+  ["check-tools.ts, a group check by a bare ability", `${"Aria"}: group ${undefined ?? "str"} check`, toolCheck({ ability: "str" }, checkSaid("group")), "ability_check"],
+  ["social-tools.ts, swaying someone of the story", `${"Aria"}: ${"persuasion"} on ${"Mira"}`, toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: NPC_MIRA })), "skill_check"],
+  ["relationship-tools.ts, a beat between two people", `${"Aria"}: ${"persuasion"} toward ${"Mira"}`, toolCheck({ skill: "persuasion" }, checkSaid("toward", { of: NPC_MIRA })), "skill_check"],
+  ["stabilize.ts, stabilizing the dying", `medicine, to stabilize ${"Borin"}`, toolCheck({ skill: "medicine" }, checkSaid("stabilize", { of: BORIN }), null), "skill_check"],
+  ["encounter-open.ts, the party lying in wait", "stealth, lying in wait", { ...toolCheck({ skill: "stealth" }, checkSaid("lie_in_wait"), null), purpose: "surprise" }, "skill_check"],
+  ["encounter-open.ts, a creature lying in wait", `${"Goblin"}: stealth, lying in wait`, foeCheckParts(GOBLIN, { skill: "stealth" }, checkSaid("lie_in_wait")), "skill_check"],
+  ["legendary-steps.ts, a creature's check by a skill", `${"Goblin"}: ${lineCheck("wis", "perception")} check`, foeCheckParts(GOBLIN, { skill: "perception" }, checkSaid("skill_with", { from: abilityUsed("wis") })), "skill_check"],
+  ["legendary-steps.ts, a creature's check by a bare ability", `${"Goblin"}: ${lineCheck("str", null)} check`, foeCheckParts(GOBLIN, { ability: "str" }, checkSaid("ability_check")), "ability_check"],
+  ["pacts.ts, a recruiter's Persuasion", `${"Mira"}: ${true ? "Persuasion" : "Deception"} to turn ${"Borin"} (DC ${15})`, toolCheck({ skill: "persuasion" }, checkSaid("turn", { of: BORIN, dc: 15 }), MIRA), "skill_check"],
+  ["pacts.ts, a recruiter's Deception", `${"Mira"}: ${false ? "Persuasion" : "Deception"} to turn ${"Borin"} (DC ${12})`, toolCheck({ skill: "deception" }, checkSaid("turn", { of: BORIN, dc: 12 }), MIRA), "skill_check"],
+  ["pacts.ts, a member keeping the pact hidden", `${"Mira"}: Deception, keeping the pact hidden`, toolCheck({ skill: "deception" }, checkSaid("keep_pact"), MIRA), "skill_check"],
+  ["pacts.ts, a player playing along", `${"Aria"}: Deception, playing along with the pact`, toolCheck({ skill: "deception" }, checkSaid("play_along")), "skill_check"],
+  ["pact-players.ts, a secret action by Stealth", `${SECRET_SKILL_WORD.stealth}, in secret`, toolCheck({ skill: "stealth" }, checkSaid("in_secret"), null), "skill_check"],
+  ["pact-players.ts, a secret action by Sleight of Hand", `${SECRET_SKILL_WORD.sleight_of_hand}, in secret`, toolCheck({ skill: "sleight_of_hand" }, checkSaid("in_secret"), null), "skill_check"],
+  ["pact-players.ts, a secret action by Deception", `${SECRET_SKILL_WORD.deception}, in secret`, toolCheck({ skill: "deception" }, checkSaid("in_secret"), null), "skill_check"],
+  ["pact-fire.ts, a theft at the night watch", `${"Mira"}: Sleight of Hand, in the night`, toolCheck({ skill: "sleight_of_hand" }, checkSaid("in_the_night"), MIRA), "skill_check"],
+  ["pact-fire.ts, a false trail", `${"Mira"}: Survival, a false trail`, toolCheck({ skill: "survival" }, checkSaid("false_trail"), MIRA), "skill_check"],
+  ["pact-fire.ts, the party keeping to the road", `${"Aria"}: Survival, keeping to the road`, toolCheck({ skill: "survival" }, checkSaid("keep_to_road")), "skill_check"],
+  ["conscience-voice.ts, a companion hiding their unease", `${"Mira"}: Deception, hiding their unease`, toolCheck({ skill: "deception" }, checkSaid("hide_unease"), MIRA), "skill_check"],
+];
+
+const KIND_LABELS = { skill_check: "Skill check", ability_check: "Ability check", saving_throw: "Saving throw", initiative: "Initiative" };
+
+test("each roll asked for by name stores the sentence its site wrote by hand before, word for word", () => {
+  assert.equal(ASKED_SITES.length, 33);
+  for (const [site, before, parts, kind] of ASKED_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    const roll = { kind, detail: rollSentence({ parts }), attacker: null, parts };
+    // A card shows a skill's id with its underscores as spaces, as it did:
+    // "Aria · Skill check (sleight of hand)".
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · ${KIND_LABELS[kind]} (${before.replaceAll("_", " ")})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // Every sentence added with these rolls is held by a site above, and the
+  // one a save says.
+  const said = new Set(ASKED_SITES.map(([, , parts]) => parts.check?.say).filter(Boolean));
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isLaterCheck({ say: id }) && !said.has(id)), []);
+  assert.deepEqual(ASKED_SITES.filter(([, , parts]) => parts.save).map(([, , parts]) => parts.save.say), ["asked", "asked"]);
+  assert.equal(SAVE_WORDS.asked, "{id}");
+  // A worded roll is stored whole: the GM's own dice kept 200 characters of
+  // a creature's name and its words, a roll card 120.
+  const long = "Goblin of the long name ".repeat(10).trim();
+  assert.equal(rollSentence({ parts: initiativeParts(nameTarget("enemy", long)) }), `${long}: initiative`);
+  assert.ok(`${long}: initiative`.length > 200);
+});
+
+test("a roll asked for by name keeps what a rule reads back of it, and the resolver's own fields make no words", () => {
+  for (const [site, before, parts, kind] of ASKED_SITES) {
+    const stored = { detail: before, parts };
+    const used = parts.used;
+    assert.equal(rollSkill(stored), used?.kind === "skill" ? used.key : null, site);
+    assert.equal(rollAbility(stored), used?.kind === "ability" ? used.key : null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    // Only the party's own Stealth at a fight's opening decides surprise.
+    assert.equal(rollDecidesSurprise(stored), site === "encounter-open.ts, the party lying in wait", site);
+    // Initiative names no ability: no rule reads one back of it.
+    if (kind === "initiative") {
+      assert.equal(used, undefined, site);
+    }
+  }
+  // What the resolver hands a caller that writes a sentence of its own is
+  // unchanged, and makes no words: that caller's roll is shown by its
+  // sentence, as before.
+  const read = resolverCheck({ skill: "athletics" });
+  assert.deepEqual(read, { used: { kind: "skill", key: "athletics", name: "Athletics" } });
+  assert.equal(makesWords(read), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Athletics, a feature's own words", attacker: null, parts: read }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Athletics, a feature's own words)`);
+  // What it says of a roll asked for by name is the same fields with how the
+  // roll is said beside them.
+  assert.deepEqual(askedParts("skill_check", read), { ...read, check: { say: "asked" }, worded: ASKED_WORDS_VERSION });
+  assert.deepEqual(askedParts("ability_check", resolverCheck({ ability: "dex" })), { used: { kind: "ability", key: "dex", name: "Dexterity" }, check: { say: "asked" }, worded: ASKED_WORDS_VERSION });
+  assert.deepEqual(askedParts("saving_throw", { ...saveParts("wis"), resists: "frightened" }), { used: { kind: "ability", key: "wis", name: "Wisdom" }, resists: "frightened", save: { say: "asked" }, worded: ASKED_WORDS_VERSION });
+  assert.deepEqual(initiativeParts(), { check: { say: "initiative" }, worded: ASKED_WORDS_VERSION });
+  assert.deepEqual(initiativeParts(nameTarget("enemy", "Goblin"), 3), { check: { say: "initiative", who: { kind: "enemy", name: "Goblin" }, count: 3 }, worded: ASKED_WORDS_VERSION });
+  // A count with nobody named would say nothing, and is not kept.
+  assert.deepEqual(initiativeParts(null, 3), { check: { say: "initiative" }, worded: ASKED_WORDS_VERSION });
+});
+
+test("a roll asked for by name is the sixth version of the words, and a check that says nothing new is still the fifth", () => {
+  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION, ASKED_WORDS_VERSION], [1, 2, 3, 4, 5, 6]);
+  for (const [site, , parts] of ASKED_SITES) {
+    assert.equal(parts.worded, ASKED_WORDS_VERSION, site);
+    assert.equal(makesWords(parts), true, site);
+  }
+  // The fifth version's sentences are made in the fifth still, and a save
+  // the earlier versions had in its own.
+  for (const [site, , parts] of CHECK_SITES) {
+    assert.equal(isLaterCheck(parts.check), false, site);
+  }
+  assert.equal(isLaterCheck({ say: "toString" }), false, "an id that is no sentence of the engine's is none of the later ones");
+  assert.equal(isAskedSave({ say: "toString" }), false);
+  assert.equal(forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), null).worded, CAST_WORDS_VERSION);
+  assert.equal(forcedSaveParts(saveParts("wis"), saveSaid("end", conditionUsed("frightened")), null).worded, SAVE_WORDS_VERSION);
+  // A save asked for by name is the sixth through either builder.
+  assert.equal(forcedSaveParts(saveParts("dex"), saveSaid("asked"), null).worded, ASKED_WORDS_VERSION);
+  // A group that rolls as one is the sixth whatever its sentence: the fifth
+  // version's reader would leave the count out.
+  assert.equal(saidCheckParts({}, checkSaid("escape_grapple", { count: 2 }), GOBLIN_SAVES).worded, ASKED_WORDS_VERSION);
+  assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
+  // A build that does not know the sixth version shows the stored sentence.
+  const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: ASKED_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+});
+
+test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
+  const SKILLS = JSON.parse(readFileSync(new URL("../src/lib/srd/skills.json", import.meta.url), "utf8")).skills;
+  const skill = (id) => SKILLS.find((entry) => entry.id === id).fr;
+  const [str, dex, wis] = ["STR", "DEX", "WIS"].map((code) => translate("fr", code));
+  const read = (site) => rollWords(fr, ASKED_SITES.find(([name]) => name === site)[2]);
+  const card = (site, sheetName = "Aria") => {
+    const [, , parts, kind] = ASKED_SITES.find(([name]) => name === site);
+    return rollCardLabel(fr, { kind, detail: rollSentence({ parts }), attacker: null, parts }, sheetName);
+  };
+  // The cards a table sees most: "Aria · Skill check (athletics)".
+  assert.equal(card("rolls.ts, a skill check asked for by name"), `Aria · ${translate("fr", "Skill check")} (${skill("athletics")})`);
+  assert.equal(card("rolls.ts, a skill whose id is two words"), `Aria · ${translate("fr", "Skill check")} (${skill("sleight_of_hand")})`);
+  assert.equal(card("rolls.ts, an ability check asked for by name"), `Aria · ${translate("fr", "Ability check")} (${dex})`);
+  assert.equal(card("rolls.ts, a save asked for by name"), `Aria · ${translate("fr", "Saving throw")} (${dex})`);
+  assert.equal(read("rolls.ts, a save asked against something the traits read"), wis);
+  assert.equal(card("rolls.ts, initiative asked for by name"), `Aria · ${translate("fr", "Initiative")} (${translate("fr", "initiative")})`);
+  assert.equal(read("combat-sides.ts, a character who changes side in a fight"), "Aria : initiative");
+  assert.equal(read("initiative.ts, a creature rolling again"), "Goblin : initiative");
+  assert.equal(read("encounter-spawn.ts, a group that rolls as one"), "Goblin (3) : initiative");
+  assert.equal(read("check-tools.ts, a group check by a skill"), `Aria : test de groupe de ${skill("stealth")}`);
+  assert.equal(read("check-tools.ts, a group check by a bare ability"), `Aria : test de groupe de ${str}`);
+  assert.equal(read("social-tools.ts, swaying someone of the story"), `Aria : ${skill("persuasion")} sur Mira`);
+  assert.equal(read("relationship-tools.ts, a beat between two people"), `Aria : ${skill("persuasion")} envers Mira`);
+  assert.equal(read("stabilize.ts, stabilizing the dying"), `${skill("medicine")}, pour stabiliser Borin`);
+  assert.equal(read("encounter-open.ts, the party lying in wait"), `${skill("stealth")}, en embuscade`);
+  assert.equal(read("encounter-open.ts, a creature lying in wait"), `Goblin : ${skill("stealth")}, en embuscade`);
+  assert.equal(read("legendary-steps.ts, a creature's check by a skill"), `Goblin : test de ${translate("fr", "Wisdom")} (${skill("perception")})`);
+  assert.equal(read("legendary-steps.ts, a creature's check by a bare ability"), `Goblin : test de ${translate("fr", "Strength")}`);
+  assert.equal(read("pacts.ts, a recruiter's Persuasion"), `Mira : ${skill("persuasion")} pour rallier Borin (DD 15)`);
+  assert.equal(read("pacts.ts, a member keeping the pact hidden"), `Mira : ${skill("deception")}, pour garder le pacte caché`);
+  assert.equal(read("pacts.ts, a player playing along"), `Aria : ${skill("deception")}, en jouant le jeu du pacte`);
+  assert.equal(read("pact-players.ts, a secret action by Sleight of Hand"), `${skill("sleight_of_hand")}, en secret`);
+  assert.equal(read("pact-fire.ts, a theft at the night watch"), `Mira : ${skill("sleight_of_hand")}, dans la nuit`);
+  assert.equal(read("pact-fire.ts, a false trail"), `Mira : ${skill("survival")}, une fausse piste`);
+  assert.equal(read("pact-fire.ts, the party keeping to the road"), `Aria : ${skill("survival")}, pour rester sur la route`);
+  assert.equal(read("conscience-voice.ts, a companion hiding their unease"), `Mira : ${skill("deception")}, pour cacher son malaise`);
+  // Dice rolled at the table.
+  const asked = ASKED_SITES[0][2];
+  assert.equal(rollWords(fr, atDoor(asked, true)), `${skill("athletics")} (${translate("fr", "physical", { context: "roll.dice" })})`);
+});
+
+test("a Spanish table reads the rolls asked for by name in Spanish, with a skill by its English name", () => {
+  const [str, dex] = ["STR", "DEX"].map((code) => translate("es", code));
+  const read = (site) => rollWords(es, ASKED_SITES.find(([name]) => name === site)[2]);
+  assert.equal(read("rolls.ts, a skill check asked for by name"), "Athletics");
+  assert.equal(read("rolls.ts, a skill whose id is two words"), "Sleight of Hand");
+  assert.equal(read("rolls.ts, an ability check asked for by name"), dex);
+  assert.equal(read("rolls.ts, a save asked for by name"), dex);
+  assert.equal(read("rolls.ts, initiative asked for by name"), "iniciativa");
+  assert.equal(read("encounter-spawn.ts, a group that rolls as one"), "Goblin (3): iniciativa");
+  assert.equal(read("check-tools.ts, a group check by a bare ability"), `Aria: prueba de grupo de ${str}`);
+  assert.equal(read("social-tools.ts, swaying someone of the story"), "Aria: Persuasion sobre Mira");
+  assert.equal(read("stabilize.ts, stabilizing the dying"), "Medicine, para estabilizar a Borin");
+  assert.equal(read("encounter-open.ts, a creature lying in wait"), "Goblin: Stealth, al acecho");
+  assert.equal(read("legendary-steps.ts, a creature's check by a skill"), `Goblin: prueba de ${translate("es", "Wisdom")} (Perception)`);
+  assert.equal(read("pacts.ts, a recruiter's Deception"), "Mira: Deception para convencer a Borin (CD 12)");
+  assert.equal(read("conscience-voice.ts, a companion hiding their unease"), "Mira: Deception, ocultando su inquietud");
+});
+
+test("a creature kept from the table that a roll asked for by name names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const sent = (parts, kind = "skill_check", names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind, detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit(?! Captain)/.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // A hidden creature's initiative, and a seen one's whose name holds its name.
+  const rolls = (foe) => sent(initiativeParts(foeTarget(foe)), "initiative");
+  assert.deepEqual(clean(rolls(bandit)).parts.check.who, { kind: "unseen" });
+  assert.equal(rolls(bandit).detail, "Someone unseen: initiative");
+  assert.equal(rolls(captain).detail, "Bandit Captain: initiative");
+  assert.deepEqual(rolls(captain).parts.check.who, foeTarget(captain));
+  assert.equal(rollCardLabel(fr, rolls(bandit), undefined), `${translate("fr", "Initiative")} (Quelqu’un hors de vue : initiative)`);
+  // Creatures that have no id yet: hidden when the name they roll under is,
+  // whole, a hidden creature's, and never for a name inside their own.
+  const spawns = (name, count) => sent(initiativeParts(nameTarget("enemy", name), count), "initiative");
+  assert.equal(clean(spawns("Bandit")).detail, "Someone unseen: initiative");
+  assert.equal(clean(spawns("Bandit", 3)).detail, "Someone unseen (3): initiative");
+  assert.equal(spawns("Bandit Captain").detail, "Bandit Captain: initiative");
+  assert.equal(spawns("Bandit Captain", 2).detail, "Bandit Captain (2): initiative");
+  // A hidden creature lying in wait.
+  const waits = (foe) => sent(foeCheckParts(foe, { skill: "stealth" }, checkSaid("lie_in_wait")));
+  assert.equal(clean(waits(bandit)).detail, "Someone unseen: stealth, lying in wait");
+  assert.equal(waits(captain).detail, "Bandit Captain: stealth, lying in wait");
+  // Its own check, by a skill and the ability beside it.
+  const checks = (foe) => sent(foeCheckParts(foe, { skill: "perception" }, checkSaid("skill_with", { from: abilityUsed("wis") })));
+  assert.equal(clean(checks(bandit)).detail, "Someone unseen: Wisdom (Perception) check");
+  assert.equal(checks(captain).detail, "Bandit Captain: Wisdom (Perception) check");
+  // Someone of the story is named with no id: kept from a seat where the
+  // name is, whole, a hidden creature's, and whole where it only holds it.
+  const sways = (name) => sent(toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: npcTarget({ name }) })));
+  assert.equal(clean(sways("Bandit")).detail, "Aria: persuasion on someone unseen");
+  assert.deepEqual(sways("Bandit").parts.check.of, { kind: "unseen" });
+  assert.equal(sways("Bandit Captain").detail, "Aria: persuasion on Bandit Captain");
+  assert.equal(rollCardLabel(fr, sways("Bandit"), "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria : Persuasion sur quelqu’un hors de vue)`);
+  const beats = (name) => sent(toolCheck({ skill: "persuasion" }, checkSaid("toward", { of: npcTarget({ name }) })));
+  assert.equal(clean(beats("Bandit")).detail, "Aria: persuasion toward someone unseen");
+  assert.equal(beats("Bandit Captain").detail, "Aria: persuasion toward Bandit Captain");
+  // A character fighting the party, kept from the table, whom another turns
+  // or stabilizes: by its id.
+  const turned = sent(toolCheck({ skill: "persuasion" }, checkSaid("turn", { of: sheetTarget({ id: "bandit-1", name: "Bandit" }), dc: 15 }), MIRA));
+  assert.equal(clean(turned).detail, "Mira: Persuasion to turn someone unseen (DC 15)");
+  const tended = sent(toolCheck({ skill: "medicine" }, checkSaid("stabilize", { of: sheetTarget({ id: "bandit-1", name: "Bandit" }) }), null));
+  assert.equal(clean(tended).detail, "medicine, to stabilize someone unseen");
+  // The engine's own ids stay whatever a creature is called: with a creature
+  // named "Athletics", "Dex", "Wisdom" or "Initiative" kept from the table,
+  // the roll is still said.
+  const other = new Set(["s-1"]);
+  const asked = sent(askedParts("skill_check", resolverCheck({ skill: "athletics" })), "skill_check", ["Athletics"], other);
+  assert.equal(asked.detail, "athletics");
+  assert.equal(asked.parts.used.key, "athletics");
+  const save = sent(askedParts("saving_throw", saveParts("dex")), "saving_throw", ["Dex"], other);
+  assert.equal(save.detail, "dex");
+  assert.equal(rollWords(fr, save.parts), translate("fr", "DEX"));
+  const line = sent(foeCheckParts(captain, { skill: "perception" }, checkSaid("skill_with", { from: abilityUsed("wis") })), "skill_check", ["Wisdom"], other);
+  assert.equal(line.detail, "Bandit Captain: Wisdom (Perception) check");
+  const first = sent(initiativeParts(foeTarget(captain)), "initiative", ["Initiative"], other);
+  assert.equal(first.detail, "Bandit Captain: initiative");
+  assert.equal(first.parts.check.say, "initiative");
+});
+
+test("the waiting card of a roll asked for by name is sent the fields that make its words", () => {
+  // A check a player's own dice answer: "Skill check" over "athletics".
+  const kept = askedParts("skill_check", resolverCheck({ skill: "sleight_of_hand" }));
+  const sent = wordParts(kept);
+  assert.deepEqual(sent, { used: { kind: "skill", key: "sleight_of_hand", name: "Sleight of Hand" }, check: { say: "asked" }, worded: ASKED_WORDS_VERSION });
+  // The card keeps the reason the GM typed, which is shown as written.
+  const pending = { kind: "skill_check", detail: rollSentence({ parts: kept }), reason: "Palm the key before the guard looks", parts: sent };
+  assert.equal(pending.detail, "sleight_of_hand");
+  assert.equal(pendingWords(en, pending), "sleight_of_hand");
+  const french = JSON.parse(readFileSync(new URL("../src/lib/srd/skills.json", import.meta.url), "utf8")).skills.find((entry) => entry.id === "sleight_of_hand").fr;
+  assert.notEqual(french, "Sleight of Hand");
+  assert.equal(pendingWords(fr, pending), french);
+  assert.equal(pendingReason(fr, pending, true), "Palm the key before the guard looks");
+  // A save's card: what it resists stays on the server until the roll lands.
+  const save = wordParts(askedParts("saving_throw", { ...saveParts("wis"), resists: "frightened" }));
+  assert.deepEqual(save, { used: { kind: "ability", key: "wis", name: "Wisdom" }, save: { say: "asked" }, worded: ASKED_WORDS_VERSION });
+  assert.equal(pendingWords(fr, { kind: "saving_throw", detail: "wis", reason: "", parts: save }), translate("fr", "WIS"));
+  // Initiative's, and a check that names someone of the story by name only.
+  assert.deepEqual(wordParts(initiativeParts()), { check: { say: "initiative" }, worded: ASKED_WORDS_VERSION });
+  const sway = wordParts(toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: NPC_MIRA })));
+  assert.deepEqual(sway.check, { say: "sway", of: { kind: "npc", name: "Mira" }, who: { kind: "sheet", name: "Aria" } });
+  // The ambush's Stealth: its purpose is a rule's, and stays on the server.
+  const ambush = ASKED_SITES.find(([site]) => site === "encounter-open.ts, the party lying in wait")[2];
+  assert.equal(ambush.purpose, "surprise");
+  assert.equal("purpose" in wordParts(ambush), false);
 });
 
 console.log(`\n${passed} roll words tests passed`);

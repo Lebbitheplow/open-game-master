@@ -128,6 +128,16 @@ export const SAVE_WORDS_VERSION = 4;
 // ("Aria: Stealth to hide: stealth"), as it did before the checks moved.
 export const CHECK_WORDS_VERSION = 5;
 
+// The version of the words a check or a save makes where it is said in a way
+// the fifth version did not have: one of the sentences added with the rolls
+// asked for by name (LATER_CHECKS, ASKED_SAVES), or a group that rolls as one
+// (`count`). A build that knows only the first five shows such a roll by its
+// stored sentence ("Aria: group stealth check"), where its own reader would
+// say a check it does not know as its skill's name and nothing else, and a
+// save as the plainest of them with nothing after "against". A check that
+// says nothing new is still made in the fifth version.
+export const ASKED_WORDS_VERSION = 6;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
@@ -248,8 +258,23 @@ const LATER_SAVES = {
   death: "death save",
 } as const;
 
-export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES } as const;
+// A save asked for by name (request_roll, a player's own from their sheet):
+// its card says the kind of roll already ("Saving throw"), and its words are
+// the ability alone, as the resolver names it. `{id}` is the ability's id as
+// the code writes it ("dex"), which English has always shown there; another
+// language says its three letters ("DEX").
+const ASKED_SAVES = {
+  asked: "{id}",
+} as const;
+
+export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES, ...ASKED_SAVES } as const;
 export type RollSaveId = keyof typeof SAVE_WORDS;
+
+// Whether a save is one asked for by name, said in a way the fourth version
+// of the words did not have, so it is made in the sixth.
+export function isAskedSave(save: { say: string }): boolean {
+  return Object.hasOwn(ASKED_SAVES, save.say);
+}
 
 // Whether a save is said in a way the third version of the words did not
 // have, so it is made in the fourth (src/lib/roll-parts.ts forcedSaveParts).
@@ -268,7 +293,7 @@ export function isLaterSave(save: { say: string; from?: unknown; of?: unknown })
 // `{source}` is what the check is against, as a save's is: a spell, a
 // creature's own hold, a trap, a creature, or whose it is ("Goblin's").
 // `{dc}` is the number to reach, where the sentence says it.
-export const CHECK_WORDS = {
+const TOOL_CHECKS = {
   hide: "{name} to hide",
   grapple: "{name} to grapple {source}",
   shove: "{name} to shove {source}",
@@ -312,7 +337,56 @@ export const CHECK_WORDS = {
   // (scripts/test-roll-sentence-sites.mjs): any sentence at all would fit.
   named: "{source}",
 } as const;
+
+// The sentences of the checks a GM or a tool asks for by name, which the
+// fifth version of the words did not have. Where a card showed a bare id
+// ("Aria · Skill check (athletics)"), the sentence is that id alone: English
+// keeps the code's own word, and another language says the skill by its name
+// or the ability by its three letters, as `{id}` reads everywhere.
+const LATER_CHECKS = {
+  // A check asked for by name (request_roll, a player's own from their
+  // sheet): the resolver's word for it, its skill's or its ability's id.
+  asked: "{id}",
+  // Initiative, which names no skill and no ability: no rule reads one back
+  // of it. A creature's, and a group's that rolls as one, name who in front.
+  initiative: "initiative",
+  // One of several characters rolling the same check together.
+  group: "group {id} check",
+  // A character swaying someone of the story, and a beat between two people.
+  sway: "{id} on {source}",
+  toward: "{id} toward {source}",
+  stabilize: "{id}, to stabilize {source}",
+  // The Stealth a fight's opening rolls for the side lying in wait.
+  lie_in_wait: "{id}, lying in wait",
+  // A creature's own check, as its stat block's line words it: by the
+  // ability's name, and the skill it is made with where the line names one
+  // (`{source}` is then the ability: "Wisdom (Perception) check").
+  ability_check: "{name} check",
+  skill_with: "{source} ({name}) check",
+  // What the members of a pact roll out of the table's sight.
+  turn: "{name} to turn {source} (DC {dc})",
+  keep_pact: "{name}, keeping the pact hidden",
+  play_along: "{name}, playing along with the pact",
+  in_secret: "{name}, in secret",
+  in_the_night: "{name}, in the night",
+  false_trail: "{name}, a false trail",
+  keep_to_road: "{name}, keeping to the road",
+  // A companion whose conscience a deed troubled, keeping it off their face.
+  hide_unease: "{name}, hiding their unease",
+} as const;
+
+export const CHECK_WORDS = { ...TOOL_CHECKS, ...LATER_CHECKS } as const;
 export type RollCheckId = keyof typeof CHECK_WORDS;
+
+// Whether a check is said in a way the fifth version of the words did not
+// have, so it is made in the sixth (src/lib/roll-parts.ts saidCheckParts).
+export function isLaterCheck(check: { say: string; count?: unknown }): boolean {
+  return Object.hasOwn(LATER_CHECKS, check.say) || typeof check.count === "number";
+}
+
+// A group of creatures that rolls as one, where the sentence names it in
+// front: "Goblin (3): initiative".
+const GROUP_WORDS = "{who} ({count})";
 
 // A side of a contest thrown a second time (a Chronal Shift).
 const AGAIN_WORDS = "{words}, rolled again";
@@ -387,7 +461,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -395,6 +469,12 @@ export function makesWords(parts: RollParts | null | undefined): parts is Worded
 function usedWords(t: RollTranslator, used: RollUsed): string {
   const table = KEY_TABLES[used.kind];
   const locale = t.locale ?? "en";
+  if (used.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key)) {
+    // An ability a sentence names whole ("Wisdom (Perception) check"): one
+    // of the six, by its id, in every language. Its name is never read, so a
+    // creature called "Wisdom" kept from the table leaves the word alone.
+    return t(ABILITY_WORDS[used.key]);
+  }
   if (locale === "en") {
     return used.name;
   }
@@ -519,7 +599,8 @@ function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): 
   const plain = t(sentence, { name, id, ability, source: sourceWords(t, check), dc: check.dc ?? "" });
   const again = check.again ? t(AGAIN_WORDS, { words: plain }) : plain;
   const words = check.tail && id ? t(TAIL_WORDS, { words: again, id }) : again;
-  const who = rollerWords(t, check.who);
+  const one = rollerWords(t, check.who);
+  const who = one && typeof check.count === "number" ? t(GROUP_WORDS, { who: one, count: check.count }) : one;
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
@@ -533,7 +614,10 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
   // An id this build does not know (a row a newer server stored) is said as
   // the plainest of them.
   const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;
-  const words = t(sentence, { ability: code ? t(code) : "", source });
+  // The id is the code's own word ("dex"), which English shows where a save
+  // was asked for by name; another language says the three letters.
+  const id = (t.locale ?? "en") === "en" ? (parts.used?.kind === "ability" ? (parts.used.key ?? "") : "") : code ? t(code) : "";
+  const words = t(sentence, { ability: code ? t(code) : "", source, id });
   const who = rollerWords(t, save.who);
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }

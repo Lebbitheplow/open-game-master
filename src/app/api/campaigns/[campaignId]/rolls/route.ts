@@ -11,7 +11,7 @@ import { rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { moteAfterRoll, moteOf, type HeldMote } from "@/lib/dm/authored-mote";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts } from "@/lib/roll-parts";
+import type { RollParts, RollSaid } from "@/lib/roll-parts";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { ABILITIES } from "@/lib/schemas/sheet";
 
@@ -87,8 +87,10 @@ export async function POST(
 
   let expression: string;
   let kind: "skill_check" | "saving_throw" | "ability_check" | "custom" = "custom";
-  let detail = "";
-  let parts: RollParts | undefined;
+  // What the roll says of itself: loose dice from the tray say nothing, and
+  // a named check or save says what the resolver says it is, in fields that
+  // make its words (src/lib/dm/rolls.ts `said`).
+  let said: RollSaid<RollParts> = { detail: "" };
   let advantage: Advantage = "none";
   // What a named roll spends (a held Bardic Inspiration die, Guidance, a
   // Help), and a Creation bard's mote riding that die: settled once the dice
@@ -160,8 +162,7 @@ export async function POST(
       );
     }
     expression = resolved.expression;
-    detail = resolved.detail;
-    parts = resolved.parts;
+    said = resolved.said;
     spent = resolved.spendInspiration;
     mote = moteOf(sheet, spent);
   }
@@ -191,8 +192,7 @@ export async function POST(
     characterId: sheet?.id ?? null,
     requestedBy: dmSeat ? "dm" : "player",
     kind,
-    detail,
-    ...(parts ? { parts } : {}),
+    ...said,
     advantage,
     result,
     visibility: input.secret ? (dmSeat ? "dm" : "self") : "public",

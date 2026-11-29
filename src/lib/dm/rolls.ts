@@ -38,7 +38,7 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { checkParts, type RollParts } from "@/lib/roll-parts";
+import { askedParts, checkParts, initiativeParts, type RollParts, type RollSaid } from "@/lib/roll-parts";
 import { authoredCheckFloor } from "@/lib/srd/authored-effects-more";
 import { authoredCheckSwap } from "@/lib/srd/authored-effects";
 import { tranceResolved } from "@/lib/dm/ar-ws-trance-floor";
@@ -402,6 +402,15 @@ function resolveUnfloored(
       // skill or ability, a save's ability and what it resists
       // (src/lib/roll-parts.ts). None where no rule reads anything back.
       parts?: RollParts;
+      // What the roll says of itself where it is shown under the resolver's
+      // own word (a roll asked for by name: request_roll, a player's own from
+      // their sheet): the same fields with how the roll is said beside them,
+      // which make its words in the reader's language (issue #1064), or the
+      // words a GM typed for a roll that has an expression of its own. A
+      // caller that writes a sentence of its own hands the door that sentence
+      // and `parts`, never this: `parts` alone make no words, so its roll is
+      // still shown by its sentence.
+      said: RollSaid<RollParts>;
       conditionNotes?: string[];
       // Condition name the caller must clear: an inspiration die was folded
       // into the expression and is now spent.
@@ -724,6 +733,7 @@ function resolveUnfloored(
       expression: `${base}${bonusDie}${featRider?.die ? `+${featRider.die}` : ""}`,
       detail: skill.id,
       parts: checkParts({ skill: skill.id }),
+      said: { parts: askedParts("skill_check", checkParts({ skill: skill.id })) },
       ...(skillNotes.length ? { conditionNotes: skillNotes } : {}),
       ...inspirationFields,
     };
@@ -751,6 +761,9 @@ function resolveUnfloored(
     return {
       expression: `${luckyBase}${bonusDie}`,
       detail: "death",
+      // A death save's one caller says it in fields of its own, with what
+      // rode it (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
+      said: { detail: "death" },
       ...(deathNotes.length ? { conditionNotes: deathNotes } : {}),
       ...inspirationFields,
     };
@@ -810,11 +823,13 @@ function resolveUnfloored(
       /^(\d+d20(?:k[hl]\d+)?)/,
       `$1${lucky ? "r1" : ""}${calculated ? "f20" : floor > 1 ? `f${floor}` : ""}`,
     );
+    const read: RollParts = { ...checkParts({ ability: args.ability }), ...(args.kind === "saving_throw" && listedAgainst(named(args.against)) ? { resists: listedAgainst(named(args.against)) } : {}) };
     return {
       // Jury-Rig: "gives a tool user +1d4 for 1 hour" (genre-cc-a-spends.ts).
       expression: `${luckyBase}${bonusDie}${args.kind === "ability_check" && args.tool && juryRigged(sheet) ? "+1d4" : ""}`,
       detail: args.ability,
-      parts: { ...checkParts({ ability: args.ability }), ...(args.kind === "saving_throw" && listedAgainst(named(args.against)) ? { resists: listedAgainst(named(args.against)) } : {}) },
+      parts: read,
+      said: { parts: askedParts(args.kind, read) },
       ...(abilityNotes.length ? { conditionNotes: abilityNotes } : {}),
       ...inspirationFields,
     };
@@ -842,6 +857,7 @@ function resolveUnfloored(
     return {
       expression: `${luckyBase}${effects.diceSuffix}${bond ? `+${bond.dice}` : ""}`,
       detail: "initiative",
+      said: { parts: initiativeParts() },
       ...(initiativeNotes.length ? { conditionNotes: initiativeNotes } : {}),
       ...inspirationFields,
     };
@@ -852,7 +868,9 @@ function resolveUnfloored(
   if (!args.expression) {
     return { error: `${args.kind} needs a dice expression like "1d20+4" or "2d6+2".`, retry: true };
   }
-  return { expression: args.expression, detail: args.reason?.slice(0, 60) ?? "" };
+  // The words are the GM's or the model's own, shown as they were typed.
+  const typed = args.reason?.slice(0, 60) ?? "";
+  return { expression: args.expression, detail: typed, said: { detail: typed } };
 }
 
 // A custom roll that is really a check, a save or an attack: a d20 with a

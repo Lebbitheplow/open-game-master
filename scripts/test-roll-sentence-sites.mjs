@@ -23,8 +23,10 @@
 //     written there or in a literal spread into it (a door that takes parts
 //     or a sentence);
 //   - a `record: { detail }` option, in any call (a creature's forced save);
-//   - the words handed by position to rollCard, secretRoll, dmRoll,
-//     castersDamage, rollOwnDice or rollOwnDiceStored;
+//   - the words handed by position to rollCard, dmRoll, castersDamage,
+//     rollOwnDice or rollOwnDiceStored (a storyteller's secret roll,
+//     secretRoll, takes parts alone since the pacts' checks moved, and the
+//     type checker refuses it a sentence);
 //   - what is handed to rollCharacterSave in the place of its sentence,
 //     unless it is a call to saveSaid, which says the save in fields; and
 //     the same for a check's doors (rollCharacterCheck, and a creature's
@@ -74,9 +76,15 @@
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
 // name. And in a file the ledger still counts: a moved roll put back to a
 // sentence while one of the file's counted sentences moves, which leaves
-// the count as it was. What a moved call stores is held at run time by its
-// family's engine suite (the checks': scripts/test-enforce-check-roll-words.mjs),
-// which drives the real call and reads its row. A
+// the count as it was. Nor a roll asked for by name put back to the
+// resolver's own sentence in a file that still hands a door another (none
+// does today: src/lib/dm/invoke-roll.ts and the rolls route spread what the
+// resolver says, `...resolved.said`, and write no `detail` at all, so one
+// written there again is a file that is not on the ledger). What a moved
+// call stores is held at run time by its family's engine suite (the checks':
+// scripts/test-enforce-check-roll-words.mjs and
+// scripts/test-enforce-asked-roll-words.mjs), which drives the real call
+// and reads its row. A
 // family that moves lists its files under `moved`, where the wider scan
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they
@@ -96,7 +104,7 @@ const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-p
 // Doors handed an object that may say `detail`.
 const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave"]);
 // Doors handed the words by position.
-const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
 // A door handed, at one place, a sentence or what its site says of the roll
 // in fields: a call to the builder of those fields is fields, and anything
 // else there is counted as a sentence (one held in a variable too).

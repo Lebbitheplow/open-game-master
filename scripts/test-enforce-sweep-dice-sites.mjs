@@ -492,6 +492,12 @@ const SAVES = "the saves no cast forces";
 // search, an improvised action, a scene's check, and a creature's side of
 // each.
 const TOOL_CHECKS = "the checks a tool rolls inside itself";
+// The rolls asked for by name: a check or a save a GM asks with
+// request_roll, a group's check, and initiative and the Stealth of an ambush
+// as a fight opens. (A beat between two people stores no check in its rows
+// here; scripts/test-enforce-asked-roll-words.mjs drives the one that does.)
+const ASKED = "the checks a GM or a tool asks for by name";
+const ASKED_KINDS = ["skill_check", "ability_check", "saving_throw", "initiative"];
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
 const FAMILY_ROLLS = {
   "a character's attacks and their damage": (said) => strike(said) && (said.attacker ? said.attacker.kind === "sheet" && said.attacker.id === hero.id : said.characterId === hero.id),
@@ -499,11 +505,12 @@ const FAMILY_ROLLS = {
   [CASTS]: (said) => said.kind === "saving_throw" || (said.kind === "damage" && Boolean(said.attacker) && said.attacker.kind !== "hazard"),
   [SAVES]: (said) => said.kind === "saving_throw",
   [TOOL_CHECKS]: (said) => said.kind === "skill_check" || said.kind === "ability_check",
+  [ASKED]: (said) => ASKED_KINDS.includes(said.kind),
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
 // it forces.
-const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"], [TOOL_CHECKS]: ["skill_check", "ability_check"] };
+const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"], [TOOL_CHECKS]: ["skill_check", "ability_check"], [ASKED]: ASKED_KINDS };
 // The rows whose call makes such an attack, by its family: its attack and
 // damage rolls there say their words in fields.
 const WORDED_ROWS = {
@@ -526,6 +533,14 @@ const WORDED_ROWS = {
   "take_action.pin": TOOL_CHECKS,
   "take_action.improvise": TOOL_CHECKS,
   "scene_check.skill": TOOL_CHECKS,
+  "request_roll.tool": ASKED,
+  "request_roll.contest": ASKED,
+  "request_roll.save.in_fight": ASKED,
+  "group_check.one": ASKED,
+  "group_check.party": ASKED,
+  "start_encounter.plain": ASKED,
+  "start_encounter.party_ambush": ASKED,
+  "start_encounter.enemies_ambush": ASKED,
 };
 // The tables a part's key is checked against, by what it names. A skill's
 // or an ability's key is held by `parts` above.

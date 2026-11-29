@@ -365,8 +365,10 @@ export function handleRequestRoll(
       userId: sheet.userId,
       characterId: sheet.id,
       kind: args.kind,
-      detail: resolved.detail,
-      parts: resolved.parts,
+      // What the roll says of itself, as the resolver gives it: fields that
+      // make its words where it is asked for by name, else the words typed
+      // for it (src/lib/dm/rolls.ts `said`).
+      ...resolved.said,
       expression: resolved.expression,
       advantage: args.advantage ?? "none",
       dc: args.dc ?? null,
@@ -431,8 +433,7 @@ export function handleRequestRoll(
         userId: sheet.userId,
         characterId: sheet.id,
         kind: args.kind,
-        detail: resolved.detail,
-        parts: resolved.parts,
+        ...resolved.said,
         expression: resolved.expression,
         advantage: args.advantage ?? "none",
         dc: args.dc ?? null,
@@ -473,8 +474,7 @@ export function handleRequestRoll(
       // Free text about the sheet's own roll: its owner reads as the roller,
       // and an attack or damage roll says so. With no sheet it is the GM's.
       ...kindAndRoller(args.kind, null, cardRoller(sheet)),
-      detail: resolved.detail,
-      parts: resolved.parts,
+      ...resolved.said,
       advantage: args.advantage ?? "none",
       dc: args.dc ?? null,
       result: outcome,

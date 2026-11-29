@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { initiativeParts } from "@/lib/roll-parts";
 import { allocateSeq, campaignSeats, countPartySlots, type Campaign } from "@/lib/db/campaigns";
 import { createSheet, listSheets, markSheetAsCompanion, recordFormerSheetIds, setCompanionCommander } from "@/lib/db/sheets";
 import { defaultCommander } from "@/lib/dm/companion-command";
@@ -625,7 +626,7 @@ export function finalizeNewCompanion(
   // exactly like add_enemies does for the other side.
   const encounter = getActiveEncounter(campaign.id);
   if (encounter) {
-    const initiative = rollCard(campaign, null, sheet.id, "initiative", "initiative", characterInitiativeExpression(campaign, sheet, abilityMod(sheet.abilities.dex)), null).total;
+    const initiative = wordedCard(campaign, null, sheet.id, "initiative", initiativeParts(), characterInitiativeExpression(campaign, sheet, abilityMod(sheet.abilities.dex)), null).total;
     const entry: OrderEntry = {
       kind: "pc",
       characterId: sheet.id,

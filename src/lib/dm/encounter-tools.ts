@@ -50,6 +50,7 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { feralInstinctOpening } from "@/lib/dm/mt-srd-barbarian";
 import { getRoll } from "@/lib/db/rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { initiativeParts } from "@/lib/roll-parts";
 import { getLatestDmMessage, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { closeStandInTurn, getDmTurn, listOpenPendingRolls, listPendingForTurn, openStandInTurn, saveDmTurn, setPendingAttack, type DmTurn } from "@/lib/db/dm-turns";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
@@ -1041,7 +1042,7 @@ export function ensureInitiativeProgress(campaign: Campaign): string | null {
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "initiative",
-      detail: "initiative",
+      parts: initiativeParts(),
       result: outcome,
       // Thrown here, on the server's dice.
       landing: null,

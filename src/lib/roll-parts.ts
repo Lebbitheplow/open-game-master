@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, isDamageNote, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, isAskedSave, isDamageNote, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -79,7 +79,10 @@ export type RollPurpose = "concentration" | "surprise";
 // table's event log keeps, in place of the creature's name and id
 // (src/lib/hidden-names-logic.ts). A pet and a mount are a character's own
 // creatures: a roll names them as that character's sheet does, with no id.
-export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen" };
+// So is someone of the story a check is about (the person a character sways,
+// the one a beat between two people is with): named as the story's own
+// roster names them, with no id.
+export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount" | "npc"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen" };
 
 // A target that is a creature with a name: what the builders below return.
 export type NamedTarget = Extract<RollTarget, { name: string }>;
@@ -110,9 +113,11 @@ export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?
 // the number the sentence says, where it says one. `again`: a side of a
 // contest thrown a second time. `tail`: the skill's or the ability's id
 // written after the sentence, as the helper every character's check goes
-// through writes it (src/lib/dm/contest-roll.ts). The check itself stays
-// what was used, as a rule reads it back (rollSkill, rollAbility).
-export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; who?: RollTarget; dc?: number; again?: true; tail?: true };
+// through writes it (src/lib/dm/contest-roll.ts). `count`: how many
+// creatures roll it as one, where a group does ("Goblin (3): initiative");
+// `who` is then the name the group goes under. The check itself stays what
+// was used, as a rule reads it back (rollSkill, rollAbility).
+export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; who?: RollTarget; dc?: number; again?: true; tail?: true; count?: number };
 
 export type RollParts = {
   used?: RollUsed;
@@ -145,7 +150,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -313,7 +318,7 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 // third did not have (roll-words.ts isLaterSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
   const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
-  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
 }
 
 // A death save: a saving throw tied to no ability, so no rule reads one back
@@ -329,22 +334,50 @@ export function deathSaveParts(rode: readonly string[]): WordedParts {
 // doors beside it): how it is said, what it is against and whose that is.
 // `named`: a character's check whose sentence names the character in front;
 // a creature's always does, so its door says so itself.
-export type CheckSaid = { say: RollCheckId; from?: RollUsed; of?: NamedTarget; dc?: number; again?: boolean; named?: boolean };
+export type CheckSaid = { say: RollCheckId; from?: RollUsed; of?: NamedTarget; dc?: number; again?: boolean; named?: boolean; count?: number };
 
 // The same, built: `from` a spell by the name it was cast under, or what the
-// site says it is (trapUsed, namedUsed).
-export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | null; of?: NamedTarget | null; dc?: number | null; again?: boolean; named?: boolean } = {}): CheckSaid {
-  return { say, ...(more.from ? { from: castUsed(more.from) } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}), ...(more.again ? { again: true } : {}), ...(more.named ? { named: true } : {}) };
+// site says it is (trapUsed, namedUsed). `count`: how many roll it as one.
+export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | null; of?: NamedTarget | null; dc?: number | null; again?: boolean; named?: boolean; count?: number | null } = {}): CheckSaid {
+  return { say, ...(more.from ? { from: castUsed(more.from) } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}), ...(more.again ? { again: true } : {}), ...(more.named ? { named: true } : {}), ...(typeof more.count === "number" ? { count: more.count } : {}) };
 }
 
 // The parts of a check that says its words in fields: `base` is what a rule
 // reads back of it (checkParts: its skill or its ability; nothing where a
 // creature's roll is the better of two skills), `who` its roller where the
 // sentence names them, `tail` whether its id is written after the sentence.
-// The fifth version of the words, since no earlier reader has a check's.
+// The fifth version of the words, since no earlier reader has a check's, or
+// the sixth where it is said in a way the fifth did not have (roll-words.ts
+// isLaterCheck).
 export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
-  const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}) };
-  return { ...base, check, worded: CHECK_WORDS_VERSION };
+  const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
+  return { ...base, check, worded: isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+}
+
+// A roll asked for by name (request_roll, a player's own from their sheet),
+// whose words are the resolver's own word for it: the id of its skill or its
+// ability, and nothing else. `base` is what a rule reads back of it, as the
+// resolver gives it (src/lib/dm/rolls.ts): the same fields, with how the
+// roll is said beside them. The resolver hands these as what its roll says
+// (`said`), and keeps `parts` for a caller that writes a sentence of its own
+// beside them, which is still shown by that sentence.
+export function askedParts(kind: "skill_check" | "ability_check" | "saving_throw", base: RollParts): WordedParts {
+  return kind === "saving_throw" ? forcedSaveParts(base, saveSaid("asked"), null) : saidCheckParts(base, checkSaid("asked"), null);
+}
+
+// Initiative, said in fields: a character's own names nobody, since its card
+// names its roller already; a creature's names it in front, and a group that
+// rolls as one (SRD 5.1, Initiative) the name it goes under and how many.
+// It names no ability: no rule reads one back of an initiative roll.
+export function initiativeParts(who: NamedTarget | null = null, count?: number | null): WordedParts {
+  return saidCheckParts({}, checkSaid("initiative", { count: who ? count : null }), who);
+}
+
+// An ability as what a sentence names whole, by its id: the ability a
+// creature's check is made with where the check itself is a skill ("Wisdom
+// (Perception) check").
+export function abilityUsed(ability: Ability): RollUsed {
+  return { kind: "ability", key: ability, name: ABILITY_NAMES[ability] ?? ability };
 }
 
 // The same check with its roller named in front: a character fighting the
@@ -435,6 +468,20 @@ export function sheetTarget(sheet: { id: string; name: string }): NamedTarget {
 // name it is kept under on its owner's sheet.
 export function keptTarget(kind: "pet" | "mount", creature: { name: string }): NamedTarget {
   return { kind, name: creature.name };
+}
+
+// Someone of the story as who a check is about, by the name the story's
+// roster gives them. No id: a seat is kept from the name only where it is,
+// whole, a hidden creature's (src/lib/hidden-names-logic.ts).
+export function npcTarget(npc: { name: string }): NamedTarget {
+  return { kind: "npc", name: npc.name };
+}
+
+// A creature by its name alone, where it has no id to say: one about to be
+// put into a fight, or several that roll as one, by the name their kind goes
+// under ("Goblin", for three goblins).
+export function nameTarget(kind: "sheet" | "enemy", name: string): NamedTarget {
+  return { kind, name };
 }
 
 // ---- What a rule reads back ----
