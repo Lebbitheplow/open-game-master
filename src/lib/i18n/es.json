@@ -11242,7 +11242,83 @@
     "Once per long rest, an action heals you for three times your monk level.": "Once per long rest, an action heals you for three times your monk level.",
     "Your beast forms get better: a higher challenge rating, and at 8th level no restriction on swimming or flying.": "Your beast forms get better: a higher challenge rating, and at 8th level no restriction on swimming or flying.",
     "You stop ageing outwardly and no longer need food or water.": "You stop ageing outwardly and no longer need food or water.",
-    "You age at a tenth of the normal rate.": "You age at a tenth of the normal rate."
+    "You age at a tenth of the normal rate.": "You age at a tenth of the normal rate.",
+    "The order could not be saved.": "The order could not be saved.",
+    "Could not reach the server; the order was not saved.": "Could not reach the server; the order was not saved.",
+    "Keep this order": "Keep this order",
+    "Put the cards in your own order: it is yours alone, and changes nothing for the fight or the march": "Put the cards in your own order: it is yours alone, and changes nothing for the fight or the march",
+    "Arrange": "Arrange",
+    "Back to the table's own order": "Back to the table's own order",
+    "Reset order": "Reset order",
+    "Drag a handle, or use the arrows.": "Drag a handle, or use the arrows.",
+    "Drag to move {name}; the arrow keys move it up or down": "Drag to move {name}; the arrow keys move it up or down",
+    "Drag to move; arrow keys move it up or down": "Drag to move; arrow keys move it up or down",
+    "Everyone the proposed travel formation moves has agreed: it is the formation now.": "Everyone the proposed travel formation moves has agreed: it is the formation now.",
+    "{who} set a new travel formation. {others}: see the Party panel to agree or ask for a change.": "{who} set a new travel formation. {others}: see the Party panel to agree or ask for a change.",
+    "{who} set a new travel formation.": "{who} set a new travel formation.",
+    "{who} proposes a new travel formation. {others}: see the Party panel to agree or ask for a change. It takes effect when they agree or when {who} makes it active; the current one holds until then.": "{who} proposes a new travel formation. {others}: see the Party panel to agree or ask for a change. It takes effect when they agree or when {who} makes it active; the current one holds until then.",
+    "{who} proposes a new travel formation. It takes effect when they agree or when {who} makes it active; the current one holds until then.": "{who} proposes a new travel formation. It takes effect when they agree or when {who} makes it active; the current one holds until then.",
+    "{who} asks for a change to the travel formation for {name}: \"{note}\"": "{who} asks for a change to the travel formation for {name}: \"{note}\"",
+    "{who} asks for a change to the travel formation for {name}.": "{who} asks for a change to the travel formation for {name}.",
+    "{who} made the proposed travel formation the one in force.": "{who} made the proposed travel formation the one in force.",
+    "{who} withdrew the proposed travel formation; the current one holds.": "{who} withdrew the proposed travel formation; the current one holds.",
+    "Pinned memories": "Pinned memories",
+    "Pin budget used": "Pin budget used",
+    "Nothing pinned. Select text in one of the GM's messages and press Pin to memory, the pin icon on the message or in its ⋯ menu on a phone, to keep it in front of the GM every turn, whether or not it looks relevant.": "Nothing pinned. Select text in one of the GM's messages and press Pin to memory, the pin icon on the message or in its ⋯ menu on a phone, to keep it in front of the GM every turn, whether or not it looks relevant.",
+    "Full message": "Full message",
+    "Excerpt": "Excerpt",
+    "Jump to message": "Jump to message",
+    "Show less": "Show less",
+    "Show more": "Show more",
+    "The fight changes.": "The fight changes.",
+    "The story changes: {parts}.": "The story changes: {parts}.",
+    "The fight changes: {parts}.": "The fight changes: {parts}.",
+    "the scene": "the scene",
+    "the map": "the map",
+    "the order of turns": "the order of turns",
+    "the board": "the board",
+    "{count} character sheet": "{count} character sheet",
+    "{count} character sheets": "{count} character sheets",
+    "{count} NPC": "{count} NPC",
+    "{count} NPCs": "{count} NPCs",
+    "{count} bond": "{count} bond",
+    "{count} bonds": "{count} bonds",
+    "{count} quest": "{count} quest",
+    "{count} quests": "{count} quests",
+    "{count} timeline entry": "{count} timeline entry",
+    "{count} timeline entries": "{count} timeline entries",
+    "{count} place": "{count} place",
+    "{count} places": "{count} places",
+    "{count} shop": "{count} shop",
+    "{count} shops": "{count} shops",
+    "{count} whisper": "{count} whisper",
+    "{count} whispers": "{count} whispers",
+    "{count} note": "{count} note",
+    "{count} notes": "{count} notes",
+    "{count} fact of the world": "{count} fact of the world",
+    "{count} facts of the world": "{count} facts of the world",
+    "{count} faction": "{count} faction",
+    "{count} factions": "{count} factions",
+    "{count} lore entry": "{count} lore entry",
+    "{count} lore entries": "{count} lore entries",
+    "{count} roll asked for": "{count} roll asked for",
+    "{count} rolls asked for": "{count} rolls asked for",
+    "{count} companion": "{count} companion",
+    "{count} companions": "{count} companions",
+    "{count} seat": "{count} seat",
+    "{count} seats": "{count} seats",
+    "{count} record": "{count} record",
+    "{count} records": "{count} records",
+    "{count} creature": "{count} creature",
+    "{count} creatures": "{count} creatures",
+    "{count} token": "{count} token",
+    "{count} tokens": "{count} tokens",
+    "{count} effect": "{count} effect",
+    "{count} effects": "{count} effects",
+    "{count} dropped item": "{count} dropped item",
+    "{count} dropped items": "{count} dropped items",
+    "Find {label}": "Find {label}",
+    "Has a hidden truth": "Has a hidden truth"
   },
   "contexts": {
     "Arcane": {
@@ -11426,7 +11502,8 @@
       "builder.quiz.method.magic": "Magia"
     },
     "Other": {
-      "sheet.spells.tabOther": "Otros"
+      "sheet.spells.tabOther": "Otros",
+      "world.type": "Other"
     },
     "None": {
       "creator.import.none": "Ninguno",
@@ -12121,6 +12198,54 @@
     },
     "Add it anyway": {
       "admin.harness.addReduced": "Añadirlo de todos modos"
+    },
+    "per round": {
+      "sheet.load.ammo": "per round"
+    },
+    "STR": {
+      "sheet.ability.short": "STR"
+    },
+    "DEX": {
+      "sheet.ability.short": "DEX"
+    },
+    "CON": {
+      "sheet.ability.short": "CON"
+    },
+    "INT": {
+      "sheet.ability.short": "INT"
+    },
+    "WIS": {
+      "sheet.ability.short": "WIS"
+    },
+    "CHA": {
+      "sheet.ability.short": "CHA"
+    },
+    "Revert this turn": {
+      "table.log.revertTurn": "Revert this turn"
+    },
+    "Revert this turn ({count})": {
+      "table.log.revertTurn": "Revert this turn ({count})"
+    },
+    "Revert this turn anyway?": {
+      "table.log.revertTurn": "Revert this turn anyway?"
+    },
+    "Character": {
+      "world.type": "Character"
+    },
+    "Location": {
+      "world.type": "Location"
+    },
+    "Faction": {
+      "world.type": "Faction"
+    },
+    "Artifact": {
+      "world.type": "Artifact"
+    },
+    "Deity": {
+      "world.type": "Deity"
+    },
+    "Culture": {
+      "world.type": "Culture"
     }
   },
   "plurals": {
