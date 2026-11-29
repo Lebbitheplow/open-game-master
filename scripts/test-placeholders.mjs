@@ -274,6 +274,160 @@ const goodDoctor = R.monsterPlaceholder("humanoid", { cr: 3, genre: "horror", sl
 if (goodDoctor.includes("/werewolf.")) {
   failures.push(`horror's The Good Doctor drew ${goodDoctor}, giving the werewolf away`);
 }
+// The reveal (reveal_enemy): once the table has seen what a disguised
+// creature is, its token is the creature it fights as. Before this the doctor
+// who turned into a wolf stayed a person on the board to the end of the fight.
+// In every genre, since the GM decides what was a disguise: horror and mystery
+// are only where it happens most. A row's last cell is true where the art
+// for the enemy's unrevealed face is still to merge, so only the revealed
+// plate is held, and that the two differ.
+for (const [genre, name, slug, plate, facePending] of [
+  ["horror", "The Good Doctor", "werewolf", "werewolf"],
+  ["mystery", "The Night Clerk", "vampire-spawn", "vampire-spawn"],
+  ["horror", "The Landlord", "wererat", "wererat"],
+  ["horror", "The Old Family", "vampire", "vampire"],
+  ["horror", "The Archivist", "lich", "lich"],
+  ["mystery", "The Untouchable Magnate", "rakshasa", "rakshasa"],
+  ["mystery", "The Locked Chest", "mimic", "mimic"],
+  // An alias: the mummy lord shares the mummy's plate until it has its own.
+  ["horror", "The First Founder", "mummy-lord", R.MONSTER_FAMILIES["mummy-lord"]],
+  // The stat block's plate is the wrong picture for these, so each has a
+  // revealed plate of its own (REVEALED_ENEMY_PLATES): the mimic's is a
+  // treasure chest, and the settings that explain monsters with science do
+  // not reveal a caped vampire.
+  ["horror", "The Wrong Door", "mimic", "horror-wrong-door-revealed"],
+  ["horror", "Wrong Door 2", "mimic", "horror-wrong-door-revealed"],
+  ["cyberpunk", "Board Chairman", "rakshasa", "cyberpunk-board-chairman-revealed", true],
+  ["cyberpunk", "Immortality Baron", "vampire", "cyberpunk-immortality-baron-revealed", true],
+  ["cyberpunk", "Sewer Cell Operative", "wererat", "cyberpunk-sewer-operative-revealed", true],
+  ["post_apocalyptic", "The Blood Baron", "vampire", "post-apocalyptic-blood-baron-revealed", true],
+  // The other genres with nothing painted for the name: the stat block's.
+  ["cyberpunk", "The Uploaded Founder", "lich", "lich"],
+  ["steampunk", "The Peer of the Realm", "vampire", "vampire", true],
+  ["post_apocalyptic", "Blood Baron's Thrall", "vampire-spawn", "vampire-spawn"],
+  // A revealed plate belongs to its genre: the same name elsewhere is its
+  // stat block.
+  ["mystery", "The Wrong Door", "mimic", "mimic"],
+  ["horror", "Board Chairman", "rakshasa", "rakshasa"],
+]) {
+  const look = { cr: 3, genre, seed: name, slug, name };
+  const hidden = R.monsterPlaceholder("humanoid", look);
+  const shown = R.monsterPlaceholder("humanoid", { ...look, revealed: true });
+  if (hidden === shown) {
+    failures.push(`${genre}'s ${name} draws ${hidden} revealed or not`);
+  }
+  if (!facePending && new RegExp(`/${plate}\\.webp$`).test(hidden)) {
+    failures.push(`${genre}'s ${name} drew the ${plate} before anyone revealed it`);
+  }
+  // A real file, and a plate some resolver draws (the reverse check below).
+  check(shown, `${genre} ${name} revealed`);
+  expectPlate(`${genre} ${name} revealed`, shown, plate);
+}
+// Nothing else moves. An enemy nobody revealed, in any genre; and one whose
+// plate is already its stat block's (fantasy draws the family from the first
+// round), which a reveal leaves as it is.
+for (const genre of ["high_fantasy", "dark_fantasy", "mystery", "horror", "cyberpunk", "steampunk", "post_apocalyptic", "custom", ""]) {
+  for (const [type, slug, name] of [["humanoid", "werewolf", "The Good Doctor"], ["beast", "giant-rat", "Sump Rat"], ["humanoid", "bandit", "Hired Rough"], ["undead", "lich", "Lich"], ["fiend", "rakshasa", "Board Chairman"]]) {
+    const look = { cr: 3, genre, seed: name, slug, name };
+    const plain = R.monsterPlaceholder(type, look);
+    if (R.monsterPlaceholder(type, { ...look, revealed: false }) !== plain || R.monsterPlaceholder(type, { ...look, revealed: null }) !== plain) {
+      failures.push(`${genre || "no genre"}: an unrevealed ${name} changed its plate`);
+    }
+    const family = R.MONSTER_FAMILIES[slug];
+    if (plain.endsWith(`/monster/${family}.webp`) && R.monsterPlaceholder(type, { ...look, revealed: true }) !== plain) {
+      failures.push(`${genre || "no genre"}: revealing ${name}, already drawn as its ${family}, changed its plate`);
+    }
+  }
+}
+// A revealed enemy with no other face to show: no painted creature behind its
+// stat block, a stat block somebody wrote (whatever it is called), and a
+// person known by what they do (a Road Vulture is a bandit and a Smiling
+// Neighbor a cultist, with no creature behind either).
+for (const [slug, name] of [["swamp-gulper", "The Thing in the Well"], ["custom", "The Thing in the Well"], ["homebrew:abc", "Werewolf"], ["homebrew:abc", "The Wrong Door"], [undefined, "The Thing in the Well"], ["bandit", "Road Vulture"], ["cultist", "Smiling Neighbor"]]) {
+  for (const genre of ["horror", "mystery", "cyberpunk", "steampunk", "post_apocalyptic", "high_fantasy"]) {
+    const look = { cr: 3, genre, seed: name, slug, name, race: "human", gender: "Female" };
+    if (R.monsterPlaceholder("monstrosity", { ...look, revealed: true }) !== R.monsterPlaceholder("monstrosity", look)) {
+      failures.push(`${genre}: revealing ${name} (${slug}) with no painted creature behind it changed its plate`);
+    }
+  }
+}
+// Every revealed plate is named by an enemy its genre's bestiary ships, so
+// the table cannot keep a plate no card can reach.
+for (const [genre, plates] of Object.entries(R.REVEALED_ENEMY_PLATES)) {
+  const entries = JSON.parse(readFileSync(path.join(ROOT, `src/lib/bestiary/${genre}.json`), "utf8")).entries;
+  for (const [plate, names] of Object.entries(plates)) {
+    if (!names.some((name) => entries.some((entry) => entry.name === name))) {
+      failures.push(`${plate}: no ${genre} bestiary entry is called ${names.join(" or ")}`);
+    }
+  }
+}
+// A disguise with a recorded race is a person of that race. A werewolf
+// entered as "Sister Anne, an elf woman" drew the genre's one plate for a
+// humanoid, as every other disguised creature beside her did, and as no
+// person with a face did: a tell before any reveal. Whatever the creature's
+// type or rank, since the record says who the table sees.
+for (const [genre, type, slug, name, cr] of [
+  ["horror", "humanoid", "werewolf", "Sister Anne", 3],
+  ["horror", "undead", "vampire", "The Old Family", 13],
+  ["mystery", "fiend", "rakshasa", "The Untouchable Magnate", 13],
+  ["cyberpunk", "undead", "lich", "The Uploaded Founder", 21],
+  ["steampunk", "undead", "vampire", "The Peer of the Realm", 13],
+  ["post_apocalyptic", "undead", "vampire-spawn", "Blood Baron's Thrall", 5],
+  // Somebody the genre renamed who is what they seem, so the two look alike.
+  ["horror", "humanoid", "bandit", "Road Vulture", 1],
+  // And one with no painted creature behind the block at all.
+  ["horror", "humanoid", "custom", "The Verger", 2],
+]) {
+  const look = { cr, genre, seed: name, slug, name };
+  const plain = R.monsterPlaceholder(type, look);
+  // A token painted for this name or block in this genre (another branch
+  // paints some of these as people), found the way the resolver finds it.
+  const tokens = R.GENRE_ENEMY_TOKENS[genre.replace(/_/g, "-")];
+  const stem = plain.slice(plain.lastIndexOf("/") + 1, -".webp".length);
+  const hasToken = Boolean(tokens) && (stem in (tokens.names ?? {}) || Object.values(tokens.slugs ?? {}).includes(stem));
+  for (const [race, gender, plate] of [["high_elf", "Female", "elf-feminine"], ["human", "Male", "human-masculine"], ["hill_dwarf", "", "dwarf-neutral"], ["Wood Elf", "Nonbinary", "wood-elf-neutral"]]) {
+    const face = R.monsterPlaceholder(type, { ...look, race, gender });
+    if (hasToken) {
+      // Art painted for this name in this genre is still the better picture.
+      if (face !== plain) {
+        failures.push(`${genre}'s ${name} has a token of its own and lost it to a recorded race: ${face}`);
+      }
+      continue;
+    }
+    if (!face.endsWith(`/character-race/${plate}.webp`)) {
+      failures.push(`${genre}'s ${name}, recorded as ${race} ${gender || "(no gender)"}, drew ${face}, not ${plate}`);
+    }
+    check(face, `${genre} ${name} as ${race}`);
+  }
+  // No race on record, or none the table knows: as before.
+  for (const race of [undefined, null, "", "unknown", "martian"]) {
+    if (R.monsterPlaceholder(type, { ...look, race, gender: "Female" }) !== plain) {
+      failures.push(`${genre}'s ${name} with the race ${JSON.stringify(race)} changed its plate`);
+    }
+  }
+  // The reveal still wins over the face, where there is a creature to show.
+  const shown = R.monsterPlaceholder(type, { ...look, race: "high_elf", gender: "Female", revealed: true });
+  if (R.MONSTER_FAMILIES[slug] && R.MONSTER_FAMILIES[slug] !== "bandit" && shown.includes("/character-race/")) {
+    failures.push(`${genre}'s ${name} kept the elf's face after the reveal: ${shown}`);
+  }
+}
+// Where something is painted for the enemy, a recorded race does not take it:
+// the creature under its own name, a genre's token for the name, a role in a
+// genre that draws roles (its own race plates, as before), and a stat block
+// somebody wrote.
+for (const [genre, type, slug, name] of [
+  ["horror", "humanoid", "werewolf", "Werewolf"],
+  ["high_fantasy", "humanoid", "werewolf", "Captain Hale"],
+  ["cyberpunk", "humanoid", "bandit", "Street Ganger"],
+  ["high_fantasy", "humanoid", "bandit", "Raider"],
+  ["horror", "humanoid", "homebrew:abc", "Sister Anne"],
+]) {
+  const look = { cr: 3, genre, seed: name, slug, name };
+  const face = R.monsterPlaceholder(type, { ...look, race: "high_elf", gender: "Female" });
+  if (face.includes("/character-race/")) {
+    failures.push(`${genre}'s ${name} (${slug}) lost its own plate to a recorded race: ${face}`);
+  }
+}
 // ...while the SRD creature under its own name still draws its plate there.
 expectPlate("cyberpunk plain troll", R.monsterPlaceholder("giant", { cr: 5, genre: "cyberpunk", slug: "troll", name: "Troll 1" }), "troll");
 // Unknown creature: falls back to its type.

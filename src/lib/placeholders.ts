@@ -1674,6 +1674,54 @@ function familyPlate(genre: string, slug: string | null | undefined, name: strin
   return family;
 }
 
+// ---- revealed enemies ----
+
+// What a disguised enemy looks like once the table has seen it
+// (reveal_enemy, src/lib/dm/reveal-tools.ts), where the stat block's own
+// plate is the wrong picture: horror's Wrong Door fights as a mimic, and the
+// mimic's plate is a treasure chest; a cyberpunk Immortality Baron fights as
+// a vampire, and his setting explains him with science, not a cape. By genre,
+// then by the whole name on the card, spelled and matched as
+// GENRE_ENEMY_TOKENS names are. Any other revealed enemy draws its stat
+// block's family plate.
+export const REVEALED_ENEMY_PLATES: Readonly<Record<string, Record<string, string[]>>> = {
+  horror: { "horror-wrong-door-revealed": ["The Wrong Door"] },
+  cyberpunk: {
+    "cyberpunk-board-chairman-revealed": ["Board Chairman"],
+    "cyberpunk-immortality-baron-revealed": ["Immortality Baron"],
+    "cyberpunk-sewer-operative-revealed": ["Sewer Cell Operative"],
+  },
+  "post-apocalyptic": { "post-apocalyptic-blood-baron-revealed": ["The Blood Baron"] },
+};
+
+const REVEALED_ENEMY_LOOKUP: Record<string, Map<string, string>> = Object.fromEntries(
+  Object.entries(REVEALED_ENEMY_PLATES).map(([genre, plates]) => [
+    genre,
+    new Map(
+      Object.entries(plates).flatMap(([plate, names]) =>
+        names.flatMap((name) => genreNameSpellings(name).map((spelling) => [spelling, plate] as const)),
+      ),
+    ),
+  ]),
+);
+
+// The plate a revealed enemy draws, or null when the reveal has no other
+// face to show: its own revealed plate in its genre, else the stat block's
+// family. Never a person known by what they do (ENEMY_ROLES: a Road Vulture
+// is a bandit, with nothing behind it), and never from the name of a stat
+// block somebody wrote.
+function revealedPlate(genre: string, slug: string | null | undefined, name: string | null | undefined): string | null {
+  if (ownStatBlock(slug)) {
+    return null;
+  }
+  const own = REVEALED_ENEMY_LOOKUP[genre]?.get(familyKey(name));
+  if (own) {
+    return own;
+  }
+  const family = familyOf(slug);
+  return family && !ENEMY_ROLES.has(family) ? family : null;
+}
+
 export type MonsterLook = {
   cr?: number | null;
   genre?: string | null;
@@ -1685,6 +1733,9 @@ export type MonsterLook = {
   // The name the table sees, for the reskin guard and for a monster with no
   // slug at all.
   name?: string | null;
+  // The table has seen what a disguised creature really is (reveal_enemy,
+  // src/lib/dm/reveal-tools.ts): draw the creature it fights as.
+  revealed?: boolean | null;
 } & EnemyNpcLook;
 
 // A stat block somebody wrote (a homebrew or Workshop monster, slug
@@ -1708,6 +1759,14 @@ export function monsterPlaceholder(
   options: MonsterLook = {},
 ): string {
   const slug = genreSlug(options.genre);
+  // A disguise that has come off (The Good Doctor has turned into the wolf):
+  // past the genre token and the reskin guard that kept the surprise, in
+  // every genre, since the GM decides what was a disguise. An enemy with no
+  // other face to show draws as before (revealedPlate).
+  const unmasked = options.revealed ? revealedPlate(slug, options.slug, options.name) : null;
+  if (unmasked) {
+    return `${BASE}/monster/${unmasked}.webp`;
+  }
   if (!ownStatBlock(options.slug)) {
     const token = genreEnemyPlate(slug, options.slug, options.name);
     if (token) {
@@ -1718,6 +1777,16 @@ export function monsterPlaceholder(
       // An enemy NPC role with a recorded race draws that race's face
       // (enemyNpcPlaceholder); with none it is the role token, as before.
       return enemyNpcPlaceholder(family, options) ?? platePath(family, options);
+    }
+    // Nothing painted for it, and the table recorded who it is: that
+    // race's own face. A werewolf entered as "Sister Anne, an elf woman"
+    // drew the genre's one plate for a humanoid, like every other
+    // disguised creature beside her, and a person drawn that way was a
+    // tell. Before the boss plate: a recorded person is not "the big one"
+    // until revealed.
+    const person = raceFamily(recordedRace(options.race));
+    if (person) {
+      return `${BASE}/character-race/${person}-${normalizePresentation(options.presentation, options.gender)}.webp`;
     }
   }
   if (typeof options.cr === "number" && options.cr >= BOSS_CR_FLOOR && BOSS_GENRES.has(slug)) {
