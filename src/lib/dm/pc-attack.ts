@@ -1,3 +1,4 @@
+import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -475,9 +476,10 @@ function attackFrom(
   }
   const strike = { ...strikeToHit(plan), ...strikeDamage(plan) };
 
-  // Physical dice: park the to-hit roll for the player; the submit route
-  // adjudicates it and, on a hit, parks the damage roll too.
-  if (realDiceUserIds.has(sheet.userId)) {
+  // The player rolls their own attacks (digital or physical dice): park the
+  // to-hit roll for them; the submit route adjudicates it and, on a hit,
+  // parks the damage roll too.
+  if (seatHolds(realDiceUserIds, sheet.userId, "attack")) {
     const parked = parkPcAttack(plan, strike, toolCallId, mote);
     return engine.mayWait ? { [PC_ATTACK_PARKED]: true, [PC_ATTACK_WAITS]: parked.id } : { [PC_ATTACK_PARKED]: true };
   }

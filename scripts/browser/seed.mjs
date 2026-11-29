@@ -2888,6 +2888,30 @@ for (const viewport of ["desktop", "phone"]) {
   portentTables[viewport] = { id: table.id, hero: hero.id };
 }
 
+// Who rolls a player's dice (src/lib/dice/held-rolls.ts): a table the player
+// runs, the lead's fighter on the server's dice until the scenario chooses
+// otherwise in the dice picker.
+const DIGITAL_DICE_TITLE = "Dice in Hand";
+const digitalDiceTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(player.id, {
+    title: `${DIGITAL_DICE_TITLE} (${viewport})`,
+    description: "A gate that will not lift.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human", dicePolicy: "real_allowed" },
+  });
+  const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in seated) {
+    throw new Error(`could not seat the lead at the dice table: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Brakka Stone", class: "fighter", level: 3 }));
+  digitalDiceTables[viewport] = { id: table.id, hero: hero.id };
+}
+
 // Watching a fight for Portent (src/lib/dm/foresight.ts): a table the AI GM
 // runs with the player steering, in a fight with one goblin, where the lead's
 // Divination wizard holds two numbers. The stops come in the AI's turns, so
@@ -4795,6 +4819,7 @@ const ids = {
   skippedTables,
   attractionTables,
   portentTables,
+  digitalDiceTables,
   watchTables,
   starTables,
   heldTurnTables,
@@ -4938,6 +4963,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(skippedTables).map(([viewport, table]) => [table.id, `${SKIPPED_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(attractionTables).map(([viewport, table]) => [table.id, `${ATTRACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(portentTables).map(([viewport, table]) => [table.id, `${PORTENT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(digitalDiceTables).map(([viewport, table]) => [table.id, `${DIGITAL_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(watchTables).map(([viewport, table]) => [table.id, `${WATCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(starTables).map(([viewport, table]) => [table.id, `${STAR_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(heldTurnTables).map(([viewport, table]) => [table.id, `${HELD_TURN_TITLE} (${viewport})`])),

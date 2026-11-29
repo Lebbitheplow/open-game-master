@@ -1,6 +1,6 @@
 "use client";
 
-import { Dices, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { ThemeEmblem } from "@/components/ThemeEmblem";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -8,12 +8,14 @@ import { CampaignCover } from "@/components/CampaignCover";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { LobbyIcon } from "@/components/ui/LobbyIcon";
 import { GoldTitle } from "@/components/ui/GoldTitle";
-import { Switch } from "@/components/ui/Switch";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { CampaignCover as CampaignCoverRef } from "@/lib/campaign-types";
-import { REAL_DICE_SCOPE } from "@/lib/dice/held-rolls";
+import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
+import type { CampaignMember } from "@/lib/campaign-types";
+import { DICE_HAND_HINTS } from "@/lib/dice/dice-choice-words";
+import { diceChoicesOf, uniformDiceHand } from "@/lib/dice/held-rolls";
 
 // The pieces of the lobby that are pure presentation, kept out of Lobby.tsx so
 // that file stays the seat logic and the layout.
@@ -129,34 +131,34 @@ function HeroChip({ children }: { children: ReactNode }) {
   );
 }
 
-// "I roll physical dice": the player's own choice, offered only where the
-// table allows real dice and the player has a character to roll for.
-export function LobbyRealDice({
-  on,
-  onToggle,
+// Who rolls this player's dice (server, digital or physical dice): their own
+// choice, shown once they have a character to roll for. The picker is the
+// table's own (MyDiceDialog.tsx), so the lobby and the table say it alike.
+export function LobbyDice({
+  campaignId,
+  member,
+  realDiceAllowed,
   className,
   style,
 }: {
-  on: boolean;
-  onToggle: () => void;
+  campaignId: string;
+  member: CampaignMember;
+  realDiceAllowed: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
   const t = useT();
+  const hand = uniformDiceHand(diceChoicesOf(member));
   return (
-    <section className={cn(ui.card, "mb-6 flex items-center gap-3 px-4 py-3", className)} style={style}>
+    <section className={cn(ui.card, "mb-6 flex flex-wrap items-center gap-3 px-4 py-3", className)} style={style} data-lobby-dice="">
       <GameIcon icon={{ kind: "glyph", key: "die-d20" }} size="size-9" />
-      <div className="min-w-0 flex-1">
-        <p className="text-sm text-stone-200">{t("I roll physical dice")}</p>
-        <p className="text-xs text-stone-500">{t("The game pauses for you to enter your real rolls. {scope}", { scope: REAL_DICE_SCOPE })}</p>
+      <div className="min-w-0 flex-1 basis-48">
+        <p className="text-sm text-stone-200">{t("Who rolls your dice")}</p>
+        <p className="text-xs text-stone-500">
+          {hand ? t(DICE_HAND_HINTS[hand]) : t("You chose for each kind of roll.")}
+        </p>
       </div>
-      <span className="flex shrink-0 flex-col items-center gap-1">
-        <Switch on={on} onChange={onToggle} label={t("I roll physical dice")} />
-        <span className={cn("inline-flex items-center gap-1 text-[11px]", on ? "text-amber-200" : "text-stone-500")}>
-          <Dices className="size-3" />
-          {on ? t("Real dice") : t("Digital")}
-        </span>
-      </span>
+      <MyDiceButton campaignId={campaignId} member={member} realDiceAllowed={realDiceAllowed} className="w-auto min-h-10 shrink-0 px-3 sm:min-h-8" />
     </section>
   );
 }

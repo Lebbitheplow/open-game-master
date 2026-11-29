@@ -1,10 +1,12 @@
 "use client";
 
-// Shake to roll: on a phone, a parked roll of the player's own is released
-// by shaking the device instead of tapping. The preference is per device
-// (a desktop cannot shake), stored in localStorage next to the dice
-// sources; the "hold my rolls" member flag it implies is written to the
-// campaign by the table while the preference is on (SessionView).
+// Shake to roll: on a phone, a roll waiting on the player (their digital
+// dice) is released by shaking the device, as well as by the Roll button or
+// a throw of the die. The preference is per device (a desktop cannot shake),
+// stored in localStorage next to the dice sources. Who rolls a player's dice
+// is their choice at each table (src/lib/dice/held-rolls.ts); a device with
+// this on gives a player who has never chosen digital dice there
+// (SessionView), as the switch did before there was a picker.
 //
 // The detector is a pure function of accelerometer samples so
 // scripts/test-shake-to-roll.mjs can drive it; only the hooks below touch
@@ -78,6 +80,16 @@ export function supportsShake(): boolean {
 export function readShakeToRoll(): boolean {
   try {
     return window.localStorage.getItem(SHAKE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+// Never switched on or off on this device: the dice picker turns it on the
+// first time a player chooses digital dice here (MyDiceDialog.tsx).
+export function shakeToRollUnset(): boolean {
+  try {
+    return window.localStorage.getItem(SHAKE_KEY) === null;
   } catch {
     return false;
   }

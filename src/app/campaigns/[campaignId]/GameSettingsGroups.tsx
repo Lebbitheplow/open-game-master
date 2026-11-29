@@ -178,7 +178,7 @@ export function CharacterGroup({ settings, patch, serverRerollLabel }: Base & { 
     <>
       <div className="flex flex-wrap items-center gap-2">
         <span className="pk-rowlabel">{t("Dice")}</span>
-        <Tooltip content={t("Real dice lets each player opt in to rolling at their table: the game parks until they type the result, read it from a paired Pixels Bluetooth die, or let the server roll per die (Dice sources, in the Party tab). They roll their attacks and damage, initiative, and the checks and saves the GM asks for; the table rolls the rest, such as death saves and concentration.")}>
+        <Tooltip content={t("Every player chooses who rolls their dice, in the Dice menu: the server (server dice) or themselves on screen (digital dice), where the server still draws every number. Allowing physical dice adds a third choice: a player rolls real dice and types the result, or a paired Pixels Bluetooth die reports it, and the game trusts what they enter.")}>
           <span className="inline-flex min-w-0 max-w-full">
             <Select<DicePolicy>
               size="sm"
@@ -186,8 +186,8 @@ export function CharacterGroup({ settings, patch, serverRerollLabel }: Base & { 
               value={settings.dicePolicy}
               onChange={(dicePolicy) => patch({ dicePolicy })}
               options={[
-                { value: "digital_only", label: t("Digital only"), icon: { kind: "glyph", key: "tab-dice" } },
-                { value: "real_allowed", label: t("Real dice allowed"), icon: { kind: "glyph", key: "die-d20" } },
+                { value: "digital_only", label: t("No physical dice"), icon: { kind: "glyph", key: "tab-dice" } },
+                { value: "real_allowed", label: t("Physical dice allowed"), icon: { kind: "glyph", key: "die-d20" } },
               ]}
               className={selectClass}
             />

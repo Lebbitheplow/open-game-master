@@ -35,7 +35,7 @@ const scenario = {
       await eventually(() => numbers.count(), { timeoutMs: 30_000, label: "the foretold numbers" });
       const seventeen = numbers.getByRole("button", { name: "Use the 17" });
       const three = numbers.getByRole("button", { name: "Use the 3" });
-      const roll = page.locator(`${root}button`).filter({ hasText: /^\s*Roll now\s*$/ }).locator("visible=true");
+      const roll = page.locator(`${root}button[data-roll-digital]`).locator("visible=true");
       await untilStill(page);
       check(await roll.count(), "the player can still roll instead");
       for (const button of [seventeen, three]) {

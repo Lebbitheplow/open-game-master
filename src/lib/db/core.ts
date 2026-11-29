@@ -1583,6 +1583,11 @@ function ensureSchema(db: SqliteDatabase) {
     // phone, or a tap); the server still draws the numbers, so no policy
     // gates it. See src/lib/dice/held-rolls.ts.
     ["hold_rolls", `INTEGER NOT NULL DEFAULT 0`],
+    // Who throws each kind of the player's rolls (server, digital or
+    // physical dice), once they have chosen with the dice picker; empty until
+    // then, and the two flags above say it for every kind alike. Written
+    // together with them (campaigns.ts setMemberDiceRolls).
+    ["dice_rolls_json", `TEXT`],
   ]);
 
   // How far the reminder job has walked this session's ladder: 0 = nothing

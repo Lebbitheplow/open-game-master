@@ -149,7 +149,8 @@ and clamped by code.
 
 - **Voice SFU** - in-process mediasoup with floor-aware turn taking, side rooms, hand raising, and optional proximity, whisper/shout range, wall attenuation and downed-deafness rules.
 - **Ambience engine** - a 65-cue catalog in three layers (bed, music, sting) driven by the AI's tools, the GM's hand, or scene inference, with per-listener volume and TTS ducking.
-- **Dice sources** - per die shape, each player picks typed physical entry, a server roll, or a paired Pixels Bluetooth die; rolls auto-submit when no die needs typing.
+- **Who rolls the dice** - each player picks server dice (rolled for them), digital dice (rolled on screen by a button, a thrown die or a shake; the server draws the number) or physical dice, for all their rolls or by roll type.
+- **Dice sources** - on physical dice, per die shape, each player picks typed entry, a server roll, or a paired Pixels Bluetooth die; rolls auto-submit when no die needs typing.
 
 ### Platform and multiplayer
 

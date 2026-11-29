@@ -15,6 +15,7 @@
 // after the dice land (src/lib/dm/after-roll.ts) whether they are physical or
 // digital, an initiative roll feeds the encounter, and a damage roll aimed at
 // an enemy applies itself.
+import { seatHolds } from "@/lib/dice/held-rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { cardRoller } from "@/lib/dm/roll-card";
 import { kindAndRoller } from "@/lib/db/rolls";
@@ -316,7 +317,10 @@ export function handleRequestRoll(
   // still to make), and so does a wizard's own card.
   const beforeOwn = canWait && fresh ? ownBeforeRollChoices(fresh, { kind: args.kind, expression: resolved.expression, reactionFree: reactionFreeFor(campaignId, fresh.id) }) : [];
   const foretelling = canWait && fresh && args.kind !== "initiative" ? foretoldLeft(fresh).length > 0 || beforeOwn.length > 0 : false;
-  if (sheet && (foretelling || realDiceUserIds.has(sheet.userId))) {
+  // The player rolls this kind of roll themselves, on screen or with dice
+  // in hand (src/lib/dice/held-rolls.ts).
+  const ownDice = sheet ? seatHolds(realDiceUserIds, sheet.userId, args.kind) : false;
+  if (sheet && (foretelling || ownDice)) {
     const pending = createPendingRoll({
       campaignId,
       turnId: turn.id,
@@ -336,7 +340,7 @@ export function handleRequestRoll(
       asked: aiAsked,
       // The screen holds while the player's dice are on their way.
       visibility: model ? "public" : args.visibility ?? "public",
-      ...(realDiceUserIds.has(sheet.userId) ? {} : { parkedFor: "foretold" as const }),
+      ...(ownDice ? {} : { parkedFor: "foretold" as const }),
     });
     if (foretelling) {
       const told = [contestLine, ...(resolved.conditionNotes ?? [])].filter(Boolean).join("; ");

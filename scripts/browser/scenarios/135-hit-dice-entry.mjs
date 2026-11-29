@@ -6,7 +6,7 @@
 // presses the button, is asked for a d10 and the Song of Rest's d6, and
 // nothing is spent until she sends them. She types 7 and 3 and is healed by
 // 7, her Constitution's 2 and 3. The next die asks for the d10 alone, and
-// "Roll digitally instead" lets the server throw it. The rules are held by
+// "Let the server roll it" lets the server throw it. The rules are held by
 // scripts/test-enforce-hit-dice-real-dice.mjs; this is the control where the
 // player meets it: named, a finger's height on a phone, inside the phone's
 // width, clean under axe, by night and day.
@@ -63,7 +63,7 @@ const scenario = {
     check((await hero()).hitDice.spent === before.hitDice.spent, "pressing the button spends nothing");
 
     if (viewport === "phone") {
-      for (const [name, button] of [["Heal with this roll", send], ["Roll digitally instead", digital]]) {
+      for (const [name, button] of [["Heal with this roll", send], ["Let the server roll it", digital]]) {
         const box = await button.first().boundingBox();
         check(box && Math.round(box.height) >= 40, `${name} is a finger's height on a phone (${box?.height})`);
       }

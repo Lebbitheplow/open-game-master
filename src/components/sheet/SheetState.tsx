@@ -144,7 +144,7 @@ function HitDieFaces({
           Heal with this roll
         </button>
         <button type="button" disabled={busy} onClick={() => onSpend()} className={cn(ui.btnSmall, "hit-dice-digital min-h-10 sm:min-h-8")}>
-          Roll digitally instead
+          Let the server roll it
         </button>
       </div>
     </div>

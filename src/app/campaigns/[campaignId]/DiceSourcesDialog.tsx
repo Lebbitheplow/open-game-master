@@ -1,10 +1,8 @@
 "use client";
 
-import { Bluetooth, Dices, Loader2, Sparkles, Trash2 } from "lucide-react";
+import { Bluetooth, Loader2, Sparkles, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { Dialog } from "@/components/ui/Dialog";
 import { Select } from "@/components/ui/Select";
-import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import {
   DIE_SIDES,
@@ -25,38 +23,10 @@ import {
   reconnectPixel,
 } from "@/lib/dice/pixels-dice";
 
-// Lets a player say, per die shape, where its number comes from during a
-// physical roll: a tabletop die they type, a digital roll, or a specific
-// Pixels Bluetooth die. Opens from the party panel's physical-dice controls.
-export function DiceSourcesButton({ className }: { className?: string }) {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        title={t("Choose where each of your dice is rolled: typed, digital, or a Pixels Bluetooth die.")}
-        className={cn(
-          "flex w-full items-center justify-center gap-1 rounded border border-stone-700 py-1 text-xs text-stone-400 hover:bg-stone-900",
-          className,
-        )}
-      >
-        <Bluetooth className="size-3" />
-        {t("Dice sources")}
-      </button>
-      <Dialog
-        open={open}
-        onOpenChange={setOpen}
-        title={t("Your dice sources")}
-        icon={<Dices className="size-5 text-amber-300" />}
-      >
-        <DiceSourcesPanel />
-      </Dialog>
-    </>
-  );
-}
-
+// A player on physical dice says, per die shape, where its number comes
+// from: a tabletop die they type, the server, or a specific Pixels Bluetooth
+// die. Shown in the dice picker (MyDiceDialog.tsx) while any of their rolls
+// are on physical dice.
 const SOURCE_MANUAL = "manual";
 const SOURCE_DIGITAL = "digital";
 
@@ -115,7 +85,7 @@ export function DiceSourcesPanel() {
     <div className="space-y-4 text-sm">
       {!supported ? (
         <p className="reveal rounded-md border border-amber-900/60 bg-amber-950/20 px-3 py-2 text-xs text-amber-200/90">
-          {t("Bluetooth dice need a Chromium browser (Chrome, Edge, or Opera). You can still choose typed or digital sources below. On Linux, enable")}
+          {t("Bluetooth dice need a Chromium browser (Chrome, Edge, or Opera). You can still type each die or have the server roll it, below. On Linux, enable")}
           <span className="font-code"> chrome://flags/#enable-web-bluetooth</span>.
         </p>
       ) : (
@@ -185,7 +155,7 @@ export function DiceSourcesPanel() {
 
       <div>
         <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-stone-400">
-          {t("Roll each die with")}
+          {t("Each physical die")}
         </span>
         <div className="stagger space-y-1.5">
           {DIE_SIDES.map((sides) => (
@@ -199,7 +169,7 @@ export function DiceSourcesPanel() {
           ))}
         </div>
         <p className="mt-2 text-xs text-stone-500">
-          {t("Assigned dice only apply while your physical-dice toggle is on. An assigned Bluetooth die that is offline falls back to typing.")}
+          {t("These apply to your rolls on physical dice. An assigned Bluetooth die that is offline falls back to typing.")}
         </p>
       </div>
     </div>
@@ -233,7 +203,7 @@ function SourceRow({
         className="min-w-0 flex-1"
         options={[
           { value: SOURCE_MANUAL as string, label: t("Type it (tabletop die)") },
-          { value: SOURCE_DIGITAL as string, label: t("Digital roll") },
+          { value: SOURCE_DIGITAL as string, label: t("The server rolls it") },
           ...pixels.map((pixel) => ({ value: pixelSource(pixel.systemId) as string, label: pixel.name })),
           ...(assignedOffline ? [{ value, label: t("Assigned Pixels die (offline)") }] : []),
         ]}
