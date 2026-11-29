@@ -450,8 +450,6 @@ for (const [genre, type, slug, name, cr] of [
   ["cyberpunk", "undead", "lich", "The Uploaded Founder", 21],
   ["steampunk", "undead", "vampire", "The Peer of the Realm", 13],
   ["post_apocalyptic", "undead", "vampire-spawn", "Blood Baron's Thrall", 5],
-  // Somebody the genre renamed who is what they seem, so the two look alike.
-  ["horror", "humanoid", "bandit", "Road Vulture", 1],
   // And one with no painted creature behind the block at all.
   ["horror", "humanoid", "custom", "The Verger", 2],
 ]) {
@@ -461,12 +459,15 @@ for (const [genre, type, slug, name, cr] of [
   // paints some of these as people), found the way the resolver finds it.
   const tokens = R.GENRE_ENEMY_TOKENS[genre.replace(/_/g, "-")];
   const stem = plain.slice(plain.lastIndexOf("/") + 1, -".webp".length);
-  const hasToken = Boolean(tokens) && (stem in (tokens.names ?? {}) || Object.values(tokens.slugs ?? {}).includes(stem));
+  // A token painted per presentation is drawn as one of its three plates.
+  const hasToken = Boolean(tokens) && [...Object.keys(tokens.names ?? {}), ...Object.values(tokens.slugs ?? {})]
+    .some((token) => token === stem || Object.values(R.ROLE_PRESENTATION_PLATES[token] ?? {}).includes(stem));
   for (const [race, gender, plate] of [["high_elf", "Female", "elf-feminine"], ["human", "Male", "human-masculine"], ["hill_dwarf", "", "dwarf-neutral"], ["Wood Elf", "Nonbinary", "wood-elf-neutral"]]) {
     const face = R.monsterPlaceholder(type, { ...look, race, gender });
     if (hasToken) {
-      // Art painted for this name in this genre is still the better picture.
-      if (face !== plain) {
+      // Art painted for this name in this genre is still the better picture,
+      // in the presentation the gender picks where it is painted per one.
+      if (face !== R.monsterPlaceholder(type, { ...look, gender })) {
         failures.push(`${genre}'s ${name} has a token of its own and lost it to a recorded race: ${face}`);
       }
       continue;
@@ -478,7 +479,7 @@ for (const [genre, type, slug, name, cr] of [
   }
   // No race on record, or none the table knows: as before.
   for (const race of [undefined, null, "", "unknown", "martian"]) {
-    if (R.monsterPlaceholder(type, { ...look, race, gender: "Female" }) !== plain) {
+    if (R.monsterPlaceholder(type, { ...look, race, gender: "Female" }) !== R.monsterPlaceholder(type, { ...look, gender: "Female" })) {
       failures.push(`${genre}'s ${name} with the race ${JSON.stringify(race)} changed its plate`);
     }
   }
@@ -490,13 +491,15 @@ for (const [genre, type, slug, name, cr] of [
 }
 // Where something is painted for the enemy, a recorded race does not take it:
 // the creature under its own name, a genre's token for the name, a role in a
-// genre that draws roles (its own race plates, as before), and a stat block
-// somebody wrote.
+// genre that draws roles (its own race plates, as before), a genre's reskin
+// that is that role (horror's Road Vulture is a bandit, GENRE_FAMILY_REUSE:
+// the bandit painted for the race), and a stat block somebody wrote.
 for (const [genre, type, slug, name] of [
   ["horror", "humanoid", "werewolf", "Werewolf"],
   ["high_fantasy", "humanoid", "werewolf", "Captain Hale"],
   ["cyberpunk", "humanoid", "bandit", "Street Ganger"],
   ["high_fantasy", "humanoid", "bandit", "Raider"],
+  ["horror", "humanoid", "bandit", "Road Vulture"],
   ["horror", "humanoid", "homebrew:abc", "Sister Anne"],
 ]) {
   const look = { cr: 3, genre, seed: name, slug, name };
