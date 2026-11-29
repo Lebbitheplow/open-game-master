@@ -917,6 +917,7 @@ const WARDEN = {
     { name: "Detect", desc: "The warden makes a Wisdom (Perception) check." },
     { name: "Heave", desc: "The warden makes a Strength check." },
     { name: "Palm", desc: "The warden makes a Dexterity (Sleight of Hand) check." },
+    { name: "Recall", desc: "The warden makes an Intelligence (History of Magic) check." },
   ],
 };
 // The abilities' names, as the site's own line writes them.
@@ -978,6 +979,18 @@ await test("a creature's legendary option that makes a check: by a skill, the ch
   assert.deepEqual(palms.made.map((roll) => [roll.kind, roll.detail, rollSkill(roll)]), [["skill_check", "Warden: Dexterity (Sleight of Hand) check", "sleight_of_hand"]]);
   assert.equal(named({ ability: "dex", skill: "sleight of hand" }), "Dexterity (Sleight Of Hand)");
   assert.match(palms.out.result.check, /^Warden's Dexterity \(Sleight of Hand\) check: \d+\.$/);
+
+  // A skill the skills' list lacks (a homebrew creature's line) is said as
+  // the line wrote it, a capital on each word, which is the sentence the
+  // site wrote by hand; it has no id, so no rule reads it back as a skill,
+  // and a French table reads the ability in French and the skill as written.
+  nextTurn();
+  const recalls = await spends("Recall");
+  assert.deepEqual(recalls.made.map((roll) => [roll.kind, roll.detail, rollSkill(roll), rollAbility(roll)]), [["skill_check", `${enemy.displayName}: ${named({ ability: "int", skill: "history of magic" })} check`, null, null]]);
+  assert.equal(recalls.made[0].detail, "Warden: Intelligence (History Of Magic) check");
+  assert.deepEqual(recalls.made[0].parts, { used: { kind: "skill", name: "History Of Magic" }, check: { say: "skill_with", from: byAbility("int"), who: asEnemy(enemy) }, worded: ASKED_WORDS_VERSION });
+  assert.equal(rollCardLabel(fr, recalls.made[0], undefined), `Test de compétence (Warden : test de ${translate("fr", "Intelligence")} (History Of Magic))`);
+  assert.match(recalls.out.result.check, /^Warden's Intelligence \(History Of Magic\) check: \d+\.$/);
 });
 
 // ---- a pact ----
