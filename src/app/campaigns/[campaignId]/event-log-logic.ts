@@ -194,6 +194,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
   const tp = pluralOf(t);
   const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
   const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
+  const conditionName = (raw: string | null) => (raw ? contentName("conditions", raw, locale) : null);
   const delta = entry.delta ?? {};
   const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
@@ -221,7 +222,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const hp = amount(delta.currentHp);
       const dmg = amount(delta.amount);
       const line = dmg !== null ? t("{name} takes {amount} damage", { name, amount: dmg }) : t("{name} takes some damage", { name });
-      return `${line}${type ? t(" ({type})", { type }) : ""}${hp !== null ? t(" ({hp} HP)", { hp }) : ""}`;
+      return `${line}${type ? t(" ({type})", { type: t(type) }) : ""}${hp !== null ? t(" ({hp} HP)", { hp }) : ""}`;
     }
     case "heal": {
       const form = word(delta.form);
@@ -340,7 +341,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const inside = amount(delta.hurtInside);
       if (inside !== null)
         return t("{name} has dealt {who} {amount} damage from inside this turn", { name, who: word(delta.swallower) ?? t("what swallowed them"), amount: inside });
-      const condition = word(delta.condition);
+      const condition = conditionName(word(delta.condition));
       return condition ? t("{name} is {condition}", { name, condition }) : t("{name} gains a condition", { name });
     }
     case "clear_condition": {
@@ -348,7 +349,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       if (word(delta.condition) === "exhaustion" && level !== null) {
         return t("{name}'s exhaustion falls to level {level}", { name, level });
       }
-      const ended = word(delta.condition) ?? (words(delta.ended).join(" or ") || null);
+      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => contentName("conditions", c, locale)).join(" or ") || null);
       return ended ? t("{name} is no longer {ended}", { name, ended }) : t("{name} is rid of a condition", { name });
     }
     case "exhaustion": {
@@ -364,7 +365,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "spirit_projection":
       return `${name} draws on Form of Dread for this turn`;
     case "condition_clock": {
-      const ended = words(delta.ended);
+      const ended = words(delta.ended).map((c) => contentName("conditions", c, locale));
       return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(" or ") }) : t("Time runs on {name}'s conditions", { name });
     }
     case "concentration_clock":

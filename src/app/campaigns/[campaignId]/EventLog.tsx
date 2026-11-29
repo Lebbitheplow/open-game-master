@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
 import { milestoneLine } from "@/lib/dm/story-panel-logic";
 import { ui } from "@/lib/ui";
-import { useT, useTp } from "@/lib/locale";
+import { useLocale, useT, useTp } from "@/lib/locale";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -108,6 +108,7 @@ export function EventLog({
   } | null>(null);
   const t = useT();
   const tp = useTp();
+  const locale = useLocale();
 
   const nameForCharacter = (characterId: string) =>
     sheets.find((sheet) => sheet.id === characterId)?.name ?? t("Someone");
@@ -331,7 +332,7 @@ export function EventLog({
                   ) : null}
                 </div>
                 {entry.reason ? (
-                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, entry.reason)}</span>
+                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, locale, entry.reason)}</span>
                 ) : null}
                 {errors[entry.id] ? (
                   <span role="alert" className="motion-shake block pl-4.5 text-[11px] text-red-300">{errors[entry.id]}</span>

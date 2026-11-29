@@ -732,10 +732,21 @@ export function translateTurnChangeLine(t: T, raw: string): string {
   return raw;
 }
 
-export function translateAuditReason(t: T, reason: string): string {
+export function translateAuditReason(t: T, locale: "en" | "fr" | "es", reason: string): string {
+  if (locale === "en") return reason;
+  if (reason === "healed while dying") return t("healed while dying");
+  if (reason === "damage while dying") return t("damage while dying");
+  if (reason === "dropped to 0 HP") return t("dropped to 0 HP");
+  if (reason === "automatic death save") return t("automatic death save");
   let m = /^Short rest: hit dice spent by (.+)$/.exec(reason);
   if (m) return t("Short rest: hit dice spent by {who}", { who: m[1] });
   m = /^chapter (\d+) milestone$/.exec(reason);
   if (m) return t("chapter {n} milestone", { n: m[1] });
+  m = /^Corrected by (.+)$/.exec(reason);
+  if (m) return t("Corrected by {who}", { who: m[1] });
+  m = /^opportunity attack from (.+)$/.exec(reason);
+  if (m) return t("opportunity attack from {who}", { who: m[1] });
+  m = /^(.+?)'s (.+)$/.exec(reason);
+  if (m) return t("{who}'s {weapon}", { who: m[1], weapon: contentName("items", m[2], locale) });
   return reason;
 }
