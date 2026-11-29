@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -218,10 +218,11 @@ export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly 
 // The parts of a roll that makes its words, marked with the version of the
 // words they make: the lowest whose reader says all of them. A note added
 // with the casts makes the third; a creature's action under its own name the
-// second; anything else the first.
+// second; anything else the first. One that names something added with a
+// feature's saves (roll-words.ts saysFeatureWords) makes the seventh.
 function wordedParts(used: RollUsed, targets: readonly RollTarget[], aim: "vs" | "on", notes: readonly RollNote[]): WordedParts {
   const bare = used.kind === "action" && !used.key;
-  const worded = notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
+  const worded = saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
   return { used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded };
 }
 
@@ -469,7 +470,10 @@ export function swingUsed(attack: { weapon: string; base?: string; named?: RollR
 // The same roll with one more of the engine's own notes on it ("half on a
 // miss").
 export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
-  return { ...parts, notes: [...(parts.notes ?? []), { engine: note }] };
+  const notes: RollNote[] = [...(parts.notes ?? []), { engine: note }];
+  // A note added with a feature's saves makes the roll the seventh version,
+  // as it does where a builder is handed it.
+  return { ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) };
 }
 
 // A foe as a roll's target: a creature of the fight, or a character fighting

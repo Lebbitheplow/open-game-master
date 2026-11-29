@@ -500,6 +500,9 @@ const TOOL_CHECKS = "the checks a tool rolls inside itself";
 // checks, initiative rolled again or for one who joins) is driven by
 // scripts/test-enforce-asked-roll-words.mjs.
 const ASKED = "the checks a GM or a tool asks for by name";
+// A seventh family has moved, a feature's saves and checks, and no row here
+// drives one: this sweep spends no feature. Its rolls are held to their
+// words by scripts/test-enforce-feature-roll-words.mjs alone.
 const ASKED_KINDS = ["skill_check", "ability_check", "saving_throw", "initiative"];
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
 const FAMILY_ROLLS = {

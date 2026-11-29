@@ -50,10 +50,10 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a feature's save, src/lib/dm/contest-roll.ts
-// rollFeatureSave) is on neither list: the helper is counted where it
-// hands the words on, and the file is held like any other that writes no
-// sentence to a door. So is a moved family's file the wider scan cannot
+// that takes its words (a creature's contest, src/lib/dm/roll-card.ts) is on
+// neither list: the helper is counted where it hands the words on, and the
+// file is held like any other that writes no sentence to a door. So is a
+// moved family's file the wider scan cannot
 // hold, because it writes a `reason` of another kind (why a save's
 // advantage was claimed): a sentence it hands a door again makes it a file
 // that is not on the ledger, and fails.
@@ -71,8 +71,8 @@
 //
 // What this cannot see, in a file that has not moved: a sentence spread into
 // a door's argument or held in a variable first, a door called by another
-// name, and the callers of a helper that takes words from them (a feature's
-// save): such a helper is counted once, where it hands the words on. In any
+// name, and the callers of a helper that takes words from them (a public
+// die a tool throws): such a helper is counted once, where it hands the words on. In any
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
 // name. And in a file the ledger still counts: a moved roll put back to a
 // sentence while one of the file's counted sentences moves, which leaves
@@ -91,7 +91,9 @@
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they
 // took, by the dice-site sweep (scripts/test-enforce-sweep-dice-sites.mjs,
-// `words`), and the door refuses a roll handed no words at all.
+// `words`), and the door refuses a roll handed no words at all. The sweep
+// drives no feature: a feature's saves and checks are held at run time by
+// their own suite alone (scripts/test-enforce-feature-roll-words.mjs).
 //
 // `node scripts/test-roll-sentence-sites.mjs --counts` prints what the
 // source holds now.
@@ -115,6 +117,8 @@ const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rol
 const CHECK_FIELDS = ["checkSaid", "namedCheck"];
 const BY_SAID = {
   rollCharacterSave: { at: 5, fields: ["saveSaid"] },
+  // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
+  rollFeatureSave: { at: 4, fields: ["saveSaid"] },
   rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
   rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
   rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },

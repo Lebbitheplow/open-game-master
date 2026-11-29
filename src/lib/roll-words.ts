@@ -230,11 +230,16 @@ function isFeatureNote(note: RollNote): boolean {
   return "engine" in note && Object.hasOwn(FEATURE_NOTES, note.engine);
 }
 
-// The engine's own name for what a roll was made with where nobody named it:
-// an area a creature made with no spell or action behind it, the effect a
-// cast that names no spell throws. Stored as what was used with the kind
-// "effect" and one of these ids as its key (src/lib/roll-parts.ts
-// effectUsed); the words are English and are the dictionaries' key.
+// Whether a roll names something the sixth version of the words did not
+// have, whatever kind of roll it is: one of the notes added with a feature's
+// saves, or one of the engine's names added with them as what it was made
+// with or is against. Such a roll is made in the seventh version by every
+// builder (src/lib/roll-parts.ts).
+export function saysFeatureWords(named: unknown, notes: readonly RollNote[] = []): boolean {
+  const used = named as { kind?: unknown; key?: unknown } | null | undefined;
+  return (used?.kind === "effect" && typeof used.key === "string" && FEATURE_EFFECT_IDS.has(used.key)) || notes.some(isFeatureNote);
+}
+
 // What a feature's save is against where its sentence names a part of the
 // feature and not the feature: the burst of a mote of starlight, and the
 // three things a wild surge throws. The sixth version of the words did not
@@ -245,7 +250,13 @@ const FEATURE_EFFECTS = {
   spirits_burst: "the spirit's burst",
   bolt_of_light: "the bolt of light",
 } as const;
+const FEATURE_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(FEATURE_EFFECTS));
 
+// The engine's own name for what a roll was made with where nobody named it:
+// an area a creature made with no spell or action behind it, the effect a
+// cast that names no spell throws. Stored as what was used with the kind
+// "effect" and one of these ids as its key (src/lib/roll-parts.ts
+// effectUsed); the words are English and are the dictionaries' key.
 export const ROLL_EFFECTS = {
   area: "area effect",
   effect: "Effect",
@@ -325,17 +336,10 @@ const FEATURE_SAVES = {
 export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES, ...ASKED_SAVES, ...FEATURE_SAVES } as const;
 export type RollSaveId = keyof typeof SAVE_WORDS;
 
-// Whether what a save is against is one of the engine's names the sixth
-// version of the words did not have.
-const isFeatureEffect = (from: unknown): boolean => {
-  const used = from as { kind?: unknown; key?: unknown } | null | undefined;
-  return used?.kind === "effect" && typeof used.key === "string" && Object.hasOwn(FEATURE_EFFECTS, used.key);
-};
-
 // Whether a save is said in a way the sixth version of the words did not
 // have, so it is made in the seventh (src/lib/roll-parts.ts forcedSaveParts).
 export function isFeatureSave(save: { say: string; from?: unknown }, notes: readonly RollNote[] = []): boolean {
-  return Object.hasOwn(FEATURE_SAVES, save.say) || isFeatureEffect(save.from) || notes.some(isFeatureNote);
+  return Object.hasOwn(FEATURE_SAVES, save.say) || saysFeatureWords(save.from, notes);
 }
 
 // Whether a save is one asked for by name, said in a way the fourth version
@@ -561,22 +565,26 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // creature called "Wisdom" kept from the table leaves the word alone.
     return t(ABILITY_WORDS[used.key]);
   }
-  if (locale === "en") {
-    return used.name;
-  }
   if (used.kind === "skill") {
     // The other side's skill in a contest ("Goblin's Deception"), by its id:
-    // the name a sheet of that language shows it under.
+    // the name a sheet of that language shows it under. Its stored name is
+    // never read where the list has the skill, so a creature called
+    // "Deception" kept from the table leaves the word alone.
     const skill = used.key ? SKILLS.get(used.key) : undefined;
     return skill ? (locale === "fr" && skill.fr ? skill.fr : skill.name) : used.name;
   }
+  if (used.kind === "effect") {
+    // The engine's own name, by its id: a word of the dictionaries, in
+    // English too, so a creature called "Tendrils" kept from the table
+    // leaves "the tendrils" alone. An id this build does not know reads as
+    // it was stored, and so does what a person named in their own words.
+    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
+  }
+  if (locale === "en") {
+    return used.name;
+  }
   if (used.kind === "action") {
     return actionWords(used, locale);
-  }
-  if (used.kind === "effect") {
-    // The engine's own name, by its id: a word of the dictionaries. An id
-    // this build does not know reads as it was stored.
-    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
   }
   if (used.kind === "condition") {
     // One of the engine's own, by its id, where it is named by that word

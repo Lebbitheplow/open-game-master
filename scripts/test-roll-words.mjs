@@ -2124,8 +2124,7 @@ const FEATURE_SITES = [
 ];
 const featureSite = (site) => FEATURE_SITES.find(([name]) => name === site);
 // The engine's own names added with the family for what a feature's save is
-// against, and the save sentences and the note the third version of the
-// words has not.
+// against.
 const FEATURE_EFFECT_IDS = ["motes_burst", "tendrils", "spirits_burst", "bolt_of_light"];
 
 test("each save and check of a feature stores the sentence its site wrote by hand before, word for word", () => {
@@ -2476,6 +2475,24 @@ test("a creature kept from the table that a feature's save or check names is \"s
   assert.equal(insight.parts.used.key, "insight");
   assert.equal(insight.parts.check.from.key, "deception");
   assert.equal(insight.detail, "Aria: Insight against Goblin's Deception: insight");
+  // In English too: the engine's own name and a skill are said by their id,
+  // and what the name field holds once a hidden creature's name is replaced
+  // in it is never read.
+  assert.equal(tendrils.detail, "Goblin: CON save against the tendrils");
+  assert.equal(rollWords(en, tendrils.parts), "Goblin: CON save against the tendrils");
+  const burst = sent(creatureSave("dex", saveSaid("against", effectUsed("spirits_burst"))), "saving_throw", ["Spirit"], other);
+  assert.equal(burst.detail, "Goblin: DEX save against the spirit's burst");
+  const theirs = sent(characterCheck({ skill: "insight" }, checkSaid("against_skill", { from: skillUsed("deception"), of: foeTarget(GOBLIN), named: true })), "skill_check", ["Deception"], other);
+  assert.equal(theirs.detail, "Aria: Insight against Goblin's Deception: insight");
+  // What a person named in words of their own is still read as text.
+  const typed = sent(creatureSave("dex", saveSaid("against", namedUsed("the Spirit's burst"))), "saving_throw", ["Spirit"], other);
+  assert.equal(typed.detail, "Goblin: DEX save against the someone unseen's burst");
+  // A roll of another kind that names one of the family's engine names, or
+  // carries its note, is the seventh version through every builder.
+  assert.equal(castParts(effectUsed("spirits_burst"), foeTarget(GOBLIN)).worded, FEATURE_WORDS_VERSION);
+  assert.equal(castParts(effectUsed("the_effect"), foeTarget(GOBLIN)).worded, WORDS_VERSION);
+  assert.equal(noted(castParts("Fireball", foeTarget(GOBLIN)), "banished").worded, FEATURE_WORDS_VERSION);
+  assert.equal(noted(castParts("Fireball", foeTarget(GOBLIN)), "half_on_miss").worded, WORDS_VERSION);
   // A feature's check that opens with the feature's name: one named after
   // the hidden creature keeps the capital its sentence opened with, as the
   // sentence read whole did, and takes none where a roller is named in front.
