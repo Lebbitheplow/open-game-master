@@ -23,7 +23,11 @@ export default {
     const { page, root, ids, api, base, viewport } = t;
     const table = ids.castPortraitTables[viewport];
     const campaign = `${base}/api/campaigns/${table.id}`;
-    const PAINTED = `[src*="${table.portrait}"]`;
+    // An uploaded picture is fetched with the player's token in the apps and
+    // drawn from an object URL; the shell keeps the address it asked for
+    // beside it.
+    const uploaded = (url) => `:is([src*="${url}"], [data-odm-src*="${url}"])`;
+    const PAINTED = uploaded(table.portrait);
     const seen = (selector) => page.locator(`${root}${selector}`).count();
     const invoke = async (args) => {
       const response = await api.post(`${campaign}/dm/invoke`, { data: { name: "reveal_enemy", args: { enemyId: table.enemyId, ...args } } });
@@ -59,7 +63,7 @@ export default {
       // Brother Malk: registered through the AI GM's own door, with no stat
       // block, and fielded as a cultist under his name. He is his Cast
       // record all the same, and wears the face it holds.
-      const NAMED = `[src*="${table.namedPortrait}"]`;
+      const NAMED = uploaded(table.namedPortrait);
       await eventually(async () => (await seen(NAMED)) > 0, { timeoutMs: 30_000, label: "Brother Malk's Cast portrait in the fight" });
       const namedRow = page.locator(`${root}[data-enemy-row="${table.namedEnemyId}"]`).locator("visible=true");
       if ((await namedRow.count()) > 0) {
