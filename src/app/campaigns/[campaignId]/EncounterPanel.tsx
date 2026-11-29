@@ -13,6 +13,7 @@ import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/Boa
 import { familyIconPath } from "@/lib/icons";
 import { characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { sheetFormFace } from "@/lib/form-face-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { regeneratingNote } from "@/lib/battlemap/regeneration-notes";
@@ -65,8 +66,9 @@ export function EncounterPanel({
     return [...byKey.entries()].map(([key, members]) => ({ key, members }));
   }, [encounter.enemies]);
 
-  // Faces for the order, by the same rule the board uses: own portrait, then
-  // the plate, then the class emblem (docs/visual-overhaul-plan.md 5.1).
+  // Faces for the order, by the same rule the board uses: the form a
+  // character is in (Wild Shape, Polymorph), else own portrait, then the
+  // plate, then the class emblem (docs/visual-overhaul-plan.md 5.1).
   const faceOf = useMemo<FaceLookup>(() => {
     const sheetsById = new Map((sheets ?? []).map((sheet) => [sheet.id, sheet]));
     const enemiesById = new Map(encounter.enemies.map((enemy) => [enemy.id, enemy]));
@@ -74,7 +76,7 @@ export function EncounterPanel({
       const sheet = sheetsById.get(entry.id);
       if (sheet) {
         return [
-          sheet.portrait?.url,
+          sheetFormFace(sheet, genre) ?? sheet.portrait?.url,
           characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }),
           familyIconPath(`class-${sheet.class}`),
         ];

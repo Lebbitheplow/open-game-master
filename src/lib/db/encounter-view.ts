@@ -111,6 +111,14 @@ export type PublicEncounter = {
     // the table does not know yet, for one fighting under another name, and
     // once revealed. The screens draw it in place of the plate (enemyFace).
     face?: string;
+    // The form a Polymorph or True Polymorph holds it in, by the form table's
+    // name ("Goat"), read from the swapped block's polymorphedFrom so it is
+    // there exactly as long as the form is: every way the spell ends gives
+    // the own block back (restoreOwnForm) and this goes with it. The screens
+    // draw the form's plate before any other face (enemyFace). Absent in its
+    // own form, and from an older server. Nothing a seat did not have: the
+    // polymorphed condition and the form's creature type are already here.
+    form?: string;
     // The enemy this one rides (issue 1055): the two stand on one token, the
     // rider's, so a tap on it has to ask which of them is meant. Absent on
     // foot, and when the mount is not in this viewer's list.
@@ -377,7 +385,7 @@ function entryFace(cast: CastLookup, npcId: string, name: string): { face?: stri
 // Who a foe is, for its face: a Cast NPC's own record, read live so an edit
 // there shows in a running fight, else its row's look, the one a 3D board
 // view's model reads too (src/lib/actor-sex-logic.ts).
-function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; gender?: string; revealed?: true; face?: string } {
+function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; gender?: string; revealed?: true; face?: string; form?: string } {
   const npc = cast.byId(enemy.npcId);
   const { race, gender } = foeLook(enemy, npc);
   const face = castPortraitFor(enemy, npc, runsTheFight);
@@ -386,6 +394,7 @@ function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean):
     ...(gender ? { gender } : {}),
     ...(enemy.revealed ? { revealed: true as const } : {}),
     ...(face ? { face } : {}),
+    ...(enemy.stats.polymorphedFrom?.form ? { form: enemy.stats.polymorphedFrom.form } : {}),
   };
 }
 

@@ -777,6 +777,9 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
   lemure: "lemure",
   nightmare: "nightmare",
   succubusincubus: "succubusincubus",
+  // The name its stat block carries, "Succubus/Incubus", which a form is
+  // found by: the slash keys as a hyphen and missed the slug above.
+  "succubus-incubus": "succubusincubus",
   couatl: "couatl",
   deva: "deva",
   planetar: "planetar",
@@ -1798,6 +1801,40 @@ export function monsterPlaceholder(
     return `${BASE}/monster/${own[hash(options.seed || kind) % own.length]}.webp`;
   }
   return `${BASE}/monster/${kind}.webp`;
+}
+
+// ---- a creature in another form ----
+
+// The picture of a creature while a spell or a feature holds it in another
+// form (Polymorph, True Polymorph, Shapechange, Wild Shape): the form's own
+// plate, else the plate of the form's creature type. `form` is the name the
+// form table gives it (src/lib/srd/beast-forms.ts: "Brown Bear"), and it is
+// the creature itself, so its plate is drawn in every genre: an ogre turned
+// into a goat is a goat in a cyberpunk alley too. Nothing of what it was is
+// asked, which is why this is not monsterPlaceholder with more options: the
+// token, the race, the boss plate and the reveal all belong to the creature
+// under the form, and they are what drew an ogre on a goat.
+export function formPlaceholder(
+  form: string | null | undefined,
+  type: string | null | undefined,
+  options: Pick<MonsterLook, "genre" | "seed"> = {},
+): string {
+  const family = familyOf(form);
+  if (family) {
+    return `${BASE}/monster/${family}.webp`;
+  }
+  return monsterPlaceholder(type ?? "beast", { genre: options.genre, seed: options.seed || form });
+}
+
+// A creature turned to mist (Gaseous Form, Wind Walk) is a cloud to look at,
+// whoever it was and whatever shape a spell had already put it in. `own` is
+// the picture it would draw otherwise: a creature drawn as the vampire is
+// the one creature with a mist of its own (SRD 5.1, the vampire's
+// Shapechanger and Misty Escape), and its cloud is the red one. A vampire
+// behind a disguise, a portrait or another name draws the plain cloud, so
+// the mist gives nothing away that its token had not.
+export function mistPlaceholder(own?: string | null): string {
+  return `${BASE}/monster/${own?.endsWith("/monster/vampire.webp") ? "vampire-mist" : "mist-form"}.webp`;
 }
 
 // ---- campaigns, maps and the workshop ----

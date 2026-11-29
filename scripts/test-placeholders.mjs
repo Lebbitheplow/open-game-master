@@ -351,6 +351,83 @@ for (const [slug, name] of [["swamp-gulper", "The Thing in the Well"], ["custom"
     }
   }
 }
+// A creature in another form (formPlaceholder): Polymorph and True Polymorph
+// at an enemy, Wild Shape and the shape spells on a character. The form is
+// the creature itself, so its own plate is drawn in every genre, the reskin
+// genres too, and nothing of the creature under it is asked: an ogre turned
+// into a goat drew the ogre, and a druid as a wolf drew her portrait.
+{
+  const { SHAPE_FORMS } = await import("../src/lib/srd/beast-forms.ts");
+  const GENRES = ["high_fantasy", "dark_fantasy", "mystery", "horror", "cyberpunk", "steampunk", "post_apocalyptic", "custom", ""];
+  for (const genre of GENRES) {
+    for (const [form, type, plate] of [
+      ["Wolf", "beast", "wolf"],
+      ["Brown Bear", "beast", "brown-bear"],
+      ["Tiger", "beast", "tiger"],
+      ["Giant Bat", "beast", "giant-bat"],
+      ["Goat", "beast", "goat"],
+      // Elemental Wild Shape (Circle of the Moon), and True Polymorph's any creature.
+      ["Air Elemental", "elemental", "air-elemental"],
+      ["Earth Elemental", "elemental", "earth-elemental"],
+      ["Fire Elemental", "elemental", "fire-elemental"],
+      ["Water Elemental", "elemental", "water-elemental"],
+      ["Ogre", "giant", "ogre"],
+      // The form table's name is matched as a card's is: its case and spacing do not matter.
+      ["brown bear", "beast", "brown-bear"],
+    ]) {
+      expectPlate(`${genre || "no genre"}: the form ${form}`, R.formPlaceholder(form, type, { genre, seed: "The Butcher" }), plate);
+    }
+    // A form nobody painted (Wild Shape may name a beast the table does not
+    // list): the plate its creature type draws for a nameless creature, and
+    // a form recorded with no type is a beast.
+    const unlisted = R.formPlaceholder("Marsh Strider", "beast", { genre, seed: "Wren Hale" });
+    checked += 1;
+    if (unlisted !== R.monsterPlaceholder("beast", { genre, seed: "Wren Hale" }) || unlisted !== R.formPlaceholder("Marsh Strider", null, { genre, seed: "Wren Hale" })) {
+      failures.push(`${genre || "no genre"}: an unpainted beast form drew ${unlisted}`);
+    }
+    check(unlisted, `${genre || "no genre"}: an unpainted beast form`);
+  }
+  // Every form the engine can give (each SRD creature) draws a file that
+  // exists, in a genre with plates of its own and in one without.
+  for (const form of SHAPE_FORMS) {
+    for (const genre of ["high_fantasy", "cyberpunk"]) {
+      check(R.formPlaceholder(form.name, form.type, { genre, seed: form.name }), `the form ${form.name} in ${genre}`);
+    }
+  }
+  // Every beast, the forms Wild Shape and Polymorph give, has its own plate:
+  // a druid is never the generic beast in a form the rules list.
+  for (const form of SHAPE_FORMS.filter((entry) => entry.type === "beast")) {
+    checked += 1;
+    if (!/\/monster\/(?!beast\.webp)[a-z0-9-]+\.webp$/.test(R.formPlaceholder(form.name, form.type)) || R.formPlaceholder(form.name, form.type) === R.monsterPlaceholder("beast", {})) {
+      failures.push(`the beast form ${form.name} has no plate of its own`);
+    }
+  }
+  // A form whose name carries a slash keys as two words, and the slug it
+  // ships under has none: a character shapechanged into one drew the bare
+  // fiend.
+  expectPlate("the form Succubus/Incubus", R.formPlaceholder("Succubus/Incubus", "fiend", { genre: "high_fantasy" }), "succubusincubus");
+  // Every form the table lists whose own slug has a plate draws that plate,
+  // however its name is punctuated.
+  for (const form of SHAPE_FORMS) {
+    const own = R.MONSTER_FAMILIES[form.slug];
+    if (own) {
+      expectPlate(`the form ${form.name}`, R.formPlaceholder(form.name, form.type), own);
+    }
+  }
+  // Mist (Gaseous Form, Wind Walk): the plain cloud for anyone, whatever
+  // they were drawn as, and the red one only for a creature drawn as the
+  // vampire. A vampire behind another face is the plain cloud.
+  for (const genre of ["", ...GENRES]) {
+    const vampire = R.monsterPlaceholder("undead", { cr: 13, genre, slug: "vampire", name: "Vampire" });
+    expectPlate(`${genre || "no genre"}: a vampire`, vampire, "vampire");
+    expectPlate(`${genre || "no genre"}: a vampire as mist`, R.mistPlaceholder(vampire), "vampire-mist");
+    check(R.mistPlaceholder(vampire), `${genre || "no genre"}: a vampire as mist`);
+  }
+  for (const own of [undefined, null, "", "/uploads/a-painted-face.webp", R.monsterPlaceholder("undead", { cr: 5, slug: "vampire-spawn", name: "Vampire Spawn" }), R.monsterPlaceholder("undead", { cr: 13, genre: "horror", slug: "vampire", name: "The Old Family" }), R.formPlaceholder("Wolf", "beast")]) {
+    expectPlate(`mist over ${own}`, R.mistPlaceholder(own), "mist-form");
+    check(R.mistPlaceholder(own), `mist over ${own}`);
+  }
+}
 // Every revealed plate is named by an enemy its genre's bestiary ships, so
 // the table cannot keep a plate no card can reach.
 for (const [genre, plates] of Object.entries(R.REVEALED_ENEMY_PLATES)) {

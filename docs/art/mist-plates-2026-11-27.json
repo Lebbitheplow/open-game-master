@@ -1,0 +1,45 @@
+{
+  "recordedOn": "2026-11-27",
+  "author": "Smoebo",
+  "source": "Generated with the Grok image tool, one image per prompt, as original designs. The 1024x1024 JPEG originals are kept outside the repository; their hashes are below.",
+  "encoding": "Each original resized once to 256x256 (fit: cover) and encoded once to WebP quality 75 with smartSubsample, sharp 0.35.5 (libvips 8.18.7). No other edit.",
+  "use": "Drawn only while the engine holds a creature under the Gaseous Form or Wind Walk condition (mistPlaceholder in src/lib/placeholders.ts): the plain cloud for anyone, the red one for a creature already drawn as the vampire.",
+  "subjectBasis": "Original designs for what SRD 5.1 describes: the Gaseous Form spell's misty cloud and the vampire's mist form, per docs/art/creature-art-guidance.md. No Product Identity subject appears; each image was inspected at full size for what it shows as well as its prompt.",
+  "review": "Each plate was viewed in a round crop at 96px and 40px on a dark and a light surround, per docs/art/token-readability.md. The plain cloud shows the hollows of a face the prompt asked it to leave out; it reads as a cloud at token size and was kept.",
+  "plates": [
+    {
+      "file": "public/assets/placeholders/monster/mist-form.webp",
+      "subject": "A creature turned to mist (Gaseous Form or Wind Walk on anyone)",
+      "basis": "an original cloud of mist with the outline of a head and shoulders: what SRD 5.1 says the Gaseous Form spell makes of a creature (\"a misty cloud\"), not a published illustration",
+      "prompt": "A creature turned to mist, a dense swirling column of pale grey-white vapour in which the faint ghostly outline of a head and shoulders can just be made out, wisps trailing off at the sides, no face details, no eyes, no clothing. Square 1:1 role-playing game token portrait. Highly detailed dramatic digital painting in the style of dark fantasy game art, crisp focal detail, saturated colour, strong contrast. The column of mist fills about 80 percent of the frame. Plain painterly backdrop of deep slate blue, darker than the mist, that runs flat to every edge and corner with no round shape, lighter than the subject, with no scenery. One identifying cue only. The subject's outline must stand out clearly from the backdrop. Must read clearly as a 40 pixel round token. Full square image, no border, no circular frame, no text, no lettering, no watermark, no logo. Original design, not a likeness of any real person, film character or published illustration.",
+      "original": {
+        "format": "jpeg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 241499,
+        "sha256": "c77cd179ffc51a15dc5cc11bc699f801d64b4de2952fa9ef9bba6ffd3a57df86"
+      },
+      "width": 256,
+      "height": 256,
+      "bytes": 3724,
+      "sha256": "040d817f3a9171b2e9eb45249248ef1cab7144f266f156d6f59f17adeea21d3f"
+    },
+    {
+      "file": "public/assets/placeholders/monster/vampire-mist.webp",
+      "subject": "A vampire turned to mist",
+      "basis": "an original cloud of dark red mist with two red eyes: a named SRD 5.1 creature (vampire) in the mist form its Shapechanger and Misty Escape traits describe, not a published illustration",
+      "prompt": "A vampire turned to mist, a dense swirling column of dark blood-red and charcoal vapour in which the faint outline of a head and shoulders can just be made out, two small burning red eyes glowing inside it, wisps trailing off at the sides, no other face details. Square 1:1 role-playing game token portrait. Highly detailed dramatic digital painting in the style of dark fantasy game art, crisp focal detail, saturated colour, strong contrast. The column of mist fills about 80 percent of the frame. Plain painterly backdrop of pale bone grey, lighter than the mist, that runs flat to every edge and corner with no round shape, lighter than the subject, with no scenery. One identifying cue only. The subject's outline must stand out clearly from the backdrop. Must read clearly as a 40 pixel round token. Full square image, no border, no circular frame, no text, no lettering, no watermark, no logo. Original design, not a likeness of any real person, film character or published illustration.",
+      "original": {
+        "format": "jpeg",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 354401,
+        "sha256": "acee6926cc4f18d69ad5e7cb4b3579718d57cfc8ba62fcd92cff249743bd7fc6"
+      },
+      "width": 256,
+      "height": 256,
+      "bytes": 6088,
+      "sha256": "0554a92d67a97cd79ce79863dc7ce66949d5a1b74639a6818e23dce61936370e"
+    }
+  ]
+}
