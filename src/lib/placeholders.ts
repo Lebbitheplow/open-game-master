@@ -1821,7 +1821,9 @@ export function formPlaceholder(
 ): string {
   const family = familyOf(form);
   if (family) {
-    return `${BASE}/monster/${family}.webp`;
+    // A form that is one of the roles painted per presentation (a Veteran,
+    // a Mage) has no bare plate; with no presentation asked it is neutral.
+    return platePath(family);
   }
   return monsterPlaceholder(type ?? "beast", { genre: options.genre, seed: options.seed || form });
 }
