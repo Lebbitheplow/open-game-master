@@ -25,7 +25,7 @@
 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
-import { getActiveEncounter, listEnemies, orderEntryId, saveEncounter, turnKey, type Encounter } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, orderEntryId, saveEncounter, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { publishPersisted } from "@/lib/events";
@@ -118,13 +118,17 @@ export function beginHeldTurnOf(encounter: Encounter, id: string) {
 // nor does a reply that ended without its narration: the character's walk or
 // action begins the turn (beginHeldTurnOf). Empty when the turn is not held.
 export function enemiesAhead(encounter: Encounter, id: string): string[] {
+  return enemiesAheadOf(encounter, id).map((enemy) => enemy.displayName);
+}
+
+// The same enemies, whole: a line the whole table reads names one the GM
+// keeps unseen as "someone unseen" (encounter-tools.ts endTurnRefusal).
+export function enemiesAheadOf(encounter: Encounter, id: string): EncounterEnemy[] {
   if (encounter.legendary.turnStart !== id) {
     return [];
   }
   const waiting = new Set(passEnemies(encounter));
-  return listEnemies(encounter.id)
-    .filter((enemy) => waiting.has(enemy.id) && canEnemyAct({ enemy, encounter, kind: "action" }).ok)
-    .map((enemy) => enemy.displayName);
+  return listEnemies(encounter.id).filter((enemy) => waiting.has(enemy.id) && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
 }
 
 // The enemies of the pass before the held turn: those it left due, and those

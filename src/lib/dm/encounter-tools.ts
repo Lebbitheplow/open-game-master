@@ -90,6 +90,7 @@ import { holdsThiefsReflexes } from "@/lib/dm/bonus-routes";
 import {
   actingCombatantId,
   canEnemyAct,
+  enemyActedThisRound,
   markEnemyActed,
   oweEnemiesAnAction,
 } from "@/lib/dm/can-act";
@@ -172,12 +173,12 @@ import { publishTitleCard } from "@/lib/dm/scene-state";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { PET_REACTION_PREFIX, VIGILANT_PREFIX } from "@/lib/srd/authored-effects-more";
 import { handleCastAtEnemyTargets } from "@/lib/dm/cast-at-enemy-targets";
-import { beginHeldTurn, startHeldTurn } from "@/lib/dm/held-turn";
+import { beginHeldTurn, enemiesAhead, enemiesAheadOf, startHeldTurn } from "@/lib/dm/held-turn";
 import { heldMoveLine, holdMoveForWatch } from "@/lib/dm/turn-hold";
 import { sweepSummons } from "@/lib/dm/summon-store";
 import { endConcentrationOnFadedSummons } from "@/lib/dm/concentration-upkeep";
 import { afflictionsAtCombatStart } from "@/lib/dm/afflictions";
-import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns } from "@/lib/dm/enemies-due";
+import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns, settleDue } from "@/lib/dm/enemies-due";
 import { closeHitsAtTurnEnd } from "@/lib/dm/last-hit";
 import { recordEnemyTurnEnds } from "@/lib/dm/last-save";
 import { approachForCompanion } from "@/lib/dm/companion-approach";
@@ -1316,8 +1317,11 @@ function handleEndTurn(
     return { error: endTurnToolLine(sheet.name, withPlayer), retry: true };
   }
   // A pass now would leave the enemies before this turn behind
-  // (src/lib/dm/enemies-due.ts).
-  const waiting = enemiesOwedTurn(encounter).map((enemy) => enemy.displayName);
+  // (src/lib/dm/enemies-due.ts): those a pass left due, and those the
+  // model's own end_turn handed it earlier in this reply (held-turn.ts
+  // enemiesAhead). Ended unplayed, a companion's turn after them could end
+  // the round, and they took their turn in the next one (issue 1145).
+  const waiting = [...new Set([...enemiesOwedTurn(encounter).map((enemy) => enemy.displayName), ...enemiesAhead(encounter, sheet.id)])];
   if (waiting.length) {
     return {
       error: `${waiting.join(" and ")} act${waiting.length === 1 ? "s" : ""} before ${sheet.name}: take ${waiting.length === 1 ? "its turn" : "their turns"} first, then end the turn.`,
@@ -1827,12 +1831,7 @@ function finishPassBeforeMove(campaign: Campaign) {
   if (!encounter?.orderReady || !encounter.legendary.rest) {
     return;
   }
-  const owed = enemiesOwedTurn(encounter).map((enemy) => enemy.id);
-  if (owed.length) {
-    encounter.legendary.due = owed;
-  } else {
-    delete encounter.legendary.due;
-  }
+  const owed = settleDue(encounter);
   saveEncounter(encounter);
   if (!owed.length) {
     releaseEnemyHold(campaign);
@@ -1897,6 +1896,22 @@ function advancePointer(
   // A turn held for the enemies before it has begun by the time the pointer
   // moves again (src/lib/dm/held-turn.ts).
   startHeldTurn(campaign, encounter);
+  // So have the turns of the enemies before it, read before this walk can
+  // turn the round over and give back the action they spent (issue 1145):
+  // the ones a pass left due (settleDue), and the ones the model's own
+  // end_turn handed it this reply that it played, which the backstop played
+  // again after a later end_turn in the same reply ended the round. The
+  // floor held for the ones that have gone opens (setInitiativeFloor keeps a
+  // hold), as handing the turn on opens it.
+  if (!options?.chained) {
+    if (enemiesDue(encounter).length && !settleDue(encounter).length) {
+      releaseEnemyHold(campaign);
+    }
+    const handoff = encounter.legendary.handoff;
+    if (handoff) {
+      handoff.enemyIds = handoff.enemyIds.filter((id) => !enemyActedThisRound(encounter, id));
+    }
+  }
   // A turn ending is the moment past answering any hit but one in that
   // creature's own turn (src/lib/dm/last-hit.ts). Not the rest of a pass,
   // which ends nobody's turn, nor a second step of the same move.
@@ -3154,8 +3169,10 @@ function endOwnTurnNow(campaignId: string, userId: string): boolean | "held" {
     return false;
   }
   // The enemies before this turn have not had theirs yet: a second pass
-  // would leave them behind.
-  if (enemiesOwedTurn(encounter).length || encounter.legendary.heldMove) {
+  // would leave them behind. Those the model's own end_turn handed it hold
+  // the turn while its reply plays them (held-turn.ts), as the walk and the
+  // sheet already refused; End Turn ended it under them (issue 1145).
+  if (enemiesOwedTurn(encounter).length || enemiesAheadOf(encounter, current.characterId).length || encounter.legendary.heldMove) {
     return false;
   }
   // Their attack's d20 is still with them: ended now, the swing would never
@@ -3203,10 +3220,11 @@ function passOwnTurn(campaign: Campaign, characterId: string): boolean {
 // them: one the DM keeps off the board is "someone unseen" there, as on the
 // tracker (src/lib/db/encounter-view.ts). The turn note and a player's End
 // Turn refusal used to name a hidden ambusher outright.
-function owedNamesForTable(encounter: Encounter): string[] {
+// `also`: more enemies the turn waits on (those an AI reply still plays).
+function owedNamesForTable(encounter: Encounter, also: EncounterEnemy[] = []): string[] {
   const map = getBattleMapForEncounter(encounter.id);
   const hidden = new Set(map ? listHiddenRefIds(map.id) : []);
-  return [...new Set(enemiesOwedTurn(encounter).map((enemy) => (hidden.has(enemy.id) ? "someone unseen" : enemy.displayName)))];
+  return [...new Set([...enemiesOwedTurn(encounter), ...also].map((enemy) => (hidden.has(enemy.id) ? "someone unseen" : enemy.displayName)))];
 }
 
 export function endTurnRefusal(campaignId: string, userId: string): string {
@@ -3225,10 +3243,11 @@ export function endTurnRefusal(campaignId: string, userId: string): string {
   }
   if (encounter && campaign && current?.kind === "pc" && turnUserId(campaign, current) === userId) {
     const withPlayer = attackRollWithPlayer(listOpenPendingRolls(campaignId), current.characterId, fightNow(encounter));
-    if (withPlayer && !enemiesOwedTurn(encounter).length) {
+    const ahead = enemiesAheadOf(encounter, current.characterId);
+    if (withPlayer && !enemiesOwedTurn(encounter).length && !ahead.length) {
       return endTurnWaitsLine(withPlayer);
     }
-    const waiting = owedNamesForTable(encounter);
+    const waiting = owedNamesForTable(encounter, ahead);
     if (waiting.length) {
       const one = waiting.length === 1;
       return `${waiting.join(" and ")} ${one ? "acts" : "act"} first: wait for ${one ? "its turn" : "their turns"}, then take yours.`;
