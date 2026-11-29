@@ -310,6 +310,15 @@ for (const [genre, name, slug, plate, facePending] of [
   ["cyberpunk", "The Uploaded Founder", "lich", "lich"],
   ["steampunk", "The Peer of the Realm", "vampire", "vampire", true],
   ["post_apocalyptic", "Blood Baron's Thrall", "vampire-spawn", "vampire-spawn"],
+  // The same creatures in steampunk and the wasteland, which reused the
+  // plate from the first round until they left GENRE_FAMILY_REUSE too.
+  ["steampunk", "Sewer Guildsman", "wererat", "wererat"],
+  ["steampunk", "The Understudy", "doppelganger", "doppelganger"],
+  ["steampunk", "The Cabaret Queen", "lamia", "lamia"],
+  ["steampunk", "The Night Shift", "vampire-spawn", "vampire-spawn"],
+  ["post_apocalyptic", "Moon-Howler", "werewolf", "werewolf"],
+  ["post_apocalyptic", "Sewer King's Agent", "wererat", "wererat"],
+  ["post_apocalyptic", "Skin-Taker", "doppelganger", "doppelganger"],
   // A revealed plate belongs to its genre: the same name elsewhere is its
   // stat block.
   ["mystery", "The Wrong Door", "mimic", "mimic"],
@@ -765,13 +774,25 @@ for (const [genre, table] of Object.entries(R.GENRE_ENEMY_TOKENS)) {
 }
 // Reskins that reuse a painted fantasy plate. Every name is an entry of that
 // genre's own bestiary (so the table cannot drift from the catalog), its
-// plate is on disk, the entry draws it there by name, numbered or not, and a
-// name that horror or mystery presents as a person never draws a lycanthrope,
-// a vampire, a creature whose SRD block lets it pass as someone or something
-// else, or a medusa under her veil: the reveal shows those.
-const HIDDEN_PLATES = new Set([
-  "werewolf", "wererat", "wereboar", "werebear", "weretiger", "vampire", "vampire-spawn",
-  "doppelganger", "oni", "lamia", "succubusincubus", "night-hag", "sea-hag", "green-hag", "rakshasa", "mimic", "medusa",
+// plate is on disk, the entry draws it there by name, numbered or not, and no
+// genre's reskin draws a creature the table meets as somebody else (a
+// lycanthrope, a vampire, a creature whose SRD block lets it pass as someone,
+// MET_AS_A_PERSON) nor a mimic's teeth: the reveal shows those. Horror and
+// mystery alone held to this, so steampunk and the wasteland drew five
+// lycanthropes, doppelgangers and vampire spawn, a lamia and an understudy as
+// what they were from the first round.
+const HIDDEN_PLATES = new Set([...R.MET_AS_A_PERSON, "mimic"]);
+// The reskins whose own card already says what the plate shows.
+const SAID_ON_THE_CARD = new Set([
+  // "feeds secrets to every side, literally rat-faced"
+  "mystery/The Informant",
+  // A witch and a crone by name, plying the trade in the open.
+  "mystery/The Harbor Witch", "steampunk/Canal Crone", "post-apocalyptic/Bog Witch",
+  // No veil on these two: the SRD medusa has no disguise of her own, and only
+  // horror and mystery give her one (The Veiled Widow, The Veiled Heiress).
+  "steampunk/The Daguerreotype Widow", "post-apocalyptic/Glass Widow",
+  // A strongbox the card calls trapped has already bitten.
+  "steampunk/Trapped Strongbox",
 ]);
 for (const [genre, table] of Object.entries(R.GENRE_FAMILY_REUSE)) {
   const entries = JSON.parse(readFileSync(path.join(ROOT, `src/lib/bestiary/${genre}.json`), "utf8")).entries;
@@ -789,10 +810,7 @@ for (const [genre, table] of Object.entries(R.GENRE_FAMILY_REUSE)) {
         failures.push(`reused plate ${plate}: ${genre}'s bestiary has no "${name}"`);
         continue;
       }
-      // The Informant is "literally rat-faced" on its own card and The Harbor
-      // Witch is a witch on hers; the rest of the people who are something
-      // else stay hidden.
-      if ((genre === "horror" || genre === "mystery") && HIDDEN_PLATES.has(plate) && name !== "The Informant" && name !== "The Harbor Witch") {
+      if (HIDDEN_PLATES.has(plate) && !SAID_ON_THE_CARD.has(`${genre}/${name}`)) {
         failures.push(`${genre}'s ${name} would give away the ${plate}`);
       }
       for (const variant of [name, `${name} 2`]) {
@@ -805,6 +823,35 @@ for (const [genre, table] of Object.entries(R.GENRE_FAMILY_REUSE)) {
       }
     }
   }
+}
+// A creature met as a person is drawn as one until revealed, in every genre
+// that withholds its plate: the token painted for its name, else a person's
+// portrait (a human with no race on record). Before this the ones with no
+// token drew the genre's plate for their creature type, which said "monster"
+// as plainly as the creature's own plate: mystery's Impostor a maned beast,
+// horror's Lady of the Manor a flesh-thing, a steampunk Sewer Guildsman the
+// fantasy orc that stands for a humanoid.
+for (const genre of Object.keys(R.GENRE_FAMILY_REUSE)) {
+  const entries = JSON.parse(readFileSync(path.join(ROOT, `src/lib/bestiary/${genre}.json`), "utf8")).entries;
+  const tokens = R.GENRE_ENEMY_TOKENS[genre];
+  for (const entry of entries) {
+    if (!R.metAsAPerson(entry.slug) || SAID_ON_THE_CARD.has(`${genre}/${entry.name}`)) {
+      continue;
+    }
+    for (const [gender, presentation] of [["Female", "feminine"], ["Male", "masculine"], ["", "neutral"]]) {
+      const url = R.monsterPlaceholder(entry.type, { cr: entry.cr, genre: genreOfSlug(genre), seed: entry.name, slug: entry.slug, name: entry.name, gender });
+      check(url, `${genre}/${entry.name} in disguise`);
+      const stem = url.slice(url.lastIndexOf("/") + 1, -".webp".length);
+      const hasToken = [...Object.keys(tokens?.names ?? {}), ...Object.values(tokens?.slugs ?? {})]
+        .some((token) => token === stem || Object.values(R.ROLE_PRESENTATION_PLATES[token] ?? {}).includes(stem));
+      if (!hasToken && !url.endsWith(`/character-race/human-${presentation}.webp`)) {
+        failures.push(`${genre}'s ${entry.name} (${entry.slug}) in disguise drew ${url}, not a person`);
+      }
+    }
+  }
+}
+if (R.metAsAPerson("goblin") !== false || R.metAsAPerson("mimic") !== false || R.metAsAPerson("homebrew:abc") !== null || R.metAsAPerson("custom") !== null || R.metAsAPerson("succubus-incubus") !== true) {
+  failures.push("metAsAPerson: a goblin and a mimic are not, a succubus is, and a block with no painted family is not the list's to say");
 }
 // Every bestiary entry, run in every genre: a genre token only ever shows in
 // the genre whose bestiary it was painted for.
