@@ -2066,9 +2066,12 @@ export function buildDmMessages(
   // A companion who came back holds a new sheet: the lines from before they
   // left name the ids it held then (formerSheetIds), and read "Unknown" here.
   const sheetsById = new Map(state.sheets.flatMap((sheet) => [...(sheet.formerSheetIds ?? []).map((id) => [id, sheet] as const), [sheet.id, sheet] as const]));
-  // A small model reads the server's "[roll:<id>]" markers in its own past
+  // A model reads the server's "[roll:<id>]" markers in its own past
   // narration as something to write: Qwen3.5 9B wrote "[roll:pc_attack]" in
-  // place of the attack. The short rules leave them out of the transcript.
+  // place of the attack, and Qwen3.6-35B on the full rules answered "Roll for
+  // a perception check" with a marker of its own and no request_roll (1 of 12
+  // asks, scripts/smoke-local.mjs --scenario rollask). The marker holds only
+  // an id, nothing the model can use, so no transcript carries it.
   // A passage stored before issue 900's fix may hold the card line the model
   // copied then: read back as the model's own words, it would be copied again.
   // So would a call it wrote out as argument lines before issue 1025's fix.
@@ -2077,7 +2080,7 @@ export function buildDmMessages(
     // Nor a passage that opens on a player's line label ("[Avery] ..."),
     // stored before the turn's tidy cut it (narration-tidy-logic.ts).
     const said = withoutLineLabels(withoutWrittenCalls(withoutServerLines(text)), partyNames);
-    return state.ruleContext?.brief ? said.replace(/\[roll:[0-9a-f-]{36}\]\s*/g, "") : said;
+    return said.replace(/\[roll:[0-9a-f-]{36}\]\s*/g, "");
   };
 
   // A halted turn's notice ("The GM ran into a problem: ...") is for the
