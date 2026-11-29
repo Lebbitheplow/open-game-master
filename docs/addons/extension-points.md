@@ -575,6 +575,13 @@ silence. These fields grant no session, file or gameplay authority.
 
 `creature` and `character` are for a view that draws figures by kind: a
 skeleton model for `undead`, a sprite by `slug`, a robe for a `wizard`.
+`creature` is what this viewer's table has been shown, not always the stat
+block: the GM's view has every creature's `slug`, and a player's has it only
+for a creature whose name or picture already says what it is, or one the
+table has seen revealed. Otherwise `slug` is `""` and `type` is what the
+figure looks like (`humanoid` for a werewolf still passing as the doctor),
+so draw by `type` when there is no `slug`, and expect both to change when
+the creature is revealed.
 `character.gender` is optional: `Female`, `Male`, `Nonbinary`, or `""` when
 unspecified. Older hosts omit it. It comes from the character sheet already
 available to this viewer; ordinary encounter monsters have no gender field.

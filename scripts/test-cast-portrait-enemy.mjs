@@ -69,9 +69,26 @@ await test("the person running the fight sees the portrait painted in the Cast",
 
 await test("a table that has not met her or heard her name is sent no face of hers", () => {
   assert.equal(castForSeat(world.campaignId, false).some((member) => member.id === anne.id), false, "the Cast keeps her from the players' seats");
-  assert.equal(Object.hasOwn(tableSees(sister.id), "face"), false);
-  assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /sister-anne/, "nowhere in what the table is sent");
+  assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /uploads\/sister-anne/, "nowhere in what the table is sent");
   assert.match(drawn(tableSees(sister.id)), /\/character-race\/elf-feminine\.webp$/, "the players draw the plate her race and gender pick, as before");
+});
+
+// What she fights as is the same kind of secret as her face. The view sent
+// every seat her stat block (`slug`, and again as `groupKey`), so the page of
+// a table that had met nobody yet already held "werewolf".
+await test("nor is that table sent what she fights as: it gets the picture, and the stat block stays with the person running the fight", () => {
+  const seen = tableSees(sister.id);
+  assert.equal(Object.hasOwn(seen, "slug"), false);
+  assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /werewolf/, "nowhere in what the table is sent");
+  assert.match(seen.face, /\/character-race\/elf-feminine\.webp$/, "the plate the server found, in place of the stat block");
+  assert.equal(seen.type, "humanoid");
+  assert.equal(seen.groupKey, "name:sister anne");
+  assert.equal(gmSees(sister.id).slug, "werewolf");
+  assert.equal(gmSees(sister.id).groupKey, "werewolf");
+  // An enemy whose card already shows what it is keeps its stat block: the
+  // bandit drawn as the bandit.
+  assert.equal(tableSees(vulture.id).slug, "bandit");
+  assert.equal(Object.hasOwn(tableSees(vulture.id), "face"), false);
 });
 
 await test("once the table knows her, every seat draws her portrait", () => {
@@ -86,7 +103,8 @@ await test("a face changed in the Cast shows in the running fight, and one taken
   assert.equal(drawn(tableSees(sister.id)), REPAINTED);
   assert.equal(drawn(gmSees(sister.id)), REPAINTED);
   setNpcPortrait(anne.id, "");
-  assert.equal(Object.hasOwn(tableSees(sister.id), "face"), false);
+  assert.match(tableSees(sister.id).face, /\/character-race\/elf-feminine\.webp$/, "the plate, sent in place of her stat block");
+  assert.equal(Object.hasOwn(gmSees(sister.id), "face"), false);
   assert.match(drawn(gmSees(sister.id)), /\/character-race\/elf-feminine\.webp$/);
   setNpcPortrait(anne.id, PAINTED);
   assert.equal(drawn(tableSees(sister.id)), PAINTED);
@@ -97,6 +115,7 @@ await test("the reveal takes the portrait away for the creature, and the disguis
   assert.equal(out.ok, true, out.error);
   for (const seen of [tableSees(sister.id), gmSees(sister.id)]) {
     assert.equal(Object.hasOwn(seen, "face"), false, "a revealed enemy carries no portrait");
+    assert.equal(seen.slug, "werewolf", "and what the table has seen, every seat is sent");
     assert.match(drawn(seen), /\/monster\/werewolf\.webp$/);
   }
   // A screen still holding the view from before the reveal, told only that
@@ -111,7 +130,7 @@ await test("fighting under another name, she keeps her portrait from the players
   // The table knows Sister Anne. It has not been told the Hooded Figure is
   // her, and her portrait on that token would tell it.
   renameEnemy(sister.id, "Hooded Figure");
-  assert.equal(Object.hasOwn(tableSees(sister.id), "face"), false);
+  assert.match(tableSees(sister.id).face, /\/character-race\/elf-feminine\.webp$/, "the plate, not her portrait");
   assert.equal(gmSees(sister.id).face, PAINTED);
   renameEnemy(sister.id, "sister anne");
   assert.equal(tableSees(sister.id).face, PAINTED, "her own name, however it is cased");
@@ -124,7 +143,7 @@ await test("an enemy the GM keeps hidden stays out of the players' fight, portra
   assert.ok(token, "Sister Anne has a token on the board");
   setTokenHidden(token.id, true);
   assert.equal(tableSees(sister.id), undefined);
-  assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /sister-anne/);
+  assert.doesNotMatch(JSON.stringify(activePublicEncounter(world.campaignId)), /uploads\/sister-anne/);
   assert.equal(gmSees(sister.id).face, PAINTED);
   setTokenHidden(token.id, false);
   assert.equal(tableSees(sister.id).face, PAINTED);
@@ -181,7 +200,7 @@ await test("one enemy fielded under a Cast member's name is that person, stat bl
   assert.equal(gmSees(brother.id).race, "hill_dwarf", "his look is the Cast's");
   setNpcPortrait(malk.id, MALK);
   assert.equal(drawn(gmSees(brother.id)), MALK, "a face painted for him shows on the person running the fight");
-  assert.equal(Object.hasOwn(tableSees(brother.id), "face"), false, "and on no player's seat before the table knows him");
+  assert.match(tableSees(brother.id).face, /\/character-race\/dwarf-masculine\.webp$/, "and on no player's seat before the table knows him: the plate his race picks");
   markNpcMet(malk.id);
   assert.equal(drawn(tableSees(brother.id)), MALK);
   // Named again while he is here: one person, not two.
