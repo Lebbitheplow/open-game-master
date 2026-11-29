@@ -11318,7 +11318,8 @@
     "{count} dropped item": "{count} dropped item",
     "{count} dropped items": "{count} dropped items",
     "Find {label}": "Find {label}",
-    "Has a hidden truth": "Has a hidden truth"
+    "Has a hidden truth": "Has a hidden truth",
+    "The tavern door creaks open. Roll for initiative, adventurer.": "The tavern door creaks open. Roll for initiative, adventurer."
   },
   "contexts": {
     "Arcane": {

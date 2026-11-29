@@ -11318,7 +11318,8 @@
     "{count} dropped item": "{count} objet au sol",
     "{count} dropped items": "{count} objets au sol",
     "Find {label}": "Trouver {label}",
-    "Has a hidden truth": "Contient une vérité cachée"
+    "Has a hidden truth": "Contient une vérité cachée",
+    "The tavern door creaks open. Roll for initiative, adventurer.": "La porte de la taverne grince en s’ouvrant. Lance l’initiative, aventurier."
   },
   "contexts": {
     "Arcane": {
