@@ -59,9 +59,10 @@
 // And everywhere: what a person named in their own words (`namedUsed(...)`),
 // or a trap by its name (`trapUsed(...)`), with words in the code, which is a
 // phrase of a sentence put where a name goes; a check said as nothing but a
-// GM's own words (`checkSaid("named", ...)`) anywhere but the one site whose
-// words are a GM's (NAMED_CHECKS), since any sentence written by hand would
-// fit there and read as typed in every language; and a note written as typed (`notes: [{ typed: ... }]`) with
+// GM's own words (`checkSaid("named", ...)`, or a check's words built by
+// hand with `say: "named"`) anywhere but the one site whose words are a
+// GM's (NAMED_CHECKS), since any sentence written by hand would fit there
+// and read as typed in every language; and a note written as typed (`notes: [{ typed: ... }]`) with
 // words in the code. A typed note is what a person or the model typed, so it holds a
 // value handed in; words the engine writes are one of its own notes, by
 // their id (src/lib/roll-words.ts ROLL_NOTES).
@@ -69,7 +70,13 @@
 // What this cannot see, in a file that has not moved: a sentence spread into
 // a door's argument or held in a variable first, a door called by another
 // name, and the callers of a helper that takes words from them (a feature's
-// save): such a helper is counted once, where it hands the words on. A
+// save): such a helper is counted once, where it hands the words on. In any
+// file: a door or a builder (`checkSaid`, `saveSaid`) held under another
+// name. And in a file the ledger still counts: a moved roll put back to a
+// sentence while one of the file's counted sentences moves, which leaves
+// the count as it was. What a moved call stores is held at run time by its
+// family's engine suite (the checks': scripts/test-enforce-check-roll-words.mjs),
+// which drives the real call and reads its row. A
 // family that moves lists its files under `moved`, where the wider scan
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they
@@ -174,12 +181,22 @@ function handsSentence(node) {
   const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
   const said = door ? node.arguments[door.at] : null;
   const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
-  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text));
+  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm));
+}
+// The builder that names a check's roller (namedCheck) is handed what
+// another builder made, by its name or as that builder's call: an object
+// written by hand there could say anything.
+function builtInFields(call) {
+  if (call.expression.text !== "namedCheck") {
+    return true;
+  }
+  const inner = call.arguments[0];
+  return Boolean(inner) && (ts.isIdentifier(inner) || (ts.isCallExpression(inner) && ts.isIdentifier(inner.expression) && inner.expression.text === "checkSaid"));
 }
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 // A sentence's id chosen in the code among ones written there, none of them
-// the GM's-own-words one: a choice between two literals, or a template that
-// can only make ids with more in front ("against_grapple").
+// the GM's-own-words one: a choice between two literals, or a template whose
+// first words that id does not begin with ("against_grapple").
 function isUnion(node) {
   if (ts.isParenthesizedExpression(node)) {
     return isUnion(node.expression);
@@ -187,7 +204,7 @@ function isUnion(node) {
   if (ts.isConditionalExpression(node)) {
     return [node.whenTrue, node.whenFalse].every((arm) => (ts.isStringLiteral(arm) && arm.text !== "named") || isUnion(arm));
   }
-  return ts.isTemplateExpression(node) && node.head.text.length > 0;
+  return ts.isTemplateExpression(node) && node.head.text.length > 0 && !"named".startsWith(node.head.text);
 }
 
 function sentencesIn(file, text, key) {
@@ -203,6 +220,10 @@ function sentencesIn(file, text, key) {
     }
     // A check said as a GM's own words, outside the site whose words are.
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "checkSaid" && node.arguments[0] && !(ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text !== "named") && !NAMED_CHECKS.has(key) && !isUnion(node.arguments[0])) {
+      namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // The same check's words built by hand, with no builder to read.
+    if (ts.isPropertyAssignment(node) && named(node) === "say" && ts.isStringLiteralLike(node.initializer) && node.initializer.text === "named" && !NAMED_CHECKS.has(key)) {
       namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
     }
     // A typed note with the engine's words in it, in any file.
