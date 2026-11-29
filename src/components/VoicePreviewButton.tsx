@@ -4,6 +4,7 @@ import { Loader2, Play, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 import { Tooltip } from "@/components/ui/Tooltip";
 
@@ -13,6 +14,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 // A sample that cannot be made says why, where it can be read without a
 // hover (issue 88).
 export function VoicePreviewButton({ voice, className }: { voice: string; className?: string }) {
+  const t = useT();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -70,7 +72,7 @@ export function VoicePreviewButton({ voice, className }: { voice: string; classN
         .then((response) => (response.ok ? null : response.json()))
         .then((data: { error?: string } | null) => data?.error ?? "")
         .catch(() => "");
-      setFailed(reason || "This voice could not be played.");
+      setFailed(reason ? t(reason) : t("This voice could not be played."));
       releaseOutput(audio);
     } finally {
       setLoading(false);
@@ -80,11 +82,11 @@ export function VoicePreviewButton({ voice, className }: { voice: string; classN
   const Icon = loading ? Loader2 : playing ? Square : Play;
   return (
     <>
-      <Tooltip content={failed || "Hear a sample of this voice"}>
+      <Tooltip content={failed || t("Hear a sample of this voice")}>
         <button
           type="button"
           onClick={toggle}
-          aria-label="Preview this voice"
+          aria-label={t("Preview this voice")}
           className={cn(ui.btnSmall, "shrink-0 px-2", failed && "border-red-800/70", className)}
         >
           <Icon className={cn("size-4", loading && "animate-spin")} />
