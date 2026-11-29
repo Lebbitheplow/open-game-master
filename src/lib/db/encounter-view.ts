@@ -12,6 +12,7 @@ import { enemyActedThisRound, isSurprised } from "@/lib/dm/can-act";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { castLookup, npcFace, type CastLookup } from "@/lib/db/npc-faces";
 import { foeLook } from "@/lib/actor-sex-logic";
+import { castPortraitFor } from "@/lib/enemy-face-logic";
 import { dmPlaysTurn } from "@/lib/dm/companion-command";
 import { aiRunsTestTable } from "@/lib/workshop/test-seats-logic";
 import { answerLabel, critTurnsNormal, heaviestHit, hitIdOf, openHits, reactedLate, type LastHit } from "@/lib/dm/last-hit";
@@ -103,6 +104,13 @@ export type PublicEncounter = {
     // (monsterPlaceholder's `revealed`). Absent while the disguise holds,
     // and from an older server.
     revealed?: true;
+    // The portrait the Cast painted for an enemy who is a Cast member, read
+    // from their record as the view is built, so a face painted or changed
+    // there shows in a running fight. Only where this seat may see it
+    // (castPortraitFor in src/lib/enemy-face-logic.ts): absent for a person
+    // the table does not know yet, for one fighting under another name, and
+    // once revealed. The screens draw it in place of the plate (enemyFace).
+    face?: string;
     // The enemy this one rides (issue 1055): the two stand on one token, the
     // rider's, so a tap on it has to ask which of them is meant. Absent on
     // foot, and when the mount is not in this viewer's list.
@@ -369,9 +377,16 @@ function entryFace(cast: CastLookup, npcId: string, name: string): { face?: stri
 // Who a foe is, for its face: a Cast NPC's own record, read live so an edit
 // there shows in a running fight, else its row's look, the one a 3D board
 // view's model reads too (src/lib/actor-sex-logic.ts).
-function lookOf(cast: CastLookup, enemy: EncounterEnemy): { race?: string; gender?: string; revealed?: true } {
-  const { race, gender } = foeLook(enemy, cast.byId(enemy.npcId));
-  return { ...(race ? { race } : {}), ...(gender ? { gender } : {}), ...(enemy.revealed ? { revealed: true as const } : {}) };
+function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; gender?: string; revealed?: true; face?: string } {
+  const npc = cast.byId(enemy.npcId);
+  const { race, gender } = foeLook(enemy, npc);
+  const face = castPortraitFor(enemy, npc, runsTheFight);
+  return {
+    ...(race ? { race } : {}),
+    ...(gender ? { gender } : {}),
+    ...(enemy.revealed ? { revealed: true as const } : {}),
+    ...(face ? { face } : {}),
+  };
 }
 
 // How far an enemy may still walk this turn, for the person running it: the
@@ -446,7 +461,7 @@ export function publicEncounter(
       cr: enemy.cr,
       type: creatureTypeOf(enemy.stats),
       slug: enemy.slug,
-      ...lookOf(cast, enemy),
+      ...lookOf(cast, enemy, showNumbers),
       ...(enemy.ridesEnemyId && (showNumbers || !hidden.has(enemy.ridesEnemyId)) ? { ridesEnemyId: enemy.ridesEnemyId } : {}),
       groupKey: enemy.slug,
       // Knocked out by a nonlethal blow (src/lib/dm/knockout.ts): alive at

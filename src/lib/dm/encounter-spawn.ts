@@ -41,6 +41,7 @@ import { initLegendaryPools } from "@/lib/dm/legendary-tools";
 import { isDefeated } from "@/lib/dm/knockout";
 import { linkPairs, mountSizeProblem, onOwnToken, takingOwnTurn } from "@/lib/dm/enemy-riders";
 import { latestAppearance, lastAppearanceOfNpc } from "@/lib/db/foe-history";
+import { paintFightingCast } from "@/lib/dm/fight-portraits";
 
 // Enemy spawning shared by start_encounter and the mid-combat add_enemies
 // tool, so reinforcements and summons are real server-tracked combatants
@@ -192,7 +193,8 @@ export function resolveEnemyRequests(
     resolved.push({ slug: block.slug, name, stats: block.stats, group: requests.length + group, carries: rider, ...(request.controlled ? { led: true as const } : {}) });
   };
   const authorList = Array.isArray(authors) ? authors : authors ? [authors] : [];
-  const cast = campaignId ? listNpcs(campaignId).filter((npc) => npc.statBlock) : [];
+  const everyone = campaignId ? listNpcs(campaignId) : [];
+  const cast = everyone.filter((npc) => npc.statBlock);
   // A companion who left the party and comes back against it, or one that
   // turned on it, fights as themselves: once, whatever the count.
   const sheetFoes = campaignId ? sheetFoesByName(campaignId) : new Map<string, SheetFoeEntry>();
@@ -254,6 +256,35 @@ export function resolveEnemyRequests(
       continue;
     }
     const look = toldLook(request);
+    // One enemy fielded under a Cast member's own name is that person, stat
+    // block in the Cast or not. The AI GM's set_npc writes no stat block, so
+    // the villain it registered and then fielded as {monster:"cultist",
+    // name:"Sister Anne"} was a stranger to her own Cast record: no face of
+    // hers in the fight. Her look is the Cast's from then on, as it is for
+    // one with a stat block (toldLook). A count above one is a group under a
+    // shared label, never one person.
+    const named = campaignId && count === 1 ? castMemberNamed(everyone, request.name ?? request.monster) : null;
+    // Where they were last seen fighting. One who died there is not brought
+    // back by a name: a creature under a dead person's name is a creature
+    // of its own, as it was before names linked anybody (a fight a name
+    // used to start is never refused for it).
+    const last = named && campaignId ? lastAppearanceOfNpc(campaignId, named.id) : null;
+    const lastRow = last ? (latestAppearance(last.id) ?? last) : null;
+    if (named && lastRow?.status !== "dead") {
+      // One person, as above: once in a call, and back from their last
+      // fight as it left them (so one already standing here is refused as
+      // a Cast member with a stat block is, foe-return.ts).
+      if (!resolved.some((entry) => entry.npcId === named.id)) {
+        field({
+          slug: match?.slug ?? "custom",
+          name: displayName,
+          stats,
+          npcId: named.id,
+          ...(lastRow ? { returning: lastRow.id } : {}),
+        }, request, group);
+      }
+      continue;
+    }
     for (let index = 0; index < count; index += 1) {
       field({ slug: match?.slug ?? "custom", name: displayName, stats, group, ...look }, request, group);
     }
@@ -265,6 +296,20 @@ export function resolveEnemyRequests(
     return { badMount: trouble.size };
   }
   return { resolved };
+}
+
+// The Cast member an enemy's name is, or null. A person put away (archived)
+// is not brought back by a name alone, a companion's own row fights as its
+// sheet (sheet-foes.ts), and a name two of them answer to (one by name, one
+// by an alias) is nobody's.
+function castMemberNamed<Member extends { id: string; name: string; aliases: string[]; archived: boolean; companionSheetId: string }>(cast: readonly Member[], name: string): Member | null {
+  const wanted = textKey(name);
+  if (!wanted) {
+    return null;
+  }
+  const matches = cast.filter((npc) => !npc.archived && !npc.companionSheetId && (textKey(npc.name) === wanted || npc.aliases.some((alias) => textKey(alias) === wanted)));
+  const [only, ...others] = matches;
+  return only && !others.length ? only : null;
 }
 
 // A creature from an earlier fight, fighting as that row had it: its block,
@@ -585,6 +630,8 @@ export function handleAddEnemies(
   }
   const fielded = foes.length ? fieldSheetFoes(campaign, foes) : [];
   publishEncounter(campaign.id);
+  // A Cast member arrived with no face is painted one (fight-portraits.ts).
+  paintFightingCast(campaign, inserted);
 
   return {
     ok: true,

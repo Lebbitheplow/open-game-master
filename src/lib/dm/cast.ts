@@ -161,7 +161,29 @@ function sendCast(campaignId: string, always: boolean): boolean {
   }
   lastSent().set(campaignId, sent);
   publishEphemeral(campaignId, "cast_updated", last?.known === sent.known ? { cast, storyOnly: true } : { cast });
+  castFightChanged(campaignId);
   return true;
+}
+
+// A Cast member in the running fight wears their Cast portrait there, to the
+// seats that know them (src/lib/enemy-face-logic.ts). The fight's view reads
+// it as it is built, so a face painted or changed mid-fight, or a villain the
+// story has only now named, showed on nobody's board until the next blow
+// landed. The fight is sent again when the cast the seats hold has changed
+// and one of its people is in it. The payload is the table's own, as every
+// encounter_updated is: a seat that may see more fetches its own on hearing
+// it, and a change the table may not see leaves what it is sent the same.
+function castFightChanged(campaignId: string) {
+  void Promise.all([import("@/lib/db/encounters"), import("@/lib/db/encounter-view"), import("@/lib/events")])
+    .then(([encounters, view, events]) => {
+      const fight = encounters.getActiveEncounter(campaignId);
+      if (fight && encounters.listEnemies(fight.id).some((enemy) => enemy.npcId)) {
+        events.publishPersisted(campaignId, "encounter_updated", { encounter: view.activePublicEncounter(campaignId) });
+      }
+    })
+    .catch((error: unknown) => {
+      console.error(`[cast] ${campaignId}: the fight was not sent again (${error instanceof Error ? error.message : "error"})`);
+    });
 }
 
 // A write to a person (src/lib/db/npcs.ts touchCast) is weighed once the
