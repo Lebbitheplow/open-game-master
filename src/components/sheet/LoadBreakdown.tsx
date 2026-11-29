@@ -130,13 +130,14 @@ export function LoadBreakdown({
           {/* Keyed by the sort, so a re-sort deals the rows in again. */}
           <tbody key={`${key}-${order}`} className="stagger-up">
             {lines.map((line) => {
+              const { name: lineName } = line;
               const note = line.source ? SOURCE_NOTE[line.source] : null;
               // Tack on the mount is not this character's to carry.
               const worn = !line.onMount && equipment[line.index]?.equipped;
               return (
                 <tr key={line.index} data-unknown={line.totalLb === null ? "" : undefined}>
                   <th scope="row">
-                    <span className="block text-stone-200">{contentName("items", line.name, locale)}</span>
+                    <span className="block text-stone-200">{contentName("items", lineName, locale)}</span>
                     {line.onMount || worn || note ? (
                       <span className="block text-[11px] text-stone-500">
                         {[
