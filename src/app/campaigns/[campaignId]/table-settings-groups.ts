@@ -168,7 +168,7 @@ export function tableGroupSummary(t: Translate, id: TableGroupId, settings: Game
       return [
         ({ "average": t("average hit points"), "rolled": t("rolled hit points"), "max": t("maximum hit points") } as Record<string, string>)[settings.hpMethod ?? "average"] ?? String(settings.hpMethod ?? "average"),
         settings.startingWealth === "rolled" ? t("rolled gold") : t("starting kit"),
-        settings.dicePolicy === "real_allowed" ? t("real dice allowed") : t("digital dice"),
+        settings.dicePolicy === "real_allowed" ? t("physical dice allowed") : t("no physical dice"),
         t("stats: {rule}", { rule: context.statsRule }),
         ({ "on": t("multiclassing on"), "off": t("multiclassing off") } as Record<string, string>)[onOff(settings.multiclassingEnabled)] ?? String(onOff(settings.multiclassingEnabled)),
       ].join(" · ");
@@ -261,7 +261,7 @@ export const ROW_GROUP: Record<string, TableGroupId> = {
 // say: the controls' own labels and the everyday names for them.
 const KEYWORDS: Record<TableGroupId, string> = {
   world: "world pack setting genre universe language length saga custom",
-  character: "dice real dice digital hit points hp level wealth gold kit gear stats ability scores reroll 4d6 multiclass multiclassing class",
+  character: "dice real dice physical dice digital dice server dice hit points hp level wealth gold kit gear stats ability scores reroll 4d6 multiclass multiclassing class",
   narration: "narration narrator voice voices read aloud speech tts speak pace character voices volume",
   atmosphere: "theme appearance woodland gothic arcane maps map ambience music sound audio scene theatre inserts faces portraits",
   safety: "safety x-card lines veils boundaries content tone strictness dc family mature",

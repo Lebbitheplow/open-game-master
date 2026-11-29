@@ -72,7 +72,7 @@ import { askThoseTheOpeningLeft } from "@/lib/dm/fight-opening-ask";
 import { releaseGrapplesHeldByAny } from "@/lib/dm/grapple";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { decideAmbush, rollOpeningInitiative } from "@/lib/dm/encounter-open";
-import { heldRollUserIds } from "@/lib/dice/held-rolls";
+import { heldRollUserIds, seatHolds } from "@/lib/dice/held-rolls";
 import { healthState } from "@/lib/bestiary/health";
 import {
   advanceOrder,
@@ -1018,7 +1018,7 @@ export function ensureInitiativeProgress(campaign: Campaign): string | null {
   // Rolling for one who is away would bring them to the fight.
   const held = heldRollUserIds(campaign.gameSettings.dicePolicy, listMembers(campaign.id));
   const missing = takesOwnTurn(campaign.id, atTheFight(encounter, fieldedSheets(campaign))).filter(
-    (sheet) => !staged.has(sheet.id) && !sheet.deathSaves?.dead && !held.has(sheet.userId),
+    (sheet) => !staged.has(sheet.id) && !sheet.deathSaves?.dead && !seatHolds(held, sheet.userId, "initiative"),
   );
   if (!missing.length) {
     return null;

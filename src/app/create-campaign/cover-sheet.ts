@@ -48,7 +48,7 @@ export function coverSheet(
   const playersWord = solo ? t("Solo") : tp("{count} player", "{count} players", { count: draft.maxPlayers });
   const levelWord = t("level {level}", { level: draft.startingLevel });
   const party = `${playersWord} · ${levelWord}`;
-  const dice = draft.dicePolicy === "digital_only" ? t("Digital only") : t("Real dice allowed");
+  const dice = draft.dicePolicy === "digital_only" ? t("No physical dice") : t("Physical dice allowed");
   const chips = [t("{climate} sky", { climate: t(preset.climate) })];
   if (aiNarrates) {
     chips.push(`${t(LENGTH_LABEL[draft.campaignLength])} · ${t(LENGTH_SHORT[draft.campaignLength])}`);
@@ -58,7 +58,7 @@ export function coverSheet(
     // for the cover that is mounted, off screen, before one is typed.
     title: draft.title.trim() || (solo ? t("Untitled adventure") : t("Untitled campaign")),
     theme: draft.theme.trim() || t("A world of your own description."),
-    meta: `${party.toLowerCase()} · ${draft.dicePolicy === "digital_only" ? t("digital dice") : t("real dice allowed")}`,
+    meta: `${party.toLowerCase()} · ${draft.dicePolicy === "digital_only" ? t("no physical dice") : t("physical dice allowed")}`,
     difficulty: t(draft.difficulty.charAt(0).toUpperCase() + draft.difficulty.slice(1)),
     stampSub: aiNarrates ? t(LENGTH_SHORT[draft.campaignLength]) : levelWord,
     setting: packName ? `${packName} (${genreName})` : genreName,

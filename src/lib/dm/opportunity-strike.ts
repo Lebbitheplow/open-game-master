@@ -556,7 +556,7 @@ function opportunityDamageLine(
     return undefined;
   }
   const { dicePolicy, member } = dicePreferencesOf(campaignId, sheet.userId);
-  if (parkReasonFor(dicePolicy, member) !== "real_dice") {
+  if (parkReasonFor(dicePolicy, member, "damage") !== "real_dice") {
     return undefined;
   }
   return { steps: diceSteps({ rerollBelow }) };

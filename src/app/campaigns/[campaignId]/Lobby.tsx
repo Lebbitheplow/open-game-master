@@ -17,7 +17,7 @@ import { GameSettingsPanel } from "@/app/campaigns/[campaignId]/GameSettingsPane
 import { TableThemeControl, ThemeButton } from "@/components/ThemePanelHost";
 import { LobbyActions } from "@/app/campaigns/[campaignId]/LobbyActions";
 import { LobbyParty } from "@/app/campaigns/[campaignId]/LobbyParty";
-import { LobbyGroupHead, LobbyHero, LobbyRealDice, enter } from "@/app/campaigns/[campaignId]/LobbyPieces";
+import { LobbyGroupHead, LobbyHero, LobbyDice, enter } from "@/app/campaigns/[campaignId]/LobbyPieces";
 import { LobbyRoomCode } from "@/app/campaigns/[campaignId]/LobbyRoomCode";
 import { LorePanel } from "@/app/campaigns/[campaignId]/LorePanel";
 import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
@@ -399,14 +399,6 @@ export function Lobby({
     }
   }
 
-  async function toggleRealDice() {
-    await fetch(`/api/campaigns/${campaign!.id}/members/me`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ useRealDice: !myMember?.useRealDice }),
-    });
-  }
-
   // Lobby-only: drop your character so you can create or pick another. The
   // sheet_deleted stream event flips the UI back to "Create your character".
   async function removeCharacter() {
@@ -690,10 +682,11 @@ export function Lobby({
             />
           ) : null}
 
-          {campaign.gameSettings.dicePolicy === "real_allowed" && mySheet ? (
-            <LobbyRealDice
-              on={Boolean(myMember?.useRealDice)}
-              onToggle={() => void toggleRealDice()}
+          {mySheet && myMember ? (
+            <LobbyDice
+              campaignId={campaign.id}
+              member={myMember}
+              realDiceAllowed={campaign.gameSettings.dicePolicy === "real_allowed"}
               className="lobby-enter order-6"
               style={enter(3)}
             />

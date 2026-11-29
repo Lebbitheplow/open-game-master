@@ -88,13 +88,13 @@ export type CharacterRoll = RollSaid<RollParts> & {
   mayWait?: boolean;
 };
 
-// Why this player's rolls park, at this table, now.
-function seatParks(campaign: Campaign, sheet: CharacterSheet): "real_dice" | "held" | null {
+// Why this player's rolls of this kind park, at this table, now.
+function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "real_dice" | "held" | null {
   if (!sheet.userId || sheet.isCompanion) {
     return null;
   }
   const preferences = dicePreferencesOf(campaign.id, sheet.userId);
-  const reason = parkReasonFor(preferences.dicePolicy, preferences.member);
+  const reason = parkReasonFor(preferences.dicePolicy, preferences.member, kind);
   return reason === "real_dice" || reason === "held" ? reason : null;
 }
 
@@ -186,7 +186,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     ...(roll.parts ? { parts: roll.parts } : {}),
   };
   const mayWait = held && visible && roll.mayWait !== false && hasDice(roll.expression);
-  const parks = mayWait ? seatParks(campaign, sheet) : null;
+  const parks = mayWait ? seatParks(campaign, sheet, roll.kind) : null;
   if (parks) {
     parkHeldCall({ ...card, parkedFor: parks, note: `Waiting on ${sheet.name} to roll ${roll.detail}: their player rolls it.` });
   }

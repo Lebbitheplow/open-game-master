@@ -538,10 +538,13 @@ function DiceSection() {
               }}
             />
             <p className="mt-1 text-xs text-stone-500">
-              {t("Your rolls wait for you at the table; shake this device to roll them. A tap works too.")}
+              {t("Shake this device to roll your digital dice. Pressing Roll or throwing the die works too.")}
             </p>
           </div>
         ) : null}
+        <p className="text-xs text-stone-500">
+          {t("Who rolls your dice (the server, you on screen with digital dice, or you with physical dice) is your choice at each table, in its Dice menu.")}
+        </p>
         <SectionHead title={t("Physical dice")} glyph="tab-dice" level="h4" className="mb-0" />
         <DiceSourcesPanel />
       </div>

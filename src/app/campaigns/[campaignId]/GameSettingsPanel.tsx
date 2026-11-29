@@ -254,7 +254,7 @@ export function GameSettingsPanel({
           </span>
           <span className="flex items-center gap-1.5">
             <GameIcon icon={{ kind: "glyph", key: "tab-dice" }} size="size-5" />
-            {settings.dicePolicy === "real_allowed" ? t("Real dice allowed") : t("Digital only")}
+            {settings.dicePolicy === "real_allowed" ? t("Physical dice allowed") : t("No physical dice")}
           </span>
           <span className="flex items-center gap-1.5">
             <GameIcon icon={{ kind: "glyph", key: "cue-bell" }} size="size-5" />

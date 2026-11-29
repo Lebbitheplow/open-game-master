@@ -1,3 +1,4 @@
+import { seatHolds } from "@/lib/dice/held-rolls";
 import type { Campaign } from "@/lib/db/campaigns";
 import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
 import { canSurprise } from "@/lib/dm/genre-b-surprise";
@@ -192,7 +193,7 @@ export function rollOpeningInitiative(
     // Inspiration: WAVE1 R4) is asked through request_roll with the rest the
     // opening leaves out (initiative-ask.ts), so the fight opens and their
     // card waits in it as a real-dice seat's does.
-    if (heldUserIds.has(sheet.userId) || sheet.deathSaves?.dead || initiativeWaits(campaign, sheet)) {
+    if (seatHolds(heldUserIds, sheet.userId, "initiative") || sheet.deathSaves?.dead || initiativeWaits(campaign, sheet)) {
       waiting.push(sheet);
       continue;
     }

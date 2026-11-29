@@ -189,10 +189,10 @@ export function FaceInputs({ entry, dimClass }: { entry: FaceEntry; dimClass: st
         if (source.kind === "digital") {
           return (
             <div key={index} className="block">
-              <span className="mb-0.5 block text-center text-[10px] text-sky-300/80">d{sides} · auto</span>
+              <span className="mb-0.5 block text-center text-[10px] text-sky-300/80">d{sides} · server</span>
               <div
                 role="img"
-                aria-label={`d${sides} rolled for you`}
+                aria-label={`d${sides}, rolled by the server`}
                 className="flex h-[34px] w-14 items-center justify-center rounded-md border border-sky-800/70 bg-sky-950/30 text-sm text-sky-100"
               >
                 <Dices className="size-4 text-sky-300/80" />

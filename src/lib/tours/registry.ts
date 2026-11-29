@@ -63,7 +63,8 @@ export function tourVersion(tourId: string): number {
 const EDITED: Readonly<Record<string, number>> = {
   // The composer's @ menu (issue 650): a line in Take your turn, Say what
   // you do, and the GM's Narrate and OOC.
-  "table-player": 2,
+  // Then the Dice step: who rolls your dice (server, digital or physical).
+  "table-player": 3,
   "table-dm": 2,
 };
 

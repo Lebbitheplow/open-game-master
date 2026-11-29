@@ -4,9 +4,13 @@
 // - real dice: the player opted in and the campaign's dice policy allows it
 //   (the numbers are typed or reported by a Pixels die, so trust is the
 //   campaign's call);
-// - hold my rolls: the player asked for every roll to wait for them, then
-//   rolls it digitally themselves (a shake of the phone, or a tap). The
-//   server still draws every number, so no policy gates it.
+// - digital dice: the player asked for their rolls to wait for them, then
+//   rolls each on screen themselves (the Roll button, a throw of the die, a
+//   shake of the phone). The server still draws every number, so no policy
+//   gates it. Stored as "held".
+//
+// A player chooses for all their rolls at once or kind by kind (DiceChoices
+// below): initiative on screen and the rest by the server, say.
 //
 // Pure and alias-import-free so scripts/test-held-rolls.mjs can load it.
 
@@ -37,10 +41,80 @@
 export const REAL_DICE_SCOPE =
   "You roll your attacks and their damage, initiative, and every check and save your character makes, the saves a spell, trap or monster forces on you included. Only a roll that comes between the GM's moves, such as a death save as your turn begins, may be rolled for you.";
 
+// Who throws a roll, in the three kinds of dice a table has:
+//
+// - "server": the game rolls it the moment it is called (server dice);
+// - "digital": the roll waits on a card and the player rolls it on screen, by
+//   pressing Roll, throwing the die or shaking a phone (digital dice). The
+//   server still draws every number;
+// - "physical": the player rolls real dice and types the faces, or a
+//   Bluetooth die reports them (physical dice), where the table allows it.
+export const DICE_HANDS = ["server", "digital", "physical"] as const;
+export type DiceHand = (typeof DICE_HANDS)[number];
+
+// The kinds of roll a player may choose a hand for. An attack and its damage
+// are one choice: a to-hit roll the player made is followed by damage they
+// make, and the server's d20 by the server's damage (pc-attack-parked.ts).
+export const ROLL_GROUPS = ["initiative", "attack", "check", "save", "other"] as const;
+export type RollGroup = (typeof ROLL_GROUPS)[number];
+export type DiceChoices = Record<RollGroup, DiceHand>;
+
+// The choice a stored roll kind falls under. Healing, hit dice and every
+// other die of the character's own ("custom") are "other".
+export function rollGroupOf(kind: string | null | undefined): RollGroup {
+  switch (kind) {
+    case "initiative":
+      return "initiative";
+    case "attack":
+    case "damage":
+      return "attack";
+    case "skill_check":
+    case "ability_check":
+      return "check";
+    case "saving_throw":
+    case "death_save":
+      return "save";
+    default:
+      return "other";
+  }
+}
+
+export function sameDiceForAll(hand: DiceHand): DiceChoices {
+  return { initiative: hand, attack: hand, check: hand, save: hand, other: hand };
+}
+
+// The one hand every kind of roll uses, or null when they differ.
+export function uniformDiceHand(choices: DiceChoices): DiceHand | null {
+  const first = choices[ROLL_GROUPS[0]];
+  return ROLL_GROUPS.every((group) => choices[group] === first) ? first : null;
+}
+
+// A stored or posted choice, read strictly: every kind named, each with a
+// hand the game knows. Anything else is no choice at all.
+export function readDiceChoices(raw: unknown): DiceChoices | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+  const from = raw as Record<string, unknown>;
+  const choices = {} as DiceChoices;
+  for (const group of ROLL_GROUPS) {
+    const hand = from[group];
+    if (hand !== "server" && hand !== "digital" && hand !== "physical") {
+      return null;
+    }
+    choices[group] = hand;
+  }
+  return choices;
+}
+
 export type HeldRollMember = {
   userId: string;
   useRealDice: boolean;
   holdRolls: boolean;
+  // The hand for each kind of roll, once the player has chosen with the dice
+  // picker. Absent for a member who never has (and from a host older than the
+  // picker): the two flags above then say it for every kind alike.
+  diceRolls?: DiceChoices | null;
 };
 
 // Why one roll was parked. It is written on the pending roll when it is
@@ -62,50 +136,121 @@ export type HeldRollMember = {
 // attack (src/lib/dm/opportunity-ask.ts).
 export type ParkReason = "real_dice" | "held" | "after_roll" | "foretold" | "watch" | "opportunity";
 
-type DicePreferences = Pick<HeldRollMember, "useRealDice" | "holdRolls">;
+type DicePreferences = Pick<HeldRollMember, "useRealDice" | "holdRolls" | "diceRolls">;
 
-// Real dice win when a player asked for both: at a table that allows them
-// the player has dice in hand, and holding the roll is how they get to
-// throw them.
+// What the player asked for, kind by kind, before the table's policy is
+// asked: their own choices, or what the two flags say for every kind.
+export function diceChoicesOf(member: DicePreferences | null | undefined): DiceChoices {
+  if (member?.diceRolls) {
+    return member.diceRolls;
+  }
+  return sameDiceForAll(member?.useRealDice ? "physical" : member?.holdRolls ? "digital" : "server");
+}
+
+// The flags a choice shows to a screen older than the picker, which reads
+// only them: physical when any kind is, held when any kind is digital.
+export function diceFlagsOf(choices: DiceChoices): { useRealDice: boolean; holdRolls: boolean } {
+  return {
+    useRealDice: ROLL_GROUPS.some((group) => choices[group] === "physical"),
+    holdRolls: ROLL_GROUPS.some((group) => choices[group] === "digital"),
+  };
+}
+
+// Who throws this kind of roll for this player at this table, now. Physical
+// dice need the table's leave: where the policy is closed, a player who also
+// rolls some of their dice on screen rolls these there too, and anyone else's
+// go back to the server, as they did before a player could choose by kind.
+export function diceHandFor(
+  dicePolicy: string,
+  member: DicePreferences | null | undefined,
+  group: RollGroup,
+): DiceHand {
+  if (!member) {
+    return "server";
+  }
+  const asked = diceChoicesOf(member)[group];
+  if (asked === "physical" && dicePolicy !== "real_allowed") {
+    return member.holdRolls ? "digital" : "server";
+  }
+  return asked;
+}
+
+const REASON_OF_HAND: Record<DiceHand, ParkReason | null> = { server: null, digital: "held", physical: "real_dice" };
+
+// Why a roll of this kind parks for this player, or null when the server
+// throws it. With no kind, the strongest reason any of their rolls parks
+// for: real dice win when a player asked for both, since at a table that
+// allows them the player has dice in hand.
 export function parkReasonFor(
   dicePolicy: string,
   member: DicePreferences | null | undefined,
+  kind?: string | null,
 ): ParkReason | null {
   if (!member) {
     return null;
   }
-  if (dicePolicy === "real_allowed" && member.useRealDice) {
-    return "real_dice";
+  if (kind) {
+    return REASON_OF_HAND[diceHandFor(dicePolicy, member, rollGroupOf(kind))];
   }
-  return member.holdRolls ? "held" : null;
+  const hands = ROLL_GROUPS.map((group) => diceHandFor(dicePolicy, member, group));
+  return hands.some((hand) => hand === "physical") ? "real_dice" : hands.some((hand) => hand === "digital") ? "held" : null;
 }
 
 // Whether faces a player typed are believed for this parked roll. The roll
 // must have been parked for real dice, and the table must still allow them
-// for this player now: a policy closed while the roll waited closes this too.
-// A roll parked before the reason was recorded (null) is judged by what the
-// table and the player say today.
+// for this player and this kind of roll now: a policy closed while the roll
+// waited closes this too. A roll parked before the reason was recorded (null)
+// is judged by what the table and the player say today.
 export function mayTypeFaces(
   parkedFor: ParkReason | null,
   dicePolicy: string,
   member: DicePreferences | null | undefined,
+  kind?: string | null,
 ): boolean {
   if (parkedFor === "held" || parkedFor === "after_roll" || parkedFor === "foretold" || parkedFor === "watch" || parkedFor === "opportunity") {
     return false;
   }
-  return parkReasonFor(dicePolicy, member) === "real_dice";
+  return parkReasonFor(dicePolicy, member, kind) === "real_dice";
+}
+
+// The players some roll parks for, with the kinds it parks for each. A plain
+// set of their ids to code that asks only "does this player roll anything of
+// their own" (the GM's prompt), and asked by kind through seatHolds.
+export class HeldSeats extends Set<string> {
+  private readonly groups = new Map<string, Set<RollGroup>>();
+
+  hold(userId: string, group: RollGroup) {
+    this.add(userId);
+    const held = this.groups.get(userId) ?? new Set<RollGroup>();
+    held.add(group);
+    this.groups.set(userId, held);
+  }
+
+  holds(userId: string, kind: string): boolean {
+    return this.groups.get(userId)?.has(rollGroupOf(kind)) ?? false;
+  }
+}
+
+// Whether a roll of this kind parks for this player. A plain set (a test's,
+// a caller that never heard of kinds) holds every kind for those it names.
+export function seatHolds(held: ReadonlySet<string>, userId: string | null | undefined, kind: string): boolean {
+  if (!userId) {
+    return false;
+  }
+  return held instanceof HeldSeats ? held.holds(userId, kind) : held.has(userId);
 }
 
 export function heldRollUserIds(
   dicePolicy: string,
   members: ReadonlyArray<HeldRollMember>,
-): Set<string> {
-  const realAllowed = dicePolicy === "real_allowed";
-  const ids = new Set<string>();
+): HeldSeats {
+  const seats = new HeldSeats();
   for (const member of members) {
-    if (member.holdRolls || (realAllowed && member.useRealDice)) {
-      ids.add(member.userId);
+    for (const group of ROLL_GROUPS) {
+      if (diceHandFor(dicePolicy, member, group) !== "server") {
+        seats.hold(member.userId, group);
+      }
     }
   }
-  return ids;
+  return seats;
 }

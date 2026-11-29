@@ -1,3 +1,4 @@
+import type { DiceChoices } from "@/lib/dice/held-rolls";
 import type { NextSession } from "@/lib/dm/session-hold-logic";
 import type { CampaignKind } from "@/lib/workshop/kind";
 import { OFFER_NOTE_PREFIX } from "@/lib/dm/proposal-logic";
@@ -199,8 +200,13 @@ export type CampaignMember = {
   role: "owner" | "player";
   ready: boolean;
   useRealDice: boolean;
-  // Every roll waits for this player to release it (shake to roll).
+  // The player rolls some of their dice on screen (digital dice): those
+  // rolls wait for them to release.
   holdRolls: boolean;
+  // Who throws each kind of their rolls, once chosen with the dice picker
+  // (src/lib/dice/held-rolls.ts). Absent until then, and from an older host:
+  // the two flags above say it for every kind alike.
+  diceRolls?: DiceChoices;
   // Muted by the party lead: reads along, cannot act, ask or side-chat.
   muted: boolean;
   // With several characters per player, the one they are running.

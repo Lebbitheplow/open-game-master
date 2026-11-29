@@ -242,7 +242,7 @@ The documents below are the server's own reference.
 - **Pictures, voice and sound**
   - [Setting up pictures, narration and dictation](docs/media-setup.md): ComfyUI, an OpenAI key, Kokoro, Whisper
   - [Image generation](docs/image-generation.md): the image models, measured hardware, AMD GPUs
-  - [Voice chat and real dice](docs/voice-and-dice.md): live voice with turn-taking and proximity, physical and Pixels dice
+  - [Voice chat and dice](docs/voice-and-dice.md): live voice with turn-taking and proximity; server, digital and physical dice, Pixels Bluetooth dice
 - **Running a server**
   - [Settings, admin panel and sign-in](docs/server-admin.md): which setting wins, the admin panel, Discord sign-in
   - [Configuration reference](docs/configuration.md): every environment variable, phones, sharing a server, ambience

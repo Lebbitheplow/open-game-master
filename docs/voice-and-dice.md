@@ -1,4 +1,4 @@
-# Voice chat and real dice
+# Voice chat and dice
 
 Back to the [README](../README.md).
 
@@ -56,10 +56,36 @@ Each campaign turns voice and each rule on or off in its settings, and a server
 owner can disable it entirely with `VOICE_ENABLED=0`. Full details in
 [docs/configuration.md](configuration.md).
 
+## Server, digital and physical dice
+
+Every player chooses who rolls their character's dice, under **Who rolls my
+dice** in the table's Dice menu (their party card and the lobby have the same
+picker). There are three kinds of dice:
+
+- **Server dice**: the server rolls for you the moment a roll is called. This
+  is where everyone starts.
+- **Digital dice**: your rolls wait for you on a roll card and you roll them
+  on screen. Press **Roll**, pick up the die and throw it (drag it and let go,
+  with a mouse or a finger), or shake your phone. The server still draws
+  every number with a cryptographic RNG, so this needs no trust and every
+  table offers it.
+- **Physical dice**: you roll real dice and the game takes your result, typed
+  in or reported by a Bluetooth die. Offered when the campaign's dice policy
+  allows physical dice.
+
+**By roll type** lets a player choose one of the three for each kind of roll:
+initiative, attacks and their damage, ability checks, saving throws, and
+healing and other dice. So a player can roll their own initiative on screen
+and leave the rest to the server.
+
+Shake to roll is a switch on each phone (in the picker, and in the app's
+Settings). It is turned on the first time a player chooses digital dice on a
+phone that can be shaken.
+
 ## Physical and Bluetooth dice
 
-With the campaign's dice policy set to allow real dice, each player can opt in and
-then choose, per die shape, where that die's numbers come from:
+With the campaign's dice policy set to allow physical dice, a player who
+chooses them also chooses, per die shape, where that die's numbers come from:
 
 - **Type it in**: roll your physical die and enter the result; the GM turn parks
   until the table's dice are in.
@@ -70,7 +96,7 @@ then choose, per die shape, where that die's numbers come from:
   fallback to typing if it disconnects. Web Bluetooth requires a Chromium-based
   browser and HTTPS (localhost is exempt), the same requirement voice has.
 
-A player on real dice is asked for their attacks and their damage, their
+A player on physical dice is asked for their attacks and their damage, their
 initiative, and every check and save their character makes, the saves a spell,
 trap or monster forces included. They roll their own healing dice too, and the
 temporary hit points their features and spells give: Second Wind and the other
