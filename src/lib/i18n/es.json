@@ -11049,6 +11049,16 @@
     "half on a miss": "la mitad si falla",
     "someone unseen": "alguien fuera de la vista",
     "an object": "un objeto",
+    "area effect": "efecto de área",
+    "{ability} save against {source}": "salvación de {ability} contra {source}",
+    "{ability} save vs {source}": "salvación de {ability} contra {source}",
+    "{ability} save to keep concentrating": "salvación de {ability} para mantener la concentración",
+    "{ability} save to keep concentration in {source}": "salvación de {ability} para mantener la concentración en {source}",
+    "{ability} save against a fissure of {source}": "salvación de {ability} contra una fisura de {source}",
+    "{ability} save against {source}'s violet ray": "salvación de {ability} contra el rayo violeta de {source}",
+    "{owner}'s {thing}": "{thing} de {owner}",
+    "{who}: {words}": "{who}: {words}",
+    "the effect": "el efecto",
     "{used} attack against {target}": "{used}: ataque contra {target}",
     "{used} damage against {target}": "{used}: daño contra {target}",
     "{used} half damage against {target}": "{used}: la mitad del daño contra {target}",
@@ -11263,6 +11273,33 @@
     },
     "rider": {
       "roll.note": "efecto adicional"
+    },
+    "second burn": {
+      "roll.note": "segunda quemadura"
+    },
+    "hurt": {
+      "roll.note": "herido"
+    },
+    "red": {
+      "roll.note": "rojo"
+    },
+    "orange": {
+      "roll.note": "naranja"
+    },
+    "yellow": {
+      "roll.note": "amarillo"
+    },
+    "green": {
+      "roll.note": "verde"
+    },
+    "blue": {
+      "roll.note": "azul"
+    },
+    "indigo": {
+      "roll.note": "añil"
+    },
+    "violet": {
+      "roll.note": "violeta"
     },
     "Hidden": {
       "quests.status.hidden": "Oculta"

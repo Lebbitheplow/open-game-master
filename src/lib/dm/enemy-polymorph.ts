@@ -17,6 +17,7 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import { restoreOwnForm, writeEnemyForm } from "@/lib/db/enemy-form";
 import { spellFactsFor } from "@/lib/content";
@@ -151,7 +152,7 @@ export function castShapeAtEnemy(
   const live = getEnemy(enemy.id) ?? enemy;
   const save = rollEnemySave(campaign.id, live, "wis", dc, {
     magical: true,
-    record: { turn, detail: `${live.displayName}: WIS save against ${named}` },
+    record: { turn, save: saveSaid("against", named) },
   });
   let saved = save.success;
   Object.assign(base, {

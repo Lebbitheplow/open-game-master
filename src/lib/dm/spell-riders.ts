@@ -15,6 +15,7 @@
 // Must not be imported by enemy-damage.ts or mutations.ts (it imports both
 // through its callers' paths).
 
+import { saveSaid } from "@/lib/roll-parts";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
 import { keepRow } from "@/lib/db/turn-rows";
@@ -328,7 +329,7 @@ export function concentrationShaken(
     if (!enemy?.concentration || enemy.status !== "alive") {
       continue;
     }
-    const save = rollEnemySave(campaign.id, enemy, ability, dc, { magical: true, record: { turn, detail: `${enemy.displayName}: ${ability.toUpperCase()} save to keep concentrating`, purpose: "concentration" } });
+    const save = rollEnemySave(campaign.id, enemy, ability, dc, { magical: true, record: { turn, save: saveSaid("keep"), purpose: "concentration" } });
     if (!save.success) {
       const spell = enemy.concentration;
       setEnemyConcentration(enemy.id, null);
@@ -341,7 +342,7 @@ export function concentrationShaken(
     if (!sheet?.concentratingOn) {
       continue;
     }
-    const save = rollCharacterSave(campaign, turn, sheet, ability, dc, `${sheet.name}: ${ability.toUpperCase()} save to keep concentrating`, undefined, null, null, false, { purpose: "concentration" });
+    const save = rollCharacterSave(campaign, turn, sheet, ability, dc, saveSaid("keep", null, { named: true }), undefined, null, null, false, { purpose: "concentration" });
     if (!save.success) {
       const spell = breakConcentration(campaign, turn.id, sheet.id, "the storm broke it");
       if (spell) {
@@ -371,7 +372,7 @@ export function heatMetalGrip(
   if (!ability || !standing || standing.status !== "alive") {
     return null;
   }
-  const save = rollEnemySave(campaign.id, standing, ability, dc, { magical: true, record: { turn, detail: `${standing.displayName}: ${ability.toUpperCase()} save against ${source.spell}` } });
+  const save = rollEnemySave(campaign.id, standing, ability, dc, { magical: true, record: { turn, save: saveSaid("against", source.spell) } });
   if (!worn && !save.success) {
     return `${standing.displayName} drops the searing object (${ability.toUpperCase()} save failed).`;
   }

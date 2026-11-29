@@ -29,8 +29,8 @@ import { BURNING_OIL_DAMAGE, oilCatches } from "@/lib/srd/gear-weapons";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { castersDamage, rollCard, sheetAttacker } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castersWordedDamage, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
+import { castParts, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
 
@@ -306,7 +306,7 @@ export function spellRetort(
     const live = getEnemy(attacker.id);
     if (live?.status === "alive") {
       // The shield's bearer deals it.
-      const rolled = rollCard(campaign, turn, target.id, "damage", rollAgainst("Fire Shield", live.displayName), "2d8", sheetAttacker(target)).total;
+      const rolled = wordedCard(campaign, turn, target.id, "damage", castParts("Fire Shield", foeTarget(live)), "2d8", sheetAttacker(target)).total;
       if (waits && wouldDrop(campaign.id, live, rolled, type, true)) {
         waiting.push({ by: "Fire Shield", enemyId: live.id, holderId: target.id, amount: rolled, type, spell: true });
         lines.push(waitLine(target.name, "Fire Shield", live.displayName, rolled, type));
@@ -331,7 +331,7 @@ export function spellRetort(
         magical: true,
         resist: true,
         against: "blinded",
-        record: { turn, detail: `${live.displayName}: CON save against Holy Aura` },
+        record: { turn, save: saveSaid("against", "Holy Aura") },
       });
       by.push("Holy Aura");
       if (!save.success && !live.conditions.includes("blinded")) {
@@ -379,7 +379,7 @@ export function curseBurn(
     return null;
   }
   const caster = getSheetById(casterId);
-  const rolled = castersDamage(campaign, turn, caster, rollAgainst("Bestow Curse", enemy.displayName), "Bestow Curse", enemy.displayName, { dice: rider.dice, type: rider.type }).total;
+  const rolled = castersWordedDamage(campaign, turn, caster, castParts("Bestow Curse", foeTarget(enemy)), "Bestow Curse", enemy.displayName, { dice: rider.dice, type: rider.type }).total;
   const applied = applyEnemyDamage(campaign, turn, encounter, enemy, rolled, sheets, sheetsById, rider.type, { magical: true, spell: true });
   // The curse's own necrotic killed it (ar-ws-harvest.ts).
   const onKill = applied.dead ? spellKill(campaign, encounter, enemy, casterId, { spell: "Bestow Curse" }) : [];

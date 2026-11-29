@@ -8,6 +8,7 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { saveSaid } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { READ_THOUGHTS, isSuggestion, thoughtsReadBy } from "@/lib/dm/read-thoughts";
 import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
@@ -556,7 +557,7 @@ export function handleCastAtEnemy(
       ...spellSaveOptions(mech, enemy),
       // Heightened Spell paid for this cast (mt-srd-metamagic.ts).
       ...heightenedSave(campaign, sheet.id),
-      record: { turn, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${spellName}` },
+      record: { turn, save: saveSaid("against", spellName) },
     });
     saved = save.success;
     Object.assign(base, {
