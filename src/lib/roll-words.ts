@@ -122,10 +122,11 @@ export const CAST_WORDS_VERSION = 3;
 export const SAVE_WORDS_VERSION = 4;
 
 // The version of the words a check makes where it is said as a sentence of
-// its own (`check`, CHECK_WORDS): every such roll. No earlier reader has a
-// check's sentences, and its own would show the roll as the name of its
-// skill and nothing else; it shows the roll by its stored sentence
-// ("Aria: Stealth to hide: stealth"), as it did before the checks moved.
+// its own (`check`, CHECK_WORDS): every check a tool rolls inside itself.
+// No earlier reader has a check's sentences, and its own would show the roll
+// as the name of its skill and nothing else; it shows the roll by its stored
+// sentence ("Aria: Stealth to hide: stealth"), as it did before the checks
+// moved. A check said in a way added since is made in the sixth, below.
 export const CHECK_WORDS_VERSION = 5;
 
 // The version of the words a check or a save makes where it is said in a way

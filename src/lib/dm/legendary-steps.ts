@@ -5,7 +5,7 @@
 // legendary-tools.ts handleLegendaryAction is the one caller.
 
 import { dmRoll, wordedDmRoll } from "@/lib/dm/roll-card";
-import { ABILITIES, abilityUsed, checkSaid, foeCheckParts } from "@/lib/roll-parts";
+import { ABILITIES, abilityUsed, checkParts, checkSaid, foeTarget, saidCheckParts, type RollParts } from "@/lib/roll-parts";
 import { findSkill } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -63,14 +63,19 @@ export function selfStepRefusal(campaign: Campaign, enemy: EncounterEnemy, step:
 export function resolveSelfStep(campaign: Campaign, turn: DmTurn | null, enemy: EncounterEnemy, step: SelfStep, option: string, dc: number | null): Record<string, unknown> {
   if (step.kind === "check") {
     const bonus = checkBonus(enemy, step.ability, step.skill);
-    const titled = step.skill ? step.skill.replace(/\b\w/g, (letter) => letter.toUpperCase()) : null;
-    const what = `${ABILITY_WORD[step.ability] ?? step.ability}${titled ? ` (${titled})` : ""}`;
+    // The skill the line names: as the skills' list names it where it has
+    // it, so the roll's card and the answer below say it the same way; any
+    // other as the line wrote it, with a capital on each word.
+    const listed = step.skill ? findSkill(step.skill.trim().replace(/\s+/g, "_")) : null;
+    const named = step.skill ? (listed?.name ?? step.skill.replace(/\b\w/g, (letter) => letter.toUpperCase())) : null;
+    const what = `${ABILITY_WORD[step.ability] ?? step.ability}${named ? ` (${named})` : ""}`;
     // "Dragon: Wisdom (Perception) check", said in fields: the skill by its
-    // id where the line names one the skills' list has (any other as the
-    // line wrote it), and the ability the line makes it with.
+    // id, and the ability the line makes it with. A skill the list lacks has
+    // no id: it is its name alone, shown as written, and no rule reads it
+    // back as a skill.
     const ability = (ABILITIES as readonly string[]).includes(step.ability) ? (step.ability as Ability) : null;
-    const skill = step.skill ? (findSkill(step.skill.trim().replace(/\s+/g, "_"))?.id ?? titled) : null;
-    const parts = foeCheckParts(enemy, skill ? { skill } : { ability }, skill && ability ? checkSaid("skill_with", { from: abilityUsed(ability) }) : checkSaid("ability_check"));
+    const read: RollParts = listed ? checkParts({ skill: listed.id }) : named ? { used: { kind: "skill", name: named } } : checkParts({ ability });
+    const parts = saidCheckParts(read, named && ability ? checkSaid("skill_with", { from: abilityUsed(ability) }) : checkSaid("ability_check"), foeTarget(enemy));
     const rolled = wordedDmRoll(campaign.id, turn, step.skill ? "skill_check" : "ability_check", parts, `1d20${bonus >= 0 ? "+" : ""}${bonus}`);
     return { check: `${enemy.displayName}'s ${what} check: ${rolled.total}.` };
   }

@@ -1796,6 +1796,18 @@ test("each roll asked for by name stores the sentence its site wrote by hand bef
   assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isLaterCheck({ say: id }) && !said.has(id)), []);
   assert.deepEqual(ASKED_SITES.filter(([, , parts]) => parts.save).map(([, , parts]) => parts.save.say), ["asked", "asked"]);
   assert.equal(SAVE_WORDS.asked, "{id}");
+  // A creature's own check by a skill of several words says the skill as
+  // the skills' list names it, where the line written by hand gave every
+  // word a capital ("Sleight Of Hand"): the one sentence here that is not
+  // the old one, for a line no bundled creature has. A skill the list lacks
+  // is said as the line wrote it, and is no skill a rule reads back.
+  const palms = foeCheckParts(GOBLIN, { skill: "sleight_of_hand" }, checkSaid("skill_with", { from: abilityUsed("dex") }));
+  assert.equal(rollSentence({ parts: palms }), "Goblin: Dexterity (Sleight of Hand) check");
+  assert.notEqual(rollSentence({ parts: palms }), `${"Goblin"}: ${lineCheck("dex", "sleight of hand")} check`);
+  const lore = saidCheckParts({ used: { kind: "skill", name: "History Of Magic" } }, checkSaid("skill_with", { from: abilityUsed("int") }), GOBLIN_SAVES);
+  assert.equal(rollSentence({ parts: lore }), `${"Goblin"}: ${lineCheck("int", "history of magic")} check`);
+  assert.equal(rollSkill({ detail: "", parts: lore }), null);
+  assert.equal(rollWords(fr, lore), `Goblin : test de ${translate("fr", "Intelligence")} (History Of Magic)`);
   // A worded roll is stored whole: the GM's own dice kept 200 characters of
   // a creature's name and its words, a roll card 120.
   const long = "Goblin of the long name ".repeat(10).trim();
@@ -1952,16 +1964,29 @@ test("a creature kept from the table that a roll asked for by name names is \"so
   const checks = (foe) => sent(foeCheckParts(foe, { skill: "perception" }, checkSaid("skill_with", { from: abilityUsed("wis") })));
   assert.equal(clean(checks(bandit)).detail, "Someone unseen: Wisdom (Perception) check");
   assert.equal(checks(captain).detail, "Bandit Captain: Wisdom (Perception) check");
-  // Someone of the story is named with no id: kept from a seat where the
-  // name is, whole, a hidden creature's, and whole where it only holds it.
+  // Someone of the story is named with no id, from a roster the table's seen
+  // creatures are not on: "someone unseen" where the name is, whole, a
+  // hidden creature's, and that creature's name inside theirs is replaced as
+  // it is in any text, in lower case since it never opens the words: what
+  // the sentence read while its site wrote it by hand.
   const sways = (name) => sent(toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: npcTarget({ name }) })));
   assert.equal(clean(sways("Bandit")).detail, "Aria: persuasion on someone unseen");
   assert.deepEqual(sways("Bandit").parts.check.of, { kind: "unseen" });
-  assert.equal(sways("Bandit Captain").detail, "Aria: persuasion on Bandit Captain");
+  assert.equal(clean(sways("Bandit Captain")).detail, "Aria: persuasion on someone unseen Captain");
+  assert.equal(clean(sways("Old Bandit Tom")).detail, "Aria: persuasion on Old someone unseen Tom");
+  assert.deepEqual(sways("Bandit's Wife").parts.check.of, { kind: "npc", name: "someone unseen's Wife" });
+  assert.equal(clean(sways("Bandit's Wife")).detail, "Aria: persuasion on someone unseen's Wife");
+  // A name that holds no hidden creature's is left as it is.
+  assert.equal(sways("Mira").detail, "Aria: persuasion on Mira");
+  assert.deepEqual(sways("Mira").parts.check.of, npcTarget({ name: "Mira" }));
+  assert.equal(sways("Banditti").detail, "Aria: persuasion on Banditti");
   assert.equal(rollCardLabel(fr, sways("Bandit"), "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria : Persuasion sur quelqu’un hors de vue)`);
   const beats = (name) => sent(toolCheck({ skill: "persuasion" }, checkSaid("toward", { of: npcTarget({ name }) })));
   assert.equal(clean(beats("Bandit")).detail, "Aria: persuasion toward someone unseen");
-  assert.equal(beats("Bandit Captain").detail, "Aria: persuasion toward Bandit Captain");
+  assert.equal(clean(beats("Bandit Captain")).detail, "Aria: persuasion toward someone unseen Captain");
+  // With the hidden creature known by its id alone (its name is a seen
+  // creature's too), no text is its own, and a name is left as it is.
+  assert.equal(sent(toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: npcTarget({ name: "Bandit" }) })), "skill_check", []).detail, "Aria: persuasion on Bandit");
   // A character fighting the party, kept from the table, whom another turns
   // or stabilizes: by its id.
   const turned = sent(toolCheck({ skill: "persuasion" }, checkSaid("turn", { of: sheetTarget({ id: "bandit-1", name: "Bandit" }), dc: 15 }), MIRA));

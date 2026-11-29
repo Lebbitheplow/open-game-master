@@ -196,8 +196,9 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   // A creature is matched by what it is, never by its name inside another's:
   // with "Bandit" hidden, a "Bandit Captain" the table sees is still the
   // Captain. One that says its id is hidden or not by that id alone, and
-  // keeps its name as it is. One sent by name only (a waiting card's) is
-  // hidden when the name is, whole, a hidden creature's.
+  // keeps its name as it is. One sent by name only (a waiting card's, a
+  // creature with no id yet) is hidden when the name is, whole, a hidden
+  // creature's.
   const whole = new Set(names.map(textKey));
   const target = (value: unknown): unknown => {
     const named = value && typeof value === "object" ? (value as Record<string, unknown>) : null;
@@ -208,6 +209,14 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     if (unseen) {
       changed = true;
       return { kind: "unseen" };
+    }
+    // Someone of the story a check is about (kind "npc") is named from the
+    // story's own roster, which is not among the creatures the table sees in
+    // the fight: a hidden creature's name inside theirs is replaced as it is
+    // in any text, and as it was while the roll's words were a sentence.
+    // They never open a roll's words, so the replacement is in lower case.
+    if (named.kind === "npc") {
+      return midSentence({ ...named, name: walk(named.name) }, named);
     }
     return value;
   };

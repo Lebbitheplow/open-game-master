@@ -107,7 +107,8 @@ export type RollNote = { engine: RollNoteId } | { typed: string };
 export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget };
 
 // A check's own words (roll-words.ts CHECK_WORDS), for a check a tool rolls
-// inside itself: how it is said, by the id of one of the engine's sentences;
+// inside itself or one asked for by name: how it is said, by the id of one
+// of the engine's sentences;
 // what it is against, whose that is and who rolls it, as a save says them
 // (a creature named alone is the source itself: "to shove Goblin"). `dc` is
 // the number the sentence says, where it says one. `again`: a side of a
@@ -314,8 +315,9 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 // rule reads back of it (saveParts: its ability, its purpose, what it
 // resists; nothing for a death save, which has no ability), `who` its roller
 // where the sentence names them. The third version of the words, since no
-// earlier reader has a save's, or the fourth where it is said in a way the
-// third did not have (roll-words.ts isLaterSave).
+// earlier reader has a save's, the fourth where it is said in a way the
+// third did not have (roll-words.ts isLaterSave), or the sixth for a save
+// asked for by name (isAskedSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
   const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
   return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
@@ -471,8 +473,10 @@ export function keptTarget(kind: "pet" | "mount", creature: { name: string }): N
 }
 
 // Someone of the story as who a check is about, by the name the story's
-// roster gives them. No id: a seat is kept from the name only where it is,
-// whole, a hidden creature's (src/lib/hidden-names-logic.ts).
+// roster gives them. No id: to a seat not owed a hidden creature they are
+// "someone unseen" where their name is, whole, that creature's, and that
+// creature's name inside theirs is replaced as it is in any text
+// (src/lib/hidden-names-logic.ts).
 export function npcTarget(npc: { name: string }): NamedTarget {
   return { kind: "npc", name: npc.name };
 }

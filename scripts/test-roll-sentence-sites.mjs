@@ -76,15 +76,17 @@
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
 // name. And in a file the ledger still counts: a moved roll put back to a
 // sentence while one of the file's counted sentences moves, which leaves
-// the count as it was. Nor a roll asked for by name put back to the
-// resolver's own sentence in a file that still hands a door another (none
-// does today: src/lib/dm/invoke-roll.ts and the rolls route spread what the
-// resolver says, `...resolved.said`, and write no `detail` at all, so one
-// written there again is a file that is not on the ledger). What a moved
-// call stores is held at run time by its family's engine suite (the checks':
-// scripts/test-enforce-check-roll-words.mjs and
-// scripts/test-enforce-asked-roll-words.mjs), which drives the real call
-// and reads its row. A
+// the count as it was. A roll asked for by name is seen where its door is
+// handed the resolver's sentence again as a `detail` written into the call
+// (src/lib/dm/invoke-roll.ts spreads what the resolver says,
+// `...resolved.said`, and writes no `detail` to a door, so one written there
+// is a file that is not on the ledger); it is not seen where what the roll
+// says is held in a variable first, as the rolls route holds it between its
+// two kinds of roll, since a sentence put into that variable is the blind
+// spot above. What a moved call stores is held at run time by its family's
+// engine suite (the checks': scripts/test-enforce-check-roll-words.mjs and
+// scripts/test-enforce-asked-roll-words.mjs, the second with a case for
+// the route), which drives the real call and reads its row. A
 // family that moves lists its files under `moved`, where the wider scan
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they

@@ -492,10 +492,13 @@ const SAVES = "the saves no cast forces";
 // search, an improvised action, a scene's check, and a creature's side of
 // each.
 const TOOL_CHECKS = "the checks a tool rolls inside itself";
-// The rolls asked for by name: a check or a save a GM asks with
-// request_roll, a group's check, and initiative and the Stealth of an ambush
-// as a fight opens. (A beat between two people stores no check in its rows
-// here; scripts/test-enforce-asked-roll-words.mjs drives the one that does.)
+// The rolls asked for by name: a check, a save or initiative a GM asks with
+// request_roll, in the open and behind the screen, a group's check, a check
+// to sway someone, a beat between two people that rolls a skill, stabilizing
+// the dying, and initiative and the Stealth of an ambush as a fight opens.
+// The rest of the family (a creature's legendary check, the pacts' secret
+// checks, initiative rolled again or for one who joins) is driven by
+// scripts/test-enforce-asked-roll-words.mjs.
 const ASKED = "the checks a GM or a tool asks for by name";
 const ASKED_KINDS = ["skill_check", "ability_check", "saving_throw", "initiative"];
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
@@ -536,8 +539,19 @@ const WORDED_ROWS = {
   "request_roll.tool": ASKED,
   "request_roll.contest": ASKED,
   "request_roll.save.in_fight": ASKED,
+  "request_roll.skill_check.public": ASKED,
+  "request_roll.skill_check.self": ASKED,
+  "request_roll.saving_throw.dm": ASKED,
+  "request_roll.ability_check.blind": ASKED,
+  "request_roll.initiative.public": ASKED,
   "group_check.one": ASKED,
   "group_check.party": ASKED,
+  "social_check.persuade": ASKED,
+  "social_check.deceive": ASKED,
+  "social_check.intimidate": ASKED,
+  "relationship_beat.gift": ASKED,
+  "relationship_beat.flirt": ASKED,
+  "stabilize.check": ASKED,
   "start_encounter.plain": ASKED,
   "start_encounter.party_ambush": ASKED,
   "start_encounter.enemies_ambush": ASKED,
