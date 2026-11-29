@@ -146,35 +146,6 @@ const words = (value: unknown): string[] => (Array.isArray(value) ? value.map(wo
 const times = (qty: number | null) => (qty !== null && qty > 1 ? ` x${qty}` : "");
 const gold = (t: Say, copper: number) => t("{amount} gold", { amount: Math.round(copper) / 100 });
 
-function translateChangePart(t: Say, part: string): string {
-  const counted = /^(\d+)\s+(.+)$/.exec(part.trim());
-  if (counted) {
-    return t(`{count} ${counted[2]}`, { count: counted[1] });
-  }
-  return t(part.trim());
-}
-
-function joinLocalizedParts(t: Say, parts: string[]): string {
-  return parts.length <= 1 ? (parts[0] ?? "") : `${parts.slice(0, -1).join(", ")}${t(" and ")}${parts[parts.length - 1]}`;
-}
-
-export function translateTurnChangeLine(t: Say, raw: string): string {
-  if (raw === "The fight changes.") {
-    return t("The fight changes.");
-  }
-  const story = /^The story changes: (.+)\.$/.exec(raw);
-  if (story) {
-    const parts = story[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
-    return t("The story changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
-  }
-  const fight = /^The fight changes: (.+)\.$/.exec(raw);
-  if (fight) {
-    const parts = fight[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
-    return t("The fight changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
-  }
-  return raw;
-}
-
 function deathState(t: Say, name: string, delta: Delta): string {
   const tp = pluralOf(t);
   const revived = word(delta.revived);

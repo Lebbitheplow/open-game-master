@@ -14,7 +14,8 @@ import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream"
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
-import { buildFeed, describeAuditEntry, revertableTurns, translateTurnChangeLine, turnOfItem } from "@/app/campaigns/[campaignId]/event-log-logic";
+import { buildFeed, describeAuditEntry, revertableTurns, turnOfItem } from "@/app/campaigns/[campaignId]/event-log-logic";
+import { translateTurnChangeLine } from "./MessageParts";
 
 // Confirmation for undos that would clobber newer changes to the same
 // fields (the server answered 409 with warnings). A whole turn's revert

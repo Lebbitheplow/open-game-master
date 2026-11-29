@@ -102,7 +102,9 @@ export function formatCopper(total: number): string {
 // no-break space, so it breaks between coins and never inside one.
 export function formatPrice(total: number, space = " ", locale: "en" | "fr" | "es" = "en"): string {
   const value = Math.max(0, Math.round(total));
-  const [gp, sp, cp] = locale === "fr" ? (["po", "pa", "pc"] as const) : (["gp", "sp", "cp"] as const);
+  const gp = locale === "fr" ? "po" : "gp";
+  const sp = locale === "fr" ? "pa" : "sp";
+  const cp = locale === "fr" ? "pc" : "cp";
   const parts = [
     [Math.floor(value / COPPER_PER_GOLD), gp],
     [Math.floor((value % COPPER_PER_GOLD) / DENOMINATION_COPPER.sp), sp],

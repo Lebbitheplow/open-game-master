@@ -705,3 +705,29 @@ export function PlayerMessage({
     </ContextMenu>
   );
 }
+
+// Translates DB-stored turn change summary lines ("The story changes: ...",
+// "The fight changes: ...") for the EventLog at display time.
+function translateChangePart(t: T, part: string): string {
+  const counted = /^(\d+)\s+(.+)$/.exec(part.trim());
+  return counted ? t(`{count} ${counted[2]}`, { count: counted[1] }) : t(part.trim());
+}
+
+function joinLocalizedParts(t: T, parts: string[]): string {
+  return parts.length <= 1 ? (parts[0] ?? "") : `${parts.slice(0, -1).join(", ")}${t(" and ")}${parts[parts.length - 1]}`;
+}
+
+export function translateTurnChangeLine(t: T, raw: string): string {
+  if (raw === "The fight changes.") return t("The fight changes.");
+  const story = /^The story changes: (.+)\.$/.exec(raw);
+  if (story) {
+    const parts = story[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The story changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  const fight = /^The fight changes: (.+)\.$/.exec(raw);
+  if (fight) {
+    const parts = fight[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The fight changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  return raw;
+}
