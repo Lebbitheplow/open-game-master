@@ -297,12 +297,23 @@ export function HelpDialog({
           <span className="text-stone-300">{t("Roll dice", { context: "help.dice.p1.span1" })}</span>
           {t(": tap dice into the tray (or type an expression such as 2d6+3), add a bonus, and roll. Turn on ")}
           <span className="text-stone-300">{t("Roll in secret")}</span>
-          {t(" to roll behind the screen: a GM's secret roll is seen by the GM seats alone, and a player's by that player and the GM; the rest of the table is not told a die was rolled. The same menu toggles the 3D dice animation. If the table allows real dice and you opt in, the GM waits for you to enter your physical roll, with a digital fallback button if you would rather let the server roll.")}
+          {t(" to roll behind the screen: a GM's secret roll is seen by the GM seats alone, and a player's by that player and the GM; the rest of the table is not told a die was rolled. The same menu toggles the 3D dice animation.")}
         </p>
         <p>
-          {t("Once you have opted in, the ")}
-          <span className="text-stone-300">{t("Dice sources")}</span>
-          {t(" button in the Party tab lets you decide per die which happens: type the physical roll yourself, let the server roll that die for you, or read it straight from a connected ")}
+          {t("You choose who rolls your character's dice, under ")}
+          <span className="text-stone-300">{t("Who rolls my dice")}</span>
+          {t(" in the same menu. There are three kinds. ")}
+          <span className="text-stone-300">{t("Server dice")}</span>
+          {t(": the server rolls for you, the moment a roll is called. ")}
+          <span className="text-stone-300">{t("Digital dice")}</span>
+          {t(": the roll waits for you on a card, and you roll it on screen by pressing Roll, picking up the die and throwing it, or shaking your phone; the server still draws the number. ")}
+          <span className="text-stone-300">{t("Physical dice")}</span>
+          {t(", where the table allows them: you roll real dice and type what they show, and the server will roll one for you if you would rather. ")}
+          <span className="text-stone-300">{t("By roll type")}</span>
+          {t(" lets you choose for each kind of roll: your own initiative, say, and the server's everything else.")}
+        </p>
+        <p>
+          {t("On physical dice, the same picker lets you decide per die which happens: type the roll yourself, let the server roll that die for you, or read it straight from a connected ")}
           <span className="text-stone-300">{t("Pixels Bluetooth die")}</span>
           {t(". Pairing a Pixel needs a Chromium-based browser and a secure (https) connection, because that is what Web Bluetooth requires. When every die in a request is covered by a Pixel or the server, the roll submits itself the moment the last die lands. These choices are saved in the browser you set them in, so set them again if you switch devices.")}
         </p>

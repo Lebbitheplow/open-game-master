@@ -264,7 +264,7 @@ test("the cover is the draft's, not a constant", () => {
   assert.equal(sheet.difficulty, "Deadly");
   assert.equal(sheet.stampSub, "6-8 acts");
   assert.equal(sheet.party, "3 players · level 7");
-  assert.equal(sheet.dice, "Real dice allowed");
+  assert.equal(sheet.dice, "Physical dice allowed");
   assert.equal(sheet.setting, "High fantasy");
   assert.deepEqual(sheet.chips, ["temperate sky", "epic · 6-8 acts"]);
 });
@@ -273,7 +273,7 @@ test("the cover keeps the old read-back wording for solo, packs and a human narr
   const solo = coverSheet({ ...DRAFT, title: "Alone" }, { solo: true, aiNarrates: true }, "Ashfall");
   assert.equal(solo.party, "Solo · level 1");
   assert.equal(solo.setting, "Ashfall (High fantasy)");
-  assert.equal(solo.dice, "Digital only");
+  assert.equal(solo.dice, "No physical dice");
   const human = coverSheet({ ...DRAFT, title: "Ours" }, { solo: false, aiNarrates: false }, null);
   assert.deepEqual(human.chips, ["temperate sky"], "length is an AI narrator's fact");
   assert.equal(human.stampSub, "level 1");

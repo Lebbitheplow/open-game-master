@@ -1583,6 +1583,11 @@ function ensureSchema(db: SqliteDatabase) {
     // phone, or a tap); the server still draws the numbers, so no policy
     // gates it. See src/lib/dice/held-rolls.ts.
     ["hold_rolls", `INTEGER NOT NULL DEFAULT 0`],
+    // Who throws each kind of the player's rolls (server, digital or
+    // physical dice), once they have chosen with the dice picker; empty until
+    // then, and the two flags above say it for every kind alike. Written
+    // together with them (campaigns.ts setMemberDiceRolls).
+    ["dice_rolls_json", `TEXT`],
   ]);
 
   // How far the reminder job has walked this session's ladder: 0 = nothing
@@ -2250,6 +2255,10 @@ function ensureSchema(db: SqliteDatabase) {
     // plate (src/lib/placeholders.ts). A Cast NPC's own record wins.
     ["race", `TEXT NOT NULL DEFAULT ''`],
     ["gender", `TEXT NOT NULL DEFAULT ''`],
+    // 1 once the table has seen what a disguised creature really is (The
+    // Good Doctor is a werewolf): its token draws the creature it fights as
+    // from then on (reveal_enemy, src/lib/dm/reveal-tools.ts).
+    ["revealed", `INTEGER NOT NULL DEFAULT 0`],
     // The enemy row this one rides ('' on foot): a goblin on a wolf is two
     // rows, and the rider's names its mount (issue 1055,
     // src/lib/dm/enemy-riders.ts).

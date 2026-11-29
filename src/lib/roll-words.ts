@@ -27,6 +27,18 @@
 //                   is looked up the same way. A beast form's attack is
 //                   carried under the form's name too ("Wolf Bite"), and its
 //                   key says which attack it is;
+//   a cast          as the spell it was cast as: its key is made from the
+//                   name it was cast under, so a spell the spells' names
+//                   have reads in the reader's language, and any other
+//                   (a spell of the table's own) as written. What nobody
+//                   named ("area effect") is the engine's own name for
+//                   it, by its id (ROLL_EFFECTS); a zone gear laid is the
+//                   item its row names, with no key;
+//   a saving throw  as a sentence of the engine's own (SAVE_WORDS), by its
+//                   id: a whole sentence, so each language orders it as it
+//                   does. Its ability is said by its three letters, what
+//                   forces it as a cast is, and the creatures it names
+//                   (who rolls it, whose effect it is) as targets are;
 //   a note          one of the engine's own (ROLL_NOTES), by its id, so the
 //                   dictionary can find it; a typed note is shown as
 //                   written;
@@ -55,7 +67,7 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
-import type { RollNote, RollParts, RollTarget, RollUsed, WordedParts } from "@/lib/roll-parts";
+import type { RollNote, RollParts, RollSave, RollTarget, RollUsed, WordedParts } from "@/lib/roll-parts";
 
 // The shape of a translator, as the pure sentence builders take it.
 export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" };
@@ -77,10 +89,21 @@ export const WORDS_VERSION = 1;
 // Bite"), which that build shows as written with its note in French.
 export const ACTION_WORDS_VERSION = 2;
 
+// The version of the words a roll makes where it says something the second
+// version did not have: a note added since (LATER_NOTES), or a saving throw
+// as a sentence of its own (`save`, SAVE_WORDS). A build that knows only the
+// first two shows such a roll by its stored sentence, which says it in
+// English ("Acid Arrow (second burn) vs Goblin", "Goblin: DEX save against
+// Fireball"), where its own reader would show a note's id, or a save as the
+// name of its ability and nothing else. A cast's or an area's roll that says
+// nothing new is still made in the first version, and reads there as its
+// sentence did: the spell by its key, the note in the reader's language.
+export const CAST_WORDS_VERSION = 3;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
-const WORD_FIELDS = ["used", "targets", "aim", "notes", "physical", "worded"] as const;
+const WORD_FIELDS = ["used", "targets", "aim", "notes", "save", "physical", "worded"] as const;
 type RollWordParts = Pick<RollParts, (typeof WORD_FIELDS)[number]>;
 
 // The thirteen damage types (src/lib/dm/damage-logic.ts DAMAGE_TYPES, which
@@ -104,6 +127,22 @@ const DAMAGE_NOTES = {
   thunder: "thunder",
 } as const;
 
+// The notes added with the casts and areas, which the second version of the
+// words did not have: what a spell deals again later, and the ray of a
+// Prismatic Spray by its color ("Prismatic Spray (red) vs Aria").
+const LATER_NOTES = {
+  second_burn: "second burn",
+  // A save a spell lets its target make again when it is hurt.
+  hurt: "hurt",
+  red: "red",
+  orange: "orange",
+  yellow: "yellow",
+  green: "green",
+  blue: "blue",
+  indigo: "indigo",
+  violet: "violet",
+} as const;
+
 // The engine's own notes, each by its id. The words are English and are the
 // dictionaries' key, as the app's other words are. A site names a note by
 // its id and never writes its words, so the list is closed: the dice-site
@@ -117,8 +156,51 @@ export const ROLL_NOTES = {
   // block names no damage type for it.
   rider: "rider",
   ...DAMAGE_NOTES,
+  ...LATER_NOTES,
 } as const;
 export type RollNoteId = keyof typeof ROLL_NOTES;
+
+// Whether a note is one the second version of the words did not have, so a
+// roll that says it is made in the third (src/lib/roll-parts.ts).
+export function isLaterNote(note: RollNote): boolean {
+  return "engine" in note && Object.hasOwn(LATER_NOTES, note.engine);
+}
+
+// The engine's own name for what a roll was made with where nobody named it:
+// an area a creature made with no spell or action behind it, the effect a
+// cast that names no spell throws. Stored as what was used with the kind
+// "effect" and one of these ids as its key (src/lib/roll-parts.ts
+// effectUsed); the words are English and are the dictionaries' key.
+export const ROLL_EFFECTS = {
+  area: "area effect",
+  effect: "Effect",
+  // What a save is against where neither the GM nor a creature's use names it.
+  the_effect: "the effect",
+} as const;
+export type RollEffectId = keyof typeof ROLL_EFFECTS;
+
+// How a saving throw is said, each a sentence of the engine's own by its id.
+// The words are English and are the dictionaries' key: a whole sentence, so
+// each language orders it as it does. `{ability}` is the save's ability by
+// its three letters ("DEX", a word of the dictionaries too), `{source}` what
+// forces the save.
+export const SAVE_WORDS = {
+  against: "{ability} save against {source}",
+  vs: "{ability} save vs {source}",
+  keep: "{ability} save to keep concentrating",
+  keep_in: "{ability} save to keep concentration in {source}",
+  fissure: "{ability} save against a fissure of {source}",
+  violet_ray: "{ability} save against {source}'s violet ray",
+} as const;
+export type RollSaveId = keyof typeof SAVE_WORDS;
+
+// What forces a save, where it is someone's: "Goblin's Web".
+const OWNED_WORDS = "{owner}'s {thing}";
+
+// A save whose sentence names who rolls it in front: "Goblin: DEX save
+// against Fireball". The card names a character's roller in front of itself
+// already; a creature's save names it here alone.
+const ROLLER_WORDS = "{who}: {words}";
 
 // Whether a damage type is one of the engine's own, and so a note's id.
 export function isDamageNote(type: string): type is keyof typeof DAMAGE_NOTES {
@@ -158,7 +240,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -171,6 +253,11 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
   }
   if (used.kind === "action") {
     return actionWords(used, locale);
+  }
+  if (used.kind === "effect") {
+    // The engine's own name, by its id: a word of the dictionaries. An id
+    // this build does not know reads as it was stored.
+    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
   }
   if (!table || !used.key || textKey(used.name) !== used.key) {
     return used.name;
@@ -223,10 +310,36 @@ function targetWords(t: RollTranslator, target: RollTarget): string {
 // Goblin (physical)". Who made the roll is not among them: the roller goes
 // in front of the card (src/lib/roll-labels.ts).
 export function rollWords(t: RollTranslator, parts: RollWordParts): string {
+  if (parts.save) {
+    return saveWords(t, parts, parts.save);
+  }
   const what = [parts.used ? usedWords(t, parts.used) : "", ...(parts.notes ?? []).map((note) => `(${noteWords(t, note)})`)].filter(Boolean).join(" ");
   const names = (parts.targets ?? []).map((target) => targetWords(t, target));
   const against = names.length ? `${t(parts.aim ?? "vs", { context: AIM_CONTEXT })} ${names.join(", ")}` : "";
   return [what, against, parts.physical ? `(${t(PHYSICAL_WORD, { context: DICE_CONTEXT })})` : ""].filter(Boolean).join(" ");
+}
+
+// A name that opens a sentence: the engine's own words for a creature the
+// table has not seen are written in lower case, and take a capital there, as
+// the replacement of a hidden name in a sentence gives them
+// (src/lib/hidden-names-logic.ts).
+const opening = (words: string) => `${words.charAt(0).toLocaleUpperCase()}${words.slice(1)}`;
+
+// The words of a saving throw: "Goblin: DEX save against Fireball (hurt)".
+// What forces it is said as anything a roll was made with is: a spell by its
+// key, the engine's own name for what nobody named by its id, any other name
+// as written.
+function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): string {
+  const code = parts.used?.kind === "ability" && parts.used.key ? parts.used.key.toUpperCase() : "";
+  const thing = save.from ? usedWords(t, save.from) : "";
+  const source = save.of ? t(OWNED_WORDS, { owner: targetWords(t, save.of), thing }) : thing;
+  // An id this build does not know (a row a newer server stored) is said as
+  // the plainest of them.
+  const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;
+  const words = t(sentence, { ability: code ? t(code) : "", source });
+  const who = save.who ? (save.who.kind === "unseen" ? opening(targetWords(t, save.who)) : targetWords(t, save.who)) : "";
+  const said = who ? t(ROLLER_WORDS, { who, words }) : words;
+  return [said, ...(parts.notes ?? []).map((note) => `(${noteWords(t, note)})`), parts.physical ? `(${t(PHYSICAL_WORD, { context: DICE_CONTEXT })})` : ""].filter(Boolean).join(" ");
 }
 
 // The sentence a roll is stored and quoted with: its parts' own, in English,
@@ -331,6 +444,9 @@ export function seatSentences(sent: Record<string, unknown>, kept: Record<string
 }
 
 const nameOnly = (target: RollTarget): RollTarget => (target.kind === "object" || target.kind === "unseen" ? target : { kind: target.kind, name: target.name });
+// A save's words name who rolls it and whose effect it is against: by name
+// only too, on a waiting card.
+const saveNamesOnly = (save: RollSave): RollSave => ({ ...save, ...(save.who ? { who: nameOnly(save.who) } : {}), ...(save.of ? { of: nameOnly(save.of) } : {}) });
 
 // What a roll card waiting on its player's dice is sent of its parts: the
 // fields that make its words, so the card reads in the player's language.
@@ -345,7 +461,7 @@ export function wordParts(parts: RollParts | null | undefined): RollWordParts | 
   const sent: Record<string, unknown> = {};
   for (const field of WORD_FIELDS) {
     if (parts[field] !== undefined) {
-      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : parts[field];
+      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : field === "save" ? saveNamesOnly(parts.save as RollSave) : parts[field];
     }
   }
   return sent as RollWordParts;

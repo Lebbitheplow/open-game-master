@@ -16,6 +16,7 @@
 // left ride the condition's name: "mirror image" is three, then
 // "mirror image (2)", "mirror image (1)".
 
+import { saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { rollCard } from "@/lib/dm/roll-card";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import type { EncounterEnemy } from "@/lib/db/encounters";
@@ -43,7 +44,7 @@ export function sanctuaryRefusal(campaignId: string, enemy: EncounterEnemy, targ
   // A save against a spell: Magic Resistance gives it advantage (SRD 5.1),
   // which a fiend attacking the warded cleric was denied. On the record as
   // every enemy save is.
-  const save = rollEnemySave(campaignId, enemy, "wis", dc, { magical: true, record: { detail: `${enemy.displayName}: WIS save against ${target.name}'s Sanctuary` } });
+  const save = rollEnemySave(campaignId, enemy, "wis", dc, { magical: true, record: { save: saveSaid("against", "Sanctuary", { of: sheetTarget(target) }) } });
   if (save.success) {
     return null;
   }

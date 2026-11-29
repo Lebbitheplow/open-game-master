@@ -249,6 +249,9 @@ export type DmEncounterState = {
     moving?: string;
     // Who it rides or carries (issue 1055).
     pair?: string;
+    // On an enemy the genre draws in disguise, until it is revealed: how to
+    // say the mask is off (src/lib/dm/reveal-tools.ts disguiseNote).
+    disguise?: string;
   }>;
   // Combatants fighting on the side their kind does not (issue 503): a
   // character turned against the party, a creature the party dominates.
@@ -544,6 +547,12 @@ export const PLAYER_WHISPER_RULES = `Private player messages: one or more player
 
 // Appended to the system prompt only when at least one present character's
 // player rolls real dice, so digital-only tables see no prompt change.
+// Said once under the enemies when any of them carries reveal-tools.ts
+// DISGUISE_MARK. The last sentence is for the reskinned genres, which draw
+// most of their bestiary that way: a Gutter Punk is the setting's punk, not a
+// goblin in disguise, and revealing him would only draw the fantasy goblin.
+export const DISGUISE_RULE = `An enemy marked "token hides its stat block's creature" keeps the setting's face until the table has seen what it really is (the doctor turns into the wolf): then set_condition with its enemyId and condition "revealed" draws the creature, and clear_condition puts the face back. A creature the setting only calls by another name is no disguise: leave it.`;
+
 export const REAL_DICE_RULE = `Physical dice at this table: some players roll their own real dice (marked "rolls PHYSICAL dice" in the Party list). When you call request_roll for one of their characters, the game shows that player a roll card and pauses until they enter the number they rolled. The card does the asking: send the call with no narration beside it, and narrate once the result is back. Only marked players enter numbers; everyone else's dice roll automatically, so never ask anyone for a number. A pc_attack for a marked player pauses twice: first they enter their d20 attack roll, and on a hit the game pauses again for their damage dice; the server adjudicates and applies both.`;
 
 // Exported so Ask can answer sheet questions from exactly the same rendering
@@ -1254,6 +1263,7 @@ export function buildGameStateBlock(state: DmGameState): string {
     lines.push(
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",
     );
+    let disguised = false;
     for (const enemy of encounter.enemies) {
       if (enemy.status !== "alive") {
         lines.push(`- ${enemy.name} [enemyId=${enemy.enemyId}] ${enemy.status.toUpperCase()}`);
@@ -1298,7 +1308,16 @@ export function buildGameStateBlock(state: DmGameState): string {
       if (enemy.pair) {
         parts.push(enemy.pair);
       }
+      if (enemy.disguise) {
+        parts.push(enemy.disguise);
+        disguised = true;
+      }
       lines.push(parts.join(" | "));
+    }
+    // How to lift the mark reveal-tools.ts disguiseNote puts on a line, said
+    // once for the fight rather than on each marked enemy.
+    if (disguised) {
+      lines.push(DISGUISE_RULE);
     }
     // The count, and that the list is the whole fight (issue #1094).
     const roster = fightRosterLine(encounter.enemies);
@@ -1672,7 +1691,7 @@ export const requestRollTool = {
         damageType: {
           type: "string",
           description:
-            "damage only: the damage type (fire, slashing), for resistance, immunity, vulnerability.",
+            "damage only: the damage type (fire, slashing), for resistances.",
         },
         advantage: {
           type: "string",
@@ -1694,7 +1713,7 @@ export const requestRollTool = {
         targetEnemyId: {
           type: "string",
           description:
-            "damage only, in combat, by an NPC with no sheet: the enemy struck (enemyId). Exact enemyId from GAME STATE; the server applies the total, no apply_damage after.",
+            "damage only, by an NPC with no sheet in combat: the enemy struck, exact enemyId from GAME STATE. The server applies the total; no apply_damage after.",
         },
         reason: {
           type: "string",
@@ -1719,32 +1738,32 @@ export const requestRollTool = {
         tool: {
           type: "string",
           description:
-            "ability_check with a tool only: the tool's name as the sheet lists it (\"thieves' tools\"). Thieves' tools pick a lock or disarm a trap. The server adds the proficiency bonus when they are proficient; never add it yourself.",
+            "ability_check with a tool only: its name as the sheet lists it (\"thieves' tools\"). Locks and traps take them. The server adds the proficiency bonus; never add it.",
         },
         useInspiration: {
           type: "boolean",
           description:
-            "True when the player spends the character's Inspiration for advantage. Refused when they hold none.",
+            "The player spends the character's Inspiration for advantage (refused with none held).",
         },
         luck: {
           type: "boolean",
           description:
-            "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server checks the feat and spends the point.",
+            "Lucky: spend a luck point for an extra d20, the best kept; the server spends it.",
         },
         againstEnemyId: {
           type: "string",
           description:
-            "A contest in a fight: the enemy opposing this skill or ability check, exact enemyId from GAME STATE. The server rolls its check from its stat block (Insight against Deception, Perception against Stealth); a tie changes nothing. Send no dc or difficulty with it.",
+            "A contest in a fight: the opposing enemy, exact enemyId from GAME STATE. The server rolls its check (Insight vs Deception, Perception vs Stealth); a tie changes nothing. Send no dc or difficulty.",
         },
         againstMonster: {
           type: "string",
           description:
-            "Out of a fight: the stat block, by name, of the creature opposing the check (a guard, a goblin). Rolled as for againstEnemyId.",
+            "Out of a fight: the opposing creature's stat block by name (a guard, a goblin). Rolled as for againstEnemyId.",
         },
         contestSkill: {
           type: "string",
           description:
-            "The creature's skill in the contest ('athletics'), when not the usual pairing.",
+            "The creature's contest skill ('athletics'), when not the usual pairing.",
         },
       },
       required: ["kind"],
@@ -2066,9 +2085,12 @@ export function buildDmMessages(
   // A companion who came back holds a new sheet: the lines from before they
   // left name the ids it held then (formerSheetIds), and read "Unknown" here.
   const sheetsById = new Map(state.sheets.flatMap((sheet) => [...(sheet.formerSheetIds ?? []).map((id) => [id, sheet] as const), [sheet.id, sheet] as const]));
-  // A small model reads the server's "[roll:<id>]" markers in its own past
+  // A model reads the server's "[roll:<id>]" markers in its own past
   // narration as something to write: Qwen3.5 9B wrote "[roll:pc_attack]" in
-  // place of the attack. The short rules leave them out of the transcript.
+  // place of the attack, and Qwen3.6-35B on the full rules answered "Roll for
+  // a perception check" with a marker of its own and no request_roll (1 of 12
+  // asks, scripts/smoke-local.mjs --scenario rollask). The marker holds only
+  // an id, nothing the model can use, so no transcript carries it.
   // A passage stored before issue 900's fix may hold the card line the model
   // copied then: read back as the model's own words, it would be copied again.
   // So would a call it wrote out as argument lines before issue 1025's fix.
@@ -2077,7 +2099,7 @@ export function buildDmMessages(
     // Nor a passage that opens on a player's line label ("[Avery] ..."),
     // stored before the turn's tidy cut it (narration-tidy-logic.ts).
     const said = withoutLineLabels(withoutWrittenCalls(withoutServerLines(text)), partyNames);
-    return state.ruleContext?.brief ? said.replace(/\[roll:[0-9a-f-]{36}\]\s*/g, "") : said;
+    return said.replace(/\[roll:[0-9a-f-]{36}\]\s*/g, "");
   };
 
   // A halted turn's notice ("The GM ran into a problem: ...") is for the

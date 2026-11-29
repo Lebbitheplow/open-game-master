@@ -1,3 +1,4 @@
+import { actionUsed, effectUsed, foeTarget, namedUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { canAct } from "@/lib/dm/can-act";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -285,7 +286,7 @@ function autoSpellAtPlayer(
   // the spell itself. The hit's record below is handed the same value.
   const caster = use ? ({ kind: "enemy", id: use.enemy.id, name: use.enemy.displayName } as const) : castSource(cast.source, spell, cast.trap);
   const hitLog = openLastHit(campaign.id, sheet.id);
-  const outcome = castDamage(campaign, turn, caster, spell, { characterId: sheet.id, name: sheet.name }, { dice: cast.damage, type: cast.damageType });
+  const outcome = castDamage(campaign, turn, caster, spell, sheetTarget(sheet), { dice: cast.damage, type: cast.damageType });
   const shielded = isNamed(spell, "magic missile") && (getSheetById(sheet.id) ?? sheet).conditions.some((entry) => isConditionNamed(entry, "shielded"));
   const dealt = shielded ? 0 : Math.max(0, outcome.total);
   // A spell of two types: each part meets the character's defences on its
@@ -487,6 +488,12 @@ export function handleCastAtPlayer(
   }
 
   const source = (args.source ?? (use ? `${use.enemy.displayName}'s ${use.name}` : "the effect")).trim() || "the effect";
+  // The same source in fields, for the save's own words: the GM's words as
+  // written, a creature's use as that creature's, else the engine's own name
+  // for what nobody named.
+  const typedSource = args.source?.trim();
+  const usedBy = !typedSource && args.source === undefined ? use : null;
+  const savedFrom = typedSource ? namedUsed(typedSource) : usedBy ? actionUsed({ name: usedBy.name }) : effectUsed("the_effect");
   // The save a requested roll would be (src/lib/dm/forced-save.ts):
   // conditions, exhaustion, a nearby paladin's aura, the lasting effects on
   // saves, the traits keyed to what it resists, and a held Bardic
@@ -524,7 +531,7 @@ export function handleCastAtPlayer(
     sheet,
     ability,
     dc,
-    `${sheet.name}: ${ability.toUpperCase()} save vs ${source}`,
+    saveSaid("vs", savedFrom, { of: usedBy ? foeTarget(usedBy.enemy) : null, named: true }),
     saveAgainst({
       condition: conditionName,
       damageType,
@@ -566,7 +573,7 @@ export function handleCastAtPlayer(
     // (a trap, when the call says it is one), else of its spell, else the
     // GM's own dice.
     const caster = use ? enemyAttacker(use.enemy) : (by ?? castSource(args.source, args.spell, args.hazard === "trap", source));
-    const outcome = castDamage(campaign, turn, caster, use?.name || args.spell, { characterId: sheet.id, name: sheet.name }, { dice: damage, type: damageType });
+    const outcome = castDamage(campaign, turn, caster, use?.name || args.spell, sheetTarget(sheet), { dice: damage, type: damageType });
     // The one save-for-half rule every path shares, Evasion included
     // (src/lib/srd/trait-rules.ts).
     const taken = saveDamageTaken({ total: outcome.total, saved, halfOnSave, ability, sheet });

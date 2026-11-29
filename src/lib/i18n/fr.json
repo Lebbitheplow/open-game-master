@@ -11045,6 +11045,29 @@
     "Holy light and searing brilliance: celestials, clerics' spells, the sun.": "Lumière sacrée et éclat brûlant : célestes, sorts de clercs, soleil.",
     "Cutting: swords, axes, claws.": "Tranchant : épées, haches, griffes.",
     "Concussive sound: thunderwave, shatter, a giant's shout.": "Onde sonore : vague tonnante, fracassement, cri de géant.",
+    "opportunity attack": "attaque d’opportunité",
+    "half on a miss": "moitié sur un raté",
+    "someone unseen": "quelqu’un hors de vue",
+    "an object": "un objet",
+    "area effect": "effet de zone",
+    "{ability} save against {source}": "jet de sauvegarde de {ability} contre {source}",
+    "{ability} save vs {source}": "jet de sauvegarde de {ability} contre {source}",
+    "{ability} save to keep concentrating": "jet de sauvegarde de {ability} pour maintenir la concentration",
+    "{ability} save to keep concentration in {source}": "jet de sauvegarde de {ability} pour maintenir la concentration dans {source}",
+    "{ability} save against a fissure of {source}": "jet de sauvegarde de {ability} contre une fissure de {source}",
+    "{ability} save against {source}'s violet ray": "jet de sauvegarde de {ability} contre le rayon violet de {source}",
+    "{owner}'s {thing}": "{thing} de {owner}",
+    "{who}: {words}": "{who} : {words}",
+    "the effect": "l’effet",
+    "{used} attack against {target}": "{used} : attaque contre {target}",
+    "{used} damage against {target}": "{used} : dégâts contre {target}",
+    "{used} half damage against {target}": "{used} : demi-dégâts contre {target}",
+    "Before you enter your dice: {steps}.": "Avant de saisir tes dés : {steps}.",
+    "reroll any die of {below} or less once (Great Weapon Fighting)": "relance une fois tout dé de {below} ou moins (Great Weapon Fighting)",
+    "roll the damage a second time and keep the better total (Brutal Attack)": "lance les dégâts une seconde fois et garde le meilleur total (Brutal Attack)",
+    "roll the weapon's dice a second time and keep the better total (Savage Attacker)": "lance les dés de l’arme une seconde fois et garde le meilleur total (Savage Attacker)",
+    "reroll the lowest damage die once and keep the new roll (Piercer)": "relance une fois le dé de dégâts le plus bas et garde le nouveau résultat (Piercer)",
+    "reroll up to {dice} of the damage dice and keep the new rolls (Empowered Spell)": "relance jusqu’à {dice} des dés de dégâts et garde les nouveaux résultats (Empowered Spell)",
     "Could not send your answer.": "Impossible d’envoyer ta réponse.",
     "If nobody answers, the attack is taken in": "Si personne ne répond, l’attaque est portée dans",
     "Take {name}'s opportunity attack for them, as the clock would.": "Porter l’attaque d’opportunité de {name} à sa place, comme le ferait le chronomètre.",
@@ -11069,26 +11092,13 @@
     "{walker} is moving into {name}'s reach. {name} is deciding whether to take an opportunity attack.": "{walker} entre dans l’allonge de {name}. {name} décide s’il faut porter une attaque d’opportunité.",
     "{walker} is moving within {name}'s reach. {name} is deciding whether to take an opportunity attack.": "{walker} se déplace dans l’allonge de {name}. {name} décide s’il faut porter une attaque d’opportunité.",
     "{walker} is moving away from {name}'s echo. {name} is deciding whether to take an opportunity attack.": "{walker} s’éloigne de l’écho de {name}. {name} décide s’il faut porter une attaque d’opportunité.",
-    "an object": "un objet",
-    "Before you enter your dice: {steps}.": "Avant de saisir tes dés : {steps}.",
     "then": "puis",
-    "opportunity attack": "attaque d’opportunité",
-    "half on a miss": "moitié sur un raté",
-    "someone unseen": "quelqu’un hors de vue",
     "Cast at {target}": "Lancer sur {target}",
     "Cast {spell} at {target}. Your reaction is spent until your next turn.": "Lancer {spell} sur {target}. Ta réaction est dépensée jusqu’à ton prochain tour.",
     "{walker} is moving out of your reach with {rider} on its back. Cast {spell} as your opportunity attack (War Caster), and at which of them? It uses your reaction.": "{walker} sort de ton allonge avec {rider} sur son dos. Lancer {spell} en attaque d’opportunité (Mage de guerre), et sur lequel des deux ? Cela utilise ta réaction.",
     "{walker} is moving into your reach with {rider} on its back. Cast {spell} as your opportunity attack (War Caster), and at which of them? It uses your reaction.": "{walker} entre dans ton allonge avec {rider} sur son dos. Lancer {spell} en attaque d’opportunité (Mage de guerre), et sur lequel des deux ? Cela utilise ta réaction.",
     "{walker} is moving within your reach with {rider} on its back. Cast {spell} as your opportunity attack (War Caster), and at which of them? It uses your reaction.": "{walker} se déplace dans ton allonge avec {rider} sur son dos. Lancer {spell} en attaque d’opportunité (Mage de guerre), et sur lequel des deux ? Cela utilise ta réaction.",
     "{walker} is moving away from your echo with {rider} on its back. Cast {spell} as your opportunity attack (War Caster), and at which of them? It uses your reaction.": "{walker} s’éloigne de ton écho avec {rider} sur son dos. Lancer {spell} en attaque d’opportunité (Mage de guerre), et sur lequel des deux ? Cela utilise ta réaction.",
-    "{used} attack against {target}": "{used} : attaque contre {target}",
-    "{used} damage against {target}": "{used} : dégâts contre {target}",
-    "{used} half damage against {target}": "{used} : demi-dégâts contre {target}",
-    "reroll any die of {below} or less once (Great Weapon Fighting)": "relance une fois tout dé de {below} ou moins (Great Weapon Fighting)",
-    "roll the damage a second time and keep the better total (Brutal Attack)": "lance les dégâts une seconde fois et garde le meilleur total (Brutal Attack)",
-    "roll the weapon's dice a second time and keep the better total (Savage Attacker)": "lance les dés de l’arme une seconde fois et garde le meilleur total (Savage Attacker)",
-    "reroll the lowest damage die once and keep the new roll (Piercer)": "relance une fois le dé de dégâts le plus bas et garde le nouveau résultat (Piercer)",
-    "reroll up to {dice} of the damage dice and keep the new rolls (Empowered Spell)": "relance jusqu’à {dice} des dés de dégâts et garde les nouveaux résultats (Empowered Spell)",
     "That is a lot of new voices at once. Try again in a few minutes.": "Cela fait beaucoup de nouvelles voix d’un coup. Réessaie dans quelques minutes.",
     "Unknown voice.": "Voix inconnue.",
     "Narration is switched off on this server.": "La narration est désactivée sur ce serveur.",
@@ -11535,6 +11545,33 @@
     },
     "rider": {
       "roll.note": "effet additionnel"
+    },
+    "second burn": {
+      "roll.note": "seconde brûlure"
+    },
+    "hurt": {
+      "roll.note": "blessé"
+    },
+    "red": {
+      "roll.note": "rouge"
+    },
+    "orange": {
+      "roll.note": "orange"
+    },
+    "yellow": {
+      "roll.note": "jaune"
+    },
+    "green": {
+      "roll.note": "vert"
+    },
+    "blue": {
+      "roll.note": "bleu"
+    },
+    "indigo": {
+      "roll.note": "indigo"
+    },
+    "violet": {
+      "roll.note": "violet"
     },
     "Hidden": {
       "quests.status.hidden": "Masquée"

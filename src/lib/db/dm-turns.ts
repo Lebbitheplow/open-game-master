@@ -5,7 +5,7 @@ import type { RollKind, RollVisibility } from "@/lib/db/rolls";
 import type { RollParts, RollSaid } from "@/lib/roll-parts";
 import { cardReason, makesWords, rollSentence, wordParts, type CardLine } from "@/lib/roll-words";
 import type { ContextTrace } from "@/lib/dm/context-budget";
-import { parkReasonFor, type ParkReason } from "@/lib/dice/held-rolls";
+import { parkReasonFor, readDiceChoices, type ParkReason } from "@/lib/dice/held-rolls";
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { AfterRollId, WatchPower } from "@/lib/dm/after-roll-table";
 import type { RollTag } from "@/lib/dice-script-logic";
@@ -702,13 +702,17 @@ export function dicePreferencesOf(campaignId: string, userId: string) {
   const settings = parseJson<{ dicePolicy?: string }>(campaign?.game_settings_json ?? null, {});
   const member = db
     .prepare(
-      `SELECT use_real_dice, hold_rolls FROM campaign_members WHERE campaign_id = ? AND user_id = ?`,
+      `SELECT use_real_dice, hold_rolls, dice_rolls_json FROM campaign_members WHERE campaign_id = ? AND user_id = ?`,
     )
-    .get(campaignId, userId) as { use_real_dice: number; hold_rolls: number } | undefined;
+    .get(campaignId, userId) as { use_real_dice: number; hold_rolls: number; dice_rolls_json: string | null } | undefined;
   return {
     dicePolicy: settings.dicePolicy ?? "digital_only",
     member: member
-      ? { useRealDice: Boolean(member.use_real_dice), holdRolls: Boolean(member.hold_rolls) }
+      ? {
+          useRealDice: Boolean(member.use_real_dice),
+          holdRolls: Boolean(member.hold_rolls),
+          diceRolls: member.dice_rolls_json ? readDiceChoices(parseJson<unknown>(member.dice_rolls_json, null)) : null,
+        }
       : null,
   };
 }
@@ -874,7 +878,7 @@ export function createPendingRoll(input: RollSaid<RollParts> & {
   // A roll parked for somebody with neither preference (a test, a caller
   // that parks by its own rule) is a held roll: the server throws it.
   const parkedFor =
-    input.parkedFor ?? parkReasonFor(preferences.dicePolicy, preferences.member) ?? "held";
+    input.parkedFor ?? parkReasonFor(preferences.dicePolicy, preferences.member, input.kind) ?? "held";
   getDatabase()
     .prepare(
       `

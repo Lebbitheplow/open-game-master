@@ -135,7 +135,7 @@ function HeaderAudioControl({
 //
 // Memoized: the table re-renders on every stream event, and the header
 // changes on almost none of them. SessionView hands it stable callbacks and
-// memoized voice, shake, narration and ambience objects so the memo holds.
+// memoized voice, myDice, narration and ambience objects so the memo holds.
 export const SessionHeader = memo(function SessionHeader({
   title,
   scene,
@@ -145,7 +145,7 @@ export const SessionHeader = memo(function SessionHeader({
   onToggleDice3d,
   onCustomizeDice,
   onRollDice,
-  shake,
+  myDice,
   ttsEnabled,
   narration,
   ambienceEnabled,
@@ -170,8 +170,10 @@ export const SessionHeader = memo(function SessionHeader({
   onCustomizeDice: () => void;
   // Opens the dice tray: loose dice, rolled for the table or in secret.
   onRollDice: () => void;
-  // Shake to roll, offered only where the device can be shaken.
-  shake: { supported: boolean; on: boolean; onToggle: () => void };
+  // Who rolls this player's dice (server, digital or physical dice): the
+  // choice as it stands and the way to its picker. Null for a member with no
+  // character of their own at the table, who has no dice to choose.
+  myDice: { label: string; onOpen: () => void } | null;
   // Narration audio only exists on a table with TTS on; the control is
   // withheld, not disabled, when it is off.
   ttsEnabled: boolean;
@@ -244,8 +246,8 @@ export const SessionHeader = memo(function SessionHeader({
         <div className="session-cluster">
         <VoiceDock {...voice} />
         {/* The dice menu: the dice tray (open or secret rolls) first, then
-            the 3D animation switch, the player's own dice, and shake to
-            roll on a phone. */}
+            who rolls the player's dice, the 3D animation switch, and the
+            look of their dice. */}
         <DropdownMenu.Root>
           <Tooltip content={t("Dice")} side="bottom">
             <DropdownMenu.Trigger asChild>
@@ -268,6 +270,15 @@ export const SessionHeader = memo(function SessionHeader({
                   <span className="session-menu-hint">{t("For the table, or in secret")}</span>
                 </span>
               </DropdownMenu.Item>
+              {myDice ? (
+                <DropdownMenu.Item className={diceItem} onSelect={myDice.onOpen} data-my-dice-menu="">
+                  <GameIcon icon={{ kind: "glyph", key: "die-d6" }} size="size-6" />
+                  <span>
+                    {t("Who rolls my dice")}
+                    <span className="session-menu-hint">{myDice.label}</span>
+                  </span>
+                </DropdownMenu.Item>
+              ) : null}
               <DropdownMenu.Separator className="my-1 h-px bg-stone-700/60" />
               <DropdownMenu.CheckboxItem
                 checked={dice3d}
@@ -281,20 +292,6 @@ export const SessionHeader = memo(function SessionHeader({
                 </span>
                 {t("3D dice animation")}
               </DropdownMenu.CheckboxItem>
-              {shake.supported ? (
-                <DropdownMenu.CheckboxItem
-                  checked={shake.on}
-                  onCheckedChange={shake.onToggle}
-                  className={diceItem}
-                >
-                  <span className="flex size-4 items-center justify-center">
-                    <DropdownMenu.ItemIndicator>
-                      <Check className="size-3.5 text-amber-300" />
-                    </DropdownMenu.ItemIndicator>
-                  </span>
-                  {t("Shake to roll")}
-                </DropdownMenu.CheckboxItem>
-              ) : null}
               <DropdownMenu.Separator className="my-1 h-px bg-stone-700/60" />
               <DropdownMenu.Item className={diceItem} onSelect={onCustomizeDice}>
                 <GameIcon icon={{ kind: "glyph", key: "die-d20" }} size="size-6" />

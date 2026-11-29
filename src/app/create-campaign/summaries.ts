@@ -28,7 +28,7 @@ export function characterSummary(t: Translate, draft: CampaignDraft): string {
   return [
     ({ "average": t("average hit points"), "rolled": t("rolled hit points"), "max": t("maximum hit points") } as Record<string, string>)[draft.hpMethod] ?? String(draft.hpMethod),
     draft.startingWealth === "equipment" ? t("starting kit") : t("rolled gold"),
-    draft.dicePolicy === "digital_only" ? t("digital dice") : t("real dice allowed"),
+    draft.dicePolicy === "digital_only" ? t("no physical dice") : t("physical dice allowed"),
     draft.multiclassingEnabled ? t("multiclassing on") : t("multiclassing off"),
   ].join(" · ");
 }

@@ -11,7 +11,9 @@ import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePane
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { familyIconPath } from "@/lib/icons";
-import { characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { enemyFace } from "@/lib/enemy-face-logic";
+import { sheetFormFace } from "@/lib/form-face-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { regeneratingNote } from "@/lib/battlemap/regeneration-notes";
@@ -64,8 +66,9 @@ export function EncounterPanel({
     return [...byKey.entries()].map(([key, members]) => ({ key, members }));
   }, [encounter.enemies]);
 
-  // Faces for the order, by the same rule the board uses: own portrait, then
-  // the plate, then the class emblem (docs/visual-overhaul-plan.md 5.1).
+  // Faces for the order, by the same rule the board uses: the form a
+  // character is in (Wild Shape, Polymorph), else own portrait, then the
+  // plate, then the class emblem (docs/visual-overhaul-plan.md 5.1).
   const faceOf = useMemo<FaceLookup>(() => {
     const sheetsById = new Map((sheets ?? []).map((sheet) => [sheet.id, sheet]));
     const enemiesById = new Map(encounter.enemies.map((enemy) => [enemy.id, enemy]));
@@ -73,14 +76,14 @@ export function EncounterPanel({
       const sheet = sheetsById.get(entry.id);
       if (sheet) {
         return [
-          sheet.portrait?.url,
+          sheetFormFace(sheet, genre) ?? sheet.portrait?.url,
           characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }),
           familyIconPath(`class-${sheet.class}`),
         ];
       }
       const enemy = enemiesById.get(entry.id);
       if (enemy) {
-        return [monsterPlaceholder(enemy.type, { cr: enemy.cr, genre, seed: enemy.name, slug: enemy.slug, name: enemy.name, race: enemy.race, gender: enemy.gender })];
+        return [enemyFace(enemy, genre)];
       }
       return entry.kind === "npc" ? [entry.face, npcPlaceholder(null, entry.name)] : [];
     };
@@ -201,6 +204,7 @@ export function EncounterPanel({
                     seed={group.members[0].name}
                     slug={group.members[0].slug}
                     name={group.members[0].name}
+                    art={enemyFace(group.members[0], genre)}
                     size="size-6"
                     className={cn("rounded-full", !standing.length && "grayscale")}
                   />
@@ -230,6 +234,7 @@ export function EncounterPanel({
           return (
             <li
               key={enemy.id}
+              data-enemy-row={enemy.id}
               className={cn(
                 "animate-fade-up rounded-md border border-stone-800 bg-stone-950/60 px-2 py-1.5 transition-[color,background-color,border-color,opacity] duration-[260ms] ease-settle hover:border-stone-700",
                 out && "opacity-60",
@@ -251,6 +256,10 @@ export function EncounterPanel({
                     seed={enemy.name}
                     slug={enemy.slug}
                     name={enemy.name}
+                    // The face every other screen draws of this enemy: this
+                    // row drew its stat block's plate whatever its race, its
+                    // Cast portrait or a reveal said (enemy-face-logic.ts).
+                    art={enemyFace(enemy, genre)}
                     size="size-8"
                     className={cn("rounded-full", out && "grayscale")}
                   />

@@ -5,6 +5,7 @@
 // take_action escape comes here when the escaper holds no grapple
 // (src/lib/dm/grapple.ts).
 
+import { saveSaid } from "@/lib/roll-parts";
 import { dmRoll } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -68,7 +69,7 @@ export function enemySpellEscape(campaign: Campaign, turn: DmTurn, enemy: Encoun
   saveEncounter(encounter);
   const mod = Math.max(...hold.abilities.map((ability) => Math.floor(((enemy.stats.abilities?.[ability] ?? 10) - 10) / 2)));
   const saved = hold.save
-    ? rollEnemySave(campaign.id, enemy, hold.save, hold.dc, { magical: true, resist: true, against: hold.name, record: { turn, detail: `${enemy.displayName}: ${hold.save.toUpperCase()} save against ${hold.spell}` } })
+    ? rollEnemySave(campaign.id, enemy, hold.save, hold.dc, { magical: true, resist: true, against: hold.name, record: { turn, save: saveSaid("against", hold.spell) } })
     : null;
   const total = saved ? (saved.total ?? 0) : dmRoll(campaign.id, turn, "ability_check", `${enemy.displayName}: breaking free of ${hold.spell}`, d20Expression(mod)).total;
   const escaped = saved ? saved.success : total >= hold.dc;
@@ -102,7 +103,7 @@ export function characterSpellEscape(
   }
   spend();
   if (hold.save) {
-    const save = rollCharacterSave(campaign, turn, sheet, hold.save, hold.dc, `${hold.save.toUpperCase()} save against ${hold.spell}`, { magical: true });
+    const save = rollCharacterSave(campaign, turn, sheet, hold.save, hold.dc, saveSaid("against", hold.spell), { magical: true });
     if (save.success) {
       const fresh = getSheetById(sheet.id) ?? sheet;
       const cleared = removeConditions(fresh.conditions, fresh.conditionMeta, [hold.name]);

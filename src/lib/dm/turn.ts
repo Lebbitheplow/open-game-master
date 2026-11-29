@@ -250,6 +250,7 @@ import { renderVariantRules } from "@/lib/dm/rules-logic";
 import { storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
+import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
@@ -506,6 +507,8 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
   const enemies = listEnemies(encounter.id);
   const due = enemiesOwedTurn(encounter);
   const board = getBattleMapForEncounter(encounter.id);
+  // For the line of an enemy the genre draws in disguise (reveal-tools.ts).
+  const genre = getCampaignById(campaignId)?.genre;
   const lair = encounter.legendary.lair ? legendaryLairLines(enemies) : [];
   // The bonus swing the acting hero's Attack action earned (issue 966): told
   // here, the turn's end waits for it rather than the narration's say-so.
@@ -596,6 +599,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       // A rider is carried: its movement is its mount's, told on the pair's line.
       ...(enemy.ridesEnemyId ? {} : enemyMoving(encounter, enemy, board)),
       ...pairNote(enemies, enemy),
+      ...(genre ? disguiseNote({ genre }, enemy) : {}),
     })),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
@@ -2270,6 +2274,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at a reply that was only the model's plan, not narration (the
   // reader's aside claims: src/lib/dm/claims-logic.ts).
   let planNudged = false;
+  // One shot at a reply that wrote a roll as text and called nothing
+  // (writtenRollCorrection).
+  let rollTextNudged = false;
   // One shot at a reply that wrote the story arc's bookkeeping instead of
   // making the calls it stands for (arcBookkeepingPrompt, issue 941).
   let arcNudged = false;
@@ -2930,6 +2937,22 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     if (!needsFollowUp) {
       saveDmTurn(turn);
+      // A roll written as text ("[roll:...]") with no call beside it was a
+      // roll the model meant and never made: the marker was cut, and the
+      // turn went on to narrate the check with no dice (Qwen3.6-35B, asked
+      // "Roll for a perception check"). Sent back once while its tools are
+      // still open, to make the roll; whatever it told beside the marker is
+      // held back for the telling that follows the dice.
+      if (!finalCall && !rollTextNudged && !toolCalls.length && turn.callIndex < MAX_MODEL_CALLS - 1 && withoutRollMarkers(replyText) !== replyText) {
+        rollTextNudged = true;
+        if (narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
+          holdBack();
+        }
+        turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
+        turn.conversation.push({ role: "user", content: WRITTEN_ROLL_CORRECTION });
+        saveDmTurn(turn);
+        continue;
+      }
       // A note to itself ("I will set the landing first") is not narration
       // and ends nothing; none of it was kept. Send the model once to do
       // what it planned and narrate. A model that plans again keeps no
@@ -4038,6 +4061,11 @@ function planCorrection(toolsClosed: boolean): string {
       : "Do it now: call the tools the scene needs, then narrate the moment to the players"
   }, ending on what they decide next. Never describe your own next steps to the table.`;
 }
+
+// Sent once a turn when a reply wrote a roll as text and made no call. It
+// leaves the choice to the model: a moment that needs no dice is narrated.
+export const WRITTEN_ROLL_CORRECTION =
+  "[System] That reply wrote a roll as text, which rolls nothing and was deleted. If the moment needs dice, call request_roll (or the check tool that fits) now and narrate from its result; if it needs none, narrate it.";
 
 async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false) {
   const { campaign, sheets } = context;

@@ -1,6 +1,7 @@
 "use client";
 
 import { Dices, Loader2, Smartphone, Sparkles } from "lucide-react";
+import { ThrowDie } from "@/components/dice/ThrowDie";
 import { useEffect, useRef, useState } from "react";
 import type { CampaignMember } from "@/lib/campaign-types";
 import { cn } from "@/lib/cn";
@@ -37,11 +38,12 @@ const SUBMIT_BUTTON = cn(
   "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none",
 );
 
-// A parked roll. For a physical-dice player the roller enters each die; for
-// a player who holds their own rolls (shake to roll) the card waits for a
-// shake or a tap and the server rolls. Everyone else sees a waiting card.
-// The roller can always fall back to a digital roll; the owner can too once
-// the card has sat unanswered for a few minutes.
+// A parked roll. For a roll on physical dice the roller enters each die; for
+// one on digital dice the card waits for the roller to roll it on screen (the
+// Roll button, a throw of the die, a shake of the phone) and the server draws
+// the numbers. Everyone else sees a waiting card. The roller can always hand
+// a physical roll to the server; whoever runs the story can too once the card
+// has sat unanswered for a few minutes.
 //
 // The presentation is the violet skill-check card (SkillCheckCard.tsx,
 // docs/visual-overhaul-plan.md 5.4): the halo breathes while the roll is
@@ -78,12 +80,18 @@ export function PendingRollCard({
   const [mountedAt] = useState(() => Date.now());
 
   const mine = pending.userId === meUserId;
-  // Held without real dice: no faces to type, the whole roll is digital
-  // and released by the roller (a shake here, a tap anywhere).
+  // Digital dice: no faces to type, the roller releases the roll and the
+  // server throws it. The card says which kind it was parked for (a player
+  // may roll their initiative on screen and their attacks with dice in
+  // hand); a card from before it did is read from the roller's own flags.
   const roller = members.find((member) => member.userId === pending.userId);
-  // A roll waiting on Portent is the server's to throw, as a held roll is.
+  // A roll waiting on Portent is the server's to throw, as a digital one is.
   const foretelling = pending.parkedFor === "foretold";
-  const heldOnly = foretelling || Boolean(roller?.holdRolls && !roller?.useRealDice);
+  const heldOnly =
+    foretelling ||
+    (pending.parkedFor === "held" || pending.parkedFor === "real_dice"
+      ? pending.parkedFor === "held"
+      : Boolean(roller?.holdRolls && !roller?.useRealDice));
   const shakeOn = useShakeToRoll();
   const [canShake] = useState(() => supportsShake());
   const shakeActive = mine && shakeOn && canShake;
@@ -240,14 +248,6 @@ export function PendingRollCard({
     }
   }
 
-  async function stopHolding() {
-    await fetch(`/api/campaigns/${campaignId}/members/me`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ holdRolls: false }),
-    }).catch(() => undefined);
-  }
-
   // What the card is about, for its head: the kind, the DC the table was
   // sent, and the ability behind a skill ("Athletics" is Strength).
   const title = rollKindLabel(t, pending.kind);
@@ -267,7 +267,7 @@ export function PendingRollCard({
           <CheckDie state="waiting" sides={faces[0] ?? 20} size="size-7" />
           <span className="min-w-0">
             {t("Waiting for {name} to roll {expr}", { name: character?.name ?? t("Someone"), expr: pending.expression })}
-            {heldOnly ? "" : t(" with real dice")}
+            {heldOnly ? "" : t(" with physical dice")}
           </span>
         </span>
         {steersStory && stale ? (
@@ -277,7 +277,7 @@ export function PendingRollCard({
             onClick={() => submit({ fallback: "digital" })}
             className="motion-press shrink-0 font-medium underline decoration-dotted underline-offset-2 disabled:opacity-50"
           >
-            {t("Roll digitally")}
+            {t("Roll it for them")}
           </button>
         ) : null}
       </CheckFrame>
@@ -287,8 +287,13 @@ export function PendingRollCard({
   return (
     <CheckFrame className="mb-2 animate-fade-up px-3 py-2.5">
       <div className="flex flex-wrap items-start gap-3">
-        {/* The die: resting under its halo, tumbling once the roll is sent. */}
-        <CheckDie state={busy ? "waiting" : "idle"} sides={faces[0] ?? 20} halo={!busy} />
+        {/* The die: resting under its halo, tumbling once the roll is sent.
+            On digital dice it is the player's to pick up and throw. */}
+        {heldOnly ? (
+          <ThrowDie sides={faces[0] ?? 20} busy={busy} onThrow={() => void submit({ fallback: "digital" })} />
+        ) : (
+          <CheckDie state={busy ? "waiting" : "idle"} sides={faces[0] ?? 20} halo={!busy} />
+        )}
         <div className="min-w-0 flex-1 basis-52">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="check-well px-2 py-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.08em]">
@@ -355,34 +360,19 @@ export function PendingRollCard({
             <p className="check-dim mt-0.5 text-xs">{advantageNote}</p>
           ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-3">
-            {shakeActive ? (
-              <span className="flex items-center gap-2 text-sm">
-                <Smartphone className="size-5 animate-bounce" style={{ color: "var(--check-vine)" }} />
-                {t("Shake to roll {summary}", { summary: diceSummary })}
-              </span>
-            ) : foretelling ? null : (
-              <span className="text-xs">
-                {t("Your rolls wait for you")}{canShake ? "" : t(" (shake to roll is on on your phone)")}.
-              </span>
-            )}
             <button
               type="button"
+              data-roll-digital=""
               disabled={busy}
               onClick={() => submit({ fallback: "digital" })}
-              className={SUBMIT_BUTTON}
+              className={cn(SUBMIT_BUTTON, "min-h-10 px-4 sm:min-h-9")}
             >
-              {busy ? <Loader2 className="size-4 animate-spin" /> : t("Roll now")}
+              {busy ? <Loader2 className="size-4 animate-spin" /> : t("Roll {summary}", { summary: diceSummary || pending.expression })}
             </button>
-            {!shakeActive && !foretelling ? (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void stopHolding()}
-                className="check-dim text-xs hover:underline disabled:opacity-50"
-              >
-                {t("Stop holding my rolls")}
-              </button>
-            ) : null}
+            <span className="check-dim flex min-w-0 items-center gap-1.5 text-xs">
+              {shakeActive ? <Smartphone className="size-4 shrink-0 animate-bounce" style={{ color: "var(--check-vine)" }} /> : null}
+              {shakeActive ? t("Or throw the die, or shake your phone.") : t("Or pick up the die and throw it.")}
+            </span>
           </div>
           {error ? <p className="mt-1.5 text-xs text-red-400">{error}</p> : null}
         </>
@@ -406,7 +396,7 @@ export function PendingRollCard({
         : null}
       {!heldOnly && shakeActive ? (
         <p className="check-dim mt-0.5 flex items-center gap-1.5 text-xs">
-          <Smartphone className="size-3.5" /> {t("Or shake to roll it digitally.")}
+          <Smartphone className="size-3.5" /> {t("Or shake your phone, and the server rolls it.")}
         </p>
       ) : null}
 
@@ -427,7 +417,7 @@ export function PendingRollCard({
           onClick={() => submit({ fallback: "digital" })}
           className="check-dim text-xs hover:underline disabled:opacity-50"
         >
-          {t("Roll digitally instead")}
+          {t("Let the server roll it")}
         </button>
       </div>
       )}

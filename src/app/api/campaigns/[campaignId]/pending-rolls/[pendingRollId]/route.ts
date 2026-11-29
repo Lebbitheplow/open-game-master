@@ -120,10 +120,10 @@ export async function POST(
   // released, never chosen: the server throws it.
   if (submitted.some((entry) => entry !== "digital")) {
     const preferences = dicePreferencesOf(campaignId, pending.userId);
-    if (!mayTypeFaces(pending.parkedFor, preferences.dicePolicy, preferences.member)) {
+    if (!mayTypeFaces(pending.parkedFor, preferences.dicePolicy, preferences.member, pending.kind)) {
       return Response.json(
         {
-          error: t("This roll is thrown by the server: release it to roll, since typed dice count only for a player rolling real dice at a table that allows them."),
+          error: t("This roll is thrown by the server: release it to roll, since typed dice count only for a roll on physical dice at a table that allows them."),
         },
         { status: 403 },
       );

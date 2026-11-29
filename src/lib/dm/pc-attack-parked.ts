@@ -145,7 +145,7 @@ function parkDamage(pending: PendingRoll, scene: SwingScene, record: AttackRecor
   // there for a player with dice in hand. A held roll is thrown by the server
   // and has no dice to reroll.
   const { dicePolicy, member } = dicePreferencesOf(pending.campaignId, pending.userId);
-  const steps = parkReasonFor(dicePolicy, member) === "real_dice" ? diceSteps(ask) : [];
+  const steps = parkReasonFor(dicePolicy, member, "damage") === "real_dice" ? diceSteps(ask) : [];
   const damagePending = createPendingRoll({
     campaignId: pending.campaignId,
     turnId: pending.turnId,

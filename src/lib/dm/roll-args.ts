@@ -6,7 +6,7 @@ import { z } from "zod";
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import { dcForDifficulty, normalizeDifficulty } from "@/lib/srd/dc";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
-import { CHECK_ABOUT, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
+import { CHECK_ABOUT, CHECK_LIGHTS, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { fittedText } from "@/lib/dm/fitted-text";
 
@@ -20,6 +20,9 @@ export const CHECK_KEY_FIELDS = {
   creature: z.string().trim().max(40).optional(),
   terrain: z.enum([...NATURAL_TERRAINS, NONE]).optional(),
   by: z.enum([...CHECK_SENSES, NONE]).optional(),
+  // The light on what a check by sight looks at, where it differs from the
+  // roller's own (place-light.ts rollerLight).
+  seenIn: z.enum(CHECK_LIGHTS).optional(),
 };
 
 export const rollArgsSchema = z.object({

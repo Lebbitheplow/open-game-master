@@ -402,16 +402,31 @@ reach the same two engine actions, `set_ambience` and `play_sting`. Sound
 ducks automatically while narration is being read aloud, and a cue with no
 file on the server is silence, named as such in the panel.
 
-## Physical and Bluetooth dice
+## Server, digital and physical dice
 
-Nothing to configure server-side: dice sources are a per-player, per-browser
-choice that appears once the campaign's dice policy allows real dice and the
-player opts in (Party tab, next to the real-dice toggle). Real dice cover a
-player's attacks and damage, initiative, and the checks and saves the GM asks
-for; death saves, concentration and the saves a spell, trap or monster forces
-are rolled by the table.
+Nothing to configure server-side. Each player chooses who rolls their
+character's dice at a table, under **Who rolls my dice** in the table's Dice
+menu (and on their party card, and in the lobby):
 
-For each die shape (d4 through d20, plus the d100) a player picks one of:
+- **Server dice** (the default): the server rolls for them the moment a roll
+  is called.
+- **Digital dice**: the roll waits for the player on a card, and they roll it
+  on screen: the Roll button, a throw of the die (drag it and let go), or a
+  shake of the phone. The server still draws every number, so no dice policy
+  gates it.
+- **Physical dice**: the player rolls real dice and enters the result, or a
+  Bluetooth die reports it. Offered where the campaign's dice policy allows
+  physical dice, since the game then believes what the player enters.
+- **By roll type**: one of the three for each kind of roll: initiative,
+  attacks and their damage, ability checks, saving throws, and healing and
+  other dice.
+
+Physical dice cover a player's attacks and damage, initiative, and every check
+and save their character makes; a roll that comes between the GM's moves, such
+as a death save as a turn begins, may be rolled for them.
+
+A player on physical dice also picks, for each die shape (d4 through d20, plus
+the d100), one of:
 
 - **Typed**: roll a physical die and enter the number; the GM turn stays
   parked until the table's dice are in.

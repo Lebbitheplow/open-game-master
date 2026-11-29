@@ -21,7 +21,7 @@ import { lashOut } from "@/lib/dm/confusion";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf } from "@/lib/dm/combatant";
 import { sheetSpellAuthors } from "@/lib/dm/spell-authors";
-import { dmRoll, rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { dmRoll, rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, listEnemies, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -43,7 +43,7 @@ import { healDeathHook } from "@/lib/dm/death";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castParts, foeTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor } from "@/lib/dm/acting-party";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
@@ -124,10 +124,10 @@ function auraHits(campaign: Campaign, encounter: Encounter, enemy: EncounterEnem
       const dice = ring.perSlotLevel ? addDice(ring.dice, ring.perSlotLevel, Math.max(0, slot - ring.baseLevel)) : ring.dice;
       const save = rollEnemySave(campaign.id, live, ring.save, dc, {
         magical: true,
-        record: { detail: `${live.displayName}: ${ring.save.toUpperCase()} save against ${aura.name}` },
+        record: { save: saveSaid("against", aura.name) },
       });
       // Each creature's damage is its own roll, and its own card.
-      const rolled = rollCard(campaign, null, caster.id, "damage", rollAgainst(aura.name, live.displayName), dice, sheetAttacker(caster)).total;
+      const rolled = wordedCard(campaign, null, caster.id, "damage", castParts(aura.name, foeTarget(live)), dice, sheetAttacker(caster)).total;
       const amount = save.success ? (ring.halfOnSave ? Math.floor(rolled / 2) : 0) : rolled;
       lines.push(
         `${live.displayName} starts its turn in ${caster.name}'s ${aura.name}: ${ring.save.toUpperCase()} save ${save.success ? "made" : "failed"} (DC ${dc}).`,
@@ -163,8 +163,8 @@ function characterAuraHits(campaign: Campaign, encounter: Encounter, target: Cha
       const dice = ring.perSlotLevel ? addDice(ring.dice, ring.perSlotLevel, Math.max(0, slot - ring.baseLevel)) : ring.dice;
       const turn = openStandInTurn(campaign.id);
       try {
-        const save = rollCharacterSave(campaign, turn, live, ring.save, dc, `${ring.save.toUpperCase()} save against ${aura.name}`, { magical: true });
-        const rolled = rollCard(campaign, turn, live.id, "damage", rollAgainst(aura.name, live.name), dice, sheetAttacker(caster)).total;
+        const save = rollCharacterSave(campaign, turn, live, ring.save, dc, saveSaid("against", aura.name), { magical: true });
+        const rolled = wordedCard(campaign, turn, live.id, "damage", castParts(aura.name, sheetTarget(live)), dice, sheetAttacker(caster)).total;
         const amount = save.success ? (ring.halfOnSave ? Math.floor(rolled / 2) : 0) : rolled;
         lines.push(`${live.name} starts their turn in ${caster.name}'s ${aura.name}: ${ring.save.toUpperCase()} save ${save.success ? "made" : "failed"} (DC ${dc}).`);
         if (amount > 0) {
@@ -256,7 +256,7 @@ function turnStartDamage(campaign: Campaign, encounter: Encounter, enemy: Encoun
       const save = rollEnemySave(campaign.id, live, hold.save, hold.dc, {
         magical: true,
         against: hold.held,
-        record: { detail: `${live.displayName}: ${hold.save.toUpperCase()} save against ${hold.spell}` },
+        record: { save: saveSaid("against", hold.spell) },
       });
       if (save.success) {
         const cleared = withoutHold(live.conditions, live.conditionMeta as ConditionMetaMap, hold.tag);
@@ -265,7 +265,7 @@ function turnStartDamage(campaign: Campaign, encounter: Encounter, enemy: Encoun
         continue;
       }
     }
-    const rolled = rollCard(campaign, null, hold.casterSheetId, "damage", rollAgainst(hold.spell, live.displayName), hold.dice, hold.attacker).total;
+    const rolled = wordedCard(campaign, null, hold.casterSheetId, "damage", castParts(hold.spell, foeTarget(live)), hold.dice, hold.attacker).total;
     lines.push(withActor(hold.casterSheetId ? { kind: "sheet", ref: hold.casterSheetId } : null, () => hurtEnemy(campaign, encounter, live, rolled, hold.type, hold.spell)));
     lines.push(...runningSpellKill(campaign, encounter, live, hold.casterSheetId, { spell: hold.spell }));
   }
@@ -286,7 +286,7 @@ function characterTurnStartDamage(campaign: Campaign, sheet: CharacterSheet, lin
         return;
       }
       if (!hold.noSave && hold.save) {
-        const save = rollCharacterSave(campaign, turn, live, hold.save, hold.dc, `${hold.save.toUpperCase()} save against ${hold.spell}`, { magical: true });
+        const save = rollCharacterSave(campaign, turn, live, hold.save, hold.dc, saveSaid("against", hold.spell), { magical: true });
         if (save.success) {
           const cleared = withoutHold(live.conditions, live.conditionMeta as ConditionMetaMap, hold.tag);
           patchSheetAudited(campaign.id, live.id, { conditions: cleared.conditions, conditionMeta: cleared.meta }, {
@@ -298,7 +298,7 @@ function characterTurnStartDamage(campaign: Campaign, sheet: CharacterSheet, lin
           continue;
         }
       }
-      const amount = rollCard(campaign, turn, live.id, "damage", rollAgainst(hold.spell, live.name), hold.dice, hold.attacker).total;
+      const amount = wordedCard(campaign, turn, live.id, "damage", castParts(hold.spell, sheetTarget(live)), hold.dice, hold.attacker).total;
       applyPcDamage(campaign, turn.id, live, { amount, type: hold.type, magical: true, spell: true, reason: hold.spell });
       lines.push(`${live.name} takes ${amount} ${hold.type} damage from ${hold.spell}.`);
     }
@@ -398,7 +398,7 @@ function curseOfWill(campaign: Campaign, enemy: EncounterEnemy, lines: string[])
     return;
   }
   const dc = spellSaveDcFor(caster, "Bestow Curse") ?? 13;
-  const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, record: { detail: `${enemy.displayName}: WIS save against Bestow Curse` } });
+  const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, record: { save: saveSaid("against", "Bestow Curse") } });
   if (save.success || enemy.conditions.includes("dazed")) {
     return;
   }

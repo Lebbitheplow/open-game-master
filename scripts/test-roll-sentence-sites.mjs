@@ -18,10 +18,13 @@
 // "Hands words to a door" is read from the syntax tree, and is one of:
 //
 //   - a `detail` in what is handed to recordRoll, createPendingRoll,
-//     rollCharacterD20, rollCharacterDice or parkHeldCall;
+//     rollCharacterD20, rollCharacterDice or parkHeldCall, written there or
+//     in a literal spread into it (a door that takes parts or a sentence);
 //   - a `record: { detail }` option, in any call (a creature's forced save);
 //   - the words handed by position to rollCard, secretRoll, dmRoll,
 //     castersDamage, rollOwnDice or rollOwnDiceStored;
+//   - what is handed to rollCharacterSave in the place of its sentence,
+//     unless it is a call to saveSaid, which says the save in fields;
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -44,7 +47,9 @@
 // neither list: the helper is counted where it hands the words on, and the
 // file is held like any other that writes no sentence to a door.
 //
-// And everywhere: a note written as typed (`notes: [{ typed: ... }]`) with
+// And everywhere: what a person named in their own words (`namedUsed(...)`)
+// with words in the code, which is a phrase of a sentence put where a name
+// goes; and a note written as typed (`notes: [{ typed: ... }]`) with
 // words in the code. A typed note is what a person or the model typed, so it holds a
 // value handed in; words the engine writes are one of its own notes, by
 // their id (src/lib/roll-words.ts ROLL_NOTES).
@@ -73,6 +78,10 @@ const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-p
 const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall"]);
 // Doors handed the words by position.
 const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+// A door handed, at one place, a sentence or what its site says of the roll
+// in fields: a call to the builder of those fields is fields, and anything
+// else there is counted as a sentence (one held in a variable too).
+const BY_SAID = { rollCharacterSave: { at: 5, fields: "saveSaid" } };
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
@@ -91,9 +100,17 @@ function walk(dir, out = []) {
 
 const named = (property) => (property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) ? property.name.text : null);
 const says = (literal, name) => literal.properties.some((property) => named(property) === name);
+// The same, and in a literal spread into it, whichever arm of a choice it is
+// in: `...(parts ? { parts } : { detail })`, as a door that takes either
+// writes it.
+function saysWithin(literal, name) {
+  const arms = (node) => (ts.isParenthesizedExpression(node) ? arms(node.expression) : ts.isConditionalExpression(node) ? [...arms(node.whenTrue), ...arms(node.whenFalse)] : [node]);
+  return says(literal, name) || literal.properties.some((property) => ts.isSpreadAssignment(property) && arms(property.expression).some((arm) => ts.isObjectLiteralExpression(arm) && says(arm, name)));
+}
 
 const MOVED = new Set(Object.values(ledger.moved).flat());
 const typedByHand = [];
+const namedByHand = [];
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -124,6 +141,12 @@ function handedElsewhere(node) {
   const call = literal && ts.isObjectLiteralExpression(literal) ? literal.parent : null;
   return Boolean(call && ts.isCallExpression(call) && call.arguments.includes(literal) && ts.isIdentifier(call.expression) && OWN_REASON.has(call.expression.text));
 }
+// Whether a call hands such a door a sentence where it could hand fields.
+function handsSentence(node) {
+  const door = ts.isIdentifier(node.expression) ? BY_SAID[node.expression.text] : null;
+  const said = door ? node.arguments[door.at] : null;
+  return Boolean(said) && !(ts.isCallExpression(said) && ts.isIdentifier(said.expression) && said.expression.text === door.fields);
+}
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
 
 function sentencesIn(file, text, key) {
@@ -132,6 +155,11 @@ function sentencesIn(file, text, key) {
   let count = 0;
   const strict = MOVED.has(key);
   const visit = (node) => {
+    // What a person named in their own words (roll-parts.ts namedUsed), with
+    // words written in the code: a sentence's phrase put where a name goes.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "namedUsed" && node.arguments[0] && literalWords(node.arguments[0])) {
+      namedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
     // A typed note with the engine's words in it, in any file.
     if (ts.isPropertyAssignment(node) && named(node) === "typed" && literalWords(node.initializer) && inNotes(node)) {
       typedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
@@ -154,15 +182,21 @@ function sentencesIn(file, text, key) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text in BY_PLACE && node.arguments.length > BY_PLACE[node.expression.text]) {
         count += 1;
       }
+      if (ts.isCallExpression(node) && handsSentence(node)) {
+        count += 1;
+      }
       ts.forEachChild(node, visit);
       return;
     }
     if (ts.isCallExpression(node)) {
       const callee = ts.isIdentifier(node.expression) ? node.expression.text : null;
-      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && says(argument, "detail"))) {
+      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && saysWithin(argument, "detail"))) {
         count += 1;
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
+        count += 1;
+      }
+      if (handsSentence(node)) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {
@@ -231,6 +265,9 @@ if (ledger.total !== total) {
 }
 for (const where of typedByHand) {
   problems.push(`${where}: a typed note with words written in the code. A typed note holds what a person or the model typed; the engine's own words are a note of its own, by its id (src/lib/roll-words.ts ROLL_NOTES), so the dictionaries can find them.`);
+}
+for (const where of namedByHand) {
+  problems.push(`${where}: namedUsed with words written in the code. It holds what a GM or the model named in words of their own; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
 }
 assert.deepEqual(problems, [], problems.join("\n"));
 console.log(`test-roll-sentence-sites: ${movedFiles.size} files in ${Object.keys(ledger.moved).length} moved families, none writes a sentence; ${Object.keys(ledger.sites).length} files still do, ${total} times`);

@@ -1,5 +1,6 @@
 "use client";
 
+import { diceChoiceLabel } from "@/lib/dice/dice-choice-words";
 import { Bot, Check, Crown, Trash2, UserPlus, Users, Volume2, VolumeX } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -186,9 +187,9 @@ export function LobbyParty({
                         <VolumeX className="size-3" /> {t("muted")}
                       </SeatBadge>
                     ) : null}
-                    {member.useRealDice ? (
-                      <SeatBadge tip={t("Rolls physical dice: the GM waits for this player's attacks, damage, initiative and the checks and saves it asks for")}>
-                        {t("real dice")}
+                    {member.useRealDice || member.holdRolls ? (
+                      <SeatBadge tip={t("Rolls some or all of their own dice: the game waits for those rolls")}>
+                        {diceChoiceLabel(t, member, true)}
                       </SeatBadge>
                     ) : null}
                     {inPlay ? null : (

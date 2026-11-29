@@ -16,8 +16,8 @@ import type { RollAttacker, RollKind, RollSource } from "@/lib/db/rolls";
 import { rollExpression, type RollOptions, type RollResult } from "@/lib/dice";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { attackOn, rollAgainst, thrownOn, type Thrown } from "@/lib/roll-labels";
-import type { RollParts } from "@/lib/roll-parts";
+import { attackOn, thrownOn, type Thrown } from "@/lib/roll-labels";
+import { actionUsed, castParts, effectUsed, spellUsed, type NamedTarget, type RollParts, type WordedParts } from "@/lib/roll-parts";
 import { effectSource, gmSource } from "@/lib/roll-sources";
 
 // `turn` is the DM turn the card belongs to, when the site holds one; inside
@@ -80,6 +80,28 @@ export function rollCard(
     // Thrown here, on the server's dice.
     landing: null,
   });
+  return outcome;
+}
+
+// The same card for a roll that says its words in fields (issue #1064,
+// src/lib/roll-parts.ts): its site writes no sentence, and the door makes the
+// one it stores from the parts. An attack or damage roll, which always names
+// its roller.
+export function wordedCard(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  characterId: string | null,
+  kind: "attack" | "damage",
+  parts: WordedParts,
+  expression: string,
+  attacker: RollAttacker,
+  options: RollOptions = {},
+): RollResult {
+  const outcome = rollExpression(expression, undefined, options);
+  if (!outcome.terms.some((term) => term.kind === "dice")) {
+    return outcome;
+  }
+  recordRoll({ campaignId: campaign.id, characterId, requestedBy: "dm", kind, attacker, parts, result: outcome, turn, landing: null });
   return outcome;
 }
 
@@ -161,19 +183,26 @@ export function castDamage(
   turn: DmTurn | null,
   by: RollAttacker,
   spell: string | null | undefined,
-  on: { characterId?: string | null; name: string },
+  // A character, or a character's own creature.
+  on: NamedTarget,
   thrown: Dice,
 ): RollResult {
+  const characterId = on.kind === "sheet" ? (on.id ?? null) : null;
   if (by.kind !== "hazard") {
-    return rollCard(campaign, turn, on.characterId ?? null, "damage", rollAgainst(spell || "Effect", on.name), thrown.dice, by);
+    // A creature's use is its own action by the name its use gives, a spell
+    // it casts among them: the save it forces says it the same way
+    // (cast-at-player.ts), and so does an area it makes (aoe-damage.ts).
+    const used = !spell ? effectUsed("effect") : by.kind === "enemy" ? actionUsed({ name: spell }) : spellUsed(spell);
+    return wordedCard(campaign, turn, characterId, "damage", castParts(used, on), thrown.dice, by);
   }
   const note = spell && by.hazard !== "effect" ? spell : undefined;
-  return sourceDamage(campaign, turn, by, { characterId: on.characterId, names: [on.name] }, { ...thrown, note });
+  return sourceDamage(campaign, turn, by, { characterId, names: [on.name] }, { ...thrown, note });
 }
 
 // Later damage of a spell or feature (a curse's rider, a second burn),
 // rolled when whoever cast it may have left the table. While the character's
-// sheet is there it is their roll, worded as its site words it; a creature
+// sheet is there it is their roll, worded as its site words it: in fields
+// where its family has moved, else by the sentence the site wrote. A creature
 // that cast it (`foe`) rolls it the same way. With neither left, the spell
 // is the source, and the card says what it throws.
 export function castersDamage(
@@ -186,11 +215,38 @@ export function castersDamage(
   thrown: Dice,
   foe?: { id: string; displayName: string } | null,
 ): RollResult {
-  if (caster) {
-    return rollCard(campaign, turn, caster.id, "damage", detail, thrown.dice, sheetAttacker(caster));
-  }
-  if (foe) {
-    return rollCard(campaign, turn, null, "damage", detail, thrown.dice, enemyAttacker(foe));
+  return castersRoll(campaign, turn, caster, detail, spell, target, thrown, foe);
+}
+
+// The same for a site whose family says its words in fields (issue #1064):
+// it hands the roll's parts, and writes no sentence.
+export function castersWordedDamage(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  caster: { id: string; name: string } | null | undefined,
+  parts: WordedParts,
+  spell: string,
+  target: string,
+  thrown: Dice,
+  foe?: { id: string; displayName: string } | null,
+): RollResult {
+  return castersRoll(campaign, turn, caster, parts, spell, target, thrown, foe);
+}
+
+function castersRoll(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  caster: { id: string; name: string } | null | undefined,
+  said: string | WordedParts,
+  spell: string,
+  target: string,
+  thrown: Dice,
+  foe?: { id: string; displayName: string } | null,
+): RollResult {
+  const by = caster ? sheetAttacker(caster) : foe ? enemyAttacker(foe) : null;
+  if (by) {
+    const characterId = caster ? caster.id : null;
+    return typeof said === "string" ? rollCard(campaign, turn, characterId, "damage", said, thrown.dice, by) : wordedCard(campaign, turn, characterId, "damage", said, thrown.dice, by);
   }
   return sourceDamage(campaign, turn, effectSource(spell), { names: [target] }, thrown);
 }

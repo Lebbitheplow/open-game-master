@@ -12,8 +12,8 @@ import { elementalAdeptApplies, flamesOfPhlegethosApplies, floorDamageDice, rero
 import type { Campaign } from "@/lib/db/campaigns";
 import type { Encounter, EncounterEnemy } from "@/lib/db/encounters";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { rollCard } from "@/lib/dm/action-common";
-import { rollAgainst } from "@/lib/roll-labels";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { castParts, foeTarget } from "@/lib/roll-parts";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { splitDamageExpression, typedRollExpression, typedShares, type SpellDicePart } from "@/lib/dm/aoe-parts";
@@ -123,7 +123,7 @@ export function landSpellDamage(input: {
   const outcome = !rolls
     ? null
     : // Empowered Spell paid for this cast throws its low dice again (mt-srd-metamagic.ts).
-      rollCard(campaign, turn, sheet.id, "damage", rollAgainst(spellName, enemy.displayName), typedRollExpression(parts), { kind: "sheet", id: sheet.id, name: sheet.name }, empowered);
+      wordedCard(campaign, turn, sheet.id, "damage", castParts(spellName, foeTarget(enemy)), typedRollExpression(parts), { kind: "sheet", id: sheet.id, name: sheet.name }, empowered);
   if (outcome && empowered.empower) {
     base.empowered = empoweredLine(empowered.empower);
   }
@@ -138,7 +138,7 @@ export function landSpellDamage(input: {
   let landed = burst?.outcome ?? outcome;
   if (landed && catalystRerolls(holder)) {
     spendCatalystReroll(holder);
-    const again = rollCard(campaign, turn, sheet.id, "damage", rollAgainst(spellName, enemy.displayName), typedRollExpression(parts), { kind: "sheet", id: sheet.id, name: sheet.name });
+    const again = wordedCard(campaign, turn, sheet.id, "damage", castParts(spellName, foeTarget(enemy)), typedRollExpression(parts), { kind: "sheet", id: sheet.id, name: sheet.name });
     base.catalystStone = `Stone of the Magnum Opus: the dice thrown again, ${landed.total} then ${again.total}; ${again.total > landed.total ? "the second" : "the first"} kept.`;
     landed = again.total > landed.total ? again : landed;
   }

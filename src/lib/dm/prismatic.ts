@@ -31,7 +31,9 @@ import { handleSetCondition } from "@/lib/dm/set-condition";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
 import { rollCard } from "@/lib/dm/action-common";
 import type { RollAttacker } from "@/lib/db/rolls";
-import { rollAgainst } from "@/lib/roll-labels";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { castParts, foeTarget, type RollTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import type { RollNoteId } from "@/lib/roll-words";
 import { layOnEnemy, turnEndMark } from "@/lib/dm/spell-riders";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -41,7 +43,9 @@ import { textKey } from "@/lib/language/text-logic";
 export const PRISMATIC_SPRAY = "prismatic spray";
 export const INDIGO = "Indigo Ray";
 
-const RAYS: Array<{ color: string; type?: string }> = [
+// Each color is one of a roll's own notes (src/lib/roll-words.ts ROLL_NOTES).
+type RayColor = Extract<RollNoteId, "red" | "orange" | "yellow" | "green" | "blue" | "indigo" | "violet">;
+const RAYS: Array<{ color: RayColor; type?: string }> = [
   { color: "red", type: "fire" },
   { color: "orange", type: "acid" },
   { color: "yellow", type: "lightning" },
@@ -89,9 +93,9 @@ const rayDie = (input: PrismaticCast, characterId: string, target: string) => ()
 
 // A damaging ray's 10d6, a dice card as a weapon's damage is. characterId
 // is the PC the roll concerns: the caster on an enemy, the PC a ray hits.
-function rayDamage(input: PrismaticCast, characterId: string, color: string, target: string): number {
+function rayDamage(input: PrismaticCast, characterId: string, color: RayColor, target: RollTarget): number {
   const caster: RollAttacker = { kind: "sheet", id: input.caster.id, name: input.caster.name };
-  return rollCard(input.campaign, input.turn, characterId, "damage", rollAgainst(`Prismatic Spray (${color})`, target), "10d6", caster).total;
+  return wordedCard(input.campaign, input.turn, characterId, "damage", castParts("Prismatic Spray", target, color), "10d6", caster).total;
 }
 
 // Every creature caught: its save, its rays, what each does. Returns the
@@ -107,7 +111,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
       continue;
     }
     // The cone starts at the caster: cover between them counts (SRD 5.1, Cover).
-    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, origin: { ref: caster.id }, record: { turn, detail: `${enemy.displayName}: DEX save against Prismatic Spray` } });
+    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, origin: { ref: caster.id }, record: { turn, save: saveSaid("against", "Prismatic Spray") } });
     const rays = rollRays(rayDie(input, caster.id, enemy.displayName));
     const row: Record<string, unknown> = { target: enemy.displayName, save: save.total, success: save.success, rays: rays.map((ray) => RAYS[ray - 1].color) };
     const notes: string[] = [];
@@ -118,7 +122,7 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
       }
       const { color, type } = RAYS[ray - 1];
       if (type) {
-        const rolled = rayDamage(input, caster.id, color, enemy.displayName);
+        const rolled = rayDamage(input, caster.id, color, foeTarget(enemy));
         const amount = save.success ? Math.floor(rolled / 2) : rolled;
         const applied = applyEnemyDamage(campaign, turn, encounter, now, amount, input.sheets, input.sheetsById, type, { magical: true, spell: true });
         notes.push(`${color}: ${amount} ${type}`);
@@ -151,13 +155,13 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
     if (sheet.deathSaves?.dead) {
       continue;
     }
-    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, "DEX save against Prismatic Spray", { magical: true }, undefined, undefined, undefined, { origin: { ref: caster.id } });
+    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, saveSaid("against", "Prismatic Spray"), { magical: true }, undefined, undefined, undefined, { origin: { ref: caster.id } });
     const rays = rollRays(rayDie(input, sheet.id, sheet.name));
     const notes: string[] = [];
     for (const ray of rays) {
       const { color, type } = RAYS[ray - 1];
       if (type) {
-        const rolled = rayDamage(input, sheet.id, color, sheet.name);
+        const rolled = rayDamage(input, sheet.id, color, sheetTarget(sheet));
         // A DEX save for half: Evasion turns it to none or half.
         const amount = saveDamageTaken({ total: rolled, saved: save.success, halfOnSave: true, ability: "dex", sheet }).damage;
         applyDmMutation(campaign, turn.id, "apply_damage", JSON.stringify({ characterId: sheet.id, amount, type, spell: "Prismatic Spray", reason: `Prismatic Spray's ${color} ray` }), input.sheets, input.sheetsById);

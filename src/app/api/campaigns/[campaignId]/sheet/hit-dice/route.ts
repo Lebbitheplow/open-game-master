@@ -46,7 +46,8 @@ const refuse = (error: string, status = 409) => Response.json({ error }, { statu
 // real dice, at a table that allows them.
 function typesFaces(campaignId: string, userId: string): boolean {
   const preferences = dicePreferencesOf(campaignId, userId);
-  return parkReasonFor(preferences.dicePolicy, preferences.member) === "real_dice";
+  // Hit dice are among the "other" dice of a character (held-rolls.ts).
+  return parkReasonFor(preferences.dicePolicy, preferences.member, "custom") === "real_dice";
 }
 
 // Whether the asking player's character is in the short-rest window now, so

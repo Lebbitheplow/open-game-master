@@ -164,7 +164,7 @@ export const PLAYER_TOUR: TourStep[] = [
     id: "dice",
     title: "Dice",
     titleFr: "Les dés",
-    body: "Every roll is made by the server, never invented, and the latest one flashes up over the story with its total. This menu turns the tumbling 3D dice on or off, opens the editor for your own dice colours, and on a phone lets you shake to roll.",
+    body: "Every roll is made by the server, never invented, and the latest one flashes up over the story with its total. This menu turns the tumbling 3D dice on or off, opens the editor for your own dice colours, and lets you choose who rolls your dice: the server, or you, on screen or with real dice.",
     bodyFr: "Chaque lancer est fait par le serveur, jamais inventé, et le dernier clignote au-dessus du récit avec son total. Ce menu allume ou éteint les dés 3D qui culbutent, ouvre l’éditeur de tes couleurs de dés, et sur un téléphone permet de secouer pour lancer.",
     anchors: ["header-dice"],
   },

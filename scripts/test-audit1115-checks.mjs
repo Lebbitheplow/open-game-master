@@ -297,6 +297,73 @@ await test("K08: a Perception check in the dark that names no sense is asked for
   await kit.endFight();
 });
 
+// SRD 5.1, Vision and Light: a creature in darkness "effectively suffers from
+// the blinded condition when trying to see something in that area". It is
+// the light of the area looked into that blinds: a human peering from a dark
+// tunnel into a lit chamber sees it, and one in a lit room looking down a
+// dark shaft does not. The engine read only the light the roller stood in,
+// so the peek into the lit chamber failed with no dice and no card, which a
+// table took for the GM refusing to roll (a player's report, 2026-11-28).
+await test("K08: a check by sight reads the light on what is looked at, where the GM names it (seenIn)", async () => {
+  await kit.endFight();
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+  const ai = (name, args, actor) => {
+    world.say("player", "I peer through the gap.", actor);
+    const turn = createDmTurn(world.campaignId, []);
+    const sheets = world.sheets();
+    return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set() });
+  };
+  const human = world.addHero({ class: "fighter", level: 1, race: "human", abilities: { wis: 10 }, proficiencies: { ...TRAINED } });
+  const dwarf = world.addHero({ class: "fighter", level: 1, race: "hill_dwarf", abilities: { wis: 10 }, proficiencies: { ...TRAINED } });
+  await kit.fight(1);
+  kit.place(human.id, 2, 2);
+  kit.place(dwarf.id, 6, 2);
+  darkBoard();
+  const look = { kind: "skill_check", characterId: human.id, skill: "perception", by: "sight", difficulty: "moderate", reason: "the chamber past the gap" };
+  const blind = await ai("request_roll", look, human);
+  assert.equal(blind.autoFailed, true, "the staging: by sight in the dark, with nothing named, the check fails");
+  assert.match(blind.result?.note ?? blind.note ?? "", /seenIn/, "the model is told it may name the light of what is looked at");
+  // No dice, so no card: the table is shown the check and why it failed,
+  // where it saw nothing at all and took it for the GM refusing to roll.
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const lines = () => listRecentMessages(world.campaignId, 20).filter((message) => message.authorType === "system");
+  const shown = lines().at(-1);
+  assert.match(shown?.content ?? "", /'s Perception check fails automatically, with no dice to roll: darkness/, `the table sees the failure: ${shown?.content}`);
+  // A roll behind the screen leaves nothing at the table.
+  const before = lines().length;
+  const hidden = await world.invoke("request_roll", { ...look, visibility: "dm" });
+  assert.equal(hidden.result?.autoFailed ?? hidden.autoFailed, true, `the staging: the screened roll fails too: ${JSON.stringify(hidden).slice(0, 200)}`);
+  assert.equal(lines().length, before, "a screened check posts no line");
+  const lit = await forced([12], () => ai("request_roll", { ...look, seenIn: "bright" }, human));
+  assert.equal(lit.ok, true, lit.error);
+  assert.notEqual(lit.autoFailed, true, `a lit chamber seen from the dark is seen: ${JSON.stringify(lit).slice(0, 200)}`);
+  assert.equal(d20Faces(kit.lastRolls(1)[0]).length, 1, "bright light: one d20");
+  const dim = await forced([12, 3], () => ai("request_roll", { ...look, seenIn: "dim" }, human));
+  assert.equal(dim.ok, true, dim.error);
+  assert.equal(d20Faces(kit.lastRolls(1)[0]).length, 2, "a dim chamber: disadvantage by sight");
+  // Unnamed sense, named light: the check reads the chamber's light, so a
+  // lit one asks for nothing more.
+  const unnamed = await forced([12], () => ai("request_roll", { ...look, by: undefined, seenIn: "bright" }, human));
+  assert.equal(unnamed.ok, true, `a lit chamber asks for no sense: ${unnamed.error}`);
+  // The other way: by torchlight, looking down into a dark shaft.
+  maps.setTokenLight(kit.token(human.id).id, 4);
+  clearLitTilesCache();
+  const shaft = await ai("request_roll", { ...look, seenIn: "dark" }, human);
+  assert.equal(shaft.autoFailed, true, "a torch beside them lights nothing at the bottom of the shaft");
+  // Darkvision sees the dark shaft as dim light.
+  const dwarfLook = await forced([12, 3], () => ai("request_roll", { ...look, characterId: dwarf.id, seenIn: "dark" }, dwarf));
+  assert.equal(dwarfLook.ok, true, dwarfLook.error);
+  assert.notEqual(dwarfLook.autoFailed, true, "darkvision sees into the shaft");
+  assert.equal(d20Faces(kit.lastRolls(1)[0]).length, 2, "as dim light: disadvantage");
+  // A group check reads it the same way.
+  maps.setTokenLight(kit.token(human.id).id, 0);
+  clearLitTilesCache();
+  const grouped = await forced([12], () => ai("group_check", { skill: "perception", characterIds: [human.id], difficulty: "moderate", seenIn: "bright", reason: "the lit chamber" }, human));
+  assert.equal(grouped.ok, true, `the group check reads the chamber's light: ${grouped.error}`);
+  await kit.endFight();
+});
+
 // K09. SRD 5.1, Contests: "If the contest results in a tie, the situation
 // remains the same as it was before the contest." A creature hidden stays
 // hidden when the watcher's Perception only ties its Stealth, on every door:
