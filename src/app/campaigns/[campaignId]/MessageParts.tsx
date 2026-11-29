@@ -99,7 +99,7 @@ function translateDuration(t: T, raw: string): string {
   });
 }
 
-function translateCalendarClause(t: T, raw: string): string {
+export function translateCalendarDate(t: T, raw: string): string {
   const DAYS = ["Firstday", "Seconday", "Midweek", "Fourthday", "Fifthday", "Restday", "Midday"];
   const MONTHS = [
     "Deepwinter", "Frostmoon", "Thaw", "Greening", "Bloom", "Seedfall",
@@ -109,18 +109,20 @@ function translateCalendarClause(t: T, raw: string): string {
   ];
   const PARTS = ["deep night", "before dawn", "morning", "midday", "afternoon", "evening", "night"];
   const SEASONS = ["winter", "spring", "summer", "autumn"];
-  let out = raw;
-  out = out.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) => {
-    let dateStr = rest;
-    for (const d of DAYS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${d}(?!\\p{L})`, "gu"), t(d));
-    for (const m of MONTHS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), t(m));
-    dateStr = dateStr.replace(/(?<!\p{L})year (\d+)(?!\p{L})/gu, (_: string, y: string) => t("year {n}", { n: y }));
-    dateStr = dateStr.replace(/(?<!\p{L})Day (\d+)(?!\p{L})/gu, (_: string, d: string) => t("Day {n}", { n: d }));
-    for (const p of PARTS) dateStr = dateStr.replace(new RegExp(`, ${p}(?=,|$)`, "g"), `, ${t(p)}`);
-    for (const s of SEASONS) dateStr = dateStr.replace(new RegExp(`, ${s}(?=,|$)`, "g"), `, ${t(s)}`);
-    return t("It is now {date}.", { date: dateStr });
-  });
-  return out;
+  let dateStr = raw;
+  for (const d of DAYS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${d}(?!\\p{L})`, "gu"), t(d));
+  for (const m of MONTHS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), t(m));
+  dateStr = dateStr.replace(/(?<!\p{L})year (\d+)(?!\p{L})/gu, (_: string, y: string) => t("year {n}", { n: y }));
+  dateStr = dateStr.replace(/(?<!\p{L})Day (\d+)(?!\p{L})/gu, (_: string, d: string) => t("Day {n}", { n: d }));
+  for (const p of PARTS) dateStr = dateStr.replace(new RegExp(`, ${p}(?=,|$)`, "g"), `, ${t(p)}`);
+  for (const s of SEASONS) dateStr = dateStr.replace(new RegExp(`, ${s}(?=,|$)`, "g"), `, ${t(s)}`);
+  return dateStr;
+}
+
+function translateCalendarClause(t: T, raw: string): string {
+  return raw.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) =>
+    t("It is now {date}.", { date: translateCalendarDate(t, rest) }),
+  );
 }
 
 function translateMountDesc(t: T, desc: string): string {
@@ -164,7 +166,36 @@ export function translateSystemNote(t: T, raw: string): string {
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
   }
-  let m = /^Chapter (\d+)(?:, "([^"]+)",)? comes to a close\.(.*)$/.exec(raw);
+  if (raw === "Everyone the proposed travel formation moves has agreed: it is the formation now.") {
+    return t("Everyone the proposed travel formation moves has agreed: it is the formation now.");
+  }
+  let m = /^([^.\n]+?) set a new travel formation\.(?: ([^:\n]+): see the Party panel to agree or ask for a change\.)?$/.exec(raw);
+  if (m) {
+    return m[2]
+      ? t("{who} set a new travel formation. {others}: see the Party panel to agree or ask for a change.", { who: m[1], others: namesList(t, m[2]) })
+      : t("{who} set a new travel formation.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) proposes a new travel formation\.(?: ([^:\n]+): see the Party panel to agree or ask for a change\.)? It takes effect when they agree or when ([^.\n]+?) makes it active; the current one holds until then\.$/.exec(raw);
+  if (m) {
+    return m[2]
+      ? t("{who} proposes a new travel formation. {others}: see the Party panel to agree or ask for a change. It takes effect when they agree or when {who} makes it active; the current one holds until then.", { who: m[1], others: namesList(t, m[2]) })
+      : t("{who} proposes a new travel formation. It takes effect when they agree or when {who} makes it active; the current one holds until then.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) asks for a change to the travel formation for ([^:.\n]+)(?:: "(.+)"|\.)$/.exec(raw);
+  if (m) {
+    return m[3]
+      ? t("{who} asks for a change to the travel formation for {name}: \"{note}\"", { who: m[1], name: m[2], note: m[3] })
+      : t("{who} asks for a change to the travel formation for {name}.", { who: m[1], name: m[2] });
+  }
+  m = /^([^.\n]+?) made the proposed travel formation the one in force\.$/.exec(raw);
+  if (m) {
+    return t("{who} made the proposed travel formation the one in force.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) withdrew the proposed travel formation; the current one holds\.$/.exec(raw);
+  if (m) {
+    return t("{who} withdrew the proposed travel formation; the current one holds.", { who: m[1] });
+  }
+  m = /^Chapter (\d+)(?:, "([^"]+)",)? comes to a close\.(.*)$/.exec(raw);
   if (m) {
     const head = m[2]
       ? t("Chapter {n}, \"{title}\", comes to a close.", { n: m[1], title: m[2] })

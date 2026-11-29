@@ -3,9 +3,9 @@ import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { quietTick } from "@/lib/sheet-audit-logic";
-import { translate } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
+import { pluralOf, translate, type Locale } from "@/lib/messages-logic";
 import { COPPER_PER_GOLD, formatPrice } from "@/lib/srd/currency";
-import { pluralOf } from "@/lib/messages-logic";
 
 // What the event log lists and which turns it offers to revert. Pure, so a
 // suite reads it without a browser (scripts/test-event-log-logic.mjs). The
@@ -146,6 +146,35 @@ const words = (value: unknown): string[] => (Array.isArray(value) ? value.map(wo
 const times = (qty: number | null) => (qty !== null && qty > 1 ? ` x${qty}` : "");
 const gold = (t: Say, copper: number) => t("{amount} gold", { amount: Math.round(copper) / 100 });
 
+function translateChangePart(t: Say, part: string): string {
+  const counted = /^(\d+)\s+(.+)$/.exec(part.trim());
+  if (counted) {
+    return t(`{count} ${counted[2]}`, { count: counted[1] });
+  }
+  return t(part.trim());
+}
+
+function joinLocalizedParts(t: Say, parts: string[]): string {
+  return parts.length <= 1 ? (parts[0] ?? "") : `${parts.slice(0, -1).join(", ")}${t(" and ")}${parts[parts.length - 1]}`;
+}
+
+export function translateTurnChangeLine(t: Say, raw: string): string {
+  if (raw === "The fight changes.") {
+    return t("The fight changes.");
+  }
+  const story = /^The story changes: (.+)\.$/.exec(raw);
+  if (story) {
+    const parts = story[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The story changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  const fight = /^The fight changes: (.+)\.$/.exec(raw);
+  if (fight) {
+    const parts = fight[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The fight changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  return raw;
+}
+
 function deathState(t: Say, name: string, delta: Delta): string {
   const tp = pluralOf(t);
   const revived = word(delta.revived);
@@ -192,8 +221,10 @@ export function describeKnownEntry(
 
 function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: string): string | null {
   const tp = pluralOf(t);
+  const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
+  const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
   const delta = entry.delta ?? {};
-  const item = word(delta.name) ?? word(delta.item) ?? t("an item");
+  const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
   switch (entry.kind) {
     case "apply_damage": {
@@ -252,14 +283,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const change = amount(delta.delta);
       const copper = amount(delta.copper);
       const purse = amount(delta.purseCopper);
-      const held = purse !== null ? formatPrice(purse) : amount(delta.gold) !== null ? `${amount(delta.gold)} gp` : null;
+      const held = purse !== null ? formatPrice(purse, " ", locale) : amount(delta.gold) !== null ? formatPrice((amount(delta.gold) ?? 0) * COPPER_PER_GOLD, " ", locale) : null;
       const after = held ? t(" ({purse})", { purse: held }) : "";
       // Five silver spent was "gains 0 gold": the whole-gold figure rounds a
       // part of a gold piece away, and the copper it came from is recorded.
       if (copper !== null && copper % COPPER_PER_GOLD !== 0) {
         return copper >= 0
-          ? t("{name} gains {amount}{after}", { name, amount: formatPrice(Math.abs(copper)), after })
-          : t("{name} loses {amount}{after}", { name, amount: formatPrice(Math.abs(copper)), after });
+          ? t("{name} gains {amount}{after}", { name, amount: formatPrice(Math.abs(copper), " ", locale), after })
+          : t("{name} loses {amount}{after}", { name, amount: formatPrice(Math.abs(copper), " ", locale), after });
       }
       if (change === null) return t("{name}'s purse changes", { name });
       return `${change >= 0 ? t("{name} gains {amount} gold", { name, amount: Math.abs(change) }) : t("{name} loses {amount} gold", { name, amount: Math.abs(change) })}${after}`;
@@ -269,14 +300,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "remove_item":
       return t("{name} loses {item}{times}", { name, item, times: times(amount(delta.removed)) });
     case "reveal_item": {
-      const from = word(delta.from);
-      const to = word(delta.to);
+      const from = itemName(word(delta.from));
+      const to = itemName(word(delta.to));
       return from && to ? t("{name}'s {from} turns out to be {to}", { name, from, to }) : t("{name} learns what an item they carry is", { name });
     }
     // A pact's gift or its price (src/lib/dm/pact-fire.ts).
     case "item": {
-      const added = word(delta.added);
-      const removed = word(delta.removed);
+      const added = itemName(word(delta.added));
+      const removed = itemName(word(delta.removed));
       return added ? t("{name} receives {item}{times}", { name, item: added, times: "" }) : removed ? t("{name} gives up {item}", { name, item: removed }) : t("{name}'s pack changes", { name });
     }
     case "trade": {
@@ -326,7 +357,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "pick_up_item":
       return t("{name} picks up {item}{times}", { name, item, times: times(amount(delta.taken)) });
     case "use_item": {
-      const used = word(delta.item);
+      const used = itemName(word(delta.item));
       return used ? t("{name} uses {item}", { name, item: used }) : t("{name} spends charges from an item", { name });
     }
     case "dawn_recharge":

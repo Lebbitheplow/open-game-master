@@ -357,7 +357,7 @@ export function CharacterSheetDialog({
                   title: explainParts(t, derived.parts.passivePerception),
                 },
                 { glyph: "rest-proficiency", label: t("Proficiency"), value: formatModifier(derived.proficiencyBonus) },
-                { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet)) },
+                { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },
                 { glyph: "rest-xp", label: t("Experience", { context: "table.sheet.experience" }), value: `${sheet.xp} XP` },
                 {
                   glyph: `die-${sheet.hitDice.die}`,

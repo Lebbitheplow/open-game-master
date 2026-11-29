@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Check, GripVertical, ListRestart, Rows3 } from "luc
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import type { CampaignMember } from "@/lib/campaign-types";
+import { useT } from "@/lib/locale";
 import {
   moveInPartyOrder,
   normalizePartyOrder,
@@ -32,6 +33,7 @@ export function usePartyOrder<T extends { id: string }>({
   member: CampaignMember | undefined;
   cards: readonly T[];
 }) {
+  const t = useT();
   const saved = member?.partyOrder ?? EMPTY;
   const savedKey = saved.join("|");
   // The list as this seat last put it, shown ahead of the account's copy
@@ -85,11 +87,11 @@ export function usePartyOrder<T extends { id: string }>({
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
         setLocal(null);
-        setError(String(data.error ?? "The order could not be saved."));
+        setError(String(data.error ?? t("The order could not be saved.")));
       }
     } catch {
       setLocal(null);
-      setError("Could not reach the server; the order was not saved.");
+      setError(t("Could not reach the server; the order was not saved."));
     } finally {
       setInFlight((count) => {
         if (count === 1) {
@@ -145,6 +147,7 @@ export function PartyOrderBar({
   onToggle: () => void;
   onReset: () => void;
 }) {
+  const t = useT();
   if (count < 2) {
     return null;
   }
@@ -154,19 +157,19 @@ export function PartyOrderBar({
         <KitButton
           onClick={onToggle}
           aria-pressed={arranging}
-          title={arranging ? "Keep this order" : "Put the cards in your own order: it is yours alone, and changes nothing for the fight or the march"}
+          title={arranging ? t("Keep this order") : t("Put the cards in your own order: it is yours alone, and changes nothing for the fight or the march")}
           className="party-order-toggle"
         >
           {arranging ? <Check className="size-3.5" /> : <Rows3 className="size-3.5" />}
-          {arranging ? "Done" : "Arrange"}
+          {arranging ? t("Done") : t("Arrange")}
         </KitButton>
         {arranging && custom ? (
-          <KitButton onClick={onReset} title="Back to the table's own order" className="party-order-reset">
-            <ListRestart className="size-3.5" /> Reset order
+          <KitButton onClick={onReset} title={t("Back to the table's own order")} className="party-order-reset">
+            <ListRestart className="size-3.5" /> {t("Reset order")}
           </KitButton>
         ) : null}
         {arranging ? (
-          <span className="reveal text-[11px] text-stone-500">Drag a handle, or use the arrows.</span>
+          <span className="reveal text-[11px] text-stone-500">{t("Drag a handle, or use the arrows.")}</span>
         ) : null}
       </div>
       {error ? <PanelError>{error}</PanelError> : null}
@@ -195,6 +198,7 @@ export function PartyOrderHandle({
   onPlace: (id: string, targetId: string, side: "before" | "after") => void;
   onDrag: (drag: PartyDrag | null) => void;
 }) {
+  const t = useT();
   const dragging = drag?.id === id;
 
   // Where the pointer is over the list: the card under it and which half.
@@ -237,8 +241,8 @@ export function PartyOrderHandle({
       <button
         type="button"
         className={cn("party-grip motion-press", dragging && "party-grip-active")}
-        aria-label={`Drag to move ${name}; the arrow keys move it up or down`}
-        title="Drag to move; arrow keys move it up or down"
+        aria-label={t("Drag to move {name}; the arrow keys move it up or down", { name })}
+        title={t("Drag to move; arrow keys move it up or down")}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -250,8 +254,8 @@ export function PartyOrderHandle({
       <KitButton
         onClick={() => onMove(id, -1)}
         disabled={index <= 0}
-        aria-label={`Move ${name} up`}
-        title="Move up"
+        aria-label={t("Move {name} up", { name })}
+        title={t("Move up")}
         className="party-order-step"
       >
         <ArrowUp className="size-3.5" />
@@ -259,8 +263,8 @@ export function PartyOrderHandle({
       <KitButton
         onClick={() => onMove(id, 1)}
         disabled={index >= count - 1}
-        aria-label={`Move ${name} down`}
-        title="Move down"
+        aria-label={t("Move {name} down", { name })}
+        title={t("Move down")}
         className="party-order-step"
       >
         <ArrowDown className="size-3.5" />
