@@ -954,8 +954,8 @@ await test("a spell that lets the held try with a check: a character's says its 
     from: spell("Web"),
     who: asEnemy(goblin),
     turn: its.out.turnId,
-    french: `Goblin : se libère de ${spellFr("Web")}`,
-    spanish: "Goblin: se libera de Web",
+    french: `Goblin : se libérer de ${spellFr("Web")}`,
+    spanish: "Goblin: liberarse de Web",
   });
 });
 

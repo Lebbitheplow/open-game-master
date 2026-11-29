@@ -307,7 +307,9 @@ export const CHECK_WORDS = {
   contest: "{name} (contest)",
   contest_ability: "{ability} (contest)",
   // A check whose words are a GM's or the model's own (a scene's title and
-  // the approach taken): shown as written, in every language.
+  // the approach taken): shown as written, in every language. It is one
+  // site's, and the sites guard lets no other say it
+  // (scripts/test-roll-sentence-sites.mjs): any sentence at all would fit.
   named: "{source}",
 } as const;
 export type RollCheckId = keyof typeof CHECK_WORDS;
@@ -341,9 +343,10 @@ export const ROLL_CONDITIONS = ["blinded", "charmed", "deafened", "exhaustion", 
 // What forces a save, where it is someone's: "Goblin's Web".
 const OWNED_WORDS = "{owner}'s {thing}";
 
-// A save whose sentence names who rolls it in front: "Goblin: DEX save
-// against Fireball". The card names a character's roller in front of itself
-// already; a creature's save names it here alone.
+// A save or a check whose sentence names who rolls it in front: "Goblin: DEX
+// save against Fireball", "Aria: Stealth to hide". The card names a
+// character's roller in front of itself already; a creature's roll names it
+// here alone.
 const ROLLER_WORDS = "{who}: {words}";
 
 // Whether a damage type is one of the engine's own, and so a note's id.

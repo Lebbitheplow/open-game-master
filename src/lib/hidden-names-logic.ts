@@ -52,15 +52,16 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
 // the save's sentence, so a name replaced at its start is in lower case
 // there, as it was when the sentence itself was read. A check's own words
 // (RollCheck) name creatures in the same places and are read the same way.
-function isSave(key: string, value: unknown): value is Record<string, unknown> {
+function isSaid(key: string, value: unknown): value is Record<string, unknown> {
   return (key === "save" || key === "check") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
 }
-// One sentence is nothing but what it is against (roll-words.ts CHECK_WORDS
-// `named`: a scene's check under the GM's own title), so there `from` does
-// open the words where nobody is named in front, and keeps its capital.
+// One of a check's sentences is nothing but what it is against (roll-words.ts
+// CHECK_WORDS `named`: a scene's check under the GM's own title), so there
+// `from` does open the words where nobody is named in front, and keeps its
+// capital. No save has such a sentence.
 const SOURCE_ALONE = "named";
-function saveSeen(save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
-  const opens = save.say === SOURCE_ALONE && !save.who;
+function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
+  const opens = field === "check" && save.say === SOURCE_ALONE && !save.who;
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,
@@ -137,7 +138,7 @@ function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, s
         return target;
       };
       for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(byId) : isSave(key, inner) ? saveSeen(inner, byId, walk) : walk(inner);
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(byId) : isSaid(key, inner) ? saidSeen(key, inner, byId, walk) : walk(inner);
       }
       reworded(out, value as Record<string, unknown>, reword);
       return out;
@@ -229,7 +230,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : isSave(key, inner) ? saveSeen(inner, target, walk) : (engineIds(key, inner, walk) ?? walk(inner));
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk) : (engineIds(key, inner, walk) ?? walk(inner));
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

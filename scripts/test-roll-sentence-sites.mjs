@@ -56,9 +56,12 @@
 // advantage was claimed): a sentence it hands a door again makes it a file
 // that is not on the ledger, and fails.
 //
-// And everywhere: what a person named in their own words (`namedUsed(...)`)
-// with words in the code, which is a phrase of a sentence put where a name
-// goes; and a note written as typed (`notes: [{ typed: ... }]`) with
+// And everywhere: what a person named in their own words (`namedUsed(...)`),
+// or a trap by its name (`trapUsed(...)`), with words in the code, which is a
+// phrase of a sentence put where a name goes; a check said as nothing but a
+// GM's own words (`checkSaid("named", ...)`) anywhere but the one site whose
+// words are a GM's (NAMED_CHECKS), since any sentence written by hand would
+// fit there and read as typed in every language; and a note written as typed (`notes: [{ typed: ... }]`) with
 // words in the code. A typed note is what a person or the model typed, so it holds a
 // value handed in; words the engine writes are one of its own notes, by
 // their id (src/lib/roll-words.ts ROLL_NOTES).
@@ -128,6 +131,12 @@ function saysWithin(literal, name) {
 const MOVED = new Set(Object.values(ledger.moved).flat());
 const typedByHand = [];
 const namedByHand = [];
+// The builders of a name a person gave, which take no words of the code's.
+const NAMED_BY_A_PERSON = new Set(["namedUsed", "trapUsed"]);
+// The files whose check is said in a GM's own words: a scene's, under its
+// title and the approach taken (src/lib/dm/scene-tools.ts).
+const NAMED_CHECKS = new Set(["lib/dm/scene-tools.ts"]);
+const namedChecks = [];
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -168,6 +177,18 @@ function handsSentence(node) {
   return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text));
 }
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
+// A sentence's id chosen in the code among ones written there, none of them
+// the GM's-own-words one: a choice between two literals, or a template that
+// can only make ids with more in front ("against_grapple").
+function isUnion(node) {
+  if (ts.isParenthesizedExpression(node)) {
+    return isUnion(node.expression);
+  }
+  if (ts.isConditionalExpression(node)) {
+    return [node.whenTrue, node.whenFalse].every((arm) => (ts.isStringLiteral(arm) && arm.text !== "named") || isUnion(arm));
+  }
+  return ts.isTemplateExpression(node) && node.head.text.length > 0;
+}
 
 function sentencesIn(file, text, key) {
   const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
@@ -177,8 +198,12 @@ function sentencesIn(file, text, key) {
   const visit = (node) => {
     // What a person named in their own words (roll-parts.ts namedUsed), with
     // words written in the code: a sentence's phrase put where a name goes.
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "namedUsed" && node.arguments[0] && literalWords(node.arguments[0])) {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && NAMED_BY_A_PERSON.has(node.expression.text) && node.arguments[0] && literalWords(node.arguments[0])) {
       namedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // A check said as a GM's own words, outside the site whose words are.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "checkSaid" && node.arguments[0] && !(ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text !== "named") && !NAMED_CHECKS.has(key) && !isUnion(node.arguments[0])) {
+      namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
     }
     // A typed note with the engine's words in it, in any file.
     if (ts.isPropertyAssignment(node) && named(node) === "typed" && literalWords(node.initializer) && inNotes(node)) {
@@ -287,7 +312,10 @@ for (const where of typedByHand) {
   problems.push(`${where}: a typed note with words written in the code. A typed note holds what a person or the model typed; the engine's own words are a note of its own, by its id (src/lib/roll-words.ts ROLL_NOTES), so the dictionaries can find them.`);
 }
 for (const where of namedByHand) {
-  problems.push(`${where}: namedUsed with words written in the code. It holds what a GM or the model named in words of their own; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
+  problems.push(`${where}: namedUsed or trapUsed with words written in the code. It holds what a GM or the model named in words of their own; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
+}
+for (const where of namedChecks) {
+  problems.push(`${where}: a check said as a GM's own words (checkSaid("named", ...)), or by an id this guard cannot read, in a file whose words are the engine's. A check's sentence is one of the engine's own by its id (src/lib/roll-words.ts CHECK_WORDS), so the dictionaries can find it; only a site whose words a GM typed is listed in NAMED_CHECKS.`);
 }
 assert.deepEqual(problems, [], problems.join("\n"));
 console.log(`test-roll-sentence-sites: ${movedFiles.size} files in ${Object.keys(ledger.moved).length} moved families, none writes a sentence; ${Object.keys(ledger.sites).length} files still do, ${total} times`);

@@ -263,7 +263,7 @@ export function contest(
   // (STR) and Acrobatics (DEX). Ties go to the defender.
   const rollContest = (die: { die: string; label: string } | undefined): { text: string; won: boolean } => {
     // About a grapple or a shove, for what is keyed to one (Juggernaut).
-    const checked = rollCharacterCheck(campaign, sheet, { skill: "athletics", about: "grapple_shove", ...(nemesisClaim(campaign.id, sheet, enemy) ? { advantage: "advantage" as const } : {}) }, checkSaid(action, { of: foeTarget(enemy), named: true }), turn);
+    const checked = rollCharacterCheck(campaign, sheet, { skill: "athletics", about: "grapple_shove", ...(nemesisClaim(campaign.id, sheet, enemy) ? { advantage: "advantage" as const } : {}) }, checkSaid(action === "grapple" ? "grapple" : "shove", { of: foeTarget(enemy), named: true }), turn);
     const extra = die ? rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: ${die.label}`, `1${die.die.replace(/^1/, "")}`, null).total : 0;
     const mine = extra ? { ...checked, total: checked.total + extra } : checked;
     if (die) {
@@ -276,7 +276,7 @@ export function contest(
     // A Chronal Shift a watch stop armed for either side (contest-roll.ts).
     const settled = contestShift(
       campaign.id,
-      { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid(action, { of: foeTarget(enemy), named: true, again: true }), turn).total + extra },
+      { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid(action === "grapple" ? "grapple" : "shove", { of: foeTarget(enemy), named: true, again: true }), turn).total + extra },
       { tag: enemyContestTag(enemy), total: rolledTheirs, again: () => rollEnemyContest(campaign, turn, enemy, "either", checkSaid(`against_${action}`, { again: true })) },
       (a, b) => a > b,
     );

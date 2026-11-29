@@ -332,7 +332,7 @@ export function deathSaveParts(rode: readonly string[]): WordedParts {
 export type CheckSaid = { say: RollCheckId; from?: RollUsed; of?: NamedTarget; dc?: number; again?: boolean; named?: boolean };
 
 // The same, built: `from` a spell by the name it was cast under, or what the
-// site says it is (trapUsed, actionUsed, namedUsed).
+// site says it is (trapUsed, namedUsed).
 export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | null; of?: NamedTarget | null; dc?: number | null; again?: boolean; named?: boolean } = {}): CheckSaid {
   return { say, ...(more.from ? { from: castUsed(more.from) } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}), ...(more.again ? { again: true } : {}), ...(more.named ? { named: true } : {}) };
 }

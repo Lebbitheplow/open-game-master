@@ -11099,7 +11099,7 @@
     "{ability} check to break free of the net": "prueba de {ability} para liberarse de la red",
     "{ability} check to break free of the {source}": "prueba de {ability} para liberarse de {source}",
     "{ability} check to break free of {source}": "prueba de {ability} para liberarse de {source}",
-    "breaking free of {source}": "se libera de {source}",
+    "breaking free of {source}": "liberarse de {source}",
     "{ability} check to put out the alchemist's fire (DC {dc})": "prueba de {ability} para apagar el fuego de alquimista (CD {dc})",
     "Search ({name})": "Buscar ({name})",
     "{name} to close {source}'s wounds": "{name} para cerrar las heridas de {source}",
