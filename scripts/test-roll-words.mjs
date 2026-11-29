@@ -2493,6 +2493,8 @@ test("a creature kept from the table that a feature's save or check names is \"s
   assert.equal(castParts(effectUsed("the_effect"), foeTarget(GOBLIN)).worded, WORDS_VERSION);
   assert.equal(noted(castParts("Fireball", foeTarget(GOBLIN)), "banished").worded, FEATURE_WORDS_VERSION);
   assert.equal(noted(castParts("Fireball", foeTarget(GOBLIN)), "half_on_miss").worded, WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: effectUsed("tendrils") }), GOBLIN_SAVES).worded, FEATURE_WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: effectUsed("the_effect") }), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A feature's check that opens with the feature's name: one named after
   // the hidden creature keeps the capital its sentence opened with, as the
   // sentence read whole did, and takes none where a roller is named in front.

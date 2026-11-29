@@ -50,8 +50,8 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a creature's contest, src/lib/dm/roll-card.ts) is on
-// neither list: the helper is counted where it hands the words on, and the
+// that takes its words (a public die a tool throws, src/lib/dm/between-io.ts
+// publicDie) is on neither list: the helper is counted where it hands the words on, and the
 // file is held like any other that writes no sentence to a door. So is a
 // moved family's file the wider scan cannot
 // hold, because it writes a `reason` of another kind (why a save's

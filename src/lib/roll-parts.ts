@@ -368,10 +368,10 @@ export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | n
 // The fifth version of the words, since no earlier reader has a check's, or
 // the sixth where it is said in a way the fifth did not have (roll-words.ts
 // isLaterCheck), or the seventh for one added with a feature's checks
-// (isFeatureCheck).
+// (isFeatureCheck) or against one of the engine's names added with them.
 export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
   const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
-  return { ...base, check, worded: isFeatureCheck(check) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+  return { ...base, check, worded: isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
 }
 
 // A roll asked for by name (request_roll, a player's own from their sheet),
