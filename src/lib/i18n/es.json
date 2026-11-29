@@ -11319,7 +11319,16 @@
     "{count} dropped items": "{count} dropped items",
     "Find {label}": "Find {label}",
     "Has a hidden truth": "Has a hidden truth",
-    "The tavern door creaks open. Roll for initiative, adventurer.": "The tavern door creaks open. Roll for initiative, adventurer."
+    "The tavern door creaks open. Roll for initiative, adventurer.": "The tavern door creaks open. Roll for initiative, adventurer.",
+    "Short rest: hit dice spent by {who}": "Short rest: hit dice spent by {who}",
+    "chapter {n} milestone": "chapter {n} milestone",
+    "healed while dying": "healed while dying",
+    "damage while dying": "damage while dying",
+    "dropped to 0 HP": "dropped to 0 HP",
+    "automatic death save": "automatic death save",
+    "Corrected by {who}": "Corrected by {who}",
+    "opportunity attack from {who}": "opportunity attack from {who}",
+    "{who}'s {weapon}": "{who}'s {weapon}"
   },
   "contexts": {
     "Arcane": {

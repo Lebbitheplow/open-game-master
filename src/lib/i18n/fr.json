@@ -11319,7 +11319,16 @@
     "{count} dropped items": "{count} objets au sol",
     "Find {label}": "Trouver {label}",
     "Has a hidden truth": "Contient une vérité cachée",
-    "The tavern door creaks open. Roll for initiative, adventurer.": "La porte de la taverne grince en s’ouvrant. Lance l’initiative, aventurier."
+    "The tavern door creaks open. Roll for initiative, adventurer.": "La porte de la taverne grince en s’ouvrant. Lance l’initiative, aventurier.",
+    "Short rest: hit dice spent by {who}": "Repos court : dés de vie dépensés par {who}",
+    "chapter {n} milestone": "jalon du chapitre {n}",
+    "healed while dying": "soigné à l’agonie",
+    "damage while dying": "dégâts à l’agonie",
+    "dropped to 0 HP": "tombé à 0 PV",
+    "automatic death save": "jet de sauvegarde contre la mort automatique",
+    "Corrected by {who}": "Corrigé par {who}",
+    "opportunity attack from {who}": "attaque d’opportunité de {who}",
+    "{who}'s {weapon}": "{who} — {weapon}"
   },
   "contexts": {
     "Arcane": {
