@@ -1672,7 +1672,7 @@ export const requestRollTool = {
         damageType: {
           type: "string",
           description:
-            "damage only: the damage type (fire, slashing), for resistance, immunity, vulnerability.",
+            "damage only: the damage type (fire, slashing), for resistances.",
         },
         advantage: {
           type: "string",
@@ -1694,7 +1694,7 @@ export const requestRollTool = {
         targetEnemyId: {
           type: "string",
           description:
-            "damage only, in combat, by an NPC with no sheet: the enemy struck (enemyId). Exact enemyId from GAME STATE; the server applies the total, no apply_damage after.",
+            "damage only, by an NPC with no sheet in combat: the enemy struck, exact enemyId from GAME STATE. The server applies the total; no apply_damage after.",
         },
         reason: {
           type: "string",
@@ -1719,32 +1719,32 @@ export const requestRollTool = {
         tool: {
           type: "string",
           description:
-            "ability_check with a tool only: the tool's name as the sheet lists it (\"thieves' tools\"). Thieves' tools pick a lock or disarm a trap. The server adds the proficiency bonus when they are proficient; never add it yourself.",
+            "ability_check with a tool only: its name as the sheet lists it (\"thieves' tools\"). Locks and traps take them. The server adds the proficiency bonus; never add it.",
         },
         useInspiration: {
           type: "boolean",
           description:
-            "True when the player spends the character's Inspiration for advantage. Refused when they hold none.",
+            "The player spends the character's Inspiration for advantage (refused with none held).",
         },
         luck: {
           type: "boolean",
           description:
-            "Lucky: spend a luck point for an extra d20 on this roll, the best kept. The server checks the feat and spends the point.",
+            "Lucky: spend a luck point for an extra d20, the best kept; the server spends it.",
         },
         againstEnemyId: {
           type: "string",
           description:
-            "A contest in a fight: the enemy opposing this skill or ability check, exact enemyId from GAME STATE. The server rolls its check from its stat block (Insight against Deception, Perception against Stealth); a tie changes nothing. Send no dc or difficulty with it.",
+            "A contest in a fight: the opposing enemy, exact enemyId from GAME STATE. The server rolls its check (Insight vs Deception, Perception vs Stealth); a tie changes nothing. Send no dc or difficulty.",
         },
         againstMonster: {
           type: "string",
           description:
-            "Out of a fight: the stat block, by name, of the creature opposing the check (a guard, a goblin). Rolled as for againstEnemyId.",
+            "Out of a fight: the opposing creature's stat block by name (a guard, a goblin). Rolled as for againstEnemyId.",
         },
         contestSkill: {
           type: "string",
           description:
-            "The creature's skill in the contest ('athletics'), when not the usual pairing.",
+            "The creature's contest skill ('athletics'), when not the usual pairing.",
         },
       },
       required: ["kind"],

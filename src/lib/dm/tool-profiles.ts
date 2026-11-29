@@ -373,6 +373,11 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // Where an enemy steps down from its mount (issue 1091): with neither, the
   // nearest open square beside it.
   dismount: ["x", "y"],
+  // The light on what a check by sight looks at (place-light.ts
+  // rollerLight): with it a shop turn's group no longer fitted the 16K core.
+  // The question a check in the dark asks names it, and is heard.
+  request_roll: ["seenIn"],
+  group_check: ["seenIn"],
 };
 
 // Arguments only a table with a pet can use (ProfileSignals.pets): a compact
