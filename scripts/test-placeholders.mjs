@@ -289,6 +289,11 @@ for (const [genre, name, slug, plate, facePending] of [
   ["horror", "The Archivist", "lich", "lich"],
   ["mystery", "The Untouchable Magnate", "rakshasa", "rakshasa"],
   ["mystery", "The Locked Chest", "mimic", "mimic"],
+  // Shapechangers and the veiled, kept off their plates in horror and mystery
+  // (GENRE_FAMILY_REUSE leaves them out).
+  ["mystery", "The Impostor", "doppelganger", "doppelganger"],
+  ["horror", "The Lady of the Manor", "lamia", "lamia"],
+  ["horror", "The Veiled Widow", "medusa", "medusa"],
   // An alias: the mummy lord shares the mummy's plate until it has its own.
   ["horror", "The First Founder", "mummy-lord", R.MONSTER_FAMILIES["mummy-lord"]],
   // The stat block's plate is the wrong picture for these, so each has a
@@ -761,9 +766,13 @@ for (const [genre, table] of Object.entries(R.GENRE_ENEMY_TOKENS)) {
 // Reskins that reuse a painted fantasy plate. Every name is an entry of that
 // genre's own bestiary (so the table cannot drift from the catalog), its
 // plate is on disk, the entry draws it there by name, numbered or not, and a
-// name that horror or mystery presents as a person never draws a lycanthrope
-// or a vampire.
-const HIDDEN_PLATES = new Set(["werewolf", "wererat", "wereboar", "werebear", "weretiger", "vampire", "vampire-spawn"]);
+// name that horror or mystery presents as a person never draws a lycanthrope,
+// a vampire, a creature whose SRD block lets it pass as someone or something
+// else, or a medusa under her veil: the reveal shows those.
+const HIDDEN_PLATES = new Set([
+  "werewolf", "wererat", "wereboar", "werebear", "weretiger", "vampire", "vampire-spawn",
+  "doppelganger", "oni", "lamia", "succubusincubus", "night-hag", "sea-hag", "green-hag", "rakshasa", "mimic", "medusa",
+]);
 for (const [genre, table] of Object.entries(R.GENRE_FAMILY_REUSE)) {
   const entries = JSON.parse(readFileSync(path.join(ROOT, `src/lib/bestiary/${genre}.json`), "utf8")).entries;
   for (const [plate, names] of Object.entries(table)) {
@@ -780,9 +789,10 @@ for (const [genre, table] of Object.entries(R.GENRE_FAMILY_REUSE)) {
         failures.push(`reused plate ${plate}: ${genre}'s bestiary has no "${name}"`);
         continue;
       }
-      // The Informant is "literally rat-faced" on its own card; the rest of
-      // the people who are something else stay hidden.
-      if ((genre === "horror" || genre === "mystery") && HIDDEN_PLATES.has(plate) && name !== "The Informant") {
+      // The Informant is "literally rat-faced" on its own card and The Harbor
+      // Witch is a witch on hers; the rest of the people who are something
+      // else stay hidden.
+      if ((genre === "horror" || genre === "mystery") && HIDDEN_PLATES.has(plate) && name !== "The Informant" && name !== "The Harbor Witch") {
         failures.push(`${genre}'s ${name} would give away the ${plate}`);
       }
       for (const variant of [name, `${name} 2`]) {

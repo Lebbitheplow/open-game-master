@@ -1426,8 +1426,13 @@ function genreEnemyPlate(genre: string, slug: string | null | undefined, name: s
 // against the shipped plate, not only its description. A reskin is left out
 // when the plate shows the wrong thing for the setting (a machine drawn as an
 // animal, medieval dress on a modern person, an elf or an orc standing in for
-// a human role) or when it would show more than the card does today (the
-// lycanthropes and vampires that horror and mystery present as people).
+// a human role) or when it would show more than the card does today: the
+// creatures horror and mystery present as people or as a plain thing, which
+// the reveal (reveal_enemy) shows once the table has seen them. That is the
+// lycanthropes and vampires, every creature whose SRD block lets it pass as
+// someone else (the doppelganger, oni, lamia, hags, succubus, the mimic's
+// chest with its teeth) and the veiled medusas. The wasteland's Blood Baron's
+// Thrall stays hidden too, with the baron it serves.
 // Keyed by the whole name on the card, as the genre tokens are, so a GM's own
 // rename of the same stat block still keeps the genre's plate. The value on
 // the left is the plate's file stem under monster/; it need not be the stat
@@ -1531,7 +1536,6 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     "black-pudding": ["Toxic Bloom"],
     chuul: ["Harbor Horror"],
     troll: ["Rad-Troll"],
-    "vampire-spawn": ["Blood Baron's Thrall"],
     wraith: ["Ground-Zero Shade"],
     "flesh-golem": ["Lab-Stitched Brute"],
     "fire-elemental": ["Living Firestorm"],
@@ -1575,31 +1579,24 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     gargoyle: ["Church Roof Watcher"],
     "ochre-jelly": ["The Spreading Stain"],
     "rug-of-smothering": ["Parlor Rug"],
-    "sea-hag": ["The Washerwoman"],
     ghost: ["The Previous Tenant"],
     mummy: ["The Museum Piece"],
-    doppelganger: ["Not-Quite-Him"],
     "hell-hound": ["The Black Dog"],
     "phase-spider": ["Between-Walls Thing"],
     basilisk: ["The Garden Keeper"],
     minotaur: ["The Hedge Warden"],
     manticore: ["The Steeple Beast"],
     ettin: ["The Brothers Grole"],
-    succubusincubus: ["The Midnight Suitor"],
     "black-pudding": ["The Cellar Dark"],
     chuul: ["The Lake Warden"],
-    lamia: ["The Lady of the Manor"],
     troll: ["The Bridge Keeper"],
     wraith: ["The Harvest Shade"],
     "shambling-mound": ["The Compost Heap"],
-    "night-hag": ["The Dream Merchant"],
     "flesh-golem": ["The Doctor's Son"],
     otyugh: ["The Thing Below the Privy"],
     roper: ["The Cave Mouth"],
-    medusa: ["The Veiled Widow"],
     "invisible-stalker": ["The House Guest"],
     drider: ["The Spinner in the Belfry"],
-    oni: ["The Collector of Children"],
     "giant-ape": ["The Orchard Terror"],
     hydra: ["The Bog Mother"],
     "spirit-naga": ["The Returning Serpent"],
@@ -1621,24 +1618,17 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     "giant-spider": ["Conservatory Horror"],
     "animated-armor": ["The Hall Suit"],
     wererat: ["The Informant"],
-    mimic: ["The Locked Chest"],
     "will-o-wisp": ["The Marsh Lantern"],
     gargoyle: ["The Courthouse Grotesque"],
     "sea-hag": ["The Harbor Witch"],
     ghoul: ["The Crypt Dweller"],
-    doppelganger: ["The Impostor"],
     "phase-spider": ["The Impossible Intruder"],
     mummy: ["The Expedition's Cargo"],
     "hell-hound": ["The Hound of the Fen"],
     manticore: ["The Menagerie Escape"],
     ghost: ["The First Wife"],
-    lamia: ["The Salon Hostess"],
-    succubusincubus: ["The Blackmailer"],
     wraith: ["The Judge's Shade"],
-    "night-hag": ["The Governess"],
     "flesh-golem": ["The Surgeon's Assistant"],
-    medusa: ["The Veiled Heiress"],
-    oni: ["The Foreign Gentleman"],
     "spirit-naga": ["The Séance Spirit"],
     "bone-devil": ["The Creditor"],
     "clay-golem": ["The Foundry Watchman"],
