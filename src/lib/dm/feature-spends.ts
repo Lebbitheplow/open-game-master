@@ -49,6 +49,7 @@ import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { familyOf, isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { DESTRUCTIVE_WRATH, holdsDestructiveWrath } from "@/lib/dm/destructive-wrath";
 import { TURNED } from "@/lib/dm/flee-logic";
+import { trueFormConcealed } from "@/lib/dm/true-form-logic";
 import { ultimateMercy } from "@/lib/dm/ultimate-mercy";
 import { DEAD_TARGET_COUNTERS } from "@/lib/srd/dead-targets";
 import { channelOptions } from "@/lib/dm/option-costs";
@@ -69,7 +70,7 @@ type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
 // to be away from its own, the world's plane being the Material. Before this
 // the banishment was only a sentence for the GM, and the creature was turned.
 const CHANNEL_TURNINGS = [
-  { name: "Turn the Faithless", beyond: true, ability: "cha" as const, types: /fey|fiend/i, note: "A creature that failed drops any disguise or illusion: its true form shows.", unmasks: true },
+  { name: "Turn the Faithless", beyond: true, ability: "cha" as const, types: /fey|fiend/i, note: "A turned creature drops any disguise or illusion while it is turned: its true form shows. The board shows it for each one it says so of above; a disguise only the story knows is yours to reveal.", unmasks: true },
   { name: "Abjure the Extraplanar", beyond: true, ability: "cha" as const, types: /aberration|celestial|elemental|fey|fiend/i },
   { name: "Arcane Abjuration", beyond: true, ability: "wis" as const, types: /celestial|elemental|fey|fiend/i, single: true, banish: true },
 ];
@@ -452,12 +453,18 @@ function turnUndead(
       [TURNED]: { rounds: 10, source: sheet.id, endsOnDamage: true },
     };
     patchEnemyConditions(enemy.id, conditions, meta);
-    // Turn the Faithless: "its true form shows", on the board too
-    // (src/lib/dm/reveal-tools.ts).
-    if (kind.unmasks) {
+    // Turn the Faithless: "If the creature's true form is concealed by an
+    // illusion, shapeshifting, or other effect, that form is revealed", on the
+    // board too (src/lib/dm/reveal-tools.ts). Only a form something conceals:
+    // every fey and fiend that failed was marked, and a cyberpunk Repo Unit (a
+    // bone devil under the setting's name, hiding nothing) turned into the
+    // fantasy devil's picture (true-form-logic.ts). The mark stays when the
+    // turning ends: the table has seen what it is.
+    const unmasked = Boolean(kind.unmasks) && !enemy.revealed && trueFormConcealed(enemy);
+    if (unmasked) {
       setEnemyRevealed(enemy.id, true);
     }
-    outcomes.push(`${enemy.displayName} is turned for a minute (WIS ${save.total ?? "failed"} vs DC ${dc}).`);
+    outcomes.push(`${enemy.displayName} is turned for a minute (WIS ${save.total ?? "failed"} vs DC ${dc}).${unmasked ? " Its true form shows: its token is the creature now." : ""}`);
   }
   publishEncounter(campaign.id);
   return {

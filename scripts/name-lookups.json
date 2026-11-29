@@ -1918,6 +1918,7 @@
     "lib/dm/enemy-mounting.ts#whole": [["identity",1,"a mount the party keeps on record, by its whole name (textKey), so an enemy that names it is refused it"]],
     "lib/dm/enemy-polymorph-logic.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/enemy-polymorph-logic.ts#partial": [["authoring",2,"a monster's type and trait lines read"]],
+    "lib/dm/true-form-logic.ts#partial": [["authoring",1,"a monster's trait lines read for the SRD Change Shape and Illusory Appearance traits at the start of a line"]],
     "lib/dm/enemy-polymorph.ts#whole-single": [["key",1,"runsAs stored only when it differs from the spell as written"],["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/enemy-profile.ts#fallback": [["identity",4,"the attack asked for (attackNamed: a miss is refused by the caller); with none asked, the block's first, and a single swing of several unnamed is refused; of the routines that hold it, the one whose swings land this turn, else the first"]],
     "lib/dm/enemy-profile.ts#keyed": [["key",1,"a count word a Multiattack prints, read in a fixed table"]],
