@@ -253,10 +253,10 @@ export function handleGroupCheck(
     }
     // The light a participant stands in decides a check by sight, read only
     // when the call names the sense (invoke-roll.ts asks request_roll alike).
-    const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet), args.skill, Boolean(dimLightSpares(sheet)))) : [];
+    const unlit = args.by === undefined ? targets.filter((sheet) => lightHangsOnSense(rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet, args.seenIn), args.skill, Boolean(dimLightSpares(sheet)))) : [];
     if (unlit.length) {
       return {
-        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and send the check again. Nothing was rolled.`,
+        error: `${unlit.map((sheet) => sheet.name).join(" and ")} ${unlit.length > 1 ? "stand" : "stands"} in dim light or darkness, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the check again. Nothing was rolled.`,
         retry: true,
       };
     }
@@ -286,7 +286,7 @@ export function handleGroupCheck(
     const resolved = resolveRollExpression(
       rollArgs,
       sheet,
-      { ...rollExtrasFor(campaign, sheet, rollArgs.kind), keepHeldDie: waits },
+      { ...rollExtrasFor(campaign, sheet, rollArgs.kind), ...(args.seenIn ? { light: rollerLight(campaign.id, sheet, args.seenIn) } : {}), keepHeldDie: waits },
     );
     if ("error" in resolved || "autoFail" in resolved) {
       // An auto-fail (paralysis) or an unresolvable skill counts as a failed

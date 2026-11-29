@@ -100,7 +100,20 @@ export function boardLightFor(campaignId: string, sheet: CharacterSheet): Light 
 
 // The light a character's own check by sight is made in: the place's off
 // the board, their square's on it.
-export function rollerLight(campaignId: string, sheet: CharacterSheet): Light | null {
+// `seenIn`: the light on what they look at, where the GM names it apart from
+// the light they stand in. SRD 5.1, Vision and Light, puts the blindness of
+// darkness on "trying to see something in that area": the area looked into,
+// so a lit chamber seen from a dark tunnel is seen, and a dark pit looked
+// into from a lit room is not. Their own torch lights what is near them, not
+// that far place; darkvision lifts it a step, and Devil's Sight and
+// truesight see the dark plainly. Before, the light where they stood decided
+// every check, and a human peering from a dark passage into a lit room
+// failed by sight with no dice.
+export function rollerLight(campaignId: string, sheet: CharacterSheet, seenIn?: Light): Light | null {
+  if (seenIn) {
+    const senses = characterSenses(sheet);
+    return seenIn === "dark" && (senses.devilsSight > 0 || senses.truesight > 0) ? "bright" : lightSeenBy(seenIn, false, senses.darkvision > 0);
+  }
   const ambient = offBoardAmbient(campaignId);
   return ambient ? lightForSheet(ambient, sheet) : boardLightFor(campaignId, sheet);
 }

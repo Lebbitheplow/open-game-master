@@ -31,6 +31,7 @@ import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { claimedAdvantage } from "@/lib/dm/pc-attack-options";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { lightHangsOnSense } from "@/lib/dm/notice-logic";
+import { rollerLight } from "@/lib/dm/place-light";
 import { dimLightSpares } from "@/lib/dm/dim-sight";
 import { CHECK_SENSES } from "@/lib/dm/roll-about";
 import { findSkill } from "@/lib/srd";
@@ -251,8 +252,12 @@ export function handleRequestRoll(
   // (src/lib/dm/after-roll.ts): a roll behind the screen cannot.
   const fresh = sheet ? (getSheetById(sheet.id) ?? sheet) : null;
   const canWait = (Boolean(model) || (args.visibility ?? "public") === "public") && canWaitOnRoll(args.kind) && rollsCanWait(fresh);
+  // What a check by sight looks at may lie in other light than the roller
+  // stands in (a lit room seen from a dark hall): named, it is the light the
+  // check reads (place-light.ts rollerLight).
+  const seenIn = sheet && args.seenIn && (args.kind === "skill_check" || args.kind === "ability_check") ? rollerLight(campaignId, sheet, args.seenIn) : null;
   const extras = sheet
-    ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait }
+    ? { ...rollExtrasFor(campaign, sheet, args.kind), ...(seenIn ? { light: seenIn } : {}), ...(charmedTarget ? { charmedTarget } : {}), keepHeldDie: canWait }
     : { encumbrance: campaign.gameSettings.variantRules.encumbrance };
   // A trait of the character's that a field the model left unnamed would
   // call on (src/lib/dm/roll-about.ts): it names the field, or 'none', before
@@ -272,7 +277,7 @@ export function handleRequestRoll(
     const light = "light" in extras ? extras.light : null;
     if (args.kind === "skill_check" && args.by === undefined && lightHangsOnSense(light, findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id, Boolean(dimLightSpares(sheet)))) {
       return {
-        error: `${sheet.name} stands in ${light === "dark" ? "darkness" : "dim light"}, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and send the roll again. Nothing was rolled.`,
+        error: `${sheet.name} stands in ${light === "dark" ? "darkness" : "dim light"}, which a check by sight reads. Name ${askedFields([{ field: "by", values: [...CHECK_SENSES] }])}, as the fiction is, and seenIn if what they look at lies in other light (a lit room seen from the dark), and send the roll again. Nothing was rolled.`,
         retry: true,
       };
     }
@@ -282,13 +287,16 @@ export function handleRequestRoll(
     return toolError(resolved);
   }
   if ("autoFail" in resolved) {
+    // Failed for the dark the roller stands in, with no light named for what
+    // they look at: the model may know that place is lit.
+    const unlitSight = turn.actor === "ai" && args.seenIn === undefined && args.by === "sight" && "light" in extras && extras.light === "dark";
     return {
       ok: true,
       success: false,
       autoFailed: true,
       note: `${sheet?.name ?? "The character"} automatically fails: ${resolved.notes.join("; ")}.${
         model ? " No dice are rolled; narrate the failure." : ""
-      }`,
+      }${unlitSight ? " If what they look at is lit, send it again with seenIn." : ""}`,
     };
   }
   // Every refusal is behind us, so the creature's side of a contest is thrown
