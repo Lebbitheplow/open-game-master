@@ -21,7 +21,7 @@ import { normalizeRulesText } from "@/lib/help/rules-text";
 import { textKey } from "@/lib/language/text-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
-import type { Locale } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { guidanceFor } from "@/lib/srd/feature-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
 import { findOptionByFeatureName } from "@/lib/srd/options";
@@ -130,7 +130,8 @@ export function describeFeature(classId: string, subclass: string, name: string,
     (resource ? resourceGuidance(resource.id, locale) ?? resource.guidance : null) ??
     guidanceFor({ class: classId, features: [], feature: name }) ??
     looseSrdText(classId, name);
-  return stripLeadingLabel(found, name);
+  const stripped = stripLeadingLabel(found, name);
+  return stripped && locale !== "en" ? translate(locale, stripped) : stripped;
 }
 
 // Where a sheet's feature chip finds text the bundled tables do not hold: a
