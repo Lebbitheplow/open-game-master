@@ -20,8 +20,8 @@ import { monsterPlaceholder } from "@/lib/placeholders";
 // some 130, so the AI says it with the tool it already has: set_condition on
 // the enemy with the condition "revealed", and clear_condition to put the
 // disguise back (encounter-tools-extra.ts handleEnemyCondition sends both
-// here). GAME STATE tells it so on the line of each enemy still in disguise
-// (disguiseNote), and on no other.
+// here). GAME STATE marks the line of each enemy still in disguise
+// (disguiseNote) and says how once, under the enemies (prompt.ts).
 
 const revealEnemyArgsSchema = z.object({
   enemyId: z.string().min(1),
@@ -36,13 +36,16 @@ function hasDisguise(campaign: Pick<Campaign, "genre">, enemy: EncounterEnemy): 
   return monsterPlaceholder(enemy.stats.type, look) !== monsterPlaceholder(enemy.stats.type, { ...look, revealed: true });
 }
 
-// For GAME STATE, on the line of an enemy still in its disguise: how the GM
-// says the mask is off. Nothing for any other enemy, so a table with no
-// disguised monster pays no words for it.
+// For GAME STATE, on the line of an enemy still in its disguise: a short mark,
+// with the way to lift it said once under the enemies (prompt.ts
+// DISGUISE_RULE). A reskinned genre draws most of its bestiary this way (a
+// cyberpunk Gutter Punk is a goblin under the setting's own picture), so the
+// whole instruction on every such line cost a cyberpunk fight some 45 tokens
+// an enemy and told the model each one was in disguise. Nothing for any other
+// enemy, so a table with no such monster pays no words for it.
+export const DISGUISE_MARK = "token hides its stat block's creature";
 export function disguiseNote(campaign: Pick<Campaign, "genre">, enemy: EncounterEnemy): { disguise?: string } {
-  return !enemy.revealed && hasDisguise(campaign, enemy)
-    ? { disguise: `in disguise on the board: once the table has seen what it really is, set_condition with its enemyId and condition "revealed" makes its token the creature (clear_condition puts the disguise back)` }
-    : {};
+  return !enemy.revealed && hasDisguise(campaign, enemy) ? { disguise: DISGUISE_MARK } : {};
 }
 
 export function handleRevealEnemy(campaign: Campaign, rawArguments: string): ToolResult {

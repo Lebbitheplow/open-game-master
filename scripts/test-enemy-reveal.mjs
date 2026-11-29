@@ -21,7 +21,8 @@ const { writeEnemyForm } = await import("../src/lib/db/enemy-form.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { monsterPlaceholder } = await import("../src/lib/placeholders.ts");
 const { adjudication } = await import("../src/lib/dm/invoke-catalog.ts");
-const { disguiseNote } = await import("../src/lib/dm/reveal-tools.ts");
+const { disguiseNote, DISGUISE_MARK } = await import("../src/lib/dm/reveal-tools.ts");
+const { DISGUISE_RULE } = await import("../src/lib/dm/prompt.ts");
 
 // Two of them, so a werewolf and a bandit fit the party's budget.
 world.addHero({ class: "fighter", level: 8, proficiencies: TRAINED });
@@ -86,9 +87,11 @@ await test("the same call puts the disguise back, and saying either twice change
 });
 
 await test("the AI GM says it with the tool it has: the condition 'revealed' on the enemy, and clearing it", async () => {
-  const told = disguiseNote(world.campaign(), getEnemy(doctor.id)).disguise;
-  assert.match(told, /set_condition/, "GAME STATE tells it how, on the line of an enemy in disguise");
-  assert.match(told, /"revealed"/);
+  assert.equal(disguiseNote(world.campaign(), getEnemy(doctor.id)).disguise, DISGUISE_MARK, "GAME STATE marks the line of an enemy in disguise");
+  // and says how once under the enemies, by the same words as the mark.
+  assert.ok(DISGUISE_RULE.includes(`"${DISGUISE_MARK}"`));
+  assert.match(DISGUISE_RULE, /set_condition with its enemyId and condition "revealed"/);
+  assert.match(DISGUISE_RULE, /clear_condition/);
   assert.deepEqual(disguiseNote(world.campaign(), getEnemy(vulture.id)), {}, "and says nothing for an enemy with no disguise");
   const out = await world.invoke("set_condition", { enemyId: doctor.id, condition: "revealed" });
   assert.equal(out.ok, true, out.error);

@@ -547,6 +547,12 @@ export const PLAYER_WHISPER_RULES = `Private player messages: one or more player
 
 // Appended to the system prompt only when at least one present character's
 // player rolls real dice, so digital-only tables see no prompt change.
+// Said once under the enemies when any of them carries reveal-tools.ts
+// DISGUISE_MARK. The last sentence is for the reskinned genres, which draw
+// most of their bestiary that way: a Gutter Punk is the setting's punk, not a
+// goblin in disguise, and revealing him would only draw the fantasy goblin.
+export const DISGUISE_RULE = `An enemy marked "token hides its stat block's creature" keeps the setting's face until the table has seen what it really is (the doctor turns into the wolf): then set_condition with its enemyId and condition "revealed" draws the creature, and clear_condition puts the face back. A creature the setting only calls by another name is no disguise: leave it.`;
+
 export const REAL_DICE_RULE = `Physical dice at this table: some players roll their own real dice (marked "rolls PHYSICAL dice" in the Party list). When you call request_roll for one of their characters, the game shows that player a roll card and pauses until they enter the number they rolled. The card does the asking: send the call with no narration beside it, and narrate once the result is back. Only marked players enter numbers; everyone else's dice roll automatically, so never ask anyone for a number. A pc_attack for a marked player pauses twice: first they enter their d20 attack roll, and on a hit the game pauses again for their damage dice; the server adjudicates and applies both.`;
 
 // Exported so Ask can answer sheet questions from exactly the same rendering
@@ -1257,6 +1263,7 @@ export function buildGameStateBlock(state: DmGameState): string {
     lines.push(
       "Enemies (GM-SECRET numbers, never revealed to players; HP and AC are server-authoritative and change only through tool results: pc_attack and the spell tools for the party's blows, enemy_attack for theirs, apply_damage only for harm that is neither an attack nor a spell):",
     );
+    let disguised = false;
     for (const enemy of encounter.enemies) {
       if (enemy.status !== "alive") {
         lines.push(`- ${enemy.name} [enemyId=${enemy.enemyId}] ${enemy.status.toUpperCase()}`);
@@ -1303,8 +1310,14 @@ export function buildGameStateBlock(state: DmGameState): string {
       }
       if (enemy.disguise) {
         parts.push(enemy.disguise);
+        disguised = true;
       }
       lines.push(parts.join(" | "));
+    }
+    // How to lift the mark reveal-tools.ts disguiseNote puts on a line, said
+    // once for the fight rather than on each marked enemy.
+    if (disguised) {
+      lines.push(DISGUISE_RULE);
     }
     // The count, and that the list is the whole fight (issue #1094).
     const roster = fightRosterLine(encounter.enemies);
