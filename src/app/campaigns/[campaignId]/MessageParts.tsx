@@ -92,7 +92,7 @@ export function reportAction(t: T, message: CampaignMessage, onReport: (message:
 // translated here, at display, only when the content is exactly the note.
 const ADVENTURE_BEGINS_DM_LINE = `${ADVENTURE_BEGINS_NOTE} The Game Master opens the scene.`;
 
-function translateDuration(t: T, raw: string): string {
+export function translateDuration(t: T, raw: string): string {
   return raw.replace(/(?<!\p{L})(\d+)\s+(week|weeks|day|days|hour|hours|minute|minutes)(?!\p{L})/gu, (_, n, unit) => {
     const base = unit.replace(/s$/, "");
     return t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
@@ -730,4 +730,12 @@ export function translateTurnChangeLine(t: T, raw: string): string {
     return t("The fight changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
   }
   return raw;
+}
+
+export function translateAuditReason(t: T, reason: string): string {
+  let m = /^Short rest: hit dice spent by (.+)$/.exec(reason);
+  if (m) return t("Short rest: hit dice spent by {who}", { who: m[1] });
+  m = /^chapter (\d+) milestone$/.exec(reason);
+  if (m) return t("chapter {n} milestone", { n: m[1] });
+  return reason;
 }

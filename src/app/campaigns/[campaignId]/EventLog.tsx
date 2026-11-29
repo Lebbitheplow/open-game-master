@@ -15,7 +15,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { buildFeed, describeAuditEntry, revertableTurns, turnOfItem } from "@/app/campaigns/[campaignId]/event-log-logic";
-import { translateTurnChangeLine } from "./MessageParts";
+import { translateAuditReason, translateDuration, translateTurnChangeLine } from "./MessageParts";
 
 // Confirmation for undos that would clobber newer changes to the same
 // fields (the server answered 409 with warnings). A whole turn's revert
@@ -246,7 +246,7 @@ export function EventLog({
                 {turnRevert(turnOfItem(item))}
                 <div className="rounded-md border border-stone-800 bg-stone-950/40 px-2.5 py-1.5 text-xs text-stone-300">
                   <Hourglass className="mr-1.5 inline size-3 text-amber-600" />
-                  {t("Time passes: {passed}", { passed: item.move.passed })}
+                  {t("Time passes: {passed}", { passed: translateDuration(t, item.move.passed) })}
                 </div>
               </li>
             );
@@ -331,7 +331,7 @@ export function EventLog({
                   ) : null}
                 </div>
                 {entry.reason ? (
-                  <span className="block pl-4.5 text-[11px] text-stone-500">{entry.reason}</span>
+                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, entry.reason)}</span>
                 ) : null}
                 {errors[entry.id] ? (
                   <span role="alert" className="motion-shake block pl-4.5 text-[11px] text-red-300">{errors[entry.id]}</span>
