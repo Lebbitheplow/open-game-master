@@ -163,9 +163,12 @@ export const FEATURE_WORDS_VERSION = 7;
 // knows only the first seven shows such a roll by its stored sentence
 // ("Aria: CON save vs the cold, hour 3"), where its own reader would say a
 // save it does not know as the plainest of them and drop its hour, and such
-// a name in English inside a sentence of another language. One that says
-// nothing new ("Aria: CON save vs Serpent Venom") is still made in the third
-// version, which shows an item's name as written where this one looks it up.
+// a name in English inside a sentence of another language. So is a roll
+// that names an item by its key ("Aria: CON save vs Potion of Poison"):
+// that build has no table for an item and would show its name as written
+// where this one looks it up, and every build that makes a version's words
+// makes the same ones. One that says nothing new ("Aria: CON save vs Serpent
+// Venom", a poison, which has no key) is still made in the third version.
 export const WORLD_WORDS_VERSION = 8;
 
 // The fields a roll's words are made from, and no others: rollWords cannot
@@ -292,12 +295,14 @@ const WORLD_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(WORLD_EFFECTS)
 
 // Whether a roll names something the seventh version of the words did not
 // have, whatever kind of roll it is: one of the engine's names added with
-// the saves the world asks for, as what it was made with or is against. Such
-// a roll is made in the eighth version by every builder
-// (src/lib/roll-parts.ts).
+// the saves the world asks for, or an item by its key, which that version
+// had no table for, as what it was made with or is against. Such a roll is
+// made in the eighth version by every builder (src/lib/roll-parts.ts). An
+// item with no key (a zone of gear, a poison) is shown as written by every
+// version, and is none.
 export function saysWorldWords(named: unknown): boolean {
   const used = named as { kind?: unknown; key?: unknown } | null | undefined;
-  return used?.kind === "effect" && typeof used.key === "string" && WORLD_EFFECT_IDS.has(used.key);
+  return typeof used?.key === "string" && (used.kind === "item" || (used.kind === "effect" && WORLD_EFFECT_IDS.has(used.key)));
 }
 
 // The engine's own name for what a roll was made with where nobody named it:
@@ -384,9 +389,10 @@ const FEATURE_SAVES = {
 
 // The sentences of the saves the world asks for, which the seventh version
 // of the words did not have: a poison's and a disease's as time passes, the
-// weather's and the road's hour by hour, and an item's. Most of a poison's
-// and a disease's first saves need none of them: "CON save vs Serpent Venom"
-// is the second sentence of the casts', with the poison where the spell was.
+// weather's and the road's hour by hour, and an item's. A poison's first
+// save and that of a disease of the table's own need none of them: "CON save
+// vs Serpent Venom" is the second sentence of the casts', with the poison
+// where the spell was.
 // `{at}` is the round, the turn, the hour or the minute the sentence counts,
 // `{dc}` the number to reach where the sentence says it, `{name}` the
 // ability by its whole name.

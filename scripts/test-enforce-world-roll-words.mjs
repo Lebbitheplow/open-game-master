@@ -17,10 +17,10 @@
 //     the skill a rule reads back (rollAbility, rollSkill), and what a save
 //     resists where its resolver was told (rollResists); and the version of
 //     the words they make, the third where the save is said as a cast's is
-//     ("CON save vs Serpent Venom", the poison where the spell was), the
-//     eighth where it is said in a way added with this family (a sentence of
-//     its own, or one of the engine's names for a disease, a madness, the
-//     weather or the road);
+//     and names nothing by a key ("CON save vs Serpent Venom", the poison
+//     where the spell was), the eighth where it is said in a way added with
+//     this family (a sentence of its own, one of the engine's names for a
+//     disease, a madness, the weather or the road, or an item by its key);
 //   - who it is recorded for is who it was before: a character's roll on
 //     their sheet and for the table, a creature's save on no sheet and for
 //     the GM's eyes; against the number it was rolled against;
@@ -296,7 +296,7 @@ const feature = (name) => ({ kind: "feature", name });
 // card that fell back on English would hold nothing of either.
 const says = (locale, sentence, vars) => translate(locale, sentence, vars);
 for (const [sentence, vars, french, spanish] of [
-  ["{ability} save vs {source}, round {at}", { ability: "CON", source: "X", at: 2 }, "jet de sauvegarde de CON contre X, tour 2", "salvación de CON contra X, asalto 2"],
+  ["{ability} save vs {source}, round {at}", { ability: "CON", source: "X", at: 2 }, "jet de sauvegarde de CON contre X, round 2", "salvación de CON contra X, asalto 2"],
   ["{ability} save vs {source}, turn {at}", { ability: "CON", source: "X", at: 2 }, "jet de sauvegarde de CON contre X, tour 2", "salvación de CON contra X, turno 2"],
   ["{ability} save vs {source}, hour {at}", { ability: "CON", source: "X", at: 9 }, "jet de sauvegarde de CON contre X, heure 9", "salvación de CON contra X, hora 9"],
   ["{ability} save vs {source}, minute {at}", { ability: "CON", source: "X", at: 11 }, "jet de sauvegarde de CON contre X, minute 11", "salvación de CON contra X, minuto 11"],
@@ -668,7 +668,7 @@ await test("a poison's first save (afflict Serpent Venom, and a poison written i
   });
 });
 
-await test("Burnt Othur Fumes, round by round (afflict Burnt Othur Fumes): the first save is said as any poison's, and each one after it counts its round, \"Aria: CON save vs Burnt Othur Fumes, round 2\", the round a field, in the eighth version of the words; a French table reads \"tour 2\" and a Spanish one \"asalto 2\"", async () => {
+await test("Burnt Othur Fumes, round by round (afflict Burnt Othur Fumes): the first save is said as any poison's, and each one after it counts its round, \"Aria: CON save vs Burnt Othur Fumes, round 2\", the round a field, in the eighth version of the words; a French table reads \"round 2\" and a Spanish one \"asalto 2\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   // The first d20 (an 18 makes DC 13: the first of three successes), round
   // 2's (an 18), round 3's (a 2 fails, and the fumes' d6 follows), round 4's
@@ -683,11 +683,11 @@ await test("Burnt Othur Fumes, round by round (afflict Burnt Othur Fumes): the f
     before: "Aria: CON save vs Burnt Othur Fumes, round 2",
     say: "at_round",
     at: 2,
-    french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, tour 2",
+    french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 2",
     spanish: "Aria: salvación de CON contra Burnt Othur Fumes, asalto 2",
   });
-  holdsSave(later[1], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 3", say: "at_round", at: 3, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, tour 3" });
-  holdsSave(later[2], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 4", say: "at_round", at: 4, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, tour 4" });
+  holdsSave(later[1], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 3", say: "at_round", at: 3, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 3" });
+  holdsSave(later[2], { ...fumes, before: "Aria: CON save vs Burnt Othur Fumes, round 4", say: "at_round", at: 4, french: "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 4" });
   assert.equal(later[0].parts.worded, 8);
 });
 
@@ -756,7 +756,7 @@ await test("Pale Tincture, day by day (afflict Pale Tincture, then pass_time a d
 // followed by a d20 that makes the save (an 18) and takes a die away.
 const POISONED_DRAUGHT = [3, 3, 3, 2, 2, 2, 2, 18, 2, 2, 18, 2, 18];
 
-await test("a Potion of Poison drunk (use_item Potion of Poison): the first save is \"vs\" the potion, an item by its row, in the third version of the words, and each turn's save counts its turn, \"Aria: CON save vs Potion of Poison, turn 1\", in the eighth; a French table reads the potion by its French name, \"Potion toxique\"", async () => {
+await test("a Potion of Poison drunk (use_item Potion of Poison): the first save is \"vs\" the potion, an item by its row as its key, which makes the eighth version of the words though the sentence is a cast's, and each turn's save counts its turn, \"Aria: CON save vs Potion of Poison, turn 1\"; a French table reads the potion by its French name, \"Potion toxique\"", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { equipment: [{ name: "Potion of Poison", qty: 1 }] })]);
   const { out, made } = await rolled(world, POISONED_DRAUGHT, () => world.invoke("use_item", { characterId: aria.id, item: "Potion of Poison" }));
   assert.deepEqual(kinds(made), ["damage", "saving_throw", "damage", "saving_throw", "damage", "saving_throw", "damage", "saving_throw"]);
@@ -765,11 +765,11 @@ await test("a Potion of Poison drunk (use_item Potion of Poison): the first save
   holdsSave(first, {
     ...potion,
     before: "Aria: CON save vs Potion of Poison",
-    worded: CAST_WORDS_VERSION,
     french: "Aria : jet de sauvegarde de CON contre Potion toxique",
     spanish: "Aria: salvación de CON contra Potion of Poison",
   });
   assert.deepEqual(first.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+  assert.equal(first.parts.worded, 8);
   holdsSave(turns[0], {
     ...potion,
     before: "Aria: CON save vs Potion of Poison, turn 1",
@@ -783,13 +783,14 @@ await test("a Potion of Poison drunk (use_item Potion of Poison): the first save
   assert.equal(rollCardLabel(fr, turns[0], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Potion toxique, tour 1)");
 });
 
-await test("the same potion carried under another name than its row's (use_item on a line named \"Murky Draught\" that says it is a Potion of Poison): the saves store the name as carried, with the row as the item's key, and a French table reads the name as written", async () => {
+await test("the same potion carried under another name than its row's (use_item on a line named \"Murky Draught\" that says it is a Potion of Poison): the saves store the name as carried, with the row as the item's key, so the first is in the eighth version of the words too, and a French table reads the name as written", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { equipment: [{ name: "Murky Draught", srdName: "Potion of Poison", qty: 1 }] })]);
   const { out, made } = await rolled(world, POISONED_DRAUGHT, () => world.invoke("use_item", { characterId: aria.id, item: "Murky Draught" }));
   const [first, turn1] = savesOf(made);
   const draught = { from: item("Murky Draught", "Potion of Poison"), who: asSheet(aria), sheet: aria, dc: 13, turn: out.turnId };
-  holdsSave(first, { ...draught, before: "Aria: CON save vs Murky Draught", worded: CAST_WORDS_VERSION, french: "Aria : jet de sauvegarde de CON contre Murky Draught", spanish: "Aria: salvación de CON contra Murky Draught" });
+  holdsSave(first, { ...draught, before: "Aria: CON save vs Murky Draught", french: "Aria : jet de sauvegarde de CON contre Murky Draught", spanish: "Aria: salvación de CON contra Murky Draught" });
   assert.deepEqual(first.parts.save.from, { kind: "item", key: "potion of poison", name: "Murky Draught" });
+  assert.equal(first.parts.worded, 8);
   holdsSave(turn1, { ...draught, before: "Aria: CON save vs Murky Draught, turn 1", say: "at_turn", at: 1, french: "Aria : jet de sauvegarde de CON contre Murky Draught, tour 1" });
 });
 
@@ -953,12 +954,16 @@ await test("a Ring of X-ray Vision used again before a long rest (use_item twice
   assert.deepEqual(other.made[0].parts.save.from, { kind: "item", key: "ring of x ray vision", name: "Grandmother's Ring" });
 });
 
+// A magic item as the workshop writes one: a single use between long rests,
+// and a DC 15 Constitution save for each use past it, as the published ring
+// asks.
+const ONE_USE = { itemKind: "magic_item", requiresAttunement: true, charges: { max: 1, regain: "all", regainOn: "long_rest", unit: "use", overuseSave: { ability: "con", dc: 15 } } };
+
 await test("an item of the table's workshop that asks the same save (a magic item written in the workshop, carried and used twice with use_item): its line is the workshop entry's and no published row, so the save's item has no key, and a French and a Spanish table read its name as written", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   const homebrew = await world.route("homebrew");
   world.signIn(world.owner);
-  const data = { itemKind: "magic_item", requiresAttunement: true, charges: { max: 1, regain: "all", regainOn: "long_rest", unit: "use", overuseSave: { ability: "con", dc: 15 } } };
-  const response = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "item", name: "Seer's Lens", data }) }));
+  const response = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "item", name: "Seer's Lens", data: ONE_USE }) }));
   const body = await response.json();
   assert.equal(response.status, 201, JSON.stringify(body));
   // The line names its entry by its slug, as a line picked from the
@@ -1445,7 +1450,7 @@ await test("a creature the GM keeps off the board that saves against a Sword of 
   assert.equal(JSON.stringify(sent).includes(bandit.id) || /Bandit(?! Captain)/.test(JSON.stringify(sent)), false, "the save sent names the hidden creature");
 });
 
-await test("an item kept from the table by its name (use_item, twice, on a ring carried as \"Bandit's Ring\", and on an amulet carried as \"Bandit Eye\", while a creature named Bandit is off the board): on record each roll names its item as carried, and the lead is sent \"Aria: Someone unseen's Ring used again before a long rest, Constitution save\" and \"Aria: Someone unseen Eye, Intelligence check\", the words that stand for the creature with their capital after the roller's colon, as the sentence had them", async () => {
+await test("an item kept from the table by its name (use_item, twice, on a ring carried as \"Bandit's Ring\", and on an amulet carried as \"Bandit Eye\", while a creature named Bandit is off the board): on record each roll names its item as carried, and the lead is sent \"Aria: Someone unseen's Ring used again before a long rest, Constitution save\" and \"Aria: Someone unseen Eye, Intelligence check\", the words that stand for the creature with their capital after the roller's colon, as the sentence had them; and an item whose own name is its key, under a name a key cannot be rewritten from (\"Half-Ogre's Ring\", a creature named Half-Ogre off the board), is sent with no key at all, so nothing sent says the name", async () => {
   const { world, kit, heroes: [aria], foes: { Bandit: bandit } } = await table([fighter("Aria", { equipment: [worn({ name: "Bandit's Ring", srdName: "Ring of X-ray Vision" }), worn({ name: "Bandit Eye", srdName: "Amulet of the Planes" })] })], [{ name: "Bandit" }, { name: "Bandit Captain" }]);
   setTokenHidden(kit.token(bandit.id).id, true);
   // The ring's first use is free. Each use after it takes a new turn's
@@ -1473,6 +1478,39 @@ await test("an item kept from the table by its name (use_item, twice, on a ring 
   assert.deepEqual(mine(check).parts.check, { say: "item_check", from: item("Someone unseen Eye", "Amulet of the Planes"), who: asSheet(aria) });
   assert.equal(rollSentence({ parts: mine(check).parts }), mine(check).detail, "the sentence sent is not the one the parts sent make");
   assert.equal(/Bandit(?! Captain)/.test(JSON.stringify([mine(save), mine(check)])), false, "a roll sent names the hidden creature");
+
+  // A ring of the table's workshop, carried by its name with no slug, as a
+  // line typed on a sheet is: the entry's block is laid on it by that name,
+  // and its row is its own name, so its key is that name without its capitals
+  // and its punctuation. The words that stand for a hidden creature replace
+  // "Half-Ogre" in a name and cannot find it in "half ogre s ring".
+  const staged = await table([fighter("Aria")]);
+  const homebrew = await staged.world.route("homebrew");
+  staged.world.signIn(staged.world.owner);
+  const response = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "item", name: "Half-Ogre's Ring", data: ONE_USE }) }));
+  assert.equal(response.status, 201, JSON.stringify(await response.json()));
+  const [wearer] = staged.heroes;
+  staged.world.patch(wearer.id, { equipment: [worn({ name: "Half-Ogre's Ring" })] });
+  staged.world.patch(wearer.id, {});
+  const { "Half-Ogre": ogre } = await fight(staged, [{ name: "Half-Ogre" }, { name: "Goblin" }]);
+  setTokenHidden(staged.kit.token(ogre.id).id, true);
+  const wear = () => staged.world.invoke("use_item", { characterId: wearer.id, item: "Half-Ogre's Ring" });
+  await rolled(staged.world, [], wear);
+  staged.kit.freshTurn();
+  // The second use's d20 (a 5 fails DC 15).
+  const worn2 = await rolled(staged.world, [5], wear);
+  const kept = saveOf(worn2.made);
+  assert.equal(kept.detail, "Aria: Half-Ogre's Ring used again before a long rest, Constitution save");
+  assert.deepEqual(kept.parts.save.from, { kind: "item", key: "half ogre s ring", name: "Half-Ogre's Ring" });
+  const seat = capsFor(staged.world.campaign(), staged.world.owner.id);
+  assert.equal(seat.fullMap, false);
+  const told = hiddenFromSeat(staged.world.campaignId, seat.fullMap, listRollsVisibleTo(staged.world.campaignId, seat, [wearer.id], 40)).find((entry) => entry.id === kept.id);
+  assert.ok(told, "the lead is not sent the save");
+  assert.equal(told.detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
+  assert.deepEqual(told.parts.save, { say: "used_again", from: { kind: "item", name: "Someone unseen's Ring" }, who: asSheet(wearer) });
+  assert.equal("key" in told.parts.save.from, false, "the item sent keeps a key made from the hidden creature's name");
+  assert.equal(rollSentence({ parts: told.parts }), told.detail, "the sentence sent is not the one the parts sent make");
+  assert.equal(/half[\s-]?ogre/i.test(JSON.stringify(told)) || JSON.stringify(told).includes(ogre.id), false, `the save sent names the hidden creature: ${JSON.stringify(told)}`);
 });
 
 await finish();
