@@ -221,23 +221,30 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   // ogre s ring", and with both hidden it leaves "half ogre" in the key of a
   // "Goblin Half-Ogre Totem". Such a key would hand a seat a name the words
   // beside it no longer say. So a key made from a name is left out wherever
-  // a hidden creature touched it: the replacement changed the name beside
-  // it, or the key itself, or the key names one once both are read through
-  // textKey. The words then show the name as it reads replaced, which is
-  // how they read a key its name no longer matches; a key rewritten in part
-  // matched no row either. Only what a roll was made with or is against is
-  // read so (an object that says its kind, under `used` or a save's or a
+  // a hidden creature touched it: the replacement changed the key, or the
+  // key names one once both are read through textKey, or the replacement
+  // changed the name beside it and the key holds a word of a hidden name
+  // (an "Imp +1's Ring" is keyed "imp s ring", its bonus gone, which the
+  // whole name "imp +1" is not in). The words then show the name as it reads
+  // replaced, which is how they read a key its name no longer matches; a
+  // key rewritten in part matched no row either. A key that says nothing of
+  // a hidden creature stays though the name beside it changed: a beast
+  // form's "Wolf Bite" with a wolf hidden is still the Bite, and reads so
+  // in the reader's language. Only what a roll was made with or is against
+  // is read so (an object that says its kind, under `used` or a save's or a
   // check's `from`), and the engine's own ids (engineIds) are no name, and
   // stay.
   const keyed = [...whole].filter(Boolean);
   const inKey = keyed.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${keyed.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "u") : null;
+  const hiddenWords = new Set(keyed.flatMap((name) => name.split(" ")).filter(Boolean));
+  const holdsHiddenWord = (key: string) => key.split(" ").some((word) => hiddenWords.has(word));
   const unkeyed = (sent: unknown, kept: unknown): unknown => {
     const was = kept && typeof kept === "object" && !Array.isArray(kept) ? (kept as Record<string, unknown>) : null;
     const now = sent && typeof sent === "object" && !Array.isArray(sent) ? (sent as Record<string, unknown>) : null;
     if (!was || !now || typeof was.key !== "string" || typeof was.kind !== "string" || CLOSED_KINDS.has(was.kind)) {
       return sent;
     }
-    if (now.key === was.key && now.name === was.name && !inKey?.test(was.key)) {
+    if (now.key === was.key && !inKey?.test(was.key) && !(now.name !== was.name && holdsHiddenWord(was.key))) {
       return sent;
     }
     changed = true;

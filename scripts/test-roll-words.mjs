@@ -3581,6 +3581,107 @@ test("with more than one creature kept from the table no key carries the name th
   assert.deepEqual(potion.roll.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
 });
 
+test("a key that says nothing of a creature kept from the table stays though the name beside it changed, so a beast form's and a pet's attack still read by the attack's own name", () => {
+  // A natural attack is carried under its creature's name too ("Wolf Bite",
+  // "Rex's Bite"), and keyed by the attack alone ("bite"). With the wolf or
+  // the pet kept from the table, the carrier's name is replaced and the key
+  // says nothing of it: left in, a French seat still reads the attack in
+  // French. Each roll with what a seat is sent of it, its sentence, and its
+  // French words with nobody hidden and with the carrier hidden.
+  assert.equal(contentName("actions", "Bite", "fr"), "Morsure");
+  const CARRIED = [
+    ["a beast form's attack", "attack", swingParts(beastBite, foeTarget(GOBLIN)), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite vs Goblin", "Wolf Morsure c/ Goblin", "Someone unseen Morsure c/ Goblin"],
+    ["the same as its site's own parts", "attack", strikeParts(actionUsed(bite, "Wolf Bite"), foeTarget(GOBLIN)), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite vs Goblin", "Wolf Morsure c/ Goblin", "Someone unseen Morsure c/ Goblin"],
+    ["what a beast form's hit goes on to deal", "damage", strikeParts(swingUsed(beastBite), foeTarget(GOBLIN), [riderNote("poison")]), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite (poison) vs Goblin", "Wolf Morsure (poison) c/ Goblin", "Someone unseen Morsure (poison) c/ Goblin"],
+    ["what a pet's hit goes on to deal", "damage", strikeParts(actionUsed(bite, "Rex's Bite"), foeTarget(GOBLIN), [riderNote("poison")]), ["Rex"], "Someone unseen's Bite", "Someone unseen's Bite (poison) vs Goblin", "Rex's Morsure (poison) c/ Goblin", "Someone unseen's Morsure (poison) c/ Goblin"],
+    // The save such a hit forces (natural-onhit.ts), as its rows above say
+    // it: the name stands in the middle of the words there.
+    ["the save a beast form's hit forces", "saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Wolf Bite"))), ["Wolf"], "someone unseen Bite", "Goblin: CON save vs someone unseen Bite", "Goblin : jet de sauvegarde de CON contre Wolf Morsure", "Goblin : jet de sauvegarde de CON contre someone unseen Morsure"],
+    ["the save a pet's hit forces", "saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Rex's Bite"))), ["Rex"], "someone unseen's Bite", "Goblin: CON save vs someone unseen's Bite", "Goblin : jet de sauvegarde de CON contre Rex's Morsure", "Goblin : jet de sauvegarde de CON contre someone unseen's Morsure"],
+  ];
+  for (const [what, kind, parts, names, name, seen, french, frenchSeen] of CARRIED) {
+    assert.deepEqual({ kind: namedBy(parts).kind, key: namedBy(parts).key }, { kind: "action", key: "bite" }, what);
+    assert.equal(rollWords(fr, parts), french, what);
+    const [roll, card] = sentTo(kind, parts, names);
+    for (const sent of [roll, card]) {
+      // Sent with its key, under the name as it reads replaced.
+      assert.deepEqual(namedBy(sent.parts), { kind: "action", key: "bite", name }, what);
+      assert.equal(sent.detail, seen, what);
+      assert.equal(sent.detail, hideNames({ detail: rollSentence({ parts }) }, names).detail, what);
+      assert.equal(rollWords(fr, sent.parts), frenchSeen, what);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes(names[0].toLowerCase()), false, what);
+    }
+    // Beside what the roll says with nobody hidden, the carrier's name is
+    // all that changed: in the name, and nowhere else in its parts.
+    const renamed = (made) => JSON.parse(JSON.stringify(made).replace(JSON.stringify(namedBy(parts).name), JSON.stringify(name)));
+    assert.deepEqual(roll.parts, renamed(parts), what);
+    assert.deepEqual(card.parts, renamed(wordParts(parts)), what);
+    // And the French words differ by the carrier alone: the attack's name
+    // is the same French one.
+    const carrier = name.replace(/('s)? Bite$/, "");
+    assert.equal(frenchSeen, french.replace(/Wolf|Rex/, carrier), what);
+    assert.ok(frenchSeen.includes("Morsure"), what);
+  }
+  // A line carried under a hidden creature's name and keyed by a published
+  // row that says nothing of it keeps its key. It is shown as written either
+  // way, since the name it is carried under is not its row's.
+  const borrowed = worldSave("con", saveSaid("used_again", itemUsed({ name: "Bandit's Ring", srdName: "Ring of X-ray Vision" }), { named: true }));
+  assert.deepEqual(namedBy(borrowed), { kind: "item", key: "ring of x ray vision", name: "Bandit's Ring" });
+  assert.equal(rollWords(fr, borrowed), "Aria : Bandit's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
+  for (const sent of sentTo("saving_throw", borrowed, ["Bandit"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "item", key: "ring of x ray vision", name: "Someone unseen's Ring" });
+    assert.equal(sent.detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
+    assert.equal(rollWords(fr, sent.parts), "Aria : Someone unseen's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
+    assert.equal(JSON.stringify(sent).toLowerCase().includes("bandit"), false);
+  }
+  // A key that holds a word of the hidden name still goes with the name:
+  // the ring of an "Imp +1", keyed "imp s ring" with its bonus gone, and the
+  // Bite of a pet called "Bite Fiend", whose key is a word of its name.
+  for (const sent of sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Imp +1's Ring" }), { named: true })), ["Imp +1"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "item", name: "someone unseen's Ring" });
+    assert.equal(sent.detail, "Aria: CON save vs someone unseen's Ring");
+    assert.equal(/(?<![a-z0-9])imp(?![a-z0-9])/.test(JSON.stringify(sent).toLowerCase()), false);
+  }
+  const fiend = strikeParts(actionUsed(bite, "Bite Fiend's Bite"), foeTarget(GOBLIN), [riderNote("poison")]);
+  assert.deepEqual(namedBy(fiend), { kind: "action", key: "bite", name: "Bite Fiend's Bite" });
+  assert.equal(rollWords(fr, fiend), "Bite Fiend's Morsure (poison) c/ Goblin");
+  for (const sent of sentTo("damage", fiend, ["Bite Fiend"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "Someone unseen's Bite" });
+    assert.equal(sent.detail, "Someone unseen's Bite (poison) vs Goblin");
+    // With no key the attack is shown as written.
+    assert.equal(rollWords(fr, sent.parts), "Someone unseen's Bite (poison) c/ Goblin");
+  }
+  for (const sent of sentTo("saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Bite Fiend's Bite"))), ["Bite Fiend"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "someone unseen's Bite" });
+    assert.equal(sent.detail, "Goblin: CON save vs someone unseen's Bite");
+  }
+  // A hidden name with no letters has an empty key, which is no name to
+  // look for: a key with a sign in it, and an empty one, would each hold
+  // "nothing" between two of their characters. A spell "Fire Bolt +1" and
+  // an item with no name keep their keys, and come back as the same object.
+  const marks = namesToHide(["???"], ["Aria"]);
+  assert.deepEqual(marks.map(textKey), [""]);
+  const nameless = itemUsed({ name: "" });
+  assert.deepEqual(nameless, { kind: "item", key: "", name: "" });
+  assert.deepEqual(spellUsed("Fire Bolt +1"), { kind: "spell", key: "fire bolt +1", name: "Fire Bolt +1" });
+  const UNMARKED = [
+    ["damage", castParts("Fire Bolt +1", foeTarget(GOBLIN))],
+    ["ability_check", worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Fire Bolt +1" }), ARIA_STRUCK)],
+    ["saving_throw", creatureSave("dex", saveSaid("against", "Fire Bolt +1"))],
+    ["saving_throw", worldSave("con", saveSaid("vs", nameless, { named: true }))],
+    ["damage", castParts(nameless, foeTarget(GOBLIN))],
+  ];
+  for (const [kind, parts] of UNMARKED) {
+    const detail = rollSentence({ parts });
+    const kept = { roll: { id: "r", kind, detail, attacker: null, parts }, pending: { kind, detail, reason: detail, parts: wordParts(parts) } };
+    assert.equal(hideNames(kept, marks, { ids: NO_ONE, reword: seatSentences }), kept, detail);
+    assert.equal(typeof namedBy(kept.roll.parts).key, "string", detail);
+  }
+  // Beside another creature the same holds: only the key that names it goes.
+  const [bolt] = sentTo("damage", castParts("Fire Bolt +1", foeTarget(GOBLIN)), namesToHide(["???", "Bandit"], ["Aria"]));
+  assert.deepEqual(bolt.parts.used, { kind: "spell", key: "fire bolt +1", name: "Fire Bolt +1" });
+});
+
 test("the waiting card of a save and of a check the world asks for is sent the fields that make its words, the number its sentence counts and the one to reach among them", () => {
   // A poison's save turn by turn: what it resists stays on the server until
   // the roll lands, and the turn it counts is sent.
