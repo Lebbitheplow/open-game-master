@@ -6,7 +6,8 @@ import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { CountPop } from "@/components/ui/Reveal";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { useT, useTp } from "@/lib/locale";
+import { contentName } from "@/lib/content/names";
+import { useLocale, useT, useTp } from "@/lib/locale";
 import { formatPrice, purseCoins, purseCopper, type Purse } from "@/lib/srd/currency";
 import {
   coinWeightLb,
@@ -59,6 +60,7 @@ export function LoadBreakdown({
 }) {
   const t = useT();
   const tp = useTp();
+  const locale = useLocale();
   const [key, setKey] = useState<LoadSort>("total");
   const [order, setOrder] = useState<LoadOrder>("desc");
   const lines = sortLoadLines(loadLines(equipment), key, order);
@@ -128,15 +130,24 @@ export function LoadBreakdown({
           {/* Keyed by the sort, so a re-sort deals the rows in again. */}
           <tbody key={`${key}-${order}`} className="stagger-up">
             {lines.map((line) => {
+              const { name: lineName } = line;
               const note = line.source ? SOURCE_NOTE[line.source] : null;
               // Tack on the mount is not this character's to carry.
               const worn = !line.onMount && equipment[line.index]?.equipped;
               return (
                 <tr key={line.index} data-unknown={line.totalLb === null ? "" : undefined}>
                   <th scope="row">
-                    <span className="block text-stone-200">{line.name}</span>
+                    <span className="block text-stone-200">{contentName("items", lineName, locale)}</span>
                     {line.onMount || worn || note ? (
-                      <span className="block text-[11px] text-stone-500">{[line.onMount ? t("on the mount, not carried") : null, worn ? t("worn") : null, note ? t(note) : null].filter(Boolean).join(", ")}</span>
+                      <span className="block text-[11px] text-stone-500">
+                        {[
+                          line.onMount ? t("on the mount, not carried") : null,
+                          worn ? t("worn") : null,
+                          note ? (line.source === "ammunition" ? t("per round", { context: "sheet.load.ammo" }) : t(note)) : null,
+                        ]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
                     ) : null}
                   </th>
                   <td className="load-num">{line.qty}</td>
@@ -151,7 +162,7 @@ export function LoadBreakdown({
               <th scope="row">
                 <span className="block text-stone-200">{t("Coins")}</span>
                 <span className="block text-[11px] text-stone-500">
-                  {t("{coins} gp, {perPound} to the pound", { price: formatPrice(purseCopper(purse)), perPound: COINS_PER_POUND })}
+                  {t("{coins} gp, {perPound} to the pound", { price: formatPrice(purseCopper(purse), " ", locale), perPound: COINS_PER_POUND })}
                 </span>
               </th>
               <td className="load-num">{coins}</td>

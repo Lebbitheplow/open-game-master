@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isErrorResponse, requireAdmin } from "@/lib/admin-api";
+import { requestT } from "@/lib/request-locale";
 import { PREVIEW_LINE } from "@/lib/tts";
 import { describeSpeechFailure, serverVoices, synthesizeSpeech, ttsBackend, withNarrationModel } from "@/lib/tts-backend";
 
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
   if (isErrorResponse(admin)) {
     return admin;
   }
+  const t = requestT(request);
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json({ ok: false, error: "Invalid test request." }, { status: 400 });
@@ -60,7 +62,7 @@ export async function POST(request: Request) {
     });
   }
   try {
-    const audio = await synthesizeSpeech(PREVIEW_LINE, voice, 1, backend);
+    const audio = await synthesizeSpeech(t(PREVIEW_LINE), voice, 1, backend);
     return Response.json({
       ok: true,
       endpoint,

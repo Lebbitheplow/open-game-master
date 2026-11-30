@@ -29,14 +29,16 @@ import {
   type SlotEdits,
 } from "./LeadEditParts";
 import { coinCorrection, coinFields, earnedExpertise, expertiseOverCap, skillLevelsOf, trainingFrom, type SkillLevel } from "./lead-edit-logic";
-import { acBreakdownFor, effectiveAcFor, SRD_SKILLS } from "@/lib/srd";
+import { acBreakdownFor, effectiveAcFor, skillLabel, SRD_SKILLS } from "@/lib/srd";
+import { magicItemBonus, rowName } from "@/lib/srd/item-row";
+import { contentName } from "@/lib/content/names";
 import { isCantripName } from "@/lib/srd/spell-lists";
 import { spellStyleFor } from "@/lib/srd/spell-prep";
 import { priceText } from "@/lib/srd/currency";
 import MultiContentPicker from "@/app/characters/builder/MultiContentPicker";
 import { ABILITIES, type Ability, type CharacterSheet, type Proficiencies } from "@/lib/schemas/sheet";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 
 const ABILITY_SHORT: Record<string, string> = { str: "STR", dex: "DEX", con: "CON", int: "INT", wis: "WIS", cha: "CHA" };
 
@@ -62,6 +64,7 @@ export function LeadEditDialog({
   onClose: () => void;
 }) {
   const t = useT();
+  const locale = useLocale();
   const [currentHp, setCurrentHp] = useState(String(sheet.currentHp));
   const [tempHp, setTempHp] = useState(String(sheet.tempHp));
   const [maxHp, setMaxHp] = useState(String(sheet.maxHp));
@@ -83,6 +86,7 @@ export function LeadEditDialog({
   const [xp, setXp] = useState(String(sheet.xp));
   const [conditions, setConditions] = useState(sheet.conditions.join(", "));
   const [items, setItems] = useState<ItemRow[]>(() => itemRowsOf(sheet.equipment));
+  const [editingItem, setEditingItem] = useState<number | null>(null);
   const [prepared, setPrepared] = useState<string[]>(sheet.spellcasting?.prepared ?? []);
   const [known, setKnown] = useState<string[]>(sheet.spellcasting?.known ?? []);
   const [cantrips, setCantrips] = useState<string[]>(sheet.spellcasting?.cantrips ?? []);
@@ -145,6 +149,16 @@ export function LeadEditDialog({
 
   function setItem(index: number, patch: Partial<ItemRow>) {
     setItems((rows) => rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  }
+
+  function shownItem(row: ItemRow): { text: string; differs: boolean } {
+    const { name: stored, base } = row;
+    const { slug } = base;
+    const lookup = rowName({ ...base, name: stored });
+    const mapped = contentName("items", slug ? { slug, name: lookup } : lookup, locale);
+    const bonus = magicItemBonus(stored);
+    const text = bonus ? `${mapped} +${bonus}` : mapped;
+    return { text, differs: text !== stored };
   }
 
   function splitList(raw: string): string[] {
@@ -280,6 +294,8 @@ export function LeadEditDialog({
 
   const field =
     cn(ui.input, "px-2.5 py-1.5");
+  const spellLabel = (name: string) => contentName("spells", name, locale);
+  const featLabel = (name: string) => contentName("feats", name, locale);
 
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
@@ -406,51 +422,70 @@ export function LeadEditDialog({
                 </span>
               </span>
               <ul className="divide-y divide-stone-800/60">
-                {SRD_SKILLS.map((skill) => (
-                  <li key={skill.id} className="flex items-center justify-between gap-2 py-1">
-                    <span className="min-w-0 text-stone-200">
-                      {skill.name} <span className="text-stone-500">{ABILITY_SHORT[skill.ability]}</span>
-                    </span>
-                    <SegmentedControl
-                      options={SKILL_LEVELS.map((level) => ({ ...level, label: t(level.label) }))}
-                      value={skillLevels[skill.id] ?? "none"}
-                      onChange={(level) => setSkillLevels((levels) => ({ ...levels, [skill.id]: level }))}
-                      size="sm"
-                      label={skill.name}
-                      className="shrink-0"
-                      optionClassName="pointer-coarse:min-h-10"
-                    />
-                  </li>
-                ))}
+                {SRD_SKILLS.map((skill) => {
+                  const skillName = skillLabel(skill.id, locale);
+                  return (
+                    <li key={skill.id} className="flex items-center justify-between gap-2 py-1">
+                      <span className="min-w-0 text-stone-200">
+                        {skillName} <span className="text-stone-500">{t(ABILITY_SHORT[skill.ability], { context: "sheet.ability.short" })}</span>
+                      </span>
+                      <SegmentedControl
+                        options={SKILL_LEVELS.map((level) => ({ ...level, label: t(level.label) }))}
+                        value={skillLevels[skill.id] ?? "none"}
+                        onChange={(level) => setSkillLevels((levels) => ({ ...levels, [skill.id]: level }))}
+                        size="sm"
+                        label={skillName}
+                        className="shrink-0"
+                        optionClassName="pointer-coarse:min-h-10"
+                      />
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
 
           <div className="mt-3 space-y-1 text-xs">
             <SectionHead title={t("Items")} glyph="tab-loot" level="h3" aside={items.length || null} />
-            {items.map((row, index) => (
+            {items.map((row, index) => {
+              const { text: shown, differs } = shownItem(row);
+              return (
               <div key={index} className="live-in space-y-0.5">
               <div className="flex items-center gap-2">
                 <GameIcon icon={{ kind: "item", key: row.name, family: "item-gear" }} size="size-6" className="shrink-0" />
                 {row.base.slug ? (
-                  <span className={cn(field, "truncate")}>{row.name}</span>
+                  <span className={cn(field, "truncate")}>{shown}</span>
+                ) : editingItem !== index && differs ? (
+                  <button
+                    type="button"
+                    onClick={() => setEditingItem(index)}
+                    title={row.name}
+                    className={cn(field, "truncate text-left")}
+                  >
+                    {shown}
+                  </button>
                 ) : (
                   <input
                     value={row.name}
+                    ref={(node) => {
+                      if (editingItem === index) node?.focus();
+                    }}
+                    onBlur={() => setEditingItem((current) => (current === index ? null : current))}
                     onChange={(event) => setItem(index, { name: event.target.value })}
                     placeholder={t("Item name")}
                     className={field}
                   />
                 )}
-                <NumberStepper size="sm" min={1} value={Number(row.qty) || 1} onChange={(next) => setItem(index, { qty: String(next) })} label={t("Quantity of {name}", { name: row.name || t("item") })} className="shrink-0" />
-                <KitButton tone="iconDanger" always onClick={() => setItems((rows) => rows.filter((_, i) => i !== index))} className="shrink-0" aria-label={t("Remove item")}>
+                <NumberStepper size="sm" min={1} value={Number(row.qty) || 1} onChange={(next) => setItem(index, { qty: String(next) })} label={t("Quantity of {name}", { name: shown || t("item") })} className="shrink-0" />
+                <KitButton tone="iconDanger" always onClick={() => { setEditingItem(null); setItems((rows) => rows.filter((_, i) => i !== index)); }} className="shrink-0" aria-label={t("Remove item")}>
                   <Trash2 className="size-4" />
                 </KitButton>
               </div>
               <ItemFlags item={row.base} />
               <GiveStats name={row.base.name} gear={unknownGear} unsaved={unsaved} />
               </div>
-            ))}
+              );
+            })}
             <div className="mt-1">
               <MultiContentPicker
                 kind="items"
@@ -480,6 +515,7 @@ export function LeadEditDialog({
                 <span className="eyebrow text-[10px] text-amber-400/80">{t("Cantrips", { context: "lead.edit.cantrips" })}</span>
                 <ChipList
                   values={cantrips}
+                  labelFor={spellLabel}
                   onRemove={(value) =>
                     setCantrips((list) => list.filter((entry) => entry !== value))
                   }
@@ -498,6 +534,7 @@ export function LeadEditDialog({
                 <span className="eyebrow text-[10px] text-amber-400/80">{t("Known", { context: "lead.edit.known" })}</span>
                 <ChipList
                   values={known}
+                  labelFor={spellLabel}
                   onRemove={(value) => setKnown((list) => list.filter((entry) => entry !== value))}
                 />
                 <MultiContentPicker
@@ -509,7 +546,7 @@ export function LeadEditDialog({
                     addCantrips(entries);
                     setKnown((list) => [...list, ...spellNamesOf(entries)]);
                   }}
-                  renderMeta={levelMeta}
+                  renderMeta={(entry) => levelMeta(entry, t)}
                 />
               </div>
               ) : null}
@@ -518,6 +555,7 @@ export function LeadEditDialog({
                   <span className="eyebrow text-[10px] text-amber-400/80">{t("Spellbook")}</span>
                   <ChipList
                     values={spellbook}
+                    labelFor={spellLabel}
                     onRemove={(value) => {
                       setSpellbook((list) => list.filter((entry) => entry !== value));
                       setPrepared((list) => list.filter((entry) => entry !== value));
@@ -532,7 +570,7 @@ export function LeadEditDialog({
                       addCantrips(entries);
                       setSpellbook((list) => [...list, ...spellNamesOf(entries)]);
                     }}
-                    renderMeta={levelMeta}
+                    renderMeta={(entry) => levelMeta(entry, t)}
                   />
                 </div>
               ) : null}
@@ -541,6 +579,7 @@ export function LeadEditDialog({
                 <span className="eyebrow text-[10px] text-amber-400/80">{t("Prepared")}</span>
                 <ChipList
                   values={prepared}
+                  labelFor={spellLabel}
                   onRemove={(value) =>
                     setPrepared((list) => list.filter((entry) => entry !== value))
                   }
@@ -559,7 +598,7 @@ export function LeadEditDialog({
                       setSpellbook((list) => [...list, ...names.filter((name) => !list.includes(name))]);
                     }
                   }}
-                  renderMeta={levelMeta}
+                  renderMeta={(entry) => levelMeta(entry, t)}
                 />
               </div>
               ) : null}
@@ -568,6 +607,7 @@ export function LeadEditDialog({
                   <span className="eyebrow text-[10px] text-sky-300/80">{t("Prepared at the next long rest")}</span>
                   <ChipList
                     values={pending}
+                    labelFor={spellLabel}
                     onRemove={(value) => setPending((list) => list.filter((entry) => entry !== value))}
                   />
                 </div>
@@ -580,6 +620,7 @@ export function LeadEditDialog({
             <SectionHead title={t("Feats")} glyph="rest-level-up" level="h3" aside={feats.length || null} />
             <ChipList
               values={feats}
+              labelFor={featLabel}
               onRemove={(value) => setFeats((list) => list.filter((entry) => entry !== value))}
             />
             <MultiContentPicker

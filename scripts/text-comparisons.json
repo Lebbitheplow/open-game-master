@@ -3966,7 +3966,7 @@
     "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [
       [
         "display",
-        73,
+        86,
         "display-only translation of DB-stored English system note and player action templates"
       ]
     ],
@@ -3987,7 +3987,7 @@
     "app/campaigns/[campaignId]/MessageParts.tsx#str-eq": [
       [
         "display",
-        24,
+        27,
         "display-only translation of DB-stored English system note and player action templates"
       ]
     ],

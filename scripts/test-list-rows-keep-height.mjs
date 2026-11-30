@@ -23,7 +23,7 @@ const css = read("src/app/globals.css");
 // make a first entry, and a listbox may hold only options (audit WA-09).
 assert.match(
   list,
-  /className="flex max-h-\[60vh\] flex-col[^"]*overflow-y-auto[^"]*"\s+role=\{hasRows \? "listbox" : undefined\}\s+aria-label=\{hasRows \? "Entries" : undefined\}/,
+  /className="flex max-h-\[60vh\] flex-col[^"]*overflow-y-auto[^"]*"\s+role=\{hasRows \? "listbox" : undefined\}\s+aria-label=\{hasRows \? (?:t\("Entries"\)|"Entries") : undefined\}/,
 );
 // Each row is a pressable option that refuses to shrink.
 const row = list.match(/role="option"[\s\S]*?className=\{cn\(\s*"([^"]+)"/);
