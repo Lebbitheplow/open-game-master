@@ -21,11 +21,12 @@ import { d20Expression } from "@/lib/dice";
 import { publishPersisted } from "@/lib/events";
 import { instancesOf, removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { placeName } from "@/lib/dm/gear-ground";
 import { matchWeapon, SPECIAL_WEAPONS } from "@/lib/srd/weapons";
@@ -148,7 +149,7 @@ export function enemyNetEscape(campaign: Campaign, turn: DmTurn, enemy: Encounte
   spendEnemyAction(encounter, enemy.id);
   saveEncounter(encounter);
   const mod = Math.floor(((enemy.stats.abilities?.str ?? 10) - 10) / 2);
-  const total = dmRoll(campaign.id, turn, "ability_check", `${enemy.displayName}: STR check to break free of the net`, d20Expression(mod)).total;
+  const total = wordedDmRoll(campaign.id, turn, "ability_check", foeCheckParts(enemy, { ability: "str" }, checkSaid("net")), d20Expression(mod)).total;
   const escaped = total >= NET_ESCAPE_DC;
   return {
     ok: true,
@@ -163,7 +164,7 @@ export function enemyNetEscape(campaign: Campaign, turn: DmTurn, enemy: Encounte
 // `spend` pays it.
 export function characterNetEscape(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, spend: () => void): ToolResult {
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { ability: "str", dc: NET_ESCAPE_DC }, `${sheet.name}: STR check to break free of the net`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { ability: "str", dc: NET_ESCAPE_DC }, checkSaid("net", { named: true }), turn);
   const escaped = !check.autoFailed && check.total >= NET_ESCAPE_DC;
   return {
     ok: true,

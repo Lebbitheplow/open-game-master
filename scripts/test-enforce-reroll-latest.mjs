@@ -39,7 +39,7 @@ const { latestRoll, listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { rollExpression } = await import("../src/lib/dice.ts");
 const { rerollFailedCheck } = await import("../src/lib/dm/genre-cc-a-checks.ts");
 const { recordRoll } = await import("../src/lib/dm/roll-record.ts");
-const { checkParts, saveParts } = await import("../src/lib/roll-parts.ts");
+const { checkParts, forcedSaveParts, keptTarget, saveParts, saveSaid } = await import("../src/lib/roll-parts.ts");
 
 const SCORES = { str: 10, dex: 8, con: 12, int: 10, wis: 18, cha: 16 };
 const d20 = (face) => rollExpression("1d20", () => face);
@@ -130,6 +130,18 @@ await test("The Final Chapter rolls again the save made last though it was a suc
 await test("Bulwark brings along the ally who failed the fighter's save last, and not one who failed such a save before", async () => {
   // Two allies failed a Wisdom save against DC 15, the zealot long before.
   const lay = () => [failedSave(zealot, "wis", 15), failedSave(borin, "wis", 15), failedSave(marshal, "wis", 15)];
+  const { out, made } = await rolledAfter(borin, lay, () => spend(marshal, "Indomitable"));
+  assert.match(out.result.bulwark ?? "", /^Bulwark: Borin rerolls/);
+  assert.deepEqual(made, ["wis vs DC 15"]);
+});
+
+await test("Bulwark brings along the ally though a pet's save, on no sheet, failed the same save after theirs", async () => {
+  // An area of fear catches the ally and then the pet beside them
+  // (aoe-characters.ts rolls a pet's save after its character's). The pet's
+  // row says its ability in fields as a character's does, and is nobody's
+  // sheet: taken for the ally's, it left Bulwark with no one to bring.
+  const petFails = () => recordRoll({ campaignId: world.campaignId, characterId: null, requestedBy: "dm", kind: "saving_throw", parts: forcedSaveParts(saveParts("wis"), saveSaid("vs", "Fear"), keptTarget("pet", { name: "Rex" })), dc: 15, result: d20(2), turn: null, landing: null });
+  const lay = () => [failedSave(borin, "wis", 15), petFails(), failedSave(marshal, "wis", 15)];
   const { out, made } = await rolledAfter(borin, lay, () => spend(marshal, "Indomitable"));
   assert.match(out.result.bulwark ?? "", /^Bulwark: Borin rerolls/);
   assert.deepEqual(made, ["wis vs DC 15"]);

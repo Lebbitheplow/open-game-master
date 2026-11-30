@@ -12,6 +12,7 @@
 // noteSaveDamage) and the conditions its caster laid on the rogue taken off.
 // Before this the use and the reaction were spent and nothing happened.
 
+import { featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getDmTurn } from "@/lib/db/dm-turns";
@@ -58,7 +59,7 @@ export function planSpellThief(campaign: Campaign, turnId: string, rogue: Charac
   // multiclass sheet's first casting ability is another class's.
   const dc = classSaveDc(rogue, "int");
       const ability = castingAbility(caster.stats as never);
-      const save = rollEnemySave(campaign.id, caster, ability, dc, { magical: true, record: { turn: getDmTurn(turnId) ?? undefined, detail: `${caster.displayName}: ${LABEL[ability]} save against ${rogue.name}'s Spell Thief` } });
+      const save = rollEnemySave(campaign.id, caster, ability, dc, { magical: true, record: { turn: getDmTurn(turnId) ?? undefined, save: saveSaid("whole", featureUsed("Spell Thief"), { of: sheetTarget(rogue) }) } });
       const spell = cast.spell ?? "the spell";
       if (save.success) {
         return { save: `${caster.displayName} ${LABEL[ability]} save ${save.total} against DC ${dc}: made. ${spell} takes its course.` };

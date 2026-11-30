@@ -7,6 +7,7 @@ import { computeSheetDerived, SRD_SKILLS } from "@/lib/srd";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { dcForDifficulty, DIFFICULTY_TIERS, type DifficultyTier } from "@/lib/srd/dc";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, namedUsed } from "@/lib/roll-parts";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import {
   abandonTracker,
@@ -225,12 +226,9 @@ export function handleSceneCheck(
   // A scene check is a check like any other (src/lib/dm/contest-roll.ts):
   // lasting effects, Guidance, Reliable Talent, exhaustion, a held die and
   // Lucky ride it. A skill the sheet does not know falls back to the ability.
-  const outcome = rollCharacterCheck(
-    campaign,
-    sheet,
-    { ...(typeof skillMod === "number" ? { skill } : { ability }), dc },
-    `${tracker.title}${args.approach ? ` (${args.approach})` : ""}`.slice(0, 80),
-  );
+  // The scene's title and the approach taken are the GM's own words.
+  const words = `${tracker.title}${args.approach ? ` (${args.approach})` : ""}`.slice(0, 80);
+  const outcome = rollCharacterCheck(campaign, sheet, { ...(typeof skillMod === "number" ? { skill } : { ability }), dc }, checkSaid("named", { from: namedUsed(words) }));
   const success = !outcome.autoFailed && outcome.total >= dc;
 
   const advanced = recordCheck(tracker, {

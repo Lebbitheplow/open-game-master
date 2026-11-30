@@ -10,7 +10,7 @@ import { getEnemy, patchEnemyHp, type EncounterEnemy } from "@/lib/db/encounters
 import { enemyHpCap } from "@/lib/dm/monster-abilities";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { actionParts, riderNote, sheetTarget } from "@/lib/roll-parts";
+import { actionParts, actionUsed, foeTarget, riderNote, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { publishPersisted } from "@/lib/events";
 import { isValidExpression, rollExpression, type RollResult } from "@/lib/dice";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
@@ -155,7 +155,7 @@ export function resolveOnHit(
       target,
       rider.save,
       rider.dc,
-      `${target.name}: ${rider.save.toUpperCase()} save vs ${enemy.displayName}'s ${attack.name}`,
+      saveSaid("vs", actionUsed(attack), { of: foeTarget(enemy), named: true }),
       saveAgainst({ condition: rider.condition, damageType: rider.damageType }),
       // The attacker forced it (Supernatural Defense against its prey,
       // Vigilant Rebuke after a success).

@@ -47,7 +47,8 @@ import { d20Expression } from "@/lib/dice";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { withSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
 import { combatantsOf, resolveCombatant, sideOf, type Combatant } from "@/lib/dm/combatant";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { initiativeParts, sheetTarget } from "@/lib/roll-parts";
 import { onDominationShift } from "@/lib/db/side-watch";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
@@ -166,7 +167,7 @@ function joinFight(campaign: Campaign, encounter: Encounter, sheet: CharacterShe
   const fresh = getSheetById(sheet.id) ?? sheet;
   const inOrder = encounter.order.some((entry) => entry.kind === "pc" && entry.characterId === fresh.id);
   if (encounter.orderReady && !inOrder) {
-    const initiative = dmRoll(campaign.id, null, "initiative", `${fresh.name}: initiative`, d20Expression(mod(fresh.abilities.dex))).total;
+    const initiative = wordedDmRoll(campaign.id, null, "initiative", initiativeParts(sheetTarget(fresh)), d20Expression(mod(fresh.abilities.dex))).total;
     const entry: OrderEntry = { kind: "pc", characterId: fresh.id, userId: fresh.userId, name: fresh.name, initiative };
     let at = encounter.order.findIndex((other) => other.initiative < initiative);
     if (at < 0) {

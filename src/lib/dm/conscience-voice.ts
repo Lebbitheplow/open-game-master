@@ -10,6 +10,7 @@ import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import { dueSpoken, fallbackLine, heard, uneaseWhisper, voicedIn, type VoicedMessage } from "@/lib/dm/conscience-voice-logic";
 import { notices } from "@/lib/dm/pact-logic";
 import { secretRoll } from "@/lib/dm/roll-card";
+import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { deliverWhisper } from "@/lib/dm/whispers";
 import { publishEphemeral, publishWithSeq } from "@/lib/events";
 import { stopWordsFor } from "@/lib/language/language";
@@ -117,7 +118,7 @@ export function readUneaseTells(campaign: Campaign, turnId: string, which: "fres
         null,
         null,
         "skill_check",
-        `${companion.name}: Deception, hiding their unease`,
+        saidCheckParts(checkParts({ skill: "deception" }), checkSaid("hide_unease"), sheetTarget(companion)),
         d20Expression(computeSheetDerived(companion).skills.deception ?? 0),
       );
       for (const sheet of unaware) {

@@ -16,6 +16,7 @@ import { rollExpression } from "@/lib/dice";
 import { publicDie } from "@/lib/dm/between-io";
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { isUndeadOrFiend } from "@/lib/dm/attack-rules";
 import { withOpportunityTurn } from "@/lib/dm/opportunity-strike";
@@ -94,7 +95,7 @@ export function enemyBurning(enemy: EncounterEnemy): boolean {
 // `spend` pays it.
 export function characterExtinguish(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, spend: () => void): ToolResult {
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { ability: "dex", dc: EXTINGUISH_DC }, `${sheet.name}: DEX check to put out the alchemist's fire (DC ${EXTINGUISH_DC})`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { ability: "dex", dc: EXTINGUISH_DC }, checkSaid("put_out", { dc: EXTINGUISH_DC, named: true }), turn);
   const out = !check.autoFailed && check.total >= EXTINGUISH_DC;
   if (out) {
     const fresh = getSheetById(sheet.id) ?? sheet;
@@ -122,7 +123,7 @@ export function enemyExtinguish(campaign: Campaign, turn: DmTurn, enemy: Encount
     characterId: null,
     requestedBy: "dm",
     kind: "ability_check",
-    detail: `${enemy.displayName}: DEX check to put out the alchemist's fire (DC ${EXTINGUISH_DC})`,
+    parts: foeCheckParts(enemy, { ability: "dex" }, checkSaid("put_out", { dc: EXTINGUISH_DC })),
     result: outcome,
     turn,
     // Thrown here, on the server's dice.

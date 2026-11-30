@@ -40,6 +40,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { feetBetween } from "@/lib/dm/combat-features";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeTarget } from "@/lib/roll-parts";
 
 export const SWORD_WOUND = "sword wound";
 const WOUND_DC = 15;
@@ -161,7 +162,7 @@ export function tendSwordWounds(campaign: Campaign, encounter: Encounter, turn: 
     };
   }
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { skill: "medicine", dc: TEND_DC }, `${sheet.name}: Medicine to close ${enemy.displayName}'s wounds`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { skill: "medicine", dc: TEND_DC }, checkSaid("close_wounds", { of: foeTarget(enemy), named: true }), turn);
   const closed = check.total >= TEND_DC;
   if (closed) {
     const now = getEnemy(enemy.id) ?? enemy;

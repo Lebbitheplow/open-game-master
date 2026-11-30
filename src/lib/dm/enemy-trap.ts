@@ -25,11 +25,12 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { mergeAdvantage, rollDerivation, removeConditions, wakesOnDamage, type ConditionMeta } from "@/lib/dm/condition-logic";
 import { rollEnemySave, settleFailedSave, type SaveOrigin } from "@/lib/dm/forced-save";
+import { checkSaid, foeCheckParts, namedCheck, saveSaid, trapUsed, type CheckSaid } from "@/lib/roll-parts";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { enemyExhaustion } from "@/lib/dm/monster-abilities";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
-import { dmRoll, sourceAttack, sourceDamage } from "@/lib/dm/roll-card";
+import { sourceAttack, sourceDamage, wordedDmRoll } from "@/lib/dm/roll-card";
 import type { RollSource } from "@/lib/db/rolls";
 import { trapSource } from "@/lib/roll-sources";
 import { trapHoldOn } from "@/lib/dm/trap-escape";
@@ -168,7 +169,7 @@ export function springOnEnemy(
     ...(trap.condition ? { against: trap.condition } : {}),
     ...(origin ? { origin } : {}),
     ...(trap.damage ? { damageType: trap.damage.type } : {}),
-    record: { turn, detail: `${start.displayName}: ${ability.toUpperCase()} save against ${name}` },
+    record: { turn, save: saveSaid("against", trapUsed(name)) },
   });
   row.save = save.autoFailed ? `failed outright (${save.notes.join("; ")})` : `${save.total} vs DC ${dc}`;
   row.saved = save.success;
@@ -202,16 +203,16 @@ export function springOnEnemy(
 // disadvantage while poisoned or frightened or at a level of exhaustion
 // (SRD 5.1, Conditions; Exhaustion). A character fighting the party checks
 // as the character it is.
-export function rollEnemyAbilityCheck(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, ability: "str" | "dex", dc: number, detail: string): number {
+export function rollEnemyAbilityCheck(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, ability: "str" | "dex", dc: number, said: CheckSaid): number {
   const asSheet = isSheetFoe(enemy) ? getSheetById(enemy.id) : null;
   if (asSheet) {
-    const check = rollCharacterCheck(campaign, asSheet, { ability, dc }, detail, turn);
+    const check = rollCharacterCheck(campaign, asSheet, { ability, dc }, namedCheck(said), turn);
     return check.autoFailed ? 0 : check.total;
   }
   const worn = enemyExhaustion(enemy.conditions) >= 1;
   const advantage = mergeAdvantage([...rollDerivation(enemy.conditions, "ability_check", ability).sources, ...(worn ? ["disadvantage" as const] : [])]);
   const score = enemy.stats.abilities?.[ability] ?? 10;
-  return dmRoll(campaign.id, turn, "ability_check", detail, d20Expression(abilityMod(score), advantage), { roller: "enemy", kind: "check", who: enemy.displayName }).total;
+  return wordedDmRoll(campaign.id, turn, "ability_check", foeCheckParts(enemy, { ability }, said), d20Expression(abilityMod(score), advantage), { roller: "enemy", kind: "check", who: enemy.displayName }).total;
 }
 
 // An enemy's action to break a trap's hold (a hunting trap's jaws, a
@@ -231,7 +232,7 @@ export function enemyTrapEscape(campaign: Campaign, turn: DmTurn, enemy: Encount
   }
   spendEnemyAction(encounter, enemy.id);
   saveEncounter(encounter);
-  const total = rollEnemyAbilityCheck(campaign, turn, enemy, hold.ability, hold.dc, `${enemy.displayName}: ${hold.ability.toUpperCase()} check to break free of the ${hold.trap}`);
+  const total = rollEnemyAbilityCheck(campaign, turn, enemy, hold.ability, hold.dc, checkSaid("break_free_the", { from: trapUsed(hold.trap) }));
   const escaped = total >= hold.dc;
   let bitten = 0;
   if (!escaped && hold.hurts) {

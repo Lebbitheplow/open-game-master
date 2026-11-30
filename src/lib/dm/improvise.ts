@@ -40,6 +40,7 @@ import { feetBetween } from "@/lib/dm/combat-features";
 import { hostileTo } from "@/lib/dm/combatant";
 import { incapacitatedBy, removeConditions } from "@/lib/dm/condition-logic";
 import { checkCeiling, rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeTarget } from "@/lib/roll-parts";
 import { applyEnemyDamage, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import {
   improvisedHold,
@@ -280,7 +281,7 @@ export function improviseAction(
       };
     }
     spend();
-    const mine = rollCharacterCheck(campaign, sheet, { ...check, dc }, `${sheet.name}: ${checkName} to improvise`, turn);
+    const mine = rollCharacterCheck(campaign, sheet, { ...check, dc }, checkSaid("improvise", { named: true }), turn);
     const success = mine.total >= dc;
     return {
       ok: true,
@@ -337,7 +338,7 @@ export function improviseAction(
     if (!theirs && dc === null) {
       return { text: against[0], won: true };
     }
-    const mine = rollCharacterCheck(campaign, sheet, { ...check, ...(dc === null ? {} : { dc }) }, `${sheet.name}: ${checkName} to improvise against ${enemy.displayName}`, turn);
+    const mine = rollCharacterCheck(campaign, sheet, { ...check, ...(dc === null ? {} : { dc }) }, checkSaid("improvise_against", { of: foeTarget(enemy), named: true }), turn);
     const won = (dc === null || mine.total >= dc) && (!theirs || mine.total > theirs.total);
     return { text: `${checkName} ${mine.total} vs ${against.join(" and ")}`, won };
   })();

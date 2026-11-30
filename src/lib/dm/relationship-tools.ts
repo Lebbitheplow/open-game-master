@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, npcTarget, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
 import { dmRoll } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -352,13 +353,14 @@ export function handleRelationshipBeat(
     }
     spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
     dc = target;
+    // "Aria: persuasion toward Mira", said in fields.
+    const parts = saidCheckParts(resolved.parts ?? checkParts({ skill: spec.skill }), checkSaid("toward", { of: npcTarget(subject) }), sheetTarget(sheet));
     // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
     // they roll it, and a roll that falls short waits on what they hold.
     const rolled = rollCharacterD20(campaign, sheet, {
       kind: "skill_check",
       expression: resolved.expression,
-      detail: `${sheet.name}: ${spec.skill} toward ${subject.name}`,
-      parts: resolved.parts,
+      parts,
       dc: target,
       settleHeldDie: waits,
     });
@@ -368,8 +370,7 @@ export function handleRelationshipBeat(
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "skill_check",
-      detail: `${sheet.name}: ${spec.skill} toward ${subject.name}`,
-      parts: resolved.parts,
+      parts,
       dc,
       result: rolled,
       turn,

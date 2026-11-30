@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
 import { CHECK_KEY_PROPERTIES, CHECK_SENSES, named, NONE } from "@/lib/dm/roll-about";
 import { CHECK_KEY_FIELDS } from "@/lib/dm/roll-args";
@@ -296,14 +297,16 @@ export function handleGroupCheck(
     }
     // An inspiration die or a held Help is spent by the roll it rides.
     spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
+    // "Aria: group stealth check", said in fields: the check is the skill or
+    // the ability the resolver says it is, by its id.
+    const parts = saidCheckParts(resolved.parts ?? checkParts({ ability: args.ability }), checkSaid("group"), sheetTarget(sheet));
     // Each player's own d20 (src/lib/dm/character-roll.ts): a seat on
     // physical dice rolls theirs (issue #896), and the group is settled once
     // every roll is in.
     const rolled = rollCharacterD20(campaign, sheet, {
       kind,
       expression: resolved.expression,
-      detail: `${sheet.name}: group ${args.skill ?? args.ability} check`,
-      parts: resolved.parts,
+      parts,
       dc: dc.dc,
       ...(args.reason ? { reason: args.reason } : {}),
       settleHeldDie: waits,
@@ -313,8 +316,7 @@ export function handleGroupCheck(
       characterId: sheet.id,
       requestedBy: "dm",
       kind,
-      detail: `${sheet.name}: group ${args.skill ?? args.ability} check`,
-      parts: resolved.parts,
+      parts,
       dc: dc.dc,
       result: rolled,
       turn,

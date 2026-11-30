@@ -4,6 +4,7 @@
 // the doubling meets the creature's resistances with the rest of the blow
 // (pc-attack-damage.ts landBlow `doubled`). Both dice paths reach it through
 // attack-blow.ts landSwingBlow.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { Encounter, EncounterEnemy } from "@/lib/db/encounters";
 import { rollEnemySave } from "@/lib/dm/forced-save";
@@ -25,7 +26,7 @@ export function deathStrikeDoubles(input: {
   }
   const derived = computeSheetDerived(sheet);
   const dc = 8 + derived.abilityMods.dex + derived.proficiencyBonus;
-  const save = rollEnemySave(input.campaignId, enemy, "con", dc, { record: { ...(input.turn ? { turn: input.turn } : {}), detail: `${enemy.displayName}: CON save against Death Strike` } });
+  const save = rollEnemySave(input.campaignId, enemy, "con", dc, { record: { ...(input.turn ? { turn: input.turn } : {}), save: saveSaid("against", featureUsed("Death Strike")) } });
   input.notes.push(save.success ? `Death Strike: ${enemy.displayName} made the DC ${dc} Constitution save` : `Death Strike: ${enemy.displayName} failed the DC ${dc} Constitution save and takes double damage`);
   return !save.success;
 }

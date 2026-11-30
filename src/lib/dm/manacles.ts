@@ -41,6 +41,7 @@ import { rollEnemyAbilityCheck } from "@/lib/dm/enemy-trap";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeTarget, sheetTarget } from "@/lib/roll-parts";
 import { computeAbilityScore, toolProficiencyBonus } from "@/lib/dm/roll-riders";
 import { findCarriedItem } from "@/lib/dm/item-logic";
 import { saveEquipment } from "@/lib/dm/gear-store";
@@ -369,7 +370,7 @@ function pickLock(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, bound
     return { error: `${sheet.name} is not proficient with thieves' tools, and only a creature that is can pick the manacles' lock. Nothing was spent.`, refused: "rules" };
   }
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { ability: "dex", dc: PICK_DC, tool: THIEVES_TOOLS_ROW, about: "locks" }, `${sheet.name}: DEX check with thieves' tools to pick the manacles on ${name}`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { ability: "dex", dc: PICK_DC, tool: THIEVES_TOOLS_ROW, about: "locks" }, checkSaid("pick_manacles", { of: bound.kind === "enemy" ? foeTarget(bound.enemy) : sheetTarget(bound.sheet), named: true }), turn);
   const picked = !check.autoFailed && check.total >= PICK_DC;
   if (picked) {
     release(campaign, bound);
@@ -408,7 +409,7 @@ function escapeOutcome(campaign: Campaign, bound: Bound, ability: "str" | "dex",
 export function characterManaclesEscape(campaign: Campaign, turn: DmTurn, sheet: CharacterSheet, chosen: string | undefined, spend: () => void): ToolResult {
   const ability = chosen === "str" || chosen === "dex" ? chosen : computeAbilityScore(sheet, "str") > computeAbilityScore(sheet, "dex") ? "str" : "dex";
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { ability, dc: ability === "dex" ? SLIP_DC : BREAK_DC }, `${sheet.name}: ${ability.toUpperCase()} check to ${ability === "dex" ? "slip" : "break"} the manacles`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { ability, dc: ability === "dex" ? SLIP_DC : BREAK_DC }, checkSaid(ability === "dex" ? "slip_manacles" : "break_manacles", { named: true }), turn);
   return { ok: true, action: "escape", ...escapeOutcome(campaign, { kind: "pc", sheet }, ability, check.autoFailed ? 0 : check.total) };
 }
 
@@ -426,7 +427,7 @@ export function enemyManaclesEscape(campaign: Campaign, turn: DmTurn, enemy: Enc
   const score = (key: "str" | "dex") => abilityMod(enemy.stats.abilities?.[key] ?? 10);
   const ability = chosen === "str" || chosen === "dex" ? chosen : score("str") > score("dex") ? "str" : "dex";
   const dc = ability === "dex" ? SLIP_DC : BREAK_DC;
-  const total = rollEnemyAbilityCheck(campaign, turn, enemy, ability, dc, `${enemy.displayName}: ${ability.toUpperCase()} check to ${ability === "dex" ? "slip" : "break"} the manacles`);
+  const total = rollEnemyAbilityCheck(campaign, turn, enemy, ability, dc, checkSaid(ability === "dex" ? "slip_manacles" : "break_manacles"));
   const outcome = escapeOutcome(campaign, { kind: "enemy", enemy }, ability, total);
   return { ok: true, action: "escape", ...outcome, note: outcome.success ? outcome.note : `${outcome.note} Its action is spent.` };
 }

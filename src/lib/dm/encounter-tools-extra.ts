@@ -18,6 +18,7 @@ import { instancesOf, pruneMeta, wakesOnDamage, type ConditionMetaMap } from "@/
 import { petrifiedRefusal } from "@/lib/dm/damage-logic";
 import { AI_BIND_REFUSAL, AI_CLEAR_REFUSAL, bindsCreature, engineKept } from "@/lib/dm/ai-boundary";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { conditionUsed, saveSaid } from "@/lib/roll-parts";
 import { layEnemyConditionInstance } from "@/lib/dm/enemy-condition-lay";
 import { setEnemyExhaustion } from "@/lib/dm/enemy-exhaustion";
 import { enemyCallOutOfTurn, enemyFleeTurnRefusal, enemyTurnRefusal } from "@/lib/dm/enemy-turn-order";
@@ -358,7 +359,7 @@ function handleEnemyCondition(
         resist: true,
         against: wanted,
         magical: args.magical === true,
-        record: { turn: ctx.turn, detail: `${enemy.displayName}: ${args.saveAbility.toUpperCase()} save against being ${wanted}` },
+        record: { turn: ctx.turn, save: saveSaid("being", conditionUsed(wanted)) },
       });
       initialSave = `${args.saveAbility.toUpperCase()} save ${save.total ?? "failed outright"} vs DC ${args.saveDc}`;
       if (save.success) {

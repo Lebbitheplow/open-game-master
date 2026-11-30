@@ -19,6 +19,7 @@ import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { effectiveMaxHp, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { withoutSourceOf } from "@/lib/dm/affliction-instances-logic";
 import { settleOnDamage } from "@/lib/dm/spell-effects";
+import { saveSaid } from "@/lib/roll-parts";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { exhaustionPatch } from "@/lib/dm/vitals-logic";
@@ -622,7 +623,7 @@ export function afflictionStress(campaign: Campaign, turnId: string, sheetId: st
     const hurt = sheet;
     const settled = settleOnDamage(hurt.conditions, hurt.conditionMeta as ConditionMetaMap, (entry, name) => {
       const { ability, dc, advantage } = entry.saveOnDamage ?? { ability: "wis" as const, dc: 10 };
-      const save = characterSave(campaign, getSheetById(sheetId) ?? hurt, { ability, dc, advantage, detail: `${hurt.name}: ${ability.toUpperCase()} save against ${entry.spell ?? name} (hurt)` });
+      const save = characterSave(campaign, getSheetById(sheetId) ?? hurt, { ability, dc, advantage, said: saveSaid("against", entry.spell ?? name, { named: true, notes: ["hurt"] }) });
       lines.push(save.success ? `${hurt.name} is hurt and shakes off ${entry.spell ?? name}.` : `${hurt.name} is hurt but stays ${name}.`);
       return save.success;
     });

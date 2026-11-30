@@ -117,7 +117,7 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
           continue;
         }
         const owner = getSheetById(sheet.id) ?? sheet;
-        const save = rollPetSave(campaign, turn, owner, pet, { ability: "dex", dc, magical: true, source: zone.spell });
+        const save = rollPetSave(campaign, turn, owner, pet, { ability: "dex", dc, magical: true, said: saveSaid("vs", zone.spell) });
         if (!save.success && !("error" in layPetCondition(campaign, owner, pet, { condition: "prone", magical: true }))) {
           lines.push(`${pet.name} is knocked prone by ${zone.spell}.`);
         }

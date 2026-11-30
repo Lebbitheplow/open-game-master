@@ -4,6 +4,7 @@
 // (src/lib/dm/afflictions.ts, src/lib/dm/lifestyle.ts).
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { forcedSaveParts, saveParts, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getClock, setClock } from "@/lib/db/clock";
@@ -89,7 +90,10 @@ export type SaveOutcome = { success: boolean; total: number; failBy: number; aut
 export function characterSave(
   campaign: Campaign,
   sheet: CharacterSheet,
-  input: { ability: Ability; dc: number; detail: string; against?: SaveAgainstValue; advantage?: boolean },
+  // Its words: the sentence its site wrote (`detail`), or what the site says
+  // of the save in fields where its family has moved (`said`, issue #1064,
+  // src/lib/roll-parts.ts saveSaid).
+  input: { ability: Ability; dc: number; against?: SaveAgainstValue; advantage?: boolean } & ({ detail: string } | { said: SaveSaid }),
 ): SaveOutcome {
   const args = {
     kind: "saving_throw",
@@ -109,14 +113,15 @@ export function characterSave(
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   // The player's own save (src/lib/dm/character-roll.ts; WAVE1 R5): on
   // physical dice they roll it.
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, detail: input.detail, parts: resolved.parts, dc: input.dc, settleHeldDie: waits });
+  const worded = "said" in input ? forcedSaveParts(resolved.parts ?? saveParts(input.ability), input.said, input.said.named ? sheetTarget(sheet) : null) : null;
+  const sentence = "detail" in input ? input.detail : "";
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, ...(worded ? { parts: worded } : { detail: sentence, parts: resolved.parts }), dc: input.dc, settleHeldDie: waits });
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: input.detail.slice(0, 200),
-    parts: resolved.parts,
+    ...(worded ? { parts: worded } : { detail: sentence.slice(0, 200), parts: resolved.parts }),
     dc: input.dc,
     result: outcome,
   });

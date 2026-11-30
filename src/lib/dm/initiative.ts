@@ -13,7 +13,8 @@ import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { finishPassBeforeMove, setInitiativeFloor, settleTurn, stepTurnForward, turnHolder } from "@/lib/dm/encounter-tools";
 import { d20Expression } from "@/lib/dice";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { foeTarget, initiativeParts } from "@/lib/roll-parts";
 import {
   applyInitiativeEdit,
   NPC_ENTRY_PREFIX,
@@ -144,7 +145,7 @@ export function resetInitiative(campaign: Campaign): InitiativeResult {
       const group = `${enemy.slug}@${enemy.initiative ?? enemy.id}`;
       const total =
         regrouped.get(group) ??
-        dmRoll(campaign.id, null, "initiative", `${enemy.displayName}: initiative`, d20Expression(enemy.stats.dexMod)).total;
+        wordedDmRoll(campaign.id, null, "initiative", initiativeParts(foeTarget(enemy)), d20Expression(enemy.stats.dexMod)).total;
       regrouped.set(group, total);
       setEnemyInitiative(enemy.id, total);
     }

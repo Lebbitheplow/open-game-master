@@ -17,6 +17,7 @@
 // authored line ("extra damage on an attack, temporary hit points on a
 // check, or an ally bonus on a save") is read through it.
 
+import { effectUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
@@ -122,7 +123,7 @@ export function moteBurst(campaign: Campaign, turn: DmTurn, mote: HeldMote | nul
   for (const enemy of caught) {
     const save = rollEnemySave(campaign.id, enemy, "con", dc, {
       magical: true,
-      record: { turn, detail: `${enemy.displayName}: CON save against the mote's burst` },
+      record: { turn, save: saveSaid("against", effectUsed("motes_burst")) },
     });
     if (save.success) {
       lines.push(`${enemy.displayName} shrugs it off (CON ${save.total} vs DC ${dc})`);

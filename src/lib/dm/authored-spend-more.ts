@@ -29,7 +29,7 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { swarmCarry } from "@/lib/dm/authored-spend-divine-rng";
 import { textKey } from "@/lib/language/text-logic";
-import { rollAbility, rollResists } from "@/lib/roll-parts";
+import { featureUsed, rollAbility, rollResists, saveSaid } from "@/lib/roll-parts";
 
 type Resolution = ToolError | { patch?: FullPatchSheetInput; result: Record<string, unknown> };
 
@@ -77,7 +77,7 @@ export function swarmPush(ctx: SpendContext, does: Extract<SpendDoes, { kind: "s
   const dc = classSaveDc(ctx.sheet, "wis");
   const save = rollEnemySave(ctx.campaign.id, enemy, "str", dc, {
     magical: true,
-    record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: STR save against ${ctx.spend.name}` },
+    record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
   });
   const back = refund ? giveBack(enemy.id, refund) : [];
   if (save.success) {
@@ -148,7 +148,7 @@ export function rerollLastSave(ctx: SpendContext): ToolError | { patch?: FullPat
   }
   const dc = failed.dc!;
   const against = rollResists(failed);
-  const save = rollFeatureSave(campaign, sheet, ability, dc, `${ctx.spend.name} reroll`, against);
+  const save = rollFeatureSave(campaign, sheet, ability, dc, saveSaid("rerolled", featureUsed(ctx.spend.name)), against);
   if (!save.success) {
     return { result: { reroll: `The reroll fails too (${ability.toUpperCase()} ${save.total ?? "failed"} vs DC ${dc}); the failure stands.` } };
   }

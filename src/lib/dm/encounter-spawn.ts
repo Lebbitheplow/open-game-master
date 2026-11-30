@@ -30,7 +30,8 @@ import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import type { SettingRef } from "@/lib/worlds/preset";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { initiativeParts, nameTarget } from "@/lib/roll-parts";
 import { argumentsRefusal, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fieldSheetFoes, sheetFoesByName, type SheetFoe, type SheetFoeEntry } from "@/lib/dm/sheet-foes";
@@ -144,11 +145,13 @@ export function groupInitiatives(campaignId: string, rows: ResolvedEnemyRequest[
       return held;
     }
     const size = entry.group === undefined ? 1 : rows.filter((row) => row.group === entry.group).length;
-    const label = size > 1 ? `${entry.name} (${size}): initiative` : `${names[index]}: initiative`;
+    // A group is named as its kind is, with how many roll as one; a creature
+    // alone by the name it will fight under. Neither has an id yet.
+    const said = size > 1 ? initiativeParts(nameTarget("enemy", entry.name), size) : initiativeParts(nameTarget("enemy", names[index]));
     // One roll for the whole group, so a face forced on any of them is the
     // group's (src/lib/dice-script-logic.ts).
     const who = entry.group === undefined ? names[index] : names.filter((_, at) => rows[at].group === entry.group);
-    const total = dmRoll(campaignId, null, "initiative", label, d20Expression(entry.stats.dexMod), { roller: "enemy", kind: "initiative", who }).total;
+    const total = wordedDmRoll(campaignId, null, "initiative", said, d20Expression(entry.stats.dexMod), { roller: "enemy", kind: "initiative", who }).total;
     if (entry.group !== undefined) {
       rolled.set(entry.group, total);
     }

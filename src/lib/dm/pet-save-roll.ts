@@ -8,6 +8,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { forcedSaveParts, keptTarget, saveParts, type SaveSaid } from "@/lib/roll-parts";
 import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
@@ -87,10 +88,11 @@ export function rollPetSave(
   turn: DmTurn | null,
   owner: CharacterSheet,
   pet: SheetPet,
-  // `detail`: the dice card's words when they are not "save vs the source"
-  // (a save to end a condition). `advantage`: the effect's own (Hideous
-  // Laughter's save when the creature is hurt).
-  input: { ability: SaveAbility; dc: number; magical: boolean; source: string; detail?: string; advantage?: boolean },
+  // `said`: what its site says of the save in fields (issue #1064,
+  // src/lib/roll-parts.ts saveSaid): the pet is named in front of them here.
+  // `advantage`: the effect's own (Hideous Laughter's save when the creature
+  // is hurt).
+  input: { ability: SaveAbility; dc: number; magical: boolean; said: SaveSaid; advantage?: boolean },
 ): PetSave {
   const block = petSaveBlockFor(campaign, owner, pet);
   const evasion = hasEvasion(block.traits);
@@ -108,7 +110,7 @@ export function rollPetSave(
     characterId: null,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: (input.detail ?? `${pet.name}: ${input.ability.toUpperCase()} save vs ${input.source}`).slice(0, 200),
+    parts: forcedSaveParts(saveParts(input.ability), input.said, keptTarget("pet", pet)),
     dc: input.dc,
     ...(shape.advantage === "none" ? {} : { advantage: shape.advantage }),
     result: outcome,

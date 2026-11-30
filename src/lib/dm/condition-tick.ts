@@ -21,6 +21,7 @@ import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
+import { conditionUsed, saveSaid } from "@/lib/roll-parts";
 import { saveModFor } from "@/lib/bestiary/enemy-numbers";
 import { endPetTurnStartHolds, tickPetConditions } from "@/lib/dm/pet-conditions";
 import {
@@ -636,7 +637,7 @@ function tickEnemyConditions(campaign: Campaign, encounter: Encounter, by: numbe
           against: due.name,
           // On the record like every roll, for the DM's eyes (enemy saves are
           // rolled silently at the table).
-          record: { detail: `${enemy.displayName}: ${due.ability.toUpperCase()} save to end ${due.name}` },
+          record: { save: saveSaid("end", conditionUsed(due.name)) },
         },
       );
       const shown = outcome.total === null ? "an automatic failure" : String(outcome.total);
@@ -785,7 +786,7 @@ function tickSheetConditions(
         getSheetById(sheet.id) ?? sheet,
         due.ability,
         due.dc,
-        `${due.ability.toUpperCase()} save to end ${due.name}`,
+        saveSaid("end", conditionUsed(due.name)),
         holding?.spell
           ? saveAgainst({ condition: due.name, magical: true, spellBy: forcer?.stats?.type, school: spellSchoolFor(holding.spell, spellAuthorsFor(campaign)) })
           : { against: listedAgainst(due.name) },

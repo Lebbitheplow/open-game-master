@@ -4,6 +4,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { instancesOf, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, trapUsed } from "@/lib/roll-parts";
 import { trapAt } from "@/lib/srd/table-hazards";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
@@ -58,7 +59,7 @@ export function characterTrapEscape(
     campaign,
     sheet,
     { ability: hold.ability, dc: hold.dc },
-    `${sheet.name}: ${hold.ability.toUpperCase()} check to break free of the ${hold.trap}`,
+    checkSaid("break_free_the", { from: trapUsed(hold.trap), named: true }),
     turn,
   );
   const escaped = !check.autoFailed && check.total >= hold.dc;

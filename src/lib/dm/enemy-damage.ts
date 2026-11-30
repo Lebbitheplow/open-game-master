@@ -42,6 +42,7 @@ import { abilityRefusal, enemyHpCap, findMonsterAbility, hasTrait, REGENERATION_
 import { absorbs, relentlessThreshold } from "@/lib/dm/monster-traits";
 import { fallsRegenerating, regeneratingDown } from "@/lib/dm/regeneration";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { saveSaid } from "@/lib/roll-parts";
 import { settleFrenzies } from "@/lib/dm/frenzy";
 import { endTurnBoundAtFightEnd } from "@/lib/dm/condition-tick";
 import { settleFullThrottle } from "@/lib/dm/genre-b-steampunk-ends";
@@ -535,7 +536,7 @@ export function applyEnemyDamage(
   ) {
     const dc = 5 + adjusted.amount;
     // A save like any other (forced-save.ts): exhaustion, Bane, its roll row.
-    const save = rollEnemySave(campaign.id, enemy, "con", dc, { record: { turn, detail: `${enemy.displayName}: Undead Fortitude (CON save)` } });
+    const save = rollEnemySave(campaign.id, enemy, "con", dc, { record: { turn, save: saveSaid("fortitude") } });
     if (save.success) {
       math = { currentHp: 1, dropped: false };
       fortitude = `${enemy.displayName}'s Undead Fortitude holds (CON save ${save.total} vs DC ${dc}): it stays up at 1 hit point.`;
@@ -669,7 +670,7 @@ export function applyEnemyDamage(
       const slain = options?.concentrationDisadvantage === true;
       const outcome = rollEnemySave(campaign.id, enemy, "con", dc, {
         ...(slain ? { disadvantage: true } : {}),
-        record: { turn, detail: `${enemy.displayName}: concentration on ${spell} (CON save${slain ? ", Mage Slayer: disadvantage" : ""})`, purpose: "concentration" },
+        record: { turn, save: saveSaid(slain ? "concentration_slain" : "concentration", spell), purpose: "concentration" },
       });
       const held = outcome.success;
       if (slain) {

@@ -48,6 +48,7 @@ import { canEnemyAct } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { instancesOf, removeConditionInstances, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { contestShift, rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeTarget } from "@/lib/roll-parts";
 import { publishEncounter, resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { characterSpellEscape, characterSpellHold, enemySpellEscape, enemySpellHold } from "@/lib/dm/spell-escape";
@@ -147,9 +148,7 @@ export function characterEscape(
     campaign,
     sheet,
     { skill, ...(nimble ? { advantage: "advantage" as const } : {}) },
-    held.escapeDc && enemyHolder
-      ? `${sheet.name}: ${skill} to escape ${holderName}'s grapple (DC ${held.escapeDc})`
-      : `${sheet.name}: ${skill} to escape the grapple`,
+    held.escapeDc && enemyHolder ? checkSaid("escape_from", { of: foeTarget(enemyHolder), dc: held.escapeDc, named: true }) : checkSaid("escape", { named: true }),
     turn,
   );
   // A monster's printed escape DC is the number to reach; a creature with
@@ -158,9 +157,9 @@ export function characterEscape(
     held.escapeDc && enemyHolder
       ? null
       : enemyHolder
-        ? rollEnemyContest(campaign, turn, enemyHolder, "athletics", `${holderName}: Athletics to hold the grapple`)
+        ? rollEnemyContest(campaign, turn, enemyHolder, "athletics", checkSaid("hold"))
         : (() => {
-            const check = rollCharacterCheck(campaign, sheetHolder!, { skill: "athletics" }, `${holderName}: Athletics to hold the grapple`, turn);
+            const check = rollCharacterCheck(campaign, sheetHolder!, { skill: "athletics" }, checkSaid("hold", { named: true }), turn);
             return check.total;
           })();
   // Against a DC, meeting it escapes; in a contest a tie leaves things as
@@ -170,8 +169,8 @@ export function characterEscape(
   const settled = theirs !== null && enemyHolder && !mine.autoFailed
     ? contestShift(
         campaign.id,
-        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill }, `${sheet.name}: ${skill} to escape the grapple, rolled again`, turn).total },
-        { tag: enemyContestTag(enemyHolder), total: theirs, again: () => rollEnemyContest(campaign, turn, enemyHolder, "athletics", `${holderName}: Athletics to hold the grapple, rolled again`) },
+        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill }, checkSaid("escape", { named: true, again: true }), turn).total },
+        { tag: enemyContestTag(enemyHolder), total: theirs, again: () => rollEnemyContest(campaign, turn, enemyHolder, "athletics", checkSaid("hold", { again: true })) },
         (a, b) => a > b,
       )
     : { mine: mine.total, theirs };
@@ -254,11 +253,11 @@ export function enemyEscape(
   }
   spendEnemyAction(encounter, enemy.id);
   saveEncounter(encounter);
-  const theirs = rollEnemyContest(campaign, turn, enemy, "either", `${enemy.displayName}: escape the grapple`, Boolean(genreGripDisadvantage(holder)));
+  const theirs = rollEnemyContest(campaign, turn, enemy, "either", checkSaid("escape_grapple"), Boolean(genreGripDisadvantage(holder)));
   // A natural grapple prints its escape DC (a beast-shaped druid's
   // crocodile bite, a summoned constrictor's coils): the escape is a check
   // against it, not a contest.
-  const hold = held.escapeDc ? null : rollCharacterCheck(campaign, holder, { skill: "athletics" }, `${holder.name}: Athletics to hold the grapple`, turn);
+  const hold = held.escapeDc ? null : rollCharacterCheck(campaign, holder, { skill: "athletics" }, checkSaid("hold", { named: true }), turn);
   const escaped = hold ? theirs > hold.total : theirs >= (held.escapeDc ?? 0);
   if (escaped) {
     // The restraint the same hold brought ends with it.

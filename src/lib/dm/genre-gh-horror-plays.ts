@@ -38,7 +38,7 @@ import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { GH_WARD_PLAYS } from "@/lib/dm/genre-gh-wards";
 import { learnName } from "@/lib/dm/genre-gh-names";
-import { rollAbility, rollResists, rollSkill } from "@/lib/roll-parts";
+import { checkSaid, featureUsed, rollAbility, rollResists, rollSkill, saveSaid } from "@/lib/roll-parts";
 
 type Resolution = ToolError | { patch?: FullPatchSheetInput; result: Record<string, unknown> };
 
@@ -87,7 +87,7 @@ function rerollSave(ctx: SpendContext, who: CharacterSheet, abilities: readonly 
   }
   const dc = failed.dc!;
   const against = rollResists(failed);
-  const save = rollFeatureSave(ctx.campaign, who, ability, dc, `${ctx.spend.name} reroll`, against);
+  const save = rollFeatureSave(ctx.campaign, who, ability, dc, saveSaid("rerolled", featureUsed(ctx.spend.name)), against);
   const before = failed.total >= dc;
   if (!save.success) {
     return { result: { reroll: `${who.name} rolls the ${ability.toUpperCase()} save again: ${save.total ?? "failed"} vs DC ${dc}, a failure${stands && before ? ", and the reroll stands: the GM applies what a failed save brings" : ""}.` } };
@@ -130,7 +130,7 @@ function riteOfSeverance(ctx: SpendContext): Resolution {
   const meta = host.conditionMeta as ConditionMetaMap;
   const sourceId = held.map((entry) => (meta?.[entry] as { source?: string } | undefined)?.source).find(Boolean);
   const possessor = sourceId ? getEnemy(sourceId) : null;
-  const mine = rollCharacterCheck(ctx.campaign, ctx.sheet, { ability: "wis", advantage: "advantage" }, "Rite of Severance: Wisdom, with advantage");
+  const mine = rollCharacterCheck(ctx.campaign, ctx.sheet, { ability: "wis", advantage: "advantage" }, checkSaid("feature_advantage", { from: featureUsed("Rite of Severance") }));
   const wis = Math.floor((((possessor?.stats as { wis?: number } | undefined)?.wis ?? 10) - 10) / 2);
   const theirs = rollExpression(`1d20${wis >= 0 ? "+" : ""}${wis}`).total;
   const name = possessor?.displayName ?? "the possessing entity";

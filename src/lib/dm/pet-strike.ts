@@ -22,7 +22,7 @@ import { getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, isValidExpression, rollExpression } from "@/lib/dice";
-import { actionParts, keptTarget } from "@/lib/roll-parts";
+import { actionParts, actionUsed, foeTarget, keptTarget, saveSaid } from "@/lib/roll-parts";
 import { riderSpares, type OnHitRider } from "@/lib/bestiary/attack-text";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
@@ -189,7 +189,7 @@ function landRider(campaign: Campaign, turn: DmTurn, owner: CharacterSheet, enem
   const out: Record<string, unknown> = {};
   let saved = false;
   if (rider.save && rider.dc) {
-    const save = rollPetSave(campaign, turn, getSheetById(owner.id) ?? owner, pet, { ability: rider.save, dc: rider.dc, magical: Boolean(attack.magical), source: `${enemy.displayName}'s ${attack.name}` });
+    const save = rollPetSave(campaign, turn, getSheetById(owner.id) ?? owner, pet, { ability: rider.save, dc: rider.dc, magical: Boolean(attack.magical), said: saveSaid("vs", actionUsed(attack), { of: foeTarget(enemy) }) });
     saved = save.success;
     out.riderSave = save.total === null ? `an automatic failure (DC ${rider.dc})` : `${save.total} vs DC ${rider.dc}`;
     out.riderSaved = saved;

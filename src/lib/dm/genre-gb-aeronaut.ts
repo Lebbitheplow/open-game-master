@@ -13,6 +13,7 @@
 //            immediately move your speed and make one attack": in the first
 //            round, the aeronaut's speed again and one weapon attack beside
 //            their own action (the turn's Dash and Haste-like action counts).
+import { checkSaid, featureUsed } from "@/lib/roll-parts";
 import { getActiveEncounter, saveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { publishEncounter, resolveEnemyRef } from "@/lib/dm/enemy-damage";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
@@ -42,7 +43,7 @@ export function grapnelAce(ctx: SpendContext, mode: "trip" | "disarm"): Outcome 
   if (!withinFeet(encounter.id, ctx.sheet.id, enemy.id, 30)) {
     return refused(`${enemy.displayName} is beyond the grapnel's 30 feet.`);
   }
-  const mine = rollCharacterCheck(ctx.campaign, ctx.sheet, { skill: "athletics" }, "Grapnel Ace");
+  const mine = rollCharacterCheck(ctx.campaign, ctx.sheet, { skill: "athletics" }, checkSaid("feature", { from: featureUsed("Grapnel Ace") }));
   const theirs = rollExpression(`1d20+${saveModFor(enemy.stats, "str")}`, undefined, { purpose: { roller: "enemy", kind: "check", who: enemy.displayName } }).total;
   const won = mine.total > theirs;
   const contest = `Athletics ${mine.total} against ${enemy.displayName}'s Strength ${theirs}`;

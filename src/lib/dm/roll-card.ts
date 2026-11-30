@@ -85,8 +85,8 @@ export function rollCard(
 
 // The same card for a roll that says its words in fields (issue #1064,
 // src/lib/roll-parts.ts): its site writes no sentence, and the door makes the
-// one it stores from the parts. An attack or damage roll, which always names
-// its roller.
+// one it stores from the parts. An attack or damage roll always names its
+// roller, as rollCard's does; any other kind may name none.
 export function wordedCard(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
@@ -95,13 +95,43 @@ export function wordedCard(
   parts: WordedParts,
   expression: string,
   attacker: RollAttacker,
+  options?: RollOptions,
+): RollResult;
+export function wordedCard(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  characterId: string | null,
+  kind: Exclude<RollKind, "attack" | "damage">,
+  parts: WordedParts,
+  expression: string,
+  attacker: RollAttacker | null,
+  options?: RollOptions,
+): RollResult;
+export function wordedCard(
+  campaign: Pick<Campaign, "id">,
+  turn: DmTurn | null,
+  characterId: string | null,
+  kind: RollKind,
+  parts: WordedParts,
+  expression: string,
+  attacker: RollAttacker | null,
   options: RollOptions = {},
 ): RollResult {
   const outcome = rollExpression(expression, undefined, options);
   if (!outcome.terms.some((term) => term.kind === "dice")) {
     return outcome;
   }
-  recordRoll({ campaignId: campaign.id, characterId, requestedBy: "dm", kind, attacker, parts, result: outcome, turn, landing: null });
+  recordRoll({
+    campaignId: campaign.id,
+    characterId,
+    requestedBy: "dm",
+    // The signatures above hold an attack or damage roll to a named roller.
+    ...(kind === "attack" || kind === "damage" ? { kind, attacker: attacker as RollAttacker } : { kind, attacker }),
+    parts,
+    result: outcome,
+    turn,
+    landing: null,
+  });
   return outcome;
 }
 
@@ -281,22 +311,37 @@ export function dmRoll(
   return outcome;
 }
 
+// The same for a roll that says its words in fields (issue #1064,
+// src/lib/roll-parts.ts): a creature's check, whose site writes no sentence.
+export function wordedDmRoll(
+  campaignId: string,
+  turn: DmTurn | null,
+  kind: Exclude<RollKind, "attack" | "damage">,
+  parts: WordedParts,
+  expression: string,
+  purpose?: RollTag,
+) {
+  const outcome = rollExpression(expression, undefined, { purpose });
+  recordRoll({ campaignId, characterId: null, requestedBy: "dm", kind, parts, result: outcome, visibility: "dm", turn, landing: null, send: false });
+  return outcome;
+}
+
 // A roll that is a storyteller secret (issue 503: a recruiter's Persuasion,
 // a pact member's Deception, a player's secret action): stored "secret", so
 // only the storyteller and the player whose character it is for ever read
 // it (src/lib/dm/viewer.ts rollAccessFor), never the lead of an AI table,
 // who reads every "dm" roll. `characterId` is the player character it
 // belongs to, when it is one's own: that player is sent it as it is made.
+// It says its words in fields (issue #1064, src/lib/roll-parts.ts): every
+// such roll is a check of the engine's own, so this door takes no sentence.
 export function secretRoll(
   campaignId: string,
   turn: DmTurn | null,
   characterId: string | null,
   kind: Exclude<RollKind, "attack" | "damage">,
-  detail: string,
+  parts: WordedParts,
   expression: string,
   dc: number | null = null,
-  // What the roll says of itself as fields (src/lib/roll-parts.ts).
-  parts?: RollParts,
 ) {
   const outcome = rollExpression(expression);
   const roll = recordRoll({
@@ -304,8 +349,7 @@ export function secretRoll(
     characterId,
     requestedBy: "dm",
     kind,
-    detail: detail.slice(0, 200),
-    ...(parts ? { parts } : {}),
+    parts,
     result: outcome,
     dc,
     visibility: "secret",
