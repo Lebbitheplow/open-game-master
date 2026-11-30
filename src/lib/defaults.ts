@@ -1,10 +1,11 @@
 import type { StorySettings } from "@/lib/types";
 
 export const DEFAULT_STORY_SETTINGS: StorySettings = {
-  world:
-    "A grounded interactive fiction scene with sharp dialogue, human stakes, and space for the player to steer the story.",
-  style:
-    "Classic text-adventure narration: direct second person, vivid but restrained prose, natural dialogue, and no purple exposition.",
+  // Two free-text fields every campaign carries and no prompt reads: the
+  // table's world and the narration's voice now come from the campaign's game
+  // settings (src/lib/dm/prompt.ts).
+  world: "A world of the table's own: people worth talking to, stakes that matter to them, and room for the players to decide what happens.",
+  style: "Told to the players in the second person, in plain and vivid prose with dialogue as people speak it.",
   // The shipped backend is a llama-server on :8001 (docs/text-backends.md),
   // reached through its OpenAI-compatible /v1 endpoint. No model is named
   // here: the admin picks one from what the server lists (the guided setup

@@ -1,36 +1,30 @@
 import type { LocalTextModelId, TextProvider } from "@/lib/text-models";
 
+// A picture's shape, and how long the model may spend on it.
 export type AspectPreset = "square" | "portrait" | "landscape";
-
 export type ImageMode = "fast" | "slow";
 
-// "harness" paints with the server's agent program's own image tool (Codex,
-// Grok Build), once the admin has seen it make a test picture
-// (src/lib/harness/images.ts).
-export type ImageBackend = "mflux-hs" | "sdnq-hs" | "comfyui" | "openai" | "harness";
-
+// What paints a campaign's pictures. "harness" paints with the server's
+// agent program's own image tool (Codex, Grok Build), once the admin has seen
+// it make a test picture (src/lib/harness/images.ts).
 export const IMAGE_BACKENDS = ["mflux-hs", "sdnq-hs", "comfyui", "openai", "harness"] as const;
+export type ImageBackend = (typeof IMAGE_BACKENDS)[number];
+
+// Whether a value is one of a fixed list's own, the question every guard
+// below asks of what a database row or a request body holds.
+const listed = <T extends string>(list: readonly T[], value: unknown): value is T =>
+  typeof value === "string" && (list as readonly string[]).includes(value);
 
 export function isImageBackend(value: unknown): value is ImageBackend {
-  return typeof value === "string" && (IMAGE_BACKENDS as readonly string[]).includes(value);
+  return listed(IMAGE_BACKENDS, value);
 }
 
-export const PROSE_SIZE_VALUES = [
-  "tiny",
-  "xsmall",
-  "small",
-  "medium",
-  "large",
-  "xlarge",
-  "xxlarge",
-  "huge",
-  "giant",
-] as const;
-
+// The sizes the story's text can be read at, smallest first.
+export const PROSE_SIZE_VALUES = ["tiny", "xsmall", "small", "medium", "large", "xlarge", "xxlarge", "huge", "giant"] as const;
 export type ProseSize = (typeof PROSE_SIZE_VALUES)[number];
 
 export function isProseSize(value: unknown): value is ProseSize {
-  return typeof value === "string" && PROSE_SIZE_VALUES.includes(value as ProseSize);
+  return listed(PROSE_SIZE_VALUES, value);
 }
 
 // The look of a campaign's generated maps and scene pictures
@@ -40,7 +34,7 @@ export const ART_STYLES = ["setting", "painted", "ink", "realistic", "comic", "c
 export type ArtStyle = (typeof ART_STYLES)[number];
 
 export function isArtStyle(value: unknown): value is ArtStyle {
-  return typeof value === "string" && (ART_STYLES as readonly string[]).includes(value);
+  return listed(ART_STYLES, value);
 }
 
 // A custom style's words go first in every prompt, and the CLIP encoders
@@ -48,20 +42,23 @@ export function isArtStyle(value: unknown): value is ArtStyle {
 // push the place or the scene out of what the model sees.
 export const ART_STYLE_TEXT_MAX = 200;
 
+// A picture the story asked for, kept with the message it belongs to until
+// it is painted.
 export type ImageRequest = {
   needed: boolean;
   prompt?: string;
+  reason?: string;
+  characterIds?: string[];
   mode?: ImageMode;
   backend?: ImageBackend;
   aspect?: AspectPreset;
-  reason?: string;
-  characterIds?: string[];
   // Why the picture could not be made, once it could not (needed is then
   // false). The failure itself is only an ephemeral media_status, so this is
   // what a reload or a late joiner reads instead of a placeholder that spins.
   failed?: string;
 };
 
+// A picture once painted: where it is served from and what made it.
 export type GeneratedImage = {
   id: string;
   url: string;
@@ -76,14 +73,14 @@ export type GeneratedImage = {
   warnings?: string[];
 };
 
-export type StorySettings = {
-  world: string;
-  style: string;
+// Who writes a campaign's story, and where that model is reached.
+type StorytellerSettings = {
   textProvider: TextProvider;
   localTextModel: LocalTextModelId;
-  // Any OpenAI-compatible backend (llama.cpp, LM Studio, vLLM, OpenRouter, a
-  // remote Ollama). Set in-app. The key is optional and stored locally; most
-  // local servers need none, and it falls back to env when blank.
+  // The "custom" provider's server: any that speaks the OpenAI protocol
+  // (llama.cpp, LM Studio, vLLM, OpenRouter, a remote Ollama). The key is
+  // optional, since most local servers ask for none, and a blank one falls
+  // back to the server's own.
   customBaseUrl: string;
   customModel: string;
   customApiKey: string;
@@ -99,11 +96,15 @@ export type StorySettings = {
   utilityModel: string;
   utilityBaseUrl: string;
   utilityApiKey: string;
+};
+
+// What paints a campaign's pictures, and how they look.
+type PictureSettings = {
   imageMode: ImageMode;
   imageBackend: ImageBackend;
-  // ComfyUI backend: server URL and checkpoint filename. Both optional —
-  // URL falls back to COMFYUI_URL env then http://127.0.0.1:8188, and an
-  // empty checkpoint uses the first one ComfyUI reports.
+  // The ComfyUI backend's server and checkpoint file. A blank address is the
+  // server's (COMFYUI_URL, else http://127.0.0.1:8188) and a blank checkpoint
+  // is the one the admin picked in Admin > Images; none is guessed.
   comfyUrl: string;
   comfyCheckpoint: string;
   aspect: AspectPreset;
@@ -114,5 +115,7 @@ export type StorySettings = {
   artStyle: ArtStyle;
   artStyleMap: string;
   artStyleScene: string;
-  proseSize: ProseSize;
 };
+
+// A campaign's story settings, stored whole with the campaign.
+export type StorySettings = { world: string; style: string } & StorytellerSettings & PictureSettings & { proseSize: ProseSize };

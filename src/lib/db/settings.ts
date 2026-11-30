@@ -4,7 +4,7 @@ import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import { isDeviceWorld } from "@/lib/server-env";
 import { isLocalTextModelId, isTextProvider } from "@/lib/text-models";
 import { ART_STYLE_TEXT_MAX, isArtStyle, isImageBackend, isProseSize } from "@/lib/types";
-import type { StorySettings } from "@/lib/types";
+import type { AspectPreset, ImageMode, StorySettings } from "@/lib/types";
 
 // Merge stored campaign StorySettings over the env-configured defaults and
 // coerce every field back into a valid value. Lived in the retired solo
@@ -16,110 +16,77 @@ export function normalizeSettings(
   settings?: Partial<StorySettings>,
   options: { ownerIsAdmin?: boolean } = {},
 ): StorySettings {
-  const defaultSettings = configuredDefaultStorySettings();
-  const merged = {
-    ...defaultSettings,
-    ...settings,
+  const server = configuredDefaultStorySettings();
+  const stored = (settings ?? {}) as Record<string, unknown>;
+  // Each field as stored, else the server's.
+  const kept = { ...server, ...stored } as Record<string, unknown>;
+
+  // A campaign saved when OpenRouter was a provider of its own is on the
+  // "custom" provider now, at OpenRouter's address with the model and key it
+  // had. Read before anything is checked: "openrouter" is no provider today.
+  if (stored.textProvider === "openrouter") {
+    kept.textProvider = "custom";
+    kept.customBaseUrl ||= "https://openrouter.ai/api/v1";
+    if (typeof stored.openrouterModel === "string") {
+      kept.customModel ||= stored.openrouterModel;
+    }
+    if (typeof stored.openrouterApiKey === "string") {
+      kept.customApiKey ||= stored.openrouterApiKey;
+    }
+  }
+
+  // A field's value when the field can hold it, else the server's: text is
+  // trimmed and cut to the field's length, and anything that is not text
+  // reads as blank.
+  const text = (field: keyof StorySettings, most: number) => {
+    const value = kept[field];
+    return typeof value === "string" ? value.trim().slice(0, most) : "";
   };
-
-  // Migrate legacy OpenRouter chats into the unified custom provider. Runs
-  // before provider validation, since "openrouter" is no longer a valid value.
-  const legacy = (settings ?? {}) as Record<string, unknown>;
-  if (legacy.textProvider === "openrouter") {
-    merged.textProvider = "custom";
-    if (!merged.customBaseUrl) merged.customBaseUrl = "https://openrouter.ai/api/v1";
-    if (!merged.customModel && typeof legacy.openrouterModel === "string") {
-      merged.customModel = legacy.openrouterModel;
-    }
-    if (!merged.customApiKey && typeof legacy.openrouterApiKey === "string") {
-      merged.customApiKey = legacy.openrouterApiKey;
-    }
-  }
-
-  if (
-    merged.aspect !== "square" &&
-    merged.aspect !== "portrait" &&
-    merged.aspect !== "landscape"
-  ) {
-    merged.aspect = defaultSettings.aspect;
-  }
-
-  if (!isImageBackend(merged.imageBackend)) {
-    merged.imageBackend = defaultSettings.imageBackend;
-  }
-
-  merged.comfyUrl =
-    typeof merged.comfyUrl === "string" ? merged.comfyUrl.trim().slice(0, 500) : "";
-  merged.comfyCheckpoint =
-    typeof merged.comfyCheckpoint === "string" ? merged.comfyCheckpoint.trim().slice(0, 300) : "";
-  // A campaign made before the admin picked a checkpoint froze a blank one,
-  // and nothing in the campaign can pick one. It paints with the server's
-  // pick, read now, so the admin's choice in Admin > Images reaches it.
-  if (!merged.comfyCheckpoint) {
-    merged.comfyCheckpoint = defaultSettings.comfyCheckpoint;
-  }
-
-  if (merged.imageMode !== "fast" && merged.imageMode !== "slow") {
-    merged.imageMode = defaultSettings.imageMode;
-  }
-
-  if (typeof merged.imageGenerationEnabled !== "boolean") {
-    merged.imageGenerationEnabled = defaultSettings.imageGenerationEnabled;
-  }
-
-  if (typeof merged.autoImages !== "boolean") {
-    merged.autoImages = defaultSettings.autoImages;
-  }
-
-  if (!isArtStyle(merged.artStyle)) {
-    merged.artStyle = defaultSettings.artStyle;
-  }
-  merged.artStyleMap =
-    typeof merged.artStyleMap === "string" ? merged.artStyleMap.trim().slice(0, ART_STYLE_TEXT_MAX) : "";
-  merged.artStyleScene =
-    typeof merged.artStyleScene === "string" ? merged.artStyleScene.trim().slice(0, ART_STYLE_TEXT_MAX) : "";
-
-  if (!isProseSize(merged.proseSize)) {
-    merged.proseSize = defaultSettings.proseSize;
-  }
-
-  if (!isTextProvider(merged.textProvider)) {
-    merged.textProvider = defaultSettings.textProvider;
-  }
+  const choice = <T,>(field: keyof StorySettings, isOne: (value: unknown) => value is T): T =>
+    isOne(kept[field]) ? (kept[field] as T) : (server[field] as T);
+  const isSwitch = (value: unknown): value is boolean => typeof value === "boolean";
+  const isAspect = (value: unknown): value is AspectPreset => value === "square" || value === "portrait" || value === "landscape";
+  const isImageMode = (value: unknown): value is ImageMode => value === "fast" || value === "slow";
 
   // Any Ollama tag stands, trimmed to what the field holds: a campaign's
   // chosen model is never swapped for the default because the list of
   // documented builds changed (the registry flags one Ollama no longer has).
-  merged.localTextModel =
-    typeof merged.localTextModel === "string" ? merged.localTextModel.trim().slice(0, 200) : "";
-  if (!isLocalTextModelId(merged.localTextModel)) {
-    merged.localTextModel = defaultSettings.localTextModel;
-  }
+  const localTextModel = text("localTextModel", 200);
 
-  merged.customBaseUrl =
-    typeof merged.customBaseUrl === "string" ? merged.customBaseUrl.trim().slice(0, 500) : "";
-  merged.customModel =
-    typeof merged.customModel === "string" ? merged.customModel.trim().slice(0, 200) : "";
-  merged.customApiKey =
-    typeof merged.customApiKey === "string" ? merged.customApiKey.trim().slice(0, 400) : "";
-
-  // The optional utility model. An empty utilityModel means "off"; since the
-  // shipped default is empty, campaigns saved before this field existed keep
-  // running everything on the story model.
-  if (!isTextProvider(merged.utilityProvider)) {
-    merged.utilityProvider = defaultSettings.utilityProvider;
-  }
-  merged.utilityModel =
-    typeof merged.utilityModel === "string" ? merged.utilityModel.trim().slice(0, 200) : "";
-  merged.utilityBaseUrl =
-    typeof merged.utilityBaseUrl === "string" ? merged.utilityBaseUrl.trim().slice(0, 500) : "";
-  merged.utilityApiKey =
-    typeof merged.utilityApiKey === "string" ? merged.utilityApiKey.trim().slice(0, 400) : "";
+  const merged = {
+    ...(kept as unknown as StorySettings),
+    aspect: choice("aspect", isAspect),
+    imageBackend: choice("imageBackend", isImageBackend),
+    comfyUrl: text("comfyUrl", 500),
+    // A campaign made before the admin picked a checkpoint froze a blank one,
+    // and nothing in the campaign can pick one. It paints with the server's
+    // pick, read now, so the admin's choice in Admin > Images reaches it.
+    comfyCheckpoint: text("comfyCheckpoint", 300) || server.comfyCheckpoint,
+    imageMode: choice("imageMode", isImageMode),
+    imageGenerationEnabled: choice("imageGenerationEnabled", isSwitch),
+    autoImages: choice("autoImages", isSwitch),
+    artStyle: choice("artStyle", isArtStyle),
+    artStyleMap: text("artStyleMap", ART_STYLE_TEXT_MAX),
+    artStyleScene: text("artStyleScene", ART_STYLE_TEXT_MAX),
+    proseSize: choice("proseSize", isProseSize),
+    textProvider: choice("textProvider", isTextProvider),
+    localTextModel: isLocalTextModelId(localTextModel) ? localTextModel : server.localTextModel,
+    customBaseUrl: text("customBaseUrl", 500),
+    customModel: text("customModel", 200),
+    customApiKey: text("customApiKey", 400),
+    // The optional utility model. An empty utilityModel means "off"; since the
+    // shipped default is empty, campaigns saved before this field existed keep
+    // running everything on the story model.
+    utilityProvider: choice("utilityProvider", isTextProvider),
+    utilityModel: text("utilityModel", 200),
+    utilityBaseUrl: text("utilityBaseUrl", 500),
+    utilityApiKey: text("utilityApiKey", 400),
+  };
 
   if (isDeviceWorld()) {
-    return { ...merged, ...deviceBackend(defaultSettings) };
+    return { ...merged, ...deviceBackend(server) };
   }
-  return options.ownerIsAdmin === false ? { ...merged, ...serverBackend(defaultSettings) } : merged;
+  return options.ownerIsAdmin === false ? { ...merged, ...serverBackend(server) } : merged;
 }
 
 // Only an admin points the server at an address. A campaign a player owns

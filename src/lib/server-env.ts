@@ -1,58 +1,47 @@
-import { existsSync, readFileSync } from "node:fs";
+import fs from "node:fs";
 import path from "node:path";
 
-let cachedEnvServer: Record<string, string> | null = null;
-
-function unquote(value: string) {
-  const trimmed = value.trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
+// One line of the settings file as a name and its value, or null where the
+// line sets nothing: a blank, a comment, or text with no "=" or no name before
+// it. A value wrapped whole in one kind of quote is read without the quotes.
+function assignment(line: string): [string, string] | null {
+  const text = line.trim();
+  const equals = text.indexOf("=");
+  if (!text || text.startsWith("#") || equals < 0) {
+    return null;
   }
-
-  return trimmed;
+  const name = text.slice(0, equals).trim();
+  const value = text.slice(equals + 1).trim();
+  if (!name) {
+    return null;
+  }
+  const quoted = ['"', "'"].some((quote) => value.startsWith(quote) && value.endsWith(quote));
+  return [name, quoted ? value.slice(1, -1) : value];
 }
 
-function loadEnvServer() {
-  if (cachedEnvServer) {
-    return cachedEnvServer;
+// The settings file's variables, read the first time one is asked for and
+// kept for the life of the process. A name set twice keeps its last value.
+let fromFile: Record<string, string> | undefined;
+
+function settingsFile(): Record<string, string> {
+  if (!fromFile) {
+    // ODM_ENV_FILE points a server at another settings file: the browser
+    // runner names one that does not exist, so this machine's own models and
+    // keys never reach its scenarios (an empty value in process.env falls
+    // back to the file, so blanking a key there could not keep it out).
+    const file = process.env.ODM_ENV_FILE
+      ? path.resolve(/*turbopackIgnore: true*/ process.env.ODM_ENV_FILE)
+      : path.join(/*turbopackIgnore: true*/ process.cwd(), ".env.server");
+    const lines = fs.existsSync(file) ? fs.readFileSync(file, "utf8").split(/\r?\n/) : [];
+    fromFile = Object.fromEntries(lines.map(assignment).filter((pair) => pair !== null));
   }
-
-  // ODM_ENV_FILE points a server at another settings file: the browser
-  // runner names one that does not exist, so this machine's own models and
-  // keys never reach its scenarios (an empty value in process.env falls
-  // back to the file, so blanking a key there could not keep it out).
-  const envPath = process.env.ODM_ENV_FILE
-    ? path.resolve(/*turbopackIgnore: true*/ process.env.ODM_ENV_FILE)
-    : path.join(/*turbopackIgnore: true*/ process.cwd(), ".env.server");
-  if (!existsSync(envPath)) {
-    cachedEnvServer = {};
-    return cachedEnvServer;
-  }
-
-  cachedEnvServer = Object.fromEntries(
-    readFileSync(envPath, "utf8")
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter((line) => line && !line.startsWith("#"))
-      .map((line) => {
-        const separator = line.indexOf("=");
-        if (separator < 0) {
-          return ["", ""] as const;
-        }
-
-        return [line.slice(0, separator).trim(), unquote(line.slice(separator + 1))] as const;
-      })
-      .filter(([key]) => key),
-  );
-
-  return cachedEnvServer;
+  return fromFile;
 }
 
-export function serverEnv(key: string, fallback = "") {
-  return process.env[key] || loadEnvServer()[key] || fallback;
+// A server variable: the process's own, else the settings file's, else the
+// fallback. An empty value counts as unset at each step.
+export function serverEnv(key: string, fallback = ""): string {
+  return process.env[key] || settingsFile()[key] || fallback;
 }
 
 // A world the desktop or Android app is hosting, rather than a server
