@@ -104,7 +104,7 @@ export default function PrivacyPage() {
       <PageSection heading={<T k="Sharing a world from your device" />}>
         <p className="text-sm leading-6 text-stone-400">
           When you tap Share, the app opens an outbound tunnel so friends can reach the world
-          on your device from anywhere. That involves two things the creator of Open Dungeon
+          on your device from anywhere. That involves two things the creator of Open Game
           Master runs, and this is the only place where anything reaches infrastructure that is
           not yours:
         </p>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className="mt-3 text-sm leading-6 text-stone-400">
-          These are choices made by the operator of the server you are using, not by Open Dungeon
+          These are choices made by the operator of the server you are using, not by Open Game
           Master or its creator. If you are unsure which integrations are enabled on your server,
           ask your operator.
         </p>
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
       <PageSection heading={<T k="Developer and contact" />}>
         <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-stone-400">
           <li>
-            <span className="text-stone-200">Developer:</span> lebbi, publishing as Open Dungeon
+            <span className="text-stone-200">Developer:</span> lebbi, publishing as Open Game
             Master. An independent open source project, MIT licensed.
           </li>
           <li>
