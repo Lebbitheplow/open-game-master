@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PIXEL_ICONS } from "@/lib/ui";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { listDocuments } from "@/lib/content";
 import { contentPackInstalled, contentPackStale } from "@/lib/content/db";
@@ -42,7 +41,6 @@ export default function LicensesPage() {
 
   return (
     <PageShell
-      icon={PIXEL_ICONS.support}
       glyph="ui-licenses"
       title="Licenses and attribution"
       blurb="Where the bundled rules, imported content and sounds come from."

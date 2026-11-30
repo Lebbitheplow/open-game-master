@@ -6,7 +6,7 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { PIXEL_ICONS, UserAvatar, ui } from "@/lib/ui";
+import { UserAvatar, ui } from "@/lib/ui";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Select } from "@/components/ui/Select";
@@ -205,7 +205,6 @@ export default function FriendsPage() {
 
   return (
     <PageShell
-      icon={PIXEL_ICONS.chats}
       glyph="tab-friends"
       title={t("Friends")}
       blurb={t("People on this server; invite them to your campaigns.")}

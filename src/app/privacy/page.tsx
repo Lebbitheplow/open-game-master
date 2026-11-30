@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PIXEL_ICONS } from "@/lib/ui";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
 
@@ -10,7 +9,6 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <PageShell
-      icon={PIXEL_ICONS.localData}
       glyph="ui-lock"
       title={<T k="Privacy policy" />}
       blurb={<T k="What this server stores, what it never does, and who is responsible for it." />}

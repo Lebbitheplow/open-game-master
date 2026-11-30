@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useT } from "@/lib/locale";
 import { Suspense, use, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { PIXEL_ICONS, PixelTile, ui } from "@/lib/ui";
+import { ui } from "@/lib/ui";
 import CharacterBuilder, {
   type BuilderResult,
 } from "@/app/characters/builder/CharacterBuilder";
@@ -183,7 +183,7 @@ function CampaignCharacterPageInner({ campaignId }: { campaignId: string }) {
           <ChevronLeft className="size-3.5" /> {inPlay ? t("Back to the table") : t("Back to the lobby")}
         </a>
         <div className="mt-2 flex items-center gap-3">
-          <PixelTile src={PIXEL_ICONS.characters} />
+          <GameIcon icon={{ kind: "glyph", key: "tab-characters" }} size="size-12" className="page-glyph" />
           <div>
             <h1 className="gold-title font-display text-2xl">
               {flow === "edit"

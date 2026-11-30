@@ -4,7 +4,7 @@ import { Check, Link2, Loader2, Trash2, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
-import { PIXEL_ICONS, UserAvatar, ui } from "@/lib/ui";
+import { UserAvatar, ui } from "@/lib/ui";
 import { localeTag } from "@/lib/messages-logic";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { DiceLookSummary } from "@/components/DiceLookEditor";
@@ -237,7 +237,6 @@ export default function SettingsPage() {
     <PageShell
       user={me}
       width="narrow"
-      icon={PIXEL_ICONS.characters}
       glyph="tab-settings"
       title={t("Account settings")}
       blurb={t("Signed in as {name}", { name: me.username, context: "settings.signedInAs" })}

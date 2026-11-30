@@ -5,13 +5,13 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { GoldTitle } from "@/components/ui/GoldTitle";
-import { PIXEL_ICONS, PixelTile } from "@/lib/ui";
 import CharacterBuilder, { type BuilderResult } from "../builder/CharacterBuilder";
 import { navigateTo } from "@/lib/navigation";
 import { refusalText } from "@/app/characters/builder/refusal";
 import { builderDraftKey, clearBuilderDraft } from "@/app/characters/builder/builderDraft";
 import { readBuilderDoor } from "@/app/characters/builder/door";
 import { afterFirstSave } from "@/lib/characters/hero-tips";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
 
 const DRAFT_KEY = builderDraftKey("library");
@@ -79,7 +79,7 @@ function NewCharacterInner() {
           {t("Back to your characters")}
         </Link>
         <div className="mt-2 flex items-center gap-3">
-          <PixelTile src={PIXEL_ICONS.characters} />
+          <GameIcon icon={{ kind: "glyph", key: "tab-characters" }} size="size-12" className="page-glyph" />
           <div>
             <GoldTitle size="text-2xl">{t("Create a character")}</GoldTitle>
             <p className="text-sm text-stone-400">

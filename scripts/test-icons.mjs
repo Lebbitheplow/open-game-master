@@ -53,17 +53,26 @@ test("paths are root relative and the fallback chain is own icon, then family", 
   assert.deepEqual(iconCandidates({ kind: "feat", key: "Alert" }), [], "no painting, no family: nothing is asked for");
 });
 
-test("every pixel tile the screens name ships in public/", () => {
-  // The sidebar icons moved from PNG to WebP while PIXEL_ICONS still named
-  // the PNGs, so the builder's header and every other tile showed a broken
-  // image. Read from the source, since ui.tsx brings the browser's motion
-  // listeners with it.
-  const source = readFileSync(path.join(ROOT, "src", "lib", "ui.tsx"), "utf8");
-  const block = source.match(/export const PIXEL_ICONS = \{([\s\S]*?)\} as const;/);
-  assert.ok(block, "PIXEL_ICONS is where this test reads it");
-  const tiles = [...block[1].matchAll(/"(\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(tiles.length >= 7, `found ${tiles.length} tiles`);
-  assert.deepEqual(tiles.filter((src) => !existsSync(path.join(ROOT, "public", src))), []);
+test("the glyph a page's header names ships in public/", () => {
+  // A header whose picture is missing shows a broken image on every visit.
+  // Read from the source, since the pages bring the browser with them: the
+  // three character pages draw their own header, and the rest hand the glyph
+  // to PageShell.
+  const named = [];
+  const pages = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) pages(full);
+      else if (entry.name === "page.tsx") {
+        const source = readFileSync(full, "utf8");
+        for (const [, key] of source.matchAll(/kind: "glyph", key: "([a-z0-9-]+)" \}\} size="size-12" className="page-glyph"/g)) named.push(key);
+        for (const [, key] of source.matchAll(/<PageShell\b[^>]*?\bglyph="([a-z0-9-]+)"/g)) named.push(key);
+      }
+    }
+  };
+  pages(path.join(ROOT, "src", "app"));
+  assert.ok(named.length >= 10, `found ${named.length} page glyphs`);
+  assert.deepEqual(named.filter((key) => !existsSync(path.join(ROOT, "public", "assets", "icons", "glyph", `${key}.webp`))), []);
 });
 
 if (existsSync(path.join(ICONS, "manifest.json"))) {
