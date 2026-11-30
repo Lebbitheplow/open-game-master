@@ -22,11 +22,13 @@
 // after MAX_AGE_MS, so abandoned tunnels and DNS records never pile up.
 //
 // SECURITY: the API token lives in a Worker secret, scoped to Tunnel:Edit
-// and DNS:Edit on the broker's zones only. Creation is open but rate limited per IP;
-// a session can only be torn down early with the secret returned at
-// creation (stored hashed). Codes use the invite alphabet, so a hostname
-// never collides with meaningful subdomains.
+// and DNS:Edit on the broker's zones only. Creation is rate limited per IP,
+// and can be kept to the project's own builds (src/signature.js, the
+// UNSIGNED variable); a session can only be torn down early with the secret
+// returned at creation (stored hashed). Codes use the invite alphabet, so a
+// hostname never collides with meaningful subdomains.
 
+import { buildOf, refusesUnsigned } from "./signature.js";
 import { API, json, playZones, rateLimited, sha256Hex } from "./util.js";
 import { checkRelayUsage, dropWorld, putWorld, RELAY_CRON } from "./worlds.js";
 
@@ -258,20 +260,21 @@ async function turnMintBudgetExceeded(env) {
 // tier, hence the tighter per-IP cap, the global monthly mint budget, and
 // the egress kill switch set by the hourly usage check. All degrade to
 // STUN-only: most pairs connect directly and never notice.
+const STUN = { urls: ["stun:stun.cloudflare.com:3478"] };
+
 async function iceServers(env, request) {
-  const stun = { urls: ["stun:stun.cloudflare.com:3478"] };
   if (!env.TURN_KEY_ID || !env.TURN_API_TOKEN) {
-    return json({ iceServers: [stun] });
+    return json({ iceServers: [STUN] });
   }
   if (await env.SESSIONS.get(`turn-paused:${monthKey()}`)) {
-    return json({ iceServers: [stun] });
+    return json({ iceServers: [STUN] });
   }
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (await rateLimited(env, ip, "turn", 50)) {
-    return json({ iceServers: [stun] });
+    return json({ iceServers: [STUN] });
   }
   if (await turnMintBudgetExceeded(env)) {
-    return json({ iceServers: [stun] });
+    return json({ iceServers: [STUN] });
   }
   const response = await fetch(
     `https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,
@@ -286,9 +289,9 @@ async function iceServers(env, request) {
   );
   const body = await response.json().catch(() => null);
   if (!response.ok || !Array.isArray(body?.iceServers)) {
-    return json({ iceServers: [stun] });
+    return json({ iceServers: [STUN] });
   }
-  return json({ iceServers: [stun, ...body.iceServers] });
+  return json({ iceServers: [STUN, ...body.iceServers] });
 }
 
 async function createSession(env, request) {
@@ -519,14 +522,102 @@ async function checkTurnUsage(env) {
   }
 }
 
+// ---------- who is calling ----------
+//
+// How many requests each signing key made in a UTC day, and how many came
+// with no signature at all. The day UNSIGNED can be set to "refuse" without
+// cutting off people still on an older release is read from these numbers
+// (GET /lanes, lanes.mjs), not guessed.
+//
+// Counted in memory and written at most once every five minutes, the first
+// request after a quiet spell included, so the tally costs a few hundred of
+// the day's 100,000 row writes however busy the broker is. An object put to
+// sleep between writes loses the minutes it had not written, which is fine
+// for a share of the whole.
+const LANE_FLUSH_MS = 5 * 60 * 1000;
+const LANE_TTL_S = 40 * 86_400;
+const lanes = { pending: new Map(), flushedAt: 0 };
+
+async function flushLanes(env, now) {
+  lanes.flushedAt = now;
+  const pending = [...lanes.pending];
+  lanes.pending.clear();
+  for (const [day, counts] of pending) {
+    const row = `lanes:${day}`;
+    let stored = {};
+    try {
+      stored = JSON.parse((await env.SESSIONS.get(row)) || "{}");
+    } catch {
+      // An unreadable row starts over; it is a tally, nothing depends on it.
+    }
+    for (const [lane, count] of Object.entries(counts)) stored[lane] = (stored[lane] || 0) + count;
+    await env.SESSIONS.put(row, JSON.stringify(stored), { expirationTtl: LANE_TTL_S });
+  }
+}
+
+async function countLane(env, lane, now = Date.now()) {
+  try {
+    const day = new Date(now).toISOString().slice(0, 10);
+    const counts = lanes.pending.get(day) || {};
+    counts[lane] = (counts[lane] || 0) + 1;
+    lanes.pending.set(day, counts);
+    if (now - lanes.flushedAt >= LANE_FLUSH_MS) await flushLanes(env, now);
+  } catch (error) {
+    // A tally that cannot be written must never cost a host their session.
+    console.error("lane tally", error);
+  }
+}
+
+async function readLanes(env) {
+  await flushLanes(env, Date.now());
+  const days = {};
+  const list = await env.SESSIONS.list({ prefix: "lanes:" });
+  for (const key of list.keys) {
+    try {
+      days[key.name.slice("lanes:".length)] = JSON.parse((await env.SESSIONS.get(key.name)) || "{}");
+    } catch {
+      // Skipped: one bad row does not hide the others.
+    }
+  }
+  return json({ unsigned: refusesUnsigned(env) ? "refuse" : "allow", days });
+}
+
+function officialBuildsOnly() {
+  return json(
+    {
+      error:
+        "This broker serves official Open Game Master builds only. A fork runs its own: workers/tunnel-broker in the server repository.",
+    },
+    403,
+  );
+}
+
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      const build = await buildOf(request, env);
+      const closed = refusesUnsigned(env);
+      // Whether a request gets what it asked for: always while unsigned
+      // callers are let in, and after that only when one of the project's
+      // builds signed it (with a key good for this route).
+      const admit = async (route) => {
+        const signed = Boolean(build) && (!build.scope || build.scope === route);
+        await countLane(env, signed ? build.id : "unsigned");
+        return signed || !closed;
+      };
+      // Teardown (every DELETE below) is never refused. It hands the account
+      // its tunnel, its name or its row back, and it already takes the
+      // secret only the creator holds.
       if (request.method === "GET" && url.pathname === "/turn") {
+        // A caller turned away still gets STUN, the same answer as a month
+        // whose relay budget is spent: most pairs connect on it alone, and
+        // an older server reads this shape without a change.
+        if (!(await admit("turn"))) return json({ iceServers: [STUN] });
         return await iceServers(env, request);
       }
       if (request.method === "POST" && url.pathname === "/session") {
+        if (!(await admit("session"))) return officialBuildsOnly();
         return await createSession(env, request);
       }
       const match = url.pathname.match(/^\/session\/([^/]+)$/);
@@ -535,14 +626,25 @@ const worker = {
       }
       const table = url.pathname.match(/^\/table\/([^/]+)$/);
       if (table) {
-        if (request.method === "PUT") return await putTable(env, request, table[1]);
-        if (request.method === "GET") return await getTable(env, table[1]);
         if (request.method === "DELETE") return await dropTable(env, request, table[1]);
+        if (request.method === "PUT" || request.method === "GET") {
+          if (!(await admit("table"))) return officialBuildsOnly();
+          return request.method === "PUT"
+            ? await putTable(env, request, table[1])
+            : await getTable(env, table[1]);
+        }
       }
       const world = url.pathname.match(/^\/world\/([^/]+)$/);
       if (world) {
-        if (request.method === "PUT") return await putWorld(env, request, world[1]);
         if (request.method === "DELETE") return await dropWorld(env, request, world[1]);
+        if (request.method === "PUT") {
+          if (!(await admit("world"))) return officialBuildsOnly();
+          return await putWorld(env, request, world[1]);
+        }
+      }
+      // The tally itself, for a key that signs anything (the project's own).
+      if (request.method === "GET" && url.pathname === "/lanes" && build && !build.scope) {
+        return await readLanes(env);
       }
     } catch (err) {
       console.error(err);

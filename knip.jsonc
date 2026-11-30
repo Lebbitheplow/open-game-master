@@ -17,6 +17,8 @@
     // wrangler.toml's `main`, and each worker's own test.
     "workers/*/src/index.js",
     "workers/*/test.mjs",
+    // Run by hand against the deployed broker (its header says how).
+    "workers/tunnel-broker/lanes.mjs",
     // An addon's server entry (addon.json `runtime.entry`) and the scripts its UI pages load.
     "examples/addons/*/server/main.mjs",
     "examples/addons/*/ui/*.js",

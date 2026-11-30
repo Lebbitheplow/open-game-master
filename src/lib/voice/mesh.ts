@@ -1,5 +1,6 @@
 import { getCampaignById } from "@/lib/db/campaigns";
 import { publishEphemeral } from "@/lib/events";
+import { brokerSignatureHeaders } from "@/lib/broker-signature";
 import { serverEnv } from "@/lib/server-env";
 import { buildSeats } from "@/lib/voice/apply";
 import {
@@ -258,7 +259,11 @@ export async function meshIceServers(): Promise<unknown[]> {
     return FALLBACK_ICE;
   }
   try {
-    const response = await fetch(`${broker}/turn`, { signal: AbortSignal.timeout(5000) });
+    const turn = `${broker}/turn`;
+    const response = await fetch(turn, {
+      headers: brokerSignatureHeaders("GET", turn),
+      signal: AbortSignal.timeout(5000),
+    });
     const body = (await response.json()) as { iceServers?: unknown[] };
     if (response.ok && Array.isArray(body.iceServers) && body.iceServers.length > 0) {
       iceCache = { at: Date.now(), servers: body.iceServers };

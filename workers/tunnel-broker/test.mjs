@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import worker, { parseCode, parsePort } from "./src/broker.js";
 import { gate } from "./src/gate.js";
 import { createRelay, parseRelayPath } from "./src/relay.js";
+import { buildOf, parseBuildKeys, refusesUnsigned, SIGNATURE_HEADER, signatureFor } from "./src/signature.js";
 import { SqlStore, importLegacy } from "./src/store.js";
 import { checkRelayUsage, parseWorldUrl, RELAY_CRON, worldRoute } from "./src/worlds.js";
 
@@ -1124,6 +1125,209 @@ await test("a world shared at either domain's play address is accepted", async (
   const e = { ...worldEnv(), SECONDARY_ZONE_NAMES: "opengamemaster.com" };
   const response = await putWorld(e, { url: "https://play-abcd2345.opengamemaster.com", instanceId: "inst-12345678" });
   assert.equal(response.status, 200);
+});
+
+// ---------- official builds ----------
+
+const APPS_KEY = `apps1.${"a1".repeat(32)}`;
+const DOCKER_KEY = `docker1.${"b2".repeat(32)}`;
+
+// A fresh store per check, an address of its own, and the keys the broker
+// would hold as its CLIENT_KEYS secret.
+function keyedEnv(extra = {}) {
+  return {
+    ...env,
+    SESSIONS: new TestStore(),
+    CLIENT_KEYS: `${APPS_KEY} ${DOCKER_KEY}@turn`,
+    TURN_KEY_ID: "key",
+    TURN_API_TOKEN: "tok",
+    ...extra,
+  };
+}
+
+async function signed(key, method, path, { body, headers, now } = {}) {
+  const signature = await signatureFor(key, method, `https://broker.test${path}`, now);
+  return request(method, path, { body, headers: { ...headers, [SIGNATURE_HEADER]: signature } });
+}
+
+// TURN credentials are minted by a call to Cloudflare Realtime; this counts
+// them, so "no relay for you" is checked as "nothing was minted".
+async function withTurn(fn) {
+  const realFetch = globalThis.fetch;
+  let minted = 0;
+  globalThis.fetch = async (url, init = {}) => {
+    if (String(url).includes("rtc.live.cloudflare.com")) {
+      minted += 1;
+      return new Response(JSON.stringify({ iceServers: [{ urls: ["turn:turn.example:3478"], username: "u", credential: "c" }] }));
+    }
+    return realFetch(url, init);
+  };
+  try {
+    return await fn(() => minted);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+await test("the key list takes whole-broker keys and keys good for one route, and drops junk", () => {
+  const keys = parseBuildKeys(`${APPS_KEY}, ${DOCKER_KEY}@turn\n short.abc nodot ${"x".repeat(40)}`);
+  assert.deepEqual([...keys.keys()], ["apps1", "docker1"]);
+  assert.equal(keys.get("apps1").scope, "");
+  assert.equal(keys.get("docker1").scope, "turn");
+  assert.equal(parseBuildKeys(undefined).size, 0);
+});
+
+await test("a request signed by a listed key is recognised; anything else is nobody", async () => {
+  const e = keyedEnv();
+  assert.deepEqual(await buildOf(await signed(APPS_KEY, "POST", "/session"), e), { id: "apps1", scope: "" });
+  assert.deepEqual(await buildOf(await signed(DOCKER_KEY, "GET", "/turn"), e), { id: "docker1", scope: "turn" });
+  assert.equal(await buildOf(request("POST", "/session"), e), null, "no header");
+  assert.equal(await buildOf(await signed(`apps1.${"c3".repeat(32)}`, "POST", "/session"), e), null, "another secret under a listed id");
+  assert.equal(await buildOf(await signed(`other.${"a1".repeat(32)}`, "POST", "/session"), e), null, "an id the broker does not list");
+  // A header copied off the wire is good for that method and path, for a day.
+  const copied = (await signed(APPS_KEY, "GET", "/turn")).headers.get(SIGNATURE_HEADER);
+  assert.equal(await buildOf(request("POST", "/session", { headers: { [SIGNATURE_HEADER]: copied } }), e), null, "another route");
+  const old = await signed(APPS_KEY, "POST", "/session", { now: Date.now() - 25 * 60 * 60 * 1000 });
+  assert.equal(await buildOf(old, e), null, "a day-old signature");
+  const skewed = await signed(APPS_KEY, "POST", "/session", { now: Date.now() - 5 * 60 * 60 * 1000 });
+  assert.ok(await buildOf(skewed, e), "a clock in the wrong timezone still signs");
+  assert.equal(await buildOf(await signed(APPS_KEY, "POST", "/session"), { ...e, CLIENT_KEYS: "" }), null, "a retired key");
+});
+
+await test("while unsigned callers are allowed, an app from before signing gets everything it did", async () => {
+  await withTurn(async (minted) => {
+    for (const e of [keyedEnv(), keyedEnv({ UNSIGNED: "allow" })]) {
+      assert.equal(refusesUnsigned(e), false);
+      const before = minted();
+      const session = await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e);
+      assert.equal(session.status, 200);
+      const turn = await (await worker.fetch(request("GET", "/turn"), e)).json();
+      assert.equal(turn.iceServers.length, 2);
+      assert.equal(minted(), before + 1);
+      const table = await worker.fetch(
+        request("PUT", "/table/EFGH6789", { body: { url: PLAY }, headers: { "x-table-secret": "0123456789abcdef0123" } }),
+        e,
+      );
+      assert.equal(table.status, 200);
+      assert.equal((await worker.fetch(request("GET", "/table/EFGH6789"), e)).status, 200);
+      assert.equal((await putWorld(e, { url: PLAY, instanceId: "inst-12345678" })).status, 200);
+    }
+  });
+});
+
+await test("once unsigned callers are refused, only a signed build makes a tunnel, a room code, a relay or a link", async () => {
+  await withTurn(async (minted) => {
+    const e = keyedEnv({ UNSIGNED: "refuse" });
+    assert.equal(refusesUnsigned(e), true);
+    const tunnels = () => calls.filter((call) => call.method === "POST" && call.url.endsWith("/cfd_tunnel")).length;
+    const tableHeaders = { "x-table-secret": "0123456789abcdef0123" };
+    const worldHeaders = { "x-world-secret": WORLD_SECRET };
+    const worldBody = { url: PLAY, instanceId: "inst-12345678" };
+
+    const before = { tunnels: tunnels(), minted: minted(), writes: e.SESSIONS.writes };
+    const refusedSession = await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e);
+    assert.equal(refusedSession.status, 403);
+    assert.match((await refusedSession.json()).error, /official Open Game Master builds/);
+    assert.equal(tunnels(), before.tunnels, "no tunnel was made on the account");
+    assert.equal(
+      (await worker.fetch(request("PUT", "/table/EFGH6789", { body: { url: PLAY }, headers: tableHeaders }), e)).status,
+      403,
+    );
+    assert.equal((await worker.fetch(request("GET", "/table/EFGH6789"), e)).status, 403);
+    assert.equal((await worker.fetch(request("PUT", `/world/${WORLD_KEY}`, { body: worldBody, headers: worldHeaders }), e)).status, 403);
+    // Voice still gets an answer in the shape an older server reads, with
+    // no relay in it.
+    const turn = await worker.fetch(request("GET", "/turn"), e);
+    assert.equal(turn.status, 200);
+    assert.deepEqual((await turn.json()).iceServers, [{ urls: ["stun:stun.cloudflare.com:3478"] }]);
+    assert.equal(minted(), before.minted, "no relay credential was minted");
+    assert.equal(await e.SESSIONS.get("table:EFGH6789"), null);
+    assert.equal(await e.SESSIONS.get(`world:${WORLD_KEY}`), null);
+
+    const session = await worker.fetch(await signed(APPS_KEY, "POST", "/session", { body: { port: 3210 } }), e);
+    assert.equal(session.status, 200);
+    assert.equal(tunnels(), before.tunnels + 1);
+    const signedTurn = await (await worker.fetch(await signed(APPS_KEY, "GET", "/turn"), e)).json();
+    assert.equal(signedTurn.iceServers.length, 2);
+    assert.equal(
+      (await worker.fetch(await signed(APPS_KEY, "PUT", "/table/EFGH6789", { body: { url: PLAY }, headers: tableHeaders }), e)).status,
+      200,
+    );
+    assert.equal((await worker.fetch(await signed(APPS_KEY, "GET", "/table/EFGH6789"), e)).status, 200);
+    assert.equal(
+      (await worker.fetch(await signed(APPS_KEY, "PUT", `/world/${WORLD_KEY}`, { body: worldBody, headers: worldHeaders }), e)).status,
+      200,
+    );
+  });
+});
+
+await test("teardown is never refused: an older app still hands back what it took", async () => {
+  const e = keyedEnv({ UNSIGNED: "refuse" });
+  const tableHeaders = { "x-table-secret": "0123456789abcdef0123" };
+  const made = await (await worker.fetch(await signed(APPS_KEY, "POST", "/session", { body: { port: 3210 } }), e)).json();
+  await worker.fetch(await signed(APPS_KEY, "PUT", "/table/EFGH6789", { body: { url: PLAY }, headers: tableHeaders }), e);
+  await worker.fetch(
+    await signed(APPS_KEY, "PUT", `/world/${WORLD_KEY}`, {
+      body: { url: PLAY, instanceId: "inst-12345678" },
+      headers: { "x-world-secret": WORLD_SECRET },
+    }),
+    e,
+  );
+  const gone = await worker.fetch(request("DELETE", `/session/${made.code}`, { headers: { "x-session-secret": made.secret } }), e);
+  assert.equal(gone.status, 200);
+  assert.equal(await e.SESSIONS.get(`session:${made.code}`), null);
+  assert.equal((await worker.fetch(request("DELETE", "/table/EFGH6789", { headers: tableHeaders }), e)).status, 200);
+  assert.equal(JSON.parse(await e.SESSIONS.get("table:EFGH6789")).url, "");
+  assert.equal(
+    (await worker.fetch(request("DELETE", `/world/${WORLD_KEY}`, { headers: { "x-world-secret": WORLD_SECRET } }), e)).status,
+    200,
+  );
+  assert.equal((await worldRoute(e, WORLD_KEY)).url, "");
+});
+
+await test("a key good for one route gets that route and nothing else", async () => {
+  await withTurn(async (minted) => {
+    const e = keyedEnv({ UNSIGNED: "refuse" });
+    const before = minted();
+    const turn = await (await worker.fetch(await signed(DOCKER_KEY, "GET", "/turn"), e)).json();
+    assert.equal(turn.iceServers.length, 2);
+    assert.equal(minted(), before + 1);
+    assert.equal((await worker.fetch(await signed(DOCKER_KEY, "POST", "/session", { body: { port: 3210 } }), e)).status, 403);
+    assert.equal((await worker.fetch(await signed(DOCKER_KEY, "GET", "/table/EFGH6789"), e)).status, 403);
+    assert.equal((await worker.fetch(await signed(DOCKER_KEY, "GET", "/lanes"), e)).status, 404);
+  });
+});
+
+await test("a broker with no keys serves everyone, whatever UNSIGNED says", async () => {
+  // Somebody's own deployment for their own fork: nothing signs, so "refuse"
+  // would turn away every caller it has.
+  const e = keyedEnv({ UNSIGNED: "refuse", CLIENT_KEYS: undefined });
+  assert.equal(refusesUnsigned(e), false);
+  assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 200);
+});
+
+await test("the tally says how many calls each key made and how many were unsigned", async () => {
+  const e = keyedEnv();
+  const read = async () => {
+    const response = await worker.fetch(await signed(APPS_KEY, "GET", "/lanes"), e);
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    return { state: body.unsigned, today: body.days[new Date().toISOString().slice(0, 10)] ?? {} };
+  };
+  assert.equal((await worker.fetch(request("GET", "/lanes"), e)).status, 404, "not for a caller without a key");
+  const before = await read();
+  assert.equal(before.state, "allow");
+  const writes = e.SESSIONS.writes;
+  for (let i = 0; i < 3; i += 1) await worker.fetch(request("GET", "/table/EFGH6789"), e);
+  for (let i = 0; i < 2; i += 1) await worker.fetch(await signed(APPS_KEY, "GET", "/table/EFGH6789"), e);
+  // A key used on a route it is not good for is an unsigned call.
+  await worker.fetch(await signed(DOCKER_KEY, "GET", "/table/EFGH6789"), e);
+  assert.equal(e.SESSIONS.writes, writes, "counting costs no write per request");
+  await worker.fetch(await signed(DOCKER_KEY, "GET", "/turn"), e);
+  const after = await read();
+  assert.equal((after.today.unsigned || 0) - (before.today.unsigned || 0), 4);
+  assert.equal((after.today.apps1 || 0) - (before.today.apps1 || 0), 2);
+  assert.equal((after.today.docker1 || 0) - (before.today.docker1 || 0), 1);
 });
 
 console.log(`\n${passed} checks passed`);

@@ -33,6 +33,13 @@ routes = [
 #   TURN_KEY_ID      optional. A Cloudflare Realtime TURN key id; without
 #   TURN_API_TOKEN   it (and its token) /turn serves STUN-only forever.
 #   RATE_LIMIT_SALT  optional. Salts the hashed per-address counters.
+#   CLIENT_KEYS      optional. The keys the project's own builds sign their
+#                    requests with (src/signature.js), separated by spaces:
+#                    `<id>.<secret>`, or `<id>.<secret>@turn` for a key good
+#                    for GET /turn alone. The same values are the
+#                    OGM_BROKER_KEY repository secrets the release pipelines
+#                    stamp into the apps and the Docker image. Without it
+#                    nothing is signed and everyone is served.
 # The zone id is resolved from ZONE_NAME at runtime and cached.
 # Without CF_API_TOKEN the broker still answers, but every /session request
 # fails and hosts silently fall back to quick tunnels.
@@ -93,6 +100,13 @@ id = "47fe1069128549d199527670da4b7dd5"
 crons = ["17 * * * *", "*/10 * * * *"]
 
 [vars]
+# Who the broker serves. "allow": everyone, as it always has, which is what
+# every app released before signing needs. "refuse": only requests signed
+# with one of CLIENT_KEYS get a tunnel, a room code, a relay or an assistant
+# link; the rest are told to run their own broker (and still get STUN for
+# voice). Change it to "refuse" once `node lanes.mjs` shows the unsigned
+# share has fallen to what you are willing to cut off, then deploy.
+UNSIGNED = "allow"
 # Every session is named play-CODE in each of these zones (src/util.js,
 # playZones), and the app hears back the one in the domain it called the
 # broker on. ZONE_NAME stays the old domain while installed apps build room

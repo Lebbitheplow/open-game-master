@@ -12,6 +12,7 @@
 // every call through it counts against the broker's free plan.
 
 import { randomBytes } from "node:crypto";
+import { brokerSignatureHeaders } from "@/lib/broker-signature";
 import { getAppSetting, getGlobalConfig, getInstanceId, setAppSetting } from "@/lib/db/app-settings";
 import { isDeviceWorld, serverEnv } from "@/lib/server-env";
 
@@ -120,13 +121,17 @@ export async function syncAssistantRelay(
       step.kind === "register"
         ? await fetchImpl(endpoint, {
             method: "PUT",
-            headers: { "content-type": "application/json", "x-world-secret": state.secret },
+            headers: {
+              "content-type": "application/json",
+              "x-world-secret": state.secret,
+              ...brokerSignatureHeaders("PUT", endpoint),
+            },
             body: JSON.stringify({ url: step.url, instanceId: getInstanceId() }),
             signal: AbortSignal.timeout(TIMEOUT_MS),
           })
         : await fetchImpl(endpoint, {
             method: "DELETE",
-            headers: { "x-world-secret": state.secret },
+            headers: { "x-world-secret": state.secret, ...brokerSignatureHeaders("DELETE", endpoint) },
             signal: AbortSignal.timeout(TIMEOUT_MS),
           });
     if (!response.ok) {
