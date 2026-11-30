@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,25 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), "odm-backup-test-"));
 const backupDir = path.join(root, "backups");
 const restoreDir = path.join(root, "restored");
 const key = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+// The backup refuses while something listens on the app's port, so the test
+// hands it a port nothing listens on. A fixed number in the ephemeral range
+// (65534 was) can be given to another suite's server on port 0 while this one
+// runs, as a Windows runner did; a port below every system's ephemeral range
+// (Linux 32768, Windows and macOS 49152) is never handed out that way.
+async function quietPort() {
+  for (let tries = 0; tries < 50; tries += 1) {
+    const port = 20000 + Math.floor(Math.random() * 12000);
+    const free = await new Promise((resolve) => {
+      const probe = net.createServer();
+      probe.once("error", () => resolve(false));
+      probe.listen(port, "127.0.0.1", () => probe.close(() => resolve(true)));
+    });
+    if (free) return String(port);
+  }
+  throw new Error("no free port below the ephemeral range");
+}
+const appPort = await quietPort();
 
 try {
   fs.mkdirSync(path.join(root, "data"), { recursive: true });
@@ -36,7 +56,7 @@ try {
 
   const backup = spawnSync(process.execPath, [path.join(repo, "scripts", "odm-backup.mjs"), backupDir], {
     cwd: repo,
-    env: { ...process.env, ODM_ROOT: root, PORT: "65534" },
+    env: { ...process.env, ODM_ROOT: root, PORT: appPort },
     encoding: "utf8",
   });
   assert.equal(backup.status, 0, backup.stderr || backup.stdout);
@@ -46,7 +66,7 @@ try {
   const restore = spawnSync(
     process.execPath,
     [path.join(repo, "scripts", "odm-restore.mjs"), archive, restoreDir],
-    { cwd: repo, env: { ...process.env, ODM_ROOT: root, PORT: "65534" }, encoding: "utf8" },
+    { cwd: repo, env: { ...process.env, ODM_ROOT: root, PORT: appPort }, encoding: "utf8" },
   );
   assert.equal(restore.status, 0, restore.stderr || restore.stdout);
   assert.match(restore.stdout, /integrity=ok campaigns=1 users=1 messages=1/);
@@ -64,7 +84,7 @@ try {
   fs.writeFileSync(path.join(root, "public", "uploads", "later.txt"), "made after the backup\n");
   const liveRestore = spawnSync(process.execPath, [path.join(repo, "scripts", "odm-restore.mjs"), archive, "--live"], {
     cwd: repo,
-    env: { ...process.env, ODM_ROOT: root, PORT: "65534" },
+    env: { ...process.env, ODM_ROOT: root, PORT: appPort },
     encoding: "utf8",
   });
   assert.equal(liveRestore.status, 0, liveRestore.stderr || liveRestore.stdout);
@@ -76,7 +96,7 @@ try {
   assert.match(liveRestore.stdout, /kept in public\/uploads\/\.odm-restore-previous/);
   const again = spawnSync(process.execPath, [path.join(repo, "scripts", "odm-backup.mjs"), backupDir], {
     cwd: repo,
-    env: { ...process.env, ODM_ROOT: root, PORT: "65534" },
+    env: { ...process.env, ODM_ROOT: root, PORT: appPort },
     encoding: "utf8",
   });
   assert.equal(again.status, 0, again.stderr || again.stdout);
@@ -102,7 +122,7 @@ try {
     const refused = spawnSync(
       process.execPath,
       [path.join(repo, "scripts", "odm-restore.mjs"), forged, "--live"],
-      { cwd: repo, env: { ...process.env, ODM_ROOT: root, PORT: "65534" }, encoding: "utf8" },
+      { cwd: repo, env: { ...process.env, ODM_ROOT: root, PORT: appPort }, encoding: "utf8" },
     );
     assert.notEqual(refused.status, 0, `a manifest naming ${named} was restored`);
     assert.match(refused.stderr + refused.stdout, /does not manage/);
