@@ -467,7 +467,9 @@ export function LeadEditDialog({
                 ) : (
                   <input
                     value={row.name}
-                    autoFocus={editingItem === index}
+                    ref={(node) => {
+                      if (editingItem === index) node?.focus();
+                    }}
                     onBlur={() => setEditingItem((current) => (current === index ? null : current))}
                     onChange={(event) => setItem(index, { name: event.target.value })}
                     placeholder={t("Item name")}
