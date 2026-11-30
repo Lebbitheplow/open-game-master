@@ -18,10 +18,13 @@
 // "Hands words to a door" is read from the syntax tree, and is one of:
 //
 //   - a `detail` in what is handed to recordRoll, createPendingRoll,
-//     rollCharacterD20, rollCharacterDice, parkHeldCall or characterSave
-//     (the clock's and an affliction's save, src/lib/dm/between-io.ts),
-//     written there or in a literal spread into it (a door that takes parts
-//     or a sentence);
+//     rollCharacterD20, rollCharacterDice or parkHeldCall, written there or
+//     in a literal spread into it (a door that takes parts or a sentence);
+//     and one in what is handed to characterSave (the clock's and an
+//     affliction's save, src/lib/dm/between-io.ts) or hourlyConSaves (the
+//     weather's and the road's, hour by hour, src/lib/dm/endurance.ts),
+//     which take a save's fields alone since their callers moved, so the
+//     type checker refuses a sentence there too;
 //   - a `record: { detail }` option, in any call (a creature's forced save);
 //   - the words handed by position to rollCard, dmRoll, castersDamage,
 //     rollOwnDice or rollOwnDiceStored (a storyteller's secret roll,
@@ -31,7 +34,9 @@
 //     unless it is a call to saveSaid, which says the save in fields; and
 //     the same for a check's doors (rollCharacterCheck, and a creature's
 //     rollEnemyContest and rollEnemyAbilityCheck), unless it is a call to
-//     checkSaid or namedCheck;
+//     checkSaid or namedCheck; and the same for the helpers a potion's save
+//     and the check an item's spell waits on go through (rollSave in
+//     src/lib/dm/consumables.ts, rollCastCheck in src/lib/dm/item-use.ts);
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -93,7 +98,12 @@
 // took, by the dice-site sweep (scripts/test-enforce-sweep-dice-sites.mjs,
 // `words`), and the door refuses a roll handed no words at all. The sweep
 // drives no feature: a feature's saves and checks are held at run time by
-// their own suite alone (scripts/test-enforce-feature-roll-words.mjs).
+// their own suite alone (scripts/test-enforce-feature-roll-words.mjs). The
+// saves and checks the world asks for (an item's, a shop's, a disease's, a
+// poison's, the weather's and the road's) are held by the sweep where it
+// drives them (an affliction laid, the weather, a forced march, a haggle)
+// and, all of them, by their own suite
+// (scripts/test-enforce-world-roll-words.mjs).
 //
 // `node scripts/test-roll-sentence-sites.mjs --counts` prints what the
 // source holds now.
@@ -106,7 +116,7 @@ const root = path.join(import.meta.dirname, "..", "src");
 const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-parts-sites.json"), "utf8"));
 
 // Doors handed an object that may say `detail`.
-const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave"]);
+const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave", "hourlyConSaves"]);
 // Doors handed the words by position.
 const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
 // A door handed, at one place, a sentence or what its site says of the roll
@@ -119,6 +129,10 @@ const BY_SAID = {
   rollCharacterSave: { at: 5, fields: ["saveSaid"] },
   // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
   rollFeatureSave: { at: 4, fields: ["saveSaid"] },
+  // A potion's save, and the check an item's spell waits on
+  // (src/lib/dm/consumables.ts, src/lib/dm/item-use.ts).
+  rollSave: { at: 3, fields: ["saveSaid"] },
+  rollCastCheck: { at: 3, fields: CHECK_FIELDS },
   rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
   rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
   rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },

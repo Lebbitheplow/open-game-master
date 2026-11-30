@@ -36,6 +36,7 @@ import {
 } from "@/lib/dm/between-io";
 import { afflictCondition, dropConditions, liveAfflictions } from "@/lib/dm/afflictions";
 import { writeAfflictions } from "@/lib/dm/between-io";
+import { saveSaid } from "@/lib/roll-parts";
 import { magicValueOf, packListCp } from "@/lib/dm/trade-value";
 import { magicItemNamed } from "@/lib/srd/magic-items";
 import { rowName } from "@/lib/srd/item-row";
@@ -302,7 +303,7 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
     }
     for (let index = 0; index < Math.min(saves, 5); index += 1) {
       const fresh = getSheetById(sheet.id) ?? sheet;
-      const save = characterSave(campaign, fresh, { ability: "con", dc: 15, detail: `${fresh.name}: CON save after recuperating` });
+      const save = characterSave(campaign, fresh, { ability: "con", dc: 15, said: saveSaid("recuperating", null, { named: true }) });
       if (!save.success) {
         lines.push(`${sheet.name} recuperates three days but fails the DC 15 CON save (${save.total}).`);
         continue;

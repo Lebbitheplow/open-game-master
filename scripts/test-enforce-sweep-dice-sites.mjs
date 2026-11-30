@@ -109,7 +109,11 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { ABILITIES, rollAbility, rollKeepsConcentration, rollPhysical, rollSkill, rollWeaponRow } = await import("../src/lib/roll-parts.ts");
 const { makesWords, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
-const { UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
+const { matchWeapon, UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
+const { matchArmor } = await import("../src/lib/srd/armor.ts");
+const { matchGear } = await import("../src/lib/srd/adventuring-gear.ts");
+const { matchMagicItem } = await import("../src/lib/srd/magic-items.ts");
+const { rowName } = await import("../src/lib/srd/item-row.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
 const { spellFactsFor } = await import("../src/lib/content/index.ts");
 const { SRD_SKILLS } = await import("../src/lib/srd/index.ts");
@@ -263,6 +267,8 @@ const HAZARD = {
   drowning: { roundsWithoutAir: 6 },
   extreme_cold: { hours: 2 },
   extreme_heat: { hours: 2 },
+  // Past the minutes a Constitution score gives for free, so a save is rolled.
+  frigid_water: { minutes: 12 },
 };
 for (const type of optionsOf("apply_hazard", "type")) {
   row(`apply_hazard.${type}`, "apply_hazard", "out", (c) => ({ type, characterIds: [c.heroId], reason: "the sweep", ...(HAZARD[type] ?? {}) }));
@@ -503,6 +509,13 @@ const ASKED = "the checks a GM or a tool asks for by name";
 // A seventh family has moved, a feature's saves and checks, and no row here
 // drives one: this sweep spends no feature. Its rolls are held to their
 // words by scripts/test-enforce-feature-roll-words.mjs alone.
+// The saves and checks the world asks for: a disease's, a poison's and a
+// madness's save, the weather's and the road's hour by hour, and a price
+// haggled over. The rest of the family (an item's saves and checks, a scroll
+// read or copied, the saves the clock asks as days pass) is driven by
+// scripts/test-enforce-world-roll-words.mjs.
+const WORLD = "the saves and checks the world asks for";
+const WORLD_KINDS = ["saving_throw", "skill_check", "ability_check"];
 const ASKED_KINDS = ["skill_check", "ability_check", "saving_throw", "initiative"];
 const strike = (said) => said.kind === "attack" || said.kind === "damage";
 const FAMILY_ROLLS = {
@@ -512,11 +525,12 @@ const FAMILY_ROLLS = {
   [SAVES]: (said) => said.kind === "saving_throw",
   [TOOL_CHECKS]: (said) => said.kind === "skill_check" || said.kind === "ability_check",
   [ASKED]: (said) => ASKED_KINDS.includes(said.kind),
+  [WORLD]: (said) => WORLD_KINDS.includes(said.kind),
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
 // it forces.
-const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"], [TOOL_CHECKS]: ["skill_check", "ability_check"], [ASKED]: ASKED_KINDS };
+const FAMILY_KINDS = { [CASTS]: ["damage", "saving_throw"], [SAVES]: ["saving_throw"], [TOOL_CHECKS]: ["skill_check", "ability_check"], [ASKED]: ASKED_KINDS, [WORLD]: WORLD_KINDS };
 // The rows whose call makes such an attack, by its family: its attack and
 // damage rolls there say their words in fields.
 const WORDED_ROWS = {
@@ -558,6 +572,16 @@ const WORDED_ROWS = {
   "start_encounter.plain": ASKED,
   "start_encounter.party_ambush": ASKED,
   "start_encounter.enemies_ambush": ASKED,
+  "afflict.disease": WORLD,
+  "afflict.poison": WORLD,
+  "afflict.madness": WORLD,
+  "apply_hazard.extreme_cold": WORLD,
+  "apply_hazard.extreme_heat": WORLD,
+  "apply_hazard.frigid_water": WORLD,
+  "travel.forced_march": WORLD,
+  "haggle.persuasion": WORLD,
+  "haggle.intimidation": WORLD,
+  "haggle.deception": WORLD,
 };
 // The tables a part's key is checked against, by what it names. A skill's
 // or an ability's key is held by `parts` above.
@@ -569,9 +593,15 @@ const WORDED_ROWS = {
 // the content has that spell (roll-parts.ts spellUsed): a spell of the
 // table's own is still what was cast. What nobody named has the id of the
 // engine's own name for it, and a condition a save ends or keeps off the id
-// of one the engine enforces.
+// of one the engine enforces. An item's key is the row its carried line is
+// (src/lib/srd/item-row.ts rowName): the name it is carried under, without a
+// bonus, where that names its own row (an item of the table's own too), or a
+// row of the weapons, the armor, the gear or the magic items where it is
+// carried under another name.
+const itemRow = (key) => Boolean(matchWeapon({ name: key }) ?? matchArmor({ name: key }) ?? matchMagicItem({ name: key }) ?? matchGear(key));
 const REAL_KEY = {
   weapon: (key) => key === UNARMED_STRIKE_KEY || Boolean(weaponNamed(key)),
+  item: (key, used) => key === textKey(rowName({ name: used.name })) || itemRow(key),
   spell: (key, used, family) => Boolean(spellFactsFor(key)) || ((family === CASTS || family === SAVES || family === TOOL_CHECKS) && key === textKey(used.name)),
   effect: (key) => Object.hasOwn(ROLL_EFFECTS, key),
   condition: (key) => ROLL_CONDITIONS.includes(key),

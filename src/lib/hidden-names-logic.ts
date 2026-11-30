@@ -61,10 +61,18 @@ function isSaid(key: string, value: unknown): value is Record<string, unknown> {
 // `feature_advantage`), so there `from` does open the English words where
 // nobody is named in front, and keeps its capital, as the stored sentence
 // did. Another language may put a word before it ("relance de ..."), and
-// reads the same capital there. No save has such a sentence.
+// reads the same capital there.
+// Two sentences name an item first and are always said with their roller in
+// front: the check an item's spell waits on (`item_check`) and the save of
+// an item used past its count (SAVE_WORDS `used_again`). There `from` stands
+// right after the roller's colon, where the replacement of a name in the
+// stored sentence gave it a capital ("Aria: Someone unseen's Ring used
+// again ..."), so it keeps one with or without a roller.
 const SOURCE_OPENS: ReadonlySet<unknown> = new Set(["named", "rerolled", "feature", "feature_advantage"]);
+const CHECK_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["item_check"]);
+const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
 function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
-  const opens = field === "check" && SOURCE_OPENS.has(save.say) && !save.who;
+  const opens = field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,
