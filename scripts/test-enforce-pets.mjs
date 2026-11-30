@@ -234,6 +234,38 @@ await test("A Beast Master with no beast is told to GAME STATE, and a compact ca
   world.close();
 });
 
+// Pact of the Chain (SRD 5.1): "You learn the find familiar spell and can
+// cast it as a ritual ... your familiar can take one of the following special
+// forms". The familiar is cast, not given, so GAME STATE says it is owed
+// until it is; one in its pocket dimension is still theirs.
+await test("A Pact of the Chain warlock with no familiar is told to GAME STATE until Find Familiar binds one.", async () => {
+  const { describeSheet } = await import("../src/lib/dm/prompt.ts");
+  const world = await openWorld();
+  const warlock = world.addHero({ class: "warlock", level: 3, maxHp: 24 });
+  const own = world.sheet(warlock.id);
+  world.patch(warlock.id, {
+    gold: own.gold + 10,
+    features: [...own.features, { name: "Pact Boon: Pact of the Chain", source: "class" }],
+    spellcasting: {
+      ...own.spellcasting,
+      ability: "cha",
+      slots: { 1: { max: 2, used: 0 }, ...(own.spellcasting?.slots ?? {}) },
+      known: [...(own.spellcasting?.known ?? []), "Find Familiar"],
+      prepared: own.spellcasting?.prepared ?? [],
+      cantrips: own.spellcasting?.cantrips ?? [],
+    },
+  });
+  const owed = () => describeSheet(world.sheet(warlock.id), "Kara", false).split("\n").filter((line) => line.includes("Pact of the Chain: no familiar"));
+  assert.equal(owed().length, 1);
+  assert.match(owed()[0], /cast_buff/);
+  const bound = await world.invoke("summon_pet", { characterId: warlock.id, kind: "familiar", form: "imp" });
+  assert.equal(bound.ok, true, bound.error);
+  assert.deepEqual(owed(), []);
+  world.patch(warlock.id, { pets: world.sheet(warlock.id).pets.map((entry) => ({ ...entry, pocketed: true })) });
+  assert.deepEqual(owed(), [], "a familiar in its pocket dimension is still bound");
+  world.close();
+});
+
 await test("A ranger of another subclass is owed no beast, and no pets tools open for them.", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
   const { profileSignals } = await import("../src/lib/dm/turn.ts");
