@@ -178,18 +178,18 @@ export function infuseItemSpend(campaign: Campaign, stale: CharacterSheet, resou
   }
   spendFeatureUse(campaign, sheet.id, INFUSE_COUNTER, `${FEATURE}: ${def.name}${choice ? ` (${choice})` : ""} in ${row.name}`);
   const fresh = getSheetById(sheet.id) ?? sheet;
-  // The artificer's other infusions take their level now (Enhanced Weapon's
-  // +2 from 10th).
   // One of a stack is infused: the rest stay a plain stack beside it.
   const equipment = fresh.equipment.flatMap((entry, index) => {
     if (index === at) {
       const laid = { ...withoutInfusion(entry), qty: 1, infusion: mark };
       return (entry.qty ?? 1) > 1 ? [{ ...entry, qty: (entry.qty ?? 1) - 1 }, laid] : [laid];
     }
-    return [entry.infusion?.by === sheet.id ? { ...entry, infusion: { ...entry.infusion, level } } : entry];
+    return [entry];
   });
   patchSheet(sheet.id, { equipment });
   publishSheet(campaign, sheet.id);
+  // The artificer's other infusions take their level now, in whoever's hands.
+  refreshInfusionLevels(campaign, fresh);
   // A homunculus forms around its gem, and one whose gem lost the infusion goes.
   const servant = def.name === HOMUNCULUS ? formHomunculus(campaign, sheet.id) : null;
   dismissStrayHomunculi(campaign);
@@ -204,11 +204,26 @@ export function infuseItemSpend(campaign: Campaign, stale: CharacterSheet, resou
   };
 }
 
+// The artificer's infusions at the artificer level they stand at now,
+// wherever the items are carried: Enhanced Weapon's and Enhanced Defense's
+// +1 is +2 from 10th level. A mark kept the level it was laid at, and only
+// the artificer's own pack was brought up to date when they laid another, so
+// a +1 shield handed to the fighter stayed +1 past 10th. Called when an
+// infusion is laid and after a level-up (src/lib/dm/level-up-followers.ts).
+export function refreshInfusionLevels(campaign: Campaign, artificer: CharacterSheet): void {
+  const level = classLevelOf(artificer, "artificer");
+  if (level < 1) {
+    return;
+  }
+  rewriteRows(campaign, (row) => (row.infusion?.by === artificer.id && row.infusion.level !== level ? { ...row, infusion: { ...row.infusion, level } } : row));
+}
+
 // The infusions that end with time and their artificer: one whose artificer
 // is gone or no longer knows it ends now; one whose artificer is dead ends
 // as many days after the death as their Intelligence modifier (one at least),
 // counted from `from`, the first instant the clock saw them dead. Called by
-// the clock each time it moves, and by a level's change of infusions.
+// the clock each time it moves, and after a level-up, which may trade an
+// infusion the artificer knew for another (src/lib/dm/level-up-followers.ts).
 export function settleInfusions(campaign: Campaign, from: number, to: number): void {
   const artificers = new Map<string, CharacterSheet | null>();
   const artificer = (id: string) => {

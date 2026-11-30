@@ -19,14 +19,14 @@ import { textKey } from "@/lib/language/text-logic";
 
 type Item = NonNullable<SpendContext["sheet"]["equipment"]>[number];
 
-const isSuit = (item: Item) => {
+export const isSuit = (item: Item) => {
   const category = item.gear?.armor?.category ?? matchArmor(item)?.category;
   return category === "light" || category === "medium" || category === "heavy";
 };
 
 // Magic armor is not "a nonmagical suit": a row the gear engine reads as
 // magical (a +1 suit, an infused one).
-const isMagical = (item: Item) => Boolean(item.infusion || item.gear?.magic || /\+\d/.test(item.name));
+export const isMagical = (item: Item) => Boolean(item.infusion || item.gear?.magic || /\+\d/.test(item.name));
 
 export function transmuteArmor(ctx: SpendContext, does: Extract<SpendDoes, { kind: "transmute_armor" }>): ToolError | { patch: FullPatchSheetInput; result: Record<string, unknown> } {
   const { sheet } = ctx;

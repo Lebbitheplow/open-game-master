@@ -53,6 +53,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { deleteCharacterRelationships, moveCharacterRelationships } from "@/lib/db/relationships";
 import { openJoinerBonds } from "@/lib/dm/party-bonds";
+import { afterLevelUp } from "@/lib/dm/level-up-followers";
 
 const fromLibrarySchema = z.object({
   libraryCharacterId: z.string().min(1),
@@ -684,6 +685,8 @@ export async function PATCH(
     }
     const leveled = patchSheet(sheet.id, built.patch);
     publishPersisted(campaignId, "sheet_updated", { sheet: leveled });
+    // The companions they made and the infusions they laid follow the level.
+    afterLevelUp(context.campaign, sheet.id);
     return Response.json({
       sheet: leveled,
       hpGained: built.hpGained,

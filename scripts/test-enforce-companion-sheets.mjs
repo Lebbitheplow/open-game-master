@@ -74,7 +74,9 @@ function listProblems(sheet, list) {
   const casting = sheet.spellcasting;
   // A subclass's always-prepared spells (a paladin's oath spells) are the
   // class's own for this character, on its list or not.
-  const granted = new Set(subclassSpellsFor(sheet.class, sheet.subclass ?? "", sheet.level));
+  // A Land druid's circle spells follow the terrain it chose (a feature on
+  // the sheet), which the engine now picks for a companion.
+  const granted = new Set(subclassSpellsFor(sheet.class, sheet.subclass ?? "", sheet.level, undefined, sheet.features));
   for (const name of casting.cantrips ?? []) {
     const spell = checklistSpell(name);
     if (!spell || spell.level !== 0 || !spell.classes.includes(list)) {
