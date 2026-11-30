@@ -230,6 +230,7 @@
     "lib/dm/rage-bound.ts#keyed": [["key",1,"a sheet's and an enemy's conditionMeta by the condition key it was written under"]],
     "lib/dm/spell-thief.ts#keyed": [["key",1,"a sheet's conditionMeta by the condition key it was written under"]],
     "lib/battlemap/mt-mr-hand.ts#partial": [["key",2,"the prefix of a once-per-turn budget key"]],
+    "lib/broker-signature.ts#partial": [["key",1,"the shape of a build's broker signing key (<id>.<secret>): a protocol value, no record's name"]],
     "lib/dm/mt-mr-trinkets.ts#number": [["key",1,"digits a regex already captured: the count ODM writes in the condition's own name"]],
     "lib/dm/mt-mr-trinkets.ts#partial": [["identity",1,"the soul trinket condition by isConditionNamed"]],
     "lib/dm/mt-mr-turn.ts#first": [["key",1,"the one creature the turn's Sneak Attack struck, read off its budget key"]],

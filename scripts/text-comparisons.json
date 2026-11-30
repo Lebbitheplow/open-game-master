@@ -2550,6 +2550,8 @@
     "lib/setup/discovery-logic.ts#toLowerCase": [["key",3,"URLs, model ids, key prefixes"]],
     "lib/setup/patches.ts#str-eq": [["key",1,"an internal sentinel value"]],
     "lib/share-link.ts#[a-z]": [["key",1,"origin, invite codes"]],
+    "lib/broker-signature.ts#[a-z]": [["key",2,"the shape of a build's broker signing key (<id>.<secret>), a value the release pipeline writes"]],
+    "lib/broker-signature.ts#toUpperCase": [["key",1,"the HTTP method a broker request is signed for"]],
     "lib/share-link.ts#re-word": [["key",1,"share host name"]],
     "lib/share-link.ts#toLowerCase": [["key",1,"origin, invite codes"]],
     "lib/share-link.ts#toUpperCase": [["key",2,"origin, invite codes"]],
