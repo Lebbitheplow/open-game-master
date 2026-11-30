@@ -49,7 +49,7 @@ const { translate } = await import("../src/lib/i18n/translate.ts");
 // The catalog and the name tables as a server process installs them.
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
-const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
+const { hideNames, namesToHide } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
 const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, diseaseUsed, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, gearUsed, itemUsed, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
@@ -3262,10 +3262,9 @@ test("a creature kept from the table that a save or a check the world asks for n
   // A disease of the table's own, a poison, an item, a scroll's spell and a
   // shop are named in a person's words or a row's, and are read as any text
   // is: a creature kept from the table that one is named for is "someone
-  // unseen" where its name stood, in the name and in a key made from it,
-  // which the same replacement rewrites, so neither gives it away. (A key
-  // the replacement cannot read, of a name with punctuation in it, is left
-  // out: the case below.) In the middle of the words it takes no capital.
+  // unseen" where its name stood, and a key made from that name is left out
+  // of what is sent (the cases below), so neither gives it away. In the
+  // middle of the words it takes no capital.
   const ague = sent(worldSave("con", saveSaid("vs", diseaseUsed({ name: "Bandit's Ague" }), { named: true }), "disease"));
   assert.equal(clean(ague).detail, "Aria: CON save vs someone unseen's Ague");
   const own = sent(worldSave("con", saveSaid("vs", diseaseUsed({ name: "Madness" }), { named: true }), "disease"), "saving_throw", ["Madness"], other);
@@ -3275,7 +3274,7 @@ test("a creature kept from the table that a save or a check the world asks for n
   assert.equal(venom.parts.save.at, 2);
   const drunk = sent(worldSave("con", saveSaid("vs", itemUsed({ name: "Bandit's Draught" }), { named: true })));
   assert.equal(clean(drunk).detail, "Aria: CON save vs someone unseen's Draught");
-  assert.equal(typeof drunk.parts.save.from.key, "string", "a key the replacement rewrote is kept");
+  assert.deepEqual(drunk.parts.save.from, { kind: "item", name: "someone unseen's Draught" });
   const whole = sent(worldSave("con", saveSaid("vs", itemUsed(POTION), { named: true })), "saving_throw", ["Potion of Poison"], other);
   assert.equal(whole.detail, "Aria: CON save vs someone unseen");
   assert.equal(JSON.stringify(whole).toLowerCase().includes("potion"), false);
@@ -3340,11 +3339,23 @@ test("a creature kept from the table that a save or a check the world asks for n
   assert.equal(dealt.reason, "Someone unseen: CON save vs the cold, hour 3");
 });
 
-test("a key made from a name never gives away a creature kept from the table: one the replacement cannot read, for the punctuation in the name, is left out, and the engine's own ids stay", () => {
-  const other = new Set(["s-1"]);
-  // What a roll was made with or is against: a save's and a check's `from`,
-  // an attack's and a cast's `used`.
-  const named = (parts) => parts.save?.from ?? parts.check?.from ?? parts.used;
+// What a roll was made with or is against: a save's and a check's `from`,
+// an attack's and a cast's `used`.
+const namedBy = (parts) => parts.save?.from ?? parts.check?.from ?? parts.used;
+// A roll as a seat is sent it with these names kept from the table, and its
+// waiting card. No creature of these cases is hidden by its id.
+const NO_ONE = new Set(["s-1"]);
+const sentTo = (kind, parts, names) => {
+  const detail = rollSentence({ parts });
+  return [
+    hideNames({ roll: { id: "r", kind, detail, attacker: null, parts } }, names, { ids: NO_ONE, reword: seatSentences }).roll,
+    hideNames({ pending: { kind, detail, reason: detail, parts: wordParts(parts) } }, names, { ids: NO_ONE, reword: seatSentences }).pending,
+  ];
+};
+
+test("a key made from a name never gives away a creature kept from the table: it is left out wherever that creature's name stood, and the engine's own ids stay", () => {
+  const other = NO_ONE;
+  const named = namedBy;
   // Rolls that name something called for a creature, each with the sentence
   // a seat not owed the creature reads: an item used past its count, a
   // potion's save, a scroll read and one copied, a cast's damage and a
@@ -3359,19 +3370,13 @@ test("a key made from a name never gives away a creature kept from the table: on
     ["a weapon's attack", "attack", attackParts({ name: `${name}'s Fang`, base: `${name}'s Fang` }, foeTarget(GOBLIN)), "Someone unseen's Fang vs Goblin"],
     ["a line keyed by its row", "saving_throw", worldSave("con", saveSaid("used_again", itemUsed({ name: "Old Ring", srdName: `Ring of the ${name}` }), { named: true })), "Aria: Old Ring used again before a long rest, Constitution save"],
   ];
-  // The roll as a seat is sent it, and its waiting card.
-  const sentTo = (kind, parts, names) => {
-    const detail = rollSentence({ parts });
-    return [
-      hideNames({ roll: { id: "r", kind, detail, attacker: null, parts } }, names, { ids: other, reword: seatSentences }).roll,
-      hideNames({ pending: { kind, detail, reason: detail, parts: wordParts(parts) } }, names, { ids: other, reword: seatSentences }).pending,
-    ];
-  };
-  // A name with punctuation in it: the key, made from the name through
-  // textKey, has none, so the replacement of the name does not find it
-  // there. Sent on, "half ogre s ring" would say whose ring it is beside
-  // words that no longer do.
-  for (const name of ["Half-Ogre", "Will-o'-Wisp", "O'Malley", "Mr. Fang"]) {
+  // A key is its name through textKey, with no capitals and no punctuation.
+  // The replacement of a name does not find one with punctuation in it
+  // there: sent on, "half ogre s ring" would say whose ring it is beside
+  // words that no longer do. It does find a name with none ("Bandit"), and
+  // rewrote the key, which then matched no row. Either way the key is left
+  // out, and the name beside it is all that is sent.
+  for (const name of ["Half-Ogre", "Will-o'-Wisp", "O'Malley", "Mr. Fang", "Bandit"]) {
     for (const [what, kind, parts, seen] of made(name)) {
       const stored = rollSentence({ parts });
       assert.ok(named(parts).key.includes(textKey(name)), `${what} named for ${name}: the key stored names the creature`);
@@ -3395,15 +3400,9 @@ test("a key made from a name never gives away a creature kept from the table: on
       }
     }
   }
-  // A name with none: the replacement reads the key as it reads the name,
-  // and rewrites it, as before. Nothing is left out.
-  for (const [what, kind, parts, seen] of made("Bandit")) {
-    for (const sent of sentTo(kind, parts, ["Bandit"])) {
-      assert.equal(typeof named(sent.parts).key, "string", what);
-      assert.equal(JSON.stringify(sent).toLowerCase().includes("bandit"), false, what);
-      assert.equal(sent.detail, seen, what);
-    }
-  }
+  // A line carried under another name than its row's keeps that name, which
+  // names nobody, and loses the key that did.
+  assert.deepEqual(named(sentTo("saving_throw", made("Bandit")[6][2], ["Bandit"])[0].parts), { kind: "item", name: "Old Ring" });
   // With its key left out an item reads as its name does once replaced, in
   // every language, as one whose name no longer matches its key does.
   const [ring] = sentTo("saving_throw", made("Half-Ogre")[0][2], ["Half-Ogre"]);
@@ -3436,6 +3435,150 @@ test("a key made from a name never gives away a creature kept from the table: on
   const [feared] = sentTo("saving_throw", characterSave("wis", saveSaid("end", conditionUsed("frightened"))), ["Frightened", "Wis"]);
   assert.deepEqual(feared.parts.save.from, { kind: "condition", key: "frightened", name: "frightened" });
   assert.equal(feared.parts.used.key, "wis");
+});
+
+test("with more than one creature kept from the table no key carries the name the other left in it, and a key is left out of what a roll was made with or is against and nowhere else", () => {
+  // Each: the creatures hidden, a thing named for them, and its name as a
+  // seat reads it where it opens the words. With two hidden, the replacement
+  // rewrote one name in the key and left the other: "Goblin Half-Ogre Totem"
+  // went out as "Someone unseen half ogre totem", and "Ogre-Mage's Staff"
+  // with an Ogre hidden too as "Someone unseen mage s staff". The last is
+  // one name with a bonus in it, which an item's row key leaves out.
+  const HIDDEN = [
+    [["Goblin", "Half-Ogre"], "Goblin Half-Ogre Totem", "Someone unseen someone unseen Totem"],
+    [["Bandit", "Will-o'-Wisp"], "Bandit's Will-o'-Wisp Lantern", "Someone unseen's someone unseen Lantern"],
+    [["Ogre", "Ogre-Mage"], "Ogre-Mage's Staff", "Someone unseen's Staff"],
+    [["Fang", "Mr. Fang"], "Mr. Fang's Tooth", "Someone unseen's Tooth"],
+    [["Imp +1"], "Imp +1's Ring", "Someone unseen's Ring"],
+  ];
+  // No word of a hidden name is left in what is sent, in a key or anywhere.
+  const WORDS = /(?<![a-z0-9])(?:goblin|half ogre|ogre|mage|bandit|wisp|fang|imp)(?![a-z0-9])/;
+  const orc = foeTarget({ id: "orc-1", displayName: "Orc" });
+  for (const [hidden, thing, opening] of HIDDEN) {
+    // The names as a seat's delivery orders them: the longest first.
+    const names = namesToHide(hidden, ["Aria", "Orc"]);
+    assert.deepEqual([...names].sort(), [...hidden].sort(), thing);
+    assert.ok(names.every((name, at) => at === 0 || names[at - 1].length >= name.length), thing);
+    const within = `${opening.charAt(0).toLowerCase()}${opening.slice(1)}`;
+    const rolls = [
+      // Each with the name as it is sent, and the sentence a seat reads.
+      ["an item used past its count", "saving_throw", worldSave("con", saveSaid("used_again", itemUsed({ name: thing }), { named: true })), opening, `Aria: ${opening} used again before a long rest, Constitution save`],
+      ["a potion's save", "saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: thing }), { named: true })), within, `Aria: CON save vs ${within}`],
+      ["a scroll's spell", "ability_check", worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: thing }), ARIA_STRUCK), within, `Aria: reading a scroll of ${within}`],
+      ["a cast's spell", "damage", castParts(thing, orc), opening, `${opening} vs Orc`],
+    ];
+    for (const [what, kind, parts, name, seen] of rolls) {
+      assert.equal(typeof namedBy(parts).key, "string", `${what}, ${thing}`);
+      for (const sent of sentTo(kind, parts, names)) {
+        assert.deepEqual(namedBy(sent.parts), { kind: namedBy(parts).kind, name }, `${what}, ${thing}`);
+        const json = JSON.stringify(sent).toLowerCase();
+        for (const creature of hidden) {
+          assert.equal(json.includes(creature.toLowerCase()), false, `${what}, ${thing}: ${creature} rode on`);
+          assert.equal(json.includes(textKey(creature)), false, `${what}, ${thing}: ${creature} rode on in a key`);
+        }
+        assert.equal(WORDS.test(json), false, `${what}, ${thing}: a word of a hidden name rode on`);
+        assert.equal(sent.detail, seen, `${what}, ${thing}`);
+        assert.equal(sent.detail, hideNames({ detail: rollSentence({ parts }) }, names).detail, `${what}, ${thing}`);
+        // The creature the table sees, whom the cast is against, is still named.
+        assert.equal(sent.parts.targets?.[0].name, kind === "damage" ? "Orc" : undefined, `${what}, ${thing}`);
+      }
+    }
+  }
+  // The bonus is no part of an item's row, so the stored key does not hold
+  // the whole name; the name beside it does, and the key goes with it.
+  assert.equal(itemUsed({ name: "Imp +1's Ring" }).key, "imp s ring");
+  assert.equal(textKey("Imp +1"), "imp +1");
+  // A line carried under another name than a row named for a creature with
+  // a bonus: the key alone names it, sign and all, and is left out. A key
+  // that only looks like it, with no sign, names nobody and stays.
+  const signed = sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Old Lantern", srdName: "Will-o'-Wisp +1 Lantern" }), { named: true })), ["Will-o'-Wisp +1"]);
+  for (const sent of signed) {
+    assert.deepEqual(sent.parts.save.from, { kind: "item", name: "Old Lantern" });
+    assert.equal(sent.detail, "Aria: CON save vs Old Lantern");
+  }
+  const unsigned = worldSave("con", saveSaid("vs", itemUsed({ name: "Old Lantern", srdName: "Will o Wisp 1 Lantern" }), { named: true }));
+  for (const sent of sentTo("saving_throw", unsigned, ["Will-o'-Wisp +1"])) {
+    assert.equal(sent.parts.save.from.key, "will o wisp 1 lantern");
+  }
+  // A roll and its card as one payload, sent with these names hidden.
+  const payload = (parts) => {
+    const detail = rollSentence({ parts });
+    return { roll: { id: "r", kind: "saving_throw", detail, attacker: null, parts }, pending: { kind: "saving_throw", detail, reason: detail, parts: wordParts(parts) } };
+  };
+  const through = (parts, names) => {
+    const kept = payload(parts);
+    return [kept, hideNames(kept, names, { ids: NO_ONE, reword: seatSentences })];
+  };
+  const versus = (item) => worldSave("con", saveSaid("vs", itemUsed(item), { named: true }));
+  // Whole words only, in a key as in a name: with a "Rat" hidden a "Pirate's
+  // Hat" keeps its key, and the payload comes back as the same object.
+  const [hat, hatSent] = through(versus({ name: "Pirate's Hat" }), ["Rat"]);
+  assert.equal(hatSent, hat);
+  assert.equal(hat.roll.parts.save.from.key, "pirate s hat");
+  // A hidden name with a sign in it is read as it is written, never as a
+  // pattern: it does not throw, an "AAB Ring" is not an "A+B" one and comes
+  // back as the same object, and the thing that is named for it is hidden.
+  const signs = namesToHide(["A+B"], ["Aria"]);
+  assert.deepEqual(signs, ["A+B"]);
+  const [aab, aabSent] = through(versus({ name: "AAB Ring" }), signs);
+  assert.equal(aabSent, aab);
+  assert.equal(aab.roll.parts.save.from.key, "aab ring");
+  const [, own] = through(versus({ name: "A+B Ring" }), signs);
+  assert.deepEqual(own.roll.parts.save.from, { kind: "item", name: "someone unseen Ring" });
+  assert.equal(own.roll.detail, "Aria: CON save vs someone unseen Ring");
+  // A hidden name with no letters has no key of its own to look for: every
+  // key stays as it is.
+  const marks = namesToHide(["???"], ["Aria"]);
+  assert.deepEqual(marks, ["???"]);
+  assert.equal(textKey("???"), "");
+  for (const parts of [versus(POTION), worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Fireball" }), ARIA_STRUCK), versus({ name: "Old Ring", srdName: "Ring of X-ray Vision" })]) {
+    const [kept, sent] = through(parts, marks);
+    assert.equal(sent, kept);
+    assert.equal(typeof namedBy(kept.roll.parts).key, "string");
+  }
+  // Only what a roll was made with or is against loses a key: an object that
+  // says its kind, under `used` or under the `from` of a save or a check
+  // that says how it is said. Any other object keeps the fields it has, each
+  // read as text: a picture's, a `from` that is no roll's, a `save` and a
+  // `check` with no sentence, a target, a note, and something under `used`
+  // that says no kind.
+  const ring = { kind: "item", key: "half ogre s ring", name: "Half-Ogre's Ring" };
+  const seenRing = { kind: "item", key: "half ogre s ring", name: "Someone unseen's Ring" };
+  const elsewhere = {
+    icon: ring,
+    from: ring,
+    save: { from: ring },
+    check: { from: ring },
+    used: { key: "half ogre s ring", name: "Half-Ogre's Ring" },
+    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "Half-Ogre's door", key: "half ogre s door" }],
+    notes: [{ typed: "Half-Ogre's soot", key: "half ogre s soot" }, { engine: "hurt", key: "half ogre" }],
+    said: { save: { say: "vs", from: ring }, check: { say: "named", from: ring }, used: ring },
+  };
+  assert.deepEqual(hideNames(elsewhere, ["Half-Ogre"], { ids: NO_ONE, reword: seatSentences }), {
+    icon: seenRing,
+    from: seenRing,
+    save: { from: seenRing },
+    check: { from: seenRing },
+    used: { key: "half ogre s ring", name: "Someone unseen's Ring" },
+    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "Someone unseen's door", key: "half ogre s door" }],
+    notes: [{ typed: "someone unseen's soot", key: "half ogre s soot" }, { engine: "hurt", key: "half ogre" }],
+    // Beside them, the three places a key is left out of.
+    said: { save: { say: "vs", from: { kind: "item", name: "someone unseen's Ring" } }, check: { say: "named", from: { kind: "item", name: "Someone unseen's Ring" } }, used: { kind: "item", name: "Someone unseen's Ring" } },
+  });
+  // The engine's own ids keep their keys with several names hidden, one of
+  // them an id's own word, and a roll that names none of them comes back as
+  // the same object.
+  const several = namesToHide(["Goblin", "Half-Ogre", "The Cold", "Con", "Arcana"], ["Aria"]);
+  const [cold] = sentTo("saving_throw", worldSite("hazard-tools.ts, the cold, hour by hour")[2], several);
+  assert.equal(cold.parts.save.from.key, "the_cold");
+  assert.equal(cold.parts.used.key, "con");
+  assert.equal(cold.detail, "Aria: CON save vs the cold, hour 3");
+  const [copy] = sentTo("skill_check", worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2], several);
+  assert.equal(copy.parts.used.key, "arcana");
+  assert.equal(copy.parts.check.from.key, "fireball");
+  const [potion, potionSent] = through(worldSite("consumables.ts, a potion of poison drunk")[2], namesToHide(["Goblin", "Half-Ogre"], ["Aria"]));
+  assert.equal(potionSent, potion);
+  assert.deepEqual(potion.roll.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
 });
 
 test("the waiting card of a save and of a check the world asks for is sent the fields that make its words, the number its sentence counts and the one to reach among them", () => {

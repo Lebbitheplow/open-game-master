@@ -218,18 +218,26 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   // was made with or is against, src/lib/roll-parts.ts RollUsed) is that name
   // through textKey, which has no capitals and no punctuation: the pattern
   // above finds "Bandit" in "bandit s ring" and misses "Half-Ogre" in "half
-  // ogre s ring". Such a key would hand a seat the name the words beside it
-  // no longer say, so a key the pattern left as it was, and that names a
-  // hidden creature once both are read through textKey, is left out. The
-  // words then show the name as it reads replaced, as they do for any key
-  // its name no longer matches. The engine's own ids (engineIds) are no
-  // name, and stay.
+  // ogre s ring", and with both hidden it leaves "half ogre" in the key of a
+  // "Goblin Half-Ogre Totem". Such a key would hand a seat a name the words
+  // beside it no longer say. So a key made from a name is left out wherever
+  // a hidden creature touched it: the replacement changed the name beside
+  // it, or the key itself, or the key names one once both are read through
+  // textKey. The words then show the name as it reads replaced, which is
+  // how they read a key its name no longer matches; a key rewritten in part
+  // matched no row either. Only what a roll was made with or is against is
+  // read so (an object that says its kind, under `used` or a save's or a
+  // check's `from`), and the engine's own ids (engineIds) are no name, and
+  // stay.
   const keyed = [...whole].filter(Boolean);
   const inKey = keyed.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${keyed.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "u") : null;
   const unkeyed = (sent: unknown, kept: unknown): unknown => {
     const was = kept && typeof kept === "object" && !Array.isArray(kept) ? (kept as Record<string, unknown>) : null;
     const now = sent && typeof sent === "object" && !Array.isArray(sent) ? (sent as Record<string, unknown>) : null;
-    if (!inKey || !was || !now || typeof was.key !== "string" || now.key !== was.key || (typeof was.kind === "string" && CLOSED_KINDS.has(was.kind)) || !inKey.test(was.key)) {
+    if (!was || !now || typeof was.key !== "string" || typeof was.kind !== "string" || CLOSED_KINDS.has(was.kind)) {
+      return sent;
+    }
+    if (now.key === was.key && now.name === was.name && !inKey?.test(was.key)) {
       return sent;
     }
     changed = true;
