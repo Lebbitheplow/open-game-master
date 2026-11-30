@@ -151,13 +151,14 @@ export function LeadEditDialog({
     setItems((rows) => rows.map((row, i) => (i === index ? { ...row, ...patch } : row)));
   }
 
-  function shownItemName(row: ItemRow): string {
-    const { name: rawName, base } = row;
+  function shownItem(row: ItemRow): { text: string; differs: boolean } {
+    const { name: stored, base } = row;
     const { slug } = base;
-    const lookup = rowName({ ...base, name: rawName });
-    const shown = contentName("items", slug ? { slug, name: lookup } : lookup, locale);
-    const bonus = magicItemBonus(rawName);
-    return bonus ? `${shown} +${bonus}` : shown;
+    const lookup = rowName({ ...base, name: stored });
+    const mapped = contentName("items", slug ? { slug, name: lookup } : lookup, locale);
+    const bonus = magicItemBonus(stored);
+    const text = bonus ? `${mapped} +${bonus}` : mapped;
+    return { text, differs: text !== stored };
   }
 
   function splitList(raw: string): string[] {
@@ -447,14 +448,14 @@ export function LeadEditDialog({
           <div className="mt-3 space-y-1 text-xs">
             <SectionHead title={t("Items")} glyph="tab-loot" level="h3" aside={items.length || null} />
             {items.map((row, index) => {
-              const shown = shownItemName(row);
+              const { text: shown, differs } = shownItem(row);
               return (
               <div key={index} className="live-in space-y-0.5">
               <div className="flex items-center gap-2">
                 <GameIcon icon={{ kind: "item", key: row.name, family: "item-gear" }} size="size-6" className="shrink-0" />
                 {row.base.slug ? (
                   <span className={cn(field, "truncate")}>{shown}</span>
-                ) : editingItem !== index && shown !== row.name ? (
+                ) : editingItem !== index && differs ? (
                   <button
                     type="button"
                     onClick={() => setEditingItem(index)}
