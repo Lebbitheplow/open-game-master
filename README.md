@@ -298,7 +298,8 @@ or endorsement from that setting's rights holders, and the app labels it as such
 wherever it appears. Only original works are bundled in this repository.
 
 - The workshop's WorldForge tool is ported from WorldForge, Smoebo's
-  world-building app, with their permission. What came from it is listed in
+  world-building app, and Smoebo licenses that code under MIT with the rest of
+  the application. What came from it is listed in
   [docs/LICENSES.md](docs/LICENSES.md).
 - Game rules data derives from the System Reference Document 5.1 by Wizards of the
   Coast LLC, licensed under CC-BY-4.0. See [docs/LICENSES.md](docs/LICENSES.md).
