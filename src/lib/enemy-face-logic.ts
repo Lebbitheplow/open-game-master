@@ -70,8 +70,10 @@ export type EnemyFaceFields = {
 };
 
 // The picture a screen draws for an enemy: the form a spell holds it in,
-// else the creature once revealed, else their Cast portrait when the view
-// carries one, else the plate their stat block, name, race and gender pick.
+// else the creature once revealed, else the picture the view carries (their
+// Cast portrait, or on a seat that is not sent the stat block the plate the
+// server found with it, src/lib/enemy-identity-logic.ts), else the plate
+// their stat block, name, race and gender pick.
 // The reveal is asked before the portrait here as well as on the server, so
 // a view from just before the reveal cannot keep the person's face on a
 // creature the table has already seen.

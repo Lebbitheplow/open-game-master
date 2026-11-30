@@ -1427,12 +1427,20 @@ function genreEnemyPlate(genre: string, slug: string | null | undefined, name: s
 // when the plate shows the wrong thing for the setting (a machine drawn as an
 // animal, medieval dress on a modern person, an elf or an orc standing in for
 // a human role) or when it would show more than the card does today: the
-// creatures horror and mystery present as people or as a plain thing, which
-// the reveal (reveal_enemy) shows once the table has seen them. That is the
-// lycanthropes and vampires, every creature whose SRD block lets it pass as
-// someone else (the doppelganger, oni, lamia, hags, succubus, the mimic's
-// chest with its teeth) and the veiled medusas. The wasteland's Blood Baron's
-// Thrall stays hidden too, with the baron it serves.
+// creatures a table meets as somebody else, which the reveal (reveal_enemy)
+// shows once the table has seen them. In every one of these genres that is
+// MET_AS_A_PERSON below (a GM puts a townsman on the table for a werewolf
+// until it changes, whatever the setting), so steampunk's Sewer Guildsman,
+// Understudy, Cabaret Queen and Night Shift and the wasteland's Moon-Howler,
+// Sewer King's Agent and Skin-Taker are not here: they drew the wererat, the
+// doppelganger, the lamia, the vampire spawn and the werewolf from the first
+// round. Horror and mystery also keep the mimic's chest shut and their
+// medusas veiled. The ones left in say what they are on their own card: The
+// Informant is "literally rat-faced", a Harbor Witch, a Canal Crone and a Bog
+// Witch are a witch and a crone, a strongbox called Trapped has already
+// bitten, and the two widows outside horror and mystery wear no veil (the SRD
+// medusa has no disguise of her own). scripts/test-placeholders.mjs holds
+// every genre to this.
 // Keyed by the whole name on the card, as the genre tokens are, so a GM's own
 // rename of the same stat block still keeps the genre's plate. The value on
 // the left is the plate's file stem under monster/; it need not be the stat
@@ -1467,13 +1475,11 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     gargoyle: ["Foundry Grotesque"],
     mimic: ["Trapped Strongbox"],
     ogre: ["Steam-Lifter Brute"],
-    wererat: ["Sewer Guildsman"],
     "will-o-wisp": ["Stray Aether Charge"],
     griffon: ["Courier Gryphon"],
     ankheg: ["Tunnel Borer Beast"],
     "gelatinous-cube": ["Solvent Mass"],
     "hell-hound": ["Furnace Hound"],
-    doppelganger: ["The Understudy"],
     basilisk: ["Vitrifying Lizard"],
     "phase-spider": ["Aether-Phase Spider"],
     manticore: ["Ornithopter Beast"],
@@ -1481,10 +1487,8 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     "green-hag": ["Canal Crone"],
     ettin: ["The Boiler Twins"],
     ghost: ["The Lady of the Gallery"],
-    lamia: ["The Cabaret Queen"],
     couatl: ["Aetheric Guardian"],
     troll: ["Bridge Troll"],
-    "vampire-spawn": ["The Night Shift"],
     wraith: ["The Collier's Shade"],
     "flesh-golem": ["The Galvanist's Man"],
     "fire-elemental": ["Boiler Burst"],
@@ -1521,15 +1525,12 @@ export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string,
     harpy: ["Screech Mutant"],
     ogre: ["Muta-Hulk"],
     "will-o-wisp": ["Reactor Ghost"],
-    wererat: ["Sewer King's Agent"],
     "ochre-jelly": ["Chem-Spill Mass"],
     "hell-hound": ["Furnace Hound"],
-    werewolf: ["Moon-Howler"],
     minotaur: ["Maze Mutant"],
     "phase-spider": ["Blink Stalker"],
     basilisk: ["Glass-Gaze Lizard"],
     manticore: ["Spine-Launcher"],
-    doppelganger: ["Skin-Taker"],
     "green-hag": ["Bog Witch"],
     ettin: ["Fused Twins"],
     ghost: ["Vault Echo"],
@@ -1667,6 +1668,31 @@ function familyPlate(genre: string, slug: string | null | undefined, name: strin
   return family;
 }
 
+// ---- creatures met as somebody else ----
+
+// The SRD creatures a table meets as a person until it sees otherwise: the
+// lycanthropes in the shape they were born in, the vampire and its spawn
+// among the living, and every creature whose stat block lets it look like
+// someone else (the doppelganger's and the succubus's Shapechanger, the oni's
+// and the night hag's Change Shape, a hag's Illusory Appearance, the
+// rakshasa's and the lamia's disguise self at will). The medusa is here for
+// the veil horror and mystery give her: her own block hides nothing. By the
+// family's plate stem. One list for its three readers: the plates a reskin
+// may not reuse (GENRE_FAMILY_REUSE), the person a withheld plate is drawn as
+// (monsterPlaceholder) and the true form Turn the Faithless shows
+// (src/lib/dm/true-form-logic.ts).
+export const MET_AS_A_PERSON: ReadonlySet<string> = new Set([
+  "werewolf", "wererat", "wereboar", "werebear", "weretiger", "vampire", "vampire-spawn",
+  "doppelganger", "oni", "lamia", "succubusincubus", "night-hag", "sea-hag", "green-hag", "rakshasa", "medusa",
+]);
+
+// Whether a stat block is one of them, or null for a block with no painted
+// family (somebody's own, a pack's), which the list cannot speak for.
+export function metAsAPerson(slug: string | null | undefined): boolean | null {
+  const family = familyOf(slug);
+  return family ? MET_AS_A_PERSON.has(family) : null;
+}
+
 // ---- revealed enemies ----
 
 // What a disguised enemy looks like once the table has seen it
@@ -1777,7 +1803,12 @@ export function monsterPlaceholder(
     // disguised creature beside her, and a person drawn that way was a
     // tell. Before the boss plate: a recorded person is not "the big one"
     // until revealed.
-    const person = raceFamily(recordedRace(options.race));
+    // A creature met as a person is drawn as one with no race recorded too.
+    // Its plate is withheld to reach here, and what was left said "monster"
+    // as plainly: mystery's Impostor drew the plate for a monstrosity, a
+    // maned beast, horror's Lady of the Manor the flesh-thing and a steampunk
+    // Sewer Guildsman the fantasy orc that stands for a humanoid.
+    const person = raceFamily(recordedRace(options.race)) ?? (metAsAPerson(options.slug) ? "human" : null);
     if (person) {
       return `${BASE}/character-race/${person}-${normalizePresentation(options.presentation, options.gender)}.webp`;
     }

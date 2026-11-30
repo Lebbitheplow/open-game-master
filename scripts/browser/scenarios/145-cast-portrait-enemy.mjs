@@ -80,6 +80,13 @@ export default {
       if (stranger) {
         check(!sent.includes(table.portrait), "a player's seat was sent the face of someone the table has not met");
       }
+      // Nor what she fights as, known to the table or not: the fight sent
+      // every seat her stat block, so a player's page held "werewolf" from
+      // the first round (src/lib/enemy-identity-logic.ts).
+      const fightSent = (text) => JSON.stringify(JSON.parse(text).encounter);
+      check(!fightSent(sent).includes("werewolf"), "a player's seat was sent the stat block of an enemy still in her disguise");
+      const gmFight = fightSent(await (await api.get(campaign)).text());
+      check(gmFight.includes("werewolf"), "the person running the fight is no longer sent what she fights as");
       const player = await playerContext.newPage();
       await player.goto(`${base}/campaigns/${table.id}`, { waitUntil: "networkidle", timeout: 120_000 });
       await hydrated(player);
@@ -106,6 +113,8 @@ export default {
       }
       await eventually(() => player.locator(WOLF).count(), { timeoutMs: 30_000, label: "the werewolf on the player's seat" });
       await eventually(async () => (await player.locator(PAINTED).count()) === 0, { label: "the portrait gone from the player's seat" });
+      // What the table has seen, every seat is sent.
+      check(fightSent(await (await playerContext.request.get(campaign)).text()).includes("werewolf"), "a player's seat is not sent the creature the table has seen revealed");
       await bothThemes("revealed");
 
       // The disguise put back: her portrait again.
