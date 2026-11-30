@@ -23,7 +23,7 @@ export const generateImageTool = {
       additionalProperties: false,
       properties: {
         prompt: { type: "string", description: PROMPT_HELP },
-        reason: { type: "string", description: "Why this scene is worth a picture, in a few words. Kept private." },
+        reason: { type: "string", description: "Why this scene earns a picture. Private." },
         characterIds: { type: "array", maxItems: MAX_IMAGE_REFERENCES, items: { type: "string" }, description: REFERENCES_HELP },
       },
       required: ["prompt"],

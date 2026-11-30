@@ -1,6 +1,6 @@
 # Text backends
 
-The Text Model panel in the sidebar picks the provider and model per story.
+A campaign's Story AI panel picks the provider and model that tell its story.
 Narration streams in as the model writes it on every provider. The preferred
 backend is llama.cpp's `llama-server` (the app's defaults point at it); the
 legacy Ollama-native "Local" provider and any OpenAI-compatible server keep
@@ -371,25 +371,13 @@ E2B, E4B and 12B are below 16 billion parameters and play only on the short
 rules, which is not supported for the storyteller, though any of them serves as
 the utility model for summaries:
 
-```bash
-ollama pull gemma4:e2b-it-qat       # 4.3 GB
-ollama pull gemma4:e4b-it-qat       # 6.1 GB
-ollama pull gemma4:12b-it-qat       # 7.2 GB
-ollama pull gemma4:26b-a4b-it-qat   # 16 GB
-ollama pull gemma4:31b-it-qat       # 19 GB
-```
-
-Measured on an M2 Max (32 GB), real story prompts, ~300-token turns. RAM is
-resident memory from `ollama ps` at each model's full native window, which
-the app asked for at the time (the E-models stream per-layer embeddings, so
-they sit below their download size):
-
-| Model | Disk | RAM | Context | Generation | Typical turn | Cold load |
-|---|---|---|---|---|---|---|
-| E2B | 4.3 GB | 4.5 GB | 128K | 56 tok/s | 3.4 s | ~7 s |
-| E4B | 6.1 GB | 3.2 GB | 128K | 44 tok/s | 3.8 s | ~9 s |
-| 12B | 7.2 GB | 7.7 GB | 256K | 21 tok/s | 11.5 s | ~9 s |
-| 26B MoE | 16 GB | 15 GB | 256K | 48 tok/s | 4.7 s | ~30 s |
+| Tag | Download |
+|---|---|
+| `gemma4:e2b-it-qat` | 4.3 GB |
+| `gemma4:e4b-it-qat` | 6.1 GB |
+| `gemma4:12b-it-qat` | 7.2 GB |
+| `gemma4:26b-a4b-it-qat` | 16 GB |
+| `gemma4:31b-it-qat` | 19 GB |
 
 The app asks Ollama for the model's own context window, up to 64K (32K for
 a model under 16 billion parameters); `LOCAL_TEXT_CONTEXT` sets another.
@@ -397,18 +385,17 @@ Gemma 4 uses sliding-window attention for most layers, so its KV cache stays
 small even past that: the 12B measured ~7.6 GB of RAM with 50K+ tokens of
 story in context.
 
-The 26B MoE is both the strongest writer and nearly the fastest (only ~4B
-params active per token), but wants headroom: prefer 24 GB+ RAM, more if you
-run local image generation alongside it.
+The 26B is a mixture-of-experts model, so it writes at close to a small
+model's speed. Give it 24 GB of memory or more, and more again where pictures
+are painted on the same machine.
 
-Two implementation notes baked into the app:
+Two things the server does on this provider:
 
-- Gemma 4 is a hybrid reasoning model; the app disables its thinking channel
-  (`think: false`) so the whole token budget goes to story text. Models that
-  don't support the flag are retried without it.
-- If a local model's chat template doesn't support function tools, the turn
-  is retried without the image tool, so the story continues without auto
-  images.
+- Thinking is off unless a call asks for it (`think`), so a model that can
+  reason spends its reply on the story. A model with no thinking channel
+  refuses the field, and the call is made again without it.
+- A model whose chat template has no tool calls refuses a call that offers
+  tools, and the call is made again without them.
 
 ## Choosing a model: the catalog and discovery
 
@@ -470,13 +457,12 @@ provider to **Connect a server** in the Text Model panel to point it at any
 OpenAI-compatible backend: llama.cpp, LM Studio, vLLM, TabbyAPI, KoboldCpp, a
 remote Ollama, or **OpenRouter**. Enter:
 
-- **Backend URL** — your server's address. A bare host
-  (`http://127.0.0.1:8080`), a versioned base (`.../v1`), or the full
-  `.../chat/completions` endpoint all work. Quick-fill buttons set the URL
-  for OpenRouter, LM Studio, llama.cpp, and Ollama.
-- **Model** — whatever model name your server expects. For OpenRouter, paste
-  an id from [openrouter.ai/models](https://openrouter.ai/models).
-- **API key** — optional, right in the panel. Most local servers need none;
+- **Backend URL**: the server's address, as a bare host
+  (`http://127.0.0.1:8080`), a versioned base (`.../v1`) or the whole
+  `.../chat/completions` endpoint.
+- **Model**: the name the server knows its model by. For OpenRouter, an id
+  from [openrouter.ai/models](https://openrouter.ai/models).
+- **API key**: only where the server asks for one. Most local servers do not;
   OpenRouter does.
 
 ### OpenAI and other strict vendor APIs
@@ -590,30 +576,22 @@ function calling is already handled by the retry-without-tools fallback.
 Note that the GM leans on tools heavily, so a model with weak function
 calling will narrate past its dice no matter which backend serves it.
 
-You can enter everything in-app and store it locally with the story. The Mac
-DMG and `Launch.command` can also save first-run defaults to `.env.server`:
-`DEFAULT_TEXT_PROVIDER=custom`, `OPENAI_COMPAT_BASE_URL`, and
-`OPENAI_COMPAT_MODEL`. If you'd rather keep keys out of the UI, leave the
-field blank and set an env var instead — `OPENROUTER_API_KEY` (and optional
-`OPENROUTER_MODEL`) for OpenRouter, or `OPENAI_COMPAT_API_KEY` for any other
-server. The narrator's `generate_image` tool is sent when your server
-advertises tool support; if it doesn't, the turn is retried without it so the
-story still flows.
+A key can stay out of the panels: leave the field blank and set
+`OPENROUTER_API_KEY` (with `OPENROUTER_MODEL` to name a model) for OpenRouter,
+or `OPENAI_COMPAT_API_KEY` for the admin's own server. `OPENAI_COMPAT_BASE_URL`
+and `OPENAI_COMPAT_MODEL` name the server and model a new campaign starts on
+when the admin panel names none.
 
 ## Long-story memory
 
-Story history is packed into the context window with a token budget that
-stays ~10% under the limit. When a story finally outgrows the window, the
-oldest passages are evicted in blocks of 16 — keeping the prompt prefix
-append-only so Ollama's prompt cache makes each turn pay only for its new
-tokens — and the evicted passages are folded into a rolling "story so far"
-summary (the same handoff-summary approach Codex CLI uses for context
-compaction, adapted for fiction). The narrator keeps plot threads, character
-details, debts, and secrets even after the raw text has scrolled out of
-context.
+The story so far is packed into the model's window with room to spare. When a
+story outgrows it, the oldest passages leave the prompt and are folded into a
+running summary (`src/lib/dm/compaction.ts`), so plot threads, debts and
+secrets outlast the text that set them up. Passages leave several at a time,
+which keeps the start of the prompt the same from turn to turn and lets the
+server's prompt cache carry it.
 
-Deep prefill is the one real cost of huge contexts (~160 tok/s at 50K depth
-on the 12B), and it only bites when the cache goes cold on a very long story;
+Reading a very long prompt from cold is slow;
 set `LOCAL_TEXT_CONTEXT` lower if you'd rather bound that. By default the app
 asks Ollama for no more than 64K on every platform: Ollama reserves the cache
 for the whole window when it loads the model, used or not, and gpt-oss-20b's
