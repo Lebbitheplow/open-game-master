@@ -179,13 +179,19 @@ still find it. Spell aliases live in `src/lib/srd/manifest/spells.json` as
 `{ n: "<canonical>", a: ["<printed name>"] }` and are applied to the pack by
 `scripts/import-open5e.mjs`; `searchSpells` matches on them.
 
-## WorldForge (code used with permission)
+## WorldForge (MIT, like the rest of the application)
 
 The workshop's WorldForge tool is ported from WorldForge, Smoebo's
-world-building app. Its code is here with Smoebo's permission, given to this
-project's maintainer on 2026-10-08, and WorldForge now continues inside Open
-Game Master. Smoebo is credited as a co-author of the commits that brought
-it in.
+world-building app, and WorldForge now continues inside Open Game Master.
+Smoebo gave the code to this project on 2026-10-08, and on 2026-11-29
+licensed everything of it that is in this repository under the MIT license,
+the same terms as the rest of the application ([LICENSE](../LICENSE)). A
+fork, a package or a copy of Open Game Master therefore carries the
+WorldForge code on those terms too, with no separate permission to ask for.
+
+That code is copyright (c) 2026 Smoebo, who is credited as a co-author of
+the commits that brought it in. The grant covers what is listed here;
+WorldForge's own repository is Smoebo's to license as they choose.
 
 - `src/lib/worldforge/model.ts`: the world document (types and fields,
   entries, links, folders, calendars, events, secrets, stubs, maps, pins and
