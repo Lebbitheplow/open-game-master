@@ -308,8 +308,8 @@ point your build at them (`ODM_ICE_BROKER_URL` for the server, the broker
 address in the apps' `src/shared/broker.ts`, and the invite link domain in
 `src/lib/share-link.ts`).
 
-- The workshop's WorldForge tool is ported from WorldForge, Smoebo's
-  world-building app, and Smoebo licenses that code under MIT with the rest of
+- The workshop's WorldForge tool is ported from WorldForge, the world-building
+  app by Albert Ng (Smoebo), who licenses that code under MIT with the rest of
   the application. What came from it is listed in
   [docs/LICENSES.md](docs/LICENSES.md).
 - Game rules data derives from the System Reference Document 5.1 by Wizards of the
