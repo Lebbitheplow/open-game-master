@@ -73,13 +73,21 @@ import {
 // - local: Ollama /api/chat, streaming NDJSON
 // Used by the solo narrator (/api/story) and the campaign DM loop.
 
-const DEFAULT_MAX_OUTPUT_TOKENS = 16_384;
-const MAX_CONFIGURABLE_OUTPUT_TOKENS = 65_536;
-const DEFAULT_LOCAL_MAX_OUTPUT_TOKENS = 4_096;
-const DEFAULT_CUSTOM_TEXT_TIMEOUT_MS = 3 * 60 * 1000;
-const DEFAULT_LOCAL_TEXT_TIMEOUT_MS = 6 * 60 * 1000;
-const MIN_TEXT_TIMEOUT_MS = 30 * 1000;
-const MAX_TEXT_TIMEOUT_MS = 30 * 60 * 1000;
+// How long a reply may run, in tokens, where the server's variables do not
+// say: on an OpenAI-style backend and on Ollama, and the most either
+// variable may ask for.
+const OUTPUT_TOKENS = { custom: 16_384, local: 4_096, most: 65_536 } as const;
+// How long a call may take: each backend's limit where nothing sets one, and
+// the bounds any setting is held to.
+const TEXT_TIMEOUT_MS = { custom: 3 * 60_000, local: 6 * 60_000, least: 30_000, most: 30 * 60_000 } as const;
+
+// The whole number a server variable holds, or null when it holds none.
+function variableNumber(name: string): number | null {
+  const number = Number.parseInt(serverEnv(name), 10);
+  return Number.isFinite(number) ? number : null;
+}
+
+const within = (value: number, least: number, most: number) => Math.max(least, Math.min(value, most));
 const SMALL_MODEL_LOCAL_CONTEXT_TOKENS = 32_768;
 
 export type TextContentPart = {
@@ -240,24 +248,13 @@ function callOutputCap(backendCap: number, options: ChatRequestOptions): number 
 }
 
 export function configuredMaxOutputTokens() {
-  const raw = serverEnv("OPENROUTER_MAX_TOKENS");
-  const parsed = Number.parseInt(raw, 10);
-
-  if (!Number.isFinite(parsed)) {
-    return DEFAULT_MAX_OUTPUT_TOKENS;
-  }
-
-  return Math.max(512, Math.min(parsed, MAX_CONFIGURABLE_OUTPUT_TOKENS));
+  const asked = variableNumber("OPENROUTER_MAX_TOKENS");
+  return asked === null ? OUTPUT_TOKENS.custom : within(asked, 512, OUTPUT_TOKENS.most);
 }
 
 export function localMaxOutputTokens() {
-  const parsed = Number.parseInt(serverEnv("LOCAL_TEXT_MAX_TOKENS"), 10);
-
-  if (!Number.isFinite(parsed)) {
-    return DEFAULT_LOCAL_MAX_OUTPUT_TOKENS;
-  }
-
-  return Math.max(256, Math.min(parsed, MAX_CONFIGURABLE_OUTPUT_TOKENS));
+  const asked = variableNumber("LOCAL_TEXT_MAX_TOKENS");
+  return asked === null ? OUTPUT_TOKENS.local : within(asked, 256, OUTPUT_TOKENS.most);
 }
 
 // The window Ollama is asked for (num_ctx): the model's own, capped at the
@@ -274,18 +271,15 @@ export function localMaxOutputTokens() {
 // set, decides instead, up to the model's own window.
 export function localContextTokens(model: string) {
   const native = knownLocalContextWindow(model) ?? catalogContextWindow(model) ?? DEFAULT_LOCAL_CONTEXT_TOKENS;
-  const raw = serverEnv("LOCAL_TEXT_CONTEXT");
-  const parsed = Number.parseInt(raw, 10);
-
-  if (!Number.isFinite(parsed)) {
+  const asked = variableNumber("LOCAL_TEXT_CONTEXT");
+  if (asked === null) {
     const params = knownLocalModelParams(model) ?? paramsFromModelName(model);
     if (params && params < SMALL_MODEL_PARAMS) {
       return Math.min(native, SMALL_MODEL_LOCAL_CONTEXT_TOKENS);
     }
     return Math.min(native, DEFAULT_WINDOW);
   }
-
-  return Math.max(2_048, Math.min(parsed, native));
+  return within(asked, 2_048, native);
 }
 
 // Conservative stand-in for an OpenAI-compatible endpoint whose window we
@@ -732,7 +726,7 @@ export function resolveTextTimeoutMs(
     return fallback;
   }
 
-  return Math.max(MIN_TEXT_TIMEOUT_MS, Math.min(raw, MAX_TEXT_TIMEOUT_MS));
+  return within(raw, TEXT_TIMEOUT_MS.least, TEXT_TIMEOUT_MS.most);
 }
 
 // Story-arc generation and chapter summaries digest the whole story so far
@@ -741,24 +735,28 @@ export function arcTextTimeoutMs() {
   return resolveTextTimeoutMs(undefined, "ARC_TEXT_TIMEOUT_MS", 8 * 60 * 1000);
 }
 
-function formatTimeout(ms: number) {
+// A time limit as an error message says it: "45 seconds", "1 minute",
+// "3 minutes".
+function timeInWords(ms: number): string {
   const seconds = Math.round(ms / 1000);
-  if (seconds >= 60) {
-    const minutes = Math.round(seconds / 60);
-    return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  if (seconds < 60) {
+    return `${seconds} seconds`;
   }
-
-  return `${seconds} seconds`;
+  const minutes = Math.round(seconds / 60);
+  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
 }
 
+// One request's way out: a signal that ends it when its time is up (or when
+// abortNow says a stream has gone quiet for that long), when cancel() gives
+// it up, or when the DM job it runs in is stopped.
 function createRequestTimeout(ms: number) {
   const controller = new AbortController();
-  let timedOut = false;
+  let ranOut = false;
   const abortNow = () => {
-    timedOut = true;
+    ranOut = true;
     controller.abort();
   };
-  const timeoutId = setTimeout(abortNow, ms);
+  const timer = setTimeout(abortNow, ms);
   // The DM job this call runs in may be stopped (the lead's Stop, a rewind,
   // the queue's watchdog: src/lib/dm/job-control.ts). The request goes with
   // it, headers or stream, and says so rather than blaming the backend.
@@ -768,15 +766,20 @@ function createRequestTimeout(ms: number) {
   } else {
     job?.addEventListener("abort", () => controller.abort(), { once: true });
   }
-
   return {
     signal: controller.signal,
-    clear: () => clearTimeout(timeoutId),
-    timedOut: () => timedOut,
-    stopped: () => job?.aborted === true && !timedOut,
     abortNow,
     cancel: () => controller.abort(),
+    clear: () => clearTimeout(timer),
+    timedOut: () => ranOut,
+    stopped: () => job?.aborted === true && !ranOut,
   };
+}
+
+// A call that got no reply, as every caller is handed it: what to tell the
+// table, the status, and the backend's own words where it had some.
+function failedResult(status: number, error: string, detail?: string): UpstreamResult {
+  return { error: Response.json(detail === undefined ? { error } : { error, detail }, { status }) };
 }
 
 // A call cut short because its DM job was stopped, in the stop's own words.
@@ -933,81 +936,100 @@ function ollamaToolCalls(calls: unknown): unknown {
   });
 }
 
+// A message's text when it comes as parts: the text parts, a blank line
+// between them. Pictures are not text; their captions are.
+const textOf = (parts: Array<TextContentPart | ImageContentPart>) =>
+  parts.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n\n");
+
+// The conversation as Ollama takes it: a message's pictures apart from its
+// text, each as bare base64 (what follows the comma of the data URL it
+// arrives as).
 function toOllamaMessages(messages: ChatMessage[]): OllamaChatMessage[] {
-  return messages.map((message) => {
-    if (typeof message.content === "string") {
+  return messages.map((message): OllamaChatMessage => {
+    const { role, content } = message;
+    if (typeof content === "string") {
       return {
-        role: message.role,
-        content: message.content,
+        role,
+        content,
         ...(message.tool_calls ? { tool_calls: ollamaToolCalls(message.tool_calls) } : {}),
       };
     }
-
-    const textParts: string[] = [];
-    const images: string[] = [];
-    for (const part of message.content) {
-      if (part.type === "text") {
-        textParts.push(part.text);
-        continue;
-      }
-
-      // Only data URLs reach this point; Ollama wants the bare base64 payload.
-      const base64 = part.image_url.url.split(",")[1];
-      if (base64) {
-        images.push(base64);
-      }
-    }
-
-    return {
-      role: message.role,
-      content: textParts.join("\n\n"),
-      ...(images.length ? { images } : {}),
-    };
+    const images = content.flatMap((part) => (part.type === "text" ? [] : part.image_url.url.split(",")[1] || []));
+    return { role, content: textOf(content), ...(images.length ? { images } : {}) };
   });
 }
 
 function hasImageParts(messages: ChatMessage[]) {
-  return messages.some(
-    (message) =>
-      typeof message.content !== "string" &&
-      message.content.some((part) => part.type === "image_url"),
-  );
+  return messages.some(({ content }) => Array.isArray(content) && content.some((part) => part.type === "image_url"));
 }
 
-// Flatten multimodal messages to text-only for backends that can't take
-// images (e.g. llama.cpp without an mmproj file). Portrait labels survive as
-// text, so character continuity degrades gracefully instead of erroring.
+// The same conversation without its pictures, for a backend that takes none.
+// What each picture was labelled stays as text, so a character is still
+// described where it can no longer be shown.
 function stripImageParts(messages: ChatMessage[]): ChatMessage[] {
-  return messages.map((message) => {
-    if (typeof message.content === "string") {
-      return message;
-    }
-
-    return {
-      ...message,
-      content: message.content
-        .filter((part): part is TextContentPart => part.type === "text")
-        .map((part) => part.text)
-        .join("\n\n"),
-    };
-  });
+  return messages.map((message) => (typeof message.content === "string" ? message : { ...message, content: textOf(message.content) }));
 }
+const PICTURES_REFUSED = /image input|mmproj|image_url|vision/i;
 
-// Resolve a user-entered backend URL to its /chat/completions endpoint.
-// Accepts a bare host (http://127.0.0.1:8080), a versioned base (.../v1), or
-// the full endpoint, so people can paste whatever their server prints.
+// Where a backend's chat completions are, from the address someone typed:
+// the endpoint itself, a versioned base (".../v1") or a bare host
+// ("http://127.0.0.1:8080"), with or without slashes after it.
 export function customChatEndpoint(baseUrl: string): string {
-  const url = baseUrl.trim().replace(/\/+$/, "");
-  if (/\/chat\/completions$/.test(url)) return url;
-  if (/\/v\d+$/.test(url)) return `${url}/chat/completions`;
-  return `${url}/v1/chat/completions`;
+  const base = baseUrl.trim().replace(/\/+$/, "");
+  if (base.endsWith("/chat/completions")) {
+    return base;
+  }
+  return `${base}${/\/v\d+$/.test(base) ? "" : "/v1"}/chat/completions`;
 }
 
-// Any OpenAI-compatible server: llama.cpp, LM Studio, vLLM, TabbyAPI,
-// KoboldCpp, OpenRouter, a remote Ollama, etc. The model name and base URL are
-// per-chat settings; the key is optional (most local servers need none). When
-// the URL is OpenRouter we add its attribution headers and fall back to the
-// OPENROUTER_* env vars; otherwise the fallback is OPENAI_COMPAT_API_KEY.
+// The request both backends are sent: a JSON body, posted.
+function jsonPost(payload: unknown, signal: AbortSignal, headers: Record<string, string> = {}): RequestInit {
+  return { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(payload), signal };
+}
+
+// Text read as JSON, or undefined when it is not JSON (which never reads as
+// undefined itself).
+function jsonOrNothing(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+// The JSON a server-sent event line carries, or undefined for a line that
+// carries none: one that is not "data:", an empty one, the "[DONE]" that
+// ends a stream, or text that is not JSON.
+function eventData(line: string): unknown {
+  const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+  return data && data !== "[DONE]" ? jsonOrNothing(data) : undefined;
+}
+
+// A streamed tool call arrives in pieces, each naming the call it belongs to
+// by its place in the list (the first, when it names none): the call's id
+// once, and its name and its arguments' JSON some characters at a time.
+function addToolCallPieces(calls: Array<StreamedToolCall | undefined>, pieces: unknown[]): void {
+  for (const piece of pieces) {
+    const raw = piece as { index?: unknown; id?: unknown; function?: { name?: unknown; arguments?: unknown } };
+    const call = (calls[typeof raw.index === "number" ? raw.index : 0] ??= { type: "function", function: { name: "", arguments: "" } });
+    if (typeof raw.id === "string" && raw.id) {
+      call.id = raw.id;
+    }
+    for (const part of ["name", "arguments"] as const) {
+      const more = raw.function?.[part];
+      if (typeof more === "string") {
+        call.function[part] += more;
+      }
+    }
+  }
+}
+
+// A streamed reply as one message: its text, and its tool calls when it made
+// any.
+function streamedMessage(content: string, toolCalls: unknown[]): UpstreamChatMessage {
+  return { content, ...(toolCalls.length ? { tool_calls: toolCalls } : {}) };
+}
+
 // Which key, if any, a request to this base URL goes out with. Per-campaign
 // key wins, then the admin-panel key, then the env vars. Fallback keys
 // belong to the admin-configured backend: attaching them to any other URL
@@ -1071,7 +1093,7 @@ export function requestCustomMessage(
   messages: ChatMessage[],
   options: ChatRequestOptions = {},
 ): Promise<UpstreamResult> {
-  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "CUSTOM_TEXT_TIMEOUT_MS", DEFAULT_CUSTOM_TEXT_TIMEOUT_MS);
+  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "CUSTOM_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.custom);
   return withJobStage("waiting_model", timeoutMs + MODEL_STAGE_GRACE_MS, () =>
     requestCustomMessageNow(baseUrl, model, apiKey, messages, options),
   );
@@ -1285,31 +1307,23 @@ async function requestCustomMessageNow(
     noteSpeed(role, { model: resolvedModel, refused: "The provider refused the Fast tier for this model or account; calls run at standard speed." });
   }
 
-  const timeoutMs = resolveTextTimeoutMs(
-    options.timeoutMs,
-    "CUSTOM_TEXT_TIMEOUT_MS",
-    DEFAULT_CUSTOM_TEXT_TIMEOUT_MS,
-  );
+  const backendName = isOpenRouter ? "OpenRouter" : "Backend";
+  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "CUSTOM_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.custom);
   const requestTimeout = createRequestTimeout(timeoutMs);
   const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel);
   const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, options.reasoningBudgetChars);
   let upstream: Response;
   try {
-    upstream = await fetchBackend(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(resolvedKey ? { Authorization: `Bearer ${resolvedKey}` } : {}),
-        ...(isOpenRouter
-          ? {
-              "HTTP-Referer": serverEnv("OPENROUTER_APP_URL", "http://localhost:3000"),
-              "X-Title": serverEnv("OPENROUTER_APP_TITLE", "Open Game Master"),
-            }
-          : {}),
-      },
-      body: JSON.stringify(requestPayload),
-      signal: requestTimeout.signal,
-    });
+    const headers: Record<string, string> = {};
+    if (resolvedKey) {
+      headers.Authorization = `Bearer ${resolvedKey}`;
+    }
+    if (isOpenRouter) {
+      // OpenRouter credits a request to the app these two headers name.
+      headers["HTTP-Referer"] = serverEnv("OPENROUTER_APP_URL", "http://localhost:3000");
+      headers["X-Title"] = serverEnv("OPENROUTER_APP_TITLE", "Open Game Master");
+    }
+    upstream = await fetchBackend(endpoint, jsonPost(requestPayload, requestTimeout.signal, headers));
   } catch (error) {
     if (error instanceof BackendRefusal) {
       return { error: Response.json({ error: error.message }, { status: 502 }) };
@@ -1318,29 +1332,20 @@ async function requestCustomMessageNow(
       return stoppedResult();
     }
     if (requestTimeout.timedOut()) {
-      return {
-        error: Response.json(
-          {
-            error: `${isOpenRouter ? "OpenRouter" : "Backend"} request timed out after ${formatTimeout(timeoutMs)}. The server may still be generating in the background; wait a moment, then retry or lower that backend's context/output settings.`,
-          },
-          { status: 504 },
-        ),
-      };
+      return failedResult(
+        504,
+        `${backendName} request timed out after ${timeInWords(timeoutMs)}. The server may still be generating in the background; wait a moment, then retry or lower that backend's context/output settings.`,
+      );
     }
-
     // Connection refused, DNS, TLS and a connect timeout all land here and
     // used to read alike; the reason tells a server that is down from a
     // wrong address or a certificate, and the code goes to the log.
     const failure = describeTransportFailure(error);
-    return {
-      error: Response.json(
-        {
-          error: `Could not reach the backend at ${endpoint}.${failure.reason ? ` ${failure.reason}` : ""} Check the URL and that your server is running.`,
-          detail: `transport ${failure.code}`,
-        },
-        { status: 502 },
-      ),
-    };
+    return failedResult(
+      502,
+      `Could not reach the backend at ${endpoint}.${failure.reason ? ` ${failure.reason}` : ""} Check the URL and that your server is running.`,
+      `transport ${failure.code}`,
+    );
   } finally {
     requestTimeout.clear();
   }
@@ -1349,16 +1354,11 @@ async function requestCustomMessageNow(
     // Enough to recognise the error and quote its start; the rest unread.
     const { text } = await readBody(upstream, MAX_BACKEND_ERROR_BYTES);
 
-    // Some servers can't accept image inputs at all (llama.cpp without an
-    // mmproj, plain text models); retry the turn with text-only messages.
-    if (hasImageParts(messages) && /image input|mmproj|image_url|vision/i.test(text)) {
-      return requestCustomMessage(
-        trimmedBase,
-        resolvedModel,
-        apiKey,
-        stripImageParts(messages),
-        options,
-      );
+    // A server that takes no pictures (llama.cpp with no mmproj file, a
+    // text-only model) says so in its refusal: the call is made again with
+    // the pictures left out and their captions kept.
+    if (hasImageParts(messages) && PICTURES_REFUSED.test(text)) {
+      return requestCustomMessage(trimmedBase, resolvedModel, apiKey, stripImageParts(messages), options);
     }
 
     // A chat template that takes user and assistant only in turn refused two
@@ -1465,15 +1465,7 @@ async function requestCustomMessageNow(
       return requestCustomMessageNow(baseUrl, model, apiKey, messages, unparsedRetry(options));
     }
 
-    return {
-      error: Response.json(
-        {
-          error: `${isOpenRouter ? "OpenRouter" : "Backend"} request failed (${upstream.status}).`,
-          detail: text.slice(0, 300),
-        },
-        { status: upstream.status },
-      ),
-    };
+    return failedResult(upstream.status, `${backendName} request failed (${upstream.status}).`, text.slice(0, 300));
   }
 
   // Transport trouble while reading the reply, worded the same on both
@@ -1486,16 +1478,13 @@ async function requestCustomMessageNow(
     if (requestTimeout.stopped()) {
       return stoppedResult();
     }
-    return {
-      error: Response.json(
-        {
-          error: requestTimeout.timedOut()
-            ? `${isOpenRouter ? "OpenRouter" : "Backend"} stream stalled for ${formatTimeout(timeoutMs)}. Retry, or lower that backend's context/output settings.`
-            : `The ${isOpenRouter ? "OpenRouter" : "backend"} stream was interrupted. Check the server and retry.`,
-        },
-        { status: requestTimeout.timedOut() ? 504 : 502 },
-      ),
-    };
+    const stalled = requestTimeout.timedOut();
+    return failedResult(
+      stalled ? 504 : 502,
+      stalled
+        ? `${backendName} stream stalled for ${timeInWords(timeoutMs)}. Retry, or lower that backend's context/output settings.`
+        : `The ${isOpenRouter ? "OpenRouter" : "backend"} stream was interrupted. Check the server and retry.`,
+    );
   };
 
   // The ledger's view of this call, once the backend has said what it cost.
@@ -1546,31 +1535,23 @@ async function requestCustomMessageNow(
   }
 
   if (onDelta && upstream.body) {
-    // OpenAI-compatible SSE: "data: {...}" lines carrying content and
-    // tool-call fragments, terminated by "data: [DONE]".
+    // A Chat Completions stream: server-sent events whose "data:" lines each
+    // carry one JSON chunk (a piece of the reply, of a tool call or of the
+    // reasoning), up to "data: [DONE]".
     let streamUsage = null as TokenUsage | null;
     // llama-server's timings ride on the last chunk, which need not be the
     // one with the usage; merged in at the end.
     let streamTimings: Partial<TokenUsage> = {};
     let serviceTier = "";
-    const contentParts: string[] = [];
+    let said = "";
     const toolCalls: Array<StreamedToolCall | undefined> = [];
-    let upstreamError = "";
+    let streamError = "";
     let finishReason = "";
 
     try {
       await forEachStreamLine(upstream, timeoutMs, requestTimeout.abortNow, (line) => {
-        if (!line.startsWith("data:")) {
-          return;
-        }
-        const payload = line.slice(5).trim();
-        if (!payload || payload === "[DONE]") {
-          return;
-        }
-        let parsed: unknown;
-        try {
-          parsed = JSON.parse(payload);
-        } catch {
+        const parsed = eventData(line);
+        if (parsed === undefined) {
           return;
         }
         const record = parsed as {
@@ -1585,10 +1566,7 @@ async function requestCustomMessageNow(
           serviceTier = record.service_tier;
         }
         if (record.error) {
-          upstreamError =
-            typeof record.error === "string"
-              ? record.error
-              : record.error.message || "The backend reported a stream error.";
+          streamError = typeof record.error === "string" ? record.error : record.error.message || "The backend reported a stream error.";
           return;
         }
         const reason = record.choices?.[0]?.finish_reason;
@@ -1611,31 +1589,11 @@ async function requestCustomMessageNow(
           guardedReasoning?.(thought);
         }
         if (typeof delta?.content === "string" && delta.content) {
-          contentParts.push(delta.content);
+          said += delta.content;
           guardedDelta?.(delta.content);
         }
         if (Array.isArray(delta?.tool_calls)) {
-          for (const call of delta.tool_calls) {
-            const raw = call as {
-              index?: number;
-              id?: unknown;
-              function?: { name?: unknown; arguments?: unknown };
-            };
-            const index = typeof raw.index === "number" ? raw.index : 0;
-            const target = (toolCalls[index] ??= {
-              type: "function",
-              function: { name: "", arguments: "" },
-            });
-            if (typeof raw.id === "string" && raw.id) {
-              target.id = raw.id;
-            }
-            if (typeof raw.function?.name === "string") {
-              target.function.name += raw.function.name;
-            }
-            if (typeof raw.function?.arguments === "string") {
-              target.function.arguments += raw.function.arguments;
-            }
-          }
+          addToolCallPieces(toolCalls, delta.tool_calls);
         }
       }, noteJobProgress);
     } catch (error) {
@@ -1644,33 +1602,21 @@ async function requestCustomMessageNow(
       return readFailure(error);
     }
 
-    if (upstreamError) {
+    if (streamError) {
       // Asked again only while nothing of it reached the table: the parser
       // refuses at the point it stops following, and story text before that
       // point has already streamed.
-      if (!options.unparsedRetried && UNPARSED_REPLY.test(upstreamError) && !contentParts.length && !toolCalls.some(Boolean)) {
+      if (!options.unparsedRetried && UNPARSED_REPLY.test(streamError) && !said && !toolCalls.some(Boolean)) {
         return requestCustomMessageNow(baseUrl, model, apiKey, messages, unparsedRetry(options));
       }
-      return {
-        error: Response.json(
-          {
-            error: `${isOpenRouter ? "OpenRouter" : "Backend"} stream failed.`,
-            detail: upstreamError.slice(0, 300),
-          },
-          { status: 502 },
-        ),
-      };
+      return failedResult(502, `${backendName} stream failed.`, streamError.slice(0, 300));
     }
 
-    const completedToolCalls = toolCalls.filter(Boolean) as StreamedToolCall[];
     if (speedWanted && !dropped.has("service_tier")) {
       noteSpeed(role, { model: resolvedModel, reported: serviceTier || null });
     }
     return {
-      message: {
-        content: contentParts.join(""),
-        ...(completedToolCalls.length ? { tool_calls: completedToolCalls } : {}),
-      },
+      message: streamedMessage(said, toolCalls.filter(Boolean)),
       ...(finishReason ? { finishReason } : {}),
       ...tagged(streamUsage ? { ...streamTimings, ...streamUsage } : null),
     };
@@ -1711,7 +1657,7 @@ export function requestLocalMessage(
   messages: ChatMessage[],
   options: ChatRequestOptions & { omitThink?: boolean } = {},
 ): Promise<UpstreamResult> {
-  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", DEFAULT_LOCAL_TEXT_TIMEOUT_MS);
+  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.local);
   return withJobStage("waiting_model", timeoutMs + MODEL_STAGE_GRACE_MS, () =>
     requestLocalMessageNow(requestedModel, messages, options),
   );
@@ -1767,7 +1713,8 @@ async function requestLocalMessageNow(
     model,
     messages: toOllamaMessages(messages),
     stream: Boolean(onDelta),
-    // Keep the model (and the story's prompt cache) resident between turns.
+    // Thirty minutes loaded after each call, so the next turn finds the
+    // model, and the prompt it has already read, still in memory.
     keep_alive: "30m",
     options: {
       ...sampling,
@@ -1789,47 +1736,29 @@ async function requestLocalMessageNow(
     requestPayload.tools = tools;
   }
 
-  const timeoutMs = resolveTextTimeoutMs(
-    options.timeoutMs,
-    "LOCAL_TEXT_TIMEOUT_MS",
-    DEFAULT_LOCAL_TEXT_TIMEOUT_MS,
-  );
+  const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.local);
   const requestTimeout = createRequestTimeout(timeoutMs);
   const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel);
   const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, options.reasoningBudgetChars);
   let upstream: Response;
   try {
-    upstream = await fetchBackend(`${baseUrl}/api/chat`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(requestPayload),
-      signal: requestTimeout.signal,
-    });
+    upstream = await fetchBackend(`${baseUrl}/api/chat`, jsonPost(requestPayload, requestTimeout.signal));
   } catch (error) {
     if (requestTimeout.stopped()) {
       return stoppedResult();
     }
     if (requestTimeout.timedOut()) {
-      return {
-        error: Response.json(
-          {
-            error: `The local model took longer than ${formatTimeout(timeoutMs)} to answer. Ollama may still be working in the background; wait a moment, then retry, restart Ollama if your fans stay high, or lower LOCAL_TEXT_CONTEXT / LOCAL_TEXT_MAX_TOKENS.`,
-          },
-          { status: 504 },
-        ),
-      };
+      return failedResult(
+        504,
+        `The local model took longer than ${timeInWords(timeoutMs)} to answer. Ollama may still be working in the background; wait a moment, then retry, restart Ollama if your fans stay high, or lower LOCAL_TEXT_CONTEXT / LOCAL_TEXT_MAX_TOKENS.`,
+      );
     }
-
     const failure = describeTransportFailure(error);
-    return {
-      error: Response.json(
-        {
-          error: `Could not reach Ollama at ${baseUrl}.${failure.reason ? ` ${failure.reason}` : ""} Start the Ollama app (or \`ollama serve\`), pull the model with \`ollama pull ${model}\`, or switch this chat to a custom backend (LM Studio, llama.cpp, OpenRouter, ...) in Text Model settings.`,
-          detail: `transport ${failure.code}`,
-        },
-        { status: 502 },
-      ),
-    };
+    return failedResult(
+      502,
+      `Could not reach Ollama at ${baseUrl}.${failure.reason ? ` ${failure.reason}` : ""} Start the Ollama app (or \`ollama serve\`), pull the model with \`ollama pull ${model}\`, or switch this chat to a custom backend (LM Studio, llama.cpp, OpenRouter, ...) in Text Model settings.`,
+      `transport ${failure.code}`,
+    );
   } finally {
     requestTimeout.clear();
   }
@@ -1842,40 +1771,29 @@ async function requestLocalMessageNow(
       return requestLocalMessage(model, messages, { ...options, tools: undefined });
     }
 
-    // Models without a thinking channel reject the think parameter; retry without it.
+    // A model with no thinking channel refuses the think field: asked again
+    // without one.
     if (think !== null && /does not support think/i.test(text)) {
       return requestLocalMessage(model, messages, { ...options, omitThink: true });
     }
 
-    const hint = /not found/i.test(text)
-      ? ` The model is not installed — run \`ollama pull ${model}\`.`
-      : "";
-    return {
-      error: Response.json(
-        {
-          error: `Local model request failed (${upstream.status}).${hint}`,
-          detail: text.slice(0, 300),
-        },
-        { status: 502 },
-      ),
-    };
+    const missing = /not found/i.test(text) ? ` The model is not installed: run \`ollama pull ${model}\`.` : "";
+    return failedResult(502, `Local model request failed (${upstream.status}).${missing}`, text.slice(0, 300));
   }
 
   if (onDelta && upstream.body) {
-    // Ollama streams NDJSON: one JSON object per line with message.content
-    // fragments; tool calls arrive whole on whichever line carries them.
+    // Ollama streams one JSON object a line: a piece of the reply's text in
+    // each, and a tool call whole on the line that has it.
     let localUsage = null as TokenUsage | null;
-    const contentParts: string[] = [];
+    let said = "";
     const toolCalls: unknown[] = [];
-    let upstreamError = "";
+    let streamError = "";
     let doneReason = "";
 
     try {
       await forEachStreamLine(upstream, timeoutMs, requestTimeout.abortNow, (line) => {
-        let parsed: unknown;
-        try {
-          parsed = JSON.parse(line);
-        } catch {
+        const parsed = jsonOrNothing(line);
+        if (parsed === undefined) {
           return;
         }
         const record = parsed as {
@@ -1887,14 +1805,14 @@ async function requestLocalMessageNow(
           doneReason = record.done_reason;
         }
         if (record.error) {
-          upstreamError = String(record.error);
+          streamError = String(record.error);
           return;
         }
         if (typeof record.message?.thinking === "string" && record.message.thinking) {
           guardedReasoning?.(record.message.thinking);
         }
         if (typeof record.message?.content === "string" && record.message.content) {
-          contentParts.push(record.message.content);
+          said += record.message.content;
           guardedDelta?.(record.message.content);
         }
         if (Array.isArray(record.message?.tool_calls)) {
@@ -1908,35 +1826,21 @@ async function requestLocalMessageNow(
       if (requestTimeout.stopped()) {
         return stoppedResult();
       }
-      return {
-        error: Response.json(
-          {
-            error: requestTimeout.timedOut()
-              ? `The local model stalled for ${formatTimeout(timeoutMs)} mid-passage. Ollama may still be working; wait a moment, then retry, or lower LOCAL_TEXT_CONTEXT / LOCAL_TEXT_MAX_TOKENS.`
-              : "The local model stream was interrupted. Check that Ollama is still running and retry.",
-          },
-          { status: requestTimeout.timedOut() ? 504 : 502 },
-        ),
-      };
+      const stalled = requestTimeout.timedOut();
+      return failedResult(
+        stalled ? 504 : 502,
+        stalled
+          ? `The local model stalled for ${timeInWords(timeoutMs)} mid-passage. Ollama may still be working; wait a moment, then retry, or lower LOCAL_TEXT_CONTEXT / LOCAL_TEXT_MAX_TOKENS.`
+          : "The local model stream was interrupted. Check that Ollama is still running and retry.",
+      );
     }
 
-    if (upstreamError) {
-      return {
-        error: Response.json(
-          {
-            error: "Local model stream failed.",
-            detail: upstreamError.slice(0, 300),
-          },
-          { status: 502 },
-        ),
-      };
+    if (streamError) {
+      return failedResult(502, "Local model stream failed.", streamError.slice(0, 300));
     }
 
     return {
-      message: {
-        content: contentParts.join(""),
-        ...(toolCalls.length ? { tool_calls: toolCalls } : {}),
-      },
+      message: streamedMessage(said, toolCalls),
       ...(doneReason ? { finishReason: ollamaFinish(doneReason, toolCalls.length > 0) } : {}),
       ...(localUsage ? { usage: { ...localUsage, model, backend: "local" as const, keyed: false, paid: false } } : {}),
     };
