@@ -212,4 +212,37 @@ await test("A multiclass Beast Master's companion has the floor of four times th
   world.close();
 });
 
+// Ranger's Companion (src/lib/srd/subclasses.json): "Choose a beast ... as
+// your companion." The beast exists only once summon_pet makes it, and GAME
+// STATE named only pets that existed, so a Beast Master made at 3rd level
+// went without one until a player thought to ask, and a compact call was not
+// even offered the tool that makes it.
+await test("A Beast Master with no beast is told to GAME STATE, and a compact call is offered summon_pet, until the beast is bonded.", async () => {
+  const { describeSheet } = await import("../src/lib/dm/prompt.ts");
+  const { profileSignals } = await import("../src/lib/dm/turn.ts");
+  const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
+  const world = await openWorld();
+  const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
+  const owed = () => describeSheet(world.sheet(ranger.id), "Rhea", false).split("\n").filter((line) => line.includes("Ranger's Companion: no beast"));
+  const petsOffered = () => autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets");
+  assert.equal(owed().length, 1);
+  assert.match(owed()[0], /summon_pet kind beast_companion/);
+  assert.equal(petsOffered(), true);
+  const out = await world.invoke("summon_pet", { characterId: ranger.id, kind: "beast_companion", form: "wolf", name: "Ash" });
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(owed(), []);
+  world.close();
+});
+
+await test("A ranger of another subclass is owed no beast, and no pets tools open for them.", async () => {
+  const { describeSheet } = await import("../src/lib/dm/prompt.ts");
+  const { profileSignals } = await import("../src/lib/dm/turn.ts");
+  const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
+  const world = await openWorld();
+  const ranger = world.addHero({ class: "ranger", subclass: "Hunter", level: 3, maxHp: 28 });
+  assert.doesNotMatch(describeSheet(world.sheet(ranger.id), "Rhea", false), /no beast is bonded/);
+  assert.equal(autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets"), false);
+  world.close();
+});
+
 finish();

@@ -66,6 +66,24 @@ function hasDrakeFeature(sheet: CharacterSheet): boolean {
   );
 }
 
+// The bonds a sheet's features owe that no pet on it keeps, each as the line
+// GAME STATE shows (src/lib/dm/prompt.ts describeSheet). A Beast Master's
+// beast exists only once summon_pet makes it, and GAME STATE listed only pets
+// that existed: a ranger made at 3rd level, or one who took the subclass at
+// a level-up, went without the subclass's whole feature until a player
+// thought to ask, and the command cards were refused for want of a beast.
+// The line also opens the pets tools on a compact call (src/lib/dm/turn.ts
+// profileSignals), which before opened only once a pet existed.
+export function owedBondLines(sheet: CharacterSheet): string[] {
+  const lines: string[] = [];
+  if (hasBeastCompanionFeature(sheet) && !(sheet.pets ?? []).some((pet) => pet.kind === "beast_companion")) {
+    lines.push(
+      `  Ranger's Companion: no beast is bonded to ${sheet.name} yet. At the next calm moment ask the player which beast (Medium or smaller, CR 1/4 or lower: a wolf, panther, boar, mastiff...), then bond it with summon_pet kind beast_companion before narrating it.`,
+    );
+  }
+  return lines;
+}
+
 // The ranger's own level, which a companion's hit points follow; a sheet
 // that lists no ranger class (an older single-class row) answers its level.
 function rangerLevel(sheet: CharacterSheet): number {
