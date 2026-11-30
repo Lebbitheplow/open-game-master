@@ -11387,7 +11387,18 @@
     " lets you choose for each kind of roll: your own initiative, say, and the server's everything else.": " te permet de choisir pour chaque type de jet : par exemple ta propre initiative, et le serveur pour tout le reste.",
     "On physical dice, the same picker lets you decide per die which happens: type the roll yourself, let the server roll that die for you, or read it straight from a connected ": "Pour les dés physiques, le même sélecteur te permet de décider pour chaque dé comment le gérer : saisir le résultat toi-même, laisser le serveur lancer ce dé ou le lire directement depuis un ",
     "Drag the die and let go to throw it": "Fais glisser le dé puis relâche pour le lancer",
-    "Heal with this roll": "Soigner avec ce jet"
+    "Heal with this roll": "Soigner avec ce jet",
+    "worn beside another (GM's call)": "porté avec un autre (à la discrétion du MJ)",
+    "unidentified": "non identifié",
+    "1 charge": "1 charge",
+    "{count} charges": "{count} charges",
+    "L{level}": "N{level}",
+    "{title} used/max": "{title} utilisés/max",
+    "{named} slots used": "Emplacements utilisés ({named})",
+    "{named} slots max": "Emplacements max ({named})",
+    "Add \"{name}\" as custom": "Ajouter « {name} » comme élément personnalisé",
+    "Could not reach the server to search; type again to retry, or add entries by name.": "Impossible de joindre le serveur pour la recherche ; retape pour réessayer ou ajoute les entrées par nom.",
+    "Add {count}": "Ajouter ({count})"
   },
   "contexts": {
     "Arcane": {
