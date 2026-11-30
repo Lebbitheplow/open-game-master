@@ -2,10 +2,14 @@
 
 ## Application
 
-Open Game Master is a fork of
+Open Game Master is its own application, MIT licensed; see
+[LICENSE](../LICENSE). Its first code, in June 2026, came from
 [Open Dungeon](https://github.com/newideas99/open-dungeon) by Jacob Ferrari,
-released under the MIT license. This fork keeps the MIT license; see
-[LICENSE](../LICENSE).
+which is also MIT licensed, and a small part of that code is still here (parts
+of the story prompt, the image worker and the ComfyUI client). The MIT license
+asks that its copyright notice stay with that code, so Jacob Ferrari's line in
+[LICENSE](../LICENSE) covers the code that came from Open Dungeon, and only
+that code.
 
 ## Game rules data (SRD 5.1)
 
