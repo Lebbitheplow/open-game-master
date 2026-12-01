@@ -42,7 +42,7 @@ import { classGrantsFor, offeredBackgrounds, workshopClassIdNamed } from "@/lib/
 import { tableAuthors } from "@/lib/db/homebrew";
 import { abilityPriority, companionBackground, companionSkillPicks, skillIdOf } from "@/lib/srd/companion-build";
 import { startingKitFor } from "@/lib/srd/starting-kit";
-import { legalCompanionSheet } from "@/lib/dm/companion-level";
+import { legalCompanionSheet, settleCompanionPicks } from "@/lib/dm/companion-level";
 import { portraitStatus, queueCompanionPortrait } from "@/lib/portrait";
 import { settingClassIds } from "@/lib/classes";
 import { TOLD_GENDER_HELP, TOLD_GENDERS, toldGender } from "@/lib/gender";
@@ -335,9 +335,10 @@ export function handleAddCompanion(
   const cap =
     kind === "guest" ? campaign.gameSettings.maxGuests : campaign.gameSettings.maxCompanions;
   if (existing.length >= cap) {
-    const label = kind === "guest" ? "guest ally" : "companion";
+    const one = existing.length === 1;
+    const label = kind === "guest" ? (one ? "guest ally" : "guest allies") : one ? "companion" : "companions";
     return {
-      error: `The party already has ${existing.length} ${label}${existing.length === 1 ? "" : "s"} (limit ${cap}): ${existing.map((sheet) => sheet.name).join(", ")}. One is dismissed before another joins. Ask the players which.`,
+      error: `The party already has ${existing.length} ${label} (limit ${cap}): ${existing.map((sheet) => sheet.name).join(", ")}. One is dismissed before another joins. Ask the players which.`,
       retry: true,
     };
   }
@@ -577,6 +578,8 @@ export function finalizeNewCompanion(
   const botUser = createCompanionUser(input.name);
   const created = createSheet(campaign.id, botUser.id, level, input, libraryCharacterId, { companion: true });
   const marked = markSheetAsCompanion(created.id, kind, personality) ?? created;
+  // The class features' picks it owes, a fighting style or invocations.
+  settleCompanionPicks(campaign, marked.id);
   // At a one-player table the AI runs, a party companion follows that player
   // in fights (src/lib/dm/companion-command.ts).
   const commanded = setCompanionCommander(marked.id, defaultCommander(campaign, kind)) ?? marked;

@@ -100,6 +100,7 @@ import { withoutWrittenCalls } from "@/lib/dm/written-calls";
 import { describeEquipmentItem } from "@/lib/dm/equipment-line";
 import { summonStateLine } from "@/lib/dm/summon-rules";
 import { owedSummonLines } from "@/lib/dm/standing-summons";
+import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
@@ -831,8 +832,10 @@ export function describeSheet(
     lines.push(summoned);
   }
   // A standing companion the sheet's features make and nobody made yet
-  // (src/lib/dm/standing-summons.ts).
-  lines.push(...owedSummonLines(sheet));
+  // (src/lib/dm/standing-summons.ts), and what else a feature leaves undone:
+  // nothing infused, no suit transformed, a player's picks owed
+  // (src/lib/dm/owed-feature-lines.ts).
+  lines.push(...owedSummonLines(sheet), ...owedFeatureLines(sheet, extras, options.compact));
   if (sheet.wildShape) {
     const shape = sheet.wildShape;
     const label = shape.kind === "polymorph" ? "POLYMORPHED into" : "WILD SHAPED as";
