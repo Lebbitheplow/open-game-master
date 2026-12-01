@@ -15,15 +15,28 @@ import { summonsOf } from "@/lib/dm/summon-store";
 import { STEEL_DEFENDER } from "@/lib/dm/summon-defender";
 import { BONDED_BEAST } from "@/lib/dm/genre-b-post-apocalyptic-beast";
 import { DIRE_RAT, DRONES } from "@/lib/dm/genre-a-summons";
-import { FAMILIAR as CLOCKWORK_FAMILIAR } from "@/lib/dm/genre-gb-familiars";
+import { FAMILIAR as CLOCKWORK_FAMILIAR, JUGGERNAUT } from "@/lib/dm/genre-gb-familiars";
 
-export const STANDING_SUMMONS = [STEEL_DEFENDER, BONDED_BEAST, DRONES, DIRE_RAT, CLOCKWORK_FAMILIAR];
+// `standsAs`: what the companion becomes for a while and is still out as.
+// The Great Work Walks merges the clockwork familiars into its juggernaut for
+// 10 minutes, and building them again would take the juggernaut off the
+// board (genre-gb-familiars.ts).
+const STANDING: Array<{ name: string; standsAs?: string }> = [
+  { name: STEEL_DEFENDER },
+  { name: BONDED_BEAST },
+  { name: DRONES },
+  { name: DIRE_RAT },
+  { name: CLOCKWORK_FAMILIAR, standsAs: JUGGERNAUT },
+];
+
+export const STANDING_SUMMONS = STANDING.map((entry) => entry.name);
 
 // One GAME STATE line for each standing companion the sheet's features make
 // and none of which is out.
 export function owedSummonLines(sheet: CharacterSheet): string[] {
-  return STANDING_SUMMONS.filter((name) => authoredSpendFor(sheet, name) && summonsOf(sheet.campaignId, sheet.id, name).length === 0).map(
-    (name) =>
+  const out = (spell: string | undefined) => Boolean(spell) && summonsOf(sheet.campaignId, sheet.id, spell).length > 0;
+  return STANDING.filter((entry) => authoredSpendFor(sheet, entry.name) && !out(entry.name) && !out(entry.standsAs)).map(
+    ({ name }) =>
       `  ${name}: ${sheet.name} has none out yet. It is made out of a fight with use_resource "${name}", which spends no use: at the next calm moment ask the player, then make it before narrating it.`,
   );
 }
