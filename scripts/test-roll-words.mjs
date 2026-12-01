@@ -3653,9 +3653,11 @@ test("a carried action's key stays though its carrier's name was replaced, so a 
       assert.equal(JSON.stringify(sent).toLowerCase().includes(hidden.toLowerCase()), false, line.name);
     }
   }
-  // A carried action's key that holds a word of the hidden name goes too:
-  // the ring of an "Imp +1", keyed "imp s ring" with its bonus gone, and the
-  // Bite of a pet called "Bite Fiend", whose key is a word of its name.
+  // So does a key without the bonus its name has: the ring of an "Imp +1",
+  // keyed "imp s ring". And a carried action's key goes where it holds a
+  // word of the hidden name: the Bite of a pet called "Bite Fiend", whose
+  // key is a word of its name, and an attack of several words of which one
+  // is the creature's ("Half-Ogre Slam", keyed "ogre slam").
   for (const sent of sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Imp +1's Ring" }), { named: true })), ["Imp +1"])) {
     assert.deepEqual(namedBy(sent.parts), { kind: "item", name: "someone unseen's Ring" });
     assert.equal(sent.detail, "Aria: CON save vs someone unseen's Ring");
@@ -3673,6 +3675,13 @@ test("a carried action's key stays though its carrier's name was replaced, so a 
   for (const sent of sentTo("saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Bite Fiend's Bite"))), ["Bite Fiend"])) {
     assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "someone unseen's Bite" });
     assert.equal(sent.detail, "Goblin: CON save vs someone unseen's Bite");
+  }
+  const slam = strikeParts(actionUsed({ name: "Ogre Slam" }, "Half-Ogre Slam"), foeTarget(GOBLIN));
+  assert.deepEqual(namedBy(slam), { kind: "action", key: "ogre slam", name: "Half-Ogre Slam" });
+  for (const sent of sentTo("damage", slam, ["Half-Ogre"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "Someone unseen Slam" });
+    assert.equal(sent.detail, "Someone unseen Slam vs Goblin");
+    assert.equal(/(?<![a-z0-9])ogre(?![a-z0-9])/.test(JSON.stringify(sent).toLowerCase()), false);
   }
   // A hidden name with no letters has an empty key, which is no name to
   // look for: a key with a sign in it, and an empty one, would each hold
