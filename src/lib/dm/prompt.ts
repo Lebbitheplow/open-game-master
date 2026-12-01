@@ -1,7 +1,7 @@
 import { dragonAncestorType } from "@/lib/srd/dragon-ancestor";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
 import { advanceRulesLine, openToAdvanceNames } from "@/lib/dm/advance-logic";
-import { defenseWords } from "@/lib/dm/pet-build";
+import { defenseWords, owedBondLines } from "@/lib/dm/pet-build";
 import { STORYTELLER_SECRET } from "@/lib/dm/viewer";
 import { attractionWords, openToMore } from "@/lib/attraction";
 import { READIED, READIED_WORDS, RELEASE_TOOLS, readiedHeld } from "@/lib/dm/readied-kinds";
@@ -822,6 +822,7 @@ export function describeSheet(
       `  Pet: ${pet.name} (${pet.form}, ${pet.creatureType ? `a ${pet.creatureType} ` : ""}${pet.kind.replaceAll("_", " ")}): ${pet.hp}/${pet.maxHp} HP, AC ${pet.ac}, speed ${pet.speed} ft.${attacks}${defenses ? ` Defenses: ${defenses}.` : ""}${held.length ? ` Conditions: ${held.join(", ")}.` : ""}${pet.notes ? ` ${pet.notes}` : ""}`,
     );
   }
+  lines.push(...owedBondLines(sheet));
   // A creature a spell made: its stat block's attacks and how it ends
   // (src/lib/dm/summon-rules.ts).
   const summoned = summonStateLine(sheet);

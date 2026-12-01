@@ -7,6 +7,7 @@ import { emptyTurnLine, type EmptyTurnPlayer } from "@/lib/dm/empty-turn";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { foesAboutBlock, lastFightBlock } from "@/lib/dm/foe-return";
 import { legendaryLairLines } from "@/lib/dm/legendary-tools";
+import { owedBondLines } from "@/lib/dm/pet-build";
 import { defaultSide } from "@/lib/dm/combat-sides-logic";
 import { combatantsOf } from "@/lib/dm/combatant";
 import { manualTraits } from "@/lib/dm/monster-traits";
@@ -1884,7 +1885,9 @@ export function profileSignals(campaign: Campaign, sheets: readonly CharacterShe
     shopOpen: !inEncounter && Boolean(shopsBlock(campaign)),
     mounts: Object.keys(getMounts(campaign.id)).length > 0,
     trackedNpcs: !inEncounter && listNpcs(campaign.id).some((npc) => !npc.archived && !npc.companionSheetId),
-    pets: sheets.some((sheet) => (sheet.pets?.length ?? 0) > 0),
+    // A bond a feature owes and nobody made yet opens the tools that make it
+    // (pet-build.ts owedBondLines).
+    pets: sheets.some((sheet) => (sheet.pets?.length ?? 0) > 0 || owedBondLines(sheet).length > 0),
     scene: !inEncounter && Boolean(getSceneTracker(campaign.id)),
     quests: !inEncounter && listQuests(campaign.id).length > 0,
     legendary: encounter
