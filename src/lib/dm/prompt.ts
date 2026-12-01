@@ -99,6 +99,7 @@ import { withoutServerLines } from "@/lib/dm/tool-text";
 import { withoutWrittenCalls } from "@/lib/dm/written-calls";
 import { describeEquipmentItem } from "@/lib/dm/equipment-line";
 import { summonStateLine } from "@/lib/dm/summon-rules";
+import { owedSummonLines } from "@/lib/dm/standing-summons";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
@@ -829,6 +830,9 @@ export function describeSheet(
   if (summoned) {
     lines.push(summoned);
   }
+  // A standing companion the sheet's features make and nobody made yet
+  // (src/lib/dm/standing-summons.ts).
+  lines.push(...owedSummonLines(sheet));
   if (sheet.wildShape) {
     const shape = sheet.wildShape;
     const label = shape.kind === "polymorph" ? "POLYMORPHED into" : "WILD SHAPED as";
