@@ -1,143 +1,116 @@
 import { ARC_MARKER_STREAM_SOURCE, partialServerTextStart, SERVER_TEXT_STREAM_SOURCE, withoutIdArguments, withoutServerLines } from "./dm/tool-text.ts";
 import { partialWrittenCallStart, withoutWrittenCalls, writtenCallStart } from "./dm/written-calls.ts";
 
-export type StoryModelResult = {
-  storyText: string;
-  image: {
-    needed: boolean;
-    prompt?: string;
-    reason?: string;
-    characterIds?: string[];
-  };
-};
+// What a model's reply says once everything that is not the story is out of
+// it. A reasoning model served through a template that does not keep its
+// thinking apart sends that thinking in the visible reply: inside tags
+// (<think>, <reasoning>), or between the channel tokens gpt-oss writes
+// (<|channel|>analysis ... <|channel|>final), which a broken template often
+// mangles ("<|channel>thought", "<channel|>") or glues to the prose
+// ("assistantfinalYou draw your blade."). Two readers share one vocabulary
+// here: stripReasoningArtifacts for a whole reply, and
+// createStreamingArtifactFilter for a reply still arriving.
 
-export function parseStoryModelResult(raw: string): StoryModelResult {
-  const trimmed = raw.trim();
-  const jsonStart = trimmed.indexOf("{");
-  const jsonEnd = trimmed.lastIndexOf("}");
+// The vocabulary, as regular-expression sources. A token's pipes are optional
+// on either side, since templates drop them.
+const TAG_NAMES = "think|thinking|thought|reasoning";
+const HIDDEN_CHANNEL_NAMES = "analysis|commentary|thought|thinking";
+const CONTROL_NAMES = "start|end|message|channel|return|constrain|call|im_start|im_end";
+const token = (names: string) => `<\\|?(?:${names})\\|?>`;
 
-  if (jsonStart >= 0 && jsonEnd > jsonStart) {
-    const candidate = trimmed.slice(jsonStart, jsonEnd + 1);
-    const parsed = JSON.parse(candidate) as Partial<StoryModelResult>;
-    return {
-      storyText: String(parsed.storyText || parsed["story_text" as keyof typeof parsed] || "").trim(),
-      image: {
-        needed: Boolean(parsed.image?.needed),
-        prompt: parsed.image?.prompt?.trim(),
-        reason: parsed.image?.reason?.trim(),
-        characterIds: Array.isArray(parsed.image?.characterIds)
-          ? parsed.image.characterIds.filter((id): id is string => typeof id === "string")
-          : [],
-      },
-    };
-  }
+const TAG_OPEN = `<(?:${TAG_NAMES})>`;
+const TAG_CLOSE = `<\\/(?:${TAG_NAMES})>`;
+const CHANNEL = token("channel");
+const TURN_START = token("start|im_start");
+const TO_FINAL_CHANNEL = `${CHANNEL}\\s*final\\s*(?:${token("message")})?`;
+const TO_HIDDEN_CHANNEL = `${CHANNEL}\\s*(?:${HIDDEN_CHANNEL_NAMES})\\b`;
+const GLUED_FINAL = "assistantfinal[:\\s]*";
 
-  return {
-    storyText: trimmed,
-    image: { needed: false },
-  };
-}
+const everywhere = (source: string) => new RegExp(source, "gi");
+const first = (source: string) => new RegExp(source, "i");
 
-// Reasoning models leak their hidden thinking into the visible reply when the
-// serving template doesn't separate it: <think>...</think> blocks
-// (Qwen/DeepSeek-style templates) or Harmony channel markers (gpt-oss), often
-// mangled mid-token into forms like "<|channel>thought" / "<channel|>".
-const THINK_BLOCK = /<(think|thinking|thought|reasoning)>[\s\S]*?<\/\1>/gi;
-const THINK_TAG = /<\/?(?:think|thinking|thought|reasoning)>/gi;
-const THINK_CLOSER = /<\/(?:think|thinking|thought|reasoning)>/gi;
-// Tolerant of mangled pipes: matches <|channel|>, <|channel>, and <channel|>.
-const FINAL_CHANNEL = /<\|?channel\|?>\s*final\s*(?:<\|?message\|?>)?/gi;
-const THOUGHT_CHANNEL_BLOCK =
-  /<\|?channel\|?>\s*(?:analysis|commentary|thought|thinking)\b[\s\S]*?(?=<\|?channel\|?>|<\|start\|>|$)/gi;
-const BARE_MARKER = /<\|?(?:start|end|message|channel|return|constrain|call|im_start|im_end)\|?>/gi;
+const CLOSED_TAG_BLOCK = everywhere(`<(${TAG_NAMES})>[\\s\\S]*?<\\/\\1>`);
+const ANY_TAG = everywhere(`<\\/?(?:${TAG_NAMES})>`);
+const CONTROL_TOKEN = everywhere(token(CONTROL_NAMES));
+// A hidden channel runs to the next channel, the next turn, or the end.
+const HIDDEN_CHANNEL_RUN = everywhere(`${TO_HIDDEN_CHANNEL}[\\s\\S]*?(?=${CHANNEL}|<\\|start\\|>|$)`);
 // A Harmony tool call begun in the visible reply (gpt-oss): the recipient
 // "to=functions.request_player_input", with the format and message markers
 // after it. Nothing of it is story; arguments after it are bare JSON, which
 // the DM turn salvages or cuts (src/lib/dm/json-salvage.ts).
 const HARMONY_RECIPIENT =
   /[ \t]*(?:\b(?:assistant)?commentary\s*)?\bto=functions\.[A-Za-z_][\w.-]*(?:\s*<\|?constrain\|?>\s*\w*|\s+json\b)?(?:\s*<\|?message\|?>)?/gi;
-// Harmony markers collapsed by a broken template glue the role and channel
-// straight into the text ("...assistantfinalYou draw your blade.").
-const GLUED_FINAL = /assistantfinal[:\s]*/gi;
 
-function lastMatchEnd(text: string, pattern: RegExp): number {
-  pattern.lastIndex = 0;
+// Where the last match of a pattern ends in the text, or -1.
+function lastEnd(text: string, source: string): number {
   let end = -1;
-  for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
+  for (const match of text.matchAll(everywhere(source))) {
     end = match.index + match[0].length;
   }
   return end;
 }
 
-export function stripReasoningArtifacts(raw: string): string {
-  let text = raw.replace(THINK_BLOCK, "");
-
-  // A closing tag with no opener left means the opener was never emitted
-  // (some templates strip it); the reply is whatever follows the last closer.
-  const afterCloser = lastMatchEnd(text, THINK_CLOSER);
-  if (afterCloser >= 0) {
-    text = text.slice(afterCloser);
-  }
-
-  // Harmony format: the visible reply is the last "final" channel.
-  const afterFinal = lastMatchEnd(text, FINAL_CHANNEL);
-  if (afterFinal >= 0) {
-    text = text.slice(afterFinal);
-  }
-
-  const afterGluedFinal = lastMatchEnd(text, GLUED_FINAL);
-  if (afterGluedFinal >= 0) {
-    text = text.slice(afterGluedFinal);
-  }
-
-  text = text
-    .replace(THOUGHT_CHANNEL_BLOCK, "")
-    .replace(HARMONY_RECIPIENT, "")
-    .replace(BARE_MARKER, "")
-    .replace(THINK_TAG, "");
-
-  const cleaned = text.trim();
-  if (cleaned) {
-    return cleaned;
-  }
-
-  // Everything was swallowed (e.g. an unterminated thought block that was
-  // really the whole reply) — fall back to removing only the markers.
-  return raw.replace(BARE_MARKER, " ").replace(THINK_TAG, " ").replace(/\s{3,}/g, "\n\n").trim();
+// The text after the last match of a pattern, or all of it where none is.
+function afterLast(text: string, source: string): string {
+  const end = lastEnd(text, source);
+  return end < 0 ? text : text.slice(end);
 }
 
-// Streaming counterpart to stripReasoningArtifacts: emits visible story text
-// as chunks arrive while holding back reasoning leakage. Text inside think
-// blocks / thought channels is suppressed until the block closes, marker
-// tokens are dropped, and a short tail is buffered so a marker split across
-// chunks never flashes on screen. Best-effort — callers must still re-clean
-// the final full text with stripReasoningArtifacts and reconcile.
-const STREAM_SUPPRESS_OPEN =
-  /<(?:think|thinking|thought|reasoning)>|<\|?channel\|?>\s*(?:analysis|commentary|thought|thinking)\b/i;
-const STREAM_SUPPRESS_END =
-  /<\/(?:think|thinking|thought|reasoning)>|<\|?channel\|?>\s*final\s*(?:<\|?message\|?>)?|assistantfinal[:\s]*/i;
-// A channel/turn boundary inside a thought block ends the block without being
-// consumed — the marker is re-examined by the visible-text pass, which may
-// immediately re-suppress (doubled thought tags) or strip it and emit prose.
-const STREAM_CHANNEL_BOUNDARY = /<\|?channel\|?>|<\|?(?:start|im_start)\|?>/i;
-// Markers dropped from visible text: orphan closers, final-channel switches,
-// and bare Harmony/ChatML tokens. Opening think tags are NOT here — they are
-// handled by STREAM_SUPPRESS_OPEN so the match kinds stay unambiguous.
+export function stripReasoningArtifacts(raw: string): string {
+  let text = raw.replace(CLOSED_TAG_BLOCK, "");
+  // Three ways a reply says "the story starts here", each taken at its last
+  // use: a closing tag whose opener the template swallowed, the switch to
+  // the final channel, and that switch glued into the prose.
+  for (const startsStory of [TAG_CLOSE, TO_FINAL_CHANNEL, GLUED_FINAL]) {
+    text = afterLast(text, startsStory);
+  }
+  for (const notStory of [HIDDEN_CHANNEL_RUN, HARMONY_RECIPIENT, CONTROL_TOKEN, ANY_TAG]) {
+    text = text.replace(notStory, "");
+  }
+  const story = text.trim();
+  if (story) {
+    return story;
+  }
+  // Nothing was left: a thought channel that never ended was the whole
+  // reply. Better its words than none, so only the markers go.
+  return raw.replace(CONTROL_TOKEN, " ").replace(ANY_TAG, " ").replace(/\s{3,}/g, "\n\n").trim();
+}
+
+// The same reading for a reply still arriving. Reasoning opens with a tag or
+// a hidden channel and ends with a closing tag or the final channel.
+const REASONING_OPENS = `${TAG_OPEN}|${TO_HIDDEN_CHANNEL}`;
+const REASONING_ENDS = `${TAG_CLOSE}|${TO_FINAL_CHANNEL}|${GLUED_FINAL}`;
+// A channel or a turn starting inside reasoning ends it too, and is read
+// again as visible text: it may open more reasoning, or come before prose.
+const CHANNEL_OR_TURN = first(`${CHANNEL}|${TURN_START}`);
+const AMBIGUOUS_UNTIL_NAMED = first(`^${token("channel|start|im_start")}$`);
+// A marker cut from the visible text. An opening tag is not one of these:
+// it opens reasoning (REASONING_OPENS), so no match is read two ways.
 // A "[roll:...]" marker is the model imitating the ones the server places in
 // finished narration (src/lib/dm/tool-text.ts withoutRollMarkers): it never
 // reaches the draft either (issue #531), nor does a card's line or another
 // line of the server's the model copied back, nor an id one carries (issue
 // 900, src/lib/dm/tool-text.ts SERVER_TEXT_STREAM_SOURCE), nor the story
 // arc's markers (issue 941, ARC_MARKER_STREAM_SOURCE).
-const STREAM_STRIP = new RegExp(
-  `${/<\/(?:think|thinking|thought|reasoning)>|<\|?channel\|?>\s*final\s*(?:<\|?message\|?>)?|assistantfinal[:\s]*|<\|?(?:start|im_start)\|?>\s*assistant\b|<\|?(?:start|end|message|channel|return|constrain|call|im_start|im_end)\|?>|\[roll:[^\]\n]{0,80}\][ \t]*/.source}|${SERVER_TEXT_STREAM_SOURCE}|${ARC_MARKER_STREAM_SOURCE}`,
-  "i",
-);
+// The longest "[roll:" marker body cut, and held back while its closing
+// bracket is still arriving; past this it is prose that happens to open a
+// bracket.
+const ROLL_MARKER_BODY = 80;
+const CUT_FROM_DRAFT = [
+  TAG_CLOSE,
+  TO_FINAL_CHANNEL,
+  GLUED_FINAL,
+  `${TURN_START}\\s*assistant\\b`,
+  token(CONTROL_NAMES),
+  `\\[roll:[^\\]\\n]{0,${ROLL_MARKER_BODY}}\\][ \\t]*`,
+  SERVER_TEXT_STREAM_SOURCE,
+  ARC_MARKER_STREAM_SOURCE,
+].join("|");
 
 // What the draft is sent of text the filter lets go at once: the markers cut,
 // and a server's line or id that never ended before the stream did.
 function cutStreamed(text: string): string {
-  return withoutIdArguments(withoutWrittenCalls(withoutServerLines(text.replace(new RegExp(STREAM_STRIP.source, "gi"), ""))));
+  return withoutIdArguments(withoutWrittenCalls(withoutServerLines(text.replace(everywhere(CUT_FROM_DRAFT), ""))));
 }
 
 // A call cut from the draft takes the code fence opened on the line above it
@@ -147,113 +120,144 @@ function withFenceAbove(text: string, at: number): number {
   const fence = FENCE_ABOVE.exec(text.slice(0, at));
   return fence ? fence.index + (fence[0].startsWith("\n") ? 1 : 0) : at;
 }
-const STREAM_HOLDBACK_CHARS = 48;
-// The longest "[roll:" marker body held back while its closing bracket is
-// still arriving, the same that STREAM_STRIP cuts; past this it is prose that
-// happens to open a bracket.
-const ROLL_MARKER_HOLDBACK_CHARS = 80;
 
 // Whether text stops inside a reasoning block it opened (a <think> or a
 // thought channel with no end yet): what follows the opener is the model's
 // reasoning, not story, even though the server left it in the reply.
 export function endsInsideReasoning(text: string): boolean {
-  const opened = lastMatchEnd(text, new RegExp(STREAM_SUPPRESS_OPEN.source, "gi"));
-  return opened >= 0 && lastMatchEnd(text, new RegExp(STREAM_SUPPRESS_END.source, "gi")) < opened;
+  const opened = lastEnd(text, REASONING_OPENS);
+  return opened >= 0 && lastEnd(text, REASONING_ENDS) < opened;
 }
 
-// Where a "[roll:" marker still arriving at the end of the text starts (its
-// head, or the whole marker before its closing bracket), or -1.
-const PARTIAL_ROLL_MARKER = new RegExp(`\\[(?:r(?:o(?:l(?:l(?::[^\\]\\n]{0,${ROLL_MARKER_HOLDBACK_CHARS}})?)?)?)?)?$`, "i");
-function partialRollMarkerStart(text: string): number {
-  return text.search(PARTIAL_ROLL_MARKER);
-}
+// How much reasoning is kept while its end is awaited, so an end marker
+// split between two chunks is still found.
+const REASONING_TAIL = 48;
+// A "<" this near the end with no ">" after it may be a marker's head.
+const OPEN_ANGLE_REACH = 40;
+// A channel or turn token says what it opens with the word after it. While
+// that word may still be arriving (letters only, and fewer than this), the
+// token is neither cut nor taken for reasoning.
+const NAME_STILL_ARRIVING = 24;
+const nameMayFollow = (rest: string) => rest.length < NAME_STILL_ARRIVING && /^\s*[a-zA-Z]*$/.test(rest);
 
-function partialMarkerStart(text: string, lineStart: boolean): number {
-  const starts = [partialRollMarkerStart(text), partialTokenStart(text), partialServerTextStart(text), partialWrittenCallStart(text, lineStart)].filter((start) => start >= 0);
-  return starts.length ? Math.min(...starts) : -1;
-}
-
-function partialTokenStart(text: string): number {
-  // A trailing '<'-run with no '>' yet could be the head of a marker.
-  const angle = text.lastIndexOf("<");
-  if (angle >= 0 && angle >= text.length - 40 && !text.slice(angle).includes(">")) {
-    return angle;
-  }
-  // A trailing "{" may open a bare JSON object whose first key is coming.
-  const brace = text.search(/\{\s*$/);
-  if (brace >= 0) {
-    return brace;
-  }
-  // A trailing prefix of the glued "assistantfinal" marker.
-  const glued = "assistantfinal";
-  const window = text.slice(-glued.length);
-  for (let length = window.length; length > 0; length -= 1) {
-    if (glued.startsWith(window.slice(-length))) {
-      return text.length - length;
-    }
-  }
-  // A trailing prefix of a Harmony recipient ("to=functions."), at a word
-  // start.
-  const recipient = "to=functions.";
-  for (let length = Math.min(recipient.length, text.length); length > 1; length -= 1) {
-    const start = text.length - length;
-    if (recipient.startsWith(text.slice(start)) && (start === 0 || /\W/.test(text[start - 1]))) {
+// Where the text ends in the head of a word that has not finished arriving:
+// the longest ending, of at least `least` characters, that the word begins
+// with and `allowed` accepts. -1 when there is none.
+function unfinishedWord(text: string, word: string, least: number, allowed: (start: number) => boolean = () => true): number {
+  for (let size = Math.min(word.length, text.length); size >= least; size -= 1) {
+    const start = text.length - size;
+    if (word.startsWith(text.slice(start)) && allowed(start)) {
       return start;
     }
   }
   return -1;
 }
 
+// "[", "[r", "[ro" ... up to the whole marker short of its closing bracket.
+const UNFINISHED_ROLL_MARKER = new RegExp(
+  `\\[${[..."roll"].reduceRight((rest, letter) => `(?:${letter}${rest})?`, `(?::[^\\]\\n]{0,${ROLL_MARKER_BODY}})?`)}$`,
+  "i",
+);
+
+// The ways the end of the text can be the start of a control token, each
+// giving where that start is or -1. The first that finds one answers.
+const UNFINISHED_TOKEN: Array<(text: string) => number> = [
+  (text) => {
+    const angle = text.lastIndexOf("<");
+    return angle >= 0 && angle >= text.length - OPEN_ANGLE_REACH && !text.includes(">", angle) ? angle : -1;
+  },
+  // A "{" may open a bare JSON object whose first key is coming.
+  (text) => text.search(/\{\s*$/),
+  (text) => unfinishedWord(text, "assistantfinal", 1),
+  // A Harmony recipient, which starts a word.
+  (text) => unfinishedWord(text, "to=functions.", 2, (start) => start === 0 || /\W/.test(text[start - 1])),
+];
+
+function unfinishedTokenStart(text: string): number {
+  for (const find of UNFINISHED_TOKEN) {
+    const start = find(text);
+    if (start >= 0) {
+      return start;
+    }
+  }
+  return -1;
+}
+
+// The earliest place the end of the text may be something that is cut once
+// it has all arrived, or -1 when all of it can be shown.
+function unfinishedStart(text: string, lineStart: boolean): number {
+  const starts = [
+    text.search(UNFINISHED_ROLL_MARKER),
+    unfinishedTokenStart(text),
+    partialServerTextStart(text),
+    partialWrittenCallStart(text, lineStart),
+  ].filter((start) => start >= 0);
+  return starts.length ? Math.min(...starts) : -1;
+}
+
+// The streaming reader: push() takes each chunk as it arrives and returns the
+// story text that can be shown now; flush() returns what was still held when
+// the stream ended. Reasoning is never shown, markers are cut, and the end of
+// the text is held back while it may be the head of a marker, so half of one
+// never flashes on screen. It reads without the whole reply in hand, so the
+// caller still cleans the finished text with stripReasoningArtifacts and
+// puts the two in step.
 export function createStreamingArtifactFilter() {
-  let pending = "";
-  let suppressing = false;
-  let emittedAnything = false;
-  let jsonReply = false;
-  // Whether the text shown so far ends a line, so pending opens one.
+  // Text taken in and not yet shown, dropped or decided on.
+  let held = "";
+  let insideReasoning = false;
+  let shownAnything = false;
+  // Once a call or a JSON reply begins, nothing more is shown: the caller
+  // delivers what it parses from the finished reply.
+  let restIsForTheCaller = false;
+  // Whether the text shown so far ends a line, so `held` opens one.
   let shownEndsLine = true;
+
+  // One step through reasoning. True when the reasoning ended and the text
+  // after it is ready to be read; false to wait for more.
+  function leaveReasoning(): boolean {
+    const end = held.match(first(REASONING_ENDS));
+    const boundary = held.match(CHANNEL_OR_TURN);
+    const endAt = end?.index ?? -1;
+    const boundaryAt = boundary?.index ?? -1;
+    if (end && (boundaryAt < 0 || endAt <= boundaryAt)) {
+      held = held.slice(endAt + end[0].length);
+      return true;
+    }
+    if (boundary) {
+      const named = !nameMayFollow(held.slice(boundaryAt + boundary[0].length));
+      held = held.slice(boundaryAt);
+      return named;
+    }
+    held = held.slice(-REASONING_TAIL);
+    return false;
+  }
 
   return {
     push(chunk: string): string {
-      pending += chunk;
-      let output = "";
-      const lineStart = () => (output ? output.endsWith("\n") : shownEndsLine);
+      held += chunk;
+      let shown = "";
+      const startedBefore = shownAnything;
+      const lineStart = () => (shown ? shown.endsWith("\n") : shownEndsLine);
+      const show = (upTo: number) => {
+        shown += held.slice(0, upTo);
+      };
 
       for (;;) {
-        if (suppressing) {
-          const end = pending.match(STREAM_SUPPRESS_END);
-          const boundary = pending.match(STREAM_CHANNEL_BOUNDARY);
-          const endAt = end?.index ?? -1;
-          const boundaryAt = boundary?.index ?? -1;
-
-          if (endAt >= 0 && (boundaryAt < 0 || endAt <= boundaryAt)) {
-            pending = pending.slice(endAt + end![0].length);
-            suppressing = false;
-            continue;
+        if (insideReasoning) {
+          if (!leaveReasoning()) {
+            break;
           }
-          if (boundaryAt >= 0) {
-            const afterBoundary = pending.slice(boundaryAt + boundary![0].length);
-            if (afterBoundary.length < 24 && /^\s*[a-zA-Z]*$/.test(afterBoundary)) {
-              // The channel name may still be arriving — wait before
-              // deciding whether this switches to thought or prose.
-              pending = pending.slice(boundaryAt);
-              break;
-            }
-            pending = pending.slice(boundaryAt);
-            suppressing = false;
-            continue;
-          }
-          // Discard consumed thought text; keep a tail in case an end
-          // marker is split across chunks.
-          pending = pending.slice(-STREAM_HOLDBACK_CHARS);
-          break;
+          insideReasoning = false;
+          continue;
         }
 
-        // Structured-JSON replies are not readable mid-stream; hold
-        // everything and let the caller deliver the parsed result.
-        if (!emittedAnything && /^\s*\{/.test(pending)) {
-          jsonReply = true;
+        // A reply that opens with "{" is the structured story format, which
+        // cannot be read until it is whole.
+        if (!startedBefore && /^\s*\{/.test(held)) {
+          restIsForTheCaller = true;
         }
-        if (jsonReply) {
+        if (restIsForTheCaller) {
           break;
         }
         // Tool arguments glued to the prose as bare JSON, or a Harmony call
@@ -265,81 +269,90 @@ export function createStreamingArtifactFilter() {
         // with no "=" is prose, and holding it would stall the draft. So with
         // a call written as a function or as argument lines (issue 1025).
         const callStarts = [
-          pending.search(/\{\s*"|\bto=functions\.|<(?:[\w-]+:)?(?:invoke\s+name\s*=|function_calls\b)/i),
-          writtenCallStart(pending, lineStart()),
+          held.search(/\{\s*"|\bto=functions\.|<(?:[\w-]+:)?(?:invoke\s+name\s*=|function_calls\b)/i),
+          writtenCallStart(held, lineStart()),
         ].filter((start) => start >= 0);
-        const bareJsonAt = callStarts.length ? withFenceAbove(pending, Math.min(...callStarts)) : -1;
-        if (bareJsonAt >= 0 && !STREAM_SUPPRESS_OPEN.test(pending.slice(0, bareJsonAt))) {
-          output += cutStreamed(pending.slice(0, bareJsonAt));
-          pending = "";
-          jsonReply = true;
+        const callAt = callStarts.length ? withFenceAbove(held, Math.min(...callStarts)) : -1;
+        if (callAt >= 0 && !first(REASONING_OPENS).test(held.slice(0, callAt))) {
+          shown += cutStreamed(held.slice(0, callAt));
+          held = "";
+          restIsForTheCaller = true;
           break;
         }
 
-        const open = pending.match(STREAM_SUPPRESS_OPEN);
-        const strip = pending.match(STREAM_STRIP);
-        const openAt = open?.index ?? -1;
+        const opens = held.match(first(REASONING_OPENS));
+        const cut = held.match(first(CUT_FROM_DRAFT));
+        const opensAt = opens?.index ?? -1;
         // A match inside text still held is not one yet: an id inside a card
         // line whose bracket has not closed would go, and the line's head
         // stream ahead of it.
-        const heldAt = partialMarkerStart(pending, lineStart());
-        const stripAt = heldAt >= 0 && (strip?.index ?? -1) >= heldAt ? -1 : strip?.index ?? -1;
+        const unfinishedAt = unfinishedStart(held, lineStart());
+        const cutAt = cut && !(unfinishedAt >= 0 && cut.index! >= unfinishedAt) ? cut.index! : -1;
 
-        if (openAt >= 0 && (stripAt < 0 || openAt <= stripAt)) {
-          output += pending.slice(0, openAt);
-          pending = pending.slice(openAt + open![0].length);
-          suppressing = true;
+        if (opens && (cutAt < 0 || opensAt <= cutAt)) {
+          show(opensAt);
+          held = held.slice(opensAt + opens[0].length);
+          insideReasoning = true;
           continue;
         }
-        if (stripAt >= 0) {
-          const marker = strip![0];
-          const afterMarker = pending.slice(stripAt + marker.length);
-          // A bare channel/turn marker at the tail is ambiguous until what
-          // follows it fully arrives — it may open a thought channel
-          // (suppress) or precede prose (strip). Hold back while the next
-          // word could still be growing instead of guessing.
-          if (
-            /^<\|?(?:channel|start|im_start)\|?>$/i.test(marker) &&
-            afterMarker.length < 24 &&
-            /^\s*[a-zA-Z]*$/.test(afterMarker)
-          ) {
-            output += pending.slice(0, stripAt);
-            pending = pending.slice(stripAt);
+        if (cut && cutAt >= 0) {
+          show(cutAt);
+          const after = cutAt + cut[0].length;
+          if (AMBIGUOUS_UNTIL_NAMED.test(cut[0]) && nameMayFollow(held.slice(after))) {
+            held = held.slice(cutAt);
             break;
           }
-          output += pending.slice(0, stripAt);
-          pending = pending.slice(stripAt + marker.length);
+          held = held.slice(after);
           continue;
         }
 
-        const holdback = partialMarkerStart(pending, lineStart());
-        if (holdback >= 0) {
-          output += pending.slice(0, holdback);
-          pending = pending.slice(holdback);
-        } else {
-          output += pending;
-          pending = "";
-        }
+        const keepFrom = unfinishedStart(held, lineStart());
+        show(keepFrom >= 0 ? keepFrom : held.length);
+        held = keepFrom >= 0 ? held.slice(keepFrom) : "";
         break;
       }
 
-      if (output) {
-        emittedAnything = true;
-        shownEndsLine = output.endsWith("\n");
+      if (shown) {
+        shownAnything = true;
+        shownEndsLine = shown.endsWith("\n");
       }
-      return output;
+      return shown;
     },
 
     flush(): string {
-      const rest = suppressing || jsonReply ? "" : cutStreamed(pending);
-      pending = "";
-      suppressing = false;
+      const rest = insideReasoning || restIsForTheCaller ? "" : cutStreamed(held);
+      held = "";
+      insideReasoning = false;
       if (rest) {
-        emittedAnything = true;
+        shownAnything = true;
       }
       return rest;
     },
   };
+}
+
+// The older structured reply: one JSON object carrying the story under
+// "storyText" (or "story_text") beside a picture request nothing reads any
+// more. Throws when the object does not parse, or when that picture request
+// holds a prompt or a reason that is not text, as such a reply always has:
+// the caller then shows the text as it was written.
+function structuredStoryText(reply: string): string {
+  const from = reply.indexOf("{");
+  const to = reply.lastIndexOf("}");
+  if (from < 0 || to <= from) {
+    return reply;
+  }
+  const parsed = JSON.parse(reply.slice(from, to + 1)) as { storyText?: unknown; story_text?: unknown; image?: unknown };
+  const picture = parsed.image;
+  if (picture && typeof picture === "object") {
+    const { prompt, reason } = picture as { prompt?: unknown; reason?: unknown };
+    for (const words of [prompt, reason]) {
+      if (words != null && typeof words !== "string") {
+        throw new TypeError("not a story reply");
+      }
+    }
+  }
+  return String(parsed.storyText || parsed.story_text || "").trim();
 }
 
 // A reply's visible text, reasoning stripped, without extractStoryText's
@@ -350,48 +363,29 @@ export function extractReplyText(raw: unknown): string {
   return typeof raw === "string" ? stripReasoningArtifacts(raw.trim()) : extractStoryText(raw);
 }
 
+// The story in a reply's content, whichever way the backend sent it: a
+// string, or a list of parts whose text is joined. Anything else has none.
 export function extractStoryText(raw: unknown): string {
-  if (typeof raw === "string") {
-    const trimmed = stripReasoningArtifacts(raw.trim());
-
-    if (!trimmed) {
-      return "";
-    }
-
-    if (trimmed.startsWith("{")) {
-      try {
-        return parseStoryModelResult(trimmed).storyText;
-      } catch {
-        return trimmed;
-      }
-    }
-
-    return trimmed;
-  }
-
   if (Array.isArray(raw)) {
-    const joined = raw
-      .map((part) => {
-        if (typeof part === "string") {
-          return part;
-        }
-
-        if (
-          part &&
-          typeof part === "object" &&
-          "text" in part &&
-          typeof part.text === "string"
-        ) {
-          return part.text;
-        }
-
-        return "";
-      })
-      .join("")
-      .trim();
-
-    return stripReasoningArtifacts(joined);
+    const texts = raw.map((part) => {
+      if (typeof part === "string") {
+        return part;
+      }
+      const text = part && typeof part === "object" ? (part as { text?: unknown }).text : undefined;
+      return typeof text === "string" ? text : "";
+    });
+    return stripReasoningArtifacts(texts.join("").trim());
   }
-
-  return "";
+  if (typeof raw !== "string") {
+    return "";
+  }
+  const reply = stripReasoningArtifacts(raw.trim());
+  if (!reply.startsWith("{")) {
+    return reply;
+  }
+  try {
+    return structuredStoryText(reply);
+  } catch {
+    return reply;
+  }
 }

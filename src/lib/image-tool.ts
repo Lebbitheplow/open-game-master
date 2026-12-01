@@ -5,6 +5,13 @@ import { z } from "zod";
 
 export const MAX_IMAGE_REFERENCES = 2;
 
+// The tool as the model is shown it. The prompt's wording is the art
+// direction's (scripts/test-art-direction.mjs reads it).
+const PROMPT_HELP =
+  "Detailed visual prompt: subject, environment, composition, lighting and mood. Omit the art style and medium (painting, photo, anime and the like): the campaign sets the look of every picture. No text overlays. For established characters, describe visible physical features and whether each person is a man or woman; do not rely on character names inside the prompt.";
+const REFERENCES_HELP =
+  "The characters to pass as visual references: exact characterIds from GAME STATE. At most two, and only when those characters should appear.";
+
 export const generateImageTool = {
   type: "function",
   function: {
@@ -15,22 +22,9 @@ export const generateImageTool = {
       type: "object",
       additionalProperties: false,
       properties: {
-        prompt: {
-          type: "string",
-          description:
-            "Detailed visual prompt: subject, environment, composition, lighting and mood. Omit the art style and medium (painting, photo, anime and the like): the campaign sets the look of every picture. No text overlays. For established characters, describe visible physical features and whether each person is a man or woman; do not rely on character names inside the prompt.",
-        },
-        reason: {
-          type: "string",
-          description: "Short private reason this scene benefits from an image.",
-        },
-        characterIds: {
-          type: "array",
-          maxItems: MAX_IMAGE_REFERENCES,
-          items: { type: "string" },
-          description:
-            "The characters to pass as visual references: exact characterIds from GAME STATE. At most two, and only when those characters should appear.",
-        },
+        prompt: { type: "string", description: PROMPT_HELP },
+        reason: { type: "string", description: "Why this scene earns a picture. Private." },
+        characterIds: { type: "array", maxItems: MAX_IMAGE_REFERENCES, items: { type: "string" }, description: REFERENCES_HELP },
       },
       required: ["prompt"],
     },
@@ -45,37 +39,28 @@ export const imageToolArgsSchema = z.object({
 
 export type ImageToolArgs = z.infer<typeof imageToolArgsSchema>;
 
+// The function a tool call names, when the call is shaped like one.
+function calledFunction(call: unknown): { name?: unknown; arguments?: unknown } | null {
+  const fn = call && typeof call === "object" ? (call as { function?: unknown }).function : null;
+  return fn && typeof fn === "object" ? fn : null;
+}
+
+// The picture a reply's tool calls ask for, or null when they ask for none
+// or ask badly. The first generate_image call decides; a later one is not
+// read. Its arguments come as JSON text or as an object already.
 export function parseGenerateImageToolCall(toolCalls: unknown): ImageToolArgs | null {
-  if (!Array.isArray(toolCalls)) {
+  const request = (Array.isArray(toolCalls) ? toolCalls : []).map(calledFunction).find((fn) => fn?.name === "generate_image");
+  if (!request) {
     return null;
   }
-
-  for (const call of toolCalls) {
-    if (!call || typeof call !== "object" || !("function" in call)) {
-      continue;
+  let args: unknown = request.arguments || {};
+  if (typeof request.arguments === "string") {
+    try {
+      args = JSON.parse(request.arguments);
+    } catch {
+      return null;
     }
-
-    const fn = call.function;
-    if (!fn || typeof fn !== "object" || !("name" in fn) || fn.name !== "generate_image") {
-      continue;
-    }
-
-    const rawArguments = "arguments" in fn ? fn.arguments : undefined;
-
-    let parsed: unknown = rawArguments;
-    if (typeof rawArguments === "string") {
-      try {
-        parsed = JSON.parse(rawArguments) as unknown;
-      } catch {
-        return null;
-      }
-    } else if (!rawArguments) {
-      parsed = {};
-    }
-
-    const result = imageToolArgsSchema.safeParse(parsed);
-    return result.success ? result.data : null;
   }
-
-  return null;
+  const read = imageToolArgsSchema.safeParse(args);
+  return read.success ? read.data : null;
 }

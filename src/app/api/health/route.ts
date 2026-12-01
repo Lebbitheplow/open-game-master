@@ -34,39 +34,29 @@ function remembered<T>(key: string, load: () => Promise<T>): Promise<T> {
   return value;
 }
 
-async function fluxStatus(workerUrl: string): Promise<Flux> {
+// One backend asked how it is, with `down` for one that does not say: no
+// answer within three seconds, a refusal, or an answer that cannot be read.
+// A dead backend costs this endpoint a bounded wait, not a hang.
+async function asked<T>(base: string, path: string, down: T, read: (response: Response) => Promise<T>): Promise<T> {
   try {
-    const response = await fetch(`${workerUrl.replace(/\/$/, "")}/health`, {
-      cache: "no-store",
-      // A dead worker must cost this endpoint a bounded wait, not a hang.
-      signal: AbortSignal.timeout(3_000),
-    });
-    return response.ok ? ((await response.json()) as Flux) : { ok: false, loaded: false };
+    const response = await fetch(`${base.replace(/\/$/, "")}${path}`, { cache: "no-store", signal: AbortSignal.timeout(3_000) });
+    return response.ok ? await read(response) : down;
   } catch {
-    return { ok: false, loaded: false };
+    return down;
   }
 }
 
-async function localTextStatus(ollamaUrl: string): Promise<LocalText> {
-  try {
-    const response = await fetch(`${ollamaUrl.replace(/\/$/, "")}/api/tags`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(3_000),
-    });
-    if (!response.ok) {
-      return { ok: false, installedModels: [] };
-    }
-    // Every chat model this Ollama has pulled, as it names them; there is
-    // no fixed list a tag has to be on.
-    return {
-      ok: true,
-      installedModels: readOllamaTags(await response.json().catch(() => null))
-        .filter((model) => isOllamaChatModel(model))
-        .map((model) => model.id),
-    };
-  } catch {
-    return { ok: false, installedModels: [] };
-  }
+function fluxStatus(workerUrl: string): Promise<Flux> {
+  return asked(workerUrl, "/health", { ok: false, loaded: false }, async (response) => (await response.json()) as Flux);
+}
+
+// Every chat model this Ollama has pulled, as it names them; there is no
+// fixed list a tag has to be on.
+function localTextStatus(ollamaUrl: string): Promise<LocalText> {
+  return asked<LocalText>(ollamaUrl, "/api/tags", { ok: false, installedModels: [] }, async (response) => {
+    const tags = readOllamaTags(await response.json().catch(() => null));
+    return { ok: true, installedModels: tags.filter((model) => isOllamaChatModel(model)).map((model) => model.id) };
+  });
 }
 
 // Whether the world can be read at all. A listening server whose database

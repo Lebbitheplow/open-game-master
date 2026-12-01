@@ -2,7 +2,7 @@
 import { PageSkeleton } from "@/components/PageSkeleton";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { PixelTile, ui } from "@/lib/ui";
+import { ui } from "@/lib/ui";
 import type { AccountMenuUser } from "@/components/AccountMenu";
 import { AppHeader } from "@/components/AppHeader";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -11,11 +11,11 @@ import { SectionHead } from "@/components/ui/SectionHead";
 
 // The shared frame for the flat signed-in pages (settings, admin, friends,
 // reference, the legal pages): AppHeader on top, one centred column, a page
-// header with a painted glyph (or the older pixel tile), a gold title and a
+// header with a painted glyph, a gold title and a
 // one-line blurb, then PageSection cards headed by the kit SectionHead. Pages own their state and controls; this owns the
 // spacing so they all line up with each other and with the home screen.
 //
-//   <PageShell user={me} icon={PIXEL_ICONS.characters} title="Account settings" blurb="...">
+//   <PageShell user={me} glyph="tab-settings" title="Account settings" blurb="...">
 //     <PageSection heading="Profile picture">...</PageSection>
 //   </PageShell>
 //
@@ -50,7 +50,6 @@ function Column({
 export function PageShell({
   user,
   width = "wide",
-  icon,
   glyph,
   title,
   blurb,
@@ -62,12 +61,9 @@ export function PageShell({
   // or omitted so the header asks /api/auth/me itself.
   user?: AccountMenuUser | null;
   width?: PageWidth;
-  // A PIXEL_ICONS path for the tile beside the title.
-  icon: string;
-  // A painted glyph (a file name under public/assets/icons/glyph) that takes
-  // the tile's place when given; the pixel tile stays the fallback so pages
-  // that never chose one look as they did.
-  glyph?: string;
+  // The painted glyph beside the title: a file name under
+  // public/assets/icons/glyph.
+  glyph: string;
   title: ReactNode;
   blurb?: ReactNode;
   // Right-side controls on the header row (a shortcut link, a back link).
@@ -80,11 +76,7 @@ export function PageShell({
       <AppHeader user={user} />
       <header className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <div className="flex min-w-0 items-center gap-3">
-          {glyph ? (
-            <GameIcon icon={{ kind: "glyph", key: glyph }} size="size-12" className="page-glyph" />
-          ) : (
-            <PixelTile src={icon} />
-          )}
+          <GameIcon icon={{ kind: "glyph", key: glyph }} size="size-12" className="page-glyph" />
           <div className="min-w-0">
             <h1 className="gold-title animate-fade-up text-balance font-display text-2xl leading-tight sm:text-3xl">
               {title}

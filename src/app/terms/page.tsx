@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PIXEL_ICONS } from "@/lib/ui";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { T } from "@/components/T";
 
@@ -10,7 +9,6 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <PageShell
-      icon={PIXEL_ICONS.story}
       glyph="ui-terms"
       title={<T k="Terms of service" />}
       blurb={<T k="What the software is, what it is not, and who is responsible for what." />}

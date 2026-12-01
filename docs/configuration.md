@@ -1,7 +1,8 @@
 # Configuration
 
-Copy `.env.example` to `.env.local` and adjust. Everything is optional; the
-defaults run fully local.
+Every setting here is optional. To change one, copy `.env.example` to
+`.env.local` and set it there; with none set, the server looks for its
+backends on this machine.
 
 Settings precedence, when the same knob exists in several places: campaign
 settings (in-game panels) > admin panel (`/admin`, stored in the database) >
@@ -10,25 +11,20 @@ falls through to the env var.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Local text server |
-| `DEFAULT_TEXT_PROVIDER` | `local` | New-story default: `local` or `custom` |
-| `OPENAI_COMPAT_BASE_URL` | — | New-story default URL for Connect a server |
-| `OPENAI_COMPAT_MODEL` | — | New-story default model for Connect a server |
-| `LOCAL_TEXT_MAX_TOKENS` | `4096` | Max tokens generated per local turn |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Where Ollama is, for the "local" provider |
+| `DEFAULT_TEXT_PROVIDER` | `custom` | The provider a new campaign starts on: `custom`, `local`, `none` or `harness` |
+| `OPENAI_COMPAT_BASE_URL` | `http://127.0.0.1:8001/v1` | The "custom" provider's server for a new campaign |
+| `OPENAI_COMPAT_MODEL` | (none) | That server's model, where it lists more than one |
+| `LOCAL_TEXT_MAX_TOKENS` | `4096` | The longest reply asked of Ollama, in tokens |
 | `LOCAL_TEXT_CONTEXT` | model's own, up to 64K (32K under 16B) | Context window asked of Ollama, up to the model's own |
-| `LOCAL_TEXT_TIMEOUT_MS` | `360000` | Local turn timeout (idle, resets per streamed chunk) |
+| `LOCAL_TEXT_TIMEOUT_MS` | `360000` | How long Ollama may go quiet before a call is given up; each streamed chunk starts the count again |
 | `ARC_TEXT_TIMEOUT_MS` | `480000` | Timeout for story-arc generation/refresh and chapter summaries (non-streaming, whole reply must finish in time) |
-| `OPENROUTER_API_KEY` | — | Fallback key for OpenRouter URLs (else set in-app) |
-| `OPENAI_COMPAT_API_KEY` | — | Fallback key for other connected servers |
-| `FLUX_WORKER_URL` | `http://127.0.0.1:7869` | Image worker |
+| `OPENROUTER_API_KEY` | (none) | The key for an OpenRouter address, when no panel holds one |
+| `OPENAI_COMPAT_API_KEY` | (none) | The key for the admin's own server, when no panel holds one |
+| `FLUX_WORKER_URL` | `http://127.0.0.1:7869` | Where the FLUX worker is |
 | `OPENAI_IMAGE_MODEL` | — | Picture model for the OpenAI-compatible images backend. Also picked in Admin > Image generation, which wins. Without one no picture is asked for |
-| `COMFYUI_URL` | `http://127.0.0.1:8188` | Default ComfyUI server for the ComfyUI backend |
-| `ULTRA_FAST_IMAGE_GEN_DIR` | `~/ultra-fast-image-gen` | FLUX backends repo |
-| `ULTRA_FAST_IMAGE_GEN_PYTHON` | platform venv Python | Python inside the image backend venv |
-| `IMAGE_SERVER_DEVICE` | `mps` on macOS, `cuda` elsewhere | `mps`, `cuda`, `cpu`, or `auto` for SDNQ |
-| `IMAGE_SERVER_DEFAULT_BACKEND` | `mflux-hs` on macOS, `sdnq-hs` elsewhere | Default image worker backend |
-| `OPEN_DUNGEON_ROCM` | auto-detect | `0` disables / `1` forces the AMD ROCm path on Windows |
-| `SQLITE_DB_PATH` | `data/local-roleplay.sqlite` | Database location |
+| `COMFYUI_URL` | `http://127.0.0.1:8188` | Where ComfyUI is |
+| `SQLITE_DB_PATH` | `data/local-roleplay.sqlite` | The database file |
 
 ## Multiplayer (Open Game Master) variables
 
@@ -138,17 +134,17 @@ The **Usage** tab shows, per account and per campaign, what has been spent: text
 
 ## Playing from your phone
 
-Run the app on all interfaces:
+Serve on every network interface:
 
 ```bash
 npm run dev:lan    # development
 npm run start:lan  # production build (run npm run build first)
 ```
 
-For dev mode, add your phone-facing hostname/IP to `ALLOWED_DEV_ORIGINS` in
-`.env.local` (comma-separated), then open `http://<your-machine>:3005` from
-the phone. The image worker and Ollama can stay on `127.0.0.1` because
-browser requests go through the Next.js server.
+In development, list the name or address the phone reaches this machine by in
+`ALLOWED_DEV_ORIGINS` (`.env.local`, separated by commas), then open
+`http://<your-machine>:3005` on the phone. Ollama, ComfyUI and the other
+backends can stay on `127.0.0.1`: the phone talks only to this server.
 
 ### Live voice chat
 
@@ -451,15 +447,9 @@ Requirements and caveats:
 
 ## Local data
 
-Stories and messages are stored in SQLite at `data/local-roleplay.sqlite` by
-default. Deleting a story removes its messages through SQLite cascade
-deletes.
-
-Uploaded images are stored under `public/uploads/`. Generated images are
-stored under `public/generated/`, with temporary generation refs under
-`public/generated/refs/`. The sidebar's Local Data clear button deletes all
-local stories, messages, characters, uploaded photos, generated images, and
-temporary refs, then vacuums the SQLite database.
+Everything a world holds is in one SQLite file, `data/local-roleplay.sqlite`
+unless `SQLITE_DB_PATH` names another. Uploaded pictures are kept in
+`public/uploads/` and painted ones in `public/generated/`.
 
 ### Deleting an account
 

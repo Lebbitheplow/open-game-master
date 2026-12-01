@@ -149,7 +149,7 @@ assert.deepEqual(checkpointGraph["5"].inputs, {
   model: ["1", 0], positive: ["2", 0], negative: ["3", 0], latent_image: ["4", 0],
   seed: 42, steps: 25, cfg: 6, sampler_name: "euler", scheduler: "normal", denoise: 1,
 });
-assert.equal(checkpointGraph["7"].inputs.filename_prefix, "open-dungeon");
+assert.equal(checkpointGraph["7"].inputs.filename_prefix, "open-game-master");
 passed += 1;
 console.log("ok - standard checkpoint workflow keeps its model, negatives, and sampler");
 

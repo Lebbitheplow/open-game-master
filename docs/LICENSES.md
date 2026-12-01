@@ -250,38 +250,6 @@ wonder.
 - **NE-P** (MIT). Its swipe generation informed the reroll temperature offset
   in `src/lib/dm/renarrate-logic.ts`, which carries the reference in place.
 
-## A notice kept with part of the code (MIT)
-
-A small part of the code, most of it in `src/lib/model-client.ts`,
-`src/lib/story-prompt.ts`, `src/lib/comfyui.ts` and
-`src/app/api/image-worker/route.ts`, is used under the MIT license with a
-notice of its own:
-
-> Copyright (c) 2026 Jacob Ferrari
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy
-> of this software and associated documentation files (the "Software"), to deal
-> in the Software without restriction, including without limitation the rights
-> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software is
-> furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in all
-> copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-> SOFTWARE.
-
-The notice has to travel with every copy of that code. A build carries the
-root `LICENSE` but not this folder, so the in-app `/licenses` page shows the
-same notice (`src/app/licenses/page.tsx`, held there by
-`scripts/test-build-trace.mjs`). Keep both until none of that code is left.
-
 ## Campaign plugins (world packs)
 
 **The application is MIT licensed. Third-party and unofficial campaign content

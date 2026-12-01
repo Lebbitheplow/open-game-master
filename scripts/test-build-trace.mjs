@@ -93,26 +93,18 @@ await test("a standalone build carries the LICENSE", async () => {
   assert.ok(fs.existsSync(path.join(repo, "LICENSE")));
 });
 
-// LICENSE names this application alone. A small part of the code keeps an
-// MIT notice of its own: it is in docs/LICENSES.md, which no build carries,
-// so the licenses page is the copy that ships. MIT asks for it in every one.
-await test("the licenses page carries the notice a part of the code keeps", () => {
-  const license = fs.readFileSync(path.join(repo, "LICENSE"), "utf8");
-  assert.ok(!license.includes("Jacob Ferrari"), "LICENSE names this application alone");
-  const flat = (text) => text.replace(/^> ?/gm, "").replace(/\s+/g, " ");
-  const page = flat(fs.readFileSync(path.join(repo, "src/app/licenses/page.tsx"), "utf8"));
-  const docs = flat(fs.readFileSync(path.join(repo, "docs/LICENSES.md"), "utf8"));
-  const notice = [
-    "Copyright (c) 2026 Jacob Ferrari",
-    "Permission is hereby granted, free of charge, to any person obtaining a copy",
-    "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
-    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND',
-    "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
-  ];
-  for (const line of notice) {
-    assert.ok(page.includes(line), `src/app/licenses/page.tsx lost: ${line}`);
-    assert.ok(docs.includes(line), `docs/LICENSES.md lost: ${line}`);
+// LICENSE names this application alone, and the application carries no
+// other MIT notice: the code that once needed one has been written anew. A
+// copyright line that comes back to LICENSE, or a second license text on the
+// licenses page or in docs/LICENSES.md, fails here.
+await test("the application's license is its own", () => {
+  const read = (file) => fs.readFileSync(path.join(repo, file), "utf8");
+  const holders = read("LICENSE").split(/\r?\n/).filter((line) => /^Copyright \(c\)/.test(line));
+  assert.deepEqual(holders, ["Copyright (c) 2026 Kaleb Lutterman"]);
+  for (const file of ["src/app/licenses/page.tsx", "docs/LICENSES.md"]) {
+    assert.ok(!/Permission is hereby granted/.test(read(file).replace(/\s+/g, " ")), `${file} carries a license text of its own`);
   }
+  assert.equal(read("src/app/licenses/page.tsx").match(/Copyright \(c\)/g)?.length, 1, "the licenses page shows one copyright line, the WorldForge code's");
 });
 
 // The WorldForge code is under the root LICENSE's own terms, and its

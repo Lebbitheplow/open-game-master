@@ -10,11 +10,12 @@ import { GoldTitle } from "@/components/ui/GoldTitle";
 import { cn } from "@/lib/cn";
 import { navigateTo } from "@/lib/navigation";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
-import { PIXEL_ICONS, PixelTile, ui } from "@/lib/ui";
+import { ui } from "@/lib/ui";
 import CharacterBuilder, { type BuilderResult } from "@/app/characters/builder/CharacterBuilder";
 import LevelUpSheet from "@/app/characters/builder/LevelUpSheet";
 import type { BuilderRole } from "@/app/characters/builder/steps/FinishStep";
 import { refusalText } from "@/app/characters/builder/refusal";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
 
 type LibraryCharacter = {
@@ -165,7 +166,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
           <ArrowLeft className="size-4" /> {t("Back without saving")}
         </Link>
         <div className="mt-2 flex items-center gap-3">
-          <PixelTile src={PIXEL_ICONS.characters} />
+          <GameIcon icon={{ kind: "glyph", key: "tab-characters" }} size="size-12" className="page-glyph" />
           <div className="min-w-0">
             <GoldTitle size="text-2xl">
               {nextLevel ? t("{name} reaches level {level}", { name: character.name, level: nextLevel }) : t("Edit {name}", { name: character.name })}

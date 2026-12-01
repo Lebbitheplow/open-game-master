@@ -197,12 +197,12 @@ await (async () => {
   });
 })();
 
-// A schema pass that fails: messages turned into a view, which the pass
+// A schema pass that fails: user_blocks turned into a view, which the pass
 // cannot index. Each failed open used to leave its handle open, three files
 // a call, until the process had none left to give.
 test("an open that fails leaves no handle on the file, and the next open works once the fault is gone", () => {
   db.pragma("foreign_keys = OFF");
-  db.exec("ALTER TABLE messages RENAME TO messages_kept; CREATE VIEW messages AS SELECT * FROM messages_kept;");
+  db.exec("ALTER TABLE user_blocks RENAME TO user_blocks_kept; CREATE VIEW user_blocks AS SELECT * FROM user_blocks_kept;");
   db.close();
   globalThis.__localRoleplayDb = undefined;
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -222,7 +222,7 @@ test("an open that fails leaves no handle on the file, and the next open works o
   }
   const raw = openRaw();
   raw.pragma("foreign_keys = OFF");
-  raw.exec("DROP VIEW messages; ALTER TABLE messages_kept RENAME TO messages;");
+  raw.exec("DROP VIEW user_blocks; ALTER TABLE user_blocks_kept RENAME TO user_blocks;");
   raw.close();
   assert.ok(getDatabase().prepare("SELECT COUNT(*) AS n FROM character_sheets").get().n >= 3);
 });

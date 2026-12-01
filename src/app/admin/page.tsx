@@ -3,7 +3,7 @@
 import { Flag, Gauge, Globe2, Puzzle, ScrollText, Settings2, Users, Wand2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PIXEL_ICONS, ui } from "@/lib/ui";
+import { ui } from "@/lib/ui";
 import { PageLoading, PageNotice, PageShell } from "@/components/PageShell";
 import { SegmentedControl, type SegmentedOption } from "@/components/ui/SegmentedControl";
 import { AdminReportsPanel } from "@/app/admin/AdminReportsPanel";
@@ -88,7 +88,6 @@ export default function AdminPage() {
   return (
     <PageShell
       user={me}
-      icon={PIXEL_ICONS.localData}
       glyph="tab-admin"
       title={t("Admin panel", { context: "admin.title" })}
       blurb={t("Signed in as {name}", { name: me.username, context: "admin.signedInAs" })}

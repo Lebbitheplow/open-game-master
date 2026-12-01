@@ -84,7 +84,7 @@ test("data paths are forwarded, the UI's own are not", () => {
   for (const path of ["/api/campaigns", "/api/auth/me", "/uploads/x.png", "/generated/a/b.png", "/generated-audio/n.mp3", "/ambience/forest.ogg"]) {
     assert.ok(isPortalPath(path), path);
   }
-  for (const path of ["/", "/campaigns/abc", "/_next/static/chunk.js", "/dice-box/textures/x.webp", "/sidebar-icons/story.png", "/apis", "/uploadsx"]) {
+  for (const path of ["/", "/campaigns/abc", "/_next/static/chunk.js", "/dice-box/textures/x.webp", "/fx/spark.webp", "/apis", "/uploadsx"]) {
     assert.ok(!isPortalPath(path), path);
   }
 });

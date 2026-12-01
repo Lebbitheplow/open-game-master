@@ -156,44 +156,40 @@ export async function forEachStreamLine(
 ) {
   const reader = upstream.body!.getReader();
   const decoder = new TextDecoder();
-  let buffer = "";
-  let total = 0;
-  let idleTimer: ReturnType<typeof setTimeout> | undefined;
-  const resetIdle = () => {
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(onIdleAbort, idleMs);
+  let idle: ReturnType<typeof setTimeout> | undefined;
+  const stillArriving = () => {
+    clearTimeout(idle);
+    idle = setTimeout(onIdleAbort, idleMs);
+  };
+  let received = 0;
+  // The text after the last line break so far: a line that may not be whole.
+  let unfinished = "";
+  // Hands on every whole line in the text taken so far, without the space
+  // around it and never an empty one. `ended` hands on the last line too.
+  const take = (text: string, ended: boolean) => {
+    const lines = (unfinished + text).split("\n");
+    unfinished = ended ? "" : lines.pop()!;
+    for (const line of lines) {
+      const words = line.trim();
+      if (words) {
+        onLine(words);
+      }
+    }
   };
 
-  resetIdle();
+  stillArriving();
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) {
-        break;
-      }
-      resetIdle();
+    for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+      stillArriving();
       onChunk?.();
-      total += value.byteLength;
-      if (total > MAX_BACKEND_STREAM_BYTES) {
+      received += chunk.value.byteLength;
+      if (received > MAX_BACKEND_STREAM_BYTES) {
         await reader.cancel().catch(() => {});
         throw new BackendRefusal("The backend streamed far more than any reply, so the stream was cut off.");
       }
-      buffer += decoder.decode(value, { stream: true });
-      let newline = buffer.indexOf("\n");
-      while (newline >= 0) {
-        const line = buffer.slice(0, newline).trim();
-        buffer = buffer.slice(newline + 1);
-        if (line) {
-          onLine(line);
-        }
-        newline = buffer.indexOf("\n");
-      }
+      take(decoder.decode(chunk.value, { stream: true }), false);
     }
-    buffer += decoder.decode();
-    const rest = buffer.trim();
-    if (rest) {
-      onLine(rest);
-    }
+    take(decoder.decode(), true);
   } catch (error) {
     // A consumer can stop a harmful stream while this reader still owns it.
     // Cancel before unwinding so buffered frames and the upstream body are not
@@ -201,6 +197,6 @@ export async function forEachStreamLine(
     await reader.cancel().catch(() => {});
     throw error;
   } finally {
-    clearTimeout(idleTimer);
+    clearTimeout(idle);
   }
 }

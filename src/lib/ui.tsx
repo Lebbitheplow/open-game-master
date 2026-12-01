@@ -19,16 +19,6 @@ import { variantUrl } from "@/lib/image-variant-url";
 // primary buttons with press states, glassy panels over indigo night,
 // glowing gold focus rings, and pixel-art tiles framed in gold.
 
-export const PIXEL_ICONS = {
-  chats: "/sidebar-icons/chats.webp",
-  characters: "/sidebar-icons/characters.webp",
-  story: "/sidebar-icons/story.webp",
-  images: "/sidebar-icons/images.webp",
-  textModel: "/sidebar-icons/text-model.webp",
-  localData: "/sidebar-icons/local-data.webp",
-  support: "/sidebar-icons/support.webp",
-} as const;
-
 export const ui = {
   // Buttons
   btnPrimary:

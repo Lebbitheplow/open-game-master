@@ -20,6 +20,9 @@ const requestSchema = z.object({
   text: z.string().max(PDF_TEXT_MAX).optional(),
 });
 
+// The file a data URL carries: what follows its first comma, read as base64.
+const fileIn = (dataUrl: string) => Buffer.from(dataUrl.split(",", 2)[1] || "", "base64");
+
 export async function POST(request: Request) {
   const user = await currentUser();
   if (!user) {
@@ -32,8 +35,7 @@ export async function POST(request: Request) {
   const body = parsed.data;
   if (body.type === "application/pdf") {
     // A PDF for the binder (docs/vtt-parity-implementation-plan.md 5.3).
-    const [, encoded] = body.dataUrl.split(",", 2);
-    const buffer = Buffer.from(encoded || "", "base64");
+    const buffer = fileIn(body.dataUrl);
     if (!buffer.length || buffer.length > MAX_PDF_BYTES) {
       return Response.json({ error: "PDF is empty or larger than 25MB." }, { status: 413 });
     }
@@ -54,8 +56,7 @@ export async function POST(request: Request) {
   if (!isUploadMimeType(body.type)) {
     return Response.json({ error: "Only PNG, JPEG, and WebP images are supported." }, { status: 415 });
   }
-  const [, encoded] = body.dataUrl.split(",", 2);
-  const buffer = Buffer.from(encoded || "", "base64");
+  const buffer = fileIn(body.dataUrl);
   if (!buffer.length || buffer.length > MAX_UPLOAD_BYTES) {
     return Response.json({ error: "Image is empty or larger than 8MB." }, { status: 413 });
   }
@@ -70,11 +71,6 @@ export async function POST(request: Request) {
   if (refusal) {
     return uploadRefusalResponse(refusal);
   }
-  const written = await writeUploadedImage(buffer, body.type);
-  return Response.json({
-    id: written.id,
-    name: body.name,
-    type: body.type,
-    url: written.url,
-  });
+  const { id, url } = await writeUploadedImage(buffer, body.type);
+  return Response.json({ id, name: body.name, type: body.type, url });
 }
