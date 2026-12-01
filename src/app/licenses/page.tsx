@@ -14,6 +14,22 @@ export const metadata = {
   title: "Licenses | Open Game Master",
 };
 
+// The MIT notice a small part of the code keeps (docs/LICENSES.md names the
+// files). The root LICENSE names this application alone and docs/LICENSES.md
+// is in no build, so this page is the copy of the notice that ships with the
+// server image and the apps.
+const KEPT_NOTICE = [
+  `Copyright (c) 2026 Jacob Ferrari`,
+  `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:`,
+  `The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.`,
+  `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`,
+];
+
+// The copyright line for the WorldForge code (docs/LICENSES.md lists it). Its
+// terms are the root LICENSE's own, which every build carries; the line is
+// here because that file names this application alone.
+const WORLDFORGE_COPYRIGHT = "Copyright (c) 2026 Albert Ng";
+
 // Attribution for the imported Open5e dataset (a mix of CC-BY and OGL
 // documents) plus the bundled SRD data. Required by the content licenses.
 export default function LicensesPage() {
@@ -227,6 +243,25 @@ export default function LicensesPage() {
           </ul>
         </PageSection>
       ) : null}
+
+      <PageSection heading="WorldForge">
+        <p className="text-sm leading-6 text-stone-400">
+          The workshop&apos;s WorldForge tool is ported from WorldForge, the world-building app by Albert Ng
+          (Smoebo). That code is under the MIT license, the same terms as the rest of Open Game Master:
+        </p>
+        <div className="mt-4 rounded-lg border border-stone-800 bg-stone-900/60 p-4 text-xs leading-5 text-stone-400">
+          <p>{WORLDFORGE_COPYRIGHT}</p>
+        </div>
+      </PageSection>
+
+      <PageSection heading="Other notices">
+        <p className="text-sm leading-6 text-stone-400">A small part of the code is used under this MIT notice:</p>
+        <div className="mt-4 space-y-2 rounded-lg border border-stone-800 bg-stone-900/60 p-4 text-xs leading-5 text-stone-400">
+          {KEPT_NOTICE.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </PageSection>
 
       <p className="px-1 text-xs text-stone-500">
         Open Game Master itself is MIT licensed. Homebrew content belongs to the user who

@@ -93,6 +93,40 @@ await test("a standalone build carries the LICENSE", async () => {
   assert.ok(fs.existsSync(path.join(repo, "LICENSE")));
 });
 
+// LICENSE names this application alone. A small part of the code keeps an
+// MIT notice of its own: it is in docs/LICENSES.md, which no build carries,
+// so the licenses page is the copy that ships. MIT asks for it in every one.
+await test("the licenses page carries the notice a part of the code keeps", () => {
+  const license = fs.readFileSync(path.join(repo, "LICENSE"), "utf8");
+  assert.ok(!license.includes("Jacob Ferrari"), "LICENSE names this application alone");
+  const flat = (text) => text.replace(/^> ?/gm, "").replace(/\s+/g, " ");
+  const page = flat(fs.readFileSync(path.join(repo, "src/app/licenses/page.tsx"), "utf8"));
+  const docs = flat(fs.readFileSync(path.join(repo, "docs/LICENSES.md"), "utf8"));
+  const notice = [
+    "Copyright (c) 2026 Jacob Ferrari",
+    "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND',
+    "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+  ];
+  for (const line of notice) {
+    assert.ok(page.includes(line), `src/app/licenses/page.tsx lost: ${line}`);
+    assert.ok(docs.includes(line), `docs/LICENSES.md lost: ${line}`);
+  }
+});
+
+// The WorldForge code is under the root LICENSE's own terms, and its
+// copyright line names its author in full, as the author asked. The
+// line ships on the licenses page for the same reason as the notice above.
+await test("the licenses page carries the WorldForge code's copyright line", () => {
+  const line = "Copyright (c) 2026 Albert Ng";
+  const page = fs.readFileSync(path.join(repo, "src/app/licenses/page.tsx"), "utf8");
+  const docs = fs.readFileSync(path.join(repo, "docs/LICENSES.md"), "utf8");
+  assert.ok(page.includes(line), `src/app/licenses/page.tsx lost: ${line}`);
+  assert.ok(docs.includes(line), `docs/LICENSES.md lost: ${line}`);
+  assert.ok(!/copyright \(c\) \d{4} Smoebo/i.test(docs), "docs/LICENSES.md names the handle where the notice wants the full name");
+});
+
 // The config asks git what is being built each time a dev server or a build
 // starts. Started from a process with no console (a background task), each
 // call opened a console window on Windows, and one whose parent was stopped
