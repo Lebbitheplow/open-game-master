@@ -1,6 +1,6 @@
 import { campaignSeats, getFloor, setFloor, type Campaign, type Floor } from "@/lib/db/campaigns";
 import { listEnemies, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
-import { canEnemyAct } from "@/lib/dm/can-act";
+import { canEnemyAct, enemyActedThisRound } from "@/lib/dm/can-act";
 import { coverInEffect } from "@/lib/dm/delegation";
 import { hasHumanDm } from "@/lib/dm/viewer";
 import { publishPersisted } from "@/lib/events";
@@ -102,6 +102,38 @@ export function noteLostTurns(
 
 export function enemiesDue(encounter: Encounter): string[] {
   return encounter.legendary.due ?? [];
+}
+
+// The pointer is moving on, so the turns of the enemies due before it are
+// over: the ones still owed their action stay due, and the rest are not.
+// Run before a walk that may turn the round over. In issue 1145 the model
+// played the goblins due before a companion and then the companion, whose
+// turn ended the round in the same reply. The goblins were still listed,
+// the new round gave them their action back, and the backstop played them
+// again before the hero's turn. One a condition stopped after the pass named
+// it loses its turn, and is noted for its line (issue #666). The caller
+// saves the encounter. Returns the ids still owed.
+export function settleDue(encounter: Encounter): string[] {
+  const due = enemiesDue(encounter);
+  if (!due.length) {
+    return due;
+  }
+  const enemies = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
+  const owed = due.filter((id) => {
+    const enemy = enemies.get(id);
+    return Boolean(enemy && canEnemyAct({ enemy, encounter, kind: "action" }).ok);
+  });
+  noteLostTurns(
+    encounter,
+    due.filter((id) => !enemyActedThisRound(encounter, id)),
+    enemies,
+  );
+  if (owed.length) {
+    encounter.legendary.due = owed;
+  } else {
+    delete encounter.legendary.due;
+  }
+  return owed;
 }
 
 // The enemies due that still have their action this round (the round's

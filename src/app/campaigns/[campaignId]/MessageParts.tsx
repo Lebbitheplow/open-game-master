@@ -92,14 +92,14 @@ export function reportAction(t: T, message: CampaignMessage, onReport: (message:
 // translated here, at display, only when the content is exactly the note.
 const ADVENTURE_BEGINS_DM_LINE = `${ADVENTURE_BEGINS_NOTE} The Game Master opens the scene.`;
 
-function translateDuration(t: T, raw: string): string {
+export function translateDuration(t: T, raw: string): string {
   return raw.replace(/(?<!\p{L})(\d+)\s+(week|weeks|day|days|hour|hours|minute|minutes)(?!\p{L})/gu, (_, n, unit) => {
     const base = unit.replace(/s$/, "");
     return t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
   });
 }
 
-function translateCalendarClause(t: T, raw: string): string {
+export function translateCalendarDate(t: T, raw: string): string {
   const DAYS = ["Firstday", "Seconday", "Midweek", "Fourthday", "Fifthday", "Restday", "Midday"];
   const MONTHS = [
     "Deepwinter", "Frostmoon", "Thaw", "Greening", "Bloom", "Seedfall",
@@ -109,18 +109,20 @@ function translateCalendarClause(t: T, raw: string): string {
   ];
   const PARTS = ["deep night", "before dawn", "morning", "midday", "afternoon", "evening", "night"];
   const SEASONS = ["winter", "spring", "summer", "autumn"];
-  let out = raw;
-  out = out.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) => {
-    let dateStr = rest;
-    for (const d of DAYS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${d}(?!\\p{L})`, "gu"), t(d));
-    for (const m of MONTHS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), t(m));
-    dateStr = dateStr.replace(/(?<!\p{L})year (\d+)(?!\p{L})/gu, (_: string, y: string) => t("year {n}", { n: y }));
-    dateStr = dateStr.replace(/(?<!\p{L})Day (\d+)(?!\p{L})/gu, (_: string, d: string) => t("Day {n}", { n: d }));
-    for (const p of PARTS) dateStr = dateStr.replace(new RegExp(`, ${p}(?=,|$)`, "g"), `, ${t(p)}`);
-    for (const s of SEASONS) dateStr = dateStr.replace(new RegExp(`, ${s}(?=,|$)`, "g"), `, ${t(s)}`);
-    return t("It is now {date}.", { date: dateStr });
-  });
-  return out;
+  let dateStr = raw;
+  for (const d of DAYS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${d}(?!\\p{L})`, "gu"), t(d));
+  for (const m of MONTHS) dateStr = dateStr.replace(new RegExp(`(?<!\\p{L})${m}(?!\\p{L})`, "gu"), t(m));
+  dateStr = dateStr.replace(/(?<!\p{L})year (\d+)(?!\p{L})/gu, (_: string, y: string) => t("year {n}", { n: y }));
+  dateStr = dateStr.replace(/(?<!\p{L})Day (\d+)(?!\p{L})/gu, (_: string, d: string) => t("Day {n}", { n: d }));
+  for (const p of PARTS) dateStr = dateStr.replace(new RegExp(`, ${p}(?=,|$)`, "g"), `, ${t(p)}`);
+  for (const s of SEASONS) dateStr = dateStr.replace(new RegExp(`, ${s}(?=,|$)`, "g"), `, ${t(s)}`);
+  return dateStr;
+}
+
+function translateCalendarClause(t: T, raw: string): string {
+  return raw.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) =>
+    t("It is now {date}.", { date: translateCalendarDate(t, rest) }),
+  );
 }
 
 function translateMountDesc(t: T, desc: string): string {
@@ -164,7 +166,36 @@ export function translateSystemNote(t: T, raw: string): string {
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
   }
-  let m = /^Chapter (\d+)(?:, "([^"]+)",)? comes to a close\.(.*)$/.exec(raw);
+  if (raw === "Everyone the proposed travel formation moves has agreed: it is the formation now.") {
+    return t("Everyone the proposed travel formation moves has agreed: it is the formation now.");
+  }
+  let m = /^([^.\n]+?) set a new travel formation\.(?: ([^:\n]+): see the Party panel to agree or ask for a change\.)?$/.exec(raw);
+  if (m) {
+    return m[2]
+      ? t("{who} set a new travel formation. {others}: see the Party panel to agree or ask for a change.", { who: m[1], others: namesList(t, m[2]) })
+      : t("{who} set a new travel formation.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) proposes a new travel formation\.(?: ([^:\n]+): see the Party panel to agree or ask for a change\.)? It takes effect when they agree or when ([^.\n]+?) makes it active; the current one holds until then\.$/.exec(raw);
+  if (m) {
+    return m[2]
+      ? t("{who} proposes a new travel formation. {others}: see the Party panel to agree or ask for a change. It takes effect when they agree or when {who} makes it active; the current one holds until then.", { who: m[1], others: namesList(t, m[2]) })
+      : t("{who} proposes a new travel formation. It takes effect when they agree or when {who} makes it active; the current one holds until then.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) asks for a change to the travel formation for ([^:.\n]+)(?:: "(.+)"|\.)$/.exec(raw);
+  if (m) {
+    return m[3]
+      ? t("{who} asks for a change to the travel formation for {name}: \"{note}\"", { who: m[1], name: m[2], note: m[3] })
+      : t("{who} asks for a change to the travel formation for {name}.", { who: m[1], name: m[2] });
+  }
+  m = /^([^.\n]+?) made the proposed travel formation the one in force\.$/.exec(raw);
+  if (m) {
+    return t("{who} made the proposed travel formation the one in force.", { who: m[1] });
+  }
+  m = /^([^.\n]+?) withdrew the proposed travel formation; the current one holds\.$/.exec(raw);
+  if (m) {
+    return t("{who} withdrew the proposed travel formation; the current one holds.", { who: m[1] });
+  }
+  m = /^Chapter (\d+)(?:, "([^"]+)",)? comes to a close\.(.*)$/.exec(raw);
   if (m) {
     const head = m[2]
       ? t("Chapter {n}, \"{title}\", comes to a close.", { n: m[1], title: m[2] })
@@ -673,4 +704,49 @@ export function PlayerMessage({
       </div>
     </ContextMenu>
   );
+}
+
+// Translates DB-stored turn change summary lines ("The story changes: ...",
+// "The fight changes: ...") for the EventLog at display time.
+function translateChangePart(t: T, part: string): string {
+  const counted = /^(\d+)\s+(.+)$/.exec(part.trim());
+  return counted ? t(`{count} ${counted[2]}`, { count: counted[1] }) : t(part.trim());
+}
+
+function joinLocalizedParts(t: T, parts: string[]): string {
+  return parts.length <= 1 ? (parts[0] ?? "") : `${parts.slice(0, -1).join(", ")}${t(" and ")}${parts[parts.length - 1]}`;
+}
+
+export function translateTurnChangeLine(t: T, raw: string): string {
+  if (raw === "The fight changes.") return t("The fight changes.");
+  const story = /^The story changes: (.+)\.$/.exec(raw);
+  if (story) {
+    const parts = story[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The story changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  const fight = /^The fight changes: (.+)\.$/.exec(raw);
+  if (fight) {
+    const parts = fight[1].split(/,\s+|\s+and\s+/).map((part) => translateChangePart(t, part));
+    return t("The fight changes: {parts}.", { parts: joinLocalizedParts(t, parts) });
+  }
+  return raw;
+}
+
+export function translateAuditReason(t: T, locale: "en" | "fr" | "es", reason: string): string {
+  if (locale === "en") return reason;
+  if (reason === "healed while dying") return t("healed while dying");
+  if (reason === "damage while dying") return t("damage while dying");
+  if (reason === "dropped to 0 HP") return t("dropped to 0 HP");
+  if (reason === "automatic death save") return t("automatic death save");
+  let m = /^Short rest: hit dice spent by (.+)$/.exec(reason);
+  if (m) return t("Short rest: hit dice spent by {who}", { who: m[1] });
+  m = /^chapter (\d+) milestone$/.exec(reason);
+  if (m) return t("chapter {n} milestone", { n: m[1] });
+  m = /^Corrected by (.+)$/.exec(reason);
+  if (m) return t("Corrected by {who}", { who: m[1] });
+  m = /^opportunity attack from (.+)$/.exec(reason);
+  if (m) return t("opportunity attack from {who}", { who: m[1] });
+  m = /^(.+?)'s (.+)$/.exec(reason);
+  if (m) return t("{who}'s {weapon}", { who: m[1], weapon: contentName("items", m[2], locale) });
+  return reason;
 }

@@ -7,6 +7,7 @@
 // Dexterity save against the arrow's own damage and the option's dice, half on
 // a success. It refuses before it writes, as every resolver of
 // src/lib/dm/authored-spend-effects.ts does.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter, getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -98,7 +99,7 @@ export function arcaneShot(ctx: SpendContext, shot: Shot): Resolution {
     !rollEnemySave(campaign.id, enemy, ability, dc, {
       magical: true,
       ...(condition ? { resist: true, against: condition } : {}),
-      record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: save against the ${label}` },
+      record: { turn: ctx.turn ?? undefined, save: saveSaid("shot", featureUsed(label)) },
     }).success;
   const lay = (enemy: EncounterEnemy, condition: string, meta: Record<string, unknown>, said: string) => {
     lines.push(enemyCondition(ctx, enemy, condition, meta) ? said : `${enemy.displayName} cannot be ${condition}.`);

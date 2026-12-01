@@ -31,7 +31,7 @@ const { subscribe } = await import("../src/lib/events.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
-const { ROLL_RESULT_NOTE } = await import("../src/lib/dm/turn.ts");
+const { ROLL_RESULT_NOTE, WRITTEN_ROLL_CORRECTION } = await import("../src/lib/dm/turn.ts");
 const { withoutRollMarkers } = await import("../src/lib/dm/tool-text.ts");
 const { createStreamingArtifactFilter } = await import("../src/lib/story-prompt.ts");
 
@@ -151,14 +151,44 @@ await test("A plan written out beside the roll call never reaches the table.", a
   assert.match(message?.content ?? "", /The mortar crumbles/);
 });
 
-await test("A roll marker the model writes, even with a real-looking id, is never streamed or kept.", async () => {
+await test("A roll marker the model writes, even with a real-looking id, is never streamed or kept, and the model is sent back once to roll or narrate without.", async () => {
   const copied = `[roll:${randomUUID()}]`;
-  model.script([reply({ text: `The bell rope hangs still. ${copied} Far below, water drips into the dark. [roll:investigation] What do you do?` })]);
-  model.claims([[]]);
+  const story = "The bell rope hangs still. Far below, water drips into the dark. What do you do?";
+  model.script([reply({ text: `The bell rope hangs still. ${copied} Far below, water drips into the dark. [roll:investigation] What do you do?` }), reply({ text: story })]);
+  model.claims([[], []]);
+  const before = model.requests.length;
   const { result: message, events } = await watch(world.campaignId, () => model.turn(world, "I listen at the stairwell.", kara.id));
   assert.doesNotMatch(events.map((event) => event.text ?? "").join(""), /\[roll:/, "a marker reached the draft");
   assert.doesNotMatch(message?.content ?? "", /\[roll:/, "a marker reached the passage");
-  assert.match(message?.content ?? "", /The bell rope hangs still\. Far below, water drips/);
+  assert.equal(message?.content, story, "the passage is the reply written after the correction, once");
+  assert.ok(model.requests.slice(before).some((request) => JSON.stringify(request.messages).includes(WRITTEN_ROLL_CORRECTION)), "the model was not told its written roll rolled nothing");
+});
+
+await test("A reply that is only a roll marker gets its roll: sent back once, the model calls request_roll and narrates from the dice.", async () => {
+  // Qwen3.6-35B on the Cube answered "Roll for a perception check" with a
+  // marker of its own and nothing else, and the turn told the check without dice.
+  world.clearDice();
+  world.dice(15);
+  const perceive = call("request_roll", { characterId: kara.id, kind: "skill_check", skill: "perception", difficulty: "moderate", reason: "peering through the gap", by: "sight" });
+  const seen = "Through the gap you make out a ring of pale stones and something breathing slowly beyond them. What do you do?";
+  model.script([reply({ text: `[roll:${randomUUID()}]` }), reply({ calls: [perceive] }), reply({ text: seen })]);
+  model.claims([[], [], []]);
+  const before = model.requests.length;
+  const message = await model.turn(world, "Roll for a perception check", kara.id);
+  world.clearDice();
+  assert.match(message?.content ?? "", /^\[roll:[0-9a-f-]{36}\]\s+Through the gap/, "the passage is the roll card, then the narration from its result");
+  assert.ok(model.requests.slice(before).some((request) => JSON.stringify(request.messages).includes(WRITTEN_ROLL_CORRECTION)), "the model was not sent back to roll");
+  assert.equal(typeof rollResult(model.requests.at(-1))?.total, "number", "no dice were rolled");
+});
+
+await test("Past narration reaches the model without the server's roll markers.", async () => {
+  // The last test's passage holds a real marker; the next turn's transcript must not.
+  model.script([reply({ text: "The breathing stops. What do you do?" })]);
+  model.claims([[]]);
+  await model.turn(world, "I hold my breath and wait.", kara.id);
+  const transcript = model.requests.at(-1).messages.filter((entry) => entry.role !== "tool").map((entry) => String(entry.content ?? "")).join("\n");
+  assert.match(transcript, /Through the gap you make out/, "the earlier passage is in the transcript");
+  assert.doesNotMatch(transcript, /\[roll:[0-9a-f-]{36}\]/, "a dice marker reached the transcript");
 });
 
 await test("The stream filter holds a marker split across chunks and never shows it; other brackets pass.", () => {

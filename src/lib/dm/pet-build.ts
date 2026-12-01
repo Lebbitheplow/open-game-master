@@ -39,8 +39,9 @@ export function storyPetMaxCr(level: number): number {
 }
 
 // The names of a sheet's features and feats, as written.
+// GAME STATE reads every sheet through owedBondLines, a partial one too.
 function featureNames(sheet: CharacterSheet): string[] {
-  return [...sheet.features.map((feature) => feature.name), ...sheet.feats];
+  return [...(sheet.features ?? []).map((feature) => feature.name), ...(sheet.feats ?? [])];
 }
 
 function knowsFindFamiliar(sheet: CharacterSheet): boolean {
@@ -64,6 +65,34 @@ function hasDrakeFeature(sheet: CharacterSheet): boolean {
     subclassNamed(sheet.subclass ?? "", "Drakewarden") ||
     featureNames(sheet).some((name) => isNamed(name, "Drake Companion"))
   );
+}
+
+// The bonds a sheet's features owe that no pet on it keeps, each as the line
+// GAME STATE shows (src/lib/dm/prompt.ts describeSheet). A Beast Master's
+// beast exists only once summon_pet makes it, and GAME STATE listed only pets
+// that existed: a ranger made at 3rd level, or one who took the subclass at
+// a level-up, went without the subclass's whole feature until a player
+// thought to ask, and the command cards were refused for want of a beast.
+// The line also opens the pets tools on a compact call (src/lib/dm/turn.ts
+// profileSignals), which before opened only once a pet existed.
+// Pact of the Chain is the same: the boon's familiar, its chain-only forms
+// and its attack, and the Voice and Investment of the Chain Master
+// invocations, did nothing until Find Familiar was cast, and nothing said so.
+export function owedBondLines(sheet: CharacterSheet): string[] {
+  const lines: string[] = [];
+  const pets = sheet.pets ?? [];
+  if (hasBeastCompanionFeature(sheet) && !pets.some((pet) => pet.kind === "beast_companion")) {
+    lines.push(
+      `  Ranger's Companion: no beast is bonded to ${sheet.name} yet. At the next calm moment ask the player which beast (Medium or smaller, CR 1/4 or lower: a wolf, panther, boar, mastiff...), then bond it with summon_pet kind beast_companion before narrating it.`,
+    );
+  }
+  // A familiar in its pocket dimension is still theirs (pet-pocket.ts).
+  if (hasPactOfTheChain(sheet) && !pets.some((pet) => pet.kind === "familiar")) {
+    lines.push(
+      `  Pact of the Chain: no familiar is bound to ${sheet.name} yet. At the next calm moment ask the player whether they cast Find Familiar (a ritual: an hour and 10 gp of incense) and in which form (an imp, quasit, pseudodragon or sprite as well as the usual), then cast it with cast_buff, the form in variant, before narrating it.`,
+    );
+  }
+  return lines;
 }
 
 // The ranger's own level, which a companion's hit points follow; a sheet

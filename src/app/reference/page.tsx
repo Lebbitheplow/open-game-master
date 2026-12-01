@@ -7,7 +7,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { PIXEL_ICONS, ui } from "@/lib/ui";
+import { ui } from "@/lib/ui";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { EmptyState } from "@/components/EmptyState";
 import { InfoDialog } from "@/components/ui/InfoDialog";
@@ -344,7 +344,6 @@ export default function ReferencePage() {
 
   return (
     <PageShell
-      icon={PIXEL_ICONS.support}
       glyph="tab-reference"
       title={t("Rules reference")}
       blurb={t("Look something up, line things up side by side, run the numbers, or ask.")}

@@ -16,6 +16,7 @@ import { spellEngineName, spellFactsFor } from "@/lib/content";
 import { spellAbilityFor } from "@/lib/srd";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid } from "@/lib/roll-parts";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { acWithEffects } from "@/lib/dm/ac-effects";
@@ -395,7 +396,7 @@ function finishCounterspell(
   if (!countered) {
     const dc = 10 + counter.level;
     const ability = counterspellAbility(ctx.sheet);
-    const rolled = rollCharacterCheck(ctx.campaign, ctx.sheet, { ability: ability as "int", spell: "Counterspell" }, `${ctx.sheet.name}: Counterspell against ${counter.spell}`, ctx.turn);
+    const rolled = rollCharacterCheck(ctx.campaign, ctx.sheet, { ability: ability as "int", spell: "Counterspell" }, checkSaid("counterspell", { from: counter.spell, named: true }), ctx.turn);
     countered = !rolled.autoFailed && rolled.total >= dc;
     check = `${ability.toUpperCase()} check ${rolled.total} against DC ${dc}`;
   }

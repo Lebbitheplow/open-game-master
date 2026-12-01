@@ -58,12 +58,9 @@ import { Composer, type InputKind } from "@/app/campaigns/[campaignId]/Composer"
 import { composerGate } from "@/app/campaigns/[campaignId]/composerGate";
 import { DiceOverlay, type OverlayRoll } from "@/app/campaigns/[campaignId]/DiceOverlay";
 import { secretAudience } from "@/lib/dice/secret-audience";
-import {
-  requestMotionAccess,
-  supportsShake,
-  useShakeToRoll,
-  writeShakeToRoll,
-} from "@/lib/dice/shake-to-roll";
+import { diceChoiceLabel, dicePatchBody } from "@/lib/dice/dice-choice-words";
+import { sameDiceForAll } from "@/lib/dice/held-rolls";
+import { supportsShake, useShakeToRoll } from "@/lib/dice/shake-to-roll";
 import type { CampaignMessage } from "@/lib/db/messages";
 import {
   beatCadence,
@@ -142,12 +139,13 @@ const tablePieces = {
   FallenHeroBanner: preloadable(() => import("@/app/campaigns/[campaignId]/CharacterGate").then((module) => module.FallenHeroBanner)),
   DiceLookDialog: preloadable(() => import("@/components/DiceLookEditor").then((module) => module.DiceLookDialog)),
   DiceTrayDialog: preloadable(() => import("@/app/campaigns/[campaignId]/DiceTrayDialog").then((module) => module.DiceTrayDialog)),
+  MyDiceDialog: preloadable(() => import("@/app/campaigns/[campaignId]/MyDiceDialog").then((module) => module.MyDiceDialog)),
   LoreCheckDialog: preloadable(() => import("@/app/campaigns/[campaignId]/LoreCheckDialog").then((module) => module.LoreCheckDialog)),
   RenarrateDialog: preloadable(() => import("@/app/campaigns/[campaignId]/RenarrateDialog").then((module) => module.RenarrateDialog)),
   LabelSheet: preloadable(() => import("@/app/campaigns/[campaignId]/LabelSheet").then((module) => module.LabelSheet)),
   ReportProblemDialog: preloadable(() => import("@/components/ReportProblemDialog").then((module) => module.ReportProblemDialog)),
 };
-const { HelpDialog, GuidedTour, CharacterGate, FallenHeroBanner, DiceLookDialog, DiceTrayDialog, LoreCheckDialog, RenarrateDialog, LabelSheet, ReportProblemDialog } = tablePieces;
+const { HelpDialog, GuidedTour, CharacterGate, FallenHeroBanner, DiceLookDialog, DiceTrayDialog, MyDiceDialog, LoreCheckDialog, RenarrateDialog, LabelSheet, ReportProblemDialog } = tablePieces;
 const { BattleMapPanel } = panels;
 
 // True from the first time `open` is true: a dialog mounts then and stays.
@@ -351,6 +349,8 @@ export function SessionView({
   const openDiceLook = useCallback(() => setDiceLookOpen(true), []);
   const [diceTrayOpen, setDiceTrayOpen] = useState(false);
   const openDiceTray = useCallback(() => setDiceTrayOpen(true), []);
+  const [myDiceOpen, setMyDiceOpen] = useState(false);
+  const openMyDice = useCallback(() => setMyDiceOpen(true), []);
   const [helpOpen, setHelpOpen] = useState(false);
   const openHelp = useCallback(() => setHelpOpen(true), []);
   // "Report a problem" (issue #459) is opened from Help, by the server's
@@ -365,45 +365,35 @@ export function SessionView({
   const diceTrayMounted = useOpenedOnce(diceTrayOpen);
   const tourMounted = useOpenedOnce(tour !== null);
 
-  // Shake to roll is a device preference; while it is on here, this
-  // member's rolls are held at the campaign so the phone can release them.
-  // Synced on arrival and when the switch moves, never on member updates,
-  // so two open devices cannot chase each other's flag.
+  // Who rolls this player's dice is their choice at this table (the dice
+  // picker, src/lib/dice/held-rolls.ts). Shake to roll is a device
+  // preference, and before there was a picker it was the way to ask for
+  // rolls to wait: so a device with it on gives digital dice to a player who
+  // has never chosen their dice here, as it always did. Asked on arrival and
+  // when the switch moves, never on member updates, so two open devices
+  // cannot chase each other, and never to undo a choice the player made.
   const shakeOn = useShakeToRoll();
   const [canShake] = useState(() => supportsShake());
-  const toggleShake = useCallback(() => {
-    if (shakeOn) {
-      writeShakeToRoll(false);
-      return;
-    }
-    void requestMotionAccess().then((granted) => writeShakeToRoll(granted));
-  }, [shakeOn]);
-  const shake = useMemo(
-    () => ({ supported: canShake, on: shakeOn, onToggle: toggleShake }),
-    [canShake, shakeOn, toggleShake],
-  );
-  const myHoldRolls =
-    state.members.find((member) => member.userId === me?.id)?.holdRolls ?? null;
-  const myHoldRollsRef = useRef<boolean | null>(null);
+  const myMember = state.members.find((member) => member.userId === me?.id) ?? null;
+  const neverChoseDice = myMember ? !myMember.diceRolls && !myMember.holdRolls && !myMember.useRealDice : null;
+  const neverChoseDiceRef = useRef<boolean | null>(null);
   useEffect(() => {
-    myHoldRollsRef.current = myHoldRolls;
-  }, [myHoldRolls]);
+    neverChoseDiceRef.current = neverChoseDice;
+  }, [neverChoseDice]);
   const campaignIdForShake = campaign?.id ?? null;
   useEffect(() => {
-    if (
-      !canShake ||
-      !campaignIdForShake ||
-      myHoldRollsRef.current === null ||
-      myHoldRollsRef.current === shakeOn
-    ) {
+    if (!canShake || !shakeOn || !campaignIdForShake || neverChoseDiceRef.current !== true) {
       return;
     }
     void fetch(`/api/campaigns/${campaignIdForShake}/members/me`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ holdRolls: shakeOn }),
+      body: JSON.stringify(dicePatchBody(sameDiceForAll("digital"))),
     }).catch(() => undefined);
   }, [canShake, shakeOn, campaignIdForShake]);
+  const myDiceMounted = useOpenedOnce(myDiceOpen);
+  // A member with a character of their own has dice to choose.
+  const rollsOwnDice = Boolean(myMember && state.sheets.some((sheet) => sheet.userId === myMember.userId && !sheet.isCompanion));
 
   const { narration, ambience } = useTableAudio(state);
   // Narration that was not read aloud, and the way to ask for it again
@@ -454,6 +444,8 @@ export function SessionView({
   const testWorkshopId = state.testFight?.workshopId ?? "";
   // The screen's own sentences speak the interface's language.
   const t = useT();
+  const myDiceLabel = diceChoiceLabel(t, myMember);
+  const myDice = useMemo(() => (rollsOwnDice ? { label: myDiceLabel, onOpen: openMyDice } : null), [rollsOwnDice, myDiceLabel, openMyDice]);
   const headerExit = useMemo(
     () =>
       testWorkshopId
@@ -1402,7 +1394,7 @@ export function SessionView({
         onToggleDice3d={toggleDice3d}
         onCustomizeDice={openDiceLook}
         onRollDice={openDiceTray}
-        shake={shake}
+        myDice={myDice}
         ttsEnabled={Boolean(campaign.gameSettings?.ttsEnabled)}
         narration={narration}
         ambienceEnabled={Boolean(campaign.gameSettings?.ambienceEnabled)}
@@ -1704,6 +1696,15 @@ export function SessionView({
         <LabelSheet campaignId={campaign.id} label={openedLabel} onClose={() => setOpenedLabel(null)} />
       ) : null}
       {diceLookMounted ? <DiceLookDialog open={diceLookOpen} onOpenChange={setDiceLookOpen} /> : null}
+      {myDiceMounted && myMember ? (
+        <MyDiceDialog
+          open={myDiceOpen}
+          onOpenChange={setMyDiceOpen}
+          campaignId={campaign.id}
+          member={myMember}
+          realDiceAllowed={campaign.gameSettings?.dicePolicy === "real_allowed"}
+        />
+      ) : null}
       {diceTrayMounted ? (
       <DiceTrayDialog
         open={diceTrayOpen}

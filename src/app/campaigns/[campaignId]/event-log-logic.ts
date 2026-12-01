@@ -3,9 +3,9 @@ import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { quietTick } from "@/lib/sheet-audit-logic";
-import { translate } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
+import { pluralOf, translate, type Locale } from "@/lib/messages-logic";
 import { COPPER_PER_GOLD, formatPrice } from "@/lib/srd/currency";
-import { pluralOf } from "@/lib/messages-logic";
 
 // What the event log lists and which turns it offers to revert. Pure, so a
 // suite reads it without a browser (scripts/test-event-log-logic.mjs). The
@@ -192,8 +192,11 @@ export function describeKnownEntry(
 
 function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: string): string | null {
   const tp = pluralOf(t);
+  const locale: Locale = (t as { locale?: Locale }).locale ?? "en";
+  const itemName = (raw: string | null) => (raw ? contentName("items", raw, locale) : null);
+  const conditionName = (raw: string | null) => (raw ? contentName("conditions", raw, locale) : null);
   const delta = entry.delta ?? {};
-  const item = word(delta.name) ?? word(delta.item) ?? t("an item");
+  const item = itemName(word(delta.name) ?? word(delta.item)) ?? t("an item");
   const qty = amount(delta.qty);
   switch (entry.kind) {
     case "apply_damage": {
@@ -219,7 +222,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const hp = amount(delta.currentHp);
       const dmg = amount(delta.amount);
       const line = dmg !== null ? t("{name} takes {amount} damage", { name, amount: dmg }) : t("{name} takes some damage", { name });
-      return `${line}${type ? t(" ({type})", { type }) : ""}${hp !== null ? t(" ({hp} HP)", { hp }) : ""}`;
+      return `${line}${type ? t(" ({type})", { type: t(type) }) : ""}${hp !== null ? t(" ({hp} HP)", { hp }) : ""}`;
     }
     case "heal": {
       const form = word(delta.form);
@@ -252,14 +255,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const change = amount(delta.delta);
       const copper = amount(delta.copper);
       const purse = amount(delta.purseCopper);
-      const held = purse !== null ? formatPrice(purse) : amount(delta.gold) !== null ? `${amount(delta.gold)} gp` : null;
+      const held = purse !== null ? formatPrice(purse, " ", locale) : amount(delta.gold) !== null ? formatPrice((amount(delta.gold) ?? 0) * COPPER_PER_GOLD, " ", locale) : null;
       const after = held ? t(" ({purse})", { purse: held }) : "";
       // Five silver spent was "gains 0 gold": the whole-gold figure rounds a
       // part of a gold piece away, and the copper it came from is recorded.
       if (copper !== null && copper % COPPER_PER_GOLD !== 0) {
         return copper >= 0
-          ? t("{name} gains {amount}{after}", { name, amount: formatPrice(Math.abs(copper)), after })
-          : t("{name} loses {amount}{after}", { name, amount: formatPrice(Math.abs(copper)), after });
+          ? t("{name} gains {amount}{after}", { name, amount: formatPrice(Math.abs(copper), " ", locale), after })
+          : t("{name} loses {amount}{after}", { name, amount: formatPrice(Math.abs(copper), " ", locale), after });
       }
       if (change === null) return t("{name}'s purse changes", { name });
       return `${change >= 0 ? t("{name} gains {amount} gold", { name, amount: Math.abs(change) }) : t("{name} loses {amount} gold", { name, amount: Math.abs(change) })}${after}`;
@@ -269,14 +272,14 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "remove_item":
       return t("{name} loses {item}{times}", { name, item, times: times(amount(delta.removed)) });
     case "reveal_item": {
-      const from = word(delta.from);
-      const to = word(delta.to);
+      const from = itemName(word(delta.from));
+      const to = itemName(word(delta.to));
       return from && to ? t("{name}'s {from} turns out to be {to}", { name, from, to }) : t("{name} learns what an item they carry is", { name });
     }
     // A pact's gift or its price (src/lib/dm/pact-fire.ts).
     case "item": {
-      const added = word(delta.added);
-      const removed = word(delta.removed);
+      const added = itemName(word(delta.added));
+      const removed = itemName(word(delta.removed));
       return added ? t("{name} receives {item}{times}", { name, item: added, times: "" }) : removed ? t("{name} gives up {item}", { name, item: removed }) : t("{name}'s pack changes", { name });
     }
     case "trade": {
@@ -326,7 +329,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "pick_up_item":
       return t("{name} picks up {item}{times}", { name, item, times: times(amount(delta.taken)) });
     case "use_item": {
-      const used = word(delta.item);
+      const used = itemName(word(delta.item));
       return used ? t("{name} uses {item}", { name, item: used }) : t("{name} spends charges from an item", { name });
     }
     case "dawn_recharge":
@@ -338,7 +341,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       const inside = amount(delta.hurtInside);
       if (inside !== null)
         return t("{name} has dealt {who} {amount} damage from inside this turn", { name, who: word(delta.swallower) ?? t("what swallowed them"), amount: inside });
-      const condition = word(delta.condition);
+      const condition = conditionName(word(delta.condition));
       return condition ? t("{name} is {condition}", { name, condition }) : t("{name} gains a condition", { name });
     }
     case "clear_condition": {
@@ -346,7 +349,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       if (word(delta.condition) === "exhaustion" && level !== null) {
         return t("{name}'s exhaustion falls to level {level}", { name, level });
       }
-      const ended = word(delta.condition) ?? (words(delta.ended).join(" or ") || null);
+      const ended = conditionName(word(delta.condition)) ?? (words(delta.ended).map((c) => contentName("conditions", c, locale)).join(" or ") || null);
       return ended ? t("{name} is no longer {ended}", { name, ended }) : t("{name} is rid of a condition", { name });
     }
     case "exhaustion": {
@@ -362,7 +365,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     case "spirit_projection":
       return `${name} draws on Form of Dread for this turn`;
     case "condition_clock": {
-      const ended = words(delta.ended);
+      const ended = words(delta.ended).map((c) => contentName("conditions", c, locale));
       return ended.length ? t("{name} is no longer {ended}", { name, ended: ended.join(" or ") }) : t("Time runs on {name}'s conditions", { name });
     }
     case "concentration_clock":

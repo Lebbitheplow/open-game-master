@@ -18,10 +18,20 @@
 // "Hands words to a door" is read from the syntax tree, and is one of:
 //
 //   - a `detail` in what is handed to recordRoll, createPendingRoll,
-//     rollCharacterD20, rollCharacterDice or parkHeldCall;
+//     rollCharacterD20, rollCharacterDice, parkHeldCall or characterSave
+//     (the clock's and an affliction's save, src/lib/dm/between-io.ts),
+//     written there or in a literal spread into it (a door that takes parts
+//     or a sentence);
 //   - a `record: { detail }` option, in any call (a creature's forced save);
-//   - the words handed by position to rollCard, secretRoll, dmRoll,
-//     castersDamage, rollOwnDice or rollOwnDiceStored;
+//   - the words handed by position to rollCard, dmRoll, castersDamage,
+//     rollOwnDice or rollOwnDiceStored (a storyteller's secret roll,
+//     secretRoll, takes parts alone since the pacts' checks moved, and the
+//     type checker refuses it a sentence);
+//   - what is handed to rollCharacterSave in the place of its sentence,
+//     unless it is a call to saveSaid, which says the save in fields; and
+//     the same for a check's doors (rollCharacterCheck, and a creature's
+//     rollEnemyContest and rollEnemyAbilityCheck), unless it is a call to
+//     checkSaid or namedCheck;
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -40,24 +50,50 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a pet's save, src/lib/dm/pet-save-roll.ts) is on
-// neither list: the helper is counted where it hands the words on, and the
-// file is held like any other that writes no sentence to a door.
+// that takes its words (a public die a tool throws, src/lib/dm/between-io.ts
+// publicDie) is on neither list: the helper is counted where it hands the words on, and the
+// file is held like any other that writes no sentence to a door. So is a
+// moved family's file the wider scan cannot
+// hold, because it writes a `reason` of another kind (why a save's
+// advantage was claimed): a sentence it hands a door again makes it a file
+// that is not on the ledger, and fails.
 //
-// And everywhere: a note written as typed (`notes: [{ typed: ... }]`) with
+// And everywhere: what a person named in their own words (`namedUsed(...)`),
+// or a trap by its name (`trapUsed(...)`), with words in the code, which is a
+// phrase of a sentence put where a name goes; a check said as nothing but a
+// GM's own words (`checkSaid("named", ...)`, or a check's words built by
+// hand with `say: "named"`) anywhere but the one site whose words are a
+// GM's (NAMED_CHECKS), since any sentence written by hand would fit there
+// and read as typed in every language; and a note written as typed (`notes: [{ typed: ... }]`) with
 // words in the code. A typed note is what a person or the model typed, so it holds a
 // value handed in; words the engine writes are one of its own notes, by
 // their id (src/lib/roll-words.ts ROLL_NOTES).
 //
 // What this cannot see, in a file that has not moved: a sentence spread into
 // a door's argument or held in a variable first, a door called by another
-// name, and the callers of a helper that takes words from them (a save's, a
-// check's): such a helper is counted once, where it hands the words on. A
+// name, and the callers of a helper that takes words from them (a public
+// die a tool throws): such a helper is counted once, where it hands the words on. In any
+// file: a door or a builder (`checkSaid`, `saveSaid`) held under another
+// name. And in a file the ledger still counts: a moved roll put back to a
+// sentence while one of the file's counted sentences moves, which leaves
+// the count as it was. A roll asked for by name is seen where its door is
+// handed the resolver's sentence again as a `detail` written into the call
+// (src/lib/dm/invoke-roll.ts spreads what the resolver says,
+// `...resolved.said`, and writes no `detail` to a door, so one written there
+// is a file that is not on the ledger); it is not seen where what the roll
+// says is held in a variable first, as the rolls route holds it between its
+// two kinds of roll, since a sentence put into that variable is the blind
+// spot above. What a moved call stores is held at run time by its family's
+// engine suite (the checks': scripts/test-enforce-check-roll-words.mjs and
+// scripts/test-enforce-asked-roll-words.mjs, the second with a case for
+// the route), which drives the real call and reads its row. A
 // family that moves lists its files under `moved`, where the wider scan
 // holds them, and its helpers join the doors above when they take fields.
 // What a moved family's rolls store is held at run time, whatever road they
 // took, by the dice-site sweep (scripts/test-enforce-sweep-dice-sites.mjs,
-// `words`), and the door refuses a roll handed no words at all.
+// `words`), and the door refuses a roll handed no words at all. The sweep
+// drives no feature: a feature's saves and checks are held at run time by
+// their own suite alone (scripts/test-enforce-feature-roll-words.mjs).
 //
 // `node scripts/test-roll-sentence-sites.mjs --counts` prints what the
 // source holds now.
@@ -70,9 +106,23 @@ const root = path.join(import.meta.dirname, "..", "src");
 const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-parts-sites.json"), "utf8"));
 
 // Doors handed an object that may say `detail`.
-const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall"]);
+const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave"]);
 // Doors handed the words by position.
-const BY_PLACE = { rollCard: 4, secretRoll: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+// A door handed, at one place, a sentence or what its site says of the roll
+// in fields: a call to the builder of those fields is fields, and anything
+// else there is counted as a sentence (one held in a variable too).
+// A check's doors take what checkSaid builds, or the same with its roller
+// named (namedCheck), which a creature's door hands on to a character's.
+const CHECK_FIELDS = ["checkSaid", "namedCheck"];
+const BY_SAID = {
+  rollCharacterSave: { at: 5, fields: ["saveSaid"] },
+  // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
+  rollFeatureSave: { at: 4, fields: ["saveSaid"] },
+  rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
+  rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
+  rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },
+};
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
@@ -91,9 +141,23 @@ function walk(dir, out = []) {
 
 const named = (property) => (property.name && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) ? property.name.text : null);
 const says = (literal, name) => literal.properties.some((property) => named(property) === name);
+// The same, and in a literal spread into it, whichever arm of a choice it is
+// in: `...(parts ? { parts } : { detail })`, as a door that takes either
+// writes it.
+function saysWithin(literal, name) {
+  const arms = (node) => (ts.isParenthesizedExpression(node) ? arms(node.expression) : ts.isConditionalExpression(node) ? [...arms(node.whenTrue), ...arms(node.whenFalse)] : [node]);
+  return says(literal, name) || literal.properties.some((property) => ts.isSpreadAssignment(property) && arms(property.expression).some((arm) => ts.isObjectLiteralExpression(arm) && says(arm, name)));
+}
 
 const MOVED = new Set(Object.values(ledger.moved).flat());
 const typedByHand = [];
+const namedByHand = [];
+// The builders of a name a person gave, which take no words of the code's.
+const NAMED_BY_A_PERSON = new Set(["namedUsed", "trapUsed"]);
+// The files whose check is said in a GM's own words: a scene's, under its
+// title and the approach taken (src/lib/dm/scene-tools.ts).
+const NAMED_CHECKS = new Set(["lib/dm/scene-tools.ts"]);
+const namedChecks = [];
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -124,7 +188,38 @@ function handedElsewhere(node) {
   const call = literal && ts.isObjectLiteralExpression(literal) ? literal.parent : null;
   return Boolean(call && ts.isCallExpression(call) && call.arguments.includes(literal) && ts.isIdentifier(call.expression) && OWN_REASON.has(call.expression.text));
 }
+// Whether a call hands such a door a sentence where it could hand fields.
+// A choice between two ways of saying it in fields is fields: each arm is
+// held to the builder.
+function handsSentence(node) {
+  const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
+  const said = door ? node.arguments[door.at] : null;
+  const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
+  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm));
+}
+// The builder that names a check's roller (namedCheck) is handed what
+// another builder made, by its name or as that builder's call: an object
+// written by hand there could say anything.
+function builtInFields(call) {
+  if (call.expression.text !== "namedCheck") {
+    return true;
+  }
+  const inner = call.arguments[0];
+  return Boolean(inner) && (ts.isIdentifier(inner) || (ts.isCallExpression(inner) && ts.isIdentifier(inner.expression) && inner.expression.text === "checkSaid"));
+}
 const literalWords = (node) => ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node);
+// A sentence's id chosen in the code among ones written there, none of them
+// the GM's-own-words one: a choice between two literals, or a template whose
+// first words that id does not begin with ("against_grapple").
+function isUnion(node) {
+  if (ts.isParenthesizedExpression(node)) {
+    return isUnion(node.expression);
+  }
+  if (ts.isConditionalExpression(node)) {
+    return [node.whenTrue, node.whenFalse].every((arm) => (ts.isStringLiteral(arm) && arm.text !== "named") || isUnion(arm));
+  }
+  return ts.isTemplateExpression(node) && node.head.text.length > 0 && !"named".startsWith(node.head.text);
+}
 
 function sentencesIn(file, text, key) {
   const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
@@ -132,6 +227,19 @@ function sentencesIn(file, text, key) {
   let count = 0;
   const strict = MOVED.has(key);
   const visit = (node) => {
+    // What a person named in their own words (roll-parts.ts namedUsed), with
+    // words written in the code: a sentence's phrase put where a name goes.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && NAMED_BY_A_PERSON.has(node.expression.text) && node.arguments[0] && literalWords(node.arguments[0])) {
+      namedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // A check said as a GM's own words, outside the site whose words are.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "checkSaid" && node.arguments[0] && !(ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text !== "named") && !NAMED_CHECKS.has(key) && !isUnion(node.arguments[0])) {
+      namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // The same check's words built by hand, with no builder to read.
+    if (ts.isPropertyAssignment(node) && named(node) === "say" && ts.isStringLiteralLike(node.initializer) && node.initializer.text === "named" && !NAMED_CHECKS.has(key)) {
+      namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
     // A typed note with the engine's words in it, in any file.
     if (ts.isPropertyAssignment(node) && named(node) === "typed" && literalWords(node.initializer) && inNotes(node)) {
       typedByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
@@ -154,15 +262,21 @@ function sentencesIn(file, text, key) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text in BY_PLACE && node.arguments.length > BY_PLACE[node.expression.text]) {
         count += 1;
       }
+      if (ts.isCallExpression(node) && handsSentence(node)) {
+        count += 1;
+      }
       ts.forEachChild(node, visit);
       return;
     }
     if (ts.isCallExpression(node)) {
       const callee = ts.isIdentifier(node.expression) ? node.expression.text : null;
-      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && says(argument, "detail"))) {
+      if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && saysWithin(argument, "detail"))) {
         count += 1;
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
+        count += 1;
+      }
+      if (handsSentence(node)) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {
@@ -231,6 +345,12 @@ if (ledger.total !== total) {
 }
 for (const where of typedByHand) {
   problems.push(`${where}: a typed note with words written in the code. A typed note holds what a person or the model typed; the engine's own words are a note of its own, by its id (src/lib/roll-words.ts ROLL_NOTES), so the dictionaries can find them.`);
+}
+for (const where of namedByHand) {
+  problems.push(`${where}: namedUsed or trapUsed with words written in the code. It holds what a GM or the model named in words of their own; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
+}
+for (const where of namedChecks) {
+  problems.push(`${where}: a check said as a GM's own words (checkSaid("named", ...)), or by an id this guard cannot read, in a file whose words are the engine's. A check's sentence is one of the engine's own by its id (src/lib/roll-words.ts CHECK_WORDS), so the dictionaries can find it; only a site whose words a GM typed is listed in NAMED_CHECKS.`);
 }
 assert.deepEqual(problems, [], problems.join("\n"));
 console.log(`test-roll-sentence-sites: ${movedFiles.size} files in ${Object.keys(ledger.moved).length} moved families, none writes a sentence; ${Object.keys(ledger.sites).length} files still do, ${total} times`);

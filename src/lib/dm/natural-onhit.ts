@@ -21,7 +21,7 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { settleEnemyIncapacitation } from "@/lib/dm/enemy-incapacitation";
 import { rollEnemySave } from "@/lib/dm/forced-save";
-import { foeTarget, riderNote, strikeParts, type RollUsed } from "@/lib/roll-parts";
+import { foeTarget, riderNote, saveSaid, strikeParts, type RollUsed } from "@/lib/roll-parts";
 import { onHitWords, type CreatureOnHit } from "@/lib/srd/creature-attacks";
 
 export type NaturalHit = {
@@ -69,7 +69,8 @@ export function resolveNaturalOnHit(campaign: Campaign, hit: NaturalHit): { line
   let total: number | null = null;
   if (onHit.save && onHit.dc) {
     const save = rollEnemySave(campaign.id, enemy, onHit.save, onHit.dc, {
-      record: { turn: hit.turn, detail: `${enemy.displayName}: ${onHit.save.toUpperCase()} save vs ${label}` },
+      // Against the attack the hit was made with, as its own roll said it.
+      record: { turn: hit.turn, save: saveSaid("vs", hit.used) },
       // A rider that binds the creature asks for its Legendary Resistance.
       resist: Boolean(onHit.condition),
       against: onHit.condition,

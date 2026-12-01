@@ -104,6 +104,7 @@ function HitDieFaces({
   busy: boolean;
   onSpend: (faces?: Array<number | "digital">) => void;
 }) {
+  const t = useT();
   const entry = useFaceEntry(ask.expression, true);
   const { faces, complete, fullyAutomatic, values, submissionDice } = entry;
   // Dice that fill themselves (a Pixels die, a shape the player has the
@@ -141,10 +142,10 @@ function HitDieFaces({
           className={cn(ui.btnSmall, "hit-dice-submit min-h-10 border-amber-500/50 text-amber-100 sm:min-h-8")}
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
-          Heal with this roll
+          {t("Heal with this roll")}
         </button>
         <button type="button" disabled={busy} onClick={() => onSpend()} className={cn(ui.btnSmall, "hit-dice-digital min-h-10 sm:min-h-8")}>
-          Roll digitally instead
+          {t("Let the server roll it")}
         </button>
       </div>
     </div>

@@ -44,6 +44,7 @@ import { publishWithSeq } from "@/lib/events";
 import { reactionFree } from "@/lib/dm/enemy-reactions";
 import { mountOf, partPair, riderOf } from "@/lib/dm/enemy-riders";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { foeTarget, saveSaid } from "@/lib/roll-parts";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { laySpellConditionsOnEnemy } from "@/lib/dm/spell-effects";
@@ -175,7 +176,7 @@ function saddleSave(campaign: Campaign, rider: EncounterEnemy, mount: EncounterE
   const turnId = currentTurnId();
   const turn = turnId ? getDmTurn(turnId) : null;
   const save = rollEnemySave(campaign.id, rider, "dex", DISMOUNT_SAVE_DC, {
-    record: { ...(turn ? { turn } : {}), detail: `${rider.displayName}: DEX save to stay on ${mount.displayName}` },
+    record: { ...(turn ? { turn } : {}), save: saveSaid("stay_on", null, { of: foeTarget(mount) }) },
   });
   const how = why === "knocked prone" ? `was knocked prone while riding ${mount.displayName}` : `was on ${mount.displayName} as it was moved against its will`;
   const rolled = save.autoFailed || save.total === null

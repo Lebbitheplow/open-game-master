@@ -469,6 +469,11 @@ await run("The Great Work Walks: the familiars merge into a juggernaut of twice 
   assert.equal(giant.maxHp, 90, `the juggernaut's hit points at 15th: ${giant.maxHp}`);
   assert.match(JSON.stringify(giant), /2d10\+3/, "the slam is not 2d10 + INT");
   assert.equal(used(hero, "steampunk_the_great_work_walks"), 1, "the merge spent no use");
+  // The familiars are inside the juggernaut, not owed: building them again
+  // would take the juggernaut off the board (genre-gb-familiars.ts).
+  const { describeSheet } = await load("lib/dm/prompt.ts");
+  const owed = describeSheet(world.sheet(hero.id), "Ori", false).split("\n").filter((line) => line.startsWith("  Clockwork Familiar: "));
+  assert.deepEqual(owed, [], "GAME STATE asks for the familiars while the juggernaut stands");
 });
 
 // ---- GB18: the aeronaut's line, its ace, Boarding Action, Legend of the Skies ----

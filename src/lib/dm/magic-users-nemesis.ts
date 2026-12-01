@@ -20,6 +20,7 @@
 // and nothing is spent. Planned before the use is spent; must not import
 // mutations.ts.
 
+import { featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef, placeToken } from "@/lib/db/battle-maps";
@@ -44,7 +45,7 @@ function wisdomSave(input: Input, creature: EncounterEnemy) {
   // The class's own spell save DC (command-undead.ts classSaveDc): a
   // multiclass sheet's first casting ability is another class's.
   const dc = classSaveDc(input.sheet, "wis");
-  const save = rollEnemySave(input.campaign.id, creature, "wis", dc, { magical: true, record: { turn: getDmTurn(input.turnId) ?? undefined, detail: `${creature.displayName}: WIS save against ${input.sheet.name}'s ${NAME}` } });
+  const save = rollEnemySave(input.campaign.id, creature, "wis", dc, { magical: true, record: { turn: getDmTurn(input.turnId) ?? undefined, save: saveSaid("against", featureUsed(NAME), { of: sheetTarget(input.sheet) }) } });
   return { failed: !save.success, line: `${creature.displayName} Wisdom save ${save.total ?? "failed"} against DC ${dc}: ${save.success ? "made" : "failed"}.` };
 }
 

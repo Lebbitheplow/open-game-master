@@ -148,14 +148,14 @@ export function DicePolicyField({ draft, patch, gates }: StepProps) {
         <ToggleCard
           active={draft.dicePolicy === "digital_only"}
           onClick={() => patch({ dicePolicy: "digital_only" })}
-          label={t("Digital only")}
-          hint={t("The server rolls everything")}
+          label={t("No physical dice")}
+          hint={t("The server draws every number: it rolls for you, or you roll on screen")}
         />
         <ToggleCard
           active={draft.dicePolicy === "real_allowed"}
           onClick={() => patch({ dicePolicy: "real_allowed" })}
-          label={t("Real dice allowed")}
-          hint={gates.solo ? t("Roll at your desk and enter the numbers") : t("Players may opt in to rolling at the table")}
+          label={t("Physical dice allowed")}
+          hint={gates.solo ? t("You may also roll real dice at your desk and enter the numbers") : t("Players may also roll real dice and enter the numbers")}
         />
       </div>
     </div>

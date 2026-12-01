@@ -16,7 +16,8 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
 import { d20Expression, rollExpression } from "@/lib/dice";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts } from "@/lib/roll-parts";
+import { checkParts, type CheckSaid, forcedSaveParts, type RollParts, saidCheckParts, saveParts, type SaveSaid, sheetTarget } from "@/lib/roll-parts";
+import { rollSentence } from "@/lib/roll-words";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { withSpellCheckBonus } from "@/lib/dm/ar-ws-spell-check";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
@@ -78,19 +79,27 @@ export function checkCeiling(campaign: Campaign, stale: CharacterSheet, check: C
 
 // `turn`: the turn the caller holds, whose cards the check joins. Inside a GM
 // call the check joins the call's own turn whether or not one is handed in.
+// `said`: the check's words. What its site says of it in fields, where its
+// family has moved (issue #1064, src/lib/roll-parts.ts checkSaid), else the
+// sentence the site wrote. Either way the skill's or the ability's id is
+// written after them, as it always was ("Aria: Stealth to hide: stealth").
 export function rollCharacterCheck(
   campaign: Campaign,
   stale: CharacterSheet,
   check: CheckAsked,
-  detail: string,
+  said: string | CheckSaid,
   turn: DmTurn | null = null,
 ): CharacterCheck {
   const sheet = getSheetById(stale.id) ?? stale;
   const waits = heldDieWaits(sheet, check.dc);
   const resolved = resolveCheck(campaign, sheet, check, waits);
+  // A check said in fields is made into its parts from what a rule reads
+  // back of it: the skill or the ability the resolver says it is.
+  const worded = (base: RollParts) => (typeof said === "string" ? null : saidCheckParts(base, said, said.named ? sheetTarget(sheet) : null, true));
   if ("error" in resolved) {
     // An unknown skill: fall back to the plain ability, never to nothing.
-    const outcome = rollCard(campaign, turn, sheet.id, check.skill ? "skill_check" : "ability_check", `${detail}: ${check.skill ?? check.ability ?? "check"}`, d20Expression(0, check.advantage ?? "none"), null, undefined, checkParts(check));
+    const parts = worded(checkParts(check));
+    const outcome = rollCard(campaign, turn, sheet.id, check.skill ? "skill_check" : "ability_check", parts ? rollSentence({ parts }) : `${said}: ${check.skill ?? check.ability ?? "check"}`, d20Expression(0, check.advantage ?? "none"), null, undefined, parts ?? checkParts(check));
     return { total: outcome.total, expression: "1d20", notes: [resolved.error] };
   }
   if ("autoFail" in resolved) {
@@ -98,13 +107,13 @@ export function rollCharacterCheck(
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   const kind = check.skill ? "skill_check" : "ability_check";
+  const parts = worded(resolved.parts ?? checkParts(check));
   // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
   // they roll it, and a roll that falls short waits on what they hold.
   const outcome = rollCharacterD20(campaign, sheet, {
     kind,
     expression: resolved.expression,
-    detail: `${detail}: ${resolved.detail}`.slice(0, 120),
-    parts: resolved.parts,
+    ...(parts ? { parts } : { detail: `${said}: ${resolved.detail}`.slice(0, 120), parts: resolved.parts }),
     dc: check.dc ?? null,
     ...(check.advantage ? { advantage: check.advantage } : {}),
     settleHeldDie: waits,
@@ -114,8 +123,7 @@ export function rollCharacterCheck(
     characterId: sheet.id,
     requestedBy: "dm",
     kind,
-    detail: `${detail}: ${resolved.detail}`.slice(0, 120),
-    parts: resolved.parts,
+    ...(parts ? { parts } : { detail: `${said}: ${resolved.detail}`.slice(0, 120), parts: resolved.parts }),
     ...(check.dc ? { dc: check.dc } : {}),
     result: outcome,
     turn,
@@ -147,13 +155,15 @@ export function contestShift(campaignId: string, mine: ContestSide, theirs: Cont
 
 // A saving throw a feature makes the character roll outside any tool that
 // holds a DM turn (Relentless Rage inside the damage path, Indomitable's
-// reroll): the same resolver and the same record as a forced save.
+// reroll): the same resolver and the same record as a forced save. `said`:
+// the save's words in fields (src/lib/roll-parts.ts saveSaid); the character
+// is always named in front of them ("Aria: CON save, Relentless Rage").
 export function rollFeatureSave(
   campaign: Campaign,
   stale: CharacterSheet,
   ability: Ability,
   dc: number,
-  detail: string,
+  said: SaveSaid,
   against?: string,
 ): { success: boolean; total: number | null; notes: string[] } {
   const sheet = getSheetById(stale.id) ?? stale;
@@ -172,15 +182,16 @@ export function rollFeatureSave(
     return { success: false, total: null, notes: resolved.notes };
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
-  const said = `${sheet.name}: ${ability.toUpperCase()} save, ${detail}`.slice(0, 120);
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, detail: said, parts: resolved.parts, dc, settleHeldDie: waits });
+  // What a rule reads back of the save (its ability, what it resists), with
+  // how it is said beside them.
+  const parts = forcedSaveParts(resolved.parts ?? saveParts(ability), said, sheetTarget(sheet));
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, parts, dc, settleHeldDie: waits });
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: said,
-    parts: resolved.parts,
+    parts,
     dc,
     result: outcome,
   });

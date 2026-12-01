@@ -538,6 +538,43 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
 .check-die-body[data-rolling="loop"] {
   animation: check-d20-roll var(--check-run) var(--ease-drift) infinite;
 }
+/* A digital die on its roll card: the player's to pick up and throw
+   (src/components/dice/ThrowDie.tsx). The die lifts under the pointer, in
+   its well, which stays put; and the well empties while the die is in the
+   hand or on its way. */
+.throw-die-idle {
+  cursor: grab;
+}
+.throw-die-idle:active {
+  cursor: grabbing;
+}
+.throw-die .check-well > * {
+  transition:
+    opacity var(--dur-quick) var(--ease-settle),
+    translate var(--dur-quick) var(--ease-snap),
+    rotate var(--dur-quick) var(--ease-snap),
+    scale var(--dur-quick) var(--ease-snap);
+}
+.throw-die-out .check-well > * {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .throw-die-idle[data-throw-die="idle"]:hover .check-well > :not(.check-halo) {
+    translate: 0 -2px;
+    rotate: -6deg;
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .throw-die .check-well > * {
+    transition: none;
+  }
+  .throw-die-idle[data-throw-die="idle"]:hover .check-well > :not(.check-halo) {
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+}
 .check-face {
   animation: check-d20-face 110ms linear infinite;
 }

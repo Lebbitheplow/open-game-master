@@ -45,6 +45,7 @@ import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { withOpportunityTurn } from "@/lib/dm/opportunity-strike";
 import { publicDie } from "@/lib/dm/between-io";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { saveSaid } from "@/lib/roll-parts";
 import { currentActor, turnInHand } from "@/lib/dm/acting-party";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -528,7 +529,7 @@ export function swallowTurnEnd(campaign: Campaign, encounter: Encounter): string
         continue;
       }
       const when = turn === enemyId ? "on its own turn" : "this turn";
-      const roll = rollEnemySave(campaign.id, swallower, "con", regurgitate.dc, { record: { detail: `${swallower.displayName}: holding down what it swallowed (CON save)` } });
+      const roll = rollEnemySave(campaign.id, swallower, "con", regurgitate.dc, { record: { save: saveSaid("swallowed") } });
       if (roll.success) {
         lines.push(`${swallower.displayName} took ${amount} damage from inside ${when} and keeps it down (CON save ${roll.total} vs DC ${regurgitate.dc}).`);
         continue;

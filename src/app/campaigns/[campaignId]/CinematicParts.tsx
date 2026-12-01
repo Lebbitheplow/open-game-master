@@ -11,7 +11,9 @@ import type { CampaignMember } from "@/lib/campaign-types";
 import type { InputKind } from "@/lib/campaign-types";
 import { MODE_GLYPHS } from "@/app/campaigns/[campaignId]/sessionGlyphs";
 import { cn } from "@/lib/cn";
-import { campaignPlaceholder, characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { campaignPlaceholder, characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { enemyFace } from "@/lib/enemy-face-logic";
+import { sheetFormFace } from "@/lib/form-face-logic";
 import type { CampaignCover } from "@/lib/campaign-types";
 import type { CampaignMessage } from "@/lib/db/messages";
 import { recapParagraphs } from "@/lib/recap";
@@ -104,13 +106,14 @@ export function facesFor(
     const sheet = sheets.find((candidate) => candidate.id === entry.id);
     if (sheet) {
       // The gender too, so the cinematic table draws the face the Party tab,
-      // the board and the chronicle draw (src/lib/speaker-faces.ts).
-      return [sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })];
+      // the board and the chronicle draw (src/lib/speaker-faces.ts). The
+      // form they are in stands where the portrait would, as on the board.
+      return [sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })];
     }
     return [entry.kind === "npc" ? entry.face : null, npcPlaceholder(null, entry.name)];
   }
   const enemy = enemies?.find((candidate) => candidate.id === entry.id);
-  return [enemy ? monsterPlaceholder(enemy.type, { cr: enemy.cr, genre, seed: enemy.name, slug: enemy.slug, name: enemy.name, race: enemy.race, gender: enemy.gender }) : null];
+  return [enemy ? enemyFace(enemy, genre) : null];
 }
 
 // ---- the initiative ribbon along the top ----
@@ -276,7 +279,7 @@ export function PartyRail({
           >
             <span key={`pulse-${hp}`} className="cine-party-pulse" data-dir={dir} aria-hidden="true" />
             <TokenFace
-              candidates={[sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })]}
+              candidates={[sheetFormFace(sheet, genre) ?? sheet.portrait?.url, characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender, genre })]}
               name={sheet.name}
               className="cine-party-face"
             />

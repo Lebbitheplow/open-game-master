@@ -22,10 +22,11 @@ import { publishPersisted } from "@/lib/events";
 import type { CreatureHold } from "@/lib/bestiary/hold-text";
 import { instancesOf, packInstances, removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeCheckParts, namedUsed } from "@/lib/roll-parts";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -117,7 +118,7 @@ export function characterHoldEscape(campaign: Campaign, turn: DmTurn, sheet: Cha
     return { error: `${sheet.name} is held by nothing they can break free of.`, refused: "rules" };
   }
   spend();
-  const check = rollCharacterCheck(campaign, sheet, { ability: hold.check.ability, dc: hold.check.dc }, `${sheet.name}: ${hold.check.ability.toUpperCase()} check to break free of the ${hold.name}`, turn);
+  const check = rollCharacterCheck(campaign, sheet, { ability: hold.check.ability, dc: hold.check.dc }, checkSaid("break_free_the", { from: namedUsed(hold.name), named: true }), turn);
   const escaped = !check.autoFailed && check.total >= hold.check.dc;
   return {
     ok: true,
@@ -142,7 +143,7 @@ export function enemyHoldEscape(campaign: Campaign, turn: DmTurn, enemy: Encount
   spendEnemyAction(encounter, enemy.id);
   saveEncounter(encounter);
   const mod = Math.floor(((enemy.stats.abilities?.[hold.check.ability] ?? 10) - 10) / 2);
-  const total = dmRoll(campaign.id, turn, "ability_check", `${enemy.displayName}: ${hold.check.ability.toUpperCase()} check to break free of the ${hold.name}`, d20Expression(mod)).total;
+  const total = wordedDmRoll(campaign.id, turn, "ability_check", foeCheckParts(enemy, { ability: hold.check.ability }, checkSaid("break_free_the", { from: namedUsed(hold.name) })), d20Expression(mod)).total;
   const escaped = total >= hold.check.dc;
   return {
     ok: true,

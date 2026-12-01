@@ -93,6 +93,32 @@ await test("a standalone build carries the LICENSE", async () => {
   assert.ok(fs.existsSync(path.join(repo, "LICENSE")));
 });
 
+// LICENSE names this application alone, and the application carries no
+// other MIT notice: the code that once needed one has been written anew. A
+// copyright line that comes back to LICENSE, or a second license text on the
+// licenses page or in docs/LICENSES.md, fails here.
+await test("the application's license is its own", () => {
+  const read = (file) => fs.readFileSync(path.join(repo, file), "utf8");
+  const holders = read("LICENSE").split(/\r?\n/).filter((line) => /^Copyright \(c\)/.test(line));
+  assert.deepEqual(holders, ["Copyright (c) 2026 Kaleb Lutterman"]);
+  for (const file of ["src/app/licenses/page.tsx", "docs/LICENSES.md"]) {
+    assert.ok(!/Permission is hereby granted/.test(read(file).replace(/\s+/g, " ")), `${file} carries a license text of its own`);
+  }
+  assert.equal(read("src/app/licenses/page.tsx").match(/Copyright \(c\)/g)?.length, 1, "the licenses page shows one copyright line, the WorldForge code's");
+});
+
+// The WorldForge code is under the root LICENSE's own terms, and its
+// copyright line names its author in full, as the author asked. The
+// line ships on the licenses page for the same reason as the notice above.
+await test("the licenses page carries the WorldForge code's copyright line", () => {
+  const line = "Copyright (c) 2026 Albert Ng";
+  const page = fs.readFileSync(path.join(repo, "src/app/licenses/page.tsx"), "utf8");
+  const docs = fs.readFileSync(path.join(repo, "docs/LICENSES.md"), "utf8");
+  assert.ok(page.includes(line), `src/app/licenses/page.tsx lost: ${line}`);
+  assert.ok(docs.includes(line), `docs/LICENSES.md lost: ${line}`);
+  assert.ok(!/copyright \(c\) \d{4} Smoebo/i.test(docs), "docs/LICENSES.md names the handle where the notice wants the full name");
+});
+
 // The config asks git what is being built each time a dev server or a build
 // starts. Started from a process with no console (a background task), each
 // call opened a console window on Windows, and one whose parent was stopped

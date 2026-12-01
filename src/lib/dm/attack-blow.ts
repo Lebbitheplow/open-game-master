@@ -46,7 +46,7 @@ import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
 import { healCasterHalf, spellAttackRider } from "@/lib/dm/spell-attack-riders";
 import { untilTurnEnd } from "@/lib/dm/turn-end";
 import { textKey } from "@/lib/language/text-logic";
-import { swingUsed } from "@/lib/roll-parts";
+import { featureUsed, foeTarget, forcedSaveParts, saveParts, saveSaid, swingUsed } from "@/lib/roll-parts";
 import { brawlerUnarmed, CRUSHER_USED, GREAT_WEAPON_MASTER_READY, SLASHER_USED, TAVERN_GRAPPLE_READY } from "@/lib/srd/feat-combat";
 import { holdsFeat } from "@/lib/srd/feat-effects";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -355,7 +355,7 @@ function maneuverRiderSave(scene: SwingScene, rider: NonNullable<AttackRecord["m
       characterId: null,
       requestedBy: "dm",
       kind: "saving_throw",
-      detail: `${fresh.displayName}: ${rider.save.toUpperCase()} save vs ${rider.name}`,
+      parts: forcedSaveParts(saveParts(rider.save), saveSaid("vs", featureUsed(rider.name)), foeTarget(fresh)),
       dc: rider.dc,
       result: save.result,
       turn,

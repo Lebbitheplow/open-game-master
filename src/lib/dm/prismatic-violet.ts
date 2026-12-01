@@ -4,6 +4,7 @@
 // dispatcher: condition-tick.ts imports this, and the clock imports
 // condition-tick.ts, so pulling the dispatcher in here closes an import cycle.
 import type { Campaign } from "@/lib/db/campaigns";
+import { saveSaid } from "@/lib/roll-parts";
 import { closeStandInTurn, openStandInTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -49,7 +50,7 @@ export function violetRayTurnStart(campaign: Campaign, combatantIds: string[]): 
     for (const caster of casters) {
       const dc = spellSaveDcFor(caster, "Prismatic Spray") ?? 13;
       for (const enemy of held.filter((entry) => (entry.conditionMeta as ConditionMetaMap)[VIOLET_MARK]?.source === caster.id)) {
-        const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, resist: true, against: "blinded", record: { turn, detail: `${enemy.displayName}: WIS save against Prismatic Spray's violet ray` } });
+        const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, resist: true, against: "blinded", record: { turn, save: saveSaid("violet_ray", "Prismatic Spray") } });
         const cleared = withoutViolet(enemy.conditions, enemy.conditionMeta as ConditionMetaMap);
         patchEnemyConditions(enemy.id, cleared.conditions, cleared.meta);
         lines.push(
@@ -59,7 +60,7 @@ export function violetRayTurnStart(campaign: Campaign, combatantIds: string[]): 
         );
       }
       for (const sheet of heldSheets.filter((entry) => (entry.conditionMeta as ConditionMetaMap)[VIOLET_MARK]?.source === caster.id)) {
-        const save = rollCharacterSave(campaign, turn, sheet, "wis", dc, "WIS save against Prismatic Spray's violet ray", { magical: true });
+        const save = rollCharacterSave(campaign, turn, sheet, "wis", dc, saveSaid("violet_ray", "Prismatic Spray"), { magical: true });
         const cleared = withoutViolet(sheet.conditions, sheet.conditionMeta as ConditionMetaMap);
         // Audited: the turn that moved the pointer takes it back (#622).
         patchSheetAudited(

@@ -14,6 +14,7 @@
 // The text names no DC: it is 8 + proficiency + the holder's best modifier, as
 // every genre counter's save that names none (src/lib/srd/counter-rules.ts
 // counterSaveDc). The fear is the holder's ("of you") and lasts the round.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -47,7 +48,7 @@ export function genreBOnKill(campaign: Campaign, encounter: Encounter, fallen: E
         resist: bindsWorthResisting(["frightened"]),
         against: "frightened",
         origin: { ref: killer.id },
-        record: { detail: `${enemy.displayName}: WIS save against ${row.feature}` },
+        record: { save: saveSaid("against", featureUsed(row.feature)) },
       });
       const fresh = getEnemy(enemy.id) ?? enemy;
       if (save.success || immuneToCondition(fresh, "frightened")) {

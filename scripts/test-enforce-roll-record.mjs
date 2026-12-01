@@ -125,7 +125,10 @@ const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { entryDice, rollExpression } = await import("../src/lib/dice.ts");
 const { isHeldPark, parkHeldCall, registerNamedHeldRunner, runHeld, takeDecided } = await import("../src/lib/dm/held-call.ts");
 const { recordRoll, revealRolls } = await import("../src/lib/dm/roll-record.ts");
-const { attackParts, checkParts, rollPhysical, rollSkill, saveParts } = await import("../src/lib/roll-parts.ts");
+const { askedParts, attackParts, checkParts, checkSaid, namedUsed, rollPhysical, rollSkill, saidCheckParts, saveParts, saveSaid } = await import("../src/lib/roll-parts.ts");
+// A secret action's check as its site says it (src/lib/dm/pact-players.ts):
+// "Deception, in secret", in fields. The door takes no sentence.
+const inSecret = (skill) => saidCheckParts(checkParts({ skill }), checkSaid("in_secret"), null);
 const { dmRoll, rollCard, secretRoll } = await import("../src/lib/dm/roll-card.ts");
 const { rollCharacterCheck, rollFeatureSave } = await import("../src/lib/dm/contest-roll.ts");
 const { characterSave } = await import("../src/lib/dm/between-io.ts");
@@ -360,7 +363,7 @@ await test("a storyteller's secret roll, handed no turn, joins none: not the GM 
   const turn = newTurn();
   let rollId = "";
   runHeld(campaign(), turn, SPEC, () => {
-    rollId = secretRoll(world.campaignId, null, hero.id, "skill_check", "Deception, in secret", "1d20").rollId;
+    rollId = secretRoll(world.campaignId, null, hero.id, "skill_check", inSecret("deception"), "1d20").rollId;
     return {};
   });
   saveDmTurn(turn);
@@ -410,7 +413,7 @@ await test("a pet's save handed no turn is on the call's turn, once, and outside
   const summoned = await world.invoke("summon_pet", { characterId: hero.id, kind: "other", form: "wolf", name: "Patch" });
   assert.equal(summoned.ok, true, `refused: ${summoned.error}`);
   const owner = () => world.sheet(hero.id);
-  const save = (turn, source) => rollPetSave(campaign(), turn, owner(), owner().pets[0], { ability: "dex", dc: 10, magical: false, source });
+  const save = (turn, source) => rollPetSave(campaign(), turn, owner(), owner().pets[0], { ability: "dex", dc: 10, magical: false, said: saveSaid("vs", namedUsed(source)) });
   const turn = newTurn();
   const mark = rollMark();
   runHeld(campaign(), turn, SPEC, () => {
@@ -1747,7 +1750,7 @@ await test("the dice tray's roll and the GM's roll table's go through the door: 
 
 await test("a secret roll that comes out is sent again, whole and marked revealed, and is not recorded a second time", () => {
   const mark = rollMark();
-  const { rollId } = secretRoll(world.campaignId, null, hero.id, "skill_check", "Sleight of Hand, in secret", "1d20");
+  const { rollId } = secretRoll(world.campaignId, null, hero.id, "skill_check", inSecret("sleight_of_hand"), "1d20");
   const seq = lastSeq(world.campaignId);
   revealRolls([rollId, ""]);
   assert.deepEqual(rollsAfter(world.campaignId, mark).map((roll) => roll.id), [rollId], "the reveal stored a roll");
@@ -1936,8 +1939,10 @@ await test("a roll card keeps what its roll is while it waits and hands it to th
   };
   try {
     const card = await deal();
-    assert.deepEqual(card.parts, checkParts({ skill: "athletics" }), "the card does not keep what its roll is");
-    assert.deepEqual(landed(card).parts, { ...checkParts({ skill: "athletics" }), physical: true });
+    // A check asked for by name says its words in fields beside what a rule
+    // reads back of it (roll-parts.ts askedParts).
+    assert.deepEqual(card.parts, askedParts("skill_check", checkParts({ skill: "athletics" })), "the card does not keep what its roll is");
+    assert.deepEqual(landed(card).parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
     // A card dealt before cards kept their parts, landing now.
     const old = await deal();
     getDatabase().prepare("UPDATE pending_rolls SET parts_json = NULL WHERE id = ?").run(old.id);

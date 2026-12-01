@@ -80,60 +80,60 @@ and companions, following a secret story arc it regenerates as the campaign move
 <table>
 <tr>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/chats.webp" width="56"><br>
+<img src="public/assets/icons/glyph/tab-party.webp" width="56"><br>
 <b>The multiplayer table</b><br>
 <sub>Create a campaign, share an invite code, ready up in the lobby, and play in real time (SSE live updates) with a party lead who steers settings, rolls and turn order. Solo play runs the same engines.</sub>
 </td>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/text-model.webp" width="56"><br>
+<img src="public/assets/icons/glyph/ui-ai.webp" width="56"><br>
 <b>Your AI Game Master, your choice</b><br>
 <sub>A local model (llama.cpp, Ollama, LM Studio, vLLM; gpt-oss-20b on a 16 GB gaming card), an API key (OpenAI, OpenRouter, any OpenAI-compatible endpoint with tool calling), or a CLI agent subscription you already have: Codex or Grok Build, which also paint the pictures, Claude Code, opencode or Pi. Whichever narrates, it makes the creative calls and never states a roll or edits its own numbers.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/support.webp" width="56"><br>
+<img src="public/assets/icons/glyph/system-rules.webp" width="56"><br>
 <b>Server-enforced 5e rules</b><br>
 <sub>Initiative and action economy, server-resolved attacks and crits, spell slots and upcasting, the full condition table, short/long rests, AC and progression — all clamped and audit-logged.</sub>
 </td>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/story.webp" width="56"><br>
+<img src="public/assets/icons/glyph/tab-story.webp" width="56"><br>
 <b>Secret story arc &amp; maps</b><br>
 <sub>A hidden spine (premise, stakes, antagonist, ordered beats) refreshed as chapters close and editable a beat at a time, a live quest log, rolling-summary memory, and procedural fog-of-war battle maps.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/characters.webp" width="56"><br>
+<img src="public/assets/icons/glyph/tab-characters.webp" width="56"><br>
 <b>Characters &amp; companions</b><br>
 <sub>Structured SRD 5.1 sheets, 48 classes and 49 backgrounds, a guided creation wizard and level-up flow, and full AI companions with real sheets that auto-level with the party.</sub>
 </td>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/images.webp" width="56"><br>
+<img src="public/assets/icons/glyph/ui-paint.webp" width="56"><br>
 <b>Battle maps &amp; scene art</b><br>
 <sub>Optional ComfyUI, an OpenAI key, or the Codex or Grok Build agent that narrates paints character portraits, inline scene art and location maps; battle maps draw themselves with per-character line of sight. Missing? It fails soft to a placeholder.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/local-data.webp" width="56"><br>
+<img src="public/assets/icons/glyph/ui-lock.webp" width="56"><br>
 <b>On-device &amp; encrypted</b><br>
 <sub>All state lives in a local SQLite database, encrypted at rest. No accounts in the cloud, no telemetry — username/password auth (optional Discord), with an admin panel and undoable audit log.</sub>
 </td>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/chats.webp" width="56"><br>
+<img src="public/assets/icons/glyph/tab-session.webp" width="56"><br>
 <b>Session tools</b><br>
 <sub>Live voice chat with proximity rules and side rooms, dynamic ambience and music, private whispers and side chats, a 3D dice tray plus physical and Pixels Bluetooth dice, TTS narration, push-to-talk, and an installable PWA layout.</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/support.webp" width="56"><br>
+<img src="public/assets/icons/glyph/tab-dm.webp" width="56"><br>
 <b>Run the table yourself</b><br>
 <sub>A human-GM mode where a person narrates (usually over the voice chat) and the app keeps sheets, dice, maps and the record straight, with a GM console, story-beat capture, and an assisted mode that delegates monsters, read-alouds or a covered absence to the AI.</sub>
 </td>
 <td width="50%" valign="top" align="center">
-<img src="public/sidebar-icons/story.webp" width="56"><br>
+<img src="public/assets/icons/glyph/system-world.webp" width="56"><br>
 <b>Workshop prep space</b><br>
 <sub>Author maps in a graphical terrain editor, bosses with derived CR, NPCs, encounters, classes and subclasses of your own, roll tables, lore and storyboards outside any campaign, then import them into new campaigns; workshops, campaigns, characters and individual assets all clone.</sub>
 </td>
@@ -242,7 +242,7 @@ The documents below are the server's own reference.
 - **Pictures, voice and sound**
   - [Setting up pictures, narration and dictation](docs/media-setup.md): ComfyUI, an OpenAI key, Kokoro, Whisper
   - [Image generation](docs/image-generation.md): the image models, measured hardware, AMD GPUs
-  - [Voice chat and real dice](docs/voice-and-dice.md): live voice with turn-taking and proximity, physical and Pixels dice
+  - [Voice chat and dice](docs/voice-and-dice.md): live voice with turn-taking and proximity; server, digital and physical dice, Pixels Bluetooth dice
 - **Running a server**
   - [Settings, admin panel and sign-in](docs/server-admin.md): which setting wins, the admin panel, Discord sign-in
   - [Configuration reference](docs/configuration.md): every environment variable, phones, sharing a server, ambience
@@ -297,8 +297,20 @@ references an existing setting is an unofficial fan work with no affiliation wit
 or endorsement from that setting's rights holders, and the app labels it as such
 wherever it appears. Only original works are bundled in this repository.
 
-- The workshop's WorldForge tool is ported from WorldForge, Smoebo's
-  world-building app, with their permission. What came from it is listed in
+**The license covers the code, not the project's hosted services.** The apps'
+named share addresses, room codes, voice relay and assistant links go through a
+small broker on the project's own Cloudflare account. That account is kept for
+the project's own releases, which sign their requests with a key the source does
+not hold. A fork is welcome to all of the code and runs those services itself:
+deploy [workers/tunnel-broker](workers/tunnel-broker) and
+[workers/j-redirector](workers/j-redirector) on your own Cloudflare account, and
+point your build at them (`ODM_ICE_BROKER_URL` for the server, the broker
+address in the apps' `src/shared/broker.ts`, and the invite link domain in
+`src/lib/share-link.ts`).
+
+- The workshop's WorldForge tool is ported from WorldForge, the world-building
+  app by Albert Ng (Smoebo), who licenses that code under MIT with the rest of
+  the application. What came from it is listed in
   [docs/LICENSES.md](docs/LICENSES.md).
 - Game rules data derives from the System Reference Document 5.1 by Wizards of the
   Coast LLC, licensed under CC-BY-4.0. See [docs/LICENSES.md](docs/LICENSES.md).

@@ -33,8 +33,8 @@ import { HELPED, HELP_FOR_A_CHECK } from "@/lib/dm/help-logic";
 
 export type FamiliarWork = "familiar" | "familiar_help" | "juggernaut";
 
-const FAMILIAR = "Clockwork Familiar";
-const JUGGERNAUT = "The Great Work Walks";
+export const FAMILIAR = "Clockwork Familiar";
+export const JUGGERNAUT = "The Great Work Walks";
 const ABILITIES = { str: 8, dex: 14, con: 12, int: 6, wis: 10, cha: 3 };
 const BASE = { type: "construct", cr: 0, speed: 30, abilities: ABILITIES, immune: "poison, psychic", conditionImmune: "charmed, exhaustion, frightened, poisoned" };
 

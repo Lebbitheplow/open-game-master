@@ -400,6 +400,11 @@ export const SERVER_FEATURES = {
   // `aboard`): what lies on its deck comes along. An older host drops it
   // unread and leaves the deck's things behind, so the field stays hidden.
   carriedDeck: true,
+  // "By roll type" in the dice picker (who rolls your dice): `diceRolls` on
+  // PATCH members/me, which an older host drops unread while taking the two
+  // flags sent beside it. The picker offers its three kinds of dice there
+  // and no choice by roll type.
+  diceByRollType: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

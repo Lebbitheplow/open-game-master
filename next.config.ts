@@ -1,12 +1,10 @@
 import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
 
-// Extra hostnames/IPs allowed to reach the dev server (e.g. a phone on your
-// tailnet). Comma-separated, set in .env.local: ALLOWED_DEV_ORIGINS=ip1,host2
-const extraDevOrigins = (process.env.ALLOWED_DEV_ORIGINS || "")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// Other machines let into the dev server, beside this one: the host names or
+// addresses in ALLOWED_DEV_ORIGINS, separated by commas (a phone on the same
+// network, say). Empty entries are dropped.
+const extraDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "").split(",").flatMap((host) => host.trim() || []);
 
 // The Docker image builds with output: "standalone" so the runtime stage needs
 // no node_modules. It is gated behind DOCKER_BUILD because "next start" refuses

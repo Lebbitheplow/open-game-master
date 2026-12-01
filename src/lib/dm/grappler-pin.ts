@@ -17,6 +17,7 @@ import { publishPersisted } from "@/lib/events";
 import { enemyContestTag, rollEnemyContest } from "@/lib/dm/action-common";
 import { removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { contestShift, rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid, foeTarget } from "@/lib/roll-parts";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { swallowCoverError } from "@/lib/dm/swallow";
@@ -87,15 +88,15 @@ export function pin(
   spend();
   // "Make another grapple check": the grappler's Athletics against the
   // creature's better of Athletics and Acrobatics; a tie leaves it unpinned.
-  const mine = rollCharacterCheck(campaign, sheet, { skill: "athletics" }, `${sheet.name}: Athletics to pin ${enemy.displayName}`, turn);
-  const rolledTheirs = rollEnemyContest(campaign, turn, enemy, "either", `${enemy.displayName}: contest against the pin`);
+  const mine = rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid("pin", { of: foeTarget(enemy), named: true }), turn);
+  const rolledTheirs = rollEnemyContest(campaign, turn, enemy, "either", checkSaid("against_pin"));
   // A Chronal Shift a watch stop armed for either side (contest-roll.ts).
   const settled = mine.autoFailed
     ? { mine: mine.total, theirs: rolledTheirs }
     : contestShift(
         campaign.id,
-        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill: "athletics" }, `${sheet.name}: Athletics to pin ${enemy.displayName}, rolled again`, turn).total },
-        { tag: enemyContestTag(enemy), total: rolledTheirs, again: () => rollEnemyContest(campaign, turn, enemy, "either", `${enemy.displayName}: contest against the pin, rolled again`) },
+        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid("pin", { of: foeTarget(enemy), named: true, again: true }), turn).total },
+        { tag: enemyContestTag(enemy), total: rolledTheirs, again: () => rollEnemyContest(campaign, turn, enemy, "either", checkSaid("against_pin", { again: true })) },
         (a, b) => a > b,
       );
   const theirs = settled.theirs;

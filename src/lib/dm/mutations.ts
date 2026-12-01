@@ -89,6 +89,7 @@ import { copyCost, learnProblem, scrollCopyDc, scrollHolding, withoutOneScroll }
 import { rollScrollCopy } from "@/lib/dm/scroll-copy";
 import { getAuditPreImage, listAuditForTurn, listAuditSince } from "@/lib/db/sheet-audit";
 import { autoLevelCompanion } from "@/lib/dm/companion-tools";
+import { afterLevelUp } from "@/lib/dm/level-up-followers";
 import {
   describeExhaustion,
   effectiveMaxHp,
@@ -880,7 +881,7 @@ function dmMutation(
         if (sheet.isCompanion) {
           const leveled = autoLevelCompanion(campaign, sheet.id);
           if (leveled) {
-            companionLevelUps.push(leveled);
+            companionLevelUps.push(leveled, ...afterLevelUp(campaign, sheet.id));
           }
           continue;
         }

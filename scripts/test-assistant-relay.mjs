@@ -85,6 +85,7 @@ await test("a device world registers its shared address with its own key and sec
   assert.equal(broker.calls[0].method, "PUT");
   assert.equal(broker.calls[0].url, `https://broker.test/world/${state.key}`);
   assert.equal(broker.calls[0].headers["x-world-secret"], state.secret);
+  assert.equal("x-build-signature" in broker.calls[0].headers, false, "a build with no key signs nothing");
   assert.deepEqual(broker.calls[0].body, { url: PLAY, instanceId: getInstanceId() });
   assert.equal(assistantRelayUrl(), `https://agents.opengamemaster.com/w/${state.key}`);
   assert.equal(await syncAssistantRelay(2000, broker.fetchImpl), "none");
@@ -119,6 +120,30 @@ await test("an unreachable broker is asked again ten minutes later, not every ti
   resetGate();
   saveGlobalConfig({ publicUrl: "https://third.trycloudflare.com" });
   assert.equal(await syncAssistantRelay(20 * 60 * 1000, thrown), "failed");
+});
+
+await test("one of the project's builds signs what it registers and what it drops", async () => {
+  // The broker's own check reads the header (workers/tunnel-broker), so a
+  // server that signs the wrong method or path fails here, not in the field.
+  const { buildOf } = await import("../workers/tunnel-broker/src/signature.js");
+  const key = `apps1.${"a1".repeat(32)}`;
+  const verify = (call) =>
+    buildOf(new Request(call.url, { method: call.method, headers: call.headers }), { CLIENT_KEYS: key });
+  process.env.ODM_BROKER_KEY = key;
+  try {
+    resetGate();
+    const broker = fakeBroker();
+    saveGlobalConfig({ publicUrl: "https://signed-one.trycloudflare.com" });
+    assert.equal(await syncAssistantRelay(40 * 60 * 1000, broker.fetchImpl), "register");
+    assert.deepEqual(await verify(broker.calls[0]), { id: "apps1", scope: "" });
+    assert.equal(broker.calls[0].headers["x-world-secret"].length >= 32, true, "the claim still travels with it");
+    saveGlobalConfig({ publicUrl: "" });
+    assert.equal(await syncAssistantRelay(41 * 60 * 1000, broker.fetchImpl), "drop");
+    assert.equal(broker.calls[1].method, "DELETE");
+    assert.deepEqual(await verify(broker.calls[1]), { id: "apps1", scope: "" });
+  } finally {
+    delete process.env.ODM_BROKER_KEY;
+  }
 });
 
 removeTempDir(dir);

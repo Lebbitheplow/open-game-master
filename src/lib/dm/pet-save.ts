@@ -19,6 +19,7 @@
 // failed save's condition is laid on the pet as on a character
 // (pet-condition-lay.ts) and ends on the pet's clock (pet-conditions.ts).
 
+import { actionUsed, effectUsed, foeTarget, keptTarget, namedUsed, saveSaid, type SaveSaid } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -84,7 +85,9 @@ export function areaOnPets(input: {
   halfOnSave: boolean;
   blast: DamagePart[];
   magical: boolean;
-  source: string;
+  // What the area's save says of itself (src/lib/roll-parts.ts saveSaid):
+  // each pet is named in front of it.
+  said: SaveSaid;
   lays?: AreaLays;
   // The spell the area is, when it is one: its rules for whom it passes over.
   spell?: string;
@@ -110,7 +113,7 @@ export function areaOnPets(input: {
     if (spared) {
       return { pet: pet.name, success: true, damage: 0, spared };
     }
-    const save = rollPetSave(input.campaign, input.turn, owner, pet, { ability: input.ability, dc: input.dc, magical: input.magical, source: input.source });
+    const save = rollPetSave(input.campaign, input.turn, owner, pet, { ability: input.ability, dc: input.dc, magical: input.magical, said: input.said });
     const share = petDamageShare({ saved: save.success, halfOnSave: input.halfOnSave, ability: input.ability, evasion: save.evasion });
     const parts = partsTaken(input.blast, share).filter((part) => part.amount > 0);
     const hurt = parts.length ? hurtPet(input.campaign, owner, pet, { parts, magical: input.magical }) : null;
@@ -231,7 +234,13 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     return { ok: true, target, source, ...castToNoEffect(ward) };
   }
   const magical = Boolean(use?.magical) || Boolean(args.spell);
-  const save = rollPetSave(campaign, turn, owner, pet, { ability, dc, magical, source });
+  // The save's words, as a character's are in the same tool
+  // (cast-at-player.ts): a GM's own name for the source, the creature's use
+  // as its own, or the engine's name for what nobody named.
+  const typedSource = args.source?.trim();
+  const usedBy = !typedSource && args.source === undefined ? use : null;
+  const said = saveSaid("vs", typedSource ? namedUsed(typedSource) : usedBy ? actionUsed({ name: usedBy.name }) : effectUsed("the_effect"), { of: usedBy ? foeTarget(usedBy.enemy) : null });
+  const save = rollPetSave(campaign, turn, owner, pet, { ability, dc, magical, said });
   const base: Record<string, unknown> = {
     ok: true,
     target,
@@ -247,7 +256,7 @@ export function castAtPet(campaign: Campaign, turn: DmTurn, args: CastAtPetArgs,
     // A hazard with no creature behind it is the roll of the source the GM
     // named, else of its spell, else the GM's own dice (cast-at-player.ts).
     const caster = use ? enemyAttacker(use.enemy) : castSource(args.source, castName);
-    const outcome = castDamage(campaign, turn, caster, castName, { name: pet.name }, { dice: damage, type: damageType });
+    const outcome = castDamage(campaign, turn, caster, castName, keptTarget("pet", pet), { dice: damage, type: damageType });
     // A creature's effect of two types: each share meets the pet's defenses
     // on its own (src/lib/dm/cast-at-player.ts does the same for a character).
     const secondType = byBlock ? use?.secondType : undefined;

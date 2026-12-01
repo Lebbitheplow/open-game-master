@@ -11,6 +11,7 @@
 // Before this every one of them fell to use_reaction's last branch: the
 // reaction was spent and the effect was "resolved from its own text".
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { bothBonded, teleportBeside } from "@/lib/dm/protective-bond";
 import { SOUL_TRINKET, gainTrinket } from "@/lib/dm/mt-mr-trinkets";
 import { rollSurge } from "@/lib/dm/mt-fb-wild-surge";
@@ -851,7 +852,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       const save = rollEnemySave(ctx.campaign.id, enemy, does.save.ability, dc, {
         magical: true,
         origin: { ref: holder.id },
-        record: { turn: ctx.turn, detail: `${enemy.displayName}: ${does.save.ability.toUpperCase()} save against ${reaction.name}` },
+        record: { turn: ctx.turn, save: saveSaid("against", featureUsed(reaction.name)) },
       });
       const amount = save.success ? Math.floor(dealt / 2) : dealt;
       const out: Record<string, unknown> = { dealt, save: `${save.total ?? "failed"} vs DC ${dc}`, amount };
@@ -918,7 +919,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
           magical: true,
           // A DEX save takes the cover between the feature's holder and it.
           origin: { ref: holder.id },
-          record: { turn: ctx.turn, detail: `${enemy.displayName}: ${does.save.ability.toUpperCase()} save against ${reaction.name}` },
+          record: { turn: ctx.turn, save: saveSaid("against", featureUsed(reaction.name)) },
         });
         out.save = `${save.total ?? "failed"} vs DC ${dc}`;
         if (save.success && !does.save.damageRegardless) {
@@ -1054,7 +1055,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
         resist: bindsWorthResisting([condition]),
         against: condition,
         origin: { ref: ctx.sheet.id },
-        record: { turn: ctx.turn, detail: `${enemy.displayName}: ${does.save.toUpperCase()} save against ${reaction.name}` },
+        record: { turn: ctx.turn, save: saveSaid("against", featureUsed(reaction.name)) },
       });
       if (save.success) {
         return { applied: `${enemy.displayName} resists (${does.save.toUpperCase()} ${save.total} vs DC ${dc}).` };
@@ -1165,7 +1166,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
           resist: bindsWorthResisting(["charmed"]),
           against: "charmed",
           origin: { ref: ctx.sheet.id },
-          record: { turn: ctx.turn, detail: `${attacker.displayName}: ${does.save.ability.toUpperCase()} save against ${reaction.name}` },
+          record: { turn: ctx.turn, save: saveSaid("against", featureUsed(reaction.name)) },
         });
         if (save.success) {
           // A character on the foes' side takes it on their sheet (patchEnemyConditions).

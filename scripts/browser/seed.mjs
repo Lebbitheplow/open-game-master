@@ -1249,6 +1249,164 @@ const enemyTurns = {};
   }
 }
 
+// A person's horror table in a fight with a monster the genre presents as a
+// person, per viewport: The Good Doctor fights as a werewolf and his token is
+// a person until the GM reveals him (reveal_enemy).
+const revealTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Reveal Table (${viewport})`,
+      description: "A horror table whose doctor is not what he seems.",
+      theme: "horror",
+      maxPlayers: 6,
+      startingLevel: 5,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human", genre: "horror" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the reveal table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 5, heroInput({ name: "Wren Hale", class: "fighter", level: 5 }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "werewolf", name: "The Good Doctor", race: "human", gender: "male" }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the reveal table's fight did not start: ${started.error}`);
+    }
+    revealTables[viewport] = { id: table.id, doctor: "The Good Doctor" };
+  }
+}
+
+// A person's horror table in a fight with a villain planned ahead in the
+// Cast, per viewport: Sister Anne has a stat block to fight with and a face
+// painted for her, and the table has neither met her nor heard her name. The
+// face stands in for one the image model painted: a picture the tree
+// already ships, so the scenario needs no image backend.
+const castPortraitTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const npcs = await import("../../src/lib/db/npcs.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { normalizeNpcDraft } = await import("../../src/lib/npcs/forge.ts");
+  // A Cast portrait is a path under /uploads (src/lib/uploads.ts), so the
+  // stand-in is copied to where a painted or uploaded face is kept.
+  const portrait = "/uploads/seeded-cast-portrait.webp";
+  const publicDir = path.resolve(import.meta.dirname, "../../public");
+  fs.mkdirSync(path.join(publicDir, "uploads"), { recursive: true });
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-priest.webp"), path.join(publicDir, portrait));
+  // A second person, registered through the AI GM's own door (upsertNpc: a
+  // name and a look, no stat block) and fielded under his name.
+  const namedPortrait = "/uploads/seeded-cast-portrait-named.webp";
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-cult-elder.webp"), path.join(publicDir, namedPortrait));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Cast Portrait Table (${viewport})`,
+      description: "A horror table whose sister was painted before the fight.",
+      theme: "horror",
+      maxPlayers: 6,
+      startingLevel: 8,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human", genre: "horror" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the cast portrait table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 8, heroInput({ name: "Wren Hale", class: "fighter", level: 8 }));
+    const draft = normalizeNpcDraft({ name: "Sister Anne", attitude: "hostile", statBlock: "werewolf", race: "elf", gender: "Female" });
+    if (!("draft" in draft)) {
+      throw new Error(`the cast portrait table's villain was refused: ${draft.error}`);
+    }
+    const anne = npcs.createNpcFromDraft(table.id, draft.draft);
+    npcs.setNpcPortrait(anne.id, portrait);
+    const malk = npcs.upsertNpc({ campaignId: table.id, name: "Brother Malk", attitude: "hostile", race: "human", gender: "Male" });
+    npcs.setNpcPortrait(malk.id, namedPortrait);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "Sister Anne" }, { monster: "cultist", name: "Brother Malk" }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the cast portrait table's fight did not start: ${started.error}`);
+    }
+    const fielded = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id);
+    const enemy = fielded.find((entry) => entry.npcId === anne.id);
+    if (!enemy) {
+      throw new Error("Sister Anne did not join the fight as her Cast record");
+    }
+    const named = fielded.find((entry) => entry.npcId === malk.id);
+    if (!named) {
+      throw new Error("Brother Malk, fielded under his name, did not join the fight as his Cast record");
+    }
+    castPortraitTables[viewport] = { id: table.id, name: "Sister Anne", npcId: anne.id, enemyId: enemy.id, portrait, namedEnemyId: named.id, namedPortrait };
+  }
+}
+
+// A person's table in a fight where two combatants are in another form, per
+// viewport: a druid with a portrait of her own who went into the fight as a
+// wolf (Wild Shape), and an ogre a Polymorph turned into a goat. The ogre's
+// swap is the two writes the cast makes on a failed save
+// (src/lib/dm/enemy-polymorph.ts), so the seed rolls no save and holds no
+// turn. The portrait stands in for an uploaded one, as the Cast's does above.
+const formTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { writeEnemyForm } = await import("../../src/lib/db/enemy-form.ts");
+  const { beastEnemyStats } = await import("../../src/lib/dm/enemy-polymorph-logic.ts");
+  const { layOnEnemy } = await import("../../src/lib/dm/spell-riders.ts");
+  const { findBeastForm } = await import("../../src/lib/srd/beast-forms.ts");
+  const portrait = "/uploads/seeded-druid-portrait.webp";
+  const publicDir = path.resolve(import.meta.dirname, "../../public");
+  fs.mkdirSync(path.join(publicDir, "uploads"), { recursive: true });
+  fs.copyFileSync(path.join(publicDir, "assets/placeholders/npc/horror-priest.webp"), path.join(publicDir, portrait));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Form Table (${viewport})`,
+      description: "A table whose druid fights as a wolf and whose ogre was turned into a goat.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 4,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the form table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const druid = sheets.createSheet(table.id, player.id, 4, heroInput({ name: "Wren Hale", class: "druid", level: 4, portrait: { url: portrait } }));
+    // A second hero, so one ogre is within the party's budget.
+    sheets.createSheet(table.id, world.owner.id, 4, heroInput({ name: "Kell Brand", class: "fighter", level: 4 }));
+    const gm = { kind: "human", userId: world.owner.id };
+    const shaped = await invokeEngine(campaigns.getCampaignById(table.id), gm, {
+      name: "use_resource",
+      args: { characterId: druid.id, resource: "Wild Shape", form: "wolf" },
+    });
+    if (!shaped.ok) {
+      throw new Error(`the form table's druid did not take the wolf's shape: ${shaped.error}`);
+    }
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), gm, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "ogre" }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the form table's fight did not start: ${started.error}`);
+    }
+    const [ogre] = encounterRows.listEnemies(encounterRows.getActiveEncounter(table.id).id);
+    writeEnemyForm(ogre.id, beastEnemyStats(findBeastForm("goat"), ogre.stats, "Polymorph", { ac: ogre.ac, maxHp: ogre.maxHp, currentHp: ogre.currentHp }));
+    if (!layOnEnemy(ogre.id, [["polymorphed", { rounds: 600, spell: "Polymorph" }]]).length) {
+      throw new Error("the form table's ogre did not take the polymorphed condition");
+    }
+    formTables[viewport] = { id: table.id, druidId: druid.id, enemyId: ogre.id, portrait };
+  }
+}
+
 // A person's table in a fight, per viewport (issue #621): one goblin on an
 // open board, its action unspent, for the Monster Hand's Dash, Disengage
 // and Dodge cards and the roster's "N ft left · Dashed".
@@ -2888,6 +3046,30 @@ for (const viewport of ["desktop", "phone"]) {
   portentTables[viewport] = { id: table.id, hero: hero.id };
 }
 
+// Who rolls a player's dice (src/lib/dice/held-rolls.ts): a table the player
+// runs, the lead's fighter on the server's dice until the scenario chooses
+// otherwise in the dice picker.
+const DIGITAL_DICE_TITLE = "Dice in Hand";
+const digitalDiceTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(player.id, {
+    title: `${DIGITAL_DICE_TITLE} (${viewport})`,
+    description: "A gate that will not lift.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human", dicePolicy: "real_allowed" },
+  });
+  const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in seated) {
+    throw new Error(`could not seat the lead at the dice table: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Brakka Stone", class: "fighter", level: 3 }));
+  digitalDiceTables[viewport] = { id: table.id, hero: hero.id };
+}
+
 // Watching a fight for Portent (src/lib/dm/foresight.ts): a table the AI GM
 // runs with the player steering, in a fight with one goblin, where the lead's
 // Divination wizard holds two numbers. The stops come in the AI's turns, so
@@ -4491,6 +4673,30 @@ const bench2Titles = {};
     turnOf(table, maren.id);
     bench2.mountCard[viewport] = { id: table.id, rider: maps.getTokenByRef(board.id, maren.id).id, steed: { id: steed.id, name: steed.name } };
   }
+  // autofail-line (153): a human on an unlit board, asked by the AI GM for a
+  // Perception check by sight, fails it with no dice, and the engine's own
+  // line says so where the card would have been. One table per viewport.
+  bench2.autofail = {};
+  for (const viewport of ["desktop", "phone"]) {
+    const table = tableFor(`Dark Peek Table (${viewport})`, world.owner, player);
+    const wren = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Wren Ashby", class: "fighter", race: "human", level: 5, maxHp: 44 }));
+    const { board, rows, place } = await fightAt(table, world.owner, [{ monster: "goblin", count: 1 }]);
+    [[wren.id, -2, 0], [named(rows, "goblin").id, 5, 0]].forEach(([refId, dx, dy]) => place(refId, dx, dy));
+    maps.setBattleMapOutdoors(board.id, false);
+    getDatabase().prepare(`UPDATE battle_maps SET ambient = 'dark', lights_json = '[]', zones_json = '[]' WHERE id = ?`).run(board.id);
+    for (const token of maps.listTokens(board.id)) {
+      maps.setTokenLight(token.id, 0);
+    }
+    const { clearLitTilesCache } = await import("../../src/lib/battlemap/lit-cache.ts");
+    clearLitTilesCache();
+    turnOf(table, wren.id);
+    const turn = createDmTurn(table.id, [], "ai");
+    const peek = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "ai", turnId: turn.id }, { name: "request_roll", args: { characterId: wren.id, kind: "skill_check", skill: "perception", by: "sight", difficulty: "moderate", reason: "the chamber past the gap" } });
+    if (!peek.ok || !(peek.result?.autoFailed ?? peek.autoFailed)) {
+      throw new Error(`Wren's look in the dark did not fail outright: ${JSON.stringify(peek).slice(0, 300)}`);
+    }
+    bench2.autofail[viewport] = { id: table.id, name: wren.name };
+  }
   // hand-share (140): the turn of a companion the lead commands, on the
   // lead's own board. On a short board the turn's heading gives way, and the
   // plate still has to say whose stats it shows.
@@ -4795,6 +5001,7 @@ const ids = {
   skippedTables,
   attractionTables,
   portentTables,
+  digitalDiceTables,
   watchTables,
   starTables,
   heldTurnTables,
@@ -4866,6 +5073,9 @@ const ids = {
   longOpening,
   fightInBuilding,
   enemyTurns,
+  revealTables,
+  castPortraitTables,
+  formTables,
   enemyMoves,
   levelTableId: levelTable.id,
   secretsTableId: secretsTable.id,
@@ -4938,6 +5148,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(skippedTables).map(([viewport, table]) => [table.id, `${SKIPPED_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(attractionTables).map(([viewport, table]) => [table.id, `${ATTRACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(portentTables).map(([viewport, table]) => [table.id, `${PORTENT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(digitalDiceTables).map(([viewport, table]) => [table.id, `${DIGITAL_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(watchTables).map(([viewport, table]) => [table.id, `${WATCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(starTables).map(([viewport, table]) => [table.id, `${STAR_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(heldTurnTables).map(([viewport, table]) => [table.id, `${HELD_TURN_TITLE} (${viewport})`])),
@@ -4974,6 +5185,9 @@ const ids = {
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyMoves).map(([viewport, table]) => [table.id, `Enemy Moves Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(dominate).flatMap(([viewport, table]) => [[table.id, `Dominate Table (${viewport})`], [table.heldId, `Held Table (${viewport})`]])),
   },

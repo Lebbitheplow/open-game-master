@@ -27,6 +27,7 @@
 // that is accepted and writes nothing as dead.
 //
 // Before this each spent its use and handed its sentence back.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
@@ -88,7 +89,7 @@ function save(ctx: SpendContext, enemy: EncounterEnemy, ability: "wis" | "cha", 
     resist: against ? bindsWorthResisting([against]) : true,
     ...(against ? { against } : {}),
     origin: { ref: ctx.sheet.id },
-    record: { turn: ctx.turn ?? undefined, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${ctx.spend.name}` },
+    record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) },
   });
 }
 

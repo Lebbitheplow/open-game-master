@@ -16,7 +16,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { getSheetById } from "@/lib/db/sheets";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castParts, keptTarget, saveSaid, zoneUsed } from "@/lib/roll-parts";
 import type { SpellZone } from "@/lib/battlemap/zones";
 import type { ZoneMoment, ZoneRow, ZoneTrigger } from "@/lib/battlemap/zones-spells";
 import { instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -26,7 +26,7 @@ import { layPetCondition } from "@/lib/dm/pet-condition-lay";
 import { petDamageShare } from "@/lib/dm/pet-save-logic";
 import { rollPetSave } from "@/lib/dm/pet-save-roll";
 import { hurtPet } from "@/lib/dm/pet-tools";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { textKey } from "@/lib/language/text-logic";
 import type { SheetPet } from "@/lib/schemas/sheet";
 
@@ -104,13 +104,13 @@ function strikePet(campaign: Campaign, ownerId: string, name: string, strike: Pe
   }
   const lines: string[] = [];
   const immune = strike.immune([pet.immune ?? "", ...petrifiedImmunities(pet.conditions ?? [])].join(", "));
-  const save = !crushing && trigger.save && !immune ? rollPetSave(campaign, null, owner, pet, { ability: trigger.save, dc, magical: !row.mundane, source: zone.spell }) : null;
+  const save = !crushing && trigger.save && !immune ? rollPetSave(campaign, null, owner, pet, { ability: trigger.save, dc, magical: !row.mundane, said: saveSaid("vs", zoneUsed(zone, row)) }) : null;
   const failed = crushing || (trigger.save ? !immune && !save?.success : true);
   if (trigger.save && !crushing) {
     lines.push(`${pet.name} ${failed ? "fails" : "makes"} its ${trigger.save.toUpperCase()} save against ${zone.spell} (DC ${dc}).`);
   }
   if (dice && (failed || (trigger.half && !trigger.damageOnFail))) {
-    const rolled = rollCard(campaign, null, null, "damage", rollAgainst(zone.spell, pet.name), dice, strike.by).total;
+    const rolled = wordedCard(campaign, null, null, "damage", castParts(zoneUsed(zone, row), keptTarget("pet", pet)), dice, strike.by).total;
     const share = trigger.save && !crushing
       ? petDamageShare({ saved: !failed, halfOnSave: Boolean(trigger.half && !trigger.damageOnFail), ability: trigger.save, evasion: save?.evasion ?? false })
       : "full";

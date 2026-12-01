@@ -43,6 +43,83 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
   return Boolean(since) && typeof record.createdAt === "string" && record.createdAt < (since as string);
 }
 
+// A saving throw's own words name creatures too (src/lib/roll-parts.ts
+// RollSave): who rolls it (`who`) and whose effect it is against (`of`).
+// Each is hidden as a target is. How it is said (`say`) is the id of one of
+// the engine's sentences, and stays whatever a creature is called. What
+// forces it (`from`) is read as any text is, since a GM may have named it
+// in words that name a creature ("Bandit's poisoned dart"); it never opens
+// the save's sentence, so a name replaced at its start is in lower case
+// there, as it was when the sentence itself was read. A check's own words
+// (RollCheck) name creatures in the same places and are read the same way.
+function isSaid(key: string, value: unknown): value is Record<string, unknown> {
+  return (key === "save" || key === "check") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
+}
+// Some of a check's sentences open with what they name (roll-words.ts
+// CHECK_WORDS: `named`, a scene's check under the GM's own title, and a
+// feature's check under the feature's name, `rerolled`, `feature` and
+// `feature_advantage`), so there `from` does open the English words where
+// nobody is named in front, and keeps its capital, as the stored sentence
+// did. Another language may put a word before it ("relance de ..."), and
+// reads the same capital there. No save has such a sentence.
+const SOURCE_OPENS: ReadonlySet<unknown> = new Set(["named", "rerolled", "feature", "feature_advantage"]);
+function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown): Record<string, unknown> {
+  const opens = field === "check" && SOURCE_OPENS.has(save.say) && !save.who;
+  return Object.fromEntries(
+    Object.entries(save).map(([key, inner]) => [
+      key,
+      key === "who" || key === "of" ? seen(inner) : key === "say" ? inner : key === "from" ? (opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner)) : rest(inner),
+    ]),
+  );
+}
+
+// The engine's own ids in a roll's parts (src/lib/roll-parts.ts) are no text
+// a creature's name can be in, and stay whatever a creature is called: a
+// note's id ("hurt", a ray's "red"), the two aims, and the key of what was
+// used where its kind has a closed list of them (an ability's "dex", a
+// skill, the engine's name for what nobody named, a condition the engine
+// enforces). Replaced, a hidden "Dex"
+// made every Dexterity save read "SOMEONE UNSEEN save". A key made from a
+// name (a spell's, a weapon's, an action's) is read as that name is: it may
+// hold what a person typed. Undefined for a field that is none of these.
+const CLOSED_KINDS: ReadonlySet<string> = new Set(["ability", "skill", "effect", "condition"]);
+function engineIds(key: string, value: unknown, rest: (value: unknown) => unknown): unknown {
+  if (key === "aim" && (value === "vs" || value === "on")) {
+    return value;
+  }
+  if (key === "notes" && Array.isArray(value)) {
+    // A typed note stands in brackets after the roll's words and never opens
+    // them: a name replaced at its start is in lower case there, as it was
+    // when the sentence itself was read.
+    return value.map((note) => (note && typeof note === "object" && typeof (note as Record<string, unknown>).engine === "string" ? note : midSentence(rest(note), note, "typed")));
+  }
+  if ((key === "used" || key === "from") && value && typeof value === "object" && !Array.isArray(value)) {
+    const used = value as Record<string, unknown>;
+    if (typeof used.kind === "string" && CLOSED_KINDS.has(used.kind) && typeof used.key === "string") {
+      // A condition has a key only where it is held under the engine's own
+      // word alone (roll-parts.ts conditionUsed), so its name is that word
+      // too: with a creature named "Prone" kept from the table, a save still
+      // ends "prone".
+      if (used.kind === "condition") {
+        return value;
+      }
+      return Object.fromEntries(Object.entries(used).map(([field, inner]) => [field, field === "key" || field === "kind" ? inner : rest(inner)]));
+    }
+  }
+  return undefined;
+}
+// The same words where they open a sentence (the walk below writes them).
+const OPENING_UNSEEN = "Someone unseen";
+function midSentence(sent: unknown, kept: unknown, field: "name" | "typed" = "name"): unknown {
+  const name = sent && typeof sent === "object" ? (sent as Record<string, unknown>)[field] : undefined;
+  const was = kept && typeof kept === "object" ? (kept as Record<string, unknown>)[field] : undefined;
+  // A source whose own words open so (a GM wrote them) keeps them as written.
+  if (typeof name !== "string" || name === was || !name.startsWith(OPENING_UNSEEN) || (typeof was === "string" && was.startsWith(OPENING_UNSEEN))) {
+    return sent;
+  }
+  return { ...(sent as Record<string, unknown>), [field]: `${UNSEEN_NAME}${name.slice(OPENING_UNSEEN.length)}` };
+}
+
 // Only whom a roll is against, by id: for a payload no hidden name is in.
 function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, since?: string): T {
   let changed = false;
@@ -55,17 +132,16 @@ function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, s
         return value;
       }
       const out: Record<string, unknown> = {};
+      const byId = (target: unknown): unknown => {
+        const id = target && typeof target === "object" ? (target as Record<string, unknown>).id : undefined;
+        if (typeof id === "string" && ids.has(id)) {
+          changed = true;
+          return { kind: "unseen" };
+        }
+        return target;
+      };
       for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = key === "targets" && Array.isArray(inner)
-          ? inner.map((target) => {
-              const id = target && typeof target === "object" ? (target as Record<string, unknown>).id : undefined;
-              if (typeof id === "string" && ids.has(id)) {
-                changed = true;
-                return { kind: "unseen" };
-              }
-              return target;
-            })
-          : walk(inner);
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(byId) : isSaid(key, inner) ? saidSeen(key, inner, byId, walk) : walk(inner);
       }
       reworded(out, value as Record<string, unknown>, reword);
       return out;
@@ -123,8 +199,9 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   // A creature is matched by what it is, never by its name inside another's:
   // with "Bandit" hidden, a "Bandit Captain" the table sees is still the
   // Captain. One that says its id is hidden or not by that id alone, and
-  // keeps its name as it is. One sent by name only (a waiting card's) is
-  // hidden when the name is, whole, a hidden creature's.
+  // keeps its name as it is. One sent by name only (a waiting card's, a
+  // creature with no id yet) is hidden when the name is, whole, a hidden
+  // creature's.
   const whole = new Set(names.map(textKey));
   const target = (value: unknown): unknown => {
     const named = value && typeof value === "object" ? (value as Record<string, unknown>) : null;
@@ -135,6 +212,14 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     if (unseen) {
       changed = true;
       return { kind: "unseen" };
+    }
+    // Someone of the story a check is about (kind "npc") is named from the
+    // story's own roster, which is not among the creatures the table sees in
+    // the fight: a hidden creature's name inside theirs is replaced as it is
+    // in any text, and as it was while the roll's words were a sentence.
+    // They never open a roll's words, so the replacement is in lower case.
+    if (named.kind === "npc") {
+      return midSentence({ ...named, name: walk(named.name) }, named);
     }
     return value;
   };
@@ -157,7 +242,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : walk(inner);
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk) : (engineIds(key, inner, walk) ?? walk(inner));
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

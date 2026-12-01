@@ -43,7 +43,7 @@ const portalSecret = process.env.ODM_PORTAL_SECRET;
 // The data paths, where the doors below apply. Every other path is a page or
 // a public file, and passes through only for cross-origin isolation, when
 // the server's addons call for it (src/lib/page-isolation.ts).
-const DATA_ROOTS = ["/api", "/uploads", "/generated", "/generated-audio", "/ambience", "/assets", "/dice-box", "/sidebar-icons"];
+const DATA_ROOTS = ["/api", "/uploads", "/generated", "/generated-audio", "/ambience", "/assets", "/dice-box"];
 
 function isDataPath(pathname: string): boolean {
   return DATA_ROOTS.some((root) => pathname === root || pathname.startsWith(`${root}/`));

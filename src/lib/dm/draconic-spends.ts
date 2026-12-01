@@ -20,6 +20,7 @@
 //
 // Issue #833. Must not import mutations.ts.
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, patchEnemyConditions, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
@@ -239,7 +240,7 @@ export function draconicPresenceTurnStart(campaign: Campaign, encounter: Encount
         lines.push(`${enemy.displayName} starts its turn in ${sheet.name}'s Draconic Presence and cannot be ${condition}.`);
         continue;
       }
-      const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, resist: true, against: condition, record: { detail: `${enemy.displayName}: WIS save against Draconic Presence` } });
+      const save = rollEnemySave(campaign.id, enemy, "wis", dc, { magical: true, resist: true, against: condition, record: { save: saveSaid("against", featureUsed("Draconic Presence")) } });
       if (save.success) {
         patchEnemyConditions(enemy.id, [...enemy.conditions.filter((entry) => textKey(entry) !== textKey(mark)), mark], {
           ...meta,

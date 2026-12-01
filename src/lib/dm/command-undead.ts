@@ -14,6 +14,7 @@
 // (src/lib/dm/combat-sides-logic.ts dominatorOf), and the holder's next use
 // lets the last one go.
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, listEnemies, patchEnemyConditions, type EncounterEnemy } from "@/lib/db/encounters";
 import { listSheets, patchSheet } from "@/lib/db/sheets";
@@ -159,7 +160,7 @@ export function controlUndead(campaign: Campaign, turnId: string, sheet: Charact
     magical: true,
     resist: true,
     against: CHARMED,
-    record: { ...(turn ? { turn } : {}), detail: `${enemy.displayName}: WIS save against Control Undead` },
+    record: { ...(turn ? { turn } : {}), save: saveSaid("against", featureUsed("Control Undead")) },
   });
   if (save.success) {
     return {

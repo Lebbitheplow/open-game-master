@@ -21,7 +21,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { sourceDamageThrown } from "@/lib/dm/roll-card";
 import { harmSource } from "@/lib/roll-sources";
 import { getBattleMapForEncounter, listHiddenRefIds } from "@/lib/db/battle-maps";
-import { rollOn } from "@/lib/roll-labels";
+import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression, rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
@@ -536,10 +536,11 @@ export function handleAoeDamage(
   // the players cannot see (the rule activePublicEncounter applies).
   const map = getBattleMapForEncounter(encounter.id);
   const unseen = map ? listHiddenRefIds(map.id) : [];
-  const caught = [
-    ...enemyTargets.filter((enemy) => !unseen.includes(enemy.id)).map((enemy) => enemy.displayName),
-    ...pcTargets.filter((sheet) => !plan?.sculpted.includes(sheet.id)).map((sheet) => sheet.name),
+  const caughtTargets: NamedTarget[] = [
+    ...enemyTargets.filter((enemy) => !unseen.includes(enemy.id)).map((enemy) => foeTarget(enemy)),
+    ...pcTargets.filter((sheet) => !plan?.sculpted.includes(sheet.id)).map((sheet) => sheetTarget(sheet)),
   ];
+  const caught = caughtTargets.map((target) => target.name);
   // A character's area that names no spell (a dragonborn's breath) is still
   // theirs. A caster whose token is hidden is not named, as a hidden
   // creature it catches is not (the tracker's word for it).
@@ -554,6 +555,9 @@ export function handleAoeDamage(
         ? { kind: "sheet", id: awayCaster.id, name: awayCaster.name }
         : null;
   const areaName = plan ? plan.spell : enemyUse?.name || null;
+  // What the area is, for its roll's words: a character's spell, a creature's
+  // own action or spell by the name its use gives, else what nobody named.
+  const areaUsed = plan ? spellUsed(plan.spell) : enemyUse?.name ? actionUsed({ name: enemyUse.name }) : effectUsed("area");
   if (typeof args.damage === "number") {
     total = args.damage;
   } else if (args.damage) {
@@ -610,7 +614,7 @@ export function handleAoeDamage(
         requestedBy: "dm",
         kind: "damage",
         // The type tells a two-type spell's rolls apart.
-        detail: rollOn(`${areaName ?? "area effect"}${type && (split || !areaName) ? ` (${type})` : ""}`, caught),
+        parts: areaParts(areaUsed, caughtTargets, (split || !areaName) && damageNote(type)),
         result: outcome,
         attacker: areaBy,
         turn,
@@ -687,7 +691,7 @@ export function handleAoeDamage(
           // (Corona of Light: fire and radiant).
           ...(plan ? { damageType: [args.type, plan.secondType ?? plan.mech?.secondType].filter(Boolean).join(", ") } : {}),
           ...(plan ? spellSaveOptions(plan.mech, enemy) : {}),
-          ...(plan ? { record: { turn, detail: `${enemy.displayName}: ${ability.toUpperCase()} save against ${plan.spell}` } } : {}),
+          ...(plan ? { record: { turn, save: saveSaid("against", plan.spell) } } : {}),
         });
     const success = untouched ? true : save ? save.success : false;
     const taken = partsTaken(blastFor(index), success ? (halfOnSave ? "half" : "none") : "full");

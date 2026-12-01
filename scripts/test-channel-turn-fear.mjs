@@ -52,21 +52,77 @@ const channel = async (who, variant, faces, more = {}) => {
   return out;
 };
 
-await test("Turn the Faithless turns the fiend in reach, leaves the beast, and says the disguise drops.", async () => {
+// The stat block an enemy fights as, which the dummies' own (a goblin's)
+// stands in for everywhere else in this file.
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const fightsAs = (enemy, slug) => getDatabase().prepare(`UPDATE encounter_enemies SET slug = ? WHERE id = ?`).run(slug, enemy.id);
+
+await test("Turn the Faithless turns the fiend in reach, leaves the beast, and shows the true form of one that hides it.", async () => {
   const [fiend, beast, far] = await stage(ancients);
+  fightsAs(fiend, "succubusincubus");
   const out = await channel(ancients, "turn the faithless", [2]);
   assert.equal(out.ok, true, out.error);
   assert.ok(foe(fiend.id).conditions.includes("turned"));
   assert.equal(foe(beast.id).conditions.includes("turned"), false);
   assert.equal(foe(far.id).conditions.includes("turned"), false, "out of 30 feet");
   assert.match(out.result.also, /disguise/);
+  // "Its true form shows" on the board too (reveal_enemy's mark), and the
+  // result says so on that creature's line.
+  assert.equal(foe(fiend.id).revealed, true);
+  assert.match(out.result.turnUndead[0], /true form shows/);
+  assert.equal(foe(beast.id).revealed, undefined);
   assert.equal(used(ancients), 1);
+});
+
+// "If the creature's true form is concealed by an illusion, shapeshifting, or
+// other effect, that form is revealed": every fiend that failed was marked,
+// and the mark draws the stat block's creature, so a cyberpunk Repo Unit (a
+// bone devil under the setting's name) became the fantasy devil's picture.
+await test("A fiend that hides nothing is turned and keeps its picture: a reskin is a name, not a disguise.", async () => {
+  for (const slug of ["bone-devil", "imp"]) {
+    const [fiend] = await stage(ancients);
+    fightsAs(fiend, slug);
+    const out = await channel(ancients, "turn the faithless", [2]);
+    assert.equal(out.ok, true, out.error);
+    assert.ok(foe(fiend.id).conditions.includes("turned"), `${slug} is still turned`);
+    assert.equal(foe(fiend.id).revealed, undefined, `${slug} has no other form on the board`);
+    assert.doesNotMatch(out.result.turnUndead[0], /true form/);
+    // The GM is still told the rule, for a disguise only the story knows.
+    assert.match(out.result.also, /yours to reveal/);
+  }
+});
+
+await test("A block the list cannot speak for is read by what it says: a shapechanger, Change Shape, Illusory Appearance.", async () => {
+  const { trueFormConcealed } = await import("../src/lib/dm/true-form-logic.ts");
+  const block = (slug, more = {}) => ({ slug, stats: { traits: [], type: "fiend", ...more } });
+  for (const slug of ["succubusincubus", "succubus-incubus", "night-hag", "green-hag", "sea-hag", "rakshasa"]) {
+    assert.equal(trueFormConcealed(block(slug)), true, `${slug} is met as somebody else`);
+  }
+  // Drawn as themselves, shapechangers or not: the board holds no disguise.
+  for (const slug of ["imp", "quasit", "bone-devil", "goblin"]) {
+    assert.equal(trueFormConcealed(block(slug, { subtype: "shapechanger" })), false, `${slug} is drawn as itself`);
+  }
+  assert.equal(trueFormConcealed(block("custom")), false);
+  assert.equal(trueFormConcealed(block("custom", { subtype: "shapechanger" })), true);
+  assert.equal(trueFormConcealed(block("homebrew:abc", { type: "fiend (shapechanger)" })), true);
+  assert.equal(trueFormConcealed(block("homebrew:abc", { traits: ["Change Shape: it takes the form of a humanoid it has seen."] })), true);
+  assert.equal(trueFormConcealed(block("custom", { fullTraits: ["Illusory Appearance. The hag covers herself with a magical illusion."] })), true);
+  assert.equal(trueFormConcealed(block("custom", { traits: ["Magic Resistance: advantage on saves against spells."] })), false);
+  // Through the turning: the stage's dummy, under a block of the GM's own.
+  const [fiend] = await stage(ancients);
+  fightsAs(fiend, "custom");
+  kit.setEnemy(fiend.id, { stats: { ...foe(fiend.id).stats, traits: ["Change Shape: it takes the form of a humanoid it has seen."] } });
+  const out = await channel(ancients, "turn the faithless", [2]);
+  assert.equal(out.ok, true, out.error);
+  assert.equal(foe(fiend.id).revealed, true);
 });
 
 await test("A save made leaves the creature unturned, and the use is still spent.", async () => {
   const [fiend] = await stage(ancients);
+  fightsAs(fiend, "succubusincubus");
   const out = await channel(ancients, "turn the faithless", [20]);
   assert.equal(out.ok, true, out.error);
+  assert.equal(foe(fiend.id).revealed, undefined, "a save made keeps its disguise");
   assert.equal(foe(fiend.id).conditions.includes("turned"), false);
   assert.equal(used(ancients), 1);
 });

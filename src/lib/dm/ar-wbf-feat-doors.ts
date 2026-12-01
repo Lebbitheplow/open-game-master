@@ -4,6 +4,7 @@
 // The rules are in ar-wbf-feat-doors-logic.ts; mutations.ts asks this door
 // before the counters, and the two mounted readers below are called where an
 // attack is planned (pc-attack-plan.ts) and aimed (enemy-attack.ts).
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getMounts } from "@/lib/db/mounts";
@@ -75,7 +76,7 @@ function telekineticShove(campaign: Campaign, sheet: CharacterSheet, args: DoorA
   const derived = computeSheetDerived(sheet);
   const ability = telekineticAbility(sheet);
   const dc = 8 + derived.proficiencyBonus + derived.abilityMods[ability];
-  const save = enemy ? rollEnemySave(campaign.id, enemy, "str", dc, { record: { detail: `${enemy.displayName}: STR save against Telekinetic` } }) : null;
+  const save = enemy ? rollEnemySave(campaign.id, enemy, "str", dc, { record: { save: saveSaid("against", featureUsed("Telekinetic")) } }) : null;
   price.commit();
   if (save?.success) {
     return { ok: true, resource: "Telekinetic", cost: "their bonus action", dc, save: save.total, saved: true, applied: `${targetName} holds its ground (a ${save.total ?? "success"} against DC ${dc}).` };

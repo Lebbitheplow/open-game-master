@@ -12,6 +12,8 @@ import { enemyActedThisRound, isSurprised } from "@/lib/dm/can-act";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { castLookup, npcFace, type CastLookup } from "@/lib/db/npc-faces";
 import { foeLook } from "@/lib/actor-sex-logic";
+import { castPortraitFor } from "@/lib/enemy-face-logic";
+import { seatIdentity } from "@/lib/enemy-identity-logic";
 import { dmPlaysTurn } from "@/lib/dm/companion-command";
 import { aiRunsTestTable } from "@/lib/workshop/test-seats-logic";
 import { answerLabel, critTurnsNormal, heaviestHit, hitIdOf, openHits, reactedLate, type LastHit } from "@/lib/dm/last-hit";
@@ -83,14 +85,19 @@ export type PublicEncounter = {
     health: HealthState;
     status: EnemyStatus;
     cr: number;
-    // SRD creature type off the snapshot, for the thumbnail.
+    // SRD creature type off the snapshot, for the thumbnail. On a seat that
+    // does not run the fight it is what the table sees: an enemy met as a
+    // person is a humanoid until revealed (src/lib/enemy-identity-logic.ts).
     type: string;
     // The stat block's slug (the SRD slug a reskin fights as, "custom" for
     // an invented enemy, "summon:<form>" for a summon turned hostile), so the
     // thumbnail can draw the creature's own family plate
-    // (monsterPlaceholder in src/lib/placeholders.ts). Not new information:
-    // groupKey has always been this same slug. Optional so a client talking
-    // to an older server still renders.
+    // (monsterPlaceholder in src/lib/placeholders.ts). The person running the
+    // fight always has it. Any other seat has it only where the enemy's card
+    // already shows it (revealed, named as the creature, or drawn as its own
+    // plate): it went to every seat, and told a table that The Good Doctor
+    // fights as a werewolf (enemy-identity-logic.ts). Absent otherwise, with
+    // `face` in its place, and from an older server.
     slug?: string;
     // Who a humanoid foe is, for the face (enemyNpcPlaceholder): an SRD
     // race id and a gender. A Cast NPC's come from their record, so an edit
@@ -98,6 +105,29 @@ export type PublicEncounter = {
     // when unrecorded, and nothing a player could not already see.
     race?: string;
     gender?: string;
+    // The table has seen what a disguised creature really is (reveal_enemy):
+    // its thumbnail is the creature it fights as, not the genre's person
+    // (monsterPlaceholder's `revealed`). Absent while the disguise holds,
+    // and from an older server.
+    revealed?: true;
+    // The picture to draw in place of the plate the screen would find. The
+    // portrait the Cast painted for an enemy who is a Cast member, read from
+    // their record as the view is built, so a face painted or changed there
+    // shows in a running fight; only where this seat may see it
+    // (castPortraitFor in src/lib/enemy-face-logic.ts), so not for a person
+    // the table does not know yet nor for one fighting under another name.
+    // And, on a seat that is not sent the stat block, the plate the server
+    // found with it. Absent once revealed, and where the slug is sent. The
+    // screens draw it until the enemy is revealed (enemyFace).
+    face?: string;
+    // The form a Polymorph or True Polymorph holds it in, by the form table's
+    // name ("Goat"), read from the swapped block's polymorphedFrom so it is
+    // there exactly as long as the form is: every way the spell ends gives
+    // the own block back (restoreOwnForm) and this goes with it. The screens
+    // draw the form's plate before any other face (enemyFace). Absent in its
+    // own form, and from an older server. Nothing a seat did not have: the
+    // polymorphed condition and the form's creature type are already here.
+    form?: string;
     // The enemy this one rides (issue 1055): the two stand on one token, the
     // rider's, so a tap on it has to ask which of them is meant. Absent on
     // foot, and when the mount is not in this viewer's list.
@@ -109,7 +139,8 @@ export type PublicEncounter = {
     // this fight shares it. Initiative never stopped on enemies
     // individually (advanceOrder walks past them all to the next PC), so
     // this is what lets the panel show a mob as one line the DM can open up
-    // rather than four rows of the same goblin.
+    // rather than four rows of the same goblin. The slug, or on a seat that
+    // is not sent the slug the name the mob shares (enemy-identity-logic.ts).
     groupKey: string;
     // Alive at 0 hit points after a nonlethal blow: out of the fight.
     knockedOut?: boolean;
@@ -364,9 +395,17 @@ function entryFace(cast: CastLookup, npcId: string, name: string): { face?: stri
 // Who a foe is, for its face: a Cast NPC's own record, read live so an edit
 // there shows in a running fight, else its row's look, the one a 3D board
 // view's model reads too (src/lib/actor-sex-logic.ts).
-function lookOf(cast: CastLookup, enemy: EncounterEnemy): { race?: string; gender?: string } {
-  const { race, gender } = foeLook(enemy, cast.byId(enemy.npcId));
-  return { ...(race ? { race } : {}), ...(gender ? { gender } : {}) };
+function lookOf(cast: CastLookup, enemy: EncounterEnemy, runsTheFight: boolean): { race?: string; gender?: string; revealed?: true; face?: string; form?: string } {
+  const npc = cast.byId(enemy.npcId);
+  const { race, gender } = foeLook(enemy, npc);
+  const face = castPortraitFor(enemy, npc, runsTheFight);
+  return {
+    ...(race ? { race } : {}),
+    ...(gender ? { gender } : {}),
+    ...(enemy.revealed ? { revealed: true as const } : {}),
+    ...(face ? { face } : {}),
+    ...(enemy.stats.polymorphedFrom?.form ? { form: enemy.stats.polymorphedFrom.form } : {}),
+  };
 }
 
 // How far an enemy may still walk this turn, for the person running it: the
@@ -396,7 +435,8 @@ export function publicEncounter(
   // met yet is neither on the map nor on the tracker.
   const hidden = new Set(options.hiddenRefIds ?? []);
   const cast = castLookup(encounter.campaignId);
-  const language = getCampaignById(encounter.campaignId)?.gameSettings.tableLanguage ?? "english";
+  const campaign = getCampaignById(encounter.campaignId);
+  const language = campaign?.gameSettings.tableLanguage ?? "english";
   const t = (key: string, vars?: Record<string, string | number>) => translate(localeOfTableLanguage(language), key, vars);
   // Names a condition's "until X's turn" or "from X" may show: the order as
   // this viewer sees it.
@@ -432,18 +472,27 @@ export function publicEncounter(
       : [],
     enemies: enemies
       .filter((enemy) => showNumbers || !hidden.has(enemy.id))
-      .map((enemy) => ({
+      .map((enemy) => {
+      const look = lookOf(cast, enemy, showNumbers);
+      const type = creatureTypeOf(enemy.stats);
+      // What this seat is told the enemy is: the stat block for the person
+      // running the fight, and for anyone else only what its card shows.
+      const known = showNumbers
+        ? { slug: enemy.slug, type, groupKey: enemy.slug, face: look.face }
+        : seatIdentity({ id: enemy.id, slug: enemy.slug, name: enemy.displayName, cr: enemy.cr, type, race: look.race, gender: look.gender, revealed: enemy.revealed, portrait: look.face, form: look.form }, campaign?.genre);
+      return {
       id: enemy.id,
       hidden: hidden.has(enemy.id),
       name: enemy.displayName,
       health: enemy.status === "fled" ? "healthy" : healthState(enemy.currentHp, enemy.maxHp),
       status: enemy.status,
       cr: enemy.cr,
-      type: creatureTypeOf(enemy.stats),
-      slug: enemy.slug,
-      ...lookOf(cast, enemy),
+      type: known.type,
+      ...(known.slug ? { slug: known.slug } : {}),
+      ...look,
+      ...(known.face ? { face: known.face } : {}),
       ...(enemy.ridesEnemyId && (showNumbers || !hidden.has(enemy.ridesEnemyId)) ? { ridesEnemyId: enemy.ridesEnemyId } : {}),
-      groupKey: enemy.slug,
+      groupKey: known.groupKey,
       // Knocked out by a nonlethal blow (src/lib/dm/knockout.ts): alive at
       // 0 hit points, out of the fight, not dying.
       ...(knockedOut(enemy) ? { knockedOut: true } : {}),
@@ -483,7 +532,8 @@ export function publicEncounter(
             actions: enemyActionsView(encounter, enemy, movementView(encounter, enemy, board), lair ?? undefined),
           }
         : {}),
-    })),
+      };
+    }),
     ...(encounter.legendary.lair
       ? { lair: { active: true, usedThisRound: encounter.legendary.lairUsedRound === encounter.round } }
       : {}),

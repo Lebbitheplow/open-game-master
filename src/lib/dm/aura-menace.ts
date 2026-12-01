@@ -11,6 +11,7 @@
 // set (src/lib/srd/authored-effects-types.ts), read where the holder carries
 // the buff's condition.
 
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -81,7 +82,7 @@ function ask(campaign: Campaign, holder: CharacterSheet, aura: { name: string; b
     resist: Boolean(spec.condition) && bindsWorthResisting([spec.condition ?? ""]),
     against: spec.condition,
     origin: { ref: holder.id },
-    record: { detail: `${enemy.displayName}: ${spec.save.toUpperCase()} save against ${aura.name}'s aura` },
+    record: { save: saveSaid("aura", featureUsed(aura.name)) },
   });
   if (save.success) {
     return `${aura.name}: ${enemy.displayName} resists the aura (${spec.save.toUpperCase()} ${save.total} vs DC ${dc}).`;

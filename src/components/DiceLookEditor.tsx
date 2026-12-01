@@ -363,7 +363,7 @@ export function DiceLookButton({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        title={t("Choose the colours, pattern and finish of your virtual dice.")}
+        title={t("Choose the colours, pattern and finish of your dice on screen.")}
         className={cn(ui.btnSmall, "w-full justify-center py-1 text-xs", className)}
       >
         <Swatch look={look} className="size-4" />

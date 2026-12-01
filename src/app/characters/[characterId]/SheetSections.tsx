@@ -17,7 +17,7 @@ import { SheetSpells } from "@/components/sheet/SheetSpells";
 import { speciesSpellsShown } from "@/lib/srd/species-spell-view";
 import { Ribbon } from "@/components/ui/Ribbon";
 import { cn } from "@/lib/cn";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier, speedFor, type DerivedPart,
   mathPartLabel,
@@ -69,6 +69,7 @@ function SheetPanel({
 // through the builder in a campaign lobby.
 export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; level?: number }) {
   const t = useT();
+  const locale = useLocale();
   // The same working the session sheet shows, from the same function, so a
   // library character reads its saves and skills before it ever sits down.
   const derived = computeSheetDerived({
@@ -105,7 +106,7 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
                 value: `${speedFor(sheet)} ft`,
                 title: speedFor(sheet) === sheet.speed ? t("Their walking speed.", { context: "characters.sheet.speedTitle" }) : t("Base {speed} ft, changed by what they wear and their features.", { speed: sheet.speed }),
               },
-              { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet)) },
+              { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },
               {
                 glyph: "rest-initiative",
                 label: <GameTerm id="initiative">Initiative</GameTerm>,

@@ -31,8 +31,8 @@ import { WEAKENED } from "@/lib/srd/genre-cc-a-conditions";
 
 export type GenreCompanion = "drones" | "dire_rat" | "rat_pack";
 
-const DRONES = "Drone Companion";
-const DIRE_RAT = "Favored of the Swarm";
+export const DRONES = "Drone Companion";
+export const DIRE_RAT = "Favored of the Swarm";
 const RAT_PACK = "King Below the Streets";
 
 const ABILITIES = { str: 6, dex: 14, con: 10, int: 3, wis: 10, cha: 3 };

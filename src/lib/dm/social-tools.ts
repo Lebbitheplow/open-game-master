@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, npcTarget, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
 import { reactionBias } from "@/lib/dm/safety-logic";
 import { reputationDcOffset } from "@/lib/dm/faction-logic";
@@ -475,14 +476,15 @@ export function handleSocialCheck(
   // An NPC keeping up an act is swayed as the warmth they show would be
   // (src/lib/dm/scheme-logic.ts): the roll's modifier is on the table.
   const standingModifier = approvalRollModifier(outwardApproval(relationship));
+  // "Aria: persuasion on Mira", said in fields.
+  const parts = saidCheckParts(resolved.parts ?? checkParts({ skill }), checkSaid("sway", { of: npcTarget(npc) }), sheetTarget(sheet));
   // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
   // they roll it (issue #896), and a roll that falls short waits on what
   // they hold.
   const rolled = rollCharacterD20(campaign, sheet, {
     kind: "skill_check",
     expression: standingModifier === 0 ? resolved.expression : `${resolved.expression}${standingModifier > 0 ? "+" : ""}${standingModifier}`,
-    detail: `${sheet.name}: ${skill} on ${npc.name}`,
-    parts: resolved.parts,
+    parts,
     dc,
     ...(args.reason ? { reason: args.reason } : {}),
     settleHeldDie: waits,
@@ -492,8 +494,7 @@ export function handleSocialCheck(
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "skill_check",
-    detail: `${sheet.name}: ${skill} on ${npc.name}`,
-    parts: resolved.parts,
+    parts,
     dc,
     result: rolled,
     turn,

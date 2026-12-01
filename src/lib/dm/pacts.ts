@@ -56,6 +56,7 @@ import { publicItemProposal } from "@/lib/dm/proposal-view";
 import { publishRelationshipsUpdated } from "@/lib/dm/relationship-subject";
 import { friendshipTier, hasStanding, tierIndex } from "@/lib/dm/relationship-logic";
 import { secretRoll } from "@/lib/dm/roll-card";
+import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { deliverWhisper } from "@/lib/dm/whispers";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { evaluateEncounter } from "@/lib/srd/encounter-math";
@@ -331,7 +332,7 @@ function recruitCompanion(
 ): string {
   const style = recruitStyle(recruiter.npc.agency.personality);
   const { skill, mod } = recruitSkill(style, { persuasion: skillMod(recruiter.sheet, "persuasion"), deception: skillMod(recruiter.sheet, "deception") });
-  const roll = secretRoll(campaign.id, null, null, "skill_check", `${recruiter.sheet.name}: ${skill === "persuasion" ? "Persuasion" : "Deception"} to turn ${target.sheet.name} (DC ${dc})`, d20Expression(mod), dc);
+  const roll = secretRoll(campaign.id, null, null, "skill_check", saidCheckParts(checkParts({ skill }), checkSaid("turn", { of: sheetTarget(target.sheet), dc }), sheetTarget(recruiter.sheet)), d20Expression(mod), dc);
   if (roll.total >= dc) {
     joinPact(campaign, pact, { kind: "companion", npcId: target.npc.id, name: target.sheet.name, sheetId: target.sheet.id }, pact ? null : recruiter, sheets);
     const conscience = companionConscience(target.npc.id);
@@ -408,7 +409,7 @@ function readTells(campaign: Campaign, turnId: string, sheets: readonly Characte
       if (!companion || !watchers.length) {
         continue;
       }
-      const roll = secretRoll(campaign.id, null, null, "skill_check", `${companion.name}: Deception, keeping the pact hidden`, d20Expression(skillMod(companion, "deception")));
+      const roll = secretRoll(campaign.id, null, null, "skill_check", saidCheckParts(checkParts({ skill: "deception" }), checkSaid("keep_pact"), sheetTarget(companion)), d20Expression(skillMod(companion, "deception")));
       for (const watcher of watchers.filter((sheet) => !told.includes(sheet.id))) {
         if (notices(passiveScore(campaign, watcher, "insight"), roll.total)) {
           told.push(watcher.id);
@@ -438,7 +439,7 @@ function catchSpies(campaign: Campaign, turnId: string, sheets: readonly Charact
       if (!sheet) {
         continue;
       }
-      const roll = secretRoll(campaign.id, null, null, "skill_check", `${sheet.name}: Deception, playing along with the pact`, d20Expression(skillMod(sheet, "deception")));
+      const roll = secretRoll(campaign.id, null, null, "skill_check", saidCheckParts(checkParts({ skill: "deception" }), checkSaid("play_along"), sheetTarget(sheet)), d20Expression(skillMod(sheet, "deception")));
       if (notices(passiveScore(campaign, leader, "insight"), roll.total)) {
         lines.push(...firePact(campaign, turnId, pact, "scene", "caught"));
         break;

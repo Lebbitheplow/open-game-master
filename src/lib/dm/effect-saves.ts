@@ -5,6 +5,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
+import { namedUsed, saveSaid } from "@/lib/roll-parts";
 
 // The save an active effect offers to end it (set_effect's saveAbility and
 // saveDc). The target rolls at the end of each of its turns, as a save-ends
@@ -27,9 +28,6 @@ export function rollEffectSaves(
       continue;
     }
     const ability = effect.saveAbility as SaveAbility;
-    // A hidden effect (a curse nobody has noticed) is not named to the table:
-    // the save is asked for, as a DM would ask, and its end goes unannounced.
-    const label = effect.visible ? `${ability.toUpperCase()} save to end ${effect.name}` : `${ability.toUpperCase()} save`;
     let who: string;
     let success: boolean;
     let shown: string;
@@ -38,7 +36,7 @@ export function rollEffectSaves(
       if (!enemy) {
         continue;
       }
-      const save = rollEnemySave(campaign.id, enemy, ability, effect.saveDc, { against: effect.name, record: { detail: `${enemy.displayName}: ${ability.toUpperCase()} save to end ${effect.name}` } });
+      const save = rollEnemySave(campaign.id, enemy, ability, effect.saveDc, { against: effect.name, record: { save: saveSaid("end", namedUsed(effect.name)) } });
       who = enemy.displayName;
       success = save.success;
       shown = save.total === null ? "an automatic failure" : String(save.total);
@@ -47,7 +45,10 @@ export function rollEffectSaves(
       if (!sheet || sheet.campaignId !== campaign.id) {
         continue;
       }
-      const save = rollCharacterSave(campaign, null, sheet, ability, effect.saveDc, label);
+      // A hidden effect (a curse nobody has noticed) is not named to the
+      // table: the save is asked for, as a DM would ask, and its end goes
+      // unannounced.
+      const save = rollCharacterSave(campaign, null, sheet, ability, effect.saveDc, saveSaid(effect.visible ? "end" : "plain", effect.visible ? namedUsed(effect.name) : null));
       who = sheet.name;
       success = save.success;
       shown = save.total === null ? "an automatic failure" : String(save.total);

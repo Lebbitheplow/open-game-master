@@ -244,6 +244,6 @@ export function buildModelWorkflow(model: ComfyModel, request: WorkflowRequest):
   }
 
   const decoded = add("VAEDecode", { samples, vae });
-  add("SaveImage", { images: [decoded, 0], filename_prefix: "open-dungeon" });
+  add("SaveImage", { images: [decoded, 0], filename_prefix: "open-game-master" });
   return graph;
 }

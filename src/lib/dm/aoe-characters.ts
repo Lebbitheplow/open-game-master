@@ -5,6 +5,7 @@
 // pets beside each character make their own saves. Split from
 // aoe-damage.ts, which rolls the blast once and calls this with it.
 
+import { actionUsed, effectUsed, namedUsed, saveSaid } from "@/lib/roll-parts";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { zoneRowFor } from "@/lib/battlemap/zones-spells";
 import { droneEvades } from "@/lib/dm/genre-cc-a-drones";
@@ -93,7 +94,7 @@ export function aoeOnCharacters(input: {
       sheet,
       ability,
       input.dc,
-      `${ability.toUpperCase()} save vs area effect`,
+      saveSaid("vs", effectUsed("area")),
       // What the save resists, so a trait keyed to it applies (a dwarf
       // against poison, a gnome against a spell); an enemy's spell names its
       // caster's type (Holy Nimbus).
@@ -254,7 +255,7 @@ export function aoeOnCharacters(input: {
     // is in the order, so the model names it) has its own row here, and was
     // struck a second time under its rider.
     const underneath = getMounts(campaign.id)[sheet.id]?.sheetId;
-    const ridden = underneath && pcTargets.some((target) => target.id === underneath) ? null : areaOnMount({ campaign, turn, rider: getSheetById(sheet.id) ?? sheet, ability, dc: input.dc, halfOnSave, total: partsTotal(blast), parts: blast, spell: Boolean(input.spell), magical: Boolean(enemyUse?.magical), reason, sheets, sheetsById });
+    const ridden = underneath && pcTargets.some((target) => target.id === underneath) ? null : areaOnMount({ campaign, turn, rider: getSheetById(sheet.id) ?? sheet, ability, dc: input.dc, halfOnSave, total: partsTotal(blast), parts: blast, spell: Boolean(input.spell), magical: Boolean(enemyUse?.magical), reason, said: saveSaid("vs", input.reason !== undefined ? namedUsed(reason) : effectUsed("area")), sheets, sheetsById });
     if (ridden) {
       row.mount = ridden;
     }
@@ -278,7 +279,9 @@ export function aoeOnCharacters(input: {
         halfOnSave,
         blast,
         magical: Boolean(input.spell) || Boolean(enemyUse?.magical),
-        source: (input.reason ?? input.spell ?? enemyUse?.name ?? "the area").slice(0, 120),
+        // The area by the GM's own words for it, the spell it is, the
+        // creature's use, or the engine's name for one nothing names.
+        said: saveSaid("vs", input.reason !== undefined ? namedUsed(input.reason.slice(0, 120)) : (input.spell ?? (enemyUse ? actionUsed({ name: enemyUse.name }) : effectUsed("the_area")))),
         spell: input.spell,
         // What a failure lays, as on the character beside them.
         lays: {

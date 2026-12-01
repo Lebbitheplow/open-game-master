@@ -12,7 +12,7 @@ import {
 // Same rules as the world registry (src/lib/worlds/install.ts): https on
 // every hop, and a hard ceiling on what is read.
 
-// The downloader list as it stands on the main branch of the Open Dungeon
+// The downloader list as it stands on the main branch of the Open Game
 // Master repository (addons/catalog.json), so an addon whose pull request
 // was audited and merged is offered without waiting for a release. When
 // GitHub cannot be reached, the copy this version shipped with is used.

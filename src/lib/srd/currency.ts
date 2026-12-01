@@ -100,15 +100,18 @@ export function formatCopper(total: number): string {
 // "5 pp 5 gp" for a 55 gp item made every Market tile a sum.
 // `space` goes between a coin's number and its code: a narrow cell passes a
 // no-break space, so it breaks between coins and never inside one.
-export function formatPrice(total: number, space = " "): string {
+export function formatPrice(total: number, space = " ", locale: "en" | "fr" | "es" = "en"): string {
   const value = Math.max(0, Math.round(total));
+  const gp = locale === "fr" ? "po" : "gp";
+  const sp = locale === "fr" ? "pa" : "sp";
+  const cp = locale === "fr" ? "pc" : "cp";
   const parts = [
-    [Math.floor(value / COPPER_PER_GOLD), "gp"],
-    [Math.floor((value % COPPER_PER_GOLD) / DENOMINATION_COPPER.sp), "sp"],
-    [value % DENOMINATION_COPPER.sp, "cp"],
+    [Math.floor(value / COPPER_PER_GOLD), gp],
+    [Math.floor((value % COPPER_PER_GOLD) / DENOMINATION_COPPER.sp), sp],
+    [value % DENOMINATION_COPPER.sp, cp],
   ] as const;
   const written = parts.filter(([count]) => count > 0).map(([count, code]) => `${count}${space}${code}`);
-  return written.length ? written.join(" ") : `0${space}gp`;
+  return written.length ? written.join(" ") : `0${space}${gp}`;
 }
 
 // A price as the content pack or an author wrote it, put in the notation

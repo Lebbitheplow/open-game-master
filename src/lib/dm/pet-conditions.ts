@@ -31,6 +31,7 @@ import {
 } from "@/lib/dm/condition-logic";
 import { petPlaceOf } from "@/lib/dm/pet-place";
 import { petSaveBlockFor, petSenses, rollPetSave } from "@/lib/dm/pet-save-roll";
+import { conditionUsed, saveSaid } from "@/lib/roll-parts";
 import { markTurnEnded, saveHoldAtTurnEnd } from "@/lib/dm/unseen-save";
 import type { CharacterSheet, SheetPet } from "@/lib/schemas/sheet";
 
@@ -137,8 +138,7 @@ function tickPet(campaign: Campaign, owner: CharacterSheet, pet: SheetPet, by: n
       // A spell's hold is a save against magic: an imp's Magic Resistance
       // answers it, as it answered the first.
       magical: Boolean(holding?.spell),
-      source: listed.name,
-      detail: `${pet.name}: ${ability.toUpperCase()} save to end ${listed.name}`,
+      said: saveSaid("end", conditionUsed(listed.name)),
     });
     if (effect) {
       effectSaves.set(effect, save.success);

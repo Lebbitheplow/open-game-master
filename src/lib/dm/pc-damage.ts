@@ -13,6 +13,7 @@
 //
 // This module must not import mutations.ts (which imports it).
 // Registers the incapacity watch's answer (Faithful Summons) wherever damage runs.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import { griefMadeStrength } from "@/lib/dm/genre-cc-a-dark-fantasy-more";
 import { ragesBeyondDeath } from "@/lib/dm/mt-fb-rage-death-logic";
 import "@/lib/dm/faithful-summons";
@@ -660,7 +661,7 @@ function relentlessRage(
   }
   const used = sheet.resources?.relentless_rage?.used ?? 0;
   const dc = 10 + 5 * used;
-  const save = rollFeatureSave(campaign, sheet, "con", dc, "Relentless Rage");
+  const save = rollFeatureSave(campaign, sheet, "con", dc, saveSaid("with", featureUsed("Relentless Rage")));
   const now = getSheetById(sheet.id) ?? sheet;
   const resources = {
     ...now.resources,
@@ -749,7 +750,7 @@ function strengthOfTheGrave(
     return null;
   }
   const dc = 5 + Math.max(0, taken);
-  const save = rollFeatureSave(campaign, now, "cha", dc, "Strength of the Grave");
+  const save = rollFeatureSave(campaign, now, "cha", dc, saveSaid("with", featureUsed("Strength of the Grave")));
   if (!save.success) {
     return null;
   }

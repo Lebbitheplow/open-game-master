@@ -1426,6 +1426,161 @@ await test("The goblins the model plays in that turn are played once: no backsto
   assert.ok(after.includes(WAITING("Kara")));
 });
 
+// Issue 1145: Kara's End Turn walks past the goblins to Pip, the companion
+// the GM plays. The woken turn plays the goblins and then Pip, whose turn
+// ends the round. The goblins stayed due after they had gone, the new round
+// gave them their action back, and the backstop played them a second time
+// before Kara's round-2 turn.
+async function goblinsThenPip() {
+  const staged = await table(["Kara"], { goblins: 2, goblinFace: 12, world: { campaign: { maxPlayers: 8, difficulty: "deadly" } } });
+  const { world, kit, heroes: [kara] } = staged;
+  const pip = companion(world, "Pip", 4, kara);
+  model.pointAt(world);
+  world.patch(kara.id, { maxHp: 200, currentHp: 200 });
+  world.patch(pip.id, { maxHp: 200, currentHp: 200 });
+  kit.place(kara.id, 5, 5);
+  world.enemies().forEach((goblin, index) => kit.place(goblin.id, 4 + index * 2, 6));
+  return { ...staged, pip };
+}
+
+function playedOnceThenKara(world, kit, goblins, label) {
+  for (const goblin of goblins) {
+    assert.equal(enemyRollsOf(world, goblin.id).length, 1, `${label}: ${goblin.displayName} swung once`);
+  }
+  assert.equal(backstopNotes(world).length, 0, `${label}: the backstop played nobody`);
+  assert.deepEqual(due(world), [], `${label}: nobody is left due`);
+  assert.equal(handoff(world), null, `${label}: no handoff is left`);
+  assert.notEqual(getFloor(world.campaignId).mode, "hold", `${label}: Kara's turn is not held for them`);
+  assert.equal(world.encounter().round, 2);
+  assert.equal(currentName(world), "Kara");
+  agree(world, kit, label);
+}
+
+for (const ending of ["pc_attack with endTurn", "end_turn"]) {
+  await test(`Issue 1145: the goblins due before a companion are played once when the companion's ${ending} in the same reply ends the round`, async () => {
+    const { world, kit, heroes: [kara], pip } = await goblinsThenPip();
+    const goblins = world.enemies();
+    assert.equal(kit.endTurn(userOf(world, kara.id)), true);
+    assert.equal(currentName(world), "Pip");
+    assert.deepEqual(due(world), goblins.map((goblin) => goblin.id), "the goblins are due before Pip");
+    const swings = goblins.map((goblin) => call("enemy_attack", { enemyId: goblin.id, targetCharacterId: kara.id }));
+    const pipEnds =
+      ending === "end_turn"
+        ? [call("end_turn", { characterId: pip.id })]
+        : [call("pc_attack", { characterId: pip.id, attacks: [{ targetEnemyId: goblins[0].id, weapon: "Unarmed Strike" }], endTurn: true })];
+    world.dice(new Array(40).fill(2));
+    await wokenTurn(world, [reply({ calls: swings }), reply({ calls: pipEnds }), reply({ text: "The goblins lunge; Pip swings and misses." })]);
+    world.clearDice();
+    playedOnceThenKara(world, kit, goblins, ending);
+    assert.equal(tools.endOwnTurn(world.campaignId, userOf(world, kara.id)), true, "Kara's round-2 End Turn is not refused for goblins that have gone");
+  });
+}
+
+// The same wrap through the model's own pass: its end_turn hands it the
+// goblins (legendary.handoff), it plays them, and Bo's turn ends the round
+// in the same reply. The handoff kept the goblins, and the backstop played
+// them again with round 2's action.
+// Kara 19, Pip 15, the goblins 12, Bo 4: Kara's End Turn lands on Pip with
+// nobody due, and Pip's end_turn hands the model the goblins before Bo.
+async function pipAndBoAroundGoblins() {
+  const { world, kit, heroes: [kara] } = await table(["Kara"], { goblins: 2, goblinFace: 12, world: { campaign: { maxPlayers: 8, difficulty: "deadly" } } });
+  const pip = companion(world, "Pip", 15, kara);
+  const bo = companion(world, "Bo", 4, kara);
+  model.pointAt(world);
+  for (const sheet of [kara, pip, bo]) {
+    world.patch(sheet.id, { maxHp: 200, currentHp: 200 });
+  }
+  kit.place(kara.id, 5, 5);
+  world.enemies().forEach((goblin, index) => kit.place(goblin.id, 4 + index * 2, 6));
+  assert.equal(kit.endTurn(userOf(world, kara.id)), true);
+  assert.equal(currentName(world), "Pip");
+  assert.deepEqual(due(world), [], "nothing stands between Kara and Pip");
+  return { world, kit, kara, pip, bo, goblins: world.enemies() };
+}
+
+await test("Issue 1145: the model's end_turn for a turn held for the goblins it was handed is refused until they have gone, so they keep their place in round 1", async () => {
+  const { world, pip, bo, goblins } = await pipAndBoAroundGoblins();
+  world.dice(new Array(40).fill(2));
+  await wokenTurn(world, [
+    reply({ calls: [call("end_turn", { characterId: pip.id })] }),
+    reply({ calls: [call("end_turn", { characterId: bo.id })] }),
+    reply({ text: "Pip steps back." }),
+  ]);
+  world.clearDice();
+  const told = model.requests.map(gameState).join("\n");
+  assert.ok(told.includes(`${goblins[0].displayName} and ${goblins[1].displayName} act before Bo: take their turns first, then end the turn.`), "Bo's end_turn was refused");
+  assert.equal(world.encounter().round, 1, "the round did not turn over ahead of them");
+  assert.equal(currentName(world), "Bo");
+  for (const goblin of goblins) {
+    assert.equal(enemyRollsOf(world, goblin.id).length, 1, `${goblin.displayName} took its round-1 turn once, from the backstop`);
+  }
+});
+
+await test("Issue 1145: the goblins the model's own end_turn hands it are played once when a later turn in the same reply ends the round", async () => {
+  const { world, kit, kara, pip, bo, goblins } = await pipAndBoAroundGoblins();
+  const swings = goblins.map((goblin) => call("enemy_attack", { enemyId: goblin.id, targetCharacterId: kara.id }));
+  world.dice(new Array(40).fill(2));
+  await wokenTurn(world, [
+    reply({ calls: [call("end_turn", { characterId: pip.id })] }),
+    reply({ calls: swings }),
+    reply({ calls: [call("end_turn", { characterId: bo.id })] }),
+    reply({ text: "Pip steps back, the goblins lunge, Bo waits." }),
+  ]);
+  world.clearDice();
+  playedOnceThenKara(world, kit, goblins, "the model's own pass");
+});
+
+// The model's own end_turn hands it the goblin and lands on Brom, whose turn
+// waits for it while the reply plays (held-turn.ts): his walk and his sheet
+// were refused, and his End Turn was not, so it ended his turn under the
+// goblin still to act.
+await test("Issue 1145: a player's End Turn waits while the model's reply plays the goblin its own end_turn handed it", async () => {
+  const { world, kit, heroes: [kara, brom] } = await table(["Kara", "Brom"], { goblinFace: 12 });
+  const [goblin] = world.enemies();
+  world.patch(kara.id, { maxHp: 200, currentHp: 200 });
+  kit.place(kara.id, 5, 5);
+  kit.place(brom.id, 7, 5);
+  kit.place(goblin.id, 5, 6);
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  world.say("player", "That's my turn.", world.sheet(kara.id));
+  const ended = await aiEndTurn(world, kara.id, turn);
+  assert.equal(ended.ok, true, ended.error);
+  assert.equal(currentName(world), "Brom");
+  assert.equal(tools.endOwnTurn(world.campaignId, userOf(world, brom.id)), false, "Brom's End Turn waits for the goblin the reply still plays");
+  assert.equal(tools.endTurnRefusal(world.campaignId, userOf(world, brom.id)), `${goblin.displayName} acts first: wait for its turn, then take yours.`);
+  assert.equal(currentName(world), "Brom", "the turn did not move");
+  world.dice(1);
+  const played = await invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name: "enemy_attack", args: { enemyId: goblin.id, targetCharacterId: kara.id } });
+  world.clearDice();
+  assert.equal(played.ok, true, played.error);
+  assert.equal(tools.endOwnTurn(world.campaignId, userOf(world, brom.id)), true, "once it has gone, Brom's End Turn goes through");
+});
+
+// At a person's table the console's end_turn holds the floor for the enemies
+// it passes (holdForEnemies), adding to the ones already due: the goblins the
+// GM played before ending the companion's turn were still listed, so the new
+// round held Kara's turn for them and "Hand on" would have played them again.
+await test("Issue 1145: at a person's table, ending a companion's turn after playing the goblins due before it leaves none of them due in the new round", async () => {
+  const { world, heroes: [kara], pip } = await goblinsThenPip();
+  assert.ok(setDmMode(world.campaignId, "human", world.owner.id)?.dmUserId, "a person takes the DM seat");
+  const goblins = world.enemies();
+  assert.equal(tools.endOwnTurn(world.campaignId, userOf(world, kara.id)), true);
+  assert.deepEqual(due(world), goblins.map((goblin) => goblin.id));
+  world.dice(new Array(40).fill(2));
+  for (const goblin of goblins) {
+    const swung = await world.invoke("enemy_attack", { enemyId: goblin.id, targetCharacterId: kara.id });
+    assert.equal(swung.ok, true, swung.error);
+  }
+  const ended = await world.invoke("end_turn", { characterId: pip.id });
+  world.clearDice();
+  assert.equal(ended.ok, true, ended.error);
+  assert.equal(world.encounter().round, 2);
+  assert.equal(currentName(world), "Kara");
+  assert.deepEqual(due(world), [], "the goblins that went in round 1 are not due in round 2");
+  assert.notEqual(getFloor(world.campaignId).mode, "hold", "Kara's turn is not held for them");
+  assert.equal(tools.endOwnTurn(world.campaignId, userOf(world, kara.id)), true, "and her End Turn is not refused");
+});
+
 // Issue #666: the note named four foes who act before the hero, and only the
 // two that hit back had a line; the one out of reach walked across the board
 // with no word, and the stunned one vanished.

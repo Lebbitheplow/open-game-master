@@ -40,6 +40,7 @@ import { casterViewsOf, spellStyleFor, type CasterView } from "@/lib/srd/spell-p
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { expertiseSlotsFor, subclassLevelFor, subclassNamesFor, subclassSpellsFor } from "@/lib/srd/features";
+import { companionOwedPicks } from "@/lib/srd/companion-owed-picks";
 
 // A companion's sheet is made and levelled by the same rules as a player's:
 // the legality check at the door (src/lib/characters/admit.ts, the "engine"
@@ -314,6 +315,27 @@ function improvedScores(before: AbilityScores, after: AbilityScores): string {
   return raised.length ? ` Improved: ${raised.join(", ")}.` : "";
 }
 
+// The class features' picks a companion owes (a fighting style, invocations,
+// a pact boon), made by the engine (src/lib/srd/companion-owed-picks.ts):
+// at recruitment, and after each level that may open more. A summoned
+// creature's sheet is its stat block and makes none. Returns the picks made.
+export function settleCompanionPicks(campaign: Campaign, sheetId: string): string[] {
+  const sheet = getSheetById(sheetId);
+  if (!sheet?.isCompanion || sheet.summon) {
+    return [];
+  }
+  const picked = companionOwedPicks(sheet, { extras: subclassExtrasFor(tableAuthors(campaign.id)), campaignId: campaign.id });
+  if (!picked) {
+    return [];
+  }
+  patchSheet(sheet.id, {
+    features: picked.features,
+    proficiencies: picked.proficiencies,
+    ...(picked.featChoices ? { featChoices: picked.featChoices } : {}),
+  });
+  return picked.made;
+}
+
 // Companions have no level-up dialog, so an XP award that crosses a level
 // threshold levels them on the spot, one level after another, each built
 // from the companion's own choices: hit points by the table's method, the
@@ -336,6 +358,8 @@ export function autoLevelCompanion(campaign: Campaign, sheetId: string): string 
   if (sheet.level === start.level) {
     return null;
   }
+  const chose = settleCompanionPicks(campaign, sheet.id);
+  sheet = getSheetById(sheet.id) ?? sheet;
   publishPersisted(campaign.id, "sheet_updated", { sheet });
   insertCharacterEvent({
     libraryCharacterId: null,
@@ -345,5 +369,5 @@ export function autoLevelCompanion(campaign: Campaign, sheetId: string): string 
     kind: "level_up",
     summary: `${sheet.name} reached level ${sheet.level}.`,
   });
-  return `${sheet.name} leveled up to ${sheet.level} automatically (companions level with the party).${improvedScores(start.abilities, sheet.abilities)}`;
+  return `${sheet.name} leveled up to ${sheet.level} automatically (companions level with the party).${improvedScores(start.abilities, sheet.abilities)}${chose.length ? ` Chose: ${chose.join(", ")}.` : ""}`;
 }

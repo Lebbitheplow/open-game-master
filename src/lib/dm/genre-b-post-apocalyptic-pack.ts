@@ -22,6 +22,7 @@
 // creature the first hit this round, once a round a creature. A save the text
 // gives no DC is 8 + proficiency + Wisdom, the packmaster's. The grapple is
 // the beast's. A creature is "wounded" by an attack of theirs that hit it.
+import { featureUsed, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
@@ -119,7 +120,7 @@ export function packOnHit(campaign: Campaign, encounter: Encounter, sheet: Chara
     const save = rollEnemySave(campaign.id, enemy, "str", dc, {
       resist: bindsWorthResisting(["grappled"]),
       origin: { ref: master.id },
-      record: { detail: `${enemy.displayName}: STR save against Coordinated Takedown` },
+      record: { save: saveSaid("against", featureUsed("Coordinated Takedown")) },
     });
     let fresh = getEnemy(enemy.id) ?? enemy;
     if (save.success) {
@@ -145,7 +146,7 @@ export function packOnHit(campaign: Campaign, encounter: Encounter, sheet: Chara
       resist: bindsWorthResisting(["frightened"]),
       against: "frightened",
       origin: { ref: sheet.id },
-      record: { detail: `${fresh.displayName}: WIS save against Legend of the Pack` },
+      record: { save: saveSaid("against", featureUsed("Legend of the Pack")) },
     });
     const after = getEnemy(enemy.id) ?? fresh;
     if (save.success || immuneToCondition(after, "frightened")) {

@@ -23,6 +23,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getMounts, setMount } from "@/lib/db/mounts";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { forcedSaveParts, keptTarget, saveParts, type SaveSaid } from "@/lib/roll-parts";
 import { rollExpression } from "@/lib/dice";
 import { getSheetById } from "@/lib/db/sheets";
 import { hurtSteed, riderOfDownedMount } from "@/lib/dm/mount-combat";
@@ -53,6 +54,9 @@ export function areaOnMount(input: {
   spell?: boolean;
   magical?: boolean;
   reason: string;
+  // What the area's save says of itself (src/lib/roll-parts.ts saveSaid):
+  // the mount is named in front of it.
+  said: SaveSaid;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
 }): Record<string, unknown> | null {
@@ -81,7 +85,7 @@ export function areaOnMount(input: {
     characterId: null,
     requestedBy: "dm",
     kind: "saving_throw",
-    detail: `${mount.name}: DEX save vs ${input.reason}`.slice(0, 200),
+    parts: forcedSaveParts(saveParts(input.ability), input.said, keptTarget("mount", mount)),
     dc: input.dc,
     result: outcome,
     turn,

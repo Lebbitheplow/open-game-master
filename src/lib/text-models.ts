@@ -1,6 +1,7 @@
-// "custom" = any OpenAI-compatible server (llama.cpp, LM Studio, vLLM,
-// OpenRouter, a remote Ollama). OpenRouter is no longer its own provider; it
-// is reached through "custom" with the OpenRouter preset URL.
+// Who writes the story. "local" is an Ollama server spoken to in Ollama's own
+// protocol. "custom" is any server that speaks the OpenAI one: llama.cpp, LM
+// Studio, vLLM, a remote Ollama, or OpenRouter, which is reached by its
+// address like the rest and has no provider of its own.
 //
 // "none" is a positive record that this server has no AI DM at all. Without
 // it, "no AI" and "the shipped 127.0.0.1:8001 default with nothing listening"
@@ -78,6 +79,8 @@ export function isLocalTextModelId(value: unknown): value is LocalTextModelId {
   return typeof value === "string" && value.trim() !== "" && value.trim() === value && value.length <= MAX_MODEL_ID_LENGTH && !/[\s]/.test(value);
 }
 
+const TEXT_PROVIDERS: readonly TextProvider[] = ["local", "custom", "none", "harness"];
+
 export function isTextProvider(value: unknown): value is TextProvider {
-  return value === "local" || value === "custom" || value === "none" || value === "harness";
+  return TEXT_PROVIDERS.includes(value as TextProvider);
 }

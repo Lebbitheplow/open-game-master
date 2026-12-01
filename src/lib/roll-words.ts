@@ -27,6 +27,27 @@
 //                   is looked up the same way. A beast form's attack is
 //                   carried under the form's name too ("Wolf Bite"), and its
 //                   key says which attack it is;
+//   a cast          as the spell it was cast as: its key is made from the
+//                   name it was cast under, so a spell the spells' names
+//                   have reads in the reader's language, and any other
+//                   (a spell of the table's own) as written. What nobody
+//                   named ("area effect") is the engine's own name for
+//                   it, by its id (ROLL_EFFECTS); a zone gear laid is the
+//                   item its row names, with no key;
+//   a saving throw  as a sentence of the engine's own (SAVE_WORDS), by its
+//                   id: a whole sentence, so each language orders it as it
+//                   does. Its ability is said by its three letters, what
+//                   forces it as a cast is, and the creatures it names
+//                   (who rolls it, whose effect it is) as targets are. A
+//                   condition it ends or keeps off is one of the engine's
+//                   own by its id (ROLL_CONDITIONS), and any other as it
+//                   was named;
+//   a check         as a sentence of the engine's own too (CHECK_WORDS), by
+//                   its id. Its skill is said by the name the skills' own
+//                   list gives it in the reader's language, as a sheet shows
+//                   it, and its ability by its three letters or its name;
+//                   what it is against and the creatures it names are said
+//                   as a save's are;
 //   a note          one of the engine's own (ROLL_NOTES), by its id, so the
 //                   dictionary can find it; a typed note is shown as
 //                   written;
@@ -55,7 +76,8 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
-import type { RollNote, RollParts, RollTarget, RollUsed, WordedParts } from "@/lib/roll-parts";
+import type { RollCheck, RollNote, RollParts, RollSave, RollTarget, RollUsed, WordedParts } from "@/lib/roll-parts";
+import skillsJson from "@/lib/srd/skills.json";
 
 // The shape of a translator, as the pure sentence builders take it.
 export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" };
@@ -77,10 +99,63 @@ export const WORDS_VERSION = 1;
 // Bite"), which that build shows as written with its note in French.
 export const ACTION_WORDS_VERSION = 2;
 
+// The version of the words a roll makes where it says something the second
+// version did not have: a note added since (LATER_NOTES), or a saving throw
+// as a sentence of its own (`save`, SAVE_WORDS). A build that knows only the
+// first two shows such a roll by its stored sentence, which says it in
+// English ("Acid Arrow (second burn) vs Goblin", "Goblin: DEX save against
+// Fireball"), where its own reader would show a note's id, or a save as the
+// name of its ability and nothing else. A cast's or an area's roll that says
+// nothing new is still made in the first version, and reads there as its
+// sentence did: the spell by its key, the note in the reader's language.
+export const CAST_WORDS_VERSION = 3;
+
+// The version of the words a saving throw makes where it is said in a way the
+// third version did not have: one of the sentences added with the saves no
+// cast forces (LATER_SAVES), or a creature named alone where the third named
+// whose effect a thing was ("to stay on Warhorse"). A build that knows only
+// the first three shows such a roll by its stored sentence ("WIS save to end
+// frightened"), where its own reader would say every sentence it does not
+// know as the plainest of them ("WIS save against frightened"). A save that
+// says nothing new is still made in the third version: a creature's hit says
+// its save in a sentence that version has ("CON save vs Wolf's Bite").
+export const SAVE_WORDS_VERSION = 4;
+
+// The version of the words a check makes where it is said as a sentence of
+// its own (`check`, CHECK_WORDS): every check a tool rolls inside itself.
+// No earlier reader has a check's sentences, and its own would show the roll
+// as the name of its skill and nothing else; it shows the roll by its stored
+// sentence ("Aria: Stealth to hide: stealth"), as it did before the checks
+// moved. A check said in a way added since is made in the sixth, below.
+export const CHECK_WORDS_VERSION = 5;
+
+// The version of the words a check or a save makes where it is said in a way
+// the fifth version did not have: one of the sentences added with the rolls
+// asked for by name (LATER_CHECKS, ASKED_SAVES), or a group that rolls as one
+// (`count`). A build that knows only the first five shows such a roll by its
+// stored sentence ("Aria: group stealth check"), where its own reader would
+// say a check it does not know as its skill's name and nothing else, and a
+// save as the plainest of them with nothing after "against". A check that
+// says nothing new is still made in the fifth version.
+export const ASKED_WORDS_VERSION = 6;
+
+// The version of the words a save or a check makes where it is said in a way
+// the sixth version did not have: one of the sentences added with a
+// feature's saves and checks (FEATURE_SAVES, FEATURE_CHECKS), a note added
+// with them (FEATURE_NOTES), or one of the engine's own names for what a
+// feature's save is against (FEATURE_EFFECTS). A build that knows only the
+// first six shows such a roll by its stored sentence ("Goblin: CON save
+// against the tendrils"), where its own reader would say a save it does not
+// know as the plainest of them, a note by its id, and such a name in English
+// inside a sentence of another language. A feature's save that says nothing
+// new ("Goblin: WIS save against Turn Undead") is still made in the third
+// version, which shows a feature's name as written, as this one does.
+export const FEATURE_WORDS_VERSION = 7;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
-const WORD_FIELDS = ["used", "targets", "aim", "notes", "physical", "worded"] as const;
+const WORD_FIELDS = ["used", "targets", "aim", "notes", "save", "check", "physical", "worded"] as const;
 type RollWordParts = Pick<RollParts, (typeof WORD_FIELDS)[number]>;
 
 // The thirteen damage types (src/lib/dm/damage-logic.ts DAMAGE_TYPES, which
@@ -104,6 +179,28 @@ const DAMAGE_NOTES = {
   thunder: "thunder",
 } as const;
 
+// The notes added with the casts and areas, which the second version of the
+// words did not have: what a spell deals again later, and the ray of a
+// Prismatic Spray by its color ("Prismatic Spray (red) vs Aria").
+const LATER_NOTES = {
+  second_burn: "second burn",
+  // A save a spell lets its target make again when it is hurt.
+  hurt: "hurt",
+  red: "red",
+  orange: "orange",
+  yellow: "yellow",
+  green: "green",
+  blue: "blue",
+  indigo: "indigo",
+  violet: "violet",
+} as const;
+
+// The notes added with a feature's saves, which the sixth version of the
+// words did not have: what failing the save does, where its sentence said so.
+const FEATURE_NOTES = {
+  banished: "banished on a failure",
+} as const;
+
 // The engine's own notes, each by its id. The words are English and are the
 // dictionaries' key, as the app's other words are. A site names a note by
 // its id and never writes its words, so the list is closed: the dice-site
@@ -117,8 +214,304 @@ export const ROLL_NOTES = {
   // block names no damage type for it.
   rider: "rider",
   ...DAMAGE_NOTES,
+  ...LATER_NOTES,
+  ...FEATURE_NOTES,
 } as const;
 export type RollNoteId = keyof typeof ROLL_NOTES;
+
+// Whether a note is one the second version of the words did not have, so a
+// roll that says it is made in the third (src/lib/roll-parts.ts).
+export function isLaterNote(note: RollNote): boolean {
+  return "engine" in note && Object.hasOwn(LATER_NOTES, note.engine);
+}
+
+// Whether a note is one the sixth version of the words did not have.
+function isFeatureNote(note: RollNote): boolean {
+  return "engine" in note && Object.hasOwn(FEATURE_NOTES, note.engine);
+}
+
+// Whether a roll names something the sixth version of the words did not
+// have, whatever kind of roll it is: one of the notes added with a feature's
+// saves, or one of the engine's names added with them as what it was made
+// with or is against. Such a roll is made in the seventh version by every
+// builder (src/lib/roll-parts.ts).
+export function saysFeatureWords(named: unknown, notes: readonly RollNote[] = []): boolean {
+  const used = named as { kind?: unknown; key?: unknown } | null | undefined;
+  return (used?.kind === "effect" && typeof used.key === "string" && FEATURE_EFFECT_IDS.has(used.key)) || notes.some(isFeatureNote);
+}
+
+// What a feature's save is against where its sentence names a part of the
+// feature and not the feature: the burst of a mote of starlight, and the
+// three things a wild surge throws. The sixth version of the words did not
+// have them.
+const FEATURE_EFFECTS = {
+  motes_burst: "the mote's burst",
+  tendrils: "the tendrils",
+  spirits_burst: "the spirit's burst",
+  bolt_of_light: "the bolt of light",
+} as const;
+const FEATURE_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(FEATURE_EFFECTS));
+
+// The engine's own name for what a roll was made with where nobody named it:
+// an area a creature made with no spell or action behind it, the effect a
+// cast that names no spell throws. Stored as what was used with the kind
+// "effect" and one of these ids as its key (src/lib/roll-parts.ts
+// effectUsed); the words are English and are the dictionaries' key.
+export const ROLL_EFFECTS = {
+  area: "area effect",
+  effect: "Effect",
+  // What a save is against where neither the GM nor a creature's use names it.
+  the_effect: "the effect",
+  // An area a pet was caught in beside its owner, where nothing names it.
+  the_area: "the area",
+  ...FEATURE_EFFECTS,
+} as const;
+export type RollEffectId = keyof typeof ROLL_EFFECTS;
+
+// How a saving throw is said, each a sentence of the engine's own by its id.
+// The words are English and are the dictionaries' key: a whole sentence, so
+// each language orders it as it does. `{ability}` is the save's ability by
+// its three letters ("DEX", a word of the dictionaries too), `{source}` what
+// forces the save.
+const CAST_SAVES = {
+  against: "{ability} save against {source}",
+  vs: "{ability} save vs {source}",
+  keep: "{ability} save to keep concentrating",
+  keep_in: "{ability} save to keep concentration in {source}",
+  fissure: "{ability} save against a fissure of {source}",
+  violet_ray: "{ability} save against {source}'s violet ray",
+} as const;
+
+// The sentences of the saves no cast forces, which the third version of the
+// words did not have: the save that ends a condition, the one damage forces
+// on a concentrating caster, the one a GM asks before a binding condition
+// lands, a rider's to stay mounted, a creature's own traits, and the death
+// save, which names no ability.
+const LATER_SAVES = {
+  // A save that says no more than its ability: a character fighting the
+  // party whose save a site recorded no words for, and a save against an
+  // effect the table has not noticed, which is not named to it.
+  plain: "{ability} save",
+  end: "{ability} save to end {source}",
+  // The same, when being hurt lets the creature roll it again.
+  end_hurt: "{ability} save to end {source}, hurt",
+  keep_on: "{ability} save to keep concentration ({source})",
+  // A creature's, which names the spell first.
+  concentration: "concentration on {source} ({ability} save)",
+  concentration_slain: "concentration on {source} ({ability} save, Mage Slayer: disadvantage)",
+  being: "{ability} save against being {source}",
+  saddle: "{ability} save to stay in the saddle",
+  stay_on: "{ability} save to stay on {source}",
+  fortitude: "Undead Fortitude ({ability} save)",
+  swallowed: "holding down what it swallowed ({ability} save)",
+  death: "death save",
+} as const;
+
+// A save asked for by name (request_roll, a player's own from their sheet):
+// its card says the kind of roll already ("Saving throw"), and its words are
+// the ability alone, as the resolver names it. `{id}` is the ability's id as
+// the code writes it ("dex"), which English has always shown there; another
+// language says its three letters ("DEX").
+const ASKED_SAVES = {
+  asked: "{id}",
+} as const;
+
+// The sentences of a feature's saves, which the sixth version of the words
+// did not have. Most of a feature's saves need none of them: "WIS save
+// against Turn Undead" is the first sentence of the casts', with the feature
+// where the spell was. `{name}` is the save's ability by its whole name
+// ("Intelligence"), where a site wrote it so.
+const FEATURE_SAVES = {
+  // The aura a creature begins its turn in.
+  aura: "{ability} save against {source}'s aura",
+  // An arcane shot's, whose sentence names no ability.
+  shot: "save against the {source}",
+  whole: "{name} save against {source}",
+  // A save a feature has its own character roll (Relentless Rage), and one a
+  // feature rolls again (Indomitable): the feature is named after the save.
+  with: "{ability} save, {source}",
+  rerolled: "{ability} save, {source} reroll",
+} as const;
+
+export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES, ...ASKED_SAVES, ...FEATURE_SAVES } as const;
+export type RollSaveId = keyof typeof SAVE_WORDS;
+
+// Whether a save is said in a way the sixth version of the words did not
+// have, so it is made in the seventh (src/lib/roll-parts.ts forcedSaveParts).
+export function isFeatureSave(save: { say: string; from?: unknown }, notes: readonly RollNote[] = []): boolean {
+  return Object.hasOwn(FEATURE_SAVES, save.say) || saysFeatureWords(save.from, notes);
+}
+
+// Whether a save is one asked for by name, said in a way the fourth version
+// of the words did not have, so it is made in the sixth.
+export function isAskedSave(save: { say: string }): boolean {
+  return Object.hasOwn(ASKED_SAVES, save.say);
+}
+
+// Whether a save is said in a way the third version of the words did not
+// have, so it is made in the fourth (src/lib/roll-parts.ts forcedSaveParts).
+export function isLaterSave(save: { say: string; from?: unknown; of?: unknown }): boolean {
+  return Object.hasOwn(LATER_SAVES, save.say) || (Boolean(save.of) && !save.from);
+}
+
+// How a check a tool rolls is said, each a sentence of the engine's own by
+// its id, as a save's is. A check is said three ways, because the sentences
+// the sites wrote said it three ways, and the English is kept word for word:
+// `{name}` is the check's name with its capital (the skill's "Athletics",
+// or the ability's "Strength" where the check has no skill), `{id}` the
+// skill's id as the code writes it ("athletics", which a card shows with its
+// underscores as spaces), `{ability}` the ability's three letters ("STR").
+// In another language `{name}` and `{id}` both read as the skill's name.
+// `{source}` is what the check is against, as a save's is: a spell, a
+// creature's own hold, a trap, a creature, or whose it is ("Goblin's").
+// `{dc}` is the number to reach, where the sentence says it.
+const TOOL_CHECKS = {
+  hide: "{name} to hide",
+  grapple: "{name} to grapple {source}",
+  shove: "{name} to shove {source}",
+  // The other side of those two, and of a pin: a creature's roll names no
+  // skill, since it takes the better of two.
+  against_grapple: "contest against the grapple",
+  against_shove: "contest against the shove",
+  against_pin: "contest against the pin",
+  escape: "{id} to escape the grapple",
+  // Against the number a creature's stat block prints for its hold.
+  escape_from: "{id} to escape {source}'s grapple (DC {dc})",
+  // A creature's own try, which names no skill either.
+  escape_grapple: "escape the grapple",
+  hold: "{name} to hold the grapple",
+  pin: "{name} to pin {source}",
+  improvise: "{name} to improvise",
+  improvise_against: "{name} to improvise against {source}",
+  land_jump: "{name} to land the jump (DC {dc})",
+  pick_manacles: "{ability} check with thieves' tools to pick the manacles on {source}",
+  slip_manacles: "{ability} check to slip the manacles",
+  break_manacles: "{ability} check to break the manacles",
+  net: "{ability} check to break free of the net",
+  // A creature's hold and a trap are named with their article; a spell is not.
+  break_free_the: "{ability} check to break free of the {source}",
+  break_free: "{ability} check to break free of {source}",
+  // A creature's, against a spell that lets it try with more than one ability.
+  breaking_free: "breaking free of {source}",
+  put_out: "{ability} check to put out the alchemist's fire (DC {dc})",
+  search: "Search ({name})",
+  close_wounds: "{name} to close {source}'s wounds",
+  counterspell: "Counterspell against {source}",
+  counterspell_dc: "Counterspell against {source} ({ability} check, DC {dc})",
+  dispel: "Check to dispel {source}",
+  // The other side of a check a GM asked against someone: by its skill, or
+  // by its ability's letters where it has none.
+  contest: "{name} (contest)",
+  contest_ability: "{ability} (contest)",
+  // A check whose words are a GM's or the model's own (a scene's title and
+  // the approach taken): shown as written, in every language. It is one
+  // site's, and the sites guard lets no other say it
+  // (scripts/test-roll-sentence-sites.mjs): any sentence at all would fit.
+  named: "{source}",
+} as const;
+
+// The sentences of the checks a GM or a tool asks for by name, which the
+// fifth version of the words did not have. Where a card showed a bare id
+// ("Aria · Skill check (athletics)"), the sentence is that id alone: English
+// keeps the code's own word, and another language says the skill by its name
+// or the ability by its three letters, as `{id}` reads everywhere.
+const LATER_CHECKS = {
+  // A check asked for by name (request_roll, a player's own from their
+  // sheet): the resolver's word for it, its skill's or its ability's id.
+  asked: "{id}",
+  // Initiative, which names no skill and no ability: no rule reads one back
+  // of it. A creature's, and a group's that rolls as one, name who in front.
+  initiative: "initiative",
+  // One of several characters rolling the same check together.
+  group: "group {id} check",
+  // A character swaying someone of the story, and a beat between two people.
+  sway: "{id} on {source}",
+  toward: "{id} toward {source}",
+  stabilize: "{id}, to stabilize {source}",
+  // The Stealth a fight's opening rolls for the side lying in wait.
+  lie_in_wait: "{id}, lying in wait",
+  // A creature's own check, as its stat block's line words it: by the
+  // ability's name, and the skill it is made with where the line names one
+  // (`{source}` is then the ability: "Wisdom (Perception) check").
+  ability_check: "{name} check",
+  skill_with: "{source} ({name}) check",
+  // What the members of a pact roll out of the table's sight.
+  turn: "{name} to turn {source} (DC {dc})",
+  keep_pact: "{name}, keeping the pact hidden",
+  play_along: "{name}, playing along with the pact",
+  in_secret: "{name}, in secret",
+  in_the_night: "{name}, in the night",
+  false_trail: "{name}, a false trail",
+  keep_to_road: "{name}, keeping to the road",
+  // A companion whose conscience a deed troubled, keeping it off their face.
+  hide_unease: "{name}, hiding their unease",
+} as const;
+
+// The sentences of a feature's checks, which the sixth version of the words
+// did not have. `{source}` is the feature by its name, shown as written, or
+// in a contest the other side's skill and whose it is ("Goblin's Deception").
+const FEATURE_CHECKS = {
+  // A feature's contest of one skill against another's.
+  against_skill: "{name} against {source}",
+  // A check a feature rolls again, and one a feature rolls under its own name.
+  rerolled: "{source} reroll",
+  feature: "{source}",
+  feature_advantage: "{source}: {name}, with advantage",
+} as const;
+
+export const CHECK_WORDS = { ...TOOL_CHECKS, ...LATER_CHECKS, ...FEATURE_CHECKS } as const;
+export type RollCheckId = keyof typeof CHECK_WORDS;
+
+// Whether a check is said in a way the sixth version of the words did not
+// have, so it is made in the seventh (src/lib/roll-parts.ts saidCheckParts).
+export function isFeatureCheck(check: { say: string }): boolean {
+  return Object.hasOwn(FEATURE_CHECKS, check.say);
+}
+
+// Whether a check is said in a way the fifth version of the words did not
+// have, so it is made in the sixth (src/lib/roll-parts.ts saidCheckParts).
+export function isLaterCheck(check: { say: string; count?: unknown }): boolean {
+  return Object.hasOwn(LATER_CHECKS, check.say) || typeof check.count === "number";
+}
+
+// A group of creatures that rolls as one, where the sentence names it in
+// front: "Goblin (3): initiative".
+const GROUP_WORDS = "{who} ({count})";
+
+// A side of a contest thrown a second time (a Chronal Shift).
+const AGAIN_WORDS = "{words}, rolled again";
+
+// What the helper every character's check goes through writes after the
+// sentence (src/lib/dm/contest-roll.ts rollCharacterCheck): the skill's or
+// the ability's id, "Aria: Stealth to hide: stealth". Kept, so the English
+// reads as it did; another language says the skill by its name there.
+const TAIL_WORDS = "{words}: {id}";
+
+// The skills by their id (src/lib/srd/skills.json, the list a sheet shows
+// them from): the name each has in English, and in French where the list
+// gives one. Spanish has no skill names yet and reads the English, as a
+// Spanish sheet does (src/lib/srd/index.ts skillLabel).
+const SKILLS: ReadonlyMap<string, { name: string; fr?: string }> = new Map(skillsJson.skills.map((skill) => [skill.id, skill]));
+
+// The abilities' names, words of the dictionaries: what a check with no
+// skill is called where its sentence names it whole ("Strength to improvise").
+const ABILITY_WORDS: Record<string, string> = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
+
+// The conditions the engine itself enforces (src/lib/bestiary/kit.ts
+// CONDITIONS, which scripts/test-roll-words.mjs holds this list to), each a
+// word of the dictionaries: what a save ends or keeps off is one of these by
+// its id, or a name a person or the model gave, shown as written. Written
+// out here so this module stays light enough for a client component.
+export const ROLL_CONDITIONS = ["blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled", "incapacitated", "invisible", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"] as const;
+
+// What forces a save, where it is someone's: "Goblin's Web".
+const OWNED_WORDS = "{owner}'s {thing}";
+
+// A save or a check whose sentence names who rolls it in front: "Goblin: DEX
+// save against Fireball", "Aria: Stealth to hide". The card names a
+// character's roller in front of itself already; a creature's roll names it
+// here alone.
+const ROLLER_WORDS = "{who}: {words}";
 
 // Whether a damage type is one of the engine's own, and so a note's id.
 export function isDamageNote(type: string): type is keyof typeof DAMAGE_NOTES {
@@ -158,7 +551,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -166,11 +559,37 @@ export function makesWords(parts: RollParts | null | undefined): parts is Worded
 function usedWords(t: RollTranslator, used: RollUsed): string {
   const table = KEY_TABLES[used.kind];
   const locale = t.locale ?? "en";
+  if (used.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key)) {
+    // An ability a sentence names whole ("Wisdom (Perception) check"): one
+    // of the six, by its id, in every language. Its name is never read, so a
+    // creature called "Wisdom" kept from the table leaves the word alone.
+    return t(ABILITY_WORDS[used.key]);
+  }
+  if (used.kind === "skill") {
+    // The other side's skill in a contest ("Goblin's Deception"), by its id:
+    // the name a sheet of that language shows it under. Its stored name is
+    // never read where the list has the skill, so a creature called
+    // "Deception" kept from the table leaves the word alone.
+    const skill = used.key ? SKILLS.get(used.key) : undefined;
+    return skill ? (locale === "fr" && skill.fr ? skill.fr : skill.name) : used.name;
+  }
+  if (used.kind === "effect") {
+    // The engine's own name, by its id: a word of the dictionaries, in
+    // English too, so a creature called "Tendrils" kept from the table
+    // leaves "the tendrils" alone. An id this build does not know reads as
+    // it was stored, and so does what a person named in their own words.
+    return used.key && Object.hasOwn(ROLL_EFFECTS, used.key) ? t(ROLL_EFFECTS[used.key as RollEffectId]) : used.name;
+  }
   if (locale === "en") {
     return used.name;
   }
   if (used.kind === "action") {
     return actionWords(used, locale);
+  }
+  if (used.kind === "condition") {
+    // One of the engine's own, by its id, where it is named by that word
+    // alone: "poisoned" is, and "poisoned (1 hour)" is shown as written.
+    return used.key && textKey(used.name) === used.key && (ROLL_CONDITIONS as readonly string[]).includes(used.key) ? t(used.key) : used.name;
   }
   if (!table || !used.key || textKey(used.name) !== used.key) {
     return used.name;
@@ -223,10 +642,86 @@ function targetWords(t: RollTranslator, target: RollTarget): string {
 // Goblin (physical)". Who made the roll is not among them: the roller goes
 // in front of the card (src/lib/roll-labels.ts).
 export function rollWords(t: RollTranslator, parts: RollWordParts): string {
+  if (parts.save) {
+    return saveWords(t, parts, parts.save);
+  }
+  if (parts.check) {
+    return checkWords(t, parts, parts.check);
+  }
   const what = [parts.used ? usedWords(t, parts.used) : "", ...(parts.notes ?? []).map((note) => `(${noteWords(t, note)})`)].filter(Boolean).join(" ");
   const names = (parts.targets ?? []).map((target) => targetWords(t, target));
   const against = names.length ? `${t(parts.aim ?? "vs", { context: AIM_CONTEXT })} ${names.join(", ")}` : "";
   return [what, against, parts.physical ? `(${t(PHYSICAL_WORD, { context: DICE_CONTEXT })})` : ""].filter(Boolean).join(" ");
+}
+
+// A name that opens a sentence: the engine's own words for a creature the
+// table has not seen are written in lower case, and take a capital there, as
+// the replacement of a hidden name in a sentence gives them
+// (src/lib/hidden-names-logic.ts).
+const opening = (words: string) => `${words.charAt(0).toLocaleUpperCase()}${words.slice(1)}`;
+
+// What a save or a check is against, from what its sentence names: the
+// thing, whose it is ("Goblin's Web"), or a creature alone, which is then
+// the source itself ("to stay on Warhorse", "to shove Goblin").
+function sourceWords(t: RollTranslator, said: { from?: RollUsed; of?: RollTarget }): string {
+  const thing = said.from ? usedWords(t, said.from) : "";
+  const owner = said.of ? targetWords(t, said.of) : "";
+  return said.of ? (said.from ? t(OWNED_WORDS, { owner, thing }) : owner) : thing;
+}
+
+// Who rolls, where the sentence names them in front.
+function rollerWords(t: RollTranslator, who: RollTarget | undefined): string {
+  return who ? (who.kind === "unseen" ? opening(targetWords(t, who)) : targetWords(t, who)) : "";
+}
+
+// What follows a save's or a check's sentence: its notes, and the dice.
+function afterWords(t: RollTranslator, parts: RollWordParts): string[] {
+  return [...(parts.notes ?? []).map((note) => `(${noteWords(t, note)})`), parts.physical ? `(${t(PHYSICAL_WORD, { context: DICE_CONTEXT })})` : ""];
+}
+
+// The words of a check a tool rolls: "Aria: Athletics to shove Goblin:
+// athletics". The check itself is what was used, as a rule reads it back: a
+// skill by its id, or an ability. A skill the list does not have (a row a
+// newer server stored) is said as it was stored.
+function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): string {
+  const used = parts.used;
+  const english = (t.locale ?? "en") === "en";
+  const skill = used?.kind === "skill" && used.key ? SKILLS.get(used.key) : undefined;
+  const code = used?.kind === "ability" && used.key ? used.key.toUpperCase() : "";
+  const ability = code ? t(code) : "";
+  const whole = used?.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key) ? t(ABILITY_WORDS[used.key]) : "";
+  const name = skill ? (t.locale === "fr" && skill.fr ? skill.fr : skill.name) : whole || (used?.name ?? "");
+  // The id is the code's own word, and English shows it as every check's
+  // card has; another language has no such word and says the name.
+  const id = english ? (used?.key ?? "") : skill ? name : ability || name;
+  // An id this build does not know is said as the check's name alone.
+  const sentence = Object.hasOwn(CHECK_WORDS, check.say) ? CHECK_WORDS[check.say] : "{name}";
+  const plain = t(sentence, { name, id, ability, source: sourceWords(t, check), dc: check.dc ?? "" });
+  const again = check.again ? t(AGAIN_WORDS, { words: plain }) : plain;
+  const words = check.tail && id ? t(TAIL_WORDS, { words: again, id }) : again;
+  const one = rollerWords(t, check.who);
+  const who = one && typeof check.count === "number" ? t(GROUP_WORDS, { who: one, count: check.count }) : one;
+  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+}
+
+// The words of a saving throw: "Goblin: DEX save against Fireball (hurt)".
+// What forces it is said as anything a roll was made with is: a spell by its
+// key, the engine's own name for what nobody named by its id, any other name
+// as written.
+function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): string {
+  const code = parts.used?.kind === "ability" && parts.used.key ? parts.used.key.toUpperCase() : "";
+  const source = sourceWords(t, save);
+  // An id this build does not know (a row a newer server stored) is said as
+  // the plainest of them.
+  const sentence = Object.hasOwn(SAVE_WORDS, save.say) ? SAVE_WORDS[save.say] : SAVE_WORDS.against;
+  // The id is the code's own word ("dex"), which English shows where a save
+  // was asked for by name; another language says the three letters.
+  const id = (t.locale ?? "en") === "en" ? (parts.used?.kind === "ability" ? (parts.used.key ?? "") : "") : code ? t(code) : "";
+  // The ability by its whole name, where a sentence says it so.
+  const name = parts.used?.kind === "ability" && parts.used.key && Object.hasOwn(ABILITY_WORDS, parts.used.key) ? t(ABILITY_WORDS[parts.used.key]) : "";
+  const words = t(sentence, { ability: code ? t(code) : "", source, id, name });
+  const who = rollerWords(t, save.who);
+  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
 // The sentence a roll is stored and quoted with: its parts' own, in English,
@@ -331,6 +826,10 @@ export function seatSentences(sent: Record<string, unknown>, kept: Record<string
 }
 
 const nameOnly = (target: RollTarget): RollTarget => (target.kind === "object" || target.kind === "unseen" ? target : { kind: target.kind, name: target.name });
+// A save's words name who rolls it and whose effect it is against: by name
+// only too, on a waiting card.
+// A check's words name creatures in the same two places.
+const saidNamesOnly = <Said extends RollSave | RollCheck>(said: Said): Said => ({ ...said, ...(said.who ? { who: nameOnly(said.who) } : {}), ...(said.of ? { of: nameOnly(said.of) } : {}) });
 
 // What a roll card waiting on its player's dice is sent of its parts: the
 // fields that make its words, so the card reads in the player's language.
@@ -345,7 +844,7 @@ export function wordParts(parts: RollParts | null | undefined): RollWordParts | 
   const sent: Record<string, unknown> = {};
   for (const field of WORD_FIELDS) {
     if (parts[field] !== undefined) {
-      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : parts[field];
+      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : field === "save" ? saidNamesOnly(parts.save as RollSave) : field === "check" ? saidNamesOnly(parts.check as RollCheck) : parts[field];
     }
   }
   return sent as RollWordParts;

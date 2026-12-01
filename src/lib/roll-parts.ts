@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, isDamageNote, PHYSICAL, WORDS_VERSION, type RollNoteId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
@@ -44,8 +44,16 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 // up in the creature attack names (issue #1121). It has a key only where it
 // is carried under more than its own name: a beast form's "Wolf Bite" is
 // the form's Bite, and the key says so.
+// What nobody named has the kind "effect": its key is the id of the engine's
+// own name for it (roll-words.ts ROLL_EFFECTS: "area effect"), which the
+// words say in the reader's language, and its name is those words in English.
+// With no key it is what a person named in words of their own, shown as
+// written.
+// A condition a save ends or keeps off has a kind of its own: its key is the
+// condition's id where it is one the engine enforces (roll-words.ts
+// ROLL_CONDITIONS), and one a person or the model named has none.
 export type RollUsed = {
-  kind: "weapon" | "spell" | "feature" | "item" | "trap" | "skill" | "ability" | "tool" | "action";
+  kind: "weapon" | "spell" | "feature" | "item" | "trap" | "skill" | "ability" | "tool" | "action" | "effect" | "condition";
   key?: string;
   name: string;
 };
@@ -71,7 +79,13 @@ export type RollPurpose = "concentration" | "surprise";
 // table's event log keeps, in place of the creature's name and id
 // (src/lib/hidden-names-logic.ts). A pet and a mount are a character's own
 // creatures: a roll names them as that character's sheet does, with no id.
-export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen" };
+// So is someone of the story a check is about (the person a character sways,
+// the one a beat between two people is with): named as the story's own
+// roster names them, with no id.
+export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount" | "npc"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen" };
+
+// A target that is a creature with a name: what the builders below return.
+export type NamedTarget = Extract<RollTarget, { name: string }>;
 
 // What is left to say of a roll. An engine's note is one of the engine's
 // own, by its id (src/lib/roll-words.ts ROLL_NOTES), so the dictionaries can
@@ -80,8 +94,36 @@ export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount"; id?: strin
 // by reading the words.
 export type RollNote = { engine: RollNoteId } | { typed: string };
 
+// A saving throw's own words (roll-words.ts SAVE_WORDS): how it is said, by
+// the id of one of the engine's sentences; what forces it (`from`: a spell,
+// a zone, what nobody named); whose that is, where the sentence says so
+// (`of`: "Goblin's Web"); and who rolls it, where the sentence names them in
+// front (`who`: every creature's save, and a character's where its site
+// wrote the name). The save's ability stays what was used, as a rule reads
+// it back (rollAbility). `who` and `of` are creatures as a target is: one
+// kept from the table is "someone unseen" to a seat not owed it. A creature
+// with no `from` beside it is the source itself: the mount a rider saves to
+// stay on.
+export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget };
+
+// A check's own words (roll-words.ts CHECK_WORDS), for a check a tool rolls
+// inside itself or one asked for by name: how it is said, by the id of one
+// of the engine's sentences;
+// what it is against, whose that is and who rolls it, as a save says them
+// (a creature named alone is the source itself: "to shove Goblin"). `dc` is
+// the number the sentence says, where it says one. `again`: a side of a
+// contest thrown a second time. `tail`: the skill's or the ability's id
+// written after the sentence, as the helper every character's check goes
+// through writes it (src/lib/dm/contest-roll.ts). `count`: how many
+// creatures roll it as one, where a group does ("Goblin (3): initiative");
+// `who` is then the name the group goes under. The check itself stays what
+// was used, as a rule reads it back (rollSkill, rollAbility).
+export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; who?: RollTarget; dc?: number; again?: true; tail?: true; count?: number };
+
 export type RollParts = {
   used?: RollUsed;
+  save?: RollSave;
+  check?: RollCheck;
   targets?: RollTarget[];
   // One creature struck ("Club vs Aria") or everyone an area caught
   // ("Fireball on Goblin 1, Goblin 2"). "vs" where it is left out.
@@ -109,7 +151,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -170,8 +212,212 @@ function attackUsed(attack: { name: string; base?: string | null; row?: RollRow 
 // than its own name has a key and stays in the first: that reader shows it
 // as written, which is what its sentence said.
 export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly RollNote[] = []): WordedParts {
+  return wordedParts(used, [target], "vs", notes);
+}
+
+// The parts of a roll that makes its words, marked with the version of the
+// words they make: the lowest whose reader says all of them. A note added
+// with the casts makes the third; a creature's action under its own name the
+// second; anything else the first. One that names something added with a
+// feature's saves (roll-words.ts saysFeatureWords) makes the seventh.
+function wordedParts(used: RollUsed, targets: readonly RollTarget[], aim: "vs" | "on", notes: readonly RollNote[]): WordedParts {
   const bare = used.kind === "action" && !used.key;
-  return { used, targets: [target], aim: "vs", ...(notes.length ? { notes: [...notes] } : {}), worded: bare ? ACTION_WORDS_VERSION : WORDS_VERSION };
+  const worded = saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
+  return { used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded };
+}
+
+// The notes a site hands a builder, as they are stored: one of the engine's
+// own by its id, one already made (riderNote, damageNote), or none where a
+// condition does not hold.
+type SaidNote = RollNoteId | RollNote | null | undefined | false;
+const saidNotes = (notes: readonly SaidNote[]): RollNote[] => notes.filter((note): note is RollNoteId | RollNote => Boolean(note)).map((note): RollNote => (typeof note === "string" ? { engine: note } : note));
+
+// A spell as what a roll was made with, by the name it was cast under. Its
+// key is made from that name, so the words show the spell's name in the
+// reader's language where the spells' names have it, and as written where
+// they do not (a homebrew spell, a workshop copy under a name of its own).
+export function spellUsed(name: string): RollUsed {
+  return { kind: "spell", key: textKey(name), name };
+}
+
+// What nobody named, by the engine's own name for it.
+export function effectUsed(id: RollEffectId): RollUsed {
+  return { kind: "effect", key: id, name: ROLL_EFFECTS[id] };
+}
+
+// What a GM or the model named in words of their own (what a save is
+// against: "a gout of flame"): no row and no key, so it is shown as written.
+export function namedUsed(name: string): RollUsed {
+  return { kind: "effect", name };
+}
+
+// A condition as what a save ends or keeps off ("to end frightened",
+// "against being paralyzed"), by the name it is held under. One the engine
+// enforces has its id as its key, so the words say it in the reader's
+// language; any other (a spell's own hold, a GM's word) has none and is shown
+// as written.
+export function conditionUsed(name: string): RollUsed {
+  const key = textKey(name);
+  return (ROLL_CONDITIONS as readonly string[]).includes(key) ? { kind: "condition", key, name } : { kind: "condition", name };
+}
+
+// A feature as what a save or a check is against, or the one that rolls it
+// again, by the name its row or its code gives it ("Turn Undead"). It has no
+// key: the features' names have no table a bare name can be looked up in (a
+// class feature's French name is kept under its class), so it is shown as
+// written in every language, as an item is.
+export function featureUsed(name: string): RollUsed {
+  return { kind: "feature", name };
+}
+
+// A skill as what a sentence names beside the roll's own: the other side's
+// in a contest ("against Goblin's Deception"), by its id.
+export function skillUsed(skill: string): RollUsed {
+  return { kind: "skill", key: skill, name: findSkill(skill)?.name ?? skill };
+}
+
+// A trap or a hazard as what a save is against, by the name its rolls carry
+// in front: a bundled trap's, or the words a GM gave. It has no key and is
+// shown as written.
+export function trapUsed(name: string): RollUsed {
+  return { kind: "trap", name };
+}
+
+// What a cast or an area was made with: a spell by its name, or what its
+// site says it is where that is no spell (a creature's own action that makes
+// an area, a zone of gear such as caltrops, what nobody named).
+const castUsed = (cast: string | RollUsed): RollUsed => (typeof cast === "string" ? spellUsed(cast) : cast);
+
+// The damage a cast deals one creature: "Sacred Flame vs Goblin". A zone's
+// and an aura's are the same roll, made later. With no target it is what a
+// casting costs its own caster, and names nobody.
+export function castParts(cast: string | RollUsed, target: RollTarget | null, ...notes: SaidNote[]): WordedParts {
+  return wordedParts(castUsed(cast), target ? [target] : [], "vs", saidNotes(notes));
+}
+
+// A zone that is no spell (gear such as caltrops, a creature's own cloud)
+// as what a roll was made with: it has no key and is shown as its row names
+// it.
+export function gearUsed(name: string): RollUsed {
+  return { kind: "item", name };
+}
+
+// What a standing zone's roll was made with: the spell the zone is, or what
+// its row says is none (src/lib/battlemap/zones.ts ZoneRow `mundane`).
+export function zoneUsed(zone: { spell: string }, row: { mundane?: boolean }): RollUsed {
+  return row.mundane ? gearUsed(zone.spell) : spellUsed(zone.spell);
+}
+
+// The damage an area deals everyone it caught: "Fireball on Goblin 1, Aria".
+// An area that caught nobody the table can see names none.
+export function areaParts(cast: string | RollUsed, targets: readonly RollTarget[], ...notes: SaidNote[]): WordedParts {
+  return wordedParts(castUsed(cast), targets, "on", saidNotes(notes));
+}
+
+// What a site says of a save it forces, for the door that rolls it
+// (src/lib/dm/forced-save.ts): how it is said, what forces it and whose that
+// is. `named`: a character's save whose sentence names the character in
+// front; a creature's always does, so its door says so itself.
+export type SaveSaid = { say: RollSaveId; from?: RollUsed; of?: NamedTarget; named?: boolean; notes?: RollNote[] };
+
+// The same, built: `from` a spell by the name it was cast under, or what the
+// site says it is (zoneUsed, effectUsed).
+export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more: { of?: NamedTarget | null; named?: boolean; notes?: readonly SaidNote[] } = {}): SaveSaid {
+  const notes = saidNotes(more.notes ?? []);
+  return { say, ...(from ? { from: castUsed(from) } : {}), ...(more.of ? { of: more.of } : {}), ...(more.named ? { named: true } : {}), ...(notes.length ? { notes } : {}) };
+}
+
+// The parts of a forced save that says its words in fields: `base` is what a
+// rule reads back of it (saveParts: its ability, its purpose, what it
+// resists; nothing for a death save, which has no ability), `who` its roller
+// where the sentence names them. The third version of the words, since no
+// earlier reader has a save's, the fourth where it is said in a way the
+// third did not have (roll-words.ts isLaterSave), or the sixth for a save
+// asked for by name (isAskedSave), or the seventh for one said in a way
+// added with a feature's saves (isFeatureSave).
+export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
+  const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
+  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+}
+
+// A death save: a saving throw tied to no ability, so no rule reads one back
+// of it. What rode it (a condition's note, the feature behind its advantage)
+// is the engine's sentences joined as its site joined them, in English until
+// the features say theirs in fields: one note, shown as written.
+export function deathSaveParts(rode: readonly string[]): WordedParts {
+  return forcedSaveParts({}, saveSaid("death", null, { notes: rode.length ? [{ typed: rode.join("; ") }] : [] }), null);
+}
+
+// What a site says of a check it rolls inside a tool, for the door that
+// rolls it (src/lib/dm/contest-roll.ts rollCharacterCheck, and a creature's
+// doors beside it): how it is said, what it is against and whose that is.
+// `named`: a character's check whose sentence names the character in front;
+// a creature's always does, so its door says so itself.
+export type CheckSaid = { say: RollCheckId; from?: RollUsed; of?: NamedTarget; dc?: number; again?: boolean; named?: boolean; count?: number };
+
+// The same, built: `from` a spell by the name it was cast under, or what the
+// site says it is (trapUsed, namedUsed). `count`: how many roll it as one.
+export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | null; of?: NamedTarget | null; dc?: number | null; again?: boolean; named?: boolean; count?: number | null } = {}): CheckSaid {
+  return { say, ...(more.from ? { from: castUsed(more.from) } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}), ...(more.again ? { again: true } : {}), ...(more.named ? { named: true } : {}), ...(typeof more.count === "number" ? { count: more.count } : {}) };
+}
+
+// The parts of a check that says its words in fields: `base` is what a rule
+// reads back of it (checkParts: its skill or its ability; nothing where a
+// creature's roll is the better of two skills), `who` its roller where the
+// sentence names them, `tail` whether its id is written after the sentence.
+// The fifth version of the words, since no earlier reader has a check's, or
+// the sixth where it is said in a way the fifth did not have (roll-words.ts
+// isLaterCheck), or the seventh for one added with a feature's checks
+// (isFeatureCheck) or against one of the engine's names added with them.
+export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
+  const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
+  return { ...base, check, worded: isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+}
+
+// A roll asked for by name (request_roll, a player's own from their sheet),
+// whose words are the resolver's own word for it: the id of its skill or its
+// ability, and nothing else. `base` is what a rule reads back of it, as the
+// resolver gives it (src/lib/dm/rolls.ts): the same fields, with how the
+// roll is said beside them. The resolver hands these as what its roll says
+// (`said`), and keeps `parts` for a caller that writes a sentence of its own
+// beside them, which is still shown by that sentence.
+export function askedParts(kind: "skill_check" | "ability_check" | "saving_throw", base: RollParts): WordedParts {
+  return kind === "saving_throw" ? forcedSaveParts(base, saveSaid("asked"), null) : saidCheckParts(base, checkSaid("asked"), null);
+}
+
+// Initiative, said in fields: a character's own names nobody, since its card
+// names its roller already; a creature's names it in front, and a group that
+// rolls as one (SRD 5.1, Initiative) the name it goes under and how many.
+// It names no ability: no rule reads one back of an initiative roll.
+export function initiativeParts(who: NamedTarget | null = null, count?: number | null): WordedParts {
+  return saidCheckParts({}, checkSaid("initiative", { count: who ? count : null }), who);
+}
+
+// An ability as what a sentence names whole, by its id: the ability a
+// creature's check is made with where the check itself is a skill ("Wisdom
+// (Perception) check").
+export function abilityUsed(ability: Ability): RollUsed {
+  return { kind: "ability", key: ability, name: ABILITY_NAMES[ability] ?? ability };
+}
+
+// The same check with its roller named in front: a character fighting the
+// party, whose check a creature's door hands on to the character's.
+export function namedCheck(said: CheckSaid): CheckSaid {
+  return { ...said, named: true };
+}
+
+// A creature's check, said in fields: by its skill or its ability where the
+// roll is one (`check`), and always with the creature named in front.
+export function foeCheckParts(foe: { id: string; displayName: string; slug?: string }, check: { skill?: string | null; ability?: Ability | null }, said: CheckSaid): WordedParts {
+  return saidCheckParts(checkParts(check), said, foeTarget(foe));
+}
+
+// A damage type as a note, where a roll says one ("Fireball (fire) on ..."):
+// one of the engine's own by its id, and the word a person or the model gave
+// where it is not. None where there is no type.
+export function damageNote(type: string | null | undefined): RollNote | null {
+  const said = type?.trim();
+  return said ? (isDamageNote(said) ? { engine: said } : { typed: said }) : null;
 }
 
 // A creature's own attack or its damage, by the action its stat block names
@@ -181,9 +427,8 @@ export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly 
 // (src/lib/roll-words.ts). `notes` are said in the order given; a site
 // passes one of the engine's own by its id, or none where a condition does
 // not hold.
-export function actionParts(attack: { name: string }, target: RollTarget, ...notes: (RollNoteId | RollNote | null | undefined | false)[]): WordedParts {
-  const said = notes.filter((note): note is RollNoteId | RollNote => Boolean(note)).map((note): RollNote => (typeof note === "string" ? { engine: note } : note));
-  return strikeParts(actionUsed(attack), target, said);
+export function actionParts(attack: { name: string }, target: RollTarget, ...notes: SaidNote[]): WordedParts {
+  return strikeParts(actionUsed(attack), target, saidNotes(notes));
 }
 
 // A creature's own action as what a roll was made with. `carried`: the name
@@ -225,24 +470,43 @@ export function swingUsed(attack: { weapon: string; base?: string; named?: RollR
 // The same roll with one more of the engine's own notes on it ("half on a
 // miss").
 export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
-  return { ...parts, notes: [...(parts.notes ?? []), { engine: note }] };
+  const notes: RollNote[] = [...(parts.notes ?? []), { engine: note }];
+  // A note added with a feature's saves makes the roll the seventh version,
+  // as it does where a builder is handed it.
+  return { ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) };
 }
 
 // A foe as a roll's target: a creature of the fight, or a character fighting
 // the party, who is struck as one (src/lib/dm/sheet-foe.ts).
-export function foeTarget(foe: { id: string; displayName: string; slug?: string }): RollTarget {
+export function foeTarget(foe: { id: string; displayName: string; slug?: string }): NamedTarget {
   return { kind: isSheetFoe(foe) ? "sheet" : "enemy", id: foe.id, name: foe.displayName };
 }
 
 // A character as a roll's target.
-export function sheetTarget(sheet: { id: string; name: string }): RollTarget {
+export function sheetTarget(sheet: { id: string; name: string }): NamedTarget {
   return { kind: "sheet", id: sheet.id, name: sheet.name };
 }
 
 // A character's own creature as a roll's target: a pet or a mount, by the
 // name it is kept under on its owner's sheet.
-export function keptTarget(kind: "pet" | "mount", creature: { name: string }): RollTarget {
+export function keptTarget(kind: "pet" | "mount", creature: { name: string }): NamedTarget {
   return { kind, name: creature.name };
+}
+
+// Someone of the story as who a check is about, by the name the story's
+// roster gives them. No id: to a seat not owed a hidden creature they are
+// "someone unseen" where their name is, whole, that creature's, and that
+// creature's name inside theirs is replaced as it is in any text
+// (src/lib/hidden-names-logic.ts).
+export function npcTarget(npc: { name: string }): NamedTarget {
+  return { kind: "npc", name: npc.name };
+}
+
+// A creature by its name alone, where it has no id to say: one about to be
+// put into a fight, or several that roll as one, by the name their kind goes
+// under ("Goblin", for three goblins).
+export function nameTarget(kind: "sheet" | "enemy", name: string): NamedTarget {
+  return { kind, name };
 }
 
 // ---- What a rule reads back ----

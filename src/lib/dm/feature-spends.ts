@@ -14,7 +14,7 @@
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getDmTurn } from "@/lib/db/dm-turns";
-import { getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
+import { getActiveEncounter, listEnemies, patchEnemyConditions, setEnemyRevealed } from "@/lib/db/encounters";
 import { latestRoll } from "@/lib/db/rolls";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
@@ -49,6 +49,7 @@ import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { familyOf, isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { DESTRUCTIVE_WRATH, holdsDestructiveWrath } from "@/lib/dm/destructive-wrath";
 import { TURNED } from "@/lib/dm/flee-logic";
+import { trueFormConcealed } from "@/lib/dm/true-form-logic";
 import { ultimateMercy } from "@/lib/dm/ultimate-mercy";
 import { DEAD_TARGET_COUNTERS } from "@/lib/srd/dead-targets";
 import { channelOptions } from "@/lib/dm/option-costs";
@@ -56,7 +57,7 @@ import { CHANNEL_FEAR, channelFear } from "@/lib/dm/channel-fear";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
 import { classSaveDc, controlUndead } from "@/lib/dm/command-undead";
 import { openFailedSave, turnFailedSave } from "@/lib/dm/save-turned";
-import { rollAbility, rollResists } from "@/lib/roll-parts";
+import { featureUsed, rollAbility, rollResists, saveSaid } from "@/lib/roll-parts";
 
 type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
 
@@ -69,7 +70,7 @@ type Ability = "str" | "dex" | "con" | "int" | "wis" | "cha";
 // to be away from its own, the world's plane being the Material. Before this
 // the banishment was only a sentence for the GM, and the creature was turned.
 const CHANNEL_TURNINGS = [
-  { name: "Turn the Faithless", beyond: true, ability: "cha" as const, types: /fey|fiend/i, note: "A creature that failed drops any disguise or illusion: its true form shows." },
+  { name: "Turn the Faithless", beyond: true, ability: "cha" as const, types: /fey|fiend/i, note: "A turned creature drops any disguise or illusion while it is turned: its true form shows. The board shows it for each one it says so of above; a disguise only the story knows is yours to reveal.", unmasks: true },
   { name: "Abjure the Extraplanar", beyond: true, ability: "cha" as const, types: /aberration|celestial|elemental|fey|fiend/i },
   { name: "Arcane Abjuration", beyond: true, ability: "wis" as const, types: /celestial|elemental|fey|fiend/i, single: true, banish: true },
 ];
@@ -373,7 +374,7 @@ function turnUndead(
   // `ability`: the class's spellcasting ability the DC is read with (a
   // cleric's Wisdom, a paladin's Charisma), so a multiclass sheet whose first
   // caster class is another does not lend that class's DC.
-  kind: { types: RegExp; destroy: boolean; name: string; single?: boolean; target?: string; note?: string; beyond?: boolean; ability?: Ability; banish?: boolean } = { types: /undead/i, destroy: true, name: "Turn Undead", ability: "wis" },
+  kind: { types: RegExp; destroy: boolean; name: string; single?: boolean; target?: string; note?: string; beyond?: boolean; ability?: Ability; banish?: boolean; unmasks?: boolean } = { types: /undead/i, destroy: true, name: "Turn Undead", ability: "wis" },
 ): Resolution {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
@@ -418,7 +419,7 @@ function turnUndead(
       continue;
     }
     // Turned: a legendary creature spends a resistance to stand its ground.
-    const save = rollEnemySave(campaign.id, enemy, "wis", dc, { channel: true, resist: true, advantage: Boolean(defence.advantage), disadvantage: Boolean(defence.disadvantage), ...(kind.beyond ? { magical: true, against: TURNED, record: { detail: `${enemy.displayName}: WIS save against ${kind.name}` } } : {}) });
+    const save = rollEnemySave(campaign.id, enemy, "wis", dc, { channel: true, resist: true, advantage: Boolean(defence.advantage), disadvantage: Boolean(defence.disadvantage), ...(kind.beyond ? { magical: true, against: TURNED, record: { save: saveSaid("against", featureUsed(kind.name)) } } : {}) });
     const lean = [defence.advantage ? `advantage from ${defence.advantage}` : "", defence.disadvantage ? `disadvantage from ${defence.disadvantage}` : ""].filter(Boolean).join(", ");
     if (save.success) {
       outcomes.push(`${enemy.displayName} resists (WIS ${save.total ?? "failed outright"} vs DC ${dc}${lean ? `, ${lean}` : ""})${save.legendaryResistance ? " with Legendary Resistance" : ""}.`);
@@ -452,7 +453,18 @@ function turnUndead(
       [TURNED]: { rounds: 10, source: sheet.id, endsOnDamage: true },
     };
     patchEnemyConditions(enemy.id, conditions, meta);
-    outcomes.push(`${enemy.displayName} is turned for a minute (WIS ${save.total ?? "failed"} vs DC ${dc}).`);
+    // Turn the Faithless: "If the creature's true form is concealed by an
+    // illusion, shapeshifting, or other effect, that form is revealed", on the
+    // board too (src/lib/dm/reveal-tools.ts). Only a form something conceals:
+    // every fey and fiend that failed was marked, and a cyberpunk Repo Unit (a
+    // bone devil under the setting's name, hiding nothing) turned into the
+    // fantasy devil's picture (true-form-logic.ts). The mark stays when the
+    // turning ends: the table has seen what it is.
+    const unmasked = Boolean(kind.unmasks) && !enemy.revealed && trueFormConcealed(enemy);
+    if (unmasked) {
+      setEnemyRevealed(enemy.id, true);
+    }
+    outcomes.push(`${enemy.displayName} is turned for a minute (WIS ${save.total ?? "failed"} vs DC ${dc}).${unmasked ? " Its true form shows: its token is the creature now." : ""}`);
   }
   publishEncounter(campaign.id);
   return {
@@ -601,7 +613,7 @@ function indomitable(campaign: Campaign, turnId: string, sheet: CharacterSheet):
   }
   const dc = failed.dc!;
   const against = rollResists(failed);
-  const save = rollFeatureSave(campaign, sheet, ability, dc, "Indomitable reroll", against);
+  const save = rollFeatureSave(campaign, sheet, ability, dc, saveSaid("rerolled", featureUsed("Indomitable")), against);
   const bulwark = bulwarkReroll(campaign, sheet, ability, dc, against);
   if (!save.success) {
     return { result: { indomitable: `The reroll fails too (${ability.toUpperCase()} ${save.total ?? "failed"} vs DC ${dc}); the failure stands.`, ...bulwark } };
@@ -636,7 +648,10 @@ function indomitable(campaign: Campaign, turnId: string, sheet: CharacterSheet):
 // Bulwark (Banneret 18): with an Intelligence, Wisdom or Charisma save
 // rerolled and the fighter not incapacitated, one ally in range that failed
 // the same save rerolls it too, and an effect that save ends lets go. Of
-// several such allies it is the one who failed it last.
+// several such allies it is the one who failed it last. An ally is a
+// character: a creature's save and a pet's are on no sheet, and say their
+// ability as a character's does, so one failed after the ally's was taken
+// for the ally's and Bulwark did nothing.
 function bulwarkReroll(campaign: Campaign, sheet: CharacterSheet, ability: Ability, dc: number, against: string | undefined): { bulwark?: string } {
   const held = activeAuthored(sheet, "indomitable_ally")[0];
   if (!held || !["int", "wis", "cha"].includes(ability) || incapacitatedBy(sheet.conditions)) {
@@ -644,16 +659,16 @@ function bulwarkReroll(campaign: Campaign, sheet: CharacterSheet, ability: Abili
   }
   const encounter = getActiveEncounter(campaign.id);
   const failed = latestRoll(campaign.id, 60, (roll) => {
-    if (roll.characterId === sheet.id || roll.kind !== "saving_throw" || roll.dc !== dc || roll.total >= dc) {
+    if (!roll.characterId || roll.characterId === sheet.id || roll.kind !== "saving_throw" || roll.dc !== dc || roll.total >= dc) {
       return false;
     }
-    return rollAbility(roll) === ability && (!encounter || withinFeet(encounter.id, sheet.id, roll.characterId ?? "", held.effect.rangeFt));
+    return rollAbility(roll) === ability && (!encounter || withinFeet(encounter.id, sheet.id, roll.characterId, held.effect.rangeFt));
   });
   const ally = failed?.characterId ? getSheetById(failed.characterId) : null;
   if (!ally || ally.campaignId !== campaign.id) {
     return {};
   }
-  const save = rollFeatureSave(campaign, ally, ability, dc, "Bulwark reroll", against);
+  const save = rollFeatureSave(campaign, ally, ability, dc, saveSaid("rerolled", featureUsed("Bulwark")), against);
   if (!save.success) {
     return { bulwark: `Bulwark: ${ally.name} rerolls too and fails again (${save.total ?? "failed"} vs DC ${dc}).` };
   }

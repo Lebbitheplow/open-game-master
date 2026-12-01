@@ -51,44 +51,6 @@ declare global {
 
 function ensureSchema(db: SqliteDatabase) {
   db.exec(`
-    CREATE TABLE IF NOT EXISTS chats (
-      id TEXT PRIMARY KEY,
-      title TEXT NOT NULL,
-      settings_json TEXT NOT NULL,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS messages (
-      id TEXT PRIMARY KEY,
-      chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
-      role TEXT NOT NULL CHECK (role IN ('user', 'assistant')),
-      content TEXT NOT NULL,
-      attachments_json TEXT NOT NULL DEFAULT '[]',
-      image_request_json TEXT,
-      generated_image_json TEXT,
-      created_at TEXT NOT NULL
-    );
-
-    CREATE INDEX IF NOT EXISTS idx_messages_chat_created
-      ON messages(chat_id, created_at);
-
-    CREATE TABLE IF NOT EXISTS characters (
-      id TEXT PRIMARY KEY,
-      chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
-      name TEXT NOT NULL,
-      details TEXT NOT NULL DEFAULT '',
-      inventory TEXT NOT NULL DEFAULT '',
-      skills TEXT NOT NULL DEFAULT '',
-      spells TEXT NOT NULL DEFAULT '',
-      portrait_json TEXT,
-      created_at TEXT NOT NULL,
-      updated_at TEXT NOT NULL
-    );
-
-    CREATE INDEX IF NOT EXISTS idx_characters_chat_updated
-      ON characters(chat_id, updated_at);
-
     CREATE TABLE IF NOT EXISTS app_settings (
       key TEXT PRIMARY KEY,
       value_json TEXT NOT NULL,
@@ -1389,27 +1351,6 @@ function ensureSchema(db: SqliteDatabase) {
       ON user_blocks(blocked_user_id);
   `);
 
-  // Compaction memory: a rolling "story so far" summary plus a watermark of
-  // how many of the chat's oldest messages it already covers.
-  const chatColumns = db.prepare(`PRAGMA table_info(chats)`).all() as Array<{ name: string }>;
-  if (!chatColumns.some((column) => column.name === "story_summary")) {
-    db.exec(`ALTER TABLE chats ADD COLUMN story_summary TEXT NOT NULL DEFAULT ''`);
-  }
-  if (!chatColumns.some((column) => column.name === "story_summary_count")) {
-    db.exec(`ALTER TABLE chats ADD COLUMN story_summary_count INTEGER NOT NULL DEFAULT 0`);
-  }
-
-  const characterColumns = db.prepare(`PRAGMA table_info(characters)`).all() as Array<{ name: string }>;
-  if (!characterColumns.some((column) => column.name === "inventory")) {
-    db.exec(`ALTER TABLE characters ADD COLUMN inventory TEXT NOT NULL DEFAULT ''`);
-  }
-  if (!characterColumns.some((column) => column.name === "skills")) {
-    db.exec(`ALTER TABLE characters ADD COLUMN skills TEXT NOT NULL DEFAULT ''`);
-  }
-  if (!characterColumns.some((column) => column.name === "spells")) {
-    db.exec(`ALTER TABLE characters ADD COLUMN spells TEXT NOT NULL DEFAULT ''`);
-  }
-
   // Multiplayer additive columns, one PRAGMA per table.
   const addColumns = (table: string, columns: Array<[name: string, ddl: string]>) => {
     const existing = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
@@ -1583,6 +1524,11 @@ function ensureSchema(db: SqliteDatabase) {
     // phone, or a tap); the server still draws the numbers, so no policy
     // gates it. See src/lib/dice/held-rolls.ts.
     ["hold_rolls", `INTEGER NOT NULL DEFAULT 0`],
+    // Who throws each kind of the player's rolls (server, digital or
+    // physical dice), once they have chosen with the dice picker; empty until
+    // then, and the two flags above say it for every kind alike. Written
+    // together with them (campaigns.ts setMemberDiceRolls).
+    ["dice_rolls_json", `TEXT`],
   ]);
 
   // How far the reminder job has walked this session's ladder: 0 = nothing
@@ -2250,6 +2196,10 @@ function ensureSchema(db: SqliteDatabase) {
     // plate (src/lib/placeholders.ts). A Cast NPC's own record wins.
     ["race", `TEXT NOT NULL DEFAULT ''`],
     ["gender", `TEXT NOT NULL DEFAULT ''`],
+    // 1 once the table has seen what a disguised creature really is (The
+    // Good Doctor is a werewolf): its token draws the creature it fights as
+    // from then on (reveal_enemy, src/lib/dm/reveal-tools.ts).
+    ["revealed", `INTEGER NOT NULL DEFAULT 0`],
     // The enemy row this one rides ('' on foot): a goblin on a wolf is two
     // rows, and the rider's names its mount (issue 1055,
     // src/lib/dm/enemy-riders.ts).
@@ -4181,11 +4131,10 @@ function readyDatabase(db: SqliteDatabase, key: string) {
   }
 }
 
+// A stored JSON column read back: what it held, or the fallback when it is
+// empty or does not parse.
 export function parseJson<T>(raw: string | null | undefined, fallback: T): T {
-  if (!raw) {
-    return fallback;
-  }
-
+  if (!raw) return fallback;
   try {
     return JSON.parse(raw) as T;
   } catch {

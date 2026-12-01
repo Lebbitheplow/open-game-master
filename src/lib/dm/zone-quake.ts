@@ -22,6 +22,7 @@
 // or mutations.
 
 import type { Campaign } from "@/lib/db/campaigns";
+import { saveSaid } from "@/lib/roll-parts";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { getEnemy, setEnemyConcentration, type Encounter } from "@/lib/db/encounters";
@@ -79,14 +80,14 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
           continue;
         }
         if (!prone(enemy.conditions)) {
-          const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, against: "prone", record: { turn, detail: `${enemy.displayName}: DEX save against ${zone.spell}` } });
+          const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, against: "prone", record: { turn, save: saveSaid("against", zone.spell) } });
           if (!save.success && laySpellConditionsOnEnemy(enemy.id, ["prone"], {}).length) {
             lines.push(`${enemy.displayName} is knocked prone by ${zone.spell}.`);
           }
         }
         const standing = getEnemy(enemy.id);
         if (standing?.concentration) {
-          const kept = rollEnemySave(campaign.id, standing, "con", dc, { magical: true, record: { turn, detail: `${standing.displayName}: CON save to keep concentration in ${zone.spell}`, purpose: "concentration" } });
+          const kept = rollEnemySave(campaign.id, standing, "con", dc, { magical: true, record: { turn, save: saveSaid("keep_in", zone.spell), purpose: "concentration" } });
           if (!kept.success) {
             const spell = standing.concentration;
             setEnemyConcentration(standing.id, null);
@@ -101,7 +102,7 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
         continue;
       }
       if (!prone(sheet.conditions)) {
-        const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, `DEX save against ${zone.spell}`, { magical: true });
+        const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, saveSaid("against", zone.spell), { magical: true });
         if (!save.success) {
           const laid = handleSetCondition(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { condition: "prone" }, zone.spell);
           if (!("error" in laid)) {
@@ -116,14 +117,14 @@ export function quakeShake(campaign: Campaign, map: BattleMap, zone: SpellZone, 
           continue;
         }
         const owner = getSheetById(sheet.id) ?? sheet;
-        const save = rollPetSave(campaign, turn, owner, pet, { ability: "dex", dc, magical: true, source: zone.spell });
+        const save = rollPetSave(campaign, turn, owner, pet, { ability: "dex", dc, magical: true, said: saveSaid("vs", zone.spell) });
         if (!save.success && !("error" in layPetCondition(campaign, owner, pet, { condition: "prone", magical: true }))) {
           lines.push(`${pet.name} is knocked prone by ${zone.spell}.`);
         }
       }
       const standing = getSheetById(sheet.id);
       if (standing?.concentratingOn) {
-        const kept = rollCharacterSave(campaign, turn, standing, "con", dc, `CON save to keep concentration in ${zone.spell}`, undefined, null, null, false, { purpose: "concentration" });
+        const kept = rollCharacterSave(campaign, turn, standing, "con", dc, saveSaid("keep_in", zone.spell), undefined, null, null, false, { purpose: "concentration" });
         if (!kept.success) {
           const spell = breakConcentration(campaign, turn.id, standing.id, `lost in ${zone.spell}`);
           if (spell) {
@@ -185,7 +186,7 @@ function fallIn(campaign: Campaign, encounter: Encounter, zone: SpellZone, token
     if (!enemy || enemy.status !== "alive") {
       return null;
     }
-    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, record: { detail: `${enemy.displayName}: DEX save against a fissure of ${zone.spell}` } });
+    const save = rollEnemySave(campaign.id, enemy, "dex", dc, { magical: true, record: { save: saveSaid("fissure", zone.spell) } });
     if (save.success) {
       return `${enemy.displayName} keeps its footing at the fissure's edge.`;
     }
@@ -202,7 +203,7 @@ function fallIn(campaign: Campaign, encounter: Encounter, zone: SpellZone, token
     return null;
   }
   return withQuakeTurn(campaign.id, (turn) => {
-    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, `DEX save against a fissure of ${zone.spell}`, { magical: true });
+    const save = rollCharacterSave(campaign, turn, sheet, "dex", dc, saveSaid("fissure", zone.spell), { magical: true });
     if (save.success) {
       return `${sheet.name} keeps their footing at the fissure's edge.`;
     }

@@ -8,13 +8,14 @@ import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
 import { milestoneLine } from "@/lib/dm/story-panel-logic";
 import { ui } from "@/lib/ui";
-import { useT, useTp } from "@/lib/locale";
+import { useLocale, useT, useTp } from "@/lib/locale";
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
 import { buildFeed, describeAuditEntry, revertableTurns, turnOfItem } from "@/app/campaigns/[campaignId]/event-log-logic";
+import { translateAuditReason, translateDuration, translateTurnChangeLine } from "./MessageParts";
 
 // Confirmation for undos that would clobber newer changes to the same
 // fields (the server answered 409 with warnings). A whole turn's revert
@@ -44,7 +45,7 @@ function ConfirmUndoDialog({
           )}
         >
           <AlertDialog.Title className="font-display text-lg tracking-wide text-amber-50">
-            {turn ? t("Revert this turn anyway?") : t("Undo anyway?")}
+            {turn ? t("Revert this turn anyway?", { context: "table.log.revertTurn" }) : t("Undo anyway?")}
           </AlertDialog.Title>
           <AlertDialog.Description className="mt-2 text-xs text-stone-400">
             {turn
@@ -107,6 +108,7 @@ export function EventLog({
   } | null>(null);
   const t = useT();
   const tp = useTp();
+  const locale = useLocale();
 
   const nameForCharacter = (characterId: string) =>
     sheets.find((sheet) => sheet.id === characterId)?.name ?? t("Someone");
@@ -213,7 +215,7 @@ export function EventLog({
           ) : (
             <RotateCcw className="size-3" />
           )}
-          {changes ? tp("Revert this turn ({count})", "Revert this turn ({count})", { count: changes }) : t("Revert this turn")}
+          {changes ? t("Revert this turn ({count})", { count: changes, context: "table.log.revertTurn" }) : t("Revert this turn", { context: "table.log.revertTurn" })}
         </button>
         {errors[`turn:${turnId}`] ? (
           <p role="alert" className="motion-shake text-[11px] text-red-300">{errors[`turn:${turnId}`]}</p>
@@ -245,7 +247,7 @@ export function EventLog({
                 {turnRevert(turnOfItem(item))}
                 <div className="rounded-md border border-stone-800 bg-stone-950/40 px-2.5 py-1.5 text-xs text-stone-300">
                   <Hourglass className="mr-1.5 inline size-3 text-amber-600" />
-                  {t("Time passes: {passed}", { passed: item.move.passed })}
+                  {t("Time passes: {passed}", { passed: translateDuration(t, item.move.passed) })}
                 </div>
               </li>
             );
@@ -259,7 +261,7 @@ export function EventLog({
                 {turnRevert(turnOfItem(item))}
                 <div className="rounded-md border border-stone-800 bg-stone-950/40 px-2.5 py-1.5 text-xs text-stone-300">
                   <Icon className="mr-1.5 inline size-3 text-amber-600" aria-hidden="true" />
-                  {item.change.line}
+                  {translateTurnChangeLine(t, item.change.line)}
                 </div>
               </li>
             );
@@ -330,7 +332,7 @@ export function EventLog({
                   ) : null}
                 </div>
                 {entry.reason ? (
-                  <span className="block pl-4.5 text-[11px] text-stone-500">{entry.reason}</span>
+                  <span className="block pl-4.5 text-[11px] text-stone-500">{translateAuditReason(t, locale, entry.reason)}</span>
                 ) : null}
                 {errors[entry.id] ? (
                   <span role="alert" className="motion-shake block pl-4.5 text-[11px] text-red-300">{errors[entry.id]}</span>

@@ -30,6 +30,7 @@ import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { canAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
+import { checkSaid } from "@/lib/roll-parts";
 import { findCarriedItem, itemUseProblem, thrownFlaskProblem } from "@/lib/dm/item-logic";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import { READIED, READIED_WORDS, RELEASE_TOOLS, type Readiable } from "@/lib/dm/readied-kinds";
@@ -233,7 +234,7 @@ export function searchAction(
     campaign,
     sheet,
     { skill },
-    `${sheet.name}: Search (${skill === "perception" ? "Perception" : "Investigation"})`,
+    checkSaid("search", { named: true }),
     turn,
   );
   // A hidden trap set on the board that the check meets (set-traps.ts).

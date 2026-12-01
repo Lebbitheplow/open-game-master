@@ -129,6 +129,16 @@ ENV NODE_ENV=production \
     PORT=3005 \
     CONTENT_DB_PATH=/app/content/open5e.sqlite
 
+# The key the published image signs its calls to the project's tunnel
+# broker with (src/lib/broker-signature.ts), passed by the release workflow
+# from a repository secret and good for the voice relay alone. An image
+# built from a clone has none: its voice runs on STUN, or on the broker
+# named in ODM_ICE_BROKER_URL. It is an ARG and an ENV on purpose, though
+# Docker warns about both: every copy of the image has to carry it, so it
+# is a label on the build, not a secret kept from whoever pulls it.
+ARG ODM_BROKER_KEY=""
+ENV ODM_BROKER_KEY=$ODM_BROKER_KEY
+
 # Every COPY sets ownership inline. A trailing `chown -R /app` would rewrite
 # every file into a second 250MB layer instead.
 #

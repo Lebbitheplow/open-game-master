@@ -446,6 +446,9 @@ const ENEMY_ROLES = new Set([
   "bandit", "cultist", "assassin", "necromancer", "dark-knight", "archer",
   "gladiator", "pirate", "battle-shaman", "alchemical-saboteur",
   "executioner", "houndmaster", "tyrant",
+  // The SRD NPC blocks painted once, not per race (scripts/placeholder-set.mjs
+  // SRD_NPC_ROLE_PLATES): with a recorded race they draw that race's portrait.
+  "acolyte", "berserker", "mage", "tribal-warrior", "veteran",
 ]);
 
 // The roles painted again for each common race and presentation, under
@@ -533,12 +536,15 @@ export function enemyNpcPlaceholder(
     if (column && ENEMY_NPC_VARIANT_ROLE_SET.has(id)) {
       return `${BASE}/enemy-npc/${id}-${column}-${presentation}.webp`;
     }
-    const family = raceFamily(race);
+    // The plain word ("dwarf", which no character sheet uses but a GM types)
+    // is not a race id raceFamily knows; its column names the same portrait.
+    // Only a role not painted per race reaches this with a column.
+    const family = raceFamily(race) ?? column;
     if (family) {
       return `${BASE}/character-race/${family}-${presentation}.webp`;
     }
   }
-  return `${BASE}/monster/${id}.webp`;
+  return platePath(id, look);
 }
 
 // A monster draws its own creature family's plate when one is painted, else
@@ -629,7 +635,7 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
   "polar-bear": "brown-bear",
   spider: "giant-spider",
   rat: "giant-rat",
-  "mummy-lord": "mummy",
+  "mummy-lord": "mummy-lord",
   // The second 24.
   "air-elemental": "air-elemental",
   ankheg: "ankheg",
@@ -771,6 +777,9 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
   lemure: "lemure",
   nightmare: "nightmare",
   succubusincubus: "succubusincubus",
+  // The name its stat block carries, "Succubus/Incubus", which a form is
+  // found by: the slash keys as a hyphen and missed the slug above.
+  "succubus-incubus": "succubusincubus",
   couatl: "couatl",
   deva: "deva",
   planetar: "planetar",
@@ -930,10 +939,16 @@ export const MONSTER_FAMILIES: Readonly<Record<string, string>> = {
   executioner: "executioner",
   houndmaster: "houndmaster",
   tyrant: "tyrant",
+  // The SRD NPC stat blocks that are no enemy role above, each its own face.
+  acolyte: "acolyte",
+  berserker: "berserker",
+  mage: "mage",
+  "tribal-warrior": "tribal-warrior",
+  veteran: "veteran",
   // ...from the SRD NPC stat block that plays the role. A stat block maps
-  // only where the role is plainly what it is: a mage, a priest, a veteran
-  // or a berserker stays on the humanoid plate, since a hired mage is not a
-  // necromancer nor a temple priest a battle shaman.
+  // only where the role is plainly what it is: a hired mage is not a
+  // necromancer nor a temple priest a battle shaman, so those draw the plain
+  // mage above and the NPC roster's priest (SRD_ROLE_NPC_PLATES).
   "bandit-captain": "bandit",
   thug: "executioner",
   "cult-fanatic": "cultist",
@@ -985,6 +1000,69 @@ function familyOf(value: string | null | undefined): string | null {
   return key ? (MONSTER_FAMILIES[key] ?? null) : null;
 }
 
+// The SRD NPC stat blocks the NPC roster already paints: an enemy guard is
+// the same guard a table meets at the gate, so it draws that plate instead of
+// a second painting of one role. Values name the group as well as the plate
+// (platePath), since these live under npc/ and not monster/.
+const SRD_ROLE_NPC_PLATES: Readonly<Record<string, string>> = {
+  guard: "npc/guard",
+  noble: "npc/noble",
+  priest: "npc/priest",
+  commoner: "npc/commoner",
+};
+
+function npcRoleOf(value: string | null | undefined): string | null {
+  const key = familyKey(value);
+  return key && Object.prototype.hasOwnProperty.call(SRD_ROLE_NPC_PLATES, key) ? (SRD_ROLE_NPC_PLATES[key] ?? null) : null;
+}
+
+// The roles painted once per presentation. Every foe carries a gender (what
+// the GM said, else a pick stored when it arrived, src/lib/actor-sex-logic.ts)
+// and a 3D board view draws its model from it, so one face per role agreed
+// with that gender half the time: a guardsman the GM had just introduced as
+// a man drew the roster's woman guard. Keyed by the stem the lookup reaches;
+// a value may be an NPC roster plate where that roster already paints the
+// presentation. Named people whose card says who they are (The Colonel,
+// Granny Underhill) and creatures are not here and keep one plate.
+// The stems whose three plates are the stem with the presentation after it.
+const PRESENTED_STEMS = [
+  "acolyte", "berserker", "mage", "tribal-warrior", "veteran", "mystery-constable", "mystery-heir",
+  "mystery-poacher", "mystery-prizefighter", "mystery-smuggler", "mystery-fixer", "mystery-occultist",
+  "mystery-night-clerk", "mystery-puppetmaster", "mystery-magnate", "steampunk-constable", "steampunk-chirurgeon",
+  "steampunk-union-buster", "steampunk-stokehold-bruiser", "steampunk-airship-lookout", "steampunk-foreign-agent",
+  "steampunk-navvy", "steampunk-engine-prophet", "steampunk-cathedral-engineer", "steampunk-campaigner",
+  "steampunk-pugilist", "steampunk-bodysnatcher", "post-apocalyptic-tunnel-scav", "post-apocalyptic-shelter-medic",
+  "post-apocalyptic-crater-brute", "post-apocalyptic-chem-fiend", "post-apocalyptic-atomic-priest",
+  "post-apocalyptic-old-soldier", "post-apocalyptic-champion", "post-apocalyptic-tech-shaman",
+  "cyberpunk-data-cultist", "cyberpunk-gutter-punk", "cyberpunk-wirehead", "cyberpunk-alley-crusher",
+  "cyberpunk-stim-slammer", "cyberpunk-signal-prophet", "cyberpunk-deacon", "cyberpunk-solo",
+  "cyberpunk-arena-champion", "cyberpunk-netrunner",
+];
+
+export const ROLE_PRESENTATION_PLATES: Readonly<Record<string, Readonly<Record<PlaceholderGender, string>>>> = {
+  ...Object.fromEntries(
+    PRESENTED_STEMS.map((stem) => [stem, { masculine: `${stem}-masculine`, feminine: `${stem}-feminine`, neutral: `${stem}-neutral` }]),
+  ),
+  // A role whose one face was an NPC roster plate keeps it for that presentation.
+  "npc/guard": { masculine: "guard-masculine", feminine: "npc/guard", neutral: "guard-neutral" },
+  "npc/noble": { masculine: "noble-masculine", feminine: "npc/noble", neutral: "noble-neutral" },
+  "npc/commoner": { masculine: "npc/commoner", feminine: "commoner-feminine", neutral: "commoner-neutral" },
+  "npc/priest": { masculine: "npc/priest", feminine: "priest-feminine", neutral: "priest-neutral" },
+  "npc/mystery-inspector": { masculine: "npc/mystery-inspector", feminine: "mystery-investigator-feminine", neutral: "mystery-investigator-neutral" },
+  "npc/steampunk-inventor": { masculine: "npc/steampunk-inventor", feminine: "steampunk-aetherist-feminine", neutral: "steampunk-aetherist-neutral" },
+  "npc/post-apocalyptic-caravan-guard": { masculine: "post-apocalyptic-sniper-masculine", feminine: "npc/post-apocalyptic-caravan-guard", neutral: "post-apocalyptic-sniper-neutral" },
+  "npc/cyberpunk-street-doc": { masculine: "npc/cyberpunk-street-doc", feminine: "cyberpunk-ripperdoc-feminine", neutral: "cyberpunk-ripperdoc-neutral" },
+  "npc/cyberpunk-corp-exec": { masculine: "cyberpunk-fixer-masculine", feminine: "npc/cyberpunk-corp-exec", neutral: "cyberpunk-fixer-neutral" },
+};
+
+// A plate stem as a path: under monster/ unless the stem names its group,
+// and the presentation's own plate where the role is painted per presentation.
+function platePath(stem: string, look: EnemyNpcLook = {}): string {
+  const presented = Object.prototype.hasOwnProperty.call(ROLE_PRESENTATION_PLATES, stem) ? ROLE_PRESENTATION_PLATES[stem] : undefined;
+  const plate = presented ? presented[normalizePresentation(look.presentation, look.gender)] : stem;
+  return plate.includes("/") ? `${BASE}/${plate}.webp` : `${BASE}/monster/${plate}.webp`;
+}
+
 // The genres whose bestiaries (src/lib/bestiary/*.json) keep the SRD stat
 // block and rename the creature: a cyberpunk giant-rat is a Sump Rat, a
 // horror werewolf is The Good Doctor, a mystery mimic is The Locked Chest.
@@ -1017,6 +1095,75 @@ export type GenreEnemyTable = { names: Record<string, string[]>; slugs: Record<s
 export const GENRE_ENEMY_TOKENS: Readonly<Record<string, GenreEnemyTable>> = {
   cyberpunk: {
     names: {
+      "cyberpunk-scrap-urchin": ["Scrap Urchin"],
+      "cyberpunk-rooftop-spotter": ["Rooftop Spotter"],
+      "cyberpunk-corpo-samurai": ["Corpo Samurai"],
+      "cyberpunk-wetwork-specialist": ["Wetwork Specialist"],
+      "cyberpunk-sewer-operative": ["Sewer Cell Operative"],
+      "cyberpunk-ai-architect": ["AI Architect"],
+      "cyberpunk-organ-harvester": ["Organ Harvester"],
+      "cyberpunk-blood-bank-runner": ["Blood-Bank Runner"],
+      "cyberpunk-oyabun": ["Yakuza Oyabun"],
+      "cyberpunk-braindance-queen": ["Braindance Queen"],
+      "cyberpunk-lockdown-warden": ["Lockdown Warden"],
+      "cyberpunk-furnace-foreman": ["Furnace-Line Foreman"],
+      "cyberpunk-board-chairman": ["Board Chairman"],
+      "cyberpunk-immortality-baron": ["Immortality Baron"],
+      "cyberpunk-ceo": ["The CEO"],
+      "cyberpunk-valkyrie": ["Corporate Valkyrie"],
+      "cyberpunk-uploaded-founder": ["The Uploaded Founder"],
+      "cyberpunk-full-borg": ["Full-Borg Heavy"],
+      "cyberpunk-regen-escapee": ["Regen-Vat Escapee"],
+      "cyberpunk-foundry-boss": ["Foundry Boss"],
+      "cyberpunk-cryo-juggernaut": ["Cryo-Rig Juggernaut"],
+      "cyberpunk-optic-camo-assassin": ["Optic-Camo Assassin"],
+      "cyberpunk-vat-heavy": ["Vat-Grown Heavy"],
+      "cyberpunk-overdose-shambler": ["Overdose Shambler"],
+      "cyberpunk-chassis-frame": ["Chassis Frame"],
+      "cyberpunk-corrupted-upload": ["Corrupted Upload"],
+      "cyberpunk-deadman-protocol": ["Deadman Protocol"],
+      "cyberpunk-vault-preserver": ["Vault Preserver"],
+      "cyberpunk-legacy-ai": ["Legacy AI Fragment"],
+      "cyberpunk-black-ice-reaper": ["Black-Ice Reaper"],
+      "cyberpunk-drone-blade": ["Rogue Drone Blade"],
+      "cyberpunk-exo-suit": ["Empty Exo-Suit"],
+      "cyberpunk-bodyguard-automaton": ["Bodyguard Automaton"],
+      "cyberpunk-riot-hulk": ["Riot Suppression Hulk"],
+      "cyberpunk-vault-guardian": ["Vault Guardian"],
+      "cyberpunk-siegebreaker": ["Siegebreaker Mech"],
+      "cyberpunk-cyber-hound": ["Cyber-Hound"],
+      "cyberpunk-attack-mastiff": ["Attack Mastiff Mk II"],
+      "cyberpunk-cyber-mastiff": ["Cyber-Mastiff"],
+      "cyberpunk-cryo-hound": ["Cryo-Hound"],
+      "cyberpunk-ad-drone": ["Siren Ad-Drone"],
+      "cyberpunk-maintenance-crawler": ["Maintenance Crawler"],
+      "cyberpunk-ledge-sentry": ["Ledge Sentry Unit"],
+      "cyberpunk-vending-unit": ["Trapped Vending Unit"],
+      "cyberpunk-courier-interceptor": ["Courier Interceptor"],
+      "cyberpunk-glitch-stalker": ["Glitch Stalker"],
+      "cyberpunk-freeze-sentinel": ["Freeze-Ray Sentinel"],
+      "cyberpunk-gunship-chimera": ["Gunship Chimera"],
+      "cyberpunk-swarm-core": ["Self-Repair Swarm Core"],
+      "cyberpunk-undernet-oracle": ["Undernet Oracle"],
+      "cyberpunk-maglev-serpent": ["Maglev Serpent"],
+      "cyberpunk-plasma-djinn": ["Plasma Djinn"],
+      "cyberpunk-twin-core-walker": ["Twin-Core Walker"],
+      "cyberpunk-demolition-mech": ["Demolition Mech"],
+      "cyberpunk-repo-unit": ["Repo Unit"],
+      "cyberpunk-guardian-seraph": ["Guardian Seraph Unit"],
+      "cyberpunk-strike-drone": ["Strike Drone Heavy"],
+      "cyberpunk-orbital-gunship": ["Orbital Gunship 'Dragon'"],
+      "cyberpunk-deep-server": ["The Deep Server"],
+      "cyberpunk-data-cultist": ["Data-Cult Initiate"],
+      "cyberpunk-gutter-punk": ["Gutter Punk"],
+      "cyberpunk-wirehead": ["Wirehead Screamer"],
+      "cyberpunk-alley-crusher": ["Alley Crusher"],
+      "cyberpunk-stim-slammer": ["Combat-Stim Slammer"],
+      "cyberpunk-signal-prophet": ["Signal Prophet"],
+      "cyberpunk-deacon": ["Chapel-of-Chrome Deacon"],
+      "cyberpunk-solo": ["Ex-Military Solo"],
+      "cyberpunk-arena-champion": ["Arena Champion"],
+      "cyberpunk-netrunner": ["Rogue Netrunner"],
       "cyberpunk-corp-squad": [
         "Corpo Rent-a-Cop", "Corpo Enforcer", "Merc Trooper", "Corp Squad", "Corporate Tactical Squad",
         "Corporate Security", "Corp Security", "Security Trooper", "Tactical Squad",
@@ -1032,6 +1179,33 @@ export const GENRE_ENEMY_TOKENS: Readonly<Record<string, GenreEnemyTable>> = {
   },
   steampunk: {
     names: {
+      "steampunk-gear-gremlin": ["Gear Gremlin"],
+      "steampunk-sootling": ["Sootling"],
+      "steampunk-wired-cadaver": ["Wired Cadaver"],
+      "steampunk-clockwork-saber": ["Clockwork Saber"],
+      "steampunk-dock-strangler": ["Dock Strangler"],
+      "steampunk-late-foreman": ["The Late Foreman"],
+      "steampunk-engine-hound": ["Glacier Engine Hound"],
+      "steampunk-tunneling-beast": ["Tunneling Engine Beast"],
+      "steampunk-cloaked-agent": ["Aether-Cloaked Agent"],
+      "steampunk-difference-guard": ["Difference-Engine Guard"],
+      "steampunk-clockmakers-knife": ["The Clockmaker's Knife"],
+      "steampunk-manifold-horror": ["The Manifold Horror"],
+      "steampunk-leviathan-engine": ["The Leviathan Engine"],
+      "steampunk-steam-knight": ["Steam Knight"],
+      "steampunk-peer": ["The Peer of the Realm"],
+      "steampunk-constable": ["Watch Constable", "City Watch Constable"],
+      "steampunk-chirurgeon": ["Guild Chirurgeon", "Chirurgeon"],
+      "steampunk-union-buster": ["Union Buster", "Strikebreaker"],
+      "steampunk-stokehold-bruiser": ["Stokehold Bruiser", "Stoker"],
+      "steampunk-airship-lookout": ["Airship Lookout"],
+      "steampunk-foreign-agent": ["Foreign Agent"],
+      "steampunk-navvy": ["Piston-Armed Navvy", "Navvy"],
+      "steampunk-engine-prophet": ["Engine Prophet"],
+      "steampunk-cathedral-engineer": ["Cathedral Engineer"],
+      "steampunk-campaigner": ["Crimean Campaigner", "Old Campaigner"],
+      "steampunk-pugilist": ["Exhibition Pugilist"],
+      "steampunk-bodysnatcher": ["Bodysnatcher"],
       "steampunk-sky-pirate": ["Sky Pirate Captain", "Ironclad Marine", "Sky Pirate", "Air Pirate", "Boarding Marine"],
       "steampunk-surgeon": ["Rogue Surgeon", "Mad Doctor", "Galvanist", "Mad Scientist"],
       "steampunk-clockwork-spider": ["Clockwork Spider", "Brass Spider", "Clockwork Arachnid"],
@@ -1048,6 +1222,33 @@ export const GENRE_ENEMY_TOKENS: Readonly<Record<string, GenreEnemyTable>> = {
   },
   "post-apocalyptic": {
     names: {
+      "post-apocalyptic-junkyard-imp": ["Junkyard Imp"],
+      "post-apocalyptic-junta-trooper": ["Junta Trooper"],
+      "post-apocalyptic-overpass-troll": ["Overpass Troll"],
+      "post-apocalyptic-contract-ghost": ["Contract Ghost"],
+      "post-apocalyptic-vault-director": ["The Vault Director"],
+      "post-apocalyptic-dune-warlord": ["Warlord of the Dunes"],
+      "post-apocalyptic-winter-warlord": ["Winter Warlord"],
+      "post-apocalyptic-blood-baron": ["The Blood Baron"],
+      "post-apocalyptic-ash-walker": ["Ash Walker"],
+      "post-apocalyptic-dead-commander": ["Dead Commander"],
+      "post-apocalyptic-haywire-exo-rig": ["Haywire Exo-Rig"],
+      "post-apocalyptic-supply-crate": ["Trapped Supply Crate"],
+      "post-apocalyptic-statue-sentinel": ["Statue Sentinel"],
+      "post-apocalyptic-camo-assassin": ["Camo-Field Assassin"],
+      "post-apocalyptic-guardian-automaton": ["Guardian Automaton"],
+      "post-apocalyptic-loader-mech": ["Berserk Loader Mech"],
+      "post-apocalyptic-bunker-guardian": ["Bunker Guardian"],
+      "post-apocalyptic-war-machine": ["War Machine Prime"],
+      "post-apocalyptic-firestorm-engine": ["The Firestorm Engine"],
+      "post-apocalyptic-tunnel-scav": ["Tunnel Scav"],
+      "post-apocalyptic-shelter-medic": ["Shelter Medic"],
+      "post-apocalyptic-crater-brute": ["Crater Brute"],
+      "post-apocalyptic-chem-fiend": ["Chem-Fiend"],
+      "post-apocalyptic-atomic-priest": ["Atomic Priest"],
+      "post-apocalyptic-old-soldier": ["Old-World Soldier"],
+      "post-apocalyptic-champion": ["Thunderdome Champion", "Pit Champion"],
+      "post-apocalyptic-tech-shaman": ["Tech-Shaman"],
       "post-apocalyptic-raider": ["Road Raider", "Raid Boss", "Warlord's Enforcer", "Raider", "Marauder", "Armored Scavenger"],
       "post-apocalyptic-hazmat": ["Hazmat Trooper", "Hazmat Soldier", "Decon Trooper"],
       "post-apocalyptic-stalker": ["Rad-Feral", "Feral Cannibal", "Pit Feeder", "Contaminated Stalker", "Irradiated Ghoul", "Stalker"],
@@ -1098,6 +1299,23 @@ export const GENRE_ENEMY_TOKENS: Readonly<Record<string, GenreEnemyTable>> = {
       "horror-doll": ["Doll", "Sinister Doll", "Porcelain Doll", "Haunted Doll"],
       "horror-fungal-host": ["Fungal Host", "Spore Host", "Infested Host"],
       "horror-parasite-swarm": ["The Skittering", "Parasite Swarm", "Crawling Parasite Swarm", "Crawling Swarm"],
+      "horror-cellar-bones": ["Cellar Bones"],
+      "horror-quarry-man": ["Quarry Man"],
+      "horror-revival-preacher": ["Revival Preacher"],
+      "horror-wrong-door": ["The Wrong Door"],
+      "horror-landlord": ["The Landlord"],
+      "horror-yard-warden": ["The Warden of the Yard"],
+      "horror-granny": ["Granny Underhill"],
+      "horror-good-doctor": ["The Good Doctor"],
+      "horror-night-caller": ["The Night Caller"],
+      "horror-retired-occultist": ["The Retired Occultist"],
+      "horror-butchers-mistake": ["The Butcher's Mistake"],
+      "horror-quiet-man": ["The Quiet Man"],
+      "horror-coat-on-hook": ["The Coat on the Hook"],
+      "horror-man-behind-curtain": ["The Man Behind the Curtain"],
+      "horror-old-family": ["The Old Family"],
+      "horror-first-founder": ["The First Founder"],
+      "horror-archivist": ["The Archivist"],
     },
     slugs: {},
   },
@@ -1107,6 +1325,36 @@ export const GENRE_ENEMY_TOKENS: Readonly<Record<string, GenreEnemyTable>> = {
       "mystery-burglar": ["The Unseen Burglar", "Burglar", "Masked Burglar", "Cat Burglar", "Cracksman"],
       "mystery-poisoner": ["Poisoner"],
       "mystery-occult-enforcer": ["Secret Society Member", "Society Grandmaster", "Occult Enforcer", "Occult Society Enforcer", "Society Enforcer"],
+      "mystery-constable": ["Constable", "Police Constable", "Watch Constable", "Policeman"],
+      "mystery-heir": ["Belligerent Heir", "Heir", "Disgraced Heir"],
+      "mystery-curate": ["Parish Curate", "Curate"],
+      "mystery-poacher": ["Poacher-Turned-Informant", "Poacher"],
+      "mystery-prizefighter": ["Prizefighter", "The Ring Champion", "Ring Champion", "Bare-Knuckle Boxer", "Pugilist"],
+      "mystery-smuggler": ["Smuggling Ring Leader", "Smuggler", "Smuggler Captain"],
+      "mystery-colonel": ["The Colonel", "Retired Colonel"],
+      "mystery-baronet": ["The Duelist Baronet", "Duelist Baronet", "Baronet", "Duelist"],
+      "mystery-occultist": ["The Consulting Occultist", "Consulting Occultist", "Occultist"],
+      "mystery-fixer": ["The Bishop's Fixer", "Bishop's Fixer"],
+      "mystery-sewer-waif": ["Sewer Waif", "Street Urchin", "Urchin"],
+      "mystery-walled-up-victim": ["The Walled-Up Victim"],
+      "mystery-resurrection-man": ["The Resurrection Man", "Grave Robber", "Body Snatcher"],
+      "mystery-opera-ghost": ["The Opera Ghost"],
+      "mystery-moor-hound": ["The Moor Hound"],
+      "mystery-asylum-escapee": ["The Asylum Escapee", "Asylum Escapee"],
+      "mystery-fortune-teller": ["The Fortune Teller"],
+      "mystery-family-curse": ["The Family Curse"],
+      "mystery-disinherited": ["The Disinherited"],
+      "mystery-sculptors-secret": ["The Sculptor's Secret"],
+      "mystery-ferryman-brothers": ["The Ferryman Brothers"],
+      "mystery-gamekeeper": ["The Gamekeeper"],
+      "mystery-undercroft-tenant": ["The Undercroft Tenant"],
+      "mystery-night-clerk": ["The Night Clerk"],
+      "mystery-clockwork-butler": ["The Clockwork Butler"],
+      "mystery-opera-cloak": ["The Opera Cloak"],
+      "mystery-puppetmaster": ["The Puppetmaster"],
+      "mystery-magnate": ["The Untouchable Magnate"],
+      "mystery-patriarch": ["The Patriarch"],
+      "mystery-founder": ["The Founder in the Vault"],
     },
     // bandit and thug are the Hired Rough and the Loan Shark's Muscle,
     // assassin is The Poisoner, cultist and cult-fanatic are the society.
@@ -1167,12 +1415,250 @@ function genreEnemyPlate(genre: string, slug: string | null | undefined, name: s
   return key && Object.prototype.hasOwnProperty.call(table.slugs, key) ? (table.slugs[key] ?? null) : null;
 }
 
+// ---- reskins that are still the creature ----
+
+// The guard above is right for a Chassis Frame (an android, not a skeleton)
+// and for The Good Doctor (the plate would give the werewolf away), but it
+// also sent a cyberpunk Sump Rat to the generic beast and a steampunk Bridge
+// Troll to the generic giant while a painted rat and a painted troll sat
+// unused. These are the genre bestiaries' reskins (src/lib/bestiary/*.json)
+// whose painted fantasy plate is still the right picture: each was checked
+// against the shipped plate, not only its description. A reskin is left out
+// when the plate shows the wrong thing for the setting (a machine drawn as an
+// animal, medieval dress on a modern person, an elf or an orc standing in for
+// a human role) or when it would show more than the card does today: the
+// creatures a table meets as somebody else, which the reveal (reveal_enemy)
+// shows once the table has seen them. In every one of these genres that is
+// MET_AS_A_PERSON below (a GM puts a townsman on the table for a werewolf
+// until it changes, whatever the setting), so steampunk's Sewer Guildsman,
+// Understudy, Cabaret Queen and Night Shift and the wasteland's Moon-Howler,
+// Sewer King's Agent and Skin-Taker are not here: they drew the wererat, the
+// doppelganger, the lamia, the vampire spawn and the werewolf from the first
+// round. Horror and mystery also keep the mimic's chest shut and their
+// medusas veiled. The ones left in say what they are on their own card: The
+// Informant is "literally rat-faced", a Harbor Witch, a Canal Crone and a Bog
+// Witch are a witch and a crone, a strongbox called Trapped has already
+// bitten, and the two widows outside horror and mystery wear no veil (the SRD
+// medusa has no disguise of her own). scripts/test-placeholders.mjs holds
+// every genre to this.
+// Keyed by the whole name on the card, as the genre tokens are, so a GM's own
+// rename of the same stat block still keeps the genre's plate. The value on
+// the left is the plate's file stem under monster/; it need not be the stat
+// block's own plate (a Feral Guard Dog fights as a wolf and is drawn as the
+// mastiff).
+export const GENRE_FAMILY_REUSE: Readonly<Record<string, Readonly<Record<string, string[]>>>> = {
+  cyberpunk: {
+    "npc/cyberpunk-street-doc": ["Ripperdoc Intern"],
+    "npc/cyberpunk-corp-exec": ["Corporate Fixer"],
+    "giant-rat": ["Sump Rat"],
+    mastiff: ["Feral Guard Dog"],
+    shadow: ["Blackout Ghost"],
+    "will-o-wisp": ["Stray Arc-Node"],
+    "fire-elemental": ["Reactor Breach"],
+    "air-elemental": ["Turbine Ghost"],
+  },
+  steampunk: {
+    "npc/steampunk-inventor": ["Rogue Aetherist"],
+    "giant-rat": ["Boiler Rat"],
+    bandit: ["Sky-Dock Footpad"],
+    cultist: ["Aether Devotee"],
+    wolf: ["Moor Wolf"],
+    gnoll: ["Smog Jackal"],
+    shadow: ["Smog Wraith"],
+    "rust-monster": ["Corrosion Beetle"],
+    magmin: ["Firebox Sprite"],
+    specter: ["Factory Ghost"],
+    imp: ["Contract Homunculus"],
+    "giant-spider": ["Cable Spinner"],
+    "animated-armor": ["Parade Automaton"],
+    harpy: ["Foghorn Siren"],
+    gargoyle: ["Foundry Grotesque"],
+    mimic: ["Trapped Strongbox"],
+    ogre: ["Steam-Lifter Brute"],
+    "will-o-wisp": ["Stray Aether Charge"],
+    griffon: ["Courier Gryphon"],
+    ankheg: ["Tunnel Borer Beast"],
+    "gelatinous-cube": ["Solvent Mass"],
+    "hell-hound": ["Furnace Hound"],
+    basilisk: ["Vitrifying Lizard"],
+    "phase-spider": ["Aether-Phase Spider"],
+    manticore: ["Ornithopter Beast"],
+    mummy: ["The Exhibition Piece"],
+    "green-hag": ["Canal Crone"],
+    ettin: ["The Boiler Twins"],
+    ghost: ["The Lady of the Gallery"],
+    couatl: ["Aetheric Guardian"],
+    troll: ["Bridge Troll"],
+    wraith: ["The Collier's Shade"],
+    "flesh-golem": ["The Galvanist's Man"],
+    "fire-elemental": ["Boiler Burst"],
+    "water-elemental": ["Canal Surge"],
+    "earth-elemental": ["Quarry Golem"],
+    "air-elemental": ["Turbine Djinn"],
+    salamander: ["Forge Master"],
+    medusa: ["The Daguerreotype Widow"],
+    wyvern: ["Dirigible Raptor"],
+    chimera: ["The Vivisection"],
+    "stone-giant": ["Viaduct Titan"],
+    "spirit-naga": ["The Séance Serpent"],
+    "bone-devil": ["The Repossessor"],
+    "fire-giant": ["The Ironmaster"],
+    "clay-golem": ["Foundry Colossus"],
+    "stone-golem": ["The Bank Guardian"],
+    aboleth: ["The Thing in the Waterworks"],
+    behir: ["The Rail Serpent"],
+    djinni: ["The Weather Engine's Spirit"],
+    efreeti: ["The Furnace Sultan"],
+    "adult-red-dragon": ["The Firedrake of the Yards"],
+  },
+  "post-apocalyptic": {
+    "npc/post-apocalyptic-caravan-guard": ["Overpass Sniper"],
+    cultist: ["Doomsayer"],
+    stirge: ["Blood Wasp"],
+    "giant-poisonous-snake": ["Glass Viper"],
+    "giant-centipede": ["Pipe Crawler"],
+    gnoll: ["Howler"],
+    shadow: ["Fallout Shade"],
+    "rust-monster": ["Oxide Beast"],
+    specter: ["Echo of the Fall"],
+    "giant-spider": ["Silo Spinner"],
+    harpy: ["Screech Mutant"],
+    ogre: ["Muta-Hulk"],
+    "will-o-wisp": ["Reactor Ghost"],
+    "ochre-jelly": ["Chem-Spill Mass"],
+    "hell-hound": ["Furnace Hound"],
+    minotaur: ["Maze Mutant"],
+    "phase-spider": ["Blink Stalker"],
+    basilisk: ["Glass-Gaze Lizard"],
+    manticore: ["Spine-Launcher"],
+    "green-hag": ["Bog Witch"],
+    ettin: ["Fused Twins"],
+    ghost: ["Vault Echo"],
+    "black-pudding": ["Toxic Bloom"],
+    chuul: ["Harbor Horror"],
+    troll: ["Rad-Troll"],
+    wraith: ["Ground-Zero Shade"],
+    "flesh-golem": ["Lab-Stitched Brute"],
+    "fire-elemental": ["Living Firestorm"],
+    "earth-elemental": ["Rubble Walker"],
+    otyugh: ["Dump Dweller"],
+    medusa: ["Glass Widow"],
+    wyvern: ["Ridge Terror"],
+    "stone-giant": ["Quarry Titan"],
+    hydra: ["Chem-Hydra"],
+    "tyrannosaurus-rex": ["Gene-Vault Rex"],
+    "fire-giant": ["Foundry Tyrant"],
+    treant: ["Elder Overgrowth"],
+    aboleth: ["The Reservoir Mind"],
+    behir: ["Pipeline Serpent"],
+    efreeti: ["Reactor Djinn"],
+    "storm-giant": ["The Storm Caller"],
+    "purple-worm": ["The Deep Devourer"],
+  },
+  horror: {
+    "npc/horror-warden": ["Chapel Warden"],
+    "giant-rat": ["Wall Rat"],
+    bandit: ["Road Vulture"],
+    stirge: ["Attic Leech"],
+    "giant-poisonous-snake": ["Bed Serpent"],
+    zombie: ["The Returned"],
+    wolf: ["Treeline Watcher"],
+    "violet-fungus": ["Basement Bloom"],
+    shadow: ["The Long Dark"],
+    "gray-ooze": ["Drain Sludge"],
+    "rust-monster": ["Lock-Eater"],
+    darkmantle: ["Ceiling Smother"],
+    ghoul: ["Graveyard Regular", "The Thing in the Well"],
+    specter: ["Cold Spot"],
+    quasit: ["Nursery Whisperer"],
+    imp: ["Contract Familiar"],
+    "giant-spider": ["Loft Weaver"],
+    "animated-armor": ["The Standing Suit"],
+    harpy: ["The Crying Woman"],
+    "death-dog": ["Two-Headed Stray"],
+    "will-o-wisp": ["Marsh Light"],
+    gargoyle: ["Church Roof Watcher"],
+    "ochre-jelly": ["The Spreading Stain"],
+    "rug-of-smothering": ["Parlor Rug"],
+    ghost: ["The Previous Tenant"],
+    mummy: ["The Museum Piece"],
+    "hell-hound": ["The Black Dog"],
+    "phase-spider": ["Between-Walls Thing"],
+    basilisk: ["The Garden Keeper"],
+    minotaur: ["The Hedge Warden"],
+    manticore: ["The Steeple Beast"],
+    ettin: ["The Brothers Grole"],
+    "black-pudding": ["The Cellar Dark"],
+    chuul: ["The Lake Warden"],
+    troll: ["The Bridge Keeper"],
+    wraith: ["The Harvest Shade"],
+    "shambling-mound": ["The Compost Heap"],
+    "flesh-golem": ["The Doctor's Son"],
+    otyugh: ["The Thing Below the Privy"],
+    roper: ["The Cave Mouth"],
+    "invisible-stalker": ["The House Guest"],
+    drider: ["The Spinner in the Belfry"],
+    "giant-ape": ["The Orchard Terror"],
+    hydra: ["The Bog Mother"],
+    "spirit-naga": ["The Returning Serpent"],
+    "bone-devil": ["The Debt Collector"],
+    treant: ["The Hanging Tree"],
+    aboleth: ["The Memory in the Reservoir"],
+    "guardian-naga": ["The Crypt's Keeper"],
+    behir: ["The Mine Serpent"],
+    "purple-worm": ["The God Below"],
+  },
+  mystery: {
+    "npc/mystery-inspector": ["Rival Investigator"],
+    "giant-rat": ["Dockside Rat"],
+    zombie: ["The Exhumed"],
+    mastiff: ["Estate Hound"],
+    shadow: ["The Follower"],
+    specter: ["The Study's Chill"],
+    imp: ["The Patron's Errand-Thing"],
+    "giant-spider": ["Conservatory Horror"],
+    "animated-armor": ["The Hall Suit"],
+    wererat: ["The Informant"],
+    "will-o-wisp": ["The Marsh Lantern"],
+    gargoyle: ["The Courthouse Grotesque"],
+    "sea-hag": ["The Harbor Witch"],
+    ghoul: ["The Crypt Dweller"],
+    "phase-spider": ["The Impossible Intruder"],
+    mummy: ["The Expedition's Cargo"],
+    "hell-hound": ["The Hound of the Fen"],
+    manticore: ["The Menagerie Escape"],
+    ghost: ["The First Wife"],
+    wraith: ["The Judge's Shade"],
+    "flesh-golem": ["The Surgeon's Assistant"],
+    "spirit-naga": ["The Séance Spirit"],
+    "bone-devil": ["The Creditor"],
+    "clay-golem": ["The Foundry Watchman"],
+    aboleth: ["The Thing in the Cistern"],
+    "guardian-naga": ["The Museum Guardian"],
+  },
+};
+
+const GENRE_FAMILY_REUSE_LOOKUP: Record<string, Map<string, string>> = Object.fromEntries(
+  Object.entries(GENRE_FAMILY_REUSE).map(([genre, table]) => [
+    genre,
+    new Map(
+      Object.entries(table).flatMap(([plate, names]) =>
+        names.flatMap((name) => genreNameSpellings(name).map((spelling) => [spelling, plate] as const)),
+      ),
+    ),
+  ]),
+);
+
 // Which family plate, if any, this monster draws. The slug is the real
 // answer when the caller has it; a name only counts when the whole name is a
 // family (a homebrew monster called "Owlbear"), never a word inside one.
 function familyPlate(genre: string, slug: string | null | undefined, name: string | null | undefined): string | null {
-  const fromName = familyOf(name);
-  const family = familyOf(slug) ?? fromName;
+  const reused = GENRE_FAMILY_REUSE_LOOKUP[genre]?.get(familyKey(name));
+  if (reused) {
+    return reused;
+  }
+  const fromName = familyOf(name) ?? npcRoleOf(name);
+  const family = familyOf(slug) ?? npcRoleOf(slug) ?? fromName;
   if (!family) {
     return null;
   }
@@ -1180,6 +1666,79 @@ function familyPlate(genre: string, slug: string | null | undefined, name: strin
     return null;
   }
   return family;
+}
+
+// ---- creatures met as somebody else ----
+
+// The SRD creatures a table meets as a person until it sees otherwise: the
+// lycanthropes in the shape they were born in, the vampire and its spawn
+// among the living, and every creature whose stat block lets it look like
+// someone else (the doppelganger's and the succubus's Shapechanger, the oni's
+// and the night hag's Change Shape, a hag's Illusory Appearance, the
+// rakshasa's and the lamia's disguise self at will). The medusa is here for
+// the veil horror and mystery give her: her own block hides nothing. By the
+// family's plate stem. One list for its three readers: the plates a reskin
+// may not reuse (GENRE_FAMILY_REUSE), the person a withheld plate is drawn as
+// (monsterPlaceholder) and the true form Turn the Faithless shows
+// (src/lib/dm/true-form-logic.ts).
+export const MET_AS_A_PERSON: ReadonlySet<string> = new Set([
+  "werewolf", "wererat", "wereboar", "werebear", "weretiger", "vampire", "vampire-spawn",
+  "doppelganger", "oni", "lamia", "succubusincubus", "night-hag", "sea-hag", "green-hag", "rakshasa", "medusa",
+]);
+
+// Whether a stat block is one of them, or null for a block with no painted
+// family (somebody's own, a pack's), which the list cannot speak for.
+export function metAsAPerson(slug: string | null | undefined): boolean | null {
+  const family = familyOf(slug);
+  return family ? MET_AS_A_PERSON.has(family) : null;
+}
+
+// ---- revealed enemies ----
+
+// What a disguised enemy looks like once the table has seen it
+// (reveal_enemy, src/lib/dm/reveal-tools.ts), where the stat block's own
+// plate is the wrong picture: horror's Wrong Door fights as a mimic, and the
+// mimic's plate is a treasure chest; a cyberpunk Immortality Baron fights as
+// a vampire, and his setting explains him with science, not a cape. By genre,
+// then by the whole name on the card, spelled and matched as
+// GENRE_ENEMY_TOKENS names are. Any other revealed enemy draws its stat
+// block's family plate.
+export const REVEALED_ENEMY_PLATES: Readonly<Record<string, Record<string, string[]>>> = {
+  horror: { "horror-wrong-door-revealed": ["The Wrong Door"] },
+  cyberpunk: {
+    "cyberpunk-board-chairman-revealed": ["Board Chairman"],
+    "cyberpunk-immortality-baron-revealed": ["Immortality Baron"],
+    "cyberpunk-sewer-operative-revealed": ["Sewer Cell Operative"],
+  },
+  "post-apocalyptic": { "post-apocalyptic-blood-baron-revealed": ["The Blood Baron"] },
+};
+
+const REVEALED_ENEMY_LOOKUP: Record<string, Map<string, string>> = Object.fromEntries(
+  Object.entries(REVEALED_ENEMY_PLATES).map(([genre, plates]) => [
+    genre,
+    new Map(
+      Object.entries(plates).flatMap(([plate, names]) =>
+        names.flatMap((name) => genreNameSpellings(name).map((spelling) => [spelling, plate] as const)),
+      ),
+    ),
+  ]),
+);
+
+// The plate a revealed enemy draws, or null when the reveal has no other
+// face to show: its own revealed plate in its genre, else the stat block's
+// family. Never a person known by what they do (ENEMY_ROLES: a Road Vulture
+// is a bandit, with nothing behind it), and never from the name of a stat
+// block somebody wrote.
+function revealedPlate(genre: string, slug: string | null | undefined, name: string | null | undefined): string | null {
+  if (ownStatBlock(slug)) {
+    return null;
+  }
+  const own = REVEALED_ENEMY_LOOKUP[genre]?.get(familyKey(name));
+  if (own) {
+    return own;
+  }
+  const family = familyOf(slug);
+  return family && !ENEMY_ROLES.has(family) ? family : null;
 }
 
 export type MonsterLook = {
@@ -1193,6 +1752,9 @@ export type MonsterLook = {
   // The name the table sees, for the reskin guard and for a monster with no
   // slug at all.
   name?: string | null;
+  // The table has seen what a disguised creature really is (reveal_enemy,
+  // src/lib/dm/reveal-tools.ts): draw the creature it fights as.
+  revealed?: boolean | null;
 } & EnemyNpcLook;
 
 // A stat block somebody wrote (a homebrew or Workshop monster, slug
@@ -1216,16 +1778,39 @@ export function monsterPlaceholder(
   options: MonsterLook = {},
 ): string {
   const slug = genreSlug(options.genre);
+  // A disguise that has come off (The Good Doctor has turned into the wolf):
+  // past the genre token and the reskin guard that kept the surprise, in
+  // every genre, since the GM decides what was a disguise. An enemy with no
+  // other face to show draws as before (revealedPlate).
+  const unmasked = options.revealed ? revealedPlate(slug, options.slug, options.name) : null;
+  if (unmasked) {
+    return `${BASE}/monster/${unmasked}.webp`;
+  }
   if (!ownStatBlock(options.slug)) {
     const token = genreEnemyPlate(slug, options.slug, options.name);
     if (token) {
-      return `${BASE}/monster/${token}.webp`;
+      return platePath(token, options);
     }
     const family = familyPlate(slug, options.slug, options.name);
     if (family) {
       // An enemy NPC role with a recorded race draws that race's face
       // (enemyNpcPlaceholder); with none it is the role token, as before.
-      return enemyNpcPlaceholder(family, options) ?? `${BASE}/monster/${family}.webp`;
+      return enemyNpcPlaceholder(family, options) ?? platePath(family, options);
+    }
+    // Nothing painted for it, and the table recorded who it is: that
+    // race's own face. A werewolf entered as "Sister Anne, an elf woman"
+    // drew the genre's one plate for a humanoid, like every other
+    // disguised creature beside her, and a person drawn that way was a
+    // tell. Before the boss plate: a recorded person is not "the big one"
+    // until revealed.
+    // A creature met as a person is drawn as one with no race recorded too.
+    // Its plate is withheld to reach here, and what was left said "monster"
+    // as plainly: mystery's Impostor drew the plate for a monstrosity, a
+    // maned beast, horror's Lady of the Manor the flesh-thing and a steampunk
+    // Sewer Guildsman the fantasy orc that stands for a humanoid.
+    const person = raceFamily(recordedRace(options.race)) ?? (metAsAPerson(options.slug) ? "human" : null);
+    if (person) {
+      return `${BASE}/character-race/${person}-${normalizePresentation(options.presentation, options.gender)}.webp`;
     }
   }
   if (typeof options.cr === "number" && options.cr >= BOSS_CR_FLOOR && BOSS_GENRES.has(slug)) {
@@ -1237,6 +1822,42 @@ export function monsterPlaceholder(
     return `${BASE}/monster/${own[hash(options.seed || kind) % own.length]}.webp`;
   }
   return `${BASE}/monster/${kind}.webp`;
+}
+
+// ---- a creature in another form ----
+
+// The picture of a creature while a spell or a feature holds it in another
+// form (Polymorph, True Polymorph, Shapechange, Wild Shape): the form's own
+// plate, else the plate of the form's creature type. `form` is the name the
+// form table gives it (src/lib/srd/beast-forms.ts: "Brown Bear"), and it is
+// the creature itself, so its plate is drawn in every genre: an ogre turned
+// into a goat is a goat in a cyberpunk alley too. Nothing of what it was is
+// asked, which is why this is not monsterPlaceholder with more options: the
+// token, the race, the boss plate and the reveal all belong to the creature
+// under the form, and they are what drew an ogre on a goat.
+export function formPlaceholder(
+  form: string | null | undefined,
+  type: string | null | undefined,
+  options: Pick<MonsterLook, "genre" | "seed"> = {},
+): string {
+  const family = familyOf(form);
+  if (family) {
+    // A form that is one of the roles painted per presentation (a Veteran,
+    // a Mage) has no bare plate; with no presentation asked it is neutral.
+    return platePath(family);
+  }
+  return monsterPlaceholder(type ?? "beast", { genre: options.genre, seed: options.seed || form });
+}
+
+// A creature turned to mist (Gaseous Form, Wind Walk) is a cloud to look at,
+// whoever it was and whatever shape a spell had already put it in. `own` is
+// the picture it would draw otherwise: a creature drawn as the vampire is
+// the one creature with a mist of its own (SRD 5.1, the vampire's
+// Shapechanger and Misty Escape), and its cloud is the red one. A vampire
+// behind a disguise, a portrait or another name draws the plain cloud, so
+// the mist gives nothing away that its token had not.
+export function mistPlaceholder(own?: string | null): string {
+  return `${BASE}/monster/${own?.endsWith("/monster/vampire.webp") ? "vampire-mist" : "mist-form"}.webp`;
 }
 
 // ---- campaigns, maps and the workshop ----
