@@ -1452,7 +1452,7 @@ await test("a creature the GM keeps off the board that saves against a Sword of 
   assert.equal(JSON.stringify(sent).includes(bandit.id) || /Bandit(?! Captain)/.test(JSON.stringify(sent)), false, "the save sent names the hidden creature");
 });
 
-await test("an item kept from the table by its name (use_item, twice, on a ring carried as \"Bandit's Ring\", and on an amulet carried as \"Bandit Eye\", while a creature named Bandit is off the board): on record each roll names its item as carried, and the lead is sent \"Aria: Someone unseen's Ring used again before a long rest, Constitution save\" and \"Aria: Someone unseen Eye, Intelligence check\", the words that stand for the creature with their capital after the roller's colon, as the sentence had them, and each item with its published row's key, which says nothing of the creature; and an item whose own name is its key, under a name a key cannot be rewritten from (\"Half-Ogre's Ring\", a creature named Half-Ogre off the board), is sent with no key at all, so nothing sent says the name", async () => {
+await test("an item kept from the table by its name (use_item, twice, on a ring carried as \"Bandit's Ring\", and on an amulet carried as \"Bandit Eye\", while a creature named Bandit is off the board): on record each roll names its item as carried, and the lead is sent \"Aria: Someone unseen's Ring used again before a long rest, Constitution save\" and \"Aria: Someone unseen Eye, Intelligence check\", the words that stand for the creature with their capital after the roller's colon, as the sentence had them, and each item with no key, though its key was a published row's: a key goes with a name that was replaced, whatever it says; and an item whose own name is its key, under a name a key cannot be rewritten from (\"Half-Ogre's Ring\", a creature named Half-Ogre off the board), is sent with no key at all, so nothing sent says the name", async () => {
   const { world, kit, heroes: [aria], foes: { Bandit: bandit } } = await table([fighter("Aria", { equipment: [worn({ name: "Bandit's Ring", srdName: "Ring of X-ray Vision" }), worn({ name: "Bandit Eye", srdName: "Amulet of the Planes" })] })], [{ name: "Bandit" }, { name: "Bandit Captain" }]);
   setTokenHidden(kit.token(bandit.id).id, true);
   // The ring's first use is free. Each use after it takes a new turn's
@@ -1474,17 +1474,19 @@ await test("an item kept from the table by its name (use_item, twice, on a ring 
   const sent = hiddenFromSeat(world.campaignId, caps.fullMap, listRollsVisibleTo(world.campaignId, caps, [aria.id], 40));
   const mine = (roll) => sent.find((entry) => entry.id === roll.id);
   assert.equal(mine(save).detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
-  // The item sent keeps its key: the published row's, which says nothing of
-  // the creature, stays though the name beside it was replaced. The words
-  // show the name as it reads replaced, since it is not the key's.
+  // The item is sent with no key, though its key was the published row's:
+  // once the name beside it is replaced the key is left out, whatever it
+  // says, since a line's row may name the creature in another language than
+  // the name carried. Nothing reads differently for it: an item is read by
+  // its key only under its row's own name.
   assert.deepEqual(save.parts.save.from, item("Bandit's Ring", "Ring of X-ray Vision"));
-  assert.deepEqual(mine(save).parts.save, { say: "used_again", from: item("Someone unseen's Ring", "Ring of X-ray Vision"), who: asSheet(aria) });
-  assert.equal(mine(save).parts.save.from.key, "ring of x ray vision");
+  assert.deepEqual(mine(save).parts.save, { say: "used_again", from: { kind: "item", name: "Someone unseen's Ring" }, who: asSheet(aria) });
+  assert.equal("key" in mine(save).parts.save.from, false);
   assert.equal(rollSentence({ parts: mine(save).parts }), mine(save).detail, "the sentence sent is not the one the parts sent make");
   assert.equal(mine(check).detail, "Aria: Someone unseen Eye, Intelligence check");
   assert.deepEqual(check.parts.check.from, item("Bandit Eye", "Amulet of the Planes"));
-  assert.deepEqual(mine(check).parts.check, { say: "item_check", from: item("Someone unseen Eye", "Amulet of the Planes"), who: asSheet(aria) });
-  assert.equal(mine(check).parts.check.from.key, "amulet of the planes");
+  assert.deepEqual(mine(check).parts.check, { say: "item_check", from: { kind: "item", name: "Someone unseen Eye" }, who: asSheet(aria) });
+  assert.equal("key" in mine(check).parts.check.from, false);
   assert.equal(rollSentence({ parts: mine(check).parts }), mine(check).detail, "the sentence sent is not the one the parts sent make");
   assert.equal(/Bandit(?! Captain)/.test(JSON.stringify([mine(save), mine(check)])), false, "a roll sent names the hidden creature");
 

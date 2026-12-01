@@ -3581,7 +3581,7 @@ test("with more than one creature kept from the table no key carries the name th
   assert.deepEqual(potion.roll.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
 });
 
-test("a key that says nothing of a creature kept from the table stays though the name beside it changed, so a beast form's and a pet's attack still read by the attack's own name", () => {
+test("a carried action's key stays though its carrier's name was replaced, so a beast form's and a pet's attack still read by the attack's own name; every other key goes with a name that was replaced, whatever language it names the creature in", () => {
   // A natural attack is carried under its creature's name too ("Wolf Bite",
   // "Rex's Bite"), and keyed by the attack alone ("bite"). With the wolf or
   // the pet kept from the table, the carrier's name is replaced and the key
@@ -3622,19 +3622,38 @@ test("a key that says nothing of a creature kept from the table stays though the
     assert.equal(frenchSeen, french.replace(/Wolf|Rex/, carrier), what);
     assert.ok(frenchSeen.includes("Morsure"), what);
   }
-  // A line carried under a hidden creature's name and keyed by a published
-  // row that says nothing of it keeps its key. It is shown as written either
-  // way, since the name it is carried under is not its row's.
+  // A line carried under a hidden creature's name loses its key with the
+  // name, though the key is a published row's and says nothing of the
+  // creature: only a carried action's key outlives its name. It is shown as
+  // written either way, since the name it is carried under is not its row's.
   const borrowed = worldSave("con", saveSaid("used_again", itemUsed({ name: "Bandit's Ring", srdName: "Ring of X-ray Vision" }), { named: true }));
   assert.deepEqual(namedBy(borrowed), { kind: "item", key: "ring of x ray vision", name: "Bandit's Ring" });
   assert.equal(rollWords(fr, borrowed), "Aria : Bandit's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
   for (const sent of sentTo("saving_throw", borrowed, ["Bandit"])) {
-    assert.deepEqual(namedBy(sent.parts), { kind: "item", key: "ring of x ray vision", name: "Someone unseen's Ring" });
+    assert.deepEqual(namedBy(sent.parts), { kind: "item", name: "Someone unseen's Ring" });
     assert.equal(sent.detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
     assert.equal(rollWords(fr, sent.parts), "Aria : Someone unseen's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
     assert.equal(JSON.stringify(sent).toLowerCase().includes("bandit"), false);
   }
-  // A key that holds a word of the hidden name still goes with the name:
+  // A line's key is the row it is, which may name the creature in another
+  // language than the name carried: an item under its official French name
+  // is keyed by its English row (src/lib/srd/item-row.ts rowName), and so is
+  // one with a row named beside it. With the creature hidden under its
+  // French or Italian name, the name is replaced and the English key, which
+  // no word test could match, goes with it.
+  for (const [line, hidden, key] of [
+    [{ name: "Cape de la chauve-souris" }, "Chauve-souris", "cloak of the bat"],
+    [{ name: "Mantello del pipistrello", srdName: "Cloak of the Bat" }, "Pipistrello", "cloak of the bat"],
+  ]) {
+    const translated = worldSave("con", saveSaid("vs", itemUsed(line), { named: true }));
+    assert.equal(namedBy(translated).key, key, line.name);
+    for (const sent of sentTo("saving_throw", translated, [hidden])) {
+      assert.equal("key" in namedBy(sent.parts), false, line.name);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes("bat"), false, line.name);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes(hidden.toLowerCase()), false, line.name);
+    }
+  }
+  // A carried action's key that holds a word of the hidden name goes too:
   // the ring of an "Imp +1", keyed "imp s ring" with its bonus gone, and the
   // Bite of a pet called "Bite Fiend", whose key is a word of its name.
   for (const sent of sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Imp +1's Ring" }), { named: true })), ["Imp +1"])) {
