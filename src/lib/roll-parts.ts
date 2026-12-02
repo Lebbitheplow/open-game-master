@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, isWorldCheck, isWorldSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, saysWorldWords, WORDS_VERSION, WORLD_WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, DICE_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, isWorldCheck, isWorldSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, saysWorldWords, WORDS_VERSION, WORLD_WORDS_VERSION, type RollCheckId, type RollDieId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import type { Ability } from "@/lib/srd/authored-effects-types";
@@ -122,10 +122,22 @@ export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?
 // was used, as a rule reads it back (rollSkill, rollAbility).
 export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; who?: RollTarget; dc?: number; again?: true; tail?: true; count?: number };
 
+// The words of a die that is no save and no check (roll-words.ts DIE_WORDS):
+// the dice the world rolls, such as a poison's hours or an item's charges.
+// How it is said, by the id of one of the engine's sentences; what it names,
+// whose that is and who rolls it, as a save says them (a creature named
+// alone is the source itself: the one a swallowed creature is inside). `at`
+// is a number the sentence counts ("30 minutes", the times a hoard's dice
+// are multiplied), `dice` the dice a sentence says, and `type` a kind of
+// harm, one of the engine's thirteen or the word a stat block wrote. No rule
+// reads anything back of such a roll.
+export type RollDie = { say: RollDieId; from?: RollUsed; of?: RollTarget; who?: RollTarget; at?: number; dice?: string; type?: string };
+
 export type RollParts = {
   used?: RollUsed;
   save?: RollSave;
   check?: RollCheck;
+  die?: RollDie;
   targets?: RollTarget[];
   // One creature struck ("Club vs Aria") or everyone an area caught
   // ("Fireball on Goblin 1, Goblin 2"). "vs" where it is left out.
@@ -153,7 +165,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -429,6 +441,23 @@ export function askedParts(kind: "skill_check" | "ability_check" | "saving_throw
 // It names no ability: no rule reads one back of an initiative roll.
 export function initiativeParts(who: NamedTarget | null = null, count?: number | null): WordedParts {
   return saidCheckParts({}, checkSaid("initiative", { count: who ? count : null }), who);
+}
+
+// What a site says of a die it rolls that is no save and no check, for the
+// door that rolls it: how it is said, and what it names. `from` is what the
+// site says it is (gearUsed, itemUsed, diseaseUsed, effectUsed), `of` a
+// creature the sentence names, `at`, `dice` and `type` what its sentence
+// counts and says (RollDie).
+export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: NamedTarget | null; at?: number; dice?: string; type?: string | null } = {}): RollDie {
+  const type = more.type?.trim();
+  return { say, ...(more.from ? { from: more.from } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.at === "number" ? { at: more.at } : {}), ...(more.dice ? { dice: more.dice } : {}), ...(type ? { type } : {}) };
+}
+
+// The parts of such a die: `who` its roller, where the sentence names them
+// in front. The ninth version of the words, since no earlier reader has a
+// die's sentences.
+export function dieParts(said: RollDie, who: NamedTarget | null = null): WordedParts {
+  return { die: { ...said, ...(who ? { who } : {}) }, worded: DICE_WORDS_VERSION };
 }
 
 // An ability as what a sentence names whole, by its id: the ability a

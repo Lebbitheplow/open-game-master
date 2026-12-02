@@ -13,7 +13,7 @@ import { breakDown } from "@/lib/dm/calendar";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import type { Affliction } from "@/lib/dm/between-state";
 import { afflictionsOf, characterSave, publicDie, tableNote, writeAfflictions } from "@/lib/dm/between-io";
-import { gearUsed, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, gearUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { afflictCondition, dropConditions, inForce, liveAfflictions } from "@/lib/dm/afflictions";
 import type { Poison } from "@/lib/srd/afflictions";
 import { POISONS } from "@/lib/srd/afflictions";
@@ -26,7 +26,7 @@ function damage(campaign: Campaign, turnId: string, sheetId: string, dice: strin
   if (!sheet) {
     return 0;
   }
-  const rolled = publicDie(campaign, sheet, dice, `${sheet.name}: ${poison.name}`);
+  const rolled = publicDie(campaign, sheet, dice, dieParts(dieSaid("plain", { from: gearUsed(poison.name) }), sheetTarget(sheet)));
   const amount = half ? Math.floor(rolled / 2) : rolled;
   if (amount > 0) {
     applyPcDamage(campaign, turnId, sheet, { amount, type: "poison", reason: poison.name });
@@ -81,7 +81,7 @@ export function applyPoison(
     } else {
       lines.push(`${sheet.name} fails the save against ${poison.name}.`);
     }
-    const minutes = poison.hoursDice ? publicDie(campaign, sheet, poison.hoursDice, `${sheet.name}: hours of ${poison.name}`) * 60 : poison.minutes;
+    const minutes = poison.hoursDice ? publicDie(campaign, sheet, poison.hoursDice, dieParts(dieSaid("hours_of", { from: gearUsed(poison.name) }), sheetTarget(sheet))) * 60 : poison.minutes;
     const conditions = [...(poison.conditions ?? [])];
     if (poison.unconsciousIfFailBy && save.failBy >= poison.unconsciousIfFailBy) {
       conditions.push("unconscious");

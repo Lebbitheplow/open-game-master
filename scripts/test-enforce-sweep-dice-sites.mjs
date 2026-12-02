@@ -525,7 +525,9 @@ const FAMILY_ROLLS = {
   [SAVES]: (said) => said.kind === "saving_throw",
   [TOOL_CHECKS]: (said) => said.kind === "skill_check" || said.kind === "ability_check",
   [ASKED]: (said) => ASKED_KINDS.includes(said.kind),
-  [WORLD]: (said) => WORLD_KINDS.includes(said.kind),
+  // And a die of such a row that is neither (a poison's damage, the hours it
+  // lasts, a madness's length): it says its words in fields too.
+  [WORLD]: (said) => WORLD_KINDS.includes(said.kind) || said.kind === "custom",
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
@@ -627,16 +629,17 @@ function wordsGaps(said, family) {
   if (used?.key && !(REAL_KEY[used.kind] ?? (() => false))(used.key, used, family)) {
     gaps.push(`its key "${used.key}" is no row of what it says it is (${used.kind})`);
   }
-  // A save's own words, and a check's: what it is against has a real key
-  // too, and whoever it names is in its sentence.
-  const saidIn = parts.save ?? parts.check;
+  // A save's own words, a check's, and those of a die that is neither: what
+  // it is against or names has a real key too, and whoever it names is in
+  // its sentence.
+  const saidIn = parts.save ?? parts.check ?? parts.die;
   const from = saidIn?.from;
   if (from?.key && !(REAL_KEY[from.kind] ?? (() => false))(from.key, from, family)) {
-    gaps.push(`what its save or its check is against has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
+    gaps.push(`what its save, its check or its die names has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
   }
   for (const named of [saidIn?.who, saidIn?.of]) {
     if (named && named.kind !== "unseen" && (!named.name || !said.detail.includes(named.name))) {
-      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save or its check names`);
+      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save, its check or its die names`);
     }
   }
   for (const note of parts.notes ?? []) {

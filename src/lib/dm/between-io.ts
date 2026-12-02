@@ -4,7 +4,7 @@
 // (src/lib/dm/afflictions.ts, src/lib/dm/lifestyle.ts).
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { forcedSaveParts, saveParts, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
+import { forcedSaveParts, saveParts, sheetTarget, type SaveSaid, type WordedParts } from "@/lib/roll-parts";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { getClock, setClock } from "@/lib/db/clock";
@@ -126,15 +126,16 @@ export function characterSave(
   return { success: outcome.total >= input.dc, total: outcome.total, failBy: Math.max(0, input.dc - outcome.total), autoFailed: false };
 }
 
-// A die the table sees, for a duration or a DC drop.
-export function publicDie(campaign: Campaign, sheet: CharacterSheet | null, expression: string, detail: string): number {
+// A die the table sees, for a duration or a DC drop. `parts`: what it says
+// of itself, in fields (issue #1064, src/lib/roll-parts.ts dieParts).
+export function publicDie(campaign: Campaign, sheet: CharacterSheet | null, expression: string, parts: WordedParts): number {
   const outcome = rollExpression(expression);
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet?.id ?? null,
     requestedBy: "dm",
     kind: "custom",
-    detail: detail.slice(0, 200),
+    parts,
     result: outcome,
     // Thrown here, on the server's dice.
     landing: null,

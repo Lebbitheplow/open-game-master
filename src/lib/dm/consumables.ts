@@ -19,7 +19,7 @@
 // spell off your list is unintelligible.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
+import { checkParts, checkSaid, dieParts, dieSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -41,7 +41,7 @@ import { markItemSpellOnTurn } from "@/lib/dm/item-casts";
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { afflictCondition, afflictionConditionsFor } from "@/lib/dm/afflictions";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
-import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
+import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
 import { itemSource } from "@/lib/roll-sources";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
@@ -265,7 +265,7 @@ export function applyConsumable(
       return { effect: `${sheet.name}'s Strength is ${plan.score} for an hour (if it was lower).` };
     }
     case "condition": {
-      const minutes = plan.hoursDice ? 60 * rollCard(campaign, null, sheet.id, "custom", `${itemName}: hours it lasts`, plan.hoursDice, null).total : plan.minutes;
+      const minutes = plan.hoursDice ? 60 * wordedCard(campaign, null, sheet.id, "custom", dieParts(dieSaid("hours_lasts", { from: itemUsed(item) })), plan.hoursDice, null).total : plan.minutes;
       const applied = condition(campaign, turnId, sheet, plan.condition, minutes, reason);
       return "error" in applied
         ? { effect: `No effect: ${String(applied.error)}` }
