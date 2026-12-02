@@ -6,6 +6,12 @@
       "package": "picomatch",
       "reason": "Reached only through development tools (eslint-config-next > fast-glob > micromatch, knip, vitest and vite), which match this repo's own glob patterns, never input from a player or the network; `npm ls picomatch --omit=dev` is empty, so the server and the apps ship none. No patched picomatch exists: the advisory covers every release up to 4.0.7, the newest.",
       "expires": "2026-12-18"
+    },
+    {
+      "advisory": "GHSA-25mm-r35j-6hgm",
+      "package": "tar",
+      "reason": "Reached only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release with the streaming tar.extract; the advisory is a hang in UnpackSync, which nothing here calls, and no server or app code imports tar. The fix is tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22), and tar 8 needs Node 22 and is a new major under mediasoup's installer.",
+      "expires": "2026-12-15"
     }
   ]
 }
