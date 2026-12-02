@@ -244,9 +244,9 @@ await test("the bundled book and the checklist answer the same way with no pack"
 });
 
 await test("the workshop's borrow boxes find a feature the same way, and list every find", () => {
-  // The subclass form's box and the class form's (ArchetypeFields,
-  // ClassFields): each matched one whole phrase and showed its first
-  // twenty-four finds in table order.
+  // The subclass form's box and the class form's (BorrowFeature): each
+  // matched one whole phrase and showed its first twenty-four finds in
+  // table order.
   const subclassBox = (q) => featuresMatching(subclassFeatureCatalog(), q);
   const classBox = (q) => featuresMatching(classFeatureCatalog(), q);
   const oaths = new Set(subclassBox("oath").map((row) => row.subclass));
@@ -265,10 +265,8 @@ await test("the workshop's borrow boxes find a feature the same way, and list ev
   assert.equal(classBox("extra attack").slice(0, 4).every((row) => row.name === "Extra Attack"), true);
   assert.deepEqual(subclassBox("o"), [], "one letter is not yet a search");
   assert.deepEqual(subclassBox("no such feature anywhere"), []);
-  for (const file of ["ArchetypeFields.tsx", "ClassFields.tsx"]) {
-    const source = fs.readFileSync(path.join(import.meta.dirname, "..", "src/app/workshop/homebrew", file), "utf8");
-    assert.match(source, /useMemo\(\(\) => featuresMatching\(all, query\), \[all, query\]\)/, `${file} searches through featuresMatching`);
-  }
+  const source = fs.readFileSync(path.join(import.meta.dirname, "..", "src/app/workshop/homebrew/BorrowFeature.tsx"), "utf8");
+  assert.match(source, /useMemo\(\(\) => featuresMatching\(/, "the box both forms share searches through featuresMatching");
 });
 
 world.close();

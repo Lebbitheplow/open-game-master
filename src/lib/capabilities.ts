@@ -405,6 +405,12 @@ export const SERVER_FEATURES = {
   // flags sent beside it. The picker offers its three kinds of dice there
   // and no choice by roll type.
   diceByRollType: true,
+  // The workshop's "Borrow a feature" box asks GET /api/content/features
+  // for the class and subclass features past the SRD's twelve classes (the
+  // settings' classes, the pack's own subclasses, the table's workshop
+  // ones), which an older host answers with a 404. The box asks nothing
+  // there and searches the browser's own tables, as it always did.
+  featureSearch: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
