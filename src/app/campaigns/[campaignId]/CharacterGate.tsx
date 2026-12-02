@@ -1,7 +1,7 @@
 "use client";
 
 import { UserPlus } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useT } from "@/lib/locale";
 import { HeroRoutes } from "@/app/campaigns/[campaignId]/HeroRoutes";
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
@@ -31,10 +31,33 @@ export function CharacterGate({ campaignId }: { campaignId: string }) {
 // table: the chronicle, table talk and the board stay theirs, so this sits
 // above the composer instead of replacing it, and opens the same three ways
 // to a hero when they are ready. The new one joins at the level the fallen
-// hero reached, and the GM is told whose place they take.
-export function FallenHeroBanner({ campaignId, name, level }: { campaignId: string; name: string; level: number }) {
+// hero reached, or the party's if it has passed that, and the GM is told
+// whose place they take.
+//
+// `level` is what the table can work out for itself, the fallen hero's own.
+// The door decides (GET /sheet joinLevel, src/lib/characters/hero-door.ts):
+// a party that levelled on while the hero lay dead is joined at its level,
+// which the door reads from who is in play, so the banner asks it and says
+// that number once it has it.
+export function FallenHeroBanner({ campaignId, name, level: ownLevel }: { campaignId: string; name: string; level: number }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const [doorLevel, setDoorLevel] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/campaigns/${campaignId}/sheet`, { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (live && typeof data?.joinLevel === "number") {
+          setDoorLevel(data.joinLevel);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [campaignId, name]);
+  const level = doorLevel ?? ownLevel;
   const routesId = useId();
   return (
     <div className="border-t border-stone-800 px-3 pt-3" data-fallen-hero="">
