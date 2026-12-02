@@ -780,6 +780,9 @@ export async function startDmTurn(campaignId: string, carried: CarriedTurn = {})
   // And the players' own words are read for whether they part the party
   // this turn: a small narrator moves "the party" when one slips off alone.
   await readParting(campaign, history);
+  // Read again: the parting read is a call to the model, and a line posted
+  // while it was out is this turn's to answer (issue 1103, openTurn).
+  history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
   // Coalesced follow-up turn with nothing new to answer (the previous turn
   // already covered every message): skip instead of narrating into silence.
   // Pending player whispers count as new input: they never appear in the
@@ -866,6 +869,35 @@ async function openTurn(
     console.warn(`[dm-turn] campaign ${campaignId}: the narrator's server did not answer; the turn waits for it instead of guessing its window.`);
     throw new DmJobStopped(NARRATOR_NOT_ANSWERING);
   }
+  // Optional stages (src/lib/dm/stages.ts): all default on, so this changes
+  // nothing until an operator opts out.
+  const stages = campaign.gameSettings.stages;
+  // The tool definitions ride on every call of this turn and were never
+  // budgeted (issue #120), so they come off the window before any block is
+  // packed, here and in the retrieval budget. The window was asked for at
+  // the top of the turn.
+  const toolTokens = dmTurnToolTokens(campaign);
+  // Variant rules always ride; house rules and world lore are retrieved
+  // against the current moment (one local embed, keyword fallback).
+  //
+  // Searched before anything else of the turn is read or spent, as the last
+  // thing the opening waits on (issue 1103). The transcript used to be read
+  // once, ahead of this search and the parting read before it, and the place
+  // of the narration was held only once the turn had its row. A line posted
+  // in between was in neither: not in the prompt, and stored above the
+  // narration, so the follow-up turn it had asked for found the GM's message
+  // last and answered nothing. The player read a reply that ignored their
+  // move, and no error. Now the transcript is read after the last wait, and
+  // everything from here to the row runs without one, so a line is either in
+  // this prompt or below this narration.
+  opening.stage = "searching_lore";
+  setJobStage("searching_lore");
+  const retrieval = isStageEnabled(stages, "retrieval")
+    ? await buildTurnRetrieval(campaign, history, toolTokens)
+    : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules), houseRulesBlock: "", loreBlock: "" };
+  opening.stage = "setting_scene";
+  setJobStage("setting_scene");
+  history = sceneHistory(campaign, listRecentMessages(campaignId, 400));
   // Table talk put to the DM and nothing else since it last spoke: the turn
   // is an out-of-character answer, which spends nothing a real turn would
   // (src/lib/dm/ooc-question.ts).
@@ -905,8 +937,6 @@ async function openTurn(
   const knownTree = placeTree(knownPlaces);
   const currentParentId = currentLocation ? knownTree.parentOf.get(currentLocation.id) : null;
   const currentPartOf = currentParentId ? (knownPlaces.find((place) => place.id === currentParentId)?.name ?? "") : "";
-  // Variant rules always ride; house rules and world lore are retrieved
-  // against the current moment (one local embed, keyword fallback).
   // Naming an archived NPC brings them back before the prompt is built, so
   // the DM sees them on the very turn the party asks after them rather than
   // one turn late.
@@ -924,21 +954,6 @@ async function openTurn(
         names: new Map(context.sheets.map((sheet) => [sheet.id, sheet.name])),
       });
 
-  // Optional stages (src/lib/dm/stages.ts): all default on, so this changes
-  // nothing until an operator opts out.
-  const stages = campaign.gameSettings.stages;
-  // The tool definitions ride on every call of this turn and were never
-  // budgeted (issue #120), so they come off the window before any block is
-  // packed, here and in the retrieval budget. The window was asked for at
-  // the top of the turn.
-  const toolTokens = dmTurnToolTokens(campaign);
-  opening.stage = "searching_lore";
-  setJobStage("searching_lore");
-  const retrieval = isStageEnabled(stages, "retrieval")
-    ? await buildTurnRetrieval(campaign, history, toolTokens)
-    : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules), houseRulesBlock: "", loreBlock: "" };
-  opening.stage = "setting_scene";
-  setJobStage("setting_scene");
   // Taken (read and deleted in one statement) rather than read-then-clear, so
   // two turns racing cannot both fire the same directive. It is consumed here,
   // before the conversation is persisted below, which is what makes a retry

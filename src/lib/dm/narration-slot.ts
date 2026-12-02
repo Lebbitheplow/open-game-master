@@ -105,6 +105,14 @@ export function heldNarrationSeq(campaignId: string): number | null {
   return status === "running" || status === "awaiting_rolls" ? slot.seq : null;
 }
 
+// The seq this turn's narration was made to claim while it ran, or null:
+// whatever a person posted from then on has a later seq, and was in no
+// prompt of this turn (player-word.ts sentMeanwhile).
+export function claimedBy(campaignId: string, turnId: string): number | null {
+  const slot = slots().get(campaignId);
+  return slot && slot.turnId === turnId ? slot.seq : null;
+}
+
 // The seq for a server note posted to the table. While a turn's narration
 // is on screen the note goes below it, and so below the rolls that caused
 // it, the way a person's message does (issue 668); it shows live under the
