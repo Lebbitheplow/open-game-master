@@ -3,7 +3,7 @@
 import { Check, Search, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { searchKey } from "@/lib/language/text-logic";
+import { searchKey, searchNamed } from "@/lib/language/text-logic";
 import { ui } from "@/lib/ui";
 import type { MatchOption } from "@/lib/pdf-import/match-logic";
 import type { MatchView } from "@/lib/pdf-import/view";
@@ -95,9 +95,9 @@ function MatchRow({ match, srd, onChoose }: { match: MatchView; srd: MatchOption
   const [query, setQuery] = useState("");
   const searchButton = useRef<HTMLButtonElement>(null);
   const found = useMemo(() => {
-    const wanted = searchKey(query);
-    if (!wanted) return [];
-    return srd.filter((option) => searchKey(option.name).includes(wanted)).slice(0, 12);
+    if (!searchKey(query)) return [];
+    // The nearest first, so the creature typed is among the twelve shown.
+    return searchNamed(srd, query, (option) => [option.name]).slice(0, 12);
   }, [query, srd]);
   // A pick from the search that is not among the nearest shows too.
   const options =

@@ -94,7 +94,7 @@ import FeatChoicesFields from "@/app/characters/builder/FeatChoicesFields";
 import { useArchetypeOptions, useWorldPack } from "@/app/characters/builder/useBuilderOptions";
 import { TableScopeNote } from "@/app/characters/builder/TableScopeNote";
 import type { AsiChoice, CharacterSheet } from "@/lib/schemas/sheet";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { levelUpChangeOffers, type LevelUpChange } from "@/lib/srd/level-up-changes";
 import { sheetCantrips } from "@/lib/srd/owed-picks-logic";
 import { LevelUpChangePick } from "./LevelUpChangePick";
@@ -274,9 +274,8 @@ export function LevelUpDialog({
   const classGroups = useMemo(() => {
     const ids = genre ? settingClassIds(genre, (pack?.classes ?? []).map((entry) => entry.id)) : [];
     const query = textKey(classQuery.trim());
-    const matching = query
-      ? newClassOptions.filter(({ option }) => textKey(option.name).includes(query))
-      : newClassOptions;
+    const found = nameSearch(classQuery);
+    const matching = newClassOptions.filter(({ option }) => found(option.name) !== null);
     const split = splitBySetting(
       matching.map((entry) => ({ ...entry, id: entry.option.id })),
       ids,

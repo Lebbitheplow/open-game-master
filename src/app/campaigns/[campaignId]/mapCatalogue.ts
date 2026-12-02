@@ -1,6 +1,6 @@
 import type { ObjectEntry, TileEntry } from "@/lib/battlemap/render/painted";
 import { GENRES, SKIN_ROLES, type SkinChar } from "@/lib/battlemap/skins";
-import { compareNames, textKey } from "@/lib/language/text-logic";
+import { compareNames, nameSearch } from "@/lib/language/text-logic";
 
 // How the two pickers order the painted catalogue: the stamp picker's sets and
 // the tileset panel's materials. Apart from the components so it runs under
@@ -52,16 +52,11 @@ export type StampGroup = { set: string; label: string; objects: ObjectEntry[]; o
 // object appears under each of its sets, the map's own sets lead, and a search
 // matches the label, the id or the set's name.
 export function groupStamps(objects: readonly ObjectEntry[], ownSets: readonly string[], query: string): StampGroup[] {
-  const needle = textKey(query);
+  const found = nameSearch(query);
   const bySet = new Map<string, ObjectEntry[]>();
   for (const object of objects) {
     for (const set of object.sets) {
-      const hit =
-        !needle ||
-        textKey(object.label ?? "").includes(needle) ||
-        textKey(object.id).includes(needle) ||
-        textKey(setLabel(set)).includes(needle);
-      if (!hit) {
+      if (found(object.label ?? "", object.id, setLabel(set)) === null) {
         continue;
       }
       const list = bySet.get(set) ?? [];
@@ -102,11 +97,11 @@ export function materialChoices(
   const word = (key: string): string => (t ? t(key) : GROUP_EN[key] ?? key);
   const setting = (genre || "").toLowerCase().replace(/-/g, "_");
   const own = GENRES.includes(setting) ? setting : null;
-  const needle = textKey(query);
+  const found = nameSearch(query);
   const allowed = tiles.filter(
     (tile) =>
       SKIN_ROLES[char].categories.includes(tile.category ?? "") &&
-      (!needle || textKey(tile.label ?? "").includes(needle) || textKey(tile.id).includes(needle)),
+      found(tile.label ?? "", tile.id) !== null,
   );
   const order = (list: TileEntry[]) =>
     [...list].sort(

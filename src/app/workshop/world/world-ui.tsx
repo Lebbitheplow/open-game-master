@@ -8,7 +8,7 @@ import { ui } from "@/lib/ui";
 import type { Shelf, WorldDoc, WorldType } from "@/lib/worldforge/model";
 import { typeFor } from "@/lib/worldforge/model";
 import type { WorldEntity } from "@/lib/db/world-forge";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch } from "@/lib/language/text-logic";
 
 // Small shared pieces of the WorldForge section.
 
@@ -84,11 +84,11 @@ export function EntityPicker({
   const t = useT();
   const [query, setQuery] = useState("");
   const groups = useMemo(() => {
-    const words = textKey(query);
+    const found = nameSearch(query);
     const shown = entities.filter(
       (entity) =>
         !exclude.includes(entity.ref) &&
-        (!words || [entity.name, ...entity.aliases].some((name) => textKey(name).includes(words))),
+        found(entity.name, ...entity.aliases) !== null,
     );
     return doc.types
       .map((type) => ({ type, rows: shown.filter((entity) => typeOf(doc, entity).id === type.id) }))
