@@ -19,6 +19,7 @@
 // spell off your list is unintelligible.
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -281,11 +282,11 @@ export function applyConsumable(
       // Nobody rolled it: the roll is the draught's, and the drinker its target.
       const damage = sourceDamage(campaign, null, itemSource(itemName), { characterId: sheet.id, names: [sheet.name] }, { dice: "3d6", type: "poison" });
       const hurt = applyPcDamage(campaign, turnId, sheet, { amount: damage.total, type: "poison", reason });
-      const save = rollSave(campaign, getSheetById(sheet.id) ?? sheet, 13, `${sheet.name}: CON save vs ${itemName}`);
+      const save = rollSave(campaign, getSheetById(sheet.id) ?? sheet, 13, saveSaid("vs", itemUsed(item), { named: true }));
       if (save.success) {
         return { effect: `It was poison: ${damage.total} poison damage.`, ...hurt };
       }
-      const course = poisonCourse(campaign, turnId, sheet.id, itemName);
+      const course = poisonCourse(campaign, turnId, sheet.id, item);
       if (course.rounds > 0) {
         handleSetCondition(campaign, turnId, getSheetById(sheet.id) ?? sheet, { condition: "poisoned", rounds: course.rounds }, reason, { spellEffect: { source: "item" } });
       }
@@ -305,7 +306,8 @@ export function applyConsumable(
 // dealt nothing more. Rolled through at once, as Burnt Othur Fumes' turns
 // are (affliction-poisons.ts); a drinker who drops to 0 stops it there.
 // Returns the turns it lasted and the line for the result.
-function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, itemName: string): { rounds: number; line: string } {
+function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, item: ScrollItem): { rounds: number; line: string } {
+  const itemName = item.name;
   let dice = 3;
   let rounds = 0;
   let dealt = 0;
@@ -322,7 +324,7 @@ function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, itemN
     if (!after || after.deathSaves?.dead || after.currentHp <= 0) {
       break;
     }
-    if (rollSave(campaign, after, 13, `${after.name}: CON save vs ${itemName}, turn ${rounds}`).success) {
+    if (rollSave(campaign, after, 13, saveSaid("at_turn", itemUsed(item), { named: true, at: rounds })).success) {
       dice -= 1;
     }
   }
@@ -333,7 +335,9 @@ function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, itemN
   };
 }
 
-function rollSave(campaign: Campaign, sheet: CharacterSheet, dc: number, detail: string): { success: boolean } {
+// `said`: the save's words, in fields (issue #1064, src/lib/roll-parts.ts
+// saveSaid).
+function rollSave(campaign: Campaign, sheet: CharacterSheet, dc: number, said: SaveSaid): { success: boolean } {
   const resolved = resolveRollExpression(
     { kind: "saving_throw", ability: "con", dc } as unknown as RollArgs,
     sheet,
@@ -344,8 +348,9 @@ function rollSave(campaign: Campaign, sheet: CharacterSheet, dc: number, detail:
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   // The drinker's own save (src/lib/dm/character-roll.ts).
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, detail, parts: resolved.parts, dc, settleHeldDie: heldDieWaits(sheet, dc) });
-  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "saving_throw", detail, parts: resolved.parts, dc, result: outcome });
+  const parts = forcedSaveParts(resolved.parts ?? saveParts("con"), said, said.named ? sheetTarget(sheet) : null);
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, parts, dc, settleHeldDie: heldDieWaits(sheet, dc) });
+  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "saving_throw", parts, dc, result: outcome });
   return { success: outcome.total >= dc };
 }
 
@@ -370,9 +375,12 @@ function readScroll(campaign: Campaign, turnId: string, reader: CharacterSheet, 
     if (!("error" in resolved) && !("autoFail" in resolved)) {
       spendRollCarriers(campaign.id, reader.id, resolved.spendInspiration);
       // The reader's own check (src/lib/dm/character-roll.ts).
-      const outcome = rollCharacterD20(campaign, reader, { kind: "ability_check", expression: resolved.expression, detail: `${reader.name}: reading a scroll of ${name}`, parts: resolved.parts, dc, settleHeldDie: heldDieWaits(reader, dc) });
+      // Its words, in fields (issue #1064): the scroll's spell is said as a
+      // cast is, so a French table reads its name in French.
+      const parts = saidCheckParts(resolved.parts ?? checkParts({ ability: reader.spellcasting.ability }), checkSaid("read_scroll", { from: name }), sheetTarget(reader));
+      const outcome = rollCharacterD20(campaign, reader, { kind: "ability_check", expression: resolved.expression, parts, dc, settleHeldDie: heldDieWaits(reader, dc) });
       total = outcome.total;
-      recordRoll({ campaignId: campaign.id, characterId: reader.id, requestedBy: "dm", kind: "ability_check", detail: `${reader.name}: reading a scroll of ${name}`, parts: resolved.parts, dc, result: outcome });
+      recordRoll({ campaignId: campaign.id, characterId: reader.id, requestedBy: "dm", kind: "ability_check", parts, dc, result: outcome });
     }
     if (total < dc) {
       return {

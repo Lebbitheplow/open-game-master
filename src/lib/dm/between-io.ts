@@ -90,10 +90,9 @@ export type SaveOutcome = { success: boolean; total: number; failBy: number; aut
 export function characterSave(
   campaign: Campaign,
   sheet: CharacterSheet,
-  // Its words: the sentence its site wrote (`detail`), or what the site says
-  // of the save in fields where its family has moved (`said`, issue #1064,
-  // src/lib/roll-parts.ts saveSaid).
-  input: { ability: Ability; dc: number; against?: SaveAgainstValue; advantage?: boolean } & ({ detail: string } | { said: SaveSaid }),
+  // Its words: what the site says of the save in fields (`said`, issue
+  // #1064, src/lib/roll-parts.ts saveSaid). No caller writes a sentence.
+  input: { ability: Ability; dc: number; against?: SaveAgainstValue; advantage?: boolean; said: SaveSaid },
 ): SaveOutcome {
   const args = {
     kind: "saving_throw",
@@ -113,15 +112,14 @@ export function characterSave(
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   // The player's own save (src/lib/dm/character-roll.ts; WAVE1 R5): on
   // physical dice they roll it.
-  const worded = "said" in input ? forcedSaveParts(resolved.parts ?? saveParts(input.ability), input.said, input.said.named ? sheetTarget(sheet) : null) : null;
-  const sentence = "detail" in input ? input.detail : "";
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, ...(worded ? { parts: worded } : { detail: sentence, parts: resolved.parts }), dc: input.dc, settleHeldDie: waits });
+  const parts = forcedSaveParts(resolved.parts ?? saveParts(input.ability), input.said, input.said.named ? sheetTarget(sheet) : null);
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, parts, dc: input.dc, settleHeldDie: waits });
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "saving_throw",
-    ...(worded ? { parts: worded } : { detail: sentence.slice(0, 200), parts: resolved.parts }),
+    parts,
     dc: input.dc,
     result: outcome,
   });

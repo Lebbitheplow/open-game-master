@@ -13,6 +13,7 @@ import { breakDown } from "@/lib/dm/calendar";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import type { Affliction } from "@/lib/dm/between-state";
 import { afflictionsOf, characterSave, publicDie, tableNote, writeAfflictions } from "@/lib/dm/between-io";
+import { gearUsed, saveSaid } from "@/lib/roll-parts";
 import { afflictCondition, dropConditions, inForce, liveAfflictions } from "@/lib/dm/afflictions";
 import type { Poison } from "@/lib/srd/afflictions";
 import { POISONS } from "@/lib/srd/afflictions";
@@ -60,7 +61,7 @@ export function applyPoison(
   const recuperated = sheet.conditions.some((entry) => entry.toLowerCase() === "recuperated");
   const save = input.save === false
     ? { success: false, total: 0, failBy: 99, autoFailed: true }
-    : characterSave(campaign, sheet, { ability: "con", dc: poison.dc, detail: `${sheet.name}: CON save vs ${poison.name}`, against: "poison", advantage: recuperated });
+    : characterSave(campaign, sheet, { ability: "con", dc: poison.dc, said: saveSaid("vs", gearUsed(poison.name), { named: true }), against: "poison", advantage: recuperated });
   const lines: string[] = [];
   if (save.success) {
     if (poison.damage && poison.halfOnSave) {
@@ -131,7 +132,7 @@ export function applyPoison(
       if (!fresh || fresh.deathSaves?.dead || fresh.currentHp <= 0) {
         break;
       }
-      const again = characterSave(campaign, fresh, { ability: "con", dc: poison.dc, detail: `${fresh.name}: CON save vs ${poison.name}, round ${rounds + 1}`, against: "poison" });
+      const again = characterSave(campaign, fresh, { ability: "con", dc: poison.dc, said: saveSaid("at_round", gearUsed(poison.name), { named: true, at: rounds + 1 }), against: "poison" });
       if (again.success) {
         successes += 1;
       } else if (poison.repeat.damage) {
@@ -173,7 +174,7 @@ export function poisonClockTick(campaignId: string, to: number) {
         continue;
       }
       if (poison.atMidnight) {
-        const save = characterSave(campaign, sheet, { ability: "con", dc: poison.dc, detail: `${sheet.name}: CON save vs ${poison.name} at midnight`, against: "poison" });
+        const save = characterSave(campaign, sheet, { ability: "con", dc: poison.dc, said: saveSaid("at_midnight", gearUsed(poison.name), { named: true }), against: "poison" });
         // No turn named: the damage is the turn's that moved the clock. The
         // literal "clock" once filed all of it under one false turn (#622).
         const dealt = damage(campaign, "", sheet.id, poison.damage ?? "9d6", save.success, poison);
@@ -186,7 +187,7 @@ export function poisonClockTick(campaignId: string, to: number) {
         if (!fresh || fresh.deathSaves?.dead) {
           break;
         }
-        const save = characterSave(campaign, fresh, { ability: "con", dc: poison.dc, detail: `${fresh.name}: daily CON save vs ${poison.name}`, against: "poison" });
+        const save = characterSave(campaign, fresh, { ability: "con", dc: poison.dc, said: saveSaid("daily", gearUsed(poison.name), { named: true }), against: "poison" });
         const successes = (current.successes ?? 0) + (save.success ? 1 : 0);
         const dealt = !save.success && poison.repeat?.damage ? damage(campaign, "", fresh.id, poison.repeat.damage, false, poison) : 0;
         current = { ...current, successes, nextAt: current.nextAt + MINUTES_PER_DAY, ...(dealt ? { unhealable: (current.unhealable ?? 0) + dealt } : {}) };

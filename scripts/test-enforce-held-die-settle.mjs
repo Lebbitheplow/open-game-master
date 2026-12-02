@@ -20,6 +20,7 @@ const { test, finish } = suite("test-enforce-held-die-settle");
 const world = await openWorld({ campaign: { maxPlayers: 20 } });
 const kit = await combatKit(world);
 const { characterSave } = await import("../src/lib/dm/between-io.ts");
+const { saveSaid } = await import("../src/lib/roll-parts.ts");
 const { decideAmbush } = await import("../src/lib/dm/encounter-open.ts");
 
 const DIE = "bardic inspiration (d8)";
@@ -30,15 +31,15 @@ const give = () => world.patch(hero.id, { conditions: [DIE], conditionMeta: {} }
 await test("A save a tool forces (between-io characterSave): kept on a pass and on a hopeless miss, spent where it carries the save.", async () => {
   give();
   world.dice(14);
-  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, detail: "the cold" }).success, true);
+  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, said: saveSaid("half_water", null, { named: true }) }).success, true);
   world.clearDice();
   assert.ok(holds(), "a save that passes keeps the die: this was the bug");
   world.dice(2);
-  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, detail: "the cold" }).success, false);
+  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, said: saveSaid("half_water", null, { named: true }) }).success, false);
   world.clearDice();
   assert.ok(holds(), "a d8 cannot lift 2 to 12: kept");
   world.dice(7, 6);
-  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, detail: "the cold" }).success, true);
+  assert.equal(characterSave(world.campaign(), world.sheet(hero.id), { ability: "con", dc: 12, said: saveSaid("half_water", null, { named: true }) }).success, true);
   world.clearDice();
   assert.ok(!holds(), "7 and the d8's 6 make 13: spent on it");
 });

@@ -30,6 +30,7 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { needsNoFoodOrWater } from "@/lib/dm/mt-srd-monk";
 import { characterSave, lifestyleOf } from "@/lib/dm/between-io";
+import { saveSaid } from "@/lib/roll-parts";
 import { livedLifestyle, purseOf } from "@/lib/dm/lifestyle";
 import { afterMeal, lifestyleFeeds, type Hunger } from "@/lib/dm/supplies-logic";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -150,7 +151,7 @@ export function upkeepAtDawns(
       const upkeep = dayOfUpkeep(sheet, next[sheet.id] ?? { food: 0, water: 0 }, waterRation, kept || (meal && day === 0));
       next[sheet.id] = upkeep.hunger;
       if (upkeep.halfWater) {
-        const save = characterSave(campaign, sheet, { ability: "con", dc: 15, detail: `${sheet.name}: CON save on half water`, against: "exhaustion" });
+        const save = characterSave(campaign, sheet, { ability: "con", dc: 15, said: saveSaid("half_water", null, { named: true }), against: "exhaustion" });
         if (!save.success) {
           upkeep.exhaustion += (sheet.exhaustion ?? 0) >= 1 ? 2 : 1;
         }

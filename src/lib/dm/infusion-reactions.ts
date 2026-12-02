@@ -23,6 +23,7 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { rollEnemySave } from "@/lib/dm/forced-save";
+import { itemUsed, saveSaid } from "@/lib/roll-parts";
 import { chargedInfusion, spendInfusionCharge } from "@/lib/dm/infusion-charges";
 import { attackerFoeId, freshLastHit, writeLastHit, type LastHit } from "@/lib/dm/last-hit";
 import { noHit, SPENT, spendReaction, type Ctx } from "@/lib/dm/reaction-tools";
@@ -73,7 +74,7 @@ function answerHit(ctx: Ctx, infusion: "Radiant Weapon" | "Repulsion Shield", me
     // The class's own spell save DC (command-undead.ts classSaveDc): a
   // multiclass sheet's first casting ability is another class's.
   const dc = classSaveDc(artificer, "int");
-    const save = rollEnemySave(campaign.id, enemy, "con", dc, { magical: true, resist: true, record: { turn: ctx.turn, detail: `${enemy.displayName}: Constitution save against ${held.row.name}'s flash` } });
+    const save = rollEnemySave(campaign.id, enemy, "con", dc, { magical: true, resist: true, record: { turn: ctx.turn, save: saveSaid("flash", itemUsed(held.row)) } });
     out.save = `${enemy.displayName} rolled ${save.total} against DC ${dc}: ${save.success ? "not blinded" : "blinded until the end of its next turn"}`;
     if (!save.success) {
       const fresh = getEnemy(enemy.id) ?? enemy;

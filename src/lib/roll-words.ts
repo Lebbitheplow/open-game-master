@@ -18,7 +18,10 @@
 //                   spell) and one carried under
 //                   another name than its row's (a "Longsword +1", a
 //                   renamed blade) are shown as written. A name is never
-//                   looked up as a word: "Log" is no "Journal";
+//                   looked up as a word: "Log" is no "Journal". A carried
+//                   item is looked up the same way, in the tables a sheet's
+//                   gear is read from; a poison and a zone of gear have no
+//                   key;
 //   a creature's    by its name, in the creature attack names and then the
 //   own action      weapons and the spells (a goblin's "Scimitar" is the
 //                   weapon): a stat block wrote the name, and those tables
@@ -152,6 +155,22 @@ export const ASKED_WORDS_VERSION = 6;
 // version, which shows a feature's name as written, as this one does.
 export const FEATURE_WORDS_VERSION = 7;
 
+// The version of the words a save or a check makes where it is said in a way
+// the seventh version did not have: one of the sentences added with the
+// saves and checks the world asks for (WORLD_SAVES, WORLD_CHECKS: an item's,
+// a shop's, a disease's, a poison's, the weather's and the road's), or one
+// of the engine's own names added with them (WORLD_EFFECTS). A build that
+// knows only the first seven shows such a roll by its stored sentence
+// ("Aria: CON save vs the cold, hour 3"), where its own reader would say a
+// save it does not know as the plainest of them and drop its hour, and such
+// a name in English inside a sentence of another language. So is a roll
+// that names an item by its key ("Aria: CON save vs Potion of Poison"):
+// that build has no table for an item and would show its name as written
+// where this one looks it up, and every build that makes a version's words
+// makes the same ones. One that says nothing new ("Aria: CON save vs Serpent
+// Venom", a poison, which has no key) is still made in the third version.
+export const WORLD_WORDS_VERSION = 8;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
@@ -252,6 +271,40 @@ const FEATURE_EFFECTS = {
 } as const;
 const FEATURE_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(FEATURE_EFFECTS));
 
+// What a save the world asks for is against, where the engine names it
+// itself: the three diseases of the SRD by their names (src/lib/srd/
+// afflictions.ts DISEASES) and as their sentences say them in passing, a
+// madness, the weather and the road. The seventh version of the words did
+// not have them. A disease or a poison of a table's own is no such name: it
+// is said as it was written.
+const WORLD_EFFECTS = {
+  disease_cackle_fever: "Cackle Fever",
+  disease_sewer_plague: "Sewer Plague",
+  disease_sight_rot: "Sight Rot",
+  cackle_fever: "cackle fever",
+  cackle_laughter: "cackle fever's laughter",
+  sewer_plague: "sewer plague",
+  madness: "madness",
+  madness_confusion: "madness's confusion",
+  the_cold: "the cold",
+  the_heat: "the heat",
+  frigid_water: "the frigid water",
+  forced_march: "forced march",
+} as const;
+const WORLD_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(WORLD_EFFECTS));
+
+// Whether a roll names something the seventh version of the words did not
+// have, whatever kind of roll it is: one of the engine's names added with
+// the saves the world asks for, or an item by its key, which that version
+// had no table for, as what it was made with or is against. Such a roll is
+// made in the eighth version by every builder (src/lib/roll-parts.ts). An
+// item with no key (a zone of gear, a poison) is shown as written by every
+// version, and is none.
+export function saysWorldWords(named: unknown): boolean {
+  const used = named as { kind?: unknown; key?: unknown } | null | undefined;
+  return typeof used?.key === "string" && (used.kind === "item" || (used.kind === "effect" && WORLD_EFFECT_IDS.has(used.key)));
+}
+
 // The engine's own name for what a roll was made with where nobody named it:
 // an area a creature made with no spell or action behind it, the effect a
 // cast that names no spell throws. Stored as what was used with the kind
@@ -265,6 +318,7 @@ export const ROLL_EFFECTS = {
   // An area a pet was caught in beside its owner, where nothing names it.
   the_area: "the area",
   ...FEATURE_EFFECTS,
+  ...WORLD_EFFECTS,
 } as const;
 export type RollEffectId = keyof typeof ROLL_EFFECTS;
 
@@ -333,8 +387,42 @@ const FEATURE_SAVES = {
   rerolled: "{ability} save, {source} reroll",
 } as const;
 
-export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES, ...ASKED_SAVES, ...FEATURE_SAVES } as const;
+// The sentences of the saves the world asks for, which the seventh version
+// of the words did not have: a poison's and a disease's as time passes, the
+// weather's and the road's hour by hour, and an item's. A poison's first
+// save and that of a disease of the table's own need none of them: "CON save
+// vs Serpent Venom" is the second sentence of the casts', with the poison
+// where the spell was.
+// `{at}` is the round, the turn, the hour or the minute the sentence counts,
+// `{dc}` the number to reach where the sentence says it, `{name}` the
+// ability by its whole name.
+const WORLD_SAVES = {
+  at_round: "{ability} save vs {source}, round {at}",
+  at_turn: "{ability} save vs {source}, turn {at}",
+  at_hour: "{ability} save vs {source}, hour {at}",
+  at_minute: "{ability} save vs {source}, minute {at}",
+  at_midnight: "{ability} save vs {source} at midnight",
+  daily: "daily {ability} save vs {source}",
+  // A disease a creature's hit left, which its sentence does not name.
+  daily_disease: "daily {ability} save against the disease",
+  after_rest: "{ability} save vs {source} after a long rest",
+  recuperating: "{ability} save after recuperating",
+  half_water: "{ability} save on half water",
+  // An item used past its count, which is named before the save.
+  used_again: "{source} used again before a long rest, {name} save",
+  // The flash of an infused weapon, by the weapon.
+  flash: "{name} save against {source}'s flash",
+  vs_dc: "{ability} save vs {source} (DC {dc})",
+} as const;
+
+export const SAVE_WORDS = { ...CAST_SAVES, ...LATER_SAVES, ...ASKED_SAVES, ...FEATURE_SAVES, ...WORLD_SAVES } as const;
 export type RollSaveId = keyof typeof SAVE_WORDS;
+
+// Whether a save is said in a way the seventh version of the words did not
+// have, so it is made in the eighth (src/lib/roll-parts.ts forcedSaveParts).
+export function isWorldSave(save: { say: string; from?: unknown }): boolean {
+  return Object.hasOwn(WORLD_SAVES, save.say) || saysWorldWords(save.from);
+}
 
 // Whether a save is said in a way the sixth version of the words did not
 // have, so it is made in the seventh (src/lib/roll-parts.ts forcedSaveParts).
@@ -459,8 +547,25 @@ const FEATURE_CHECKS = {
   feature_advantage: "{source}: {name}, with advantage",
 } as const;
 
-export const CHECK_WORDS = { ...TOOL_CHECKS, ...LATER_CHECKS, ...FEATURE_CHECKS } as const;
+// The sentences of the checks the world asks for, which the seventh version
+// of the words did not have: a scroll read or copied, the check an item's
+// spell waits on, and a price haggled over. `{source}` is the scroll's spell
+// (said as a cast is), the item, or the shop by the name its table gave it.
+const WORLD_CHECKS = {
+  read_scroll: "reading a scroll of {source}",
+  copy_scroll: "{id}, to copy {source} from a scroll into the spellbook",
+  item_check: "{source}, {name} check",
+  haggle: "haggling at {source} ({name})",
+} as const;
+
+export const CHECK_WORDS = { ...TOOL_CHECKS, ...LATER_CHECKS, ...FEATURE_CHECKS, ...WORLD_CHECKS } as const;
 export type RollCheckId = keyof typeof CHECK_WORDS;
+
+// Whether a check is said in a way the seventh version of the words did not
+// have, so it is made in the eighth (src/lib/roll-parts.ts saidCheckParts).
+export function isWorldCheck(check: { say: string; from?: unknown }): boolean {
+  return Object.hasOwn(WORLD_CHECKS, check.say) || saysWorldWords(check.from);
+}
 
 // Whether a check is said in a way the sixth version of the words did not
 // have, so it is made in the seventh (src/lib/roll-parts.ts saidCheckParts).
@@ -537,8 +642,10 @@ const AIM_CONTEXT = "roll.aim";
 // and the damage types do.
 const NOTE_CONTEXT = "roll.note";
 
-// The names table of each kind of thing that has a content key.
-const KEY_TABLES: Partial<Record<RollUsed["kind"], FrNamesTable>> = { weapon: "weapons", spell: "spells" };
+// The names table of each kind of thing that has a content key. An item is
+// looked up as a sheet's carried gear is: the gear, the weapons, the armor
+// and the magic items (src/lib/content/names.ts).
+const KEY_TABLES: Partial<Record<RollUsed["kind"], FrNamesTable | "items">> = { weapon: "weapons", spell: "spells", item: "items" };
 
 // The names tables a creature's own action is looked up in, by its name, in
 // this order (issue #1121): the creature attack names, then the weapons and
@@ -551,7 +658,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -719,7 +826,7 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
   const id = (t.locale ?? "en") === "en" ? (parts.used?.kind === "ability" ? (parts.used.key ?? "") : "") : code ? t(code) : "";
   // The ability by its whole name, where a sentence says it so.
   const name = parts.used?.kind === "ability" && parts.used.key && Object.hasOwn(ABILITY_WORDS, parts.used.key) ? t(ABILITY_WORDS[parts.used.key]) : "";
-  const words = t(sentence, { ability: code ? t(code) : "", source, id, name });
+  const words = t(sentence, { ability: code ? t(code) : "", source, id, name, at: save.at ?? "", dc: save.dc ?? "" });
   const who = rollerWords(t, save.who);
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }

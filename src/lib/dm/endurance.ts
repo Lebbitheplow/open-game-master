@@ -13,6 +13,7 @@
 // first hour's save it answers.
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { forcedSaveParts, saveParts, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
@@ -46,7 +47,9 @@ export function hourlyConSaves(input: {
   sheet: CharacterSheet;
   hours: Array<{ hour: number; dc: number }>;
   disadvantage?: boolean;
-  detail: (hour: number) => string;
+  // What each hour's save says of itself, in fields (issue #1064,
+  // src/lib/roll-parts.ts saveSaid): its site names the hour it counts.
+  said: (hour: number) => SaveSaid;
   reason: string;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
@@ -77,15 +80,16 @@ export function hourlyConSaves(input: {
       spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
       // The player's own save (src/lib/dm/character-roll.ts; WAVE1 R5): on
       // physical dice they roll it, hour by hour.
-      const rolled = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, detail: input.detail(hour), parts: resolved.parts, dc, settleHeldDie: waits });
+      const said = input.said(hour);
+      const parts = forcedSaveParts(resolved.parts ?? saveParts("con"), said, said.named ? sheetTarget(sheet) : null);
+      const rolled = rollCharacterD20(campaign, sheet, { kind: "saving_throw", expression: resolved.expression, parts, dc, settleHeldDie: waits });
       save = rolled.total;
       recordRoll({
         campaignId: campaign.id,
         characterId: sheet.id,
         requestedBy: "dm",
         kind: "saving_throw",
-        detail: input.detail(hour),
-        parts: resolved.parts,
+        parts,
         dc,
         result: rolled,
         turn,

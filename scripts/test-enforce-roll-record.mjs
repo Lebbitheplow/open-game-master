@@ -206,7 +206,7 @@ await test("a check or save a tool rolls for a character is on the call's turn h
     rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: a check handed no turn");
     rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: a check handed a copy", getDmTurn(turn.id));
     rollFeatureSave(campaign(), sheet(), "con", 10, "a feature's save");
-    characterSave(campaign(), sheet(), { ability: "con", dc: 10, detail: "Dicey: CON save in a call" });
+    characterSave(campaign(), sheet(), { ability: "con", dc: 10, said: saveSaid("recuperating", null, { named: true }) });
   });
   saveDmTurn(turn);
   const inCall = rollsAfter(world.campaignId, mark);
@@ -226,7 +226,7 @@ await test("a d20 the player entered for a check or save a tool rolls is on reco
   const helpers = {
     rollCharacterCheck: ["skill_check", () => rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: Athletics")],
     rollFeatureSave: ["saving_throw", () => rollFeatureSave(campaign(), sheet(), "con", 10, "a feature's save")],
-    characterSave: ["saving_throw", () => characterSave(campaign(), sheet(), { ability: "con", dc: 10, detail: "Dicey: CON save" })],
+    characterSave: ["saving_throw", () => characterSave(campaign(), sheet(), { ability: "con", dc: 10, said: saveSaid("recuperating", null, { named: true }) })],
     rollCharacterSave: ["saving_throw", (turn) => rollCharacterSave(campaign(), turn, sheet(), "con", 10, "Dicey: CON save, forced")],
   };
   for (const [name, [kind, roll]] of Object.entries(helpers)) {

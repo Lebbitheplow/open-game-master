@@ -13,6 +13,7 @@ import { openFall } from "@/lib/dm/last-hit";
 import { SUFFOCATING } from "@/lib/dm/vitals-logic";
 import { handleCastAtPlayer } from "@/lib/dm/cast-tools";
 import { resolveSheetRef } from "@/lib/dm/rolls";
+import { effectUsed, saveSaid } from "@/lib/roll-parts";
 import { holdsFeature, isNamed } from "@/lib/srd/feature-names";
 import { getParty } from "@/lib/db/party";
 import { formationView } from "@/lib/dm/formation-logic";
@@ -495,7 +496,7 @@ function resolveHazard(
         sheet,
         hours,
         disadvantage: !cold && heatHampers(sheet),
-        detail: (hour) => `${sheet.name}: CON save vs ${cold ? "the cold" : "the heat"}, hour ${hour}`,
+        said: (hour) => saveSaid("at_hour", effectUsed(cold ? "the_cold" : "the_heat"), { named: true, at: hour }),
         reason: source,
         sheets,
         sheetsById,
@@ -538,7 +539,7 @@ function resolveHazard(
         turn,
         sheet,
         hours,
-        detail: (minute) => `${sheet.name}: CON save vs the frigid water, minute ${minute}`,
+        said: (minute) => saveSaid("at_minute", effectUsed("frigid_water"), { named: true, at: minute }),
         reason: source,
         sheets,
         sheetsById,

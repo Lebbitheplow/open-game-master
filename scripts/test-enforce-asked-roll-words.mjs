@@ -96,6 +96,7 @@ import { rollHomes } from "./lib/roll-homes.mjs";
 
 const { test, finish } = suite("test-enforce-asked-roll-words");
 
+const { CUSTOM_CLASS_FEATURES } = await import("../src/lib/classes/index.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
 const { capsFor, setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
@@ -106,7 +107,6 @@ const { listOpenItemProposals } = await import("../src/lib/db/item-proposals.ts"
 const { listNpcs, patchNpcAgency } = await import("../src/lib/db/npcs.ts");
 const { insertPact, listPacts, savePact } = await import("../src/lib/db/pacts.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
-const shops = await import("../src/lib/db/shops.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
 const { CONTENT } = await import("../src/lib/dm/conscience-logic.ts");
 const { ensureInitiativeProgress } = await import("../src/lib/dm/encounter-tools.ts");
@@ -1264,21 +1264,33 @@ await test("the resolver hands what a roll asked for by name says beside the fie
   assert.equal(custom.parts, undefined);
   assert.deepEqual(custom.said, { detail: "the weather" });
 
-  // A caller that has not moved: haggling at a shop rolls its check through
-  // the resolver, and writes its own sentence beside the resolver's fields.
-  // (A feature's reroll of a save, which stood here, says its words in
-  // fields now: scripts/test-enforce-feature-roll-words.mjs.)
-  const shop = shops.insertShop(world.campaignId, { name: "The Brass Scale", kind: "general", size: "town", markup: 1, stock: [{ itemName: "Rope", qty: 5, priceCp: 100, note: "" }] });
-  const haggled = await rolled(world, [18], () => world.invoke("haggle", { characterId: aria.id, shop: shop.id }));
-  assert.equal(haggled.out.ok, true, JSON.stringify(haggled.out));
-  assert.deepEqual(kinds(haggled.made), ["skill_check"]);
-  const [haggle] = haggled.made;
-  assert.equal(haggle.detail, `${sheet.name}: haggling at The Brass Scale (Persuasion)`);
-  assert.deepEqual(haggle.parts, { used: bySkill("persuasion") }, "the caller's roll carries more than the fields a rule reads back");
-  assert.equal(makesWords(haggle.parts), false, "a caller's own sentence was replaced by words made from the resolver's fields");
-  assert.equal(haggle.characterId, aria.id);
+  // A caller that has not moved: The Final Chapter, with no save of the
+  // character's to roll again, rolls their last check again through the
+  // resolver (src/lib/dm/genre-gh-horror-plays.ts, by contest-roll.ts
+  // rollCharacterCheck), and writes its own sentence beside the resolver's
+  // fields. (A shop's haggle, which stood here, says its words in fields
+  // now: scripts/test-enforce-world-roll-words.mjs. So does a feature's
+  // reroll of a save, which stood here before it:
+  // scripts/test-enforce-feature-roll-words.mjs.)
+  const occultist = CUSTOM_CLASS_FEATURES.occultist;
+  const { world: study, heroes: [vera] } = await table([{ name: "Vera", class: "occultist", subclass: occultist.subclasses[0].name, level: 18, maxHp: 300, proficiencies: TRAINED, equipment: GEAR }]);
+  // The check a GM asks of her: its d20 (a 2 fails DC 15).
+  const pitch = await rolled(study, [2], () => study.invoke("request_roll", { characterId: vera.id, kind: "skill_check", skill: "persuasion", dc: 15, reason: "the pitch" }));
+  assert.deepEqual(pitch.made.map((roll) => [roll.kind, roll.detail, makesWords(roll.parts)]), [["skill_check", "persuasion", true]]);
+  // The reroll's d20.
+  const again = await rolled(study, [18], () => study.invoke("use_resource", { characterId: vera.id, resource: "The Final Chapter" }), { keep: true });
+  assert.equal(again.out.ok, true, JSON.stringify(again.out));
+  assert.deepEqual(kinds(again.made), ["skill_check"]);
+  const [reroll] = again.made;
+  // The feature and "reroll", the sentence of the check rolled again, then
+  // what the resolver says the roll is.
+  assert.equal(reroll.detail, "The Final Chapter reroll: persuasion: persuasion");
+  assert.deepEqual(reroll.parts, { used: bySkill("persuasion") }, "the caller's roll carries more than the fields a rule reads back");
+  assert.equal(makesWords(reroll.parts), false, "a caller's own sentence was replaced by words made from the resolver's fields");
+  assert.equal(reroll.characterId, vera.id);
+  assert.equal(reroll.dc, 15);
   // It is shown by its sentence, as written, in every language.
-  assert.equal(rollCardLabel(fr, haggle, aria.name), "Aria · Test de compétence (Aria: haggling at The Brass Scale (Persuasion))");
+  assert.equal(rollCardLabel(fr, reroll, vera.name), "Vera · Test de compétence (The Final Chapter reroll: persuasion: persuasion)");
 });
 
 // ---- a creature the table has not seen ----

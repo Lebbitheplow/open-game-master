@@ -11,6 +11,7 @@
 // owned here too: its cast spends nothing but the action.
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, itemUsed, saidCheckParts, saveSaid, sheetTarget, type CheckSaid } from "@/lib/roll-parts";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { spellFactsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -75,7 +76,9 @@ function publishRoll(campaign: Campaign, sheet: CharacterSheet, detail: string, 
 
 // The ability check a cast waits on (Amulet of the Planes), rolled as
 // request_roll rolls one, on a card the table sees. True on a success.
-function rollCastCheck(campaign: Campaign, sheet: CharacterSheet, check: NonNullable<ItemSpellCast["check"]>, detail: string): { total: number; success: boolean } {
+// `said`: the check's words, in fields (issue #1064, src/lib/roll-parts.ts
+// checkSaid).
+function rollCastCheck(campaign: Campaign, sheet: CharacterSheet, check: NonNullable<ItemSpellCast["check"]>, said: CheckSaid): { total: number; success: boolean } {
   const waits = heldDieWaits(sheet, check.dc);
   const resolved = resolveRollExpression({ kind: "ability_check", ability: check.ability, dc: check.dc } as unknown as RollArgs, sheet, { ...rollExtrasFor(campaign, sheet, "ability_check"), keepHeldDie: waits });
   if ("error" in resolved || "autoFail" in resolved) {
@@ -83,8 +86,9 @@ function rollCastCheck(campaign: Campaign, sheet: CharacterSheet, check: NonNull
   }
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   // The player's own check (src/lib/dm/character-roll.ts).
-  const outcome = rollCharacterD20(campaign, sheet, { kind: "ability_check", expression: resolved.expression, detail, parts: resolved.parts, dc: check.dc, settleHeldDie: waits });
-  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "ability_check", detail, parts: resolved.parts, dc: check.dc, result: outcome });
+  const parts = saidCheckParts(resolved.parts ?? checkParts({ ability: check.ability }), said, said.named ? sheetTarget(sheet) : null);
+  const outcome = rollCharacterD20(campaign, sheet, { kind: "ability_check", expression: resolved.expression, parts, dc: check.dc, settleHeldDie: waits });
+  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "ability_check", parts, dc: check.dc, result: outcome });
   return { total: outcome.total, success: outcome.total >= check.dc };
 }
 
@@ -95,13 +99,14 @@ const ABILITY_WORD = { str: "Strength", dex: "Dexterity", con: "Constitution", i
 // or gain one level of exhaustion." The wearer's own save (between-io.ts
 // characterSave), and the level through the exhaustion door. Before, the
 // ring had no count and every use was free.
-function overuseStrain(campaign: Campaign, turnId: string, sheetId: string, item: string, save: NonNullable<ChargeRule["overuseSave"]>): string {
+function overuseStrain(campaign: Campaign, turnId: string, sheetId: string, carried: EquipmentItem, save: NonNullable<ChargeRule["overuseSave"]>): string {
+  const item = carried.name;
   const sheet = getSheetById(sheetId);
   if (!sheet) {
     return "";
   }
   const word = ABILITY_WORD[save.ability];
-  const outcome = characterSave(campaign, sheet, { ability: save.ability, dc: save.dc, detail: `${sheet.name}: ${item} used again before a long rest, ${word} save` });
+  const outcome = characterSave(campaign, sheet, { ability: save.ability, dc: save.dc, said: saveSaid("used_again", itemUsed(carried), { named: true }) });
   if (outcome.success) {
     return `${item} has no use left before a long rest, so it asks a DC ${save.dc} ${word} save: ${outcome.total}, a success. It works.`;
   }
@@ -420,12 +425,12 @@ export function chargedItemUse(
   }
   // A use past the last one paid with the user's own saving throw (Ring of
   // X-ray Vision: DC 15 Constitution or a level of exhaustion).
-  const strain = "overuseSave" in math && math.overuseSave ? overuseStrain(campaign, turnId, sheet.id, carried.name, math.overuseSave) : null;
+  const strain = "overuseSave" in math && math.overuseSave ? overuseStrain(campaign, turnId, sheet.id, carried, math.overuseSave) : null;
   // The score and its maximum rise together (book-study.ts).
   const studied = reading && !destroyed ? studyBook(campaign, sheet.id, carried.name, reading, turnId) : null;
   // The check the cast waits on (Amulet of the Planes); a failure casts
   // nothing, and the item's text says what happens instead.
-  const check = cast?.check && !("failed" in math && math.failed) ? rollCastCheck(campaign, sheet, cast.check, `${sheet.name}: ${carried.name}, ${ABILITY_WORD[cast.check.ability]} check`) : null;
+  const check = cast?.check && !("failed" in math && math.failed) ? rollCastCheck(campaign, sheet, cast.check, checkSaid("item_check", { from: itemUsed(carried), named: true })) : null;
   const casts = cast && !("failed" in math && math.failed) && (!check || check.success) ? cast : null;
   if (casts) {
     // What comes back if the cast never happens. A last charge's die that took the
