@@ -30,6 +30,8 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
+import { beatSpec } from "./relationship-logic.ts";
+import type { ToolError } from "./tool-errors.ts";
 
 // One call of the turn, as the turn reads its own calls (turn.ts turnCalls):
 // under the name and the argument names the engine reads now.
@@ -179,6 +181,78 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
     }
   }
   return open;
+}
+
+// A hand-off sent in the same reply as the roll that decides it (issue 1165).
+// A player offered an NPC a steel block; the narrator sent relationship_beat
+// gift, whose Persuasion roll failed, and remove_item beside it. The calls of
+// a reply run in the order sent, so the block left the pack before anyone had
+// read the roll, the NPC handed it back in the story, and nothing put it back.
+// A thing or coin a reply moves beside a check, a social roll or a charming
+// beat is held until the narrator has read the result: it is told nothing
+// changed, and sends the call again if the thing still changes hands. One it
+// then tells handed over without the call is still carried out at the end of
+// the turn, when the player's own words gave it (engineItemCall above).
+
+// The calls whose result decides whether a thing changes hands: a check, a
+// social roll, and a relationship beat that rolls (a gift, a flirt) or a
+// romance step the server answers. An attack, damage or a rest is not one:
+// a thrown dagger leaves the hand whatever the die says.
+function decidesHandOff(call: Pick<ItemCall, "name" | "args">): boolean {
+  switch (call.name) {
+    case "request_roll":
+    case "group_check":
+    case "check_notice":
+    case "social_check":
+    case "npc_reaction":
+    case "romance_advance":
+      return true;
+    case "relationship_beat":
+      return rollingBeat(call.args.beat);
+    default:
+      return false;
+  }
+}
+
+// Whether a relationship beat rolls the character's own skill, so that what
+// it reports is decided by the dice (relationship-logic.ts RELATIONSHIP_BEATS).
+export function rollingBeat(beat: unknown): boolean {
+  return typeof beat === "string" && Boolean(beatSpec(beat)?.skill);
+}
+
+// The calls that move a thing or coin into or out of a pack by someone's
+// choice: what a roll can turn down. A thing dropped, used up or eaten is not
+// one, nor treasure rolled.
+function movesHands(call: Pick<ItemCall, "name" | "args">): boolean {
+  switch (call.name) {
+    case "grant_item":
+    case "remove_item":
+    case "modify_gold":
+    case "purchase":
+      return true;
+    case "handle_item":
+      return call.args.action === "hand" || call.args.action === "pick_up";
+    default:
+      return false;
+  }
+}
+
+// The answer each held hand-off of one reply gets, by its place in the reply.
+export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
+  const held = new Map<number, ToolError>();
+  const roll = calls.find(decidesHandOff);
+  if (!roll) {
+    return held;
+  }
+  calls.forEach((call, at) => {
+    if (movesHands(call)) {
+      held.set(at, {
+        error: `Nothing changed: ${call.name} was sent in the same reply as ${roll.name}, whose result decides whether this happens, before that result was known. Narrate from the result; if the thing or the coin still changes hands, send ${call.name} again then.`,
+        retry: true,
+      });
+    }
+  });
+  return held;
 }
 
 export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };

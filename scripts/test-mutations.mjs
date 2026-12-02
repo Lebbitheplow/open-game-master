@@ -76,6 +76,18 @@ test("item granting merges by name", () => {
   assert.equal(grantItemMath(equipment, "Dagger", 1).equipment.length, 2);
 });
 
+test("a line with no srdName and one sent with its own name as srdName are one stack, and a different entry stays apart (issue 1165)", () => {
+  const kit = [{ name: "Rations (1 day)", qty: 9 }];
+  assert.deepEqual(grantItemMath(kit, "Rations (1 day)", 1, { srdName: "Rations (1 day)" }).equipment, [{ name: "Rations (1 day)", qty: 10 }]);
+  const bought = [{ name: "Rations (1 day)", qty: 9, srdName: "Rations (1 day)" }];
+  assert.equal(grantItemMath(bought, "Rations (1 day)", 1).equipment.length, 1);
+  assert.equal(grantItemMath(bought, "Rations (1 day)", 1).equipment[0].qty, 10);
+  // Named alike, read through another entry: two things.
+  const potion = [{ name: "Heiltrank", qty: 1 }];
+  assert.equal(grantItemMath(potion, "Heiltrank", 1, { srdName: "Potion of Healing" }).equipment.length, 2);
+  assert.equal(grantItemMath([{ name: "Heiltrank", qty: 1, srdName: "Potion of Healing" }], "Heiltrank", 1, { srdName: "Potion of Greater Healing" }).equipment.length, 2);
+});
+
 test("wild shape: the beast pool takes the hit and the druid is untouched", () => {
   const result = wildShapeDamageMath(37, 0, 12);
   assert.equal(result.beastHp, 25);
