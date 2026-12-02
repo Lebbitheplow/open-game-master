@@ -10,6 +10,7 @@
 // before anything is written: a held call that parks on it runs again when
 // the die lands.
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, saidCheckParts } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
@@ -29,7 +30,6 @@ export function rollScrollCopy(
   turn?: DmTurn | null,
 ): ScrollCopyCheck | ToolError {
   const dc = scrollCopyDc(level);
-  const detail = `arcana, to copy ${spell} from a scroll into the spellbook`;
   const resolved = resolveRollExpression(
     { kind: "skill_check", skill: "arcana", dc, characterId: copier.id },
     copier,
@@ -42,7 +42,10 @@ export function rollScrollCopy(
     return { error: `${copier.name} cannot make the Arcana check a copy needs: ${resolved.notes.join("; ")}. Nothing was spent.`, refused: "rules" };
   }
   spendRollCarriers(campaign.id, copier.id, resolved.spendInspiration);
-  const outcome = rollCharacterD20(campaign, copier, { kind: "skill_check", expression: resolved.expression, detail, parts: resolved.parts, dc, settleHeldDie: heldDieWaits(copier, dc) });
-  recordRoll({ campaignId: campaign.id, characterId: copier.id, requestedBy: "dm", kind: "skill_check", detail, parts: resolved.parts, dc, result: outcome, turn });
+  // Its words, in fields (issue #1064): the spell is said as a cast is, so
+  // a French table reads its name in French.
+  const parts = saidCheckParts(resolved.parts ?? checkParts({ skill: "arcana" }), checkSaid("copy_scroll", { from: spell }), null);
+  const outcome = rollCharacterD20(campaign, copier, { kind: "skill_check", expression: resolved.expression, parts, dc, settleHeldDie: heldDieWaits(copier, dc) });
+  recordRoll({ campaignId: campaign.id, characterId: copier.id, requestedBy: "dm", kind: "skill_check", parts, dc, result: outcome, turn });
   return { passed: outcome.total >= dc, rolled: outcome.total, dc };
 }

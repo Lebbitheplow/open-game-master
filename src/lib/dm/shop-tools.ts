@@ -1,4 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
+import { checkParts, checkSaid, namedUsed, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
 import { sellsAtFullValue } from "@/lib/dm/genre-cc-a-fixer";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -550,8 +551,6 @@ const haggleSchema = z.object({
   presentCharacterIds: z.array(z.string().trim().min(1).max(80)).max(12).default([]),
 });
 
-const SKILL_LABEL = { persuasion: "Persuasion", intimidation: "Intimidation", deception: "Deception" } as const;
-
 // A haggle (Albert's rules, 2026-10-23, after #456): a win lowers the price
 // a step, a failure holds it, a failure by BAD_FAILURE_MARGIN or more raises
 // it (two steps for Intimidation). The new price and the used try belong to
@@ -624,9 +623,11 @@ export function handleHaggle(campaign: Campaign, rawArguments: string, at: Trade
   spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
   // The player's own d20 (src/lib/dm/character-roll.ts): on physical dice
   // they roll it, and the price moves once it lands.
-  const detail = `${sheet.name}: haggling at ${shop.name} (${SKILL_LABEL[skill]})`;
-  const rolled = rollCharacterD20(campaign, sheet, { kind: "skill_check", expression: resolved.expression, detail, parts: resolved.parts, dc, settleHeldDie: waits });
-  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "skill_check", detail, parts: resolved.parts, dc, result: rolled });
+  // Its words, in fields (issue #1064): the shop is said by the name its
+  // table gave it, and the skill by the name a sheet shows it under.
+  const parts = saidCheckParts(resolved.parts ?? checkParts({ skill }), checkSaid("haggle", { from: namedUsed(shop.name) }), sheetTarget(sheet));
+  const rolled = rollCharacterD20(campaign, sheet, { kind: "skill_check", expression: resolved.expression, parts, dc, settleHeldDie: waits });
+  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "skill_check", parts, dc, result: rolled });
   const steps = haggleSteps(skill, rolled.total, dc);
   // A companion who already haggled here keeps the price they got.
   const joining = company.filter((other) => !dealFor(shop, other.id));

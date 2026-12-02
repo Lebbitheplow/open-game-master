@@ -12,6 +12,7 @@ import { publishWithSeq } from "@/lib/events";
 import { asSentence, textKey } from "@/lib/language/text-logic";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
+import { effectUsed, saveSaid } from "@/lib/roll-parts";
 import { exhaustionDeaths, hourlyConSaves, type HourSave } from "@/lib/dm/endurance";
 import {
   hoardItemCount,
@@ -941,7 +942,7 @@ function travelStretch(
       turn,
       sheet,
       hours,
-      detail: (hour) => `${sheet.name}: CON save vs forced march, hour ${8 + hour}`,
+      said: (hour) => saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 8 + hour }),
       reason: "forced march",
       sheets,
       sheetsById,

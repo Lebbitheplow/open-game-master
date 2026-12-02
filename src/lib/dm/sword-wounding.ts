@@ -40,7 +40,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { feetBetween } from "@/lib/dm/combat-features";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { checkSaid, foeTarget } from "@/lib/roll-parts";
+import { checkSaid, foeTarget, itemUsed, saveSaid } from "@/lib/roll-parts";
 
 export const SWORD_WOUND = "sword wound";
 const WOUND_DC = 15;
@@ -133,7 +133,7 @@ export function swordWoundTurnStart(campaign: Campaign, encounter: Encounter, en
     const left = listEnemies(encounter.id).filter((entry) => entry.status === "alive").length;
     return left ? lines : [...lines, "No enemy is left standing; end the encounter."];
   }
-  const save = inStandInTurn(campaign.id, (turn) => rollEnemySave(campaign.id, now, "con", WOUND_DC, { magical: true, record: { turn, detail: `${now.displayName}: CON save vs Sword of Wounding (DC ${WOUND_DC})` } }));
+  const save = inStandInTurn(campaign.id, (turn) => rollEnemySave(campaign.id, now, "con", WOUND_DC, { magical: true, record: { turn, save: saveSaid("vs_dc", itemUsed({ name: "Sword of Wounding" }), { dc: WOUND_DC }) } }));
   if (save.success) {
     const cleared = removeConditions(now.conditions, now.conditionMeta as ConditionMetaMap, [held.name]);
     patchEnemyConditions(now.id, cleared.conditions, cleared.meta as typeof now.conditionMeta);

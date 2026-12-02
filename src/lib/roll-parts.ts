@@ -29,8 +29,9 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, FEATURE_WORDS_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterNote, isLaterSave, isWorldCheck, isWorldSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, saysWorldWords, WORDS_VERSION, WORLD_WORDS_VERSION, type RollCheckId, type RollEffectId, type RollNoteId, type RollSaveId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
+import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 
@@ -103,8 +104,9 @@ export type RollNote = { engine: RollNoteId } | { typed: string };
 // it back (rollAbility). `who` and `of` are creatures as a target is: one
 // kept from the table is "someone unseen" to a seat not owed it. A creature
 // with no `from` beside it is the source itself: the mount a rider saves to
-// stay on.
-export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget };
+// stay on. `at` is the round, the turn, the hour or the minute a sentence
+// counts ("hour 3"), and `dc` the number to reach, where it says one.
+export type RollSave = { say: RollSaveId; from?: RollUsed; of?: RollTarget; who?: RollTarget; at?: number; dc?: number };
 
 // A check's own words (roll-words.ts CHECK_WORDS), for a check a tool rolls
 // inside itself or one asked for by name: how it is said, by the id of one
@@ -151,7 +153,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -219,10 +221,12 @@ export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly 
 // words they make: the lowest whose reader says all of them. A note added
 // with the casts makes the third; a creature's action under its own name the
 // second; anything else the first. One that names something added with a
-// feature's saves (roll-words.ts saysFeatureWords) makes the seventh.
+// feature's saves (roll-words.ts saysFeatureWords) makes the seventh, and
+// one that names something added with the saves the world asks for
+// (saysWorldWords) the eighth.
 function wordedParts(used: RollUsed, targets: readonly RollTarget[], aim: "vs" | "on", notes: readonly RollNote[]): WordedParts {
   const bare = used.kind === "action" && !used.key;
-  const worded = saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
+  const worded = saysWorldWords(used) ? WORLD_WORDS_VERSION : saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
   return { used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded };
 }
 
@@ -276,6 +280,36 @@ export function skillUsed(skill: string): RollUsed {
   return { kind: "skill", key: skill, name: findSkill(skill)?.name ?? skill };
 }
 
+// An item as what a save or a check is against, or the one a check is made
+// with: the name it is carried under, and the content row it is as its key
+// (src/lib/srd/item-row.ts rowName), as a weapon's is. Carried under its
+// row's own name ("Potion of Poison") the words show that name in the
+// reader's language where the items' names have it; carried under another
+// (a blade a player renamed, a "Longsword +1") it is shown as written. A
+// workshop entry's line is never the published row it shares a name with
+// (item-row.ts isWorkshopRow: a GM's own "Prayer Mat"), so it has no key and
+// is shown as written; an item of the table's own with no entry behind it
+// keys its own name, which the items' names do not have. An item the code
+// names with no line in hand (the Sword of Wounding a creature bleeds from)
+// is handed as a line of that name. A poison is no item row and has no key
+// (gearUsed).
+export function itemUsed(item: RowItem): RollUsed {
+  return isWorkshopRow(item) ? { kind: "item", name: item.name } : { kind: "item", key: textKey(rowName(item)), name: item.name };
+}
+
+// The SRD's three diseases, each by the id of the engine's own name for it
+// (roll-words.ts ROLL_EFFECTS).
+const DISEASE_EFFECTS: Record<string, RollEffectId> = { cackle_fever: "disease_cackle_fever", sewer_plague: "disease_sewer_plague", sight_rot: "disease_sight_rot" };
+
+// A disease as what a save is against. One of the SRD's three is the
+// engine's own name, by its id, so the words say it in the reader's
+// language; a disease of the table's own (`id` left out) is said as its
+// workshop row named it.
+export function diseaseUsed(disease: { id?: string; name: string }): RollUsed {
+  const effect = disease.id && Object.hasOwn(DISEASE_EFFECTS, disease.id) ? DISEASE_EFFECTS[disease.id] : null;
+  return effect ? effectUsed(effect) : { kind: "effect", name: disease.name };
+}
+
 // A trap or a hazard as what a save is against, by the name its rolls carry
 // in front: a bundled trap's, or the words a GM gave. It has no key and is
 // shown as written.
@@ -297,7 +331,8 @@ export function castParts(cast: string | RollUsed, target: RollTarget | null, ..
 
 // A zone that is no spell (gear such as caltrops, a creature's own cloud)
 // as what a roll was made with: it has no key and is shown as its row names
-// it.
+// it. So is a poison a save is against, by the name its row or its workshop
+// entry gives it: the items' rows hold no poison.
 export function gearUsed(name: string): RollUsed {
   return { kind: "item", name };
 }
@@ -318,13 +353,14 @@ export function areaParts(cast: string | RollUsed, targets: readonly RollTarget[
 // (src/lib/dm/forced-save.ts): how it is said, what forces it and whose that
 // is. `named`: a character's save whose sentence names the character in
 // front; a creature's always does, so its door says so itself.
-export type SaveSaid = { say: RollSaveId; from?: RollUsed; of?: NamedTarget; named?: boolean; notes?: RollNote[] };
+// `at` and `dc`: the numbers its sentence says (RollSave).
+export type SaveSaid = { say: RollSaveId; from?: RollUsed; of?: NamedTarget; named?: boolean; notes?: RollNote[]; at?: number; dc?: number };
 
 // The same, built: `from` a spell by the name it was cast under, or what the
 // site says it is (zoneUsed, effectUsed).
-export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more: { of?: NamedTarget | null; named?: boolean; notes?: readonly SaidNote[] } = {}): SaveSaid {
+export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more: { of?: NamedTarget | null; named?: boolean; notes?: readonly SaidNote[]; at?: number; dc?: number } = {}): SaveSaid {
   const notes = saidNotes(more.notes ?? []);
-  return { say, ...(from ? { from: castUsed(from) } : {}), ...(more.of ? { of: more.of } : {}), ...(more.named ? { named: true } : {}), ...(notes.length ? { notes } : {}) };
+  return { say, ...(from ? { from: castUsed(from) } : {}), ...(more.of ? { of: more.of } : {}), ...(more.named ? { named: true } : {}), ...(notes.length ? { notes } : {}), ...(typeof more.at === "number" ? { at: more.at } : {}), ...(typeof more.dc === "number" ? { dc: more.dc } : {}) };
 }
 
 // The parts of a forced save that says its words in fields: `base` is what a
@@ -334,10 +370,11 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 // earlier reader has a save's, the fourth where it is said in a way the
 // third did not have (roll-words.ts isLaterSave), or the sixth for a save
 // asked for by name (isAskedSave), or the seventh for one said in a way
-// added with a feature's saves (isFeatureSave).
+// added with a feature's saves (isFeatureSave), or the eighth for one added
+// with the saves the world asks for (isWorldSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
-  const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}) };
-  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+  const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.at === "number" ? { at: said.at } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}) };
+  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isWorldSave(save) ? WORLD_WORDS_VERSION : isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
 }
 
 // A death save: a saving throw tied to no ability, so no rule reads one back
@@ -368,10 +405,11 @@ export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | n
 // The fifth version of the words, since no earlier reader has a check's, or
 // the sixth where it is said in a way the fifth did not have (roll-words.ts
 // isLaterCheck), or the seventh for one added with a feature's checks
-// (isFeatureCheck) or against one of the engine's names added with them.
+// (isFeatureCheck) or against one of the engine's names added with them, or
+// the eighth for one added with the checks the world asks for (isWorldCheck).
 export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
   const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
-  return { ...base, check, worded: isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+  return { ...base, check, worded: isWorldCheck(check) ? WORLD_WORDS_VERSION : isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
 }
 
 // A roll asked for by name (request_roll, a player's own from their sheet),

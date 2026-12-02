@@ -49,16 +49,19 @@ const { translate } = await import("../src/lib/i18n/translate.ts");
 // The catalog and the name tables as a server process installs them.
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
-const { hideNames } = await import("../src/lib/hidden-names-logic.ts");
+const { hideNames, namesToHide } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, diseaseUsed, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, gearUsed, itemUsed, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
 const { CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
 const CREATURES = JSON.parse(readFileSync(new URL("../src/lib/srd/srd-creatures.json", import.meta.url), "utf8"));
 const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, FEATURE_WORDS_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, seatSentences, wordParts, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { DISEASES, POISONS } = await import("../src/lib/srd/afflictions.ts");
+const { SAVE_AGAINST } = await import("../src/lib/dm/roll-about.ts");
+const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, FEATURE_WORDS_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -281,7 +284,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: FEATURE_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: WORLD_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1038,7 +1041,7 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 });
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
-  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["against", "asked", "aura", "being", "concentration", "concentration_slain", "death", "end", "end_hurt", "fissure", "fortitude", "keep", "keep_in", "keep_on", "plain", "rerolled", "saddle", "shot", "stay_on", "swallowed", "violet_ray", "vs", "whole", "with"]);
+  assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["after_rest", "against", "asked", "at_hour", "at_midnight", "at_minute", "at_round", "at_turn", "aura", "being", "concentration", "concentration_slain", "daily", "daily_disease", "death", "end", "end_hurt", "fissure", "flash", "fortitude", "half_water", "keep", "keep_in", "keep_on", "plain", "recuperating", "rerolled", "saddle", "shot", "stay_on", "swallowed", "used_again", "violet_ray", "vs", "vs_dc", "whole", "with"]);
   // Every one has its French and its Spanish, so none reads half translated.
   // A save asked for by name is its ability's id alone: one slot, with no
   // word of its own to put into a language.
@@ -1308,7 +1311,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1534,10 +1537,10 @@ test("each check a tool rolls stores the sentence its site wrote by hand before,
     assert.equal(rollChronicleLead(en, roll, undefined), before, site);
   }
   // Every sentence of the fifth version is held by a site above; the ones
-  // added since are held by the sites of the rolls asked for by name and of
-  // a feature's checks, below.
+  // added since are held by the sites of the rolls asked for by name, of a
+  // feature's checks and of the checks the world asks for, below.
   const said = new Set(CHECK_SITES.map(([, , parts]) => parts.check.say));
-  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !isLaterCheck({ say: id }) && !isFeatureCheck({ say: id }) && !said.has(id)), []);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => !isLaterCheck({ say: id }) && !isFeatureCheck({ say: id }) && !isWorldCheck({ say: id }) && !said.has(id)), []);
   // A skill the list does not have (the helper's fallback for an unknown
   // skill) is said as it was handed, and its id is what was handed too.
   assert.equal(rollSentence({ parts: characterCheck({ skill: "lockpicking" }, checkSaid("improvise", { named: true })) }), viaHelper(`${"Aria"}: ${"lockpicking"} to improvise`, "lockpicking"));
@@ -1575,7 +1578,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1873,7 +1876,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2311,10 +2314,10 @@ test("a feature's save that says nothing new is still the third version of the w
   assert.equal(isFeatureCheck({ say: "toString" }), false);
   // A build that does not know the seventh version shows the stored sentence.
   const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
-  assert.equal(makesWords({ ...tendrils, worded: FEATURE_WORDS_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: FEATURE_WORDS_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  assert.equal(makesWords({ ...tendrils, worded: WORLD_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: WORLD_WORDS_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
   const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: FEATURE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
 });
 
 test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
@@ -2574,6 +2577,1219 @@ test("the family's sentences differ from the old ones in two ways: a contest say
   const wide = creatureSave("wis", against(`${long} ${long}`));
   assert.equal(rollSentence({ parts: wide }), `${"Goblin"}: WIS save against ${long} ${long}`);
   assert.ok(rollSentence({ parts: wide }).length > 200);
+});
+
+// ---- the fifth family, its second part: the saves and checks the world asks for ----
+
+// A save the world asks a character for goes through the door of the clock's
+// and an affliction's saves (src/lib/dm/between-io.ts characterSave), the
+// hourly saves' (endurance.ts hourlyConSaves) or a potion's (consumables.ts
+// rollSave). Each hands on what the resolver says of the save (rolls.ts: its
+// ability and, where its site told it, what the save resists) with the
+// site's words beside, and names the character where the site says so, as
+// every site of the family does.
+const worldSave = (ability, said, resists) => forcedSaveParts({ ...saveParts(ability), ...(resists ? { resists } : {}) }, said, said.named ? ARIA_STRUCK : null);
+// The first of those doors kept 200 characters of the sentence it stored,
+// and so did the creature's door (forced-save.ts rollEnemySave).
+const kept200 = (words) => words.slice(0, 200);
+// A check of the family is recorded by its own site, which writes no id
+// after its sentence and names the character where its sentence did.
+const worldCheck = (check, said, who = said.named ? ARIA_STRUCK : null) => saidCheckParts(checkParts(check), said, who);
+// The words two sites had of their own: an ability's three letters
+// (hit-disease.ts) and the skills a price is haggled with (shop-tools.ts).
+const HIT_DISEASE_WORD = { str: "STR", dex: "DEX", con: "CON", int: "INT", wis: "WIS", cha: "CHA" };
+const HAGGLE_LABEL = { persuasion: "Persuasion", intimidation: "Intimidation", deception: "Deception" };
+// The number a creature bleeding from a Sword of Wounding saves against
+// (sword-wounding.ts).
+const WOUND_DC = 15;
+// The poisons are the list's own rows, by their ids, and the things carried
+// are lines of a pack: each under its content row's own name.
+const poisonNamed = (id) => POISONS.find((row) => row.id === id).name;
+const RING = { name: "Ring of X-ray Vision" };
+const AMULET = { name: "Amulet of the Planes" };
+const POTION = { name: "Potion of Poison" };
+const INFUSED = { name: "Longsword" };
+const WOUNDING = { name: "Sword of Wounding" };
+const SHOP = "The Gilded Anvil";
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, the parts it hands its door now, and the kind of its roll.
+const WORLD_SITES = [
+  // A disease's saves and a madness's, through the clock's door.
+  ["afflictions.ts, a disease of the table's own caught", kept200(`${"Aria"}: ${"con".toUpperCase()} save vs ${"Marsh Ague"}`), worldSave("con", saveSaid("vs", diseaseUsed({ name: "Marsh Ague" }), { named: true }), "disease"), "saving_throw"],
+  ["afflictions.ts, a disease of the table's own after a long rest", kept200(`${"Aria"}: ${"wis".toUpperCase()} save vs ${"Marsh Ague"} after a long rest`), worldSave("wis", saveSaid("after_rest", diseaseUsed({ name: "Marsh Ague" }), { named: true }), "disease"), "saving_throw"],
+  // One of the SRD's three, by the row its site is handed.
+  ...Object.values(DISEASES).map((disease) => [`afflictions.ts, ${disease.name} caught`, kept200(`${"Aria"}: CON save vs ${disease.name}`), worldSave("con", saveSaid("vs", diseaseUsed(disease), { named: true }), "disease"), "saving_throw"]),
+  ["afflictions.ts, a madness resisted", kept200(`${"Aria"}: ${"wis".toUpperCase()} save against madness`), worldSave("wis", saveSaid("against", effectUsed("madness"), { named: true })), "saving_throw"],
+  ["afflictions.ts, cackle fever after a long rest", kept200(`${"Aria"}: CON save vs cackle fever after a long rest`), worldSave("con", saveSaid("after_rest", effectUsed("cackle_fever"), { named: true }), "disease"), "saving_throw"],
+  ["afflictions.ts, sewer plague after a long rest", kept200(`${"Aria"}: CON save vs sewer plague after a long rest`), worldSave("con", saveSaid("after_rest", effectUsed("sewer_plague"), { named: true }), "disease"), "saving_throw"],
+  ["afflictions.ts, cackle fever's laughter", kept200(`${"Aria"}: CON save vs cackle fever's laughter`), worldSave("con", saveSaid("vs", effectUsed("cackle_laughter"), { named: true }), "disease"), "saving_throw"],
+  ["afflictions.ts, a madness's confusion on a hit", kept200(`${"Aria"}: WIS save against madness's confusion`), worldSave("wis", saveSaid("against", effectUsed("madness_confusion"), { named: true })), "saving_throw"],
+  // A poison's: no content row is a poison, so it has no key.
+  ["affliction-poisons.ts, a poison's first save", kept200(`${"Aria"}: CON save vs ${poisonNamed("serpent_venom")}`), worldSave("con", saveSaid("vs", gearUsed(poisonNamed("serpent_venom")), { named: true }), "poison"), "saving_throw"],
+  ["affliction-poisons.ts, a poison's save turn by turn", kept200(`${"Aria"}: CON save vs ${poisonNamed("burnt_othur_fumes")}, round ${1 + 1}`), worldSave("con", saveSaid("at_round", gearUsed(poisonNamed("burnt_othur_fumes")), { named: true, at: 1 + 1 }), "poison"), "saving_throw"],
+  ["affliction-poisons.ts, a poison that waits for midnight", kept200(`${"Aria"}: CON save vs ${poisonNamed("midnight_tears")} at midnight`), worldSave("con", saveSaid("at_midnight", gearUsed(poisonNamed("midnight_tears")), { named: true }), "poison"), "saving_throw"],
+  ["affliction-poisons.ts, a poison's save day by day", kept200(`${"Aria"}: daily CON save vs ${poisonNamed("pale_tincture")}`), worldSave("con", saveSaid("daily", gearUsed(poisonNamed("pale_tincture")), { named: true }), "poison"), "saving_throw"],
+  ["hit-disease.ts, the disease a creature's hit left, day by day", kept200(`${"Aria"}: daily ${HIT_DISEASE_WORD.con} save against the disease`), worldSave("con", saveSaid("daily_disease", null, { named: true }), "disease"), "saving_throw"],
+  ["lifestyle.ts, recuperating", kept200(`${"Aria"}: CON save after recuperating`), worldSave("con", saveSaid("recuperating", null, { named: true })), "saving_throw"],
+  ["supplies.ts, a day on half water", kept200(`${"Aria"}: CON save on half water`), worldSave("con", saveSaid("half_water", null, { named: true }), "exhaustion"), "saving_throw"],
+  ["item-use.ts, an item used past its count", kept200(`${"Aria"}: ${RING.name} used again before a long rest, ${ABILITY_NAMES.con} save`), worldSave("con", saveSaid("used_again", itemUsed(RING), { named: true })), "saving_throw"],
+  // The weather's and the road's, hour by hour: their door cut nothing.
+  ...[true, false].map((cold) => [`hazard-tools.ts, ${cold ? "the cold" : "the heat"}, hour by hour`, `${"Aria"}: CON save vs ${cold ? "the cold" : "the heat"}, hour ${3}`, worldSave("con", saveSaid("at_hour", effectUsed(cold ? "the_cold" : "the_heat"), { named: true, at: 3 })), "saving_throw"]),
+  ["hazard-tools.ts, frigid water, minute by minute", `${"Aria"}: CON save vs the frigid water, minute ${2}`, worldSave("con", saveSaid("at_minute", effectUsed("frigid_water"), { named: true, at: 2 })), "saving_throw"],
+  ["world-tools.ts, a forced march", `${"Aria"}: CON save vs forced march, hour ${8 + 1}`, worldSave("con", saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 8 + 1 })), "saving_throw"],
+  // A potion's, by the line it was drunk from.
+  ["consumables.ts, a potion of poison drunk", `${"Aria"}: CON save vs ${POTION.name}`, worldSave("con", saveSaid("vs", itemUsed(POTION), { named: true })), "saving_throw"],
+  ["consumables.ts, the same potion turn by turn", `${"Aria"}: CON save vs ${POTION.name}, turn ${2}`, worldSave("con", saveSaid("at_turn", itemUsed(POTION), { named: true, at: 2 })), "saving_throw"],
+  // A creature's, through the creature's door, which names it in front.
+  ["infusion-reactions.ts, the flash of an infused weapon", kept200(`${"Goblin"}: Constitution save against ${INFUSED.name}'s flash`), creatureSave("con", saveSaid("flash", itemUsed(INFUSED))), "saving_throw"],
+  ["sword-wounding.ts, a creature bleeding from a Sword of Wounding", kept200(`${"Goblin"}: CON save vs Sword of Wounding (DC ${WOUND_DC})`), creatureSave("con", saveSaid("vs_dc", itemUsed(WOUNDING), { dc: WOUND_DC })), "saving_throw"],
+  // The checks.
+  ["consumables.ts, a scroll read", `${"Aria"}: reading a scroll of ${"Fireball"}`, worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Fireball" }), ARIA_STRUCK), "ability_check"],
+  ["scroll-copy.ts, a scroll copied into the spellbook", `arcana, to copy ${"Fireball"} from a scroll into the spellbook`, worldCheck({ skill: "arcana" }, checkSaid("copy_scroll", { from: "Fireball" }), null), "skill_check"],
+  ["item-use.ts, the check an item's spell waits on", `${"Aria"}: ${AMULET.name}, ${ABILITY_NAMES.int} check`, worldCheck({ ability: "int" }, checkSaid("item_check", { from: itemUsed(AMULET), named: true })), "ability_check"],
+  ...["persuasion", "intimidation", "deception"].map((skill) => [`shop-tools.ts, a haggle by ${skill}`, `${"Aria"}: haggling at ${SHOP} (${HAGGLE_LABEL[skill]})`, worldCheck({ skill }, checkSaid("haggle", { from: namedUsed(SHOP) }), ARIA_STRUCK), "skill_check"]),
+];
+const worldSite = (site) => WORLD_SITES.find(([name]) => name === site);
+// The engine's own names added with the family for what a save is against.
+const WORLD_EFFECT_NAMES = {
+  disease_cackle_fever: "Cackle Fever",
+  disease_sewer_plague: "Sewer Plague",
+  disease_sight_rot: "Sight Rot",
+  cackle_fever: "cackle fever",
+  cackle_laughter: "cackle fever's laughter",
+  sewer_plague: "sewer plague",
+  madness: "madness",
+  madness_confusion: "madness's confusion",
+  the_cold: "the cold",
+  the_heat: "the heat",
+  frigid_water: "the frigid water",
+  forced_march: "forced march",
+};
+// The rows of the family a reader of the third version says whole: each
+// says "vs" and names what the save is against with no key.
+const THIRD_VERSION_SITES = ["afflictions.ts, a disease of the table's own caught", "affliction-poisons.ts, a poison's first save"];
+
+test("each save and check the world asks for stores the sentence its site wrote by hand before, word for word", () => {
+  // A row for each call that moved, and one more for each arm of a line: a
+  // disease of the SRD's by each of the three, the weather by the cold and
+  // the heat, and a haggle by each of its three skills.
+  assert.equal(WORLD_SITES.length, 32);
+  assert.equal(new Set(WORLD_SITES.map(([site]) => site)).size, 32);
+  for (const [site, before, parts, kind] of WORLD_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    // A character's own roll may be on the player's own dice.
+    if ((parts.save ?? parts.check).who?.kind !== "enemy") {
+      assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);
+    }
+    const roll = { kind, detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollCardLabel(en, roll, "Aria"), `Aria · ${KIND_LABELS[kind]} (${before})`, site);
+    assert.equal(rollCardLabel(en, roll, undefined), `${KIND_LABELS[kind]} (${before})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, "Aria"), `Aria · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // A character fighting the party saves through the character's door, which
+  // the creature's hands the same words with the character named in front
+  // (forced-save.ts rollEnemySave): the sentence a creature's save says.
+  assert.equal(rollSentence({ parts: characterSave("con", { ...saveSaid("vs_dc", itemUsed(WOUNDING), { dc: WOUND_DC }), named: true }) }), `${"Aria"}: CON save vs Sword of Wounding (DC ${WOUND_DC})`);
+  assert.equal(rollSentence({ parts: characterSave("con", { ...saveSaid("flash", itemUsed(INFUSED)), named: true }) }), `${"Aria"}: Constitution save against ${INFUSED.name}'s flash`);
+  // Every poison of the list, by its row's own name, and every number a
+  // sentence counts.
+  for (const poison of POISONS) {
+    assert.equal(rollSentence({ parts: worldSave("con", saveSaid("vs", gearUsed(poison.name), { named: true }), "poison") }), `${"Aria"}: CON save vs ${poison.name}`, poison.name);
+  }
+  for (const hour of [1, 2, 10, 24]) {
+    assert.equal(rollSentence({ parts: worldSave("con", saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 8 + hour })) }), `${"Aria"}: CON save vs forced march, hour ${8 + hour}`);
+    assert.equal(rollSentence({ parts: worldSave("con", saveSaid("at_minute", effectUsed("frigid_water"), { named: true, at: hour })) }), `${"Aria"}: CON save vs the frigid water, minute ${hour}`);
+  }
+  // A madness is resisted with the ability its GM names, and a disease of
+  // the table's own with its row's.
+  assert.equal(rollSentence({ parts: worldSave("cha", saveSaid("against", effectUsed("madness"), { named: true })) }), `${"Aria"}: ${"cha".toUpperCase()} save against madness`);
+  assert.equal(rollSentence({ parts: worldSave("str", saveSaid("daily_disease", null, { named: true }), "disease") }), `${"Aria"}: daily ${HIT_DISEASE_WORD.str} save against the disease`);
+  assert.equal(rollSentence({ parts: worldSave("wis", saveSaid("used_again", itemUsed(RING), { named: true })) }), `${"Aria"}: ${RING.name} used again before a long rest, ${ABILITY_NAMES.wis} save`);
+  assert.equal(rollSentence({ parts: worldCheck({ ability: "cha" }, checkSaid("item_check", { from: itemUsed(AMULET), named: true })) }), `${"Aria"}: ${AMULET.name}, ${ABILITY_NAMES.cha} check`);
+});
+
+test("every sentence and every one of the engine's names added with the saves and checks the world asks for is held by a site", () => {
+  const saves = WORLD_SITES.filter(([, , parts]) => parts.save).map(([, , parts]) => parts);
+  const checks = WORLD_SITES.filter(([, , parts]) => parts.check).map(([, , parts]) => parts);
+  assert.equal(saves.length, 26);
+  assert.equal(checks.length, 6);
+  assert.deepEqual(Object.keys(SAVE_WORDS).filter((id) => isWorldSave({ say: id })), ["at_round", "at_turn", "at_hour", "at_minute", "at_midnight", "daily", "daily_disease", "after_rest", "recuperating", "half_water", "used_again", "flash", "vs_dc"]);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isWorldCheck({ say: id })), ["read_scroll", "copy_scroll", "item_check", "haggle"]);
+  const savesSaid = new Set(saves.map((parts) => parts.save.say));
+  const checksSaid = new Set(checks.map((parts) => parts.check.say));
+  // No sentence is left that no site says.
+  assert.deepEqual(Object.keys(SAVE_WORDS).filter((id) => isWorldSave({ say: id }) && !savesSaid.has(id)), []);
+  assert.deepEqual(Object.keys(CHECK_WORDS).filter((id) => isWorldCheck({ say: id }) && !checksSaid.has(id)), []);
+  // The family's other saves say the two sentences a cast's save has, and
+  // each of its checks one of its own.
+  assert.deepEqual([...savesSaid].filter((id) => !isWorldSave({ say: id })).sort(), ["against", "vs"]);
+  assert.deepEqual([...checksSaid].filter((id) => !isWorldCheck({ say: id })), []);
+  // The twelve names, each by its id: no name is left that no site says. The
+  // three diseases' names as their rows have them reach their site only
+  // through the disease it is handed, so each disease has its row.
+  assert.deepEqual(Object.keys(ROLL_EFFECTS).filter((id) => saysWorldWords({ kind: "effect", key: id })), Object.keys(WORLD_EFFECT_NAMES));
+  const named = saves.map((parts) => parts.save.from).filter((from) => from?.kind === "effect" && from.key);
+  assert.deepEqual(Object.keys(WORLD_EFFECT_NAMES).filter((id) => !named.some((from) => from.key === id)), []);
+  assert.deepEqual(named.filter((from) => !Object.hasOwn(WORLD_EFFECT_NAMES, from.key)), []);
+  for (const [id, name] of Object.entries(WORLD_EFFECT_NAMES)) {
+    assert.deepEqual(effectUsed(id), { kind: "effect", key: id, name });
+    assert.equal(ROLL_EFFECTS[id], name);
+  }
+  // A disease of the SRD's is named as its row names it.
+  assert.deepEqual(Object.values(DISEASES).map((disease) => disease.name), ["Cackle Fever", "Sewer Plague", "Sight Rot"]);
+  // What the others are against: a disease of the table's own in its row's
+  // words, a poison with no key, an item by its line, or nothing at all.
+  assert.equal(saves.filter((parts) => parts.save.from?.kind === "effect" && !parts.save.from.key).length, 2);
+  assert.equal(saves.filter((parts) => parts.save.from?.kind === "item" && !parts.save.from.key).length, 4);
+  assert.equal(saves.filter((parts) => parts.save.from?.kind === "item" && parts.save.from.key).length, 5);
+  assert.equal(saves.filter((parts) => !parts.save.from).length, 3);
+  assert.equal(named.length, 12);
+  // And the checks: a scroll's spell, an item by its line, a shop in the
+  // words its table gave it.
+  assert.deepEqual(checks.map((parts) => parts.check.from.kind), ["spell", "spell", "item", "effect", "effect", "effect"]);
+});
+
+test("a save or a check the world asks for keeps what a rule reads back of it: its ability, its skill and what a save resists", () => {
+  for (const [site, before, parts, kind] of WORLD_SITES) {
+    const stored = { detail: before, parts };
+    const used = parts.used;
+    assert.equal(kind, parts.save ? "saving_throw" : used.kind === "skill" ? "skill_check" : "ability_check", site);
+    assert.equal(rollSkill(stored), used.kind === "skill" ? used.key : null, site);
+    assert.equal(rollAbility(stored), used.kind === "ability" ? used.key : null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+    assert.equal(parts.purpose, undefined, site);
+  }
+  // The same rows read by their old sentences alone, as one stored before
+  // these fields is: the two readings agree, but for the scroll read, whose
+  // sentence named no ability.
+  const read = "consumables.ts, a scroll read";
+  for (const [site, before, parts] of WORLD_SITES.filter(([name]) => name !== read)) {
+    const old = { detail: before, parts: null };
+    assert.equal(parts.used.kind === "skill" ? rollSkill(old) : rollAbility(old), parts.used.key, `${site}, read as a row from before its fields`);
+  }
+  assert.equal(rollAbility({ detail: worldSite(read)[1], parts: null }), null);
+  assert.equal(rollAbility({ detail: worldSite(read)[1], parts: worldSite(read)[2] }), "int");
+  // What a save resists, as its site told the resolver, rides beside its
+  // words as it rode the sentence: a poison's, a disease's, and the
+  // exhaustion a day on half water brings. Every other row was told none.
+  const resisted = WORLD_SITES.filter(([, , parts]) => parts.resists).map(([site, , parts]) => [site, parts.resists]);
+  assert.deepEqual(resisted, [
+    ["afflictions.ts, a disease of the table's own caught", "disease"],
+    ["afflictions.ts, a disease of the table's own after a long rest", "disease"],
+    ["afflictions.ts, Cackle Fever caught", "disease"],
+    ["afflictions.ts, Sewer Plague caught", "disease"],
+    ["afflictions.ts, Sight Rot caught", "disease"],
+    ["afflictions.ts, cackle fever after a long rest", "disease"],
+    ["afflictions.ts, sewer plague after a long rest", "disease"],
+    ["afflictions.ts, cackle fever's laughter", "disease"],
+    ["affliction-poisons.ts, a poison's first save", "poison"],
+    ["affliction-poisons.ts, a poison's save turn by turn", "poison"],
+    ["affliction-poisons.ts, a poison that waits for midnight", "poison"],
+    ["affliction-poisons.ts, a poison's save day by day", "poison"],
+    ["hit-disease.ts, the disease a creature's hit left, day by day", "disease"],
+    ["supplies.ts, a day on half water", "exhaustion"],
+  ]);
+  for (const [site, before, parts] of WORLD_SITES) {
+    assert.equal(rollResists({ detail: before, parts }), parts.resists, site);
+    // One of the values the resolver keeps (roll-about.ts), so the door
+    // stored it.
+    assert.ok(parts.resists === undefined || SAVE_AGAINST.includes(parts.resists), site);
+  }
+  // The sentence alone never said it: read with no fields, it gives the
+  // poison's name.
+  assert.equal(rollResists({ detail: worldSite("affliction-poisons.ts, a poison's first save")[1], parts: null }), poisonNamed("serpent_venom"));
+  // A site says the number its sentence counts and the one to reach beside
+  // the words, and its door keeps each in the save.
+  assert.deepEqual(saveSaid("at_hour", effectUsed("the_cold"), { named: true, at: 3 }), { say: "at_hour", from: { kind: "effect", key: "the_cold", name: "the cold" }, named: true, at: 3 });
+  assert.deepEqual(saveSaid("vs_dc", itemUsed(WOUNDING), { dc: WOUND_DC }), { say: "vs_dc", from: { kind: "item", key: "sword of wounding", name: "Sword of Wounding" }, dc: 15 });
+  assert.deepEqual(saveSaid("recuperating", null, { named: true }), { say: "recuperating", named: true });
+  assert.deepEqual(worldSite("hazard-tools.ts, the cold, hour by hour")[2], { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "at_hour", from: { kind: "effect", key: "the_cold", name: "the cold" }, who: ARIA_STRUCK, at: 3 }, worded: WORLD_WORDS_VERSION });
+  assert.deepEqual(worldSite("affliction-poisons.ts, a poison's save turn by turn")[2], { used: { kind: "ability", key: "con", name: "Constitution" }, resists: "poison", save: { say: "at_round", from: { kind: "item", name: "Burnt Othur Fumes" }, who: ARIA_STRUCK, at: 2 }, worded: WORLD_WORDS_VERSION });
+  assert.deepEqual(worldSite("sword-wounding.ts, a creature bleeding from a Sword of Wounding")[2], { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "vs_dc", from: { kind: "item", key: "sword of wounding", name: "Sword of Wounding" }, who: GOBLIN_SAVES, dc: 15 }, worded: WORLD_WORDS_VERSION });
+  assert.deepEqual(worldSite("supplies.ts, a day on half water")[2], { used: { kind: "ability", key: "con", name: "Constitution" }, resists: "exhaustion", save: { say: "half_water", who: ARIA_STRUCK }, worded: WORLD_WORDS_VERSION });
+  // A check: its skill or its ability is the roll's, and no id is written
+  // after its sentence.
+  assert.deepEqual(worldSite("shop-tools.ts, a haggle by intimidation")[2], { used: { kind: "skill", key: "intimidation", name: "Intimidation" }, check: { say: "haggle", from: { kind: "effect", name: "The Gilded Anvil" }, who: ARIA_STRUCK }, worded: WORLD_WORDS_VERSION });
+  assert.deepEqual(worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2], { used: { kind: "skill", key: "arcana", name: "Arcana" }, check: { say: "copy_scroll", from: { kind: "spell", key: "fireball", name: "Fireball" } }, worded: WORLD_WORDS_VERSION });
+  assert.deepEqual(worldSite("item-use.ts, the check an item's spell waits on")[2], { used: { kind: "ability", key: "int", name: "Intelligence" }, check: { say: "item_check", from: { kind: "item", key: "amulet of the planes", name: "Amulet of the Planes" }, who: ARIA_STRUCK }, worded: WORLD_WORDS_VERSION });
+});
+
+test("a save the world asks for that says nothing new is still the third version of the words, and one said in a way added with them, or against one of their names or an item by its key, and each of their checks, is the eighth", () => {
+  assert.equal(WORLD_WORDS_VERSION, 8);
+  assert.deepEqual([FEATURE_WORDS_VERSION, WORLD_WORDS_VERSION], [7, 8]);
+  for (const [site, , parts] of WORLD_SITES) {
+    assert.equal(makesWords(parts), true, site);
+    // The third version's reader has the plain sentence a cast's save says
+    // with "vs", and shows a disease of the table's own and a poison by the
+    // name each was written under, as this one does. It would say a sentence
+    // it does not know as the plainest of them and drop the hour it counts,
+    // one of the twelve names in English whatever the language, and an item
+    // as written where this reader looks its key up, since it has no table
+    // for one: such a save is made in the eighth, so that reader shows its
+    // stored sentence. No earlier reader has any of these checks.
+    const third = THIRD_VERSION_SITES.includes(site);
+    assert.equal(parts.worded, third ? CAST_WORDS_VERSION : WORLD_WORDS_VERSION, site);
+    assert.equal(parts.save ? isWorldSave(parts.save) : isWorldCheck(parts.check), !third, site);
+    // None is a feature's.
+    assert.equal(parts.save ? isFeatureSave(parts.save, parts.notes ?? []) : isFeatureCheck(parts.check), false, site);
+  }
+  assert.deepEqual(WORLD_SITES.filter(([, , parts]) => parts.worded === CAST_WORDS_VERSION).map(([site]) => site), THIRD_VERSION_SITES);
+  assert.equal(WORLD_SITES.filter(([, , parts]) => parts.worded === WORLD_WORDS_VERSION).length, 30);
+  // The third's two say "vs" and name what the save is against in words no
+  // id and no key stands for.
+  for (const site of THIRD_VERSION_SITES) {
+    const { save } = worldSite(site)[2];
+    assert.equal(save.say, "vs", site);
+    assert.equal(save.from.key, undefined, site);
+    assert.equal(saysWorldWords(save.from), false, site);
+  }
+  // The same poison is the eighth once its sentence counts a turn, and a
+  // disease once it is one the engine names.
+  assert.equal(worldSave("con", saveSaid("vs", gearUsed("Serpent Venom"), { named: true }), "poison").worded, CAST_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("at_round", gearUsed("Serpent Venom"), { named: true, at: 2 }), "poison").worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", diseaseUsed({ name: "Sight Rot" }), { named: true }), "disease").worded, CAST_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", diseaseUsed(DISEASES.sight_rot), { named: true }), "disease").worded, WORLD_WORDS_VERSION);
+  // An item named by its key is the eighth under the plainest sentence: a
+  // build that knows only the first seven has no table for an item, and
+  // would show "Potion of Poison" where this one reads "Potion toxique".
+  // With no key (a poison, a zone of gear, a workshop entry's line) every
+  // version shows it as written, and "vs" keeps it the third.
+  const brewed = itemUsed({ name: "Potion of Poison", slug: "homebrew:abc" });
+  assert.equal(worldSite("consumables.ts, a potion of poison drunk")[2].worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", itemUsed(POTION), { named: true })).worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("at_turn", itemUsed(POTION), { named: true, at: 1 })).worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", itemUsed({ name: "Sunblade", srdName: "Longsword" }), { named: true })).worded, WORLD_WORDS_VERSION);
+  assert.equal(creatureSave("con", saveSaid("against", itemUsed(POTION))).worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", brewed, { named: true })).worded, CAST_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("vs", gearUsed("Potion of Poison"), { named: true })).worded, CAST_WORDS_VERSION);
+  assert.equal(creatureSave("dex", saveSaid("against", zoneUsed({ spell: "Caltrops" }, { mundane: true }))).worded, CAST_WORDS_VERSION);
+  // So it is through every builder: a cast's damage and an area's with a
+  // keyed item are the eighth, and with an item that has no key stay the
+  // first.
+  assert.equal(castParts(itemUsed(POTION), ARIA_STRUCK).worded, WORLD_WORDS_VERSION);
+  assert.equal(areaParts(itemUsed(POTION), [ARIA_STRUCK]).worded, WORLD_WORDS_VERSION);
+  assert.equal(castParts(gearUsed("Caltrops"), ARIA_STRUCK).worded, WORDS_VERSION);
+  assert.equal(areaParts(gearUsed("Caltrops"), [ARIA_STRUCK]).worded, WORDS_VERSION);
+  assert.equal(castParts(brewed, ARIA_STRUCK).worded, WORDS_VERSION);
+  assert.equal(areaParts(zoneUsed({ spell: "Caltrops" }, { mundane: true }), [ARIA_STRUCK]).worded, WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: itemUsed(POTION) }), GOBLIN_SAVES).worded, WORLD_WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: gearUsed("Caltrops") }), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
+  // One of the names makes any roll the eighth, through every builder: an
+  // earlier sentence against it, a check, a cast's damage and an area's.
+  assert.equal(creatureSave("wis", saveSaid("against", effectUsed("madness"))).worded, WORLD_WORDS_VERSION);
+  assert.equal(characterSave("con", saveSaid("end", effectUsed("the_cold"))).worded, WORLD_WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: effectUsed("frigid_water") }), GOBLIN_SAVES).worded, WORLD_WORDS_VERSION);
+  assert.equal(castParts(effectUsed("the_cold"), ARIA_STRUCK).worded, WORLD_WORDS_VERSION);
+  assert.equal(areaParts(effectUsed("the_heat"), [ARIA_STRUCK]).worded, WORLD_WORDS_VERSION);
+  // And a sentence of the family the eighth whatever it is against.
+  assert.equal(worldSave("con", saveSaid("at_hour", effectUsed("tendrils"), { named: true, at: 1 })).worded, WORLD_WORDS_VERSION);
+  assert.equal(worldSave("con", saveSaid("after_rest", "Contagion", { named: true })).worded, WORLD_WORDS_VERSION);
+  assert.equal(worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: effectUsed("tendrils") }), ARIA_STRUCK).worded, WORLD_WORDS_VERSION);
+  // The engine's earlier names, and the earlier sentences, stay where they were.
+  assert.equal(characterSave("dex", saveSaid("vs", effectUsed("area"))).worded, CAST_WORDS_VERSION);
+  assert.equal(characterSave("dex", saveSaid("vs", effectUsed("the_effect"), { named: true })).worded, CAST_WORDS_VERSION);
+  assert.equal(characterSave("dex", saveSaid("vs", effectUsed("tendrils"))).worded, FEATURE_WORDS_VERSION);
+  assert.equal(characterSave("wis", saveSaid("end", conditionUsed("frightened"))).worded, SAVE_WORDS_VERSION);
+  assert.equal(forcedSaveParts(saveParts("dex"), saveSaid("asked"), null).worded, ASKED_WORDS_VERSION);
+  assert.equal(creatureSave("cha", against("Mortal Bulwark", { of: ARIA_STRUCK, notes: ["banished"] })).worded, FEATURE_WORDS_VERSION);
+  assert.equal(castParts(effectUsed("the_effect"), foeTarget(GOBLIN)).worded, WORDS_VERSION);
+  assert.equal(castParts(effectUsed("spirits_burst"), foeTarget(GOBLIN)).worded, FEATURE_WORDS_VERSION);
+  assert.equal(saidCheckParts(checkParts({ ability: "str" }), checkSaid("break_free_the", { from: effectUsed("the_effect") }), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
+  for (const [site, , parts] of [...SAVE_SITES, ...LATER_SAVE_SITES, ...CHECK_SITES, ...ASKED_SITES, ...FEATURE_SITES]) {
+    if (parts.save) {
+      assert.equal(isWorldSave(parts.save), false, site);
+    }
+    if (parts.check) {
+      assert.equal(isWorldCheck(parts.check), false, site);
+    }
+    assert.ok(parts.worded < WORLD_WORDS_VERSION, site);
+  }
+  // An id that is no sentence and no name of the engine's is none of the
+  // family's.
+  assert.equal(isWorldSave({ say: "toString" }), false, "an id that is no sentence of the engine's is none of the world's");
+  assert.equal(isWorldSave({ say: "vs", from: { kind: "effect", key: "toString", name: "toString" } }), false);
+  assert.equal(isWorldCheck({ say: "toString" }), false);
+  assert.equal(isWorldCheck({ say: "named", from: { kind: "effect", key: "toString", name: "toString" } }), false);
+  assert.equal(saysWorldWords({ kind: "effect", key: "toString", name: "toString" }), false);
+  assert.equal(saysWorldWords({ kind: "effect", name: "madness" }), false, "a name a person gave, with no key");
+  assert.equal(saysWorldWords({ kind: "spell", key: "madness", name: "madness" }), false, "a key of another kind of thing");
+  assert.equal(saysWorldWords({ kind: "weapon", key: "longsword", name: "Longsword" }), false, "a weapon's key, which the first version has a table for");
+  assert.equal(saysWorldWords(null), false);
+  assert.equal(saysWorldWords(undefined), false);
+  assert.equal(saysWorldWords({ kind: "effect", key: "madness", name: "madness" }), true);
+  // An item by its key, whatever the key, and none without one.
+  assert.equal(saysWorldWords({ kind: "item", key: "potion of poison", name: "Potion of Poison" }), true);
+  assert.equal(saysWorldWords({ kind: "item", key: "toString", name: "toString" }), true);
+  assert.equal(saysWorldWords({ kind: "item", name: "Potion of Poison" }), false);
+  assert.equal(saysWorldWords({ kind: "item", key: 7, name: "Potion of Poison" }), false);
+  // Read as the seventh version's reader would read it, a save that counts
+  // its hour is the plainest sentence with the hour dropped: the reason it
+  // is not made in that version.
+  const cold = worldSite("hazard-tools.ts, the cold, hour by hour")[2];
+  assert.equal(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), "Aria: CON save against the cold");
+  assert.notEqual(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), worldSite("hazard-tools.ts, the cold, hour by hour")[1]);
+  // A build that does not know a version shows the stored sentence.
+  assert.equal(makesWords({ ...cold, worded: WORLD_WORDS_VERSION + 1 }), false);
+  const rested = worldSite("lifestyle.ts, recuperating")[2];
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
+  const haggle = worldSite("shop-tools.ts, a haggle by persuasion")[2];
+  assert.equal(makesWords({ ...haggle, worded: WORLD_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: WORLD_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
+});
+
+test("an item is keyed by the content row its carried line is, and put into French by that row where it is carried under the row's own name", () => {
+  // What a save is against, said as each row above says it.
+  const versus = (used, t) => rollWords(t, worldSave("con", saveSaid("vs", used, { named: true })));
+  // Carried under its row's own name: the key is that name's, and a French
+  // table reads the items' French name. Spanish has no item names yet.
+  assert.deepEqual(itemUsed(POTION), { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+  assert.equal(versus(itemUsed(POTION), en), "Aria: CON save vs Potion of Poison");
+  assert.equal(versus(itemUsed(POTION), fr), "Aria : jet de sauvegarde de CON contre Potion toxique");
+  assert.equal(versus(itemUsed(POTION), es), "Aria: salvación de CON contra Potion of Poison");
+  assert.equal(versus(itemUsed({ name: "Longsword" }), fr), "Aria : jet de sauvegarde de CON contre Épée longue");
+  assert.equal(versus(itemUsed(RING), fr), "Aria : jet de sauvegarde de CON contre Anneau de rayons X");
+  // An item the code names with no line in hand is handed as a line of that
+  // name, and is its row.
+  assert.deepEqual(itemUsed(WOUNDING), { kind: "item", key: "sword of wounding", name: "Sword of Wounding" });
+  assert.equal(versus(itemUsed(WOUNDING), fr), "Aria : jet de sauvegarde de CON contre Épée mordante");
+  // Carried under another name than its row's: the key still says which row
+  // it is, and the name is shown as written in every language. A Sunblade
+  // is not shown as a longsword.
+  const sunblade = itemUsed({ name: "Sunblade", srdName: "Longsword" });
+  assert.deepEqual(sunblade, { kind: "item", key: "longsword", name: "Sunblade" });
+  for (const [t, words] of [[en, "Aria: CON save vs Sunblade"], [fr, "Aria : jet de sauvegarde de CON contre Sunblade"], [es, "Aria: salvación de CON contra Sunblade"]]) {
+    assert.equal(versus(sunblade, t), words);
+  }
+  assert.deepEqual(itemUsed({ name: "Longsword +1" }), { kind: "item", key: "longsword", name: "Longsword +1" });
+  assert.equal(versus(itemUsed({ name: "Longsword +1" }), fr), "Aria : jet de sauvegarde de CON contre Longsword +1");
+  assert.equal(versus(itemUsed({ name: "Longsword +1" }), es), "Aria: salvación de CON contra Longsword +1");
+  // A line named in French is its row, and stays as it was named.
+  assert.deepEqual(itemUsed({ name: "Épée longue" }), { kind: "item", key: "longsword", name: "Épée longue" });
+  assert.equal(versus(itemUsed({ name: "Épée longue" }), en), "Aria: CON save vs Épée longue");
+  // An item of the table's own is its own row, which the items' names do
+  // not have: as written.
+  assert.equal(itemUsed({ name: "Grandfather's Lantern" }).name, "Grandfather's Lantern");
+  assert.equal(versus(itemUsed({ name: "Grandfather's Lantern" }), fr), "Aria : jet de sauvegarde de CON contre Grandfather's Lantern");
+  // A workshop entry's line is never the published row it shares a name
+  // with (src/lib/srd/item-row.ts isWorkshopRow): it has no key, and is
+  // shown as written where the published item reads in French.
+  const brewed = itemUsed({ name: "Potion of Poison", slug: "homebrew:abc" });
+  assert.deepEqual(brewed, { kind: "item", name: "Potion of Poison" });
+  assert.equal(versus(brewed, en), "Aria: CON save vs Potion of Poison");
+  assert.equal(versus(brewed, fr), "Aria : jet de sauvegarde de CON contre Potion of Poison");
+  assert.equal(versus(brewed, es), "Aria: salvación de CON contra Potion of Poison");
+  // A workshop line the GM named by a published row is no more that row.
+  assert.deepEqual(itemUsed({ name: "Sunblade", srdName: "Longsword", slug: "homebrew:abc" }), { kind: "item", name: "Sunblade" });
+  // A pack's line keeps its row: its slug names no workshop entry.
+  assert.deepEqual(itemUsed({ name: "Potion of Poison", slug: "potion-of-poison" }), { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+  assert.deepEqual(itemUsed({ name: "Potion of Poison", slug: null }), { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+  // With no key its save says nothing new: the third version of the words,
+  // where the published item's is the eighth.
+  assert.equal(worldSave("con", saveSaid("vs", brewed, { named: true })).worded, CAST_WORDS_VERSION);
+  // An item named like a word of the interface is looked up among the
+  // items' names and nowhere else: a "Log" is no "Journal".
+  for (const name of ["Log", "Turn", "Close", "Back", "Save", "Custom"]) {
+    assert.equal(versus(itemUsed({ name }), fr), `Aria : jet de sauvegarde de CON contre ${name}`, `an item called ${name}`);
+    assert.equal(versus(itemUsed({ name }), es), `Aria: salvación de CON contra ${name}`, `an item called ${name}`);
+    assert.notEqual(translate("fr", name), name, `the dictionary has a line for ${name}: the rule, not luck, keeps it`);
+  }
+  assert.equal(translate("fr", "Log"), "Journal");
+  // A poison is no item row: it has no key, and is shown as written in every
+  // language, each of the list's.
+  assert.deepEqual(gearUsed("Serpent Venom"), { kind: "item", name: "Serpent Venom" });
+  for (const poison of POISONS) {
+    assert.equal(versus(gearUsed(poison.name), fr), `Aria : jet de sauvegarde de CON contre ${poison.name}`, poison.name);
+    assert.equal(versus(gearUsed(poison.name), es), `Aria: salvación de CON contra ${poison.name}`, poison.name);
+  }
+  // With no key nothing is looked up, whatever the items' names hold for
+  // the name: the key, never the name, says the engine knows the row.
+  assert.deepEqual(gearUsed("Potion of Poison"), { kind: "item", name: "Potion of Poison" });
+  assert.equal(versus(gearUsed("Potion of Poison"), fr), "Aria : jet de sauvegarde de CON contre Potion of Poison");
+  assert.equal(versus(gearUsed("Caltrops"), fr), "Aria : jet de sauvegarde de CON contre Caltrops");
+  assert.equal(rollWords(fr, creatureSave("dex", saveSaid("against", zoneUsed({ spell: "Caltrops" }, { mundane: true })))), "Goblin : jet de sauvegarde de DEX contre Caltrops");
+  // The item a check is made with is said the same way.
+  assert.equal(rollWords(fr, worldCheck({ ability: "int" }, checkSaid("item_check", { from: sunblade, named: true }))), "Aria : Sunblade, test de Intelligence");
+  assert.equal(rollWords(fr, worldSave("con", saveSaid("used_again", sunblade, { named: true }))), "Aria : Sunblade, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
+});
+
+test("a disease of the SRD's is the engine's own name by its id, and one of a table's own is said as its row named it", () => {
+  const versus = (used, t) => rollWords(t, worldSave("con", saveSaid("vs", used, { named: true }), "disease"));
+  // The three, each handed as its row.
+  assert.deepEqual(diseaseUsed(DISEASES.cackle_fever), { kind: "effect", key: "disease_cackle_fever", name: "Cackle Fever" });
+  assert.deepEqual(diseaseUsed(DISEASES.sewer_plague), { kind: "effect", key: "disease_sewer_plague", name: "Sewer Plague" });
+  assert.deepEqual(diseaseUsed({ id: "sight_rot", name: "Sight Rot" }), { kind: "effect", key: "disease_sight_rot", name: "Sight Rot" });
+  const READ = [
+    ["cackle_fever", "Aria: CON save vs Cackle Fever", "Aria : jet de sauvegarde de CON contre Fièvre gloussante", "Aria: salvación de CON contra Fiebre de la risa"],
+    ["sewer_plague", "Aria: CON save vs Sewer Plague", "Aria : jet de sauvegarde de CON contre Peste des égouts", "Aria: salvación de CON contra Peste de las cloacas"],
+    ["sight_rot", "Aria: CON save vs Sight Rot", "Aria : jet de sauvegarde de CON contre Pourriture oculaire", "Aria: salvación de CON contra Podredumbre ocular"],
+  ];
+  assert.deepEqual(READ.map(([id]) => id), Object.keys(DISEASES));
+  for (const [id, english, french, spanish] of READ) {
+    assert.equal(versus(diseaseUsed(DISEASES[id]), en), english);
+    assert.equal(versus(diseaseUsed(DISEASES[id]), fr), french);
+    assert.equal(versus(diseaseUsed(DISEASES[id]), es), spanish);
+  }
+  // A disease of the table's own has no id among the three: no key, and its
+  // name as written in every language. One named like a word the engine
+  // says elsewhere, or like one of the three, is still the table's own.
+  assert.deepEqual(diseaseUsed({ name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
+  for (const name of ["Marsh Ague", "Madness", "The Cold", "madness", "the cold", "Cackle Fever", "Sight Rot"]) {
+    assert.deepEqual(diseaseUsed({ name }), { kind: "effect", name }, name);
+    assert.equal(versus(diseaseUsed({ name }), en), `Aria: CON save vs ${name}`, name);
+    assert.equal(versus(diseaseUsed({ name }), fr), `Aria : jet de sauvegarde de CON contre ${name}`, name);
+    assert.equal(versus(diseaseUsed({ name }), es), `Aria: salvación de CON contra ${name}`, name);
+  }
+  // The dictionaries do hold some of those words: the key, not luck, keeps them.
+  assert.equal(translate("fr", "madness"), "la folie");
+  assert.equal(translate("fr", "Cackle Fever"), "Fièvre gloussante");
+  // An id that is none of the three's is no key.
+  assert.deepEqual(diseaseUsed({ id: "homebrew:marsh-ague", name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
+  assert.deepEqual(diseaseUsed({ id: "toString", name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
+  assert.deepEqual(diseaseUsed({ id: "", name: "Marsh Ague" }), { kind: "effect", name: "Marsh Ague" });
+});
+
+test("a French table reads the saves and checks the world asks for in French, each row of them", () => {
+  const FRENCH = {
+    "afflictions.ts, a disease of the table's own caught": "Aria : jet de sauvegarde de CON contre Marsh Ague",
+    "afflictions.ts, a disease of the table's own after a long rest": "Aria : jet de sauvegarde de SAG contre Marsh Ague après un repos long",
+    // A disease of the SRD's, by its name where it is named alone and in
+    // passing where a sentence goes on.
+    "afflictions.ts, Cackle Fever caught": "Aria : jet de sauvegarde de CON contre Fièvre gloussante",
+    "afflictions.ts, Sewer Plague caught": "Aria : jet de sauvegarde de CON contre Peste des égouts",
+    "afflictions.ts, Sight Rot caught": "Aria : jet de sauvegarde de CON contre Pourriture oculaire",
+    "afflictions.ts, a madness resisted": "Aria : jet de sauvegarde de SAG contre la folie",
+    "afflictions.ts, cackle fever after a long rest": "Aria : jet de sauvegarde de CON contre la fièvre gloussante après un repos long",
+    "afflictions.ts, sewer plague after a long rest": "Aria : jet de sauvegarde de CON contre la peste des égouts après un repos long",
+    "afflictions.ts, cackle fever's laughter": "Aria : jet de sauvegarde de CON contre le rire de la fièvre gloussante",
+    "afflictions.ts, a madness's confusion on a hit": "Aria : jet de sauvegarde de SAG contre la confusion de la folie",
+    // A poison by the name it was written under.
+    "affliction-poisons.ts, a poison's first save": "Aria : jet de sauvegarde de CON contre Serpent Venom",
+    "affliction-poisons.ts, a poison's save turn by turn": "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 2",
+    "affliction-poisons.ts, a poison that waits for midnight": "Aria : jet de sauvegarde de CON contre Midnight Tears à minuit",
+    "affliction-poisons.ts, a poison's save day by day": "Aria : jet de sauvegarde quotidien de CON contre Pale Tincture",
+    "hit-disease.ts, the disease a creature's hit left, day by day": "Aria : jet de sauvegarde quotidien de CON contre la maladie",
+    "lifestyle.ts, recuperating": "Aria : jet de sauvegarde de CON après la récupération",
+    "supplies.ts, a day on half water": "Aria : jet de sauvegarde de CON avec une demi-ration d’eau",
+    // An item by its row's French name, and the ability by its whole name.
+    "item-use.ts, an item used past its count": "Aria : Anneau de rayons X, nouvel usage avant un repos long, jet de sauvegarde de Constitution",
+    "hazard-tools.ts, the cold, hour by hour": "Aria : jet de sauvegarde de CON contre le froid, heure 3",
+    "hazard-tools.ts, the heat, hour by hour": "Aria : jet de sauvegarde de CON contre la chaleur, heure 3",
+    "hazard-tools.ts, frigid water, minute by minute": "Aria : jet de sauvegarde de CON contre l’eau glaciale, minute 2",
+    "world-tools.ts, a forced march": "Aria : jet de sauvegarde de CON contre la marche forcée, heure 9",
+    "consumables.ts, a potion of poison drunk": "Aria : jet de sauvegarde de CON contre Potion toxique",
+    "consumables.ts, the same potion turn by turn": "Aria : jet de sauvegarde de CON contre Potion toxique, tour 2",
+    "infusion-reactions.ts, the flash of an infused weapon": "Goblin : jet de sauvegarde de Constitution contre l’éclat de Épée longue",
+    "sword-wounding.ts, a creature bleeding from a Sword of Wounding": "Goblin : jet de sauvegarde de CON contre Épée mordante (DD 15)",
+    // A scroll's spell as a cast is said, and a skill by the name a French
+    // sheet shows; the shop as its table named it.
+    "consumables.ts, a scroll read": "Aria : lecture d’un parchemin de Boule de feu",
+    "scroll-copy.ts, a scroll copied into the spellbook": "Arcanes, pour copier Boule de feu d’un parchemin dans le grimoire",
+    "item-use.ts, the check an item's spell waits on": "Aria : Amulette des plans, test de Intelligence",
+    "shop-tools.ts, a haggle by persuasion": "Aria : marchandage à The Gilded Anvil (Persuasion)",
+    "shop-tools.ts, a haggle by intimidation": "Aria : marchandage à The Gilded Anvil (Intimidation)",
+    "shop-tools.ts, a haggle by deception": "Aria : marchandage à The Gilded Anvil (Tromperie)",
+  };
+  assert.deepEqual(Object.keys(FRENCH), WORLD_SITES.map(([site]) => site));
+  for (const [site, before, parts] of WORLD_SITES) {
+    assert.equal(rollWords(fr, parts), FRENCH[site], site);
+    // No row is left in English.
+    assert.notEqual(rollWords(fr, parts), before, site);
+  }
+  // The other abilities, and the numbers.
+  assert.equal(rollWords(fr, worldSave("str", saveSaid("daily_disease", null, { named: true }), "disease")), "Aria : jet de sauvegarde quotidien de FOR contre la maladie");
+  assert.equal(rollWords(fr, worldSave("wis", saveSaid("used_again", itemUsed(RING), { named: true }))), "Aria : Anneau de rayons X, nouvel usage avant un repos long, jet de sauvegarde de Sagesse");
+  assert.equal(rollWords(fr, worldCheck({ ability: "cha" }, checkSaid("item_check", { from: itemUsed(AMULET), named: true }))), "Aria : Amulette des plans, test de Charisme");
+  assert.equal(rollWords(fr, worldSave("con", saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 12 }))), "Aria : jet de sauvegarde de CON contre la marche forcée, heure 12");
+  assert.equal(rollWords(fr, creatureSave("con", saveSaid("vs_dc", itemUsed(WOUNDING), { dc: 17 }))), "Goblin : jet de sauvegarde de CON contre Épée mordante (DD 17)");
+  // The cards, and dice rolled at the table.
+  const cold = worldSite("hazard-tools.ts, the cold, hour by hour")[2];
+  assert.equal(saveCard(cold, fr, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria : jet de sauvegarde de CON contre le froid, heure 3)`);
+  assert.equal(saveCard(worldSite("sword-wounding.ts, a creature bleeding from a Sword of Wounding")[2]), `${translate("fr", "Saving throw")} (Goblin : jet de sauvegarde de CON contre Épée mordante (DD 15))`);
+  assert.equal(rollWords(fr, atDoor(cold, true)), "Aria : jet de sauvegarde de CON contre le froid, heure 3 (dés physiques)");
+  const copy = worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2];
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: rollSentence({ parts: copy }), attacker: null, parts: copy }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Arcanes, pour copier Boule de feu d’un parchemin dans le grimoire)`);
+  const haggle = worldSite("shop-tools.ts, a haggle by deception")[2];
+  assert.equal(rollWords(fr, atDoor(haggle, true)), "Aria : marchandage à The Gilded Anvil (Tromperie) (dés physiques)");
+  // A spell the spells' names lack, and a shop named like a word of the
+  // interface, are shown as written.
+  assert.equal(rollWords(fr, worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Ember Lash" }), ARIA_STRUCK)), "Aria : lecture d’un parchemin de Ember Lash");
+  assert.equal(rollWords(fr, worldCheck({ skill: "persuasion" }, checkSaid("haggle", { from: namedUsed("Close") }), ARIA_STRUCK)), "Aria : marchandage à Close (Persuasion)");
+});
+
+test("a Spanish table reads the saves and checks the world asks for in Spanish, each row of them, with an item, a spell and a skill by its English name", () => {
+  const SPANISH = {
+    "afflictions.ts, a disease of the table's own caught": "Aria: salvación de CON contra Marsh Ague",
+    "afflictions.ts, a disease of the table's own after a long rest": "Aria: salvación de SAB contra Marsh Ague tras un descanso largo",
+    "afflictions.ts, Cackle Fever caught": "Aria: salvación de CON contra Fiebre de la risa",
+    "afflictions.ts, Sewer Plague caught": "Aria: salvación de CON contra Peste de las cloacas",
+    "afflictions.ts, Sight Rot caught": "Aria: salvación de CON contra Podredumbre ocular",
+    "afflictions.ts, a madness resisted": "Aria: salvación de SAB contra la locura",
+    "afflictions.ts, cackle fever after a long rest": "Aria: salvación de CON contra la fiebre de la risa tras un descanso largo",
+    "afflictions.ts, sewer plague after a long rest": "Aria: salvación de CON contra la peste de las cloacas tras un descanso largo",
+    "afflictions.ts, cackle fever's laughter": "Aria: salvación de CON contra el ataque de risa de la fiebre de la risa",
+    "afflictions.ts, a madness's confusion on a hit": "Aria: salvación de SAB contra la confusión de la locura",
+    "affliction-poisons.ts, a poison's first save": "Aria: salvación de CON contra Serpent Venom",
+    "affliction-poisons.ts, a poison's save turn by turn": "Aria: salvación de CON contra Burnt Othur Fumes, asalto 2",
+    "affliction-poisons.ts, a poison that waits for midnight": "Aria: salvación de CON contra Midnight Tears a medianoche",
+    "affliction-poisons.ts, a poison's save day by day": "Aria: salvación diaria de CON contra Pale Tincture",
+    "hit-disease.ts, the disease a creature's hit left, day by day": "Aria: salvación diaria de CON contra la enfermedad",
+    "lifestyle.ts, recuperating": "Aria: salvación de CON tras recuperarse",
+    "supplies.ts, a day on half water": "Aria: salvación de CON con media ración de agua",
+    "item-use.ts, an item used past its count": "Aria: Ring of X-ray Vision, nuevo uso antes de un descanso largo, salvación de Constitución",
+    "hazard-tools.ts, the cold, hour by hour": "Aria: salvación de CON contra el frío, hora 3",
+    "hazard-tools.ts, the heat, hour by hour": "Aria: salvación de CON contra el calor, hora 3",
+    "hazard-tools.ts, frigid water, minute by minute": "Aria: salvación de CON contra el agua gélida, minuto 2",
+    "world-tools.ts, a forced march": "Aria: salvación de CON contra la marcha forzada, hora 9",
+    "consumables.ts, a potion of poison drunk": "Aria: salvación de CON contra Potion of Poison",
+    "consumables.ts, the same potion turn by turn": "Aria: salvación de CON contra Potion of Poison, turno 2",
+    "infusion-reactions.ts, the flash of an infused weapon": "Goblin: salvación de Constitución contra el destello de Longsword",
+    "sword-wounding.ts, a creature bleeding from a Sword of Wounding": "Goblin: salvación de CON contra Sword of Wounding (CD 15)",
+    "consumables.ts, a scroll read": "Aria: lectura de un pergamino de Fireball",
+    "scroll-copy.ts, a scroll copied into the spellbook": "Arcana, para copiar Fireball de un pergamino al libro de conjuros",
+    "item-use.ts, the check an item's spell waits on": "Aria: Amulet of the Planes, prueba de Inteligencia",
+    "shop-tools.ts, a haggle by persuasion": "Aria: regateo en The Gilded Anvil (Persuasion)",
+    "shop-tools.ts, a haggle by intimidation": "Aria: regateo en The Gilded Anvil (Intimidation)",
+    "shop-tools.ts, a haggle by deception": "Aria: regateo en The Gilded Anvil (Deception)",
+  };
+  assert.deepEqual(Object.keys(SPANISH), WORLD_SITES.map(([site]) => site));
+  for (const [site, before, parts] of WORLD_SITES) {
+    assert.equal(rollWords(es, parts), SPANISH[site], site);
+    assert.notEqual(rollWords(es, parts), before, site);
+  }
+  assert.equal(rollWords(es, atDoor(worldSite("hazard-tools.ts, the cold, hour by hour")[2], true)), `Aria: salvación de CON contra el frío, hora 3 (${translate("es", "physical", { context: "roll.dice" })})`);
+});
+
+test("every sentence and every one of the engine's names added with the saves and checks the world asks for has its line in French and in Spanish", () => {
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  const sentences = [
+    ...Object.entries(SAVE_WORDS).filter(([id]) => isWorldSave({ say: id })),
+    ...Object.entries(CHECK_WORDS).filter(([id]) => isWorldCheck({ say: id })),
+  ].map(([, sentence]) => sentence);
+  assert.equal(sentences.length, 17);
+  const words = [...sentences, ...Object.keys(WORLD_EFFECT_NAMES).map((id) => ROLL_EFFECTS[id])];
+  assert.equal(new Set(words).size, 29);
+  for (const english of words) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.notEqual(line, english, `${english}, in ${locale}`);
+      // Each slot the English has is in the line, and no other.
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+  // The number a sentence counts and the one to reach are slots of their
+  // own, which both languages keep.
+  assert.equal(sentences.filter((sentence) => slots(sentence).includes("at")).length, 4);
+  assert.equal(sentences.filter((sentence) => slots(sentence).includes("dc")).length, 1);
+});
+
+test("a creature kept from the table that a save or a check the world asks for names is \"someone unseen\" to a seat not owed it, and the engine's own names stay whatever a creature is called", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const sent = (parts, kind = "saving_throw", names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind, detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit(?! Captain)/i.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // A hidden creature that rolls an item's save, and a seen one whose name
+  // holds its name. The number to reach stays in the words.
+  const bled = (foe) => sent(forcedSaveParts(saveParts("con"), saveSaid("vs_dc", itemUsed(WOUNDING), { dc: WOUND_DC }), foeTarget(foe)));
+  assert.deepEqual(clean(bled(bandit)).parts.save.who, { kind: "unseen" });
+  assert.equal(bled(bandit).parts.save.dc, WOUND_DC);
+  assert.equal(bled(bandit).detail, "Someone unseen: CON save vs Sword of Wounding (DC 15)");
+  assert.equal(bled(captain).detail, "Bandit Captain: CON save vs Sword of Wounding (DC 15)");
+  assert.deepEqual(bled(captain).parts.save.who, foeTarget(captain));
+  assert.equal(rollCardLabel(fr, bled(bandit), undefined), `${translate("fr", "Saving throw")} (Quelqu’un hors de vue : jet de sauvegarde de CON contre Épée mordante (DD 15))`);
+  const dazzled = (foe) => sent(forcedSaveParts(saveParts("con"), saveSaid("flash", itemUsed(INFUSED)), foeTarget(foe)));
+  assert.equal(clean(dazzled(bandit)).detail, "Someone unseen: Constitution save against Longsword's flash");
+  assert.equal(dazzled(captain).detail, "Bandit Captain: Constitution save against Longsword's flash");
+  assert.equal(rollWords(fr, dazzled(bandit).parts), "Quelqu’un hors de vue : jet de sauvegarde de Constitution contre l’éclat de Épée longue");
+  // With no name to hide (the hidden creature shares a seen one's name), its id still is.
+  assert.equal(sent(forcedSaveParts(saveParts("con"), saveSaid("vs_dc", itemUsed(WOUNDING), { dc: WOUND_DC }), foeTarget(bandit)), "saving_throw", []).detail, "Someone unseen: CON save vs Sword of Wounding (DC 15)");
+  // A character kept from the table, whose own save or check the world asks
+  // for: the hour it counts stays in the words.
+  const lost = sheetTarget({ id: "bandit-1", name: "Bandit" });
+  const frozen = sent(forcedSaveParts(saveParts("con"), saveSaid("at_hour", effectUsed("the_cold"), { named: true, at: 3 }), lost));
+  assert.deepEqual(clean(frozen).parts.save, { say: "at_hour", from: { kind: "effect", key: "the_cold", name: "the cold" }, who: { kind: "unseen" }, at: 3 });
+  assert.equal(frozen.detail, "Someone unseen: CON save vs the cold, hour 3");
+  assert.equal(rollWords(fr, frozen.parts), "Quelqu’un hors de vue : jet de sauvegarde de CON contre le froid, heure 3");
+  const bargains = sent(saidCheckParts(checkParts({ skill: "persuasion" }), checkSaid("haggle", { from: namedUsed(SHOP) }), lost), "skill_check");
+  assert.deepEqual(clean(bargains).parts.check.who, { kind: "unseen" });
+  assert.equal(bargains.detail, "Someone unseen: haggling at The Gilded Anvil (Persuasion)");
+  assert.equal(rollWords(fr, bargains.parts), "Quelqu’un hors de vue : marchandage à The Gilded Anvil (Persuasion)");
+  // The engine's own names stay whatever a creature is called: with a
+  // creature named "Madness", "The Cold", "Cold", "Cackle Fever", "Fever" or
+  // "Forced March" kept from the table, the save is still said, in English
+  // and in French, by the id of what it is against.
+  const other = new Set(["s-1"]);
+  const row = (site, names) => sent(worldSite(site)[2], worldSite(site)[3], names, other);
+  const madness = row("afflictions.ts, a madness resisted", ["Madness"]);
+  assert.equal(madness.parts.save.from.key, "madness");
+  assert.equal(madness.detail, "Aria: WIS save against madness");
+  assert.equal(rollWords(fr, madness.parts), "Aria : jet de sauvegarde de SAG contre la folie");
+  const confusion = row("afflictions.ts, a madness's confusion on a hit", ["Madness"]);
+  assert.equal(confusion.detail, "Aria: WIS save against madness's confusion");
+  assert.equal(rollWords(es, confusion.parts), "Aria: salvación de SAB contra la confusión de la locura");
+  for (const names of [["The Cold"], ["Cold"]]) {
+    const cold = row("hazard-tools.ts, the cold, hour by hour", names);
+    assert.equal(cold.parts.save.from.key, "the_cold", names[0]);
+    assert.equal(cold.detail, "Aria: CON save vs the cold, hour 3", names[0]);
+    assert.equal(rollWords(fr, cold.parts), "Aria : jet de sauvegarde de CON contre le froid, heure 3", names[0]);
+  }
+  const fever = row("afflictions.ts, Cackle Fever caught", ["Cackle Fever"]);
+  assert.equal(fever.parts.save.from.key, "disease_cackle_fever");
+  assert.equal(fever.detail, "Aria: CON save vs Cackle Fever");
+  assert.equal(rollWords(fr, fever.parts), "Aria : jet de sauvegarde de CON contre Fièvre gloussante");
+  const passing = row("afflictions.ts, cackle fever after a long rest", ["Fever"]);
+  assert.equal(passing.detail, "Aria: CON save vs cackle fever after a long rest");
+  assert.equal(rollWords(fr, passing.parts), "Aria : jet de sauvegarde de CON contre la fièvre gloussante après un repos long");
+  const march = row("world-tools.ts, a forced march", ["Forced March", "March"]);
+  assert.equal(march.detail, "Aria: CON save vs forced march, hour 9");
+  // So does how each is said, and the skill or the ability a check is: a
+  // creature named "Daily", "Flash", "Haggle", "Arcana", "Persuasion" or
+  // "Intelligence" leaves the words as they were.
+  assert.equal(row("affliction-poisons.ts, a poison's save day by day", ["Daily", "Con"]).detail, "Aria: daily CON save vs Pale Tincture");
+  assert.equal(row("infusion-reactions.ts, the flash of an infused weapon", ["Flash"]).detail, "Goblin: Constitution save against Longsword's flash");
+  assert.equal(row("shop-tools.ts, a haggle by persuasion", ["Haggle", "Persuasion"]).detail, "Aria: haggling at The Gilded Anvil (Persuasion)");
+  assert.equal(row("scroll-copy.ts, a scroll copied into the spellbook", ["Arcana"]).detail, "arcana, to copy Fireball from a scroll into the spellbook");
+  assert.equal(row("item-use.ts, the check an item's spell waits on", ["Intelligence", "Int"]).detail, "Aria: Amulet of the Planes, Intelligence check");
+  // A disease of the table's own, a poison, an item, a scroll's spell and a
+  // shop are named in a person's words or a row's, and are read as any text
+  // is: a creature kept from the table that one is named for is "someone
+  // unseen" where its name stood, and a key made from that name is left out
+  // of what is sent (the cases below), so neither gives it away. In the
+  // middle of the words it takes no capital.
+  const ague = sent(worldSave("con", saveSaid("vs", diseaseUsed({ name: "Bandit's Ague" }), { named: true }), "disease"));
+  assert.equal(clean(ague).detail, "Aria: CON save vs someone unseen's Ague");
+  const own = sent(worldSave("con", saveSaid("vs", diseaseUsed({ name: "Madness" }), { named: true }), "disease"), "saving_throw", ["Madness"], other);
+  assert.equal(own.detail, "Aria: CON save vs someone unseen");
+  const venom = sent(worldSave("con", saveSaid("at_round", gearUsed("Bandit's Venom"), { named: true, at: 2 }), "poison"));
+  assert.equal(clean(venom).detail, "Aria: CON save vs someone unseen's Venom, round 2");
+  assert.equal(venom.parts.save.at, 2);
+  const drunk = sent(worldSave("con", saveSaid("vs", itemUsed({ name: "Bandit's Draught" }), { named: true })));
+  assert.equal(clean(drunk).detail, "Aria: CON save vs someone unseen's Draught");
+  assert.deepEqual(drunk.parts.save.from, { kind: "item", name: "someone unseen's Draught" });
+  const whole = sent(worldSave("con", saveSaid("vs", itemUsed(POTION), { named: true })), "saving_throw", ["Potion of Poison"], other);
+  assert.equal(whole.detail, "Aria: CON save vs someone unseen");
+  assert.equal(JSON.stringify(whole).toLowerCase().includes("potion"), false);
+  const part = sent(worldSave("con", saveSaid("at_turn", itemUsed(POTION), { named: true, at: 2 })), "saving_throw", ["Poison"], other);
+  assert.equal(part.detail, "Aria: CON save vs Potion of someone unseen, turn 2");
+  assert.equal(JSON.stringify(part).toLowerCase().includes("poison"), false);
+  const blade = sent(creatureSave("con", saveSaid("flash", itemUsed({ name: "Bandit's Blade" }))));
+  assert.equal(clean(blade).detail, "Goblin: Constitution save against someone unseen's Blade's flash");
+  const wares = sent(worldCheck({ skill: "persuasion" }, checkSaid("haggle", { from: namedUsed("Bandit's Wares") }), ARIA_STRUCK), "skill_check");
+  assert.equal(clean(wares).detail, "Aria: haggling at someone unseen's Wares (Persuasion)");
+  const curse = sent(worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Bandit's Curse" }), ARIA_STRUCK), "ability_check");
+  assert.equal(clean(curse).detail, "Aria: reading a scroll of someone unseen's Curse");
+  const copied = sent(worldCheck({ skill: "arcana" }, checkSaid("copy_scroll", { from: "Bandit's Curse" }), null), "skill_check");
+  assert.equal(clean(copied).detail, "arcana, to copy someone unseen's Curse from a scroll into the spellbook");
+  // Two of the family's sentences name an item first: an item used past its
+  // count, and the check an item's spell waits on. Each site says its
+  // character in front, so the item stands right after the roller's colon,
+  // and one named for the hidden creature keeps its capital there: that is
+  // what the replacement of the name in the old stored sentence gave.
+  const ring = { name: "Bandit's Ring" };
+  const amulet = { name: "Bandit's Amulet" };
+  const named = sent(worldSave("con", saveSaid("used_again", itemUsed(ring), { named: true })));
+  assert.equal(clean(named).detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
+  assert.equal(named.detail, hideNames({ detail: `${"Aria"}: ${ring.name} used again before a long rest, ${ABILITY_NAMES.con} save` }, ["Bandit"]).detail);
+  assert.equal(named.parts.save.from.name, "Someone unseen's Ring");
+  assert.deepEqual(named.parts.save.who, ARIA_STRUCK);
+  const asked = sent(worldCheck({ ability: "int" }, checkSaid("item_check", { from: itemUsed(amulet), named: true })), "ability_check");
+  assert.equal(clean(asked).detail, "Aria: Someone unseen's Amulet, Intelligence check");
+  assert.equal(asked.detail, hideNames({ detail: `${"Aria"}: ${amulet.name}, ${ABILITY_NAMES.int} check` }, ["Bandit"]).detail);
+  assert.equal(asked.parts.check.from.name, "Someone unseen's Amulet");
+  // An item that is, whole, the hidden creature's name reads the same way.
+  const worn = sent(worldSave("con", saveSaid("used_again", itemUsed(RING), { named: true })), "saving_throw", [RING.name], other);
+  assert.equal(worn.detail, "Aria: Someone unseen used again before a long rest, Constitution save");
+  assert.equal(worn.detail, hideNames({ detail: `${"Aria"}: ${RING.name} used again before a long rest, ${ABILITY_NAMES.con} save` }, [RING.name]).detail);
+  // Its key, which the replacement could not read for the hyphen in the
+  // name, is left out.
+  assert.deepEqual(worn.parts.save.from, { kind: "item", name: "Someone unseen" });
+  // With nobody named in front the item opens the sentence, and keeps its
+  // capital there too.
+  const strained = sent(forcedSaveParts(saveParts("con"), saveSaid("used_again", itemUsed(ring)), null));
+  assert.equal(clean(strained).detail, "Someone unseen's Ring used again before a long rest, Constitution save");
+  assert.equal(strained.parts.save.from.name, "Someone unseen's Ring");
+  const waited = sent(worldCheck({ ability: "int" }, checkSaid("item_check", { from: itemUsed(amulet) })), "ability_check");
+  assert.equal(clean(waited).detail, "Someone unseen's Amulet, Intelligence check");
+  assert.equal(waited.parts.check.from.name, "Someone unseen's Amulet");
+  // A name further in the item's keeps the item's own opening.
+  const further = sent(worldSave("con", saveSaid("used_again", itemUsed({ name: "Ring of the Bandit" }), { named: true })));
+  assert.equal(clean(further).detail, "Aria: Ring of the someone unseen used again before a long rest, Constitution save");
+  // No other sentence of the family names first what it is against, and a
+  // check a feature rolls again takes no capital behind its roller, as
+  // before: a poison's daily save names the poison last.
+  const daily = sent(forcedSaveParts(saveParts("con"), saveSaid("daily", gearUsed("Bandit's Venom")), null));
+  assert.equal(clean(daily).detail, "daily CON save vs someone unseen's Venom");
+  const again = sent(characterCheck({ skill: "persuasion" }, checkSaid("rerolled", { from: featureUsed("Bandit's Luck"), named: true })), "skill_check");
+  assert.equal(again.detail, "Aria: someone unseen's Luck reroll: persuasion");
+  // A waiting card names creatures by name only: one that is, whole, a
+  // hidden creature's name is hidden as who rolls.
+  const card = wordParts(forcedSaveParts(saveParts("con"), saveSaid("at_hour", effectUsed("the_cold"), { named: true, at: 3 }), lost));
+  const dealt = hideNames({ pending: { kind: "saving_throw", detail: "Bandit: CON save vs the cold, hour 3", reason: "Bandit: CON save vs the cold, hour 3", parts: card } }, ["Bandit"], { ids: hidden, reword: seatSentences }).pending;
+  assert.deepEqual(dealt.parts.save.who, { kind: "unseen" });
+  assert.equal(dealt.detail, "Someone unseen: CON save vs the cold, hour 3");
+  assert.equal(dealt.reason, "Someone unseen: CON save vs the cold, hour 3");
+});
+
+// What a roll was made with or is against: a save's and a check's `from`,
+// an attack's and a cast's `used`.
+const namedBy = (parts) => parts.save?.from ?? parts.check?.from ?? parts.used;
+// A roll as a seat is sent it with these names kept from the table, and its
+// waiting card. No creature of these cases is hidden by its id.
+const NO_ONE = new Set(["s-1"]);
+const sentTo = (kind, parts, names) => {
+  const detail = rollSentence({ parts });
+  return [
+    hideNames({ roll: { id: "r", kind, detail, attacker: null, parts } }, names, { ids: NO_ONE, reword: seatSentences }).roll,
+    hideNames({ pending: { kind, detail, reason: detail, parts: wordParts(parts) } }, names, { ids: NO_ONE, reword: seatSentences }).pending,
+  ];
+};
+
+test("a key made from a name never gives away a creature kept from the table: it is left out wherever that creature's name stood, and the engine's own ids stay", () => {
+  const other = NO_ONE;
+  const named = namedBy;
+  // Rolls that name something called for a creature, each with the sentence
+  // a seat not owed the creature reads: an item used past its count, a
+  // potion's save, a scroll read and one copied, a cast's damage and a
+  // weapon's attack of the earlier families, and a line carried under
+  // another name than the row it is keyed by.
+  const made = (name) => [
+    ["an item used past its count", "saving_throw", worldSave("con", saveSaid("used_again", itemUsed({ name: `${name}'s Ring` }), { named: true })), "Aria: Someone unseen's Ring used again before a long rest, Constitution save"],
+    ["a potion's save", "saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: `${name}'s Draught` }), { named: true })), "Aria: CON save vs someone unseen's Draught"],
+    ["a scroll read", "ability_check", worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: `${name}'s Curse` }), ARIA_STRUCK), "Aria: reading a scroll of someone unseen's Curse"],
+    ["a scroll copied", "skill_check", worldCheck({ skill: "arcana" }, checkSaid("copy_scroll", { from: `${name}'s Curse` }), null), "arcana, to copy someone unseen's Curse from a scroll into the spellbook"],
+    ["a cast's damage", "damage", castParts(`${name}'s Curse`, foeTarget(GOBLIN)), "Someone unseen's Curse vs Goblin"],
+    ["a weapon's attack", "attack", attackParts({ name: `${name}'s Fang`, base: `${name}'s Fang` }, foeTarget(GOBLIN)), "Someone unseen's Fang vs Goblin"],
+    ["a line keyed by its row", "saving_throw", worldSave("con", saveSaid("used_again", itemUsed({ name: "Old Ring", srdName: `Ring of the ${name}` }), { named: true })), "Aria: Old Ring used again before a long rest, Constitution save"],
+  ];
+  // A key is its name through textKey, with no capitals and no punctuation.
+  // The replacement of a name does not find one with punctuation in it
+  // there: sent on, "half ogre s ring" would say whose ring it is beside
+  // words that no longer do. It does find a name with none ("Bandit"), and
+  // rewrote the key, which then matched no row. Either way the key is left
+  // out, and the name beside it is all that is sent.
+  for (const name of ["Half-Ogre", "Will-o'-Wisp", "O'Malley", "Mr. Fang", "Bandit"]) {
+    for (const [what, kind, parts, seen] of made(name)) {
+      const stored = rollSentence({ parts });
+      assert.ok(named(parts).key.includes(textKey(name)), `${what} named for ${name}: the key stored names the creature`);
+      for (const sent of sentTo(kind, parts, [name])) {
+        assert.equal("key" in named(sent.parts), false, `${what} named for ${name}: the key rode on`);
+        assert.equal(named(sent.parts).kind, named(parts).kind, `${what} named for ${name}`);
+        const json = JSON.stringify(sent).toLowerCase();
+        assert.equal(json.includes(name.toLowerCase()), false, `${what} named for ${name}: the name rode on`);
+        assert.equal(json.includes(textKey(name)), false, `${what} named for ${name}: the name rode on in a key`);
+        // The sentence reads as the replacement of the name in the stored
+        // one gave it.
+        assert.equal(sent.detail, seen, `${what} named for ${name}`);
+        assert.equal(sent.detail, hideNames({ detail: stored }, [name]).detail, `${what} named for ${name}`);
+        if (typeof sent.reason === "string") {
+          assert.equal(sent.reason, seen, `${what} named for ${name}`);
+        }
+        // The ability or the skill the roll is keeps its own key.
+        if (parts.save || parts.check) {
+          assert.deepEqual(sent.parts.used, parts.used, `${what} named for ${name}`);
+        }
+      }
+    }
+  }
+  // A line carried under another name than its row's keeps that name, which
+  // names nobody, and loses the key that did.
+  assert.deepEqual(named(sentTo("saving_throw", made("Bandit")[6][2], ["Bandit"])[0].parts), { kind: "item", name: "Old Ring" });
+  // With its key left out an item reads as its name does once replaced, in
+  // every language, as one whose name no longer matches its key does.
+  const [ring] = sentTo("saving_throw", made("Half-Ogre")[0][2], ["Half-Ogre"]);
+  assert.deepEqual(ring.parts.save, { say: "used_again", from: { kind: "item", name: "Someone unseen's Ring" }, who: ARIA_STRUCK });
+  // A key that names no hidden creature stays, and a roll that names none is
+  // sent as it was stored.
+  const potion = worldSite("consumables.ts, a potion of poison drunk")[2];
+  const kept = { roll: { id: "r", kind: "saving_throw", detail: rollSentence({ parts: potion }), attacker: null, parts: potion } };
+  assert.equal(hideNames(kept, ["Half-Ogre"], { ids: other, reword: seatSentences }), kept);
+  const [beside] = sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed(POTION), { named: true, notes: [{ typed: "Half-Ogre's doing" }] })), ["Half-Ogre"]);
+  assert.deepEqual(beside.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+  assert.equal(rollWords(fr, beside.parts), "Aria : jet de sauvegarde de CON contre Potion toxique (someone unseen's doing)");
+  // The engine's own ids are no name, and stay whatever a creature is
+  // called: what a save is against where the engine names it, an ability, a
+  // skill and a condition.
+  const [cold] = sentTo("saving_throw", worldSite("hazard-tools.ts, the cold, hour by hour")[2], ["The Cold", "Con"]);
+  assert.equal(cold.parts.save.from.key, "the_cold");
+  assert.equal(cold.parts.used.key, "con");
+  assert.equal(cold.detail, "Aria: CON save vs the cold, hour 3");
+  const [madness] = sentTo("saving_throw", worldSite("afflictions.ts, a madness resisted")[2], ["Madness", "Wis"]);
+  assert.equal(madness.parts.save.from.key, "madness");
+  assert.equal(madness.parts.used.key, "wis");
+  assert.equal(madness.detail, "Aria: WIS save against madness");
+  const [copy] = sentTo("skill_check", worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2], ["Arcana"]);
+  assert.equal(copy.parts.used.key, "arcana");
+  assert.equal(copy.parts.check.from.key, "fireball");
+  assert.equal(copy.detail, "arcana, to copy Fireball from a scroll into the spellbook");
+  const [haggle] = sentTo("skill_check", worldSite("shop-tools.ts, a haggle by persuasion")[2], ["Persuasion"]);
+  assert.equal(haggle.parts.used.key, "persuasion");
+  const [feared] = sentTo("saving_throw", characterSave("wis", saveSaid("end", conditionUsed("frightened"))), ["Frightened", "Wis"]);
+  assert.deepEqual(feared.parts.save.from, { kind: "condition", key: "frightened", name: "frightened" });
+  assert.equal(feared.parts.used.key, "wis");
+});
+
+test("with more than one creature kept from the table no key carries the name the other left in it, and a key is left out of what a roll was made with or is against and nowhere else", () => {
+  // Each: the creatures hidden, a thing named for them, and its name as a
+  // seat reads it where it opens the words. With two hidden, the replacement
+  // rewrote one name in the key and left the other: "Goblin Half-Ogre Totem"
+  // went out as "Someone unseen half ogre totem", and "Ogre-Mage's Staff"
+  // with an Ogre hidden too as "Someone unseen mage s staff". The last is
+  // one name with a bonus in it, which an item's row key leaves out.
+  const HIDDEN = [
+    [["Goblin", "Half-Ogre"], "Goblin Half-Ogre Totem", "Someone unseen someone unseen Totem"],
+    [["Bandit", "Will-o'-Wisp"], "Bandit's Will-o'-Wisp Lantern", "Someone unseen's someone unseen Lantern"],
+    [["Ogre", "Ogre-Mage"], "Ogre-Mage's Staff", "Someone unseen's Staff"],
+    [["Fang", "Mr. Fang"], "Mr. Fang's Tooth", "Someone unseen's Tooth"],
+    [["Imp +1"], "Imp +1's Ring", "Someone unseen's Ring"],
+  ];
+  // No word of a hidden name is left in what is sent, in a key or anywhere.
+  const WORDS = /(?<![a-z0-9])(?:goblin|half ogre|ogre|mage|bandit|wisp|fang|imp)(?![a-z0-9])/;
+  const orc = foeTarget({ id: "orc-1", displayName: "Orc" });
+  for (const [hidden, thing, opening] of HIDDEN) {
+    // The names as a seat's delivery orders them: the longest first.
+    const names = namesToHide(hidden, ["Aria", "Orc"]);
+    assert.deepEqual([...names].sort(), [...hidden].sort(), thing);
+    assert.ok(names.every((name, at) => at === 0 || names[at - 1].length >= name.length), thing);
+    const within = `${opening.charAt(0).toLowerCase()}${opening.slice(1)}`;
+    const rolls = [
+      // Each with the name as it is sent, and the sentence a seat reads.
+      ["an item used past its count", "saving_throw", worldSave("con", saveSaid("used_again", itemUsed({ name: thing }), { named: true })), opening, `Aria: ${opening} used again before a long rest, Constitution save`],
+      ["a potion's save", "saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: thing }), { named: true })), within, `Aria: CON save vs ${within}`],
+      ["a scroll's spell", "ability_check", worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: thing }), ARIA_STRUCK), within, `Aria: reading a scroll of ${within}`],
+      ["a cast's spell", "damage", castParts(thing, orc), opening, `${opening} vs Orc`],
+    ];
+    for (const [what, kind, parts, name, seen] of rolls) {
+      assert.equal(typeof namedBy(parts).key, "string", `${what}, ${thing}`);
+      for (const sent of sentTo(kind, parts, names)) {
+        assert.deepEqual(namedBy(sent.parts), { kind: namedBy(parts).kind, name }, `${what}, ${thing}`);
+        const json = JSON.stringify(sent).toLowerCase();
+        for (const creature of hidden) {
+          assert.equal(json.includes(creature.toLowerCase()), false, `${what}, ${thing}: ${creature} rode on`);
+          assert.equal(json.includes(textKey(creature)), false, `${what}, ${thing}: ${creature} rode on in a key`);
+        }
+        assert.equal(WORDS.test(json), false, `${what}, ${thing}: a word of a hidden name rode on`);
+        assert.equal(sent.detail, seen, `${what}, ${thing}`);
+        assert.equal(sent.detail, hideNames({ detail: rollSentence({ parts }) }, names).detail, `${what}, ${thing}`);
+        // The creature the table sees, whom the cast is against, is still named.
+        assert.equal(sent.parts.targets?.[0].name, kind === "damage" ? "Orc" : undefined, `${what}, ${thing}`);
+      }
+    }
+  }
+  // The bonus is no part of an item's row, so the stored key does not hold
+  // the whole name; the name beside it does, and the key goes with it.
+  assert.equal(itemUsed({ name: "Imp +1's Ring" }).key, "imp s ring");
+  assert.equal(textKey("Imp +1"), "imp +1");
+  // A line carried under another name than a row named for a creature with
+  // a bonus: the key alone names it, sign and all, and is left out. A key
+  // that only looks like it, with no sign, names nobody and stays.
+  const signed = sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Old Lantern", srdName: "Will-o'-Wisp +1 Lantern" }), { named: true })), ["Will-o'-Wisp +1"]);
+  for (const sent of signed) {
+    assert.deepEqual(sent.parts.save.from, { kind: "item", name: "Old Lantern" });
+    assert.equal(sent.detail, "Aria: CON save vs Old Lantern");
+  }
+  const unsigned = worldSave("con", saveSaid("vs", itemUsed({ name: "Old Lantern", srdName: "Will o Wisp 1 Lantern" }), { named: true }));
+  for (const sent of sentTo("saving_throw", unsigned, ["Will-o'-Wisp +1"])) {
+    assert.equal(sent.parts.save.from.key, "will o wisp 1 lantern");
+  }
+  // A roll and its card as one payload, sent with these names hidden.
+  const payload = (parts) => {
+    const detail = rollSentence({ parts });
+    return { roll: { id: "r", kind: "saving_throw", detail, attacker: null, parts }, pending: { kind: "saving_throw", detail, reason: detail, parts: wordParts(parts) } };
+  };
+  const through = (parts, names) => {
+    const kept = payload(parts);
+    return [kept, hideNames(kept, names, { ids: NO_ONE, reword: seatSentences })];
+  };
+  const versus = (item) => worldSave("con", saveSaid("vs", itemUsed(item), { named: true }));
+  // Whole words only, in a key as in a name: with a "Rat" hidden a "Pirate's
+  // Hat" keeps its key, and the payload comes back as the same object.
+  const [hat, hatSent] = through(versus({ name: "Pirate's Hat" }), ["Rat"]);
+  assert.equal(hatSent, hat);
+  assert.equal(hat.roll.parts.save.from.key, "pirate s hat");
+  // A hidden name with a sign in it is read as it is written, never as a
+  // pattern: it does not throw, an "AAB Ring" is not an "A+B" one and comes
+  // back as the same object, and the thing that is named for it is hidden.
+  const signs = namesToHide(["A+B"], ["Aria"]);
+  assert.deepEqual(signs, ["A+B"]);
+  const [aab, aabSent] = through(versus({ name: "AAB Ring" }), signs);
+  assert.equal(aabSent, aab);
+  assert.equal(aab.roll.parts.save.from.key, "aab ring");
+  const [, own] = through(versus({ name: "A+B Ring" }), signs);
+  assert.deepEqual(own.roll.parts.save.from, { kind: "item", name: "someone unseen Ring" });
+  assert.equal(own.roll.detail, "Aria: CON save vs someone unseen Ring");
+  // A hidden name with no letters has no key of its own to look for: every
+  // key stays as it is.
+  const marks = namesToHide(["???"], ["Aria"]);
+  assert.deepEqual(marks, ["???"]);
+  assert.equal(textKey("???"), "");
+  for (const parts of [versus(POTION), worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Fireball" }), ARIA_STRUCK), versus({ name: "Old Ring", srdName: "Ring of X-ray Vision" })]) {
+    const [kept, sent] = through(parts, marks);
+    assert.equal(sent, kept);
+    assert.equal(typeof namedBy(kept.roll.parts).key, "string");
+  }
+  // Only what a roll was made with or is against loses a key: an object that
+  // says its kind, under `used` or under the `from` of a save or a check
+  // that says how it is said. Any other object keeps the fields it has, each
+  // read as text: a picture's, a `from` that is no roll's, a `save` and a
+  // `check` with no sentence, a target, a note, and something under `used`
+  // that says no kind.
+  const ring = { kind: "item", key: "half ogre s ring", name: "Half-Ogre's Ring" };
+  const seenRing = { kind: "item", key: "half ogre s ring", name: "Someone unseen's Ring" };
+  const elsewhere = {
+    icon: ring,
+    from: ring,
+    save: { from: ring },
+    check: { from: ring },
+    used: { key: "half ogre s ring", name: "Half-Ogre's Ring" },
+    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "Half-Ogre's door", key: "half ogre s door" }],
+    notes: [{ typed: "Half-Ogre's soot", key: "half ogre s soot" }, { engine: "hurt", key: "half ogre" }],
+    said: { save: { say: "vs", from: ring }, check: { say: "named", from: ring }, used: ring },
+  };
+  assert.deepEqual(hideNames(elsewhere, ["Half-Ogre"], { ids: NO_ONE, reword: seatSentences }), {
+    icon: seenRing,
+    from: seenRing,
+    save: { from: seenRing },
+    check: { from: seenRing },
+    used: { key: "half ogre s ring", name: "Someone unseen's Ring" },
+    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "Someone unseen's door", key: "half ogre s door" }],
+    notes: [{ typed: "someone unseen's soot", key: "half ogre s soot" }, { engine: "hurt", key: "half ogre" }],
+    // Beside them, the three places a key is left out of.
+    said: { save: { say: "vs", from: { kind: "item", name: "someone unseen's Ring" } }, check: { say: "named", from: { kind: "item", name: "Someone unseen's Ring" } }, used: { kind: "item", name: "Someone unseen's Ring" } },
+  });
+  // The engine's own ids keep their keys with several names hidden, one of
+  // them an id's own word, and a roll that names none of them comes back as
+  // the same object.
+  const several = namesToHide(["Goblin", "Half-Ogre", "The Cold", "Con", "Arcana"], ["Aria"]);
+  const [cold] = sentTo("saving_throw", worldSite("hazard-tools.ts, the cold, hour by hour")[2], several);
+  assert.equal(cold.parts.save.from.key, "the_cold");
+  assert.equal(cold.parts.used.key, "con");
+  assert.equal(cold.detail, "Aria: CON save vs the cold, hour 3");
+  const [copy] = sentTo("skill_check", worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2], several);
+  assert.equal(copy.parts.used.key, "arcana");
+  assert.equal(copy.parts.check.from.key, "fireball");
+  const [potion, potionSent] = through(worldSite("consumables.ts, a potion of poison drunk")[2], namesToHide(["Goblin", "Half-Ogre"], ["Aria"]));
+  assert.equal(potionSent, potion);
+  assert.deepEqual(potion.roll.parts.save.from, { kind: "item", key: "potion of poison", name: "Potion of Poison" });
+});
+
+test("a carried action's key stays though its carrier's name was replaced, so a beast form's and a pet's attack still read by the attack's own name; every other key goes with a name that was replaced, whatever language it names the creature in", () => {
+  // A natural attack is carried under its creature's name too ("Wolf Bite",
+  // "Rex's Bite"), and keyed by the attack alone ("bite"). With the wolf or
+  // the pet kept from the table, the carrier's name is replaced and the key
+  // says nothing of it: left in, a French seat still reads the attack in
+  // French. Each roll with what a seat is sent of it, its sentence, and its
+  // French words with nobody hidden and with the carrier hidden.
+  assert.equal(contentName("actions", "Bite", "fr"), "Morsure");
+  const CARRIED = [
+    ["a beast form's attack", "attack", swingParts(beastBite, foeTarget(GOBLIN)), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite vs Goblin", "Wolf Morsure c/ Goblin", "Someone unseen Morsure c/ Goblin"],
+    ["the same as its site's own parts", "attack", strikeParts(actionUsed(bite, "Wolf Bite"), foeTarget(GOBLIN)), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite vs Goblin", "Wolf Morsure c/ Goblin", "Someone unseen Morsure c/ Goblin"],
+    ["what a beast form's hit goes on to deal", "damage", strikeParts(swingUsed(beastBite), foeTarget(GOBLIN), [riderNote("poison")]), ["Wolf"], "Someone unseen Bite", "Someone unseen Bite (poison) vs Goblin", "Wolf Morsure (poison) c/ Goblin", "Someone unseen Morsure (poison) c/ Goblin"],
+    ["what a pet's hit goes on to deal", "damage", strikeParts(actionUsed(bite, "Rex's Bite"), foeTarget(GOBLIN), [riderNote("poison")]), ["Rex"], "Someone unseen's Bite", "Someone unseen's Bite (poison) vs Goblin", "Rex's Morsure (poison) c/ Goblin", "Someone unseen's Morsure (poison) c/ Goblin"],
+    // The save such a hit forces (natural-onhit.ts), as its rows above say
+    // it: the name stands in the middle of the words there.
+    ["the save a beast form's hit forces", "saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Wolf Bite"))), ["Wolf"], "someone unseen Bite", "Goblin: CON save vs someone unseen Bite", "Goblin : jet de sauvegarde de CON contre Wolf Morsure", "Goblin : jet de sauvegarde de CON contre someone unseen Morsure"],
+    ["the save a pet's hit forces", "saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Rex's Bite"))), ["Rex"], "someone unseen's Bite", "Goblin: CON save vs someone unseen's Bite", "Goblin : jet de sauvegarde de CON contre Rex's Morsure", "Goblin : jet de sauvegarde de CON contre someone unseen's Morsure"],
+  ];
+  for (const [what, kind, parts, names, name, seen, french, frenchSeen] of CARRIED) {
+    assert.deepEqual({ kind: namedBy(parts).kind, key: namedBy(parts).key }, { kind: "action", key: "bite" }, what);
+    assert.equal(rollWords(fr, parts), french, what);
+    const [roll, card] = sentTo(kind, parts, names);
+    for (const sent of [roll, card]) {
+      // Sent with its key, under the name as it reads replaced.
+      assert.deepEqual(namedBy(sent.parts), { kind: "action", key: "bite", name }, what);
+      assert.equal(sent.detail, seen, what);
+      assert.equal(sent.detail, hideNames({ detail: rollSentence({ parts }) }, names).detail, what);
+      assert.equal(rollWords(fr, sent.parts), frenchSeen, what);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes(names[0].toLowerCase()), false, what);
+    }
+    // Beside what the roll says with nobody hidden, the carrier's name is
+    // all that changed: in the name, and nowhere else in its parts.
+    const renamed = (made) => JSON.parse(JSON.stringify(made).replace(JSON.stringify(namedBy(parts).name), JSON.stringify(name)));
+    assert.deepEqual(roll.parts, renamed(parts), what);
+    assert.deepEqual(card.parts, renamed(wordParts(parts)), what);
+    // And the French words differ by the carrier alone: the attack's name
+    // is the same French one.
+    const carrier = name.replace(/('s)? Bite$/, "");
+    assert.equal(frenchSeen, french.replace(/Wolf|Rex/, carrier), what);
+    assert.ok(frenchSeen.includes("Morsure"), what);
+  }
+  // A line carried under a hidden creature's name loses its key with the
+  // name, though the key is a published row's and says nothing of the
+  // creature: only a carried action's key outlives its name. It is shown as
+  // written either way, since the name it is carried under is not its row's.
+  const borrowed = worldSave("con", saveSaid("used_again", itemUsed({ name: "Bandit's Ring", srdName: "Ring of X-ray Vision" }), { named: true }));
+  assert.deepEqual(namedBy(borrowed), { kind: "item", key: "ring of x ray vision", name: "Bandit's Ring" });
+  assert.equal(rollWords(fr, borrowed), "Aria : Bandit's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
+  for (const sent of sentTo("saving_throw", borrowed, ["Bandit"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "item", name: "Someone unseen's Ring" });
+    assert.equal(sent.detail, "Aria: Someone unseen's Ring used again before a long rest, Constitution save");
+    assert.equal(rollWords(fr, sent.parts), "Aria : Someone unseen's Ring, nouvel usage avant un repos long, jet de sauvegarde de Constitution");
+    assert.equal(JSON.stringify(sent).toLowerCase().includes("bandit"), false);
+  }
+  // A line's key is the row it is, which may name the creature in another
+  // language than the name carried: an item under its official French name
+  // is keyed by its English row (src/lib/srd/item-row.ts rowName), and so is
+  // one with a row named beside it. With the creature hidden under its
+  // French or Italian name, the name is replaced and the English key, which
+  // no word test could match, goes with it.
+  for (const [line, hidden, key] of [
+    [{ name: "Cape de la chauve-souris" }, "Chauve-souris", "cloak of the bat"],
+    [{ name: "Mantello del pipistrello", srdName: "Cloak of the Bat" }, "Pipistrello", "cloak of the bat"],
+  ]) {
+    const translated = worldSave("con", saveSaid("vs", itemUsed(line), { named: true }));
+    assert.equal(namedBy(translated).key, key, line.name);
+    for (const sent of sentTo("saving_throw", translated, [hidden])) {
+      assert.equal("key" in namedBy(sent.parts), false, line.name);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes("bat"), false, line.name);
+      assert.equal(JSON.stringify(sent).toLowerCase().includes(hidden.toLowerCase()), false, line.name);
+    }
+  }
+  // So does a key without the bonus its name has: the ring of an "Imp +1",
+  // keyed "imp s ring". And a carried action's key goes where it holds a
+  // word of the hidden name: the Bite of a pet called "Bite Fiend", whose
+  // key is a word of its name, and an attack of several words of which one
+  // is the creature's ("Half-Ogre Slam", keyed "ogre slam").
+  for (const sent of sentTo("saving_throw", worldSave("con", saveSaid("vs", itemUsed({ name: "Imp +1's Ring" }), { named: true })), ["Imp +1"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "item", name: "someone unseen's Ring" });
+    assert.equal(sent.detail, "Aria: CON save vs someone unseen's Ring");
+    assert.equal(/(?<![a-z0-9])imp(?![a-z0-9])/.test(JSON.stringify(sent).toLowerCase()), false);
+  }
+  const fiend = strikeParts(actionUsed(bite, "Bite Fiend's Bite"), foeTarget(GOBLIN), [riderNote("poison")]);
+  assert.deepEqual(namedBy(fiend), { kind: "action", key: "bite", name: "Bite Fiend's Bite" });
+  assert.equal(rollWords(fr, fiend), "Bite Fiend's Morsure (poison) c/ Goblin");
+  for (const sent of sentTo("damage", fiend, ["Bite Fiend"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "Someone unseen's Bite" });
+    assert.equal(sent.detail, "Someone unseen's Bite (poison) vs Goblin");
+    // With no key the attack is shown as written.
+    assert.equal(rollWords(fr, sent.parts), "Someone unseen's Bite (poison) c/ Goblin");
+  }
+  for (const sent of sentTo("saving_throw", creatureSave("con", saveSaid("vs", actionUsed(wolfBite, "Bite Fiend's Bite"))), ["Bite Fiend"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "someone unseen's Bite" });
+    assert.equal(sent.detail, "Goblin: CON save vs someone unseen's Bite");
+  }
+  const slam = strikeParts(actionUsed({ name: "Ogre Slam" }, "Half-Ogre Slam"), foeTarget(GOBLIN));
+  assert.deepEqual(namedBy(slam), { kind: "action", key: "ogre slam", name: "Half-Ogre Slam" });
+  for (const sent of sentTo("damage", slam, ["Half-Ogre"])) {
+    assert.deepEqual(namedBy(sent.parts), { kind: "action", name: "Someone unseen Slam" });
+    assert.equal(sent.detail, "Someone unseen Slam vs Goblin");
+    assert.equal(/(?<![a-z0-9])ogre(?![a-z0-9])/.test(JSON.stringify(sent).toLowerCase()), false);
+  }
+  // A hidden name with no letters has an empty key, which is no name to
+  // look for: a key with a sign in it, and an empty one, would each hold
+  // "nothing" between two of their characters. A spell "Fire Bolt +1" and
+  // an item with no name keep their keys, and come back as the same object.
+  const marks = namesToHide(["???"], ["Aria"]);
+  assert.deepEqual(marks.map(textKey), [""]);
+  const nameless = itemUsed({ name: "" });
+  assert.deepEqual(nameless, { kind: "item", key: "", name: "" });
+  assert.deepEqual(spellUsed("Fire Bolt +1"), { kind: "spell", key: "fire bolt +1", name: "Fire Bolt +1" });
+  const UNMARKED = [
+    ["damage", castParts("Fire Bolt +1", foeTarget(GOBLIN))],
+    ["ability_check", worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: "Fire Bolt +1" }), ARIA_STRUCK)],
+    ["saving_throw", creatureSave("dex", saveSaid("against", "Fire Bolt +1"))],
+    ["saving_throw", worldSave("con", saveSaid("vs", nameless, { named: true }))],
+    ["damage", castParts(nameless, foeTarget(GOBLIN))],
+  ];
+  for (const [kind, parts] of UNMARKED) {
+    const detail = rollSentence({ parts });
+    const kept = { roll: { id: "r", kind, detail, attacker: null, parts }, pending: { kind, detail, reason: detail, parts: wordParts(parts) } };
+    assert.equal(hideNames(kept, marks, { ids: NO_ONE, reword: seatSentences }), kept, detail);
+    assert.equal(typeof namedBy(kept.roll.parts).key, "string", detail);
+  }
+  // Beside another creature the same holds: only the key that names it goes.
+  const [bolt] = sentTo("damage", castParts("Fire Bolt +1", foeTarget(GOBLIN)), namesToHide(["???", "Bandit"], ["Aria"]));
+  assert.deepEqual(bolt.parts.used, { kind: "spell", key: "fire bolt +1", name: "Fire Bolt +1" });
+});
+
+test("the waiting card of a save and of a check the world asks for is sent the fields that make its words, the number its sentence counts and the one to reach among them", () => {
+  // A poison's save turn by turn: what it resists stays on the server until
+  // the roll lands, and the turn it counts is sent.
+  const round = worldSite("affliction-poisons.ts, a poison's save turn by turn")[2];
+  assert.equal(round.resists, "poison");
+  const sent = wordParts(round);
+  assert.deepEqual(sent, { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "at_round", from: { kind: "item", name: "Burnt Othur Fumes" }, who: { kind: "sheet", name: "Aria" }, at: 2 }, worded: WORLD_WORDS_VERSION });
+  const pending = { kind: "saving_throw", detail: rollSentence({ parts: round }), reason: rollSentence({ parts: round }), parts: sent };
+  assert.equal(pendingWords(en, pending), "Aria: CON save vs Burnt Othur Fumes, round 2");
+  assert.equal(pendingWords(fr, pending), "Aria : jet de sauvegarde de CON contre Burnt Othur Fumes, round 2");
+  assert.equal(pendingWords(es, pending), "Aria: salvación de CON contra Burnt Othur Fumes, asalto 2");
+  // Its reason is its words again, not shown under a title that says them.
+  assert.equal(pendingReason(fr, pending, true), "");
+  assert.equal(cardReason({ kind: "saving_throw", parts: round }), "Aria: CON save vs Burnt Othur Fumes, round 2");
+  // The hour of the weather's, with the engine's name by its id.
+  const cold = worldSite("hazard-tools.ts, the cold, hour by hour")[2];
+  assert.deepEqual(wordParts(cold), { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "at_hour", from: { kind: "effect", key: "the_cold", name: "the cold" }, who: { kind: "sheet", name: "Aria" }, at: 3 }, worded: WORLD_WORDS_VERSION });
+  assert.equal(pendingWords(fr, { kind: "saving_throw", detail: rollSentence({ parts: cold }), reason: "", parts: wordParts(cold) }), "Aria : jet de sauvegarde de CON contre le froid, heure 3");
+  // The number to reach, and the creature that rolls by name only.
+  const wound = worldSite("sword-wounding.ts, a creature bleeding from a Sword of Wounding")[2];
+  assert.deepEqual(wordParts(wound), { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "vs_dc", from: { kind: "item", key: "sword of wounding", name: "Sword of Wounding" }, who: { kind: "enemy", name: "Goblin" }, dc: 15 }, worded: WORLD_WORDS_VERSION });
+  assert.equal(JSON.stringify(wordParts(wound)).includes("a-goblin"), false);
+  assert.equal(rollWords(fr, wordParts(wound)), "Goblin : jet de sauvegarde de CON contre Épée mordante (DD 15)");
+  // A check's: the item by its key, so the card reads its French name.
+  const amulet = worldSite("item-use.ts, the check an item's spell waits on")[2];
+  const dealt = wordParts(amulet);
+  assert.deepEqual(dealt, { used: { kind: "ability", key: "int", name: "Intelligence" }, check: { say: "item_check", from: { kind: "item", key: "amulet of the planes", name: "Amulet of the Planes" }, who: { kind: "sheet", name: "Aria" } }, worded: WORLD_WORDS_VERSION });
+  const waiting = { kind: "ability_check", detail: rollSentence({ parts: amulet }), reason: rollSentence({ parts: amulet }), parts: dealt };
+  assert.equal(pendingWords(en, waiting), "Aria: Amulet of the Planes, Intelligence check");
+  assert.equal(pendingWords(fr, waiting), "Aria : Amulette des plans, test de Intelligence");
+  assert.equal(pendingReason(fr, waiting, true), "");
+  assert.equal(cardReason({ kind: "ability_check", parts: amulet }), "Aria: Amulet of the Planes, Intelligence check");
+  // A haggle's, and a copy's, which names nobody.
+  const haggle = worldSite("shop-tools.ts, a haggle by deception")[2];
+  assert.deepEqual(wordParts(haggle), { used: { kind: "skill", key: "deception", name: "Deception" }, check: { say: "haggle", from: { kind: "effect", name: "The Gilded Anvil" }, who: { kind: "sheet", name: "Aria" } }, worded: WORLD_WORDS_VERSION });
+  const copy = worldSite("scroll-copy.ts, a scroll copied into the spellbook")[2];
+  assert.deepEqual(wordParts(copy), copy);
+  assert.equal(pendingWords(fr, { kind: "skill_check", detail: rollSentence({ parts: copy }), reason: "", parts: wordParts(copy) }), "Arcanes, pour copier Boule de feu d’un parchemin dans le grimoire");
+  // A save of the third version is sent the same way, and a potion's, by
+  // its key.
+  const venom = worldSite("affliction-poisons.ts, a poison's first save")[2];
+  assert.deepEqual(wordParts(venom), { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "vs", from: { kind: "item", name: "Serpent Venom" }, who: { kind: "sheet", name: "Aria" } }, worded: CAST_WORDS_VERSION });
+  const potion = worldSite("consumables.ts, a potion of poison drunk")[2];
+  assert.deepEqual(wordParts(potion), { used: { kind: "ability", key: "con", name: "Constitution" }, save: { say: "vs", from: { kind: "item", key: "potion of poison", name: "Potion of Poison" }, who: { kind: "sheet", name: "Aria" } }, worded: WORLD_WORDS_VERSION });
+  // The card and the landed roll are worded from the same fields.
+  for (const [site, , made] of WORLD_SITES) {
+    for (const t of [en, fr, es]) {
+      assert.equal(rollWords(t, wordParts(atDoor(made, true))), rollWords(t, atDoor(made, true)), site);
+    }
+  }
+});
+
+test("the family's sentences differ from the old ones in one way: a sentence made from parts is whole, where the door of the clock's saves and the creature's kept 200 characters of the old one", () => {
+  const long = "A fever of a table's own with a long name ".repeat(5).trim();
+  assert.ok(long.length > 200);
+  // The clock's and an affliction's door (between-io.ts characterSave).
+  const caught = worldSave("con", saveSaid("vs", diseaseUsed({ name: long }), { named: true }), "disease");
+  const before = `${"Aria"}: CON save vs ${long}`;
+  assert.equal(rollSentence({ parts: caught }), before);
+  assert.equal(kept200(before).length, 200);
+  assert.notEqual(rollSentence({ parts: caught }), kept200(before));
+  assert.ok(rollSentence({ parts: caught }).startsWith(kept200(before)));
+  const strained = worldSave("con", saveSaid("used_again", itemUsed({ name: long }), { named: true }));
+  assert.equal(rollSentence({ parts: strained }), `${"Aria"}: ${long} used again before a long rest, ${ABILITY_NAMES.con} save`);
+  assert.notEqual(rollSentence({ parts: strained }), kept200(`${"Aria"}: ${long} used again before a long rest, ${ABILITY_NAMES.con} save`));
+  // The creature's door (forced-save.ts rollEnemySave).
+  const flash = creatureSave("con", saveSaid("flash", itemUsed({ name: long })));
+  assert.equal(rollSentence({ parts: flash }), `${"Goblin"}: Constitution save against ${long}'s flash`);
+  assert.notEqual(rollSentence({ parts: flash }), kept200(`${"Goblin"}: Constitution save against ${long}'s flash`));
+  // The family's other doors cut nothing, so there the whole sentence is the
+  // old one too: a potion's save, an item's check, a scroll's and a haggle.
+  assert.equal(rollSentence({ parts: worldSave("con", saveSaid("at_turn", itemUsed({ name: long }), { named: true, at: 2 })) }), `${"Aria"}: CON save vs ${long}, turn ${2}`);
+  assert.equal(rollSentence({ parts: worldCheck({ ability: "int" }, checkSaid("item_check", { from: itemUsed({ name: long }), named: true })) }), `${"Aria"}: ${long}, ${ABILITY_NAMES.int} check`);
+  assert.equal(rollSentence({ parts: worldCheck({ ability: "int" }, checkSaid("read_scroll", { from: long }), ARIA_STRUCK) }), `${"Aria"}: reading a scroll of ${long}`);
+  assert.equal(rollSentence({ parts: worldCheck({ skill: "persuasion" }, checkSaid("haggle", { from: namedUsed(long) }), ARIA_STRUCK) }), `${"Aria"}: haggling at ${long} (${HAGGLE_LABEL.persuasion})`);
+  // No row above is that long, so each reads as its table read it.
+  for (const [site, was, parts] of WORLD_SITES) {
+    assert.ok(rollSentence({ parts }).length <= 200, site);
+    assert.equal(kept200(was), was, site);
+  }
 });
 
 console.log(`\n${passed} roll words tests passed`);
