@@ -12,6 +12,8 @@ import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { gearKit, profs } from "./lib/enforce-equipment.mjs";
+import { openBuilder } from "./lib/enforce-builder.mjs";
+import { PORTRAIT } from "./lib/enforce-creation.mjs";
 
 const { test, finish } = suite("test-enforce-workshop-species");
 const { raceMechanicsOf } = await import("../src/lib/workshop/catalog-mechanics.ts");
@@ -215,6 +217,34 @@ await test("A workshop species started from a published race is that race for a 
     { stonefolk: meets(stonefolk, "Dwarf"), old: meets(oldStonefolk, "Dwarf"), smallkinHalfling: meets(smallkin, "Halfling"), smallkinDwarf: meets(smallkin, "Dwarf"), plainsfolk: meets(plainsfolk, "Dwarf") },
     { stonefolk: true, old: true, smallkinHalfling: true, smallkinDwarf: false, plainsfolk: false },
   );
+});
+
+// A species given the variant human's feat: the builder offers the feat
+// picker, asks for the feat before it finishes, and the server keeps the
+// feat. Only the variant human's own id counted before, so the picker never
+// showed and a feat sent for the species was refused as one too many.
+await test("A workshop species with the Feat trait starts with a feat of its player's choice, as the variant human does.", async () => {
+  const { racialFeatCount } = await import("../src/lib/srd/race-id.ts");
+  const human = { asi: [{ attributes: ["Strength"], value: 1 }, { attributes: ["Dexterity"], value: 1 }], speed: { walk: 30 }, size: "Medium", languages: ["Common"] };
+  const gifted = await brew("Giftkin", { ...human, traits: "**_Feat._** You gain one feat of your choice." });
+  const copied = await brew("Copykin", { ...human, traits: "One feat of your choice (pick it in the feats section)\nOne skill proficiency of your choice" });
+  const feathered = await brew("Owlkin", { ...human, traits: "**_Silent Feathers._** You have proficiency in Stealth." });
+  assert.deepEqual(
+    { gifted: racialFeatCount(gifted.id), copied: racialFeatCount(copied.id), feathered: racialFeatCount(feathered.id), plainsfolk: racialFeatCount(plainsfolk.id) },
+    { gifted: 1, copied: 1, feathered: 0, plainsfolk: 0 },
+  );
+  const builder = await openBuilder();
+  const [race] = packRaceOptions([{ slug: gifted.id, name: "Giftkin", documentSlug: "homebrew", document: "Homebrew", data: gifted.data }], [gifted.id]);
+  const fighter = { race, class: "fighter", background: "soldier", chosenSkills: ["acrobatics", "perception"], stylePicks: ["defense"] };
+  assert.notEqual(builder.build(fighter).blocker, null, "the builder finished a Giftkin with no feat picked");
+  const made = builder.build({ ...fighter, feats: ["Alert"] });
+  assert.equal(made.blocker, null, made.blocker?.message);
+  world.signIn(world.owner);
+  const library = await world.route("characters");
+  const response = await library.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ level: 1, sheet: { ...made.sheet, portrait: PORTRAIT } }) }));
+  const body = await response.json();
+  assert.equal(response.status, 201, JSON.stringify(body.problems ?? body.error));
+  assert.deepEqual(body.character.sheet.feats, ["Alert"]);
 });
 
 await test("A content-pack species is the size its text says (Tome of Heroes' Derro: \"Your size is Small.\").", async () => {
