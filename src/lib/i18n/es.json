@@ -4394,6 +4394,9 @@
     "waiting on {name}'s player": "esperando al jugador de {name}",
     "That did not work.": "Eso no funcionó.",
     "The adventure is underway.": "La aventura está en marcha.",
+    "The story so far": "La historia hasta ahora",
+    "Chapter {n} is being played now.": "El capítulo {n} se está jugando ahora.",
+    "Every chapter stays in the Story tab.": "Todos los capítulos siguen en la pestaña Historia.",
     "Pick a hero to step into the scene. The GM writes them in.": "Elige un héroe para entrar en escena. El GM lo incorpora al relato.",
     "{name} has fallen": "{name} ha caído",
     "Bring in a new hero": "Incorporar un héroe nuevo",
@@ -13160,6 +13163,10 @@
     "{count} planned ally\u0000{count} planned allies": [
       "{count} aliado previsto",
       "{count} aliados previstos"
+    ],
+    "{count} earlier chapter is left out here. Every chapter stays in the Story tab.\u0000{count} earlier chapters are left out here. Every chapter stays in the Story tab.": [
+      "{count} capítulo anterior no aparece aquí. Todos los capítulos siguen en la pestaña Historia.",
+      "{count} capítulos anteriores no aparecen aquí. Todos los capítulos siguen en la pestaña Historia."
     ],
     "A restock refills this shelf every {count} day; what the party sold the keeper stays.\u0000A restock refills this shelf every {count} days; what the party sold the keeper stays.": [
       "Un reabastecimiento rellena esta estantería cada {count} día; lo que el grupo vendió al dueño se queda.",

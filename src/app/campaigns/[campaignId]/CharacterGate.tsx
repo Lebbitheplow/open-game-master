@@ -5,21 +5,27 @@ import { useId, useState } from "react";
 import { useT } from "@/lib/locale";
 import { HeroRoutes } from "@/app/campaigns/[campaignId]/HeroRoutes";
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
+import { StorySoFar } from "@/app/campaigns/[campaignId]/StorySoFar";
 
 // Replaces the composer for a member who joined an active campaign but has
 // no character yet: the same three ways to a hero as the lobby, so a friend
 // who joined mid-game can take a ready-made one and be in the scene in a
-// minute. The DM is told to write the newcomer in either way.
+// minute. The DM is told to write the newcomer in either way. The story so
+// far sits above the three ways: the newcomer was not there for it, and what
+// has happened is what they pick or build a hero for.
 export function CharacterGate({ campaignId }: { campaignId: string }) {
   const t = useT();
   return (
-    <div className="border-t border-stone-800 p-4">
+    // Taller than the column on a phone once the story is in it: it scrolls
+    // rather than push the last way to a hero under the bottom bar.
+    <div className="min-h-0 overflow-y-auto border-t border-stone-800 p-4">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-xl border border-amber-900/60 bg-amber-950/20 px-4 py-4 text-center">
         <UserPlus className="size-6 text-amber-300" />
         <div>
           <p className="font-serif text-base text-stone-100">{t("The adventure is underway.")}</p>
           <p className="mt-1 text-sm text-stone-400">{t("Pick a hero to step into the scene. The GM writes them in.")}</p>
         </div>
+        <StorySoFar campaignId={campaignId} />
         <HeroRoutes campaignId={campaignId} className="w-full text-left" />
       </div>
     </div>
