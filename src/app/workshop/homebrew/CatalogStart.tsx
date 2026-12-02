@@ -42,7 +42,10 @@ export function CatalogStart({
   const [classSlug, setClassSlug] = useState<string>(kind === "archetype" && scope.class ? scope.class : "fighter");
   // mechanics=1: the row comes with what the engine runs for it, so the copy
   // starts with that and not only the words (catalog-mechanics.ts).
-  const extra: Record<string, string> = kind === "archetype" ? { class: classSlug, mechanics: "1" } : { ...scope, mechanics: "1" };
+  // anyClass=1: the class chosen here is the list to browse; words typed
+  // find a subclass of any class, and its row says whose it is. An older
+  // host reads no such word and answers for the chosen class, as before.
+  const extra: Record<string, string> = kind === "archetype" ? { class: classSlug, mechanics: "1", anyClass: "1" } : { ...scope, mechanics: "1" };
   const { query, setQuery, results, open, setOpen, loading, packMissing, failed } = useContentSearch(
     CONTENT_KIND[kind],
     extra,
@@ -112,7 +115,13 @@ export function CatalogStart({
               <button
                 type="button"
                 onClick={() => {
-                  onPick(entry, { classSlug });
+                  // A subclass found under another class is copied under
+                  // that class, and the list to browse follows it.
+                  const picked = entry.classSlug ?? classSlug;
+                  onPick(entry, { classSlug: picked });
+                  if ((CLASS_IDS as readonly string[]).includes(picked)) {
+                    setClassSlug(picked);
+                  }
                   setQuery("");
                   setOpen(false);
                 }}
@@ -124,6 +133,7 @@ export function CatalogStart({
                     return icon ? <GameIcon icon={icon} size="size-6" /> : null;
                   })()}
                   <span className="truncate">{entry.name}</span>
+                  {entry.className ? <span data-row-class className="shrink-0 text-[11px] text-stone-500">{entry.className}</span> : null}
                 </span>
                 <span className="flex shrink-0 flex-col items-end text-[11px] text-stone-500">
                   <span>{entry.level !== undefined ? t("level {level}", { level: entry.level }) : entry.rarity || entry.kind || ""}</span>

@@ -2952,6 +2952,7 @@
     "lib/voice/transcript.ts#localeCompare": [["key",1,"peer ids"]],
     "lib/voice/turn-logic.ts#localeCompare": [["key",1,"raisedAt"]],
     "lib/voice/turn-logic.ts#str-list": [["key",2,"floor modes and enforcements (fixed choice)"]],
+    "lib/workshop/archetype-start.ts#toLowerCase": [["key",1,"a class id from the request"]],
     "lib/workshop/board.ts#str-list": [["key",3,"beat and route kinds, link field and table names"],["english-source",4,"the warning lines ODM writes about unused board links"]],
     "lib/workshop/bundle-media.ts#re-word": [["key",1,"the shared picture reference format"]],
     "lib/workshop/bundle-schema.ts#[a-z]": [["key",1,"data URL format"]],
