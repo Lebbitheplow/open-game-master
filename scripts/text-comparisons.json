@@ -632,6 +632,8 @@
     ],
     "app/characters/builder/useBuilderDerived.ts#toLowerCase": [["key",1,"skill id"]],
     "app/characters/builder/useBuilderOptions.ts#str-eq": [["key",1,"row source kinds"]],
+    "components/ui/BookLine.tsx#str-eq": [["key",1,"a catalog row's source: a table's homebrew"]],
+    "app/characters/builder/pickerRows.ts#str-eq": [["key",3,"a catalog row's source (the pack, the bundled book, the builder's own tables, a table's homebrew)"]],
     "app/characters/builder/useContentSearch.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/useFeatDescs.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/usePickerGroups.ts#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

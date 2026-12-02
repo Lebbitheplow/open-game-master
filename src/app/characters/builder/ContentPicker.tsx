@@ -3,6 +3,7 @@
 import { Loader2, Plus } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { describeContentEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "./useContentSearch";
@@ -123,11 +124,11 @@ export default function ContentPicker({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex grow items-center justify-between gap-2 px-3 py-2 text-left",
+                  "flex min-w-0 grow items-center justify-between gap-2 px-3 py-2 text-left",
                   verdict?.blocked && "cursor-not-allowed opacity-70",
                 )}
               >
-                <span className="flex flex-col">
+                <span className="flex min-w-0 flex-col">
                   <span className="flex items-center gap-1.5">
                     <Plus className={cn("size-3.5 shrink-0", verdict?.blocked ? "text-stone-600" : "text-amber-200")} />
                     <span
@@ -136,6 +137,8 @@ export default function ContentPicker({
                       {rowName(entry)}
                     </span>
                   </span>
+                  {/* A homebrew row already says so on its right. */}
+                  {entry.source === "homebrew" ? null : <BookLine entry={entry} className="truncate pl-5 text-[0.875rem]" />}
                   {verdict ? <PrerequisiteLine id={`${noteId}-${index}`} {...verdict} /> : null}
                 </span>
                 <span className="shrink-0 text-xs text-stone-500">

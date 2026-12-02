@@ -3,6 +3,7 @@
 import { Check, Loader2, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { describeContentEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "./useContentSearch";
@@ -124,17 +125,21 @@ export default function MultiContentPicker({
                   type="button"
                   disabled={alreadyOn}
                   onClick={() => togglePending(entry)}
-                  className="flex grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
+                  className="flex min-w-0 grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
                 >
-                  <span className="flex items-center gap-1.5">
-                    {picked || alreadyOn ? (
-                      <Check className="size-3.5 shrink-0 text-amber-200" />
-                    ) : (
-                      <Plus className="size-3.5 shrink-0 text-stone-600" />
-                    )}
-                    <span className={cn(entry.source === "homebrew" && "text-amber-300")}>
-                      {shown}
+                  <span className="flex min-w-0 flex-col">
+                    <span className="flex items-center gap-1.5">
+                      {picked || alreadyOn ? (
+                        <Check className="size-3.5 shrink-0 text-amber-200" />
+                      ) : (
+                        <Plus className="size-3.5 shrink-0 text-stone-600" />
+                      )}
+                      <span className={cn(entry.source === "homebrew" && "text-amber-300")}>
+                        {shown}
+                      </span>
                     </span>
+                    {/* A homebrew row already says so on its right. */}
+                    {entry.source === "homebrew" ? null : <BookLine entry={entry} className="truncate pl-5 text-[0.875rem]" />}
                   </span>
                   <span className="shrink-0 text-xs text-stone-500">
                     {alreadyOn
