@@ -858,12 +858,12 @@
         "workshop authoring"
       ]
     ],
-    "app/workshop/homebrew/ArchetypeFields.tsx#partial": [["authoring",3,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
+    "app/workshop/homebrew/ArchetypeFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/ArchetypeFields.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BackgroundFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/CatalogStart.tsx#bypass": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/ClassFields.tsx#number": [["authoring",2,"the class editor's number fields"]],
-    "app/workshop/homebrew/ClassFields.tsx#partial": [["authoring",4,"the class editor: its feature search box and training chips"]],
+    "app/workshop/homebrew/ClassFields.tsx#partial": [["authoring",2,"the class editor's training chips"]],
     "app/workshop/homebrew/ClassFields.tsx#whole": [["authoring",2,"the class editor's training chips by whole name"]],
     "app/workshop/homebrew/CopySource.tsx#keyed": [["authoring",5,"workshop authoring; every site read"]],
     "app/workshop/homebrew/CopySource.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],

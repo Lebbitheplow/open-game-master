@@ -77,6 +77,9 @@ const { bundledGearRows } = await import("../src/lib/workshop/bundled-gear-rows.
 const { bundledRaceRows } = await import("../src/lib/workshop/catalog-mechanics.ts");
 const { hazardCatalog } = await import("../src/lib/workshop/hazard-catalog.ts");
 const { checklistSpellsMatching } = await import("../src/lib/srd/spell-lists.ts");
+const { featuresMatching, subclassFeatureCatalog } = await import("../src/lib/workshop/feature-catalog.ts");
+const { classFeatureCatalog } = await import("../src/lib/workshop/class-feature-catalog.ts");
+const { subclassNamesFor } = await import("../src/lib/srd/features.ts");
 
 let passed = 0;
 async function test(name, fn) {
@@ -238,6 +241,34 @@ await test("the bundled book and the checklist answer the same way with no pack"
   assert.equal(hazardCatalog("no such hazard").length, 0);
   assert.equal(checklistSpellsMatching("fire ball")[0]?.name, "Fireball");
   assert.equal(checklistSpellsMatching("shield")[0]?.name, "Shield");
+});
+
+await test("the workshop's borrow boxes find a feature the same way, and list every find", () => {
+  // The subclass form's box and the class form's (ArchetypeFields,
+  // ClassFields): each matched one whole phrase and showed its first
+  // twenty-four finds in table order.
+  const subclassBox = (q) => featuresMatching(subclassFeatureCatalog(), q);
+  const classBox = (q) => featuresMatching(classFeatureCatalog(), q);
+  const oaths = new Set(subclassBox("oath").map((row) => row.subclass));
+  assert.deepEqual(subclassNamesFor("paladin").filter((name) => !oaths.has(name)), [], "every oath's features, not the first three oaths'");
+  const domains = new Set(classBox("domain").map((row) => row.subclass).filter(Boolean));
+  assert.deepEqual(subclassNamesFor("cleric").filter((name) => !domains.has(name)), []);
+  assert.equal(subclassBox("domain life").length, subclassBox("life domain").length);
+  assert.ok(subclassBox("life domain").length > 0);
+  assert.deepEqual(subclassBox("hunters prey").map((row) => row.name), ["Hunter's Prey"]);
+  assert.deepEqual(subclassBox("wildshape").map((row) => row.name), ["Combat Wild Shape", "Elemental Wild Shape"]);
+  assert.deepEqual(classBox("sneak attacks").map((row) => row.name), ["Sneak Attack"]);
+  assert.ok(subclassBox("paladin aura").some((row) => row.name === "Aura of Devotion"), "class, subclass and feature typed together");
+  // The nearest first: the feature named as typed ahead of the longer names.
+  assert.match(subclassBox("spellcasting")[0].name, /^Spellcasting/);
+  assert.equal(classBox("rage")[0].name, "Rage");
+  assert.equal(classBox("extra attack").slice(0, 4).every((row) => row.name === "Extra Attack"), true);
+  assert.deepEqual(subclassBox("o"), [], "one letter is not yet a search");
+  assert.deepEqual(subclassBox("no such feature anywhere"), []);
+  for (const file of ["ArchetypeFields.tsx", "ClassFields.tsx"]) {
+    const source = fs.readFileSync(path.join(import.meta.dirname, "..", "src/app/workshop/homebrew", file), "utf8");
+    assert.match(source, /useMemo\(\(\) => featuresMatching\(all, query\), \[all, query\]\)/, `${file} searches through featuresMatching`);
+  }
 });
 
 world.close();
