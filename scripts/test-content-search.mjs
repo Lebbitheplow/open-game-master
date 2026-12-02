@@ -34,6 +34,13 @@ const pack = path.join(packDir, "open5e.sqlite");
   for (const name of ["Potion of Healing", "Potion of Greater Healing", "Chain Mail", "Longsword", "Earrings of the Agent", "Ring of Protection", "Alliance Rings"]) {
     item.run(name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, "wotc-srd", "gear");
   }
+  // A Helm, a dozen magic helms that start with the word, and a plain one
+  // that only holds it: what the builder's gear search has to reach past.
+  item.run("helm", "Helm", "wotc-srd", "armor");
+  item.run("open-helm", "Open Helm", "toh", "armor");
+  for (const of of ["Awe", "Brilliance", "Comprehension", "Devils", "Embers", "Fangs", "Gales", "Hours", "Iron", "Jests", "Keys", "Lies"]) {
+    item.run(`helm-of-${of.toLowerCase()}`, `Helm of ${of}`, "vom", "magic_item");
+  }
   const monster = db.prepare(`INSERT INTO monsters (slug, name, document_slug, cr, type, data_json) VALUES (?, ?, ?, 1, 'beast', '{}')`);
   monster.run("goblin", "Goblin", "wotc-srd");
   monster.run("goblin-bf", "Goblin", "blackflag");
@@ -207,6 +214,17 @@ await test("the table's own entries lead where they are as near, and never push 
     ["Shield (open5e)", "Shield of Thorns (homebrew)", "Shield +1 (open5e)", "Bone Shield (homebrew)", "Animated Shield (open5e)"],
   );
   assert.deepEqual(names(await picker("items", "thorn shields")), ["Shield of Thorns"]);
+});
+
+await test("a picker that leaves rows out asks for more than twelve, so the rows it does show are found", async () => {
+  // The builder's gear search hides magic items (EquipmentSection's
+  // isMagicRow) after the server has cut the answer to its limit.
+  const shown = (rows) => rows.filter((row) => row.kind !== "magic_item").map((row) => row.name);
+  assert.deepEqual(shown(await picker("items", "helm")), ["Helm"], "twelve rows are the Helm and eleven magic helms");
+  assert.deepEqual(shown(await picker("items", "helm", { limit: "30" })), ["Helm", "Open Helm"]);
+  const gearSearch = fs.readFileSync(path.join(import.meta.dirname, "..", "src/app/characters/builder/EquipmentSection.tsx"), "utf8");
+  assert.match(gearSearch, /const GEAR_SEARCH = \{ limit: "30" \};/);
+  assert.match(gearSearch, /extraParams=\{GEAR_SEARCH\}\s+placeholder=\{t\("Search items/, "the gear search asks for thirty");
 });
 
 await test("the bundled book and the checklist answer the same way with no pack", () => {

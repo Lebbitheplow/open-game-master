@@ -55,6 +55,12 @@ export function isMagicRow(entry: PickerEntry) {
   return entry.kind === "magic_item" || Boolean(entry.price?.magic);
 }
 
+// The search leaves the magic rows out after the server has cut its answer
+// to the picker's twelve, so a search for "shield" was the Shield and eleven
+// magic shields, and the Kite Shield never showed. Thirty rows, as a browse
+// asks for, leave room for the ones this picker does show.
+const GEAR_SEARCH = { limit: "30" };
+
 export const GEAR_SHELF: CatalogSection[] = [
   { key: "items:weapon", label: "Weapons", params: { kind: "weapon" } },
   { key: "items:armor", label: "Armor and shields", params: { kind: "armor" } },
@@ -198,6 +204,7 @@ export default function EquipmentSection({
       ) : null}
       <ContentPicker
         kind="items"
+        extraParams={GEAR_SEARCH}
         placeholder={t("Search items (e.g. longsword, chain mail, rope)")}
         onPick={(entry) => onAdd(pickedGear(entry))}
         renderMeta={(entry) => entry.rarity || entry.kind || ""}
