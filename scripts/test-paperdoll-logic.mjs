@@ -8,7 +8,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { DOLL_PLACE, DOLL_PLACES, dollDropPlace, dollPlaceOf, dollTileLabel, dollTileLine, dollTileNames, dollView } = await import("../src/components/sheet/paperdoll-logic.ts");
+const { DOLL_PLACE, DOLL_PLACES, dollDropPlace, dollLiftPlace, dollPlaceOf, dollTileLabel, dollTileLine, dollTileNames, dollView } = await import("../src/components/sheet/paperdoll-logic.ts");
 const { WEAR_SLOT_LIMITS } = await import("../src/lib/srd/wear-slots.ts");
 const { WORN_PLACES } = await import("../src/lib/srd/worn-places.ts");
 
@@ -224,6 +224,45 @@ test("only a row the doll lists can be dragged onto it, so what a drop puts on h
   const pack = [item("Leather", { equipped: true }), stick];
   assert.equal(dollView(pack, none).tiles.held.fits.includes(stick), false);
   assert.equal(dollDropPlace(stick, pack, calm), null);
+});
+
+test("what is worn can be carried back off its place, and nothing else can", () => {
+  const calm = { inCombat: false, myTurn: false };
+  const pack = [
+    item("Chain Mail", { equipped: true }),
+    item("Shield", { equipped: true }),
+    item("Longsword", { equipped: true }),
+    item("Cloak of Protection", { equipped: true, attuned: true }),
+    item("Cloak of Elvenkind", { equipped: false }),
+    item("Crystal Ball", { attuned: true }),
+    item("Odd stick", { tags: ["wand"], equipped: true }),
+    item("Rope"),
+  ];
+  const lift = (name, when = calm) => dollLiftPlace(pack.find((row) => row.name === name), pack, when);
+  assert.equal(lift("Chain Mail"), "body");
+  assert.equal(lift("Shield"), "shield");
+  assert.equal(lift("Longsword"), "held");
+  assert.equal(lift("Cloak of Protection"), "cloak");
+  assert.equal(lift("Cloak of Elvenkind"), null, "what is packed is not on the doll to pick up");
+  assert.equal(lift("Crystal Ball"), null, "an orb is attuned to: there is nothing to take off");
+  assert.equal(lift("Odd stick"), null, "a row the doll does not list is not picked up from it");
+  assert.equal(lift("Rope"), null);
+  // Each row is one or the other, never both: on the doll or in the list.
+  for (const row of pack) {
+    assert.ok(!(dollLiftPlace(row, pack, calm) && dollDropPlace(row, pack, calm)), row.name);
+  }
+  // A fight bars what the row's own button bars.
+  const offTurn = { inCombat: true, myTurn: false };
+  const onTurn = { inCombat: true, myTurn: true };
+  assert.equal(lift("Chain Mail", onTurn), null, "armor takes minutes");
+  assert.equal(lift("Shield", offTurn), null);
+  assert.equal(lift("Shield", onTurn), "shield");
+  assert.equal(lift("Longsword", offTurn), null);
+  assert.equal(lift("Longsword", onTurn), "held");
+  assert.equal(lift("Cloak of Protection", offTurn), null);
+  // Nobody has said what is worn, so everything counts as on and can be taken off.
+  const unsaid = [item("Chain Mail"), item("Longsword")];
+  assert.equal(dollLiftPlace(unsaid[1], unsaid, calm), "held");
 });
 
 console.log(`test-paperdoll-logic: ${passed} passed`);

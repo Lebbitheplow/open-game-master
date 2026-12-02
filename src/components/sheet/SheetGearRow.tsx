@@ -43,10 +43,13 @@ export function SheetGearRow({
   hands = null,
   onHands,
   onDismiss,
+  carry = false,
 }: {
   sheet: CharacterSheet;
   item: EquipmentItem;
   worn: boolean;
+  // A mouse can pick this worn row up and carry it back to the list.
+  carry?: boolean;
   // Worn, but its place is full and its magic does not count: "one cloak at
   // a time" (src/lib/srd/wear-slots.ts).
   idle?: string | null;
@@ -130,7 +133,14 @@ export function SheetGearRow({
   }, [asking]);
   return (
     <>
-    <div data-gear-row={item.name} data-tone={category} style={itemToneStyle(category, "row")} className="flex items-center gap-2 text-xs text-stone-300">
+    <div
+      data-gear-row={item.name}
+      // Worn, and a mouse can carry it back to the list (SheetDollDrag.tsx).
+      data-doll-carry={carry ? item.name : undefined}
+      data-tone={category}
+      style={itemToneStyle(category, "row")}
+      className={cn("flex items-center gap-2 text-xs text-stone-300", carry && "cursor-grab select-none")}
+    >
       <GameIcon icon={inventoryItemIcon(item)} size="size-6" className="tone-rim" />
       <span className="min-w-0 grow truncate">
         <span className="sr-only">{ITEM_CATEGORY_LABEL[category]}: </span>
@@ -323,9 +333,12 @@ export function SheetGearRows({
   pending,
   onPending,
   onGear,
+  carries,
 }: {
   sheet: CharacterSheet;
   items: EquipmentItem[];
+  // Which worn rows a mouse can carry back to the list (SheetDollDrag.tsx).
+  carries?: (item: EquipmentItem) => boolean;
   armor: { armorName: string | null; shieldName: string | null };
   corrects: boolean;
   inCombat: boolean;
@@ -346,6 +359,7 @@ export function SheetGearRows({
         key={item.name}
         sheet={sheet}
         item={item}
+        carry={carries?.(item) ?? false}
         worn={state.worn}
         idle={state.idle}
         inCombat={inCombat}

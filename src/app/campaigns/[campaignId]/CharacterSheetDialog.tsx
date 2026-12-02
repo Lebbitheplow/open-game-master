@@ -52,7 +52,7 @@ import { OwedPicks } from "@/components/sheet/OwedPicks";
 import { wearQuestion, type PendingAsk } from "@/components/sheet/SheetGearRow";
 import { SheetPaperdoll } from "@/components/sheet/SheetPaperdoll";
 import { DollDragGhost, useDollDrag } from "@/components/sheet/SheetDollDrag";
-import { dollDropPlace } from "@/components/sheet/paperdoll-logic";
+import { dollDropPlace, dollLiftPlace } from "@/components/sheet/paperdoll-logic";
 import { findNamed } from "@/lib/language/text-logic";
 import { inventoryItemIcon } from "@/lib/inventory-art-logic";
 import { rowName } from "@/lib/srd/item-row";
@@ -258,8 +258,19 @@ export function CharacterSheetDialog({
   // place's own row, with the same question before a second cloak.
   const dropPlace = (item: EquipmentItem | null | undefined) =>
     item && spends && !busy && !dead ? dollDropPlace(item, sheet.equipment, { inCombat, myTurn }) : null;
+  // The way back: what is worn is carried from its place to the list, which
+  // is the same row's press again.
+  const liftPlace = (item: EquipmentItem | null | undefined) =>
+    item && spends && !busy && !dead ? dollLiftPlace(item, sheet.equipment, { inCombat, myTurn }) : null;
   const carriedRow = (name: string) => findNamed(sheet.equipment, name, (item) => [item.name]);
   const dollDrag = useDollDrag({
+    liftOf: (name) => liftPlace(carriedRow(name)),
+    onLift: (name) => {
+      const item = carriedRow(name);
+      if (!item || !liftPlace(item)) return;
+      setPendingAsk(null);
+      void adjustUsage({ gear: { [item.name]: { equipped: false } } }, "gear");
+    },
     placeOf: (name) => dropPlace(carriedRow(name)),
     onDrop: (name) => {
       const item = carriedRow(name);
@@ -610,8 +621,18 @@ export function CharacterSheetDialog({
 
           {sheet.equipment.length ? (
             <SheetBlock className="mt-4" title={t("Equipment")} aside={t("Attuned {count}/{max}", { count: attunedCount, max: attunementSlotsFor(sheet) })}>
-              {/* A chip is picked up here and carried to its place on the paperdoll below. */}
-              <div {...dollDrag.source}>
+              {/* A chip is picked up here and carried to its place on the paperdoll
+                  below; what is worn there is carried back here to take it off. */}
+              <div
+                {...dollDrag.source}
+                data-doll-pack
+                data-drop={dollDrag.drag?.off ? (dollDrag.drag.over ? "over" : "fits") : undefined}
+                className={cn(
+                  "rounded",
+                  dollDrag.drag?.off && "outline-2 outline-offset-4 outline-amber-500/60",
+                  dollDrag.drag?.off && dollDrag.drag.over && "bg-amber-900/20 outline-amber-300",
+                )}
+              >
                 <EquipmentChips
                   equipment={sheet.equipment}
                   extra={(index) => {
@@ -667,7 +688,9 @@ export function CharacterSheetDialog({
                     onPending={setPendingAsk}
                     onGear={(gear) => void adjustUsage({ gear }, "gear")}
                     drag={dollDrag.drag}
-                    canDrag={sheet.equipment.some((item) => dropPlace(item) !== null)}
+                    canDrag={sheet.equipment.some((item) => dropPlace(item) !== null || liftPlace(item) !== null)}
+                    lifts={(item) => liftPlace(item) !== null}
+                    dragSource={dollDrag.dollSource}
                   />
                   {refusal?.at === "gear" ? (
                     <p role="alert" className="reveal text-[11px] text-amber-300">

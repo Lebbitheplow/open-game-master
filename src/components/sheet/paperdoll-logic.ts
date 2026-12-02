@@ -160,6 +160,21 @@ export function dollDropPlace(
   return dollPlaceOf(item);
 }
 
+// The place a worn row may be picked up from to be taken off, or null for a
+// row that cannot be: one not on, one that is only attuned to (an orb has
+// nothing to take off), one the doll does not list, and one the fight will
+// not let change now. The same rows the wear button takes off.
+export function dollLiftPlace(
+  item: EquipmentItem,
+  equipment: EquipmentItem[],
+  when: { inCombat: boolean; myTurn: boolean },
+): DollPlaceId | null {
+  if (!isWornGear(item) || !wearableGear([item]).length || !rowIsOn(item, equipment) || wearLock(item, when)) {
+    return null;
+  }
+  return dollPlaceOf(item);
+}
+
 export type DollTile = {
   place: DollPlace;
   // Every carried row that goes here, in the pack's order.
