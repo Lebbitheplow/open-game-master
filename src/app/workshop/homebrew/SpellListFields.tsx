@@ -8,7 +8,7 @@ import { AddFromList } from "@/components/ui/AddFromList";
 import { useSpellLookups } from "@/components/sheet/useSpellPool";
 import { useContentSearch } from "@/app/characters/builder/useContentSearch";
 import { addChip, rowIcon } from "@/app/workshop/kit";
-import { compareNames, textKey } from "@/lib/language/text-logic";
+import { compareNames, searchNamed, textKey } from "@/lib/language/text-logic";
 import { checklistSpellsMatching, checklistSpellsOn, spellLevelOf } from "@/lib/srd/spell-lists";
 import { CUSTOM_LIST_MAX, SPELL_LISTS } from "@/lib/homebrew/class-data";
 import { ordinalOf } from "@/lib/characters/join-changes";
@@ -87,15 +87,21 @@ export function SpellSearch({
       ...checklistSpellsMatching(query, 60),
     ];
     const seen = new Set<string>();
-    return rows
-      .filter((spell) => {
-        const key = textKey(spell.name);
-        if (seen.has(key) || exclude.has(key) || !key.includes(wanted) || (noCantrips && spell.level === 0)) return false;
-        seen.add(key);
-        return true;
-      })
-      .sort((a, b) => a.level - b.level || compareNames(a.name, b.name))
-      .slice(0, 30);
+    // Matched again here, so the server's answer to what was typed a
+    // moment ago never shows under what is typed now: the nearest find
+    // first, then by level and name.
+    return searchNamed(
+      rows
+        .filter((spell) => {
+          const key = textKey(spell.name);
+          if (seen.has(key) || exclude.has(key) || (noCantrips && spell.level === 0)) return false;
+          seen.add(key);
+          return true;
+        })
+        .sort((a, b) => a.level - b.level || compareNames(a.name, b.name)),
+      query,
+      (spell) => [spell.name],
+    ).slice(0, 30);
   }, [served, query, wanted, exclude, noCantrips]);
   return (
     <div className={cn("space-y-1.5", className)}>

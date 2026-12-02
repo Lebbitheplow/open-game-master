@@ -95,6 +95,101 @@ export function searchKey(text: string): string {
   return textKey(text.replace(/['‘’ʼ´`]/g, "")).normalize("NFD").replace(/\p{M}/gu, "");
 }
 
+// A word typed with an ending the name's word lacks: "goblins" for Goblin,
+// "witches" for Witch, "épées" for Épée. A letter or two after a word of
+// three or more, which is how most languages mark a plural, so no one
+// language's rule is written here.
+function typedLonger(typed: string, word: string): boolean {
+  return word.length >= 3 && typed.length > word.length && typed.length - word.length <= 2 && typed.startsWith(word);
+}
+
+// What a search box's text finds among names, and how near each find is to
+// what was typed: the pickers of the books' spells, items, creatures and the
+// rest. The search was one phrase looked for whole in the name, the finds
+// listed by name, so "variant human" missed "Human (Variant)", "chainmail"
+// missed "Chain Mail", "owl bear", "destinys call" and "goblins" found
+// nothing, and "Shield" sat behind a page of Animated and Arrow-Catching
+// Shields. Compared by searchKey, so case, accents, apostrophes and hyphens
+// never matter. The answer is a rank, lower nearer, or null for no find:
+//   0  the name is what was typed
+//   1  the name starts with it, word by word
+//   2  every word typed starts a word of the name, in any order
+//   3  as 1, and 4 as 2, read loosely: a word typed longer than the name's
+//      (typedLonger), or words written together or apart ("chainmail",
+//      "halforc", "owl bear"): what was typed, without its spaces, where a
+//      word of the name starts
+//   5  every word typed is inside a word of the name ("ring" in "Earrings")
+// The loose readings come after the exact ones, so "then" lists every name
+// with a "the" only below the names that hold "then". Several spellings (a
+// spell's other names) take the nearest. An empty search finds every name,
+// none nearer than another.
+export function nameSearch(query: string): (...spellings: string[]) => number | null {
+  const typed = searchKey(query);
+  const typedWords = typed.split(" ");
+  const together = typedWords.join("");
+  const rankOf = (spelling: string): number | null => {
+    const name = searchKey(spelling);
+    if (name === typed) {
+      return 0;
+    }
+    const held = name.split(" ");
+    const togetherAt = (at: number) => held.slice(at).join("").startsWith(together);
+    const inOrder = (starts: (word: string, of: string) => boolean) => typedWords.every((word, at) => at < held.length && starts(word, held[at]));
+    const anyOrder = (found: (word: string, of: string) => boolean) => typedWords.every((word) => held.some((of) => found(word, of)));
+    const starts = (word: string, of: string) => of.startsWith(word);
+    const startsOrLonger = (word: string, of: string) => of.startsWith(word) || typedLonger(word, of);
+    if (inOrder(starts)) {
+      return 1;
+    }
+    if (anyOrder(starts)) {
+      return 2;
+    }
+    if (togetherAt(0) || inOrder(startsOrLonger)) {
+      return 3;
+    }
+    if (held.some((_, at) => at > 0 && togetherAt(at)) || anyOrder(startsOrLonger)) {
+      return 4;
+    }
+    return anyOrder((word, of) => of.includes(word) || typedLonger(word, of)) ? 5 : null;
+  };
+  return (...spellings) => {
+    if (!typed) {
+      return 0;
+    }
+    let nearest: number | null = null;
+    for (const spelling of spellings) {
+      const rank = rankOf(spelling);
+      if (rank !== null && (nearest === null || rank < nearest)) {
+        nearest = rank;
+      }
+    }
+    return nearest;
+  };
+}
+
+// Rows in the order a search lists them: the nearest find first (nameSearch),
+// each rank in the order the rows came in, so a list in name order stays in
+// name order within a rank and pages the same way every time. A row the
+// search does not find by these spellings stays, last: this only orders
+// (rows found by one reading and merged with rows found by another).
+export function nearestFirst<T>(rows: readonly T[], query: string, spellingsOf: (row: T) => readonly string[]): T[] {
+  const rank = nameSearch(query);
+  return rows
+    .map((row) => ({ row, rank: rank(...spellingsOf(row)) ?? Number.POSITIVE_INFINITY }))
+    .sort((a, b) => (a.rank === b.rank ? 0 : a.rank < b.rank ? -1 : 1))
+    .map((found) => found.row);
+}
+
+// The rows a search box's text finds, nearest first.
+export function searchNamed<T>(rows: readonly T[], query: string, spellingsOf: (row: T) => readonly string[]): T[] {
+  const rank = nameSearch(query);
+  return nearestFirst(
+    rows.filter((row) => rank(...spellingsOf(row)) !== null),
+    query,
+    spellingsOf,
+  );
+}
+
 // Where `phrase` stands in `text` as whole words, offsets into textKey(text):
 // "Marla" is in "Marla's sword" and "Oracolo" in "dell'Oracolo", but "José"
 // is not in "Joséphine".

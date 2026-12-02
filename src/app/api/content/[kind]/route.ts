@@ -21,7 +21,7 @@ import {
   searchSpells,
   type ItemEntry,
 } from "@/lib/content";
-import { textKey } from "@/lib/language/text-logic";
+import { nearestFirst, textKey } from "@/lib/language/text-logic";
 import { srdNameFor } from "@/lib/dm/item-logic";
 import { withoutBonus } from "@/lib/srd/item-row";
 import { bundledClassRows } from "@/lib/workshop/class-catalog";
@@ -82,6 +82,12 @@ export async function GET(
     return bundled.filter((row) => !filed.has(textKey(row.name)));
   };
 
+  // The bundled book's rows beside the search's own, as one list: the nearest
+  // find first (a spell by any name it is printed under), and the search's
+  // rows before the book's where they are as near.
+  const asOneList = (rows: unknown[]): unknown[] =>
+    nearestFirst(rows as Array<{ name: string; aliases?: string[] }>, q, (row) => [row.name, ...(row.aliases ?? [])]);
+
   let results: unknown[];
   switch (kind) {
     case "spells": {
@@ -101,13 +107,13 @@ export async function GET(
       // `book=1` (the rulebook's "start a copy"): the book's own rows beside
       // the pack's, for a page the pack files under no SRD row.
       if ((!packInstalled || fromBook) && mechanics) {
-        results = [...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)];
+        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)]);
       } else if (!packInstalled && url.searchParams.get("srd") === "1") {
         // `srd=1` (a picker that only names a spell, as a workshop species'
         // spells do, issue #833): with no pack the bundled book's spells
         // answer, so a bare server still offers the SRD's, not only the
         // author's homebrew.
-        results = [...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)];
+        results = asOneList([...results, ...notFiled(results, bundledSpellRows(q)).slice(0, base.limit ?? 50)]);
       }
       // `lite=1`: the names, levels and books a picker lists, without each
       // row's whole text, which a phone would download for nothing (the
@@ -153,7 +159,7 @@ export async function GET(
           ...(!itemKind || itemKind === "magic_item" ? bundledItemRows(q) : []),
           ...(itemKind === "magic_item" || packInstalled ? [] : bundledGearRows(q, itemKind)),
         ];
-        results = [...results, ...notFiled(results, bundled).slice(0, base.limit ?? 50)];
+        results = asOneList([...results, ...notFiled(results, bundled).slice(0, base.limit ?? 50)]);
       }
       if (bookLocaleOf(request) === "fr") {
         results = (results as Array<{ name: string; source?: "open5e" | "srd" | "homebrew"; data?: unknown }>).map((entry) => localizeItemEntryFr(entry));
@@ -206,7 +212,7 @@ export async function GET(
       // The table's own hazards, then the SRD's traps, poisons and diseases,
       // bundled (hazard-catalog.ts), so either can be started from.
       return Response.json({
-        results: [...searchHomebrewHazards(base), ...hazardCatalog(q)],
+        results: asOneList([...searchHomebrewHazards(base), ...hazardCatalog(q)]),
         packInstalled,
         unadmitted: unadmittedNames(scope, user.id, kind, q, url.searchParams.get("class") ?? ""),
       });
@@ -221,18 +227,18 @@ export async function GET(
     // Artisan, a setting's Corpo Dropout) can be started from too, and with
     // no pack its races and subclasses.
     if (kind === "backgrounds") {
-      results = [...results, ...bundledBackgroundRows(q, results as Array<{ slug: string }>)];
+      results = asOneList([...results, ...bundledBackgroundRows(q, results as Array<{ slug: string }>)]);
     }
     if (kind === "races" && !packInstalled) {
-      results = [...results, ...bundledRaceRows(q, results as Array<{ name: string }>)];
+      results = asOneList([...results, ...bundledRaceRows(q, results as Array<{ name: string }>)]);
     }
     if (kind === "archetypes" && !packInstalled) {
-      results = [...results, ...bundledArchetypeRows(url.searchParams.get("class") ?? "", q, results as Array<{ name: string }>)];
+      results = asOneList([...results, ...bundledArchetypeRows(url.searchParams.get("class") ?? "", q, results as Array<{ name: string }>)]);
     }
     // The bundled classes, the SRD's and the settings', whole: a workshop
     // class starts from one with its features by level.
     if (kind === "classes") {
-      results = [...results, ...bundledClassRows(q, results as Array<{ name: string }>)];
+      results = asOneList([...results, ...bundledClassRows(q, results as Array<{ name: string }>)]);
     }
   }
   // A row the engine plays from mechanics it read and nobody checked says

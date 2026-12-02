@@ -19,7 +19,7 @@ import { subclassNamesFor } from "@/lib/srd/features";
 import { bundledRaceTraitText, rulebookPageIdFor } from "@/lib/rulebook/catalog-rows";
 import { traitParagraphs } from "@/lib/workshop/species-traits";
 import type { RulebookPage } from "@/lib/rulebook/types";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { thirdCasterProfileForPackSubclass } from "@/lib/srd/third-caster";
 import { bundledSpeciesSpells } from "@/lib/srd/racial-grants";
 import { classMechanicsOf } from "@/lib/workshop/class-catalog";
@@ -271,10 +271,8 @@ export function backgroundMechanicsOf(row: Row & { slug?: string; documentSlug?:
 // their grants, for "start from": those whose name holds `q`, less any a
 // row in `results` already stands for.
 export function bundledBackgroundRows(q: string, results: Array<{ slug: string }>): Array<Record<string, unknown>> {
-  const wanted = textKey(q);
   const held = new Set(results.map((row) => row.slug.toLowerCase().replace(/-/g, "_")));
-  return srdBackgroundOptions()
-    .filter((option) => !held.has(option.id) && (!wanted || textKey(option.name).includes(wanted)))
+  return searchNamed(srdBackgroundOptions().filter((option) => !held.has(option.id)), q, (option) => [option.name])
     .slice(0, 120)
     .map((option) => ({
       slug: option.id,
@@ -304,10 +302,8 @@ export function bundledBackgroundRows(q: string, results: Array<{ slug: string }
 // (`table`), less any a row in `results` already stands for.
 export function bundledRaceRows(q: string, results: Array<{ name: string }>): Array<Record<string, unknown>> {
   // Every word, in any order: "hill dwarf" finds the builder's "Dwarf (Hill)".
-  const words = textKey(q).split(" ").filter(Boolean);
   const held = new Set(results.map((row) => textKey(row.name)));
-  return srdRaceOptions()
-    .filter((option) => !held.has(textKey(option.name)) && words.every((word) => textKey(option.name).includes(word)))
+  return searchNamed(srdRaceOptions().filter((option) => !held.has(textKey(option.name))), q, (option) => [option.name])
     .map((option) => {
       // The traits in the bundled book's words where it prints them.
       const words = bundledRaceTraitText(option.name);
@@ -328,10 +324,8 @@ export function bundledRaceRows(q: string, results: Array<{ name: string }>): Ar
 
 export function bundledArchetypeRows(classSlug: string, q: string, results: Array<{ name: string }>): Array<Record<string, unknown>> {
   const classId = classSlug.trim().toLowerCase();
-  const wanted = textKey(q);
   const held = new Set(results.map((row) => textKey(row.name)));
-  return subclassNamesFor(classId)
-    .filter((name) => !held.has(textKey(name)) && (!wanted || textKey(name).includes(wanted)))
+  return searchNamed(subclassNamesFor(classId).filter((name) => !held.has(textKey(name))), q, (name) => [name])
     .map((name) => {
       const row = { name, source: "bundled", data: { desc: "" } };
       return {
