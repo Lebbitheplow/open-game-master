@@ -60,11 +60,13 @@ export function ContentPick({
   }, [setOpen]);
 
   // The list opens on focus so a picker can be browsed without typing, but
-  // Tab walked every row and its info button (65 presses past an item's
-  // "Runs as"). Tab now leaves the picker for the next field, closing the
-  // list before the browser moves focus; the arrow keys walk the rows.
+  // Tab then walked every row and its info button (65 presses past an
+  // item's "Runs as"). A list nobody has typed into closes on Tab, before the
+  // browser moves focus, so Tab goes on to the next field; once letters are
+  // typed, Tab goes to the first match as it always has. The arrow keys walk
+  // the rows either way.
   const onInputKey = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Tab" && open) {
+    if (event.key === "Tab" && open && !query.trim()) {
       flushSync(() => setOpen(false));
     } else if (event.key === "ArrowDown" && open) {
       event.preventDefault();
