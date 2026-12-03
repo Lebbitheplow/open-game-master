@@ -1,6 +1,7 @@
 // Prepared encounters: the roster shorthand, and the limits that stop a
 // template being saved in a shape the engine will only refuse at the table.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 const {
   parseRoster,
@@ -71,6 +72,19 @@ test("a roster over the engine's combatant cap is refused", () => {
   const outcome = checkRoster(parseRoster(`goblin x${TEMPLATE_MAX_ENEMIES + 1}`));
   assert.ok("error" in outcome);
   assert.match(outcome.error, new RegExp(`${TEMPLATE_MAX_ENEMIES} or fewer`));
+});
+
+test("a ninth roster line is refused with the count, never dropped", () => {
+  const lines = ["goblin", "kobold", "bandit", "cultist", "wolf", "skeleton", "zombie", "orc", "gnoll"].join("\n");
+  const outcome = checkRoster(parseRoster(lines));
+  assert.ok("error" in outcome, "nine lines saved as eight");
+  assert.match(outcome.error, /That is 9 creatures/);
+});
+
+test("the encounter form holds Battlefield and Notes to what the save takes", () => {
+  const form = fs.readFileSync(new URL("../src/app/workshop/encounters/EncounterForm.tsx", import.meta.url), "utf8");
+  assert.match(form, /maxLength=\{TEMPLATE_HINT_MAX\}/, "Battlefield has no length cap");
+  assert.match(form, /maxLength=\{TEMPLATE_NOTES_MAX\}/, "Notes have no length cap");
 });
 
 test("a roster at the cap is allowed", () => {

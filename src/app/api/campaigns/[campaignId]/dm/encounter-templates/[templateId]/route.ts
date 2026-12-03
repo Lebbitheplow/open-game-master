@@ -115,7 +115,7 @@ export async function PATCH(
   });
   return Response.json({
     template: updated
-      ? { ...updated, readout: templateDifficulty(context.campaign, updated.enemies) }
+      ? { ...updated, readout: templateDifficulty(context.campaign, updated.enemies, updated.extras) }
       : null,
     ...(dropped.length
       ? { setupNote: t("Saved. Its set-up no longer holds {names}: the roster has no such creature now. The rest of the set-up is kept.", { names: dropped.join(", ") }) }

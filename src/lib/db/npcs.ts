@@ -415,6 +415,11 @@ export function updateNpcFromDraft(campaignId: string, npcId: string, draft: Npc
   if (!row) {
     return null;
   }
+  // Renamed here, the old name stays one they answer to (a fight's roster, a
+  // wave or a roll-table row is matched by name or alias in encounter-spawn.ts
+  // and found nobody), a full list making room by its oldest alias.
+  const known = draft.aliases.some((alias) => normalizeName(alias) === normalizeName(row.name));
+  const aliases = normalizeName(row.name) && normalizeName(row.name) !== normalizeName(draft.name) && !known ? mergeAliases(draft.aliases.slice(-11), row.name) : draft.aliases;
   db.prepare(
     `UPDATE npcs
      SET name = ?, attitude = ?, trait = ?, location = ?, role = ?, gender = ?, race = ?, attraction_json = ?, aliases_json = ?,
@@ -430,7 +435,7 @@ export function updateNpcFromDraft(campaignId: string, npcId: string, draft: Npc
     // No race in the draft (an older app's form) keeps the stored one.
     draft.race ?? row.race ?? "",
     attractionJson(draft.attraction),
-    JSON.stringify(draft.aliases),
+    JSON.stringify(aliases),
     draft.personality ? JSON.stringify(draft.personality) : "",
     JSON.stringify(draft.goals),
     JSON.stringify(draft.relations),

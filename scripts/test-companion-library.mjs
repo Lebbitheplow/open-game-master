@@ -140,6 +140,54 @@ await test("an entry that is not the caller's own companion is never the source"
   assert.equal(seated("Osk", table), undefined);
 });
 
+await test("a companion the table's GM put on a workshop's Party roster joins from the party lead's door and from add_companion by name", async () => {
+  const { table } = await freshTable();
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { linkWorkshop } = await import("../src/lib/db/campaign-workshops.ts");
+  const { createWorkshop } = await import("../src/lib/db/workshops.ts");
+  const gm = table.addUser("gm");
+  getDatabase().prepare(`UPDATE campaigns SET human_dm_user_id = ? WHERE id = ?`).run(gm.id, table.campaignId);
+  const roster = createWorkshop(gm.id, { title: "The Roster" }).id;
+  const elsewhere = createWorkshop(gm.id, { title: "Another Campaign" }).id;
+  // A roster for another campaign of the GM's, which this table does not
+  // start from: neither door draws from it.
+  const stray = characters.createCharacter(gm.id, 1, built("Corwen"), "companion", elsewhere);
+  const strayBrought = await call(CREATE, "POST", table.owner, { libraryCharacterId: stray.id }, {}, table);
+  assert.equal(strayBrought.status, 404, "a companion from a workshop this table does not draw from was brought in");
+  linkWorkshop(table.campaignId, roster);
+  const maelis = characters.createCharacter(gm.id, 1, built("Maelis"), "companion", roster);
+  const brought = await call(CREATE, "POST", table.owner, { libraryCharacterId: maelis.id }, {}, table);
+  assert.equal(brought.status, 201, JSON.stringify(brought.json));
+  assert.equal(seated("Maelis", table).libraryCharacterId, maelis.id);
+  // A second roster companion, named by the GM's call: the written sheet, not
+  // a stranger built from the class sent.
+  const tamsin = characters.createCharacter(gm.id, 1, built("Tamsin", { gender: "Female" }), "companion", roster);
+  const added = await table.invoke("add_companion", { name: "Tamsin", class: "wizard", gender: "Female", personality: "Quiet and watchful.", kind: "party" });
+  assert.equal(added.ok, true, added.error ?? added.result?.error);
+  assert.equal(added.result.fromRoster, true, JSON.stringify(added.result));
+  assert.equal(seated("Tamsin", table).libraryCharacterId, tamsin.id);
+  assert.equal(seated("Tamsin", table).class, "fighter", "built from the class sent, not the roster's sheet");
+  // One of the GM's own companions on no roster is still only theirs to
+  // bring (a table holds two, so on a table of its own).
+  const { table: other } = await freshTable();
+  getDatabase().prepare(`UPDATE campaigns SET human_dm_user_id = ? WHERE id = ?`).run(gm.id, other.campaignId);
+  const hollin = characters.createCharacter(gm.id, 1, built("Hollin"), "companion");
+  const refused = await call(CREATE, "POST", other.owner, { libraryCharacterId: hollin.id }, {}, other);
+  assert.equal(refused.status, 404, "a companion on no roster was brought in");
+  // Nor does add_companion bind the other workshop's companion by name.
+  const strayAdded = await other.invoke("add_companion", { name: "Corwen", class: "wizard", gender: "Male", personality: "Dry wit.", kind: "party" });
+  assert.equal(strayAdded.ok, true, strayAdded.error ?? strayAdded.result?.error);
+  assert.notEqual(strayAdded.result.fromRoster, true, "add_companion bound another workshop's roster companion");
+  assert.equal(seated("Corwen", other).libraryCharacterId ?? null, null);
+  // A guest ally is no one's library entry, even one named like a roster
+  // companion of a workshop the table draws from.
+  characters.createCharacter(gm.id, 1, built("Wren"), "companion", roster);
+  const guest = await table.invoke("add_companion", { name: "Wren", class: "wizard", gender: "Female", personality: "Bright.", kind: "guest" });
+  assert.equal(guest.ok, true, guest.error ?? guest.result?.error);
+  assert.notEqual(guest.result.fromRoster, true, "a guest ally was bound to a roster entry");
+  assert.equal(seated("Wren", table).libraryCharacterId ?? null, null);
+});
+
 // One the GM wrote in, as add_companion makes it: the voice it is played
 // from is its personality, and no library entry stands behind it. Its own
 // table, with the room the doors above used up.

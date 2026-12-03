@@ -1,7 +1,7 @@
 import { groupTraits } from "@/lib/bestiary/block-sections";
 import { legendaryCountIn } from "@/lib/dm/ability-entries";
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
-import { findMonsterAbility, normalizeAbilityLedgers, type AbilityLedger, type MonsterAbility } from "@/lib/dm/monster-abilities";
+import { abilityKey, findMonsterAbility, normalizeAbilityLedgers, type AbilityLedger, type MonsterAbility } from "@/lib/dm/monster-abilities";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { legendaryRoutes, type LegendaryRoute } from "@/lib/dm/legendary-route-logic";
@@ -308,11 +308,32 @@ export function parseLegendaryLine(text: string): LegendaryAction {
 // become lair actions. A block with none of them has no profile. A legendary
 // line that only states the count (A5e prints "The dragon can take 3
 // legendary actions" as the first option) gives the count and is no action.
-export function legendaryProfile(stats: Pick<EnemyStats, "traits">): LegendaryProfile | null {
+export function legendaryProfile(stats: Pick<EnemyStats, "traits"> & { specials?: MonsterAbility[] }): LegendaryProfile | null {
   const groups = groupTraits(stats.traits ?? []);
   const legendaryLines = groups.find((group) => group.section === "legendary")?.lines ?? [];
   const counted = legendaryLines.map((line) => legendaryCountIn(parseLegendaryLine(line).name)).find((count) => count !== null) ?? null;
-  const actions = legendaryLines.map(parseLegendaryLine).filter((action) => legendaryCountIn(action.name) === null);
+  const lined = legendaryLines.map(parseLegendaryLine).filter((action) => legendaryCountIn(action.name) === null);
+  // An action the workshop's "Actions the engine runs" marks legendary has
+  // its cost picked there and may have no "Legendary action:" line at all;
+  // before this it was refused as a legendary action by use_enemy_ability
+  // and offered by nobody, so it could never be used. The picked cost wins
+  // over a line that names it, which prints none or a stale one.
+  const specials = (stats.specials ?? []).filter((ability) => ability.legendaryCost);
+  // A line names the ability under its cost tag too, even one whose
+  // bracket the pack never closed (an A5e ur-otyugh's "Mental Fuzz (Costs 2
+  // Actions. The ur-otyugh transmits..."), which abilityKey strips: read by
+  // its whole name alone, that line and the ability were two options at two
+  // costs. The ability's own name is the option's.
+  const names = (line: string, ability: MonsterAbility) => isNamed(line, ability.name) || abilityKey(line) === abilityKey(ability.name);
+  const actions = lined.map((action) => {
+    const special = specials.find((ability) => names(action.name, ability));
+    return special ? { ...action, name: special.name, cost: Math.max(1, Math.min(3, special.legendaryCost ?? action.cost)) } : action;
+  });
+  for (const special of specials) {
+    if (!actions.some((action) => names(action.name, special))) {
+      actions.push({ name: special.name, cost: Math.max(1, Math.min(3, special.legendaryCost ?? 1)), text: "" });
+    }
+  }
   const lairActions = groups.find((group) => group.section === "lair")?.lines ?? [];
   let resistances = 0;
   let actionsPerRound = counted ?? 3;

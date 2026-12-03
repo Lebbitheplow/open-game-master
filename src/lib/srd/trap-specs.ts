@@ -7,6 +7,7 @@
 
 import type { Ability } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 export type TrapDamage = { dice: string; type: string };
 
@@ -153,4 +154,43 @@ export const SAMPLE_TRAPS: SampleTrap[] = [
 export function findSampleTrap(name: string): SampleTrap | null {
   const key = name.trim().toLowerCase();
   return SAMPLE_TRAPS.find((trap) => textKey(trap.name) === textKey(name) || trap.id === key.replace(/[^a-z]+/g, "_")) ?? null;
+}
+
+// Whether what a failed save leaves holds the creature until it breaks free:
+// a restraint or a grapple the trap gives no rounds, as a falling net's and
+// a hunting trap's jaws hold, broken by a check (src/lib/dm/trap-escape.ts).
+// Without it a workshop trap's "On a failure, also restrained" with no
+// duration lasted forever: no rest ends a trap's condition and the model may
+// not lift one the engine keeps (src/lib/dm/ai-gate.ts). Any other condition
+// is no grip to strain against (SRD 5.1, Conditions): a poisoned or blinded
+// creature has nothing to break free of, and a paralyzed or unconscious one
+// cannot act to try.
+type FailureFields = { condition?: string; rounds?: number; save?: unknown; heldOnFail?: boolean };
+export function failureHolds(trap: FailureFields): boolean {
+  return Boolean(trap.save) && !trap.rounds && isConditionNamed(trap.condition ?? "", "restrained", "grappled");
+}
+
+// How long any other condition a failed save leaves lasts when the trap
+// gives it no rounds: 1 minute, as a 1-minute effect's condition does. A
+// save repeated at each turn's end is no way a trap's condition ends on a
+// character (src/lib/dm/trap-run.ts), and without a time it never ended at
+// all. Prone needs none (standing up ends it), nor a hold the trap names
+// (the Hunting Trap's heldOnFail).
+export const TRAP_CONDITION_ROUNDS = 10;
+export function failureLapses(trap: FailureFields): boolean {
+  const condition = trap.condition?.trim() ?? "";
+  return Boolean(trap.save && condition) && !trap.rounds && !trap.heldOnFail && !failureHolds(trap) && !isConditionNamed(condition, "prone");
+}
+
+// A workshop trap as the engine plays it, worked out each time it is read
+// and never stored, so an edit to its condition or rounds is never answered
+// by what an earlier save worked out: a failure's hold (above), a failure's
+// other condition its minute, and damage set with no save to halve it dealt
+// to everyone it catches, as its unsaved hit is. With no save, trap-run.ts
+// and enemy-trap.ts stopped before the save's damage, so a trap whose form
+// said "Save: none" and 2d10 piercing dealt nothing.
+export function playableTrap<T extends TrapSpec>(trap: T): T {
+  const timed = failureLapses(trap) ? { ...trap, rounds: TRAP_CONDITION_ROUNDS } : trap;
+  const held = failureHolds(timed) && !timed.heldOnFail ? { ...timed, heldOnFail: true as const } : timed;
+  return !held.save && held.damage ? { ...held, hit: [...(held.hit ?? []), held.damage], damage: undefined } : held;
 }

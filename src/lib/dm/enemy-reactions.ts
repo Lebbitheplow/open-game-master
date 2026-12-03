@@ -23,10 +23,13 @@ import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 
-// The AC a block's Parry adds, or null when it has none.
+// The AC a block's Parry adds, or null when it has none. Its name ends with
+// the book's full stop or the colon the workshop's trait form teaches
+// ("Parry: The knight adds 2 to its AC"): read only after a full stop, a
+// Parry written by hand was never taken.
 export function parryBonus(stats: { traits?: string[] }): number | null {
   for (const line of stats.traits ?? []) {
-    const found = /^reaction:\s*parry\b[^.]*\.\s*[^.]*?\badds (\d{1,2}) to its ac\b/i.exec(line.trim());
+    const found = /^reaction:\s*parry\b[^.:]*[.:]\s*[^.]*?\badds (\d{1,2}) to its ac\b/i.exec(line.trim());
     if (found) {
       return Number(found[1]);
     }

@@ -28,7 +28,15 @@ export type TemplateReadout = {
   // A hand-built monster's name by its "homebrew:<id>" ref. Absent from an
   // older host's answer.
   names?: Record<string, string>;
+  // The reinforcement waves the fight would refuse, by event number. Absent
+  // from an older host's answer.
+  arrivals?: ArrivalProblem[];
 };
+
+export type ArrivalProblem =
+  | { event: number; kind: "unknown"; name: string }
+  | { event: number; kind: "tooMany"; count: number }
+  | { event: number; kind: "tooDeadly"; xp: number; ceiling: number };
 
 export type PreparedEncounter = {
   id: string;

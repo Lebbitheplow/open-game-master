@@ -8,7 +8,9 @@ import { invokeEngine } from "@/lib/dm/invoke";
 import { getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
 import { applyTemplateExtras, applyTemplateMap } from "@/lib/dm/template-apply";
-import { rosterSummary, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { fightLine, rosterSummary, type TemplateEnemy, type TemplateExtras } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
+import type { FightArrival } from "@/lib/dm/fight-event-logic";
 import { preparedOpening, type OpeningOptions } from "@/lib/dm/fight-opening";
 
 // What a prepared encounter is worth, and what happens when the DM deploys
@@ -36,7 +38,16 @@ export type TemplateReadout = {
   // A hand-built monster's name by the ref its roster line carries
   // ("homebrew:<id>", rosterLabel), for the rows that list the roster.
   names: Record<string, string>;
+  // Each reinforcement wave of the fight's events that add_enemies would
+  // refuse, by the event's place in the list (1 for the first). Costed with
+  // the whole roster still standing, the most the engine can face.
+  arrivals: ArrivalProblem[];
 };
+
+export type ArrivalProblem =
+  | { event: number; kind: "unknown"; name: string }
+  | { event: number; kind: "tooMany"; count: number }
+  | { event: number; kind: "tooDeadly"; xp: number; ceiling: number };
 
 // The difficulty readout the plan asks for, computed the way the engine
 // computes it, so a template that reads "deadly" is a template
@@ -44,6 +55,7 @@ export type TemplateReadout = {
 export function templateDifficulty(
   campaign: Campaign,
   enemies: TemplateEnemy[],
+  extras?: Pick<TemplateExtras, "events">,
 ): TemplateReadout {
   const levels = partyLevelsFor(campaign);
   const authors = spellAuthorsFor(campaign);
@@ -56,9 +68,12 @@ export function templateDifficulty(
       }
     }
   }
+  // Each line as start_encounter will read it ("bandit as Raider",
+  // "goblin riding wolf", "Sludge Wraith cr 2").
+  const requests = enemies.map((row) => fightLine(row, (words) => Boolean(storedRace(words))));
   const outcome = resolveEnemyRequests(
     campaign.gameSettings,
-    enemies.map((row) => ({ monster: row.monster, count: row.count })),
+    requests,
     authors,
     // The table's cast, as start_encounter reads it: an NPC with a stat
     // block, a companion come back against the party (issue 503).
@@ -75,6 +90,7 @@ export function templateDifficulty(
       unknownMonster: "unknownMonster" in outcome ? outcome.unknownMonster : "unknownReturning" in outcome ? outcome.unknownReturning : outcome.badMount,
       count: 0,
       names,
+      arrivals: [],
     };
   }
   // The same rails start_encounter reads (src/lib/dm/party-budget.ts).
@@ -91,7 +107,69 @@ export function templateDifficulty(
     unknownMonster: null,
     count: outcome.resolved.length,
     names,
+    arrivals: arrivalProblems(campaign, levels, authors, requests, outcome.resolved, extras?.events ?? []),
   };
+}
+
+// A reinforcement wave is add_enemies at the table (fight-events.ts), which
+// refuses a name nobody knows, more than eight standing and a fight past the
+// ceiling; refused there, the wave became a private GM note mid-fight and
+// the prep never said so. Asked here the way the fight will ask it.
+function arrivalProblems(
+  campaign: Campaign,
+  levels: number[],
+  authors: ReturnType<typeof spellAuthorsFor>,
+  requests: Parameters<typeof resolveEnemyRequests>[1],
+  roster: Parameters<typeof rosterBudget>[2],
+  events: NonNullable<TemplateExtras["events"]>,
+): ArrivalProblem[] {
+  const problems: ArrivalProblem[] = [];
+  const entryOf = events.some((event) => event.trigger.kind === "falls") ? slotEntries(campaign, authors, requests) : [];
+  events.forEach((event, index) => {
+    const arrivals: FightArrival[] = event.actions.flatMap((action) => (action.kind === "reinforce" ? action.enemies : []));
+    if (!arrivals.length) {
+      return;
+    }
+    const outcome = resolveEnemyRequests(campaign.gameSettings, arrivals, authors, campaign.id);
+    if (!("resolved" in outcome)) {
+      const name = "unknownMonster" in outcome ? outcome.unknownMonster : "unknownReturning" in outcome ? outcome.unknownReturning : outcome.badMount;
+      problems.push({ event: index + 1, kind: "unknown", name });
+      return;
+    }
+    // A wave that comes when one of the roster falls comes with that one out.
+    const fallen = event.trigger.kind === "falls" ? (entryOf[event.trigger.slot] ?? -1) : -1;
+    const facing = [...roster.filter((_, at) => at !== fallen), ...outcome.resolved];
+    const budget = rosterBudget(campaign, levels, facing);
+    if (budget.tooMany) {
+      problems.push({ event: index + 1, kind: "tooMany", count: facing.filter((entry) => !entry.led).length });
+    } else if (budget.evaluation.adjustedXp > budget.ceiling) {
+      problems.push({ event: index + 1, kind: "tooDeadly", xp: budget.evaluation.adjustedXp, ceiling: budget.ceiling });
+    }
+  });
+  return problems;
+}
+
+// Where each roster slot (one creature of a line's count, as the fight's
+// events name them: expandRoster) stands in the resolved list. That list
+// puts each rider's mount after it and fields a Cast member once whatever
+// the count, so a slot is not its index there: a wave that comes when the
+// second line's creature falls took out the first line's mount instead.
+// Each line only adds to the list, so resolving the roster line by line
+// says which entries are whose; a slot with no entry of its own (a Cast
+// member's second copy) is null.
+function slotEntries(campaign: Campaign, authors: ReturnType<typeof spellAuthorsFor>, requests: Parameters<typeof resolveEnemyRequests>[1]): Array<number | null> {
+  const entries: Array<number | null> = [];
+  let before = 0;
+  requests.forEach((request, line) => {
+    const outcome = resolveEnemyRequests(campaign.gameSettings, requests.slice(0, line + 1), authors, campaign.id);
+    const resolved = "resolved" in outcome ? outcome.resolved : [];
+    const own = resolved.slice(before).flatMap((entry, at) => (entry.carries ? [] : [before + at]));
+    before = resolved.length;
+    for (let copy = 0; copy < Math.max(1, Math.round(request.count ?? 1)); copy += 1) {
+      entries.push(own[copy] ?? null);
+    }
+  });
+  return entries;
 }
 
 export type DeployOutcome =

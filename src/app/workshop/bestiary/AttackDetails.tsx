@@ -12,7 +12,9 @@ import { SIZES } from "@/lib/bestiary/monster-draft";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import type { OnHitRider } from "@/lib/bestiary/attack-text";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Field, FieldLabel, OptionalStepper, addChip, rowIcon } from "@/app/workshop/kit";
+import { LastsPicker } from "@/app/workshop/bestiary/LastsPicker";
 
 // The half of an attack line the engine reads besides its bonus and dice
 // (src/lib/dm/enemy-profile.ts, enemy-attack.ts, enemy-hit.ts): whether it
@@ -33,6 +35,8 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
   const t = useT();
   const conditionList = useId();
   const typeList = useId();
+  // A turn-tied or long-rest end: kept only by a host that offers it.
+  const timing = hostOffers(useCapabilities(), "monsterAbilityTiming");
   const set = (patch: Patch) => onChange(withoutUnset({ ...attack, ...patch }));
   const onHit = attack.onHit ?? {};
   const setOnHit = (patch: Partial<OnHitRider>) => {
@@ -203,9 +207,13 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
           <Field label={t("Escape DC")}>
             <OptionalStepper label={t("Escape DC")} min={1} max={30} fallback={13} value={onHit.escapeDc} onChange={(escapeDc) => setOnHit({ escapeDc: escapeDc === "" ? undefined : escapeDc })} />
           </Field>
-          <Field label={t("Rounds")}>
-            <OptionalStepper label={t("Rounds the condition lasts")} min={1} max={100} fallback={10} value={onHit.rounds} onChange={(rounds) => setOnHit({ rounds: rounds === "" ? undefined : rounds })} />
-          </Field>
+          {timing && onHit.condition ? (
+            <LastsPicker value={onHit} roundsLabel={t("Rounds the condition lasts")} onChange={(patch) => setOnHit(patch)} />
+          ) : (
+            <Field label={t("Rounds")}>
+              <OptionalStepper label={t("Rounds the condition lasts")} min={1} max={100} fallback={10} value={onHit.rounds} onChange={(rounds) => setOnHit({ rounds: rounds === "" ? undefined : rounds })} />
+            </Field>
+          )}
           <Field label={t("Save again each turn")}>
             <Switch label={t("Repeat the save at the end of each turn")} on={onHit.repeatSave === true} onChange={(on) => setOnHit({ repeatSave: on || undefined })} />
           </Field>

@@ -50,6 +50,7 @@ import { attractionFromTold, TOLD_ATTRACTION } from "@/lib/attraction";
 import { companionNpcFor, lastingCompanion, rememberDepartingSheet } from "@/lib/db/companion-npcs";
 import { getNpcByName, type Npc } from "@/lib/db/npcs";
 import { returningCompanion, settleReturn } from "@/lib/dm/companion-return";
+import { rosterCompanion } from "@/lib/dm/authored-companion";
 import { presetFor, packFor } from "@/lib/worlds/preset";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import {
@@ -359,6 +360,23 @@ export function handleAddCompanion(
         note: `They are back with the sheet they left with${back.leftAtLevel !== back.level ? `, brought from level ${back.leftAtLevel} to ${back.level}` : ""}, and every bond with them picks up where it stopped. ${hadEncounter ? "They have an initiative slot and a map token. " : ""}Narrate their return in their own voice.`,
       };
     }
+  }
+
+  // One the table's authors wrote for its Party roster joins as written (a guest ally is in no library).
+  const roster = kind === "party" ? rosterCompanion(campaign, args.name, args.level ?? partyAverageLevel(sheets)) : null;
+  if (roster && "error" in roster) {
+    return roster;
+  }
+  if (roster) {
+    const { sheet, hadEncounter } = finalizeNewCompanion(campaign, args.level ?? partyAverageLevel(sheets), roster.input, kind, args.personality, roster.libraryCharacterId);
+    return {
+      ok: true,
+      characterId: sheet.id,
+      name: sheet.name,
+      fromRoster: true,
+      summary: `${sheet.name} joins from the Party roster: a level ${sheet.level} ${classWords(sheet.class)}, as written. HP ${sheet.maxHp}, AC ${sheet.ac}.`,
+      note: `${hadEncounter ? "They have an initiative slot and a map token. " : ""}Their sheet is the one the roster holds; the class and personality sent were not needed. Introduce them in their own voice.`,
+    };
   }
 
   const preset = presetFor(campaign.gameSettings);
