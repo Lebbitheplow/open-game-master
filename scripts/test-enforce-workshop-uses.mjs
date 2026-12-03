@@ -126,6 +126,42 @@ await test("A workshop subclass's Channel Divinity option costs the turn its wor
   assert.deepEqual([costs["Storm Call"], costs["Thunder Rite"], costs["Turn Undead"]], ["bonus", "action", "action"], JSON.stringify(costs));
 });
 
+// A bonus action named anywhere in the words was the cost, and a reaction
+// was never read; the browser read only workshop subclasses' words, so a
+// workshop class's option cost an action on its card and its own cost in
+// use_resource.
+await test("A workshop option costs the first turn its words state, and a workshop class's options cost the same in the browser as on the server.", async () => {
+  const { channelOptions } = await import("../src/lib/dm/option-costs.ts");
+  const made = await brew("class", "Stormpriest", {
+    desc: "",
+    hitDie: 8,
+    saves: ["wis", "cha"],
+    skillChoices: { count: 2, from: ["religion", "insight", "medicine"] },
+    armor: ["light"],
+    weapons: ["simple"],
+    tools: [],
+    casterType: "none",
+    subclassLevel: 3,
+    levels: {
+      2: [
+        { n: "Channel Divinity: Gale Lash", d: "As an action, you call a gale down on a foe, then as a bonus action on later turns you can steer it." },
+        { n: "Channel Divinity: Storm Ward", d: "When a creature hits you, you can use your reaction to wrap yourself in wind." },
+        { n: "Channel Divinity: Calm Skies", d: "As a bonus action, you still the air around you." },
+      ],
+    },
+  });
+  const classId = workshopClassId(made.id);
+  const priest = world.addHero({ user: world.owner, name: "Ilse", class: classId, level: 2 });
+  const sheet = world.sheet(priest.id);
+  const want = { "Gale Lash": "action", "Storm Ward": "reaction", "Calm Skies": "bonus" };
+  const server = Object.fromEntries(channelOptions(sheet).map((option) => [option.name, option.cost]));
+  // The browser holds no table reader: the sheet without its table, and the
+  // workshop classes the snapshot sent.
+  const browser = Object.fromEntries(channelOptions({ ...sheet, campaignId: undefined }).map((option) => [option.name, option.cost]));
+  assert.deepEqual(server, want, JSON.stringify(server));
+  assert.deepEqual(browser, want, JSON.stringify(browser));
+});
+
 // A counter's id keeps an ASCII slug of its feature's name, and the card,
 // the sheet and use_resource's replies read the name from that slug, so an
 // apostrophe or an accent was lost ("Dragons Roar", "Souffle Glace").
