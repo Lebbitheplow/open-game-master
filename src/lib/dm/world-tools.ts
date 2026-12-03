@@ -253,7 +253,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "set_weather",
       description:
-        "Change the weather over the table when the story calls for it (a storm rolls in, the fog lifts). The server rolls weather on its own at each dawn and on long journeys; call this only to overrule it. Rain and fog cut what anyone sees and give disadvantage on Perception by sight; a gale gives disadvantage on ranged attacks past 30 feet; frigid or hot air is a hazard on a long march; the board's light follows the sky outdoors.",
+        "Change the weather over the table. The server rolls weather on its own at each dawn and on long journeys; call this when your story changes it instead (a storm rolls in, the rain stops), so the board and the sound follow. Rain and fog cut what anyone sees and give disadvantage on Perception by sight; a gale gives disadvantage on ranged attacks past 30 feet; frigid or hot air is a hazard on a long march; the board's light follows the sky outdoors.",
       parameters: {
         type: "object",
         additionalProperties: false,

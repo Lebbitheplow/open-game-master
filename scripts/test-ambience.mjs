@@ -9,12 +9,16 @@ const { AMBIENCE_CUES, BED_CUES, MUSIC_CUES, STING_CUES, bedUnderMusic, cueById,
   await import("../src/lib/ambience/catalog.ts");
 const {
   EMPTY_AMBIENCE,
+  SKY_BEDS,
   applyAuto,
+  arrivalBed,
   combatGuess,
   describeAmbience,
   normalizeAmbience,
   sameAmbience,
   setCue,
+  skyGuess,
+  underSky,
 } = await import("../src/lib/ambience/logic.ts");
 
 let passed = 0;
@@ -571,6 +575,40 @@ test("a fight takes its own ground as the bed, and its end takes off only the fi
   assert.deepEqual(combatGuess(fighting, { fighting: false }), { music: null });
   assert.deepEqual(combatGuess(fighting, { fighting: false, placeMusic: "calm" }), { music: "calm" }, "back to the place's own music");
   assert.deepEqual(combatGuess({ ...tavern, music: "dread" }, { fighting: false }), {}, "the GM's own music stays after the fight");
+});
+
+// #1192: the rain played on after the story said it had stopped. The sky
+// put its bed on and a clear sky had no opinion, so nothing took it off.
+test("a sky that stops making its sound hands the bed back to the place", () => {
+  assert.deepEqual(skyGuess("forest", "rain", "forest"), { bed: "rain" }, "rain takes an outdoor bed");
+  assert.deepEqual(skyGuess(null, "storm", null), { bed: "storm" }, "and silence");
+  assert.deepEqual(skyGuess("cave", "storm", "cave"), {}, "a cave keeps its drip");
+  assert.deepEqual(skyGuess("rain", null, "forest"), { bed: "forest" }, "the rain stops: the place's own bed");
+  assert.deepEqual(skyGuess("storm", "rain", "forest"), { bed: "rain" }, "a storm easing to rain");
+  assert.deepEqual(skyGuess("wind", null, null), { bed: null }, "no place bed: silence");
+  assert.deepEqual(skyGuess("rain", null, "rain"), { bed: null }, "a place stored with the rain never replays it");
+  assert.deepEqual(skyGuess("forest", null, "forest"), {}, "a clear sky over the wood changes nothing");
+  const held = { ...EMPTY_AMBIENCE, bed: "rain", held: ["bed"] };
+  assert.equal(applyAuto(held, skyGuess("rain", null, "forest")).state.bed, "rain", "held rain stays");
+  for (const bed of SKY_BEDS) assert.equal(cueById(bed)?.layer, "bed", `${bed} is a bed`);
+});
+
+test("arriving takes the place's bed under the sky, and lets a stale sky go", () => {
+  const none = { placeBed: null, leftBed: null, skyBed: null, toneBed: null };
+  assert.equal(arrivalBed("tavern", { ...none, placeBed: "plains", skyBed: "rain" }), "rain", "rain on the plains");
+  assert.equal(arrivalBed("rain", { ...none, placeBed: "tavern", skyBed: "rain" }), "tavern", "indoors from the rain");
+  assert.equal(arrivalBed("forest", { ...none, placeBed: "plains" }), "plains");
+  assert.equal(arrivalBed("tavern", { ...none, leftBed: "tavern", skyBed: "rain" }), "rain", "out of the tavern into the rain");
+  assert.equal(arrivalBed("tavern", { ...none, leftBed: "tavern", toneBed: "crypt" }), "crypt", "#929: the table's tone");
+  assert.equal(arrivalBed("tavern", { ...none, leftBed: "tavern" }), null, "#929: silence");
+  assert.equal(arrivalBed("rain", { ...none }), null, "rain under a clear sky is let go");
+  assert.equal(arrivalBed("rain", { ...none, skyBed: "rain" }), undefined, "still raining: it plays on");
+  assert.equal(arrivalBed("forest", { ...none, skyBed: "rain" }), undefined, "a bed the GM chose stays");
+  assert.equal(arrivalBed(null, { ...none }), undefined, "nothing playing stays so");
+  assert.equal(arrivalBed("forest", { ...none, placeBed: "rain" }), undefined, "a place stored with the rain is no kind");
+  assert.equal(underSky("forest", "storm"), "storm");
+  assert.equal(underSky("crypt", "storm"), "crypt");
+  assert.equal(underSky("forest", null), "forest");
 });
 
 await (async () => {
