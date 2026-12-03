@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { ContentPick } from "@/components/ui/ContentPick";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
-import { CLASS_WORDS, SKILL_IDS } from "@/lib/homebrew/item-magic-schema";
+import { CLASS_WORDS, SKILL_IDS, attunedByText } from "@/lib/homebrew/item-magic-schema";
 import { CheckField, NumberField, SelectField, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { MechGroup, list, num, sub, type Mech } from "@/app/workshop/homebrew/MechGroup";
@@ -212,14 +212,16 @@ export function AttunementBlock({ data, set }: Props) {
   const classes = list(rule.classes);
   const put = (patch: Mech) => {
     const next = { ...rule, ...patch };
-    const who = [
-      ...list(next.classes).map((name) => `a ${name}`),
-      next.spellcaster ? "a spellcaster" : "",
-      next.race ? `a ${String(next.race)}` : "",
-      next.alignment ? `a creature of ${String(next.alignment)} alignment` : "",
-    ].filter(Boolean);
-    set({ attunedBy: who.length ? clean({ ...next, text: who.join(" or ") }) : undefined });
+    const text = attunedByText({
+      classes: list(next.classes),
+      spellcaster: next.spellcaster === true,
+      race: next.race ? String(next.race) : undefined,
+      alignment: next.alignment ? String(next.alignment) : undefined,
+    });
+    set({ attunedBy: text ? clean({ ...next, text }) : undefined });
   };
+  // Who may attune and a curse both mean nothing to an item nobody attunes.
+  const idle = data.requiresAttunement !== true && Boolean(data.attunedBy || data.cursed);
   return (
     <MechGroup title={t("Who may attune, and a curse")} summary={[String(rule.text ?? ""), data.cursed ? t("cursed") : "", data.carried ? t("works from the pack") : ""].filter(Boolean).join(", ") || t("anyone")} open={Boolean(data.attunedBy || data.cursed || data.carried)}>
       <div className="col-span-2 sm:col-span-4">
@@ -231,6 +233,11 @@ export function AttunementBlock({ data, set }: Props) {
       </div>
       <TextField label={t("Only a (race)")} value={String(rule.race ?? "")} onChange={(race) => put({ race: race || undefined })} placeholder="dwarf" maxLength={40} />
       <TextField label={t("Only of alignment")} value={String(rule.alignment ?? "")} onChange={(alignment) => put({ alignment: alignment || undefined })} placeholder="good" maxLength={40} />
+      {idle ? (
+        <p role="note" className="col-span-2 text-xs text-amber-300 sm:col-span-4">
+          {t("These take effect only when the item requires attunement: tick \"Requires attunement\" above.")}
+        </p>
+      ) : null}
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1 sm:col-span-4">
         <CheckField label={t("Cursed: the attunement holds until remove curse")} checked={data.cursed === true} onChange={(on) => set({ cursed: on || undefined })} />
         <CheckField label={t("Works from the pack, worn or not")} checked={data.carried === true} onChange={(on) => set({ carried: on || undefined })} />

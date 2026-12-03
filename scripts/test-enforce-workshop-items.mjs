@@ -237,4 +237,18 @@ await test("A cursed workshop item keeps its attunement until the curse is broke
   assert.match(refusal ?? "", /cursed/, "the cursed ring's attunement could be ended");
 });
 
+await test("An item any of the twelve classes may attune saves, and the form says when who may attune or a curse cannot matter.", async () => {
+  const { attunedByText, CLASS_WORDS } = await import("../src/lib/homebrew/item-magic-schema.ts");
+  const { AttunementBlock } = await import("../src/app/workshop/homebrew/ItemMagicFields.tsx");
+  const text = attunedByText({ classes: [...CLASS_WORDS], spellcaster: true, race: "half-elf", alignment: "chaotic good" });
+  assert.match(text, /^a barbarian, bard, .* or wizard, or a spellcaster, or a half-elf, or a creature of chaotic good alignment$/);
+  // 120 letters could not hold the sentence the form wrote, and the item would not save.
+  const entry = await brew("Everyone's Amulet", { itemKind: "magic_item", requiresAttunement: true, attunedBy: { text, classes: [...CLASS_WORDS], spellcaster: true } });
+  assert.equal(entry.data.attunedBy.text, text);
+  const idle = renderToStaticMarkup(createElement(AttunementBlock, { data: { cursed: true }, set() {} }));
+  assert.match(idle, /role="note"/, "a curse on an item nobody attunes said nothing");
+  const live = renderToStaticMarkup(createElement(AttunementBlock, { data: { cursed: true, requiresAttunement: true }, set() {} }));
+  assert.doesNotMatch(live, /role="note"/);
+});
+
 finish();
