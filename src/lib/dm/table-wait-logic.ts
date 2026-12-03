@@ -14,13 +14,22 @@ export const TABLE_WAIT_MIN_SECONDS = 15;
 export const TABLE_WAIT_MAX_SECONDS = 900;
 export const TABLE_WAIT_DEFAULT_SECONDS = 300;
 
-export type TableSeat = { userId: string; name: string };
+// A seat is a player, or under "All active" (gameSettings.multiCharacter)
+// one of the characters a player fields: each of them owes the beat its own
+// action, so a post as one does not answer for the others (issue 1185).
+export type TableSeat = { userId: string; name: string; characterId?: string };
+
+// The seat an answer is held against: the character where seats are
+// characters, the player otherwise.
+export function seatKey(seat: { userId: string; characterId?: string | null }): string {
+  return seat.characterId || seat.userId;
+}
 
 // What every seat is shown, and what the snapshot carries for a reload.
 export type TableWaitView = {
-  // Players the DM still waits on, in seat order.
+  // Seats the DM still waits on, in seat order.
   waitingOn: TableSeat[];
-  // Players who acted or passed since the narration.
+  // Seats that acted or passed since the narration.
   answered: Array<TableSeat & { passed: boolean }>;
   // When the held turn fires if nobody else answers, as an ISO time; each
   // answer moves it. Null until the first post: an untouched table has
@@ -32,10 +41,15 @@ export type TableWaitInput = {
   // Present players: a live tab or a live agent subscription. Someone who
   // answered counts as present whether or not they still are.
   present: TableSeat[];
-  // In-character posts since the window opened, oldest first.
-  posts: Array<{ userId: string; name: string; at: number }>;
-  // Passes since the window opened, oldest first.
+  // In-character posts since the window opened, oldest first. Where seats
+  // are characters a post answers for the character it was made as.
+  posts: Array<TableSeat & { at: number }>;
+  // Passes since the window opened, oldest first. A pass naming no character
+  // answers for every seat of its player (a pass from before seats were
+  // characters, or one made for all of them).
   passes: Array<TableSeat & { at: number }>;
+  // The seats are the fielded characters, not the players.
+  perCharacter?: boolean;
   // When the window opened (the narration landed), so a post made while the
   // DM was still writing does not start a clock that has mostly run out.
   openedAt: number;
@@ -45,9 +59,9 @@ export type TableWaitInput = {
 
 export type TableWaitDecision = {
   view: TableWaitView;
-  // Two or more players are at the table (present, or answered this beat):
+  // Two or more people are at the table (present, or answered this beat):
   // there is a table to gather. With one, a post is answered at once and
-  // nothing is shown or waited on.
+  // nothing is shown or waited on, however many characters they field.
   gathering: boolean;
   // The held turn should run now: there is something to answer, and either
   // nobody present is left or the time is up.
@@ -80,43 +94,56 @@ export function clampWaitSeconds(seconds: unknown): number {
 }
 
 export function decideTableWait(input: TableWaitInput): TableWaitDecision {
-  const acted = new Map<string, string>();
+  // Keyed by seat. Where seats are players, a post's character is only its
+  // name: any of the player's characters answers for the player.
+  const keyOf = (answer: TableSeat) => (input.perCharacter ? seatKey(answer) : answer.userId);
+  const asSeat = (answer: TableSeat): TableSeat =>
+    input.perCharacter && answer.characterId
+      ? { userId: answer.userId, name: answer.name, characterId: answer.characterId }
+      : { userId: answer.userId, name: answer.name };
+  const acted = new Map<string, TableSeat>();
   for (const post of input.posts) {
-    if (!acted.has(post.userId)) {
-      acted.set(post.userId, post.name);
+    if (!acted.has(keyOf(post))) {
+      acted.set(keyOf(post), asSeat(post));
     }
   }
   // A pass after a post does not take the post back.
-  const passed = new Map<string, string>();
+  const passed = new Map<string, TableSeat>();
   for (const pass of input.passes) {
-    if (!acted.has(pass.userId) && !passed.has(pass.userId)) {
-      passed.set(pass.userId, pass.name);
+    if (!acted.has(keyOf(pass)) && !passed.has(keyOf(pass))) {
+      passed.set(keyOf(pass), asSeat(pass));
     }
   }
+  // An answer naming no character stands for each of its player's seats.
+  const answers = (map: Map<string, TableSeat>, seat: TableSeat) => map.has(keyOf(seat)) || map.has(seat.userId);
   const seen = new Set<string>();
   const waitingOn: TableSeat[] = [];
   for (const seat of input.present) {
-    if (seen.has(seat.userId)) {
+    if (seen.has(keyOf(seat))) {
       continue;
     }
-    seen.add(seat.userId);
-    if (!acted.has(seat.userId) && !passed.has(seat.userId)) {
+    seen.add(keyOf(seat));
+    if (!answers(acted, seat) && !answers(passed, seat)) {
       waitingOn.push(seat);
     }
   }
   const answered = [
-    ...[...acted].map(([userId, name]) => ({ userId, name, passed: false })),
-    ...[...passed].map(([userId, name]) => ({ userId, name, passed: true })),
+    ...[...acted.values()].map((seat) => ({ ...seat, passed: false })),
+    ...[...passed.values()].map((seat) => ({ ...seat, passed: true })),
   ];
   // The clock runs from the latest answer, a pass included, and only once
   // there is a post for the DM to read.
   const latest = input.posts.length ? Math.max(...[...input.posts, ...input.passes].map((answer) => answer.at)) : null;
   const deadline = latest === null ? null : Math.max(latest, input.openedAt) + clampWaitSeconds(input.seconds) * 1000;
-  const fire = deadline !== null && (waitingOn.length === 0 || input.now >= deadline);
+  // Whoever answered is at the table this beat, tab open or not. People,
+  // not characters: one person fielding a whole party is answered at once,
+  // as a post of theirs speaks for the party.
+  const people = new Set([...input.present, ...acted.values(), ...passed.values()].map((seat) => seat.userId));
+  const gathering = people.size >= 2;
+  const fire = deadline !== null && (!gathering || waitingOn.length === 0 || input.now >= deadline);
   return {
     view: { waitingOn, answered, deadline: deadline === null ? null : new Date(deadline).toISOString() },
-    // Whoever answered is at the table this beat, tab open or not.
-    gathering: new Set([...seen, ...acted.keys(), ...passed.keys()]).size >= 2,
+    gathering,
     fire,
     deadline,
   };

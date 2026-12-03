@@ -1,5 +1,7 @@
 import { setFloor, type Floor } from "@/lib/db/campaigns";
+import { listSheets } from "@/lib/db/sheets";
 import { floorAfterRelease } from "@/lib/dm/encounter-tools";
+import { answeredSpotlight, spotlightWaiting } from "@/lib/dm/spotlight-logic";
 import { publishPersisted } from "@/lib/events";
 
 // A spotlighted player has answered the GM: their move, their line, or the
@@ -7,19 +9,19 @@ import { publishPersisted } from "@/lib/events";
 // same. Once every spotlighted player has, the spotlight gives way to the
 // fight's floor or the open table. A direction used not to count, so a
 // spotlight its player had answered that way stayed up over the next turns.
+// Under "All active" the answer is the character's it was made as, and the
+// spotlight waits on each hero it names (issue 1185).
 // Synchronous, so a caller's read of the floor and this write stay atomic.
 // Returns whether the spotlight still waits on someone.
-export function answerSpotlight(campaignId: string, floor: Floor, userId: string): boolean {
+export function answerSpotlight(campaignId: string, floor: Floor, userId: string, characterId?: string | null): boolean {
   if (floor.mode !== "spotlight") {
     return false;
   }
-  const responded =
-    floor.userIds.includes(userId) && !floor.respondedUserIds.includes(userId)
-      ? [...floor.respondedUserIds, userId]
-      : floor.respondedUserIds;
-  const allAnswered = floor.userIds.every((id) => responded.includes(id));
-  if (allAnswered || responded !== floor.respondedUserIds) {
-    const next: Floor = allAnswered ? floorAfterRelease(campaignId) : { ...floor, respondedUserIds: responded };
+  const owners = floor.characterIds?.length ? new Map(listSheets(campaignId).map((sheet) => [sheet.id, sheet.userId])) : null;
+  const answered = answeredSpotlight(floor, userId, characterId, (id) => owners?.get(id));
+  const allAnswered = !spotlightWaiting(answered);
+  if (allAnswered || answered !== floor) {
+    const next: Floor = allAnswered ? floorAfterRelease(campaignId) : answered;
     setFloor(campaignId, next);
     publishPersisted(campaignId, "floor_changed", { floor: next });
   }

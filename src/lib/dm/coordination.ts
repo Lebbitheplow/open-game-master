@@ -222,7 +222,7 @@ export function resolveCoordination(phase: CoordinationPhase): CoordinationPhase
     // The line is that player's move, as one posted through the actions
     // route is, so it answers a spotlight on them: a lead who opens a plan
     // for the players the GM asked must not leave the GM's question up.
-    answerSpotlight(phase.campaignId, getFloor(phase.campaignId), entry.userId);
+    answerSpotlight(phase.campaignId, getFloor(phase.campaignId), entry.userId, entry.characterId);
   }
   const noteSeq = allocateSeq(phase.campaignId);
   firstSeq ??= noteSeq;

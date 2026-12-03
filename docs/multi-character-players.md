@@ -6,6 +6,8 @@ Choose a character by name in the lobby, or with **Play as** on its card in the 
 
 Outside initiative, actions come from the selected character. During initiative, actions and the combat hand come from the owned character whose turn is active, even when another sheet is selected for inspection. The Hand's header and the message box name that character. Every fielded sheet has its own initiative entry, token, position, HP and resources. AI companions and sheet-bound pets keep their existing control rules.
 
+Under **All active** each fielded character answers the table for itself. With **Wait for the table** on, the GM waits until every one of them has acted or passed, and the waiting line names the ones still owed; **Pass** passes for every character of yours still owed. A spotlight on several of one player's characters waits for each of them, and only a character it names may answer it. A player alone at the table, however many characters they field, is answered as they post.
+
 Adding the same library character again reuses its existing campaign sheet and preserves its progress. Adding a different character creates a separate owned sheet when the table permits it, and that character takes your seat as you add it, unless the table plays **One active** and a fight is on: then it waits on the bench until the fight ends. The dice tray, a sheet's hit dice, its Save to library button and its between-adventures lines all belong to the sheet on screen, so a character you are only inspecting is never mistaken for the one you play. The campaign owner may create a sheet for an existing member through the sheet API's optional playerUserId; another player's private library remains private.
 
 ## Implementation
