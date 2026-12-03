@@ -20,7 +20,10 @@ import { readSpeciesSpells, speciesSpellsSummary } from "@/lib/content/species-s
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
-import { heldTraitNames, resistanceTrait, resistedByTraits, withTrait } from "@/lib/workshop/species-traits";
+import { heldTraitNames, resistanceTrait, resistedByTraits, traitParagraphs, withTrait } from "@/lib/workshop/species-traits";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import { textKey } from "@/lib/language/text-logic";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { RACE_LIMITS } from "@/lib/homebrew/race-data";
@@ -290,6 +293,7 @@ export function SpeciesFields({ data, set }: Props) {
         />
         <TraitsRead traits={String(data.traits ?? "")} />
         <Resistances traits={String(data.traits ?? "")} onChange={(traits) => set({ traits })} />
+        <TraitUses data={data} set={set} />
         <DraconicNote traits={String(data.traits ?? "")} choice={Boolean(data.variants)} />
       </div>
     </div>
@@ -306,6 +310,32 @@ function TraitsRead({ traits }: { traits: string }) {
     <p data-species-traits className="text-[11px] text-stone-400">
       {names.length ? t("Traits the table reads: {list}.", { list: names.join(", ") }) : t("The table reads no traits yet.")}
     </p>
+  );
+}
+
+// Each trait's limited uses (src/lib/srd/workshop-uses.ts): a breath, a
+// once-a-rest heal, dealt as a card at the table. Stored by the trait's name;
+// a trait renamed or removed takes its uses with it on the next save.
+function TraitUses({ data, set }: Props) {
+  const t = useT();
+  const offered = hostOffers(useCapabilities(), "workshopUses");
+  const names = [...traitParagraphs(String(data.traits ?? "")).keys()];
+  const held = Array.isArray(data.traitUses) ? (data.traitUses as Array<{ trait: string } & Record<string, unknown>>) : [];
+  if (!offered || !names.length) return null;
+  const write = (trait: string, uses: WorkshopUse | undefined) => {
+    const rest = held.filter((entry) => textKey(entry.trait) !== textKey(trait) && names.some((name) => textKey(name) === textKey(entry.trait)));
+    set({ traitUses: uses ? [...rest, { trait, ...uses }] : rest.length ? rest : undefined });
+  };
+  return (
+    <div className="space-y-1" data-species-trait-uses>
+      {names.map((name) => (
+        <div key={name} className="space-y-1">
+          <span className="text-[11px] text-stone-300">{name}</span>
+          <FeatureUsesFields value={held.find((entry) => textKey(entry.trait) === textKey(name))} onChange={(uses) => write(name, uses)} />
+        </div>
+      ))}
+      <p className="text-[11px] text-stone-500">{t("A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.")}</p>
+    </div>
   );
 }
 

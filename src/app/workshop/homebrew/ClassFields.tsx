@@ -35,6 +35,8 @@ import { featureCounts } from "@/lib/homebrew/limits";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A class: the numbers every class has (hit die, saves, skills, training,
 // how it casts), the level its subclass is picked at, and its features by
@@ -45,6 +47,13 @@ import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 // catalog it borrows from stays out of the workshop's first load.
 
 type Flat = { level: number; feature: ClassFeatureRow };
+
+// A row with its uses, or without them once switched off.
+function withUses(feature: ClassFeatureRow, uses: WorkshopUse | undefined): ClassFeatureRow {
+  const rest = { ...feature };
+  delete rest.uses;
+  return uses ? { ...rest, uses } : rest;
+}
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 const ABILITY_KEYS = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as const;
@@ -183,6 +192,10 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
                 rows={2}
                 onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}
                 className={cn(ui.input, "w-full resize-y text-sm")}
+              />
+              <FeatureUsesFields
+                value={row.feature.uses}
+                onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
               />
             </div>
             <button type="button" aria-label={t("Remove {name}", { name: row.feature.n || t("feature") })} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

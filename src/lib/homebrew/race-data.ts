@@ -3,6 +3,8 @@ import { ALL_SKILLS, raceMechanics, raceSizeOf } from "@/lib/content/mechanics";
 import { checkSpeciesVariants } from "@/lib/content/species-variants";
 import { checkSpeciesSpells } from "@/lib/content/species-spells";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
+import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
+import { textKey } from "@/lib/language/text-logic";
 
 // A workshop species in the fields the builder and the creation check read
 // a race by (src/lib/content/mechanics.ts raceMechanics): its scores, speed,
@@ -121,6 +123,19 @@ export function normalizeRaceData(source: Raw, data: Raw & { desc: string }): { 
   if (training) data.trainingChoice = { count: training };
   const expertise = clamp(source.expertiseChoice, 0, 2, 0);
   if (expertise) data.expertiseChoice = expertise;
+  // Its traits' limited uses, each a card at the table
+  // (src/lib/srd/workshop-uses.ts), by the trait's name; one per trait.
+  if (Array.isArray(source.traitUses)) {
+    const seen = new Set<string>();
+    const traitUses = source.traitUses.flatMap((entry) => {
+      const trait = text((entry as Raw | null)?.trait, 80).trim();
+      const use = trait && !seen.has(textKey(trait)) ? checkWorkshopUse(entry) : null;
+      if (!use) return [];
+      seen.add(textKey(trait));
+      return [{ trait, ...use }];
+    }).slice(0, 12);
+    if (traitUses.length) data.traitUses = traitUses;
+  }
   // A copied shade's Living Origin (src/lib/content/race-options.ts).
   if (source.livingOrigin === true) data.livingOrigin = true;
   // The published race a copy was started from ("hill-dwarf", "hill_dwarf"):

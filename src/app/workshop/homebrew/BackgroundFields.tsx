@@ -15,6 +15,7 @@ import { splitPurse } from "@/lib/characters/options";
 import { rowIcon } from "@/app/workshop/kit";
 import { BACKGROUND_LIMITS, type BackgroundGrants } from "@/lib/homebrew/background-data";
 import { englishToolEntry, OPEN_TOOL_PICKS } from "@/lib/srd/tool-choices";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { useT, useTp } from "@/lib/locale";
 
@@ -144,6 +145,12 @@ export function BackgroundFields({ data, set }: Props) {
       <div className="grid gap-2 sm:grid-cols-2">
         <TextField label={t("Feature", { context: "workshop.homebrew.background.feature" })} value={String(data.feature ?? "")} onChange={(feature) => set({ feature })} placeholder="Salt Lore" maxLength={80} />
         <TextArea label={t("What the feature does")} value={String(data.feature_desc ?? "")} onChange={(feature_desc) => set({ feature_desc })} rows={3} maxLength={4000} />
+        {/* Uses belong to a named feature: none to count without one. */}
+        {String(data.feature ?? "").trim() ? (
+          <div className="sm:col-span-2">
+            <FeatureUsesFields value={data.featureUses} onChange={(featureUses) => set({ featureUses })} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

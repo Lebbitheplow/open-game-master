@@ -16,8 +16,11 @@ import type { Ability } from "@/lib/schemas/sheet";
 import { ALL_SKILLS } from "@/lib/content/mechanics";
 import { textKey } from "@/lib/language/text-logic";
 import { HOMEBREW_DESC_MAX, HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 
-export type ClassFeatureRow = { n: string; d: string };
+// `uses`: the feature's limited uses, a card at the table
+// (src/lib/srd/workshop-uses.ts).
+export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse };
 
 // What the workshop keeps for a class.
 export type WorkshopClassData = {
@@ -209,10 +212,14 @@ export function normalizeClassData(raw: Record<string, unknown>): { data: Worksh
       continue;
     }
     const kept = rows
-      .map((row) => ({
-        n: String((row as ClassFeatureRow)?.n ?? "").trim().slice(0, FEATURE_LIMITS.name),
-        d: String((row as ClassFeatureRow)?.d ?? "").trim().slice(0, FEATURE_LIMITS.text),
-      }))
+      .map((row): ClassFeatureRow => {
+        const uses = checkWorkshopUse((row as ClassFeatureRow)?.uses);
+        return {
+          n: String((row as ClassFeatureRow)?.n ?? "").trim().slice(0, FEATURE_LIMITS.name),
+          d: String((row as ClassFeatureRow)?.d ?? "").trim().slice(0, FEATURE_LIMITS.text),
+          ...(uses ? { uses } : {}),
+        };
+      })
       .filter((row) => row.n);
     if (kept.length) {
       levels[String(level)] = [...(levels[String(level)] ?? []), ...kept].slice(0, FEATURE_LIMITS.perLevel);

@@ -1,6 +1,7 @@
 import type { SqliteDatabase } from "./driver.ts";
 import type { TableFeat } from "@/lib/srd/feat-effects";
 import { textKey } from "@/lib/language/text-logic";
+import { forgetTableUses } from "./table-uses.ts";
 
 // The workshop feats a table plays with: its owner's and its DMs' (the same
 // authors src/lib/db/homebrew.ts tableAuthors reads), by lower-case name,
@@ -52,4 +53,6 @@ export function tableFeatsFrom(db: SqliteDatabase, campaignId: string): Readonly
 
 export function forgetTableFeats(): void {
   cache.clear();
+  // And the uses its features carry, read from the same entries.
+  forgetTableUses();
 }

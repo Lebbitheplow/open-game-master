@@ -21,6 +21,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { levelProficiencyBonus } from "@/lib/srd/proficiency";
 import { choiceIn, familyOf, isNamed } from "@/lib/srd/feature-names";
 import { isWorkshopClassId } from "@/lib/homebrew/class-data";
+import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseOf } from "@/lib/srd/workshop-uses";
 
 export { isUnlimited, UNLIMITED_USES } from "@/lib/srd/resource-limits";
 
@@ -1053,6 +1054,10 @@ export function spendLuckCounter(resources: ResourceMap | undefined): ResourceMa
 }
 
 export function resourceDef(id: string): ResourceDef | null {
+  // A workshop feature's uses (src/lib/srd/workshop-uses.ts).
+  if (isWorkshopUseId(id)) {
+    return workshopUseDef(id);
+  }
   if (isFreeCastResource(id)) {
     return freeCastDef(id);
   }
@@ -1150,7 +1155,7 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
   }
   // A counter made from its id (a free cast, a racial spell) is no row of
   // the table: its id, as the sheet lists it, finds it.
-  if (/^(?:racial_|free_cast_|invocation_)[a-z0-9_]+$/.test(term.trim())) {
+  if (/^(?:racial_|free_cast_|invocation_)[a-z0-9_]+$/.test(term.trim()) || isWorkshopUseId(term.trim())) {
     return resourceDef(term.trim());
   }
   const mine = catalog?.length ? new Set(catalog.map(textKey)) : null;
@@ -1167,6 +1172,24 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
       ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && (workshop || def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))))
       : undefined;
   return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? borrowed() ?? null;
+}
+
+// A workshop feature's counter the sheet holds, by the feature's name: its
+// counter is no row of the table, so matchResource knows it only by its id,
+// and a call that names "Frost Spit" (a reaction card names its feature, the
+// GM names what the player said) finds it here among the sheet's own.
+export function heldWorkshopCounter(term: string, resources: ResourceMap | undefined): ResourceDef | null {
+  const wanted = textKey(unquoted(term));
+  if (!wanted) {
+    return null;
+  }
+  for (const id of Object.keys(resources ?? {})) {
+    const def = isWorkshopUseId(id) ? workshopUseDef(id) : null;
+    if (def && textKey(unquoted(def.displayName)) === wanted) {
+      return def;
+    }
+  }
+  return null;
 }
 
 // The catalog a sheet's counters come from: its classes, for matchResource.
@@ -1378,6 +1401,9 @@ export function populateResources(
     ...features,
     ...(feats ?? []).map((name) => ({ name: tableFeat(name, campaignId)?.runsAs ?? name })),
   ];
+  // The features a published counter counts, which a workshop entry's own
+  // uses never count twice.
+  const counted = new Set<string>();
   for (const def of RESOURCE_DEFS) {
     // An at-will feature counts nothing, so it has no counter to show.
     if (def.atWill) {
@@ -1387,6 +1413,9 @@ export function populateResources(
     const matched = held[0];
     if (!matched) {
       continue;
+    }
+    for (const feature of held) {
+      counted.add(textKey(feature.name));
     }
     const scaled = resourceLevelFor(def, matched.classId, level, classes);
     if (def.minLevel && level < def.minLevel) {
@@ -1408,6 +1437,16 @@ export function populateResources(
     }
     const used = Math.min(existing?.[key]?.used ?? 0, max);
     out[key] = { max, used };
+  }
+  // A workshop feature's own uses (src/lib/srd/workshop-uses.ts): a species
+  // trait, a class or subclass feature, a background's feature, or a feat,
+  // by the name it is held under at this table.
+  for (const feature of [...features, ...(feats ?? []).map((name) => ({ name }))]) {
+    const use = counted.has(textKey(feature.name)) ? null : workshopUseOf(campaignId, feature.name);
+    const id = use ? workshopUseId(feature.name, use) : null;
+    if (use && id && !out[id]) {
+      out[id] = { max: use.count, used: Math.min(existing?.[id]?.used ?? 0, use.count) };
+    }
   }
   // A spell a feat lets the character cast once without a slot ("Free
   // cast: Misty Step (Fey Touched)", src/lib/srd/feat-spells.ts): one use,

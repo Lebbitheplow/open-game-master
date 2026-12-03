@@ -11,6 +11,7 @@ import { GEAR_LIMITS, normalizeItemData, type HomebrewData, type Outcome } from 
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
+import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import { engineSpellNamed, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
 import { defaultThirdCasterProfile, isThirdCasterProfile } from "@/lib/srd/third-caster";
@@ -166,6 +167,9 @@ function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
       // The published feat it runs as, by the name the engines know it by.
       const runsAs = engineFeatNamed(text(source.runsAs, 80));
       if (runsAs) data.runsAs = runsAs;
+      // Its limited uses, a card at the table (src/lib/srd/workshop-uses.ts).
+      const uses = checkWorkshopUse(source.uses);
+      if (uses) data.uses = uses;
       break;
     }
     case "background":
@@ -173,7 +177,7 @@ function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
       break;
     case "archetype": {
       data.classSlug = text(source.classSlug, 60).toLowerCase();
-      const levels: Record<string, Array<{ n: string; d: string }>> = {};
+      const levels: Record<string, Array<{ n: string; d: string; uses?: WorkshopUse }>> = {};
       const rawLevels = (source.levels ?? {}) as Raw;
       for (const [level, features] of Object.entries(rawLevels)) {
         // A level outside the game is dropped, not pulled to 20; "3" and
@@ -185,7 +189,8 @@ function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
         const rows = features
           .map((feature) => {
             const row = (feature ?? {}) as Raw;
-            return { n: text(row.n, FEATURE_LIMITS.name), d: text(row.d, FEATURE_LIMITS.text) };
+            const uses = checkWorkshopUse(row.uses);
+            return { n: text(row.n, FEATURE_LIMITS.name), d: text(row.d, FEATURE_LIMITS.text), ...(uses ? { uses } : {}) };
           })
           .filter((feature) => feature.n);
         if (rows.length) {
