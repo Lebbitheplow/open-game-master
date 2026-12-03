@@ -21,7 +21,7 @@ export function rosterCompanion(
   name: string,
   level: number,
 ): { input: CreateSheetInput; libraryCharacterId: string | null; name: string } | ToolError | null {
-  const found = authoredCompanion(tableAuthors(campaign.id), { name });
+  const found = authoredCompanion(campaign.id, tableAuthors(campaign.id), { name });
   if (!found) {
     return null;
   }

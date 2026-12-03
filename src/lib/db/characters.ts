@@ -1,4 +1,5 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { drawsFrom } from "@/lib/db/campaign-workshops";
 import { byName, findNamed, textKey } from "@/lib/language/text-logic";
 import { translate } from "@/lib/messages-logic";
 import { createSheet, getSheetById, listSheetsForUser } from "@/lib/db/sheets";
@@ -218,20 +219,19 @@ export function getCharacterForUser(userId: string, id: string): LibraryCharacte
   return character && character.userId === userId ? character : null;
 }
 
-// A companion one of the table's authors filed on a workshop's Party roster,
-// by id or by name. The table's authors are its DM seats
-// (src/lib/db/homebrew.ts tableAuthors), so their roster companions are
-// meant for it, and one of theirs is no player's character. Before this only
-// the author could bring one in, and add_companion never looked for one, so
-// the GM made up a stranger of the same name.
-export function authoredCompanion(authors: string[], match: { id: string } | { name: string }): LibraryCharacter | null {
+// A companion one of the table's authors (its DM seats, homebrew.ts
+// tableAuthors) filed on the Party roster of a workshop this table starts
+// from, as for a pregen (pregen-offers.ts), by id or by name: a roster for
+// another campaign is not this table's. Before this only the author could
+// bring one in, and add_companion made up a stranger of the same name.
+export function authoredCompanion(campaignId: string, authors: string[], match: { id: string } | { name: string }): LibraryCharacter | null {
   if (!authors.length) {
     return null;
   }
   const rows = getDatabase()
     .prepare(`SELECT * FROM library_characters WHERE user_id IN (${authors.map(() => "?").join(", ")}) AND workshop_id <> '' AND role = 'companion'`)
     .all(...authors) as LibraryRow[];
-  const found = rows.map(mapCharacter);
+  const found = rows.map(mapCharacter).filter((character) => drawsFrom(campaignId, character.workshopId));
   return "id" in match ? (found.find((character) => character.id === match.id) ?? null) : findNamed(found, match.name, (character) => [character.name]);
 }
 

@@ -97,7 +97,7 @@ export async function POST(
   const fromId = "libraryCharacterId" in parsed.data ? parsed.data.libraryCharacterId : parsed.data.fromLibraryCharacterId;
   // Or one the table's authors put on its workshop's Party roster, which the
   // party lead brings in though it is not theirs.
-  const from = fromId ? (getCharacterForUser(context.user.id, fromId) ?? authoredCompanion(tableAuthors(campaignId), { id: fromId })) : null;
+  const from = fromId ? (getCharacterForUser(context.user.id, fromId) ?? authoredCompanion(campaignId, tableAuthors(campaignId), { id: fromId })) : null;
   if (fromId && (!from || from.role !== "companion")) {
     return Response.json({ error: "That companion is not in your library." }, { status: 404 });
   }

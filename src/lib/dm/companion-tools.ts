@@ -362,8 +362,8 @@ export function handleAddCompanion(
     }
   }
 
-  // One the table's authors wrote for its Party roster joins as written.
-  const roster = rosterCompanion(campaign, args.name, args.level ?? partyAverageLevel(sheets));
+  // One the table's authors wrote for its Party roster joins as written (a guest ally is in no library).
+  const roster = kind === "party" ? rosterCompanion(campaign, args.name, args.level ?? partyAverageLevel(sheets)) : null;
   if (roster && "error" in roster) {
     return roster;
   }
