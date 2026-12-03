@@ -368,5 +368,81 @@ await test("A connected agent program's narration is read the same way and told 
   assert.match(notes()[0].fact, /Jason hands over Rations \(1 day\) .* make it real now with remove_item/);
 });
 
+// ---- a hand-off sent beside the roll that decides it (issue 1165) ----
+
+await test("A thing or coin sent in the same reply as a check, a social roll or a charming beat is held; beside a deed, an attack or nothing it runs.", () => {
+  const held = (calls) => [...logic.handOffsBesideRolls(calls).keys()];
+  const remove = { name: "remove_item", args: { item: "roher Stahlblock" } };
+  const gift = { name: "relationship_beat", args: { beat: "gift", subject: "Bram Quill" } };
+  assert.deepEqual(held([gift, remove]), [1], "the issue's reply: the gift's Persuasion roll decides it");
+  assert.deepEqual(held([remove, gift]), [0], "sent first, it is still sent before the result");
+  const roll = { name: "request_roll", args: { kind: "skill_check", skill: "sleight_of_hand" } };
+  assert.deepEqual(
+    held([roll, { name: "grant_item", args: { items: [{ item: "Silver key" }] } }, { name: "modify_gold", args: { coins: "-5 gp" } }, { name: "handle_item", args: { action: "hand", item: "Rope" } }, { name: "purchase", args: { action: "buy", item: "Rope" } }]),
+    [1, 2, 3, 4],
+  );
+  // What no roll turns down runs: a dagger thrown, a potion drunk, a deed that simply counts.
+  assert.deepEqual(held([roll, { name: "handle_item", args: { action: "drop", item: "Dagger" } }, { name: "use_item", args: { item: "Potion of Healing" } }]), []);
+  assert.deepEqual(held([{ name: "relationship_beat", args: { beat: "helped" } }, remove]), [], "a deed rolls nothing");
+  assert.deepEqual(held([{ name: "pc_attack", args: {} }, remove]), []);
+  assert.deepEqual(held([remove]), []);
+  const [error] = logic.handOffsBesideRolls([gift, remove]).values();
+  assert.equal(error.retry, true);
+  assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
+});
+
+{
+  const npcs = await import("../src/lib/db/npcs.ts");
+  await world.invoke("set_npc", { name: "Bram Quill", gender: "Male", location: "the forge" });
+  const BLOCK = "roher Stahlblock";
+  const withBlock = () => {
+    fresh();
+    world.patch(jason.id, { equipment: [...world.sheet(jason.id).equipment, { name: BLOCK, qty: 1 }] });
+  };
+  const offer = [call("relationship_beat", { characterId: jason.id, subject: "Bram Quill", beat: "gift", note: "Jason gives Bram a block of raw steel." }), call("remove_item", { characterId: jason.id, item: BLOCK })];
+  const results = () =>
+    model.requests
+      .flatMap((request) => request.messages)
+      .filter((message) => message.role === "tool")
+      .map((message) => String(message.content));
+
+  await test("Issue 1165: a gift sent beside its failed Persuasion roll stays in the pack, and the prose written before the dice never reaches the table.", async () => {
+    withBlock();
+    assert.ok(npcs.getNpcByName(world.campaignId, "Bram Quill"));
+    world.dice(1);
+    model.script([
+      reply({ text: `Bram beams and takes the block gladly.${LONG}`, calls: offer }),
+      reply({ text: `Bram turns the block over once and pushes it back across the anvil. "I've no need of it."${LONG}` }),
+    ]);
+    model.items([[], []]);
+    const message = await model.turn(world, "I give Bram my raw steel block as a token of respect.", jason.id, jason.userId);
+    world.clearDice();
+    assert.equal(pack(BLOCK), 1, "the block is still carried");
+    assert.ok(results().some((text) => /Nothing changed: remove_item was sent in the same reply as relationship_beat/.test(text)), results().join("\n").slice(0, 1200));
+    assert.match(message?.content ?? "", /pushes it back across the anvil/);
+    assert.doesNotMatch(message?.content ?? "", /takes the block gladly/, "the guess beside the roll was withheld");
+  });
+
+  await test("A gift the roll lands is taken once the narrator sends remove_item after the result, or, told without it, from the player's own words.", async () => {
+    withBlock();
+    world.dice(20);
+    model.script([reply({ calls: offer }), reply({ calls: [call("remove_item", { characterId: jason.id, item: BLOCK })] }), reply({ text: `Bram weighs the block in one hand and nods, setting it by the forge.${LONG}` })]);
+    model.items([[], []]);
+    await model.turn(world, "I give Bram my raw steel block as a token of respect.", jason.id, jason.userId);
+    world.clearDice();
+    assert.equal(pack(BLOCK), 0, "taken after the result");
+
+    withBlock();
+    world.dice(20);
+    const taken = { kind: "item", who: jason.id, change: "gives", item: BLOCK, said: true, quote: "slides it onto the shelf above his bellows" };
+    // (Told in words of its own: a passage that repeats an earlier one is sent back for that alone.)
+    model.script([reply({ calls: offer }), reply({ text: `Bram grunts his thanks and slides it onto the shelf above his bellows.${LONG}` })]);
+    model.items([[taken], [taken]]);
+    await model.turn(world, "I give Bram my raw steel block as a token of respect.", jason.id, jason.userId);
+    world.clearDice();
+    assert.equal(pack(BLOCK), 0, "the player gave it and the story took it: the engine records it");
+  });
+}
+
 model.close();
 await finish();

@@ -201,7 +201,7 @@ import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
-import { unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
+import { handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -314,7 +314,7 @@ import { checkTools, CHECK_TOOL_NAMES } from "@/lib/dm/check-tools";
 import { hazardTools, HAZARD_TOOL_NAMES, partyCanSlowAFall } from "@/lib/dm/hazard-tools";
 import { SPLIT_DAMAGE_TOOL_NAMES } from "@/lib/dm/split-damage";
 import { routeToolCall } from "@/lib/dm/tool-merge";
-import { acceptsCall, offeredAs } from "@/lib/dm/tool-merge-logic";
+import { acceptsCall, mergedCallText, offeredAs } from "@/lib/dm/tool-merge-logic";
 import { petTools, PET_TOOL_NAMES } from "@/lib/dm/pet-tools";
 import { socialTools, SOCIAL_TOOL_NAMES, handleSetNpc, npcRosterForPrompt } from "@/lib/dm/social-tools";
 import { handleNpcState, npcStateTools, NPC_STATE_TOOL_NAMES } from "@/lib/dm/npc-state-tools";
@@ -479,8 +479,15 @@ const OUTCOME_TOOLS = new Set([
   "stabilize",
 ]);
 
-function resolvesOutcome(toolCall: { name: string }): boolean {
-  return OUTCOME_TOOLS.has(toolCall.name);
+// A relationship beat that rolls (a gift, a flirt) is a roll as much as
+// request_roll is: the prose beside it told how the NPC took it before the
+// dice did (issue 1165, where a gift's Persuasion roll failed).
+function resolvesOutcome(toolCall: { name: string; rawArguments?: string }): boolean {
+  return OUTCOME_TOOLS.has(toolCall.name) || rollingBeatCall(toolCall);
+}
+
+function rollingBeatCall(toolCall: { name: string; rawArguments?: string }): boolean {
+  return toolCall.name === "relationship_beat" && rollingBeat(argsObject(toolCall.rawArguments ?? "{}").beat);
 }
 
 // The checks whose same-call prose is withheld since issue #531. Beside one
@@ -3261,6 +3268,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const credited = new Map<(typeof toolCalls)[number], (typeof toolCalls)[number]>();
     // A card whose use_item did not pay for its cast runs no spell's tool after it.
     const castStopped = new Map<string, ToolResult>();
+    // A thing or coin sent beside the roll that decides it waits for the
+    // result (issue 1165, item-claims-logic.ts): read under the names the
+    // engine reads, so a retired name is held too.
+    const handOffsHeld = handOffsBesideRolls(
+      toolCalls.map((toolCall) => {
+        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+        return { name: merged.name, args: argsObject(merged.rawArguments) };
+      }),
+    );
     let ranCalls = toolCalls.length;
     for (const [at, toolCall] of toolCalls.entries()) {
       // Someone watching for Portent may answer this roll before it is made:
@@ -3284,6 +3300,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       const cardKey = directCardKey(toolCall.id);
       const outcome: ToolResult =
         (cardKey ? castStopped.get(cardKey) : null) ??
+        handOffsHeld.get(at) ??
         ranAbove(toolCall, inputInFight, false) ??
         (offersTool(catalogue, toolCall.name)
           ? await answerModelCall(context, turn, toolCall)
@@ -3339,7 +3356,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         refused.add(toolCall);
       }
-      const told = narration && UNSEEN_CHECKS.has(toolCall.name) && !("error" in outcome) ? { ...outcome, table: UNSEEN_CHECK_NOTE } : outcome;
+      const told = narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome) ? { ...outcome, table: UNSEEN_CHECK_NOTE } : outcome;
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),
