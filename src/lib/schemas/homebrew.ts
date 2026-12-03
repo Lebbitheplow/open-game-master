@@ -62,6 +62,9 @@ export const gearSnapshotShape = z.object({
       damage: z.string(),
       properties: z.array(z.string()).optional(),
       rangeFt: z.number().optional(),
+      longRangeFt: z.number().optional(),
+      // The SRD weapon it is built on (src/lib/srd/weapons.ts weaponBase).
+      base: z.string().optional(),
     })
     .optional(),
   armor: z

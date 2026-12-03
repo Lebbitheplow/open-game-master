@@ -17,7 +17,8 @@ const {
 } = await import("../src/lib/homebrew/gear.ts");
 const { computeArmorClass } = await import("../src/lib/srd/armor.ts");
 const { magicItemRiders, effectiveAbilities } = await import("../src/lib/srd/magic-items.ts");
-const { resolveAttackWeapon } = await import("../src/lib/dm/attack-logic.ts");
+const { resolveAttackWeapon, weaponAttackProfile } = await import("../src/lib/dm/attack-logic.ts");
+const { itemMechanicsOf } = await import("../src/lib/workshop/catalog-mechanics.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -286,6 +287,34 @@ test("an item's Heals is a number or dice, checked when saved and carried on the
   assert.equal(sword.data.heals, undefined);
   // A row stored before the check with dice nothing rolls heals nothing.
   assert.equal(gearFromHomebrewData("Old", { desc: "x", heals: "lots" }), null);
+});
+
+test("a workshop weapon keeps the SRD weapon it was built on, and training and worn riders read it", () => {
+  // Started from the table's dagger in the form, renamed.
+  const blade = normalizeHomebrewData("item", { desc: "x", itemKind: "weapon", weapon: { base: "Dagger", category: "simple", kind: "melee", damage: "1d4 piercing", properties: ["finesse", "light", "thrown"], rangeFt: 20 } }, "Moonsilver Dagger");
+  assert.equal(blade.data.weapon.base, "Dagger");
+  assert.equal(blade.data.weapon.name, "Moonsilver Dagger");
+  // A name no table holds is no base.
+  const odd = normalizeWeapon({ base: "Moonblade", damage: "1d6 slashing" }, "Moon");
+  assert.equal(odd.data.base, undefined);
+  const gear = gearFromHomebrewData("Moonsilver Dagger", blade.data);
+  const equipment = [{ name: "Moonsilver Dagger", qty: 1, gear }];
+  const derived = { abilityMods: { str: 0, dex: 3, con: 0, int: 2, wis: 0, cha: 0 }, proficiencyBonus: 2 };
+  // A wizard trained with daggers only, not simple weapons.
+  const resolved = resolveAttackWeapon(equipment, ["daggers", "darts", "slings", "quarterstaffs", "light crossbows"], "Moonsilver Dagger");
+  const profile = weaponAttackProfile(derived, ["daggers", "darts", "slings", "quarterstaffs", "light crossbows"], resolved);
+  assert.equal(profile.toHit, 5);
+  assert.equal(profile.base, "Dagger");
+  // Bracers of Archery's +2 rides a homebrew longbow.
+  const bow = normalizeHomebrewData("item", { desc: "x", itemKind: "weapon", weapon: { base: "Longbow", category: "martial", kind: "ranged", damage: "1d8 piercing", properties: ["ammunition", "heavy", "two-handed"], rangeFt: 150, longRangeFt: 600 } }, "Elmwood Bow");
+  const bowLine = [{ name: "Elmwood Bow", qty: 1, gear: gearFromHomebrewData("Elmwood Bow", bow.data) }];
+  const shot = weaponAttackProfile(derived, [], resolveAttackWeapon(bowLine, [], "Elmwood Bow"), { worn: [{ weapons: ["longbow", "shortbow"], ranged: true, damage: 2, proficient: true }] });
+  assert.equal(shot.toHit, 5);
+  assert.match(shot.damageExpression, /\+5$/);
+  // A copy of a published weapon keeps its row as its base.
+  const copied = itemMechanicsOf({ name: "Longsword", source: "srd", data: {} });
+  const copy = normalizeHomebrewData("item", { desc: "x", ...copied }, "Dawnsteel Blade");
+  assert.equal(copy.data.weapon.base, "Longsword");
 });
 
 console.log(`test-homebrew-gear: ${passed} passed`);

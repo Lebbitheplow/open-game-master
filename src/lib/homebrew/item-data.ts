@@ -3,7 +3,7 @@ import { normalizeSentience, type Sentience } from "@/lib/homebrew/sentience";
 import { listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
 import { itemTags } from "@/lib/srd/item-tags";
 import type { SrdArmor } from "@/lib/srd/armor";
-import type { SrdWeapon } from "@/lib/srd/weapons";
+import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { clamp, num, oneOf, text, type Raw } from "@/lib/homebrew/coerce";
 import { checkItemMagic, type ItemMagic } from "@/lib/homebrew/item-magic-schema";
@@ -217,6 +217,9 @@ export function normalizeWeapon(raw: unknown, name: string): Outcome<SrdWeapon> 
   const rangeFt = num(source.rangeFt);
   const longRangeFt = num(source.longRangeFt);
   const normal = rangeFt !== null && rangeFt > 0 ? Math.min(600, Math.round(rangeFt)) : null;
+  // The SRD weapon it was started from, as the table spells it: picked in
+  // "Start from an SRD weapon", or the published row a copy carries whole.
+  const base = weaponNamed(text(source.base, 60) || text(source.name, 80))?.name;
   return {
     data: {
       name,
@@ -227,6 +230,7 @@ export function normalizeWeapon(raw: unknown, name: string): Outcome<SrdWeapon> 
       ...(normal !== null ? { rangeFt: normal } : {}),
       // The long range a shot at disadvantage reaches (SRD: a longbow's 600).
       ...(normal !== null && longRangeFt !== null && longRangeFt >= normal ? { longRangeFt: Math.min(1_200, Math.round(longRangeFt)) } : {}),
+      ...(base ? { base } : {}),
     },
   };
 }
@@ -494,7 +498,7 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   if (extra.weaponRiders || extra.armorRiders || extra.charges || extra.powers || extra.reading || extra.cursed) {
     gear.def = {
       requiresAttunement,
-      ...(gear.weapon ? { base: { kind: "weapon" as const, name: gear.weapon.name } } : gear.armor ? { base: { kind: "armor" as const, name: gear.armor.name } } : {}),
+      ...(gear.weapon ? { base: { kind: "weapon" as const, name: gear.weapon.base ?? gear.weapon.name } } : gear.armor ? { base: { kind: "armor" as const, name: gear.armor.name } } : {}),
       ...(extra.weaponRiders ? { weapon: extra.weaponRiders } : {}),
       ...(extra.armorRiders ? { armor: extra.armorRiders } : {}),
       ...(extra.charges ? { charges: extra.charges } : {}),

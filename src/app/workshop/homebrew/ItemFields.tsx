@@ -95,8 +95,11 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         className="mb-1"
       />
       <div className="max-w-sm">
+        {/* The weapon picked stays its base: training with daggers covers
+            a "Moonsilver Dagger", and Bracers of Archery a homebrew longbow
+            (src/lib/srd/weapons.ts weaponBase). */}
         <Select
-          value=""
+          value={typeof weapon.base === "string" ? weapon.base : ""}
           label={t("Start from an SRD weapon")}
           placeholder={t("Start from an SRD weapon...")}
           options={SRD_WEAPONS.map((entry) => ({
@@ -109,6 +112,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
             const srd = SRD_WEAPONS.find((entry) => entry.name === name);
             if (srd) {
               onChange({
+                base: srd.name,
                 category: srd.category,
                 kind: srd.kind,
                 damage: srd.damage,
