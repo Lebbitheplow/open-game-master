@@ -1504,6 +1504,7 @@
     "lib/db/npc-personality-repair.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/db/npcs.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/db/npcs.ts#partial": [["identity",1,"roster aliases by whole name"]],
+    "lib/db/npcs.ts#whole": [["identity",1,"whether a renamed NPC's aliases already hold its old name, by normalizeName on both sides"]],
     "lib/db/npcs.ts#whole-single": [["identity",2,"normalizeName is textKey's tokens; the second, whether the editor renamed the NPC"]],
     "lib/db/overworld.ts#first": [["key",1,"the first-made part's anchor, in creation order, for a new place's spot: geometry, no record a text names"]],
     "lib/db/overworld.ts#partial": [["identity",1,"an anchor by whole name"]],
