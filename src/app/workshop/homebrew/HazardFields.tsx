@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -12,7 +13,7 @@ import type { Locale } from "@/lib/messages-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
 import { failureHolds } from "@/lib/srd/trap-specs";
-import { withHazardKind, type Data } from "@/app/workshop/homebrew/draft";
+import { trapWithoutSave, withHazardKind, type Data } from "@/app/workshop/homebrew/draft";
 
 // A hazard: a trap apply_hazard springs by name, a poison or a disease the
 // afflict tool lays on by name (src/lib/homebrew/hazard-data.ts). The blocks
@@ -38,21 +39,6 @@ const KINDS = [
   { value: "disease", label: "Disease" },
 ];
 const optional = (value: number | "") => (value === "" ? undefined : value);
-// A trap's save taken away: its damage is then damage nobody saves against
-// and its failure's condition one on everyone caught, moved where the form
-// shows them, rather than hidden under a save that is gone and never dealt.
-const withoutSave = (block: Mech): Mech => {
-  const damage = sub(block.damage);
-  const hits = Array.isArray(block.hit) ? (block.hit as Mech[]) : [];
-  const always = list(block.conditionsAlways);
-  return {
-    save: undefined,
-    damage: undefined,
-    condition: undefined,
-    ...(damage.dice ? { hit: [...hits, { dice: damage.dice, type: damage.type ?? "piercing" }].slice(0, 4) } : {}),
-    ...(block.condition && !always.includes(String(block.condition)) ? { conditionsAlways: [...always, String(block.condition)].slice(0, 4) } : {}),
-  };
-};
 // A block with its emptied fields dropped, so the stored row stays clean.
 const tidy = (block: Mech): Mech => Object.fromEntries(Object.entries(block).filter(([, value]) => value !== undefined && !(Array.isArray(value) && !value.length)));
 
@@ -99,6 +85,8 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
   // server stores it (trap-specs.ts failureHolds), so its escape is asked
   // for here too and not only for a hold on everyone caught.
   const holds = failureHolds({ condition: save.ability && block.condition ? String(block.condition) : undefined, rounds: num(block.rounds, 0) || undefined });
+  // Why the save could not be taken away: no room left among the four.
+  const [full, setFull] = useState<"damage" | "condition" | null>(null);
   return (
     <>
       <MechGroup title={t("How it works")} summary={String(block.trigger ?? "") || t("its trigger")} open>
@@ -118,14 +106,22 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
         ) : null}
         <NumberField label={t("Fall (ft)")} value={num(block.fallFeet, 0) || ""} min={0} max={500} step={5} onChange={(value) => put({ fallFeet: optional(value) || undefined })} />
         <DamageParts title={t("Damage nobody saves against")} parts={Array.isArray(block.hit) ? (block.hit as Mech[]) : []} onChange={(hit) => put({ hit: hit.length ? hit : undefined })} />
-        <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(save.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => put(ability ? { save: { ability, dc: num(save.dc, 13), halfOnSave: save.halfOnSave !== false } } : withoutSave(block))} />
+        <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(save.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => {
+            const out = ability ? { patch: { save: { ability, dc: num(save.dc, 13), halfOnSave: save.halfOnSave !== false } } } : trapWithoutSave(block);
+            setFull("full" in out ? out.full : null);
+            if ("patch" in out) {
+              put(out.patch);
+            }
+          }}
+          hint={full === "damage" ? t("Damage nobody saves against holds four kinds: remove one before taking the save away.") : full === "condition" ? t("Everyone it catches already has four conditions: remove one before taking the save away.") : undefined}
+        />
         {save.ability ? (
           <>
             <NumberField label={t("Save DC")} value={num(save.dc, 13)} min={1} max={30} onChange={(dc) => put({ save: { ...save, dc: dc === "" ? 13 : dc } })} />
             <SelectField label={t("On a success")} value={save.halfOnSave === false ? "none" : "half"} options={[{ value: "half", label: t("half damage") }, { value: "none", label: t("no damage") }]} onChange={(value) => put({ save: { ...save, halfOnSave: value === "half" } })} />
             <TextField label={t("Damage dice")} value={String(damage.dice ?? "")} onChange={(dice) => put({ damage: dice ? { dice, type: String(damage.type ?? "piercing") } : undefined })} placeholder="4d10" maxLength={40} />
             <SelectField label={t("Damage type")} value={String(damage.type ?? "piercing")} options={damageOptions(locale)} onChange={(type) => put({ damage: { dice: String(damage.dice ?? "1d6"), type } })} />
-            <SelectField label={t("On a failure, also")} value={String(block.condition ?? "")} options={[{ value: "", label: t("nothing") }, ...CONDITIONS.map((value) => ({ value, label: conditionWord(value, locale) }))]} onChange={(condition) => put({ condition: condition || undefined })} />
+            <SelectField label={t("On a failure, also")} value={String(block.condition ?? "")} options={[{ value: "", label: t("nothing") }, ...CONDITIONS.map((value) => ({ value, label: conditionWord(value, locale) }))]} onChange={(condition) => put({ condition: condition || undefined, heldOnFail: undefined })} />
           </>
         ) : null}
         <div className="col-span-2 space-y-1 sm:col-span-4">

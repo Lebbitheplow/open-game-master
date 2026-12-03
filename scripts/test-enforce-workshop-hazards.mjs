@@ -237,4 +237,61 @@ await test("The hazard form says which of its fields are notes for the GM, since
   }
 });
 
+await test("A workshop trap edited from a restraint to a poisoning keeps no hold its first save worked out, so escape finds nothing to break.", async () => {
+  const entry = await brew("Choking Spores", {
+    desc: "A puff of spores.",
+    hazardKind: "trap",
+    trap: { kind: "mechanical", trigger: "lifting the lid", save: { ability: "con", dc: 12, halfOnSave: false }, condition: "restrained", summary: "DC 12 Constitution save or restrained." },
+  });
+  assert.equal(entry.data.trap.heldOnFail, undefined, "the save wrote down a hold the editor never shows");
+  // The editor sends the stored block back with its condition changed.
+  const one = await world.route("homebrew/[id]");
+  world.signIn(world.owner);
+  const response = await one.PATCH(
+    new Request("http://test/", { method: "PATCH", body: JSON.stringify({ data: { ...entry.data, trap: { ...entry.data.trap, condition: "poisoned", rounds: 10 } } }) }),
+    { params: Promise.resolve({ id: entry.id }) },
+  );
+  assert.equal(response.status, 200, JSON.stringify(await response.clone().json()));
+  const { forgetTableHazards } = await import("../src/lib/db/table-hazards.ts");
+  forgetTableHazards();
+  const caught = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, abilities: { con: 10, str: 10 } });
+  const sprung = await withDice([2], () => world.invoke("apply_hazard", { type: "trap", trap: "Choking Spores", characterIds: [caught.id] }));
+  assert.equal(sprung.ok, true, sprung.error);
+  assert.equal(has(caught.id, "poisoned"), true);
+  // What take_action escape asks (a fight from above is still running, so
+  // the hero's turn is not now).
+  const { trapHoldOn } = await import("../src/lib/dm/trap-escape.ts");
+  assert.equal(trapHoldOn(world.campaign(), world.sheet(caught.id)), null, "a poisoning became a Strength-check hold");
+});
+
+await test("A workshop trap with no save and four rows of unsaved damage saves a second time and deals its save's damage too; taking a save away never drops a row.", async () => {
+  const four = [{ dice: "1", type: "acid" }, { dice: "1", type: "cold" }, { dice: "1", type: "fire" }, { dice: "1", type: "thunder" }];
+  const entry = await brew("Alchemist's Cabinet", {
+    desc: "Every vial breaks at once.",
+    hazardKind: "trap",
+    trap: { kind: "mechanical", trigger: "opening the cabinet", hit: four, damage: { dice: "2", type: "piercing" }, summary: "Glass and worse." },
+  });
+  assert.equal(entry.data.trap.hit.length, 4, "the save stored a fifth row the next save refuses");
+  const one = await world.route("homebrew/[id]");
+  world.signIn(world.owner);
+  const again = await one.PATCH(new Request("http://test/", { method: "PATCH", body: JSON.stringify({ data: entry.data }) }), { params: Promise.resolve({ id: entry.id }) });
+  assert.equal(again.status, 200, JSON.stringify(await again.clone().json()));
+  const { forgetTableHazards } = await import("../src/lib/db/table-hazards.ts");
+  forgetTableHazards();
+  const struck = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const out = await world.invoke("apply_hazard", { type: "trap", trap: "Alchemist's Cabinet", characterIds: [struck.id] });
+  assert.equal(out.ok, true, out.error ?? out.result?.error);
+  assert.equal(world.sheet(struck.id).currentHp, 40 - 6, "four rows and the save's damage");
+  // The editor's "Save: none": the damage takes a free row, joins one of
+  // its type when the four are taken, and otherwise the save stays with the
+  // reason, never cut to four.
+  const { trapWithoutSave } = await import("../src/app/workshop/homebrew/draft.ts");
+  const saved = { save: { ability: "dex", dc: 12, halfOnSave: true }, damage: { dice: "2d6", type: "fire" }, condition: "prone" };
+  assert.deepEqual(trapWithoutSave({ ...saved, hit: four.slice(0, 3) }).patch.hit.at(-1), { dice: "2d6", type: "fire" });
+  assert.deepEqual(trapWithoutSave({ ...saved, hit: four }).patch.hit.find((part) => part.type === "fire"), { dice: "1+2d6", type: "fire" });
+  assert.deepEqual(trapWithoutSave({ ...saved, damage: { dice: "2d6", type: "poison" }, hit: four }), { full: "damage" });
+  assert.deepEqual(trapWithoutSave({ ...saved, conditionsAlways: ["blinded", "deafened", "poisoned", "restrained"] }), { full: "condition" });
+  assert.deepEqual(trapWithoutSave(saved).patch.conditionsAlways, ["prone"]);
+});
+
 finish();

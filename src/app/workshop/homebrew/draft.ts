@@ -94,6 +94,46 @@ export function withHazardKind(data: Data, hazardKind: string): Data {
   return { ...data, hazardKind, ...(seed && !(held && typeof held === "object") ? { [hazardKind]: seed } : {}) };
 }
 
+// A trap's save taken away: its damage is then damage nobody saves against
+// and its failure's condition one on everyone caught, moved where the form
+// shows them, rather than hidden under a save that is gone and never dealt.
+// The damage takes a free row of the four or joins one of its own type;
+// with neither, or no room for the condition, the save stays and the editor
+// says what to clear first, where before the fifth was cut off unsaid.
+export function trapWithoutSave(block: Data): { patch: Data } | { full: "damage" | "condition" } {
+  const damage = (block.damage ?? {}) as { dice?: string; type?: string };
+  const hits = Array.isArray(block.hit) ? (block.hit as Array<{ dice?: string; type?: string }>) : [];
+  const always = Array.isArray(block.conditionsAlways) ? (block.conditionsAlways as string[]) : [];
+  const condition = typeof block.condition === "string" ? block.condition : "";
+  let hit = hits;
+  if (damage.dice) {
+    const type = damage.type ?? "piercing";
+    const same = hits.findIndex((part) => part.type === type);
+    const joined = same >= 0 ? `${hits[same].dice}+${damage.dice}` : "";
+    if (hits.length < 4) {
+      hit = [...hits, { dice: damage.dice, type }];
+    } else if (same >= 0 && joined.length <= 40) {
+      hit = hits.map((part, at) => (at === same ? { ...part, dice: joined } : part));
+    } else {
+      return { full: "damage" };
+    }
+  }
+  const moves = condition && !always.includes(condition);
+  if (moves && always.length >= 4) {
+    return { full: "condition" };
+  }
+  return {
+    patch: {
+      save: undefined,
+      damage: undefined,
+      condition: undefined,
+      heldOnFail: undefined,
+      ...(damage.dice ? { hit } : {}),
+      ...(moves ? { conditionsAlways: [...always, condition] } : {}),
+    },
+  };
+}
+
 // What the validator would say about this draft at this table. An item or a
 // spell the normalizer refuses is one finding: the refusal, verbatim.
 // `savedName`: the name the entry was saved under, when it already exists.

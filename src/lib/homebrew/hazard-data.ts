@@ -3,7 +3,6 @@ import { isValidExpression } from "@/lib/dice";
 import { DISEASES } from "@/lib/srd/afflictions";
 import { ROUND_CEILING } from "@/lib/schemas/condition-meta";
 import type { Raw } from "@/lib/homebrew/coerce";
-import { playableTrap } from "@/lib/srd/trap-specs";
 
 // A workshop hazard: a trap, a poison or a disease, as the numbers the
 // engines run (src/lib/srd/trap-specs.ts TrapSpec for apply_hazard,
@@ -117,6 +116,6 @@ export function normalizeHazardData(source: Raw, data: Raw & { desc: string }): 
     return { error: firstIssue(parsed.error, hazardKind) };
   }
   data.hazardKind = hazardKind;
-  data[hazardKind] = hazardKind === "trap" ? playableTrap(parsed.data as z.infer<typeof trapSpecSchema>) : parsed.data;
+  data[hazardKind] = parsed.data;
   return { data };
 }
