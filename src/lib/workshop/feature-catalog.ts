@@ -3,6 +3,7 @@ import { effectsFor } from "@/lib/srd/feature-effects";
 import { authoredFeatureTags, heldAuthored } from "@/lib/srd/authored-effects";
 import { optionLabelsOpenedBy } from "@/lib/srd/options";
 import { isThirdCasterFeature } from "@/lib/srd/third-caster";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 
 // Every subclass feature the bundled tables carry, for the workshop's
 // subclass editor to borrow from: a DM building "Oath of Ash" picks the
@@ -48,6 +49,20 @@ export function subclassFeatureCatalog(): CatalogFeature[] {
   }
   cached = out;
   return out;
+}
+
+// What a borrow box's words find in a catalog, the nearest first: a feature
+// by its name, by its subclass's, or by class, subclass and feature typed
+// together ("paladin aura"). Every find and not the first rows of them, since
+// the list scrolls: cut to twenty-four in table order, "oath" was three
+// oaths' features and never the other six's.
+export function featuresMatching(all: CatalogFeature[], query: string): CatalogFeature[] {
+  if (textKey(query).length < 2) {
+    return [];
+  }
+  return searchNamed(all, query, (entry) =>
+    [entry.name, entry.subclass, [entry.classId, entry.subclass, entry.name].filter(Boolean).join(" ")].filter(Boolean),
+  );
 }
 
 // Whether a feature of this name, held by a character of this class, is one

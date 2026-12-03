@@ -10,7 +10,7 @@ import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SelectField } from "@/app/workshop/homebrew/fields";
 import { CLASS_IDS } from "@/app/workshop/homebrew/types";
-import { engineRunsFeature, subclassFeatureCatalog, type CatalogFeature } from "@/lib/workshop/feature-catalog";
+import { engineRunsFeature, featuresMatching, subclassFeatureCatalog, type CatalogFeature } from "@/lib/workshop/feature-catalog";
 import { addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
@@ -47,13 +47,7 @@ function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeatu
   const t = useT();
   const [query, setQuery] = useState("");
   const all = subclassFeatureCatalog();
-  const results = useMemo(() => {
-    const wanted = textKey(query);
-    if (wanted.length < 2) return [];
-    return all
-      .filter((entry) => textKey(entry.name).includes(wanted) || textKey(entry.subclass).includes(wanted))
-      .slice(0, 24);
-  }, [all, query]);
+  const results = useMemo(() => featuresMatching(all, query), [all, query]);
   return (
     <div className="space-y-1.5">
       <div className="relative">

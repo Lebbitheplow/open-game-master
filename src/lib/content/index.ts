@@ -24,7 +24,7 @@ import {
   spellMechFor,
   type SpellMech,
 } from "@/lib/srd/spell-mechanics";
-import { textKey } from "@/lib/language/text-logic";
+import { nearestFirst, searchNamed, textKey } from "@/lib/language/text-logic";
 import { customSpellsOf, spellOnListKey } from "@/lib/classes/class-spell-list";
 import { checklistSpellsOn } from "@/lib/srd/spell-lists";
 import type { SqliteDatabase } from "@/lib/db/driver";
@@ -101,10 +101,13 @@ function clampLimit(limit?: number) {
   return Math.min(Math.max(limit ?? DEFAULT_LIMIT, 1), MAX_LIMIT);
 }
 
-// One page of the pack rows a person's search finds, as slugs in the
-// table's name order. SQLite's LIKE folds case for ASCII only ("épée" never
-// found "Épée de feu"), so every other condition stays in SQL and the names
-// are matched here; the caller then reads just the page's rows whole. No
+// One page of the pack rows a person's search finds, as slugs, the nearest
+// find first and each rank in the table's name order (searchNamed), so the
+// plain Shield leads the page a search for it used to cut off before reaching
+// it, and a later page follows on the same way. SQLite's LIKE folds case for
+// ASCII only ("épée" never found "Épée de feu"), so every other condition
+// stays in SQL and the names are matched here; the caller then reads just the
+// page's rows whole (packPage). No
 // search serves a row of a 2024 document (src/lib/content/edition.ts), which
 // a pack built before the importer left them out still holds. Conditions are
 // rules text read by name and keep every row.
@@ -114,19 +117,33 @@ function foundSlugs(
   where: { clauses: string[]; params: unknown[] },
   options: SearchOptions,
 ): string[] {
-  const needle = textKey(options.q ?? "");
   const offset = options.offset ?? 0;
   const clauses = table === "conditions" ? where.clauses : [PLAYED_DOCUMENTS_SQL, ...where.clauses];
   const filter = clauses.length ? ` WHERE ${clauses.join(" AND ")}` : "";
   const rows = db
     .prepare(`SELECT slug, name FROM ${table}${filter} ORDER BY name, slug`)
     .all(...where.params) as Array<{ slug: string; name: string }>;
-  return rows
+  return searchNamed(rows, options.q ?? "", (row) => [row.name])
     // Level Up's version of an SRD entry never reaches a 5.1 table: the SRD
     // row answers the name (issue #570).
-    .filter((row) => textKey(row.name).includes(needle) && !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug)))
+    .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug)))
     .slice(offset, offset + clampLimit(options.limit))
     .map((row) => row.slug);
+}
+
+// A page's rows, read whole, in the order the search found their slugs.
+function packPage<T extends { slug: string }>(db: SqliteDatabase, table: string, columns: string, slugs: string[]): T[] {
+  const rows = db.prepare(`SELECT ${columns} FROM ${table} WHERE slug IN (${slugList(slugs)})`).all(...slugs) as T[];
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
+}
+
+// The table's own entries and the pack's page as one list: the nearest find
+// first, and the table's own before the pack's where they are as near (a
+// homebrew goblin boss should not sit after twenty-five catalogue goblins,
+// and the plain Goblin not after every homebrew name that holds the word).
+function asOneList<T extends { name: string }>(rows: T[], q?: string): T[] {
+  return nearestFirst(rows, q ?? "", (row) => [row.name]);
 }
 
 // A pack row with the rules it needs that the engine lacks, for its label.
@@ -155,13 +172,12 @@ function parseData(raw: string): Record<string, unknown> {
 }
 
 function homebrewEntries(options: Pick<SearchOptions, "userId" | "userIds" | "includeArchived">, kind: HomebrewKind, q?: string): ContentEntry[] {
-  const needle = textKey(q ?? "");
   const seen = new Set<string>();
   const out: ContentEntry[] = [];
   for (const userId of authorsOf(options)) {
     for (const entry of listHomebrew(userId, kind, { archived: Boolean(options.includeArchived) })) {
       const key = textKey(entry.name);
-      if ((needle && !key.includes(needle)) || seen.has(key)) {
+      if (seen.has(key)) {
         continue;
       }
       seen.add(key);
@@ -175,7 +191,7 @@ function homebrewEntries(options: Pick<SearchOptions, "userId" | "userIds" | "in
       });
     }
   }
-  return out;
+  return searchNamed(out, q ?? "", (entry) => [entry.name]);
 }
 
 type SpellRow = {
@@ -265,7 +281,6 @@ export function searchSpells(
     attack?: boolean;
   } = {},
 ): SpellEntry[] {
-  const needle = textKey(options.q ?? "");
   const classSlug = (options.classSlug ?? "").trim().toLowerCase();
   const schools = (options.school ?? "").split(",").map((entry) => entry.trim().toLowerCase()).filter(Boolean);
   const offset = Math.max(0, options.offset ?? 0);
@@ -278,12 +293,11 @@ export function searchSpells(
     return [];
   }
   const limit = clampLimit(options.limit);
-  const rows = allPackSpells()
+  // By the spell's name or one of the others it is printed under, the
+  // nearest find first.
+  const rows = searchNamed(allPackSpells(), options.q ?? "", (row) => [row.name, ...row.aliases])
     .filter(
       (row) =>
-        (!needle ||
-          textKey(row.name).includes(needle) ||
-          row.aliases.some((alias) => textKey(alias).includes(needle))) &&
         // The class as a whole entry of the row's lists, as the save's check
         // reads them (spellOnListKey): a substring match offered a paladin the
         // pack's "anti-paladin" spells, which the level-up then refused.
@@ -326,8 +340,8 @@ export function searchSpells(
   // never saw a short page and asked again and again.
   const ownPage = brews.slice(offset, offset + limit);
   const packFrom = Math.max(0, offset - brews.length);
-  const packPage = rows.slice(packFrom, packFrom + (limit - ownPage.length)).map((row) => withNeeds("spells", row));
-  return [...ownPage, ...packPage];
+  const packRows = rows.slice(packFrom, packFrom + (limit - ownPage.length)).map((row) => withNeeds("spells", row));
+  return nearestFirst([...ownPage, ...packRows], options.q ?? "", (row) => [row.name, ...row.aliases]);
 }
 
 // Every spell this server files under one class's list, the pack's and the
@@ -449,9 +463,7 @@ export function searchItems(
   const rows: ItemEntry[] = [];
   if (db) {
     const slugs = foundSlugs(db, "items", options.kind ? { clauses: ["kind = ?"], params: [options.kind] } : { clauses: [], params: [] }, options);
-    const found = db
-      .prepare(`SELECT * FROM items WHERE slug IN (${slugList(slugs)}) ORDER BY name, slug`)
-      .all(...slugs) as Array<{
+    const found = packPage<{
       slug: string;
       name: string;
       document_slug: string;
@@ -461,7 +473,7 @@ export function searchItems(
       category: string;
       weight: number;
       data_json: string;
-    }>;
+    }>(db, "items", "*", slugs);
     rows.push(
       ...found.map((row) => {
         const data = parseData(row.data_json);
@@ -492,7 +504,7 @@ export function searchItems(
     category: "homebrew",
     weight: Number(entry.data.weight ?? 0) || 0,
   }));
-  const merged = [...brews, ...rows];
+  const merged = asOneList([...brews, ...rows], options.q);
   return options.kind ? merged.filter((item) => item.kind === options.kind) : merged;
 }
 
@@ -511,14 +523,7 @@ function searchSimpleTable(
     params.push(...(options.extraParams ?? []));
   }
   const slugs = foundSlugs(db, table, { clauses, params }, options);
-  const rows = db
-    .prepare(`SELECT slug, name, document_slug, data_json FROM ${table} WHERE slug IN (${slugList(slugs)}) ORDER BY name, slug`)
-    .all(...slugs) as Array<{
-    slug: string;
-    name: string;
-    document_slug: string;
-    data_json: string;
-  }>;
+  const rows = packPage<DetailRow>(db, table, "slug, name, document_slug, data_json", slugs);
   return rows.map((row) =>
     withNeeds(table, {
       slug: row.slug,
@@ -535,17 +540,16 @@ export function searchFeats(options: SearchOptions = {}): ContentEntry[] {
   const served = searchSimpleTable("feats", options);
   // Every name the pack serves for this search, on any page, so ODM's own
   // feats fill only what the pack lacks (src/lib/content/authored-feats.ts).
-  const needle = textKey(options.q ?? "");
   const packRows = options.offset
     ? []
     : (getContentDb()
         ?.prepare(`SELECT name FROM feats WHERE ${PLAYED_DOCUMENTS_SQL}`)
         .all() as Array<{ name: string }> | undefined) ?? [];
-  const packNames = packRows.map((row) => row.name).filter((name) => textKey(name).includes(needle));
-  return [
+  const packNames = packRows.map((row) => row.name);
+  return asOneList([
     ...homebrewEntries(options, "feat", options.q),
     ...withAuthoredFeats(served, { ...options, packNames }),
-  ];
+  ], options.q);
 }
 
 // A table's workshop hazards (traps, poisons, diseases), for "start from"
@@ -567,10 +571,10 @@ function givesTwoSkills(entry: ContentEntry): boolean {
 }
 
 export function listBackgrounds(options: SearchOptions = {}): ContentEntry[] {
-  return [
+  return asOneList([
     ...searchSimpleTable("backgrounds", { ...options, limit: options.limit ?? MAX_LIMIT }).filter(givesTwoSkills),
     ...homebrewEntries(options, "background", options.q),
-  ];
+  ], options.q);
 }
 
 // A subrace row says which race it belongs to (data.parent_slug), so the
@@ -588,7 +592,7 @@ function subraceParents(): Map<string, string> {
 
 export function listRaces(options: SearchOptions & { includeSubraces?: boolean } = {}): ContentEntry[] {
   const parents = options.includeSubraces === false ? new Map<string, string>() : subraceParents();
-  return [
+  return asOneList([
     ...searchSimpleTable("races", {
       ...options,
       limit: options.limit ?? MAX_LIMIT,
@@ -600,19 +604,19 @@ export function listRaces(options: SearchOptions & { includeSubraces?: boolean }
       return parent ? { ...entry, data: { ...entry.data, parent_slug: parent } } : entry;
     }),
     ...homebrewEntries(options, "race", options.q),
-  ];
+  ], options.q);
 }
 
 export function listClasses(options: SearchOptions = {}): ContentEntry[] {
-  return [
+  return asOneList([
     ...searchSimpleTable("classes", { ...options, limit: options.limit ?? MAX_LIMIT }),
     // The workshop's classes, under the id a sheet holds (src/lib/homebrew/class-data.ts).
     ...homebrewEntries(options, "class", options.q).map((entry) => ({ ...entry, slug: workshopClassId(entry.slug.slice("homebrew:".length)) })),
-  ];
+  ], options.q);
 }
 
 export function listArchetypes(classSlug: string, options: SearchOptions = {}): ContentEntry[] {
-  return [
+  return asOneList([
     ...searchSimpleTable("archetypes", {
       ...options,
       limit: options.limit ?? MAX_LIMIT,
@@ -622,7 +626,7 @@ export function listArchetypes(classSlug: string, options: SearchOptions = {}): 
     ...homebrewEntries(options, "archetype", options.q).filter(
       (entry) => !entry.data.classSlug || entry.data.classSlug === classSlug,
     ),
-  ];
+  ], options.q);
 }
 
 export function searchMonsters(
@@ -631,12 +635,8 @@ export function searchMonsters(
   const db = getContentDb();
   const cr = options.maxCr !== undefined ? { clauses: ["cr <= ?"], params: [options.maxCr] } : { clauses: [], params: [] };
   const slugs = db ? foundSlugs(db, "monsters", cr, options) : [];
-  const open5e = db
-    ? (db
-        .prepare(`SELECT slug, name, document_slug, data_json FROM monsters WHERE slug IN (${slugList(slugs)}) ORDER BY name, slug`)
-        .all(...slugs) as Array<{ slug: string; name: string; document_slug: string; data_json: string }>)
-    : [];
-  return [
+  const open5e = db ? packPage<DetailRow>(db, "monsters", "slug, name, document_slug, data_json", slugs) : [];
+  return asOneList([
     ...open5e.map((row) =>
       withNeeds("monsters", {
         slug: row.slug,
@@ -648,7 +648,7 @@ export function searchMonsters(
       }),
     ),
     ...homebrewEntries(options, "monster", options.q),
-  ];
+  ], options.q);
 }
 
 export type ContentDocument = {

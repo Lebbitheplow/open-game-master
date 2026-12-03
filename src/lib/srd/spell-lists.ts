@@ -1,5 +1,5 @@
 import spellManifest from "@/lib/srd/manifest/spells.json";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { spellOnListKey } from "@/lib/classes/class-spell-list";
 
 // Cantrips live in their own list on a sheet (spellcasting.cantrips), apart
@@ -198,20 +198,14 @@ export function normalizeSpellcasting<
   return top;
 }
 
-// The checklist's spells whose name holds `query` (by name key), level and
+// The checklist's spells a search for `query` finds (searchNamed), level and
 // name, for a picker that searches the server too: on a server without the
 // content pack the checklist is where the SRD's spells are (issue #833).
 export function checklistSpellsMatching(query: string, limit = 30): Array<{ name: string; level: number }> {
-  const wanted = textKey(query);
-  if (!wanted) {
+  if (!textKey(query)) {
     return [];
   }
-  const out: Array<{ name: string; level: number }> = [];
-  for (const spell of (spellManifest as { spells: ManifestSpell[] }).spells) {
-    if (textKey(spell.n).includes(wanted)) {
-      out.push({ name: spell.n, level: spell.l });
-      if (out.length >= limit) break;
-    }
-  }
-  return out;
+  return searchNamed((spellManifest as { spells: ManifestSpell[] }).spells, query, (spell) => [spell.n])
+    .slice(0, limit)
+    .map((spell) => ({ name: spell.n, level: spell.l }));
 }

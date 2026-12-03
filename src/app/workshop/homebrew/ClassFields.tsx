@@ -13,7 +13,7 @@ import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
 import { ALL_SKILLS } from "@/lib/content/mechanics";
 import { TOOL_PROFICIENCIES } from "@/lib/workshop/pickers";
-import { engineRunsFeature, FEATURE_CLASSES, type CatalogFeature } from "@/lib/workshop/feature-catalog";
+import { engineRunsFeature, featuresMatching, FEATURE_CLASSES, type CatalogFeature } from "@/lib/workshop/feature-catalog";
 import { classFeatureCatalog } from "@/lib/workshop/class-feature-catalog";
 import {
   ABILITIES,
@@ -82,11 +82,7 @@ function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeatu
   const t = useT();
   const [query, setQuery] = useState("");
   const all = classFeatureCatalog();
-  const results = useMemo(() => {
-    const wanted = textKey(query);
-    if (wanted.length < 2) return [];
-    return all.filter((entry) => textKey(entry.name).includes(wanted) || textKey(entry.subclass).includes(wanted)).slice(0, 24);
-  }, [all, query]);
+  const results = useMemo(() => featuresMatching(all, query), [all, query]);
   return (
     <div className="space-y-1.5">
       <div className="relative">
