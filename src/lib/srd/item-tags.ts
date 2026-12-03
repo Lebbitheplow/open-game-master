@@ -15,7 +15,7 @@ import { catalogName, matchGear } from "@/lib/srd/adventuring-gear";
 import { rowArmor } from "@/lib/srd/armor";
 import { matchMagicItem } from "@/lib/srd/magic-items";
 import { rowWeapon } from "@/lib/srd/weapons";
-import { baseName, rowName } from "@/lib/srd/item-row";
+import { baseName, isWorkshopRow, itemRunsAs, rowName } from "@/lib/srd/item-row";
 import { findPoison } from "@/lib/srd/afflictions";
 import itemTagsJson from "@/lib/classes/item-tags.json";
 import { textKey } from "@/lib/language/text-logic";
@@ -132,11 +132,7 @@ function rowNamed(name: string): ItemRow | null {
 // (src/lib/srd/item-row.ts) as the tables spell it, else by the weapon,
 // armor or poison that name is ("+1 Longsword"). Null for a name no table
 // knows.
-//
-// A workshop copy is the row it runs as (src/lib/srd/item-row.ts rowName
-// reads its `runsAs`): a renamed Potion of Invisibility still turns its
-// drinker invisible.
-export function itemRow(item: Pick<TaggedItem, "name" | "slug" | "srdName" | "identified" | "gear">): ItemRow | null {
+export function itemRow(item: Pick<TaggedItem, "name" | "slug" | "srdName">): ItemRow | null {
   const bySlug = item.slug ? BY_SLUG.get(item.slug) : undefined;
   if (bySlug) {
     return bySlug;
@@ -159,6 +155,15 @@ export function itemRow(item: Pick<TaggedItem, "name" | "slug" | "srdName" | "id
   return named ? (rowNamed(named) ?? { name: named, tags: [] }) : null;
 }
 
+// The row an item is used up as (src/lib/srd/item-row.ts usedAsName): a
+// workshop copy's published row, so a renamed Potion of Invisibility still
+// turns its drinker invisible and a renamed Potion of Greater Healing rolls
+// its dice; else its own.
+export function usedAsRow(item: Pick<TaggedItem, "name" | "slug" | "srdName" | "identified" | "gear">): ItemRow | null {
+  const runsAs = itemRunsAs(item);
+  return runsAs ? itemRow({ name: runsAs }) : itemRow(item);
+}
+
 // Whether an item's row is one of the pack's beyond the SRD's plain gear: a
 // Bag of Holding, which no engine table lists because nothing about it is
 // enforced, is still a magic item to the sheet's picture of it
@@ -178,13 +183,16 @@ export function wieldedAs(item: Pick<TaggedItem, "name" | "slug" | "srdName">): 
 // An item's tags: its row's, with its own when it carries them or a
 // homebrew item's entry's (a silvered Longsword is the Longsword's and
 // "silvered"). An unidentified item has none: its name is the party's
-// description and its secret is never written on the sheet.
+// description and its secret is never written on the sheet. A workshop
+// entry's are its own alone (item-row.ts isWorkshopRow): a copy of a Potion
+// of Healing whose author cleared its heal is no healing potion through the
+// published row.
 export function itemTags(item: TaggedItem): readonly ItemTag[] {
   if (item.identified === false) {
     return [];
   }
   const own = item.tags ?? item.gear?.tags ?? [];
-  const row = itemRow(item)?.tags ?? [];
+  const row = isWorkshopRow(item) ? [] : (itemRow(item)?.tags ?? []);
   return own.length ? [...new Set([...row, ...own])] : row;
 }
 
@@ -205,7 +213,7 @@ export function healsOf(item: TaggedItem): string | null {
   if (typeof own === "string" && own) {
     return own;
   }
-  return hasItemTag(item, "healing_potion") ? (itemRow(item)?.potion?.heals ?? "2d4+2") : null;
+  return hasItemTag(item, "healing_potion") ? (usedAsRow(item)?.potion?.heals ?? "2d4+2") : null;
 }
 
 // Whether the item's own entry says what it heals: such an item is used up

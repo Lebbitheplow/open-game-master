@@ -19,7 +19,7 @@
 // spell off your list is unintelligible.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { rowName } from "@/lib/srd/item-row";
+import { usedAsName } from "@/lib/srd/item-row";
 import { normalizeWhenUsed, type WhenUsed } from "@/lib/homebrew/when-used";
 import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
@@ -47,7 +47,7 @@ import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
 import { itemSource } from "@/lib/roll-sources";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { hasItemTag, itemRow, type TaggedItem } from "@/lib/srd/item-tags";
+import { hasItemTag, usedAsRow, type TaggedItem } from "@/lib/srd/item-tags";
 import { findSpellByName } from "@/lib/content";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { scrollCastLevel } from "@/lib/srd/ar-ws-conjured";
@@ -112,7 +112,7 @@ export function potionPlan(item: TaggedItem): PotionPlan | null {
   if (own) {
     return planOf(own);
   }
-  const row = itemRow(item);
+  const row = usedAsRow(item);
   if (row?.potion?.strength) {
     return { kind: "giant", score: row.potion.strength };
   }
@@ -248,8 +248,8 @@ export function applyConsumable(
   }
   // Eyebright ointment on the eyes before a long rest keeps sight rot from
   // worsening; three doses cure it (src/lib/dm/afflictions.ts).
-  // A workshop copy is the row it runs as (src/lib/srd/item-row.ts rowName).
-  const row = rowName(item);
+  // A workshop copy is used up as the row it runs as (src/lib/srd/item-row.ts usedAsName).
+  const row = usedAsName(item);
   if (EYEBRIGHT.has(textKey(row))) {
     afflictCondition(campaign, turnId, target.id, "eyebright ointment", { source: "Eyebright ointment" });
     return { effect: `${target.name}'s eyes are dressed with Eyebright: their sight rot does not worsen after the next long rest.` };

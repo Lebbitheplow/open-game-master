@@ -361,4 +361,34 @@ await test("a weapon's save on a hit, wound and oath survive the save and reach 
   assert.ok("error" in bad);
 });
 
+await test("a copy whose author took the published item's spells, checks, heal or weapon off keeps them off, saved with its Runs as or before it", async () => {
+  const { itemSpellsOfRow } = await import("../src/lib/srd/item-spells.ts");
+  const { checkRidersOf, itemCheckRiders } = await import("../src/lib/srd/item-check-riders.ts");
+  const { healsOf, itemTags } = await import("../src/lib/srd/item-tags.ts");
+  const { matchWeapon } = await import("../src/lib/srd/weapons.ts");
+  const { consumableEffect, itemUseProblem } = await import("../src/lib/dm/item-logic.ts");
+  for (const legacy of [false, true]) {
+    const copy = (name, from, data) => ({
+      name, qty: 1, slug: `homebrew:${name}`, equipped: true, attuned: true,
+      gear: gearFromHomebrewData(name, { ...data, copiedFrom: { name: from, source: "published" }, ...(legacy ? {} : { runsAs: from }) }),
+    });
+    const wand = copy("Wand of Sparks", "Wand of Magic Missiles", { itemKind: "magic_item" });
+    assert.deepEqual(itemSpellsOfRow(wand), [], "a wand copy with its spells removed still cast the published wand's");
+    const gloves = copy("Quiet Gloves", "Gloves of Thievery", { itemKind: "magic_item", wornOn: "hands" });
+    assert.equal(checkRidersOf(gloves), null);
+    assert.equal(itemCheckRiders([gloves], "sleight_of_hand").bonus, 0, "gloves with their checks cleared still gave +5");
+    const opener = copy("Letter Opener", "Dagger", { itemKind: "gear" });
+    assert.equal(matchWeapon(opener), null, "a dagger copy made plain gear is still a dagger");
+    assert.doesNotMatch(itemUseProblem(opener)?.error ?? "", /weapon/);
+    if (!legacy) {
+      // Saved with the Heals field, its heal is what that field says.
+      const tonic = copy("Plain Tonic", "Potion of Healing", { itemKind: "magic_item" });
+      assert.equal(itemTags(tonic).includes("healing_potion"), false, "a potion copy with Heals cleared is still a healing potion");
+      assert.equal(healsOf(tonic), null);
+      assert.deepEqual(consumableEffect(tonic), { kind: "generic" });
+      assert.equal(itemUseProblem(tonic), null, "the cleared potion copy is no longer drunk as a potion");
+    }
+  }
+});
+
 console.log(`test-homebrew-gear: ${passed} passed`);

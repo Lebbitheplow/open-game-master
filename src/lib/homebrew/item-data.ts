@@ -547,7 +547,11 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   }
   const authored = listedItemTags(source.tags);
   const copied = (source.copiedFrom as { name?: unknown } | undefined)?.name;
-  const tags = authored.length ? authored : typeof copied === "string" ? [...itemTags({ name: copied })] : [];
+  // A copy saved with its Runs as has a Heals field that says what it heals,
+  // so its source's healing_potion is not copied: a Potion of Healing copy
+  // whose author cleared Heals heals nothing.
+  const copiedTags = typeof copied === "string" ? itemTags({ name: copied }).filter((tag) => tag !== "healing_potion" || typeof source.runsAs !== "string") : [];
+  const tags = authored.length ? authored : copiedTags;
   if (tags.length) {
     gear.tags = tags;
   }

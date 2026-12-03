@@ -26,7 +26,7 @@ import type { InfusionMark } from "./infusions.ts";
 // `infusion`: an artificer's infusion laid in the row (src/lib/srd/infusions.ts),
 // which the magic item finders read before the row's name.
 // `gear`: a workshop entry's snapshot (src/lib/homebrew/item-data.ts), whose
-// `runsAs` names the published row the copy runs as.
+// `runsAs` names the published row a copy is used up as (usedAsName).
 export type RowItem = { name: string; slug?: string | null; srdName?: string; infusion?: InfusionMark | null; identified?: boolean; gear?: unknown };
 
 // The published row a workshop item runs as: the item it was copied from, or
@@ -49,8 +49,6 @@ export function baseName(name: string): string {
 
 export function rowName(item: RowItem): string {
   if (item.srdName) return item.srdName;
-  const runsAs = itemRunsAs(item);
-  if (runsAs) return runsAs;
   const bare = withoutBonus(item.name);
   return ITEM_EN_BY_FR[textKey(bare)] ?? bare;
 }
@@ -67,6 +65,16 @@ export function rowName(item: RowItem): string {
 // copy whose author took the published riders off is not given them back.
 export function isWorkshopRow(item: RowItem): boolean {
   return Boolean(item.slug?.startsWith("homebrew:")) || itemRunsAs(item) !== null;
+}
+
+// The row an item is used up as: the published item a workshop copy runs as
+// (itemRunsAs), else its own row. Only what using an item up does reads it
+// (a potion's draught, an antitoxin, eyebright, a thrown flask, kindling, a
+// Pearl of Power). rowName never does: a copy's spells, checks, tags, weapon
+// and magic are its entry's, so a Wand of Magic Missiles copy whose author
+// took its spells off does not cast them through the published row.
+export function usedAsName(item: RowItem): string {
+  return itemRunsAs(item) ?? rowName(item);
 }
 
 // The bonus a magic item's name declares: "+1 Longsword", "Plate +2",

@@ -16,7 +16,7 @@
 //     a readied attack through pc_attack, src/lib/dm/pc-attack-plan.ts).
 
 import { revealSetTraps } from "@/lib/dm/set-traps";
-import { rowName } from "@/lib/srd/item-row";
+import { usedAsName } from "@/lib/srd/item-row";
 import { coatsAsBonusAction, drinksAsBonusAction } from "@/lib/srd/feat-combat";
 import { isBasicPoison } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -184,7 +184,7 @@ export function objectAction(
   // here or to pc_attack (item-logic.ts thrownFlaskProblem), and pc_attack
   // takes only creatures, so this is where it is spent; it shatters whatever
   // it strikes.
-  if (carried && gearWeaponFor(rowName(carried))?.thrown) {
+  if (carried && gearWeaponFor(usedAsName(carried))?.thrown) {
     const index = sheet.equipment.indexOf(carried);
     priced.spend();
     saveEquipment(campaign, turn, sheet, withAmmoCount(sheet.equipment, index, (carried.qty ?? 1) - 1), "use_item", { item: carried.name }, (reason ?? `Used ${carried.name}`).slice(0, 200));
@@ -202,7 +202,7 @@ export function objectAction(
   }
   // A torch or a tinderbox put to poured oil within 5 feet lights it
   // ("If lit, the oil burns for 2 rounds"). Neither is used up by it.
-  const kindles = carried && (gearWeaponFor(rowName(carried))?.type === "fire" || matchGear(rowName(carried)) === TINDERBOX);
+  const kindles = carried && (gearWeaponFor(usedAsName(carried))?.type === "fire" || matchGear(usedAsName(carried)) === TINDERBOX);
   const lit = kindles ? lightOil(campaign, sheet.id, 1) : null;
   if (carried && lit) {
     priced.spend();

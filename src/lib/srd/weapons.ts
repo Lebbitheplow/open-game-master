@@ -7,7 +7,7 @@
 
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms, spellingIndex } from "@/lib/srd/name-forms";
-import { rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
+import { isWorkshopRow, rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
 import { packBaseOf } from "@/lib/srd/pack-bases";
 import { gearDefFor } from "@/lib/srd/magic-gear";
 
@@ -179,8 +179,14 @@ export function weaponNamed(term: string): SrdWeapon | null {
 }
 
 // The weapon a carried item's row is by name (src/lib/srd/item-row.ts), or
-// the one a pack row of another document is built on (pack-bases.ts).
+// the one a pack row of another document is built on (pack-bases.ts). A
+// workshop entry is the weapon its own block says (item-row.ts
+// isWorkshopRow): a Dagger copy its author made a plain "Letter Opener" is
+// no dagger.
 export function rowWeapon(item: RowItem): SrdWeapon | null {
+  if (isWorkshopRow(item)) {
+    return null;
+  }
   return weaponNamed(rowName(item)) ?? weaponNamed(packBaseOf(item) ?? "");
 }
 
