@@ -49,6 +49,7 @@ const { translate } = await import("../src/lib/i18n/translate.ts");
 // The catalog and the name tables as a server process installs them.
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
+await import("../src/lib/i18n/de-catalog.ts");
 const { DAMAGE_TYPE_IDS, hideNames, namesToHide } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
 const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, dieParts, dieSaid, diseaseUsed, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, gearUsed, itemUsed, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
@@ -1042,12 +1043,14 @@ test("a Spanish table reads a save in Spanish, with the spell by its English nam
 
 test("a save's every sentence is one of the engine's own by its id, and one this build does not know is said as the plainest", () => {
   assert.deepEqual(Object.keys(SAVE_WORDS).sort(), ["after_rest", "against", "asked", "at_hour", "at_midnight", "at_minute", "at_round", "at_turn", "aura", "being", "concentration", "concentration_slain", "daily", "daily_disease", "death", "end", "end_hurt", "fissure", "flash", "fortitude", "half_water", "keep", "keep_in", "keep_on", "plain", "recuperating", "rerolled", "saddle", "shot", "stay_on", "swallowed", "used_again", "violet_ray", "vs", "vs_dc", "whole", "with"]);
-  // Every one has its French and its Spanish, so none reads half translated.
+  // Every one has its French, its Spanish and its German, so none reads half
+  // translated.
   // A save asked for by name is its ability's id alone: one slot, with no
   // word of its own to put into a language.
   for (const [id, sentence] of Object.entries(SAVE_WORDS).filter(([id]) => id !== "asked")) {
     assert.notEqual(translate("fr", sentence), sentence, `${id}, in French`);
     assert.notEqual(translate("es", sentence), sentence, `${id}, in Spanish`);
+    assert.notEqual(translate("de", sentence), sentence, `${id}, in German`);
   }
   const later = { ...characterSave("dex", saveSaid("against", "Fireball")), save: { say: "a_later_way", from: spellUsed("Fireball") } };
   assert.equal(rollWords(en, later), "DEX save against Fireball");
@@ -1316,11 +1319,12 @@ test("a save is the fourth version of the words only where it is said in a way t
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
   assert.deepEqual([...ROLL_CONDITIONS], [...CONDITIONS], "src/lib/bestiary/kit.ts CONDITIONS");
-  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages, de: JSON.parse(readFileSync(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8")).messages };
   for (const id of ROLL_CONDITIONS) {
     assert.deepEqual(conditionUsed(id), { kind: "condition", key: id, name: id });
     assert.equal(typeof catalogs.fr[id], "string", `${id}, in French`);
     assert.equal(typeof catalogs.es[id], "string", `${id}, in Spanish`);
+    assert.equal(typeof catalogs.de[id], "string", `${id}, in German`);
   }
   // Held under another case, it is still the engine's; with more than the
   // word, or under a name of the table's own, it is as it was written.

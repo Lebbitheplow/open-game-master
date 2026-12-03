@@ -6,7 +6,7 @@ import { useLocaleChoice, useT, writeLocaleChoice, type LocaleChoice } from "@/l
 
 // Language, beside Appearance and on the same contract: the reader's own
 // choice, kept on this device, "auto" following a server whose language the
-// menus have (French, Spanish), else the browser. The language names stay in
+// menus have (French, Spanish, German), else the browser. The language names stay in
 // their own tongue ("Français", never "French") so someone facing a language
 // they cannot read can still find their own.
 const CHOICES: Array<{ id: LocaleChoice; label: string; glyph: string }> = [
@@ -14,6 +14,7 @@ const CHOICES: Array<{ id: LocaleChoice; label: string; glyph: string }> = [
   { id: "en", label: "English", glyph: "daypart-dusk" },
   { id: "fr", label: "Français", glyph: "daypart-night" },
   { id: "es", label: "Español", glyph: "daypart-dawn" },
+  { id: "de", label: "Deutsch", glyph: "daypart-day" },
 ];
 
 export function LanguageSection() {
@@ -25,7 +26,7 @@ export function LanguageSection() {
       glyph="system-lore"
       intro={t("The language of the menus and screens, kept on this device. Automatic follows the server where the menus have its language, else the browser. The Game Master narrates in whatever language the table speaks.")}
     >
-      <div data-pill-group="" role="group" aria-label={t("Language")} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div data-pill-group="" role="group" aria-label={t("Language")} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {CHOICES.map((entry) => {
           const label = entry.id === "auto" ? t("Automatic") : entry.label;
           return (

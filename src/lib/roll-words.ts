@@ -88,7 +88,7 @@ import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, Rol
 import skillsJson from "@/lib/srd/skills.json";
 
 // The shape of a translator, as the pure sentence builders take it.
-export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" };
+export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" | "de" };
 
 // The version of the words `worded` parts make. Raised when a field these
 // words are made from changes its meaning: rows are never rewritten, so a
@@ -667,8 +667,8 @@ const TAIL_WORDS = "{words}: {id}";
 
 // The skills by their id (src/lib/srd/skills.json, the list a sheet shows
 // them from): the name each has in English, and in French where the list
-// gives one. Spanish has no skill names yet and reads the English, as a
-// Spanish sheet does (src/lib/srd/index.ts skillLabel).
+// gives one. Spanish and German have no skill names yet and read the
+// English, as their sheets do (src/lib/srd/index.ts skillLabel).
 const SKILLS: ReadonlyMap<string, { name: string; fr?: string }> = new Map(skillsJson.skills.map((skill) => [skill.id, skill]));
 
 // The abilities' names, words of the dictionaries: what a check with no

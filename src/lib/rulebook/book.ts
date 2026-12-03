@@ -1,13 +1,14 @@
 // The rulebook on the server: the SRD 5.1 pages (srd-5.1.json, built by
-// scripts/import-srd-rulebook.mjs) and, for a request that reads French or
-// Spanish, the same book as the official print in that language
+// scripts/import-srd-rulebook.mjs) and, for a request that reads French,
+// Spanish or German, the same book as the official print in that language
 // (srd-5.1-fr.json, built by scripts/import-srd-rulebook-fr.mjs from
-// SRD_CC_v5.1_FR.pdf; srd-5.1-es.json, built by
-// scripts/import-srd-rulebook-es.mjs from SRD_CC_v5.1_ES.pdf). The books
-// bind the same pages under the same ids in the same order, so bookmarks,
-// links and folios hold in all of them. Every English page has a French and
-// a Spanish print today; a page a translated book ever lacks falls back to
-// the English page in the same binding position.
+// SRD_CC_v5.1_FR.pdf; srd-5.1-es.json and srd-5.1-de.json, built by
+// scripts/import-srd-rulebook-es.mjs and import-srd-rulebook-de.mjs from
+// SRD_CC_v5.1_ES.pdf and SRD_CC_v5.1_DE.pdf). The books bind the same pages
+// under the same ids in the same order, so bookmarks, links and folios hold
+// in all of them. Every English page has a French, a Spanish and a German
+// print today; a page a translated book ever lacks falls back to the English
+// page in the same binding position.
 //
 // The contents, one page with its neighbours, and search are answered per
 // locale; the search index is built on the first search of that locale, in
@@ -16,6 +17,7 @@
 import data from "./srd-5.1.json";
 import frData from "./srd-5.1-fr.json";
 import esData from "./srd-5.1-es.json";
+import deData from "./srd-5.1-de.json";
 import { isLocale, type Locale } from "../i18n/translate.ts";
 import { localeOfTag } from "../i18n/locale.ts";
 import { buildIndex, buildIndexInSlices, searchRulebook, type RulebookIndex } from "./search";
@@ -80,10 +82,10 @@ function merged(book: RulebookData): RulebookData {
   return { ...book, pages: enBook.pages.map((page) => printed.get(page.id) ?? page) };
 }
 
-const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData) };
+const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData) };
 
 // A book's search stems as the language the book is written in.
-const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish" };
+const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german" };
 
 // The rules a table reaches for in the middle of a session. Every anchor is
 // asserted to exist by scripts/test-rulebook.mjs. The labels are the

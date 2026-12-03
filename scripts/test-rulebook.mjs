@@ -544,18 +544,149 @@ try {
     assert.equal(walk.where, crosswalkFor(rulebookPage("fireball").page, "en").where);
   });
 
+  // ---- the German book ----
+  // The same binding again in the official German print (srd-5.1-de.json,
+  // built by scripts/import-srd-rulebook-de.mjs from the PDF itself).
+  await test("the German book binds the same pages under the same ids", () => {
+    const enPages = rulebookPages();
+    const dePages = rulebookPages("de");
+    assert.deepEqual(dePages.map((page) => page.id), enPages.map((page) => page.id));
+    assert.deepEqual(dePages.map((page) => [page.chapter, page.kind]), enPages.map((page) => [page.chapter, page.kind]));
+    const deContents = rulebookContents("de");
+    assert.deepEqual(
+      deContents.chapters.map((chapter) => [chapter.id, chapter.numeral, chapter.pages]),
+      rulebookContents().chapters.map((chapter) => [chapter.id, chapter.numeral, chapter.pages]),
+    );
+    assert.deepEqual(
+      deContents.chapters.flatMap((chapter) => chapter.entries.map((entry) => [entry.id, entry.folio])),
+      rulebookContents().chapters.flatMap((chapter) => chapter.entries.map((entry) => [entry.id, entry.folio])),
+    );
+    // Every page is the print's own: none falls back to its English page.
+    const english = new Map(enPages.map((page) => [page.id, page.md]));
+    assert.deepEqual(dePages.filter((page) => page.md === english.get(page.id)).map((page) => page.id), []);
+  });
+
+  await test("the German book reads the print's titles and words", () => {
+    const deContents = rulebookContents("de");
+    assert.deepEqual(
+      deContents.chapters.map((chapter) => chapter.title),
+      [
+        "Völker",
+        "Klassen",
+        "Nach der 1. Stufe",
+        "Persönlichkeit und Hintergrund",
+        "Ausrüstung",
+        "Talente",
+        "Attributswerte verwenden",
+        "Abenteuer",
+        "Kampf",
+        "Zauberwirken",
+        "Beschreibungen der Zauber",
+        "Das Spiel leiten",
+        "Magische Gegenstände",
+        "Monster",
+        "Sonstige Kreaturen",
+        "Nicht-Spieler-Charaktere",
+        "Anhänge",
+      ],
+    );
+    assert.deepEqual(deContents.parts.map((part) => part.title), ["Spieler", "Der Spielleiter", "Monster"]);
+    assert.equal(deContents.source.title, "Systemreferenzdokument 5.1");
+    const goblin = rulebookPage("goblin", "de").page;
+    assert.equal(goblin.title, "Goblin");
+    assert.equal(goblin.meta, "Kleiner Humanoide (Goblinoide), neutral böse");
+    assert.match(goblin.md, /\*\*Rüstungsklasse\*\* 15 \(Lederrüstung, Schild\)/);
+    assert.match(goblin.md, /\| STR \| GES \| KON \| INT \| WEI \| CHA \|/);
+    assert.match(goblin.md, /###### Aktionen/);
+    const fireball = rulebookPage("fireball", "de").page;
+    assert.equal(fireball.title, "Feuerball");
+    assert.equal(fireball.meta, "Hervorrufungszauber 3. Grades");
+    assert.equal(fireball.group, "3. Grad", "the spells chapter groups by the German level names");
+    assert.equal(rulebookPage("mage-hand", "de").page.group, "Zaubertricks");
+    // The print makes Tiny Hut a 2nd-level spell; the group stays the binding's.
+    assert.equal(rulebookPage("tiny-hut", "de").page.group, "3. Grad");
+    assert.equal(rulebookPage("adult-red-dragon-chromatic", "de").page.title, "Ausgewachsener roter Drache");
+    assert.equal(rulebookPage("adult-red-dragon-chromatic", "de").page.family, "Chromatic", "the family is the binding's, as the group letters are");
+    assert.equal(rulebookPage("bag-of-holding", "de").page.title, "Nimmervoller Beutel");
+    assert.equal(rulebookPage("barbarian", "de").page.title, "Barbar");
+    assert.match(rulebookPage("barbarian", "de").page.md, /\*\*Table- Barbar\*\*/);
+    // The two class tables the print's structure leaves out are read from its page.
+    assert.match(rulebookPage("monk", "de").page.md, /\| Stufe \| Übungsbonus \| Kampfkünste \| Ki-Punkte \| Ungerüstete Bewegung \| Merkmale \|/);
+    assert.match(rulebookPage("wizard", "de").page.md, /\| 20\. \| \+6 \| Lieblingszauber \| 5 \| 4 \| 3 \| 3 \| 3 \| 3 \| 2 \| 2 \| 1 \| 1 \|/);
+    // The print names the Amulet and the Periapt of Health alike; each keeps its own meta line.
+    assert.equal(rulebookPage("amulet-of-health", "de").page.meta, "Wundersamer Gegenstand, selten (erfordert Einstimmung)");
+    assert.equal(rulebookPage("periapt-of-health", "de").page.meta, "Wundersamer Gegenstand, ungewöhnlich");
+    // The binding never moves: same neighbours as the English book.
+    assert.equal(rulebookPage("fireball", "de").prev.id, rulebookPage("fireball").prev.id);
+    assert.equal(rulebookPage("fireball", "de").next.id, rulebookPage("fireball").next.id);
+  });
+
+  await test("every German page parses with no markdown left in its text", () => {
+    for (const page of rulebookPages("de")) {
+      const text = parseBook(page.md).map(blockText).join(" ");
+      assert.ok(!/\*\*|__|\]\(/.test(text), `${page.id} leaves markdown behind`);
+      assert.ok(!/(^|\s)#{1,6}\s/.test(text), `${page.id} leaves a heading mark behind`);
+      assert.ok(!/[­‐‑ ]/.test(page.md), `${page.id} keeps a soft hyphen or a hard space`);
+    }
+  });
+
+  await test("a German stat block and its English page say the same numbers", () => {
+    // The pairs are checked when the book is built; here, that the built
+    // book still holds them.
+    const numbers = (md) => [/(?:Armor Class\*\*|Rüstungsklasse\*\*) (\d+)/.exec(md)?.[1], [...md.replace(/−/g, "-").matchAll(/(\d+) \([+-]\d+\)/g)].slice(0, 6).map((match) => match[1]).join(",")].join("|");
+    const dePages = new Map(rulebookPages("de").map((page) => [page.id, page]));
+    let checked = 0;
+    for (const page of rulebookPages()) {
+      if (page.kind !== "monster" || !/\*\*Armor Class\*\*/.test(page.md)) continue;
+      assert.equal(numbers(dePages.get(page.id).md), numbers(page.md), `${page.id} and «${dePages.get(page.id).title}» are not the same creature`);
+      checked += 1;
+    }
+    assert.equal(checked, 317, "every stat block of the book is compared");
+  });
+
+  await test("the German book ends with the print's whole legal notice", () => {
+    const legal = rulebookPage("legal-information", "de").page;
+    assert.equal(legal.title, "Rechtliche Informationen");
+    assert.ok(legal.md.startsWith("Das Systemreferenzdokument 5.1 wird gemäß den Bedingungen der Lizenz Creative Commons Namensnennung 4.0 International"), legal.md.slice(0, 80));
+    assert.ok(
+      legal.md.includes(
+        "Dieses Werk enthält Material aus dem Systemreferenzdokument 5.1 („SRD 5.1”) von Wizards of the Coast LLC, das unter https://dnd.wizards.com/de/resources/systems-reference-document verfügbar ist. Das SRD 5.1 ist lizenziert gemäß der Lizenz Creative Commons Namensnennung 4.0 International, die unter https://creativecommons.org/licenses/by/4.0/legalcode.de verfügbar ist.",
+      ),
+    );
+    assert.ok(legal.md.endsWith("Abschnitt 5 der Lizenz CC-BY-4.0 enthält einen Gewährleistungsausschluss und eine Beschränkung unserer Haftung gegenüber dem Ersteller des Werks."), legal.md.slice(-80));
+    assert.equal(rulebookContents("de").source.licenseUrl, "https://creativecommons.org/licenses/by/4.0/legalcode.de");
+  });
+
+  const topDe = (query) => rulebookSearch(query, undefined, "de").hits[0];
+  await test("the German book's search stems German and finds the German words", () => {
+    assert.equal(topDe("feuerball").page, "fireball");
+    assert.equal(topDe("ausgewachsener roter drache").page, "adult-red-dragon-chromatic");
+    assert.equal(topDe("nimmervoller beutel").page, "bag-of-holding");
+    assert.deepEqual([topDe("gelegenheitsangriffe").page, topDe("gelegenheitsangriffe").at], ["combat", "gelegenheitsangriffe"]);
+    assert.equal(rulebookSearch("feuerball").hits.length, 0, "no German words in the English book's index");
+    assert.equal(topDe("grapple"), undefined, "no English words in the German book's index");
+  });
+
+  await test("the German book's crosswalk reads the English book's names", () => {
+    const walk = crosswalkFor(rulebookPage("fireball", "de").page, "de");
+    assert.equal(walk.support, "engine");
+    assert.equal(walk.where, crosswalkFor(rulebookPage("fireball").page, "en").where);
+  });
+
   await test("the request's Accept-Language picks the book", () => {
     assert.equal(localeFromAcceptLanguage("es"), "es");
     assert.equal(localeFromAcceptLanguage("es-MX,es;q=0.9,en;q=0.8"), "es");
-    assert.equal(localeFromAcceptLanguage("de-DE,es;q=0.9"), "es");
+    assert.equal(localeFromAcceptLanguage("it-IT,es;q=0.9"), "es");
+    assert.equal(localeFromAcceptLanguage("de-DE,es;q=0.9"), "de");
+    assert.equal(localeFromAcceptLanguage("de-AT"), "de");
     assert.equal(localeFromAcceptLanguage("es;q=0,en"), "en");
     assert.equal(localeFromAcceptLanguage(null), "en");
     assert.equal(localeFromAcceptLanguage("fr"), "fr");
     assert.equal(localeFromAcceptLanguage("fr-CA"), "fr");
     assert.equal(localeFromAcceptLanguage("en"), "en");
     assert.equal(localeFromAcceptLanguage("en-GB,en;q=0.9,fr;q=0.8"), "en", "the first language the app speaks wins");
-    assert.equal(localeFromAcceptLanguage("de-DE,fr;q=0.9"), "fr", "an app language after an unknown one still wins");
-    assert.equal(localeFromAcceptLanguage("de"), "en");
+    assert.equal(localeFromAcceptLanguage("it-IT,fr;q=0.9"), "fr", "an app language after an unknown one still wins");
+    assert.equal(localeFromAcceptLanguage("it"), "en");
     assert.equal(localeFromAcceptLanguage("en;q=0.2,fr;q=0.9"), "fr", "the higher weight wins, not the earlier tag");
     assert.equal(localeFromAcceptLanguage("fr;q=0,en"), "en", "a language weighted q=0 is refused");
     assert.equal(localeFromAcceptLanguage("fr;q=0"), "en");
@@ -605,6 +736,11 @@ try {
     assert.equal(esPage.page.title, "Bola de fuego");
     const esOwn = await pageRoute.GET(new Request("http://x/api/rulebook/pages/fireball", { headers: { "Accept-Language": "fr", "X-Odm-Locale": "es" } }), params("fireball"));
     assert.equal((await esOwn.json()).page.title, "Bola de fuego", "the reader's own choice wins over the browser's");
+    const inGerman = { headers: { "Accept-Language": "de-DE,de;q=0.9" } };
+    const dePage = await (await pageRoute.GET(new Request("http://x/api/rulebook/pages/fireball", inGerman), params("fireball"))).json();
+    assert.equal(dePage.page.title, "Feuerball");
+    const deFound = await (await searchRoute.GET(new Request(`http://x/api/rulebook/search?q=${encodeURIComponent("feuerball")}`, { headers: { "X-Odm-Locale": "de" } }))).json();
+    assert.equal(deFound.hits[0].page, "fireball");
     // A request without the header keeps reading the English book.
     const enContents = await (await contentsRoute.GET(new Request("http://x/api/rulebook"))).json();
     assert.equal(enContents.chapters.find((chapter) => chapter.id === "spells").title, "Spells");

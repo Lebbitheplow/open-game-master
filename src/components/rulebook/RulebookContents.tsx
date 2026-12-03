@@ -59,7 +59,8 @@ const PART_BLURB: Record<string, string> = {
 // the English label, which is the link's own id in the data; an unlisted
 // label falls back to itself.
 // They are asked for as the rules' words ("rulebook.quick"): English spells a
-// book's cover and cover from an arrow the same, and Spanish does not.
+// book's cover and cover from an arrow the same, and Spanish and German do
+// not.
 const QUICK_KEY: Record<string, string> = {
   Conditions: "Conditions",
   "Actions in combat": "Actions in combat",

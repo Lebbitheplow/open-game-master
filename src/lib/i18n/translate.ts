@@ -1,6 +1,7 @@
 // The interface's languages. English is the source every string is written
-// in; the others are catalogs keyed by the English (fr.json, es.json).
-const LOCALES = ["en", "fr", "es"] as const;
+// in; the others are catalogs keyed by the English (fr.json, es.json,
+// de.json).
+const LOCALES = ["en", "fr", "es", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(raw: unknown): raw is Locale {
@@ -20,7 +21,8 @@ type Catalog = {
 // A catalog is about 1 MB of JSON (340 KiB gzip). Imported here it
 // rode in the first load of every page, whatever the reader's language (the
 // shared LocaleApplier and every useT pull this module in). It is installed
-// instead: on the server at start (fr-catalog.ts and es-catalog.ts, from
+// instead: on the server at start (fr-catalog.ts, es-catalog.ts and
+// de-catalog.ts, from
 // instrumentation.ts, the root layout and request-locale.ts), in a browser on
 // demand when the reader's language needs it (catalog-loader.ts, its own
 // chunk). Until a
@@ -68,7 +70,7 @@ export function translate(locale: Locale, english: string, vars?: TranslateVars)
 }
 
 // Which of a pair a count takes: French counts 0 and 1 as one ("0 jour"),
-// English and Spanish only 1 ("0 days", "0 días").
+// English, Spanish and German only 1 ("0 days", "0 días", "0 Tage").
 function isOne(locale: Locale, count: number): boolean {
   return locale === "fr" ? count <= 1 : count === 1;
 }
