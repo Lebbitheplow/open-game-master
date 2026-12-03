@@ -53,16 +53,19 @@ export function unnamedBeads(item: Pick<EquipmentItem, "name">): boolean {
   return isPrayerNecklace(item.name) && !beadsOf(item.name);
 }
 
-// A scroll's spell is the bundled checklist's, else the one the Hand fetched
-// (a table's workshop spell): read by the checklist alone, a scroll of a
-// homebrew 5th-level spell was dealt as a 1st-level one. Its class lists are
-// the server's to judge (src/lib/dm/consumables.ts).
-function scrollFactsOf(options?: HandOptions): ScrollFactsOf {
+// A scroll's spell as use_item reads it (src/lib/dm/consumables.ts
+// scrollSpellFacts): the one the Hand fetched for the table first, with its
+// class lists, so a table's own 4th-level "Fireball" is read at 4th level and
+// a fighter's card for a wizard's workshop spell greys as the server refuses
+// it; else the bundled checklist, else the level the Hand knows of it.
+export function handScrollFacts(options?: HandOptions): ScrollFactsOf {
   return (spell) => {
+    const fetched = options?.spells?.[textKey(spell)];
+    if (fetched) return { name: fetched.facts?.name || spell, level: fetched.level, ...(fetched.facts?.classes ? { classes: fetched.facts.classes } : {}) };
     const listed = checklistSpell(spell);
     if (listed) return listed;
-    const fetched = options ? factFor(spell, options) : null;
-    return fetched ? { name: spell, level: fetched.level } : null;
+    const known = options ? factFor(spell, options) : null;
+    return known ? { name: spell, level: known.level } : null;
   };
 }
 
@@ -71,7 +74,7 @@ function scrollFactsOf(options?: HandOptions): ScrollFactsOf {
 // first has gone. A mystery item deals nothing until it is named.
 export function itemCastRows(sheet: Pick<CharacterSheet, "equipment">, options?: HandOptions): ItemCastRow[] {
   const seen = new Set<string>();
-  const factsOf = scrollFactsOf(options);
+  const factsOf = handScrollFacts(options);
   return sheet.equipment.flatMap((item): ItemCastRow[] => {
     // A necklace whose beads the GM has not named deals none: the card would
     // let its player pick a bead nobody gave them (prayer-beads.ts).
@@ -171,7 +174,7 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact:
 
 export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT): HandCard[] {
   const tp = pluralOf(t);
-  const factsOf = scrollFactsOf(options);
+  const factsOf = handScrollFacts(options);
   return itemCastRows(sheet, options).flatMap((row) => {
     const { item, entry, scroll } = row;
     const fact: SpellFact = factFor(entry.spell, options) ?? { level: entry.level, school: "", castingTime: "", range: "", desc: "", higherLevel: "", concentration: false };

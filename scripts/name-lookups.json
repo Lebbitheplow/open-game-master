@@ -3393,7 +3393,7 @@
     "lib/dm/intent-check.ts#bypass": [["identity",1,"the scroll line found by name, asked by its own name"]],
     "lib/battlemap/hand-items.ts#bypass": [["identity",4,"the lines that answer to a carried item's own name, and its name handed to the gates"]],
     "lib/battlemap/hand-items.ts#partial": [["key",1,"two scrolls under one name (dedupe) and the budget's own mark for a spell drawn"]],
-    "lib/battlemap/hand-items.ts#keyed": [["key",1,"ability ids, to the word a check names"]],
+    "lib/battlemap/hand-items.ts#keyed": [["key",1,"ability ids, to the word a check names"],["identity",1,"the spell facts the Hand fetched, by textKey of a scroll's spell, as hand-spells.ts factFor reads them"]],
     "lib/battlemap/hand-items.ts#whole-single": [["identity",1,"the spell a casting held from this item runs, against the card's, by textKey"]],
     "lib/srd/counter-rules.ts#whole": [["identity",2,"a counter's own condition, or a rule's word, by its whole name (textKey on both sides)"]],
     "lib/dm/counter-saves.ts#whole": [["identity",1,"a counter's own condition, or a rule's word, by its whole name (textKey on both sides)"],["identity",1,"a counter's own condition, or a rule's word, by its whole name (textKey on both sides)"]],
