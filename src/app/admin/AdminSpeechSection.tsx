@@ -2,7 +2,8 @@
 
 import { Check, Loader2, X, Zap } from "lucide-react";
 import { useRef, useState } from "react";
-import { registerOutput, releaseOutput } from "@/lib/audio-devices";
+import { playSampleClip, sampleFailureText, type SampleClip } from "@/lib/sample-clip";
+import type { SampleFailure } from "@/lib/sample-clip-logic";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
 import { BuiltinSpeechCard } from "@/app/admin/BuiltinSpeechCard";
@@ -75,13 +76,15 @@ export function AdminSpeechSection({
   const BLANK = blanks(t);
   const [testing, setTesting] = useState(false);
   const [result, setResult] = useState<TestResult | null>(null);
+  // The server spoke the line but this page could not play it.
+  const [playback, setPlayback] = useState<SampleFailure | null>(null);
   // The paid dictation fallback is drawn once opened, so its picker does not
   // ask OpenAI with the saved key for an admin who never uses it.
   const [openAiDictation, setOpenAiDictation] = useState(false);
   // What the narration server listed last, which says whether a blank model
   // runs its only one.
   const [narrationListing, setNarrationListing] = useState<ModelChoices | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sampleRef = useRef<SampleClip | null>(null);
 
   // What "Auto" means on this server right now.
   const envProvider: Exclude<Provider, ""> =
@@ -109,7 +112,9 @@ export function AdminSpeechSection({
   async function test() {
     setTesting(true);
     setResult(null);
-    audioRef.current?.pause();
+    setPlayback(null);
+    sampleRef.current?.stop();
+    sampleRef.current = null;
     try {
       const response = await fetch("/api/admin/tts-test", {
         method: "POST",
@@ -124,16 +129,12 @@ export function AdminSpeechSection({
         }),
       });
       const data = (await response.json().catch(() => null)) as TestResult | null;
-      setResult(data ?? { ok: false, error: t("The test request failed without an answer.") });
       if (data?.ok && data.audio) {
-        if (audioRef.current) {
-          releaseOutput(audioRef.current);
-        }
-        const audio = registerOutput(new Audio(data.audio));
-        audioRef.current = audio;
-        audio.onended = () => releaseOutput(audio);
-        void audio.play().catch(() => {});
+        const played = await playSampleClip(data.audio);
+        sampleRef.current = played.clip;
+        setPlayback(played.failure);
       }
+      setResult(data ?? { ok: false, error: t("The test request failed without an answer.") });
     } catch {
       setResult({ ok: false, error: t("Could not reach this server.") });
     } finally {
@@ -281,7 +282,13 @@ export function AdminSpeechSection({
                 ? t(" The server lists {count} voices for campaigns to pick from.", { count: result.voices })
                 : t(" The server lists no voices of its own, so campaigns type one.")}
             </p>
-          ) : result ? (
+          ) : null}
+          {result?.ok && playback ? (
+            <p role="alert" className="motion-shake mt-2 flex items-start gap-1 text-sm text-red-400" data-sample-unheard>
+              <X className="mt-0.5 size-4 shrink-0" /> {sampleFailureText(t, playback)}
+            </p>
+          ) : null}
+          {result && !result.ok ? (
             <p role="alert" className="motion-shake mt-2 flex items-start gap-1 text-sm text-red-400">
               <X className="mt-0.5 size-4 shrink-0" /> {result.error || t("The speech server did not answer.")}
             </p>
