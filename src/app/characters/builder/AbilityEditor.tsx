@@ -36,6 +36,7 @@ import { useRovingGroup } from "./roving";
 import { useContentCampaign } from "@/lib/content-scope";
 import { prefersStillMotion } from "@/lib/effects-mode";
 import { rerollWords } from "@/lib/srd/ability-rerolls";
+import { abilityRequestGuard } from "./ability-request-guard";
 
 export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
 export type AbilityMethod = "standard" | "pointbuy" | "roll";
@@ -73,6 +74,7 @@ const DRAG_TYPE = "application/x-odm-pool";
 // gains (improvements, half-feats, Primal Champion) are displayed but applied
 // by the parent.
 export default function AbilityEditor({
+  active,
   method,
   onMethodChange,
   scores,
@@ -87,6 +89,7 @@ export default function AbilityEditor({
   who = "",
   hp = null,
 }: {
+  active: boolean;
   method: AbilityMethod;
   onMethodChange: (method: AbilityMethod) => void;
   scores: AbilityState;
@@ -126,6 +129,8 @@ export default function AbilityEditor({
   const [asking, setAsking] = useState(false);
   const [rollError, setRollError] = useState("");
   const timers = useRef<number[]>([]);
+  const requests = useRef(abilityRequestGuard());
+  const throwPending = useRef(false);
   // Built at a table, the dice are rolled under that table's rule (its own,
   // or the server's when it set none), and the words say so.
   const campaignId = useContentCampaign();
@@ -177,9 +182,11 @@ export default function AbilityEditor({
   // switching to the method later does the same (switchMethod).
   const openedWith = useRef({ method, pool });
   useEffect(() => {
-    let cancelled = false;
+    const guard = requests.current;
+    const request = guard.begin();
+    if (request === null) return;
     fetchOpenAbilityPool(campaignId).then((answer) => {
-      if (cancelled || !answer) {
+      if (!guard.finish(request) || !answer) {
         return;
       }
       adoptOpen(answer);
@@ -188,10 +195,34 @@ export default function AbilityEditor({
       }
     });
     return () => {
-      cancelled = true;
+      guard.invalidate();
+      throwPending.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [campaignId]);
+
+  // The parent can also restore a method (for example via Undo), without
+  // going through this component's switchMethod handler.
+  useEffect(() => {
+    const guard = requests.current;
+    return () => {
+      guard.invalidate();
+      throwPending.current = false;
+      setAsking(false);
+    };
+  }, [method]);
+
+  // Wizard steps stay mounted while hidden; leaving this step must still
+  // retire a throw, just as unmounting the page does.
+  useEffect(() => {
+    if (!active) return;
+    const guard = requests.current;
+    return () => {
+      guard.invalidate();
+      throwPending.current = false;
+      setAsking(false);
+    };
+  }, [active]);
 
   useEffect(() => {
     const pending = timers.current;
@@ -226,6 +257,10 @@ export default function AbilityEditor({
     );
 
   function switchMethod(next: AbilityMethod) {
+    requests.current.invalidate();
+    throwPending.current = false;
+    setAsking(false);
+    setRollError("");
     setHeld(null);
     onMethodChange(next);
     if (next === "roll" && pool === null && openPool) {
@@ -242,12 +277,20 @@ export default function AbilityEditor({
   }
 
   async function throwPool() {
-    if (!rerollOpen || anyRolling || asking) {
+    if (!rerollOpen || anyRolling || asking || throwPending.current) {
       return;
     }
+    // A pending initial read can never overwrite this explicit throw. The
+    // synchronous guard also closes the double-click window before render.
+    requests.current.invalidate();
+    const request = requests.current.begin();
+    if (request === null) return;
+    throwPending.current = true;
     setAsking(true);
     setRollError("");
     const answer = await requestAbilityPool(campaignId);
+    if (!requests.current.finish(request)) return;
+    throwPending.current = false;
     setAsking(false);
     if ("error" in answer) {
       setRollError(answer.error);
