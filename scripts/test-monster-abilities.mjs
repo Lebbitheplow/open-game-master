@@ -459,4 +459,15 @@ await test("Bloodied Regeneration heals only at half its hit points or fewer.", 
   assert.equal(world.enemies()[0].currentHp, 250, lines.join(" "));
 });
 
+await test("a trait line written in the workshop's form is read as the book's: Parry with a colon, a Multiattack filed under Action", async () => {
+  const { parryBonus } = await import("../src/lib/dm/enemy-reactions.ts");
+  const { multiattackAbilities } = await import("../src/lib/dm/monster-abilities.ts");
+  const { withSection } = await import("../src/lib/bestiary/block-sections.ts");
+  assert.equal(parryBonus({ traits: ["Reaction: Parry: The knight adds 2 to its AC against one melee attack that would hit it."] }), 2);
+  assert.equal(parryBonus({ traits: ["Reaction: Parry. The knight adds 3 to its AC against one melee attack that would hit it."] }), 3);
+  const glare = { name: "Dreadful Glare", save: "wis", dc: 11, condition: "frightened" };
+  const stats = { traits: [withSection("Multiattack: The mummy can use its Dreadful Glare and makes one attack with its rotting fist.", "action")], specials: [glare] };
+  assert.deepEqual(multiattackAbilities(stats), ["dreadful glare"]);
+});
+
 finish();

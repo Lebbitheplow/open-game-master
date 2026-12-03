@@ -183,8 +183,12 @@ export function abilityNames(stats: AbilityHolder): string[] {
 // attacks is the one action, in either order (enemy-casting.ts,
 // enemy-attack.ts): before this, a dragon's Frightful Presence spent the
 // action and its bite and claws were refused.
+// The line is read without the section the workshop's form files it under
+// ("Action: Multiattack. ...", block-sections.ts withSection), which before
+// this hid it from the match. Stripped here rather than through
+// block-sections.ts, which reads this module as it loads.
 export function multiattackAbilities(stats: AbilityHolder & { fullTraits?: string[] }): string[] {
-  const line = [...(stats.fullTraits ?? []), ...(stats.traits ?? [])].find((entry) => /^multiattack\s*[:.]/i.test(entry.trim()));
+  const line = [...(stats.fullTraits ?? []), ...(stats.traits ?? [])].map((entry) => entry.trim().replace(/^action\s*:\s*/i, "")).find((entry) => /^multiattack\s*[:.]/i.test(entry));
   if (!line) {
     return [];
   }
