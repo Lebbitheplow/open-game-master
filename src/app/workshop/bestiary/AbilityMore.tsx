@@ -27,12 +27,15 @@ const IMMUNITY = [
 export function AbilityMore({
   ability,
   others,
+  sharing,
   set,
 }: {
   ability: MonsterAbility;
-  // The block's other abilities, by name: what this one can share a limit
-  // with or ride on.
+  // The block's other abilities, by name: what this one can ride on.
   others: string[];
+  // The labels it can share a limit under (src/lib/bestiary/shared-uses-logic.ts),
+  // the one it shares under now, and the write that labels both abilities.
+  sharing: { value: string; options: Array<{ value: string; label: string }>; onChange: (choice: string) => void };
   set: (patch: Partial<MonsterAbility>) => void;
 }) {
   const t = useT();
@@ -59,10 +62,16 @@ export function AbilityMore({
             />
           </span>
         </Field>
-        {others.length ? (
+        {sharing.options.length ? (
           <Field label={t("Shares its uses with")}>
             <span className="block w-40">
-              <Select label={t("An ability whose recharge or uses this one shares")} size="sm" value={ability.group ?? ""} onChange={(group) => set({ group: group || undefined })} options={siblings} />
+              <Select
+                label={t("An ability whose recharge or uses this one shares")}
+                size="sm"
+                value={sharing.value}
+                onChange={sharing.onChange}
+                options={[{ value: "", label: t("None", { context: "workshop.bestiary.ability.none" }) }, ...sharing.options]}
+              />
             </span>
           </Field>
         ) : null}

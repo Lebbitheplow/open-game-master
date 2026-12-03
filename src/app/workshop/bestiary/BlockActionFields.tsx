@@ -18,6 +18,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Field, FieldLabel, OptionalStepper, addChip, chip, chipOn, chipRow, rowIcon } from "@/app/workshop/kit";
 import { LastsPicker } from "@/app/workshop/bestiary/LastsPicker";
 import { AbilityMore } from "@/app/workshop/bestiary/AbilityMore";
+import { sharedUseOptions, sharedUseValue, shareUses } from "@/lib/bestiary/shared-uses-logic";
 
 // The actions with numbers the engine runs (src/lib/dm/enemy-casting.ts,
 // legendary-tools.ts): a breath weapon's DC, dice and recharge, a gaze's
@@ -32,10 +33,11 @@ function clean<T extends object>(value: T): T {
   return Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined && entry !== "")) as T;
 }
 
-function AbilityRow({ ability, others, onChange, onRemove, conditionList, typeList }: {
+function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionList, typeList }: {
   ability: MonsterAbility;
-  // The block's other abilities by name, for a limit shared or a save ridden.
+  // The block's other abilities by name, for a save ridden.
   others: string[];
+  sharing: Parameters<typeof AbilityMore>[0]["sharing"];
   onChange: (next: MonsterAbility) => void;
   onRemove: () => void;
   conditionList: string;
@@ -136,7 +138,7 @@ function AbilityRow({ ability, others, onChange, onRemove, conditionList, typeLi
           </Field>
         ) : null}
       </div>
-      {timing ? <AbilityMore ability={ability} others={others} set={set} /> : null}
+      {timing ? <AbilityMore ability={ability} others={others} sharing={sharing} set={set} /> : null}
     </div>
   );
 }
@@ -165,6 +167,7 @@ export function AbilitiesEditor({ draft, onChange }: Props) {
           key={index}
           ability={ability}
           others={specials.filter((_, at) => at !== index).map((row) => row.name.trim()).filter(Boolean)}
+          sharing={{ value: sharedUseValue(specials, index), options: sharedUseOptions(specials, index), onChange: (choice) => setSpecials(shareUses(specials, index, choice)) }}
           conditionList={conditionList}
           typeList={typeList}
           onChange={(next) => setSpecials(specials.map((row, at) => (at === index ? next : row)))}

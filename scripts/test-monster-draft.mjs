@@ -270,4 +270,33 @@ test("the editor's Lasts picker writes one end the engine reads, and the block c
   assert.equal(second.group, "Petrifying Gaze");
 });
 
+const { sharedUseOptions, sharedUseValue, shareUses } = await import("../src/lib/bestiary/shared-uses-logic.ts");
+const { limitKey } = await import("../src/lib/dm/monster-abilities.ts");
+
+test("a shared recharge is picked by the label the engine keys it under, written on both abilities, and never split unasked", () => {
+  // A copied pack dragon: both breaths under "Breath Weapons", no option
+  // the picker offered by name.
+  const dragon = [
+    { name: "Fire Breath", group: "Breath Weapons", save: "dex", dc: 21, recharge: 5 },
+    { name: "Cold Breath", group: "Breath Weapons", save: "con", dc: 21, recharge: 5 },
+    { name: "Frightful Presence", save: "wis", dc: 19 },
+  ];
+  assert.equal(sharedUseValue(dragon, 1), "Breath Weapons", "the picker showed blank for a pack dragon's breath");
+  assert.deepEqual(sharedUseOptions(dragon, 1).map((option) => option.value), ["Breath Weapons", "Frightful Presence"]);
+  // Picking the group's label on a third ability joins it to both.
+  const three = shareUses(dragon, 2, "Breath Weapons");
+  assert.equal(new Set(three.map(limitKey)).size, 1);
+  // Picking an ability in no group labels both, so the engine keys them together.
+  const hand = [{ name: "Acid Spray", recharge: 5 }, { name: "Acid Pool", recharge: 5 }];
+  const linked = shareUses(hand, 1, "Acid Spray");
+  assert.deepEqual(linked.map((row) => row.group), ["Acid Spray", "Acid Spray"]);
+  assert.equal(limitKey(linked[0]), limitKey(linked[1]));
+  assert.equal(sharedUseValue(linked, 0), "Acid Spray");
+  // "None" on the ability the label names frees the other too, which that
+  // name alone would still have tied to it.
+  const freed = shareUses(linked, 0, "");
+  assert.notEqual(limitKey(freed[0]), limitKey(freed[1]), "None left the two still sharing");
+  assert.equal("group" in freed[0], false);
+});
+
 console.log(`monster draft: ${passed} assertions passed.`);
