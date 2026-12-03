@@ -3,6 +3,7 @@ import { effectsFor } from "@/lib/srd/feature-effects";
 import { authoredFeatureTags, heldAuthored } from "@/lib/srd/authored-effects";
 import { optionLabelsOpenedBy } from "@/lib/srd/options";
 import { isThirdCasterFeature } from "@/lib/srd/third-caster";
+import { populateResources } from "@/lib/srd/class-resources";
 
 // Every subclass feature the bundled tables carry, for the workshop's
 // subclass editor to borrow from: a DM building "Oath of Ash" picks the
@@ -76,5 +77,12 @@ export function engineRunsFeature(classId: string, name: string): string | null 
   if (heldAuthored(sheet).some(({ entry }) => entry.effects?.length || entry.spends?.length || entry.reactions?.length || entry.counter || entry.heldBy)) {
     return "[server]";
   }
-  return effectsFor({ class: classId, features: [{ name }] }).length ? "[server]" : null;
+  if (effectsFor({ class: classId, features: [{ name }] }).length) {
+    return "[server]";
+  }
+  // A feature with uses the engine counts (Action Surge, Rage, Second Wind,
+  // Ki): its counter is on the sheet and its card in the Hand, though no
+  // rider or defence names it, so the row said nothing of it.
+  const counted = populateResources([{ name, classId, source: "class" }], 20, {}, undefined);
+  return Object.keys(counted).length ? "[uses counted]" : null;
 }

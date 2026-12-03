@@ -191,6 +191,16 @@ await test("No bundled class or subclass is handed another class's counter by a 
   assert.deepEqual(wrong, []);
 });
 
+// The editors' "The engine runs it" badge asked every engine but the counters,
+// so Action Surge, Rage, Second Wind and Ki read as words for the GM.
+await test("A borrowed feature with uses the engine counts says so in the editor.", async () => {
+  const { engineRunsFeature } = await import("../src/lib/workshop/feature-catalog.ts");
+  for (const [classId, name] of [["fighter", "Action Surge"], ["fighter", "Second Wind"], ["barbarian", "Rage"], ["monk", "Ki"], ["barbarian", "Stroke of Luck"]]) {
+    assert.ok(engineRunsFeature(classId, name), `${name} under the ${classId} read as words only`);
+  }
+  assert.equal(engineRunsFeature("fighter", "Arcane Strike"), null);
+});
+
 await test("The campaign snapshot sends the table's workshop classes to the browser.", async () => {
   world.signIn(world.owner);
   const route = await world.route("campaigns/[campaignId]");
