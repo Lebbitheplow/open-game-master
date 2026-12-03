@@ -874,6 +874,7 @@
     "components/sheet/useSpellPool.ts#toLowerCase": [["key",3,"class slug"]],
     "components/sheet/useSpellPool.ts#str-startsWith": [["key",1,"the workshop class id's own prefix"]],
     "components/ui/Book.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/ui/ContentPick.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/DateTimePicker.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/GuidedTour.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ImageLightbox.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
