@@ -2793,7 +2793,7 @@
     "lib/srd/race-id.ts#str-key": [["key",1,"race ids"],["key",1,"a 2024 species' sign by its race id"],["key",1,"race ids"]],
     "lib/srd/race-id.ts#toLowerCase": [["key",1,"race id from a race name"]],
     "lib/srd/race-id.ts#\\b": [["english-source",1,"ODM's own \"+N HP per level (trait)\" line, as species-prose-logic.ts writes it"]],
-    "lib/srd/race-id.ts#str-list": [["key",1,"race ids"]],
+    "lib/srd/race-id.ts#str-list": [["key",1,"race ids"],["english-source",1,"the trait names that hand a feat (the printed variant human's \"Feat\", \"Bonus Feat\", and ODM's own variant human row's line), each matched whole as speciesHoldsTrait matches Dwarven Toughness"]],
     "lib/srd/racial-grants.ts#[a-z]": [["key",1,"slug from an SRD name"],["english-source",1,"ODM's own breath feature name (\"Breath Weapon (fire, 15 ft. cone, DEX save)\")"]],
     "lib/srd/racial-grants.ts#re-word": [["english-source",2,"the feature names the builder writes (\"Draconic Ancestry: red\") and bundled race traits"],["english-source",1,"ODM's own breath feature name (\"Breath Weapon (fire, 15 ft. cone, DEX save)\")"],["key",1,"ODM's own racial counter id prefixes"]],
     "lib/srd/racial-grants.ts#str-eq": [["key",1,"ancestry choice kind"]],

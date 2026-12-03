@@ -151,10 +151,20 @@ export function hpBonusPerLevel(raceId: string, rules?: SpeciesRules | null): nu
   return stated ? Number(stated[1]) : 0;
 }
 
-// Only the variant human is handed a feat by its race, under every spelling
-// of its id. The server's feat check and the builder's step gate both ask.
-export function racialFeatCount(raceId: string): number {
-  return srdRaceId(raceId) === "variant_human" ? 1 : 0;
+// A feat of the player's choice from the race: the variant human under every
+// spelling of its id, and any species that carries its trait, named "Feat"
+// (or "Bonus Feat") or as ODM's own variant human row words it, "One feat of
+// your choice (pick it in the feats section)", which a workshop copy of it
+// keeps. Only the id counted before, so a workshop species given the trait
+// never showed the feat picker and the server refused a feat sent for it.
+// The server's feat check and the builder's step gate both ask.
+const FEAT_TRAITS = ["feat", "bonus feat", "one feat of your choice"];
+export function racialFeatCount(raceId: string, rules?: SpeciesRules | null): number {
+  if (srdRaceId(raceId) === "variant_human") {
+    return 1;
+  }
+  const species = speciesRulesFor(raceId, rules);
+  return FEAT_TRAITS.some((name) => speciesHoldsTrait(species, name)) ? 1 : 0;
 }
 
 // The race a bundled subrace belongs to (SRD 5.1: a subrace is its race),
