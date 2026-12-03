@@ -20,6 +20,7 @@ import { listRecentMessages } from "@/lib/db/messages";
 import { getSheetById } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
+import { claimedBy } from "@/lib/dm/narration-slot";
 import { isNarration } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -51,6 +52,36 @@ function ownWordsSinceDm(campaignId: string, characterId: string, until?: string
       !message.content.startsWith("(ooc)") &&
       message.intent?.card !== "reaction" &&
       !(Date.parse(message.createdAt) > began),
+  );
+}
+
+// Whether the character's player sent another move after the DM turn that
+// began at `since` (issue 1103): a card from the Hand, or a line that is more
+// than speech. The reply under way never read it, so that reply ends nothing
+// of the turn it belongs to. The server takes a move sent while the GM is
+// answering and owes it a turn of its own (loop.ts requestDmTurn); ended
+// here, the fight moved on, and the move came back as "the fight moved on
+// before the GM answered it" or was answered on somebody else's turn. Table
+// talk, a reaction's answer and a word said in character keep nothing open.
+//
+// Told by the place the turn's narration holds (narration-slot.ts): the
+// first thing posted while a turn runs makes it claim one, and every line
+// after has a later seq. When the turn's row was made says less: a turn a
+// program or a person's cover drives answers lines posted after it.
+export function sentMeanwhile(campaignId: string, characterId: string, turnId: string): boolean {
+  const claimed = claimedBy(campaignId, turnId);
+  if (claimed === null) {
+    return false;
+  }
+  return listRecentMessages(campaignId, 50).some(
+    (message) =>
+      message.authorType === "player" &&
+      message.characterId === characterId &&
+      message.seq > claimed &&
+      !message.content.startsWith("(ooc)") &&
+      message.intent?.card !== "reaction" &&
+      !message.cardReturned &&
+      (Boolean(message.intent?.card) || !message.content.startsWith('"')),
   );
 }
 

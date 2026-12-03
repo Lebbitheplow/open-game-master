@@ -112,6 +112,7 @@ export async function fakeModel({ slots = 0 } = {}) {
   const itemRequests = [];
   let partingScript = [];
   const partingRequests = [];
+  let partingGate = null;
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
   function sse(res, entry) {
@@ -257,8 +258,15 @@ export async function fakeModel({ slots = 0 } = {}) {
       // turn's replies are never spent on it.
       if (String(body.messages?.[0]?.content ?? "").startsWith(PARTING_PROMPT_START)) {
         partingRequests.push(body);
-        res.writeHead(200, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { stays: [], to: "" }) } }] }));
+        // Held (model.holdParting()), the turn waits here while it is still
+        // being set up, before it has a row or a prompt.
+        const gate = partingGate;
+        partingGate = null;
+        gate?.reached();
+        Promise.resolve(gate?.released).then(() => {
+          res.writeHead(200, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { stays: [], to: "" }) } }] }));
+        });
         return;
       }
       requests.push(body);
@@ -310,6 +318,16 @@ export async function fakeModel({ slots = 0 } = {}) {
     parting: (entries) => {
       partingScript = [...entries];
       partingRequests.length = 0;
+    },
+    // The next parting read is held until release(): `reached` settles once
+    // the turn is waiting on it, so a test can post while the turn opens.
+    holdParting: () => {
+      let release = () => {};
+      let reached = () => {};
+      const released = new Promise((resolve) => (release = resolve));
+      const waiting = new Promise((resolve) => (reached = resolve));
+      partingGate = { released, reached };
+      return { reached: waiting, release };
     },
     slotLog,
     slots: {
