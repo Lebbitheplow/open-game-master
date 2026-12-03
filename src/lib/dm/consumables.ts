@@ -20,6 +20,7 @@
 
 import { recordRoll } from "@/lib/dm/roll-record";
 import { rowName } from "@/lib/srd/item-row";
+import { normalizeWhenUsed, type WhenUsed } from "@/lib/homebrew/when-used";
 import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -103,7 +104,14 @@ const POTION_PLANS: Record<string, PotionPlan> = {
 // What a potion does, from the row it names, or null for anything that is
 // not a potion (a healing potion keeps its own path). A potion whose effect
 // the engines do not hold is narrated.
+//
+// A workshop item's own "When used" comes first (src/lib/homebrew/
+// when-used.ts): its author said what it does, whatever row it runs as.
 export function potionPlan(item: TaggedItem): PotionPlan | null {
+  const own = item.identified === false ? null : normalizeWhenUsed(item.gear?.whenUsed);
+  if (own) {
+    return planOf(own);
+  }
   const row = itemRow(item);
   if (row?.potion?.strength) {
     return { kind: "giant", score: row.potion.strength };
@@ -114,6 +122,25 @@ export function potionPlan(item: TaggedItem): PotionPlan | null {
   }
   const plan = row ? POTION_PLANS[textKey(row.name)] : undefined;
   return plan ?? (hasItemTag(item, "potion") ? { kind: "narrated" } : null);
+}
+
+// A "When used" in the plan the potions are run by. An antitoxin's
+// advantage is the mark every save against poison reads (trait-rules.ts).
+function planOf(own: WhenUsed): PotionPlan {
+  switch (own.kind) {
+    case "condition":
+      return { kind: "condition", condition: own.condition, minutes: own.minutes };
+    case "resistance":
+      return { kind: "condition", condition: `protection from energy (${own.type})`, minutes: own.minutes };
+    case "antitoxin":
+      return { kind: "condition", condition: "antitoxin", minutes: 60 };
+    case "flying":
+      return { kind: "flying", minutes: own.minutes };
+    case "giant":
+      return { kind: "giant", score: own.score };
+    default:
+      return { kind: own.kind };
+  }
 }
 
 export { scrollNumbers, scrollSpell };
@@ -230,7 +257,8 @@ export function applyConsumable(
   // Antitoxin: advantage on saves against poison for an hour, read by every
   // save against poison (src/lib/srd/trait-rules.ts). "It confers no
   // benefit to undead or constructs": a character sheet is neither.
-  if (ANTITOXIN && matchGear(row) === ANTITOXIN) {
+  // A workshop draught whose "When used" is an antitoxin's reads the same.
+  if ((ANTITOXIN && matchGear(row) === ANTITOXIN) || (item.identified !== false && normalizeWhenUsed(item.gear?.whenUsed)?.kind === "antitoxin")) {
     const drunk = condition(campaign, turnId, target, "antitoxin", 60, reason);
     return "error" in drunk
       ? { effect: `No effect: ${String(drunk.error)}` }

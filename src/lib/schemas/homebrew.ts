@@ -6,6 +6,7 @@ import type { ItemMagic } from "@/lib/homebrew/item-magic-schema";
 import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { WORN_PLACES } from "@/lib/srd/worn-places";
+import type { WhenUsed } from "@/lib/homebrew/when-used";
 
 export const HOMEBREW_KINDS = [
   "spell",
@@ -103,6 +104,8 @@ export const gearSnapshotShape = z.object({
   scrollSpell: z.string().optional(),
   // The published item it runs as (src/lib/srd/item-row.ts itemRunsAs).
   runsAs: z.string().optional(),
+  // What it does when used (src/lib/homebrew/when-used.ts).
+  whenUsed: z.custom<WhenUsed>().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 

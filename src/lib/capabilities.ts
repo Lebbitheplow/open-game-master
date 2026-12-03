@@ -422,6 +422,10 @@ export const SERVER_FEATURES = {
   // engines run it as under its own name, which a copy starts with. An
   // older host drops it unread, so the field stays hidden there.
   itemRunsAs: true,
+  // An item's "When used" in the workshop (`whenUsed`): what drinking,
+  // eating or using it does, in the potions' words the engine runs. An
+  // older host drops it unread, so the field stays hidden there.
+  itemWhenUsed: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

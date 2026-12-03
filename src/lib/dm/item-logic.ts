@@ -75,9 +75,10 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
       ? "it is a weapon; attacks with it go through pc_attack, which tracks thrown and ammunition use."
       : "it is a weapon; attacks with it go through pc_attack.", retry: true };
   }
-  // A workshop item that heals is used up by healing: a loaf the author
-  // filed as food or as a magic item is still eaten.
-  if (tags.includes("consumable") || healsByEntry(item)) {
+  // A workshop item that heals, or does something else when used, is used
+  // up by it: a loaf the author filed as food or as a magic item is still
+  // eaten, a homebrew draught still drunk.
+  if (tags.includes("consumable") || healsByEntry(item) || own?.whenUsed) {
     return null;
   }
   if (matchArmor(item) || own?.armor) {

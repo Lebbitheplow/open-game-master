@@ -45,6 +45,7 @@ import {
   ScrollSpellField,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
+import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
 
@@ -451,6 +452,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
       {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <HealsField data={data} set={set} />
+          <WhenUsedField data={data} set={set} />
         </div>
       ) : null}
 

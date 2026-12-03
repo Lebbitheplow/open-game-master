@@ -11,6 +11,7 @@ import type { ArmorRiders, ChargeRule, WeaponRiders } from "@/lib/srd/magic-gear
 import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { isWornPlace, type WornPlace } from "@/lib/srd/worn-places";
+import { normalizeWhenUsed, type WhenUsed } from "@/lib/homebrew/when-used";
 import { HOMEBREW_DESC_MAX, HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
 
 // A homebrew item as the engine reads it: its weapon block (an SrdWeapon),
@@ -142,6 +143,9 @@ export type HomebrewGear = {
   scrollSpell?: string;
   // The published item it runs as (src/lib/srd/item-row.ts itemRunsAs).
   runsAs?: string;
+  // What it does when drunk, eaten or used ("When used"), as a potion the
+  // engine runs does (src/lib/homebrew/when-used.ts). It is used up by it.
+  whenUsed?: WhenUsed;
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -421,6 +425,11 @@ export function normalizeItemData(raw: unknown, name: string): Outcome<HomebrewD
     }
     data.heals = heals;
   }
+  // Nor is a weapon or a suit drunk.
+  const whenUsed = itemKind === "weapon" || itemKind === "armor" ? null : normalizeWhenUsed(source.whenUsed);
+  if (whenUsed) {
+    data.whenUsed = whenUsed;
+  }
   if (itemKind === "weapon") {
     const weapon = normalizeWeapon(source.weapon, name);
     if ("error" in weapon) {
@@ -558,6 +567,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   const heals = !gear.armor && !gear.weapon ? itemHeals(source) : null;
   if (heals) {
     gear.heals = heals;
+  }
+  const whenUsed = !gear.armor && !gear.weapon ? normalizeWhenUsed(source.whenUsed) : null;
+  if (whenUsed) {
+    gear.whenUsed = whenUsed;
   }
   return Object.keys(gear).length ? gear : null;
 }

@@ -309,4 +309,30 @@ await test("A copy of a published consumable runs as the item it started from: a
   assert.match(html, /aria-label="Remove Alchemist&#x27;s Fire"/);
 });
 
+await test("A workshop draught does what its \"When used\" says, as the potions do, and is used up; the form offers the effects with their numbers.", async () => {
+  const { WhenUsedField } = await import("../src/app/workshop/homebrew/WhenUsedField.tsx");
+  const { computeSheetDerived } = await import("../src/lib/srd/index.ts");
+  const entry = await brew("Shadowmilk", { itemKind: "gear", tags: ["consumable", "potion"], whenUsed: { kind: "condition", condition: "invisible", minutes: 10 } });
+  assert.deepEqual(entry.data.whenUsed, { kind: "condition", condition: "invisible", minutes: 10 });
+  await brew("Ogre Broth", { itemKind: "gear", whenUsed: { kind: "giant", score: 23 } });
+  await brew("Emberward Tonic", { itemKind: "magic_item", whenUsed: { kind: "resistance", type: "fire", minutes: 60 } });
+  carry([{ name: "Shadowmilk", qty: 1 }, { name: "Ogre Broth", qty: 1 }, { name: "Emberward Tonic", qty: 1 }], { str: 10 });
+  world.patch(keeper.id, { conditions: [], conditionMeta: {}, tempHp: 0, currentHp: 60 });
+  for (const name of ["Shadowmilk", "Ogre Broth", "Emberward Tonic"]) {
+    kit.freshTurn();
+    const out = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: name }));
+    assert.equal(out.ok, true, `${name}: ${out.error}`);
+  }
+  assert.ok(sheet().conditions.includes("invisible"), "the draught did not turn its drinker invisible");
+  assert.equal(computeSheetDerived(sheet()).abilityMods.str, 6, "the broth did not set Strength 23");
+  assert.deepEqual(sheet().equipment, [], "a draught was not used up");
+  await world.invoke("apply_damage", { characterId: keeper.id, amount: 10, type: "fire", reason: "a fire bolt" });
+  assert.equal(sheet().currentHp, 55, "the tonic gave no fire resistance");
+  // A weapon is never drunk: its "When used" is dropped.
+  const sword = await brew("Thirsty Sword", { itemKind: "weapon", weapon: LONGSWORD, whenUsed: { kind: "heroism" } });
+  assert.equal(sword.data.whenUsed, undefined);
+  const html = renderToStaticMarkup(createElement(WhenUsedField, { data: { whenUsed: { kind: "condition", condition: "hasted", minutes: 1 } }, set() {} }));
+  for (const label of ["When used", "Condition", "Lasts \\(minutes\\)"]) assert.match(html, new RegExp(label), `the form has no "${label}"`);
+});
+
 finish();

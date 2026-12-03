@@ -3058,6 +3058,7 @@
     "lib/homebrew/sheet-refs.ts#str-eq": [["key",3,"homebrew kinds, an improvement's mode and a feature's source"]],
     "lib/homebrew/sheet-refs.ts#str-list": [["key",1,"a sheet's spell list field names"]],
     "lib/homebrew/sheet-refs.ts#toLowerCase": [["key",2,"a subclass's class id, compared as stored"]],
+    "lib/homebrew/when-used.ts#str-list": [["key",3,"the effect kinds, timed conditions and damage types an item's \"When used\" picks from"]],
     "lib/workshop/bundle.ts#re-word": [["key",1,"the portable \"homebrew:@kind:Name\" ref"]],
     "lib/srd/magic-item-value.ts#str-eq": [["key",1,"the content pack's scroll category"]],
     "lib/content/edition.ts#str-list": [["english-source",1,"the 2024-only spells by their printed names, read by textKey"]],
