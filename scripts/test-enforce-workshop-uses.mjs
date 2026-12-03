@@ -173,5 +173,33 @@ await test("A workshop counter shows its feature's own name, apostrophe and acce
   assert.equal(again.ok, true, again.error);
 });
 
+// The id carried every number and a 48-letter slug, so "Storm Surge" made
+// a 41-character id the sheet schema refuses: an undo and the lead's sheet
+// correction failed on any sheet that held it.
+await test("Every workshop counter's id fits the sheet's 40-character counter key, the longest one included.", async () => {
+  const { fullPatchSheetSchema } = await import("../src/lib/schemas/sheet.ts");
+  const widest = { count: 10, recharge: "long", action: "reaction", effect: { kind: "damage", dice: "99d20+99", type: "lightning", save: "dex" } };
+  const ids = ["Storm Surge", "An Exceedingly Long Name For A Feature Of The Storm Herald's Own Making", "龍の息"].map((name) => workshopUseId(name, widest));
+  for (const id of ids) {
+    assert.ok(id && id.length <= 40, `${id} is ${id?.length} characters`);
+    assert.equal(resourceDef(id)?.effect?.kind, "enemy_save", `${id} reads back no counter`);
+  }
+  const parsed = fullPatchSheetSchema.safeParse({ resources: Object.fromEntries(ids.map((id) => [id, { max: 10, used: 3 }])) });
+  assert.equal(parsed.success, true, JSON.stringify(parsed.error?.issues));
+});
+
+await test("A name the slug loses or cuts short keeps a counter of its own.", async () => {
+  const breath = { count: 2, recharge: "short", action: "action", effect: { kind: "heal", dice: "1d6" } };
+  await brew("feat", "龍の息", { desc: "竜の息吹。", prerequisite: "", uses: breath });
+  const longA = "Breath of the Ancient Mountain Wyrm That Sleeps Beneath, First Form";
+  const longB = "Breath of the Ancient Mountain Wyrm That Sleeps Beneath, Second Form";
+  await brew("feat", longA.slice(0, 80), { desc: "Breath.", prerequisite: "", uses: breath });
+  await brew("feat", longB.slice(0, 80), { desc: "Breath.", prerequisite: "", uses: breath });
+  const resources = populateResources([], 3, {}, undefined, undefined, ["龍の息", longA, longB], world.campaignId);
+  const ids = [workshopUseId("龍の息", breath), workshopUseId(longA, breath), workshopUseId(longB, breath)];
+  assert.equal(new Set(ids).size, 3, ids.join(" "));
+  assert.deepEqual(Object.keys(resources).sort(), ids.sort(), JSON.stringify(resources));
+});
+
 world.close();
 finish();

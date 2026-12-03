@@ -13,7 +13,7 @@ import { asciiSlugOf, textKey } from "@/lib/language/text-logic";
 // (half on a success), or a condition on a failed save. Pure, for the editor,
 // the server and the tests alike.
 //
-// The counter's id carries those numbers ("wu_s_a_heal_1d8__frost_spit"),
+// The counter's id carries those numbers ("wu_sbh1d8__frost_mend_k3x9q2"),
 // the way a racial spell's counter carries its spell and rest: every reader
 // that holds only the id (the Hand, a rest, use_resource, the sheet's
 // counters) makes the counter from it, with no table to look it up in.
@@ -94,59 +94,85 @@ export function checkWorkshopUse(raw: unknown): WorkshopUse | null {
 
 export const WORKSHOP_USE_PREFIX = "wu_";
 
-// A feature's name as the id's last part, an ASCII slug: the id's format
-// holds letters, digits and underscores only.
-const slugOf = (name: string) => asciiSlugOf(name).slice(0, 48).replace(/_+$/, "");
+// The sheet keys a counter by an id of at most 40 characters
+// (src/lib/schemas/sheet.ts resourcesSchema, which the apps and older hosts
+// check too), so the id is packed: "wu_", a letter each for the rest, the
+// turn and the effect, the effect's damage type, condition and save as one
+// character each, its dice, then "__" and the name's tag. The tag is a
+// short slug of the name for a reader of the raw sheet and a hash of the
+// whole name, so a name the slug loses ("龍の息") or cuts short (two long
+// names alike in their first words) keeps an id of its own.
+const EFFECT_LETTERS = { none: "n", heal: "h", heal_touch: "m", temp_hp: "t", damage: "d", condition: "c" } as const;
+const TAG_SLUG = 15;
+const indexChar = (list: readonly string[], value: string) => list.indexOf(value).toString(36);
+const charIndex = <T extends string>(list: readonly T[], char: string | undefined): T | undefined => list[parseInt(char ?? "", 36)];
 
 const diceToken = (dice: string) => dice.replace("+", "p").replace("-", "m");
 const diceOf = (token: string) => token.replace("p", "+").replace("m", "-");
 
-function effectTokens(effect: WorkshopUseEffect): string[] {
+// FNV-1a over the name's key, six base-36 characters.
+function nameHash(name: string): string {
+  let hash = 0x811c9dc5;
+  for (const char of textKey(name)) {
+    hash = Math.imul(hash ^ (char.codePointAt(0) ?? 0), 0x01000193);
+  }
+  return ((hash >>> 0) % 36 ** 6).toString(36).padStart(6, "0");
+}
+
+// The id's last part for a feature's name, or null for a name with nothing in it.
+export function workshopUseTag(name: string): string | null {
+  if (!textKey(name)) return null;
+  const slug = asciiSlugOf(name).slice(0, TAG_SLUG).replace(/_+$/, "");
+  return slug ? `${slug}_${nameHash(name)}` : nameHash(name);
+}
+
+function effectToken(effect: WorkshopUseEffect): string {
   switch (effect.kind) {
     case "none":
-      return ["none"];
+      return EFFECT_LETTERS.none;
     case "heal":
     case "heal_touch":
     case "temp_hp":
-      return [effect.kind === "heal" ? "heal" : effect.kind === "heal_touch" ? "mend" : "temp", diceToken(effect.dice)];
+      return EFFECT_LETTERS[effect.kind] + diceToken(effect.dice);
     case "damage":
-      return ["dmg", diceToken(effect.dice), effect.type, effect.save];
+      return EFFECT_LETTERS.damage + indexChar(USE_DAMAGE_TYPES, effect.type) + indexChar(USE_SAVES, effect.save) + diceToken(effect.dice);
     case "condition":
-      return ["cond", effect.condition, effect.save];
+      return EFFECT_LETTERS.condition + indexChar(USE_CONDITIONS, effect.condition) + indexChar(USE_SAVES, effect.save);
   }
 }
 
 // The counter's id for a feature and its uses.
 export function workshopUseId(featureName: string, use: WorkshopUse): string | null {
-  const slug = slugOf(featureName);
-  if (!slug) return null;
-  return [WORKSHOP_USE_PREFIX.slice(0, -1), use.recharge === "short" ? "s" : "l", use.action.charAt(0), ...effectTokens(use.effect)].join("_") + `__${slug}`;
+  const tag = workshopUseTag(featureName);
+  if (!tag) return null;
+  return `${WORKSHOP_USE_PREFIX}${use.recharge === "short" ? "s" : "l"}${use.action.charAt(0)}${effectToken(use.effect)}__${tag}`;
 }
 
 export function isWorkshopUseId(id: string): boolean {
   return id.startsWith(WORKSHOP_USE_PREFIX) && id.includes("__");
 }
 
-// The uses an id carries, and the feature's name as its words, or null for
-// an id that is not one.
+// The uses an id carries, and the feature's name as the slug spells it (or
+// a plain label for a name the slug lost), or null for an id that is not one.
 export function workshopUseOfId(id: string): { name: string; use: Omit<WorkshopUse, "count"> } | null {
   if (!isWorkshopUseId(id)) return null;
-  const [head, slug] = id.split("__");
-  const [, rest, act, kind, ...args] = head.split("_");
-  const recharge = rest === "s" ? "short" : rest === "l" ? "long" : null;
-  const action = USE_ACTIONS.find((entry) => entry.charAt(0) === act) ?? null;
-  if (!recharge || !action || !slug) return null;
+  const head = id.slice(WORKSHOP_USE_PREFIX.length, id.indexOf("__"));
+  const tag = id.slice(id.indexOf("__") + 2);
+  const recharge = head[0] === "s" ? "short" : head[0] === "l" ? "long" : null;
+  const action = USE_ACTIONS.find((entry) => entry.charAt(0) === head[1]) ?? null;
+  if (!recharge || !action || !tag) return null;
+  const kind = (Object.keys(EFFECT_LETTERS) as Array<keyof typeof EFFECT_LETTERS>).find((key) => EFFECT_LETTERS[key] === head[2]);
+  const rest = head.slice(3);
   const raw =
-    kind === "heal" || kind === "mend" || kind === "temp"
-      ? { kind: kind === "heal" ? "heal" : kind === "mend" ? "heal_touch" : "temp_hp", dice: diceOf(args[0] ?? "") }
-      : kind === "dmg"
-        ? { kind: "damage", dice: diceOf(args[0] ?? ""), type: args[1], save: args[2] }
-        : kind === "cond"
-          ? { kind: "condition", condition: args[0], save: args[1] }
-          : { kind: "none" };
-  const checked = checkWorkshopUse({ count: 1, recharge, action, effect: raw });
-  if (!checked) return null;
-  const name = slug.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+    kind === "damage"
+      ? { kind, type: charIndex(USE_DAMAGE_TYPES, rest[0]), save: charIndex(USE_SAVES, rest[1]), dice: diceOf(rest.slice(2)) }
+      : kind === "condition"
+        ? { kind, condition: charIndex(USE_CONDITIONS, rest[0]), save: charIndex(USE_SAVES, rest[1]) }
+        : { kind, dice: diceOf(rest) };
+  const checked = kind ? checkWorkshopUse({ count: 1, recharge, action, effect: raw }) : null;
+  if (!checked || checked.effect.kind !== kind) return null;
+  const slug = tag.includes("_") ? tag.slice(0, tag.lastIndexOf("_")) : "";
+  const name = slug ? slug.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ") : "Workshop feature";
   return { name, use: { recharge: checked.recharge, action: checked.action, effect: checked.effect } };
 }
 
@@ -216,9 +242,9 @@ export function workshopUseDef(id: string, heldName?: string | null): ResourceDe
 // sheet holds none (a counter left from a feature since removed).
 export function workshopUseName(id: string, holder: { features?: Array<{ name: string }>; feats?: string[] }): string | null {
   if (!isWorkshopUseId(id)) return null;
-  const slug = id.slice(id.indexOf("__") + 2);
+  const tag = id.slice(id.indexOf("__") + 2);
   const names = [...(holder.features ?? []).map((feature) => feature.name), ...(holder.feats ?? [])];
-  return names.find((name) => slugOf(name) === slug) ?? null;
+  return names.find((name) => workshopUseTag(name) === tag) ?? null;
 }
 
 // ---- the table's workshop features with uses ----
