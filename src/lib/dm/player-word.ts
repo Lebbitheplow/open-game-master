@@ -21,7 +21,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { claimedBy } from "@/lib/dm/narration-slot";
-import { isNarration } from "@/lib/dm/ooc-question";
+import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -81,7 +81,7 @@ export function sentMeanwhile(campaignId: string, characterId: string, turnId: s
       !message.content.startsWith("(ooc)") &&
       message.intent?.card !== "reaction" &&
       !message.cardReturned &&
-      (Boolean(message.intent?.card) || !message.content.startsWith('"')),
+      (Boolean(message.intent?.card) || !saidAloud(message.content)),
   );
 }
 

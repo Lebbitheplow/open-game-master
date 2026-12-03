@@ -51,7 +51,8 @@ import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
 import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
 import { MOMENT_INSTRUCTION, splitAtMoment, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
-import { closingVarietyNote, repeatedClosing, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
+import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
+import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
 import { conscienceSetting, consciousCompanions, souredLeaving } from "@/lib/dm/conscience";
 import type { SouredLeaving } from "@/lib/dm/relationship-logic";
@@ -2129,7 +2130,7 @@ export function buildDmMessages(
               : message.content === ADVENTURE_BEGINS_NOTE
                 ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${OPENING_SCENE_CUE}`
                 : `[Table note] ${message.content}`
-          : message.content.startsWith('"') || message.content.startsWith("(ooc)")
+          : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`
             : `[${name} | attempt] ${message.content}`;
     // A card from the Hand rides under the words as a structured line, so
@@ -2345,7 +2346,10 @@ export function buildDmMessages(
   // The replies that end on the same line every time, said to the model
   // with the moment, after the transcript (src/lib/dm/narration-tidy-logic.ts).
   const sameClosing = repeatedClosing(history.filter((message) => message.authorType === "dm").map((message) => message.content));
-  const variety = sameClosing ? closingVarietyNote(sameClosing) : "";
+  // And a line someone keeps saying aloud, with the same note's place: an
+  // out-of-character answer is no passage of the story.
+  const saidAgain = repeatedSpeech(history.filter(isNarration).map((message) => message.content));
+  const variety = [sameClosing ? closingVarietyNote(sameClosing) : "", saidAgain ? speechVarietyNote(saidAgain) : ""].filter(Boolean).join("\n\n");
   const historyStart = (table ? 2 : 1) + (gapNote ? 1 : 0);
   const messages: ChatMessage[] = [
     { role: "system", content: rules },
