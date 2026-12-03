@@ -3,7 +3,8 @@ import { textKey } from "@/lib/language/text-logic";
 
 // The places a campaign's (or a workshop's) prep names a hand-built monster
 // or a Homebrew item by NAME, rewritten under a new name in one pass: a Cast
-// member's stat block, a prepared fight's roster, a roll-table row that is a
+// member's stat block, a prepared fight's roster and its reinforcement
+// waves, a roll-table row that is a
 // monster or an item, a shop's shelf line.
 //
 // Three callers: a bundle whose monsters or items arrived renamed beside the
@@ -43,7 +44,7 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
         changed += 1;
       }
     }
-    const fights = (db.prepare(`SELECT id, enemies_json FROM encounter_templates WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; enemies_json: string }>).filter((row) => allowed("encounters", row.id));
+    const fights = (db.prepare(`SELECT id, enemies_json, extras_json FROM encounter_templates WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; enemies_json: string; extras_json: string | null }>).filter((row) => allowed("encounters", row.id));
     for (const fight of fights) {
       let touched = false;
       const enemies = parseJson<unknown[]>(fight.enemies_json, []).map((enemy) => {
@@ -52,8 +53,37 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
         touched = true;
         return typeof enemy === "string" ? to : { ...(enemy as Record<string, unknown>), monster: to };
       });
+      // A reinforcement wave names its creatures too (fight-event-logic.ts):
+      // left on the old name, add_enemies refused the wave mid-fight.
+      let wavesTouched = false;
+      const extras = parseJson<Record<string, unknown>>(fight.extras_json ?? "{}", {});
+      const events = Array.isArray(extras.events)
+        ? (extras.events as Array<Record<string, unknown>>).map((event) => ({
+            ...event,
+            actions: Array.isArray(event?.actions)
+              ? (event.actions as Array<Record<string, unknown>>).map((action) =>
+                  action?.kind === "reinforce" && Array.isArray(action.enemies)
+                    ? {
+                        ...action,
+                        enemies: (action.enemies as Array<Record<string, unknown>>).map((arrival) => {
+                          const to = renamed(monster, arrival?.monster);
+                          if (!to) return arrival;
+                          wavesTouched = true;
+                          return { ...arrival, monster: to };
+                        }),
+                      }
+                    : action,
+                )
+              : event?.actions,
+          }))
+        : extras.events;
       if (touched) {
         db.prepare(`UPDATE encounter_templates SET enemies_json = ? WHERE id = ?`).run(JSON.stringify(enemies), fight.id);
+      }
+      if (wavesTouched) {
+        db.prepare(`UPDATE encounter_templates SET extras_json = ? WHERE id = ?`).run(JSON.stringify({ ...extras, events }), fight.id);
+      }
+      if (touched || wavesTouched) {
         changed += 1;
       }
     }
