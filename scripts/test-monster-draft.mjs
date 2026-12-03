@@ -246,4 +246,28 @@ test("a legendary option's own attack (a dragon's Tail) survives a save and a re
   assert.equal(checkMonsterDraft(goblin).draft.stats.legendaryAttacks, undefined);
 });
 
+const { LASTS_CHOICES, lastsChoice, lastsPatch } = await import("../src/lib/bestiary/lasts-logic.ts");
+test("the editor's Lasts picker writes one end the engine reads, and the block check keeps it with a bonus action and the More fields", () => {
+  for (const choice of LASTS_CHOICES) {
+    assert.equal(lastsChoice({ rounds: 3, ...lastsPatch(choice, { rounds: 3 }) }), choice === "rounds" ? "rounds" : choice);
+  }
+  assert.deepEqual(lastsPatch("end:target", { rounds: 10 }), { rounds: undefined, until: { edge: "end", whose: "target" }, untilLongRest: undefined });
+  const gaze = {
+    name: "Petrifying Gaze", save: "con", dc: 12, condition: "restrained", ...lastsPatch("end:target", {}),
+    bonusAction: true, oncePer: "turn", also: ["blinded"], failBy: { margin: 5, condition: "petrified" },
+    immuneAfter: { rounds: 14400, onEnd: false }, endsOnDamage: true,
+  };
+  const { draft } = checkMonsterDraft({ ...goblin, specials: [gaze, { name: "Second Look", save: "wis", dc: 12, partOf: "Petrifying Gaze", group: "Petrifying Gaze" }] });
+  const [kept, second] = draft.stats.specials;
+  assert.deepEqual(kept.until, { edge: "end", whose: "target" });
+  assert.equal(kept.bonusAction, true);
+  assert.equal(kept.oncePer, "turn");
+  assert.deepEqual(kept.also, ["blinded"]);
+  assert.deepEqual(kept.failBy, { margin: 5, condition: "petrified" });
+  assert.equal(kept.immuneAfter.rounds, 14400);
+  assert.equal(kept.endsOnDamage, true);
+  assert.equal(second.partOf, "Petrifying Gaze");
+  assert.equal(second.group, "Petrifying Gaze");
+});
+
 console.log(`monster draft: ${passed} assertions passed.`);

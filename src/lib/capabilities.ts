@@ -431,6 +431,13 @@ export const SERVER_FEATURES = {
   // strips it unread, so the picker stays hidden there rather than lose the
   // shape the author chose on save.
   spellAreaShape: true,
+  // The monster editor's ability fields beyond rounds (a bonus action, a
+  // turn-tied or long-rest end, a shared limit, a second save, conditions
+  // laid beside, a worse one past a margin, immunity after a success, an end
+  // on damage), an attack's turn-tied or long-rest end and a regeneration
+  // only while bloodied: a host whose block check predates them drops them
+  // unread, so the fields stay hidden there.
+  monsterAbilityTiming: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
