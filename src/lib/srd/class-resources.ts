@@ -21,7 +21,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { levelProficiencyBonus } from "@/lib/srd/proficiency";
 import { choiceIn, familyOf, isNamed } from "@/lib/srd/feature-names";
 import { isWorkshopClassId } from "@/lib/homebrew/class-data";
-import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseOf } from "@/lib/srd/workshop-uses";
+import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseName, workshopUseOf } from "@/lib/srd/workshop-uses";
+import type { EffectHolder } from "@/lib/srd/workshop-effects";
 
 export { isUnlimited, UNLIMITED_USES } from "@/lib/srd/resource-limits";
 
@@ -1165,31 +1166,54 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
     RESOURCE_DEFS.find((def) => fits(def) && def.match.some((name) => isNamed(unquoted(written), unquoted(name))));
   // A feature a workshop class or subclass borrowed keeps its name so the
   // engine runs it (a homebrew warden's Indomitable): no class of the
-  // catalog grants it, so it is found by its whole name alone.
-  const workshop = catalog?.some(isWorkshopClassId) ?? false;
+  // catalog grants it, so an SRD class's is found by its whole name alone.
   const borrowed = () =>
-    mine
-      ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && (workshop || def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))))
-      : undefined;
+    mine ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) : undefined;
   return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? borrowed() ?? null;
+}
+
+// What a sheet holds that names its counters: a workshop counter's name is
+// read from its features and feats (workshop-uses.ts workshopUseName).
+type CounterHolder = { resources?: ResourceMap; features?: Array<{ name: string }>; feats?: string[] };
+
+// A counter as this sheet shows it: a workshop feature's under the
+// feature's own name ("Dragon's Roar", not the "Dragons Roar" its id
+// spells), every other one as resourceDef has it.
+export function sheetResourceDef(id: string, sheet: CounterHolder): ResourceDef | null {
+  return isWorkshopUseId(id) ? workshopUseDef(id, workshopUseName(id, sheet)) : resourceDef(id);
+}
+
+export function sheetResourceName(id: string, sheet: CounterHolder): string {
+  return sheetResourceDef(id, sheet)?.displayName ?? resourceName(id);
 }
 
 // A workshop feature's counter the sheet holds, by the feature's name: its
 // counter is no row of the table, so matchResource knows it only by its id,
 // and a call that names "Frost Spit" (a reaction card names its feature, the
-// GM names what the player said) finds it here among the sheet's own.
-export function heldWorkshopCounter(term: string, resources: ResourceMap | undefined): ResourceDef | null {
+// GM names what the player said) finds it here among the sheet's own. The
+// feature's own name finds it, and so does the plain spelling its id makes
+// ("Dragons Roar"), which a reply written before this read may still carry.
+export function heldWorkshopCounter(term: string, sheet: CounterHolder): ResourceDef | null {
   const wanted = textKey(unquoted(term));
   if (!wanted) {
     return null;
   }
-  for (const id of Object.keys(resources ?? {})) {
-    const def = isWorkshopUseId(id) ? workshopUseDef(id) : null;
-    if (def && textKey(unquoted(def.displayName)) === wanted) {
+  for (const id of Object.keys(sheet.resources ?? {})) {
+    const def = isWorkshopUseId(id) ? sheetResourceDef(id, sheet) : null;
+    const plain = def ? workshopUseDef(id)?.displayName : null;
+    if (def && (textKey(unquoted(def.displayName)) === wanted || textKey(plain ?? "") === wanted)) {
       return def;
     }
   }
   return null;
+}
+
+// The counter a call names on this sheet: a published one by matchResource,
+// a workshop feature's by its id or either spelling of its name, each under
+// the name the sheet shows it by.
+export function sheetCounter(term: string, sheet: CounterHolder & { class?: string | null; classes?: Array<{ id: string }> | null }): ResourceDef | null {
+  const found = matchResource(term, sheetCatalog(sheet)) ?? heldWorkshopCounter(term, sheet);
+  return found && isWorkshopUseId(found.id) ? sheetResourceDef(found.id, sheet) : found;
 }
 
 // The catalog a sheet's counters come from: its classes, for matchResource.
@@ -1252,26 +1276,21 @@ const whollyNamed = (def: ResourceDef, name: string) =>
 // its name so the engine runs it", but a counter written for the fighter
 // refused an Indomitable granted by a workshop class, or by a workshop
 // subclass of the barbarian, so it had no counter, no card and no
-// use_resource. Borrowed means named whole as the counter is, by a workshop
-// class, or, for an SRD class's counter, by a class none of whose own
-// counters answers to that name. A genre class's counter is held to its
-// class: its names are ones published classes also use for features of
-// their own (a ranger's Vanish is not the grifter's). No bundled class or
-// subclass holds an SRD class's counter name as its own feature
-// (scripts/test-workshop-classes.mjs walks them).
+// use_resource. Borrowed means an SRD class's counter named whole, by a
+// workshop class or by a class none of whose own counters answers to that
+// name. A genre class's counter is held to its class, a workshop class's
+// borrowing too: its names are ones published classes also use for
+// features of their own (a ranger's Vanish is not the grifter's). No
+// bundled class or subclass holds an SRD class's counter name as its own
+// feature (scripts/test-workshop-classes.mjs walks them, and the same
+// features under a workshop class).
 const SRD_CLASSES = new Set(["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]);
 function borrowedBy(def: ResourceDef, feature: { name: string; classId?: string }): boolean {
-  if (!feature.classId || !whollyNamed(def, feature.name)) {
+  const own = feature.classId;
+  if (!own || !whollyNamed(def, feature.name) || !def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) {
     return false;
   }
-  if (isWorkshopClassId(feature.classId)) {
-    return true;
-  }
-  const own = feature.classId;
-  return (
-    Boolean(def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) &&
-    !RESOURCE_DEFS.some((other) => other !== def && grantedTo(other, own) && whollyNamed(other, feature.name))
-  );
+  return isWorkshopClassId(own) || !RESOURCE_DEFS.some((other) => other !== def && grantedTo(other, own) && whollyNamed(other, feature.name));
 }
 
 // Whether a feature on a sheet is the one this counter belongs to: the name
@@ -1388,34 +1407,45 @@ export function populateResources(
   feats?: string[],
   // The table, for a workshop feat that runs as one with a counter.
   campaignId?: string,
-  // The race, and the option its player picked: the counters of the spells
-  // they cast without a slot (issue #833), sized by the race's own rows.
-  species?: { race: string; variant?: string | null },
+  // The race and the option its player picked: the counters of the spells
+  // they cast without a slot (issue #833), sized by the race's own rows; and
+  // the class, subclass and background, whose workshop features' uses are
+  // this sheet's own (workshop-uses.ts workshopUseOf).
+  species?: { race: string; variant?: string | null } & Omit<EffectHolder, "race" | "campaignId" | "features" | "feats">,
   // The character's proficiency bonus with worn magic in it (an Ioun Stone
   // of Mastery, src/lib/srd/proficiency.ts proficiencyBonusOf), for the
   // counters sized by it; absent, the total level's.
   proficiency?: number,
 ): ResourceMap {
   const out: ResourceMap = {};
-  const held_all: Array<{ name: string; classId?: string; source?: string }> = [
-    ...features,
-    ...(feats ?? []).map((name) => ({ name: tableFeat(name, campaignId)?.runsAs ?? name })),
+  // A workshop entry's own uses (src/lib/srd/workshop-uses.ts) on a feature
+  // or feat this sheet holds win over a published counter of that name: a
+  // workshop species' "Breath Weapon" with three uses has three, not the
+  // dragonborn's one; a feat run as a published one is weighed under both.
+  const holder = { ...species, classes: species?.classes ?? classes, campaignId, feats };
+  const held_all: Array<{ name: string; classId?: string; source?: string; own: string; asFeat: boolean }> = [
+    ...features.map((feature) => ({ ...feature, own: feature.name, asFeat: false })),
+    ...(feats ?? []).map((name) => ({ name: tableFeat(name, campaignId)?.runsAs ?? name, own: name, asFeat: true })),
   ];
-  // The features a published counter counts, which a workshop entry's own
-  // uses never count twice.
-  const counted = new Set<string>();
+  const ownCounters: ResourceMap = {};
+  const ownNames = new Set<string>();
+  for (const feature of held_all) {
+    const own = workshopUseOf(holder, feature.own, feature.asFeat);
+    const id = own ? workshopUseId(own.name, own.use) : null;
+    if (own && id) {
+      ownNames.add(textKey(feature.name)).add(textKey(feature.own));
+      ownCounters[id] ??= { max: own.use.count, used: Math.min(existing?.[id]?.used ?? 0, own.use.count) };
+    }
+  }
   for (const def of RESOURCE_DEFS) {
     // An at-will feature counts nothing, so it has no counter to show.
     if (def.atWill) {
       continue;
     }
-    const held = held_all.filter((feature) => featureHolds(def, feature));
+    const held = held_all.filter((feature) => !ownNames.has(textKey(feature.name)) && featureHolds(def, feature));
     const matched = held[0];
     if (!matched) {
       continue;
-    }
-    for (const feature of held) {
-      counted.add(textKey(feature.name));
     }
     const scaled = resourceLevelFor(def, matched.classId, level, classes);
     if (def.minLevel && level < def.minLevel) {
@@ -1438,16 +1468,7 @@ export function populateResources(
     const used = Math.min(existing?.[key]?.used ?? 0, max);
     out[key] = { max, used };
   }
-  // A workshop feature's own uses (src/lib/srd/workshop-uses.ts): a species
-  // trait, a class or subclass feature, a background's feature, or a feat,
-  // by the name it is held under at this table.
-  for (const feature of [...features, ...(feats ?? []).map((name) => ({ name }))]) {
-    const use = counted.has(textKey(feature.name)) ? null : workshopUseOf(campaignId, feature.name);
-    const id = use ? workshopUseId(feature.name, use) : null;
-    if (use && id && !out[id]) {
-      out[id] = { max: use.count, used: Math.min(existing?.[id]?.used ?? 0, use.count) };
-    }
-  }
+  Object.assign(out, ownCounters);
   // A spell a feat lets the character cast once without a slot ("Free
   // cast: Misty Step (Fey Touched)", src/lib/srd/feat-spells.ts): one use,
   // back after a long rest, spent by the cast guard in place of a slot.

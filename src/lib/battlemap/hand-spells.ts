@@ -25,7 +25,7 @@ import { counterSpendCards, pickLabel, playedAsSpendCard } from "@/lib/battlemap
 import { authoredSpendFor, gateHolds } from "@/lib/srd/authored-effects";
 import { nameChoice } from "@/lib/srd/feature-names";
 import { affinityCastType } from "@/lib/srd/dragon-ancestor";
-import { heldAtWill, rechargeOf, resourceDef, resourceLevel, type ResourceDef, resourceName } from "@/lib/srd/class-resources";
+import { heldAtWill, rechargeOf, resourceLevel, type ResourceDef, resourceName, sheetResourceDef } from "@/lib/srd/class-resources";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
@@ -700,7 +700,8 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
   // An at-will feature (One with Shadows) has no counter on the sheet: its
   // card comes from the feature held, and reads no uses.
   for (const [id, state] of [...Object.entries(sheet.resources), ...heldAtWill(sheet)]) {
-    const def = resourceDef(id);
+    // A workshop feature's counter under the feature's own name.
+    const def = sheetResourceDef(id, sheet);
     // A spell's free uses (a race's, a feat's free cast) ride the spell's
     // own card, which spends them (spellCard).
     if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id)) continue;

@@ -111,6 +111,22 @@ await test("A character made with a renamed copy of Resilient keeps the save it 
   assert.deepEqual(out.saves, ["con"]);
 });
 
+// The builder asked the feat's own name whether it was Resilient, so its
+// save line showed no proficiency for a renamed copy the server grants it.
+await test("The builder shows the save a renamed copy of Resilient gives.", async () => {
+  const { openBuilder, standardScores } = await import("./lib/enforce-builder.mjs");
+  const { registerBrowserTableFeats } = await import("../src/lib/srd/feat-effects.ts");
+  const desc = "Your will is iron. Increase the chosen ability score by 1.";
+  // The builder's feat fetch registers a workshop feat in the browser only.
+  globalThis.window = {};
+  registerBrowserTableFeats({ "Iron Will": { runsAs: "Resilient", desc } }, null);
+  delete globalThis.window;
+  const builder = await openBuilder();
+  const out = builder.build({ race: "variant_human", class: "fighter", background: "soldier", method: "standard", scores: standardScores(), feats: ["Iron Will"], racialFeatAbility: "wis", featDescs: { "iron will": desc } });
+  // Wisdom 10, 11 with the feat's point: +0, and +2 with the save.
+  assert.equal(out.derived.preview?.derived?.saves?.wis, 2, JSON.stringify(out.derived.preview?.derived?.saves));
+});
+
 await test("A renamed copy of Martial Adept keeps its two maneuvers through a level-up, where the class opens none.", async () => {
   const player = world.addUser("drill-player");
   const hero = world.addHero({

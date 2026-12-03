@@ -186,7 +186,11 @@ export type AcSource = {
   alignment?: string;
   spellcasting?: unknown;
   // The table, for its workshop feats (feat-effects.ts tableFeat).
-  campaignId?: string;
+  campaignId?: string | null;
+  // The subclass and background held, whose workshop features' standing
+  // effects count only for their own holders (workshop-effects.ts).
+  subclass?: string;
+  background?: string;
 };
 
 // The character's armor class and how it was arrived at. The single place
@@ -519,7 +523,7 @@ function otherSpeeds(
   // species' number on the sheet: a barbarian with Fast Movement climbs at 40.
   const walking = speedFor({ ...sheet, class: sheet.class ?? "", equipment: sheet.equipment ?? [], features: sheet.features ?? [], speed: sheet.speed ?? 30 });
   const speeds: { fly?: number; swim?: number; climb?: number } = { ...authoredSpeeds(sheet, walking) };
-  for (const [mode, feet] of Object.entries(sheet.equipment ? itemSpeeds(sheet.equipment, sheet, walking) : {}) as Array<["fly" | "swim" | "climb", number]>) {
+  for (const [mode, feet] of Object.entries(itemSpeeds(sheet.equipment ?? [], sheet, walking)) as Array<["fly" | "swim" | "climb", number]>) {
     speeds[mode] = Math.max(speeds[mode] ?? 0, feet);
   }
   return Object.keys(speeds).length ? { speeds } : {};
@@ -568,9 +572,10 @@ export function computeSheetDerived(
   const abilities = sheet.wildShape?.abilities
     ? { ...withItems, ...sheet.wildShape.abilities }
     : withItems;
-  const magic = sheet.equipment ? magicItemRiders(sheet.equipment, sheet) : null;
+  // A workshop feature's save bonus needs no gear (workshop-effects.ts).
+  const magic = magicItemRiders(sheet.equipment ?? [], sheet);
   // An artificer's Soul of Artifice: +1 for each attuned item (mt-srd-artificer.ts).
-  const magicSaveBonus = (magic?.saveBonus ?? 0) + soulOfArtificeBonus(sheet);
+  const magicSaveBonus = magic.saveBonus + soulOfArtificeBonus(sheet);
   const abilityMods = Object.fromEntries(
     (Object.keys(abilities) as Ability[]).map((ability) => [ability, abilityMod(abilities[ability])]),
   ) as Record<Ability, number>;
@@ -699,14 +704,14 @@ export function computeSheetDerived(
         { label: "base", value: 8 },
         { label: "proficiency", value: pb },
         { label: `${spellAbility.toUpperCase()} modifier`, value: abilityMods[spellAbility] },
-        ...itemSpellParts(magic?.spellDcBonus ?? 0),
+        ...itemSpellParts(magic.spellDcBonus),
       ]
     : [];
   const spellAttackParts = spellAbility
     ? [
         { label: "proficiency", value: pb },
         { label: `${spellAbility.toUpperCase()} modifier`, value: abilityMods[spellAbility] },
-        ...itemSpellParts(magic?.spellAttackBonus ?? 0),
+        ...itemSpellParts(magic.spellAttackBonus),
       ]
     : [];
   return {

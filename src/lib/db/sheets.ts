@@ -526,8 +526,8 @@ export function createSheet(
     classList.length > 1 ? classList : undefined,
     input.feats,
     campaignId,
-    // The race's spells' counters (issue #833).
-    { race: input.race, variant: input.racialChoices?.variant },
+    // The race's spells' counters (issue #833), and whose workshop features' uses are its own.
+    { race: input.race, variant: input.racialChoices?.variant, class: input.class, subclass: input.subclass, classes: classList, background: input.background },
     // An Ioun Stone of Mastery among the gear (src/lib/srd/proficiency.ts).
     proficiencyBonusOf({ ...input, level, equipment: capAttunement(input.equipment ?? [], { ...input, level }) }),
   );
@@ -564,6 +564,12 @@ export function createSheet(
         race: input.race,
         alignment: input.alignment,
         spellcasting: input.spellcasting,
+        // What the character holds at this table, for its workshop features'
+        // and feats' standing effects (src/lib/srd/workshop-effects.ts).
+        campaignId,
+        feats: input.feats,
+        subclass: input.subclass,
+        background: input.background,
       });
 
   db.prepare(
@@ -943,7 +949,7 @@ export function patchSheet(
             classes.length ? classes : undefined,
             patch.feats ?? existing.feats,
             existing.campaignId,
-            { race: patch.race ?? existing.race },
+            { race: patch.race ?? existing.race, class: patch.class ?? existing.class, subclass: patch.subclass ?? existing.subclass, classes, background: patch.background ?? existing.background },
             proficiencyBonusOf({ ...existing, level: levelAfter, equipment: patch.equipment ?? existing.equipment }),
           )
         : existing.resources),
@@ -1026,7 +1032,7 @@ export function patchSheet(
       next.classes.length ? next.classes : undefined,
       next.feats,
       existing.campaignId,
-      { race: next.race },
+      { race: next.race, class: next.class, subclass: next.subclass, classes: next.classes, background: next.background },
       proficiencyBonusOf(next),
     );
   }
@@ -1136,6 +1142,13 @@ export function patchSheet(
       race: next.race,
       alignment: next.alignment,
       spellcasting: next.spellcasting,
+      // What the character holds at this table, for its workshop features'
+      // and feats' standing effects (src/lib/srd/workshop-effects.ts); the
+      // browser reads the whole sheet, so the stored number agrees with it.
+      campaignId: existing.campaignId,
+      feats: next.feats,
+      subclass: next.subclass,
+      background: next.background,
       // Effect conditions (Shield of Faith, Mage Armor, Barkskin) move the
       // stored AC while they hold; expiry recomputes it right back.
       conditions: next.conditions,

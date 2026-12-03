@@ -1,15 +1,12 @@
 "use client";
 
-import { Plus, X } from "lucide-react";
 import {
   ARMOR_CATEGORIES,
-  EFFECT_KINDS,
   GEAR_LIMITS,
   ITEM_KINDS,
   RARITIES,
   WEAPON_CATEGORIES,
   WEAPON_PROPERTIES,
-  describeEffect,
   type ItemKind,
 } from "@/lib/homebrew/gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
@@ -26,12 +23,9 @@ import {
   ToggleChips,
 } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
-import { EffectStepper, MORE_EFFECT_LABELS, MoreEffectFields, startingEffect } from "@/app/workshop/homebrew/ItemEffectFields";
-import { cn } from "@/lib/cn";
-import { ui } from "@/lib/ui";
+import { ItemEffectsBlock } from "@/app/workshop/homebrew/EffectListFields";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
-import { FieldLabel, addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import {
   ArmorRidersBlock,
@@ -263,97 +257,6 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
   );
 }
 
-const EFFECT_LABELS: Record<(typeof EFFECT_KINDS)[number], string> = {
-  ac_bonus: "AC bonus",
-  ac_unarmored: "AC bonus while unarmoured",
-  save_bonus: "Saving throw bonus",
-  set_ability: "Sets an ability score",
-  resistance: "Resistance",
-  ...MORE_EFFECT_LABELS,
-};
-
-function EffectsBlock({
-  effects,
-  onChange,
-}: {
-  effects: MagicItemEffect[];
-  onChange: (next: MagicItemEffect[]) => void;
-}) {
-  const t = useT();
-  const update = (index: number, next: MagicItemEffect) =>
-    onChange(effects.map((effect, at) => (at === index ? next : effect)));
-  return (
-    <div className="space-y-1.5 text-sm">
-      <SectionHead title={t("Standing effects")} glyph="cue-arcane" className="mb-1" />
-      <FieldLabel>{t("The engine applies these while the item is worn, and attuned if it needs it")}</FieldLabel>
-      {effects.map((effect, index) => (
-        <div key={index} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-56">
-          <Select<(typeof EFFECT_KINDS)[number]>
-            value={effect.kind}
-            label={t("Effect kind")}
-            options={EFFECT_KINDS.map((kind) => ({ value: kind, label: t(EFFECT_LABELS[kind]) }))}
-            onChange={(kind) => update(index, startingEffect(kind))}
-          />
-          </span>
-          {"amount" in effect && typeof effect.amount === "number" && effect.kind !== "increase_ability" ? (
-            <EffectStepper
-              label={t("Amount")}
-              value={effect.amount}
-              min={-GEAR_LIMITS.bonusMax}
-              max={GEAR_LIMITS.bonusMax}
-              onChange={(amount) => update(index, { ...effect, amount })}
-            />
-          ) : null}
-          {effect.kind === "set_ability" ? (
-            <>
-              <span className="w-32">
-                <Select
-                  value={effect.ability}
-                  label={t("Ability")}
-                  options={(["str", "dex", "con", "int", "wis", "cha"] as const).map((ability) => ({
-                    value: ability,
-                    label: ability.toUpperCase(),
-                    icon: { kind: "glyph" as const, key: `ability-${ability}` },
-                  }))}
-                  onChange={(ability) => update(index, { ...effect, ability })}
-                />
-              </span>
-              <EffectStepper label={t("Score")} value={effect.score} min={3} max={30} onChange={(score) => update(index, { ...effect, score })} />
-            </>
-          ) : null}
-          {effect.kind === "resistance" ? (
-            <ToggleChips
-              options={DAMAGE_TYPES}
-              selected={effect.types}
-              onChange={(types) => update(index, { ...effect, types })}
-            />
-          ) : null}
-          <MoreEffectFields effect={effect} update={(next) => update(index, next)} />
-          <span className="text-[11px] text-stone-500">{describeEffect(effect)}</span>
-          <button
-            type="button"
-            aria-label={t("Remove effect")}
-            onClick={() => onChange(effects.filter((_, at) => at !== index))}
-            className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-      ))}
-      {effects.length < GEAR_LIMITS.effectsMax ? (
-        <button
-          type="button"
-          onClick={() => onChange([...effects, { kind: "ac_bonus", amount: 1 }])}
-          className={cn(ui.btnSmall, addChip, "text-xs")}
-        >
-          <Plus className="size-3" /> {t("Add an effect")}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
 export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Data) => void }) {
   const t = useT();
   const set = (patch: Data) => onChange({ ...data, ...patch });
@@ -442,7 +345,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
               onChange={(requiresAttunement) => set({ requiresAttunement })}
             />
           </div>
-          <EffectsBlock effects={effects} onChange={(next) => set({ effects: next })} />
+          <ItemEffectsBlock effects={effects} onChange={(next) => set({ effects: next })} />
           <div className="flex flex-wrap gap-3">
             <CheckField
               label={t("It is also a weapon")}

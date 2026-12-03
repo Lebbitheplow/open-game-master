@@ -64,7 +64,7 @@ import { maneuverReaction } from "@/lib/dm/maneuver-reactions";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { handleTeleportToken, teleportSquareRefusal } from "@/lib/dm/map-tools";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
-import { heldWorkshopCounter, matchResource, sheetCatalog } from "@/lib/srd/class-resources";
+import { sheetCounter } from "@/lib/srd/class-resources";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { standingForDeflection } from "@/lib/dm/ar-ws-deflection";
@@ -797,7 +797,7 @@ function useReaction(
   // Warding Maneuver, Strength before Death...) is a use_resource spend: the
   // use, the reaction and the effect go together there, where before this
   // branch let use_reaction spend the reaction and leave the counter full.
-  const counter = matchResource(feature, sheetCatalog(sheet)) ?? heldWorkshopCounter(feature, sheet.resources);
+  const counter = sheetCounter(feature, sheet);
   if (counter?.action === "reaction" && sheet.resources?.[counter.id]) {
     // A reaction that teleports its holder (Misty Escape) moves them now when
     // the square is named, through move_token's teleport, which takes the

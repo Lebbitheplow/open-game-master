@@ -259,8 +259,9 @@ function visionLine(vision: unknown): string | null {
 }
 
 // The trait names a workshop species carries to the sheet: its paragraphs'
-// names, and what their words state outright, read as a pack species' are
-// (resistances, immunities, save advantages, moves, a natural weapon). "Add a
+// names, and what their words state outright of the holder, read as a pack
+// species' are (resistances, immunities, save advantages, moves, a natural
+// weapon), never of others or as hearsay (species-prose-logic.ts). "Add a
 // published trait" writes a third-party trait's words under its name
 // (Undead Resilience), and only the name reached the sheet, so the trait the
 // editor promised the engine runs did nothing. Its training stays in its own
@@ -288,7 +289,7 @@ function runByName(name: string): boolean {
 export function workshopTraitNames(data: { traits?: unknown; vision?: unknown }): string[] {
   const names = raceMechanics({ traits: data.traits }).traitNames;
   const vision = visionLine(data.vision);
-  return joinTraitLines(names, [...(vision ? [vision] : []), ...speciesProseGrants({ traits: data.traits }, runByName).lines]);
+  return joinTraitLines(names, [...(vision ? [vision] : []), ...speciesProseGrants({ traits: data.traits }, runByName, true).lines]);
 }
 
 function withSrd(parsed: RaceMechanics, srd: SrdRace): RaceMechanics {

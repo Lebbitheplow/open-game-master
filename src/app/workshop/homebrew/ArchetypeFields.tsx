@@ -28,7 +28,9 @@ import { featureCounts } from "@/lib/homebrew/limits";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import type { MagicItemEffect } from "@/lib/srd/magic-items";
 
 // A subclass: its class, its features by level and the always-prepared
 // spells it hands out (a domain's, an oath's). A character who takes it is
@@ -36,7 +38,7 @@ import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 // feature borrowed from a published subclass keeps the name the engines run
 // it by, and the row says so.
 
-type FeatureRow = { n: string; d: string; uses?: WorkshopUse };
+type FeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
 type Flat = { level: number; feature: FeatureRow };
 
 // A row with its uses, or without them once switched off.
@@ -44,6 +46,13 @@ function withUses(feature: FeatureRow, uses: WorkshopUse | undefined): FeatureRo
   const rest = { ...feature };
   delete rest.uses;
   return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its standing effects, or without them once the last is gone.
+function withEffects(feature: FeatureRow, effects: MagicItemEffect[] | undefined): FeatureRow {
+  const rest = { ...feature };
+  delete rest.effects;
+  return effects?.length ? { ...rest, effects } : rest;
 }
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
@@ -280,6 +289,10 @@ export function ArchetypeFields({
                 <FeatureUsesFields
                   value={row.feature.uses}
                   onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
+                />
+                <FeatureEffectsFields
+                  value={row.feature.effects}
+                  onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
                 />
               </div>
               <button type="button" aria-label={t("Remove feature")} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

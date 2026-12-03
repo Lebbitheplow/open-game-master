@@ -234,6 +234,29 @@ await test("A published trait added to a workshop species plays its words: Undea
   assert.ok(ghoulkin.features.some((feature) => feature.name === "Undead Resilience"), "the trait's own name is kept");
 });
 
+// Every paragraph's words were read for rules, so a GM's flavour granted
+// them: the dwarves' poison immunity a people hated, a resistance only
+// rumoured, the companions' advantage.
+await test("A workshop species' words about others, hearsay or a denial grant nothing; its own trait's words still do.", async () => {
+  const { workshopTraitNames } = await import("../src/lib/content/race-options.ts");
+  const flavour = [
+    "Your people hate the dwarves, who are immune to poison and have advantage on saving throws against being charmed.",
+    "Some say you have resistance to fire damage, though the elders deny it.",
+    "Your companions gain advantage on saving throws against poison when near you.",
+    "You do not have resistance to cold damage.",
+  ];
+  for (const words of flavour) {
+    assert.deepEqual(workshopTraitNames({ traits: `**_Old Grudges._** ${words}` }), ["Old Grudges"], words);
+  }
+  // "Add a published trait" writes the trait's words under its name.
+  const resilience = { name: "Undead Resilience", text: "You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned." };
+  const read = workshopTraitNames({ traits: withTrait("**_Old Grudges._** Your people hate the dwarves, who are immune to poison.", resilience) });
+  for (const line of ["Necrotic Resistance", "Poison Resistance", "Disease Immunity"]) assert.ok(read.includes(line), `${line} missing from ${JSON.stringify(read)}`);
+  assert.ok(read.some((line) => /advantage against charmed/.test(line)), JSON.stringify(read));
+  // A leading phrase and the holder's own body are still the holder's.
+  assert.ok(workshopTraitNames({ traits: "**_Ember Blood._** In addition, you have resistance to fire damage." }).includes("Fire Resistance"));
+});
+
 // A species had a walking speed field only; a flying, swimming or climbing
 // speed came from trait wording the editor never showed or offered.
 await test("A speed added in the species editor is the species' speed on the board: it flies, swims and climbs.", async () => {

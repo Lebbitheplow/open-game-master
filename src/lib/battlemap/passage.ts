@@ -122,7 +122,8 @@ export function pcMoveTraits(input: {
   const freely = typeof base === "object" && base !== null && (climbsFreely(input.sheet) || stride.climbs) ? { ...base, climbs: true } : base;
   // A worn item's swimming or climbing speed (SRD 5.1, Ring of Swimming,
   // Slippers of Spider Climbing) moves through water and up walls at cost.
-  const worn = input.sheet.equipment?.length ? itemSpeeds(input.sheet.equipment, input.sheet, input.sheet.speed ?? 30) : {};
+  // A workshop feature's speed needs no gear (src/lib/srd/workshop-effects.ts).
+  const worn = itemSpeeds(input.sheet.equipment ?? [], input.sheet, input.sheet.speed ?? 30);
   // Second Adaptation's hour of a climbing or a swimming speed (genre-b-post-apocalyptic.ts).
   const adapted = adaptedSpeeds(input.sheet.conditions);
   // A beast form's own speeds (beast-forms.ts formSpeeds).

@@ -12,10 +12,13 @@
 // Destructive Wrath and Touch of Death ride a roll the cleric or paladin is
 // already making; Artisan's Blessing is an hour-long ritual.
 //
-// Pure: no imports beyond types and the name compares.
-import { statedAction, type ResourceAction } from "@/lib/srd/class-resources";
+// It reads no database itself, so the browser and the server share it: a
+// workshop option's words come from the readers the server registers and
+// the classes and subclasses the browser was sent.
+import type { ResourceAction } from "@/lib/srd/class-resources";
 import { workshopFeatureText } from "@/lib/srd/workshop-uses";
 import { browserSubclassExtras } from "@/lib/srd/subclass-tables";
+import { workshopClassDef } from "@/lib/classes/workshop-registry";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed } from "@/lib/srd/feature-names";
@@ -148,24 +151,40 @@ export function optionCost(
 
 export type HeldOption = { name: string; cost: ResourceAction | "ritual" };
 
+// The cost an option's words state first: "As an action, ... then as a
+// bonus action on later turns" costs an action, "you can use your reaction"
+// a reaction. A counter's row (class-resources.ts statedAction) asks whether
+// a bonus action is named anywhere and never reads a reaction, which costed
+// the first a bonus action and the second an action.
+const STATED = /\b(?:(bonus[ -]action)|(reaction)|(?:as an|an|use (?:an|your)|takes? (?:an|the|your)|with (?:an|your)|your) action)\b/i;
+function firstStatedCost(words: string): ResourceAction | undefined {
+  const said = STATED.exec(words.replace(/\battack action\b/gi, ""));
+  return !said ? undefined : said[1] ? "bonus" : said[2] ? "reaction" : "action";
+}
+
 // `words`: the option's own text, for one the table does not list (a
 // workshop subclass's "Channel Divinity: Storm Call"), whose cost its words
 // state ("As a bonus action, ..."): every option the table did not list cost
 // an action, whatever it said.
 const costOf = (table: Array<[string, Cost]>, name: string, words?: string | null): ResourceAction | "ritual" => {
-  const cost = table.find(([option]) => isNamed(name, option))?.[1] ?? (words ? statedAction(words) : undefined) ?? "action";
+  const cost = table.find(([option]) => isNamed(name, option))?.[1] ?? (words ? firstStatedCost(words) : undefined) ?? "action";
   return cost === "use_reaction" ? "reaction" : cost === "on_swing" ? "none" : cost;
 };
 
 type OptionSheet = { features: Array<{ name: string }>; class?: string; classes?: Array<{ id: string }>; campaignId?: string };
 
 // A workshop class's or subclass's feature's words: the server's from the
-// table's entries, the browser's from the workshop subclasses the campaign
-// sent it (src/lib/srd/subclass-tables.ts).
+// table's entries, the browser's from the workshop classes the sheet holds
+// and the workshop subclasses the campaign sent it (src/lib/classes/
+// workshop-registry.ts, src/lib/srd/subclass-tables.ts).
 function workshopWords(sheet: OptionSheet, feature: string): string | null {
   const served = workshopFeatureText(sheet.campaignId, feature);
   if (served) return served;
   const wanted = textKey(feature);
+  for (const classId of [sheet.class ?? "", ...(sheet.classes ?? []).map((entry) => entry.id)]) {
+    const said = Object.entries(workshopClassDef(classId)?.text ?? {}).find(([name]) => textKey(name) === wanted)?.[1];
+    if (said) return said;
+  }
   for (const subclasses of Object.values(browserSubclassExtras())) {
     for (const subclass of subclasses) {
       if (subclass.source !== "homebrew") continue;

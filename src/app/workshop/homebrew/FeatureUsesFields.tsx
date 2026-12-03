@@ -89,8 +89,11 @@ export function FeatureUsesFields({ value, onChange }: Props) {
           <NumberField label={t("Uses")} value={uses.count} min={1} max={USE_MAX_COUNT} onChange={(count) => put({ count: count === "" ? 1 : count })} />
           <SelectField label={t("Comes back after")} value={uses.recharge} options={recharges} onChange={(recharge) => put({ recharge })} />
           <SelectField label={t("Takes")} value={uses.action} options={actions} onChange={(action) => put({ action })} />
+          {/* Not "What it does": that names the feature's words beside it in a
+              class or subclass row, and two controls of one name are one to
+              a screen reader. */}
           <SelectField
-            label={t("What it does")}
+            label={t("Effect when used")}
             value={effect.kind}
             options={effects}
             onChange={(kind) =>

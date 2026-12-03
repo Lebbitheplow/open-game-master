@@ -32,7 +32,9 @@ export function pcImmunities(input: {
     ...featureDamageImmunities(sheet),
     ...conditionDamageImmunities(sheet.conditions ?? []),
     ...petrifiedImmunities(input.conditions ?? sheet.conditions),
-    ...(sheet.equipment?.length ? magicItemRiders(sheet.equipment, sheet).immunities : []),
+    // A workshop feature's too (src/lib/srd/workshop-effects.ts), which needs
+    // no gear, so a sheet with none still asks.
+    ...magicItemRiders(sheet.equipment ?? [], sheet).immunities,
   ].join(", ");
 }
 
@@ -109,10 +111,9 @@ export function pcResistances(input: {
   // Worn magic items (Ring of Resistance, resistant armor) add their types.
   // "nonmagical damage" (Armor of Invulnerability) is every type, and only
   // for damage that is neither a spell nor magical.
-  if (sheet.equipment) {
-    const blocking = !options?.magical && !options?.spell;
-    out.push(...magicItemRiders(sheet.equipment, sheet).resistances.flatMap((entry) =>
-      entry !== "nonmagical damage" ? [entry] : blocking ? DAMAGE_TYPES : []));
-  }
+  // A workshop feature's resistance rides the same sum with no gear at all.
+  const blocking = !options?.magical && !options?.spell;
+  out.push(...magicItemRiders(sheet.equipment ?? [], sheet).resistances.flatMap((entry) =>
+    entry !== "nonmagical damage" ? [entry] : blocking ? DAMAGE_TYPES : []));
   return [...new Set(out)].join(", ");
 }

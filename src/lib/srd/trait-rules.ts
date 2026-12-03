@@ -131,7 +131,8 @@ export function heldSaveTraits(sheet: TraitSheet): SaveTrait[] {
   // the Archmagi, the Scarab of Protection and the Staff of the Magi. Keyed
   // to `magical` as Spell Resistance and Gnome Cunning are, so a save the
   // call leaves unnamed is asked whether it is against magic.
-  for (const item of sheet.equipment?.length ? magicItemRiders(sheet.equipment, sheet).spellSaveAdvantage : []) {
+  // And a workshop feature that gives the same, with no gear worn.
+  for (const item of magicItemRiders(sheet.equipment ?? [], sheet).spellSaveAdvantage) {
     out.push({ roll: "save", magical: true, note: `${item}: advantage on saves against spells` });
   }
   return [...out, ...lineageSaveLines(sheet), ...authoredSaveTraits(sheet)];

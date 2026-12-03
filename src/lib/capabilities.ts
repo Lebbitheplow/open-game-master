@@ -371,6 +371,13 @@ export const SERVER_FEATURES = {
   // older host drops the fields unread on save, so the editors offer the
   // "Limited use" section only here.
   workshopUses: true,
+  // A workshop feature's standing effects (src/lib/srd/workshop-effects.ts):
+  // the `effects` on a class or subclass feature row and a feat, a
+  // background's `featureEffects` and a species' `traitEffects`, added to
+  // the AC, saves, defences and speeds with a magic item's. An older host
+  // drops the fields unread on save, so the editors offer the "Always on"
+  // section only here.
+  featureEffects: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

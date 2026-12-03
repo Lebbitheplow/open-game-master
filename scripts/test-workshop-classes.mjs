@@ -175,8 +175,10 @@ await test("A feature a workshop class or subclass borrows from a published clas
 // another class's own feature: every bundled class and subclass, at 20th
 // level, holds only counters its own class was written for.
 await test("No bundled class or subclass is handed another class's counter by a feature of its own.", async () => {
-  const { populateResources, RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
+  const { populateResources, matchResource, RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
   const { subclassNamesFor } = await import("../src/lib/srd/features.ts");
+  const SRD_CLASSES = new Set(["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]);
+  const workshopId = workshopClassId("walk");
   const classIds = new Set(RESOURCE_DEFS.flatMap((def) => def.grantedBy ?? []));
   const wrong = [];
   for (const id of classIds) {
@@ -186,9 +188,21 @@ await test("No bundled class or subclass is handed another class's counter by a 
         const def = RESOURCE_DEFS.find((row) => (row.into ?? row.id) === key);
         if (def?.grantedBy?.length && !def.grantedBy.includes(id)) wrong.push(`${id} ${subclass}: ${key}`);
       }
+      // The same features borrowed by a workshop class: an SRD class's
+      // counter is borrowed, a genre class's never (the ranger's Vanish is
+      // no grifter's, Eloquence's Silver Tongue no mystery class's).
+      const borrowed = features.map((feature) => ({ ...feature, classId: workshopId }));
+      for (const key of Object.keys(populateResources(borrowed, 20, {}, undefined, [{ id: workshopId, level: 20 }]))) {
+        const def = RESOURCE_DEFS.find((row) => (row.into ?? row.id) === key);
+        if (def?.grantedBy?.length && !def.grantedBy.every((granting) => SRD_CLASSES.has(granting))) wrong.push(`workshop ${id} ${subclass}: ${key}`);
+      }
     }
   }
   assert.deepEqual(wrong, []);
+  for (const name of ["Vanish", "Silver Tongue"]) {
+    assert.deepEqual(Object.keys(populateResources([{ name, classId: workshopId, source: "class" }], 20, {}, undefined)), [], `a workshop class's ${name} got a genre class's counter`);
+    assert.equal(matchResource(name, [workshopId]), null, `use_resource found a genre class's ${name} for a workshop class`);
+  }
 });
 
 // The editors' "The engine runs it" badge asked every engine but the counters,

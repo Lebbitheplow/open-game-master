@@ -1,11 +1,15 @@
 import type { SqliteDatabase } from "./driver.ts";
-import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
+import { checkWorkshopUse, type WorkshopUseEntry } from "@/lib/srd/workshop-uses";
 import { textKey } from "@/lib/language/text-logic";
+import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
+import { workshopClassId } from "@/lib/homebrew/class-data";
+import type { EffectOwner, FeatureEffectEntry } from "@/lib/srd/workshop-effects";
 
 // The workshop features with limited uses a table plays with, by the
-// feature's lower-case name (src/lib/srd/workshop-uses.ts): its authors'
-// species traits, class and subclass features, feats and background
-// features, the authors src/lib/db/table-feats.ts reads. src/lib/db/core.ts
+// feature's lower-case name, each with the entry it belongs to
+// (src/lib/srd/workshop-uses.ts): its authors' species traits, class and
+// subclass features, feats and background features, the authors
+// src/lib/db/table-feats.ts reads. src/lib/db/core.ts
 // registers this as the uses reader; it reads the database it is handed so
 // the boot resync can use it before any other module loads.
 //
@@ -13,9 +17,30 @@ import { textKey } from "@/lib/language/text-logic";
 // (table-feats.ts forgetTableFeats).
 
 const TTL_MS = 60_000;
-const cache = new Map<string, { at: number; uses: ReadonlyMap<string, WorkshopUse>; texts: ReadonlyMap<string, string> }>();
+const cache = new Map<
+  string,
+  { at: number; uses: ReadonlyMap<string, WorkshopUseEntry[]>; texts: ReadonlyMap<string, string>; effects: ReadonlyMap<string, FeatureEffectEntry[]> }
+>();
 
-type Row = { kind: string; name: string; data_json: string };
+type Row = { id: string; kind: string; name: string; data_json: string };
+
+// Whose feature an entry's are, as a sheet holds it: a class's and a
+// species' or a background's by the entry's id, a subclass's by its name.
+function ownerOf(row: Row): EffectOwner | null {
+  switch (row.kind) {
+    case "feat":
+      return { kind: "feat" };
+    case "background":
+    case "race":
+      return { kind: row.kind, ref: `homebrew:${row.id}` };
+    case "class":
+      return { kind: "class", ref: workshopClassId(row.id) };
+    case "archetype":
+      return { kind: "subclass", ref: textKey(row.name) };
+    default:
+      return null;
+  }
+}
 
 // Each named feature an entry gives uses to.
 function usesOfEntry(row: Row): Array<[string, unknown]> {
@@ -58,8 +83,45 @@ function rowsOfEntry(row: Row): Array<[string, string]> {
   }
 }
 
-export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, WorkshopUse> {
+// Each named feature an entry gives standing effects to
+// (src/lib/srd/workshop-effects.ts), with whose feature it is (ownerOf).
+function effectsOfEntry(row: Row): Array<[string, FeatureEffectEntry]> {
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(row.data_json) as Record<string, unknown>;
+  } catch {
+    return [];
+  }
+  const owner = ownerOf(row);
+  const entry = (name: unknown, raw: unknown): Array<[string, FeatureEffectEntry]> => {
+    const effects = owner ? normalizeFeatureEffects(raw) : [];
+    return owner && typeof name === "string" && name.trim() && effects.length ? [[name, { owner, effects }]] : [];
+  };
+  switch (row.kind) {
+    case "feat":
+      return entry(row.name, data.effects);
+    case "background":
+      return entry(data.feature, data.featureEffects);
+    case "race":
+      return Array.isArray(data.traitEffects) ? data.traitEffects.flatMap((held) => entry((held as { trait?: unknown })?.trait, (held as { effects?: unknown })?.effects)) : [];
+    case "class":
+    case "archetype":
+      return Object.values((data.levels ?? {}) as Record<string, unknown>).flatMap((rows) =>
+        Array.isArray(rows) ? rows.flatMap((feature) => entry((feature as { n?: unknown })?.n, (feature as { effects?: unknown })?.effects)) : [],
+      );
+    default:
+      return [];
+  }
+}
+
+export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, WorkshopUseEntry[]> {
   return tableFeaturesFrom(db, campaignId).uses;
+}
+
+// The standing effects of the table's workshop features, by the feature's
+// name key: every author's, since each holds only for its own holders.
+export function tableFeatureEffectsFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, FeatureEffectEntry[]> {
+  return tableFeaturesFrom(db, campaignId).effects;
 }
 
 // The words of the table's workshop class and subclass features, by name.
@@ -72,32 +134,39 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
   if (held && Date.now() - held.at < TTL_MS) {
     return held;
   }
-  const uses = new Map<string, WorkshopUse>();
+  const uses = new Map<string, WorkshopUseEntry[]>();
   const texts = new Map<string, string>();
+  const effects = new Map<string, FeatureEffectEntry[]>();
   const campaign = db
     .prepare(`SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`)
     .get(campaignId) as { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null } | undefined;
   if (campaign) {
-    // The owner's entry wins a name two of the table's authors share.
+    // The owner's entry is read first where two of the table's authors give
+    // one feature, a class or a species alike.
     const authors = [...new Set([campaign.owner_user_id, campaign.human_dm_user_id, campaign.assistant_dm_user_id].filter(Boolean))] as string[];
     for (const author of authors) {
       const rows = db
-        .prepare(`SELECT kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype')`)
+        .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype')`)
         .all(author) as Row[];
       for (const row of rows) {
+        const owner = ownerOf(row);
         for (const [name, raw] of usesOfEntry(row)) {
           const key = textKey(name);
-          const use = key && !uses.has(key) ? checkWorkshopUse(raw) : null;
-          if (use) uses.set(key, use);
+          const use = key && owner ? checkWorkshopUse(raw) : null;
+          if (use && owner) uses.set(key, [...(uses.get(key) ?? []), { owner, name, use }]);
         }
         for (const [name, words] of rowsOfEntry(row)) {
           const key = textKey(name);
           if (key && words && !texts.has(key)) texts.set(key, words);
         }
+        for (const [name, entry] of effectsOfEntry(row)) {
+          const key = textKey(name);
+          if (key) effects.set(key, [...(effects.get(key) ?? []), entry]);
+        }
       }
     }
   }
-  const made = { at: Date.now(), uses, texts };
+  const made = { at: Date.now(), uses, texts, effects };
   cache.set(campaignId, made);
   return made;
 }

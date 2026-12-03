@@ -12,6 +12,8 @@ import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
 import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
+import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
+import { textKey } from "@/lib/language/text-logic";
 import { engineSpellNamed, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
 import { defaultThirdCasterProfile, isThirdCasterProfile } from "@/lib/srd/third-caster";
@@ -158,6 +160,40 @@ function spellsByLevel(raw: unknown): Record<string, string[]> {
   return out;
 }
 
+// A species' traits' standing effects, by the trait's name; one per trait,
+// as its uses are (src/lib/homebrew/race-data.ts).
+function traitEffectsOf(raw: unknown): Array<{ trait: string; effects: MagicItemEffect[] }> {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  return raw
+    .flatMap((entry) => {
+      const trait = text((entry as Raw | null)?.trait, 80).trim();
+      const effects = trait && !seen.has(textKey(trait)) ? normalizeFeatureEffects((entry as Raw).effects) : [];
+      if (!effects.length) return [];
+      seen.add(textKey(trait));
+      return [{ trait, effects }];
+    })
+    .slice(0, 12);
+}
+
+// A class draft with each feature row's standing effects checked, or
+// dropped when nothing in them can run.
+function withRowEffects(raw: Raw): Raw {
+  const levels = Object.fromEntries(
+    Object.entries((raw.levels ?? {}) as Raw).map(([level, rows]) => [
+      level,
+      Array.isArray(rows)
+        ? rows.map((row) => {
+            const { effects, ...rest } = (row ?? {}) as Raw;
+            const kept = normalizeFeatureEffects(effects);
+            return kept.length ? { ...rest, effects: kept } : rest;
+          })
+        : rows,
+    ]),
+  );
+  return { ...raw, levels };
+}
+
 function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
   const source = (raw ?? {}) as Raw;
   const data: HomebrewData = { desc: text(source.desc, GEAR_LIMITS.descMax) };
@@ -170,14 +206,21 @@ function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
       // Its limited uses, a card at the table (src/lib/srd/workshop-uses.ts).
       const uses = checkWorkshopUse(source.uses);
       if (uses) data.uses = uses;
+      // Its standing effects (src/lib/srd/workshop-effects.ts).
+      const effects = normalizeFeatureEffects(source.effects);
+      if (effects.length) data.effects = effects;
       break;
     }
-    case "background":
+    case "background": {
       normalizeBackgroundData(source, data);
+      // Its feature's standing effects, which belong to a named feature.
+      const featureEffects = data.feature ? normalizeFeatureEffects(source.featureEffects) : [];
+      if (featureEffects.length) data.featureEffects = featureEffects;
       break;
+    }
     case "archetype": {
       data.classSlug = text(source.classSlug, 60).toLowerCase();
-      const levels: Record<string, Array<{ n: string; d: string; uses?: WorkshopUse }>> = {};
+      const levels: Record<string, Array<{ n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] }>> = {};
       const rawLevels = (source.levels ?? {}) as Raw;
       for (const [level, features] of Object.entries(rawLevels)) {
         // A level outside the game is dropped, not pulled to 20; "3" and
@@ -190,7 +233,8 @@ function normalizeOptionData(raw: unknown, kind: HomebrewKind): HomebrewData {
           .map((feature) => {
             const row = (feature ?? {}) as Raw;
             const uses = checkWorkshopUse(row.uses);
-            return { n: text(row.n, FEATURE_LIMITS.name), d: text(row.d, FEATURE_LIMITS.text), ...(uses ? { uses } : {}) };
+            const effects = normalizeFeatureEffects(row.effects);
+            return { n: text(row.n, FEATURE_LIMITS.name), d: text(row.d, FEATURE_LIMITS.text), ...(uses ? { uses } : {}), ...(effects.length ? { effects } : {}) };
           })
           .filter((feature) => feature.n);
         if (rows.length) {
@@ -283,11 +327,15 @@ function normalizeHomebrewKind(
       // A species may be refused: its player's choice is held to its limits
       // by name (src/lib/content/species-variants.ts).
       const source = (raw ?? {}) as Raw;
-      return normalizeRaceData(source, { desc: text(source.desc, GEAR_LIMITS.descMax) });
+      const normalized = normalizeRaceData(source, { desc: text(source.desc, GEAR_LIMITS.descMax) });
+      const traitEffects = traitEffectsOf(source.traitEffects);
+      return "data" in normalized && traitEffects.length ? { data: { ...normalized.data, traitEffects } } : normalized;
     }
     case "class": {
-      // A class (src/lib/homebrew/class-data.ts): the numbers every class has.
-      const normalized = normalizeClassData((raw ?? {}) as Raw);
+      // A class (src/lib/homebrew/class-data.ts): the numbers every class
+      // has. Its features' standing effects are checked here first, where
+      // the item normalizer is to hand, and normalizeClassData keeps them.
+      const normalized = normalizeClassData(withRowEffects((raw ?? {}) as Raw));
       return "error" in normalized ? normalized : { data: normalized.data as unknown as HomebrewData };
     }
     case "archetype": {

@@ -54,6 +54,7 @@ import { announceDmStatus } from "@/lib/dm-status-event";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
+import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
 import { sessionHoldFrom, type SessionHold } from "@/lib/dm/session-hold-logic";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
@@ -1471,6 +1472,8 @@ export function useCampaignStream(campaignId: string) {
       registerPackClasses((data.packClasses ?? []) as PackClassTable[]);
       // The table's whole list: a feat its DM forgot leaves with it.
       registerBrowserTableFeats(data.feats ?? {}, campaignId, { replace: true });
+      // And the standing effects of its workshop features (an older host sends none).
+      registerBrowserFeatureEffects(data.featureEffects, campaignId);
       dispatch({
         type: "snapshot",
         payload: {
