@@ -18,8 +18,11 @@ const CALLS_KEPT = 16;
 
 export function turnCallFit(turn: Pick<DmTurn, "contextTrace">): NonNullable<DmCallOptions["fit"]> {
   const shape = turn.contextTrace?.shape;
-  if (shape && shape.promptMessages > 0 && shape.historyEnd > shape.historyStart) {
-    return { history: { start: shape.historyStart, end: shape.historyEnd }, protectFrom: shape.promptMessages };
+  if (shape && shape.promptMessages > 0) {
+    return {
+      ...(shape.historyEnd > shape.historyStart ? { history: { start: shape.historyStart, end: shape.historyEnd } } : {}),
+      protectFrom: shape.promptMessages,
+    };
   }
   // A turn from before the shape was kept: nothing is dropped, only the long
   // fields of older tool results shrink.
