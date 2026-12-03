@@ -87,6 +87,10 @@ export const GEAR_LIMITS = {
   shieldMax: 5,
   weightMax: 10_000,
   chargesMax: 50,
+  // The most an eaten or drunk item heals on its best roll: the SRD's
+  // Potion of Supreme Healing (10d4+20) rolls 60, and a homebrew loaf may
+  // match it with room to spare.
+  healsRollMax: 100,
 } as const;
 
 export type HomebrewMagic = {
@@ -129,6 +133,10 @@ export type HomebrewGear = {
   // Where it is worn, as its author picked ("Worn on"); a suit or a shield
   // takes its place from its armour block (src/lib/srd/wear-slots.ts).
   wornOn?: WornPlace;
+  // What it heals when it is eaten, drunk or used, a number or dice: use_item
+  // rolls it on whoever takes it, and the Hand deals it as a card
+  // (src/lib/dm/item-logic.ts consumableEffect). It is used up when it heals.
+  heals?: string;
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -141,22 +149,51 @@ export type Outcome<T> = { data: T } | { error: string };
 
 // Why a damage expression is more than a weapon deals, or null. Every die is
 // a d12 at most and the best possible roll stays within damageRollMax.
-export function damageProblem(dice: string): string | null {
+// What dice roll at best, and the largest die among them: "2d6+3" is 15 with
+// a d6. Read by a weapon's damage and an item's heal alike.
+function bestRoll(dice: string): { best: number; sides: number } {
   let best = 0;
+  let sides = 0;
   for (const term of dice.matchAll(/(\d*)d(\d+)/gi)) {
-    const count = term[1] ? Number(term[1]) : 1;
-    const sides = Number(term[2]);
-    if (sides > GEAR_LIMITS.damageDieMax) {
-      return `a weapon's die is a d${GEAR_LIMITS.damageDieMax} at most, and "${dice}" rolls a d${sides}.`;
-    }
-    best += count * sides;
+    const die = Number(term[2]);
+    best += (term[1] ? Number(term[1]) : 1) * die;
+    sides = Math.max(sides, die);
   }
   for (const flat of dice.replace(/\d*d\d+/gi, "").matchAll(/[+-]?\d+/g)) {
     best += Number(flat[0]);
   }
+  return { best, sides };
+}
+
+export function damageProblem(dice: string): string | null {
+  const { best, sides } = bestRoll(dice);
+  if (sides > GEAR_LIMITS.damageDieMax) {
+    return `a weapon's die is a d${GEAR_LIMITS.damageDieMax} at most, and "${dice}" rolls a d${sides}.`;
+  }
   return best > GEAR_LIMITS.damageRollMax
     ? `a weapon deals ${GEAR_LIMITS.damageRollMax} at most on its best roll, and "${dice}" can roll ${best}.`
     : null;
+}
+
+// Why what an item heals when it is used up is not something the table can
+// roll, or null. A number ("5") or dice ("2d4+2"); at least 1 on its best
+// roll and no more than healsRollMax.
+export function healsProblem(dice: string): string | null {
+  if (!isValidExpression(dice)) {
+    return `"${dice}" is not a number or dice the table can roll (5, or 2d4+2).`;
+  }
+  const { best } = bestRoll(dice);
+  if (best < 1) {
+    return `"${dice}" never heals anything.`;
+  }
+  return best > GEAR_LIMITS.healsRollMax ? `an item heals ${GEAR_LIMITS.healsRollMax} at most on its best roll, and "${dice}" can roll ${best}.` : null;
+}
+
+// What the item heals when it is used up, as stored, or null for none or
+// for dice nothing could roll (a row stored before the check).
+export function itemHeals(source: Raw): string | null {
+  const heals = text(source.heals, 20);
+  return heals && !healsProblem(heals) ? heals : null;
 }
 
 export function normalizeWeapon(raw: unknown, name: string): Outcome<SrdWeapon> {
@@ -356,6 +393,15 @@ export function normalizeItemData(raw: unknown, name: string): Outcome<HomebrewD
   if (tags.length) {
     data.tags = tags;
   }
+  // A weapon or a suit is wielded or worn, never eaten: no heal rides one.
+  const heals = itemKind === "weapon" || itemKind === "armor" ? "" : text(source.heals, 20);
+  if (heals) {
+    const problem = healsProblem(heals);
+    if (problem) {
+      return { error: `Heals: ${problem}` };
+    }
+    data.heals = heals;
+  }
   if (itemKind === "weapon") {
     const weapon = normalizeWeapon(source.weapon, name);
     if ("error" in weapon) {
@@ -479,6 +525,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   }
   if (!gear.armor && !gear.weapon && isWornPlace(source.wornOn)) {
     gear.wornOn = source.wornOn;
+  }
+  const heals = !gear.armor && !gear.weapon ? itemHeals(source) : null;
+  if (heals) {
+    gear.heals = heals;
   }
   return Object.keys(gear).length ? gear : null;
 }

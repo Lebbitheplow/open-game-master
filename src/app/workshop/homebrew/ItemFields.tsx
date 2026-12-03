@@ -38,6 +38,7 @@ import {
   AttunementBlock,
   ChargesBlock,
   ChecksBlock,
+  HealsField,
   ItemSpellsBlock,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
@@ -423,6 +424,12 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           labels={TAG_LABELS}
         />
       </Field>
+      {/* A weapon is wielded and a suit worn, never eaten. */}
+      {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <HealsField data={data} set={set} />
+        </div>
+      ) : null}
 
       {itemKind === "weapon" ? <WeaponBlock weapon={weapon} onChange={(next) => set({ weapon: next })} /> : null}
       {itemKind === "armor" ? <ArmorBlock armor={armor} onChange={(next) => set({ armor: next })} /> : null}

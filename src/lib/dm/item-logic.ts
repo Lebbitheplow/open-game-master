@@ -4,7 +4,7 @@ import { matchArmor } from "@/lib/srd/armor";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { ITEM_EN_BY_FR } from "@/lib/srd/item-names-fr";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { hasItemTag, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
+import { healsByEntry, healsOf, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
 import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
 import { lineNamed, linesNamed, magicItemBonus } from "@/lib/srd/item-row";
 import type { ItemTag } from "@/lib/schemas/item-tags";
@@ -19,15 +19,14 @@ export type ConsumableEffect =
   | { kind: "healing"; expression: string }
   | { kind: "generic" };
 
-// What using this item does. A healing potion gets the dice the SRD's
-// Potions of Healing table gives its kind (src/lib/srd/item-tags.ts), a plain
+// What using this item does. A workshop item heals what its entry says
+// (a baker's loaf's 5); a healing potion gets the dice the SRD's Potions of
+// Healing table gives its kind (src/lib/srd/item-tags.ts healsOf), a plain
 // Potion of Healing's when it names none; everything else is a generic
 // consumable (decrement only, model narrates the effect).
 export function consumableEffect(item: TaggedItem): ConsumableEffect {
-  if (!hasItemTag(item, "healing_potion")) {
-    return { kind: "generic" };
-  }
-  return { kind: "healing", expression: itemRow(item)?.potion?.heals ?? "2d4+2" };
+  const heals = healsOf(item);
+  return heals ? { kind: "healing", expression: heals } : { kind: "generic" };
 }
 
 // The carried item a tool's name picks out (src/lib/srd/item-row.ts
@@ -70,7 +69,9 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
       ? "it is a weapon; attacks with it go through pc_attack, which tracks thrown and ammunition use."
       : "it is a weapon; attacks with it go through pc_attack.", retry: true };
   }
-  if (tags.includes("consumable")) {
+  // A workshop item that heals is used up by healing: a loaf the author
+  // filed as food or as a magic item is still eaten.
+  if (tags.includes("consumable") || healsByEntry(item)) {
     return null;
   }
   if (matchArmor(item)) {

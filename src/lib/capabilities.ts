@@ -405,6 +405,10 @@ export const SERVER_FEATURES = {
   // flags sent beside it. The picker offers its three kinds of dice there
   // and no choice by roll type.
   diceByRollType: true,
+  // An item's "Heals" in the workshop (`heals` in its data): what eating,
+  // drinking or using it heals, rolled by use_item and dealt as a Hand card.
+  // An older host drops it unread, so the field stays hidden there.
+  itemHeals: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

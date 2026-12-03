@@ -2,6 +2,7 @@ import { getEntryDetail, spellMechanicsFor, spellRowsOnList } from "@/lib/conten
 import { optionIdFor, packRaceOptions } from "@/lib/content/race-options";
 import { armorNamed } from "@/lib/srd/armor";
 import { magicItemBonus } from "@/lib/srd/item-row";
+import { itemRow } from "@/lib/srd/item-tags";
 import { checkRidersNamed } from "@/lib/srd/item-check-riders";
 import { itemSpellsOf } from "@/lib/srd/item-spells";
 import { gearDefNamed } from "@/lib/srd/magic-gear";
@@ -126,7 +127,13 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   if (isWornPlace(place)) {
     out.wornOn = place;
   }
-  return out.itemKind === "gear" && !magic ? null : out;
+  // A healing potion's dice, so a copy renamed "Elderberry Tonic" heals what
+  // the potion it started from heals (the copy's "Heals").
+  const heals = !weapon && !armor ? itemRow({ name })?.potion?.heals : undefined;
+  if (heals) {
+    out.heals = heals;
+  }
+  return out.itemKind === "gear" && !magic && !heals ? null : out;
 }
 
 // A published subclass as a workshop subclass's data: its features by level,

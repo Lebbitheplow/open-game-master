@@ -426,6 +426,9 @@ export function composeSentence(
       case "hand":
         return `I hand my ${item} to ${who || "my ally"}.`;
       case "use":
+        if (card.id === "gear:consume") {
+          return aim && aim.kind !== "self" ? `I use my ${item} on ${who}.` : `I use my ${item}.`;
+        }
         return aim && aim.kind !== "self" ? `I give ${who} my ${item} to drink.` : `I drink my ${item}.`;
     }
   }
@@ -573,6 +576,9 @@ export function composeDisplaySentence(
       case "hand":
         return t("I hand my {item} to {who}.", { item, who: who || t("my ally") });
       case "use":
+        if (card.id === "gear:consume") {
+          return aim && aim.kind !== "self" ? t("I use my {item} on {who}.", { who, item }) : t("I use my {item}.", { item });
+        }
         return aim && aim.kind !== "self" ? t("I give {who} my {item} to drink.", { who, item }) : t("I drink my {item}.", { item });
     }
   }
