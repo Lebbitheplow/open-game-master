@@ -97,12 +97,14 @@ function PlaceForClass({ state, klass }: { state: BuilderState; klass: ClassOpti
 // on the last step, never typed; the explainer under the summary
 // only shows how that number comes about.
 export function AbilitiesStep({
+  active,
   state,
   derived,
   race,
   klass,
   onPickForMe,
 }: {
+  active: boolean;
   state: BuilderState;
   derived: BuilderDerived;
   race: RaceOption | undefined;
@@ -122,6 +124,7 @@ export function AbilitiesStep({
       <div data-builder-target="scores">
       {klass ? <PlaceForClass state={state} klass={klass} /> : null}
       <AbilityEditor
+        active={active}
         method={state.method}
         onMethodChange={state.setMethod}
         scores={state.scores}
