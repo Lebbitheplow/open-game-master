@@ -52,8 +52,14 @@ export function carriedItemsMatching(equipment: EquipmentItem[], term: string): 
 // holds that its tags do not call consumable: a Prayer Mat or an Ioun Stone
 // has no durable word in its name, and use_item took one out of the pack as
 // if drunk (its charges and its spells are item-use.ts's, asked before this).
+//
+// A workshop item is what its own entry's blocks say (its gear snapshot,
+// src/lib/homebrew/item-data.ts): no SRD table names a "Moonsilver Dagger",
+// so asked only by the tables, use_item threw a homebrew sword, suit or
+// wand away as if drunk.
 export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolError | null {
   const tags = itemTags(item);
+  const own = item.identified === false ? undefined : item.gear;
   if (tags.includes("kept")) {
     return { error: tags.includes("water")
       ? "a waterskin is drunk from and refilled, never used up; narrate the drink without use_item."
@@ -64,7 +70,7 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
   // A dagger or a javelin is a weapon first: thrown, it is spent by the
   // attack; used here it would vanish for nothing. A potion or an oil the
   // weapon tables also name is the potion.
-  if (matchWeapon(item) && !tags.includes("potion") && !tags.includes("scroll")) {
+  if ((matchWeapon(item) || own?.weapon) && !tags.includes("potion") && !tags.includes("scroll")) {
     return { error: tags.includes("consumable")
       ? "it is a weapon; attacks with it go through pc_attack, which tracks thrown and ammunition use."
       : "it is a weapon; attacks with it go through pc_attack.", retry: true };
@@ -74,10 +80,10 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
   if (tags.includes("consumable") || healsByEntry(item)) {
     return null;
   }
-  if (matchArmor(item)) {
+  if (matchArmor(item) || own?.armor) {
     return { error: "it is armor, worn rather than used up.", retry: true };
   }
-  const magic = item.identified === false ? null : matchMagicItem(item);
+  const magic = item.identified === false ? null : (matchMagicItem(item) ?? (own?.magic as { requiresAttunement?: boolean } | undefined) ?? null);
   // SRD 5.1, Attunement: without it a creature gains only an item's
   // nonmagical benefits.
   if (magic?.requiresAttunement && !item.attuned) {
