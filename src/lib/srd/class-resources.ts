@@ -1166,12 +1166,9 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
     RESOURCE_DEFS.find((def) => fits(def) && def.match.some((name) => isNamed(unquoted(written), unquoted(name))));
   // A feature a workshop class or subclass borrowed keeps its name so the
   // engine runs it (a homebrew warden's Indomitable): no class of the
-  // catalog grants it, so it is found by its whole name alone.
-  const workshop = catalog?.some(isWorkshopClassId) ?? false;
+  // catalog grants it, so an SRD class's is found by its whole name alone.
   const borrowed = () =>
-    mine
-      ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && (workshop || def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))))
-      : undefined;
+    mine ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) : undefined;
   return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? borrowed() ?? null;
 }
 
@@ -1279,26 +1276,21 @@ const whollyNamed = (def: ResourceDef, name: string) =>
 // its name so the engine runs it", but a counter written for the fighter
 // refused an Indomitable granted by a workshop class, or by a workshop
 // subclass of the barbarian, so it had no counter, no card and no
-// use_resource. Borrowed means named whole as the counter is, by a workshop
-// class, or, for an SRD class's counter, by a class none of whose own
-// counters answers to that name. A genre class's counter is held to its
-// class: its names are ones published classes also use for features of
-// their own (a ranger's Vanish is not the grifter's). No bundled class or
-// subclass holds an SRD class's counter name as its own feature
-// (scripts/test-workshop-classes.mjs walks them).
+// use_resource. Borrowed means an SRD class's counter named whole, by a
+// workshop class or by a class none of whose own counters answers to that
+// name. A genre class's counter is held to its class, a workshop class's
+// borrowing too: its names are ones published classes also use for
+// features of their own (a ranger's Vanish is not the grifter's). No
+// bundled class or subclass holds an SRD class's counter name as its own
+// feature (scripts/test-workshop-classes.mjs walks them, and the same
+// features under a workshop class).
 const SRD_CLASSES = new Set(["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]);
 function borrowedBy(def: ResourceDef, feature: { name: string; classId?: string }): boolean {
-  if (!feature.classId || !whollyNamed(def, feature.name)) {
+  const own = feature.classId;
+  if (!own || !whollyNamed(def, feature.name) || !def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) {
     return false;
   }
-  if (isWorkshopClassId(feature.classId)) {
-    return true;
-  }
-  const own = feature.classId;
-  return (
-    Boolean(def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) &&
-    !RESOURCE_DEFS.some((other) => other !== def && grantedTo(other, own) && whollyNamed(other, feature.name))
-  );
+  return isWorkshopClassId(own) || !RESOURCE_DEFS.some((other) => other !== def && grantedTo(other, own) && whollyNamed(other, feature.name));
 }
 
 // Whether a feature on a sheet is the one this counter belongs to: the name
