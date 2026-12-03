@@ -11,7 +11,7 @@ import type { ArmorRiders, ChargeRule, WeaponRiders } from "@/lib/srd/magic-gear
 import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { isWornPlace, type WornPlace } from "@/lib/srd/worn-places";
-import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
+import { HOMEBREW_DESC_MAX, HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
 
 // A homebrew item as the engine reads it: its weapon block (an SrdWeapon),
 // its armour block (an SrdArmor), its magic effects (the MagicItemEffect
@@ -137,6 +137,9 @@ export type HomebrewGear = {
   // rolls it on whoever takes it, and the Hand deals it as a card
   // (src/lib/dm/item-logic.ts consumableEffect). It is used up when it heals.
   heals?: string;
+  // The spell a scroll holds, by name ("The spell it holds"): read as a
+  // spell scroll's own (src/lib/srd/scrolls.ts scrollSpell).
+  scrollSpell?: string;
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -397,6 +400,11 @@ export function normalizeItemData(raw: unknown, name: string): Outcome<HomebrewD
   if (tags.length) {
     data.tags = tags;
   }
+  // Only a scroll holds a spell to read.
+  const scrollSpell = tags.includes("scroll") ? text(source.scrollSpell, HOMEBREW_NAME_MAX) : "";
+  if (scrollSpell) {
+    data.scrollSpell = scrollSpell;
+  }
   // A weapon or a suit is wielded or worn, never eaten: no heal rides one.
   const heals = itemKind === "weapon" || itemKind === "armor" ? "" : text(source.heals, 20);
   if (heals) {
@@ -526,6 +534,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   const tags = authored.length ? authored : typeof copied === "string" ? [...itemTags({ name: copied })] : [];
   if (tags.length) {
     gear.tags = tags;
+  }
+  const scrollSpell = tags.includes("scroll") ? text(source.scrollSpell, HOMEBREW_NAME_MAX) : "";
+  if (scrollSpell) {
+    gear.scrollSpell = scrollSpell;
   }
   if (!gear.armor && !gear.weapon && isWornPlace(source.wornOn)) {
     gear.wornOn = source.wornOn;

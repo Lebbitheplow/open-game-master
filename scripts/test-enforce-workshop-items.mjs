@@ -259,4 +259,28 @@ await test("A magic weapon's form has a row for each save a hit forces, with its
   assert.match(html, /DC 15 or prone/);
 });
 
+await test("A workshop scroll holds the spell its entry names and is read by the scroll's rules; a spell row can use its item up, and the form has both.", async () => {
+  const { ItemSpellsBlock, ScrollSpellField } = await import("../src/app/workshop/homebrew/ItemMagicFields.tsx");
+  const entry = await brew("Scroll of Sparks", { itemKind: "gear", tags: ["consumable", "scroll"], scrollSpell: "Magic Missile" });
+  assert.equal(entry.data.scrollSpell, "Magic Missile");
+  // A fighter cannot read a wizard's spell: the scroll stays.
+  carry([{ name: "Scroll of Sparks", qty: 1 }]);
+  kit.freshTurn();
+  const barred = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Scroll of Sparks" }));
+  assert.equal(barred.ok, false, "a fighter read a scroll of Magic Missile, or the scroll held no spell");
+  assert.equal(sheet().equipment.some((item) => item.name === "Scroll of Sparks"), true);
+  // A bead that casts once and bursts.
+  await brew("Bead of Embers", { itemKind: "magic_item", spells: [{ spell: "Burning Hands", charges: 0, level: 1, usesUp: true, bonusAction: true, attackBonus: 6 }] });
+  carry([{ name: "Bead of Embers", qty: 1, equipped: true }]);
+  kit.freshTurn();
+  const burst = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Bead of Embers", spell: "Burning Hands" }));
+  assert.equal(burst.ok, true, burst.error);
+  assert.equal(sheet().equipment.some((item) => item.name === "Bead of Embers"), false, "the bead was not used up");
+  const rows = renderToStaticMarkup(createElement(ItemSpellsBlock, { data: { spells: [{ spell: "Burning Hands", charges: 0, level: 1 }] }, set() {} }));
+  for (const label of ["Used up when cast", "Cast as a bonus action", "Attack bonus"]) assert.match(rows, new RegExp(label), `the spell row has no "${label}"`);
+  const picked = renderToStaticMarkup(createElement(ScrollSpellField, { data: { scrollSpell: "Magic Missile" }, set() {} }));
+  assert.match(picked, /Magic Missile/);
+  assert.match(picked, /aria-label="Remove Magic Missile"/);
+});
+
 finish();

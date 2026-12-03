@@ -173,6 +173,9 @@ export function ItemSpellsBlock({ data, set }: Props) {
   const t = useT();
   const spells = Array.isArray(data.spells) ? (data.spells as Mech[]) : [];
   const put = (next: Mech[]) => set({ spells: next.length ? next : undefined });
+  const edit = (index: number, patch: Mech) => put(spells.map((entry, at) => (at === index ? { ...entry, ...patch } : entry)));
+  // A host from before these fields drops them unread.
+  const offersCast = hostOffers(useCapabilities(), "itemCastFields");
   return (
     <MechGroup title={t("Spells its charges cast")} summary={spells.length ? spells.map((row) => String(row.spell)).join(", ") : t("none", { context: "workshop.homebrew.hazard.none" })} open={spells.length > 0}>
       {spells.map((row, index) => (
@@ -184,6 +187,15 @@ export function ItemSpellsBlock({ data, set }: Props) {
           {/* A row with no DC of its own (a copied Staff of Healing's) shows
               empty, as its hint reads, not the 0 the number's fallback made. */}
           <NumberField label={t("Save DC")} value={num(row.dc) >= 1 ? num(row.dc) : ""} min={1} max={30} onChange={(dc) => put(spells.map((entry, at) => (at === index ? { ...entry, dc: optional(dc) } : entry)))} hint={t("Empty: the wielder's own.")} className="w-28" />
+          {/* A potion of a spell, a bead that bursts, a wand of one bolt:
+              the engine spends the item on the cast (src/lib/dm/item-use.ts). */}
+          {offersCast ? (
+            <>
+              <NumberField label={t("Attack bonus")} value={typeof row.attackBonus === "number" ? row.attackBonus : ""} min={-5} max={20} onChange={(attackBonus) => edit(index, { attackBonus: attackBonus === "" ? undefined : attackBonus })} hint={t("Empty: the wielder's own.")} className="w-28" />
+              <CheckField label={t("Used up when cast")} checked={row.usesUp === true} onChange={(usesUp) => edit(index, { usesUp: usesUp || undefined })} />
+              <CheckField label={t("Cast as a bonus action")} checked={row.bonusAction === true} onChange={(bonusAction) => edit(index, { bonusAction: bonusAction || undefined })} />
+            </>
+          ) : null}
           <button type="button" aria-label={t("Remove {name}", { name: String(row.spell) })} onClick={() => put(spells.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
             <Trash2 className="size-3.5" />
           </button>
@@ -304,5 +316,33 @@ export function HealsField({ data, set }: Props) {
       hint={t("A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.")}
       className="col-span-2"
     />
+  );
+}
+
+// The spell a workshop scroll holds, picked from the spells the table knows:
+// read with the scroll's rules (src/lib/srd/scrolls.ts), its class lists and
+// its level checked. Shown only for an item tagged a scroll, and hidden on a
+// host that would drop it unread.
+export function ScrollSpellField({ data, set }: Props) {
+  const t = useT();
+  if (!hostOffers(useCapabilities(), "itemCastFields")) {
+    return null;
+  }
+  const held = typeof data.scrollSpell === "string" ? data.scrollSpell : "";
+  return (
+    <div className="space-y-1">
+      <span className="text-[11px] text-stone-400">{t("The spell it holds")}</span>
+      {held ? (
+        <div className="live-in flex items-center gap-2">
+          <span className="text-sm text-stone-200">{held}</span>
+          <button type="button" aria-label={t("Remove {name}", { name: held })} onClick={() => set({ scrollSpell: undefined })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+            <Trash2 className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <ContentPick kind="spells" label={t("Find the spell the scroll holds")} placeholder={t("Pick the spell it holds...")} onPick={(entry) => set({ scrollSpell: entry.name })} />
+      )}
+      <p className="text-[11px] text-stone-500">{t("Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.")}</p>
+    </div>
   );
 }

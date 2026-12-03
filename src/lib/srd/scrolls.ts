@@ -9,7 +9,7 @@
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { checklistSpell } from "@/lib/srd/spell-lists";
 
-type ScrollRow = { identified?: boolean; spell?: string };
+type ScrollRow = { identified?: boolean; spell?: string; gear?: { [field: string]: unknown } | null };
 
 // What a reading needs of the scroll's spell: its level and the class lists
 // it is on. The bundled checklist knows every official spell; a table's
@@ -19,10 +19,15 @@ type ScrollRow = { identified?: boolean; spell?: string };
 export type ScrollSpellFacts = { name: string; level: number; classes?: string[] };
 export type ScrollFactsOf = (spell: string) => ScrollSpellFacts | null;
 
-// The spell a scroll holds: the one the tool that gave it named, never a
-// spell read in its name.
+// The spell a scroll holds: the one the tool that gave it named, else the
+// one a workshop scroll's entry holds ("The spell it holds"), never a spell
+// read in its name.
 export function scrollSpell(item: ScrollRow): string | null {
-  return item.identified === false ? null : (item.spell ?? null);
+  if (item.identified === false) {
+    return null;
+  }
+  const own = item.gear?.scrollSpell;
+  return item.spell ?? (typeof own === "string" && own ? own : null);
 }
 
 // SRD 5.1 Spell Scroll table: the save DC and attack bonus by spell level.

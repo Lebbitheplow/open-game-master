@@ -414,6 +414,10 @@ export const SERVER_FEATURES = {
   // as Giant Slayer's. An older host's schema drops them unread, so the
   // rows stay hidden there.
   weaponOnHit: true,
+  // How a workshop item casts: the spell a scroll holds (`scrollSpell`) and
+  // a spell row's "Used up when cast", "Bonus action" and "Attack bonus".
+  // An older host drops them unread, so the controls stay hidden there.
+  itemCastFields: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

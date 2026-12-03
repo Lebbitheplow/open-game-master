@@ -13,7 +13,8 @@ import {
   type ItemKind,
 } from "@/lib/homebrew/gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
-import { ITEM_TAGS, type ItemTag } from "@/lib/schemas/item-tags";
+import { ITEM_TAGS, listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
+import { hasItemTag } from "@/lib/srd/item-tags";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { WORN_PLACES, WORN_PLACE_BLURBS, WORN_PLACE_LABELS, isWornPlace } from "@/lib/srd/worn-places";
@@ -40,6 +41,7 @@ import {
   ChecksBlock,
   HealsField,
   ItemSpellsBlock,
+  ScrollSpellField,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
@@ -442,6 +444,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           labels={TAG_LABELS}
         />
       </Field>
+      {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}
       {/* A weapon is wielded and a suit worn, never eaten. */}
       {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

@@ -99,6 +99,8 @@ export const gearSnapshotShape = z.object({
   wornOn: z.enum(WORN_PLACES).optional(),
   // What it heals when it is used up (src/lib/homebrew/item-data.ts).
   heals: z.string().optional(),
+  // The spell a workshop scroll holds (src/lib/srd/scrolls.ts).
+  scrollSpell: z.string().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 
