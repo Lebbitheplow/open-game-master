@@ -194,9 +194,12 @@ await test("The Hand judges a workshop scroll by the facts it fetched as use_ite
   const fireball = { name: "Scroll of Fire", qty: 1, tags: ["consumable", "scroll", "carried"], spell: "Fireball" };
   const reader = world.sheet(mage.id);
   const authors = sheetSpellAuthors(reader);
+  // Without the pack the content search has no row for a published name (the
+  // table's own is not offered under it), so the Hand fetches nothing and
+  // reads the checklist, as the server does.
   const found = findSpellByName("Fireball", authors);
   const server = scrollCheckDc(reader, fireball, scrollSpellFacts(authors));
-  assert.equal(scrollCheckDc(reader, fireball, handScrollFacts({ spells: { fireball: fact(found.level, found.classes) } })), server);
+  assert.equal(scrollCheckDc(reader, fireball, handScrollFacts(found ? { spells: { fireball: fact(found.level, found.classes) } } : {})), server);
   // A fetched 4th-level row is read at 4th level, never as the checklist's 3rd-level Fireball.
   assert.equal(scrollCheckDc(reader, fireball, handScrollFacts({ spells: { fireball: fact(4, ["wizard"]) } })), 14, "the Hand read the checklist's Fireball over the one it fetched");
 });
