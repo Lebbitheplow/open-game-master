@@ -266,10 +266,29 @@ function visionLine(vision: unknown): string | null {
 // editor promised the engine runs did nothing. Its training stays in its own
 // fields, where the editor shows it. The editor's "Traits the table reads"
 // line shows the same list (src/lib/workshop/species-traits.ts).
+// A trait the bundled lineages carry (Fey Ancestry, Dwarven Resilience,
+// Brave, Hellish Resistance) is run by its name wherever it is held: its
+// words are not read again, so a workshop copy of the High Elf reads as the
+// High Elf does, with no second line for the same advantage. The bundled
+// rows write a trait's notes in brackets ("Fey Ancestry (adv. vs charm)",
+// "+1 HP per level (Dwarven Toughness)"): the name and the bracket both count.
+let bundledTraits: Set<string> | null = null;
+function runByName(name: string): boolean {
+  if (!bundledTraits) {
+    bundledTraits = new Set(
+      SRD_RACES.flatMap((race) => race.traits).flatMap((trait) => {
+        const note = /\(([^()]*)\)\s*$/.exec(trait)?.[1] ?? "";
+        return [textKey(trait.replace(/\s*\([^()]*\)\s*$/, "")), textKey(note)].filter(Boolean);
+      }),
+    );
+  }
+  return bundledTraits.has(textKey(name));
+}
+
 export function workshopTraitNames(data: { traits?: unknown; vision?: unknown }): string[] {
   const names = raceMechanics({ traits: data.traits }).traitNames;
   const vision = visionLine(data.vision);
-  return joinTraitLines(names, [...(vision ? [vision] : []), ...speciesProseGrants({ traits: data.traits }).lines]);
+  return joinTraitLines(names, [...(vision ? [vision] : []), ...speciesProseGrants({ traits: data.traits }, runByName).lines]);
 }
 
 function withSrd(parsed: RaceMechanics, srd: SrdRace): RaceMechanics {
