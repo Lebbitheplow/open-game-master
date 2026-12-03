@@ -323,4 +323,28 @@ await test("A workshop trap's failed save that blinds with no rounds blinds for 
   assert.match(source, /label=\{t\("For \(rounds\)"\)\} value=\{num\(block\.rounds, 0\) \|\| \(lapses \? TRAP_CONDITION_ROUNDS : ""\)\}/);
 });
 
+await test("A workshop trap renamed while it holds an enemy is still the hold escape breaks, as it is for a character and the trap a character carries.", async () => {
+  const snare = await brew("Snare Wire", {
+    desc: "A noose of wire.",
+    hazardKind: "trap",
+    trap: { kind: "mechanical", trigger: "a step in the loop", save: { ability: "dex", dc: 12, halfOnSave: false }, condition: "restrained", summary: "DC 12 Dexterity save or restrained." },
+  });
+  const caught = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, abilities: { dex: 10 }, equipment: [{ name: "Snare Wire", qty: 1 }] });
+  const sprung = await withDice([2], () => world.invoke("apply_hazard", { type: "trap", trap: "Snare Wire", characterIds: [caught.id] }));
+  assert.equal(sprung.ok, true, sprung.error);
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { getEnemy, listEnemies } = await import("../src/lib/db/encounters.ts");
+  const foe = listEnemies(world.encounter().id)[0];
+  getDatabase().prepare(`UPDATE encounter_enemies SET conditions_json = ?, condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(["restrained"]), JSON.stringify({ restrained: { source: "Snare Wire" } }), foe.id);
+  const { updateHomebrewCarried } = await import("../src/lib/db/homebrew-rename.ts");
+  const { forgetTableHazards } = await import("../src/lib/db/table-hazards.ts");
+  const { trapHoldOn } = await import("../src/lib/dm/trap-escape.ts");
+  updateHomebrewCarried(world.owner.id, snare.id, { name: "Snare Line" });
+  forgetTableHazards();
+  assert.equal(trapHoldOn(world.campaign(), world.sheet(caught.id))?.trap, "Snare Line", "the hold still names the old trap, so escape finds nothing to break");
+  const held = getEnemy(foe.id);
+  assert.equal(trapHoldOn(world.campaign(), held)?.trap, "Snare Line", "an enemy's hold still names the old trap");
+  assert.deepEqual(world.sheet(caught.id).equipment.map((item) => item.name).filter((name) => /snare/i.test(name)), ["Snare Line"], "the carried trap kept the old name");
+});
+
 finish();

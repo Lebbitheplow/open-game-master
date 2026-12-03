@@ -181,6 +181,25 @@ function carrySetTraps(campaignId: string, from: string, to: string): number {
   return changed;
 }
 
+// The holds a renamed trap has on a table's enemies, renamed with it. A
+// hold names its trap as its source and take_action escape reads the trap
+// by that name (src/lib/dm/trap-escape.ts), so under the old one an enemy
+// caught in it was held by nothing it could break free of. A character's
+// holds and the traps they carry follow through carrySheets above.
+function carryEnemyTrapHolds(campaignId: string, from: string, to: string): number {
+  const db = getDatabase();
+  const foes = db.prepare(`SELECT id, condition_meta_json FROM encounter_enemies WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; condition_meta_json: string | null }>;
+  let changed = 0;
+  for (const foe of foes) {
+    const meta = rewriteField(parseJson<unknown>(foe.condition_meta_json ?? "{}", {}), "source", from, to);
+    if (meta.changed) {
+      db.prepare(`UPDATE encounter_enemies SET condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(meta.value), foe.id);
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
 // Carries a rename that has just been written. `before` is the entry as it
 // was. Runs inside the caller's transaction; returns what it carried and the
 // table sheets to announce once that transaction has committed.
@@ -256,7 +275,7 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
     }
     if (before.kind === "hazard") {
-      carried.prep += carrySetTraps(table.id, from, to);
+      carried.prep += carrySetTraps(table.id, from, to) + carryEnemyTrapHolds(table.id, from, to);
     }
     if (before.kind === "spell") {
       const renameSpell = renamerOf([{ kind: "spell", from, to }]);
