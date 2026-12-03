@@ -260,6 +260,11 @@ await test("F02 family: renaming a spell, a feat, a monster or an item carries s
   db.prepare(`INSERT INTO encounter_templates (id, campaign_id, name, enemies_json, battlefield, map_json, notes, extras_json, created_by_user_id, created_at, updated_at) VALUES (?, ?, 'Moth swarm', ?, '', '{}', '', ?, ?, ?, ?)`).run(
     crypto.randomUUID(), world.campaignId, JSON.stringify([{ monster: "goblin", count: 1 }]), JSON.stringify(waves), owner.id, now, now,
   );
+  // Roster lines in Start a fight's shorthand name the moth too.
+  const shorthand = [{ monster: "Gloam Moth as Swarm Queen", count: 1 }, { monster: "Gloam Moth cr 2", count: 2 }, { monster: "goblin riding Gloam Moth", count: 1 }, { monster: "Gloam Moth riding Gloam Moth controlled", count: 1 }];
+  db.prepare(`INSERT INTO encounter_templates (id, campaign_id, name, enemies_json, battlefield, map_json, notes, extras_json, created_by_user_id, created_at, updated_at) VALUES (?, ?, 'Moth court', ?, '', '{}', '', '{}', ?, ?, ?)`).run(
+    crypto.randomUUID(), world.campaignId, JSON.stringify(shorthand), owner.id, now, now,
+  );
 
   const byName = (kind, name) => listHomebrew(owner.id, kind).find((entry) => entry.name === name);
   updateHomebrewCarried(owner.id, byName("spell", "Gloam Dart").id, { name: "Dusk Dart" });
@@ -280,6 +285,12 @@ await test("F02 family: renaming a spell, a feat, a monster or an item carries s
   assert.equal(JSON.parse(shop.stock_json)[0].itemName, "Dusk Lantern");
   const swarm = JSON.parse(db.prepare(`SELECT extras_json FROM encounter_templates WHERE campaign_id = ? AND name = 'Moth swarm'`).get(world.campaignId).extras_json);
   assert.deepEqual(swarm.events[0].actions[0].enemies, [{ monster: "Dusk Moth", count: 2 }], "the reinforcement wave still names the old monster");
+  const court = JSON.parse(db.prepare(`SELECT enemies_json FROM encounter_templates WHERE campaign_id = ? AND name = 'Moth court'`).get(world.campaignId).enemies_json);
+  assert.deepEqual(
+    court.map((row) => row.monster),
+    ["Dusk Moth as Swarm Queen", "Dusk Moth cr 2", "goblin riding Dusk Moth", "Dusk Moth riding Dusk Moth controlled"],
+    "a roster line in the shorthand kept the old name",
+  );
 });
 
 await test("F02: a rename is not carried where another author's entry of that name answered first, nor for a published name", () => {

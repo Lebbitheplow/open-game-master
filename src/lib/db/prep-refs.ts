@@ -1,5 +1,7 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { textKey } from "@/lib/language/text-logic";
+import { fightLine } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
 
 // The places a campaign's (or a workshop's) prep names a hand-built monster
 // or a Homebrew item by NAME, rewritten under a new name in one pass: a Cast
@@ -20,6 +22,29 @@ export type PrepRenames = { monster?: Map<string, string>; item?: Map<string, st
 
 const renamed = (map: Map<string, string> | undefined, name: unknown): string | null =>
   typeof name === "string" && map ? (map.get(textKey(name)) ?? null) : null;
+
+// A fight line with its creature and its mount renamed, the rest as typed:
+// a roster line takes Start a fight's shorthand ("Gloam Moth as Swarm
+// Queen", "Gloam Moth cr 2", "goblin riding Gloam Moth":
+// encounter-template-logic.ts fightLine), and matched whole such a line
+// kept the old name, which then named nobody. Null when neither is renamed.
+function renamedLine(map: Map<string, string>, line: unknown): string | null {
+  if (typeof line !== "string") {
+    return null;
+  }
+  const read = fightLine({ monster: line, count: 1 }, (words) => Boolean(storedRace(words)));
+  const creature = renamed(map, read.monster);
+  const mount = read.mount ? renamed(map, read.mount) : null;
+  // The mount ends the line and the creature starts it, so each is found
+  // from its own end, the mount first while the creature's place holds.
+  const mountAt = mount && read.mount ? line.lastIndexOf(read.mount) : -1;
+  let out = mountAt >= 0 && mount && read.mount ? `${line.slice(0, mountAt)}${mount}${line.slice(mountAt + read.mount.length)}` : line;
+  const creatureAt = creature ? out.indexOf(read.monster) : -1;
+  if (creature && creatureAt >= 0) {
+    out = `${out.slice(0, creatureAt)}${creature}${out.slice(creatureAt + read.monster.length)}`;
+  }
+  return out === line ? null : out;
+}
 
 // The rows an import just wrote, when only those may change: the target's
 // own rows that name a monster of that name meant their own.
@@ -48,7 +73,7 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
     for (const fight of fights) {
       let touched = false;
       const enemies = parseJson<unknown[]>(fight.enemies_json, []).map((enemy) => {
-        const to = renamed(monster, typeof enemy === "string" ? enemy : (enemy as { monster?: unknown } | null)?.monster);
+        const to = renamedLine(monster, typeof enemy === "string" ? enemy : (enemy as { monster?: unknown } | null)?.monster);
         if (!to) return enemy;
         touched = true;
         return typeof enemy === "string" ? to : { ...(enemy as Record<string, unknown>), monster: to };
@@ -66,7 +91,7 @@ export function renamePrepRefs(campaignId: string, renames: PrepRenames, only?: 
                     ? {
                         ...action,
                         enemies: (action.enemies as Array<Record<string, unknown>>).map((arrival) => {
-                          const to = renamed(monster, arrival?.monster);
+                          const to = renamedLine(monster, arrival?.monster);
                           if (!to) return arrival;
                           wavesTouched = true;
                           return { ...arrival, monster: to };

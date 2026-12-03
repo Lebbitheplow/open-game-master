@@ -1509,6 +1509,7 @@
     "lib/db/overworld.ts#partial": [["identity",1,"an anchor by whole name"]],
     "lib/db/pacts.ts#whole": [["key",1,"the names the pact's own record keeps of who refused it, compared as stored"]],
     "lib/db/prep-refs.ts#keyed": [["identity",1,"a renamed monster or item found by textKey of its whole name"]],
+    "lib/db/prep-refs.ts#partial": [["key",2,"where in a roster line its creature and its mount stand, once fightLine has read them and textKey matched each whole: the rename is written back there"]],
     "lib/db/prepared-maps.ts#partial": [["key",1,"tag dedupe"]],
     "lib/db/prepared-maps.ts#whole-single": [["key",1,"change detection on an update, binding slugs"]],
     "lib/db/quest-arc.ts#whole": [["key",1,"a sub-arc by the id its quest row keeps (source ref)"]],
