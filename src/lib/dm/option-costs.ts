@@ -12,7 +12,9 @@
 // Destructive Wrath and Touch of Death ride a roll the cleric or paladin is
 // already making; Artisan's Blessing is an hour-long ritual.
 //
-// Pure: no imports beyond types and the name compares.
+// It reads no database itself, so the browser and the server share it: a
+// workshop option's words come from the readers the server registers and
+// the classes and subclasses the browser was sent.
 import type { ResourceAction } from "@/lib/srd/class-resources";
 import { workshopFeatureText } from "@/lib/srd/workshop-uses";
 import { browserSubclassExtras } from "@/lib/srd/subclass-tables";
