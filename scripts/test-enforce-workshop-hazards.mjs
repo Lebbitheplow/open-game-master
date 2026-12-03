@@ -167,4 +167,19 @@ await test("A workshop trap whose failed save restrains with no rounds holds unt
   assert.equal(has(caught.id, "restrained"), false);
 });
 
+await test("A workshop hazard under an SRD trap's, poison's or disease's name is refused with the reason, since the SRD's is always the one found.", async () => {
+  const { publishedNameProblem } = await import("../src/lib/homebrew/published-names.ts");
+  for (const name of ["Wyvern Poison", "poison needle", "Sewer Plague"]) {
+    assert.match(publishedNameProblem("hazard", name) ?? "", /name of its own/, `${name} was not refused in the editor`);
+  }
+  assert.equal(publishedNameProblem("hazard", "Grave Moss"), null);
+  world.signIn(world.owner);
+  const response = await homebrew.POST(new Request("http://test/", {
+    method: "POST",
+    body: JSON.stringify({ kind: "hazard", name: "Wyvern Poison", data: { desc: "", hazardKind: "poison", poison: { type: "injury", dc: 9, damage: "1d4", summary: "" } } }),
+  }));
+  assert.equal(response.status, 400, "the server saved a poison the SRD's Wyvern Poison would hide");
+  assert.match((await response.json()).error, /SRD/);
+});
+
 finish();
