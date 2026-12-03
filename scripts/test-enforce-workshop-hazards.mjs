@@ -294,4 +294,33 @@ await test("A workshop trap with no save and four rows of unsaved damage saves a
   assert.deepEqual(trapWithoutSave(saved).patch.conditionsAlways, ["prone"]);
 });
 
+await test("A workshop trap's failed save that blinds with no rounds blinds for a minute, and only a restraint or a grapple is a hold broken by a check.", async () => {
+  const { failureHolds, failureLapses, playableTrap } = await import("../src/lib/srd/trap-specs.ts");
+  const save = { ability: "dex", dc: 12, halfOnSave: false };
+  for (const condition of ["restrained", "grappled"]) {
+    assert.equal(failureHolds({ save, condition }), true, condition);
+  }
+  for (const condition of ["poisoned", "blinded", "frightened", "charmed", "paralyzed", "unconscious", "prone"]) {
+    assert.equal(failureHolds({ save, condition }), false, `${condition} became a Strength-check hold`);
+  }
+  assert.equal(failureLapses({ save, condition: "prone" }), false, "standing up ends prone");
+  assert.equal(playableTrap({ kind: "magic", trigger: "", save, condition: "frightened", summary: "" }).rounds, 10);
+  assert.equal(playableTrap({ kind: "magic", trigger: "", save, condition: "restrained", summary: "" }).rounds, undefined);
+  await brew("Blinding Dust", {
+    desc: "A cloud of grit.",
+    hazardKind: "trap",
+    trap: { kind: "mechanical", trigger: "opening the chest", save: { ability: "con", dc: 12, halfOnSave: false }, condition: "blinded", summary: "DC 12 Constitution save or blinded." },
+  });
+  const caught = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, abilities: { con: 10 } });
+  const sprung = await withDice([2], () => world.invoke("apply_hazard", { type: "trap", trap: "Blinding Dust", characterIds: [caught.id] }));
+  assert.equal(sprung.ok, true, sprung.error);
+  assert.equal(has(caught.id, "blinded"), true);
+  assert.match(JSON.stringify(sprung.result), /blinded for 1 minute/, JSON.stringify(sprung.result));
+  const { trapHoldOn } = await import("../src/lib/dm/trap-escape.ts");
+  assert.equal(trapHoldOn(world.campaign(), world.sheet(caught.id)), null, "a blinding became a Strength-check hold");
+  // The form shows the minute in the rounds field rather than leaving it empty.
+  const source = read("src/app/workshop/homebrew/HazardFields.tsx");
+  assert.match(source, /label=\{t\("For \(rounds\)"\)\} value=\{num\(block\.rounds, 0\) \|\| \(lapses \? TRAP_CONDITION_ROUNDS : ""\)\}/);
+});
+
 finish();

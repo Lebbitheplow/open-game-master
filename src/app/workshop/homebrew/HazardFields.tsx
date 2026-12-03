@@ -12,7 +12,7 @@ import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
-import { failureHolds } from "@/lib/srd/trap-specs";
+import { failureHolds, failureLapses, TRAP_CONDITION_ROUNDS } from "@/lib/srd/trap-specs";
 import { trapWithoutSave, withHazardKind, type Data } from "@/app/workshop/homebrew/draft";
 
 // A hazard: a trap apply_hazard springs by name, a poison or a disease the
@@ -81,10 +81,13 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
   const save = sub(block.save);
   const damage = sub(block.damage);
   const escape = sub(block.escape);
-  // A failure's condition with no rounds holds until broken free, as the
-  // server stores it (trap-specs.ts failureHolds), so its escape is asked
-  // for here too and not only for a hold on everyone caught.
-  const holds = failureHolds({ condition: save.ability && block.condition ? String(block.condition) : undefined, rounds: num(block.rounds, 0) || undefined });
+  // A failure's restraint with no rounds holds until broken free, and any
+  // other condition with none lasts a minute, as the table plays them
+  // (trap-specs.ts failureHolds, failureLapses), so the form asks for the
+  // hold's escape and shows the minute rather than an empty duration.
+  const failure = { condition: block.condition ? String(block.condition) : undefined, rounds: num(block.rounds, 0) || undefined, save: save.ability ? save : undefined, heldOnFail: block.heldOnFail === true };
+  const holds = failureHolds(failure) || Boolean(save.ability && block.condition && block.heldOnFail === true);
+  const lapses = failureLapses(failure);
   // Why the save could not be taken away: no room left among the four.
   const [full, setFull] = useState<"damage" | "condition" | null>(null);
   return (
@@ -140,7 +143,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
             {escape.ability ? <NumberField label={t("Escape DC")} value={num(escape.dc, 10)} min={1} max={30} onChange={(dc) => put({ escape: { ...escape, dc: dc === "" ? 10 : dc } })} /> : null}
           </>
         ) : null}
-        <NumberField label={t("For (rounds)")} value={num(block.rounds, 0) || ""} min={1} max={14400} onChange={(value) => put({ rounds: optional(value) })} hint={holds ? t("10 rounds a minute; empty until they break free.") : t("10 rounds a minute; empty until removed.")} />
+        <NumberField label={t("For (rounds)")} value={num(block.rounds, 0) || (lapses ? TRAP_CONDITION_ROUNDS : "")} min={1} max={14400} onChange={(value) => put({ rounds: optional(value) })} hint={holds ? t("10 rounds a minute; empty until they break free.") : lapses ? t("10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.") : t("10 rounds a minute; empty until removed.")} />
       </MechGroup>
     </>
   );
