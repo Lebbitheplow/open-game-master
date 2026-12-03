@@ -70,6 +70,12 @@ export function BuffGroup({ mech, setMech }: MechProps) {
       </div>
       <NumberField label={t("Temp HP")} value={tempHp.base === undefined ? "" : num(tempHp.base)} min={0} max={500} onChange={(base) => set({ tempHp: base === "" ? undefined : clean({ ...tempHp, base }) })} />
       <TextField label={t("Temp HP dice")} value={String(tempHp.dice ?? "")} onChange={(dice) => set({ tempHp: clean({ base: num(tempHp.base), ...tempHp, dice: dice || undefined }) })} placeholder="1d4" maxLength={40} />
+      {/* cast_buff adds this for each slot level above the spell's own
+          (cast-buff.ts); it had no field, so only a copy of a published
+          spell could carry it. */}
+      {tempHp.base !== undefined || tempHp.dice ? (
+        <NumberField label={t("Temp HP per slot level")} value={tempHp.perSlotLevel === undefined ? "" : num(tempHp.perSlotLevel)} min={0} max={100} onChange={(perSlotLevel) => set({ tempHp: clean({ base: num(tempHp.base), ...tempHp, perSlotLevel: perSlotLevel === "" ? undefined : perSlotLevel }) })} hint={t("Added for each slot level above the spell's own.")} />
+      ) : null}
       <NumberField label={t("Max HP up")} value={maxHp.base === undefined ? "" : num(maxHp.base)} min={0} max={500} onChange={(base) => set({ maxHp: base === "" ? undefined : clean({ ...maxHp, base }) })} hint={t("Aid: 5.")} />
       <NumberField label={t("More per slot level")} value={maxHp.perSlotLevel === undefined ? "" : num(maxHp.perSlotLevel)} min={0} max={100} onChange={(perSlotLevel) => set({ maxHp: maxHp.base === undefined ? undefined : clean({ ...maxHp, perSlotLevel: perSlotLevel === "" ? undefined : perSlotLevel }) })} />
     </MechGroup>
@@ -81,6 +87,12 @@ export function HealGroup({ mech, setMech }: MechProps) {
   const healing = sub(mech.healing);
   const revive = sub(mech.revive);
   const cures = sub(mech.cures);
+  // Only the heal tool reads healing, a pool, revival and hit points each
+  // turn, and it refuses any other spell (heal-spell.ts), so those fields
+  // are shown only for a spell that restores hit points. Ending conditions
+  // and spells (Lesser Restoration's buff, Dispel Magic's utility) stay for
+  // every kind that offers this group.
+  const heals = mech.resolution === "heal";
   const has = Boolean(mech.healing || mech.healPool || mech.revive || mech.cures || mech.dispel || mech.regainEachTurn || mech.maxHpDice);
   const summary = [
     healing.flat ? t("heals {amount}", { amount: num(healing.flat) as number }) : "",
@@ -90,18 +102,22 @@ export function HealGroup({ mech, setMech }: MechProps) {
     mech.dispel ? t("dispels") : "",
   ].filter(Boolean).join(", ");
   return (
-    <MechGroup title={t("Healing and restoring")} summary={summary || t("dice from the prose")} open={has}>
-      <NumberField label={t("Heals a flat")} value={healing.flat === undefined ? "" : num(healing.flat)} min={1} max={1000} onChange={(flat) => setMech({ healing: flat === "" ? undefined : clean({ ...healing, flat }) })} hint={t("Heal: 70.")} />
-      <NumberField label={t("More per slot level")} value={healing.perSlotLevel === undefined ? "" : num(healing.perSlotLevel)} min={0} max={100} onChange={(perSlotLevel) => setMech({ healing: healing.flat === undefined ? undefined : clean({ ...healing, perSlotLevel: perSlotLevel === "" ? undefined : perSlotLevel }) })} />
-      <NumberField label={t("Shared pool")} value={mech.healPool === undefined ? "" : num(mech.healPool)} min={1} max={2000} onChange={(healPool) => setMech({ healPool: healPool === "" ? undefined : healPool })} hint={t("Mass Heal: 700.")} />
-      <NumberField label={t("Regained each turn")} value={mech.regainEachTurn === undefined ? "" : num(mech.regainEachTurn)} min={1} max={100} onChange={(regainEachTurn) => setMech({ regainEachTurn: regainEachTurn === "" ? undefined : regainEachTurn })} />
-      <SelectField label={t("Revives the dead")} value={String(revive.hp ?? "")} options={[{ value: "", label: t("no", { context: "workshop.homebrew.hazard.no" }) }, { value: "one", label: t("with 1 hit point") }, { value: "all", label: t("with every hit point") }]} onChange={(hp) => setMech({ revive: hp ? clean({ withinMinutes: 1, ...revive, hp }) : undefined })} />
-      {revive.hp ? (
-        <NumberField label={t("Dead no longer than (minutes)")} value={num(revive.withinMinutes, 1)} min={1} max={200000000} onChange={(withinMinutes) => setMech({ revive: clean({ ...revive, withinMinutes: withinMinutes === "" ? 1 : withinMinutes }) })} hint={t("Revivify 1, Raise Dead 14400 (10 days).")} />
+    <MechGroup title={heals ? t("Healing and restoring") : t("What it ends")} summary={summary || (heals ? t("dice from the prose") : t("nothing more"))} open={has}>
+      {heals ? (
+        <>
+          <NumberField label={t("Heals a flat")} value={healing.flat === undefined ? "" : num(healing.flat)} min={1} max={1000} onChange={(flat) => setMech({ healing: flat === "" ? undefined : clean({ ...healing, flat }) })} hint={t("Heal: 70.")} />
+          <NumberField label={t("More per slot level")} value={healing.perSlotLevel === undefined ? "" : num(healing.perSlotLevel)} min={0} max={100} onChange={(perSlotLevel) => setMech({ healing: healing.flat === undefined ? undefined : clean({ ...healing, perSlotLevel: perSlotLevel === "" ? undefined : perSlotLevel }) })} />
+          <NumberField label={t("Shared pool")} value={mech.healPool === undefined ? "" : num(mech.healPool)} min={1} max={2000} onChange={(healPool) => setMech({ healPool: healPool === "" ? undefined : healPool })} hint={t("Mass Heal: 700.")} />
+          <NumberField label={t("Regained each turn")} value={mech.regainEachTurn === undefined ? "" : num(mech.regainEachTurn)} min={1} max={100} onChange={(regainEachTurn) => setMech({ regainEachTurn: regainEachTurn === "" ? undefined : regainEachTurn })} />
+          <SelectField label={t("Revives the dead")} value={String(revive.hp ?? "")} options={[{ value: "", label: t("no", { context: "workshop.homebrew.hazard.no" }) }, { value: "one", label: t("with 1 hit point") }, { value: "all", label: t("with every hit point") }]} onChange={(hp) => setMech({ revive: hp ? clean({ withinMinutes: 1, ...revive, hp }) : undefined })} />
+          {revive.hp ? (
+            <NumberField label={t("Dead no longer than (minutes)")} value={num(revive.withinMinutes, 1)} min={1} max={200000000} onChange={(withinMinutes) => setMech({ revive: clean({ ...revive, withinMinutes: withinMinutes === "" ? 1 : withinMinutes }) })} hint={t("Revivify 1, Raise Dead 14400 (10 days).")} />
+          ) : null}
+        </>
       ) : null}
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1">
         <CheckField label={t("Ends spells (dispel)")} checked={mech.dispel === true} onChange={(on) => setMech({ dispel: on || undefined })} />
-        <CheckField label={t("No modifier on the healing")} checked={mech.healNoModifier === true} onChange={(on) => setMech({ healNoModifier: on || undefined })} />
+        {heals ? <CheckField label={t("No modifier on the healing")} checked={mech.healNoModifier === true} onChange={(on) => setMech({ healNoModifier: on || undefined })} /> : null}
         <CheckField label={t("Ends every one listed")} checked={cures.all === true} onChange={(all) => setMech({ cures: list(cures.conditions).length ? clean({ ...cures, all: all || undefined }) : undefined })} />
       </div>
       <div className="col-span-2 sm:col-span-4">
@@ -115,7 +131,7 @@ export function HealGroup({ mech, setMech }: MechProps) {
 export function AuraGroup({ mech, setMech }: MechProps) {
   const t = useT();
   const aura = sub(mech.aura);
-  const set = (patch: Mech) => setMech({ aura: clean({ radiusFeet: 15, save: "wis", dice: "3d8", baseLevel: num(mech.level, 3), type: "radiant", halfOnSave: true, ...aura, ...patch }) });
+  const set = (patch: Mech) => setMech({ aura: clean({ radiusFeet: 15, save: "wis", dice: "3d8", type: "radiant", halfOnSave: true, ...aura, ...patch, baseLevel: num(mech.level, 3) }) });
   return (
     <MechGroup title={t("An aura around the caster")} summary={aura.dice ? `${num(aura.radiusFeet)} ft, ${String(aura.dice)} ${String(aura.type ?? "")}` : t("none", { context: "workshop.homebrew.hazard.none" })} open={Boolean(mech.aura)}>
       <div className="col-span-2 flex items-end pb-1">

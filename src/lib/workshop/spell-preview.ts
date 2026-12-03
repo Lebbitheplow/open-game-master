@@ -13,8 +13,9 @@ type Data = Record<string, unknown>;
 // words and the block disagree (the block wins; the words are for players).
 export function effectiveSpellPreview(data: Data): { line: string; conflicts: string[] } {
   const desc = String(data.desc ?? "");
-  const mech = normalizeSpellMech(data.mech);
   const level = typeof data.level === "number" ? data.level : 1;
+  // The block at the spell's level, as the save stores it (gear.ts).
+  const mech = normalizeSpellMech(data.mech, level);
   const read = { dice: baseDamageDice(desc), heal: baseHealingDice(desc), save: saveAbilityFor(desc), half: halfOnSaveFor(desc), type: damageTypeFor(desc) };
   const rolled = mechSpellDamage({
     spell: String(data.runsAs ?? ""),
@@ -33,6 +34,9 @@ export function effectiveSpellPreview(data: Data): { line: string; conflicts: st
   const parts: string[] = [];
   if (mech?.noDamage || mech?.resolution === "utility" || mech?.resolution === "summon") {
     parts.push("rolls no damage (the block says so)");
+  } else if (heals && mech?.healing) {
+    // The number the heal tool lands, with no modifier (heal-spell.ts).
+    parts.push(`heals ${mech.healing.flat}${mech.healing.perSlotLevel ? `, +${mech.healing.perSlotLevel} per slot level above` : ""} (from the block's number)`);
   } else if (heals) {
     parts.push(`heals ${read.heal ?? "what the block says"}`);
   } else if (dice) {

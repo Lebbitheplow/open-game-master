@@ -37,7 +37,7 @@ import { HIT_ANSWER_COUNTERS } from "@/lib/dm/reaction-kinds";
 import { reactionSpending, TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 import { isMeleeSpellAttack } from "@/lib/srd/melee-spell";
-import { bundledSpellFacts, bundledSpellSchool, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
+import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
 import { counterCost, counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { inFightOf, polymorphChoice, wildShapeChoice } from "@/lib/battlemap/hand-counters";
@@ -199,12 +199,13 @@ export function spellChoice(mech: SpellMech, t: T = enT): HandChoice | undefined
   return undefined;
 }
 
+// The cast guard's own reading of the casting time (spell-facts.ts
+// castingTimeFrom): a homebrew spell whose time reads "Action" or "an action"
+// was castable and had no card. Minutes and hours do not fit in a turn, so
+// such a spell stays off the hand.
 export function castingCost(castingTime: string): HandCost | null {
-  const text = castingTime.toLowerCase();
-  if (text.includes("bonus")) return "bonus";
-  if (text.includes("reaction")) return "reaction";
-  // Minutes and hours do not fit in a turn, so the spell stays off the hand.
-  return /^1 action\b/.test(text.trim()) || text.trim() === "" ? "action" : null;
+  const time = castingTimeFrom(castingTime);
+  return typeof time === "number" ? null : time;
 }
 
 // How many darts, rays, beams or creatures one casting holds at this slot
@@ -309,7 +310,14 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   });
   let damage: string | null = beam ?? (mech.resolution === "heal" || mech.resolution === "buff" ? null : rolled?.dice ?? null);
   let heals = false;
-  if (mech.resolution === "heal") {
+  if (mech.resolution === "heal" && mech.healing) {
+    // Healing that is a number (Heal's 70, +10 a slot level above), landed
+    // as it stands, with no modifier and nothing a feature adds, as the heal
+    // tool lands it (heal-spell.ts). The card read dice from the words only,
+    // and showed none for a spell the DM gave a number.
+    heals = true;
+    damage = String(mech.healing.flat + (mech.healing.perSlotLevel ?? 0) * Math.max(0, (castLevel ?? fact.level) - fact.level));
+  } else if (mech.resolution === "heal") {
     // upcastDamage reads a healing step too, so a higher slot heals more.
     const healing = scaled?.dice ?? baseHealingDice(fact.desc);
     heals = true;

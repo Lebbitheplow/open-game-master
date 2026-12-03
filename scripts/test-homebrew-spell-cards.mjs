@@ -1,0 +1,144 @@
+// A spell written in the workshop plays from the Hand as the cast tools
+// resolve it, and its editor shows only the fields something reads. Each
+// case is one the workshop got wrong: a heal card that ignored the healing
+// the DM gave as a number, a cantrip whose authored dice never grew with the
+// caster, a casting time written "Action" that dropped the card while the
+// cast guard allowed the spell, healing fields offered for a buff that the
+// heal tool refuses, and a condition that could not be cleared by its name.
+import assert from "node:assert/strict";
+import { register } from "node:module";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+register("./lib/register-jsx.mjs", import.meta.url);
+
+const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+const { mechSpellDamage } = await import("../src/lib/srd/spell-dice.ts");
+const { effectiveSpellPreview } = await import("../src/lib/workshop/spell-preview.ts");
+const { SpellMechFields } = await import("../src/app/workshop/homebrew/SpellMechFields.tsx");
+const { namedOrNone } = await import("../src/app/workshop/homebrew/MechGroup.tsx");
+const { textKey } = await import("../src/lib/language/text-logic.ts");
+
+let passed = 0;
+function test(name, fn) {
+  try {
+    fn();
+  } catch (error) {
+    console.error(`FAIL: ${name}`);
+    throw error;
+  }
+  passed += 1;
+}
+
+function sheet(overrides = {}) {
+  return {
+    id: "s1", campaignId: "c1", userId: "u1", libraryCharacterId: null,
+    name: "Mira", race: "human", class: "cleric", subclass: "", background: "", alignment: "", gender: "",
+    level: 5, xp: 0,
+    abilities: { str: 8, dex: 14, con: 14, int: 12, wis: 18, cha: 14 },
+    maxHp: 30, currentHp: 30, tempHp: 0, ac: 12, acOverride: false, speed: 30,
+    hitDice: { die: "d8", total: 5, spent: 0 }, classes: [], hitDicePools: null,
+    proficiencies: { saves: ["wis", "cha"], skills: [], expertise: [], languages: [], tools: [], armor: [], weapons: ["simple"] },
+    equipment: [], gold: 0, copper: 0, feats: [], features: [],
+    spellcasting: {
+      ability: "wis",
+      slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 0 }, 3: { max: 2, used: 0 } },
+      prepared: [],
+      known: [],
+      cantrips: [],
+    },
+    conditions: [], conditionMeta: {}, resources: {}, wildShape: null, pets: [], exhaustion: 0,
+    deathSaves: null, concentratingOn: null, portrait: null, notes: "", backstory: "",
+    isCompanion: false, companionKind: null, personality: "", createdAt: "", updatedAt: "",
+    ...overrides,
+  };
+}
+
+// A workshop spell as the Hand's lookup hands it over (HandSpells.tsx toFact).
+function fact(fields) {
+  return { level: 1, school: "evocation", castingTime: "1 action", range: "60 feet", desc: "", higherLevel: "", concentration: false, ...fields };
+}
+
+function cardOf(name, spellFact, overrides = {}) {
+  const spells = spellFact.level === 0 ? { cantrips: [name], prepared: [] } : { prepared: [name], cantrips: [] };
+  const { spellcasting = {}, ...rest } = overrides;
+  const hero = sheet(rest);
+  hero.spellcasting = { ...hero.spellcasting, ...spells, ...spellcasting };
+  return deriveHand(hero, FRESH_TURN, { spells: { [textKey(name)]: spellFact } }).find((entry) => entry.name === name);
+}
+
+test("A heal spell the DM gave a number heals that number on its card, more from a higher slot, with no modifier.", () => {
+  const mend = fact({ level: 2, desc: "A creature you touch is mended.", mech: { resolution: "heal", healing: { flat: 20, perSlotLevel: 5 } } });
+  const card = cardOf("Stitchlight", mend);
+  assert.ok(card, "no card for the heal spell");
+  assert.equal(card.damage, "20", `the card reads "${card.damage}"`);
+  // From a 3rd level slot (the 2nd level slots spent): one level above.
+  const upcast = cardOf("Stitchlight", mend, { spellcasting: { slots: { 1: { max: 4, used: 0 }, 2: { max: 3, used: 3 }, 3: { max: 2, used: 0 } } } });
+  assert.equal(upcast.damage, "25");
+});
+
+test("The workshop preview says the number a heal block heals, and what a slot above adds.", () => {
+  const { line } = effectiveSpellPreview({ desc: "A creature you touch is mended.", level: 2, mech: { resolution: "heal", healing: { flat: 20, perSlotLevel: 5 } } });
+  assert.match(line, /^heals 20, \+5 per slot level above/);
+});
+
+test("A cantrip's authored dice grow at 5th, 11th and 17th level, as one read from its words does.", () => {
+  const mech = { resolution: "attack", attack: "ranged", damageType: "cold", dice: { base: "1d8", baseLevel: 0 } };
+  const at = (casterLevel) => mechSpellDamage({ spell: "Frost Flick", mech, spellLevel: 0, casterLevel, desc: "", higherLevel: "" })?.dice;
+  assert.deepEqual([at(1), at(4), at(5), at(11), at(17)], ["1d8", "1d8", "2d8", "3d8", "4d8"]);
+  const twoDice = { ...mech, dice: { base: "1d6+1d4", baseLevel: 0 } };
+  assert.equal(mechSpellDamage({ spell: "x", mech: twoDice, spellLevel: 0, casterLevel: 11, desc: "", higherLevel: "" })?.dice, "3d6+3d4");
+  // Eldritch Blast's kind grows by beams, not dice.
+  const beams = { ...mech, dice: { base: "1d10", baseLevel: 0 }, attacks: { count: 1, byCasterLevel: true } };
+  assert.equal(mechSpellDamage({ spell: "x", mech: beams, spellLevel: 0, casterLevel: 11, desc: "", higherLevel: "" })?.dice, "1d10");
+  assert.match(cardOf("Frost Flick", fact({ level: 0, mech })).damage ?? "", /^2d8/, "the card of a 5th level caster");
+});
+
+test("A casting time the cast guard reads as an action deals a card, whatever its spelling; minutes and hours deal none.", () => {
+  const mech = { resolution: "attack", attack: "ranged", damageType: "cold", dice: { base: "2d8", baseLevel: 1 } };
+  for (const castingTime of ["Action", "an action", "1 Action", "1 action"]) {
+    assert.ok(cardOf("Frost Lance", fact({ castingTime, mech })), `"${castingTime}" dealt no card`);
+  }
+  assert.equal(cardOf("Frost Lance", fact({ castingTime: "1 bonus action", mech })).cost, "bonus");
+  for (const castingTime of ["1 minute", "10 minutes", "8 hours"]) {
+    assert.equal(cardOf("Frost Lance", fact({ castingTime, mech })), undefined, `"${castingTime}" dealt a card`);
+  }
+});
+
+const editor = (data) => renderToStaticMarkup(createElement(SpellMechFields, { data, onChange: () => {} }));
+
+test("The editor offers no slot upcast for a cantrip's dice, and says they grow with the caster.", () => {
+  const dice = { resolution: "attack", dice: { base: "1d8", baseLevel: 0 } };
+  const cantrip = editor({ level: 0, mech: dice });
+  assert.doesNotMatch(cantrip, /Per slot level above/);
+  assert.match(cantrip, /They grow at 5th, 11th and 17th level/);
+  assert.match(editor({ level: 1, mech: { ...dice, dice: { base: "1d8", baseLevel: 1 } } }), /Per slot level above/);
+});
+
+test("Healing, a pool, revival and hit points each turn are offered for a heal spell only; ending conditions for a buff too.", () => {
+  // Each group opens on what it already holds.
+  const heal = editor({ level: 1, mech: { resolution: "heal", healing: { flat: 10 } } });
+  for (const label of ["Heals a flat", "Shared pool", "Regained each turn", "Revives the dead", "No modifier on the healing"]) {
+    assert.match(heal, new RegExp(label), `a heal spell lacks "${label}"`);
+  }
+  const buff = editor({ level: 1, mech: { resolution: "buff", buff: { condition: "warded", target: "self", rounds: 10 }, cures: { conditions: ["poisoned"] } } });
+  for (const label of ["Heals a flat", "Shared pool", "Regained each turn", "Revives the dead", "No modifier on the healing"]) {
+    assert.doesNotMatch(buff, new RegExp(label), `a buff offers "${label}", which nothing reads`);
+  }
+  assert.match(buff, /Ends on the target/);
+  assert.match(editor({ level: 3, mech: { resolution: "utility", dispel: true } }), /Ends spells \(dispel\)/);
+});
+
+test("A buff's temporary hit points take a number per slot level above, which cast_buff adds.", () => {
+  const buff = (tempHp) => editor({ level: 1, mech: { resolution: "buff", buff: { condition: "warded", target: "self", rounds: 10, ...(tempHp ? { tempHp } : {}) } } });
+  assert.match(buff({ base: 5 }), /Temp HP per slot level/);
+  assert.doesNotMatch(buff(null), /Temp HP per slot level/, "shown before there are temporary hit points to scale");
+});
+
+test("Clearing a condition's name clears the condition, so the spell still saves.", () => {
+  assert.equal(namedOrNone({ name: "restrained", rounds: 10 }, { name: undefined }), undefined);
+  assert.deepEqual(namedOrNone({ name: "restrained" }, { rounds: 10 }), { name: "restrained", rounds: 10 });
+  assert.deepEqual(namedOrNone({}, { name: "prone" }), { name: "prone" });
+});
+
+console.log(`test-homebrew-spell-cards: ${passed} passed`);
