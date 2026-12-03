@@ -370,7 +370,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   }
   // A spell attack carries what pc_attack adds to any attack its caster
   // makes (hand-attack-lines.ts): Bless's die on the roll, Hex's on the hit.
-  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, facts?.range.kind), options.board?.attackAura) : null;
+  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, facts?.range.kind, fact.mech?.attack), options.board?.attackAura) : null;
   if (struck?.onHit && damage) damage = `${damage}${struck.onHit}`;
   const dice = heals
     ? damage ? t("heals {dice}", { dice: damage }) : t("heals")
@@ -447,7 +447,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const hushed = Boolean(options.board?.silence && components.facts?.verbal);
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
-  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, facts?.range.kind);
+  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, facts?.range.kind, fact.mech?.attack);
   if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null

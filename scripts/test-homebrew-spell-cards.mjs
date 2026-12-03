@@ -156,4 +156,12 @@ test("A workshop copy that runs as Shield comes up when an attack hits, under it
   assert.match(fan?.disabled ?? "", /comes up when an attack hits you/);
 });
 
+test("A workshop spell attack set to melee (touch) is a melee spell attack on its card, whatever range its text gives.", () => {
+  const mech = { resolution: "attack", attack: "melee", damageType: "necrotic", dice: { base: "3d6", baseLevel: 1 } };
+  const card = cardOf("Grave Grip", fact({ range: "60 feet", mech }));
+  assert.match(JSON.stringify(card), /Melee spell attack: a creature beside you/);
+  const ranged = cardOf("Grave Grip", fact({ range: "60 feet", mech: { ...mech, attack: "ranged" } }));
+  assert.doesNotMatch(JSON.stringify(ranged), /Melee spell attack/);
+});
+
 console.log(`test-homebrew-spell-cards: ${passed} passed`);

@@ -300,7 +300,7 @@ export function buildAttackProfile(
     // A melee spell attack (a touch) is a melee attack: it reaches only the
     // creature beside the caster, and the rules for ranged attacks do not
     // apply to it.
-    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range.kind);
+    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range.kind, facts?.homebrew ? resolvedMech?.mech.attack : undefined);
     // The spell's row, where the content knows the spell, named as it was
     // cast: a spell answers to more names than its row's own (the bundled
     // data keeps "Acid Arrow" as "Melf's Acid Arrow", a content pack the

@@ -10,7 +10,8 @@
 import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { caster, closeTables, enemyOf, FIGHTER, table } from "./lib/enforce-spell-kit.mjs";
+import { caster, closeTables, enemyOf, field, FIGHTER, table } from "./lib/enforce-spell-kit.mjs";
+import { layMap } from "./lib/enforce-spells.mjs";
 
 const { test, finish } = suite("test-enforce-workshop-spells");
 const { spellMechanicsFor } = await import("../src/lib/content/index.ts");
@@ -183,6 +184,35 @@ await test("A feat that asks for an attack cantrip offers the DM's cantrip whose
   createHomebrew(world.owner.id, { kind: "spell", name: "Frost Flick", data: { ...FROST_LANCE, level: 0 } });
   const offered = searchSpells({ q: "Frost Flick", userIds: [world.owner.id], level: 0, exactLevel: true, attack: true, limit: 10 });
   assert.ok(offered.some((entry) => entry.name === "Frost Flick"), "the attack cantrip was not offered");
+});
+
+await test("A player's spell attack the DM set to melee (touch) reaches only a creature beside them.", async () => {
+  const { world, wizard, enemies: [goblin] } = await playerTable(["Grave Grip"]);
+  assert.equal((await brew(world, "Grave Grip", { ...FROST_LANCE, mech: { ...FROST_LANCE.mech, attack: "melee" } })).status, 201);
+  const fighter = world.sheets().find((entry) => entry.id !== wizard.id);
+  // Thirty feet apart: well inside the text's 60 feet, out of a touch's reach.
+  await layMap(world, field(20), { [wizard.id]: { x: 2, y: 2 }, [goblin.id]: { x: 8, y: 2 }, [fighter.id]: { x: 15, y: 4 } });
+  const far = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Grave Grip", level: 1 });
+  assert.match(String(far.error ?? far.result?.error ?? ""), /reach|feet|beside|range/i, `a touch reached 30 feet: ${JSON.stringify(far)}`);
+  await layMap(world, field(20), { [wizard.id]: { x: 2, y: 2 }, [goblin.id]: { x: 3, y: 2 }, [fighter.id]: { x: 15, y: 4 } });
+  const near = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Grave Grip", level: 1 });
+  assert.equal(near.ok, true, near.error ?? near.result?.error);
+});
+
+await test("The Hand's lookup of a spell already on a sheet finds the DM's archived homebrew spell, which still casts.", async () => {
+  const { world } = await table([caster("wizard", "int", [])]);
+  const made = await brew(world, "Frost Lance", FROST_LANCE);
+  assert.equal(made.status, 201);
+  const { archiveHomebrew } = await import("../src/lib/db/homebrew.ts");
+  assert.equal(archiveHomebrew(world.owner.id, made.json.entry.id), true);
+  const route = await world.route("content/[kind]");
+  world.signIn(world.owner);
+  const ask = (extra) => call(route, "GET", undefined, { kind: "spells" }, `http://test/api/content/spells?q=Frost%20Lance&limit=8&campaign=${world.campaignId}${extra}`);
+  const held = await ask("&held=1");
+  assert.equal(held.status, 200, JSON.stringify(held.json));
+  assert.ok(held.json.results.some((row) => row.name === "Frost Lance"), "the archived spell on a sheet has no card");
+  const picker = await ask("");
+  assert.ok(!picker.json.results.some((row) => row.name === "Frost Lance"), "an archived spell is offered to new pickers");
 });
 
 await closeTables();
