@@ -724,7 +724,7 @@
     "app/workshop/homebrew/ClassFields.tsx#toLowerCase": [["key",2,"tool and weapon names as the sheet keeps them"]],
     "app/workshop/homebrew/ClassFields.tsx#toUpperCase": [["display",1,"a class id or list name capitalized for its label"]],
     "app/workshop/homebrew/CopySource.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/workshop/homebrew/HazardFields.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/homebrew/HazardFields.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HazardFields.tsx#str-list": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HazardFields.tsx#toUpperCase": [
       [

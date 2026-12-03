@@ -166,7 +166,12 @@ export function failureHolds(trap: Pick<TrapSpec, "condition" | "rounds">): bool
   return Boolean(trap.condition?.trim()) && !isConditionNamed(trap.condition ?? "", "prone") && !trap.rounds;
 }
 
-// The trap with that hold written down, for a block stored before it was.
-export function withFailureHold<T extends TrapSpec>(trap: T): T {
-  return failureHolds(trap) && !trap.heldOnFail ? { ...trap, heldOnFail: true } : trap;
+// A workshop trap as the engine plays it: a failure's hold written down
+// (above), and damage set with no save to halve it dealt to everyone it
+// catches, as its unsaved hit is. With no save, trap-run.ts and
+// enemy-trap.ts stopped before the save's damage, so a trap whose form said
+// "Save: none" and 2d10 piercing dealt nothing, and the form hid the dice.
+export function playableTrap<T extends TrapSpec>(trap: T): T {
+  const held = failureHolds(trap) && !trap.heldOnFail ? { ...trap, heldOnFail: true as const } : trap;
+  return !held.save && held.damage ? { ...held, hit: [...(held.hit ?? []), held.damage], damage: undefined } : held;
 }

@@ -5,10 +5,13 @@
 // any poison or disease the book does not list, so a DM's "Marsh Fever" or
 // "Nightshade" was narration with no numbers behind it.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-enforce-workshop-hazards");
+// Line endings as git wrote them: a Windows checkout reads CRLF.
+const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const { hazardCatalog } = await import("../src/lib/workshop/hazard-catalog.ts");
 const { draftFromCatalog } = await import("../src/app/workshop/homebrew/draft.ts");
 
@@ -211,6 +214,27 @@ await test("A workshop trap renamed after it was set on a board is still the tra
   const zones = map().spellZones.filter((zone) => /blade/i.test(zone.spell));
   assert.deepEqual(zones.map((zone) => zone.spell), ["Reaping Blade"], "the set trap still names the old trap");
   assert.ok(trapAt(zones[0].spell, world.campaignId), "the set trap's name finds no trap");
+});
+
+await test("A workshop trap with no save deals the damage its form holds to everyone it catches, where it dealt nothing.", async () => {
+  await brew("Falling Blades", {
+    desc: "Blades drop from the ceiling.",
+    hazardKind: "trap",
+    trap: { kind: "mechanical", trigger: "opening the door", damage: { dice: "2d6", type: "slashing" }, summary: "2d6 slashing to whoever opens the door." },
+  });
+  const struck = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const out = await withDice([4, 5], () => world.invoke("apply_hazard", { type: "trap", trap: "Falling Blades", characterIds: [struck.id] }));
+  assert.equal(out.ok, true, out.error ?? out.result?.error);
+  assert.equal(world.sheet(struck.id).currentHp, 40 - 9, "the trap's damage with no save was never dealt");
+});
+
+await test("The hazard form says which of its fields are notes for the GM, since the table reads none of them.", () => {
+  const source = read("src/app/workshop/homebrew/HazardFields.tsx");
+  for (const field of ["Trigger", "Disarmed by", "Price (gp)"]) {
+    const at = source.indexOf(`label={t("${field}")}`);
+    assert.ok(at >= 0, field);
+    assert.match(source.slice(at, source.indexOf("/>", at)), /hint=\{t\("(?:For the GM|A note for the GM)/, `${field} is not labelled as a note for the GM`);
+  }
 });
 
 finish();

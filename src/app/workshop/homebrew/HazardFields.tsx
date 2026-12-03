@@ -38,6 +38,21 @@ const KINDS = [
   { value: "disease", label: "Disease" },
 ];
 const optional = (value: number | "") => (value === "" ? undefined : value);
+// A trap's save taken away: its damage is then damage nobody saves against
+// and its failure's condition one on everyone caught, moved where the form
+// shows them, rather than hidden under a save that is gone and never dealt.
+const withoutSave = (block: Mech): Mech => {
+  const damage = sub(block.damage);
+  const hits = Array.isArray(block.hit) ? (block.hit as Mech[]) : [];
+  const always = list(block.conditionsAlways);
+  return {
+    save: undefined,
+    damage: undefined,
+    condition: undefined,
+    ...(damage.dice ? { hit: [...hits, { dice: damage.dice, type: damage.type ?? "piercing" }].slice(0, 4) } : {}),
+    ...(block.condition && !always.includes(String(block.condition)) ? { conditionsAlways: [...always, String(block.condition)].slice(0, 4) } : {}),
+  };
+};
 // A block with its emptied fields dropped, so the stored row stays clean.
 const tidy = (block: Mech): Mech => Object.fromEntries(Object.entries(block).filter(([, value]) => value !== undefined && !(Array.isArray(value) && !value.length)));
 
@@ -89,12 +104,12 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
       <MechGroup title={t("How it works")} summary={String(block.trigger ?? "") || t("its trigger")} open>
         <SelectField label={t("Kind")} value={String(block.kind ?? "mechanical")} options={[{ value: "mechanical", label: t("mechanical") }, { value: "magic", label: t("magic") }]} onChange={(kind) => put({ kind })} />
         <div className="col-span-2 sm:col-span-3">
-          <TextField label={t("Trigger")} value={String(block.trigger ?? "")} onChange={(trigger) => put({ trigger })} placeholder="a pressure plate under the third flagstone" maxLength={200} />
+          <TextField label={t("Trigger")} value={String(block.trigger ?? "")} onChange={(trigger) => put({ trigger })} placeholder="a pressure plate under the third flagstone" maxLength={200} hint={t("For the GM's narration: the GM springs it when this happens.")} />
         </div>
         <NumberField label={t("Spot DC")} value={num(spot.dc, 0) || ""} min={1} max={30} onChange={(dc) => put({ spot: dc === "" ? undefined : { dc, skill: String(spot.skill ?? "perception") } })} />
-        <SelectField label={t("Spotted with")} value={String(spot.skill ?? "perception")} options={["perception", "investigation", "arcana"].map((value) => ({ value, label: value }))} onChange={(skill) => put({ spot: { dc: num(spot.dc, 10), skill } })} />
+        <SelectField label={t("Spotted with")} value={String(spot.skill ?? "perception")} options={["perception", "investigation", "arcana"].map((value) => ({ value, label: value }))} onChange={(skill) => put({ spot: { dc: num(spot.dc, 10), skill } })} hint={spot.skill === "arcana" ? t("A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.") : undefined} />
         <NumberField label={t("Disarm DC")} value={num(disarm.dc, 0) || ""} min={1} max={30} onChange={(dc) => put({ disarm: dc === "" ? undefined : { dc, how: String(disarm.how ?? "thieves' tools") } })} />
-        <TextField label={t("Disarmed by")} value={String(disarm.how ?? "")} onChange={(how) => put({ disarm: { dc: num(disarm.dc, 15), how } })} placeholder="thieves' tools" maxLength={200} />
+        <TextField label={t("Disarmed by")} value={String(disarm.how ?? "")} onChange={(how) => put({ disarm: { dc: num(disarm.dc, 15), how } })} placeholder="thieves' tools" maxLength={200} hint={t("A note for the GM, who asks for the check: the table rolls no disarm by itself.")} />
       </MechGroup>
       <MechGroup title={t("What it does")} summary={[save.dc ? `DC ${num(save.dc)} ${String(save.ability ?? "").toUpperCase()}` : "", damage.dice ? `${String(damage.dice)} ${String(damage.type ?? "")}` : "", block.condition ? String(block.condition) : ""].filter(Boolean).join(", ") || t("nothing yet")} open>
         <NumberField label={t("Attack bonus")} value={block.attackBonus === undefined ? "" : num(block.attackBonus)} min={-5} max={20} onChange={(value) => put({ attackBonus: optional(value), ...(value === "" ? { volley: undefined } : {}) })} hint={t("Empty: no attack roll.")} />
@@ -103,7 +118,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
         ) : null}
         <NumberField label={t("Fall (ft)")} value={num(block.fallFeet, 0) || ""} min={0} max={500} step={5} onChange={(value) => put({ fallFeet: optional(value) || undefined })} />
         <DamageParts title={t("Damage nobody saves against")} parts={Array.isArray(block.hit) ? (block.hit as Mech[]) : []} onChange={(hit) => put({ hit: hit.length ? hit : undefined })} />
-        <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(save.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => put({ save: ability ? { ability, dc: num(save.dc, 13), halfOnSave: save.halfOnSave !== false } : undefined })} />
+        <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(save.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => put(ability ? { save: { ability, dc: num(save.dc, 13), halfOnSave: save.halfOnSave !== false } } : withoutSave(block))} />
         {save.ability ? (
           <>
             <NumberField label={t("Save DC")} value={num(save.dc, 13)} min={1} max={30} onChange={(dc) => put({ save: { ...save, dc: dc === "" ? 13 : dc } })} />
@@ -166,7 +181,7 @@ function PoisonBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }
         </>
       ) : null}
       <SelectField label={t("Waits for midnight")} value={block.atMidnight ? "yes" : "no"} options={[{ value: "no", label: t("no", { context: "workshop.homebrew.hazard.no" }) }, { value: "yes", label: t("yes") }]} onChange={(value) => put({ atMidnight: value === "yes" || undefined })} />
-      <NumberField label={t("Price (gp)")} value={num(block.priceGp, 0)} min={0} max={100000} onChange={(priceGp) => put({ priceGp: priceGp === "" ? 0 : priceGp })} />
+      <NumberField label={t("Price (gp)")} value={num(block.priceGp, 0)} min={0} max={100000} onChange={(priceGp) => put({ priceGp: priceGp === "" ? 0 : priceGp })} hint={t("A note for the GM: no shop stocks it and nothing charges it.")} />
     </MechGroup>
   );
 }

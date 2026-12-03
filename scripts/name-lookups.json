@@ -869,6 +869,7 @@
     "app/workshop/homebrew/CopySource.tsx#keyed": [["authoring",5,"workshop authoring; every site read"]],
     "app/workshop/homebrew/CopySource.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/HazardFields.tsx#keyed": [["authoring",1,"workshop authoring; every site read"]],
+    "app/workshop/homebrew/HazardFields.tsx#whole": [["authoring",1,"workshop authoring: a condition picked from the form's own list, already on the trap"]],
     "app/workshop/homebrew/HomebrewIcon.tsx#keyed": [["authoring",4,"workshop authoring; every site read"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#bypass": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#fallback": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
