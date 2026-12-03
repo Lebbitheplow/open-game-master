@@ -6,7 +6,7 @@ import { CONDITIONS } from "@/lib/bestiary/kit";
 import type { MonsterAbility } from "@/lib/dm/monster-abilities";
 import { useT } from "@/lib/locale";
 import { ChipList } from "@/app/workshop/plugin/fields";
-import { Field, OptionalStepper } from "@/app/workshop/kit";
+import { Field, FieldLabel, OptionalStepper } from "@/app/workshop/kit";
 
 // The rest of what the engine runs for an ability (src/lib/dm/enemy-casting.ts,
 // save-effect.ts), behind one "More" so a breath weapon's row stays three
@@ -117,7 +117,7 @@ export function AbilityMore({
         {ability.condition ? (
           <>
             <div className="min-w-48 flex-1 space-y-1">
-              <span className="text-[11px] text-stone-400">{t("Also lays")}</span>
+              <FieldLabel>{t("Also lays")}</FieldLabel>
               <ChipList items={ability.also ?? []} onChange={(also) => set({ also: also.length ? also : undefined })} options={CONDITIONS} prompt={t("Add a condition")} max={4} />
             </div>
             <Field label={t("Damage ends it")}>

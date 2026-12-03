@@ -90,6 +90,9 @@ export function EncounterForm({
         aria-label={t("Battlefield")}
         className={field}
       />
+      {/* The box stops taking letters at the cap; say so, or it reads as a
+          stuck keyboard. */}
+      {value.battlefield.length >= TEMPLATE_HINT_MAX ? <p role="status" className="text-[11px] text-amber-400">{t("Up to {max} characters.", { max: TEMPLATE_HINT_MAX })}</p> : null}
       <Field label={t("Kind of ground")}>
         <Select
           label={t("Kind of ground")}
@@ -132,6 +135,7 @@ export function EncounterForm({
           className={field}
         />
       </DictateField>
+      {value.notes.length >= TEMPLATE_NOTES_MAX ? <p role="status" className="text-[11px] text-amber-400">{t("Up to {max} characters.", { max: TEMPLATE_NOTES_MAX })}</p> : null}
       <button
         type="button"
         disabled={busy || !value.name.trim() || !value.enemies.trim()}

@@ -138,7 +138,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
               value={String(escape.ability ?? "")}
               options={[{ value: "", label: t("STR vs the save DC") }, { value: "str", label: t("a STR check") }, { value: "dex", label: t("a DEX check") }]}
               onChange={(ability) => put({ escape: ability ? { ability, dc: num(escape.dc, num(save.dc, 10)) } : undefined })}
-              hint={t("take_action escape rolls it; a falling net is DC 10 STR.")}
+              hint={t("What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.")}
             />
             {escape.ability ? <NumberField label={t("Escape DC")} value={num(escape.dc, 10)} min={1} max={30} onChange={(dc) => put({ escape: { ...escape, dc: dc === "" ? 10 : dc } })} /> : null}
           </>

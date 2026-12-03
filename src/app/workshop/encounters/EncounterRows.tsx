@@ -103,7 +103,7 @@ export function ArrivalWarnings({ readout }: { readout: TemplateReadout }) {
             ? t("Event {event}: nothing in this world is called \"{name}\", so nobody arrives.", { event: problem.event, name: problem.name })
             : problem.kind === "tooMany"
               ? t("Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.", { event: problem.event, count: problem.count })
-              : t("Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.", { event: problem.event, xp: problem.xp, ceiling: problem.ceiling })}
+              : t("Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.", { event: problem.event, xp: problem.xp.toLocaleString(), ceiling: problem.ceiling.toLocaleString() })}
         </li>
       ))}
     </ul>
