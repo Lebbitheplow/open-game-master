@@ -68,11 +68,12 @@ export function templateDifficulty(
       }
     }
   }
+  // Each line as start_encounter will read it ("bandit as Raider",
+  // "goblin riding wolf", "Sludge Wraith cr 2").
+  const requests = enemies.map((row) => fightLine(row, (words) => Boolean(storedRace(words))));
   const outcome = resolveEnemyRequests(
     campaign.gameSettings,
-    // Each line as start_encounter will read it ("bandit as Raider",
-    // "goblin riding wolf", "Sludge Wraith cr 2").
-    enemies.map((row) => fightLine(row, (words) => Boolean(storedRace(words)))),
+    requests,
     authors,
     // The table's cast, as start_encounter reads it: an NPC with a stat
     // block, a companion come back against the party (issue 503).
@@ -106,7 +107,7 @@ export function templateDifficulty(
     unknownMonster: null,
     count: outcome.resolved.length,
     names,
-    arrivals: arrivalProblems(campaign, levels, authors, outcome.resolved, extras?.events ?? []),
+    arrivals: arrivalProblems(campaign, levels, authors, requests, outcome.resolved, extras?.events ?? []),
   };
 }
 
@@ -118,10 +119,12 @@ function arrivalProblems(
   campaign: Campaign,
   levels: number[],
   authors: ReturnType<typeof spellAuthorsFor>,
+  requests: Parameters<typeof resolveEnemyRequests>[1],
   roster: Parameters<typeof rosterBudget>[2],
   events: NonNullable<TemplateExtras["events"]>,
 ): ArrivalProblem[] {
   const problems: ArrivalProblem[] = [];
+  const entryOf = events.some((event) => event.trigger.kind === "falls") ? slotEntries(campaign, authors, requests) : [];
   events.forEach((event, index) => {
     const arrivals: FightArrival[] = event.actions.flatMap((action) => (action.kind === "reinforce" ? action.enemies : []));
     if (!arrivals.length) {
@@ -134,8 +137,8 @@ function arrivalProblems(
       return;
     }
     // A wave that comes when one of the roster falls comes with that one out.
-    const fallen = event.trigger.kind === "falls" ? event.trigger.slot : -1;
-    const facing = [...roster.filter((_, slot) => slot !== fallen), ...outcome.resolved];
+    const fallen = event.trigger.kind === "falls" ? (entryOf[event.trigger.slot] ?? -1) : -1;
+    const facing = [...roster.filter((_, at) => at !== fallen), ...outcome.resolved];
     const budget = rosterBudget(campaign, levels, facing);
     if (budget.tooMany) {
       problems.push({ event: index + 1, kind: "tooMany", count: facing.filter((entry) => !entry.led).length });
@@ -144,6 +147,29 @@ function arrivalProblems(
     }
   });
   return problems;
+}
+
+// Where each roster slot (one creature of a line's count, as the fight's
+// events name them: expandRoster) stands in the resolved list. That list
+// puts each rider's mount after it and fields a Cast member once whatever
+// the count, so a slot is not its index there: a wave that comes when the
+// second line's creature falls took out the first line's mount instead.
+// Each line only adds to the list, so resolving the roster line by line
+// says which entries are whose; a slot with no entry of its own (a Cast
+// member's second copy) is null.
+function slotEntries(campaign: Campaign, authors: ReturnType<typeof spellAuthorsFor>, requests: Parameters<typeof resolveEnemyRequests>[1]): Array<number | null> {
+  const entries: Array<number | null> = [];
+  let before = 0;
+  requests.forEach((request, line) => {
+    const outcome = resolveEnemyRequests(campaign.gameSettings, requests.slice(0, line + 1), authors, campaign.id);
+    const resolved = "resolved" in outcome ? outcome.resolved : [];
+    const own = resolved.slice(before).flatMap((entry, at) => (entry.carries ? [] : [before + at]));
+    before = resolved.length;
+    for (let copy = 0; copy < Math.max(1, Math.round(request.count ?? 1)); copy += 1) {
+      entries.push(own[copy] ?? null);
+    }
+  });
+  return entries;
 }
 
 export type DeployOutcome =

@@ -228,6 +228,19 @@ await test("A prepared fight's reinforcement waves are costed as add_enemies wil
   world.close();
 });
 
+await test("A wave that comes when a creature falls is costed without that creature, not the one at its place in a list where mounts follow their riders.", async () => {
+  const { world } = await table();
+  // Slot 0 is the goblin on its wolf, slot 1 the ogre. The ogre falls and a
+  // goblin comes: a goblin, its wolf and the newcomer, 150 XP of three at
+  // x2.5, 375 against 500. Taken out at index 1, the wolf went instead, and
+  // the ogre's 450 made the wave read 1375, past the ceiling.
+  const events = [{ trigger: { kind: "falls", slot: 1 }, actions: [{ kind: "reinforce", enemies: [{ monster: "goblin", count: 1 }], at: "any" }] }];
+  const readout = templateDifficulty(world.campaign(), [{ monster: "goblin riding wolf", count: 1 }, { monster: "ogre", count: 1 }], { events });
+  assert.equal(readout.unknownMonster, null);
+  assert.deepEqual(readout.arrivals, [], JSON.stringify(readout.arrivals));
+  world.close();
+});
+
 await test("A prepared fight's roster takes the shorthand Start a fight takes: a reskin's name, an invented foe's challenge rating.", async () => {
   const { world } = await table();
   const fight = prepare(world, "Toll road", [{ monster: "bandit as Toll Raider", count: 1 }, { monster: "Sludge Wraith cr 1/4", count: 1 }]);
