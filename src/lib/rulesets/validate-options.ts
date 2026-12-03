@@ -91,11 +91,13 @@ export function speciesFindings(data: Data): Finding[] {
   if (skills > 2) {
     out.push({ level: "note", text: `Grants ${skills} skills: the most any SRD race grants is two (the half-elf's Skill Versatility).` });
   }
-  // The table reads a resistance from a trait's name, never from its words.
+  // The table reads a resistance from a trait's name, or from a sentence
+  // that states it outright; one that holds only some of the time is not
+  // read (src/lib/content/species-prose-logic.ts).
   for (const { trait, types } of unreadResistances(String(data.traits ?? ""))) {
     out.push({
       level: "warn",
-      text: `${trait} says it resists ${types.join(" and ")} damage, but the table reads a resistance from a trait's name: pick it under "Add a resistance", or call the trait "${types.map((type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`).join(" and ")} Resistance".`,
+      text: `${trait} says it resists ${types.join(" and ")} damage, but not in a sentence the table reads as always true: pick it under "Add a resistance", or call the trait "${types.map((type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`).join(" and ")} Resistance".`,
     });
   }
   // A trait the table reads only by a heading it knows; one written another

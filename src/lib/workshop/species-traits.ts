@@ -1,7 +1,8 @@
-import { PLAIN_TRAIT_LINE, raceMechanics, traitHeading } from "@/lib/content/mechanics";
+import { PLAIN_TRAIT_LINE, traitHeading } from "@/lib/content/mechanics";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { pcResistances } from "@/lib/dm/pc-defenses";
 import { byName, textKey } from "@/lib/language/text-logic";
+import { workshopTraitNames } from "@/lib/content/race-options";
 
 // The traits a workshop species can borrow from the published ones: the
 // species editor's "Add a published trait". A trait named as published is
@@ -76,10 +77,11 @@ export function publishedTraits(rows: Array<{ name: string; traits: string }>): 
   return [...found.values()].sort(byName);
 }
 
-// The trait names the engine reads off a species's text, as the builder and
-// the server read them (raceMechanics).
+// The trait names the engine reads off a workshop species's text, as the
+// builder and the server read them (race-options.ts workshopTraitNames): the
+// paragraphs' names and the lines their words state ("Necrotic Resistance").
 export function heldTraitNames(traits: string): string[] {
-  return raceMechanics({ traits }).traitNames;
+  return workshopTraitNames({ traits });
 }
 
 // The damage a species resists at the table, read off its trait names the

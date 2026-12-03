@@ -70,9 +70,10 @@ test("a homebrew feat is told what the builder grants from its words, or that it
   assert.ok(!check("feat", { desc: "When you score a critical hit, you laugh loudly.", runsAs: "Savage Attacker" }).some((finding) => /Nothing in its words/.test(finding.text)), "a feat that runs as a published one was told it grants nothing");
 });
 
-test("a species trait that resists by its words but not its name is told the table will not read it", () => {
-  const ember = { asi: [{ attributes: ["Strength"], value: 2 }, { attributes: ["Charisma"], value: 1 }], speed: { walk: 30 }, traits: "**_Ember Blood._** You have resistance to fire damage." };
+test("a species trait that resists only some of the time is told the table will not read it; one that says it outright is read", () => {
+  const ember = { asi: [{ attributes: ["Strength"], value: 2 }, { attributes: ["Charisma"], value: 1 }], speed: { walk: 30 }, traits: "**_Ember Blood._** While you burn, you have resistance to fire damage." };
   assert.ok(warns(check("race", ember)).some((text) => /Ember Blood says it resists fire damage/.test(text)));
+  assert.deepEqual(warns(check("race", { ...ember, traits: "**_Ember Blood._** You have resistance to fire damage." })), [], "a resistance stated outright drew the warning");
   const picked = { ...ember, traits: withTrait(ember.traits, resistanceTrait("fire")) };
   assert.deepEqual(warns(check("race", picked)), [], "the picked Fire Resistance still drew the warning");
 });

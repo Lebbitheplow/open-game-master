@@ -1296,7 +1296,7 @@
     "lib/content/mechanics.ts#toLowerCase": [["key",3,"slugs"],["english-source",13,"content-pack race, class and background prose (Open5e rows); workshop entries carry their picks written out and skip the parse"]],
     "lib/content/mechanics.ts#toUpperCase": [["key",2,"pack trait type codes"]],
     "lib/content/race-options.ts#re-word": [["english-source",4,"content-pack race rows and ODM's bundled SRD data"]],
-    "lib/content/race-options.ts#str-eq": [["key",2,"document slugs"],["key",3,"a copied species' stored source and slug"]],
+    "lib/content/race-options.ts#str-eq": [["key",3,"document slugs"],["key",3,"a copied species' stored source and slug"]],
     "lib/content/race-options.ts#str-list": [["key",4,"document slugs and grant keys"]],
     "lib/content/race-options.ts#toLowerCase": [["english-source",2,"content-pack race rows' trait names (\"Acid Cap Resistance\") read for the damage type their resistance names"]],
     "lib/content/race-options.ts#\\w": [["english-source",1,"content-pack race rows' trait names (\"Acid Cap Resistance\") read for the damage type their resistance names"]],

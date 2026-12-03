@@ -2,6 +2,7 @@ import { raceMechanics, type RaceMechanics } from "@/lib/content/mechanics";
 import { readSpeciesVariants, variantRecordName } from "@/lib/content/species-variants";
 import { readSpeciesSpells } from "@/lib/content/species-spells";
 import { speciesProseGrants } from "@/lib/content/species-prose-logic";
+import { sensesFromText } from "@/lib/srd/senses";
 import { SRD_RACES, type SrdRace } from "@/lib/srd";
 import { isDwarf, srdRaceId, type SpeciesRules } from "@/lib/srd/race-id";
 import { isEdition2024 } from "@/lib/content/edition";
@@ -202,6 +203,21 @@ function withParent(
 // into its fields.
 const readsProse = (row: RaceRow) => !isBundledDocument(row.documentSlug) && row.documentSlug !== "homebrew";
 
+// Lines read from prose, joined to the trait names held: each kept once, and
+// a resistance line dropped where a trait's name already carries it.
+function joinTraitLines(traitNames: string[], lines: string[]): string[] {
+  // A trait whose name already carries its resistance ("Acid Cap
+  // Resistance") is read by the damage engine as it stands.
+  const named = traitNames.map((name) => name.toLowerCase()).filter((name) => name.includes("resistance"));
+  const all = [...traitNames];
+  for (const line of lines) {
+    const type = /^(\w+) resistance$/i.exec(line)?.[1]?.toLowerCase();
+    if (type && named.some((name) => name.includes(type))) continue;
+    if (!all.some((held) => textKey(held) === textKey(line))) all.push(line);
+  }
+  return all;
+}
+
 // The row with what its prose states (src/lib/content/species-prose-logic.ts):
 // the engine-read lines join its trait names, the training joins its fields.
 function withProse(mechanics: RaceMechanics, data: Record<string, unknown>): RaceMechanics {
@@ -213,14 +229,7 @@ function withProse(mechanics: RaceMechanics, data: Record<string, unknown>): Rac
     }
     return all;
   };
-  // A trait whose name already carries its resistance ("Acid Cap
-  // Resistance") is read by the damage engine as it stands.
-  const named = mechanics.traitNames.map((name) => name.toLowerCase()).filter((name) => name.includes("resistance"));
-  const lines = prose.lines.filter((line) => {
-    const type = /^(\w+) resistance$/i.exec(line)?.[1]?.toLowerCase();
-    return !type || !named.some((name) => name.includes(type));
-  });
-  const merged: RaceMechanics = { ...mechanics, traitNames: join(mechanics.traitNames, lines) };
+  const merged: RaceMechanics = { ...mechanics, traitNames: joinTraitLines(mechanics.traitNames, prose.lines) };
   for (const key of ["skills", "weapons", "armor", "tools"] as const) {
     const list = join(mechanics[key], prose[key]);
     if (list.length) merged[key] = list;
@@ -234,6 +243,33 @@ function withProse(mechanics: RaceMechanics, data: Record<string, unknown>): Rac
   if (!merged.variants && prose.variants) merged.variants = prose.variants;
   if (prose.livingOrigin) merged.livingOrigin = true;
   return merged;
+}
+
+// A workshop species' Vision field as the line the board reads its senses
+// from (src/lib/battlemap/view.ts sheetSenses): a typed "Darkvision 60 ft"
+// or "Blindsight 30 ft" as it stands, a copied pack row's prose ("...within
+// 60 feet") as the line a pack row's is read into. The editor offered the
+// field and kept it, but nothing at the table read it, so a workshop species
+// with darkvision saw nothing in the dark.
+function visionLine(vision: unknown): string | null {
+  const said = String(vision ?? "").trim();
+  if (!said) return null;
+  const typed = said.length <= 40 && Object.values(sensesFromText([said])).some((tiles) => tiles > 0);
+  return typed ? said : (speciesProseGrants({ vision: said }).lines[0] ?? null);
+}
+
+// The trait names a workshop species carries to the sheet: its paragraphs'
+// names, and what their words state outright, read as a pack species' are
+// (resistances, immunities, save advantages, moves, a natural weapon). "Add a
+// published trait" writes a third-party trait's words under its name
+// (Undead Resilience), and only the name reached the sheet, so the trait the
+// editor promised the engine runs did nothing. Its training stays in its own
+// fields, where the editor shows it. The editor's "Traits the table reads"
+// line shows the same list (src/lib/workshop/species-traits.ts).
+export function workshopTraitNames(data: { traits?: unknown; vision?: unknown }): string[] {
+  const names = raceMechanics({ traits: data.traits }).traitNames;
+  const vision = visionLine(data.vision);
+  return joinTraitLines(names, [...(vision ? [vision] : []), ...speciesProseGrants({ traits: data.traits }).lines]);
 }
 
 function withSrd(parsed: RaceMechanics, srd: SrdRace): RaceMechanics {
@@ -295,6 +331,8 @@ export function packRaceOptions(rows: RaceRow[], keepIds: Iterable<string> = [])
       mechanics = { ...raceMechanics(row.data), ...(variants ? { variants } : {}), ...(spells ? { spells } : {}) };
       if (readsProse(row)) {
         mechanics = withProse(mechanics, row.data);
+      } else if (row.documentSlug === "homebrew") {
+        mechanics = { ...mechanics, traitNames: joinTraitLines(mechanics.traitNames, workshopTraitNames(row.data)) };
       }
       parsed.set(row.slug, mechanics);
     }
