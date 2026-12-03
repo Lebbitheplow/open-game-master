@@ -258,5 +258,51 @@ await test("A workshop background's feature with uses has its counter, its brack
   }
 });
 
+// A published counter of the same name was made instead, and the GM's own
+// uses dropped: a workshop species' three-use "Breath Weapon" had the
+// dragonborn's one. A feat run as Lucky with uses of its own had both.
+await test("A workshop entry's own uses win over a published counter of that name, and a feat run as a published one has one counter.", async () => {
+  const thrice = { count: 3, recharge: "short", action: "action", effect: { kind: "none" } };
+  const wu = (resources) => Object.keys(resources).filter((id) => id.startsWith("wu_"));
+  const published = (resources) => Object.keys(resources).filter((id) => !id.startsWith("wu_"));
+  const kin = await brew("race", "Ashdrake", {
+    asi: [{ attributes: ["Strength"], value: 2 }],
+    speed: { walk: 30 },
+    size: "Medium",
+    languages: ["Common"],
+    traits: "**_Breath Weapon._** You exhale ash.\n\n**_Healing Hands._** You mend a wound.",
+    traitUses: [{ trait: "Breath Weapon", ...thrice }, { trait: "Healing Hands", ...thrice }],
+  });
+  const race = { race: `homebrew:${kin.id}` };
+  for (const trait of ["Breath Weapon", "Healing Hands"]) {
+    assert.ok(published(populateResources([{ name: trait, source: "race" }], 5, {}, undefined)).length, `${trait} has no published counter to win over`);
+    const resources = populateResources([{ name: trait, source: "race" }], 5, {}, undefined, undefined, [], world.campaignId, race);
+    assert.deepEqual(resources, { [workshopUseId(trait, thrice)]: { max: 3, used: 0 } }, `${trait}: ${JSON.stringify(resources)}`);
+  }
+  await brew("archetype", "Path of the Long Breath", { desc: "", classSlug: "fighter", levels: { 3: [{ n: "Second Wind", d: "Three times a rest you catch your breath.", uses: thrice }] } });
+  const wind = populateResources([{ name: "Second Wind", classId: "fighter", source: "class" }], 3, {}, undefined, undefined, [], world.campaignId, { race: "human", class: "fighter", subclass: "Path of the Long Breath" });
+  assert.deepEqual(wind, { [workshopUseId("Second Wind", thrice)]: { max: 3, used: 0 } }, JSON.stringify(wind));
+  const made = await brew("class", "Ravager", {
+    desc: "",
+    hitDie: 12,
+    saves: ["str", "con"],
+    skillChoices: { count: 2, from: ["athletics", "intimidation", "survival"] },
+    armor: ["light", "medium"],
+    weapons: ["simple", "martial"],
+    tools: [],
+    casterType: "none",
+    subclassLevel: 3,
+    levels: { 1: [{ n: "Rage", d: "Three times a rest you rage.", uses: thrice }] },
+  });
+  const ravager = workshopClassId(made.id);
+  const rage = populateResources([{ name: "Rage", classId: ravager, source: "class" }], 1, {}, undefined, undefined, [], world.campaignId, { race: "human", class: ravager });
+  assert.deepEqual(rage, { [workshopUseId("Rage", thrice)]: { max: 3, used: 0 } }, JSON.stringify(rage));
+  // A feat run as Lucky with uses of its own, held as a feat and as the
+  // published feat's name among the features.
+  await brew("feat", "Fortune's Favour", { desc: "Luck bends to you.", prerequisite: "", runsAs: "Lucky", uses: thrice });
+  const lucky = populateResources([{ name: "Lucky", source: "feat" }], 4, {}, undefined, undefined, ["Fortune's Favour"], world.campaignId, { race: "human", class: "fighter" });
+  assert.deepEqual([wu(lucky), published(lucky)], [[workshopUseId("Fortune's Favour", thrice)], []], JSON.stringify(lucky));
+});
+
 world.close();
 finish();

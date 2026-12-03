@@ -1426,25 +1426,34 @@ export function populateResources(
   proficiency?: number,
 ): ResourceMap {
   const out: ResourceMap = {};
-  const held_all: Array<{ name: string; classId?: string; source?: string }> = [
-    ...features,
-    ...(feats ?? []).map((name) => ({ name: tableFeat(name, campaignId)?.runsAs ?? name })),
+  // A workshop entry's own uses (src/lib/srd/workshop-uses.ts) on a feature
+  // or feat this sheet holds win over a published counter of that name: a
+  // workshop species' "Breath Weapon" with three uses has three, not the
+  // dragonborn's one; a feat run as a published one is weighed under both.
+  const holder = { ...species, classes: species?.classes ?? classes, campaignId, feats };
+  const held_all: Array<{ name: string; classId?: string; source?: string; own: string; asFeat: boolean }> = [
+    ...features.map((feature) => ({ ...feature, own: feature.name, asFeat: false })),
+    ...(feats ?? []).map((name) => ({ name: tableFeat(name, campaignId)?.runsAs ?? name, own: name, asFeat: true })),
   ];
-  // The features a published counter counts, which a workshop entry's own
-  // uses never count twice.
-  const counted = new Set<string>();
+  const ownCounters: ResourceMap = {};
+  const ownNames = new Set<string>();
+  for (const feature of held_all) {
+    const own = workshopUseOf(holder, feature.own, feature.asFeat);
+    const id = own ? workshopUseId(own.name, own.use) : null;
+    if (own && id) {
+      ownNames.add(textKey(feature.name)).add(textKey(feature.own));
+      ownCounters[id] ??= { max: own.use.count, used: Math.min(existing?.[id]?.used ?? 0, own.use.count) };
+    }
+  }
   for (const def of RESOURCE_DEFS) {
     // An at-will feature counts nothing, so it has no counter to show.
     if (def.atWill) {
       continue;
     }
-    const held = held_all.filter((feature) => featureHolds(def, feature));
+    const held = held_all.filter((feature) => !ownNames.has(textKey(feature.name)) && featureHolds(def, feature));
     const matched = held[0];
     if (!matched) {
       continue;
-    }
-    for (const feature of held) {
-      counted.add(textKey(feature.name));
     }
     const scaled = resourceLevelFor(def, matched.classId, level, classes);
     if (def.minLevel && level < def.minLevel) {
@@ -1467,17 +1476,7 @@ export function populateResources(
     const used = Math.min(existing?.[key]?.used ?? 0, max);
     out[key] = { max, used };
   }
-  // A workshop feature's own uses (src/lib/srd/workshop-uses.ts): a species
-  // trait, a class or subclass feature, a background's feature, or a feat,
-  // by the name it is held under at this table.
-  const holder = { ...species, classes: species?.classes ?? classes, campaignId, feats };
-  for (const feature of [...features.map((held) => ({ name: held.name, asFeat: false })), ...(feats ?? []).map((name) => ({ name, asFeat: true }))]) {
-    const own = counted.has(textKey(feature.name)) ? null : workshopUseOf(holder, feature.name, feature.asFeat);
-    const id = own ? workshopUseId(own.name, own.use) : null;
-    if (own && id && !out[id]) {
-      out[id] = { max: own.use.count, used: Math.min(existing?.[id]?.used ?? 0, own.use.count) };
-    }
-  }
+  Object.assign(out, ownCounters);
   // A spell a feat lets the character cast once without a slot ("Free
   // cast: Misty Step (Fey Touched)", src/lib/srd/feat-spells.ts): one use,
   // back after a long rest, spent by the cast guard in place of a slot.
