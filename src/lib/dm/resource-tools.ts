@@ -14,7 +14,7 @@ import { ELEMENTAL_WILD_SHAPE_COST, elementalWildShape, wildShapeUse, type WildS
 import { RAGE_FIRST, withoutRageFirst } from "@/lib/dm/mt-srd-barbarian";
 import { targetReachProblem } from "@/lib/dm/mt-srd-reach";
 import { canRegain, regainRoom } from "@/lib/dm/regain";
-import { heldUnlimitedState, isUnlimited, matchResource, RAGING, rechargeOf, recoveringPrefix, resourceLevel, type ResourceDef, type SaveAbilityId, type SaveTerms, sheetCatalog } from "@/lib/srd/class-resources";
+import { heldUnlimitedState, heldWorkshopCounter, isUnlimited, matchResource, RAGING, rechargeOf, recoveringPrefix, resourceLevel, type ResourceDef, type SaveAbilityId, type SaveTerms, sheetCatalog } from "@/lib/srd/class-resources";
 import { counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { rallyMark, rallyRefusal } from "@/lib/dm/ar-wbf-feat-rally";
 import { treatsRefusal } from "@/lib/dm/ar-wbf-feat-treats";
@@ -410,7 +410,7 @@ function reachRefusal(
 // a pool of healing dice, a feature's healing roll), or null. Its target is a
 // character named by targetCharacterId, and the user when none is named.
 export function characterHealNamed(sheet: CharacterSheet, resourceName: string): string | null {
-  const def = matchResource(resourceName, sheetCatalog(sheet));
+  const def = matchResource(resourceName, sheetCatalog(sheet)) ?? heldWorkshopCounter(resourceName, sheet.resources);
   return def && (def.effect.kind === "heal_pool" || def.effect.kind === "heal_dice_pool" || def.effect.kind === "heal_target") ? def.displayName : null;
 }
 
@@ -436,7 +436,7 @@ export function computeUseResource(
   more: { square?: Square; slotLevel?: number } = {},
 ): Outcome | ToolError {
   const square = more.square;
-  const def = matchResource(resourceName, sheetCatalog(sheet));
+  const def = matchResource(resourceName, sheetCatalog(sheet)) ?? heldWorkshopCounter(resourceName, sheet.resources);
   const state = def ? (sheet.resources[def.id] ?? heldUnlimitedState(def, sheet) ?? undefined) : undefined;
   if (!def || !state) {
     const available = Object.keys(sheet.resources);

@@ -27,6 +27,8 @@ import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL } from "@/lib/homebrew/class-
 import { featureCounts } from "@/lib/homebrew/limits";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFields";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A subclass: its class, its features by level and the always-prepared
 // spells it hands out (a domain's, an oath's). A character who takes it is
@@ -34,8 +36,15 @@ import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFiel
 // feature borrowed from a published subclass keeps the name the engines run
 // it by, and the row says so.
 
-type FeatureRow = { n: string; d: string };
+type FeatureRow = { n: string; d: string; uses?: WorkshopUse };
 type Flat = { level: number; feature: FeatureRow };
+
+// A row with its uses, or without them once switched off.
+function withUses(feature: FeatureRow, uses: WorkshopUse | undefined): FeatureRow {
+  const rest = { ...feature };
+  delete rest.uses;
+  return uses ? { ...rest, uses } : rest;
+}
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
@@ -267,6 +276,10 @@ export function ArchetypeFields({
                   rows={2}
                   onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}
                   className={cn(ui.input, "w-full resize-y text-sm")}
+                />
+                <FeatureUsesFields
+                  value={row.feature.uses}
+                  onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
                 />
               </div>
               <button type="button" aria-label={t("Remove feature")} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

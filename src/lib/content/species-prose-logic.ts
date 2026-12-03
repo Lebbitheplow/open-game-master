@@ -259,7 +259,9 @@ function taughtSpells(text: string): SpeciesSpellGroup | null {
 const titleCase = (words: string) =>
   words.trim().split(/\s+/).map((word, index) => (index > 0 && /^(?:of|the|and|from|to)$/i.test(word) ? word.toLowerCase() : capital(word.toLowerCase()))).join(" ");
 
-export function speciesProseGrants(data: { vision?: unknown; traits?: unknown }): SpeciesProseGrants {
+// `skip`: a paragraph not read, by its trait's name (a workshop species'
+// trait the engine already runs by name, src/lib/content/race-options.ts).
+export function speciesProseGrants(data: { vision?: unknown; traits?: unknown }, skip?: (name: string) => boolean): SpeciesProseGrants {
   const out: SpeciesProseGrants = { lines: [], skills: [], weapons: [], armor: [], tools: [] };
   const add = (line: string) => {
     if (!out.lines.includes(line)) {
@@ -277,6 +279,9 @@ export function speciesProseGrants(data: { vision?: unknown; traits?: unknown })
   const saveAgainst: string[] = [];
   const spellSaves: string[] = [];
   for (const paragraph of paragraphs(String(data.traits ?? ""))) {
+    if (skip?.(paragraph.name)) {
+      continue;
+    }
     for (const sentence of sentences(paragraph.text)) {
       if (CONDITIONAL.test(sentence)) {
         continue;

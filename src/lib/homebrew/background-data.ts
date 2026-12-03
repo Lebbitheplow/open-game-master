@@ -1,4 +1,6 @@
 import { clamp, text, type Raw } from "@/lib/homebrew/coerce";
+import { englishToolEntry } from "@/lib/srd/tool-choices";
+import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A workshop background in the fields the builder and the creation check
 // read a background by (src/lib/content/mechanics.ts backgroundMechanics):
@@ -61,7 +63,7 @@ export function backgroundGrantsOf(raw: unknown): BackgroundGrants | null {
   return {
     skills: skillIds(source.skills, BACKGROUND_LIMITS.skills),
     ...(choiceCount ? { skillChoice: { count: choiceCount, from: choiceFrom } } : {}),
-    tools: words(source.tools, 8, 120),
+    tools: words(source.tools, 8, 120).map(englishToolEntry),
     languages: clamp(source.languages, 0, 8, 0),
     knownLanguages: words(source.knownLanguages, 6, 30),
     equipment: kitLines(source.equipment),
@@ -96,6 +98,9 @@ export function normalizeBackgroundData(source: Raw, data: Raw & { desc: string 
   data.equipment = text(source.equipment, 500);
   data.feature = text(source.feature, 80);
   data.feature_desc = text(source.feature_desc, 4_000);
+  // The feature's limited uses, a card at the table (src/lib/srd/workshop-uses.ts).
+  const featureUses = data.feature ? checkWorkshopUse(source.featureUses) : null;
+  if (featureUses) data.featureUses = featureUses;
   // The suggested trait, ideal, bond and flaw tables a copied background
   // carries (src/lib/backgrounds/persona-logic.ts reads them); '' for none.
   data.suggested_characteristics = text(source.suggested_characteristics, 8_000);

@@ -365,6 +365,12 @@ export const SERVER_FEATURES = {
   // class. An older host drops the fields unread (the class falls back to
   // the wizard's list), so the editor offers none of them there.
   customSpellLists: true,
+  // A workshop feature's limited uses (src/lib/srd/workshop-uses.ts): the
+  // `uses` on a class or subclass feature row and a feat, a background's
+  // `featureUses` and a species' `traitUses`, each a card in the Hand. An
+  // older host drops the fields unread on save, so the editors offer the
+  // "Limited use" section only here.
+  workshopUses: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

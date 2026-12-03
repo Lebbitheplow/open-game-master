@@ -1,0 +1,130 @@
+// A workshop feature with limited uses is a card at the table: a species
+// trait, a class or subclass feature, a feat or a background's feature the GM
+// gives uses, a rest they come back on, a turn cost and an effect gets a
+// counter on the sheet, is dealt as a card in the Hand, is spent and resolved
+// by use_resource, and comes back on its rest (src/lib/srd/workshop-uses.ts).
+// Before, a homebrew feature was a name and words only: a species' "Frost
+// Mend, once a short rest" was never dealt, and nothing counted its use.
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+
+const { test, finish } = suite("test-enforce-workshop-uses");
+const { packRaceOptions } = await import("../src/lib/content/race-options.ts");
+const { featureCards } = await import("../src/lib/battlemap/hand-spells.ts");
+const { directCardCall } = await import("../src/lib/dm/intent-logic.ts");
+const { populateResources, resourceDef } = await import("../src/lib/srd/class-resources.ts");
+const { checkWorkshopUse, workshopUseId } = await import("../src/lib/srd/workshop-uses.ts");
+const { workshopClassId } = await import("../src/lib/homebrew/class-data.ts");
+
+const world = await openWorld();
+const homebrew = await world.route("homebrew");
+const TURN = { myTurn: true, actionUsed: false, bonusUsed: false, reactionUsed: false, attacksMade: 0, table: null };
+
+async function brew(kind, name, data) {
+  world.signIn(world.owner);
+  const response = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind, name, data }) }));
+  const body = await response.json();
+  assert.equal(response.status, 201, JSON.stringify(body));
+  return body.entry;
+}
+
+const MEND = { count: 1, recharge: "short", action: "bonus", effect: { kind: "heal", dice: "1d8" } };
+const frostkin = await brew("race", "Frostkin", {
+  asi: [{ attributes: ["Constitution"], value: 2 }],
+  speed: { walk: 30 },
+  size: "Medium",
+  languages: ["Common"],
+  traits: "**_Frost Mend._** Once a short rest, frost knits your wounds closed.",
+  traitUses: [{ trait: "Frost Mend", ...MEND }],
+});
+const raceId = `homebrew:${frostkin.id}`;
+const [option] = packRaceOptions([{ slug: raceId, name: "Frostkin", documentSlug: "homebrew", document: "Homebrew", data: frostkin.data }], [raceId]);
+const hero = world.addHero({ name: "Ysolde", class: "fighter", level: 3, maxHp: 30 });
+world.patch(hero.id, { race: raceId, features: option.traitNames.map((name) => ({ name, source: "race" })) });
+const counterId = workshopUseId("Frost Mend", MEND);
+
+await test("The workshop keeps a trait's uses as given, and drops a block the engine cannot run.", () => {
+  assert.deepEqual(frostkin.data.traitUses, [{ trait: "Frost Mend", ...MEND }]);
+  assert.equal(checkWorkshopUse({ ...MEND, effect: { kind: "heal", dice: "lots" } }), null);
+  assert.equal(checkWorkshopUse({ ...MEND, count: 0 }), null);
+  assert.equal(checkWorkshopUse({ ...MEND, count: 40 })?.count, 10);
+});
+
+await test("A workshop species trait with one use a short rest has its counter on the sheet.", () => {
+  assert.deepEqual(world.sheet(hero.id).resources[counterId], { max: 1, used: 0 }, JSON.stringify(world.sheet(hero.id).resources));
+  assert.equal(resourceDef(counterId)?.displayName, "Frost Mend");
+});
+
+await test("It is dealt as a card: a bonus action that heals 1d8, one use of one.", () => {
+  const card = featureCards(world.sheet(hero.id), TURN).find((entry) => entry.intent?.resourceId === counterId);
+  assert.ok(card, "no Frost Mend card in the Hand");
+  assert.deepEqual([card.name, card.cost, card.heals, card.damage, card.resource], ["Frost Mend", "bonus", true, "1d8", "Uses 1/1"]);
+});
+
+await test("Played, use_resource spends the use and heals; a short rest gives it back.", async () => {
+  world.patch(hero.id, { currentHp: 10 });
+  const card = featureCards(world.sheet(hero.id), TURN).find((entry) => entry.intent?.resourceId === counterId);
+  const call = directCardCall({ ...card.intent, targetKind: "self", targetId: hero.id }, hero.id, { inFight: false }) ?? { name: "use_resource", args: { characterId: hero.id, resourceName: counterId } };
+  assert.equal(call.name, "use_resource");
+  world.dice(6);
+  const out = await world.invoke(call.name, call.args);
+  assert.equal(out.ok, true, out.error);
+  const spent = world.sheet(hero.id);
+  assert.equal(spent.currentHp, 16, `healed to ${spent.currentHp}`);
+  assert.equal(spent.resources[counterId].used, 1);
+  const again = await world.invoke("use_resource", { characterId: hero.id, resourceName: "Frost Mend" });
+  assert.equal(again.ok, false, "a spent use was spent again");
+  const rest = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rest.ok, true, rest.error);
+  assert.equal(world.sheet(hero.id).resources[counterId].used, 0, "a short rest did not give the use back");
+});
+
+await test("A workshop class feature, a subclass feature and a feat with uses each have their counter.", async () => {
+  const surge = { count: 2, recharge: "long", action: "action", effect: { kind: "damage", dice: "2d6", type: "lightning", save: "dex" } };
+  const made = await brew("class", "Stormcaller", {
+    desc: "",
+    hitDie: 8,
+    saves: ["dex", "wis"],
+    skillChoices: { count: 2, from: ["athletics", "nature", "perception"] },
+    armor: ["light"],
+    weapons: ["simple"],
+    tools: [],
+    casterType: "none",
+    subclassLevel: 3,
+    levels: { 1: [{ n: "Storm Surge", d: "Lightning leaps from you.", uses: surge }] },
+  });
+  const classId = workshopClassId(made.id);
+  const caller = world.addHero({ name: "Tamsin", class: classId, level: 2 });
+  const surgeId = workshopUseId("Storm Surge", surge);
+  assert.deepEqual(world.sheet(caller.id).resources[surgeId], { max: 2, used: 0 }, JSON.stringify(world.sheet(caller.id).resources));
+  const card = featureCards(world.sheet(caller.id), TURN).find((entry) => entry.intent?.resourceId === surgeId);
+  assert.deepEqual([card?.cost, card?.target, card?.damage, card?.damageType, card?.save?.ability], ["action", "enemy", "2d6", "lightning", "DEX"]);
+
+  const ward = { count: 1, recharge: "long", action: "reaction", effect: { kind: "temp_hp", dice: "1d10" } };
+  await brew("archetype", "Path of Ash", { desc: "", classSlug: "barbarian", levels: { 3: [{ n: "Ashen Ward", d: "Ash hardens on you.", uses: ward }] } });
+  const heal = { count: 1, recharge: "short", action: "action", effect: { kind: "heal_touch", dice: "2d4" } };
+  await brew("feat", "Field Medic", { desc: "You patch a friend up.", prerequisite: "", uses: heal });
+  const resources = populateResources([{ name: "Ashen Ward", classId: "barbarian", source: "class" }], 3, {}, undefined, undefined, ["Field Medic"], world.campaignId);
+  assert.deepEqual(Object.keys(resources).sort(), [workshopUseId("Ashen Ward", ward), workshopUseId("Field Medic", heal)].sort());
+  // At another table the same names carry no uses.
+  assert.deepEqual(populateResources([{ name: "Ashen Ward" }], 3, {}, undefined, undefined, ["Field Medic"], "another-table"), {});
+});
+
+// A Channel Divinity option the cost table does not list (a workshop
+// subclass's own) cost an action whatever its words said.
+await test("A workshop subclass's Channel Divinity option costs the turn its words state.", async () => {
+  const { channelOptions } = await import("../src/lib/dm/option-costs.ts");
+  await brew("archetype", "Storm Domain", {
+    desc: "",
+    classSlug: "cleric",
+    levels: { 2: [{ n: "Channel Divinity: Storm Call", d: "As a bonus action, you present your holy symbol and lightning answers." }, { n: "Channel Divinity: Thunder Rite", d: "You call the storm down on your foes." }] },
+  });
+  const priest = world.addHero({ name: "Oswin", class: "cleric", level: 2 });
+  world.patch(priest.id, { features: [...world.sheet(priest.id).features, { name: "Channel Divinity: Storm Call", source: "class", classId: "cleric" }, { name: "Channel Divinity: Thunder Rite", source: "class", classId: "cleric" }] });
+  const costs = Object.fromEntries(channelOptions(world.sheet(priest.id)).map((option) => [option.name, option.cost]));
+  assert.deepEqual([costs["Storm Call"], costs["Thunder Rite"], costs["Turn Undead"]], ["bonus", "action", "action"], JSON.stringify(costs));
+});
+
+world.close();
+finish();

@@ -22,9 +22,10 @@ const { packRaceOptions } = await import("../src/lib/content/race-options.ts");
 const { sizeForRace, speedFor } = await import("../src/lib/srd/index.ts");
 const { innateCantripsFor, takesDraconicAncestry } = await import("../src/lib/srd/racial-grants.ts");
 const { populateResources } = await import("../src/lib/srd/class-resources.ts");
-const { publishedTraits, resistanceTrait, withTrait } = await import("../src/lib/workshop/species-traits.ts");
+const { movesByTraits, publishedTraits, resistanceTrait, speedTrait, withTrait } = await import("../src/lib/workshop/species-traits.ts");
 const { pcResistances } = await import("../src/lib/dm/pc-defenses.ts");
-const { traitSaveAdvantages } = await import("../src/lib/srd/trait-rules.ts");
+const { traitSaveAdvantages, featureConditionImmunities } = await import("../src/lib/srd/trait-rules.ts");
+const { sheetDarkvisionTiles, sheetSenses } = await import("../src/lib/battlemap/view.ts");
 
 // The SRD's rows, so the suite runs the same with or without the pack.
 const rows = JSON.parse(fs.readFileSync(new URL("./fixtures/srd-race-rows.json", import.meta.url), "utf8")).rows;
@@ -198,6 +199,54 @@ await test("A species of the DM's own that picks Draconic Ancestry and Breath We
 await test("A resistance picked in the species editor is resisted at the table.", async () => {
   assert.match(pcResistances(become(emberkin)), /\bfire\b/, "the Emberkin does not resist fire");
   assert.doesNotMatch(pcResistances(become(plainsfolk)), /\bfire\b/);
+});
+
+// The species editor offers a Vision field ("Darkvision 60 ft") and kept
+// it, but only a pack row's vision was read, so a workshop species saw
+// nothing in the dark.
+await test("A workshop species' Vision is its sight on the board: darkvision, or another sense typed there.", async () => {
+  const base = { asi: [], speed: { walk: 30 }, size: "Medium", languages: ["Common"], traits: "" };
+  const owlkin = await brew("Owlkin", { ...base, vision: "Darkvision 60 ft" });
+  const deepkin = await brew("Deepkin", { ...base, vision: "Superior darkvision 120 ft" });
+  const moleborn = await brew("Moleborn", { ...base, vision: "Blindsight 30 ft" });
+  assert.equal(sheetDarkvisionTiles(become(owlkin)), 12, "a workshop species with Darkvision 60 ft saw nothing in the dark");
+  assert.equal(sheetDarkvisionTiles(become(deepkin)), 24);
+  assert.equal(sheetSenses(become(moleborn)).blindsight, 6);
+  assert.equal(sheetDarkvisionTiles(become(plainsfolk)), 0);
+});
+
+// "Add a published trait" writes a third-party trait's words under its name
+// and says the engine runs it; only the name reached the sheet.
+await test("A published trait added to a workshop species plays its words: Undead Resilience resists necrotic and poison, wards off disease and saves against charm.", async () => {
+  const text = "You have resistance to necrotic damage and poison damage, you are immune to disease, and you have advantage on saving throws against being charmed or poisoned.";
+  const ghoulkin = await brew("Ghoulkin", {
+    asi: [{ attributes: ["Constitution"], value: 2 }],
+    speed: { walk: 30 },
+    size: "Medium",
+    languages: ["Common"],
+    traits: withTrait("**_Grave Hunger._** You crave the dark.", { name: "Undead Resilience", text }),
+  });
+  const sheet = become(ghoulkin);
+  assert.match(pcResistances(sheet), /\bnecrotic\b/, "the trait resists no necrotic damage");
+  assert.match(pcResistances(sheet), /\bpoison\b/);
+  assert.ok(featureConditionImmunities(sheet).conditions.some((entry) => entry.condition === "diseased"), "the trait wards off no disease");
+  assert.ok(traitSaveAdvantages(sheet, "wis", { against: "charmed" }).length > 0, "no advantage against being charmed");
+  assert.ok(ghoulkin.features.some((feature) => feature.name === "Undead Resilience"), "the trait's own name is kept");
+});
+
+// A species had a walking speed field only; a flying, swimming or climbing
+// speed came from trait wording the editor never showed or offered.
+await test("A speed added in the species editor is the species' speed on the board: it flies, swims and climbs.", async () => {
+  const { flyingSpeedOf, swimsFrom, climbsFrom } = await import("../src/lib/battlemap/types.ts");
+  let traits = "**_Feathered._** Your people nest on cliffs.";
+  assert.deepEqual(movesByTraits(traits), []);
+  for (const mode of ["fly", "swim", "climb"]) traits = withTrait(traits, speedTrait(mode, 30));
+  assert.deepEqual(movesByTraits(traits), ["fly", "swim", "climb"]);
+  const skyfolk = await brew("Skyfolk", { asi: [{ attributes: ["Dexterity"], value: 2 }], speed: { walk: 30 }, size: "Medium", languages: ["Common"], traits });
+  const sheet = become(skyfolk);
+  assert.equal(flyingSpeedOf({ features: sheet.features, walkingFeet: 30 }), 30, "the Skyfolk does not fly");
+  assert.equal(swimsFrom(undefined, sheet.features), true);
+  assert.equal(climbsFrom(undefined, sheet.features), true);
 });
 
 // A feat's race prerequisite is met by the race and its subraces (SRD 5.1,
