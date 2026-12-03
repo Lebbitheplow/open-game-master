@@ -526,8 +526,8 @@ export function createSheet(
     classList.length > 1 ? classList : undefined,
     input.feats,
     campaignId,
-    // The race's spells' counters (issue #833).
-    { race: input.race, variant: input.racialChoices?.variant },
+    // The race's spells' counters (issue #833), and whose workshop features' uses are its own.
+    { race: input.race, variant: input.racialChoices?.variant, class: input.class, subclass: input.subclass, classes: classList, background: input.background },
     // An Ioun Stone of Mastery among the gear (src/lib/srd/proficiency.ts).
     proficiencyBonusOf({ ...input, level, equipment: capAttunement(input.equipment ?? [], { ...input, level }) }),
   );
@@ -949,7 +949,7 @@ export function patchSheet(
             classes.length ? classes : undefined,
             patch.feats ?? existing.feats,
             existing.campaignId,
-            { race: patch.race ?? existing.race },
+            { race: patch.race ?? existing.race, class: patch.class ?? existing.class, subclass: patch.subclass ?? existing.subclass, classes, background: patch.background ?? existing.background },
             proficiencyBonusOf({ ...existing, level: levelAfter, equipment: patch.equipment ?? existing.equipment }),
           )
         : existing.resources),
@@ -1032,7 +1032,7 @@ export function patchSheet(
       next.classes.length ? next.classes : undefined,
       next.feats,
       existing.campaignId,
-      { race: next.race },
+      { race: next.race, class: next.class, subclass: next.subclass, classes: next.classes, background: next.background },
       proficiencyBonusOf(next),
     );
   }

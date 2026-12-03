@@ -55,9 +55,14 @@ export type EffectHolder = {
   feats?: string[];
 };
 
-function ownerHeld(owner: EffectOwner, holder: EffectHolder): boolean {
+// Whether the character holds the entry a feature belongs to: a feat is
+// held when its name is among the sheet's feats (`asFeat`), never through a
+// class or species feature of the same name; a class or subclass feature
+// when the sheet has that class or subclass; a species trait or a
+// background's feature when the sheet's race or background is that entry.
+function ownerHeld(owner: EffectOwner, holder: EffectHolder, asFeat: boolean): boolean {
   if (owner.kind === "feat") {
-    return true;
+    return asFeat;
   }
   if (owner.kind === "class") {
     return holder.class === owner.ref || (holder.classes ?? []).some((entry) => entry.id === owner.ref);
@@ -66,6 +71,33 @@ function ownerHeld(owner: EffectOwner, holder: EffectHolder): boolean {
     return textKey(holder.subclass ?? "") === owner.ref || (holder.classes ?? []).some((entry) => textKey(entry.subclass ?? "") === owner.ref);
   }
   return (owner.kind === "race" ? holder.race : holder.background) === owner.ref;
+}
+
+// The table's entries for a feature the character holds by `name`, among
+// those whose owner the character holds: by the whole name, and a
+// background's feature by its name without its bracket. A background's
+// feature is held as "Feature (Background)" cut to the sheet's 80
+// characters (src/lib/db/sheets.ts withBackgroundFeature, the builder's
+// submit.ts), so the bracket may be cut open; the workshop holds the
+// feature's own name to 80 too, so the cut never reaches into it past a
+// space or an opened bracket.
+export function heldEntries<T extends { owner: EffectOwner }>(
+  table: ReadonlyMap<string, readonly T[]>,
+  holder: EffectHolder,
+  name: string,
+  asFeat: boolean,
+): Array<{ key: string; entry: T }> {
+  const key = textKey(name);
+  const out: Array<{ key: string; entry: T }> = [];
+  const take = (found: string, entries: readonly T[] | undefined, backgroundOnly: boolean) => {
+    for (const entry of entries ?? []) {
+      if ((!backgroundOnly || entry.owner.kind === "background") && ownerHeld(entry.owner, holder, asFeat)) out.push({ key: found, entry });
+    }
+  };
+  take(key, table.get(key), false);
+  const bare = textKey(name.replace(/\s*\([^()]*\)?\s*$/, ""));
+  if (!asFeat && bare && bare !== key) take(bare, table.get(bare), true);
+  return out;
 }
 
 // ---- the table's workshop features with effects ----
@@ -92,8 +124,8 @@ function tableOf(campaignId: string): FeatureEffectTable | null {
 }
 
 // Each workshop feature the character holds that has standing effects, with
-// its name as the sheet holds it: its features, and its feats by name. A
-// background's feature is held as "Feature (Background)", found by either.
+// its name as the sheet holds it: its features, and its feats by name, each
+// held only through the entry it belongs to (heldEntries).
 export function heldFeatureEffects(holder: EffectHolder): Array<{ name: string; effects: MagicItemEffect[] }> {
   const table = holder.campaignId ? tableOf(holder.campaignId) : null;
   if (!table?.size) {
@@ -101,17 +133,14 @@ export function heldFeatureEffects(holder: EffectHolder): Array<{ name: string; 
   }
   const out: Array<{ name: string; effects: MagicItemEffect[] }> = [];
   const seen = new Set<string>();
-  const names = [...(holder.features ?? []).map((feature) => feature.name), ...(holder.feats ?? [])];
-  for (const name of names) {
-    const key = textKey(name);
-    const entries = table.get(key) ?? table.get(textKey(name.replace(/\s*\([^()]*\)\s*$/, ""))) ?? [];
-    for (const entry of entries) {
+  const names = [...(holder.features ?? []).map((feature) => ({ name: feature.name, asFeat: false })), ...(holder.feats ?? []).map((name) => ({ name, asFeat: true }))];
+  for (const { name, asFeat } of names) {
+    for (const { key, entry } of heldEntries(table, holder, name, asFeat)) {
       const mark = `${entry.owner.kind}|${"ref" in entry.owner ? entry.owner.ref : ""}|${key}`;
-      if (seen.has(mark) || !ownerHeld(entry.owner, holder)) {
-        continue;
+      if (!seen.has(mark)) {
+        seen.add(mark);
+        out.push({ name, effects: entry.effects });
       }
-      seen.add(mark);
-      out.push({ name, effects: entry.effects });
     }
   }
   return out;

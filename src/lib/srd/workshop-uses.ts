@@ -1,5 +1,6 @@
 import type { ResourceDef, ResourceEffect, SaveAbilityId } from "@/lib/srd/class-resources";
 import { asciiSlugOf, textKey } from "@/lib/language/text-logic";
+import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/workshop-effects";
 
 // A workshop feature's limited uses: a species trait's "Frost Spit, once a
 // short rest", a feat's once-a-rest heal, a subclass's "Storm Surge, twice a
@@ -238,33 +239,43 @@ export function workshopUseDef(id: string, heldName?: string | null): ResourceDe
 // it: the counter's id keeps an ASCII slug of the name, which loses its
 // apostrophes and accents ("Dragon's Roar" is dragons_roar, "Souffle glacé"
 // souffle_glace), so the card, the sheet and use_resource's replies read the
-// name from the feature or feat the id was made from instead. Null when the
-// sheet holds none (a counter left from a feature since removed).
+// name from the feature or feat the id was made from instead. A background's
+// feature is held as "Feature (Background)" and named without its bracket.
+// Null when the sheet holds none (a counter left from a feature since removed).
 export function workshopUseName(id: string, holder: { features?: Array<{ name: string }>; feats?: string[] }): string | null {
   if (!isWorkshopUseId(id)) return null;
   const tag = id.slice(id.indexOf("__") + 2);
-  const names = [...(holder.features ?? []).map((feature) => feature.name), ...(holder.feats ?? [])];
-  return names.find((name) => workshopUseTag(name) === tag) ?? null;
+  for (const name of [...(holder.features ?? []).map((feature) => feature.name), ...(holder.feats ?? [])]) {
+    const bare = name.replace(/\s*\([^()]*\)?\s*$/, "");
+    if (workshopUseTag(name) === tag) return name;
+    if (bare !== name && workshopUseTag(bare) === tag) return bare;
+  }
+  return null;
 }
 
 // ---- the table's workshop features with uses ----
 
-// By the feature's lower-case name; the server registers the reader
-// (src/lib/db/core.ts), from the table's workshop species, classes,
-// subclasses, feats and backgrounds (src/lib/db/table-uses.ts).
-let usesReader: ((campaignId: string) => ReadonlyMap<string, WorkshopUse>) | null = null;
+// A feature's uses at a table, with the entry it belongs to and the
+// feature's own name; the server registers the reader (src/lib/db/core.ts),
+// from the table's workshop species, classes, subclasses, feats and
+// backgrounds by the feature's lower-case name (src/lib/db/table-uses.ts).
+export type WorkshopUseEntry = { owner: EffectOwner; name: string; use: WorkshopUse };
+let usesReader: ((campaignId: string) => ReadonlyMap<string, readonly WorkshopUseEntry[]>) | null = null;
 
-export function registerWorkshopUseReader(reader: (campaignId: string) => ReadonlyMap<string, WorkshopUse>): void {
+export function registerWorkshopUseReader(reader: (campaignId: string) => ReadonlyMap<string, readonly WorkshopUseEntry[]>): void {
   usesReader = reader;
 }
 
-// The uses a feature on a sheet at this table has, by its name: a
-// background's feature is held as "Feature (Background)", found by either.
-export function workshopUseOf(campaignId: string | null | undefined, featureName: string): WorkshopUse | null {
-  if (!campaignId || !usesReader) return null;
-  const table = usesReader(campaignId);
-  if (!table.size) return null;
-  return table.get(textKey(featureName)) ?? table.get(textKey(featureName.replace(/\s*\([^()]*\)\s*$/, ""))) ?? null;
+// The uses of a feature the character holds by `name` (a feat's, when
+// `asFeat`), and the feature's own name, which its counter's id is made
+// from. Only through the entry it belongs to (workshop-effects.ts
+// heldEntries): a workshop class's "Sneak Attack" with uses is that class's,
+// not every rogue's at the table, and a background's feature held as "Salt
+// Lore (Sailor)" is its background's "Salt Lore".
+export function workshopUseOf(holder: EffectHolder, name: string, asFeat: boolean): { name: string; use: WorkshopUse } | null {
+  const table = holder.campaignId && usesReader ? usesReader(holder.campaignId) : null;
+  const found = table?.size ? heldEntries(table, holder, name, asFeat).find(Boolean)?.entry : undefined;
+  return found ? { name: found.name, use: found.use } : null;
 }
 
 // ---- the table's workshop class and subclass features' words ----

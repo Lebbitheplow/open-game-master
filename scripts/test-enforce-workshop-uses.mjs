@@ -105,7 +105,7 @@ await test("A workshop class feature, a subclass feature and a feat with uses ea
   await brew("archetype", "Path of Ash", { desc: "", classSlug: "barbarian", levels: { 3: [{ n: "Ashen Ward", d: "Ash hardens on you.", uses: ward }] } });
   const heal = { count: 1, recharge: "short", action: "action", effect: { kind: "heal_touch", dice: "2d4" } };
   await brew("feat", "Field Medic", { desc: "You patch a friend up.", prerequisite: "", uses: heal });
-  const resources = populateResources([{ name: "Ashen Ward", classId: "barbarian", source: "class" }], 3, {}, undefined, undefined, ["Field Medic"], world.campaignId);
+  const resources = populateResources([{ name: "Ashen Ward", classId: "barbarian", source: "class" }], 3, {}, undefined, undefined, ["Field Medic"], world.campaignId, { race: "human", class: "barbarian", subclass: "Path of Ash" });
   assert.deepEqual(Object.keys(resources).sort(), [workshopUseId("Ashen Ward", ward), workshopUseId("Field Medic", heal)].sort());
   // At another table the same names carry no uses.
   assert.deepEqual(populateResources([{ name: "Ashen Ward" }], 3, {}, undefined, undefined, ["Field Medic"], "another-table"), {});
@@ -199,6 +199,63 @@ await test("A name the slug loses or cuts short keeps a counter of its own.", as
   const ids = [workshopUseId("龍の息", breath), workshopUseId(longA, breath), workshopUseId(longB, breath)];
   assert.equal(new Set(ids).size, 3, ids.join(" "));
   assert.deepEqual(Object.keys(resources).sort(), ids.sort(), JSON.stringify(resources));
+});
+
+// The uses were stored by the feature's name alone, so any sheet at the
+// table holding a feature of that name got the workshop's counter: a
+// workshop class's "Sneak Attack" with uses gave every published rogue one.
+await test("A workshop feature's uses are its own entry's holders' only.", async () => {
+  const sneak = { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } };
+  const made = await brew("class", "Shadowblade", {
+    desc: "",
+    hitDie: 8,
+    saves: ["dex", "int"],
+    skillChoices: { count: 2, from: ["stealth", "acrobatics", "perception"] },
+    armor: ["light"],
+    weapons: ["simple"],
+    tools: [],
+    casterType: "none",
+    subclassLevel: 3,
+    levels: { 1: [{ n: "Sneak Attack", d: "Twice a short rest you strike from the dark.", uses: sneak }] },
+  });
+  const sneakId = workshopUseId("Sneak Attack", sneak);
+  const blade = world.addHero({ user: world.owner, name: "Nyx", class: workshopClassId(made.id), level: 1 });
+  const rogue = world.addHero({ user: world.owner, name: "Pell", class: "rogue", level: 1 });
+  assert.deepEqual(world.sheet(blade.id).resources[sneakId], { max: 2, used: 0 });
+  assert.ok(world.sheet(rogue.id).features.some((feature) => feature.name === "Sneak Attack"));
+  assert.deepEqual(Object.keys(world.sheet(rogue.id).resources).filter((id) => id.startsWith("wu_")), [], "a published rogue got the workshop class's counter");
+  // A species trait, a subclass feature and a feat named by hand on a sheet
+  // that holds none of their entries count nothing.
+  const stranger = world.addHero({ user: world.owner, name: "Oda", class: "fighter", level: 3 });
+  world.patch(stranger.id, { features: [...world.sheet(stranger.id).features, ...["Frost Mend", "Ashen Ward", "Field Medic"].map((name) => ({ name, source: "story" }))] });
+  assert.deepEqual(Object.keys(world.sheet(stranger.id).resources).filter((id) => id.startsWith("wu_")), [], JSON.stringify(world.sheet(stranger.id).resources));
+});
+
+// A background's feature is held as "Feature (Background)" cut to 80
+// characters, so past that the bracket was cut open and no counter was
+// made, and use_resource by the feature's own name never found it.
+await test("A workshop background's feature with uses has its counter, its bracket closed or cut, found by its own name.", async () => {
+  const lore = { count: 1, recharge: "long", action: "action", effect: { kind: "none" } };
+  const label = (feature, background) => `${feature} (${background})`.slice(0, 80);
+  const sailor = await brew("background", "Sailor of the Salt", { desc: "", feature: "Salt Lore", feature_desc: "You read the sea.", featureUses: lore });
+  const longName = "Keeper of the Sunken Chapel Beneath the Grey Harbour Waters";
+  const keeper = await brew("background", longName, { desc: "", feature: "Lore of the Drowned Bells", feature_desc: "The bells speak.", featureUses: lore });
+  assert.ok(!label("Lore of the Drowned Bells", longName).endsWith(")"), "the label was not cut");
+  for (const [entry, feature, background] of [[sailor, "Salt Lore", "Sailor of the Salt"], [keeper, "Lore of the Drowned Bells", longName]]) {
+    const hero = world.addHero({ user: world.owner, name: `Holder of ${feature}`, class: "fighter", level: 2 });
+    world.patch(hero.id, { background: `homebrew:${entry.id}`, features: [...world.sheet(hero.id).features, { name: label(feature, background), source: "background" }] });
+    const id = workshopUseId(feature, lore);
+    assert.deepEqual(world.sheet(hero.id).resources[id], { max: 1, used: 0 }, JSON.stringify(world.sheet(hero.id).resources));
+    const { sheetResourceName } = await import("../src/lib/srd/class-resources.ts");
+    assert.equal(sheetResourceName(id, world.sheet(hero.id)), feature);
+    const spent = await world.invoke("use_resource", { characterId: hero.id, resource: feature });
+    assert.equal(spent.ok, true, spent.error);
+    assert.equal(world.sheet(hero.id).resources[id].used, 1);
+    // Another background holding the same label counts nothing.
+    const other = world.addHero({ user: world.owner, name: `Not ${feature}`, class: "fighter", level: 2 });
+    world.patch(other.id, { background: "sailor", features: [...world.sheet(other.id).features, { name: label(feature, background), source: "background" }] });
+    assert.equal(world.sheet(other.id).resources[id], undefined);
+  }
 });
 
 world.close();

@@ -22,6 +22,7 @@ import { levelProficiencyBonus } from "@/lib/srd/proficiency";
 import { choiceIn, familyOf, isNamed } from "@/lib/srd/feature-names";
 import { isWorkshopClassId } from "@/lib/homebrew/class-data";
 import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseName, workshopUseOf } from "@/lib/srd/workshop-uses";
+import type { EffectHolder } from "@/lib/srd/workshop-effects";
 
 export { isUnlimited, UNLIMITED_USES } from "@/lib/srd/resource-limits";
 
@@ -1414,9 +1415,11 @@ export function populateResources(
   feats?: string[],
   // The table, for a workshop feat that runs as one with a counter.
   campaignId?: string,
-  // The race, and the option its player picked: the counters of the spells
-  // they cast without a slot (issue #833), sized by the race's own rows.
-  species?: { race: string; variant?: string | null },
+  // The race and the option its player picked: the counters of the spells
+  // they cast without a slot (issue #833), sized by the race's own rows; and
+  // the class, subclass and background, whose workshop features' uses are
+  // this sheet's own (workshop-uses.ts workshopUseOf).
+  species?: { race: string; variant?: string | null } & Omit<EffectHolder, "race" | "campaignId" | "features" | "feats">,
   // The character's proficiency bonus with worn magic in it (an Ioun Stone
   // of Mastery, src/lib/srd/proficiency.ts proficiencyBonusOf), for the
   // counters sized by it; absent, the total level's.
@@ -1467,11 +1470,12 @@ export function populateResources(
   // A workshop feature's own uses (src/lib/srd/workshop-uses.ts): a species
   // trait, a class or subclass feature, a background's feature, or a feat,
   // by the name it is held under at this table.
-  for (const feature of [...features, ...(feats ?? []).map((name) => ({ name }))]) {
-    const use = counted.has(textKey(feature.name)) ? null : workshopUseOf(campaignId, feature.name);
-    const id = use ? workshopUseId(feature.name, use) : null;
-    if (use && id && !out[id]) {
-      out[id] = { max: use.count, used: Math.min(existing?.[id]?.used ?? 0, use.count) };
+  const holder = { ...species, classes: species?.classes ?? classes, campaignId, feats };
+  for (const feature of [...features.map((held) => ({ name: held.name, asFeat: false })), ...(feats ?? []).map((name) => ({ name, asFeat: true }))]) {
+    const own = counted.has(textKey(feature.name)) ? null : workshopUseOf(holder, feature.name, feature.asFeat);
+    const id = own ? workshopUseId(own.name, own.use) : null;
+    if (own && id && !out[id]) {
+      out[id] = { max: own.use.count, used: Math.min(existing?.[id]?.used ?? 0, own.use.count) };
     }
   }
   // A spell a feat lets the character cast once without a slot ("Free
