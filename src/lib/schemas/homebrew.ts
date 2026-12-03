@@ -101,6 +101,8 @@ export const gearSnapshotShape = z.object({
   heals: z.string().optional(),
   // The spell a workshop scroll holds (src/lib/srd/scrolls.ts).
   scrollSpell: z.string().optional(),
+  // The published item it runs as (src/lib/srd/item-row.ts itemRunsAs).
+  runsAs: z.string().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 

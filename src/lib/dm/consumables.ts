@@ -19,6 +19,7 @@
 // spell off your list is unintelligible.
 
 import { recordRoll } from "@/lib/dm/roll-record";
+import { rowName } from "@/lib/srd/item-row";
 import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -220,14 +221,16 @@ export function applyConsumable(
   }
   // Eyebright ointment on the eyes before a long rest keeps sight rot from
   // worsening; three doses cure it (src/lib/dm/afflictions.ts).
-  if (EYEBRIGHT.has(textKey(itemName))) {
+  // A workshop copy is the row it runs as (src/lib/srd/item-row.ts rowName).
+  const row = rowName(item);
+  if (EYEBRIGHT.has(textKey(row))) {
     afflictCondition(campaign, turnId, target.id, "eyebright ointment", { source: "Eyebright ointment" });
     return { effect: `${target.name}'s eyes are dressed with Eyebright: their sight rot does not worsen after the next long rest.` };
   }
   // Antitoxin: advantage on saves against poison for an hour, read by every
   // save against poison (src/lib/srd/trait-rules.ts). "It confers no
   // benefit to undead or constructs": a character sheet is neither.
-  if (ANTITOXIN && matchGear(itemName) === ANTITOXIN) {
+  if (ANTITOXIN && matchGear(row) === ANTITOXIN) {
     const drunk = condition(campaign, turnId, target, "antitoxin", 60, reason);
     return "error" in drunk
       ? { effect: `No effect: ${String(drunk.error)}` }

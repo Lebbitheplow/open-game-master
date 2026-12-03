@@ -41,12 +41,12 @@ import {
 } from "@/lib/dm/item-charges";
 import { chargeNoun, chargesShort, itemPowersOf, powerNamed, regainWhen } from "@/lib/srd/item-charge-rules";
 import { itemPowerUse, powerShort, withPowerSpent } from "@/lib/dm/item-powers";
-import { matchMagicItem } from "@/lib/srd/magic-items";
+import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
 import { gearDefOfRow, type ChargeRule } from "@/lib/srd/magic-gear";
 import { characterSave } from "@/lib/dm/between-io";
 import { raiseExhaustion } from "@/lib/dm/set-condition";
 import { studyBook } from "@/lib/dm/book-study";
-import { linesNamed } from "@/lib/srd/item-row";
+import { itemRunsAs, linesNamed } from "@/lib/srd/item-row";
 import { beadForSpell, beadRefusal, beadsOf } from "@/lib/srd/prayer-beads";
 import { getSheetById } from "@/lib/db/sheets";
 import { getClock } from "@/lib/db/clock";
@@ -376,7 +376,8 @@ export function chargedItemUse(
   // SRD 5.1, Pearl of Power: "regain one expended spell slot. If the
   // expended slot was of 4th level or higher, the new slot is 3rd level":
   // read as the ring reads it, the highest spent slot of 3rd level or lower.
-  const refuelling = infusionOf(carried)?.def.name === "Spell-Refueling Ring" || matchMagicItem(carried)?.name === "Pearl of Power";
+  // A workshop copy of the pearl is the row it runs as (item-row.ts itemRunsAs).
+  const refuelling = infusionOf(carried)?.def.name === "Spell-Refueling Ring" || (matchMagicItem(carried) ?? magicItemNamed(itemRunsAs(carried) ?? ""))?.name === "Pearl of Power";
   const refuel = refuelling ? refuelLevel(sheet) : null;
   if (refuelling && !refuel) {
     return { error: `${sheet.name} has no spent spell slot of 3rd level or lower for ${carried.name} to recover. Nothing was spent.`, refused: "rules" };

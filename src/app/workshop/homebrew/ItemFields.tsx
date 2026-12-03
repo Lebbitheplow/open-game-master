@@ -41,6 +41,7 @@ import {
   ChecksBlock,
   HealsField,
   ItemSpellsBlock,
+  RunsAsField,
   ScrollSpellField,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
@@ -445,6 +446,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
         />
       </Field>
       {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}
+      <RunsAsField data={data} set={set} />
       {/* A weapon is wielded and a suit worn, never eaten. */}
       {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

@@ -346,3 +346,34 @@ export function ScrollSpellField({ data, set }: Props) {
     </div>
   );
 }
+
+// The published item this one runs as under its own name ("Runs as"), as a
+// spell copy runs as its own: a renamed Alchemist's Fire is thrown as one,
+// a renamed Potion of Invisibility turns its drinker invisible, a renamed
+// Pearl of Power recovers a slot (src/lib/srd/item-row.ts itemRunsAs). A copy
+// starts with the item it came from; picked from the catalog, never typed.
+// Hidden on a host that would drop it unread.
+export function RunsAsField({ data, set }: Props) {
+  const t = useT();
+  if (!hostOffers(useCapabilities(), "itemRunsAs")) {
+    return null;
+  }
+  const runsAs = typeof data.runsAs === "string" ? data.runsAs : "";
+  return (
+    <div className="space-y-1">
+      <span className="text-[11px] text-stone-400">{t("Runs as")}</span>
+      {runsAs ? (
+        <div className="live-in flex items-center gap-2">
+          <span className="text-sm text-stone-200">{runsAs}</span>
+          {/* Cleared, it stays empty: the copy's source no longer stands in. */}
+          <button type="button" aria-label={t("Remove {name}", { name: runsAs })} onClick={() => set({ runsAs: "" })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+            <Trash2 className="size-3.5" />
+          </button>
+        </div>
+      ) : (
+        <ContentPick kind="items" label={t("Find the published item it runs as")} placeholder={t("Pick a published item...")} onPick={(entry) => set({ runsAs: entry.name })} />
+      )}
+      <p className="text-[11px] text-stone-500">{t("The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.")}</p>
+    </div>
+  );
+}

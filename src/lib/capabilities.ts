@@ -418,6 +418,10 @@ export const SERVER_FEATURES = {
   // a spell row's "Used up when cast", "Bonus action" and "Attack bonus".
   // An older host drops them unread, so the controls stay hidden there.
   itemCastFields: true,
+  // An item's "Runs as" in the workshop (`runsAs`): the published item the
+  // engines run it as under its own name, which a copy starts with. An
+  // older host drops it unread, so the field stays hidden there.
+  itemRunsAs: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

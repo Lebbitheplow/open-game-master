@@ -140,6 +140,8 @@ export type HomebrewGear = {
   // The spell a scroll holds, by name ("The spell it holds"): read as a
   // spell scroll's own (src/lib/srd/scrolls.ts scrollSpell).
   scrollSpell?: string;
+  // The published item it runs as (src/lib/srd/item-row.ts itemRunsAs).
+  runsAs?: string;
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -405,6 +407,11 @@ export function normalizeItemData(raw: unknown, name: string): Outcome<HomebrewD
   if (scrollSpell) {
     data.scrollSpell = scrollSpell;
   }
+  // Kept empty when its author cleared it, so a copy's source no longer
+  // stands in for it (gearFromHomebrewData).
+  if (typeof source.runsAs === "string") {
+    data.runsAs = text(source.runsAs, HOMEBREW_NAME_MAX);
+  }
   // A weapon or a suit is wielded or worn, never eaten: no heal rides one.
   const heals = itemKind === "weapon" || itemKind === "armor" ? "" : text(source.heals, 20);
   if (heals) {
@@ -538,6 +545,12 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   const scrollSpell = tags.includes("scroll") ? text(source.scrollSpell, HOMEBREW_NAME_MAX) : "";
   if (scrollSpell) {
     gear.scrollSpell = scrollSpell;
+  }
+  // The published item it runs as: its own, else, for a copy saved before
+  // the field, the one it was copied from (an empty one is cleared).
+  const runsAs = typeof source.runsAs === "string" ? text(source.runsAs, HOMEBREW_NAME_MAX) : typeof copied === "string" ? text(copied, HOMEBREW_NAME_MAX) : "";
+  if (runsAs) {
+    gear.runsAs = runsAs;
   }
   if (!gear.armor && !gear.weapon && isWornPlace(source.wornOn)) {
     gear.wornOn = source.wornOn;

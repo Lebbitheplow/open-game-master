@@ -132,7 +132,11 @@ function rowNamed(name: string): ItemRow | null {
 // (src/lib/srd/item-row.ts) as the tables spell it, else by the weapon,
 // armor or poison that name is ("+1 Longsword"). Null for a name no table
 // knows.
-export function itemRow(item: Pick<TaggedItem, "name" | "slug" | "srdName">): ItemRow | null {
+//
+// A workshop copy is the row it runs as (src/lib/srd/item-row.ts rowName
+// reads its `runsAs`): a renamed Potion of Invisibility still turns its
+// drinker invisible.
+export function itemRow(item: Pick<TaggedItem, "name" | "slug" | "srdName" | "identified" | "gear">): ItemRow | null {
   const bySlug = item.slug ? BY_SLUG.get(item.slug) : undefined;
   if (bySlug) {
     return bySlug;

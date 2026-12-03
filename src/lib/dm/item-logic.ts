@@ -6,7 +6,7 @@ import { ITEM_EN_BY_FR } from "@/lib/srd/item-names-fr";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { healsByEntry, healsOf, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
 import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
-import { lineNamed, linesNamed, magicItemBonus } from "@/lib/srd/item-row";
+import { lineNamed, linesNamed, magicItemBonus, rowName, type RowItem } from "@/lib/srd/item-row";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
@@ -106,8 +106,10 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
 // for a creature, take_action use_object for an object or oil poured on the
 // ground (object-actions.ts objectAction spends it). Out of a fight there is
 // no attack to roll, and use_item spends it as before.
-export function thrownFlaskProblem(user: string, item: string, inFight: boolean): ToolError | null {
-  if (!inFight || !gearWeaponFor(item)?.thrown) {
+// A workshop copy is thrown as the flask it runs as (item-row.ts rowName).
+export function thrownFlaskProblem(user: string, carried: RowItem, inFight: boolean): ToolError | null {
+  const item = carried.name;
+  if (!inFight || !gearWeaponFor(rowName(carried))?.thrown) {
     return null;
   }
   return {

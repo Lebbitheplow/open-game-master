@@ -283,4 +283,30 @@ await test("A workshop scroll holds the spell its entry names and is read by the
   assert.match(picked, /aria-label="Remove Magic Missile"/);
 });
 
+await test("A copy of a published consumable runs as the item it started from: a renamed potion turns its drinker invisible, a copy saved before the field still cures as antitoxin, and a renamed flask is thrown in a fight.", async () => {
+  const { RunsAsField } = await import("../src/app/workshop/homebrew/ItemMagicFields.tsx");
+  await brew("Gloam Draught", { itemKind: "gear", runsAs: "Potion of Invisibility" });
+  // Saved before runsAs: only where it was copied from.
+  await brew("Snakeroot Tincture", { itemKind: "gear", copiedFrom: { name: "Antitoxin (vial)", source: "published" } });
+  await brew("Ember Flask", { itemKind: "gear", runsAs: "Alchemist's Fire" });
+  carry([{ name: "Gloam Draught", qty: 1 }, { name: "Snakeroot Tincture", qty: 1 }, { name: "Ember Flask", qty: 1 }]);
+  world.patch(keeper.id, { conditions: [], conditionMeta: {} });
+  kit.freshTurn();
+  const drunk = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Gloam Draught" }));
+  assert.equal(drunk.ok, true, drunk.error);
+  assert.ok(sheet().conditions.includes("invisible"), "the renamed potion of invisibility did nothing");
+  kit.freshTurn();
+  const tincture = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Snakeroot Tincture" }));
+  assert.equal(tincture.ok, true, tincture.error);
+  assert.ok(sheet().conditions.includes("antitoxin"), "the old antitoxin copy gave no advantage against poison");
+  kit.freshTurn();
+  const thrown = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Ember Flask" }));
+  assert.equal(thrown.ok, false, "the renamed alchemist's fire was used up in a fight instead of thrown");
+  assert.match(thrown.error, /pc_attack/);
+  // The form shows what it runs as, with a way to clear it.
+  const html = renderToStaticMarkup(createElement(RunsAsField, { data: { runsAs: "Alchemist's Fire" }, set() {} }));
+  assert.match(html, /Runs as/);
+  assert.match(html, /aria-label="Remove Alchemist&#x27;s Fire"/);
+});
+
 finish();

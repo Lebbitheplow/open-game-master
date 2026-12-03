@@ -7,7 +7,7 @@ import {
   UNARMED_STRIKE_KEY,
   type SrdWeapon,
 } from "@/lib/srd/weapons";
-import { lineNamed, magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
+import { itemRunsAs, lineNamed, magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import {
   gearProfileParts,
@@ -61,6 +61,9 @@ export type ResolvedWeapon = {
   // The object swung as any object: a gear entry's own hit does not apply
   // (a torch thrown, not swung: its 1 fire is for a melee attack).
   bareObject?: boolean;
+  // The published item a carried workshop line runs as (src/lib/srd/
+  // item-row.ts itemRunsAs): a renamed Alchemist's Fire is thrown as one.
+  runsAs?: string;
 };
 
 export type AttackProfile = {
@@ -207,6 +210,7 @@ export function resolveAttackWeapon(
       // picked up, when the attack says so.
       carried: Boolean(carriedItem) || (options.improvised === true && srd === null && !isMagicWeaponName(arg)),
       ...(magic?.gear ? { gear: magic.gear } : {}),
+      ...(carriedItem && itemRunsAs(carriedItem) ? { runsAs: itemRunsAs(carriedItem)! } : {}),
     };
   }
   // No name given: best carried weapon, one the hands can use first, then
@@ -459,7 +463,7 @@ export function weaponAttackProfile(
   const notes: string[] = [];
   const martialArtsDie = stance.martialArts === false ? null : (riders?.martialArtsDie ?? null);
   if (!srd) {
-    const gear = resolved.unarmed || resolved.improvisedFrom || resolved.bareObject ? null : gearWeaponFor(resolved.displayName);
+    const gear = resolved.unarmed || resolved.improvisedFrom || resolved.bareObject ? null : gearWeaponFor(resolved.runsAs ?? resolved.displayName);
     if (gear) {
       return gearWeaponProfile(derived, resolved, gear);
     }

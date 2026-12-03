@@ -25,7 +25,19 @@ import type { InfusionMark } from "./infusions.ts";
 
 // `infusion`: an artificer's infusion laid in the row (src/lib/srd/infusions.ts),
 // which the magic item finders read before the row's name.
-export type RowItem = { name: string; slug?: string | null; srdName?: string; infusion?: InfusionMark | null };
+// `gear`: a workshop entry's snapshot (src/lib/homebrew/item-data.ts), whose
+// `runsAs` names the published row the copy runs as.
+export type RowItem = { name: string; slug?: string | null; srdName?: string; infusion?: InfusionMark | null; identified?: boolean; gear?: unknown };
+
+// The published row a workshop item runs as: the item it was copied from, or
+// the one its author picked ("Runs as"). A copy renamed "Ember Flask" is
+// thrown, drunk or coated as the Alchemist's Fire it started from, as a
+// renamed spell runs as its own. Null for none, and for an unidentified
+// line, whose row is the party's secret.
+export function itemRunsAs(item: RowItem): string | null {
+  const runs = item.identified === false ? null : (item.gear as { runsAs?: unknown } | null | undefined)?.runsAs;
+  return typeof runs === "string" && runs ? runs : null;
+}
 
 // A name without its trailing size or note: "Rope, hempen (50 feet)" is
 // "Rope, hempen", "Rations (1 day)" "Rations". A tool sends a row's name
@@ -37,6 +49,8 @@ export function baseName(name: string): string {
 
 export function rowName(item: RowItem): string {
   if (item.srdName) return item.srdName;
+  const runsAs = itemRunsAs(item);
+  if (runsAs) return runsAs;
   const bare = withoutBonus(item.name);
   return ITEM_EN_BY_FR[textKey(bare)] ?? bare;
 }
@@ -47,8 +61,12 @@ export function rowName(item: RowItem): string {
 // published row it shares a name with. A GM's own "Prayer Mat", made before
 // the pack's item of that name came into the magic item table, stays the
 // GM's rug rather than turning into an item that asks for attunement.
+//
+// A line that runs as a published item (itemRunsAs) is a workshop entry's
+// too, carried by name or by slug: its magic is still its own block, so a
+// copy whose author took the published riders off is not given them back.
 export function isWorkshopRow(item: RowItem): boolean {
-  return Boolean(item.slug?.startsWith("homebrew:"));
+  return Boolean(item.slug?.startsWith("homebrew:")) || itemRunsAs(item) !== null;
 }
 
 // The bonus a magic item's name declares: "+1 Longsword", "Plate +2",
