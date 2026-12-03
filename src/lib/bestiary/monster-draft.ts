@@ -158,6 +158,17 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
     attacks.push(checked.attack);
   }
 
+  // The attacks a legendary option makes that its action list does not hold
+  // (a dragon's Tail beside Wing Attack): a copy of a pack block carries
+  // them, and legendary_action swings them (legendary-logic.ts). Every read
+  // of a homebrew monster comes through here, so before this a copy lost
+  // them all. The editor shows no field for them, so one that does not check
+  // is left out rather than refusing the whole block.
+  const legendaryAttacks = (Array.isArray(source.legendaryAttacks) ? source.legendaryAttacks.slice(0, MAX_ATTACKS) : []).flatMap((entry) => {
+    const checked = checkAttack(entry);
+    return "error" in checked ? [] : [checked.attack];
+  });
+
   const specials = checkSpecials(source.specials);
   if ("error" in specials) {
     return specials;
@@ -182,6 +193,7 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
     saveMods: normalizeSaves(source.saveMods),
     speed: text(source.speed, 120) || "30",
     attacks,
+    ...(legendaryAttacks.length ? { legendaryAttacks } : {}),
     traits: (Array.isArray(source.traits) ? source.traits : [])
       .slice(0, MAX_TRAITS)
       .map((trait) => text(trait, TRAIT_MAX))

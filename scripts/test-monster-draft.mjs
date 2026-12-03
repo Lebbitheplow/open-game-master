@@ -237,4 +237,13 @@ test("the one-line summary says when the numbers disagree with the label", () =>
   assert.equal(honest.includes("the numbers say"), !readMonster(draftFromCr("B", 1)).agrees);
 });
 
+test("a legendary option's own attack (a dragon's Tail) survives a save and a read, and one that cannot be rolled is left out", () => {
+  const tail = { name: "Tail", toHit: 11, damage: "2d8+6", type: "bludgeoning" };
+  const { draft } = checkMonsterDraft({ ...goblin, legendaryAttacks: [tail, { name: "Broken", toHit: 3, damage: "lots", type: "fire" }] });
+  assert.deepEqual(draft.stats.legendaryAttacks?.map((attack) => attack.name), ["Tail"]);
+  const back = draftFromData(draft.name, draftToData(draft, ""));
+  assert.deepEqual(back.stats.legendaryAttacks?.map((attack) => [attack.name, attack.damage]), [["Tail", "2d8+6"]], "a read dropped the legendary attack");
+  assert.equal(checkMonsterDraft(goblin).draft.stats.legendaryAttacks, undefined);
+});
+
 console.log(`monster draft: ${passed} assertions passed.`);
