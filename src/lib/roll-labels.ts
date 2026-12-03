@@ -86,26 +86,6 @@ export function pendingReason(t: T, pending: Waiting, titled: boolean): string {
 // A skill's id in a card's words reads as words ("sleight_of_hand").
 const spaced = (words: string) => words.replaceAll("_", " ");
 
-// What a source's roll threw (src/lib/roll-sources.ts): its dice, the type
-// of harm, and a few words in front where they are needed ("30 ft").
-export type Thrown = { dice?: string; type?: string; note?: string };
-
-// The words of a roll its source made, whose name goes in front of the card:
-// what was thrown and on whom, and never the source again.
-// "30 ft, 3d6 bludgeoning on Aria".
-export function thrownOn(thrown: Thrown, targets: string[]): string {
-  const dice = [thrown.dice, thrown.type].filter(Boolean).join(" ");
-  // The note is held short, so a target after it survives the 120
-  // characters a roll card keeps of its words (roll-card.ts rollCard).
-  return rollOn([thrown.note?.slice(0, NOTE_MAX), dice].filter(Boolean).join(", ") || "damage", targets);
-}
-const NOTE_MAX = 60;
-
-// A source's attack roll against one target's armour: "Attack vs Aria, AC 16".
-export function attackOn(target: string, ac: number): string {
-  return `${rollAgainst("Attack", target)}, AC ${ac}`;
-}
-
 // One target: "Club vs Aria".
 export function rollAgainst(what: string, target: string): string {
   return `${what} vs ${target}`;

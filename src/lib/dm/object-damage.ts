@@ -21,7 +21,7 @@ import { getClock, setClock } from "@/lib/db/clock";
 import { getCurrentLocation } from "@/lib/db/locations";
 import type { ObjectRecord } from "@/lib/dm/march-state";
 import type { RollAttacker } from "@/lib/db/rolls";
-import { swingParts, type WordedParts } from "@/lib/roll-parts";
+import { objectTarget, swingParts, thrownSaid, type WordedParts } from "@/lib/roll-parts";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { d20Expression, isValidExpression, rollExpression, type Advantage, type RollResult } from "@/lib/dice";
 import { ragingMeleeBonus, type AttackProfile } from "@/lib/dm/attack-logic";
@@ -254,7 +254,7 @@ export function damageObject(
       // Harm no character dealt (a hazard, a falling block): the roll of
       // the words the GM gave for it, else the GM's own dice.
       if (campaign) {
-        sourceDamageThrown(campaign, turn, harmSource(null, args.reason), { names: [args.name ?? "an object"] }, { dice: args.damage.trim(), type: type || undefined }, rolled);
+        sourceDamageThrown(campaign, turn, harmSource(null, args.reason), { targets: [objectTarget(args.name)] }, thrownSaid("plain", args.damage.trim(), { type }), rolled);
       }
       dealt = rolled.total;
     } else {

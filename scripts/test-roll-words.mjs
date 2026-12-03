@@ -51,7 +51,7 @@ await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
 const { DAMAGE_TYPE_IDS, hideNames, namesToHide } = await import("../src/lib/hidden-names-logic.ts");
 const { pendingReason, pendingWords, rollAgainst, rollCardLabel, rollChronicleLead, rollToastLead } = await import("../src/lib/roll-labels.ts");
-const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, dieParts, dieSaid, diseaseUsed, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, gearUsed, itemUsed, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, spellUsed, strikeParts, swingParts, swingUsed, trapUsed, zoneUsed } = await import("../src/lib/roll-parts.ts");
+const { abilityUsed, actionParts, actionUsed, areaParts, askedParts, attackParts, castParts, checkParts, checkSaid, conditionUsed, damageNote, deathSaveParts, dieParts, dieSaid, diseaseUsed, effectUsed, featureUsed, foeCheckParts, foeTarget, forcedSaveParts, gearUsed, itemUsed, nameTarget, initiativeParts, keptTarget, namedCheck, namedUsed, noted, npcTarget, riderNote, rollAbility, rollDecidesSurprise, rollKeepsConcentration, rollResists, rollSkill, saidCheckParts, saveParts, saveSaid, sheetTarget, skillUsed, objectTarget, sourceAttackParts, spellUsed, strikeParts, swingParts, swingUsed, thrownParts, thrownSaid, trapUsed, unnamedTarget, unseenTarget, zoneUsed } = await import("../src/lib/roll-parts.ts");
 const { contentName } = await import("../src/lib/content/names.ts");
 const { ACTION_NAMES_FR, WEAPON_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { DAMAGE_TYPES } = await import("../src/lib/dm/damage-logic.ts");
@@ -61,7 +61,7 @@ const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { DISEASES, POISONS } = await import("../src/lib/srd/afflictions.ts");
 const { SAVE_AGAINST } = await import("../src/lib/dm/roll-about.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_WORDS_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_WORDS_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -284,7 +284,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: DICE_WORDS_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: THROWN_WORDS_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1311,7 +1311,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1578,7 +1578,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1876,7 +1876,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2314,10 +2314,10 @@ test("a feature's save that says nothing new is still the third version of the w
   assert.equal(isFeatureCheck({ say: "toString" }), false);
   // A build that does not know the seventh version shows the stored sentence.
   const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
-  assert.equal(makesWords({ ...tendrils, worded: DICE_WORDS_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: DICE_WORDS_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  assert.equal(makesWords({ ...tendrils, worded: THROWN_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: THROWN_WORDS_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
   const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
 });
 
 test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
@@ -2932,12 +2932,12 @@ test("a save the world asks for that says nothing new is still the third version
   assert.equal(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), "Aria: CON save against the cold");
   assert.notEqual(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), worldSite("hazard-tools.ts, the cold, hour by hour")[1]);
   // A build that does not know a version shows the stored sentence.
-  assert.equal(makesWords({ ...cold, worded: DICE_WORDS_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...cold, worded: THROWN_WORDS_VERSION + 1 }), false);
   const rested = worldSite("lifestyle.ts, recuperating")[2];
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
   const haggle = worldSite("shop-tools.ts, a haggle by persuasion")[2];
-  assert.equal(makesWords({ ...haggle, worded: DICE_WORDS_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
+  assert.equal(makesWords({ ...haggle, worded: THROWN_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
 });
 
 test("an item is keyed by the content row its carried line is, and put into French by that row where it is carried under the row's own name", () => {
@@ -3560,7 +3560,7 @@ test("with more than one creature kept from the table no key carries the name th
     save: { from: seenRing },
     check: { from: seenRing },
     used: { key: "half ogre s ring", name: "Someone unseen's Ring" },
-    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "Someone unseen's door", key: "half ogre s door" }],
+    targets: [{ kind: "enemy", id: "orc-1", name: "Orc", key: "half ogre" }, { kind: "object", name: "someone unseen's door", key: "half ogre s door" }],
     notes: [{ typed: "someone unseen's soot", key: "half ogre s soot" }, { engine: "hurt", key: "half ogre" }],
     // Beside them, the three places a key is left out of.
     said: { save: { say: "vs", from: { kind: "item", name: "someone unseen's Ring" } }, check: { say: "named", from: { kind: "item", name: "Someone unseen's Ring" } }, used: { kind: "item", name: "Someone unseen's Ring" } },
@@ -3928,8 +3928,8 @@ test("a die the world rolls is the ninth version of the words, which no earlier 
   // A build that does not know the version shows the roll by its stored
   // sentence, in English, as it showed it before the dice moved.
   const hours = diceSite("affliction-poisons.ts, the hours a poison lasts");
-  assert.equal(makesWords({ ...hours[2], worded: DICE_WORDS_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: DICE_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
+  assert.equal(makesWords({ ...hours[2], worded: THROWN_WORDS_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what it names alone, and a die that names nothing as nothing.
   assert.equal(rollWords(en, { die: { say: "a_later_one", from: gearUsed("Torpor"), who: ARIA_STRUCK }, worded: DICE_WORDS_VERSION }), "Aria: Torpor");
@@ -4128,6 +4128,515 @@ test("the dice's sentences differ from the old ones in one way: a sentence made 
   assert.equal(rollSentence({ parts: dieParts(dieSaid("hours_of", { from: gearUsed(poison) }), ARIA_STRUCK) }), `Aria: hours of ${poison}`);
   // No row above is that long, so each reads as its table read it.
   for (const [site, , parts] of DICE_SITES) {
+    assert.ok(rollSentence({ parts }).length <= 120, site);
+  }
+});
+
+// ---- the fifth family, fourth part: the rolls nobody made ----
+//
+// A roll no creature and no character made: a trap's attack and its damage,
+// a fall's, a poisoned draught's turn by turn, the damage of a spell with no
+// caster at the table, the GM's own dice for harm. Its source is its roller
+// and goes in front of the card (src/lib/roll-sources.ts), so its words are
+// what it threw and on whom. Each says them in fields (`thrown`,
+// roll-words.ts THROWN_WORDS, with the roll's targets), and this holds what
+// the parts above hold of a die: the English word for word, a French and a
+// Spanish table's reading, the version, and a hidden creature.
+
+const { castSource, effectSource, fallSource, harmSource, itemSource, namedSource, trapSource, UNNAMED_HARM } = await import("../src/lib/roll-sources.ts");
+const { SAMPLE_TRAPS } = await import("../src/lib/srd/trap-specs.ts");
+const { fallingDamageDice } = await import("../src/lib/srd/hazards.ts");
+
+// The two builders these rolls' words came from before they moved, as
+// src/lib/roll-labels.ts had them (thrownOn, attackOn, over rollOn), copied
+// here whole: each row below builds its old sentence through them, as its
+// site did.
+const NOTE_KEPT = 60;
+const rollOnBefore = (what, targets) => (targets.length ? `${what} on ${targets.join(", ")}` : what);
+function thrownOnBefore(thrown, targets) {
+  const dice = [thrown.dice, thrown.type].filter(Boolean).join(" ");
+  return rollOnBefore([thrown.note?.slice(0, NOTE_KEPT), dice].filter(Boolean).join(", ") || "damage", targets);
+}
+const attackOnBefore = (target, ac) => `${rollAgainst("Attack", target)}, AC ${ac}`;
+
+// A trap of the bundled list whose victim falls, a bundled trap that
+// attacks, a trap of a table's own whose jaws bite for dice (the bundled
+// Hunting Trap's bite is a number, and stores no roll), and a hazard in a
+// GM's own words.
+const PIT = SAMPLE_TRAPS.find((trap) => trap.fallFeet && trap.hit);
+const DARTS = "Poison Darts";
+const SNARE = "Bear Jaws";
+const GLYPH = "a glyph on the door";
+const DRAUGHT = "Potion of Poison";
+const GOBLIN_NAMED = nameTarget("enemy", "Goblin");
+
+// Each call line that moved, and each arm of one, with the sentence it
+// stored before, built here as the site built it, the parts its door makes
+// now, its source, the kind of roll, and the sheet it is filed under where
+// it lands on a character. A card's door kept 120 characters of the old
+// sentence (roll-card.ts rollCard); a site that threw its own dice stored it
+// whole (sourceDamageThrown).
+const SOURCED_SITES = [
+  ["ai-gate.ts, the GM's dice for harm on a character", kept120(thrownOnBefore({ dice: "2d6+3", type: "fire" || undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "2d6+3", { type: "fire" }), [ARIA_STRUCK]), harmSource("", "a gout of flame", UNNAMED_HARM), "damage", "Aria"],
+  ["ai-gate.ts, with no kind of harm, on a character's pet", kept120(thrownOnBefore({ dice: "2d6", type: "" || undefined }, ["Rex"])), thrownParts(thrownSaid("plain", "2d6", { type: "" }), [REX]), harmSource("", "", UNNAMED_HARM), "damage", "Aria"],
+  ["ai-gate.ts, on a creature, as the spell it is", kept120(thrownOnBefore({ dice: "8d6", type: "fire" || undefined }, ["Goblin"])), thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), [GOBLIN_SAVES]), harmSource("Fireball", "", UNNAMED_HARM), "damage", undefined],
+  ["ai-gate.ts, on nobody its call names", kept120(thrownOnBefore({ dice: "1d6", type: "cold" || undefined }, ["the target"])), thrownParts(thrownSaid("plain", "1d6", { type: "cold" }), [unnamedTarget()]), harmSource("", "", UNNAMED_HARM), "damage", undefined],
+  ["ai-gate.ts, a kind of harm in the model's own words", kept120(thrownOnBefore({ dice: "3d8", type: "eldritch" || undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "3d8", { type: "eldritch" }), [ARIA_STRUCK]), harmSource("", "the rift", UNNAMED_HARM), "damage", "Aria"],
+  ["aoe-damage.ts, an area no creature made", thrownOnBefore({ dice: "8d6", type: "fire" }, ["Goblin", "Aria"]), thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), [GOBLIN_SAVES, ARIA_STRUCK]), harmSource("Fireball", undefined), "damage", undefined],
+  ["aoe-damage.ts, an area that caught nobody the table sees", thrownOnBefore({ dice: "8d6", type: "fire" }, []), thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), []), harmSource(undefined, "a collapsing roof"), "damage", undefined],
+  ["consumables.ts, a Potion of Poison's first damage", kept120(thrownOnBefore({ dice: "3d6", type: "poison" }, ["Aria"])), thrownParts(thrownSaid("plain", "3d6", { type: "poison" }), [ARIA_STRUCK]), itemSource(DRAUGHT), "damage", "Aria"],
+  ...[[1, 3], [2, 3], [3, 2], [4, 1]].map(([turn, dice]) => [`consumables.ts, the poison on turn ${turn}`, kept120(thrownOnBefore({ note: `turn ${turn}`, dice: `${dice}d6`, type: "poison" }, ["Aria"])), thrownParts(thrownSaid("at_turn", `${dice}d6`, { type: "poison", at: turn }), [ARIA_STRUCK]), itemSource(DRAUGHT), "damage", "Aria"]),
+  ["enemy-fall.ts, a creature's fall", thrownOnBefore({ note: `${30} ft`, dice: fallingDamageDice(30), type: "bludgeoning" }, ["Goblin"]), thrownParts(thrownSaid("fall", fallingDamageDice(30), { type: "bludgeoning", at: 30 }), [GOBLIN_SAVES]), fallSource(), "damage", undefined],
+  ["enemy-trap.ts, a trap's attack on a creature", kept120(attackOnBefore("Goblin", 12)), sourceAttackParts(GOBLIN_SAVES, 12), trapSource(DARTS), "attack", undefined],
+  ["enemy-trap.ts, what its hit deals a creature", kept120(thrownOnBefore({ dice: "1d10", type: "piercing" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d10", { type: "piercing" }), [GOBLIN_SAVES]), trapSource(DARTS), "damage", undefined],
+  ["enemy-trap.ts, what a failed save deals a creature", kept120(thrownOnBefore({ dice: "4d10", type: "fire" }, ["Goblin"])), thrownParts(thrownSaid("plain", "4d10", { type: "fire" }), [GOBLIN_SAVES]), trapSource("Fire-Breathing Statue"), "damage", undefined],
+  ["enemy-trap.ts, the jaws that bite a creature held", kept120(thrownOnBefore({ dice: "1d4", type: "piercing" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d4", { type: "piercing" }), [GOBLIN_SAVES]), trapSource(SNARE), "damage", undefined],
+  ["hazard-tools.ts, a character's fall", kept120(thrownOnBefore({ note: `${20} ft`, dice: fallingDamageDice(20), type: "bludgeoning" }, ["Aria"])), thrownParts(thrownSaid("fall", fallingDamageDice(20), { type: "bludgeoning", at: 20 }), [ARIA_STRUCK]), fallSource(), "damage", "Aria"],
+  ["object-damage.ts, the GM's dice on a named object", thrownOnBefore({ dice: "3d6", type: "bludgeoning" || undefined }, ["the gate" ?? "an object"]), thrownParts(thrownSaid("plain", "3d6", { type: "bludgeoning" }), [objectTarget("the gate")]), harmSource(null, "a falling block"), "damage", undefined],
+  ["object-damage.ts, on an object nobody named, with no kind of harm", thrownOnBefore({ dice: "2d6", type: "" || undefined }, [undefined ?? "an object"]), thrownParts(thrownSaid("plain", "2d6", { type: "" }), [objectTarget(undefined)]), harmSource(null, undefined), "damage", undefined],
+  ["trap-escape.ts, the jaws that bite a character held", kept120(thrownOnBefore({ dice: "1d4", type: "piercing" }, ["Aria"])), thrownParts(thrownSaid("plain", "1d4", { type: "piercing" }), [ARIA_STRUCK]), trapSource(SNARE), "damage", "Aria"],
+  ["trap-run.ts, a trap's attack on a character", kept120(attackOnBefore("Aria", 16)), sourceAttackParts(ARIA_STRUCK, 16), trapSource(DARTS), "attack", "Aria"],
+  ["trap-run.ts, a fall into a pit trap", kept120(thrownOnBefore({ note: `${PIT.fallFeet} ft into ${PIT.name}`, dice: fallingDamageDice(PIT.fallFeet), type: "bludgeoning" }, ["Aria"])), thrownParts(thrownSaid("fall_into", fallingDamageDice(PIT.fallFeet), { type: "bludgeoning", at: PIT.fallFeet, from: trapUsed(PIT.name) }), [ARIA_STRUCK]), fallSource(), "damage", "Aria"],
+  ["trap-run.ts, what its hit deals a character", kept120(thrownOnBefore({ dice: PIT.hit[0].dice, type: PIT.hit[0].type }, ["Aria"])), thrownParts(thrownSaid("plain", PIT.hit[0].dice, { type: PIT.hit[0].type }), [ARIA_STRUCK]), trapSource(PIT.name), "damage", "Aria"],
+  ["zone-quake.ts, a creature falling into a fissure", kept120(thrownOnBefore({ note: `${50} ft into a fissure`, dice: "5d6", type: "bludgeoning" }, ["Goblin"])), thrownParts(thrownSaid("fall_fissure", "5d6", { type: "bludgeoning", at: 50 }), [GOBLIN_SAVES]), fallSource(), "damage", undefined],
+  ["zone-quake.ts, a character falling into one", kept120(thrownOnBefore({ note: `${50} ft into a fissure`, dice: "5d6", type: "bludgeoning" }, ["Aria"])), thrownParts(thrownSaid("fall_fissure", "5d6", { type: "bludgeoning", at: 50 }), [ARIA_STRUCK]), fallSource(), "damage", "Aria"],
+  ["roll-card.ts castDamage, a spell a trap throws at a character", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: "Burning Hands" }, ["Aria"])), thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed("Burning Hands") }), [ARIA_STRUCK]), castSource(GLYPH, "Burning Hands", true), "damage", "Aria"],
+  ["roll-card.ts castDamage, a spell that is the source itself", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "3d6", { type: "fire" }), [ARIA_STRUCK]), effectSource("Burning Hands"), "damage", "Aria"],
+  ["roll-card.ts castDamage, a hazard that names no spell, at a pet", kept120(thrownOnBefore({ dice: "2d6", type: undefined, note: undefined }, ["Rex"])), thrownParts(thrownSaid("plain", "2d6", { type: undefined }), [REX]), namedSource("a gout of flame"), "damage", undefined],
+  ["roll-card.ts castersRoll, a feature's damage once its caster has left", kept120(thrownOnBefore({ dice: "10d10", type: "psychic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [GOBLIN_NAMED]), effectSource("Hurl Through Hell"), "damage", undefined],
+  ["roll-card.ts castersRoll, a spell's later damage with no caster", kept120(thrownOnBefore({ dice: "1d8", type: "necrotic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d8", { type: "necrotic" }), [GOBLIN_SAVES]), effectSource("Bestow Curse"), "damage", undefined],
+  ["roll-card.ts castersRoll, Acid Arrow's second burn with no caster", kept120(thrownOnBefore({ note: "second burn", dice: "2d4", type: "acid" }, ["Goblin"])), thrownParts(thrownSaid("second_burn", "2d4", { type: "acid" }), [GOBLIN_SAVES]), effectSource("Acid Arrow"), "damage", undefined],
+];
+const sourcedSite = (site) => SOURCED_SITES.find(([name]) => name === site);
+// A roll's kind as a card says it, and its source as it stands in front: the
+// two the server names itself are the dictionaries' words.
+const KIND_SAID = { attack: "Attack roll", damage: "Damage" };
+const inFront = (locale, by) => (by.hazard === "fall" ? translate(locale, "The fall") : by.hazard === "gm" ? translate(locale, "The GM") : by.name);
+const sourcedRoll = ([, , parts, by, kind]) => ({ kind, detail: rollSentence({ parts }), attacker: by, parts });
+
+test("each roll nobody made stores the sentence its site wrote by hand before, word for word", () => {
+  // A row for each call line that moved, and one more for each arm of one:
+  // the GM's dice by whom they land on and with or without a kind of harm,
+  // an area that caught somebody or nobody, the poison turn by turn as its
+  // dice fall, a cast by what its source is, and the spell with no caster by
+  // what its site says of it.
+  assert.equal(SOURCED_SITES.length, 32);
+  assert.equal(new Set(SOURCED_SITES.map(([site]) => site)).size, 32);
+  assert.ok(PIT.fallFeet > 0 && PIT.hit.length > 0, "the bundled list has a pit that also hits");
+  for (const row of SOURCED_SITES) {
+    const [site, before, parts, by, kind, sheet] = row;
+    assert.equal(rollSentence({ parts }), before, site);
+    const roll = sourcedRoll(row);
+    // The source goes in front of the card, as before, and is not said again.
+    assert.equal(rollCardLabel(en, roll, sheet), `${inFront("en", by)} · ${KIND_SAID[kind]} (${before})`, site);
+    assert.equal(rollToastLead(en, { ...roll, requestedBy: "dm" }, sheet), `${inFront("en", by)} · ${before}`, site);
+    assert.equal(rollChronicleLead(en, roll, sheet), `${inFront("en", by)} · ${before}`, site);
+  }
+  // Every kind of harm, with and without one, on one target, several and
+  // none, over dice of every shape a site writes.
+  const DICE = ["1d4", "3d6", "2d10+3", "4d6-1", "12d6", "1d8+1d6", "20d6"];
+  const LANDS = [[], ["Aria"], ["Goblin", "Aria"], ["Goblin 1", "Goblin 2", "Aria"]];
+  const asTargets = (names) => names.map((name) => nameTarget("enemy", name));
+  for (const dice of DICE) {
+    for (const type of [undefined, "", ...DAMAGE_TYPES, "eldritch", "digestive juices"]) {
+      for (const names of LANDS) {
+        assert.equal(rollSentence({ parts: thrownParts(thrownSaid("plain", dice, { type }), asTargets(names)) }), thrownOnBefore({ dice, type: type || undefined }, names), `${dice} ${type}`);
+        assert.equal(rollSentence({ parts: thrownParts(thrownSaid("cast", dice, { type, from: spellUsed("Burning Hands") }), asTargets(names)) }), thrownOnBefore({ dice, type: type || undefined, note: "Burning Hands" }, names), `${dice} ${type}`);
+        assert.equal(rollSentence({ parts: thrownParts(thrownSaid("second_burn", dice, { type }), asTargets(names)) }), thrownOnBefore({ dice, type: type || undefined, note: "second burn" }, names), `${dice} ${type}`);
+      }
+    }
+  }
+  // Every height a fall is rolled for, on a character and into a fissure,
+  // and into every bundled trap whose victim falls.
+  for (let feet = 10; feet <= 300; feet += 5) {
+    const dice = fallingDamageDice(feet);
+    assert.equal(rollSentence({ parts: thrownParts(thrownSaid("fall", dice, { type: "bludgeoning", at: feet }), [ARIA_STRUCK]) }), thrownOnBefore({ note: `${feet} ft`, dice, type: "bludgeoning" }, ["Aria"]), `${feet} ft`);
+    assert.equal(rollSentence({ parts: thrownParts(thrownSaid("fall_fissure", dice, { type: "bludgeoning", at: feet }), [GOBLIN_SAVES]) }), thrownOnBefore({ note: `${feet} ft into a fissure`, dice, type: "bludgeoning" }, ["Goblin"]), `${feet} ft`);
+  }
+  const pits = SAMPLE_TRAPS.filter((trap) => trap.fallFeet);
+  assert.ok(pits.length >= 3);
+  for (const trap of pits) {
+    const dice = fallingDamageDice(trap.fallFeet);
+    assert.equal(rollSentence({ parts: thrownParts(thrownSaid("fall_into", dice, { type: "bludgeoning", at: trap.fallFeet, from: trapUsed(trap.name) }), [ARIA_STRUCK]) }), thrownOnBefore({ note: `${trap.fallFeet} ft into ${trap.name}`, dice, type: "bludgeoning" }, ["Aria"]), trap.name);
+  }
+  // Every turn the poison can run to, at each number of dice it falls to.
+  for (let turn = 1; turn <= 30; turn += 1) {
+    for (const dice of [3, 2, 1]) {
+      assert.equal(rollSentence({ parts: thrownParts(thrownSaid("at_turn", `${dice}d6`, { type: "poison", at: turn }), [ARIA_STRUCK]) }), thrownOnBefore({ note: `turn ${turn}`, dice: `${dice}d6`, type: "poison" }, ["Aria"]), `turn ${turn}`);
+    }
+  }
+  // Every Armor Class an attack can be against.
+  for (let ac = 0; ac <= 40; ac += 1) {
+    assert.equal(rollSentence({ parts: sourceAttackParts(GOBLIN_SAVES, ac) }), attackOnBefore("Goblin", ac), `AC ${ac}`);
+  }
+});
+
+test("every sentence of a roll nobody made is held by a site, and a site says one by what its source threw and on whom", () => {
+  assert.deepEqual(Object.keys(THROWN_WORDS), ["plain", "fall", "fall_into", "fall_fissure", "at_turn", "cast", "second_burn", "attack"]);
+  const said = new Set(SOURCED_SITES.map(([, , parts]) => parts.thrown.say));
+  // No sentence is left that no site says.
+  assert.deepEqual(Object.keys(THROWN_WORDS).filter((id) => !said.has(id)), []);
+  // Each row says what was thrown, whom it lands on and how the two are
+  // joined, and nothing else: no rule reads anything back of it.
+  for (const [site, , parts, , kind] of SOURCED_SITES) {
+    assert.deepEqual(Object.keys(parts).sort(), ["aim", "targets", "thrown", "worded"], site);
+    assert.equal(parts.aim, kind === "attack" ? "vs" : "on", site);
+    assert.equal(parts.thrown.say === "attack", kind === "attack", site);
+  }
+  // What a sentence names: the trap a fall ends in, with no key, and the
+  // spell a source throws, by the name it was cast under.
+  const named = SOURCED_SITES.map(([, , parts]) => parts.thrown.from).filter(Boolean);
+  assert.deepEqual(named, [{ kind: "trap", name: PIT.name }, { kind: "spell", key: "burning hands", name: "Burning Hands" }]);
+  // A site says what was thrown by its sentence's id and its dice; a kind of
+  // harm is trimmed, and none is left out.
+  assert.deepEqual(thrownSaid("plain", "3d6"), { say: "plain", dice: "3d6" });
+  assert.deepEqual(thrownSaid("plain", "3d6", { type: " fire " }), { say: "plain", dice: "3d6", type: "fire" });
+  assert.deepEqual(thrownSaid("plain", "3d6", { type: "", from: null }), { say: "plain", dice: "3d6" });
+  assert.deepEqual(thrownSaid("plain", "3d6", { type: null }), { say: "plain", dice: "3d6" });
+  assert.deepEqual(thrownSaid("fall_into", "1d6", { type: "bludgeoning", at: 10, from: trapUsed("Pit") }), { say: "fall_into", from: { kind: "trap", name: "Pit" }, at: 10, dice: "1d6", type: "bludgeoning" });
+  // The door adds whom it lands on, each a target as an area's are.
+  assert.deepEqual(thrownParts(thrownSaid("plain", "3d6", { type: "fire" }), [ARIA_STRUCK, GOBLIN_SAVES]), { thrown: { say: "plain", dice: "3d6", type: "fire" }, targets: [ARIA_STRUCK, GOBLIN_SAVES], aim: "on", worded: THROWN_WORDS_VERSION });
+  assert.deepEqual(sourceAttackParts(ARIA_STRUCK, 16), { thrown: { say: "attack", at: 16 }, targets: [ARIA_STRUCK], aim: "vs", worded: THROWN_WORDS_VERSION });
+  // The engine's own words for a target: an object nobody named, whoever a
+  // call names nobody for, and a creature the GM keeps off the board.
+  assert.deepEqual(objectTarget("the gate"), { kind: "object", name: "the gate" });
+  assert.deepEqual([objectTarget(), objectTarget(null), objectTarget("")], [{ kind: "object" }, { kind: "object" }, { kind: "object" }]);
+  assert.deepEqual(unnamedTarget(), { kind: "unnamed" });
+  assert.deepEqual(unseenTarget(), { kind: "unseen" });
+});
+
+test("a roll nobody made is the tenth version of the words, which no earlier reader has, and no rule reads anything back of it", () => {
+  assert.deepEqual([WORDS_VERSION, ACTION_WORDS_VERSION, CAST_WORDS_VERSION, SAVE_WORDS_VERSION, CHECK_WORDS_VERSION, ASKED_WORDS_VERSION, FEATURE_WORDS_VERSION, WORLD_WORDS_VERSION, DICE_WORDS_VERSION, THROWN_WORDS_VERSION], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (const [site, before, parts] of SOURCED_SITES) {
+    assert.equal(parts.worded, THROWN_WORDS_VERSION, site);
+    assert.equal(makesWords(parts), true, site);
+    const stored = { detail: before, parts };
+    assert.equal(rollSkill(stored), null, site);
+    assert.equal(rollAbility(stored), null, site);
+    assert.equal(rollResists(stored), undefined, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+  }
+  // A build that does not know the version shows the roll by its stored
+  // sentence, as a French table read it before these moved: in English, but
+  // for the one word the stored sentences' reader puts into French
+  // (roll-labels.ts localizeDetail), with its source in front in the
+  // reader's language.
+  const fall = sourcedSite("hazard-tools.ts, a character's fall");
+  assert.equal(makesWords({ ...fall[2], worded: THROWN_WORDS_VERSION + 1 }), false);
+  assert.equal(fall[1], "20 ft, 2d6 bludgeoning on Aria");
+  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
+  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: THROWN_WORDS_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
+  // A sentence's id this build does not know (a row a newer server stored)
+  // is said as what was thrown and on whom.
+  assert.equal(rollWords(en, { thrown: { say: "a_later_one", dice: "3d6", type: "fire", at: 4 }, targets: [ARIA_STRUCK], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6 fire on Aria");
+  assert.equal(rollWords(fr, { thrown: { say: "toString", dice: "3d6" }, targets: [], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6");
+  // The rolls of the families before are still the versions they were: a
+  // cast's damage with its caster at the table, an area a creature made, a
+  // die the world rolls.
+  assert.equal(castParts("Bestow Curse", GOBLIN_SAVES).worded, WORDS_VERSION);
+  assert.equal(castParts("Acid Arrow", GOBLIN_SAVES, "second_burn").worded, CAST_WORDS_VERSION);
+  assert.equal(areaParts("Fireball", [GOBLIN_SAVES, ARIA_STRUCK]).worded, WORDS_VERSION);
+  assert.equal(dieParts(dieSaid("come_to"), GOBLIN_SAVES).worded, DICE_WORDS_VERSION);
+});
+
+// What a French and a Spanish table read of each row.
+const SOURCED_READ = {
+  "ai-gate.ts, the GM's dice for harm on a character": ["2d6+3 feu sur Aria", "2d6+3 fuego sobre Aria"],
+  "ai-gate.ts, with no kind of harm, on a character's pet": ["2d6 sur Rex", "2d6 sobre Rex"],
+  "ai-gate.ts, on a creature, as the spell it is": ["8d6 feu sur Goblin", "8d6 fuego sobre Goblin"],
+  "ai-gate.ts, on nobody its call names": ["1d6 froid sur la cible", "1d6 frío sobre el objetivo"],
+  "ai-gate.ts, a kind of harm in the model's own words": ["3d8 eldritch sur Aria", "3d8 eldritch sobre Aria"],
+  "aoe-damage.ts, an area no creature made": ["8d6 feu sur Goblin, Aria", "8d6 fuego sobre Goblin, Aria"],
+  "aoe-damage.ts, an area that caught nobody the table sees": ["8d6 feu", "8d6 fuego"],
+  "consumables.ts, a Potion of Poison's first damage": ["3d6 poison sur Aria", "3d6 veneno sobre Aria"],
+  "consumables.ts, the poison on turn 1": ["tour 1, 3d6 poison sur Aria", "turno 1, 3d6 veneno sobre Aria"],
+  "consumables.ts, the poison on turn 2": ["tour 2, 3d6 poison sur Aria", "turno 2, 3d6 veneno sobre Aria"],
+  "consumables.ts, the poison on turn 3": ["tour 3, 2d6 poison sur Aria", "turno 3, 2d6 veneno sobre Aria"],
+  "consumables.ts, the poison on turn 4": ["tour 4, 1d6 poison sur Aria", "turno 4, 1d6 veneno sobre Aria"],
+  "enemy-fall.ts, a creature's fall": ["30 pieds, 3d6 contondant sur Goblin", "30 pies, 3d6 contundente sobre Goblin"],
+  "enemy-trap.ts, a trap's attack on a creature": ["Attaque c/ Goblin, CA 12", "Ataque contra Goblin, CA 12"],
+  "enemy-trap.ts, what its hit deals a creature": ["1d10 perforant sur Goblin", "1d10 perforante sobre Goblin"],
+  "enemy-trap.ts, what a failed save deals a creature": ["4d10 feu sur Goblin", "4d10 fuego sobre Goblin"],
+  "enemy-trap.ts, the jaws that bite a creature held": ["1d4 perforant sur Goblin", "1d4 perforante sobre Goblin"],
+  "hazard-tools.ts, a character's fall": ["20 pieds, 2d6 contondant sur Aria", "20 pies, 2d6 contundente sobre Aria"],
+  "object-damage.ts, the GM's dice on a named object": ["3d6 contondant sur the gate", "3d6 contundente sobre the gate"],
+  "object-damage.ts, on an object nobody named, with no kind of harm": ["2d6 sur un objet", "2d6 sobre un objeto"],
+  "trap-escape.ts, the jaws that bite a character held": ["1d4 perforant sur Aria", "1d4 perforante sobre Aria"],
+  "trap-run.ts, a trap's attack on a character": ["Attaque c/ Aria, CA 16", "Ataque contra Aria, CA 16"],
+  "trap-run.ts, a fall into a pit trap": ["10 pieds dans Spiked Pit, 1d6 contondant sur Aria", "10 pies en Spiked Pit, 1d6 contundente sobre Aria"],
+  "trap-run.ts, what its hit deals a character": ["2d10 perforant sur Aria", "2d10 perforante sobre Aria"],
+  "zone-quake.ts, a creature falling into a fissure": ["50 pieds dans une fissure, 5d6 contondant sur Goblin", "50 pies en una fisura, 5d6 contundente sobre Goblin"],
+  "zone-quake.ts, a character falling into one": ["50 pieds dans une fissure, 5d6 contondant sur Aria", "50 pies en una fisura, 5d6 contundente sobre Aria"],
+  "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
+  "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
+  "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],
+  "roll-card.ts castersRoll, a feature's damage once its caster has left": ["10d10 psychique sur Goblin", "10d10 psíquico sobre Goblin"],
+  "roll-card.ts castersRoll, a spell's later damage with no caster": ["1d8 nécrotique sur Goblin", "1d8 necrótico sobre Goblin"],
+  "roll-card.ts castersRoll, Acid Arrow's second burn with no caster": ["seconde brûlure, 2d4 acide sur Goblin", "segunda quemadura, 2d4 ácido sobre Goblin"],
+};
+
+test("a French and a Spanish table read the rolls nobody made in their language, each row of them, with the source in front as it was named and a kind of harm of the engine's by its word", () => {
+  assert.deepEqual(Object.keys(SOURCED_READ).sort(), SOURCED_SITES.map(([site]) => site).sort());
+  for (const row of SOURCED_SITES) {
+    const [site, , parts, by, kind, sheet] = row;
+    const [french, spanish] = SOURCED_READ[site];
+    assert.equal(rollWords(fr, parts), french, site);
+    assert.equal(rollWords(es, parts), spanish, site);
+    const roll = sourcedRoll(row);
+    assert.equal(rollCardLabel(fr, roll, sheet), `${inFront("fr", by)} · ${translate("fr", KIND_SAID[kind])} (${french})`, site);
+    assert.equal(rollCardLabel(es, roll, sheet), `${inFront("es", by)} · ${translate("es", KIND_SAID[kind])} (${spanish})`, site);
+  }
+  // The two sources the server names itself read in the reader's language.
+  assert.equal(inFront("fr", fallSource()), "La chute");
+  assert.equal(inFront("es", fallSource()), "La caída");
+  assert.equal(inFront("fr", harmSource("", "", UNNAMED_HARM)), "Le MJ");
+  // Each of the thirteen kinds of harm is said in the reader's language, and
+  // any other word as a stat block, a GM or the model wrote it.
+  const HARM_READ = {
+    acid: ["acide", "ácido"],
+    bludgeoning: ["contondant", "contundente"],
+    cold: ["froid", "frío"],
+    fire: ["feu", "fuego"],
+    force: ["force", "fuerza"],
+    lightning: ["foudre", "relámpago"],
+    necrotic: ["nécrotique", "necrótico"],
+    piercing: ["perforant", "perforante"],
+    poison: ["poison", "veneno"],
+    psychic: ["psychique", "psíquico"],
+    radiant: ["radiant", "radiante"],
+    slashing: ["tranchant", "cortante"],
+    thunder: ["tonnerre", "trueno"],
+  };
+  assert.deepEqual(Object.keys(HARM_READ).sort(), [...DAMAGE_TYPES].sort());
+  for (const type of DAMAGE_TYPES) {
+    const thrown = thrownParts(thrownSaid("plain", "3d6", { type }), [ARIA_STRUCK]);
+    assert.equal(rollWords(fr, thrown), `3d6 ${HARM_READ[type][0]} sur Aria`, type);
+    assert.equal(rollWords(es, thrown), `3d6 ${HARM_READ[type][1]} sobre Aria`, type);
+  }
+  const juices = thrownParts(thrownSaid("plain", "2d6", { type: "digestive juices" }), [ARIA_STRUCK]);
+  assert.equal(rollWords(fr, juices), "2d6 digestive juices sur Aria");
+  // A kind of harm written with a capital is no id of the engine's, and is
+  // shown as written.
+  assert.equal(rollWords(fr, thrownParts(thrownSaid("plain", "2d6", { type: "Fire" }), [ARIA_STRUCK])), "2d6 Fire sur Aria");
+  // The spell a source throws reads by its row's name where the spells'
+  // names have it, and as written where they do not; a trap is shown as it
+  // was named, in every language.
+  const cast = (spell) => thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed(spell) }), [ARIA_STRUCK]);
+  assert.equal(rollWords(fr, cast("Burning Hands")), `${contentName("spells", "Burning Hands", "fr")}, 3d6 feu sur Aria`);
+  assert.notEqual(contentName("spells", "Burning Hands", "fr"), "Burning Hands");
+  assert.equal(rollWords(fr, cast("Ember Lash")), "Ember Lash, 3d6 feu sur Aria");
+  assert.equal(rollWords(es, cast("Burning Hands")), "Burning Hands, 3d6 fuego sobre Aria");
+  // Whom it lands on where the engine has its own words for them.
+  const on = (target) => thrownParts(thrownSaid("plain", "2d6"), [target]);
+  assert.deepEqual([rollWords(en, on(objectTarget())), rollWords(fr, on(objectTarget())), rollWords(es, on(objectTarget()))], ["2d6 on an object", "2d6 sur un objet", "2d6 sobre un objeto"]);
+  assert.deepEqual([rollWords(en, on(unnamedTarget())), rollWords(fr, on(unnamedTarget())), rollWords(es, on(unnamedTarget()))], ["2d6 on the target", "2d6 sur la cible", "2d6 sobre el objetivo"]);
+  assert.deepEqual([rollWords(en, on(unseenTarget())), rollWords(fr, on(unseenTarget())), rollWords(es, on(unseenTarget()))], ["2d6 on someone unseen", "2d6 sur quelqu’un hors de vue", "2d6 sobre alguien fuera de la vista"]);
+  // An object a GM named is shown as written.
+  assert.equal(rollWords(fr, on(objectTarget("the gate"))), "2d6 sur the gate");
+});
+
+test("every sentence of a roll nobody made, and the engine's word for whoever a call names nobody for, has its line in French and in Spanish", () => {
+  const catalogs = { fr: JSON.parse(readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8")).messages, es: JSON.parse(readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8")).messages };
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  // Two sentences are their fields in the order every language says them,
+  // and need no line: what was thrown alone, and the spell in front of it.
+  assert.equal(THROWN_WORDS.plain, "{thrown}");
+  assert.equal(THROWN_WORDS.cast, "{source}, {thrown}");
+  const words = [...Object.entries(THROWN_WORDS).filter(([id]) => id !== "plain" && id !== "cast").map(([, sentence]) => sentence), "the target"];
+  assert.equal(new Set(words).size, 7);
+  for (const english of words) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.notEqual(line, english, `${english}, in ${locale}`);
+      // Each slot the English has is in the line, and no other.
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+  // The words that join these sentences to whom they land on, and the kinds
+  // of harm, were the dictionaries' already.
+  assert.equal(translate("fr", "on", { context: "roll.aim" }), "sur");
+  assert.equal(translate("es", "on", { context: "roll.aim" }), "sobre");
+});
+
+test("a creature kept from the table that a roll nobody made lands on, or that its source or its words name, is \"someone unseen\" to a seat not owed it, and the engine's own words stay whatever a creature is called", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const captain = { id: "captain-1", displayName: "Bandit Captain" };
+  const other = new Set(["s-1"]);
+  const sent = (parts, by = fallSource(), names = ["Bandit"], ids = hidden, kind = "damage") => hideNames({ roll: { id: "r", kind, detail: rollSentence({ parts }), attacker: by, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit(?! Captain)/i.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // A hidden creature that falls, and a seen one whose name holds its name.
+  const falls = (foe) => sent(thrownParts(thrownSaid("fall", "3d6", { type: "bludgeoning", at: 30 }), [foeTarget(foe)]));
+  assert.deepEqual(clean(falls(bandit)).parts, { thrown: { say: "fall", at: 30, dice: "3d6", type: "bludgeoning" }, targets: [{ kind: "unseen" }], aim: "on", worded: THROWN_WORDS_VERSION });
+  assert.equal(falls(bandit).detail, "30 ft, 3d6 bludgeoning on someone unseen");
+  assert.equal(falls(captain).detail, "30 ft, 3d6 bludgeoning on Bandit Captain");
+  assert.deepEqual(falls(captain).parts.targets, [foeTarget(captain)]);
+  assert.equal(rollCardLabel(fr, falls(bandit), undefined), "La chute · Dégâts (30 pieds, 3d6 contondant sur quelqu’un hors de vue)");
+  assert.equal(rollCardLabel(es, falls(bandit), undefined), "La caída · Daño (30 pies, 3d6 contundente sobre alguien fuera de la vista)");
+  // An area that caught it among others, and a trap's attack on it.
+  const area = sent(thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), [foeTarget(bandit), foeTarget(captain), ARIA_STRUCK]), effectSource("Fireball"));
+  assert.equal(clean(area).detail, "8d6 fire on someone unseen, Bandit Captain, Aria");
+  const dart = sent(sourceAttackParts(foeTarget(bandit), 12), trapSource(DARTS), ["Bandit"], hidden, "attack");
+  assert.equal(clean(dart).detail, "Attack vs someone unseen, AC 12");
+  assert.deepEqual(dart.parts, { thrown: { say: "attack", at: 12 }, targets: [{ kind: "unseen" }], aim: "vs", worded: THROWN_WORDS_VERSION });
+  assert.equal(rollCardLabel(fr, dart, undefined), `${DARTS} · Jet d’attaque (Attaque c/ quelqu’un hors de vue, CA 12)`);
+  // With no name to hide (it shares a seen creature's), its id still is.
+  assert.equal(sent(thrownParts(thrownSaid("plain", "1d4", { type: "piercing" }), [foeTarget(bandit)]), trapSource(SNARE), []).detail, "1d4 piercing on someone unseen");
+  // A creature named with no id (a feature's damage once its caster has
+  // left, a character's pet) is hidden when its name is, whole, a hidden
+  // creature's, and never for a word of it.
+  const byName = (name) => sent(thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [nameTarget("enemy", name)]), effectSource("Hurl Through Hell"), ["Bandit"], other);
+  assert.equal(clean(byName("Bandit")).detail, "10d10 psychic on someone unseen");
+  assert.equal(byName("Bandit Captain").detail, "10d10 psychic on Bandit Captain");
+  assert.equal(clean(sent(thrownParts(thrownSaid("plain", "2d6"), [keptTarget("pet", { name: "Bandit" })]), namedSource("a gout of flame"), ["Bandit"], other)).detail, "2d6 on someone unseen");
+  // That is the rule of every family's targets, and a difference from the
+  // sentence these rolls stored before, which was read as text: a pet or a
+  // creature the table sees, named in words that hold the hidden one's name,
+  // keeps the name the table already reads on its sheet or its token, where
+  // the sentence read "someone unseen's wolf" and "someone unseen Captain".
+  assert.equal(sent(thrownParts(thrownSaid("plain", "2d6"), [keptTarget("pet", { name: "Bandit's wolf" })]), namedSource("a gout of flame"), ["Bandit"], other).detail, "2d6 on Bandit's wolf");
+  assert.equal(hideNames({ detail: "2d6 on Bandit's wolf" }, ["Bandit"], { ids: other }).detail, "2d6 on someone unseen's wolf");
+  assert.equal(hideNames({ detail: "30 ft, 3d6 bludgeoning on Bandit Captain" }, ["Bandit"], { ids: other }).detail, "30 ft, 3d6 bludgeoning on someone unseen Captain");
+  // A creature the roll's own row calls "someone unseen" stays so.
+  assert.deepEqual(sent(thrownParts(thrownSaid("plain", "2d6", { type: "fire" }), [unseenTarget()]), harmSource("", "", UNNAMED_HARM)).parts.targets, [{ kind: "unseen" }]);
+  // The source, where a GM named it for a creature: its name in front of the
+  // card is read as any text is, and what kind of source it is stays.
+  const named = sent(thrownParts(thrownSaid("plain", "1d4", { type: "piercing" }), [ARIA_STRUCK]), namedSource("Bandit's poisoned dart"), ["Bandit"], other);
+  assert.deepEqual(clean(named).attacker, { kind: "hazard", id: null, name: "Someone unseen's poisoned dart", hazard: "named" });
+  assert.equal(rollCardLabel(en, named, "Aria"), "Someone unseen's poisoned dart · Damage (1d4 piercing on Aria)");
+  const snare = sent(thrownParts(thrownSaid("plain", "1d4", { type: "piercing" }), [ARIA_STRUCK]), trapSource("the Bandit snare"), ["Bandit"], other);
+  assert.deepEqual(clean(snare).attacker, { kind: "hazard", id: null, name: "the someone unseen snare", hazard: "trap" });
+  // What a sentence names is read for a hidden creature's name as any text
+  // is. The trap a fall ends in stands after other words, in lower case; the
+  // spell a source throws opens the words, and keeps its capital. A spell
+  // named for a hidden creature loses the key made from its name.
+  const pit = sent(thrownParts(thrownSaid("fall_into", "1d6", { type: "bludgeoning", at: 10, from: trapUsed("Bandit's Pit") }), [ARIA_STRUCK]), fallSource(), ["Bandit"], other);
+  assert.equal(clean(pit).detail, "10 ft into someone unseen's Pit, 1d6 bludgeoning on Aria");
+  assert.deepEqual(pit.parts.thrown.from, { kind: "trap", name: "someone unseen's Pit" });
+  assert.equal(rollWords(fr, pit.parts), "10 pieds dans someone unseen's Pit, 1d6 contondant sur Aria");
+  const curse = sent(thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed("Bandit's Curse") }), [ARIA_STRUCK]), castSource(GLYPH, "Bandit's Curse", true), ["Bandit"], other);
+  assert.equal(clean(curse).detail, "Someone unseen's Curse, 3d6 fire on Aria");
+  assert.deepEqual(curse.parts.thrown.from, { kind: "spell", name: "Someone unseen's Curse" });
+  // A kind of harm in other words is text, and is read: it stands after the
+  // dice, in lower case, as the stored sentence read with the name replaced.
+  const bile = sent(thrownParts(thrownSaid("plain", "2d6", { type: "Bandit bile" }), [ARIA_STRUCK]), namedSource("a maw"), ["Bandit"], other);
+  assert.equal(clean(bile).detail, "2d6 someone unseen bile on Aria");
+  assert.equal(bile.parts.thrown.type, "someone unseen bile");
+  // An object a GM named for a hidden creature is read as text too.
+  const door = sent(thrownParts(thrownSaid("plain", "3d6"), [objectTarget("the Bandit's door")]), harmSource(null, "a falling block"), ["Bandit"], other);
+  assert.equal(clean(door).detail, "3d6 on the someone unseen's door");
+  // It never opens the words, so a name replaced at its start is in lower
+  // case, as the stored sentence read with the name replaced.
+  const chest = sent(thrownParts(thrownSaid("plain", "3d6", { type: "fire" }), [objectTarget("Bandit's chest")]), harmSource(null, ""), ["Bandit"], other);
+  assert.equal(clean(chest).detail, "3d6 fire on someone unseen's chest");
+  assert.deepEqual(chest.parts.targets, [{ kind: "object", name: "someone unseen's chest" }]);
+  assert.equal(rollCardLabel(fr, chest, undefined), "Le MJ · Dégâts (3d6 feu sur someone unseen's chest)");
+  assert.equal(clean(sent(thrownParts(thrownSaid("plain", "3d6"), [objectTarget("Bandit")]), harmSource(null, ""), ["Bandit"], other)).detail, "3d6 on someone unseen");
+  // The same holds of an object a character strikes, of the families before.
+  const struck = hideNames({ roll: { id: "r", kind: "attack", detail: "Longsword vs Bandit's chest", attacker: ARIA, parts: attackParts(longsword, { kind: "object", name: "Bandit's chest" }) } }, ["Bandit"], { ids: other, reword: seatSentences }).roll;
+  assert.equal(struck.detail, "Longsword vs someone unseen's chest");
+  // A source a GM named in words that hold an engine's word reads as any
+  // text does: the name is replaced, and what kind of source it is stays.
+  const statue = sent(thrownParts(thrownSaid("plain", "4d10", { type: "fire" }), [ARIA_STRUCK]), trapSource("Fire-Breathing Statue"), ["Fire"], other);
+  assert.deepEqual(statue.attacker, { kind: "hazard", id: null, name: "Someone unseen-Breathing Statue", hazard: "trap" });
+  assert.equal(statue.parts.thrown.type, "fire");
+  assert.equal(statue.detail, "4d10 fire on Aria");
+  // The engine's own words stay whatever a creature is called: how the roll
+  // is said, its dice, one of the thirteen kinds of harm, what kind of thing
+  // it names and lands on, what kind of roll it is and what its source is.
+  const ENGINE_WORDS = ["Fall", "Trap", "Damage", "Attack", "Plain", "On", "Object", "Unnamed", "Unseen", "Hazard", "Spell", "Sheet", "Enemy", "Cast", "Fire", "Bludgeoning", "3d6", "Fissure", "Turn", "Named", "Item", "Effect", "GM"];
+  const fallen = sent(thrownParts(thrownSaid("fall_into", "3d6", { type: "bludgeoning", at: 30, from: trapUsed(PIT.name) }), [ARIA_STRUCK, objectTarget(), unnamedTarget(), unseenTarget()]), fallSource(), ENGINE_WORDS, other);
+  assert.equal(fallen.kind, "damage");
+  assert.equal(fallen.attacker.kind, "hazard");
+  assert.equal(fallen.attacker.hazard, "fall");
+  assert.deepEqual(fallen.parts, { thrown: { say: "fall_into", from: { kind: "trap", name: PIT.name }, at: 30, dice: "3d6", type: "bludgeoning" }, targets: [ARIA_STRUCK, { kind: "object" }, { kind: "unnamed" }, { kind: "unseen" }], aim: "on", worded: THROWN_WORDS_VERSION });
+  assert.equal(fallen.detail, `30 ft into ${PIT.name}, 3d6 bludgeoning on Aria, an object, the target, someone unseen`);
+  assert.equal(rollCardLabel(fr, fallen, "Aria"), `La chute · Dégâts (30 pieds dans ${PIT.name}, 3d6 contondant sur Aria, un objet, la cible, quelqu’un hors de vue)`);
+  for (const [site, before, parts, by, kind] of SOURCED_SITES) {
+    const roll = sent(parts, by, ENGINE_WORDS, other, kind);
+    assert.equal(roll.detail, before, site);
+    assert.deepEqual(roll.parts.thrown, parts.thrown, site);
+    assert.equal(roll.kind, kind, site);
+    assert.equal(roll.attacker.hazard, by.hazard, site);
+  }
+  for (const type of DAMAGE_TYPES) {
+    assert.equal(sent(thrownParts(thrownSaid("plain", "3d6", { type }), [ARIA_STRUCK]), fallSource(), [type], other).parts.thrown.type, type, type);
+  }
+  // Dice written as dice stay; anything else in that field is text, and is
+  // read. No site writes any, and a row from elsewhere gives nothing away.
+  for (const dice of ["4d6", "2d10+3", "3d6 - 1"]) {
+    assert.equal(sent(thrownParts(thrownSaid("plain", dice), [ARIA_STRUCK]), fallSource(), ["4d6", "2d10", "3d6"], other).parts.thrown.dice, dice, dice);
+  }
+  const forged = sent(thrownParts(thrownSaid("plain", "Bandit's 4d6"), [ARIA_STRUCK]), fallSource(), ["Bandit"], other);
+  assert.equal(clean(forged).detail, "Someone unseen's 4d6 on Aria");
+  // What is under `kind` or `hazard` and is no id of the engine's is text,
+  // whatever its shape: the ids are a closed list, and a hidden creature
+  // called "bandit" or "bandit_king" is no id for being written as one is.
+  const odd = hideNames({ roll: { id: "r", kind: "Bandit", attacker: { kind: "hazard", hazard: "Bandit trap", name: "x" } } }, ["Bandit"], { ids: other }).roll;
+  assert.equal(/Bandit/.test(JSON.stringify(odd)), false);
+  for (const shaped of ["bandit", "bandit_king"]) {
+    const record = hideNames({ pet: { kind: shaped }, source: { hazard: shaped } }, ["Bandit", "Bandit_King"], { ids: other });
+    assert.equal(/bandit/i.test(JSON.stringify(record)), false, shaped);
+  }
+  // The same holds for the rolls of the families before: with a creature
+  // called "Weapon" or "Damage" kept from the table, an attack is still a
+  // weapon's and its damage still damage.
+  const swing = hideNames({ roll: { id: "r", kind: "damage", detail: "Longsword vs an object", attacker: ARIA, parts: attackParts(longsword, { kind: "object" }) } }, ["Weapon", "Damage", "Object", "Sheet"], { ids: other, reword: seatSentences }).roll;
+  assert.deepEqual([swing.kind, swing.attacker.kind, swing.parts.used.kind, swing.parts.targets[0].kind, swing.detail], ["damage", "sheet", "weapon", "object", "Longsword vs an object"]);
+});
+
+test("a roll nobody made would send its waiting card the fields that make its words, with whom it lands on by name only", () => {
+  // The server throws every one of these, so none waits on a card; the
+  // fields a card is sent are still the ones its words are made from.
+  const pit = sourcedSite("trap-run.ts, a fall into a pit trap")[2];
+  assert.deepEqual(wordParts(pit), { thrown: { say: "fall_into", from: { kind: "trap", name: PIT.name }, at: PIT.fallFeet, dice: fallingDamageDice(PIT.fallFeet), type: "bludgeoning" }, targets: [{ kind: "sheet", name: "Aria" }], aim: "on", worded: THROWN_WORDS_VERSION });
+  const dart = sourcedSite("enemy-trap.ts, a trap's attack on a creature")[2];
+  assert.deepEqual(wordParts(dart), { thrown: { say: "attack", at: 12 }, targets: [{ kind: "enemy", name: "Goblin" }], aim: "vs", worded: THROWN_WORDS_VERSION });
+  // The engine's own words for a target are sent as they are.
+  assert.deepEqual(wordParts(thrownParts(thrownSaid("plain", "2d6"), [objectTarget(), unnamedTarget(), unseenTarget()])).targets, [{ kind: "object" }, { kind: "unnamed" }, { kind: "unseen" }]);
+  const pending = { kind: "damage", detail: rollSentence({ parts: pit }), reason: rollSentence({ parts: pit }), parts: wordParts(pit) };
+  assert.equal(pendingWords(fr, pending), `${PIT.fallFeet} pieds dans ${PIT.name}, ${fallingDamageDice(PIT.fallFeet)} contondant sur Aria`);
+  assert.equal(pendingReason(fr, pending, true), "");
+});
+
+test("these sentences differ from the old ones in four ways: a sentence made from parts is whole, where the old builder kept 60 characters of what stood in front and a card's door 120 of the sentence; a kind of harm loses the spaces around it; a creature the GM keeps off the board has no capital in the middle of the GM's own dice; and a target with no name is not said as nothing", () => {
+  // A trap's name a GM wrote long: the old words kept 60 characters of "N ft
+  // into <trap>", and the card 120 of the whole.
+  const long = `the ${"very ".repeat(14)}deep pit`;
+  assert.ok(`10 ft into ${long}`.length > NOTE_KEPT);
+  const pit = thrownParts(thrownSaid("fall_into", "1d6", { type: "bludgeoning", at: 10, from: trapUsed(long) }), [ARIA_STRUCK]);
+  assert.equal(thrownOnBefore({ note: `10 ft into ${long}`, dice: "1d6", type: "bludgeoning" }, ["Aria"]), `${`10 ft into ${long}`.slice(0, NOTE_KEPT)}, 1d6 bludgeoning on Aria`);
+  assert.equal(rollSentence({ parts: pit }), `10 ft into ${long}, 1d6 bludgeoning on Aria`);
+  // A spell's name longer than that, in front of a source's dice.
+  const spell = "Burning Hands ".repeat(6).trim();
+  assert.ok(spell.length > NOTE_KEPT);
+  assert.equal(rollSentence({ parts: thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed(spell) }), [ARIA_STRUCK]) }), `${spell}, 3d6 fire on Aria`);
+  // An area that caught many: a site that threw its own dice stored it whole
+  // before too, and a card's door cut it.
+  const many = Array.from({ length: 30 }, (_unused, index) => nameTarget("enemy", `Goblin ${index + 1}`));
+  const crowd = rollSentence({ parts: thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), many) });
+  assert.ok(crowd.length > 120);
+  assert.equal(crowd, thrownOnBefore({ dice: "8d6", type: "fire" }, many.map((target) => target.name)));
+  // A kind of harm with spaces around it: only a trap of a table's own could
+  // hold one, and it is trimmed.
+  assert.equal(thrownOnBefore({ dice: "3d6", type: " fire " }, ["Aria"]), "3d6  fire  on Aria");
+  assert.equal(rollSentence({ parts: thrownParts(thrownSaid("plain", "3d6", { type: " fire " }), [ARIA_STRUCK]) }), "3d6 fire on Aria");
+  // The GM's own dice on a creature kept off the board: the old words took
+  // the name a line opens with ("Someone unseen"), in the middle of theirs.
+  assert.equal(thrownOnBefore({ dice: "2d6", type: "fire" }, ["Someone unseen"]), "2d6 fire on Someone unseen");
+  assert.equal(rollSentence({ parts: thrownParts(thrownSaid("plain", "2d6", { type: "fire" }), [unseenTarget()]) }), "2d6 fire on someone unseen");
+  // A target with no name, which no real row has: the old words ended on
+  // " on " with nothing after it, and an object nobody named is "an object".
+  assert.equal(thrownOnBefore({ dice: "3d6" }, [""]), "3d6 on ");
+  assert.equal(rollSentence({ parts: thrownParts(thrownSaid("plain", "3d6"), [objectTarget("")]) }), "3d6 on an object");
+  // No row above is that long, so each reads as its table read it.
+  for (const [site, , parts] of SOURCED_SITES) {
     assert.ok(rollSentence({ parts }).length <= 120, site);
   }
 });

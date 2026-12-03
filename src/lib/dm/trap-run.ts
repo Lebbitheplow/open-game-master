@@ -8,6 +8,7 @@ import { canonicalCondition } from "@/lib/dm/set-condition";
 import { wakesOnDamage } from "@/lib/dm/condition-logic";
 import { openFall } from "@/lib/dm/last-hit";
 import { sourceAttack, sourceDamage } from "@/lib/dm/roll-card";
+import { sheetTarget, thrownSaid, trapUsed } from "@/lib/roll-parts";
 import { fallSource, trapSource } from "@/lib/roll-sources";
 import { acWithEffects } from "@/lib/dm/ac-effects";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
@@ -45,7 +46,7 @@ export function springTrapOn(
     const sign = trap.attackBonus >= 0 ? "+" : "-";
     // The trap's own roll: it is named in front, and the character is its
     // target, not its roller.
-    const attack = sourceAttack(campaign, turn, trapSource(name), { characterId: victim.id, name: victim.name }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);
+    const attack = sourceAttack(campaign, turn, trapSource(name), { characterId: victim.id, target: sheetTarget(victim) }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);
     const natural = attack.crit;
     const hit = natural !== "nat1" && (natural === "nat20" || attack.total >= ac);
     if (!hit) {
@@ -63,7 +64,7 @@ export function springTrapOn(
   if (trap.fallFeet) {
     const dice = fallingDamageDice(trap.fallFeet);
     if (dice !== "0") {
-      const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: victim.id, names: [victim.name] }, { note: `${trap.fallFeet} ft into ${name}`, dice, type: "bludgeoning" });
+      const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: victim.id, targets: [sheetTarget(victim)] }, thrownSaid("fall_into", dice, { type: "bludgeoning", at: trap.fallFeet, from: trapUsed(name) }));
       const fall = openFall(campaign.id, victim.id);
       applyPcDamage(campaign, turn.id, sheet(), { noCreature: true, amount: rolled.total, type: "bludgeoning", knocksProne: true, reason: name });
       fall.close(rolled.total);
@@ -83,7 +84,7 @@ export function springTrapOn(
     const dice = critical(part.dice);
     const amount = /^\d+$/.test(dice)
       ? Number(dice)
-      : sourceDamage(campaign, turn, trapSource(name), { characterId: victim.id, names: [victim.name] }, { dice, type: part.type }).total;
+      : sourceDamage(campaign, turn, trapSource(name), { characterId: victim.id, targets: [sheetTarget(victim)] }, thrownSaid("plain", dice, { type: part.type })).total;
     if (amount > 0) {
       applyPcDamage(campaign, turn.id, sheet(), { noCreature: true, amount, type: part.type, reason: name });
       lines.push(`${amount} ${part.type}.`);

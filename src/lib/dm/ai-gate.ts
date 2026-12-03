@@ -21,7 +21,7 @@ import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { payOnTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
-import { shownName } from "@/lib/dm/board-hidden";
+import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
@@ -48,7 +48,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
-import { conditionUsed, rollAbility, rollSkill, saveSaid } from "@/lib/roll-parts";
+import { conditionUsed, foeTarget, keptTarget, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
@@ -273,6 +273,9 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     // creature by the name the table may read now (a hidden one stays so).
     const foe = sheet ? null : getEnemy(targetId);
     const whom = said(args.petName) || sheet?.name || (foe ? shownName(foe.encounterId, foe.id, foe.displayName) : "the target");
+    // The same, as a damage roll's target: a creature kept off the board is
+    // "someone unseen" on the roll's own row, as its words have always had it.
+    const onto: RollTarget = said(args.petName) ? keptTarget("pet", { name: said(args.petName) }) : sheet ? sheetTarget(sheet) : foe ? (hiddenNow(foe.encounterId).has(foe.id) ? unseenTarget() : foeTarget(foe)) : unnamedTarget();
     // The model's own dice for harm with no creature behind it: the roll of
     // the spell it is, else of the words it gave for it, else the GM's own
     // dice. The hit's record is built from the same two arguments
@@ -280,7 +283,7 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     // Healing is no attack and no damage: it names no roller.
     const rolled =
       what === "damage"
-        ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, names: [whom] }, { dice, type: said(args.type) || undefined })
+        ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, targets: [onto] }, thrownSaid("plain", dice, { type: said(args.type) }))
         : rollCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", rollAgainst(said(args.reason).slice(0, 60) || "Healing", whom), dice, null);
     // Dice the gate rolls are no roll the model asked for with request_roll:
     // the call let through below applies them, and the same total sent bare

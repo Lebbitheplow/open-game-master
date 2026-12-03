@@ -21,7 +21,7 @@
 import { recordRoll } from "@/lib/dm/roll-record";
 import { usedAsName } from "@/lib/srd/item-row";
 import { normalizeWhenUsed, type WhenUsed } from "@/lib/homebrew/when-used";
-import { checkParts, checkSaid, dieParts, dieSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
+import { checkParts, checkSaid, dieParts, dieSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, thrownSaid, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -320,7 +320,7 @@ export function applyConsumable(
     }
     case "poison": {
       // Nobody rolled it: the roll is the draught's, and the drinker its target.
-      const damage = sourceDamage(campaign, null, itemSource(itemName), { characterId: sheet.id, names: [sheet.name] }, { dice: "3d6", type: "poison" });
+      const damage = sourceDamage(campaign, null, itemSource(itemName), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("plain", "3d6", { type: "poison" }));
       const hurt = applyPcDamage(campaign, turnId, sheet, { amount: damage.total, type: "poison", reason });
       const save = rollSave(campaign, getSheetById(sheet.id) ?? sheet, 13, saveSaid("vs", itemUsed(item), { named: true }));
       if (save.success) {
@@ -357,7 +357,7 @@ function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, item:
       break;
     }
     rounds += 1;
-    const hit = sourceDamage(campaign, null, itemSource(itemName), { characterId: before.id, names: [before.name] }, { note: `turn ${rounds}`, dice: `${dice}d6`, type: "poison" });
+    const hit = sourceDamage(campaign, null, itemSource(itemName), { characterId: before.id, targets: [sheetTarget(before)] }, thrownSaid("at_turn", `${dice}d6`, { type: "poison", at: rounds }));
     dealt += hit.total;
     applyPcDamage(campaign, turnId, before, { amount: hit.total, type: "poison", reason: itemName });
     const after = getSheetById(sheetId);

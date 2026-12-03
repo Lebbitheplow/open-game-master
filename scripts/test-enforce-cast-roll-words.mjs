@@ -95,7 +95,7 @@ const { layOnEnemy } = await import("../src/lib/dm/spell-riders.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 const { rollAgainst, rollCardLabel, rollOn } = await import("../src/lib/roll-labels.ts");
-const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, makesWords, rollSentence, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, CAST_WORDS_VERSION, makesWords, rollSentence, THROWN_WORDS_VERSION, WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 const { hiddenFromSeat } = await import("../src/lib/table-delivery.ts");
 
 const fr = Object.assign((key, vars) => translate("fr", key, vars), { locale: "fr" });
@@ -491,7 +491,7 @@ await test("cast_at_player by a creature's spell: the character's save names the
   });
 });
 
-await test("cast_at_player with no creature behind it: a source in the GM's own words is shown as written, in French too, and one nobody named is \"the effect\", \"l’effet\"; the damage of either is its source's roll, in a sentence its site still writes", async () => {
+await test("cast_at_player with no creature behind it: a source in the GM's own words is shown as written, in French too, and one nobody named is \"the effect\", \"l’effet\"; the damage of either is its source's roll, which says what it threw in fields", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   const hazard = { characterId: aria.id, saveAbility: "dex", dc: 12, damage: "2d6", damageType: "fire", halfOnSave: true };
   // The character's d20, then the 2d6.
@@ -507,12 +507,14 @@ await test("cast_at_player with no creature behind it: a source in the GM's own 
     sheet: aria,
     french: inFrontFr(aria.name, `${DEX_AGAINST} a gout of flame`),
   });
-  // A source's damage says what it threw, as every source's roll does: that
-  // family has not moved, so these parts make no words.
+  // A source's damage says what it threw, as every source's roll does, in
+  // fields of its own family's (scripts/test-enforce-sourced-roll-words.mjs
+  // holds that family): the sentence is the one its site wrote before.
   const thrown = (roll, source) => {
     assert.equal(roll.detail, "2d6 fire on Aria");
-    assert.equal(makesWords(roll.parts), false, "a source's damage is said in fields, which its family does not do yet");
-    assert.equal(roll.parts?.worded, undefined);
+    assert.equal(makesWords(roll.parts), true, "a source's damage is said in fields");
+    assert.deepEqual(roll.parts, { thrown: { say: "plain", dice: "2d6", type: "fire" }, targets: [asSheet(aria)], aim: "on", worded: THROWN_WORDS_VERSION });
+    assert.equal(rollSentence({ parts: roll.parts }), roll.detail);
     assert.deepEqual(roll.attacker, source);
     assert.equal(roll.characterId, aria.id);
     assert.equal(roll.total, 6);
@@ -1068,9 +1070,17 @@ await test("a zone that shakes: the save against the quake, the save to keep a s
   };
   holdsSave(saveOf(opened.made, aria, "fissure"), { ...fissure, sheet: aria });
   holdsSave(saveOf(opened.made, null, "fissure"), { ...fissure, before: inFront(goblin.displayName, fissure.before), who: asEnemy(goblin), french: inFrontFr(goblin.displayName, fissure.french) });
-  for (const fall of damage(opened.made)) {
+  // Each fall says its depth and where it ends in fields, as a source's roll
+  // does (scripts/test-enforce-sourced-roll-words.mjs holds that family).
+  const falls = damage(opened.made);
+  assert.deepEqual(falls.map((fall) => fall.detail).sort(), ["10 ft into a fissure, 1d6 bludgeoning on Aria", "10 ft into a fissure, 1d6 bludgeoning on Goblin"]);
+  for (const fall of falls) {
     assert.equal(fall.attacker?.hazard, "fall", `"${fall.detail}" is not the fall's roll`);
-    assert.equal(makesWords(fall.parts), false);
+    assert.equal(makesWords(fall.parts), true, `"${fall.detail}": a fall's damage is said in fields`);
+    const on = fall.characterId ? asSheet(aria) : asEnemy(goblin);
+    assert.deepEqual(fall.parts, { thrown: { say: "fall_fissure", at: 10, dice: "1d6", type: "bludgeoning" }, targets: [on], aim: "on", worded: THROWN_WORDS_VERSION });
+    assert.equal(rollSentence({ parts: fall.parts }), fall.detail);
+    assert.equal(rollCardLabel(fr, fall, fall.characterId ? aria.name : undefined), `La chute · Dégâts (10 pieds dans une fissure, 1d6 contondant sur ${on.name})`);
   }
 });
 
