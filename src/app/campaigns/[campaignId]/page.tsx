@@ -14,6 +14,8 @@ import { useCoversBackdrop } from "@/lib/backdrop-cover";
 import { pushView, replaceView } from "@/lib/navigation";
 import { installPageErrorRecorder } from "@/lib/page-errors";
 import { noteTableLanguage } from "@/lib/dictation-language";
+import { VoiceCallProvider } from "@/app/campaigns/[campaignId]/VoiceCall";
+import { characterViewFrom } from "@/app/campaigns/[campaignId]/character-view-logic";
 
 // The lobby and the table are separate downloads: a table in play never
 // needs the lobby's character builder, and a lobby never needs the board,
@@ -25,6 +27,11 @@ const loadLobby = () => import("@/app/campaigns/[campaignId]/Lobby");
 const loadSessionView = () => import("@/app/campaigns/[campaignId]/SessionView");
 const Lobby = lazy(() => loadLobby().then((module) => ({ default: module.Lobby })));
 const SessionView = lazy(() => loadSessionView().then((module) => ({ default: module.SessionView })));
+// The character builder, a view of this page (?view=character): its own
+// download too, fetched when it is opened.
+const CharacterScreen = lazy(() =>
+  import("@/app/campaigns/[campaignId]/CharacterScreen").then((module) => ({ default: module.CharacterScreen })),
+);
 
 export default function CampaignPage({
   params,
@@ -139,34 +146,81 @@ type TableHandlers = Omit<ComponentProps<typeof SessionView>, "state" | "prep">;
 // browser's back keeps it; status changes reach every seat at once and so
 // cannot carry it. The table stays mounted underneath: the call, the board
 // and the chat carry on, and Back to the table is instant.
+//
+// The character builder is a view in the address the same way
+// (?view=character), drawn in the lobby's or the table's place. The voice
+// call is held here, above all three (VoiceCall.tsx, issue 1186): opening
+// the builder, or the adventure starting, used to hang up on the table.
 function CampaignScreen({ state, refresh, table }: { state: CampaignState; refresh: () => void; table: TableHandlers }) {
-  // The lobby and the table both paint over the whole window: the layout's
-  // backdrop rests while either is up (src/lib/backdrop-cover.ts).
-  useCoversBackdrop();
   // Under the page's Suspense: Next renders a reader of the address there.
   const query = useSearchParams();
+  const character = characterViewFrom(query);
+  // The lobby and the table both paint over the whole window: the layout's
+  // backdrop rests while either is up (src/lib/backdrop-cover.ts). The
+  // builder sits on the backdrop, as it did as a page of its own.
+  useCoversBackdrop(!character);
   const campaignId = state.campaign?.id ?? "";
   const mayPrep = state.campaign?.status === "active" && Boolean(state.caps?.steersStory);
   const prepOpen = mayPrep && query.get("view") === "prep";
   const openPrep = useCallback(() => pushView(`/campaigns/${campaignId}?view=prep`), [campaignId]);
-  const closePrep = useCallback(() => replaceView(`/campaigns/${campaignId}`), [campaignId]);
-  if (state.campaign?.status === "lobby") {
-    return <Lobby state={state} refresh={refresh} />;
+  // Back to the lobby or the table, from the prep view or the builder.
+  const closeView = useCallback(() => replaceView(`/campaigns/${campaignId}`), [campaignId]);
+  // A seat taken from the builder: the stream carries it too, and the
+  // snapshot makes sure the lobby or the table shows the new hero at once.
+  const seated = useCallback(() => {
+    replaceView(`/campaigns/${campaignId}`);
+    refresh();
+  }, [campaignId, refresh]);
+  let screen;
+  if (character) {
+    screen = (
+      <CharacterScreen
+        // A new door (Edit after Switch) is a new builder, not the old one's state.
+        key={`${character.flow}:${character.startNew}`}
+        campaignId={campaignId}
+        flow={character.flow}
+        startNew={character.startNew}
+        onClose={closeView}
+        onSeated={seated}
+      />
+    );
+  } else if (state.campaign?.status === "lobby") {
+    screen = <Lobby state={state} refresh={refresh} />;
+  } else {
+    screen = (
+      <SessionView
+        state={state}
+        {...table}
+        prep={
+          mayPrep
+            ? {
+                open: prepOpen,
+                onToggle: prepOpen ? closeView : openPrep,
+                // Mounted only while shown (and through its exit), SessionView's call.
+                screen: <Lobby state={state} refresh={refresh} mode="prep" onResume={closeView} />,
+              }
+            : undefined
+        }
+      />
+    );
   }
+  // The screen's own boundary, inside the call: a screen still downloading
+  // shows the skeleton without the call ever sitting under a fallback.
   return (
-    <SessionView
-      state={state}
-      {...table}
-      prep={
-        mayPrep
-          ? {
-              open: prepOpen,
-              onToggle: prepOpen ? closePrep : openPrep,
-              // Mounted only while shown (and through its exit), SessionView's call.
-              screen: <Lobby state={state} refresh={refresh} mode="prep" onResume={closePrep} />,
-            }
-          : undefined
-      }
-    />
+    <VoiceCallProvider state={state}>
+      <Suspense
+        fallback={
+          character ? (
+            <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
+              <PageSkeleton kind="flat" className="px-0 py-2" />
+            </main>
+          ) : (
+            <PageSkeleton kind="table" />
+          )
+        }
+      >
+        {screen}
+      </Suspense>
+    </VoiceCallProvider>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { CharacterViewLink } from "@/app/campaigns/[campaignId]/CharacterViewLink";
 import { useEffect, useState } from "react";
 import { odmLocaleHeaders, useT } from "@/lib/locale";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -44,7 +44,6 @@ export function HeroRoutes({ campaignId, className }: { campaignId: string; clas
     };
   }, []);
 
-  const page = `/campaigns/${campaignId}/character`;
   const loading = heroes === null || pregens === null;
   const advice = heroRouteAdvice(t, { library: heroes ?? [], pregens: pregens ?? 0 });
   // An empty library opens the ready-made list at once: it is the quickest
@@ -72,14 +71,16 @@ export function HeroRoutes({ campaignId, className }: { campaignId: string; clas
           title={t("From your library", { context: "table.hero.libraryTitle" })}
           blurb={advice.libraryLine}
           badge={advice.suggested === "library" ? t("Suggested", { context: "table.hero.suggested" }) : null}
-          href={advice.library ? page : undefined}
+          door={advice.library ? {} : undefined}
+          campaignId={campaignId}
           route="library"
         />
         <RouteCard
           glyph="ui-new"
           title={t("Build your own")}
           blurb={t("Step by step, with a suggestion at every choice and the full rules when you want them.")}
-          href={`${page}?start=new`}
+          door={{ start: "new" }}
+          campaignId={campaignId}
           route="build"
         />
       </div>
@@ -97,7 +98,8 @@ function RouteCard({
   title,
   blurb,
   badge = null,
-  href,
+  campaignId,
+  door,
   onClick,
   pressed,
   route,
@@ -106,7 +108,10 @@ function RouteCard({
   title: string;
   blurb: string;
   badge?: string | null;
-  href?: string;
+  campaignId?: string;
+  // A door into the builder view (CharacterViewLink), which keeps the
+  // campaign page and the table's call up (issue 1186).
+  door?: { start?: "new" };
   onClick?: () => void;
   pressed?: boolean;
   route: string;
@@ -128,7 +133,7 @@ function RouteCard({
   const shape = cn(
     "motion-press block w-full rounded-xl border px-3 py-2.5 text-left transition-colors",
     badge ? "border-amber-400/45 bg-amber-400/[0.07]" : "border-stone-800 bg-stone-950/50",
-    (href || onClick) && "hover:border-amber-500/50",
+    (door || onClick) && "hover:border-amber-500/50",
     pressed && "border-amber-400/60",
   );
   if (onClick) {
@@ -138,11 +143,11 @@ function RouteCard({
       </button>
     );
   }
-  if (href) {
+  if (door && campaignId) {
     return (
-      <Link href={href} className={shape} data-hero-route={route}>
+      <CharacterViewLink campaignId={campaignId} start={door.start} className={shape} data-hero-route={route}>
         {body}
-      </Link>
+      </CharacterViewLink>
     );
   }
   // Nothing in the library yet: the door is drawn, and says why it is shut.

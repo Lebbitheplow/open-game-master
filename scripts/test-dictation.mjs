@@ -277,7 +277,8 @@ test("transcription waits on a server that can write it down", () => {
   assert.match(read("src/lib/capabilities.ts"), /transcribes: Boolean\(dictation\.explicitWhisperUrl && dictation\.whisperModel\)/);
   const panel = read("src/app/campaigns/[campaignId]/GameSettingsGroups.tsx");
   assert.match(panel, /on=\{settings\.voice\.transcribe && transcribes\}\s*disabled=\{!transcribes\}/);
-  assert.match(read("src/app/campaigns/[campaignId]/SessionView.tsx"), /const transcribe = Boolean\(voiceSettings\?\.transcribe\) && transcribesVoice\(capabilities\);/);
+  // The call is the campaign page's (VoiceCall.tsx, issue 1186), for the lobby and the table alike.
+  assert.match(read("src/app/campaigns/[campaignId]/VoiceCall.tsx"), /const transcribe = Boolean\(settings\?\.transcribe\) && transcribesVoice\(capabilities\);/);
   assert.match(read("src/app/campaigns/[campaignId]/Lobby.tsx"), /campaign\.gameSettings\.voice\.transcribe && transcribes \? \(/);
 });
 

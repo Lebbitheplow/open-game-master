@@ -6,26 +6,23 @@ import { createPortal } from "react-dom";
 import { overlayRoot } from "@/lib/overlay-root";
 import { cn } from "@/lib/cn";
 import { VoicePanel } from "@/app/campaigns/[campaignId]/VoicePanel";
+import { useVoiceCall } from "@/app/campaigns/[campaignId]/VoiceCall";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { HeaderGlyph } from "@/app/campaigns/[campaignId]/SessionGlyph";
 import { useVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useT, useTp } from "@/lib/locale";
-import type { TurnEnforcement, VoiceFloorMode } from "@/lib/voice/turn-logic";
-import type { VoiceRosterEntry } from "@/lib/voice/types";
 
 // The voice call's home during play: a header button with the full voice
 // menu under it. From lg up the menu is a dropdown anchored to the button;
 // below lg the same menu rises as a bottom sheet with a grip, the way the
 // phone mockups draw it.
 //
-// The panel is rendered exactly once and stays mounted whether the menu is
-// open or not, hidden with CSS, because useVoiceRoom tears the call down
-// when its component unmounts. That is also why the dock lives in the header
-// rather than in a side-panel tab, where switching tabs would hang up on
-// whoever was talking, and why the sheet is not the Sheet primitive: a
-// Radix dialog unmounts its content on close, which would end the call every
-// time the player put the menu away. One portaled container carries both
+// The call itself is the campaign page's (VoiceCall.tsx), so the menu could
+// come and go; the panel still stays mounted whether the menu is open or not,
+// hidden with CSS, so its pickers and open sliders keep their place while it
+// is put away. The sheet is not the Sheet primitive for the same reason: a
+// Radix dialog unmounts its content on close. One portaled container carries both
 // shapes as responsive classes, so there is never a second React position
 // for the panel to move to. It is portaled because the header is a glass
 // surface (backdrop-filter), which makes it the containing block for fixed
@@ -33,35 +30,9 @@ import type { VoiceRosterEntry } from "@/lib/voice/types";
 
 const noSubscribe = () => () => {};
 
-export function VoiceDock({
-  campaignId,
-  meUserId,
-  roster,
-  floorMode,
-  floorUserIds,
-  turnEnforcement,
-  adjudicates,
-  steersStory,
-  sayRangeRule,
-  audibilityVersion,
-  meshSignal,
-  transcribe = false,
-}: {
-  campaignId: string;
-  meUserId: string;
-  roster: VoiceRosterEntry[] | null;
-  floorMode: VoiceFloorMode;
-  floorUserIds: string[];
-  turnEnforcement: TurnEnforcement;
-  adjudicates: boolean;
-  // For the panel's breakout-room controls, whose route asks for story
-  // authority rather than the DM seat.
-  steersStory: boolean;
-  sayRangeRule: boolean;
-  audibilityVersion: number;
-  meshSignal: { to: string; version: number } | null;
-  transcribe?: boolean;
-}) {
+export function VoiceDock() {
+  const { table } = useVoiceCall();
+  const { meUserId } = table;
   const [open, setOpen] = useState(false);
   const t = useT();
   const tp = useTp();
@@ -123,8 +94,8 @@ export function VoiceDock({
 
   // On the call when the server's roster says so; the roster is authoritative
   // and already rides the campaign stream.
-  const onCall = Boolean(roster?.some((peer) => peer.userId === meUserId));
-  const count = roster?.length ?? 0;
+  const onCall = Boolean(table.roster?.some((peer) => peer.userId === meUserId));
+  const count = table.roster?.length ?? 0;
   const someoneSpeaking = Boolean(speaking?.userId);
   const tip = onCall
     ? tp("Voice chat: you are on the call with {count} person", "Voice chat: you are on the call with {count} people", { count })
@@ -207,22 +178,7 @@ export function VoiceDock({
                 >
                   <X className="size-4" />
                 </button>
-                <VoicePanel
-                  campaignId={campaignId}
-                  meUserId={meUserId}
-                  roster={roster}
-                  speaking={speaking}
-                  floorMode={floorMode}
-                  floorUserIds={floorUserIds}
-                  turnEnforcement={turnEnforcement}
-                  adjudicates={adjudicates}
-                  steersStory={steersStory}
-                  sayRangeRule={sayRangeRule}
-                  audibilityVersion={audibilityVersion}
-                  meshSignal={meshSignal}
-                  compact
-                  transcribe={transcribe}
-                />
+                <VoicePanel compact />
               </div>
             </>,
             overlayRoot(),
