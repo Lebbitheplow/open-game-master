@@ -129,7 +129,7 @@ export function computeUseItem(
   };
   if (effect.kind === "healing") {
     if (target.deathSaves?.dead) {
-      return { error: `${target.name} is DEAD; a potion cannot help.`, refused: "rules" };
+      return { error: `${target.name} is DEAD; ${carried.name} cannot help.`, refused: "rules" };
     }
     const total = rollHealing(campaign, sheet, healingOn(carried.name, sheet, target), effect.expression);
     base.healTarget = { characterId: target.id, amount: Math.max(1, total) };

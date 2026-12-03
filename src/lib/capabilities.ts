@@ -411,6 +411,10 @@ export const SERVER_FEATURES = {
   // ones), which an older host answers with a 404. The box asks nothing
   // there and searches the browser's own tables, as it always did.
   featureSearch: true,
+  // An item's "Heals" in the workshop (`heals` in its data): what eating,
+  // drinking or using it heals, rolled by use_item and dealt as a Hand card.
+  // An older host drops it unread, so the field stays hidden there.
+  itemHeals: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

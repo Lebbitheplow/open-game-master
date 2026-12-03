@@ -187,3 +187,25 @@ export function itemTags(item: TaggedItem): readonly ItemTag[] {
 export function hasItemTag(item: TaggedItem, tag: ItemTag): boolean {
   return itemTags(item).includes(tag);
 }
+
+// What an item heals when it is used up, as dice, or null for one that heals
+// nothing: a homebrew entry's own amount (its "Heals", src/lib/homebrew/
+// item-data.ts), else the dice its healing potion's kind rolls, a plain
+// Potion of Healing's when it names none. An unidentified item heals by
+// nothing the party knows until it is drunk, so it reads as nothing here.
+export function healsOf(item: TaggedItem): string | null {
+  if (item.identified === false) {
+    return null;
+  }
+  const own = item.gear?.heals;
+  if (typeof own === "string" && own) {
+    return own;
+  }
+  return hasItemTag(item, "healing_potion") ? (itemRow(item)?.potion?.heals ?? "2d4+2") : null;
+}
+
+// Whether the item's own entry says what it heals: such an item is used up
+// when it heals, whatever else its tags call it.
+export function healsByEntry(item: TaggedItem): boolean {
+  return item.identified !== false && typeof item.gear?.heals === "string" && item.gear.heals !== "";
+}

@@ -140,5 +140,21 @@ await test("A potion taken from a chest and drunk in one breath is refused until
   }
 });
 
+await test("A workshop loaf heals what its entry says, on whoever eats it, and one is used up; the narrator may hand one out tagged a healing potion.", async () => {
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  createHomebrew(world.owner.id, { kind: "item", name: "Baker's Bread", data: { desc: "Warm bread that mends.", itemKind: "gear", tags: ["food"], heals: "5" } });
+  const ally = world.addHero({ class: "rogue", level: 3, maxHp: 24 });
+  world.patch(drinker.id, { currentHp: 20, equipment: [{ name: "Baker's Bread", qty: 2 }] });
+  world.patch(ally.id, { currentHp: 10 });
+  const out = await world.invoke("use_item", { characterId: drinker.id, item: "Baker's Bread", targetCharacterId: ally.id });
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.healingRolled, 5);
+  assert.equal(world.sheet(ally.id).currentHp, 15);
+  assert.equal(sheet().currentHp, 20, "the one who fed it was healed");
+  assert.deepEqual(sheet().equipment.map((item) => [item.name, item.qty]), [["Baker's Bread", 1]]);
+  const given = await world.invoke("grant_item", { characterId: ally.id, item: "Baker's Bread", tags: ["consumable", "healing_potion"], reason: "a gift from the baker" });
+  assert.equal(given.ok, true, given.error);
+});
+
 world.close();
 finish();

@@ -238,3 +238,25 @@ export function AttunementBlock({ data, set }: Props) {
     </MechGroup>
   );
 }
+
+// What the item heals when it is eaten, drunk or used (a baker's loaf's 5, a
+// tonic's 2d4+2): use_item rolls it on whoever takes it and the item is used
+// up, and in a fight the Hand deals it as a card (src/lib/dm/item-logic.ts).
+// Hidden on a host that would drop it unread.
+export function HealsField({ data, set }: Props) {
+  const t = useT();
+  if (!hostOffers(useCapabilities(), "itemHeals")) {
+    return null;
+  }
+  return (
+    <TextField
+      label={t("Heals when used")}
+      value={String(data.heals ?? "")}
+      onChange={(heals) => set({ heals: heals.trim() ? heals : undefined })}
+      placeholder="5 or 2d4+2"
+      maxLength={20}
+      hint={t("A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.")}
+      className="col-span-2"
+    />
+  );
+}

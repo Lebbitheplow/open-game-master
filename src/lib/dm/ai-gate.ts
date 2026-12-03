@@ -190,8 +190,9 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
     };
   }
   // A healing potion heals by its kind, which only its row says: no tag
-  // names a tier.
-  if (hasItemTag(item, "healing_potion") && !itemRow(item)?.potion) {
+  // names a tier. A workshop item says what it heals in its own entry
+  // (its "Heals"), which the sheet reads when it lands.
+  if (hasItemTag(item, "healing_potion") && !itemRow(item)?.potion && !isTableGearName(ctx.campaign.id, itemName)) {
     return {
       result: {
         error: `${name}: send it again with srdName naming the potion's kind (${HEALING_POTIONS.join(", ")}): its kind sets what it heals. Nothing changed yet.`,

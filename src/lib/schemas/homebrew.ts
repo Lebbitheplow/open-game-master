@@ -94,6 +94,8 @@ export const gearSnapshotShape = z.object({
   tags: z.array(z.enum(ITEM_TAGS)).optional(),
   // Where its author said it is worn (src/lib/srd/worn-places.ts).
   wornOn: z.enum(WORN_PLACES).optional(),
+  // What it heals when it is used up (src/lib/homebrew/item-data.ts).
+  heals: z.string().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 

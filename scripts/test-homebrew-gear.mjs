@@ -270,4 +270,22 @@ test("character options keep the fields the builder reads", () => {
   assert.ok(describeHomebrew("archetype", archetype.data).includes("ranger"));
 });
 
+test("an item's Heals is a number or dice, checked when saved and carried on the snapshot", () => {
+  const bread = normalizeHomebrewData("item", { desc: "Warm bread.", itemKind: "gear", tags: ["food"], heals: "5" }, "Baker's Bread");
+  assert.ok("data" in bread);
+  assert.equal(bread.data.heals, "5");
+  assert.deepEqual(gearFromHomebrewData("Baker's Bread", bread.data), { tags: ["food"], heals: "5" });
+  const tonic = normalizeHomebrewData("item", { desc: "A tonic.", itemKind: "magic_item", heals: "2d4+2" }, "Tonic");
+  assert.equal(gearFromHomebrewData("Tonic", tonic.data).heals, "2d4+2");
+  for (const bad of ["five", "0", "1d4-9", "20d10"]) {
+    const result = normalizeHomebrewData("item", { desc: "x", itemKind: "gear", heals: bad }, "Bad");
+    assert.ok("error" in result && /^Heals:/.test(result.error), bad);
+  }
+  // A weapon or a suit is never eaten: its heal is dropped, not refused.
+  const sword = normalizeHomebrewData("item", { desc: "x", itemKind: "weapon", weapon: { category: "martial", kind: "melee", damage: "1d8 slashing" }, heals: "5" }, "Sword");
+  assert.equal(sword.data.heals, undefined);
+  // A row stored before the check with dice nothing rolls heals nothing.
+  assert.equal(gearFromHomebrewData("Old", { desc: "x", heals: "lots" }), null);
+});
+
 console.log(`test-homebrew-gear: ${passed} passed`);
