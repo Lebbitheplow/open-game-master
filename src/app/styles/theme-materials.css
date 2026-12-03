@@ -105,6 +105,20 @@ html[data-theme-ornaments="true"][data-theme] .theme-key:not(.theme-key-danger):
 html[data-theme-ornaments="true"][data-theme] .theme-key:not(.theme-key-danger):active:not(:disabled) {
   box-shadow: inset 0 2px 5px #0005;
 }
+/* Keyboard focus on a painted key: the material's border and shadow above
+   replaced the key's own focus glow, so focus did not show at all. */
+html[data-theme-ornaments="true"][data-theme] .theme-key:focus-visible {
+  outline: 2px solid var(--color-amber-400);
+  outline-offset: 2px;
+}
+/* A toggle key that is on (a workshop chip, aria-pressed): the material above
+   outranks the chip's own on-colors, so an on chip looked exactly like an off
+   one in every painted theme. On takes the primary key's wash and edge. */
+html[data-theme-ornaments="true"][data-theme] .theme-key[aria-pressed="true"]:not(.theme-key-danger) {
+  border-color: var(--color-amber-400);
+  background-image: var(--material-primary-wash), var(--material-grain);
+  color: #f4f4da;
+}
 html[data-theme-ornaments="true"][data-theme] .theme-key-primary:not(.theme-key-danger) {
   border-color: var(--color-amber-500);
   background-image: var(--material-primary-wash), var(--material-grain);
