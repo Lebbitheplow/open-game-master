@@ -36,6 +36,7 @@ import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A class: the numbers every class has (hit die, saves, skills, training,
@@ -53,6 +54,13 @@ function withUses(feature: ClassFeatureRow, uses: WorkshopUse | undefined): Clas
   const rest = { ...feature };
   delete rest.uses;
   return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its standing effects, or without them once the last is gone.
+function withEffects(feature: ClassFeatureRow, effects: ClassFeatureRow["effects"]): ClassFeatureRow {
+  const rest = { ...feature };
+  delete rest.effects;
+  return effects?.length ? { ...rest, effects } : rest;
 }
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
@@ -196,6 +204,10 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
               <FeatureUsesFields
                 value={row.feature.uses}
                 onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
+              />
+              <FeatureEffectsFields
+                value={row.feature.effects}
+                onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
               />
             </div>
             <button type="button" aria-label={t("Remove {name}", { name: row.feature.n || t("feature") })} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

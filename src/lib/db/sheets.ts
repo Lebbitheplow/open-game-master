@@ -564,6 +564,12 @@ export function createSheet(
         race: input.race,
         alignment: input.alignment,
         spellcasting: input.spellcasting,
+        // What the character holds at this table, for its workshop features'
+        // and feats' standing effects (src/lib/srd/workshop-effects.ts).
+        campaignId,
+        feats: input.feats,
+        subclass: input.subclass,
+        background: input.background,
       });
 
   db.prepare(
@@ -1136,6 +1142,13 @@ export function patchSheet(
       race: next.race,
       alignment: next.alignment,
       spellcasting: next.spellcasting,
+      // What the character holds at this table, for its workshop features'
+      // and feats' standing effects (src/lib/srd/workshop-effects.ts); the
+      // browser reads the whole sheet, so the stored number agrees with it.
+      campaignId: existing.campaignId,
+      feats: next.feats,
+      subclass: next.subclass,
+      background: next.background,
       // Effect conditions (Shield of Faith, Mage Armor, Barkskin) move the
       // stored AC while they hold; expiry recomputes it right back.
       conditions: next.conditions,

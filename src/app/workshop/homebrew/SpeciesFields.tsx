@@ -22,6 +22,8 @@ import type { Data } from "@/app/workshop/homebrew/draft";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
 import { heldTraitNames, MOVE_MODES, movesByTraits, resistanceTrait, resistedByTraits, speedTrait, traitParagraphs, withTrait, type MoveMode } from "@/lib/workshop/species-traits";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 import { textKey } from "@/lib/language/text-logic";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
@@ -369,15 +371,24 @@ function Moves({ traits, walk, onChange }: { traits: string; walk: number; onCha
 // Each trait's limited uses (src/lib/srd/workshop-uses.ts): a breath, a
 // once-a-rest heal, dealt as a card at the table. Stored by the trait's name;
 // a trait renamed or removed takes its uses with it on the next save.
+// And each trait's standing effects (src/lib/srd/workshop-effects.ts), kept
+// the same way.
 function TraitUses({ data, set }: Props) {
   const t = useT();
-  const offered = hostOffers(useCapabilities(), "workshopUses");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "workshopUses") || hostOffers(capabilities, "featureEffects");
   const names = [...traitParagraphs(String(data.traits ?? "")).keys()];
   const held = Array.isArray(data.traitUses) ? (data.traitUses as Array<{ trait: string } & Record<string, unknown>>) : [];
+  const heldEffects = Array.isArray(data.traitEffects) ? (data.traitEffects as Array<{ trait: string; effects: MagicItemEffect[] }>) : [];
   if (!offered || !names.length) return null;
+  const named = (trait: string) => names.some((name) => textKey(name) === textKey(trait));
   const write = (trait: string, uses: WorkshopUse | undefined) => {
-    const rest = held.filter((entry) => textKey(entry.trait) !== textKey(trait) && names.some((name) => textKey(name) === textKey(entry.trait)));
+    const rest = held.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
     set({ traitUses: uses ? [...rest, { trait, ...uses }] : rest.length ? rest : undefined });
+  };
+  const writeEffects = (trait: string, effects: MagicItemEffect[] | undefined) => {
+    const rest = heldEffects.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
+    set({ traitEffects: effects ? [...rest, { trait, effects }] : rest.length ? rest : undefined });
   };
   return (
     <div className="space-y-1" data-species-trait-uses>
@@ -385,6 +396,7 @@ function TraitUses({ data, set }: Props) {
         <div key={name} className="space-y-1">
           <span className="text-[11px] text-stone-300">{name}</span>
           <FeatureUsesFields value={held.find((entry) => textKey(entry.trait) === textKey(name))} onChange={(uses) => write(name, uses)} />
+          <FeatureEffectsFields value={heldEffects.find((entry) => textKey(entry.trait) === textKey(name))?.effects} onChange={(effects) => writeEffects(name, effects)} />
         </div>
       ))}
       <p className="text-[11px] text-stone-500">{t("A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.")}</p>
