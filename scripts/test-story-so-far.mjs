@@ -72,6 +72,14 @@ await test("a chapter that recorded nothing is left out, as is one the table sna
   assert.equal(story.passages[0].whole, true, "the newest one that says anything is the one told whole");
 });
 
+await test("a chapter the model failed to summarise is headed by its number alone, not the server's English stand-in title", () => {
+  // chapter-close.ts closes it as "Chapter 2" with the server's own record
+  // of it: a French reader saw "Chapitre 2 : Chapter 2".
+  const story = storySoFar({ chapters: [chapter(1), chapter(2, { title: "Chapter 2", highlights: [] }), open(3)] });
+  assert.deepEqual(story.passages.map((passage) => passage.title), ["Title 1", ""]);
+  assert.equal(storySoFar({ chapters: [chapter(4, { title: "Chapter 4 of the Saga" })] }).passages[0].title, "Chapter 4 of the Saga", "a title the model wrote stays");
+});
+
 await test("an act that ended is told by its recap, once, in place of its chapters", () => {
   const acts = [
     { act: 1, sagaIndex: 1, title: "The Road North", recap: "You left Harrow and reached the pass.", status: "done" },

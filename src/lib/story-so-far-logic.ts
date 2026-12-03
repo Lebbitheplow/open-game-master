@@ -51,6 +51,15 @@ function wholeParagraphs(chapter: StoryChapter): string[] {
   return paragraphs.length ? paragraphs : chapter.highlights.map((line) => line.trim()).filter(Boolean);
 }
 
+// A chapter whose summary the model failed to write closes under the
+// server's own stand-in title, "Chapter 3" in English (chapter-close.ts).
+// The heading already says "Chapter 3" in the reader's language, so the
+// stand-in would only repeat it, in English at a French or Spanish table.
+function titleOf(chapter: StoryChapter): string {
+  const title = chapter.title.trim();
+  return title === `Chapter ${chapter.index}` ? "" : title;
+}
+
 function briefLine(chapter: StoryChapter): string {
   return chapter.highlights.find((line) => line.trim())?.trim() || clipRecap(chapter.summary, BRIEF_LIMIT);
 }
@@ -106,7 +115,7 @@ export function storySoFar(
       kind: "chapter",
       key: `chapter:${chapter.id}`,
       index: chapter.index,
-      title: chapter.title,
+      title: titleOf(chapter),
       paragraphs: whole ? wholeParagraphs(chapter) : [briefLine(chapter)],
       whole,
     });
