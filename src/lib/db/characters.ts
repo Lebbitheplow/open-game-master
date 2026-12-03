@@ -218,6 +218,23 @@ export function getCharacterForUser(userId: string, id: string): LibraryCharacte
   return character && character.userId === userId ? character : null;
 }
 
+// A companion one of the table's authors filed on a workshop's Party roster,
+// by id or by name. The table's authors are its DM seats
+// (src/lib/db/homebrew.ts tableAuthors), so their roster companions are
+// meant for it, and one of theirs is no player's character. Before this only
+// the author could bring one in, and add_companion never looked for one, so
+// the GM made up a stranger of the same name.
+export function authoredCompanion(authors: string[], match: { id: string } | { name: string }): LibraryCharacter | null {
+  if (!authors.length) {
+    return null;
+  }
+  const rows = getDatabase()
+    .prepare(`SELECT * FROM library_characters WHERE user_id IN (${authors.map(() => "?").join(", ")}) AND workshop_id <> '' AND role = 'companion'`)
+    .all(...authors) as LibraryRow[];
+  const found = rows.map(mapCharacter);
+  return "id" in match ? (found.find((character) => character.id === match.id) ?? null) : (found.find((character) => textKey(character.name) === textKey(match.name)) ?? null);
+}
+
 // Every entry, or only the ones playing one part. Unfiltered by default so
 // no existing caller changes meaning.
 export function listCharactersForUser(
