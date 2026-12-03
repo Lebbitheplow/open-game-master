@@ -15,7 +15,7 @@ process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { legendaryProfile, parseLegendaryLine, refillActions, spendLegendaryAction, spendResistance, freshPool, lairCountPassed } = await import("../src/lib/dm/legendary-logic.ts");
+const { legendaryProfile, legendaryPurchase, parseLegendaryLine, refillActions, spendLegendaryAction, spendResistance, freshPool, lairCountPassed } = await import("../src/lib/dm/legendary-logic.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { createEncounter, insertEnemy, getActiveEncounter, saveEncounter } = await import("../src/lib/db/encounters.ts");
@@ -186,6 +186,21 @@ test("the lair's count 20 falls after everyone at 20 or above, before anyone bel
   assert.equal(lairCountPassed(low, 1, 0), "after", "each new round opens with it");
   const high = [{ initiative: 22 }, { initiative: 21 }];
   assert.equal(lairCountPassed(high, 1, 0), "before", "everyone above 20: the lair closes the round");
+});
+
+test("an action the workshop marks legendary is one, at the cost picked, with or without a line naming it", () => {
+  const tailSweep = { name: "Tail Sweep", legendaryCost: 2, save: "dex", dc: 15, damage: "2d6", damageType: "bludgeoning", condition: "prone" };
+  const stats = { attacks: [], traits: ["Keen Smell. Advantage on smell checks."], specials: [tailSweep] };
+  const profile = legendaryProfile(stats);
+  assert.ok(profile, "a block with only a legendary special has a profile");
+  assert.equal(profile.actionsPerRound, 3);
+  assert.deepEqual(profile.actions.map((action) => [action.name, action.cost]), [["Tail Sweep", 2]]);
+  const spent = spendLegendaryAction(freshPool(profile), profile, "Tail Sweep");
+  assert.equal(spent.ok, true);
+  assert.equal(spent.pool.actions, 1);
+  assert.deepEqual(legendaryPurchase(stats, spent.action), { kind: "ability", ability: tailSweep }, "it buys the ability's own save");
+  const lined = legendaryProfile({ ...stats, traits: ["Legendary action: Tail Sweep. The creature sweeps its tail."] });
+  assert.deepEqual(lined.actions.map((action) => [action.name, action.cost]), [["Tail Sweep", 2]], "one action, at the picked cost");
 });
 
 console.log(`test-legendary: ${passed} passed`);
