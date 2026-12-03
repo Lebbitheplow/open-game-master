@@ -22,12 +22,12 @@ const { itemMechanicsOf } = await import("../src/lib/workshop/catalog-mechanics.
 const { magicWeaponOfRow } = await import("../src/lib/dm/gear-attack.ts");
 
 let passed = 0;
-function test(name, fn) {
-  fn();
+async function test(name, fn) {
+  await fn();
   passed += 1;
 }
 
-test("a weapon needs damage the table can roll", () => {
+await test("a weapon needs damage the table can roll", () => {
   assert.ok("error" in normalizeWeapon({}, "Stick"));
   const bad = normalizeWeapon({ damage: "2dx slashing" }, "Stick");
   assert.ok("error" in bad);
@@ -46,7 +46,7 @@ test("a weapon needs damage the table can roll", () => {
   });
 });
 
-test("armour is clamped to what the engine can wear", () => {
+await test("armour is clamped to what the engine can wear", () => {
   assert.ok("error" in normalizeArmor({ category: "light" }, "Vest"));
   assert.ok("error" in normalizeArmor({ category: "light", baseAc: 30 }, "Vest"));
   assert.ok("error" in normalizeArmor({ category: "shield", baseAc: 9 }, "Wall"));
@@ -62,7 +62,7 @@ test("armour is clamped to what the engine can wear", () => {
   assert.equal(light.data.dexCap, undefined, "light armour lets all DEX through");
 });
 
-test("effects keep the magic-items vocabulary and drop what they cannot read", () => {
+await test("effects keep the magic-items vocabulary and drop what they cannot read", () => {
   const effects = normalizeEffects([
     { kind: "ac_bonus", amount: 1 },
     { kind: "ac_bonus", amount: 0 },
@@ -82,7 +82,7 @@ test("effects keep the magic-items vocabulary and drop what they cannot read", (
   ]);
 });
 
-test("an item entry normalizes by kind and the snapshot only exists when it means something", () => {
+await test("an item entry normalizes by kind and the snapshot only exists when it means something", () => {
   const gearOnly = normalizeHomebrewData("item", { desc: "A rope.", itemKind: "gear", weight: 10 }, "Silk rope");
   assert.ok("data" in gearOnly);
   assert.equal(gearOnly.data.weight, 10);
@@ -105,7 +105,7 @@ test("an item entry normalizes by kind and the snapshot only exists when it mean
   assert.ok("error" in refused);
 });
 
-test("a magic weapon's riders, spells, checks and curse ride on the snapshot in the engine's words", () => {
+await test("a magic weapon's riders, spells, checks and curse ride on the snapshot in the engine's words", () => {
   const blade = normalizeHomebrewData(
     "item",
     {
@@ -145,7 +145,7 @@ test("a magic weapon's riders, spells, checks and curse ride on the snapshot in 
   assert.equal(loud.data.weaponRiders.bonus, 3);
 });
 
-test("a magic item carries its effects and attunement into the snapshot", () => {
+await test("a magic item carries its effects and attunement into the snapshot", () => {
   const ring = normalizeHomebrewData(
     "item",
     {
@@ -171,7 +171,7 @@ test("a magic item carries its effects and attunement into the snapshot", () => 
   assert.ok(describeHomebrew("item", ring.data).includes("attunement"));
 });
 
-test("the armour engine reads a snapshotted homebrew armour as it reads SRD plate", () => {
+await test("the armour engine reads a snapshotted homebrew armour as it reads SRD plate", () => {
   const plate = normalizeArmor({ category: "heavy", baseAc: 19, strengthRequirement: 17, stealthDisadvantage: true, weightLb: 70 }, "Marrow harness");
   assert.ok("data" in plate);
   const worn = computeArmorClass({
@@ -197,7 +197,7 @@ test("the armour engine reads a snapshotted homebrew armour as it reads SRD plat
   assert.equal(bare.armorName, null, "without the snapshot the name means nothing");
 });
 
-test("the magic-item engine reads snapshotted effects, and attunement gates them", () => {
+await test("the magic-item engine reads snapshotted effects, and attunement gates them", () => {
   const magic = { requiresAttunement: true, effects: [{ kind: "ac_bonus", amount: 2 }, { kind: "set_ability", ability: "con", score: 19 }] };
   const unattuned = magicItemRiders([{ name: "Amulet of the Fen", gear: { magic } }]);
   assert.equal(unattuned.acBonus, 0);
@@ -211,7 +211,7 @@ test("the magic-item engine reads snapshotted effects, and attunement gates them
   assert.equal(abilities.con, 19);
 });
 
-test("the attack profile picks a snapshotted homebrew weapon over the SRD table", () => {
+await test("the attack profile picks a snapshotted homebrew weapon over the SRD table", () => {
   const weapon = normalizeWeapon({ category: "martial", kind: "melee", damage: "2d4 slashing", properties: ["finesse"] }, "Dagger of Thorns");
   assert.ok("data" in weapon);
   const equipment = [{ name: "Dagger of Thorns", qty: 1, gear: { weapon: weapon.data } }];
@@ -226,7 +226,7 @@ test("the attack profile picks a snapshotted homebrew weapon over the SRD table"
   assert.equal(best.srd.damage, "2d4 slashing");
 });
 
-test("a spell entry keeps its block only when it is one the engine can run", () => {
+await test("a spell entry keeps its block only when it is one the engine can run", () => {
   assert.equal(normalizeSpellMech({ resolution: "fireworks" }), null);
   const saved = normalizeSpellMech({ resolution: "save", save: "dex", halfOnSave: true, damageType: "Fire" });
   assert.deepEqual(saved, { resolution: "save", save: "dex", halfOnSave: true, damageType: "fire" });
@@ -245,7 +245,7 @@ test("a spell entry keeps its block only when it is one the engine can run", () 
   assert.ok(describeHomebrew("spell", fine.data).includes("level 2"));
 });
 
-test("character options keep the fields the builder reads", () => {
+await test("character options keep the fields the builder reads", () => {
   const background = normalizeHomebrewData(
     "background",
     { desc: "Raised on the salt flats.", skill_proficiencies: "Survival, Athletics", feature: "Salt Lore" },
@@ -272,7 +272,7 @@ test("character options keep the fields the builder reads", () => {
   assert.ok(describeHomebrew("archetype", archetype.data).includes("ranger"));
 });
 
-test("an item's Heals is a number or dice, checked when saved and carried on the snapshot", () => {
+await test("an item's Heals is a number or dice, checked when saved and carried on the snapshot", () => {
   const bread = normalizeHomebrewData("item", { desc: "Warm bread.", itemKind: "gear", tags: ["food"], heals: "5" }, "Baker's Bread");
   assert.ok("data" in bread);
   assert.equal(bread.data.heals, "5");
@@ -290,7 +290,7 @@ test("an item's Heals is a number or dice, checked when saved and carried on the
   assert.equal(gearFromHomebrewData("Old", { desc: "x", heals: "lots" }), null);
 });
 
-test("a workshop weapon keeps the SRD weapon it was built on, and training and worn riders read it", () => {
+await test("a workshop weapon keeps the SRD weapon it was built on, and training and worn riders read it", () => {
   // Started from the table's dagger in the form, renamed.
   const blade = normalizeHomebrewData("item", { desc: "x", itemKind: "weapon", weapon: { base: "Dagger", category: "simple", kind: "melee", damage: "1d4 piercing", properties: ["finesse", "light", "thrown"], rangeFt: 20 } }, "Moonsilver Dagger");
   assert.equal(blade.data.weapon.base, "Dagger");
@@ -318,13 +318,25 @@ test("a workshop weapon keeps the SRD weapon it was built on, and training and w
   assert.equal(copy.data.weapon.base, "Longsword");
 });
 
-test("a magic weapon's long range alone reaches the attack", () => {
+await test("a magic weapon's long range alone reaches the attack", () => {
   const data = normalizeHomebrewData("item", { desc: "x", itemKind: "magic_item", weapon: { base: "Longbow", category: "martial", kind: "ranged", damage: "1d8 piercing", properties: ["ammunition"], rangeFt: 150, longRangeFt: 600 }, weaponRiders: { longRangeFt: 900 } }, "Farshot Bow");
   assert.ok("data" in data);
   const gear = gearFromHomebrewData("Farshot Bow", data.data);
   const { srd } = magicWeaponOfRow({ name: "Farshot Bow", qty: 1, gear });
   assert.equal(srd.longRangeFt, 900);
   assert.equal(srd.rangeFt, 150);
+});
+
+await test("a workshop magic item is magic to what senses it and to found loot, and its curse shows on the sheet", async () => {
+  const { isMagicItem } = await import("../src/lib/srd/magic-items.ts");
+  const { itemStatus } = await import("../src/components/sheet/sheet-state.ts");
+  const data = normalizeHomebrewData("item", { desc: "x", itemKind: "magic_item", requiresAttunement: true, cursed: true, effects: [{ kind: "ac_bonus", amount: 1 }] }, "Grasping Ring");
+  const ring = { name: "Grasping Ring", qty: 1, attuned: true, gear: gearFromHomebrewData("Grasping Ring", data.data) };
+  assert.equal(isMagicItem(ring), true);
+  assert.equal(isMagicItem({ name: "Rope", qty: 1 }), false);
+  assert.equal(isMagicItem({ name: "Cloak of Protection", qty: 1 }), true);
+  const sheet = { id: "s", name: "Keeper", class: "fighter", level: 5, equipment: [ring], conditions: [], abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 } };
+  assert.equal(itemStatus((text) => text, sheet, ring).cursed, true, "the cursed workshop ring had no badge");
 });
 
 console.log(`test-homebrew-gear: ${passed} passed`);
