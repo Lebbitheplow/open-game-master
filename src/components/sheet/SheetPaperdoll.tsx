@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type HTMLAttributes } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
 import { contentName } from "@/lib/content/names";
@@ -35,6 +35,8 @@ export function SheetPaperdoll({
   onGear,
   drag = null,
   canDrag = false,
+  lifts,
+  dragSource,
 }: {
   sheet: CharacterSheet;
   armor: { armorName: string | null; shieldName: string | null };
@@ -52,6 +54,10 @@ export function SheetPaperdoll({
   drag?: DollDrag | null;
   // Something carried can be dragged on, so the doll says so to a mouse.
   canDrag?: boolean;
+  // Which worn rows a mouse can pick up here to carry back to the list, and
+  // the handlers that hear it (SheetDollDrag.tsx dollSource).
+  lifts?: (item: EquipmentItem) => boolean;
+  dragSource?: HTMLAttributes<HTMLDivElement>;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -85,15 +91,23 @@ export function SheetPaperdoll({
       pending={pending}
       onPending={onPending}
       onGear={onGear}
+      carries={lifts}
     />
   );
+  // A place hands over the one thing worn there; a place holding several
+  // cannot say which is meant, so its rows are picked up instead.
+  const carryOf = (id: DollPlaceId) => {
+    const worn = view.tiles[id].worn;
+    return worn.length === 1 && lifts?.(worn[0]) ? worn[0].name : undefined;
+  };
   const tile = (id: DollPlaceId) => (
     <DollTileButton
       key={id}
       tile={view.tiles[id]}
       open={open === id}
       controls={panelId}
-      drop={drag ? (drag.place !== id ? "other" : drag.over ? "over" : "fits") : null}
+      carry={carryOf(id)}
+      drop={!drag ? null : drag.off ? (drag.place === id ? "lifted" : null) : drag.place !== id ? "other" : drag.over ? "over" : "fits"}
       t={t}
       itemLabel={itemLabel}
       onPress={() => {
@@ -108,7 +122,7 @@ export function SheetPaperdoll({
   const shown = open ? view.tiles[open] : null;
 
   return (
-    <div data-paperdoll className="space-y-1.5">
+    <div data-paperdoll className="space-y-1.5" {...dragSource}>
       {view.unsaid ? (
         <p className="text-[11px] text-stone-500">
           {mine
@@ -119,7 +133,7 @@ export function SheetPaperdoll({
       {/* A mouse only: a finger and a keyboard press a place, which every tile says. */}
       {canDrag ? (
         <p data-doll-drag-hint className="hidden text-[11px] text-stone-500 [@media(hover:hover)_and_(pointer:fine)]:block">
-          {t("Drag an item from the list above onto its place to put it on, or press a place to see what goes there.")}
+          {t("Drag an item from the list above onto its place to put it on, or back onto the list to take it off. Press a place to see what goes there.")}
         </p>
       ) : null}
       {/* No group role here: each tile names its own place, and a sheet-wide
@@ -164,6 +178,7 @@ function DollTileButton({
   tile,
   open,
   controls,
+  carry,
   drop,
   t,
   itemLabel,
@@ -172,9 +187,12 @@ function DollTileButton({
   tile: DollTile;
   open: boolean;
   controls: string;
+  // The one thing worn here, when a mouse can pick the place up to take it off.
+  carry: string | undefined;
   // While an item is carried over the doll: this is its place, the pointer
-  // is on it, or it is some other place.
-  drop: "fits" | "over" | "other" | null;
+  // is on it, or it is some other place; or what was worn here is the thing
+  // being carried away.
+  drop: "fits" | "over" | "other" | "lifted" | null;
   t: (key: string, vars?: Record<string, string | number>) => string;
   itemLabel: (name: string) => string;
   onPress: () => void;
@@ -188,6 +206,7 @@ function DollTileButton({
       data-doll-place={tile.place.id}
       data-filled={first ? "true" : undefined}
       data-drop={drop && drop !== "other" ? drop : undefined}
+      data-doll-carry={carry}
       aria-expanded={open}
       aria-controls={open ? controls : undefined}
       aria-label={dollTileLabel(tile, t, itemLabel)}
@@ -200,7 +219,8 @@ function DollTileButton({
         "motion-press flex min-h-[44px] w-full min-w-0 items-center gap-1.5 rounded border px-1.5 py-1 text-left text-xs",
         first ? "border-stone-600 bg-stone-900/40 text-stone-200" : "border-dashed border-stone-700 text-stone-500",
         open && "border-solid border-amber-600 bg-amber-950/40",
-        drop === "other" && "opacity-50",
+        carry && "cursor-grab",
+        (drop === "other" || drop === "lifted") && "opacity-50",
         drop === "fits" && "border-solid border-amber-500 text-stone-200 ring-2 ring-amber-500/50",
         drop === "over" && "border-solid border-amber-300 bg-amber-900/50 text-stone-100 ring-2 ring-amber-300",
       )}

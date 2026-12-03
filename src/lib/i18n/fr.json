@@ -10797,7 +10797,7 @@
     "On mount": "Sur la monture",
     "On your mount, so it weighs nothing for you. Press to pack it, and carry its weight.": "Sur ta monture, donc cela ne pèse rien pour toi. Appuie pour le ranger dans ton sac et porter son poids.",
     "In your pack, where it does nothing and you carry its weight. Press to put it on your mount.": "Dans ton sac, où cela n’a aucun effet et où tu portes son poids. Appuie pour le mettre sur ta monture.",
-    "Drag an item from the list above onto its place to put it on, or press a place to see what goes there.": "Glisse un objet de la liste ci-dessus sur son emplacement pour l’équiper, ou appuie sur un emplacement pour voir ce qui s’y place.",
+    "Drag an item from the list above onto its place to put it on, or back onto the list to take it off. Press a place to see what goes there.": "Glisse un objet de la liste ci-dessus sur son emplacement pour l’équiper, ou de nouveau sur la liste pour le retirer. Appuie sur un emplacement pour voir ce qui va ici.",
     "on the mount": "sur la monture",
     "Roll one hit die with your own dice and enter it here. Your Constitution is added, and you heal that much.": "Lance un dé de vie avec tes propres dés et saisis le résultat ici. Ta Constitution est ajoutée, et tu récupères autant de PV.",
     "The {form}'s armor class, {beastAc} before the spells on it; {name}'s own is {ac}.": "La classe d’armure de {form}, {beastAc} avant les sorts actifs ; celle de {name} est de {ac}.",
