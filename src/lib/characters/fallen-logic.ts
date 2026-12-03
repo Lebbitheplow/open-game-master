@@ -50,12 +50,24 @@ export function heroDoorOpen(own: SeatedHero[], multiCharacter: string): boolean
   return multiCharacter !== "off" || own.length === 0 || fallenHero(own) !== null;
 }
 
-// The level a hero joins at: the table's start level, or for a player whose
+// The level of a party in play: the average of its living heroes' levels,
+// rounded, which is the level an ally the GM plays already joins at
+// (companions/create/route.ts). 0 with nobody to measure.
+export function partyLevel(levels: number[]): number {
+  return levels.length ? Math.round(levels.reduce((sum, level) => sum + level, 0) / levels.length) : 0;
+}
+
+// The level a hero joins at: the table's start level; for a player whose
 // heroes have all fallen the level the highest of them reached, so a party
-// at level 7 is not sent a level 1 replacement. Never below the start.
-export function heroJoinLevel(own: SeatedHero[], startingLevel: number): number {
+// at level 7 is not sent a level 1 replacement; and at a table in play the
+// party's own level when that is higher. `party` is the levels of the living
+// heroes in play there, empty in a lobby: a friend who joined a party that
+// had reached level 5 was seated at the level the campaign began at, and
+// their first fight was measured against a party of fives. Never below the
+// start.
+export function heroJoinLevel(own: SeatedHero[], startingLevel: number, party: number[] = []): number {
   const fallen = fallenHero(own);
-  return Math.max(1, Math.min(20, Math.max(startingLevel, fallen?.level ?? 0)));
+  return Math.max(1, Math.min(20, Math.max(startingLevel, fallen?.level ?? 0, partyLevel(party))));
 }
 
 // Whether a player may switch which of their heroes they play. A table of

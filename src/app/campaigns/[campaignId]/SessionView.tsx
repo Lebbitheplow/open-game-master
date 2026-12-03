@@ -849,6 +849,8 @@ export function SessionView({
   // A player whose heroes have all fallen keeps the table and is offered a
   // new hero above the composer (src/lib/characters/fallen-logic.ts), once
   // the host has said its seat doors let them in; an older one refuses the seat.
+  // The level here is the fallen hero's own; the banner asks the door for the
+  // one the new hero joins at, which is the party's once it has passed that.
   const offersFallen = caps.needsCharacter && campaign?.status === "active" && capabilities !== null && hostOffers(capabilities, "fallenHeroes");
   const tableStartLevel = campaign?.startingLevel ?? 1;
   const fallen = useMemo(() => {

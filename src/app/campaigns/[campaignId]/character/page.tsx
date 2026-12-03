@@ -42,6 +42,9 @@ function CampaignCharacterPageInner({ campaignId }: { campaignId: string }) {
   const flow: "join" | "edit" | "replace" =
     requested === "edit" || requested === "replace" ? requested : "join";
   const [level, setLevel] = useState<number | null>(null);
+  // The level the campaign began at: a hero who joins a party that has
+  // passed it joins at the party's level, and the header says which it is.
+  const [startLevel, setStartLevel] = useState<number | null>(null);
   const [genre, setGenre] = useState<Genre | undefined>(undefined);
   const [worldPackId, setWorldPackId] = useState("");
   const [library, setLibrary] = useState<LibraryCharacter[]>([]);
@@ -87,10 +90,12 @@ function CampaignCharacterPageInner({ campaignId }: { campaignId: string }) {
         if (cancelled) {
           return;
         }
-        // The server's join level (GET /sheet): the table's start, or a fallen
-        // hero's level for their replacement. An older host sends none.
+        // The server's join level (GET /sheet): the table's start, a fallen
+        // hero's level for their replacement, or the level of a party
+        // already in play. An older host sends none.
         const joinLevel = flow === "join" && typeof sheetData?.joinLevel === "number" ? sheetData.joinLevel : null;
         setLevel(joinLevel ?? campaignData?.campaign?.startingLevel ?? 1);
+        setStartLevel(typeof campaignData?.campaign?.startingLevel === "number" ? campaignData.campaign.startingLevel : null);
         setFallen(flow === "join" && sheetData?.fallen?.name ? { name: String(sheetData.fallen.name), level: Number(sheetData.fallen.level) || 1 } : null);
         setInPlay(campaignData?.campaign?.status === "active");
         setGenre(campaignData?.campaign?.gameSettings?.genre ?? undefined);
@@ -196,8 +201,12 @@ function CampaignCharacterPageInner({ campaignId }: { campaignId: string }) {
             </h1>
             <p className="text-sm text-stone-400">
               {fallen
-                ? t("{name} has fallen. Your new hero joins at level {level}, the level {name} reached.", { name: fallen.name, level })
-                : t("This campaign starts at level {level}.", { level })}
+                ? level > fallen.level
+                  ? t("{name} has fallen. Your new hero joins at level {level}, the level the party has reached.", { name: fallen.name, level })
+                  : t("{name} has fallen. Your new hero joins at level {level}, the level {name} reached.", { name: fallen.name, level })
+                : flow === "join" && startLevel !== null && level > startLevel
+                  ? t("The party has reached level {level}, so your hero joins at level {level}.", { level })
+                  : t("This campaign starts at level {level}.", { level })}
               {flow !== "join" ? t(" Changing your character clears your ready status.") : ""}
             </p>
             {flow === "edit" && editCharacter && libraryLevel !== null && libraryLevel !== level ? (

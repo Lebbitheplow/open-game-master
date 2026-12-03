@@ -525,7 +525,7 @@
     "app/campaigns/[campaignId]/useVoiceRoom.ts#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useVoiceRoom.ts#str-includes": [["english-source",1,"ODM's own voice error line"]],
     "app/characters/[characterId]/SheetSections.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/characters/[characterId]/UseInCampaignDialog.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/characters/[characterId]/UseInCampaignDialog.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/[characterId]/edit/page.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/[characterId]/page.tsx#toUpperCase": [["display",1,"an id shown title-cased"]],
     "app/characters/builder/AbilityText.tsx#re-word": [["display",1,"the six ability codes a card prints (STR to CHA), each wrapped so a screen reader hears its name"]],
