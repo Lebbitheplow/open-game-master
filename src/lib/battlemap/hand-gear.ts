@@ -111,8 +111,8 @@ const isPotion = (item: EquipmentItem) => {
 // that heals 5 over the potion that heals 2d4+2 without opening either.
 const healPick = (item: EquipmentItem, t: T) => {
   const heals = healsOf(item);
-  const note = [item.qty > 1 ? `×${item.qty}` : "", heals ? t("heals {dice}", { dice: heals }) : ""].filter(Boolean).join(" · ");
-  return { value: item.name, label: item.name, ...(note ? { note } : {}) };
+  const detail = [item.qty > 1 ? `×${item.qty}` : "", heals ? t("heals {dice}", { dice: heals }) : ""].filter(Boolean).join(" · ");
+  return { value: item.name, label: item.name, ...(detail ? { note: detail, detail } : {}) };
 };
 
 // What the interaction costs now: nothing while it is unspent, the Use an

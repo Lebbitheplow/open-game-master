@@ -265,7 +265,10 @@ export type HandSummon = {
 export type HandChoice = {
   arg: "condition" | "variant" | "readySpell" | "item" | "mount";
   label: string;
-  options: Array<{ value: string; label: string; note?: string }>;
+  // `note` is the option's longer words, shown on hover or focus; `detail`
+  // a few words the chip itself shows, for what a finger on a phone must see
+  // before it picks (what a loaf or a potion heals).
+  options: Array<{ value: string; label: string; note?: string; detail?: string }>;
   // What is sent when the player picks none (the first option otherwise).
   fallback?: string;
   // A readied spell's slot level, by spell name (take_action's `level`).

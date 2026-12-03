@@ -597,10 +597,10 @@ test("a workshop item that heals and is no potion is a card of its own, and each
   const eat = byId(cards, "gear:consume");
   assert.equal(eat.cost, "action");
   assert.equal(eat.target, "ally");
-  assert.deepEqual(eat.choice.options, [{ value: "Baker's Bread", label: "Baker's Bread", note: "×3 · heals 5" }]);
+  assert.deepEqual(eat.choice.options, [{ value: "Baker's Bread", label: "Baker's Bread", note: "×3 · heals 5", detail: "×3 · heals 5" }]);
   // The potion keeps its own card, with its dice beside it; the loaf is not on it.
   const drink = byId(cards, "gear:potion");
-  assert.deepEqual(drink.choice.options, [{ value: "Potion of Healing", label: "Potion of Healing", note: "heals 2d4+2" }]);
+  assert.deepEqual(drink.choice.options, [{ value: "Potion of Healing", label: "Potion of Healing", note: "heals 2d4+2", detail: "heals 2d4+2" }]);
   // A workshop potion that heals sits on the potion card, not on both.
   const tonic = { name: "Elderberry Tonic", qty: 1, tags: ["potion"], gear: { tags: ["potion"], heals: "1d4+1" } };
   const both = deriveHand(sheet({ equipment: [tonic] }), FRESH_TURN);

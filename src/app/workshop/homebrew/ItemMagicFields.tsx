@@ -9,7 +9,7 @@ import { CLASS_WORDS, ON_HIT_CONDITIONS, SKILL_IDS, attunedByText } from "@/lib/
 import { CheckField, NumberField, SelectField, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { ABILITY_OPTIONS, MechGroup, list, num, sub, type Mech } from "@/app/workshop/homebrew/MechGroup";
-import { addChip, rowIcon } from "@/app/workshop/kit";
+import { FieldLabel, addChip, rowIcon } from "@/app/workshop/kit";
 import { textKey } from "@/lib/language/text-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { useT } from "@/lib/locale";
@@ -50,7 +50,7 @@ function DiceRows({ title, rows, onChange }: { title: string; rows: Mech[]; onCh
             <Trash2 className="size-3.5" />
           </button>
           <div className="basis-full">
-            <span className="text-[11px] text-stone-500">{t("Only against")}</span>
+            <FieldLabel>{t("Only against")}</FieldLabel>
             <ToggleChips options={CREATURE_WORDS} selected={list(row.vs)} onChange={(vs) => onChange(rows.map((entry, at) => (at === index ? { ...entry, vs: vs.length ? vs : undefined } : entry)))} />
           </div>
         </div>
@@ -75,17 +75,17 @@ function OnHitRows({ rows, onChange }: { rows: Mech[]; onChange: (next: Mech[]) 
   const edit = (index: number, patch: Mech) => onChange(rows.map((entry, at) => (at === index ? { ...entry, ...patch } : entry)));
   return (
     <div className="col-span-2 space-y-1.5 sm:col-span-4">
-      <span className="text-[11px] text-stone-400">{t("Save on a hit, or a condition")}</span>
+      <FieldLabel>{t("Save on a hit, or a condition")}</FieldLabel>
       {rows.map((row, index) => (
         <div key={index} className="live-in flex flex-wrap items-end gap-2">
           <SelectField label={t("Save")} value={String(row.save ?? "str")} options={SAVE_OPTIONS} onChange={(save) => edit(index, { save })} className="w-24" />
-          <NumberField label={t("DC")} value={num(row.dc, 15)} min={1} max={30} onChange={(dc) => edit(index, { dc: dc === "" ? 15 : dc })} className="w-20" />
+          <NumberField label={t("DC")} value={num(row.dc, 15)} min={1} max={30} onChange={(dc) => edit(index, { dc: dc === "" ? 15 : dc })} className="w-32" />
           <SelectField label={t("On a failure")} value={String(row.condition ?? "prone")} options={ON_HIT_CONDITIONS.map((value) => ({ value, label: value }))} onChange={(condition) => edit(index, { condition })} className="w-40" />
           <button type="button" aria-label={t("Remove this save")} onClick={() => onChange(rows.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
             <Trash2 className="size-3.5" />
           </button>
           <div className="basis-full">
-            <span className="text-[11px] text-stone-500">{t("Only against")}</span>
+            <FieldLabel>{t("Only against")}</FieldLabel>
             <ToggleChips options={CREATURE_WORDS} selected={list(row.vs)} onChange={(vs) => edit(index, { vs: vs.length ? vs : undefined })} />
           </div>
         </div>
@@ -179,11 +179,14 @@ export function ItemSpellsBlock({ data, set }: Props) {
   return (
     <MechGroup title={t("Spells its charges cast")} summary={spells.length ? spells.map((row) => String(row.spell)).join(", ") : t("none", { context: "workshop.homebrew.hazard.none" })} open={spells.length > 0}>
       {spells.map((row, index) => (
-        <div key={index} className="live-in col-span-2 flex flex-wrap items-end gap-2 sm:col-span-4">
-          <span className="min-w-32 pb-2 text-xs text-stone-200">{String(row.spell)}</span>
+        // Tops aligned: a hint under a field lifted its input above its
+        // neighbours' when the row sat on its bottom edge. What has no caption
+        // (the spell's name, the switches, the remove button) drops by one.
+        <div key={index} className="live-in col-span-2 flex flex-wrap items-start gap-2 sm:col-span-4">
+          <span className="min-w-32 pt-7 text-xs text-stone-200">{String(row.spell)}</span>
           <NumberField label={t("Charges")} value={num(row.charges, 1)} min={0} max={50} onChange={(charges) => put(spells.map((entry, at) => (at === index ? { ...entry, charges: charges === "" ? 1 : charges } : entry)))} className="w-24" />
           <NumberField label={t("Cast at level")} value={num(row.level, 1)} min={0} max={9} onChange={(level) => put(spells.map((entry, at) => (at === index ? { ...entry, level: level === "" ? 1 : level } : entry)))} className="w-24" />
-          <CheckField label={t("Each charge more, a level up")} checked={row.perCharge === true} onChange={(perCharge) => put(spells.map((entry, at) => (at === index ? { ...entry, perCharge: perCharge || undefined } : entry)))} />
+          <div className="pt-5"><CheckField label={t("Each charge more, a level up")} checked={row.perCharge === true} onChange={(perCharge) => put(spells.map((entry, at) => (at === index ? { ...entry, perCharge: perCharge || undefined } : entry)))} /></div>
           {/* A row with no DC of its own (a copied Staff of Healing's) shows
               empty, as its hint reads, not the 0 the number's fallback made. */}
           <NumberField label={t("Save DC")} value={num(row.dc) >= 1 ? num(row.dc) : ""} min={1} max={30} onChange={(dc) => put(spells.map((entry, at) => (at === index ? { ...entry, dc: optional(dc) } : entry)))} hint={t("Empty: the wielder's own.")} className="w-28" />
@@ -192,11 +195,11 @@ export function ItemSpellsBlock({ data, set }: Props) {
           {offersCast ? (
             <>
               <NumberField label={t("Attack bonus")} value={typeof row.attackBonus === "number" ? row.attackBonus : ""} min={-5} max={20} onChange={(attackBonus) => edit(index, { attackBonus: attackBonus === "" ? undefined : attackBonus })} hint={t("Empty: the wielder's own.")} className="w-28" />
-              <CheckField label={t("Used up when cast")} checked={row.usesUp === true} onChange={(usesUp) => edit(index, { usesUp: usesUp || undefined })} />
-              <CheckField label={t("Cast as a bonus action")} checked={row.bonusAction === true} onChange={(bonusAction) => edit(index, { bonusAction: bonusAction || undefined })} />
+              <div className="pt-5"><CheckField label={t("Used up when cast")} checked={row.usesUp === true} onChange={(usesUp) => edit(index, { usesUp: usesUp || undefined })} /></div>
+              <div className="pt-5"><CheckField label={t("Cast as a bonus action")} checked={row.bonusAction === true} onChange={(bonusAction) => edit(index, { bonusAction: bonusAction || undefined })} /></div>
             </>
           ) : null}
-          <button type="button" aria-label={t("Remove {name}", { name: String(row.spell) })} onClick={() => put(spells.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+          <button type="button" aria-label={t("Remove {name}", { name: String(row.spell) })} onClick={() => put(spells.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "mt-6 hover:text-red-300")}>
             <Trash2 className="size-3.5" />
           </button>
         </div>
@@ -331,7 +334,7 @@ export function ScrollSpellField({ data, set }: Props) {
   const held = typeof data.scrollSpell === "string" ? data.scrollSpell : "";
   return (
     <div className="space-y-1">
-      <span className="text-[11px] text-stone-400">{t("The spell it holds")}</span>
+      <FieldLabel>{t("The spell it holds")}</FieldLabel>
       {held ? (
         <div className="live-in flex items-center gap-2">
           <span className="text-sm text-stone-200">{held}</span>
@@ -340,7 +343,7 @@ export function ScrollSpellField({ data, set }: Props) {
           </button>
         </div>
       ) : (
-        <ContentPick kind="spells" label={t("Find the spell the scroll holds")} placeholder={t("Pick the spell it holds...")} onPick={(entry) => set({ scrollSpell: entry.name })} />
+        <ContentPick kind="spells" field label={t("Find the spell the scroll holds")} placeholder={t("Pick the spell it holds...")} onPick={(entry) => set({ scrollSpell: entry.name })} />
       )}
       <p className="text-[11px] text-stone-500">{t("Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.")}</p>
     </div>
@@ -361,7 +364,7 @@ export function RunsAsField({ data, set }: Props) {
   const runsAs = typeof data.runsAs === "string" ? data.runsAs : "";
   return (
     <div className="space-y-1">
-      <span className="text-[11px] text-stone-400">{t("Runs as")}</span>
+      <FieldLabel>{t("Runs as")}</FieldLabel>
       {runsAs ? (
         <div className="live-in flex items-center gap-2">
           <span className="text-sm text-stone-200">{runsAs}</span>
@@ -371,7 +374,7 @@ export function RunsAsField({ data, set }: Props) {
           </button>
         </div>
       ) : (
-        <ContentPick kind="items" label={t("Find the published item it runs as")} placeholder={t("Pick a published item...")} onPick={(entry) => set({ runsAs: entry.name })} />
+        <ContentPick kind="items" field label={t("Find the published item it runs as")} placeholder={t("Pick a published item...")} onPick={(entry) => set({ runsAs: entry.name })} />
       )}
       <p className="text-[11px] text-stone-500">{t("The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.")}</p>
     </div>
