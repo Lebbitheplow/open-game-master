@@ -149,6 +149,25 @@ await test("A workshop item spell given a Save DC of 0 keeps no DC of its own, s
   assert.equal(cast.result.saveDc, undefined, `the wand's Burning Hands was saved against at DC ${cast.result.saveDc}`);
 });
 
+await test("A workshop circlet that casts at will and needs attunement casts nothing for someone not attuned to it.", async () => {
+  // No charges, riders or curse: the item's gear has no def, and the
+  // attunement gate read only the def.
+  await brew("Moonlit Circlet", {
+    itemKind: "magic_item",
+    requiresAttunement: true,
+    spells: [{ spell: "Light", charges: 0, level: 0 }],
+  });
+  carry([{ name: "Moonlit Circlet", qty: 1, equipped: true }]);
+  kit.freshTurn();
+  const bare = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Moonlit Circlet", spell: "Light" }));
+  assert.equal(bare.ok, false, "the circlet cast for someone not attuned to it");
+  assert.match(bare.error, /attuned/);
+  world.patch(keeper.id, { equipment: sheet().equipment.map((item) => ({ ...item, attuned: true })) });
+  kit.freshTurn();
+  const worn = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Moonlit Circlet", spell: "Light" }));
+  assert.equal(worn.ok, true, worn.error);
+});
+
 // ---- the workshop's item form ----
 
 const { createElement } = await import("react");
