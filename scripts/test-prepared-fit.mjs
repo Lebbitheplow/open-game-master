@@ -208,4 +208,24 @@ await test("The lead cannot cue a fight the storyteller would only hold.", async
   world.close();
 });
 
+await test("A prepared fight's reinforcement waves are costed as add_enemies will cost them: a name nobody knows, more than eight standing, past the ceiling.", async () => {
+  const { world } = await table();
+  const wave = (round, enemies) => ({ trigger: { kind: "round", round }, actions: [{ kind: "reinforce", enemies, at: "any" }] });
+  const events = [
+    wave(2, [{ monster: "Nobody Real", count: 1 }]),
+    wave(3, [{ monster: "goblin", count: 7 }]),
+    wave(4, [{ monster: "ogre", count: 1 }]),
+    wave(5, [{ monster: "goblin", count: 1 }]),
+  ];
+  // Two goblins and the wave: nine standing is past the eight a fight takes;
+  // an ogre beside them is 550 XP of three at x2.5, 1375 against 500; one
+  // more goblin is 150 at x2.5, 375, and arrives.
+  const readout = templateDifficulty(world.campaign(), [{ monster: "goblin", count: 2 }], { events });
+  assert.deepEqual(readout.arrivals.map((problem) => [problem.event, problem.kind]), [[1, "unknown"], [2, "tooMany"], [3, "tooDeadly"]]);
+  assert.equal(readout.arrivals[0].name, "Nobody Real");
+  assert.equal(readout.arrivals[1].count, 9);
+  assert.equal(readout.arrivals[2].ceiling, readout.ceiling);
+  world.close();
+});
+
 finish();
