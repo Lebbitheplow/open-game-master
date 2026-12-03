@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { DollPlaceId } from "@/components/sheet/paperdoll-logic";
@@ -186,8 +186,18 @@ export function useDollDrag({
     drag,
     // Spread on the element that holds the chips.
     source: { onPointerDown, ...rest },
-    // Spread on the doll.
-    dollSource: { onPointerDown: onDollPointerDown, ...rest },
+    // Spread on the doll. A place and a worn row both show the item's
+    // picture, an <img>, and the press on the doll is left to the browser
+    // so a place still opens: grabbed by its picture, the browser began
+    // dragging the image itself and cancelled the pointer, so the item
+    // dropped before it had moved. Refused here, the pointer stays ours.
+    dollSource: {
+      onPointerDown: onDollPointerDown,
+      onDragStart: (event: DragEvent<HTMLElement>) => {
+        if (held.current) event.preventDefault();
+      },
+      ...rest,
+    },
   };
 }
 

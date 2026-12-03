@@ -256,8 +256,10 @@ export default {
       check((await gear())["Wand of Magic Missiles"]?.equipped === true, "a drop off the list takes nothing off");
       check((await place("head").getAttribute("aria-expanded")) !== "true", "and presses no place");
 
-      // On the list: lit under the pointer, and off once let go.
-      await lift(place("held"));
+      // On the list: lit under the pointer, and off once let go. Picked up by
+      // its picture, an <img> the browser would otherwise start dragging
+      // itself, which cancelled the pointer and dropped the wand at once.
+      await lift(place("held").locator("img").first());
       await toPack();
       await eventually(async () => (await pack.getAttribute("data-drop")) === "over", { label: "the list lit under the wand" });
       await untilStill(page);
