@@ -112,7 +112,7 @@ function DamageGroup({ mech, setMech }: MechProps) {
       {/* The dice count up from the spell's own level, whatever it was when
           they were typed (the save rebases them too, gear.ts atSpellLevel). A
           cantrip spends no slot: its dice grow with the caster's level. */}
-      <TextField label={t("Dice")} value={String(dice.base ?? "")} onChange={(base) => setMech({ dice: base ? clean({ ...dice, base, baseLevel: num(mech.level, 1) }) : undefined })} placeholder="8d6" maxLength={40} hint={cantrip ? t("Leave empty to read them from the description. They grow at 5th, 11th and 17th level.") : t("Leave empty to read them from the description.")} />
+      <TextField label={t("Dice")} value={String(dice.base ?? "")} onChange={(base) => setMech({ dice: base ? clean({ ...dice, base, baseLevel: num(mech.level, 1) }) : undefined })} placeholder="8d6" maxLength={40} hint={cantrip ? t("Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.") : t("Leave empty to read them from the description.")} />
       {cantrip ? null : (
         <TextField label={t("Per slot level above")} value={String(dice.perSlotLevel ?? "")} onChange={(perSlotLevel) => setMech({ dice: dice.base ? clean({ ...dice, baseLevel: num(mech.level, 1), perSlotLevel: perSlotLevel || undefined }) : undefined })} placeholder="1d6" maxLength={40} />
       )}

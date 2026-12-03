@@ -88,12 +88,33 @@ export function blastShape(name: string, text?: { desc?: string; range?: string 
 // name, so a homebrew blast whose words named no shape had no template, on
 // the card or the board. A cone or a line starts at the caster, as every
 // published one does; a sphere, cube or cylinder does when the range is Self.
-export function authoredAreaShape(mech: Pick<SpellMech, "areaShape" | "areaFeet"> | null | undefined, rangeText = ""): AreaShape | null {
-  if (!mech?.areaShape || !mech.areaFeet) {
+// A shape kept after "Fills an area" was unticked is not an area: the picker
+// hides it, so the DM can no longer see it to clear it.
+export function authoredAreaShape(mech: Pick<SpellMech, "area" | "areaShape" | "areaFeet"> | null | undefined, rangeText = ""): AreaShape | null {
+  if (!mech?.area || !mech.areaShape || !mech.areaFeet) {
     return null;
   }
   const self = mech.areaShape === "cone" || mech.areaShape === "line" || rangeFrom(rangeText).kind === "self";
   return { shape: mech.areaShape, feet: mech.areaFeet, self };
+}
+
+// The area a copy that runs as a published spell lays: that spell's shape,
+// at the size the copy's own block gives, else the size its words give for
+// that same shape, else the published size. A "Greater Fireball" that runs
+// as Fireball and says 40 feet is a 40-foot sphere; read as the published
+// row alone it was laid and judged at 20.
+export function runsAsAreaShape(
+  runsAs: string,
+  mech: Pick<SpellMech, "area" | "areaFeet"> | null | undefined,
+  text?: { desc?: string; range?: string },
+): AreaShape | null {
+  const base = blastShape(runsAs);
+  if (!base) {
+    return null;
+  }
+  const worded = text?.desc ? areaShapeFromText(text.desc, text.range ?? "") : null;
+  const feet = (mech?.area ? mech.areaFeet : undefined) ?? (worded?.shape === base.shape ? worded.feet : undefined);
+  return feet ? { ...base, feet } : base;
 }
 
 // What the caster picks for a blast: the point a burst or a cube is centred

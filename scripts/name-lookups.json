@@ -1188,7 +1188,7 @@
     "lib/battlemap/hand-react.ts#first": [["key",2,"the earliest open hit, the one Shield is cast against (no text names it)"]],
     "lib/battlemap/hand-react.ts#keyed": [["identity",2,"the Hand's fetched facts of a spell on the sheet by textKey of its own name, for the published spell a workshop copy runs as"]],
     "lib/battlemap/hand-react.ts#partial": [["identity",4,"spells and reactions by whole name; card ids"],["key",2,"a reaction card's hero, by sheet id, among those a reaction was sent for and not yet resolved (issue 685)"]],
-    "lib/battlemap/hand-react.ts#whole": [["identity",3,"spells and reactions by whole name; card ids"],["key",1,"damage types"],["key",1,"an answer key (reaction@holder) as stored on the hit"]],
+    "lib/battlemap/hand-react.ts#whole": [["identity",4,"spells and reactions by whole name (a copy's card by its own); card ids"],["key",1,"damage types"],["key",1,"an answer key (reaction@holder) as stored on the hit"]],
     "lib/battlemap/spell-glyph-logic.ts#keyed": [["identity",1,"a spell's glyph by its whole name (or the published spell it runs as) through textKey, from the reviewed name table; a miss reads the spell's mechanics row, then unknown (issue 845)"],["key",2,"damage types (engine vocabulary)"]],
     "lib/battlemap/spell-glyph-logic.ts#partial": [["parse",1,"the target words split into lines after their size or count (no record named)"],["key",1,"a glyph id among the damage glyphs"]],
     "lib/battlemap/spell-glyph-table.ts#keyed": [["identity",2,"a spell's glyph by its whole name, or the published spell it runs as, through textKey, from the table the Hand's answers were written to; a miss wears the unknown glyph (issue 845)"]],

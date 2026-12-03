@@ -113,7 +113,7 @@ test("The editor offers no slot upcast for a cantrip's dice, and says they grow 
   const dice = { resolution: "attack", dice: { base: "1d8", baseLevel: 0 } };
   const cantrip = editor({ level: 0, mech: dice });
   assert.doesNotMatch(cantrip, /Per slot level above/);
-  assert.match(cantrip, /They grow at 5th, 11th and 17th level/);
+  assert.match(cantrip, /rolls them twice at 5th level, three times at 11th and four times at 17th/);
   assert.match(editor({ level: 1, mech: { ...dice, dice: { base: "1d8", baseLevel: 1 } } }), /Per slot level above/);
 });
 
@@ -157,11 +157,14 @@ test("A workshop copy that runs as Shield comes up when an attack hits, under it
   assert.match(fan?.disabled ?? "", /comes up when an attack hits you/);
 });
 
-test("A workshop spell attack set to melee (touch) is a melee spell attack on its card, whatever range its text gives.", () => {
+test("A workshop spell attack set to melee (touch) with a touch or 5-foot range is a melee spell attack on its card; a longer range is a reach, as Thorn Whip's is.", () => {
   const mech = { resolution: "attack", attack: "melee", damageType: "necrotic", dice: { base: "3d6", baseLevel: 1 } };
-  const card = cardOf("Grave Grip", fact({ range: "60 feet", mech }));
-  assert.match(JSON.stringify(card), /Melee spell attack: a creature beside you/);
-  const ranged = cardOf("Grave Grip", fact({ range: "60 feet", mech: { ...mech, attack: "ranged" } }));
+  for (const range of ["Touch", "5 feet", "Self"]) {
+    assert.match(JSON.stringify(cardOf("Grave Grip", fact({ range, mech }))), /Melee spell attack: a creature beside you/, range);
+  }
+  // A copy of a reach spell keeps its reach: it plays as the published one.
+  assert.doesNotMatch(JSON.stringify(cardOf("Vine Lash", fact({ range: "30 feet", mech }))), /Melee spell attack/);
+  const ranged = cardOf("Grave Grip", fact({ range: "5 feet", mech: { ...mech, attack: "ranged" } }));
   assert.doesNotMatch(JSON.stringify(ranged), /Melee spell attack/);
 });
 
@@ -176,6 +179,8 @@ test("An area spell's shape the DM picked lays its template on the card when the
   assert.ok("mech" in checkSpellMech(mech), "the schema drops or refuses the shape");
   assert.equal(checkSpellMech(mech).mech.areaShape, "cone");
   assert.ok("error" in checkSpellMech({ ...mech, areaShape: "hexagon" }), "a shape the engine cannot lay is refused");
+  // Unticked, "Fills an area" lays no template, though its hidden shape stays stored.
+  assert.equal(cardOf("Frost Fan", fact({ range: "Self", desc: "Frost bursts from your hands.", mech: { ...mech, area: undefined } })).area ?? null, null);
 });
 
 test("The editor offers an area's shape only once the spell fills an area.", () => {

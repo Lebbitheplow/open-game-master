@@ -37,7 +37,7 @@ import { HIT_ANSWER_COUNTERS } from "@/lib/dm/reaction-kinds";
 import { reactionSpending, TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 import { isMeleeSpellAttack } from "@/lib/srd/melee-spell";
-import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
+import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, rangeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
 import { counterCost, counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { inFightOf, polymorphChoice, wildShapeChoice } from "@/lib/battlemap/hand-counters";
@@ -342,6 +342,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // The engine's own facts (casting time, components, material cost, range)
   // for the engine's own gates below.
   const facts = fact.facts ?? bundledSpellFacts(name);
+  // A workshop spell's range when no bundled row gives one: its own words, so
+  // "melee (touch)" on a 30-foot spell reads as a reach, as pc_attack reads it.
+  const spellReach = facts?.range ?? rangeFrom(fact.range ?? "");
   const dc = mech.resolution === "save" && mech.save ? (stored ? stored.entry.saveDc ?? null : spellSaveDcFor(sheet, name)) : null;
   const save = dc !== null && mech.save ? { ability: SAVE_LABEL[mech.save] ?? mech.save.toUpperCase(), dc } : null;
   const type: HandCardType =
@@ -370,7 +373,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   }
   // A spell attack carries what pc_attack adds to any attack its caster
   // makes (hand-attack-lines.ts): Bless's die on the roll, Hex's on the hit.
-  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, facts?.range.kind, fact.mech?.attack), options.board?.attackAura) : null;
+  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined), options.board?.attackAura) : null;
   if (struck?.onHit && damage) damage = `${damage}${struck.onHit}`;
   const dice = heals
     ? damage ? t("heals {dice}", { dice: damage }) : t("heals")
@@ -447,7 +450,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const hushed = Boolean(options.board?.silence && components.facts?.verbal);
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
-  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, facts?.range.kind, fact.mech?.attack);
+  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
   if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null

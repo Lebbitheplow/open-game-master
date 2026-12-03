@@ -20,7 +20,7 @@ import { layZone } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { tileIndex, type BattleToken, type XY } from "@/lib/battlemap/types";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { areaShapeFromText, authoredAreaShape, blastPickOf, blastShape, blastTemplate, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
+import { areaShapeFromText, authoredAreaShape, blastPickOf, blastTemplate, runsAsAreaShape, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
 import { normalizeSpellMech } from "@/lib/homebrew/gear";
 import { textKey } from "@/lib/language/text-logic";
 import { echoOwnerOf } from "@/lib/dm/mt-fb-echo";
@@ -39,9 +39,11 @@ export function spellAreaShape(spell: string, authors?: string | string[]): Area
   if (entry) {
     const homebrew = entry.source === "homebrew";
     const runsAs = homebrew && typeof entry.data.runsAs === "string" ? entry.data.runsAs.trim() : "";
+    const mech = homebrew ? normalizeSpellMech(entry.data.mech) : null;
+    const text = { desc: String(entry.data.desc ?? ""), range: String(entry.data.range ?? "") };
     const found =
-      (homebrew ? authoredAreaShape(normalizeSpellMech(entry.data.mech), String(entry.data.range ?? "")) : null) ??
-      (runsAs ? blastShape(runsAs) : null) ??
+      authoredAreaShape(mech, text.range) ??
+      (runsAs ? runsAsAreaShape(runsAs, mech, text) : null) ??
       areaShapeFromText(String(entry.data.desc ?? ""), String(entry.data.range ?? ""));
     if (found) {
       return found;

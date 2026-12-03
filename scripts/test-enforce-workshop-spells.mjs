@@ -186,14 +186,19 @@ await test("A feat that asks for an attack cantrip offers the DM's cantrip whose
   assert.ok(offered.some((entry) => entry.name === "Frost Flick"), "the attack cantrip was not offered");
 });
 
-await test("A player's spell attack the DM set to melee (touch) reaches only a creature beside them.", async () => {
-  const { world, wizard, enemies: [goblin] } = await playerTable(["Grave Grip"]);
-  assert.equal((await brew(world, "Grave Grip", { ...FROST_LANCE, mech: { ...FROST_LANCE.mech, attack: "melee" } })).status, 201);
+await test("A player's spell attack the DM set to melee (touch) with a touch range reaches only a creature beside them; one with 30 feet keeps its reach.", async () => {
+  const { world, wizard, enemies: [goblin] } = await playerTable(["Grave Grip", "Vine Lash"]);
+  assert.equal((await brew(world, "Grave Grip", { ...FROST_LANCE, range: "Touch", mech: { ...FROST_LANCE.mech, attack: "melee" } })).status, 201);
+  assert.equal((await brew(world, "Vine Lash", { ...FROST_LANCE, range: "30 feet", mech: { ...FROST_LANCE.mech, attack: "melee" } })).status, 201);
   const fighter = world.sheets().find((entry) => entry.id !== wizard.id);
   // Thirty feet apart: well inside the text's 60 feet, out of a touch's reach.
   await layMap(world, field(20), { [wizard.id]: { x: 2, y: 2 }, [goblin.id]: { x: 8, y: 2 }, [fighter.id]: { x: 15, y: 4 } });
   const far = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Grave Grip", level: 1 });
-  assert.match(String(far.error ?? far.result?.error ?? ""), /reach|feet|beside|range/i, `a touch reached 30 feet: ${JSON.stringify(far)}`);
+  assert.notEqual(far.ok, true, `a touch reached 30 feet: ${JSON.stringify(far)}`);
+  assert.doesNotMatch(String(far.error ?? far.result?.error ?? ""), /damage dice|unknown spell/i, "refused for another reason than its reach");
+  // A copy of a reach spell (Thorn Whip's 30 feet) reaches the goblin 30 feet away.
+  const lash = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Vine Lash", level: 1 });
+  assert.equal(lash.ok, true, lash.error ?? lash.result?.error);
   await layMap(world, field(20), { [wizard.id]: { x: 2, y: 2 }, [goblin.id]: { x: 3, y: 2 }, [fighter.id]: { x: 15, y: 4 } });
   const near = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Grave Grip", level: 1 });
   assert.equal(near.ok, true, near.error ?? near.result?.error);
@@ -227,6 +232,15 @@ await test("The engine lays the area the card lays: the block's shape first, the
   const { blastShape } = await import("../src/lib/battlemap/area-shape.ts");
   assert.deepEqual(spellAreaShape("Winter's Breath", [world.owner.id]), blastShape("Cone of Cold"));
   assert.equal(spellAreaShape("Winter's Breath", [world.owner.id])?.shape, "cone");
+  // A copy of Fireball that says 40 feet keeps Fireball's sphere at its own 40.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Greater Fireball", data: { ...FROST_LANCE, level: 4, range: "150 feet", runsAs: "Fireball", desc: "Each creature in a 40-foot-radius sphere centered on that point must make a Dexterity saving throw.", mech: { resolution: "save", save: "dex", halfOnSave: true } } });
+  assert.deepEqual(spellAreaShape("Greater Fireball", [world.owner.id]), { ...blastShape("Fireball"), feet: 40 });
+  // Its block's size wins over its words.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Wide Fireball", data: { ...FROST_LANCE, level: 4, range: "150 feet", runsAs: "Fireball", desc: "Each creature in a 40-foot-radius sphere must make a Dexterity saving throw.", mech: { resolution: "save", save: "dex", halfOnSave: true, area: true, areaFeet: 30 } } });
+  assert.equal(spellAreaShape("Wide Fireball", [world.owner.id])?.feet, 30);
+  // A shape kept after "Fills an area" was unticked lays nothing of its own.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Frost Point", data: { ...FROST_LANCE, desc: "A shard strikes one creature.", mech: { ...mech, area: undefined } } });
+  assert.equal(spellAreaShape("Frost Point", [world.owner.id]), null);
 });
 
 await closeTables();

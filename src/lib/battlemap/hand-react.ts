@@ -589,7 +589,10 @@ export function reactionCards(
   // record holds it, the save does (src/lib/dm/last-save.ts noteSaveDamage).
   for (const save of saveList.filter((entry) => (entry.kind ?? "save") === "save" && entry.characterId === sheet.id && (entry.damage?.amount ?? 0) > 0 && entry.forcerId)) {
     const hurt: PublicLastHit = { characterId: sheet.id, attacker: save.forcer, attackerId: save.forcerId, attack: save.spell ?? "spell", type: save.damage?.type ?? "", ranged: true, source: "attack", hit: true, hits: 1, damage: save.damage?.amount ?? 0, answered: save.answered ?? [] };
-    if (cards.some((entry) => entry.name === "Hellish Rebuke" && entry.answers?.attackerId === save.forcerId)) continue;
+    // A copy's card carries the copy's own name ("Infernal Retort"), so the
+    // one already dealt for this attacker is found under that name.
+    const rebukeName = heldAs(sheet, "Hellish Rebuke", spells) ?? "Hellish Rebuke";
+    if (cards.some((entry) => entry.name === rebukeName && entry.answers?.attackerId === save.forcerId)) continue;
     const prompt = t("{forcer}'s {spell} hurt {whom} for {damage}{type}", { forcer: save.forcer, spell: save.spell ?? t("spell"), whom: self, damage: hurt.damage, type: hurt.type ? ` ${hurt.type}` : "" });
     const rebuke = spellReaction(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: save.forcer, dice: `${level + 1}d10` }), "enemy", hurt, `~${save.id}`, spells);
     if (rebuke) cards.push(rebuke);

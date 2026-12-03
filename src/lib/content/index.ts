@@ -853,6 +853,16 @@ function packSpellMech(entry: SpellEntry): SpellMech | null {
   });
 }
 
+// A workshop spell's own stored attack kind, or undefined for a published
+// spell or a workshop one with no block. pc_attack reads it for "melee
+// (touch)" as the Hand's card does (src/lib/srd/melee-spell.ts): the
+// resolved block may be the spell a copy runs as, or words parsed, which the
+// card never sees.
+export function storedSpellAttack(spell: string, userIds?: string[]): "melee" | "ranged" | undefined {
+  const entry = findSpellByName(spell, userIds);
+  return entry?.source === "homebrew" ? (normalizeSpellMech(entry.data.mech, entry.level)?.attack ?? undefined) : undefined;
+}
+
 export function spellMechanicsFor(input: {
   spell: string;
   userId?: string;
