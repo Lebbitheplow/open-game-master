@@ -150,6 +150,21 @@ test("a file's scores are held to what dice can give", () => {
   refused({ ...FIGHTER, class: "demigod" }, door);
 });
 
+// A file's sheet already holds its half-feats' points and saves; the check
+// asked the feat's own name whether it was Resilient, so a workshop copy run
+// as Resilient lost the save it gave.
+test("a file's workshop copy of Resilient keeps the save it gives", () => {
+  const ironWill = (name) => (name === "Iron Will" ? { name, prerequisite: "", runsAs: "Resilient", desc: "Your will is iron. Increase the chosen ability score by 1." } : null);
+  const sheet = {
+    ...FIGHTER, maxHp: 36,
+    abilities: { ...FIGHTER.abilities, wis: 12 },
+    asiChoices: [{ mode: "feat", feat: "Iron Will", ability: "wis" }],
+    proficiencies: { ...FIGHTER.proficiencies, saves: ["str", "con", "wis"] },
+  };
+  const out = judge(sheet, { door: "import", hpMethod: null, level: 4, featOf: ironWill });
+  assert.deepEqual([...out.sheet.proficiencies.saves].sort(), ["con", "str", "wis"], JSON.stringify(out.problems));
+});
+
 test("an improvement explains two points and no more", () => {
   const at4 = { level: 4 };
   const base = { ...FIGHTER, maxHp: 36 };

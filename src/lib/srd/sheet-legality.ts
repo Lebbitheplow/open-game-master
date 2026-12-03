@@ -473,7 +473,7 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   const primalHeld =
     primalChampion && Boolean(context.baseline && holdsFeature(context.baseline.sheet, "primal champion"));
   let abilities = primalHeld ? withoutPrimalChampion(input.abilities) : input.abilities;
-  let featSaves = halfFeatPoints(halfFeats.filter((pick) => featSaveProficiency(pick.feat, pick.ability, pick.desc)));
+  let featSaves = halfFeatPoints(halfFeats.filter((pick) => featSaveProficiency(pick.runsAs ?? pick.feat, pick.ability, pick.desc)));
   if (takesHalfFeats) {
     const applied = applyHalfFeats(abilities, halfFeats);
     if ("error" in applied) {

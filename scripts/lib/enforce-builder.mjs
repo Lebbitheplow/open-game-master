@@ -5,9 +5,10 @@
 // fields a player filled in into abilities, proficiencies, hit points, gear
 // and armor class, and submit.ts checks the result and shapes the payload the
 // routes receive. Both are the real modules. useBuilderDerived is a React
-// hook only because it memoises; here its useMemo is answered by a dispatcher
-// that simply runs the function, so a test reads exactly the numbers the
-// wizard would have shown.
+// hook only because it memoises and reads the table it builds for; here its
+// useMemo is answered by a dispatcher that simply runs the function, and its
+// useContext by the context's default (the library, outside any table), so
+// a test reads exactly the numbers the wizard would have shown.
 //
 // Import AFTER the alias loader is registered (enforce-world.mjs does it, or
 // register("./lib/register-alias.mjs", import.meta.url) in a pure suite).
@@ -21,7 +22,7 @@ function withoutReact(fn) {
     throw new Error("enforce-builder: this React has no client internals to stand in for");
   }
   const before = internals.H;
-  internals.H = { useMemo: (compute) => compute() };
+  internals.H = { useMemo: (compute) => compute(), useContext: (context) => context._currentValue };
   try {
     return fn();
   } finally {
