@@ -141,6 +141,10 @@ await test("a person the GM renamed in their people panel is found by the name a
   const outcome = normalizeNpcDraft({ ...draftFrom(getNpcById(kell.id)), name: "Kell the Grey", aliases: [], trait: "ferryman" });
   assert.ok(!("error" in outcome), outcome.error);
   assert.ok(updateNpcFromDraft(world.campaignId, kell.id, outcome.draft));
+  // The rename keeps the old name as an alias; the GM takes it off in a
+  // second save, so only the rewind point still knows it.
+  assert.deepEqual(getNpcById(kell.id).aliases, ["Kell Graywind"]);
+  assert.ok(updateNpcFromDraft(world.campaignId, kell.id, { ...outcome.draft, aliases: [] }));
   assert.deepEqual(getNpcById(kell.id).aliases, []);
   repairSkewedPersonalities(db, world.campaignId);
   assert.deepEqual(saved(kell.id), derivePersonality("Kell Graywind", "friendly", ""));

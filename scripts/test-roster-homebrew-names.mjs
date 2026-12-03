@@ -60,4 +60,14 @@ await test("the readout names a hand-built monster its roster row carries by ref
   assert.doesNotMatch(rosterSummary(enemies, readout.names), /homebrew:/);
 });
 
+await test("a Cast member renamed in their editor still answers to a prepared fight's roster that names them by the old name", async () => {
+  const { blankDraft } = await import("../src/lib/npcs/forge.ts");
+  const { createNpcFromDraft, updateNpcFromDraft } = await import("../src/lib/db/npcs.ts");
+  const npc = createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Marla Venn", statBlock: "bandit" });
+  assert.equal(templateDifficulty(world.campaign(), [{ monster: "Marla Venn", count: 1 }]).unknownMonster, null);
+  const renamed = updateNpcFromDraft(world.campaignId, npc.id, { ...blankDraft(), name: "Marla the Red", statBlock: "bandit" });
+  assert.deepEqual(renamed.aliases, ["Marla Venn"], "the old name was not kept as an alias");
+  assert.equal(templateDifficulty(world.campaign(), [{ monster: "Marla Venn", count: 1 }]).unknownMonster, null, "the roster's old name finds nobody");
+});
+
 finish();
