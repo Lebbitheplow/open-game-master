@@ -67,8 +67,8 @@ import { moteAfterRoll, moteOf } from "@/lib/dm/authored-mote";
 import { applyRollGates, throwGatedContest } from "@/lib/dm/roll-gates";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { badArguments, invalidArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { swayUnasked } from "@/lib/dm/player-word";
-import { swaySkill } from "@/lib/dm/player-word-logic";
+import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
+import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -164,6 +164,14 @@ export function handleRequestRoll(
   // a question or listened made none (src/lib/dm/player-word.ts swayUnasked).
   if (sheet && args.kind === "skill_check" && swaySkill(args.skill)) {
     const unasked = swayUnasked(campaignId, turn, sheet);
+    if (unasked) {
+      return unasked;
+    }
+  }
+  // So does a deed's check (a climb, a sneak) when no one at the table chose
+  // one, only asked (issue 1189, player-word.ts deedUnasked).
+  if (sheet && deedCheck(args)) {
+    const unasked = deedUnasked(campaignId, turn, [sheet]);
     if (unasked) {
       return unasked;
     }

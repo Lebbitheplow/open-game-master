@@ -12,6 +12,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { opensAsSpeech } from "@/lib/dm/speech";
 import { fightingParty } from "@/lib/dm/party-budget";
 import {
   awayIdsOf,
@@ -166,7 +167,7 @@ export async function readParting(
   if (
     !campaign.gameSettings.narrationGuard ||
     campaign.settings.textProvider === "harness" ||
-    !lines.some((line) => !line.content.startsWith('"')) ||
+    !lines.some((line) => !opensAsSpeech(line.content)) ||
     getActiveEncounter(campaign.id)
   ) {
     return clear();

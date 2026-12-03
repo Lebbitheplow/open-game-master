@@ -322,7 +322,7 @@ const SPOKEN_ACT = new RegExp(`\\b(?:i|i['’]ll|i will|i['’]m going to|i am g
 // action, declared, and speech that ends the turn ("That's my turn.") is the
 // player ending it.
 export function onlySpeaks(text: string, english = true): boolean {
-  if (!/["“«„]/.test(text)) {
+  if (!/["“«»„]/.test(text)) {
     return false;
   }
   const outside = text.replace(QUOTED_SPAN, " ").trim();
@@ -344,6 +344,35 @@ export function swaySkill(skill: string | undefined): boolean {
 // or listened to.
 export function askedSwayRefusal(name: string): string {
   return `${name}'s player only asked a question or listened, and that sways no one, so nothing was rolled. Answer in character, as the one spoken to feels about the party, and do not narrate a check. If the player then presses, argues or bargains, that attempt is the roll.`;
+}
+
+// The skills and abilities whose check is a deed done to the world: a climb,
+// a leap, a sneak, a palmed coin, a calmed horse, a song, a door forced. A
+// question asks none of them (issue 1189: "How do we get up there?" had the
+// party climb, with a roll for each of them). The checks that read the world
+// for an answer (Perception, Investigation, Insight, the lore skills,
+// Survival, Medicine) stay open to a question: they are how a GM answers one.
+const DEED_SKILLS = new Set(["athletics", "acrobatics", "stealth", "sleight of hand", "animal handling", "performance"]);
+const DEED_ABILITIES = new Set(["str", "dex"]);
+
+// Whether a check is a deed: a deed skill, or a bare Strength or Dexterity
+// check with no skill.
+export function deedCheck(check: { kind?: string; skill?: string; ability?: string }): boolean {
+  if (check.kind !== "skill_check" && check.kind !== "ability_check") {
+    return false;
+  }
+  if (check.skill) {
+    return DEED_SKILLS.has(textKey(check.skill.replace(/[_-]+/g, " ")));
+  }
+  return check.kind === "ability_check" && DEED_ABILITIES.has(textKey(check.ability ?? ""));
+}
+
+// The refusal of a deed's check (a climb, a sneak) no one at the table chose:
+// the character's player, and everyone else since the DM last spoke, only
+// asked or listened.
+export function askedDeedRefusal(names: readonly string[]): string {
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "The character");
+  return `${who}'s ${names.length > 1 ? "players" : "player"} only asked a question or listened, and a check answers something a character tries, which a question is not, so nothing was rolled. Answer the question from what the characters see and know (what is there, the ways it could be done, how hard each looks), then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then tries it, that attempt is the roll.`;
 }
 
 export function readPlayerWord(
