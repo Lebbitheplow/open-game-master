@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Check, Plus, Search, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { NumberStepper } from "@/components/ui/NumberStepper";
@@ -13,8 +12,8 @@ import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
 import { ALL_SKILLS } from "@/lib/content/mechanics";
 import { TOOL_PROFICIENCIES } from "@/lib/workshop/pickers";
-import { engineRunsFeature, featuresMatching, FEATURE_CLASSES, type CatalogFeature } from "@/lib/workshop/feature-catalog";
-import { classFeatureCatalog } from "@/lib/workshop/class-feature-catalog";
+import { engineRunsFeature, FEATURE_CLASSES } from "@/lib/workshop/feature-catalog";
+import { BorrowFeature } from "@/app/workshop/homebrew/BorrowFeature";
 import {
   ABILITIES,
   ARMOR_TRAINING,
@@ -46,7 +45,6 @@ import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 
 type Flat = { level: number; feature: ClassFeatureRow };
 
-const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 const ABILITY_KEYS = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as const;
 const SKILL_LABELS = Object.fromEntries(ALL_SKILLS.map((id) => [id, id.replace(/_/g, " ")])) as Record<string, string>;
 const CASTING = [
@@ -76,53 +74,6 @@ function engineTag(name: string): string | null {
     if (tag) return tag;
   }
   return null;
-}
-
-function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeature) => void; taken: Set<string>; full: Set<number> }) {
-  const t = useT();
-  const [query, setQuery] = useState("");
-  const all = classFeatureCatalog();
-  const results = useMemo(() => featuresMatching(all, query), [all, query]);
-  return (
-    <div className="space-y-1.5">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Borrow a feature from any class: extra attack, sneak attack, wild shape...")}
-          aria-label={t("Find a published class or subclass feature to borrow")}
-          className={cn(ui.input, "w-full pl-7 text-sm")}
-        />
-      </div>
-      {results.length ? (
-        <ul className="reveal stagger-up max-h-64 space-y-1 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/60 p-1.5">
-          {results.map((entry) => {
-            const done = taken.has(textKey(entry.name));
-            const levelFull = !done && full.has(entry.level);
-            return (
-              <li key={`${entry.classId}/${entry.subclass}/${entry.name}`} className="flex items-start gap-2">
-                <button
-                  type="button"
-                  disabled={done || levelFull}
-                  onClick={() => onPick(entry)}
-                  className={cn(ui.btnSmall, addChip, "shrink-0", done && "border-emerald-500/40 text-emerald-200")}
-                >
-                  {done ? <Check className="size-3" /> : levelFull ? null : <Plus className="size-3" />} {t("Level {level}", { level: entry.level })}
-                  {levelFull ? ` ${t("full")}` : ""}
-                </button>
-                <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({capital(entry.classId)}
-                  {entry.subclass ? `, ${entry.subclass}` : ""})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-    </div>
-  );
 }
 
 function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {

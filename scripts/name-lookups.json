@@ -859,12 +859,12 @@
         "workshop authoring"
       ]
     ],
-    "app/workshop/homebrew/ArchetypeFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/ArchetypeFields.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BackgroundFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
+    "app/workshop/homebrew/BorrowFeature.tsx#partial": [["authoring",1,"the borrow box: a feature the draft already holds, by textKey of its whole name"]],
     "app/workshop/homebrew/CatalogStart.tsx#bypass": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/ClassFields.tsx#number": [["authoring",2,"the class editor's number fields"]],
-    "app/workshop/homebrew/ClassFields.tsx#partial": [["authoring",2,"the class editor's training chips"]],
+    "app/workshop/homebrew/ClassFields.tsx#partial": [["authoring",1,"the class editor's training chips"]],
     "app/workshop/homebrew/ClassFields.tsx#whole": [["authoring",2,"the class editor's training chips by whole name"]],
     "app/workshop/homebrew/CopySource.tsx#keyed": [["authoring",5,"workshop authoring; every site read"]],
     "app/workshop/homebrew/CopySource.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
@@ -3128,6 +3128,8 @@
     "lib/workshop/class-catalog.ts#partial": [["key",1,"a bundled class table by slug"]],
     "lib/workshop/feature-catalog.ts#keyed": [["authoring",1,"workshop authoring; every site read"]],
     "lib/workshop/feature-catalog.ts#number": [["authoring",1,"workshop authoring"]],
+    "lib/workshop/feature-rows.ts#keyed": [["authoring",1,"the borrow box's rows: a workshop class's name by its id"]],
+    "lib/workshop/feature-rows.ts#number": [["authoring",1,"a level key of a stored levels map"]],
     "lib/workshop/fight-setup-logic.ts#keyed": [["key",1,"a set-up's ids by the table's own ids and ref tokens (swapIds)"]],
     "lib/workshop/fight-setup-logic.ts#partial": [["key",1,"the set-up's own ref-token prefix, which no record's name carries"],["key",1,"a roster's own creature kinds, counted by textKey to number each kind's slots (slotKinds)"]],
     "lib/workshop/fight-setup-logic.ts#whole": [["identity",1,"a set-up saved before foes carried their kind: its saved name against its slot's label, textKey on both sides (foeSlot)"]],

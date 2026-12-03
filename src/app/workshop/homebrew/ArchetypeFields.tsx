@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { subclassLevelFor } from "@/lib/srd/features";
-import { Check, Plus, Search, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { SpellSearch } from "@/app/workshop/homebrew/SpellListFields";
@@ -10,7 +11,7 @@ import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SelectField } from "@/app/workshop/homebrew/fields";
 import { CLASS_IDS } from "@/app/workshop/homebrew/types";
-import { engineRunsFeature, featuresMatching, subclassFeatureCatalog, type CatalogFeature } from "@/lib/workshop/feature-catalog";
+import { engineRunsFeature } from "@/lib/workshop/feature-catalog";
 import { addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
@@ -43,52 +44,9 @@ const ABILITY_KEYS = { int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as 
 // A class with Spellcasting of its own: its subclass's spells join that.
 const casterClass = (classId: string) => !subclassMayCast(classId);
 
-function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeature) => void; taken: Set<string>; full: Set<number> }) {
-  const t = useT();
-  const [query, setQuery] = useState("");
-  const all = subclassFeatureCatalog();
-  const results = useMemo(() => featuresMatching(all, query), [all, query]);
-  return (
-    <div className="space-y-1.5">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Borrow a feature from any subclass: improved critical, vow of enmity...")}
-          aria-label={t("Find a published subclass feature to borrow")}
-          className={cn(ui.input, "w-full pl-7 text-sm")}
-        />
-      </div>
-      {results.length ? (
-        <ul className="reveal stagger-up max-h-64 space-y-1 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/60 p-1.5">
-          {results.map((entry) => {
-            const key = `${entry.classId}/${entry.subclass}/${entry.name}`;
-            const done = taken.has(textKey(entry.name));
-            const levelFull = !done && full.has(entry.level);
-            return (
-              <li key={key} className="flex items-start gap-2">
-                <button
-                  type="button"
-                  disabled={done || levelFull}
-                  onClick={() => onPick(entry)}
-                  className={cn(ui.btnSmall, addChip, "shrink-0", done && "border-emerald-500/40 text-emerald-200")}
-                >
-                  {done ? <Check className="size-3" /> : levelFull ? null : <Plus className="size-3" />} {t("Level {level}", { level: entry.level })}
-                  {levelFull ? ` ${t("full")}` : ""}
-                </button>
-                <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({capital(entry.classId)}, {entry.subclass})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
+// The borrow box and the class tables it searches load when a subclass is
+// opened, not with the workshop (scripts/bundle-budget.json).
+const BorrowFeature = dynamic(() => import("@/app/workshop/homebrew/BorrowFeature").then((module) => module.BorrowFeature));
 
 // Spells by the class level they arrive at: the always-prepared ones a
 // subclass hands out (`spells`), or the ones it adds to what its class may

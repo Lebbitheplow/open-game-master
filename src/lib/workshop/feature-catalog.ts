@@ -22,6 +22,12 @@ export type CatalogFeature = {
   level: number;
   name: string;
   text: string;
+  // On a row the server found (src/lib/workshop/feature-rows.ts): its own
+  // key, its class by name, and where it is from.
+  slug?: string;
+  className?: string;
+  source?: "bundled" | "open5e" | "homebrew";
+  document?: string;
 };
 
 let cached: CatalogFeature[] | null = null;
@@ -56,12 +62,12 @@ export function subclassFeatureCatalog(): CatalogFeature[] {
 // together ("paladin aura"). Every find and not the first rows of them, since
 // the list scrolls: cut to twenty-four in table order, "oath" was three
 // oaths' features and never the other six's.
-export function featuresMatching(all: CatalogFeature[], query: string): CatalogFeature[] {
+export function featuresMatching<T extends CatalogFeature>(all: T[], query: string): T[] {
   if (textKey(query).length < 2) {
     return [];
   }
   return searchNamed(all, query, (entry) =>
-    [entry.name, entry.subclass, [entry.classId, entry.subclass, entry.name].filter(Boolean).join(" ")].filter(Boolean),
+    [entry.name, entry.subclass, [entry.className ?? entry.classId, entry.subclass, entry.name].filter(Boolean).join(" ")].filter(Boolean),
   );
 }
 

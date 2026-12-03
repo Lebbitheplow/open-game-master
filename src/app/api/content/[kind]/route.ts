@@ -25,6 +25,7 @@ import { nearestFirst, textKey } from "@/lib/language/text-logic";
 import { srdNameFor } from "@/lib/dm/item-logic";
 import { withoutBonus } from "@/lib/srd/item-row";
 import { bundledClassRows } from "@/lib/workshop/class-catalog";
+import { servedFeatures } from "@/lib/workshop/feature-rows";
 import { bookLocaleOf, rulebookPage } from "@/lib/rulebook/book";
 
 export const runtime = "nodejs";
@@ -35,6 +36,7 @@ const ITEM_KINDS = new Set(["weapon", "armor", "gear", "magic_item"]);
 // GET /api/content/spells?q=fire&class=wizard&level=3
 // GET /api/content/items?q=rope&kind=gear
 // GET /api/content/archetypes?class=fighter
+// GET /api/content/features?q=aura
 //
 // `campaign=<id>`: the search a table makes, its homebrew read from whoever
 // runs it (src/lib/content/scope.ts); without it, the asker's own shelf.
@@ -216,6 +218,11 @@ export async function GET(
         packInstalled,
         unadmitted: unadmittedNames(scope, user.id, kind, q, url.searchParams.get("class") ?? ""),
       });
+    case "features":
+      // The class and subclass features the workshop's borrow box does not
+      // carry in the browser: the settings' classes, the pack's own
+      // subclasses and the table's workshop ones (feature-rows.ts).
+      return Response.json({ results: servedFeatures({ userIds: scope.userIds, q, limit: base.limit }), packInstalled });
     default:
       return Response.json({ error: "Unknown content kind." }, { status: 404 });
   }
