@@ -428,7 +428,7 @@ export function legalizeSheet(input: CreateSheetInput, context: LegalityContext)
   // holds them in its scores.
   const takesHalfFeats = policy.made || policy.edit;
   const featText = (feat: string) => context.featOf(feat)?.desc ?? "";
-  const halfFeats = halfFeatPicks({ ...input, feats: feats.feats }, race.feats, featText);
+  const halfFeats = halfFeatPicks({ ...input, feats: feats.feats }, race.feats, featText, (feat) => context.featOf(feat)?.runsAs);
   const increase = racialIncrease(input, race, problems);
   // On an edit the stored scores are a pool too: they may be moved about,
   // as the builder lets them be, and not raised. They carry what the stored

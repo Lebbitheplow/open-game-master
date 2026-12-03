@@ -18,7 +18,9 @@ import { textKey } from "@/lib/language/text-logic";
 
 // The feat's text rides with the pick, for a content pack's feat whose
 // increase is read from it (src/lib/srd/feat-effects.ts).
-export type HalfFeatPick = { feat: string; ability: Ability | null; desc?: string };
+// `runsAs`: the published feat a workshop feat runs as, whose save
+// proficiency it gives (Resilient).
+export type HalfFeatPick = { feat: string; ability: Ability | null; desc?: string; runsAs?: string };
 
 // The text of a feat, where the caller has the catalog: the server's
 // featOf, or the builder's fetched descriptions.
@@ -35,23 +37,32 @@ type FeatHolder = {
 // race's feats are the ones not recorded against an improvement, first in
 // the list: the builder writes them after the improvements' feats, and a
 // level-up records its own choice.
-export function halfFeatPicks(sheet: FeatHolder, racialFeats: number, descOf?: FeatDescOf): HalfFeatPick[] {
+export function halfFeatPicks(
+  sheet: FeatHolder,
+  racialFeats: number,
+  descOf?: FeatDescOf,
+  runsAsOf?: (feat: string) => string | undefined,
+): HalfFeatPick[] {
   const picks: HalfFeatPick[] = [];
   const recorded = new Set<string>();
   const text = (feat: string) => descOf?.(feat) ?? "";
+  const runs = (feat: string) => {
+    const runsAs = runsAsOf?.(feat);
+    return runsAs ? { runsAs } : {};
+  };
   for (const choice of sheet.asiChoices ?? []) {
     if (choice.mode !== "feat") {
       continue;
     }
     recorded.add(textKey(choice.feat));
     if (featAbilityIncrease(choice.feat, text(choice.feat))) {
-      picks.push({ feat: choice.feat, ability: resolved(choice.feat, choice.ability ?? null, text(choice.feat)), desc: text(choice.feat) });
+      picks.push({ feat: choice.feat, ability: resolved(choice.feat, choice.ability ?? null, text(choice.feat)), desc: text(choice.feat), ...runs(choice.feat) });
     }
   }
   const racial = (sheet.feats ?? []).filter((feat) => !recorded.has(textKey(feat))).slice(0, racialFeats);
   for (const feat of racial) {
     if (featAbilityIncrease(feat, text(feat))) {
-      picks.push({ feat, ability: resolved(feat, sheet.racialChoices?.featAbility || null, text(feat)), desc: text(feat) });
+      picks.push({ feat, ability: resolved(feat, sheet.racialChoices?.featAbility || null, text(feat)), desc: text(feat), ...runs(feat) });
     }
   }
   return picks;
@@ -91,7 +102,7 @@ export function applyHalfFeats(
       return { error: raised.error };
     }
     next = raised.abilities;
-    const save = featSaveProficiency(pick.feat, raised.raised, pick.desc);
+    const save = featSaveProficiency(pick.runsAs ?? pick.feat, raised.raised, pick.desc);
     if (save) {
       saves.push(save);
     }

@@ -45,6 +45,7 @@ const swing = await brewCopy("Great Weapon Master", "Headsman's Swing");
 assert.equal(swing.data.runsAs, "Great Weapon Master", "the copy does not say what it runs as");
 await brewCopy("Tough", "Hardy Frame");
 await brewCopy("Martial Adept", "Drill Form");
+await brewCopy("Resilient", "Iron Will");
 await brew("Fleetfoot", { desc: "You are quick on your feet. Your speed increases by 10 feet.", prerequisite: "" });
 
 await test("A renamed copy of Great Weapon Master trades -5 to hit for +10 damage with a heavy weapon.", async () => {
@@ -79,6 +80,35 @@ await test("A renamed copy of Tough taken at a level-up adds Tough's two hit poi
   });
   assert.equal(out.status, 200, out.json.error);
   assert.equal(world.sheet(hero.id).maxHp, before.maxHp + 6 + 2 + 2 * 4, "the copy of Tough added no hit points");
+});
+
+// The level-up asked the feat's own name whether it was Resilient, and a
+// renamed copy is not, so it raised the score and gave no save.
+await test("A renamed copy of Resilient taken at a level-up gives proficiency in the saves of the score it raised.", async () => {
+  const player = world.addUser("iron-will-player");
+  const hero = world.addHero({ user: player, class: "fighter", level: 3, maxHp: 28, abilities: { str: 15, dex: 14, con: 14, int: 8, wis: 12, cha: 10 } });
+  world.patch(hero.id, { xp: XP_BY_LEVEL[3] });
+  const before = world.sheet(hero.id);
+  assert.ok(!before.proficiencies.saves.includes("wis"));
+  const out = await patchSheetAs(world, sheetRoute, player, {
+    level: 4,
+    maxHp: before.maxHp + 6 + 2,
+    currentHp: before.currentHp + 6 + 2,
+    hitDice: { ...before.hitDice, total: 4 },
+    asiChoices: [{ mode: "feat", feat: "Iron Will", ability: "wis" }],
+  });
+  assert.equal(out.status, 200, out.json.error);
+  const after = world.sheet(hero.id);
+  assert.equal(after.abilities.wis, 13);
+  assert.ok(after.proficiencies.saves.includes("wis"), `the copy of Resilient gave no Wisdom save: ${after.proficiencies.saves}`);
+});
+
+// The creation check reads the same saves off the sheet's feats.
+await test("A character made with a renamed copy of Resilient keeps the save it gives.", async () => {
+  const { applyHalfFeats, halfFeatPicks } = await import("../src/lib/srd/legality/half-feats.ts");
+  const picks = halfFeatPicks({ asiChoices: [{ mode: "feat", feat: "Iron Will", ability: "con" }] }, 0, () => "Increase the chosen ability score by 1.", (feat) => (feat === "Iron Will" ? "Resilient" : undefined));
+  const out = applyHalfFeats({ str: 10, dex: 10, con: 13, int: 10, wis: 10, cha: 10 }, picks);
+  assert.deepEqual(out.saves, ["con"]);
 });
 
 await test("A renamed copy of Martial Adept keeps its two maneuvers through a level-up, where the class opens none.", async () => {
