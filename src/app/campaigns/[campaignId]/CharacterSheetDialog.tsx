@@ -27,7 +27,7 @@ import { encumbranceFor } from "@/lib/srd/encumbrance";
 import { authoredCarryFactor } from "@/lib/srd/carry-jump-effects";
 import { magicItemRiders } from "@/lib/srd/magic-items";
 import type { WearConflict } from "@/lib/srd/wear-slots";
-import { resourceDef, resourceName } from "@/lib/srd/class-resources";
+import { sheetResourceDef, sheetResourceName } from "@/lib/srd/class-resources";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { GameTerm } from "@/components/ui/GameTerm";
 import {
@@ -78,8 +78,10 @@ function titleCase(value: string) {
 // row of the table: its help is read from its id too. The reader's words
 // come from the render-time map (class-resources-fr.ts) — the stored
 // English line stays what the engine and the DM's tools read — so the rows
-// try the locale first and fall back to this English map.
-const resourceHelp = (id: string) => resourceDef(id)?.guidance;
+// try the locale first and fall back to this English map. A workshop
+// feature's counter is named by the feature the sheet holds, whose id keeps
+// only an ASCII slug of it (class-resources.ts sheetResourceDef).
+const resourceHelp = (id: string, sheet: CharacterSheet) => sheetResourceDef(id, sheet)?.guidance;
 
 // Full character sheet, opened by selecting any party member. Read-only,
 // except the owner may mark counters their class actually has as spent
@@ -578,8 +580,8 @@ export function CharacterSheetDialog({
                     key={id}
                     id={id}
                     pool={pool}
-                    name={resourceDisplayName(id, locale) ?? resourceName(id) ?? titleCase(id)}
-                    help={resourceGuidance(id, locale) ?? resourceHelp(id)}
+                    name={resourceDisplayName(id, locale) ?? sheetResourceName(id, sheet) ?? titleCase(id)}
+                    help={resourceGuidance(id, locale) ?? resourceHelp(id, sheet)}
                     spends={spends}
                     corrects={corrects}
                     busy={busy}

@@ -65,7 +65,7 @@ await test("It is dealt as a card: a bonus action that heals 1d8, one use of one
 await test("Played, use_resource spends the use and heals; a short rest gives it back.", async () => {
   world.patch(hero.id, { currentHp: 10 });
   const card = featureCards(world.sheet(hero.id), TURN).find((entry) => entry.intent?.resourceId === counterId);
-  const call = directCardCall({ ...card.intent, targetKind: "self", targetId: hero.id }, hero.id, { inFight: false }) ?? { name: "use_resource", args: { characterId: hero.id, resourceName: counterId } };
+  const call = directCardCall({ ...card.intent, targetKind: "self", targetId: hero.id }, hero.id, { inFight: false }) ?? { name: "use_resource", args: { characterId: hero.id, resource: counterId } };
   assert.equal(call.name, "use_resource");
   world.dice(6);
   const out = await world.invoke(call.name, call.args);
@@ -73,7 +73,7 @@ await test("Played, use_resource spends the use and heals; a short rest gives it
   const spent = world.sheet(hero.id);
   assert.equal(spent.currentHp, 16, `healed to ${spent.currentHp}`);
   assert.equal(spent.resources[counterId].used, 1);
-  const again = await world.invoke("use_resource", { characterId: hero.id, resourceName: "Frost Mend" });
+  const again = await world.invoke("use_resource", { characterId: hero.id, resource: "Frost Mend" });
   assert.equal(again.ok, false, "a spent use was spent again");
   const rest = await world.invoke("take_rest", { kind: "short" });
   assert.equal(rest.ok, true, rest.error);
@@ -124,6 +124,53 @@ await test("A workshop subclass's Channel Divinity option costs the turn its wor
   world.patch(priest.id, { features: [...world.sheet(priest.id).features, { name: "Channel Divinity: Storm Call", source: "class", classId: "cleric" }, { name: "Channel Divinity: Thunder Rite", source: "class", classId: "cleric" }] });
   const costs = Object.fromEntries(channelOptions(world.sheet(priest.id)).map((option) => [option.name, option.cost]));
   assert.deepEqual([costs["Storm Call"], costs["Thunder Rite"], costs["Turn Undead"]], ["bonus", "action", "action"], JSON.stringify(costs));
+});
+
+// A counter's id keeps an ASCII slug of its feature's name, and the card,
+// the sheet and use_resource's replies read the name from that slug, so an
+// apostrophe or an accent was lost ("Dragons Roar", "Souffle Glace").
+await test("A workshop counter shows its feature's own name, apostrophe and accent kept, and either spelling finds it.", async () => {
+  const { sheetResourceName } = await import("../src/lib/srd/class-resources.ts");
+  const roar = { count: 1, recharge: "short", action: "action", effect: { kind: "damage", dice: "2d6", type: "thunder", save: "con" } };
+  const breath = { count: 1, recharge: "long", action: "action", effect: { kind: "heal", dice: "1d6" } };
+  const drakes = await brew("race", "Drakeborn", {
+    asi: [{ attributes: ["Strength"], value: 2 }],
+    speed: { walk: 30 },
+    size: "Medium",
+    languages: ["Common"],
+    traits: "**_Dragon's Roar._** You roar like your forebears.",
+    traitUses: [{ trait: "Dragon's Roar", ...roar }],
+  });
+  await brew("feat", "Souffle glacé", { desc: "Un souffle de givre referme vos plaies.", prerequisite: "", uses: breath });
+  const raceRef = `homebrew:${drakes.id}`;
+  const [drake] = packRaceOptions([{ slug: raceRef, name: "Drakeborn", documentSlug: "homebrew", document: "Homebrew", data: drakes.data }], [raceRef]);
+  const hero = world.addHero({ name: "Vesk", class: "fighter", level: 3, maxHp: 30 });
+  world.patch(hero.id, { race: raceRef, feats: ["Souffle glacé"], features: [...world.sheet(hero.id).features, ...drake.traitNames.map((name) => ({ name, source: "race" }))] });
+  const roarId = workshopUseId("Dragon's Roar", roar);
+  const breathId = workshopUseId("Souffle glacé", breath);
+  const sheet = world.sheet(hero.id);
+  assert.ok(sheet.resources[roarId] && sheet.resources[breathId], JSON.stringify(sheet.resources));
+  // The sheet's counter rows.
+  assert.equal(sheetResourceName(roarId, sheet), "Dragon's Roar");
+  assert.equal(sheetResourceName(breathId, sheet), "Souffle glacé");
+  // The Hand's cards.
+  const cards = featureCards(sheet, TURN);
+  assert.equal(cards.find((card) => card.intent?.resourceId === roarId)?.name, "Dragon's Roar");
+  assert.equal(cards.find((card) => card.intent?.resourceId === breathId)?.name, "Souffle glacé");
+  // use_resource, by the real name and by the plain spelling the id makes.
+  world.patch(hero.id, { currentHp: 10 });
+  world.dice(4);
+  const healed = await world.invoke("use_resource", { characterId: hero.id, resource: "Souffle glacé" });
+  assert.equal(healed.ok, true, healed.error);
+  assert.match(JSON.stringify(healed.result), /Souffle glacé/, JSON.stringify(healed.result));
+  assert.doesNotMatch(JSON.stringify(healed.result), /Souffle Glace/);
+  const roared = await world.invoke("use_resource", { characterId: hero.id, resource: "Dragons Roar" });
+  assert.equal(roared.ok, true, roared.error);
+  assert.match(JSON.stringify(roared.result), /Dragon's Roar/, JSON.stringify(roared.result));
+  assert.equal(world.sheet(hero.id).resources[roarId].used, 1);
+  await world.invoke("take_rest", { kind: "long" });
+  const again = await world.invoke("use_resource", { characterId: hero.id, resource: "Souffle glace" });
+  assert.equal(again.ok, true, again.error);
 });
 
 world.close();

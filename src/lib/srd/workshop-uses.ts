@@ -188,11 +188,14 @@ function resourceEffect(effect: WorkshopUseEffect): ResourceEffect {
 }
 
 // The counter an id names. Its uses are the sheet's own count, which
-// populateResources writes from the workshop entry.
-export function workshopUseDef(id: string): ResourceDef | null {
+// populateResources writes from the workshop entry. `heldName`: the
+// feature's own name as the sheet holds it (workshopUseName), since the id
+// keeps only an ASCII slug of it.
+export function workshopUseDef(id: string, heldName?: string | null): ResourceDef | null {
   const read = workshopUseOfId(id);
   if (!read) return null;
-  const { name, use } = read;
+  const { use } = read;
+  const name = heldName || read.name;
   return {
     id,
     match: [],
@@ -203,6 +206,19 @@ export function workshopUseDef(id: string): ResourceDef | null {
     effect: resourceEffect(use.effect),
     guidance: `${effectSentence(use.effect)}. ${name} is the GM's own feature, made in the workshop; its uses come back after a ${use.recharge} rest.`,
   };
+}
+
+// The feature a workshop counter counts, by its own name as the sheet holds
+// it: the counter's id keeps an ASCII slug of the name, which loses its
+// apostrophes and accents ("Dragon's Roar" is dragons_roar, "Souffle glacé"
+// souffle_glace), so the card, the sheet and use_resource's replies read the
+// name from the feature or feat the id was made from instead. Null when the
+// sheet holds none (a counter left from a feature since removed).
+export function workshopUseName(id: string, holder: { features?: Array<{ name: string }>; feats?: string[] }): string | null {
+  if (!isWorkshopUseId(id)) return null;
+  const slug = id.slice(id.indexOf("__") + 2);
+  const names = [...(holder.features ?? []).map((feature) => feature.name), ...(holder.feats ?? [])];
+  return names.find((name) => slugOf(name) === slug) ?? null;
 }
 
 // ---- the table's workshop features with uses ----

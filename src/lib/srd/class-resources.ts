@@ -21,7 +21,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { levelProficiencyBonus } from "@/lib/srd/proficiency";
 import { choiceIn, familyOf, isNamed } from "@/lib/srd/feature-names";
 import { isWorkshopClassId } from "@/lib/homebrew/class-data";
-import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseOf } from "@/lib/srd/workshop-uses";
+import { isWorkshopUseId, workshopUseDef, workshopUseId, workshopUseName, workshopUseOf } from "@/lib/srd/workshop-uses";
 
 export { isUnlimited, UNLIMITED_USES } from "@/lib/srd/resource-limits";
 
@@ -1174,22 +1174,48 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
   return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? borrowed() ?? null;
 }
 
+// What a sheet holds that names its counters: a workshop counter's name is
+// read from its features and feats (workshop-uses.ts workshopUseName).
+type CounterHolder = { resources?: ResourceMap; features?: Array<{ name: string }>; feats?: string[] };
+
+// A counter as this sheet shows it: a workshop feature's under the
+// feature's own name ("Dragon's Roar", not the "Dragons Roar" its id
+// spells), every other one as resourceDef has it.
+export function sheetResourceDef(id: string, sheet: CounterHolder): ResourceDef | null {
+  return isWorkshopUseId(id) ? workshopUseDef(id, workshopUseName(id, sheet)) : resourceDef(id);
+}
+
+export function sheetResourceName(id: string, sheet: CounterHolder): string {
+  return sheetResourceDef(id, sheet)?.displayName ?? resourceName(id);
+}
+
 // A workshop feature's counter the sheet holds, by the feature's name: its
 // counter is no row of the table, so matchResource knows it only by its id,
 // and a call that names "Frost Spit" (a reaction card names its feature, the
-// GM names what the player said) finds it here among the sheet's own.
-export function heldWorkshopCounter(term: string, resources: ResourceMap | undefined): ResourceDef | null {
+// GM names what the player said) finds it here among the sheet's own. The
+// feature's own name finds it, and so does the plain spelling its id makes
+// ("Dragons Roar"), which a reply written before this read may still carry.
+export function heldWorkshopCounter(term: string, sheet: CounterHolder): ResourceDef | null {
   const wanted = textKey(unquoted(term));
   if (!wanted) {
     return null;
   }
-  for (const id of Object.keys(resources ?? {})) {
-    const def = isWorkshopUseId(id) ? workshopUseDef(id) : null;
-    if (def && textKey(unquoted(def.displayName)) === wanted) {
+  for (const id of Object.keys(sheet.resources ?? {})) {
+    const def = isWorkshopUseId(id) ? sheetResourceDef(id, sheet) : null;
+    const plain = def ? workshopUseDef(id)?.displayName : null;
+    if (def && (textKey(unquoted(def.displayName)) === wanted || textKey(plain ?? "") === wanted)) {
       return def;
     }
   }
   return null;
+}
+
+// The counter a call names on this sheet: a published one by matchResource,
+// a workshop feature's by its id or either spelling of its name, each under
+// the name the sheet shows it by.
+export function sheetCounter(term: string, sheet: CounterHolder & { class?: string | null; classes?: Array<{ id: string }> | null }): ResourceDef | null {
+  const found = matchResource(term, sheetCatalog(sheet)) ?? heldWorkshopCounter(term, sheet);
+  return found && isWorkshopUseId(found.id) ? sheetResourceDef(found.id, sheet) : found;
 }
 
 // The catalog a sheet's counters come from: its classes, for matchResource.

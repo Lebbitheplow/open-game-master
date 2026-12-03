@@ -11,7 +11,8 @@
   "sites": {
     "app/workshop/homebrew/FeatureUsesFields.tsx#partial": [["authoring",1,"a stored dice expression (\"2d6+1\") cut into the pickers' parts; no record named"]],
     "app/workshop/homebrew/FeatureUsesFields.tsx#number": [["authoring",2,"the digits a dice pattern already captured, for the pickers"]],
-    "lib/srd/workshop-uses.ts#partial": [["key",4,"ODM's own workshop counter id (wu_..._<slug>), tested by its prefix and cut at its separators into the uses it was made from"],["key",1,"a stored uses block's value against its closed list (recharge, action, effect, damage type, condition, save)"],["parse",1,"a background's feature held as \"Feature (Background)\", its bracket cut off to find the feature by its whole name"]],
+    "lib/srd/workshop-uses.ts#partial": [["key",5,"ODM's own workshop counter id (wu_..._<slug>), tested by its prefix and cut at its separators into the uses it was made from"],["key",1,"a stored uses block's value against its closed list (recharge, action, effect, damage type, condition, save)"],["parse",1,"a background's feature held as \"Feature (Background)\", its bracket cut off to find the feature by its whole name"]],
+    "lib/srd/workshop-uses.ts#whole": [["identity",1,"the feature or feat a workshop counter counts, its whole name made into the slug the id was made from"]],
     "lib/srd/workshop-uses.ts#number": [["parse",2,"the digits a dice pattern already captured, and a stored use count"]],
     "lib/srd/workshop-uses.ts#keyed": [["key",1,"an ability id to its word, from a closed list"],["identity",2,"a feature's uses and its words at a table by its whole name through textKey"]],
     "lib/srd/workshop-effects.ts#whole": [["identity",2,"a subclass a feature belongs to against the sheet's subclass, both by textKey"]],
@@ -2822,7 +2823,7 @@
     "lib/srd/class-resources.ts#normalizer": [["key",1,"the engine's own \"<counter> recovering\" marker"]],
     "lib/srd/class-resources.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/srd/class-resources.ts#partial": [["key",4,"ODM's own counter ids made from a spell (racial_, free_cast_, invocation_), read by their prefix"],["identity",2,"a resource by id then display name, features by whole name (an uses note stripped); a counter's granting class against the sheet's classes, both class ids"],["key",1,"a workshop counter id (wu_), tested by its prefix"],["parse",2,"ODM's own counter guidance read for the turn cost it names (statedAction, bundled data)"],["key",1,"the invocation counter id prefix"]],
-    "lib/srd/class-resources.ts#whole": [["identity",8,"a resource by id then display name, features by whole name (an uses note stripped)"]],
+    "lib/srd/class-resources.ts#whole": [["identity",8,"a resource by id then display name, features by whole name (an uses note stripped)"],["identity",1,"a workshop counter by the plain spelling of its feature's name its id makes, through textKey"]],
     "lib/srd/class-roles.ts#partial": [["key",1,"a class row's English armor field"]],
     "lib/srd/class-spell-grants.ts#first": [["key",1,"the first off-list pick a refusal names (no text names a record)"]],
     "lib/srd/class-spell-grants.ts#whole": [["identity",1,"spells by whole name"]],
