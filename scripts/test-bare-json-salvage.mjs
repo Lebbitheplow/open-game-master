@@ -357,11 +357,14 @@ assert.equal(twice.calls, 3);
 assert.match(twice.requests[2].messages.at(-1).content, /Tools are closed for this turn/);
 console.log("ok: a reply still empty after the retry gets the tools-closed narration call");
 
-// Empty on every call: one retry, then the loop runs out, then the rescue.
+// Empty on every call: one retry, then the loop runs out, then the rescue,
+// whose empty reply with the tools closed is asked once more, told so
+// (requestDmMessage, issue 1188).
 const silent = await run("Empty throughout", Array(MAX_MODEL_CALLS + 3).fill("empty"));
-assert.equal(silent.calls, 3, "one retry and one rescue, no loop");
+assert.equal(silent.calls, 4, "one retry, one rescue and its one ask with the note, no loop");
+assert.match(silent.requests[3].messages.at(-1).content, /Tools are closed for this reply/);
 assert.ok(silent.text.length > 0, "the empty-turn line still lands");
-console.log("ok: a model that never answers costs three calls and ends on the empty-turn line");
+console.log("ok: a model that never answers costs four calls and ends on the empty-turn line");
 
 const haltNoticeOf = (result) =>
   result.messages.find((message) => message.authorType === "system" && /repeating the same long passage/i.test(message.content));

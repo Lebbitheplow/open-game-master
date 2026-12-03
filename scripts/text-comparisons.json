@@ -1882,6 +1882,7 @@
     "lib/dm/model-tuning-logic.ts#toLowerCase": [["key",1,"a setting word"]],
     "lib/dm/model.ts#str-alt": [["key",1,"call kinds and harness ids"]],
     "lib/dm/model.ts#str-key": [["key",1,"call kinds and harness ids"]],
+    "lib/dm/model.ts#str-eq": [["key",1,"the call's tool_choice and the backend's finish_reason (protocol)"]],
     "lib/dm/monster-abilities.ts#[a-z]": [["table-language",1,"meaning reader: a monster's trait and action lines (pack rows, and the traits a workshop author writes) parsed for saves, damage, conditions, recharge, spellcasting and regeneration"]],
     "lib/dm/monster-abilities.ts#re-word": [["table-language",14,"meaning reader: a monster's trait and action lines (pack rows, and the traits a workshop author writes) parsed for saves, damage, conditions, recharge, spellcasting and regeneration"],["english-source",10,"reference: SRD trait names at the start of a block's line"],["english-source",1,"the trait names a block prints that the engine runs (stat-block text)"],["english-source",1,"the Action section label the workshop's trait form writes (block-sections.ts SECTION_LABELS)"]],
     "lib/dm/monster-abilities.ts#str-key": [["table-language",1,"meaning reader: a monster's trait and action lines (pack rows, and the traits a workshop author writes) parsed for saves, damage, conditions, recharge, spellcasting and regeneration"]],

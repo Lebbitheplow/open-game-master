@@ -28,6 +28,7 @@ import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
 import { currentModelTask } from "@/lib/usage/task-scope";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, type BreakerState } from "@/lib/dm/utility-breaker-logic";
 import { STORY_WINDOW_NEEDS } from "@/lib/story-window";
+import { extractReplyText } from "@/lib/story-prompt";
 import type { StorySettings } from "@/lib/types";
 
 // Every DM-side model call passes through here, which makes it the one place
@@ -70,7 +71,33 @@ export type DmCallResult = UpstreamResult & {
   sizing?: CallSizing;
   durationMs?: number;
   firstTokenMs?: number;
+  // The reply is the second ask: the first came back empty with the tools
+  // closed, and was asked again told so (TOOLS_CLOSED_NOTE).
+  toolsClosedRetried?: true;
 };
+
+// Sent after a call that may only write prose (toolChoice "none") came back
+// with neither text nor a call. gpt-oss writes a tool call anyway when its
+// rules ask for one, even with no tools offered, and llama-server drops it
+// unseen: the reply is empty with finish "stop" (issue 1188, llama.cpp
+// b12110, 0 of 8 narrated). Told the tools were closed, the same call
+// narrated 20 of 20. Plain enough for every such call: a turn's last call and
+// its rescue, a reroll, a continued scene, an expanded beat, an
+// out-of-character answer, a recap.
+export const TOOLS_CLOSED_NOTE =
+  "[System] Tools are closed for this reply: nothing you call now will run, and a call you write is dropped unseen. Do not call anything; write your reply to the table in prose.";
+
+// Whether a reply is that empty prose-only one. A reply cut at its cap is
+// not: it ran out of room, and the same ask would again.
+function emptyClosedReply(result: UpstreamResult, toolChoice: DmCallOptions["toolChoice"]): boolean {
+  return (
+    toolChoice === "none" &&
+    !result.error &&
+    result.finishReason !== "length" &&
+    !extractReplyText(result.message?.content) &&
+    !(Array.isArray(result.message?.tool_calls) && result.message.tool_calls.length)
+  );
+}
 
 type Route = {
   provider: "harness" | "local" | "custom";
@@ -452,6 +479,24 @@ export function fitsStoryWindow(settings: StorySettings, messages: ChatMessage[]
 
 // Routes a DM-side model call through the campaign's configured provider.
 export async function requestDmMessage(
+  settings: StorySettings,
+  messages: ChatMessage[],
+  options: DmCallOptions,
+): Promise<DmCallResult> {
+  const result = await requestStoryOnce(settings, messages, options);
+  // An agent program is not a template a server parses, so nothing of its
+  // reply is dropped; its empty reply is its answer.
+  if (!emptyClosedReply(result, options.toolChoice) || storyRoute(settings).provider === "harness") {
+    return result;
+  }
+  // Asked once more with the note last, so the prompt's cache holds. The
+  // first reply streamed nothing, so nothing of it reached the table.
+  console.warn(`[model] ${options.meta?.task ?? "story"}: an empty reply with the tools closed; asked again, told they are closed`);
+  const again = await requestStoryOnce(settings, [...messages, { role: "user", content: TOOLS_CLOSED_NOTE }], options);
+  return again.error ? again : { ...again, toolsClosedRetried: true };
+}
+
+async function requestStoryOnce(
   settings: StorySettings,
   messages: ChatMessage[],
   options: DmCallOptions,

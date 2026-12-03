@@ -176,12 +176,21 @@ export async function runBackendTrial(input: { settings: StorySettings; timeoutM
     { role: "system", content: `${rules}\n\n${TRIAL_STATE}` },
     { role: "user", content: TRIAL_ACTION },
   ];
-  const result = (toolTurn: TrialStage, narration: TrialStage, error?: string): TrialResult => ({
-    ok: toolTurn.ok && narration.ok,
-    stages: { toolTurn, narration },
-    toolCount: tools.length,
-    ...(error ? { error } : {}),
-  });
+  const result = (toolTurn: TrialStage, narration: TrialStage, error?: string): TrialResult => {
+    // Into the Server log too: the panel's line is gone once the page
+    // closes, and a report on a failed test had nothing else to go on
+    // (issue 1188).
+    const failed = [toolTurn.ok ? null : `tool call: ${toolTurn.detail}`, toolTurn.ok && !narration.ok ? `narration: ${narration.detail}` : null].filter(Boolean);
+    if (failed.length) {
+      console.warn(`[backend-trial] ${input.settings.customModel || input.settings.localTextModel}: ${failed.join("; ")}`);
+    }
+    return {
+      ok: toolTurn.ok && narration.ok,
+      stages: { toolTurn, narration },
+      toolCount: tools.length,
+      ...(error ? { error } : {}),
+    };
+  };
   const skipped: TrialStage = { ok: false, detail: "Not tried: the tool call before it failed." };
 
   // A turn's first call: streamed, every tool offered, the model's choice,
@@ -226,7 +235,8 @@ export async function runBackendTrial(input: { settings: StorySettings; timeoutM
   // The tool result goes back, and the narration is asked for with the tools
   // closed, as a turn's last call is. A server that still answers with a
   // call gets one more try with no tools offered, as narrateAfterToolLeak in
-  // src/lib/dm/turn.ts does.
+  // src/lib/dm/turn.ts does. One that answers with nothing at all (a call it
+  // dropped) is asked again inside requestDmMessage, as every turn's is.
   const callId = call.id || "trial-call-1";
   const answered: ChatMessage[] = [
     ...conversation,
@@ -268,6 +278,10 @@ export async function runBackendTrial(input: { settings: StorySettings; timeoutM
   }
   return result(toolTurn, {
     ok: true,
-    detail: leaked ? "Narrated once its tools were taken away; with them closed it still called one." : undefined,
+    detail: leaked
+      ? "Narrated once its tools were taken away; with them closed it still called one."
+      : last.toolsClosedRetried
+        ? "Narrated when told its tools were closed; its first reply was empty, likely a tool call the server dropped."
+        : undefined,
   });
 }
