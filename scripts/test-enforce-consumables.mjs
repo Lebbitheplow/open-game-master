@@ -156,5 +156,50 @@ await test("A workshop loaf heals what its entry says, on whoever eats it, and o
   assert.equal(given.ok, true, given.error);
 });
 
+await test("A scroll of a table's workshop spell is read as that spell: off its class list it is unintelligible, and above what the reader can cast it needs its own level's check.", async () => {
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { itemCastRows } = await import("../src/lib/battlemap/hand-items.ts");
+  createHomebrew(world.owner.id, { kind: "spell", name: "Starfall Lance", data: { desc: "A lance of starlight.", level: 5, classes: ["wizard"], school: "evocation" } });
+  const scroll = { name: "Scroll of Starfall", qty: 1, tags: ["consumable", "scroll", "carried"], spell: "Starfall Lance" };
+  world.patch(fighter.id, { equipment: [scroll] });
+  const barred = await world.invoke("use_item", { characterId: fighter.id, item: "Scroll of Starfall" });
+  assert.equal(barred.ok, false, "a fighter read a wizard's workshop spell");
+  assert.equal(carries(fighter.id, "Scroll of Starfall"), true);
+  world.patch(mage.id, { equipment: [scroll] });
+  world.clearDice();
+  world.dice(2);
+  const failed = await world.invoke("use_item", { characterId: mage.id, item: "Scroll of Starfall" });
+  assert.equal(failed.ok, true, failed.error);
+  assert.equal(world.clearDice(), 0, "no check was rolled for a 5th-level scroll");
+  assert.equal(failed.result.spellCast, false, "a 1st-level wizard read a 5th-level scroll with no check");
+  // The Hand deals it at its own level, from the facts it fetched.
+  const [row] = itemCastRows({ equipment: [scroll] }, { spells: { "starfall lance": { level: 5, school: "evocation", castingTime: "1 action", range: "", desc: "", higherLevel: "", concentration: false } } });
+  assert.equal(row.entry.level, 5);
+  assert.equal(row.entry.dc, 17);
+});
+
+await test("The Hand judges a workshop scroll by the facts it fetched as use_item does: off its class list it greys, and a table's own spell under a published name is read at the table's level.", async () => {
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { handScrollFacts } = await import("../src/lib/battlemap/hand-items.ts");
+  const { scrollSpellFacts } = await import("../src/lib/dm/consumables.ts");
+  const { sheetSpellAuthors } = await import("../src/lib/dm/spell-authors.ts");
+  const { scrollCheckDc, scrollUnreadable } = await import("../src/lib/srd/scrolls.ts");
+  const { findSpellByName } = await import("../src/lib/content/index.ts");
+  const fact = (level, classes) => ({ level, school: "evocation", castingTime: "1 action", range: "", desc: "", higherLevel: "", concentration: false, facts: { name: "", level, classes } });
+  const lance = { name: "Scroll of Starfall", qty: 1, tags: ["consumable", "scroll", "carried"], spell: "Starfall Lance" };
+  const browser = handScrollFacts({ spells: { "starfall lance": fact(5, ["wizard"]) } });
+  assert.match(scrollUnreadable(world.sheet(fighter.id), lance, browser) ?? "", /unintelligible/, "the Hand dealt a fighter a wizard's workshop scroll the server refuses");
+  // A table's own Fireball: the Hand fetches the row the server finds, and reads it as the server does.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Fireball", data: { desc: "A hotter fireball.", level: 4, classes: ["wizard"], school: "evocation" } });
+  const fireball = { name: "Scroll of Fire", qty: 1, tags: ["consumable", "scroll", "carried"], spell: "Fireball" };
+  const reader = world.sheet(mage.id);
+  const authors = sheetSpellAuthors(reader);
+  const found = findSpellByName("Fireball", authors);
+  const server = scrollCheckDc(reader, fireball, scrollSpellFacts(authors));
+  assert.equal(scrollCheckDc(reader, fireball, handScrollFacts({ spells: { fireball: fact(found.level, found.classes) } })), server);
+  // A fetched 4th-level row is read at 4th level, never as the checklist's 3rd-level Fireball.
+  assert.equal(scrollCheckDc(reader, fireball, handScrollFacts({ spells: { fireball: fact(4, ["wizard"]) } })), 14, "the Hand read the checklist's Fireball over the one it fetched");
+});
+
 world.close();
 finish();

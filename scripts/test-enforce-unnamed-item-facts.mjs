@@ -139,6 +139,19 @@ await test("What an item is goes into the shared pack and comes back out with it
   assert.equal(carried("a sealed vial").identified, false);
 });
 
+await test("A published item tagged a healing potion is asked which potion it is, as a thing no table knows is; a workshop scroll that holds its own spell is granted without naming it.", async () => {
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { scrollSpell } = await import("../src/lib/srd/scrolls.ts");
+  // A published name is no workshop entry: tagged a healing potion, a Healer's Kit would heal by no row.
+  const kit = await ai("grant_item", { characterId: hero.id, item: "Healer's Kit", tags: ["healing_potion"], reason: "the chest" }, hero);
+  assert.equal(kit.retry, true, "a published item tagged a healing potion was granted with no kind named");
+  assert.match(kit.error, /srdName naming the potion's kind/);
+  createHomebrew(world.owner.id, { kind: "item", name: "Scroll of Sparks", data: { desc: "Crackling script.", itemKind: "gear", tags: ["consumable", "scroll"], scrollSpell: "Magic Missile" } });
+  const given = await ai("grant_item", { characterId: hero.id, item: "Scroll of Sparks", tags: ["scroll"], reason: "the tower" }, hero);
+  assert.equal(given.ok, true, given.error);
+  assert.equal(scrollSpell(carried("Scroll of Sparks")), "Magic Missile", "the granted workshop scroll holds no spell");
+});
+
 test("An item named as an SRD item is priced as that item, and two of different rows never merge.", () => {
   // A list price is the pack's, and CI has no pack.
   if (world.hasPack) {

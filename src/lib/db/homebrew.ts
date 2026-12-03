@@ -259,11 +259,25 @@ export function isPublishedGearName(name: string): boolean {
 // A name they know that a character lacks is the game saying no; one nobody
 // knows is a call to fix.
 export function isTableGearName(campaignId: string, name: string): boolean {
-  return (
-    isPublishedGearName(name) ||
-    matchGear(name) !== null ||
-    tableAuthors(campaignId).some((author) => listHomebrew(author, "item", { archived: true }).some((entry) => textKey(entry.name) === textKey(name)))
-  );
+  return isPublishedGearName(name) || matchGear(name) !== null || tableItemEntry(campaignId, name) !== null;
+}
+
+// The workshop entry an item of that name is at this table, as a sheet's
+// line finds it (hydrateHomebrewGear): an entry of whoever runs the table,
+// never one under a published gear name, which stays the published thing.
+// What such an item heals and the spell it holds are its entry's.
+export function tableItemEntry(campaignId: string, name: string): HomebrewEntry | null {
+  if (isPublishedGearName(name)) {
+    return null;
+  }
+  const wanted = textKey(name);
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "item", { archived: true }).find((candidate) => textKey(candidate.name) === wanted);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
 }
 
 // Whose workshop counts at a table: whoever runs it. The owner made the

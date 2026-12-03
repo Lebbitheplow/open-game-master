@@ -415,6 +415,23 @@ export const SERVER_FEATURES = {
   // drinking or using it heals, rolled by use_item and dealt as a Hand card.
   // An older host drops it unread, so the field stays hidden there.
   itemHeals: true,
+  // A magic weapon's "Save on a hit" rows in the workshop (`onHit` in its
+  // weaponRiders): the save a creature hit makes or falls to a condition,
+  // as Giant Slayer's. An older host's schema drops them unread, so the
+  // rows stay hidden there.
+  weaponOnHit: true,
+  // How a workshop item casts: the spell a scroll holds (`scrollSpell`) and
+  // a spell row's "Used up when cast", "Bonus action" and "Attack bonus".
+  // An older host drops them unread, so the controls stay hidden there.
+  itemCastFields: true,
+  // An item's "Runs as" in the workshop (`runsAs`): the published item the
+  // engines run it as under its own name, which a copy starts with. An
+  // older host drops it unread, so the field stays hidden there.
+  itemRunsAs: true,
+  // An item's "When used" in the workshop (`whenUsed`): what drinking,
+  // eating or using it does, in the potions' words the engine runs. An
+  // older host drops it unread, so the field stays hidden there.
+  itemWhenUsed: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

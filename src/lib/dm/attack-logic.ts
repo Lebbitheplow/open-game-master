@@ -2,11 +2,12 @@ import {
   damageScore,
   isWeaponProficient,
   matchWeapon,
+  weaponBase,
   weaponNamed,
   UNARMED_STRIKE_KEY,
   type SrdWeapon,
 } from "@/lib/srd/weapons";
-import { lineNamed, magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
+import { itemRunsAs, lineNamed, magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import {
   gearProfileParts,
@@ -60,6 +61,9 @@ export type ResolvedWeapon = {
   // The object swung as any object: a gear entry's own hit does not apply
   // (a torch thrown, not swung: its 1 fire is for a melee attack).
   bareObject?: boolean;
+  // The published item a carried workshop line runs as (src/lib/srd/
+  // item-row.ts itemRunsAs): a renamed Alchemist's Fire is thrown as one.
+  runsAs?: string;
 };
 
 export type AttackProfile = {
@@ -206,6 +210,7 @@ export function resolveAttackWeapon(
       // picked up, when the attack says so.
       carried: Boolean(carriedItem) || (options.improvised === true && srd === null && !isMagicWeaponName(arg)),
       ...(magic?.gear ? { gear: magic.gear } : {}),
+      ...(carriedItem && itemRunsAs(carriedItem) ? { runsAs: itemRunsAs(carriedItem)! } : {}),
     };
   }
   // No name given: best carried weapon, one the hands can use first, then
@@ -397,7 +402,7 @@ export function isMonkWeapon(srd: SrdWeapon | null): boolean {
   if (!srd || srd.kind !== "melee") {
     return false;
   }
-  if (srd.name.toLowerCase() === "shortsword") {
+  if (weaponBase(srd).toLowerCase() === "shortsword") {
     return true;
   }
   const properties = srd.properties ?? [];
@@ -458,7 +463,7 @@ export function weaponAttackProfile(
   const notes: string[] = [];
   const martialArtsDie = stance.martialArts === false ? null : (riders?.martialArtsDie ?? null);
   if (!srd) {
-    const gear = resolved.unarmed || resolved.improvisedFrom || resolved.bareObject ? null : gearWeaponFor(resolved.displayName);
+    const gear = resolved.unarmed || resolved.improvisedFrom || resolved.bareObject ? null : gearWeaponFor(resolved.runsAs ?? resolved.displayName);
     if (gear) {
       return gearWeaponProfile(derived, resolved, gear);
     }
@@ -538,7 +543,8 @@ export function weaponAttackProfile(
   const properties = srd.properties ?? [];
   // A monk weapon in a monk's hands: DEX when it beats Strength and the
   // Martial Arts die when it beats the weapon's own (SRD 5.1, Martial Arts).
-  const kensei = Boolean(stance.kensei?.weapons.includes(textKey(srd.name)));
+  // A workshop weapon is the table weapon it was built on (weaponBase).
+  const kensei = Boolean(stance.kensei?.weapons.includes(textKey(weaponBase(srd))));
   const monkWeapon = Boolean(martialArtsDie) && (isMonkWeapon(srd) || kensei);
   const finesse = properties.includes("finesse") || monkWeapon;
   const thrown = properties.includes("thrown");
@@ -553,7 +559,7 @@ export function weaponAttackProfile(
   // SRD 5.1, Bracers of Archery: "you have proficiency with the longbow and
   // shortbow, and you gain a +2 bonus to damage rolls on ranged attacks made
   // with such weapons".
-  const wornRiders = (stance.worn ?? []).filter((rider) => rider.weapons.includes(textKey(srd.name)) && (!rider.ranged || srd.kind === "ranged"));
+  const wornRiders = (stance.worn ?? []).filter((rider) => rider.weapons.includes(textKey(weaponBase(srd))) && (!rider.ranged || srd.kind === "ranged"));
   const proficient = isWeaponProficient(weaponProfs, srd) || wornRiders.some((rider) => rider.proficient);
   const { dice, type } = splitDamage(srd.damage);
   const rangeTiles = srd.rangeFt
@@ -620,7 +626,7 @@ export function weaponAttackProfile(
 
   return {
     weapon: resolved.displayName,
-    base: srd.name,
+    base: weaponBase(srd),
     toHit: mod + magicBonus + ammoBonus + toHitBonus + (proficient ? derived.proficiencyBonus : 0),
     damageExpression: `${withModifier(damageDice, abilityToDamage + magicBonus + ammoBonus + damageBonus)}${gearParts.suffix}`,
     damageType: type,

@@ -10,7 +10,7 @@ import { prefersReducedMotion, useLowEffects } from "@/lib/effects-mode";
 import { useT } from "@/lib/locale";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { magicItemBonus } from "@/lib/srd/item-row";
-import { matchMagicItem } from "@/lib/srd/magic-items";
+import { isMagicItem } from "@/lib/srd/magic-items";
 import { Face, useEscapeToSkip } from "@/app/campaigns/[campaignId]/moment-parts";
 
 // The table's set pieces (docs/visual-overhaul-plan.md 8c.6): the level-up
@@ -154,7 +154,7 @@ type Gain = { name: string; qty: number; item: EquipmentItem };
 function lootTier(item: EquipmentItem): "common" | "rare" | "epic" {
   const bonus = magicItemBonus(item.name);
   if (bonus >= 2) return "epic";
-  if (bonus === 1 || matchMagicItem(item) !== null) return "rare";
+  if (bonus === 1 || isMagicItem(item)) return "rare";
   return "common";
 }
 

@@ -308,6 +308,10 @@ export function draftFromCatalog(
           // (catalog-mechanics.ts), so the copy works the same way.
           ...(entry.gear ?? {}),
           ...(pounds !== null && entry.gear?.weight === undefined ? { weight: pounds } : {}),
+          // The published item it runs as, under its own name: a renamed
+          // Alchemist's Fire is thrown, a renamed Potion of Invisibility
+          // drunk, as the one it started from (src/lib/srd/item-row.ts).
+          runsAs: entry.name,
           copiedFrom,
         },
       };

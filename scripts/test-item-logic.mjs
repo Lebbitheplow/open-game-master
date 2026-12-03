@@ -56,4 +56,28 @@ test("a workshop item heals what its entry says, and is used up by it whatever i
   assert.deepEqual(consumableEffect({ ...bread, identified: false }), { kind: "generic" });
 });
 
+test("a workshop weapon, suit or magic item is kept, never used up", () => {
+  const blade = { name: "Moonsilver Dagger", qty: 1, gear: { weapon: { name: "Moonsilver Dagger", category: "simple", kind: "melee", damage: "1d4 piercing" } } };
+  assert.match(itemUseProblem(blade).error, /weapon/);
+  const coat = { name: "Wyrmscale Coat", qty: 1, gear: { armor: { name: "Wyrmscale Coat", category: "medium", baseAc: 14, weightLb: 20 } } };
+  assert.match(itemUseProblem(coat).error, /armor/);
+  const charm = { name: "Lucky Thimble", qty: 1, gear: { magic: { requiresAttunement: false, effects: [] } } };
+  assert.match(itemUseProblem(charm).error, /kept/);
+  const ring = { name: "Ring of the Tide", qty: 1, gear: { magic: { requiresAttunement: true, effects: [] } } };
+  assert.equal(itemUseProblem(ring).refused, "rules");
+  assert.match(itemUseProblem({ ...ring, attuned: true }).error, /kept/);
+  // A homebrew potion is still drunk: its tags say it is used up.
+  assert.equal(itemUseProblem({ name: "Gloam Draught", qty: 1, gear: { tags: ["consumable", "potion"], magic: { requiresAttunement: false, effects: [] } } }), null);
+});
+
+test("a workshop magic item tagged only a potion or a scroll is used up, as a published one is", () => {
+  // Every workshop magic item carries a magic block, which alone reads as kept.
+  const magic = { requiresAttunement: false, effects: [] };
+  assert.equal(itemUseProblem({ name: "Starlight Tonic", qty: 1, gear: { tags: ["potion"], magic } }), null, "a homebrew magic potion was kept rather than drunk");
+  assert.equal(itemUseProblem({ name: "Scroll of Embers", qty: 1, gear: { tags: ["scroll"], scrollSpell: "Burning Hands", magic } }), null, "a homebrew magic scroll was kept rather than read");
+  assert.equal(itemUseProblem({ name: "Mending Draught", qty: 1, gear: { tags: ["healing_potion"], magic } }), null);
+  // A wand is still kept.
+  assert.match(itemUseProblem({ name: "Wand of Sparks", qty: 1, gear: { tags: ["durable"], magic } }).error, /kept/);
+});
+
 console.log(`test-item-logic: ${passed} tests passed`);

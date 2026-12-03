@@ -29,6 +29,7 @@ import { activeAuthored } from "@/lib/srd/authored-effects";
 import { holdsPactOfTheBlade } from "@/lib/srd/pact-weapon";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { magicItemBonus } from "@/lib/srd/item-row";
+import { weaponBase } from "@/lib/srd/weapons";
 
 type Sheet = Pick<CharacterSheet, "name" | "class" | "level" | "classes" | "features" | "feats" | "conditions" | "resources" | "spellcasting">;
 
@@ -181,7 +182,7 @@ export function hexWarriorSwing(
     const magic = Boolean(resolved.gear) || magicItemBonus(resolved.displayName) > 0;
     const fits = effect.magicOnly
       ? magic
-      : (Boolean(held.choice) && textKey(held.choice ?? "") === textKey(srd.name)) || (effect.pactWeapons === true && srd.kind === "melee" && holdsPactOfTheBlade(sheet));
+      : (Boolean(held.choice) && textKey(held.choice ?? "") === textKey(weaponBase(srd))) || (effect.pactWeapons === true && srd.kind === "melee" && holdsPactOfTheBlade(sheet));
     if (!fits) {
       continue;
     }
@@ -203,7 +204,7 @@ export function shillelaghSwing(
   derived: SheetDerived,
 ): { resolved: ResolvedWeapon; derived: SheetDerived; note: string } | null {
   const srd = resolved.srd;
-  if (!srd || !SHILLELAGH_WEAPONS.has(textKey(srd.name)) || !holds(sheet, SHILLELAGH) || !sheet.spellcasting) {
+  if (!srd || !SHILLELAGH_WEAPONS.has(textKey(weaponBase(srd))) || !holds(sheet, SHILLELAGH) || !sheet.spellcasting) {
     return null;
   }
   const casting = derived.abilityMods[sheet.spellcasting.ability];

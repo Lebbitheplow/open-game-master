@@ -13,8 +13,8 @@ import {
   type ItemKind,
 } from "@/lib/homebrew/gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
-import { ITEM_TAGS, type ItemTag } from "@/lib/schemas/item-tags";
-import { SRD_WEAPONS } from "@/lib/srd/weapons";
+import { ITEM_TAGS, listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
+import { hasItemTag } from "@/lib/srd/item-tags";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { WORN_PLACES, WORN_PLACE_BLURBS, WORN_PLACE_LABELS, isWornPlace } from "@/lib/srd/worn-places";
 import {
@@ -40,8 +40,12 @@ import {
   ChecksBlock,
   HealsField,
   ItemSpellsBlock,
+  RunsAsField,
+  ScrollSpellField,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
+import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
+import { WeaponBaseField } from "@/app/workshop/homebrew/WeaponBaseField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
 
@@ -95,29 +99,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         className="mb-1"
       />
       <div className="max-w-sm">
-        <Select
-          value=""
-          label={t("Start from an SRD weapon")}
-          placeholder={t("Start from an SRD weapon...")}
-          options={SRD_WEAPONS.map((entry) => ({
-            value: entry.name,
-            label: entry.name,
-            hint: entry.damage,
-            icon: { kind: "item" as const, key: entry.name, family: "item-weapon" },
-          }))}
-          onChange={(name) => {
-            const srd = SRD_WEAPONS.find((entry) => entry.name === name);
-            if (srd) {
-              onChange({
-                category: srd.category,
-                kind: srd.kind,
-                damage: srd.damage,
-                properties: srd.properties ?? [],
-                ...(srd.rangeFt ? { rangeFt: srd.rangeFt } : {}),
-              });
-            }
-          }}
-        />
+        <WeaponBaseField weapon={weapon} onChange={onChange} />
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <SelectField
@@ -166,6 +148,19 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
           max={600}
           onChange={(rangeFt) => set({ rangeFt: rangeFt === "" ? undefined : rangeFt })}
         />
+        {/* Only a weapon that reaches at range has a long range: past the
+            normal one and inside this, a shot is at disadvantage. */}
+        {num(weapon.rangeFt) ? (
+          <NumberField
+            label={t("Long range (ft)")}
+            value={num(weapon.longRangeFt)}
+            min={0}
+            max={1200}
+            step={5}
+            onChange={(longRangeFt) => set({ longRangeFt: longRangeFt === "" ? undefined : longRangeFt })}
+            hint={t("Shots past the range and up to this are at disadvantage. Empty: twice the range.")}
+          />
+        ) : null}
       </div>
       <Field
         label={t("Properties")}
@@ -424,10 +419,13 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           labels={TAG_LABELS}
         />
       </Field>
+      {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}
+      <RunsAsField data={data} set={set} />
       {/* A weapon is wielded and a suit worn, never eaten. */}
       {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <HealsField data={data} set={set} />
+          <WhenUsedField data={data} set={set} />
         </div>
       ) : null}
 

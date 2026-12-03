@@ -66,7 +66,9 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   const armor = def?.base?.kind === "armor" ? armorNamed(def.base.name) : def?.base || weapon ? null : armorNamed(name);
   out.itemKind = magic ? "magic_item" : weapon ? "weapon" : armor ? "armor" : "gear";
   if (weapon) {
-    out.weapon = weapon;
+    // The row it is, so the copy renamed "Moonsilver Dagger" is still
+    // trained, and ridden, as a dagger.
+    out.weapon = { ...weapon, base: weapon.name };
   }
   if (armor) {
     out.armor = armor;

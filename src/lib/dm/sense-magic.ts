@@ -26,7 +26,7 @@ import { liveZones } from "@/lib/dm/zone-store";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { isConditionNamed } from "@/lib/srd/feature-names";
-import { matchMagicItem } from "@/lib/srd/magic-items";
+import { isMagicItem } from "@/lib/srd/magic-items";
 import { containsPhrase } from "@/lib/language/text-logic";
 import type { FullPatchSheetInput } from "@/lib/schemas/sheet";
 
@@ -72,7 +72,7 @@ function sensed(ctx: SpendContext, feet: number, mode: "magic" | "deceit"): Seen
     const spells = [creature.concentration, ...creature.conditions.map((name) => creature.meta?.[name]?.spell)].filter((spell): spell is string => Boolean(spell));
     if (mode === "magic") {
       for (const spell of new Set(spells)) found.push({ what: `a spell of ${schoolOf(authors, spell)} on ${creature.name}`, at: token });
-      const magical = creature.items.filter((item) => matchMagicItem(item as Parameters<typeof matchMagicItem>[0]) !== null).length;
+      const magical = creature.items.filter((item) => isMagicItem(item)).length;
       if (magical) found.push({ what: `${magical} magic item${magical === 1 ? "" : "s"} carried by ${creature.name}`, at: token });
     } else {
       const deceives = creature.conditions.some((name) => DECEIVING.some((mark) => isConditionNamed(name, mark))) || spells.some((spell) => schoolOf(authors, spell) === "illusion");
@@ -82,7 +82,7 @@ function sensed(ctx: SpendContext, feet: number, mode: "magic" | "deceit"): Seen
   }
   if (mode === "magic") {
     for (const dropped of listDroppedItems(ctx.campaign.id)) {
-      if (!matchMagicItem(dropped.item)) continue;
+      if (!isMagicItem(dropped.item)) continue;
       // Picked up by a creature of the fight: it is where that creature stands.
       const holder = dropped.heldByEnemy ? getTokenByRef(map.id, dropped.heldByEnemy) : null;
       const at = holder ? { x: holder.x, y: holder.y } : dropped.mapId === map.id && dropped.x !== null && dropped.y !== null ? { x: dropped.x, y: dropped.y } : null;
@@ -104,7 +104,7 @@ export function magicAwareness(ctx: SpendContext): { patch: FullPatchSheetInput;
   const patch = sensing(ctx, "magic awareness", { untilTurnEndOf: ctx.sheet.id, rounds: 1 });
   const found = sensed(ctx, 60, "magic");
   if (found === null) {
-    const carried = listSheets(ctx.campaign.id).flatMap((sheet) => sheet.equipment.filter((item) => matchMagicItem(item) !== null).map((item) => `${item.name} (${sheet.name})`));
+    const carried = listSheets(ctx.campaign.id).flatMap((sheet) => sheet.equipment.filter((item) => isMagicItem(item)).map((item) => `${item.name} (${sheet.name})`));
     return { patch, result: { senses: carried.length ? `Off the board the party's own magic items stand out: ${carried.join(", ")}. Anything else within 60 feet is the GM's to place.` : "No magic item of the party's; anything else within 60 feet is the GM's to place." } };
   }
   return { patch, result: { senses: found.length ? `${ctx.sheet.name} senses, until the end of their next turn: ${found.map((entry) => entry.what).join("; ")}.` : `${ctx.sheet.name} senses no spell and no magic item within 60 feet that is not behind total cover.` } };

@@ -184,6 +184,14 @@ export function matchMagicItem(item: RowItem): MagicItemDef | null {
   return magicItemNamed(rowName(item));
 }
 
+// Whether a carried line is a magic item: its table row's, or a workshop
+// entry's own magic block (src/lib/homebrew/item-data.ts), which no table
+// row names. What senses magic or shows found loot asks this, so a homebrew
+// ring is magic there too.
+export function isMagicItem(item: RowItem & { gear?: unknown }): boolean {
+  return Boolean((item.gear as { magic?: unknown } | undefined)?.magic) || matchMagicItem(item) !== null;
+}
+
 // The magic item a name names, if any: its whole name, case and spacing
 // aside, or a composite the magic gear table knows ("Chain Mail of Fire
 // Resistance" is Armor of Fire Resistance, src/lib/srd/magic-gear.ts). A "+1"
