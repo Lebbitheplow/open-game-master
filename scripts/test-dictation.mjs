@@ -23,10 +23,12 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const {
   DICTATION_BITRATE,
+  DICTATION_HINT_MIN_MS,
   DICTATION_MAX_MS,
   DICTATION_WARN_MS,
   appendDictation,
   dictationFileName,
+  dictationHintMs,
   formatElapsed,
   levelFromWaveform,
   pickDictationEngine,
@@ -262,6 +264,33 @@ test("both mic buttons hide when there is no engine", () => {
   // Admin > Speech says so, without promising it of the Android app, whose
   // native engine keeps the mics on the phone's recognizer.
   assert.match(read("src/app/admin/BuiltinSpeechCard.tsx"), /none: "nothing yet, so the mic buttons are hidden \(the Android app uses the phone's own recognizer\)"/);
+});
+
+// Issue 1187: the hold-to-talk hint ("No words came through...") stayed
+// over the mic, hiding the key's name, until the player's next press, all
+// night at a table that went on by typing. It goes once play moves on: the
+// box's words changing after it came up, a reading's while, or the next
+// press. DictateField's hint goes when the writer types in its field.
+test("a failed take's hint goes once play moves on", () => {
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+  // A reading's while: six seconds at least, longer for a longer hint.
+  assert.equal(dictationHintMs("No words came through. Try again a little closer to the mic."), DICTATION_HINT_MIN_MS);
+  assert.equal(dictationHintMs(""), DICTATION_HINT_MIN_MS);
+  const long = "Microphone access needs HTTPS. This page is plain http, so the browser blocks the mic before asking permission. Reach the app over https, or on localhost.";
+  assert.ok(dictationHintMs(long) > DICTATION_HINT_MIN_MS && dictationHintMs(long) < 15_000, String(dictationHintMs(long)));
+
+  // Putting the hint away ends the error too, and leaves a new take alone.
+  const hook = read("src/lib/use-dictation.ts");
+  assert.match(hook, /const clearHint = useCallback\(\(\) => \{\s*setHint\(""\);\s*setState\(\(current\) => \(current === "error" \? "idle" : current\)\);/);
+
+  const pushToTalk = read("src/app/campaigns/[campaignId]/PushToTalk.tsx");
+  assert.match(pushToTalk, /window\.setTimeout\(putAway, dictationHintMs\(shown\)\)/);
+  assert.match(pushToTalk, /else if \(draft !== markRef\.current\) \{\s*markRef\.current = draft;\s*putAway\(\);/);
+  assert.match(pushToTalk, /role="alert"/);
+  // The composer hands its words over, so typing and sending both count.
+  assert.match(read("src/app/campaigns/[campaignId]/Composer.tsx"), /<PushToTalk[\s\S]{0,200}draft=\{input\}/);
+
+  assert.match(read("src/components/DictateField.tsx"), /onInput=\{\(\) => \{\s*if \(hint\) \{\s*clearHint\(\);/);
 });
 
 // Voice-chat transcription asks the transcript route's own question

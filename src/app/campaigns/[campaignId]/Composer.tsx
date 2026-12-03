@@ -598,6 +598,7 @@ function ComposerInner({
           <PushToTalk
             disabled={inputBlocked}
             composerRef={composerRef}
+            draft={input}
             onTranscript={(text) =>
               setInput((current) => (current ? `${current} ${text}` : text))
             }

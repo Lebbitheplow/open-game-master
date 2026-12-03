@@ -76,7 +76,17 @@ export function DictateField({
   }
 
   return (
-    <div className={cn("dictate-field", className)}>
+    // Typing in the field puts a failed take's hint away: the writer has
+    // moved on, and the hint was about that take only (issue 1187). Words
+    // a take writes in are set from code and fire no input event.
+    <div
+      className={cn("dictate-field", className)}
+      onInput={() => {
+        if (hint) {
+          clearHint();
+        }
+      }}
+    >
       <div ref={boxRef} className={cn("dictate-box relative", shown && "dictate-box-on", single && "dictate-box-single")}>
         {children}
         {shown ? (

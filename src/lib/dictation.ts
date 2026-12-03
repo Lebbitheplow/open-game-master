@@ -15,6 +15,15 @@ export const DICTATION_BITRATE = 32_000;
 // Anything smaller is a tap with nothing said, not worth a round trip.
 export const DICTATION_MIN_BYTES = 2_000;
 
+// How long the hold-to-talk button's hint stays up when nothing else puts it
+// away (issue 1187): long enough to read at an easy pace, about 70 ms a
+// character with six seconds at least, then the table gets its corner back.
+// Typing, sending or the next press put it away sooner.
+export const DICTATION_HINT_MIN_MS = 6_000;
+export function dictationHintMs(hint: string): number {
+  return Math.max(DICTATION_HINT_MIN_MS, hint.trim().length * 70);
+}
+
 // Adds what was said to what is already written. A new line in the field
 // is kept as the join; otherwise one space. Never longer than the field's
 // own limit, because a value set from code slips past maxLength.
