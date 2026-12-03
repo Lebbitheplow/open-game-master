@@ -359,6 +359,7 @@
     "app/api/admin/ambience/route.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/api/auth/discord/callback/route.ts#partial": [["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/api/auth/discord/start/route.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "app/api/campaigns/[campaignId]/dm/bestiary/route.ts#partial": [["identity",1,"the roster's search lists a whole name once, by textKey"]],
     "app/api/campaigns/[campaignId]/battle-map/move/route.ts#partial": [["key",1,"route keys, refs, slugs and data URLs"]],
     "app/api/campaigns/[campaignId]/dm/attributes/route.ts#whole": [["key",1,"attribute target kinds"]],
     "app/api/campaigns/[campaignId]/dm/invoke/route.ts#keyed": [["key",1,"the adjudications a table break lets through, by tool name"]],
