@@ -66,7 +66,7 @@ export function isMagicWeaponName(name: string): boolean {
 // radiant damage and finesse, a Dwarven Thrower's throwing range. The name
 // stays the base weapon's, which is what weapon training reads.
 function withGear(base: SrdWeapon, riders: WeaponRiders): SrdWeapon {
-  if (!riders.damageType && !riders.properties?.length && !riders.rangeFt && !riders.dropProperties?.length) {
+  if (!riders.damageType && !riders.properties?.length && !riders.rangeFt && !riders.longRangeFt && !riders.dropProperties?.length) {
     return base;
   }
   const dice = base.damage.trim().split(/\s+/)[0];

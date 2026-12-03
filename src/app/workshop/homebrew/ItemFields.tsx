@@ -118,6 +118,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
                 damage: srd.damage,
                 properties: srd.properties ?? [],
                 ...(srd.rangeFt ? { rangeFt: srd.rangeFt } : {}),
+                ...(srd.longRangeFt ? { longRangeFt: srd.longRangeFt } : {}),
               });
             }
           }}
@@ -170,6 +171,19 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
           max={600}
           onChange={(rangeFt) => set({ rangeFt: rangeFt === "" ? undefined : rangeFt })}
         />
+        {/* Only a weapon that reaches at range has a long range: past the
+            normal one and inside this, a shot is at disadvantage. */}
+        {num(weapon.rangeFt) ? (
+          <NumberField
+            label={t("Long range (ft)")}
+            value={num(weapon.longRangeFt)}
+            min={0}
+            max={1200}
+            step={5}
+            onChange={(longRangeFt) => set({ longRangeFt: longRangeFt === "" ? undefined : longRangeFt })}
+            hint={t("Shots past the range and up to this are at disadvantage. Empty: twice the range.")}
+          />
+        ) : null}
       </div>
       <Field
         label={t("Properties")}

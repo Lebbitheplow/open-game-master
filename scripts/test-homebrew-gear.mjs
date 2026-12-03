@@ -19,6 +19,7 @@ const { computeArmorClass } = await import("../src/lib/srd/armor.ts");
 const { magicItemRiders, effectiveAbilities } = await import("../src/lib/srd/magic-items.ts");
 const { resolveAttackWeapon, weaponAttackProfile } = await import("../src/lib/dm/attack-logic.ts");
 const { itemMechanicsOf } = await import("../src/lib/workshop/catalog-mechanics.ts");
+const { magicWeaponOfRow } = await import("../src/lib/dm/gear-attack.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -315,6 +316,15 @@ test("a workshop weapon keeps the SRD weapon it was built on, and training and w
   const copied = itemMechanicsOf({ name: "Longsword", source: "srd", data: {} });
   const copy = normalizeHomebrewData("item", { desc: "x", ...copied }, "Dawnsteel Blade");
   assert.equal(copy.data.weapon.base, "Longsword");
+});
+
+test("a magic weapon's long range alone reaches the attack", () => {
+  const data = normalizeHomebrewData("item", { desc: "x", itemKind: "magic_item", weapon: { base: "Longbow", category: "martial", kind: "ranged", damage: "1d8 piercing", properties: ["ammunition"], rangeFt: 150, longRangeFt: 600 }, weaponRiders: { longRangeFt: 900 } }, "Farshot Bow");
+  assert.ok("data" in data);
+  const gear = gearFromHomebrewData("Farshot Bow", data.data);
+  const { srd } = magicWeaponOfRow({ name: "Farshot Bow", qty: 1, gear });
+  assert.equal(srd.longRangeFt, 900);
+  assert.equal(srd.rangeFt, 150);
 });
 
 console.log(`test-homebrew-gear: ${passed} passed`);
