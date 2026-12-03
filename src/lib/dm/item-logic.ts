@@ -57,6 +57,8 @@ export function carriedItemsMatching(equipment: EquipmentItem[], term: string): 
 // src/lib/homebrew/item-data.ts): no SRD table names a "Moonsilver Dagger",
 // so asked only by the tables, use_item threw a homebrew sword, suit or
 // wand away as if drunk.
+const USED_UP: readonly ItemTag[] = ["potion", "healing_potion", "scroll"];
+
 export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolError | null {
   const tags = itemTags(item);
   const own = item.identified === false ? undefined : item.gear;
@@ -78,7 +80,10 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
   // A workshop item that heals, or does something else when used, is used
   // up by it: a loaf the author filed as food or as a magic item is still
   // eaten, a homebrew draught still drunk.
-  if (tags.includes("consumable") || healsByEntry(item) || own?.whenUsed) {
+  // A potion is drunk and a scroll read whatever else the item is: every
+  // workshop magic item carries a magic block, which alone reads as kept
+  // below, so a homebrew magic potion or scroll was refused as a wand.
+  if (tags.includes("consumable") || healsByEntry(item) || own?.whenUsed || USED_UP.some((tag) => tags.includes(tag))) {
     return null;
   }
   if (matchArmor(item) || own?.armor) {

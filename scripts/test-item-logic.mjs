@@ -70,4 +70,14 @@ test("a workshop weapon, suit or magic item is kept, never used up", () => {
   assert.equal(itemUseProblem({ name: "Gloam Draught", qty: 1, gear: { tags: ["consumable", "potion"], magic: { requiresAttunement: false, effects: [] } } }), null);
 });
 
+test("a workshop magic item tagged only a potion or a scroll is used up, as a published one is", () => {
+  // Every workshop magic item carries a magic block, which alone reads as kept.
+  const magic = { requiresAttunement: false, effects: [] };
+  assert.equal(itemUseProblem({ name: "Starlight Tonic", qty: 1, gear: { tags: ["potion"], magic } }), null, "a homebrew magic potion was kept rather than drunk");
+  assert.equal(itemUseProblem({ name: "Scroll of Embers", qty: 1, gear: { tags: ["scroll"], scrollSpell: "Burning Hands", magic } }), null, "a homebrew magic scroll was kept rather than read");
+  assert.equal(itemUseProblem({ name: "Mending Draught", qty: 1, gear: { tags: ["healing_potion"], magic } }), null);
+  // A wand is still kept.
+  assert.match(itemUseProblem({ name: "Wand of Sparks", qty: 1, gear: { tags: ["durable"], magic } }).error, /kept/);
+});
+
 console.log(`test-item-logic: ${passed} tests passed`);

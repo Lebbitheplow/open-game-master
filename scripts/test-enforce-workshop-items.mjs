@@ -335,4 +335,19 @@ await test("A workshop draught does what its \"When used\" says, as the potions 
   for (const label of ["When used", "Condition", "Lasts \\(minutes\\)"]) assert.match(html, new RegExp(label), `the form has no "${label}"`);
 });
 
+await test("A workshop magic item tagged only a potion is drunk, and one tagged only a scroll is read by the scroll's rules, not kept.", async () => {
+  await brew("Starlight Tonic", { itemKind: "magic_item", tags: ["potion"] });
+  await brew("Scroll of Embers", { itemKind: "magic_item", tags: ["scroll"], scrollSpell: "Burning Hands" });
+  carry([{ name: "Starlight Tonic", qty: 1 }, { name: "Scroll of Embers", qty: 1 }]);
+  kit.freshTurn();
+  const drunk = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Starlight Tonic" }));
+  assert.equal(drunk.ok, true, drunk.error);
+  assert.equal(sheet().equipment.some((item) => item.name === "Starlight Tonic"), false, "the homebrew magic potion was not drunk");
+  // A fighter cannot read a wizard's spell; what refuses it is the scroll's rule, not that it is kept.
+  kit.freshTurn();
+  const read = await kit.onTurnOf(keeper.id, () => world.invoke("use_item", { characterId: keeper.id, item: "Scroll of Embers" }));
+  assert.equal(read.ok, false);
+  assert.doesNotMatch(read.error, /kept, not consumed/, "the homebrew magic scroll was refused as an item that is kept");
+});
+
 finish();
