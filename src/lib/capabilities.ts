@@ -409,6 +409,11 @@ export const SERVER_FEATURES = {
   // drinking or using it heals, rolled by use_item and dealt as a Hand card.
   // An older host drops it unread, so the field stays hidden there.
   itemHeals: true,
+  // A magic weapon's "Save on a hit" rows in the workshop (`onHit` in its
+  // weaponRiders): the save a creature hit makes or falls to a condition,
+  // as Giant Slayer's. An older host's schema drops them unread, so the
+  // rows stay hidden there.
+  weaponOnHit: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

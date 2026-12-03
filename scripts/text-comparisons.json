@@ -2322,7 +2322,7 @@
     "lib/homebrew/item-data.ts#str-list": [["key",9,"item kinds, categories, properties, rarities, abilities and effect kinds (the workshop's pickers)"]],
     "lib/homebrew/item-data.ts#toLowerCase": [["key",2,"weapon properties and damage types"]],
     "lib/homebrew/item-magic-schema.ts#re-word": [["table-language",1,"meaning reader: dawn/day/long rest read in the free-text recharge an author writes on a magic item's charges"]],
-    "lib/homebrew/item-magic-schema.ts#str-list": [["key",4,"skill ids, class ids, weapon properties and field names"]],
+    "lib/homebrew/item-magic-schema.ts#str-list": [["key",5,"skill ids, class ids, weapon properties, the conditions a weapon's hit can leave and field names"]],
     "lib/homebrew/item-magic-schema.ts#toLowerCase": [["key",1,"mechanics words written in lower case (condition, damage type)"]],
     "lib/homebrew/published-names-server.ts#str-eq": [["key",2,"homebrew kinds"]],
     "lib/homebrew/published-names.ts#str-eq": [["key",3,"homebrew kinds"]],

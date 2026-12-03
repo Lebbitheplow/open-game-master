@@ -339,4 +339,26 @@ await test("a workshop magic item is magic to what senses it and to found loot, 
   assert.equal(itemStatus((text) => text, sheet, ring).cursed, true, "the cursed workshop ring had no badge");
 });
 
+await test("a weapon's save on a hit, wound and oath survive the save and reach the attack", async () => {
+  const { gearProfileParts } = await import("../src/lib/dm/gear-attack.ts");
+  // A copy of Giant Slayer carries its prone save.
+  const copied = itemMechanicsOf({ name: "Giant Slayer", source: "srd", data: {} });
+  assert.deepEqual(copied.weaponRiders.onHit, [{ vs: ["giant"], save: "str", dc: 15, condition: "prone" }]);
+  const copy = normalizeHomebrewData("item", { desc: "x", ...copied }, "Titan's Bane");
+  assert.ok("data" in copy, copy.error);
+  assert.deepEqual(copy.data.weaponRiders.onHit, copied.weaponRiders.onHit, "the copy lost its save on a hit");
+  const gear = gearFromHomebrewData("Titan's Bane", copy.data);
+  const row = { name: "Titan's Bane", qty: 1, attuned: true, gear };
+  const { gear: weaponGear } = magicWeaponOfRow(row);
+  assert.deepEqual(gearProfileParts(weaponGear, "Titan's Bane", "slashing").fields.gearOnHit, copied.weaponRiders.onHit);
+  // A Sword of Wounding's wound and an Oathbow's oath, carried by a copy.
+  const wounding = normalizeHomebrewData("item", { desc: "x", ...itemMechanicsOf({ name: "Sword of Wounding", source: "srd", data: {} }) }, "Bleeding Edge");
+  assert.equal(wounding.data.weaponRiders.wounds, true);
+  const oath = normalizeHomebrewData("item", { desc: "x", ...itemMechanicsOf({ name: "Oathbow", source: "srd", data: {} }) }, "Vowstring");
+  assert.equal(oath.data.weaponRiders.oath, true);
+  // A condition no rule names is refused, not kept.
+  const bad = normalizeHomebrewData("item", { desc: "x", itemKind: "magic_item", weapon: { category: "martial", kind: "melee", damage: "1d8 slashing" }, weaponRiders: { onHit: [{ save: "str", dc: 15, condition: "sleepy" }] } }, "Odd");
+  assert.ok("error" in bad);
+});
+
 console.log(`test-homebrew-gear: ${passed} passed`);

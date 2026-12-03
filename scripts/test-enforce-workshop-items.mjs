@@ -251,4 +251,12 @@ await test("An item any of the twelve classes may attune saves, and the form say
   assert.doesNotMatch(live, /role="note"/);
 });
 
+await test("A magic weapon's form has a row for each save a hit forces, with its DC and the condition a failure leaves.", async () => {
+  const { WeaponRidersBlock } = await import("../src/app/workshop/homebrew/ItemMagicFields.tsx");
+  const html = renderToStaticMarkup(createElement(WeaponRidersBlock, { data: { weaponRiders: { onHit: [{ vs: ["giant"], save: "str", dc: 15, condition: "prone" }] } }, set() {} }));
+  assert.match(html, /On a failure/);
+  assert.match(html, /aria-label="Remove this save"/);
+  assert.match(html, /DC 15 or prone/);
+});
+
 finish();

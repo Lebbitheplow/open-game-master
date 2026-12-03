@@ -52,6 +52,24 @@ const gearDice = z.object({
   ranged: flag,
 });
 
+// The conditions a weapon's hit can leave on a failed save (SRD 5.1,
+// Appendix A), as Giant Slayer's knocks a giant prone.
+export const ON_HIT_CONDITIONS = [
+  "blinded", "charmed", "deafened", "frightened", "grappled", "incapacitated",
+  "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious",
+] as const;
+
+const abilityEnum = z.enum(["str", "dex", "con", "int", "wis", "cha"]);
+
+// A save the creature hit makes or falls to a condition (src/lib/dm/
+// gear-attack.ts runs it), against these creature types or any.
+const gearOnHit = z.object({
+  vs: words().optional(),
+  save: abilityEnum,
+  dc: int(1, 30),
+  condition: z.enum(ON_HIT_CONDITIONS),
+});
+
 export const weaponRidersSchema = z.object({
   bonus: int(-3, 3).optional(),
   bonusVs: z.object({ types: words(), bonus: int(1, 3) }).optional(),
@@ -61,6 +79,11 @@ export const weaponRidersSchema = z.object({
   longRangeFt: int(5, 1_200).optional(),
   extra: z.array(gearDice).max(4).optional(),
   critExtra: z.array(gearDice).max(4).optional(),
+  onHit: z.array(gearOnHit).max(4).optional(),
+  // A Sword of Wounding's wound and an Oathbow's sworn enemy, which only a
+  // copy of the published item carries; the form has no control for them.
+  wounds: flag,
+  oath: flag,
 });
 
 export const armorRidersSchema = z.object({

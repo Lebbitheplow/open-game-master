@@ -5,10 +5,10 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { ContentPick } from "@/components/ui/ContentPick";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
-import { CLASS_WORDS, SKILL_IDS, attunedByText } from "@/lib/homebrew/item-magic-schema";
+import { CLASS_WORDS, ON_HIT_CONDITIONS, SKILL_IDS, attunedByText } from "@/lib/homebrew/item-magic-schema";
 import { CheckField, NumberField, SelectField, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
-import { MechGroup, list, num, sub, type Mech } from "@/app/workshop/homebrew/MechGroup";
+import { ABILITY_OPTIONS, MechGroup, list, num, sub, type Mech } from "@/app/workshop/homebrew/MechGroup";
 import { addChip, rowIcon } from "@/app/workshop/kit";
 import { textKey } from "@/lib/language/text-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -64,6 +64,41 @@ function DiceRows({ title, rows, onChange }: { title: string; rows: Mech[]; onCh
   );
 }
 
+// A save is always some ability: the shared list less its "none".
+const SAVE_OPTIONS = ABILITY_OPTIONS.filter((option) => option.value);
+
+// The saves a hit forces, each with the condition a failure leaves (Giant
+// Slayer: a giant's DC 15 Strength save or prone). The attack rolls each one
+// on a hit and lays the condition (src/lib/dm/gear-attack.ts).
+function OnHitRows({ rows, onChange }: { rows: Mech[]; onChange: (next: Mech[]) => void }) {
+  const t = useT();
+  const edit = (index: number, patch: Mech) => onChange(rows.map((entry, at) => (at === index ? { ...entry, ...patch } : entry)));
+  return (
+    <div className="col-span-2 space-y-1.5 sm:col-span-4">
+      <span className="text-[11px] text-stone-400">{t("Save on a hit, or a condition")}</span>
+      {rows.map((row, index) => (
+        <div key={index} className="live-in flex flex-wrap items-end gap-2">
+          <SelectField label={t("Save")} value={String(row.save ?? "str")} options={SAVE_OPTIONS} onChange={(save) => edit(index, { save })} className="w-24" />
+          <NumberField label={t("DC")} value={num(row.dc, 15)} min={1} max={30} onChange={(dc) => edit(index, { dc: dc === "" ? 15 : dc })} className="w-20" />
+          <SelectField label={t("On a failure")} value={String(row.condition ?? "prone")} options={ON_HIT_CONDITIONS.map((value) => ({ value, label: value }))} onChange={(condition) => edit(index, { condition })} className="w-40" />
+          <button type="button" aria-label={t("Remove this save")} onClick={() => onChange(rows.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+            <Trash2 className="size-3.5" />
+          </button>
+          <div className="basis-full">
+            <span className="text-[11px] text-stone-500">{t("Only against")}</span>
+            <ToggleChips options={CREATURE_WORDS} selected={list(row.vs)} onChange={(vs) => edit(index, { vs: vs.length ? vs : undefined })} />
+          </div>
+        </div>
+      ))}
+      {rows.length < 4 ? (
+        <button type="button" onClick={() => onChange([...rows, { save: "str", dc: 15, condition: "prone" }])} className={cn(ui.btnSmall, addChip, "w-fit")}>
+          <Plus className="size-3" /> {t("Save on a hit")}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export function WeaponRidersBlock({ data, set }: Props) {
   const t = useT();
   const riders = sub(data.weaponRiders);
@@ -71,7 +106,10 @@ export function WeaponRidersBlock({ data, set }: Props) {
   const extra = Array.isArray(riders.extra) ? (riders.extra as Mech[]) : [];
   const crit = Array.isArray(riders.critExtra) ? (riders.critExtra as Mech[]) : [];
   const bonusVs = sub(riders.bonusVs);
-  const summary = [num(riders.bonus) ? `+${num(riders.bonus)}` : "", ...extra.map((row) => `+${String(row.dice)} ${String(row.type)}`)].filter(Boolean).join(", ");
+  const onHit = Array.isArray(riders.onHit) ? (riders.onHit as Mech[]) : [];
+  // Hidden on a host whose schema would drop the rows unread.
+  const offersOnHit = hostOffers(useCapabilities(), "weaponOnHit");
+  const summary = [num(riders.bonus) ? `+${num(riders.bonus)}` : "", ...extra.map((row) => `+${String(row.dice)} ${String(row.type)}`), ...onHit.map((row) => t("DC {dc} or {condition}", { dc: num(row.dc), condition: String(row.condition) }))].filter(Boolean).join(", ");
   return (
     <MechGroup title={t("What the weapon's magic adds")} summary={summary || t("nothing yet")} open={Object.keys(riders).length > 0}>
       <NumberField label={t("Bonus to hit and damage")} value={num(riders.bonus)} min={0} max={3} onChange={(bonus) => put({ bonus: optional(bonus) })} />
@@ -80,6 +118,7 @@ export function WeaponRidersBlock({ data, set }: Props) {
       <NumberField label={t("Long range (ft)")} value={num(riders.longRangeFt)} min={0} max={1200} step={5} onChange={(longRangeFt) => put({ longRangeFt: optional(longRangeFt) })} />
       <DiceRows title={t("Extra dice on every hit")} rows={extra} onChange={(next) => put({ extra: next.length ? next : undefined })} />
       <DiceRows title={t("Extra dice on a critical hit")} rows={crit} onChange={(next) => put({ critExtra: next.length ? next : undefined })} />
+      {offersOnHit ? <OnHitRows rows={onHit} onChange={(next) => put({ onHit: next.length ? next : undefined })} /> : null}
       <NumberField label={t("More to hit and damage against")} value={num(bonusVs.bonus)} min={0} max={3} onChange={(bonus) => put({ bonusVs: bonus ? { types: list(bonusVs.types), bonus } : undefined })} />
       {riders.bonusVs ? (
         <div className="col-span-2 sm:col-span-3">
