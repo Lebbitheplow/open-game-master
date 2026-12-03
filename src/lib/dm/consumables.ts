@@ -33,7 +33,7 @@ import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { checklistSpell } from "@/lib/srd/spell-lists";
-import { highestSlotLevel, scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable } from "@/lib/srd/scrolls";
+import { highestSlotLevel, scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable, type ScrollFactsOf } from "@/lib/srd/scrolls";
 // The credits live in the database on the server (src/lib/db/item-cast-credits.ts).
 import "@/lib/db/item-cast-credits";
 import { recordItemCast } from "@/lib/srd/item-cast-credit";
@@ -49,7 +49,7 @@ import { hasItemTag, itemRow, type TaggedItem } from "@/lib/srd/item-tags";
 import { findSpellByName } from "@/lib/content";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { scrollCastLevel } from "@/lib/srd/ar-ws-conjured";
-import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { sheetSpellAuthors, spellAuthorsFor } from "@/lib/dm/spell-authors";
 
 // A carried scroll and the spell it holds (the inventory entry's `spell`).
 type ScrollItem = TaggedItem & { spell?: string; conjured?: EquipmentItem["conjured"] };
@@ -140,15 +140,24 @@ export function scrollSpellFor(
   return { spell: known.name };
 }
 
+// The spell a scroll holds as its reader's table knows it: the pack's or the
+// table's workshop spell, else the bundled checklist. Read by the checklist
+// alone, a scroll of a homebrew 5th-level spell was read by anyone as a
+// 1st-level one, with no check and on no class's list.
+export function scrollSpellFacts(authors: string[]): ScrollFactsOf {
+  return (spell) => findSpellByName(spell, authors) ?? checklistSpell(spell);
+}
+
 // A refusal that must come before the item is spent: a scroll whose spell
 // is not on the reader's class list cannot be read, and stays in the pack.
 export function consumableRefusal(sheet: CharacterSheet, item: ScrollItem): ToolError | null {
+  const factsOf = scrollSpellFacts(sheetSpellAuthors(sheet));
   // A vial of basic poison needs a weapon to coat (src/lib/dm/attack-onhit.ts).
   const coat = poisonCoatRefusal(sheet, item);
   if (coat) {
     return coat;
   }
-  const unreadable = scrollUnreadable(sheet, item);
+  const unreadable = scrollUnreadable(sheet, item, factsOf);
   if (unreadable) {
     return { error: unreadable, refused: "rules" };
   }
@@ -162,11 +171,11 @@ export function consumableRefusal(sheet: CharacterSheet, item: ScrollItem): Tool
   // A scroll above what they can cast needs a spellcasting ability check.
   // One that cannot be made at all (no spellcasting ability on the sheet)
   // leaves the scroll unread and whole, rather than spent on a check of 0.
-  const dc = scrollCheckDc(sheet, item);
+  const dc = scrollCheckDc(sheet, item, factsOf);
   if (dc !== null && sheet.spellcasting) {
     const resolved = resolveRollExpression({ kind: "ability_check", ability: sheet.spellcasting.ability, dc } as unknown as RollArgs, sheet);
     if ("error" in resolved) {
-      const name = checklistSpell(scrollSpell(item) ?? "")?.name ?? scrollSpell(item);
+      const name = factsOf(scrollSpell(item) ?? "")?.name ?? scrollSpell(item);
       return { error: `${sheet.name} cannot make the spellcasting ability check a scroll of ${name} needs (${resolved.error}); the scroll stays in the pack.`, refused: "rules" };
     }
   }
@@ -357,7 +366,7 @@ function rollSave(campaign: Campaign, sheet: CharacterSheet, dc: number, said: S
 // Reading a scroll the reader's class can cast from: a spell above what they
 // can cast needs a check against DC 10 + its level first.
 function readScroll(campaign: Campaign, turnId: string, reader: CharacterSheet, spell: string, scroll: ScrollItem): Record<string, unknown> {
-  const known = checklistSpell(spell);
+  const known = scrollSpellFacts(spellAuthorsFor(campaign))(spell);
   const own = known?.level ?? 1;
   // A Master Scrivener's scroll is cast one level higher, with the table's
   // numbers for that level (src/lib/srd/ar-ws-conjured.ts).

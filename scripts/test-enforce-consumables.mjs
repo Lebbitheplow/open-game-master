@@ -156,5 +156,27 @@ await test("A workshop loaf heals what its entry says, on whoever eats it, and o
   assert.equal(given.ok, true, given.error);
 });
 
+await test("A scroll of a table's workshop spell is read as that spell: off its class list it is unintelligible, and above what the reader can cast it needs its own level's check.", async () => {
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const { itemCastRows } = await import("../src/lib/battlemap/hand-items.ts");
+  createHomebrew(world.owner.id, { kind: "spell", name: "Starfall Lance", data: { desc: "A lance of starlight.", level: 5, classes: ["wizard"], school: "evocation" } });
+  const scroll = { name: "Scroll of Starfall", qty: 1, tags: ["consumable", "scroll", "carried"], spell: "Starfall Lance" };
+  world.patch(fighter.id, { equipment: [scroll] });
+  const barred = await world.invoke("use_item", { characterId: fighter.id, item: "Scroll of Starfall" });
+  assert.equal(barred.ok, false, "a fighter read a wizard's workshop spell");
+  assert.equal(carries(fighter.id, "Scroll of Starfall"), true);
+  world.patch(mage.id, { equipment: [scroll] });
+  world.clearDice();
+  world.dice(2);
+  const failed = await world.invoke("use_item", { characterId: mage.id, item: "Scroll of Starfall" });
+  assert.equal(failed.ok, true, failed.error);
+  assert.equal(world.clearDice(), 0, "no check was rolled for a 5th-level scroll");
+  assert.equal(failed.result.spellCast, false, "a 1st-level wizard read a 5th-level scroll with no check");
+  // The Hand deals it at its own level, from the facts it fetched.
+  const [row] = itemCastRows({ equipment: [scroll] }, { spells: { "starfall lance": { level: 5, school: "evocation", castingTime: "1 action", range: "", desc: "", higherLevel: "", concentration: false } } });
+  assert.equal(row.entry.level, 5);
+  assert.equal(row.entry.dc, 17);
+});
+
 world.close();
 finish();
