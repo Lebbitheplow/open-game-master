@@ -10,12 +10,14 @@
 import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { caster, closeTables, enemyOf, table } from "./lib/enforce-spell-kit.mjs";
+import { caster, closeTables, enemyOf, FIGHTER, table } from "./lib/enforce-spell-kit.mjs";
 
 const { test, finish } = suite("test-enforce-workshop-spells");
 const { spellMechanicsFor } = await import("../src/lib/content/index.ts");
 const { draftFromCatalog } = await import("../src/app/workshop/homebrew/draft.ts");
 const { checkSpellMech } = await import("../src/lib/homebrew/spell-mech-schema.ts");
+const { spellDamageFor, findSpellByName, searchSpells } = await import("../src/lib/content/index.ts");
+const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
 
 // The SRD 5.1 text of Web, as the content pack stores it.
 const WEB = {
@@ -108,6 +110,79 @@ await test("A workshop copy keeps every field of the engine's own row: Witch Bol
   assert.ok("mech" in bolt, JSON.stringify(bolt));
   assert.equal(bolt.mech.repeatDice, "1d12");
   assert.ok("error" in checkSpellMech({ resolution: "attack", repeat: "action", repeatDice: "1d999x" }), "dice the table cannot roll are refused");
+});
+
+// ---- a spell the DM wrote, cast by a player at the table ----
+
+// The DM's spell attack, with its dice in the block and none in the words,
+// so nothing but the block can tell pc_attack what to roll.
+const FROST_LANCE = {
+  desc: "A lance of frost streaks toward a creature within range.",
+  level: 1,
+  classes: ["wizard"],
+  school: "evocation",
+  casting_time: "1 action",
+  range: "60 feet",
+  mech: { resolution: "attack", attack: "ranged", damageType: "cold", dice: { base: "2d8", perSlotLevel: "1d8", baseLevel: 1 } },
+};
+
+// A fighter first, so the wizard is a second player's sheet, not the owner's.
+async function playerTable(prepared, cantrips = []) {
+  const { world, sheets: [, wizard], enemies } = await table([FIGHTER, caster("wizard", "int", prepared, cantrips)]);
+  assert.notEqual(wizard.userId, world.owner.id, "the wizard is the owner's own sheet");
+  return { world, wizard, enemies };
+}
+
+await test("A player casts the DM's spell attack from the Hand, which sends no dice: pc_attack rolls the block's.", async () => {
+  const { world, wizard, enemies: [goblin] } = await playerTable(["Frost Lance"]);
+  assert.equal((await brew(world, "Frost Lance", FROST_LANCE)).status, 201);
+  const out = await world.invoke("pc_attack", { characterId: wizard.id, attacker: wizard.name, targetEnemyId: goblin.id, spell: "Frost Lance", level: 1 });
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.error, undefined, out.result.error);
+  assert.match(JSON.stringify(out.result), /2d8/, "the block's dice were not rolled");
+});
+
+await test("learn_spell files the DM's cantrip among a player's cantrips, not against their spell allowance.", async () => {
+  const { world, wizard } = await playerTable([]);
+  assert.equal((await brew(world, "Frost Flick", { ...FROST_LANCE, level: 0, mech: { ...FROST_LANCE.mech, dice: { base: "1d8", baseLevel: 0 } } })).status, 201);
+  const out = await world.invoke("learn_spell", { characterId: wizard.id, spell: "Frost Flick", action: "add", reason: "taught by the GM" });
+  assert.equal(out.ok, true, out.error ?? JSON.stringify(out.result));
+  const spells = world.sheet(wizard.id).spellcasting;
+  assert.ok(spells.cantrips.includes("Frost Flick"), "the cantrip is not among the cantrips");
+  assert.ok(!spells.prepared.includes("Frost Flick") && !spells.known.includes("Frost Flick"), "the cantrip was filed as a levelled spell");
+});
+
+await test("A spell moved to another level after its dice were typed counts its upcast from its new level, saved or stored.", async () => {
+  const { world } = await table([caster("wizard", "int", [])]);
+  // The editor stamped the level the dice were first typed at (1st), and the
+  // DM then made it a 3rd level spell.
+  const stale = { ...FROST_LANCE, level: 3, mech: { ...FROST_LANCE.mech, aura: { radiusFeet: 10, save: "wis", dice: "1d6", perSlotLevel: "1d6", baseLevel: 1, type: "cold", halfOnSave: true } } };
+  const saved = await brew(world, "Rime Spear", stale);
+  assert.equal(saved.status, 201, JSON.stringify(saved.json));
+  assert.equal(saved.json.entry.data.mech.dice.baseLevel, 3);
+  assert.equal(saved.json.entry.data.mech.aura.baseLevel, 3);
+  assert.equal(spellDamageFor({ spell: "Rime Spear", userId: world.owner.id, casterLevel: 9, slotLevel: 3 })?.dice, "2d8", "a 3rd level spell rolled extra dice from its own slot");
+  // A row stored before the save rebased it reads back at its own level.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Old Rime", data: stale });
+  assert.equal(spellDamageFor({ spell: "Old Rime", userId: world.owner.id, casterLevel: 9, slotLevel: 3 })?.dice, "2d8");
+  assert.equal(spellDamageFor({ spell: "Old Rime", userId: world.owner.id, casterLevel: 9, slotLevel: 4 })?.dice, "3d8");
+});
+
+await test("A duration of \"Concentration, up to 1 minute\" asks for concentration though the box was left empty.", async () => {
+  const { world } = await table([caster("wizard", "int", [])]);
+  const saved = await brew(world, "Frost Shackle", { ...FROST_LANCE, duration: "Concentration, up to 1 minute" });
+  assert.equal(saved.status, 201, JSON.stringify(saved.json));
+  assert.equal(saved.json.entry.data.concentration, true);
+  // A row stored before the save read the duration reads it now too.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Old Shackle", data: { ...FROST_LANCE, duration: "Concentration, up to 1 minute" } });
+  assert.equal(findSpellByName("Old Shackle", world.owner.id)?.concentration, true);
+});
+
+await test("A feat that asks for an attack cantrip offers the DM's cantrip whose block makes a spell attack, whatever its words.", async () => {
+  const { world } = await table([caster("wizard", "int", [])]);
+  createHomebrew(world.owner.id, { kind: "spell", name: "Frost Flick", data: { ...FROST_LANCE, level: 0 } });
+  const offered = searchSpells({ q: "Frost Flick", userIds: [world.owner.id], level: 0, exactLevel: true, attack: true, limit: 10 });
+  assert.ok(offered.some((entry) => entry.name === "Frost Flick"), "the attack cantrip was not offered");
 });
 
 await closeTables();

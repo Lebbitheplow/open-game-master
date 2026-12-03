@@ -241,9 +241,12 @@ export function buildAttackProfile(
     // The content pack knows what this spell rolls at this level, including
     // cantrip scaling the model routinely forgets. Its answer wins; the
     // model's dice are the fallback for spells that do not parse.
+    // The table's authors, as every other cast path reads them: a spell the
+    // DM wrote was looked up among the player's own homebrew, found nothing,
+    // and the Hand's card (which sends no dice) was refused.
     const scaled = spellDamageFor({
       spell: spellName,
-      userId: sheet.userId,
+      userIds: sheetSpellAuthors(sheet),
       casterLevel: sheet.level,
     });
     // A spell attack that deals no damage (Ray of Enfeeblement) rolls none.

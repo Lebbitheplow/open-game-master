@@ -14,6 +14,7 @@ import {
   bundledSpellFacts,
   bundledSpellSchool,
   factsFromRow,
+  spellFlagsOf,
   type SpellFacts,
 } from "@/lib/srd/spell-facts";
 import { mechSpellDamage } from "@/lib/srd/spell-dice";
@@ -309,8 +310,10 @@ export function searchSpells(
       level: Number(entry.data.level ?? 0),
       school: String(entry.data.school ?? ""),
       classes: Array.isArray(entry.data.classes) ? (entry.data.classes as string[]) : [],
-      ritual: entry.data.ritual === true,
-      concentration: entry.data.concentration === true,
+      // The duration's "Concentration, up to" counts as the box does, as the
+      // save now reads it (gear.ts normalizeSpellData) and a stored row
+      // written before it did still should.
+      ...spellFlagsOf(entry.data),
       aliases: [] as string[],
     }))
     .filter(
@@ -318,7 +321,10 @@ export function searchSpells(
         (!classSlug || spellOnListKey(classSlug, entry)) &&
         (options.level === undefined || (options.exactLevel ? entry.level === options.level : entry.level <= options.level)) &&
         (!schools.length || schools.includes(entry.school.toLowerCase())) &&
-        (!options.attack || /\bspell attack\b/i.test(String(entry.data.desc ?? ""))),
+        // A feat that wants an attack cantrip reads the block the DM set as
+        // well as the words: a spell set to resolve by a spell attack roll
+        // whose text never says "spell attack" is one.
+        (!options.attack || /\bspell attack\b/i.test(String(entry.data.desc ?? "")) || normalizeSpellMech(entry.data.mech)?.resolution === "attack"),
     );
   // The DM's own work leads: a homebrew goblin boss should not sit after
   // twenty-five catalogue goblins. One page of the two together: the table's
@@ -801,7 +807,7 @@ export function spellDamageFor(input: {
   // order spellMechanicsFor reads them in.
   const runsAs = runsAsOf(entry);
   const mech =
-    (entry?.source === "homebrew" ? normalizeSpellMech(entry.data.mech) : null) ??
+    (entry?.source === "homebrew" ? normalizeSpellMech(entry.data.mech, spellLevel) : null) ??
     spellMechFor([entry?.name ?? input.spell, ...(entry?.aliases ?? []), input.spell, ...(runsAs ? [runsAs] : [])]);
   // The row first, then the prose, then the baked answers: one rule with the
   // Hand's cards (src/lib/srd/spell-dice.ts).
@@ -859,7 +865,7 @@ export function spellMechanicsFor(input: {
     // it runs as; the prose is still parsed for damage.
     const runsAs = runsAsOf(entry);
     const mech =
-      (entry.source === "homebrew" ? normalizeSpellMech(entry.data.mech) : null) ??
+      (entry.source === "homebrew" ? normalizeSpellMech(entry.data.mech, entry.level) : null) ??
       spellMechFor([entry.name, ...entry.aliases, input.spell, ...(runsAs ? [runsAs] : [])]) ??
       packSpellMech(entry);
     return mech

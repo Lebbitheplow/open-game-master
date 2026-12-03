@@ -39,7 +39,7 @@ const cache = new Map<string, SpellFact | null>();
 function toFact(entry: SpellResult): SpellFact {
   const text = (value: unknown) => (typeof value === "string" ? value : "");
   const homebrew = entry.source === "homebrew";
-  const mech = homebrew ? normalizeSpellMech(entry.data.mech) : null;
+  const mech = homebrew ? normalizeSpellMech(entry.data.mech, entry.level) : null;
   const runsAs = homebrew ? text(entry.data.runsAs) : "";
   return {
     level: entry.level,
