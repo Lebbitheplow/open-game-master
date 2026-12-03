@@ -7,6 +7,7 @@
 
 import type { Ability } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 
 export type TrapDamage = { dice: string; type: string };
 
@@ -162,8 +163,7 @@ export function findSampleTrap(name: string): SampleTrap | null {
 // not lift one the engine keeps (src/lib/dm/ai-gate.ts), and take_action
 // escape found no hold to break (src/lib/dm/trap-escape.ts).
 export function failureHolds(trap: Pick<TrapSpec, "condition" | "rounds">): boolean {
-  const condition = trap.condition?.trim().toLowerCase();
-  return Boolean(condition) && condition !== "prone" && !trap.rounds;
+  return Boolean(trap.condition?.trim()) && !isConditionNamed(trap.condition ?? "", "prone") && !trap.rounds;
 }
 
 // The trap with that hold written down, for a block stored before it was.

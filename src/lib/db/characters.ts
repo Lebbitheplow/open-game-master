@@ -1,5 +1,5 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
-import { byName, textKey } from "@/lib/language/text-logic";
+import { byName, findNamed, textKey } from "@/lib/language/text-logic";
 import { translate } from "@/lib/messages-logic";
 import { createSheet, getSheetById, listSheetsForUser } from "@/lib/db/sheets";
 import { heroDoorOpen } from "@/lib/characters/fallen-logic";
@@ -232,7 +232,7 @@ export function authoredCompanion(authors: string[], match: { id: string } | { n
     .prepare(`SELECT * FROM library_characters WHERE user_id IN (${authors.map(() => "?").join(", ")}) AND workshop_id <> '' AND role = 'companion'`)
     .all(...authors) as LibraryRow[];
   const found = rows.map(mapCharacter);
-  return "id" in match ? (found.find((character) => character.id === match.id) ?? null) : (found.find((character) => textKey(character.name) === textKey(match.name)) ?? null);
+  return "id" in match ? (found.find((character) => character.id === match.id) ?? null) : findNamed(found, match.name, (character) => [character.name]);
 }
 
 // Every entry, or only the ones playing one part. Unfiltered by default so

@@ -1,7 +1,7 @@
 import { groupTraits } from "@/lib/bestiary/block-sections";
 import { legendaryCountIn } from "@/lib/dm/ability-entries";
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
-import { abilityKey, findMonsterAbility, normalizeAbilityLedgers, type AbilityLedger, type MonsterAbility } from "@/lib/dm/monster-abilities";
+import { findMonsterAbility, normalizeAbilityLedgers, type AbilityLedger, type MonsterAbility } from "@/lib/dm/monster-abilities";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { TurnBudget } from "@/lib/dm/action-budget";
 import { legendaryRoutes, type LegendaryRoute } from "@/lib/dm/legendary-route-logic";
@@ -320,11 +320,11 @@ export function legendaryProfile(stats: Pick<EnemyStats, "traits"> & { specials?
   // over a line that names it, which prints none or a stale one.
   const specials = (stats.specials ?? []).filter((ability) => ability.legendaryCost);
   const actions = lined.map((action) => {
-    const special = specials.find((ability) => abilityKey(ability.name) === abilityKey(action.name));
+    const special = specials.find((ability) => isNamed(action.name, ability.name));
     return special ? { ...action, cost: Math.max(1, Math.min(3, special.legendaryCost ?? action.cost)) } : action;
   });
   for (const special of specials) {
-    if (!actions.some((action) => abilityKey(action.name) === abilityKey(special.name))) {
+    if (!actions.some((action) => isNamed(action.name, special.name))) {
       actions.push({ name: special.name, cost: Math.max(1, Math.min(3, special.legendaryCost ?? 1)), text: "" });
     }
   }

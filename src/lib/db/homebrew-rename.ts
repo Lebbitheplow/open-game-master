@@ -255,7 +255,7 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
     if (before.kind === "monster" || before.kind === "item") {
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
     }
-    if (before.kind === "hazard" && before.data.hazardKind === "trap") {
+    if (before.kind === "hazard") {
       carried.prep += carrySetTraps(table.id, from, to);
     }
     if (before.kind === "spell") {
