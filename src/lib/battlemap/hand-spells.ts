@@ -570,7 +570,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // deals it then (hand-react.ts), in this card's place (withReactions): open
   // here it was refused in every state, out of a fight too. A ring's own gates
   // already say so (hand-ring.ts waitsForTrigger).
-  const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t) : null;
+  const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t, fact.runsAs) : null;
   if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: `${stored.ring} casts ${name} with its user's own spell numbers, and ${sheet.name} has none.`, spent: false } : null);
   return gated(
     card,

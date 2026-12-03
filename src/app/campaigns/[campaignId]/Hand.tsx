@@ -313,13 +313,13 @@ function HandInner({
     () =>
       sheet && turn
         ? holdSentReactions(
-            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined),
+            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined, spells),
             reactionsSent,
             sheet.id,
             t,
           )
         : [],
-    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, t],
+    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, spells, t],
   );
   // A player's other characters hit while this one acts (a person playing
   // several heroes), and the companions they play: their reactions too, each

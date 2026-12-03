@@ -1186,6 +1186,7 @@
     "lib/battlemap/hand-play.ts#partial": [["key",3,"ODM's own card names and ids"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/hand-play.ts#whole": [["identity",1,"a target by whole name"]],
     "lib/battlemap/hand-react.ts#first": [["key",2,"the earliest open hit, the one Shield is cast against (no text names it)"]],
+    "lib/battlemap/hand-react.ts#keyed": [["identity",2,"the Hand's fetched facts of a spell on the sheet by textKey of its own name, for the published spell a workshop copy runs as"]],
     "lib/battlemap/hand-react.ts#partial": [["identity",4,"spells and reactions by whole name; card ids"],["key",2,"a reaction card's hero, by sheet id, among those a reaction was sent for and not yet resolved (issue 685)"]],
     "lib/battlemap/hand-react.ts#whole": [["identity",3,"spells and reactions by whole name; card ids"],["key",1,"damage types"],["key",1,"an answer key (reaction@holder) as stored on the hit"]],
     "lib/battlemap/spell-glyph-logic.ts#keyed": [["identity",1,"a spell's glyph by its whole name (or the published spell it runs as) through textKey, from the reviewed name table; a miss reads the spell's mechanics row, then unknown (issue 845)"],["key",2,"damage types (engine vocabulary)"]],

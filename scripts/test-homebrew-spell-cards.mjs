@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 register("./lib/register-jsx.mjs", import.meta.url);
 
 const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+const { reactionCards } = await import("../src/lib/battlemap/hand-react.ts");
 const { mechSpellDamage } = await import("../src/lib/srd/spell-dice.ts");
 const { effectiveSpellPreview } = await import("../src/lib/workshop/spell-preview.ts");
 const { SpellMechFields } = await import("../src/app/workshop/homebrew/SpellMechFields.tsx");
@@ -139,6 +140,20 @@ test("Clearing a condition's name clears the condition, so the spell still saves
   assert.equal(namedOrNone({ name: "restrained", rounds: 10 }, { name: undefined }), undefined);
   assert.deepEqual(namedOrNone({ name: "restrained" }, { rounds: 10 }), { name: "restrained", rounds: 10 });
   assert.deepEqual(namedOrNone({}, { name: "prone" }), { name: "prone" });
+});
+
+test("A workshop copy that runs as Shield comes up when an attack hits, under its own name, and its fan card says so.", () => {
+  const ward = fact({ castingTime: "1 reaction, which you take when you are hit by an attack", runsAs: "Shield", desc: "A pane of glass turns the blow." });
+  const hero = sheet({ class: "wizard", spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 } }, prepared: ["Ward of Glass"], known: [], cantrips: [] } });
+  const hit = { id: "h1", characterId: hero.id, attacker: "Goblin", attackerId: "g1", attack: "Scimitar", type: "slashing", ranged: false, source: "attack", hit: true, hits: 1, damage: 5, answered: [] };
+  const turn = { ...FRESH_TURN, myTurn: false };
+  const spells = { [textKey("Ward of Glass")]: ward };
+  const card = reactionCards(hero, turn, [hit], [hero], "you", undefined, [], undefined, undefined, spells).find((entry) => entry.name === "Ward of Glass");
+  assert.ok(card, "no reaction card for the copy of Shield");
+  assert.equal(card.intent.spell, "Ward of Glass", "the copy is cast under its own name");
+  assert.ok(!card.disabled, card.disabled);
+  const fan = deriveHand(hero, FRESH_TURN, { spells }).find((entry) => entry.name === "Ward of Glass");
+  assert.match(fan?.disabled ?? "", /comes up when an attack hits you/);
 });
 
 console.log(`test-homebrew-spell-cards: ${passed} passed`);
