@@ -16,7 +16,7 @@ import { LoreImageField, VisibilitySelect } from "@/app/workshop/lore/LoreFields
 import { CATEGORY_LABELS, type LoreDraft } from "@/app/workshop/lore/types";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { readBookText } from "@/lib/pdf-import/book-text";
 
@@ -129,8 +129,8 @@ export function LoreEditorForm({
     if (!complete) {
       return [];
     }
-    const needle = textKey(complete.query);
-    return linkable.filter((option) => textKey(option.value).includes(needle)).slice(0, 8);
+    // The nearest first, so the entry being typed is among the eight shown.
+    return searchNamed(linkable, complete.query, (option) => [option.value]).slice(0, 8);
   }, [complete, linkable]);
 
   async function uploadPdf(file: File) {

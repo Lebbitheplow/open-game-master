@@ -11,7 +11,7 @@ import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { GlyphPlate, RowMenu } from "@/app/workshop/kit";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import type { RollTable } from "@/lib/db/roll-tables";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
 import { translate } from "@/lib/messages-logic";
 
@@ -106,10 +106,10 @@ export function TableRows({
   const [query, setQuery] = useState("");
   const t = useT();
   const tp = useTp();
-  const needle = textKey(query);
+  const found = nameSearch(query);
   const [sort, setSort] = useState<RowSort>("made");
   const shown = sortRows(
-    needle ? tables.filter((table) => textKey(table.name).includes(needle)) : tables,
+    tables.filter((table) => found(table.name) !== null),
     sort,
     (table) => table.name,
   );

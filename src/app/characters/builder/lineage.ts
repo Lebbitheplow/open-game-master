@@ -9,7 +9,7 @@ import { GENDERS } from "@/lib/gender";
 import { characterPlaceholder, normalizeGender, raceFamily } from "@/lib/placeholders";
 import type { Ability } from "@/lib/schemas/sheet";
 import { canonicalRaceId, srdRaceFor } from "@/lib/content/race-options";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { SRD_SKILLS } from "@/lib/srd";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 
@@ -496,10 +496,10 @@ export function filterGroups<T extends { name: string; meta?: string; tagline?: 
   groups: Array<CardGroupLike<T>>,
   query: string,
 ): Array<CardGroupLike<T>> {
-  const words = textKey(query).split(" ").filter(Boolean);
-  if (!words.length) {
+  if (!textKey(query)) {
     return groups;
   }
+  const found = nameSearch(query);
   return groups
     .map((group) => ({
       ...group,
@@ -507,8 +507,7 @@ export function filterGroups<T extends { name: string; meta?: string; tagline?: 
         const haystackText = [option.name, option.meta, option.tagline, ...(option.chips ?? []), ...(option.keywords ?? [])]
           .filter(Boolean)
           .join(" ");
-        const haystack = textKey(haystackText);
-        return words.every((word) => haystack.includes(word));
+        return found(option.name, haystackText) !== null;
       }),
     }))
     .filter((group) => group.options.length > 0);

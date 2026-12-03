@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { CATEGORY_LABELS, type LoreEntryView } from "@/app/workshop/lore/types";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 
 // The workshop's world lore as full-width rows: the title, whether it is
@@ -23,13 +23,7 @@ import { useT } from "@/lib/locale";
 // a row still says what kind of thing it is once search has mixed them.
 
 function matches(entry: LoreEntryView, query: string): boolean {
-  const needle = textKey(query);
-  if (!needle) {
-    return true;
-  }
-  return [entry.title, entry.body, ...entry.tags].some((text) =>
-    textKey(text).includes(needle),
-  );
+  return nameSearch(query)(entry.title, entry.body, ...entry.tags) !== null;
 }
 
 function firstLine(body: string): string {
