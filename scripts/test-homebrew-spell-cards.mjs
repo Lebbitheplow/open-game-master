@@ -19,6 +19,7 @@ const { effectiveSpellPreview } = await import("../src/lib/workshop/spell-previe
 const { SpellMechFields } = await import("../src/app/workshop/homebrew/SpellMechFields.tsx");
 const { namedOrNone } = await import("../src/app/workshop/homebrew/MechGroup.tsx");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { checkSpellMech } = await import("../src/lib/homebrew/spell-mech-schema.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -162,6 +163,25 @@ test("A workshop spell attack set to melee (touch) is a melee spell attack on it
   assert.match(JSON.stringify(card), /Melee spell attack: a creature beside you/);
   const ranged = cardOf("Grave Grip", fact({ range: "60 feet", mech: { ...mech, attack: "ranged" } }));
   assert.doesNotMatch(JSON.stringify(ranged), /Melee spell attack/);
+});
+
+test("An area spell's shape the DM picked lays its template on the card when the words name none.", () => {
+  const mech = { resolution: "save", save: "dex", halfOnSave: true, damageType: "cold", dice: { base: "3d6", baseLevel: 1 }, area: true, areaFeet: 15, areaShape: "cone" };
+  const card = cardOf("Frost Fan", fact({ range: "Self", desc: "Frost bursts from your hands.", mech }));
+  assert.equal(card.area?.blast?.shape, "cone", JSON.stringify(card.area));
+  assert.equal(card.area.blast.feet, 15);
+  assert.equal(card.area.pick, "direction", "a cone points from the caster");
+  const sphere = cardOf("Frost Fan", fact({ range: "90 feet", desc: "Frost bursts.", mech: { ...mech, areaFeet: 20, areaShape: "sphere" } }));
+  assert.equal(sphere.area?.pick, "point");
+  assert.ok("mech" in checkSpellMech(mech), "the schema drops or refuses the shape");
+  assert.equal(checkSpellMech(mech).mech.areaShape, "cone");
+  assert.ok("error" in checkSpellMech({ ...mech, areaShape: "hexagon" }), "a shape the engine cannot lay is refused");
+});
+
+test("The editor offers an area's shape only once the spell fills an area.", () => {
+  const save = { resolution: "save", save: "dex", areaFeet: 15 };
+  assert.match(editor({ level: 1, mech: { ...save, area: true } }), /Area shape/);
+  assert.doesNotMatch(editor({ level: 1, mech: { ...save, area: undefined, targets: { count: 2 } } }), /Area shape/);
 });
 
 console.log(`test-homebrew-spell-cards: ${passed} passed`);

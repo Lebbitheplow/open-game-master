@@ -10,6 +10,8 @@
 import type { TemplateSpec } from "@/lib/battlemap/template";
 import type { XY } from "@/lib/battlemap/types";
 import { textKey } from "@/lib/language/text-logic";
+import { rangeFrom } from "@/lib/srd/spell-facts";
+import type { SpellMech } from "@/lib/srd/spell-mech-types";
 
 export type AreaShape = {
   shape: "sphere" | "cube" | "cone" | "line" | "cylinder";
@@ -79,6 +81,19 @@ export const SRD_AREAS: Record<string, AreaShape> = {
 // A spell's blast from its own words, else the SRD row of its name.
 export function blastShape(name: string, text?: { desc?: string; range?: string }): AreaShape | null {
   return (text?.desc ? areaShapeFromText(text.desc, text.range ?? "") : null) ?? SRD_AREAS[textKey(name)] ?? null;
+}
+
+// The area a workshop spell's block gives it: the shape the DM picked and
+// its size in feet. Without it an area read only from the words or an SRD
+// name, so a homebrew blast whose words named no shape had no template, on
+// the card or the board. A cone or a line starts at the caster, as every
+// published one does; a sphere, cube or cylinder does when the range is Self.
+export function authoredAreaShape(mech: Pick<SpellMech, "areaShape" | "areaFeet"> | null | undefined, rangeText = ""): AreaShape | null {
+  if (!mech?.areaShape || !mech.areaFeet) {
+    return null;
+  }
+  const self = mech.areaShape === "cone" || mech.areaShape === "line" || rangeFrom(rangeText).kind === "self";
+  return { shape: mech.areaShape, feet: mech.areaFeet, self };
 }
 
 // What the caster picks for a blast: the point a burst or a cube is centred

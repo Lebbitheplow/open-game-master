@@ -9,6 +9,7 @@ import { CONDITION_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { AdvancedBlock, AuraGroup, BuffGroup, HealGroup, PoolGroup, RidersGroup } from "@/app/workshop/homebrew/SpellMechMore";
 import { ABILITY_OPTIONS, MechGroup, clean, list, namedOrNone, num, sub, type Mech, type MechProps } from "@/app/workshop/homebrew/MechGroup";
 import { useT, useTp } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The engine's whole block for a spell (src/lib/srd/spell-mech-types.ts), as
 // groups a DM opens when the spell needs them: who it reaches, what it rolls,
@@ -34,12 +35,13 @@ const CREATURE_WORDS = CREATURE_TYPES.map((type) => type as string);
 
 function ReachGroup({ mech, setMech }: MechProps) {
   const t = useT();
+  const offersShape = hostOffers(useCapabilities(), "spellAreaShape");
   const tp = useTp();
   const targets = sub(mech.targets);
-  const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
+  const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.areaShape || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
   const summary = [
     mech.attack ? t("{attack} spell attack", { attack: String(mech.attack) }) : "",
-    mech.area ? t("area {feet}", { feet: num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : "" }) : "",
+    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : ""}${mech.areaShape ? ` ${String(mech.areaShape)}` : ""}`.trim() }) : "",
     targets.count ? tp("{count} target", "{count} targets", { count: num(targets.count) as number }) : "",
     mech.repeat ? t("again as {repeat}", { repeat: String(mech.repeat) }) : "",
   ].filter(Boolean).join(", ");
@@ -54,6 +56,23 @@ function ReachGroup({ mech, setMech }: MechProps) {
         <CheckField label={t("Fills an area")} checked={mech.area === true} onChange={(area) => setMech({ area: area || undefined })} />
       </div>
       <NumberField label={t("Area size (feet)")} value={mech.areaFeet === undefined ? "" : num(mech.areaFeet)} min={0} max={5280} step={5} onChange={(areaFeet) => setMech({ areaFeet: areaFeet === "" ? undefined : areaFeet })} hint={t("Radius, cube side, or cone/line length.")} />
+      {/* Only an area has a shape, and an older host would drop it on save. */}
+      {mech.area === true && offersShape ? (
+        <SelectField
+          label={t("Area shape")}
+          value={String(mech.areaShape ?? "")}
+          options={[
+            { value: "", label: t("from the description") },
+            { value: "sphere", label: t("sphere") },
+            { value: "cube", label: t("cube") },
+            { value: "cone", label: t("cone, from the caster") },
+            { value: "line", label: t("line, from the caster") },
+            { value: "cylinder", label: t("cylinder") },
+          ]}
+          onChange={(areaShape) => setMech({ areaShape: areaShape || undefined })}
+          hint={t("With the size, lays the area on the board and on the card.")}
+        />
+      ) : null}
       <SelectField
         label={t("Again while concentrating")}
         value={String(mech.repeat ?? "")}

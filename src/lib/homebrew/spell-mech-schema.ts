@@ -171,6 +171,7 @@ export const spellMechSchema = z.object({
   targets: z.object({ count: int(1, 100), perSlotLevel: int(0, 10).optional() }).optional(),
   area: z.boolean().optional(),
   areaFeet: feet.optional(),
+  areaShape: z.enum(["sphere", "cube", "cone", "line", "cylinder"]).optional(),
   repeat: z.enum(["action", "bonus", "free"]).optional(),
   // Witch Bolt's beam on later turns: unnamed here, the parse dropped it, and
   // a workshop copy's later turns dealt nothing.

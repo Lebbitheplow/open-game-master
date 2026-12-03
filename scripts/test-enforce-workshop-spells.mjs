@@ -215,5 +215,19 @@ await test("The Hand's lookup of a spell already on a sheet finds the DM's archi
   assert.ok(!picker.json.results.some((row) => row.name === "Frost Lance"), "an archived spell is offered to new pickers");
 });
 
+await test("The engine lays the area the card lays: the block's shape first, then the spell a copy runs as, then the words.", async () => {
+  const { world } = await table([caster("wizard", "int", [])]);
+  const { spellAreaShape } = await import("../src/lib/dm/aoe-shape.ts");
+  const mech = { resolution: "save", save: "dex", halfOnSave: true, damageType: "cold", area: true, areaFeet: 15, areaShape: "cone" };
+  createHomebrew(world.owner.id, { kind: "spell", name: "Frost Fan", data: { ...FROST_LANCE, range: "Self", desc: "Frost bursts from your hands.", mech } });
+  assert.deepEqual(spellAreaShape("Frost Fan", [world.owner.id]), { shape: "cone", feet: 15, self: true });
+  // A copy of Cone of Cold whose words were rewritten to a sphere still lays
+  // Cone of Cold's cone, as its card does.
+  createHomebrew(world.owner.id, { kind: "spell", name: "Winter's Breath", data: { ...FROST_LANCE, level: 5, range: "Self", runsAs: "Cone of Cold", desc: "Each creature in a 20-foot-radius sphere must make a Constitution saving throw.", mech: { resolution: "save", save: "con", halfOnSave: true, area: true } } });
+  const { blastShape } = await import("../src/lib/battlemap/area-shape.ts");
+  assert.deepEqual(spellAreaShape("Winter's Breath", [world.owner.id]), blastShape("Cone of Cold"));
+  assert.equal(spellAreaShape("Winter's Breath", [world.owner.id])?.shape, "cone");
+});
+
 await closeTables();
 finish();

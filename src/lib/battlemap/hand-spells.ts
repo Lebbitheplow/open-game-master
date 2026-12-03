@@ -549,7 +549,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const blast =
     plain || zone || !blasts || (mech.resolution !== "save" && mech.resolution !== "auto")
       ? null
-      : blastAreaFor({ spell: name, runsAs: fact.runsAs }, { desc: fact.desc, range: fact.range }, slotLevel ?? (fact.level || null), mech.damageType ?? "");
+      : blastAreaFor({ spell: name, runsAs: fact.runsAs }, { desc: fact.desc, range: fact.range }, slotLevel ?? (fact.level || null), mech.damageType ?? "", fact.mech);
   const area = zone ?? blast;
   if (area) card.area = area;
   if (blast?.pick === "none") card.target = "none";

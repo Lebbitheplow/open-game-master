@@ -215,6 +215,11 @@ export type SpellMech = {
   // The area's size in feet (a radius, a cube's side, a cone's or a line's
   // length): how far past the spell's range a caught creature may stand.
   areaFeet?: number;
+  // The area's shape, for a workshop spell whose words do not say it (a
+  // published row's shape is read from its text or src/lib/battlemap/
+  // area-shape.ts SRD_AREAS). With `areaFeet` it lays the blast's template
+  // on the board and on the card.
+  areaShape?: "sphere" | "cube" | "cone" | "line" | "cylinder";
   // While the caster concentrates, the effect comes again at this cost and
   // no slot: an action (Call Lightning), a bonus action (Heat Metal,
   // Flaming Sphere), or nothing of the caster's (Moonbeam, Cloudkill: it
