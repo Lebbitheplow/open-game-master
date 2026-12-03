@@ -53,6 +53,7 @@ import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
 import { MOMENT_INSTRUCTION, splitAtMoment, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { companionMode } from "@/lib/dm/companion-tools";
+import { companionRitualOptions } from "@/lib/dm/companion-rituals";
 import { conscienceSetting, consciousCompanions, souredLeaving } from "@/lib/dm/conscience";
 import type { SouredLeaving } from "@/lib/dm/relationship-logic";
 import { conscienceRules } from "@/lib/dm/conscience-logic";
@@ -562,14 +563,14 @@ export const REAL_DICE_RULE = `Physical dice at this table: some players roll th
 // character.
 // Cantrips first and labeled, so the model never spends a slot on one.
 // A wizard's unprepared book and the spells waiting for a long rest are
-// listed apart and marked, so the model never lets either be cast.
+// listed apart and marked, so the model never treats either as prepared.
 function spellListLabel(lists: {
   known: string[];
   prepared: string[];
   cantrips?: string[];
   pending?: string[];
   spellbook?: string[];
-}): string {
+}, ritualOptionsShown = false): string {
   const cantrips = lists.cantrips ?? [];
   const spells = [...lists.known, ...lists.prepared];
   const ready = new Set([...spells, ...cantrips].map((name) => textKey(name)));
@@ -577,11 +578,12 @@ function spellListLabel(lists: {
   const bookOnly = (lists.spellbook ?? []).filter(
     (name) => !ready.has(textKey(name)) && !pending.some((entry) => textKey(entry) === textKey(name)),
   );
+  const normally = ritualOptionsShown ? " normally" : "";
   const parts = [
     cantrips.length ? `cantrips (no slot): ${cantrips.join(", ")}` : "",
     spells.length ? `spells: ${spells.join(", ")}` : "",
-    pending.length ? `prepared after the next long rest (NOT castable yet): ${pending.join(", ")}` : "",
-    bookOnly.length ? `in spellbook, not prepared (NOT castable): ${bookOnly.join(", ")}` : "",
+    pending.length ? `prepared after the next long rest (NOT castable${normally} yet): ${pending.join(", ")}` : "",
+    bookOnly.length ? `in spellbook, not prepared (NOT castable${normally}): ${bookOnly.join(", ")}` : "",
   ].filter(Boolean);
   return parts.join("; ") || "none";
 }
@@ -885,6 +887,8 @@ export function describeSheet(
   const racialSpells = racialSpellsLine(sheet);
   const besides = racialSpells ? " and their species' spells below" : "";
   if (sheet.spellcasting) {
+    const rituals = companionRitualOptions(sheet, options.authors, extras);
+    const ritualOptionsShown = rituals.length > 0;
     const pact = sheet.spellcasting.pact;
     const pactLabel = pact
       ? ` | Pact slots (short-rest): L${pact.level} ${pact.max - pact.used}/${pact.max}`
@@ -894,7 +898,7 @@ export function describeSheet(
       // pool is shared across them (Pact Magic apart).
       lines.push(`  Spell slots (SHARED across their caster classes): ${slots || "none"}${pactLabel}`);
       for (const caster of sheet.spellcasting.casters) {
-        const casterSpells = spellListLabel(caster);
+        const casterSpells = spellListLabel(caster, ritualOptionsShown);
         // The sheet's derived DC with this class's ability in place of the
         // first one's, so what a worn item adds (Robe of the Archmagi's +2)
         // stays in, as the engine rolls it (spellSaveDcFor). Worked out as
@@ -912,10 +916,13 @@ export function describeSheet(
         `    They can cast nothing beyond those lists${besides}.${sheet.concentratingOn ? ` Concentrating on: ${sheet.concentratingOn}` : ""}`,
       );
     } else {
-      const spellList = spellListLabel(sheet.spellcasting);
+      const spellList = spellListLabel(sheet.spellcasting, ritualOptionsShown);
       lines.push(
         `  Spell slots: ${slots || "none"}${pactLabel} | Save DC ${derived.spellSaveDc} | Spells (complete list${besides}, they can cast nothing else): ${spellList}${sheet.concentratingOn ? ` | Concentrating on: ${sheet.concentratingOn}` : ""}`,
       );
+    }
+    if (ritualOptionsShown) {
+      lines.push(`  Ritual options (no slot): ${rituals.join("; ")}`);
     }
   }
   // The spell-slot line names a caster's concentration; one with no slots (a
