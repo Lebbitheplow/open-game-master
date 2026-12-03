@@ -8,6 +8,7 @@
 // check it, and a sheet stored with the sentence still reads.
 
 import { textKey } from "@/lib/language/text-logic";
+import { translate } from "@/lib/i18n/translate";
 
 // SRD 5.1, Equipment, Tools.
 export const ARTISANS_TOOLS = [
@@ -140,6 +141,25 @@ export function repeatedToolChoice(...grants: Array<string[] | undefined>): Tool
     optional: true,
     instead,
   };
+}
+
+// The workshop background editor's open tool picks, stored in English
+// whatever the editor's language: the readers below know English only.
+export const OPEN_TOOL_PICKS = ["One type of gaming set", "One type of musical instrument", "One type of artisan's tools"] as const;
+
+// One of those picks as an editor in French or Spanish stored it before the
+// picks were kept in English ("Un ensemble de jeux, au choix"), read back as
+// the English pick, so a background saved that way grants its pick again;
+// anything else as written. Read off the installed catalogs, as the editor
+// wrote it.
+export function englishToolEntry(entry: string): string {
+  const key = textKey(entry);
+  for (const english of OPEN_TOOL_PICKS) {
+    if ((["fr", "es"] as const).some((locale) => textKey(translate(locale, english)) === key)) {
+      return english;
+    }
+  }
+  return entry;
 }
 
 const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, a: 1, any: 1 };
