@@ -8,7 +8,6 @@
 // check it, and a sheet stored with the sentence still reads.
 
 import { textKey } from "@/lib/language/text-logic";
-import { translate } from "@/lib/i18n/translate";
 
 // SRD 5.1, Equipment, Tools.
 export const ARTISANS_TOOLS = [
@@ -150,16 +149,20 @@ export const OPEN_TOOL_PICKS = ["One type of gaming set", "One type of musical i
 // One of those picks as an editor in French or Spanish stored it before the
 // picks were kept in English ("Un ensemble de jeux, au choix"), read back as
 // the English pick, so a background saved that way grants its pick again;
-// anything else as written. Read off the installed catalogs, as the editor
-// wrote it.
+// anything else as written. The words are the ones the editor stored, kept
+// here: a browser in English has no French or Spanish catalog installed, so
+// reading them off the catalogs found the pick on the server only.
+const STORED_OPEN_PICKS: ReadonlyMap<string, (typeof OPEN_TOOL_PICKS)[number]> = new Map([
+  [textKey("Un ensemble de jeux, au choix"), "One type of gaming set"],
+  [textKey("Un instrument de musique, au choix"), "One type of musical instrument"],
+  [textKey("Des outils d’artisan, au choix"), "One type of artisan's tools"],
+  [textKey("Un tipo de juego"), "One type of gaming set"],
+  [textKey("Un tipo de instrumento musical"), "One type of musical instrument"],
+  [textKey("Un tipo de herramientas de artesano"), "One type of artisan's tools"],
+]);
+
 export function englishToolEntry(entry: string): string {
-  const key = textKey(entry);
-  for (const english of OPEN_TOOL_PICKS) {
-    if ((["fr", "es"] as const).some((locale) => textKey(translate(locale, english)) === key)) {
-      return english;
-    }
-  }
-  return entry;
+  return STORED_OPEN_PICKS.get(textKey(entry)) ?? entry;
 }
 
 const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, a: 1, any: 1 };
