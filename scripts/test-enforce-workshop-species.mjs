@@ -20,7 +20,7 @@ const { packRaceOptions } = await import("../src/lib/content/race-options.ts");
 const { sizeForRace, speedFor } = await import("../src/lib/srd/index.ts");
 const { innateCantripsFor, takesDraconicAncestry } = await import("../src/lib/srd/racial-grants.ts");
 const { populateResources } = await import("../src/lib/srd/class-resources.ts");
-const { publishedTraits, resistanceTrait, withTrait } = await import("../src/lib/workshop/species-traits.ts");
+const { movesByTraits, publishedTraits, resistanceTrait, speedTrait, withTrait } = await import("../src/lib/workshop/species-traits.ts");
 const { pcResistances } = await import("../src/lib/dm/pc-defenses.ts");
 const { traitSaveAdvantages, featureConditionImmunities } = await import("../src/lib/srd/trait-rules.ts");
 const { sheetDarkvisionTiles, sheetSenses } = await import("../src/lib/battlemap/view.ts");
@@ -230,6 +230,21 @@ await test("A published trait added to a workshop species plays its words: Undea
   assert.ok(featureConditionImmunities(sheet).conditions.some((entry) => entry.condition === "diseased"), "the trait wards off no disease");
   assert.ok(traitSaveAdvantages(sheet, "wis", { against: "charmed" }).length > 0, "no advantage against being charmed");
   assert.ok(ghoulkin.features.some((feature) => feature.name === "Undead Resilience"), "the trait's own name is kept");
+});
+
+// A species had a walking speed field only; a flying, swimming or climbing
+// speed came from trait wording the editor never showed or offered.
+await test("A speed added in the species editor is the species' speed on the board: it flies, swims and climbs.", async () => {
+  const { flyingSpeedOf, swimsFrom, climbsFrom } = await import("../src/lib/battlemap/types.ts");
+  let traits = "**_Feathered._** Your people nest on cliffs.";
+  assert.deepEqual(movesByTraits(traits), []);
+  for (const mode of ["fly", "swim", "climb"]) traits = withTrait(traits, speedTrait(mode, 30));
+  assert.deepEqual(movesByTraits(traits), ["fly", "swim", "climb"]);
+  const skyfolk = await brew("Skyfolk", { asi: [{ attributes: ["Dexterity"], value: 2 }], speed: { walk: 30 }, size: "Medium", languages: ["Common"], traits });
+  const sheet = become(skyfolk);
+  assert.equal(flyingSpeedOf({ features: sheet.features, walkingFeet: 30 }), 30, "the Skyfolk does not fly");
+  assert.equal(swimsFrom(undefined, sheet.features), true);
+  assert.equal(climbsFrom(undefined, sheet.features), true);
 });
 
 // A feat's race prerequisite is met by the race and its subraces (SRD 5.1,

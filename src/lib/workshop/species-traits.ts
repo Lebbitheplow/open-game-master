@@ -3,6 +3,7 @@ import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { pcResistances } from "@/lib/dm/pc-defenses";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { workshopTraitNames } from "@/lib/content/race-options";
+import { climbsFrom, flyingSpeedOf, swimsFrom } from "@/lib/battlemap/types";
 
 // The traits a workshop species can borrow from the published ones: the
 // species editor's "Add a published trait". A trait named as published is
@@ -96,6 +97,27 @@ export function resistedByTraits(traits: string): string[] {
 // A resistance as a trait named the way the damage engine reads it.
 export function resistanceTrait(type: string): Pick<PublishedTrait, "name" | "text"> {
   return { name: `${type.charAt(0).toUpperCase()}${type.slice(1)} Resistance`, text: `You have resistance to ${type} damage.` };
+}
+
+// The ways besides walking a species moves at the table, read off its traits
+// the way the board reads a character's (src/lib/battlemap/types.ts): a
+// flying, swimming or climbing speed. A species has a walking speed field
+// only, and the other speeds came from wording the editor never showed.
+export const MOVE_MODES = ["fly", "swim", "climb"] as const;
+export type MoveMode = (typeof MOVE_MODES)[number];
+
+export function movesByTraits(traits: string): MoveMode[] {
+  const features = heldTraitNames(traits).map((name) => ({ name }));
+  return MOVE_MODES.filter((mode) =>
+    mode === "fly" ? flyingSpeedOf({ features }) !== null : mode === "swim" ? swimsFrom(undefined, features) : climbsFrom(undefined, features),
+  );
+}
+
+// A speed as a trait in the words the table reads ("You have a swimming
+// speed of 30 feet."), named for it, where it stays editable.
+export function speedTrait(mode: MoveMode, feet: number): Pick<PublishedTrait, "name" | "text"> {
+  const word = mode === "fly" ? "flying" : mode === "swim" ? "swimming" : "climbing";
+  return { name: `${word.charAt(0).toUpperCase()}${word.slice(1)} Speed`, text: `You have a ${word} speed of ${feet} feet.` };
 }
 
 // Traits whose words resist a damage type their names do not carry

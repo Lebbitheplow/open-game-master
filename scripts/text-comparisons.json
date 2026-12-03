@@ -25,6 +25,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
     "lib/srd/workshop-uses.ts#toLowerCase": [["key",1,"a dice expression as stored (\"1d8+2\"), the engine's own format"]],
     "lib/srd/workshop-uses.ts#toUpperCase": [["display",2,"a workshop counter's shown name from its id's words, and a condition's initial in its card sentence"]],
     "lib/srd/workshop-uses.ts#str-list": [["key",6,"the uses a workshop feature may name: recharges, actions, effect kinds, damage types, conditions and saves (engine vocabulary)"]],
@@ -2986,7 +2987,7 @@
     "lib/workshop/record-events-kinds.ts#str-list": [["key",1,"record kinds"]],
     "lib/workshop/species-traits.ts#re-word": [["table-language",1,"meaning reader: \"resistance to ... damage\" and damage types read in a homebrew species' trait text (author text)"]],
     "lib/workshop/species-traits.ts#toLowerCase": [["table-language",1,"meaning reader: \"resistance to ... damage\" and damage types read in a homebrew species' trait text (author text)"]],
-    "lib/workshop/species-traits.ts#toUpperCase": [["display",1,"a capital letter"]],
+    "lib/workshop/species-traits.ts#toUpperCase": [["display",2,"a capital letter"]],
     "lib/workshop/spell-preview.ts#toUpperCase": [["display",3,"ability abbreviations shown"]],
     "lib/workshop/to-pack.ts#[a-z]": [["key",3,"world pack id format"]],
     "lib/workshop/to-pack.ts#str-eq": [["key",2,"lore categories"]],
