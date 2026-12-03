@@ -12,7 +12,7 @@ import type { Locale } from "@/lib/messages-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
 import { failureHolds } from "@/lib/srd/trap-specs";
-import type { Data } from "@/app/workshop/homebrew/draft";
+import { withHazardKind, type Data } from "@/app/workshop/homebrew/draft";
 
 // A hazard: a trap apply_hazard springs by name, a poison or a disease the
 // afflict tool lays on by name (src/lib/homebrew/hazard-data.ts). The blocks
@@ -225,7 +225,7 @@ export function HazardFields({ data, onChange }: Props) {
   const put = (patch: Mech) => onChange({ ...data, [kind]: tidy({ ...block, ...patch }) });
   return (
     <div className="space-y-3">
-      <SelectField label={t("What it is")} value={kind} options={KINDS.map((option) => ({ ...option, label: t(option.label) }))} onChange={(hazardKind) => onChange({ ...data, hazardKind })} className="w-48" />
+      <SelectField label={t("What it is")} value={kind} options={KINDS.map((option) => ({ ...option, label: t(option.label) }))} onChange={(hazardKind) => onChange(withHazardKind(data, hazardKind))} className="w-48" />
       <div key={kind} className="reveal space-y-3">
         {kind === "trap" ? <TrapBlock block={block} put={put} /> : null}
         {kind === "poison" ? <PoisonBlock block={block} put={put} /> : null}

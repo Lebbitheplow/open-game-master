@@ -182,4 +182,16 @@ await test("A workshop hazard under an SRD trap's, poison's or disease's name is
   assert.match((await response.json()).error, /SRD/);
 });
 
+await test("A new hazard switched to a poison or a disease saves with the values its form shows, with nothing picked again.", async () => {
+  const { blankDraft, withHazardKind } = await import("../src/app/workshop/homebrew/draft.ts");
+  const poison = withHazardKind(blankDraft("hazard").data, "poison");
+  poison.poison = { ...poison.poison, damage: "2d6" };
+  await brew("Grave Moss Tincture", poison);
+  const disease = withHazardKind(blankDraft("hazard").data, "disease");
+  disease.disease = { ...disease.disease, condition: "grey cough" };
+  await brew("Grey Cough", disease);
+  const back = withHazardKind(withHazardKind(poison, "trap"), "poison");
+  assert.equal(back.poison.damage, "2d6", "switching kinds back and forth dropped what was written");
+});
+
 finish();

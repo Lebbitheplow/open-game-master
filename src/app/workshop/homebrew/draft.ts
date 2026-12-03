@@ -76,6 +76,24 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
   }
 }
 
+// The block a hazard starts with when its kind is picked: what the editor
+// shows before anything is chosen (an injury poison at DC 10, a disease
+// caught on a DC 11 CON save with symptoms in 1d4 days). The fields showed
+// those values without storing them, so a new poison or disease was refused
+// on save until each was picked again (src/lib/homebrew/hazard-data.ts
+// requires them). A block already written is kept.
+const HAZARD_SEEDS: Record<string, Data> = {
+  trap: { kind: "mechanical", trigger: "", summary: "" },
+  poison: { type: "injury", dc: 10, summary: "" },
+  disease: { infect: { ability: "con", dc: 11 }, onset: { dice: "1d4", unit: "days" }, exhaustion: 0, summary: "" },
+};
+
+export function withHazardKind(data: Data, hazardKind: string): Data {
+  const held = data[hazardKind];
+  const seed = HAZARD_SEEDS[hazardKind];
+  return { ...data, hazardKind, ...(seed && !(held && typeof held === "object") ? { [hazardKind]: seed } : {}) };
+}
+
 // What the validator would say about this draft at this table. An item or a
 // spell the normalizer refuses is one finding: the refusal, verbatim.
 // `savedName`: the name the entry was saved under, when it already exists.
