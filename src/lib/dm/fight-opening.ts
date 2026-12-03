@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { BUILDING_SIDES, MAX_OPENINGS, holdsBuilding } from "@/lib/battlemap/building";
-import type { TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { fightLine, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
 
 // A fight's opening options, and the initiative ask, taken by every door that
 // opens a fight: the console's start_encounter, the AI's start_encounter and
@@ -83,7 +84,10 @@ export function preparedOpening(
   const rest = Object.fromEntries(Object.entries(asked).filter(([name]) => name !== "building" && name !== "scene"));
   return {
     args: {
-      enemies: roster,
+      // Each line read as a typed one is ("bandit as Raider", "goblin riding
+      // wolf", "Sludge Wraith cr 2"): sent whole, start_encounter took the
+      // shorthand the roster's form offers for part of the monster's name.
+      enemies: roster.map((row) => fightLine(row, (words) => Boolean(storedRace(words)))),
       summary: template.notes.split("\n")[0]?.slice(0, 200) || template.name,
       ...rest,
       ...(scene ? { scene } : {}),

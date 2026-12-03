@@ -228,4 +228,15 @@ await test("A prepared fight's reinforcement waves are costed as add_enemies wil
   world.close();
 });
 
+await test("A prepared fight's roster takes the shorthand Start a fight takes: a reskin's name, an invented foe's challenge rating.", async () => {
+  const { world } = await table();
+  const fight = prepare(world, "Toll road", [{ monster: "bandit as Toll Raider", count: 1 }, { monster: "Sludge Wraith cr 1/4", count: 1 }]);
+  const readout = templateDifficulty(world.campaign(), fight.enemies);
+  assert.equal(readout.unknownMonster, null, "the readout took the shorthand for a monster's name");
+  const out = await call(world, "run_prepared_encounter", { name: "Toll road" });
+  assert.equal(out.error, undefined, JSON.stringify(out));
+  assert.deepEqual(world.enemies().map((enemy) => enemy.displayName).sort(), ["Sludge Wraith", "Toll Raider"]);
+  world.close();
+});
+
 finish();

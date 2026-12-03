@@ -8,7 +8,8 @@ import { invokeEngine } from "@/lib/dm/invoke";
 import { getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
 import { applyTemplateExtras, applyTemplateMap } from "@/lib/dm/template-apply";
-import { rosterSummary, type TemplateEnemy, type TemplateExtras } from "@/lib/dm/encounter-template-logic";
+import { fightLine, rosterSummary, type TemplateEnemy, type TemplateExtras } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
 import type { FightArrival } from "@/lib/dm/fight-event-logic";
 import { preparedOpening, type OpeningOptions } from "@/lib/dm/fight-opening";
 
@@ -69,7 +70,9 @@ export function templateDifficulty(
   }
   const outcome = resolveEnemyRequests(
     campaign.gameSettings,
-    enemies.map((row) => ({ monster: row.monster, count: row.count })),
+    // Each line as start_encounter will read it ("bandit as Raider",
+    // "goblin riding wolf", "Sludge Wraith cr 2").
+    enemies.map((row) => fightLine(row, (words) => Boolean(storedRace(words)))),
     authors,
     // The table's cast, as start_encounter reads it: an NPC with a stat
     // block, a companion come back against the party (issue 503).

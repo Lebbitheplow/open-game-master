@@ -73,8 +73,9 @@ export function parseRoster(value: unknown): TemplateEnemy[] {
 // and a list (an agent's odm_dm_invoke) may also carry `returning`, a
 // creature's enemyId from an earlier fight (issue #667). The console used
 // to drop all three, so a human GM could not field an invented foe though
-// the refusal told them to pass a challenge rating. Templates keep to
-// parseRoster: a saved roster names monsters, and an enemyId goes stale.
+// the refusal told them to pass a challenge rating. A saved roster keeps its
+// lines as typed (parseRoster) and is read this way when it is costed and
+// deployed; an enemyId goes stale, so it never keeps one.
 //
 // A foe's look rides the same way, so the console fields the elf bandit the
 // AI GM can ("bandit race elf gender female x4", "race wood elf"). Never at
@@ -127,7 +128,7 @@ function raceIn(text: string, readsRace: RaceReader): { race: string; rest: stri
   return { race, rest: `${text.slice(0, found.index)} ${text.slice(end)}`.replace(/[\s,]+$/, "").replace(/\s+/g, " ").trim() };
 }
 
-function fightLine(row: TemplateEnemy, readsRace: RaceReader): FightRequest {
+export function fightLine(row: TemplateEnemy, readsRace: RaceReader): FightRequest {
   let monster = row.monster;
   const ridden = RIDING.exec(monster);
   const steered = ridden ? STEERED.exec(ridden[2].trim()) : null;
@@ -184,10 +185,16 @@ export function parseFightRoster(value: unknown, readsRace: RaceReader = () => f
           return parseFightRoster(entry, readsRace);
         }
         const row = (entry ?? {}) as Partial<FightRequest>;
-        const out: FightRequest = {
-          monster: String(row.monster ?? "").trim(),
-          count: Math.min(99, Math.max(1, Math.round(Number(row.count) || 1))),
-        };
+        // A prepared fight's roster line rides as an object ({ monster:
+        // "bandit as Raider", count }: fight-opening.ts), so its shorthand is
+        // read here as a typed line's is; before this its "cr 2", "riding
+        // wolf" and "as <name>" were taken for part of the monster's name,
+        // and the fight was refused as naming nobody. A field the object
+        // sends itself wins.
+        const out: FightRequest = fightLine(
+          { monster: String(row.monster ?? "").trim(), count: Math.min(99, Math.max(1, Math.round(Number(row.count) || 1))) },
+          readsRace,
+        );
         if (row.cr !== undefined && Number.isFinite(Number(row.cr))) {
           out.cr = Number(row.cr);
         }
