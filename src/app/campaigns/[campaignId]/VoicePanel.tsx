@@ -103,6 +103,12 @@ export function VoicePanel({
   // promise chain rather than an awaited helper so the state update plainly
   // happens in a callback rather than in the effect body.
   useEffect(() => {
+    // Side rooms live in the call itself (the route reads the live room), so
+    // with nobody on it there are none to fetch. Asked anyway, a table with
+    // voice switched off answered 403 on every load.
+    if (!roster?.length) {
+      return;
+    }
     let cancelled = false;
     fetch(`/api/campaigns/${campaignId}/voice/channels`)
       .then((response) => (response.ok ? response.json() : null))
