@@ -391,7 +391,8 @@ function withMechanicsOnly(kind: string, results: unknown[], params: { classSlug
   }
   if (kind === "archetypes") {
     return results.map((row) => {
-      const table = archetypeMechanicsOf(row as Row, String(params.classSlug ?? "").toLowerCase());
+      // A row of a search across classes says whose it is (archetype-start.ts).
+      const table = archetypeMechanicsOf(row as Row, String((row as { classSlug?: string }).classSlug ?? params.classSlug ?? "").toLowerCase());
       return table ? { ...(row as Row), table } : row;
     });
   }

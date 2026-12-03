@@ -3108,6 +3108,7 @@
     "lib/voice/transcript.ts#partial": [["parse",1,"transcript sentences and speaker ids"]],
     "lib/voice/transcript.ts#whole": [["parse",1,"transcript sentences and speaker ids"]],
     "lib/voice/turn-logic.ts#first": [["key",1,"the first raised hand"]],
+    "lib/workshop/archetype-start.ts#partial": [["key",3,"class ids and row slugs a search across classes is keyed by; none is a name"]],
     "lib/workshop/board-compile.ts#fallback": [["authoring",2,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"]],
     "lib/workshop/board-compile.ts#first": [["authoring",1,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits)"]],
     "lib/workshop/board-compile.ts#partial": [["authoring",2,"workshop authoring (boards, bundles, imports, catalogs, pickers, species traits); every site read"]],

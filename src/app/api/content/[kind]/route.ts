@@ -7,6 +7,7 @@ import { contentScopeFor, unadmittedNames } from "@/lib/content/scope";
 import { bundledItemRows, bundledSpellRows } from "@/lib/rulebook/catalog-rows";
 import { bundledGearRows } from "@/lib/workshop/bundled-gear-rows";
 import { bundledArchetypeRows, bundledBackgroundRows, bundledRaceRows, withMechanics } from "@/lib/workshop/catalog-mechanics";
+import { archetypesOfAnyClass } from "@/lib/workshop/archetype-start";
 import { hazardCatalog } from "@/lib/workshop/hazard-catalog";
 import {
   listArchetypes,
@@ -91,6 +92,7 @@ export async function GET(
     nearestFirst(rows as Array<{ name: string; aliases?: string[] }>, q, (row) => [row.name, ...(row.aliases ?? [])]);
 
   let results: unknown[];
+  let anyClass = false;
   switch (kind) {
     case "spells": {
       const levelRaw = Number.parseInt(url.searchParams.get("level") ?? "", 10);
@@ -199,7 +201,15 @@ export async function GET(
     }
     case "archetypes": {
       const classSlug = url.searchParams.get("class") ?? "";
-      results = classSlug ? listArchetypes(classSlug, base) : [];
+      // anyClass=1 (the workshop's "start from"): words typed find a
+      // subclass of any class, each row saying whose it is; with none typed
+      // the list is the chosen class's, as before (archetype-start.ts).
+      anyClass = url.searchParams.get("anyClass") === "1" && q.trim() !== "";
+      results = anyClass
+        ? archetypesOfAnyClass({ ...base, userIds: scope.userIds }, classSlug, !packInstalled && mechanics)
+        : classSlug
+          ? listArchetypes(classSlug, base)
+          : [];
       break;
     }
     case "monsters": {
@@ -239,7 +249,7 @@ export async function GET(
     if (kind === "races" && !packInstalled) {
       results = asOneList([...results, ...bundledRaceRows(q, results as Array<{ name: string }>)]);
     }
-    if (kind === "archetypes" && !packInstalled) {
+    if (kind === "archetypes" && !packInstalled && !anyClass) {
       results = asOneList([...results, ...bundledArchetypeRows(url.searchParams.get("class") ?? "", q, results as Array<{ name: string }>)]);
     }
     // The bundled classes, the SRD's and the settings', whole: a workshop
@@ -251,6 +261,6 @@ export async function GET(
   // A row the engine plays from mechanics it read and nobody checked says
   // so (issue #570).
   const classSlug = url.searchParams.get("class") ?? undefined;
-  results = results.map((row) => withBestEffort(kind, row, { classSlug }));
-  return Response.json({ results, packInstalled, unadmitted: unadmittedNames(scope, user.id, kind, q, url.searchParams.get("class") ?? "") });
+  results = results.map((row) => withBestEffort(kind, row, { classSlug: (row as { classSlug?: string }).classSlug ?? classSlug }));
+  return Response.json({ results, packInstalled, unadmitted: unadmittedNames(scope, user.id, kind, q, anyClass ? "" : (classSlug ?? "")) });
 }
