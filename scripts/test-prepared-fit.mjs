@@ -239,4 +239,17 @@ await test("A prepared fight's roster takes the shorthand Start a fight takes: a
   world.close();
 });
 
+await test("A prepared fight whose every creature starts hidden opens as their ambush, unless the door says who is caught off guard.", async () => {
+  const { preparedOpening } = await import("../src/lib/dm/fight-opening.ts");
+  const { world } = await table();
+  const fight = prepare(world, "Reed bed", [{ monster: "goblin", count: 2 }], false);
+  const all = { ...fight, extras: { ...fight.extras, hidden: [0, 1] } };
+  assert.equal(preparedOpening(all, all.enemies, {}).args.ambush, "enemies", "every goblin hidden and nobody lay in wait");
+  assert.equal(preparedOpening(all, all.enemies, { surprised: "none" }).args.ambush, undefined, "the door's word was overridden");
+  assert.equal(preparedOpening(all, all.enemies, { ambush: "party" }).args.ambush, "party");
+  const one = { ...fight, extras: { ...fight.extras, hidden: [1] } };
+  assert.equal(preparedOpening(one, one.enemies, {}).args.ambush, undefined, "one lurker made the whole side an ambush");
+  world.close();
+});
+
 finish();
