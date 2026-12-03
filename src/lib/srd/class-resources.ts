@@ -20,6 +20,7 @@ import { tableFeat } from "@/lib/srd/feat-effects";
 import { textKey } from "@/lib/language/text-logic";
 import { levelProficiencyBonus } from "@/lib/srd/proficiency";
 import { choiceIn, familyOf, isNamed } from "@/lib/srd/feature-names";
+import { isWorkshopClassId } from "@/lib/homebrew/class-data";
 
 export { isUnlimited, UNLIMITED_USES } from "@/lib/srd/resource-limits";
 
@@ -1157,7 +1158,15 @@ export function matchResource(term: string, catalog?: readonly string[]): Resour
   const named = (written: string) =>
     RESOURCE_DEFS.find((def) => fits(def) && isNamed(written, def.displayName)) ??
     RESOURCE_DEFS.find((def) => fits(def) && def.match.some((name) => isNamed(unquoted(written), unquoted(name))));
-  return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? null;
+  // A feature a workshop class or subclass borrowed keeps its name so the
+  // engine runs it (a homebrew warden's Indomitable): no class of the
+  // catalog grants it, so it is found by its whole name alone.
+  const workshop = catalog?.some(isWorkshopClassId) ?? false;
+  const borrowed = () =>
+    mine
+      ? RESOURCE_DEFS.find((def) => !fits(def) && whollyNamed(def, term) && (workshop || def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))))
+      : undefined;
+  return RESOURCE_DEFS.find((def) => textKey(def.id) === wanted) ?? named(term) ?? named(familyOf(term)) ?? borrowed() ?? null;
 }
 
 // The catalog a sheet's counters come from: its classes, for matchResource.
@@ -1183,6 +1192,12 @@ function resourceLevelFor(
   }
   const levelOf = (classId: string) =>
     classes.find((entry) => entry.id.toLowerCase() === classId.toLowerCase())?.level ?? 0;
+  // A feature borrowed by a class the counter was not written for scales by
+  // the class that granted it: a workshop warden 13 / fighter 2 has the
+  // warden's two Indomitable uses, not the fighter's one.
+  if (granting && def.grantedBy?.length && !grantedTo(def, granting) && levelOf(granting) > 0) {
+    return { level: levelOf(granting), classId: granting };
+  }
   for (const classId of def.classIds ?? []) {
     const held = levelOf(classId);
     if (held > 0) {
@@ -1202,6 +1217,40 @@ function resourceLevelFor(
 // upgrade line adds to the name of the feature it upgrades.
 const withoutUses = (name: string) => name.replace(/\s*\((?:\d+|[a-z]+) uses?\)\s*$/i, "");
 
+const grantedTo = (def: ResourceDef, classId: string) =>
+  Boolean(def.grantedBy?.some((granting) => granting.toLowerCase() === classId.toLowerCase()));
+
+// A feature named exactly as this counter's, by its whole name.
+const whollyNamed = (def: ResourceDef, name: string) =>
+  def.match.some((fragment) => textKey(fragment) === textKey(name) || textKey(fragment) === textKey(withoutUses(name)));
+
+// A feature another class's counter belongs to, borrowed under its own name:
+// the workshop's class and subclass editors promise "a borrowed feature keeps
+// its name so the engine runs it", but a counter written for the fighter
+// refused an Indomitable granted by a workshop class, or by a workshop
+// subclass of the barbarian, so it had no counter, no card and no
+// use_resource. Borrowed means named whole as the counter is, by a workshop
+// class, or, for an SRD class's counter, by a class none of whose own
+// counters answers to that name. A genre class's counter is held to its
+// class: its names are ones published classes also use for features of
+// their own (a ranger's Vanish is not the grifter's). No bundled class or
+// subclass holds an SRD class's counter name as its own feature
+// (scripts/test-workshop-classes.mjs walks them).
+const SRD_CLASSES = new Set(["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]);
+function borrowedBy(def: ResourceDef, feature: { name: string; classId?: string }): boolean {
+  if (!feature.classId || !whollyNamed(def, feature.name)) {
+    return false;
+  }
+  if (isWorkshopClassId(feature.classId)) {
+    return true;
+  }
+  const own = feature.classId;
+  return (
+    Boolean(def.grantedBy?.every((classId) => SRD_CLASSES.has(classId))) &&
+    !RESOURCE_DEFS.some((other) => other !== def && grantedTo(other, own) && whollyNamed(other, feature.name))
+  );
+}
+
 // Whether a feature on a sheet is the one this counter belongs to: the name
 // matches (exactly for the defs that ask for it, else whole after a
 // "Prefix:" or with a bracket note, src/lib/srd/feature-names.ts), and the
@@ -1219,11 +1268,8 @@ function featureHolds(def: ResourceDef, feature: { name: string; classId?: strin
   if (feature.source === "race" && def.id.startsWith("sub_")) {
     return false;
   }
-  if (def.grantedBy?.length && feature.classId) {
-    const granting = feature.classId.toLowerCase();
-    if (!def.grantedBy.some((classId) => classId.toLowerCase() === granting)) {
-      return false;
-    }
+  if (def.grantedBy?.length && feature.classId && !grantedTo(def, feature.classId) && !borrowedBy(def, feature)) {
+    return false;
   }
   const name = textKey(feature.name);
   return def.match.some((fragment) => {

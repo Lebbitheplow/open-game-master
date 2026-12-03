@@ -2810,7 +2810,7 @@
     "lib/srd/class-resources.ts#normalizer": [["key",1,"the engine's own \"<counter> recovering\" marker"]],
     "lib/srd/class-resources.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/srd/class-resources.ts#partial": [["key",4,"ODM's own counter ids made from a spell (racial_, free_cast_, invocation_), read by their prefix"],["identity",2,"a resource by id then display name, features by whole name (an uses note stripped); a counter's granting class against the sheet's classes, both class ids"],["parse",2,"ODM's own counter guidance read for the turn cost it names (statedAction, bundled data)"],["key",1,"the invocation counter id prefix"]],
-    "lib/srd/class-resources.ts#whole": [["identity",5,"a resource by id then display name, features by whole name (an uses note stripped)"]],
+    "lib/srd/class-resources.ts#whole": [["identity",7,"a resource by id then display name, features by whole name (an uses note stripped)"]],
     "lib/srd/class-roles.ts#partial": [["key",1,"a class row's English armor field"]],
     "lib/srd/class-spell-grants.ts#first": [["key",1,"the first off-list pick a refusal names (no text names a record)"]],
     "lib/srd/class-spell-grants.ts#whole": [["identity",1,"spells by whole name"]],

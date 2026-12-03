@@ -2616,7 +2616,7 @@
     "lib/srd/class-resources.ts#[a-z]": [["display",1,"an SRD spell name title-cased"],["english-source",1,"the use count the builder writes on a feature name (\"(3 uses)\")"],["key",1,"a racial counter id's spell slug"],["display",1,"an SRD spell name title-cased"]],
     "lib/srd/class-resources.ts#re-word": [["key",2,"resource formula tokens"],["english-source",2,"the use count the builder writes on a feature name (\"(3 uses)\")"],["key",1,"a subclass counter's id prefix (sub_) dropped for its shown name"],["key",1,"ODM's own counter id prefixes (racial_, free_cast_, invocation_)"],["key",3,"ODM's own ids and words (engine vocabulary)"]],
     "lib/srd/class-resources.ts#str-eq": [["key",3,"formula tokens and class ids"],["key",1,"a feature's source, the sheet schema's enum"],["key",1,"a feature's source, the sheet schema's enum"]],
-    "lib/srd/class-resources.ts#str-list": [["english-source",3,"reference: SRD feature names and ODM's resource rows (bundled data)"],["key",1,"class ids"],["key",1,"the documented variant keys (fear, charm)"]],
+    "lib/srd/class-resources.ts#str-list": [["english-source",3,"reference: SRD feature names and ODM's resource rows (bundled data)"],["key",2,"class ids"],["key",1,"the documented variant keys (fear, charm)"]],
     "lib/srd/class-resources.ts#toLowerCase": [["key",8,"class ids"]],
     "lib/srd/class-resources.ts#toUpperCase": [["display",2,"an SRD spell name title-cased"],["display",1,"a counter's id capitalised as its shown name"]],
     "lib/srd/class-roles.ts#re-word": [["english-source",1,"class rows and ODM's role labels (bundled data)"]],
