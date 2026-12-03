@@ -41,7 +41,7 @@ const withDice = async (faces, run) => {
   }
 };
 
-await brew("Scything Blade", {
+const blade = await brew("Scything Blade", {
   desc: "A blade swings out of the wall.",
   hazardKind: "trap",
   trap: { kind: "mechanical", trigger: "a loose flagstone", spot: { dc: 14, skill: "perception" }, save: { ability: "dex", dc: 14, halfOnSave: true }, damage: { dice: "3d10", type: "slashing" }, summary: "DC 14 Dexterity save, 3d10 slashing, half on a success." },
@@ -192,6 +192,25 @@ await test("A new hazard switched to a poison or a disease saves with the values
   await brew("Grey Cough", disease);
   const back = withHazardKind(withHazardKind(poison, "trap"), "poison");
   assert.equal(back.poison.damage, "2d6", "switching kinds back and forth dropped what was written");
+});
+
+await test("A workshop trap renamed after it was set on a board is still the trap on that square, under its new name.", async () => {
+  const { updateHomebrewCarried } = await import("../src/lib/db/homebrew-rename.ts");
+  const { getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
+  const { trapAt } = await import("../src/lib/srd/table-hazards.ts");
+  await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const map = () => getBattleMapForEncounter(world.encounter().id);
+  const open = map().terrain.split("").findIndex((tile, cell) => tile === "." && cell > map().width);
+  const at = { fromX: open % map().width, fromY: Math.floor(open / map().width) };
+  const placed = await world.invoke("apply_hazard", { type: "trap", trap: "Scything Blade", place: true, ...at });
+  assert.equal(placed.ok, true, placed.error ?? placed.result?.error);
+  const { forgetTableHazards } = await import("../src/lib/db/table-hazards.ts");
+  // As the Homebrew route saves it: the rename, then the table's hazards read again.
+  updateHomebrewCarried(world.owner.id, blade.id, { name: "Reaping Blade" });
+  forgetTableHazards();
+  const zones = map().spellZones.filter((zone) => /blade/i.test(zone.spell));
+  assert.deepEqual(zones.map((zone) => zone.spell), ["Reaping Blade"], "the set trap still names the old trap");
+  assert.ok(trapAt(zones[0].spell, world.campaignId), "the set trap's name finds no trap");
 });
 
 finish();
