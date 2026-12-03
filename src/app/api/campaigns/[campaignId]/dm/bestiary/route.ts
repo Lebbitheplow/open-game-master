@@ -60,6 +60,8 @@ export async function GET(
         slug: entry.slug,
         name: entry.name,
         source: entry.source,
+        // The book it is from, for its row: two books' goblins are two blocks.
+        ...(entry.document ? { document: entry.document } : {}),
         // What it uses that this game does not play, and whether its block
         // is the reader's unchecked best effort, for its labels.
         ...(entry.needs?.length ? { needs: entry.needs } : {}),

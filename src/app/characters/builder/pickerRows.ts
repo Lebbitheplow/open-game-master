@@ -25,3 +25,15 @@ export function uniqueByName<T extends { name: string; kind?: string }>(rows: T[
   }
   return order.map((key) => kept.get(key)!);
 }
+
+// The book a catalog row is from, by its title, for the line a picker prints
+// under it (src/components/ui/BookLine.tsx): the pack's own title for the
+// row's document, "SRD 5.1" for a row of the bundled book or the builder's
+// own tables, which carry none. Empty for a table's homebrew (the picker
+// says that in the reader's language) and for a row that names no book.
+export function bookTitle(entry: { source?: string; document?: string }): string {
+  if (entry.source === "homebrew") {
+    return "";
+  }
+  return entry.document || (entry.source === "srd" || entry.source === "bundled" ? "SRD 5.1" : "");
+}

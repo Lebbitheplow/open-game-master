@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MonsterTile, ui } from "@/lib/ui";
+import { BookLine } from "@/components/ui/BookLine";
 import { Select } from "@/components/ui/Select";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Field } from "@/app/workshop/kit";
@@ -143,6 +144,7 @@ export function MonsterBuildControls({
               />
               {contentName("monsters", { slug: entry.slug, name: entry.name }, locale)}{" "}
               <span className="text-stone-600">{t("CR {cr}", { cr: crLabel(entry.cr) })}</span>
+              <BookLine entry={entry} />
               {/* Built on rules this game does not play: copy it to change
                   that part (issue #570). */}
               {entry.needs?.length ? <span className="text-orange-300/90">{needsLabel(entry.needs)}</span> : null}

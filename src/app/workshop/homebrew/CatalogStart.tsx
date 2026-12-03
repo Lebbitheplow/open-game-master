@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { BookLine } from "@/components/ui/BookLine";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Select } from "@/components/ui/Select";
 import { homebrewIcon } from "@/app/workshop/homebrew/HomebrewIcon";
@@ -128,9 +129,7 @@ export function CatalogStart({
                 <span className="flex shrink-0 flex-col items-end text-[11px] text-stone-500">
                   <span>{entry.level !== undefined ? t("level {level}", { level: entry.level }) : entry.rarity || entry.kind || ""}</span>
                   {/* Where the row is from, so a pack's version and the SRD's are told apart. */}
-                  <span className="text-[10px] text-stone-600">
-                    {entry.source === "homebrew" ? t("your homebrew") : entry.document || (entry.source === "srd" || entry.source === "bundled" ? "SRD 5.1" : "")}
-                  </span>
+                  <BookLine entry={entry} className="text-[10px] text-stone-600" />
                 </span>
               </button>
               <InfoButton

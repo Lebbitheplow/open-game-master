@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Loader2, Search } from "lucide-react";
+import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeContentEntry, spellSummary } from "@/lib/help";
@@ -95,10 +96,13 @@ export function ContentPick({
                   setQuery("");
                   setOpen(false);
                 }}
-                className="flex grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
+                className="flex min-w-0 grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
               >
-                <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
-                <span className="text-[11px] text-stone-500">
+                <span className="flex min-w-0 flex-col">
+                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
+                  <BookLine entry={entry} className="truncate text-[11px]" />
+                </span>
+                <span className="shrink-0 text-[11px] text-stone-500">
                   {entry.level !== undefined ? `level ${entry.level}` : entry.rarity || entry.kind || ""}
                 </span>
               </button>
