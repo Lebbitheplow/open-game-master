@@ -13,7 +13,9 @@
 // already making; Artisan's Blessing is an hour-long ritual.
 //
 // Pure: no imports beyond types and the name compares.
-import type { ResourceAction } from "@/lib/srd/class-resources";
+import { statedAction, type ResourceAction } from "@/lib/srd/class-resources";
+import { workshopFeatureText } from "@/lib/srd/workshop-uses";
+import { browserSubclassExtras } from "@/lib/srd/subclass-tables";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed } from "@/lib/srd/feature-names";
@@ -146,12 +148,33 @@ export function optionCost(
 
 export type HeldOption = { name: string; cost: ResourceAction | "ritual" };
 
-const costOf = (table: Array<[string, Cost]>, name: string): ResourceAction | "ritual" => {
-  const cost = table.find(([option]) => isNamed(name, option))?.[1] ?? "action";
+// `words`: the option's own text, for one the table does not list (a
+// workshop subclass's "Channel Divinity: Storm Call"), whose cost its words
+// state ("As a bonus action, ..."): every option the table did not list cost
+// an action, whatever it said.
+const costOf = (table: Array<[string, Cost]>, name: string, words?: string | null): ResourceAction | "ritual" => {
+  const cost = table.find(([option]) => isNamed(name, option))?.[1] ?? (words ? statedAction(words) : undefined) ?? "action";
   return cost === "use_reaction" ? "reaction" : cost === "on_swing" ? "none" : cost;
 };
 
-type OptionSheet = { features: Array<{ name: string }>; class?: string; classes?: Array<{ id: string }> };
+type OptionSheet = { features: Array<{ name: string }>; class?: string; classes?: Array<{ id: string }>; campaignId?: string };
+
+// A workshop class's or subclass's feature's words: the server's from the
+// table's entries, the browser's from the workshop subclasses the campaign
+// sent it (src/lib/srd/subclass-tables.ts).
+function workshopWords(sheet: OptionSheet, feature: string): string | null {
+  const served = workshopFeatureText(sheet.campaignId, feature);
+  if (served) return served;
+  const wanted = textKey(feature);
+  for (const subclasses of Object.values(browserSubclassExtras())) {
+    for (const subclass of subclasses) {
+      if (subclass.source !== "homebrew") continue;
+      const row = Object.values(subclass.levels).flat().find((entry) => textKey(entry.n) === wanted);
+      if (row?.d) return row.d;
+    }
+  }
+  return null;
+}
 
 // The Channel Divinity options the sheet holds: its "Channel Divinity: ..."
 // features, with a cleric's Turn Undead.
@@ -161,7 +184,7 @@ export function channelOptions(sheet: OptionSheet): HeldOption[] {
     .filter((name): name is string => Boolean(name));
   const cleric = textKey(sheet.class ?? "") === "cleric" || (sheet.classes ?? []).some((entry) => textKey(entry.id) === "cleric");
   const all = cleric && !named.some((name) => isNamed(name, "Turn Undead")) ? ["Turn Undead", ...named] : named;
-  return [...new Set(all)].map((name) => ({ name, cost: costOf(CHANNEL_DIVINITY, name) }));
+  return [...new Set(all)].map((name) => ({ name, cost: costOf(CHANNEL_DIVINITY, name, workshopWords(sheet, `Channel Divinity: ${name}`)) }));
 }
 
 // An option with a counter of its own (Telekinetic Movement: "free once per

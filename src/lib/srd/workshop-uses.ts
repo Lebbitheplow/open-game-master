@@ -224,3 +224,19 @@ export function workshopUseOf(campaignId: string | null | undefined, featureName
   if (!table.size) return null;
   return table.get(textKey(featureName)) ?? table.get(textKey(featureName.replace(/\s*\([^()]*\)\s*$/, ""))) ?? null;
 }
+
+// ---- the table's workshop class and subclass features' words ----
+
+// What a workshop class's or subclass's feature says, by its lower-case
+// name, for a rule read from the words (a Channel Divinity option's turn
+// cost): registered by the server from the same entries
+// (src/lib/db/table-uses.ts).
+let textReader: ((campaignId: string) => ReadonlyMap<string, string>) | null = null;
+
+export function registerWorkshopTextReader(reader: (campaignId: string) => ReadonlyMap<string, string>): void {
+  textReader = reader;
+}
+
+export function workshopFeatureText(campaignId: string | null | undefined, featureName: string): string | null {
+  return campaignId && textReader ? (textReader(campaignId).get(textKey(featureName)) ?? null) : null;
+}

@@ -25,6 +25,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
     "lib/srd/workshop-uses.ts#toLowerCase": [["key",1,"a dice expression as stored (\"1d8+2\"), the engine's own format"]],
     "lib/srd/workshop-uses.ts#toUpperCase": [["display",2,"a workshop counter's shown name from its id's words, and a condition's initial in its card sentence"]],

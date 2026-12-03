@@ -13,7 +13,7 @@ import { textKey } from "@/lib/language/text-logic";
 // (table-feats.ts forgetTableFeats).
 
 const TTL_MS = 60_000;
-const cache = new Map<string, { at: number; uses: ReadonlyMap<string, WorkshopUse> }>();
+const cache = new Map<string, { at: number; uses: ReadonlyMap<string, WorkshopUse>; texts: ReadonlyMap<string, string> }>();
 
 type Row = { kind: string; name: string; data_json: string };
 
@@ -45,12 +45,35 @@ function usesOfEntry(row: Row): Array<[string, unknown]> {
   }
 }
 
+// A workshop class's and subclass's feature rows, name and words.
+function rowsOfEntry(row: Row): Array<[string, string]> {
+  if (row.kind !== "class" && row.kind !== "archetype") return [];
+  try {
+    const data = JSON.parse(row.data_json) as { levels?: Record<string, unknown> };
+    return Object.values(data.levels ?? {}).flatMap((rows) =>
+      Array.isArray(rows) ? rows.map((feature) => [String((feature as { n?: unknown })?.n ?? ""), String((feature as { d?: unknown })?.d ?? "")] as [string, string]) : [],
+    );
+  } catch {
+    return [];
+  }
+}
+
 export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, WorkshopUse> {
+  return tableFeaturesFrom(db, campaignId).uses;
+}
+
+// The words of the table's workshop class and subclass features, by name.
+export function tableFeatureTextsFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, string> {
+  return tableFeaturesFrom(db, campaignId).texts;
+}
+
+function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
   const held = cache.get(campaignId);
   if (held && Date.now() - held.at < TTL_MS) {
-    return held.uses;
+    return held;
   }
   const uses = new Map<string, WorkshopUse>();
+  const texts = new Map<string, string>();
   const campaign = db
     .prepare(`SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`)
     .get(campaignId) as { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null } | undefined;
@@ -67,11 +90,16 @@ export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyM
           const use = key && !uses.has(key) ? checkWorkshopUse(raw) : null;
           if (use) uses.set(key, use);
         }
+        for (const [name, words] of rowsOfEntry(row)) {
+          const key = textKey(name);
+          if (key && words && !texts.has(key)) texts.set(key, words);
+        }
       }
     }
   }
-  cache.set(campaignId, { at: Date.now(), uses });
-  return uses;
+  const made = { at: Date.now(), uses, texts };
+  cache.set(campaignId, made);
+  return made;
 }
 
 export function forgetTableUses(): void {

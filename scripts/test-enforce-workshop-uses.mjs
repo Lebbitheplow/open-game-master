@@ -111,5 +111,20 @@ await test("A workshop class feature, a subclass feature and a feat with uses ea
   assert.deepEqual(populateResources([{ name: "Ashen Ward" }], 3, {}, undefined, undefined, ["Field Medic"], "another-table"), {});
 });
 
+// A Channel Divinity option the cost table does not list (a workshop
+// subclass's own) cost an action whatever its words said.
+await test("A workshop subclass's Channel Divinity option costs the turn its words state.", async () => {
+  const { channelOptions } = await import("../src/lib/dm/option-costs.ts");
+  await brew("archetype", "Storm Domain", {
+    desc: "",
+    classSlug: "cleric",
+    levels: { 2: [{ n: "Channel Divinity: Storm Call", d: "As a bonus action, you present your holy symbol and lightning answers." }, { n: "Channel Divinity: Thunder Rite", d: "You call the storm down on your foes." }] },
+  });
+  const priest = world.addHero({ name: "Oswin", class: "cleric", level: 2 });
+  world.patch(priest.id, { features: [...world.sheet(priest.id).features, { name: "Channel Divinity: Storm Call", source: "class", classId: "cleric" }, { name: "Channel Divinity: Thunder Rite", source: "class", classId: "cleric" }] });
+  const costs = Object.fromEntries(channelOptions(world.sheet(priest.id)).map((option) => [option.name, option.cost]));
+  assert.deepEqual([costs["Storm Call"], costs["Thunder Rite"], costs["Turn Undead"]], ["bonus", "action", "action"], JSON.stringify(costs));
+});
+
 world.close();
 finish();
