@@ -1975,10 +1975,13 @@ function dmMutation(
         // Multiclass: the spell joins a caster entry with allowance headroom
         // at ITS class level (the first that has room); the legacy fields
         // stay the union mirror.
-        const packRow = searchSpells({ q: spell, userId: sheet.userId, limit: 10 }).find((entry) =>
+        // The table's spells, as the facts above read them: a cantrip the DM
+        // wrote was looked up among the player's own homebrew, found
+        // nothing, and was filed as a levelled spell against the allowance.
+        const packRow = searchSpells({ q: spell, userIds: spellAuthorsFor(campaign), limit: 10 }).find((entry) =>
           spellNameMatches(entry, spell),
         );
-        const spellLevel = packRow?.level;
+        const spellLevel = facts?.level ?? packRow?.level;
         const casters = sheet.spellcasting.casters ?? [];
         // Cantrips have their own list and never touch the spell allowance.
         if (spellLevel === 0 || (spellLevel === undefined && isCantripName(spell))) {

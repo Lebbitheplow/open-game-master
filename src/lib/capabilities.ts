@@ -432,6 +432,11 @@ export const SERVER_FEATURES = {
   // eating or using it does, in the potions' words the engine runs. An
   // older host drops it unread, so the field stays hidden there.
   itemWhenUsed: true,
+  // A workshop spell's area shape (spell block `areaShape`), which lays its
+  // blast's template on the card and the board. An older host's spell schema
+  // strips it unread, so the picker stays hidden there rather than lose the
+  // shape the author chose on save.
+  spellAreaShape: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

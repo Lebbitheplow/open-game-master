@@ -23,6 +23,7 @@ import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { boardCatchesCast } from "@/lib/dm/area-casting";
 import { summonSpellFor } from "@/lib/srd/summon-spells";
 import { isFindFamiliar } from "@/lib/srd/familiar-forms";
+import { describeCastingTime } from "@/lib/srd/spell-facts";
 import type { DirectContext, MessageIntent } from "@/lib/dm/intent-logic";
 
 export function directContextFor(campaignId: string, intent: MessageIntent, authors: string[], characterId: string): DirectContext {
@@ -60,7 +61,7 @@ export function directContextFor(campaignId: string, intent: MessageIntent, auth
   // Another item holds it as a ring does, unless its text makes it an action
   // (item-use.ts, hand-items.ts itemCastHeld).
   const fromItem = wearer && !ring && cast && facts ? itemCastRows(wearer).find((row) => linesNamed([row.item], intent.item ?? "").length && textKey(row.entry.spell) === textKey(cast)) : null;
-  const itemHolds = Boolean(fromItem && facts && itemCastHeld(fromItem, { castingTime: String(facts.castingTime) }));
+  const itemHolds = Boolean(fromItem && facts && itemCastHeld(fromItem, { castingTime: describeCastingTime(facts.castingTime) }));
   const ringBegins = Boolean(wearer && (ring || itemHolds) && cast && !completedCastingOf(wearer, cast));
   // An item that casts at once begins nothing for a summoning that names no
   // creature: the credit would go, and no creature would come.

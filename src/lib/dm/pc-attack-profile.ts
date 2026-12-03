@@ -14,7 +14,7 @@ import { brawlerUnarmed } from "@/lib/srd/feat-combat";
 import { getMounts } from "@/lib/db/mounts";
 import { isValidExpression } from "@/lib/dice";
 import { acBreakdownFor, computeSheetDerived, spellAbilityFor, spellAttackFor, type SheetDerived, castsSpells } from "@/lib/srd";
-import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
+import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor, storedSpellAttack } from "@/lib/content";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
 import { isMeleeSpellAttack } from "@/lib/dm/spell-attack-riders";
@@ -241,9 +241,12 @@ export function buildAttackProfile(
     // The content pack knows what this spell rolls at this level, including
     // cantrip scaling the model routinely forgets. Its answer wins; the
     // model's dice are the fallback for spells that do not parse.
+    // The table's authors, as every other cast path reads them: a spell the
+    // DM wrote was looked up among the player's own homebrew, found nothing,
+    // and the Hand's card (which sends no dice) was refused.
     const scaled = spellDamageFor({
       spell: spellName,
-      userId: sheet.userId,
+      userIds: sheetSpellAuthors(sheet),
       casterLevel: sheet.level,
     });
     // A spell attack that deals no damage (Ray of Enfeeblement) rolls none.
@@ -297,7 +300,11 @@ export function buildAttackProfile(
     // A melee spell attack (a touch) is a melee attack: it reaches only the
     // creature beside the caster, and the rules for ranged attacks do not
     // apply to it.
-    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range.kind);
+    // Only a workshop spell's own stored block says "melee (touch)", as the
+    // Hand's card reads it (fact.mech): the resolved block may be the spell
+    // a copy runs as, or one parsed from words, and the two disagreed.
+    const storedAttack = facts?.homebrew ? storedSpellAttack(spellName, sheetSpellAuthors(sheet)) : undefined;
+    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), facts?.range.kind, storedAttack, facts?.range.kind === "feet" ? facts.range.feet : undefined);
     // The spell's row, where the content knows the spell, named as it was
     // cast: a spell answers to more names than its row's own (the bundled
     // data keeps "Acid Arrow" as "Melf's Acid Arrow", a content pack the

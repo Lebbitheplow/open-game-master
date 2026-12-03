@@ -7,8 +7,9 @@ import { CheckField, NumberField, SelectField, TextField, ToggleChips } from "@/
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { CONDITION_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { AdvancedBlock, AuraGroup, BuffGroup, HealGroup, PoolGroup, RidersGroup } from "@/app/workshop/homebrew/SpellMechMore";
-import { ABILITY_OPTIONS, MechGroup, clean, list, num, sub, type Mech, type MechProps } from "@/app/workshop/homebrew/MechGroup";
+import { ABILITY_OPTIONS, MechGroup, clean, list, namedOrNone, num, sub, type Mech, type MechProps } from "@/app/workshop/homebrew/MechGroup";
 import { useT, useTp } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The engine's whole block for a spell (src/lib/srd/spell-mech-types.ts), as
 // groups a DM opens when the spell needs them: who it reaches, what it rolls,
@@ -34,12 +35,13 @@ const CREATURE_WORDS = CREATURE_TYPES.map((type) => type as string);
 
 function ReachGroup({ mech, setMech }: MechProps) {
   const t = useT();
+  const offersShape = hostOffers(useCapabilities(), "spellAreaShape");
   const tp = useTp();
   const targets = sub(mech.targets);
-  const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
+  const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.areaShape || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
   const summary = [
     mech.attack ? t("{attack} spell attack", { attack: String(mech.attack) }) : "",
-    mech.area ? t("area {feet}", { feet: num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : "" }) : "",
+    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : ""}${mech.areaShape ? ` ${String(mech.areaShape)}` : ""}`.trim() }) : "",
     targets.count ? tp("{count} target", "{count} targets", { count: num(targets.count) as number }) : "",
     mech.repeat ? t("again as {repeat}", { repeat: String(mech.repeat) }) : "",
   ].filter(Boolean).join(", ");
@@ -54,6 +56,23 @@ function ReachGroup({ mech, setMech }: MechProps) {
         <CheckField label={t("Fills an area")} checked={mech.area === true} onChange={(area) => setMech({ area: area || undefined })} />
       </div>
       <NumberField label={t("Area size (feet)")} value={mech.areaFeet === undefined ? "" : num(mech.areaFeet)} min={0} max={5280} step={5} onChange={(areaFeet) => setMech({ areaFeet: areaFeet === "" ? undefined : areaFeet })} hint={t("Radius, cube side, or cone/line length.")} />
+      {/* Only an area has a shape, and an older host would drop it on save. */}
+      {mech.area === true && offersShape ? (
+        <SelectField
+          label={t("Area shape")}
+          value={String(mech.areaShape ?? "")}
+          options={[
+            { value: "", label: t("from the description") },
+            { value: "sphere", label: t("sphere") },
+            { value: "cube", label: t("cube") },
+            { value: "cone", label: t("cone, from the caster") },
+            { value: "line", label: t("line, from the caster") },
+            { value: "cylinder", label: t("cylinder") },
+          ]}
+          onChange={(areaShape) => setMech({ areaShape: areaShape || undefined })}
+          hint={t("With the size, lays the area on the board and on the card.")}
+        />
+      ) : null}
       <SelectField
         label={t("Again while concentrating")}
         value={String(mech.repeat ?? "")}
@@ -78,6 +97,7 @@ function DamageGroup({ mech, setMech }: MechProps) {
   const dice = sub(mech.dice);
   const darts = sub(mech.darts);
   const attacks = sub(mech.attacks);
+  const cantrip = num(mech.level, 1) === 0;
   const has = Boolean(mech.damageType || mech.secondType || mech.dice || mech.darts || mech.attacks || mech.noDamage);
   const summary = mech.noDamage
     ? t("no damage")
@@ -89,8 +109,13 @@ function DamageGroup({ mech, setMech }: MechProps) {
       <div className="col-span-2 flex items-end pb-1">
         <CheckField label={t("Deals no damage, whatever dice the text mentions")} checked={mech.noDamage === true} onChange={(noDamage) => setMech({ noDamage: noDamage || undefined })} />
       </div>
-      <TextField label={t("Dice")} value={String(dice.base ?? "")} onChange={(base) => setMech({ dice: base ? clean({ ...dice, base, baseLevel: num(dice.baseLevel, num(mech.level, 1)) }) : undefined })} placeholder="8d6" maxLength={40} hint={t("Leave empty to read them from the description.")} />
-      <TextField label={t("Per slot level above")} value={String(dice.perSlotLevel ?? "")} onChange={(perSlotLevel) => setMech({ dice: dice.base ? clean({ ...dice, perSlotLevel: perSlotLevel || undefined }) : undefined })} placeholder="1d6" maxLength={40} />
+      {/* The dice count up from the spell's own level, whatever it was when
+          they were typed (the save rebases them too, gear.ts atSpellLevel). A
+          cantrip spends no slot: its dice grow with the caster's level. */}
+      <TextField label={t("Dice")} value={String(dice.base ?? "")} onChange={(base) => setMech({ dice: base ? clean({ ...dice, base, baseLevel: num(mech.level, 1) }) : undefined })} placeholder="8d6" maxLength={40} hint={cantrip ? t("Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.") : t("Leave empty to read them from the description.")} />
+      {cantrip ? null : (
+        <TextField label={t("Per slot level above")} value={String(dice.perSlotLevel ?? "")} onChange={(perSlotLevel) => setMech({ dice: dice.base ? clean({ ...dice, baseLevel: num(mech.level, 1), perSlotLevel: perSlotLevel || undefined }) : undefined })} placeholder="1d6" maxLength={40} />
+      )}
       <NumberField label={t("Darts")} value={darts.count === undefined ? "" : num(darts.count)} min={1} max={20} onChange={(count) => setMech({ darts: count === "" ? undefined : clean({ perSlotLevel: 1, each: "1d4+1", ...darts, count }) })} hint={t("Magic Missile: hits without a roll.")} />
       {darts.count !== undefined ? (
         <TextField label={t("Each dart")} value={String(darts.each ?? "")} onChange={(each) => setMech({ darts: clean({ ...darts, each }) })} maxLength={40} />
@@ -109,7 +134,7 @@ function ConditionGroup({ mech, setMech }: MechProps) {
   const t = useT();
   const tp = useTp();
   const condition = sub(mech.condition);
-  const set = (patch: Mech) => setMech({ condition: condition.name || patch.name ? clean({ ...condition, ...patch }) : undefined });
+  const set = (patch: Mech) => setMech({ condition: namedOrNone(condition, patch) });
   const escape = list(condition.escape);
   const summary = condition.name
     ? [String(condition.name), condition.rounds ? tp("{count} round", "{count} rounds", { count: num(condition.rounds) as number }) : "", condition.saveEnds ? t("save ends") : "", escape.length ? t("escape {list}", { list: escape.join("/").toUpperCase() }) : ""].filter(Boolean).join(", ")

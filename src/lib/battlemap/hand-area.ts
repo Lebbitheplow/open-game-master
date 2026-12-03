@@ -20,7 +20,8 @@
 import { translate } from "@/lib/messages-logic";
 import { layZone, type ZoneLayout, type ZoneMap } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed, type ZoneShape, type ZoneTone } from "@/lib/battlemap/zones-spells";
-import { blastPickOf, blastShape, blastSummary, blastTemplate, type AreaShape } from "@/lib/battlemap/area-shape";
+import { authoredAreaShape, blastPickOf, blastShape, blastSummary, blastTemplate, runsAsAreaShape, type AreaShape } from "@/lib/battlemap/area-shape";
+import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { templateTiles } from "@/lib/battlemap/template";
 import type { XY } from "@/lib/battlemap/types";
 
@@ -89,11 +90,14 @@ export function blastAreaFor(
   text: { desc?: string; range?: string },
   slotLevel: number | null = null,
   damageType = "",
+  // A workshop spell's own block, whose shape the DM picked (spellAreaShape
+  // reads it first too, so the card and the engine lay one template).
+  mech?: Pick<SpellMech, "area" | "areaShape" | "areaFeet">,
 ): HandArea | null {
   if (zoneRowFor(named)) return null;
   const spell = typeof named === "string" ? named : named.spell;
   const runsAs = typeof named === "string" ? undefined : named.runsAs;
-  const blast = blastShape(runsAs ?? spell, runsAs ? undefined : text) ?? (runsAs ? blastShape(spell, text) : null);
+  const blast = authoredAreaShape(mech, text.range) ?? (runsAs ? runsAsAreaShape(runsAs, mech, text) : blastShape(spell, text)) ?? (runsAs ? blastShape(spell, text) : null);
   if (!blast) return null;
   const shape: ZoneShape = blast.shape === "cube" ? "cube" : blast.shape === "cone" || blast.shape === "line" ? "line" : "sphere";
   return {

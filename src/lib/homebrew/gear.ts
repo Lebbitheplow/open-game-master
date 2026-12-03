@@ -11,7 +11,7 @@ import { GEAR_LIMITS, normalizeItemData, type HomebrewData, type Outcome } from 
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
-import { engineSpellNamed, truthy } from "@/lib/srd/spell-facts";
+import { engineSpellNamed, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
 import { defaultThirdCasterProfile, isThirdCasterProfile } from "@/lib/srd/third-caster";
 import { WORN_PLACE_WORDS, isWornPlace } from "@/lib/srd/worn-places";
@@ -44,26 +44,59 @@ export * from "@/lib/homebrew/item-data";
 // The whole block (src/lib/homebrew/spell-mech-schema.ts), or null when
 // there is none or it does not hold together. Stored rows were checked when
 // they were written, so a read only ever drops a row nothing could run.
-export function normalizeSpellMech(raw: unknown): SpellMech | null {
+//
+// `level` is the spell's own: a row written before the save kept the two in
+// step still counts its upcast from the level its dice were first typed at,
+// so a read rebases it the way a save now does (atSpellLevel).
+export function normalizeSpellMech(raw: unknown, level?: number): SpellMech | null {
   if (!raw || typeof raw !== "object") {
     return null;
   }
   const checked = checkSpellMech(raw);
-  return "mech" in checked ? checked.mech : null;
+  if (!("mech" in checked)) {
+    return null;
+  }
+  return typeof level === "number" ? atSpellLevel(checked.mech, level) : checked.mech;
+}
+
+// A homebrew spell's dice, aura and turn damage count their upcast from the
+// spell's own level. The editor stamped the level the dice were first typed
+// at, so a spell moved from 3rd to 5th afterwards still added a die for each
+// slot above 3rd and rolled more at its own level than the DM wrote. Every
+// published row keeps the two equal, so this changes no copy of one.
+export function atSpellLevel(mech: SpellMech, level: number): SpellMech {
+  const next: SpellMech = { ...mech };
+  if (next.dice) {
+    next.dice = { ...next.dice, baseLevel: level };
+  }
+  if (next.aura) {
+    next.aura = { ...next.aura, baseLevel: level };
+  }
+  if (next.condition?.turnStart || next.condition?.turnEnd) {
+    next.condition = {
+      ...next.condition,
+      ...(next.condition.turnStart ? { turnStart: { ...next.condition.turnStart, baseLevel: level } } : {}),
+      ...(next.condition.turnEnd ? { turnEnd: { ...next.condition.turnEnd, baseLevel: level } } : {}),
+    };
+  }
+  return next;
 }
 
 export function normalizeSpellData(raw: unknown): Outcome<HomebrewData> {
   const source = (raw ?? {}) as Raw;
+  const level = clamp(source.level, 0, 9, 1);
   const data: HomebrewData = {
     desc: text(source.desc, GEAR_LIMITS.descMax),
     higher_level: text(source.higher_level, 2_000),
-    level: clamp(source.level, 0, 9, 1),
+    level,
     school: text(source.school, 40).toLowerCase(),
     classes: Array.isArray(source.classes)
       ? [...new Set(source.classes.map((c) => String(c).trim().toLowerCase()).filter(Boolean))].slice(0, 20)
       : [],
-    ritual: truthy(source.ritual),
-    concentration: truthy(source.concentration),
+    // A duration that reads "Concentration, up to 1 minute" asks for
+    // concentration whether or not the box was ticked, as every published
+    // row is read (spellFlagsOf); the box alone left such a spell free of it.
+    ...spellFlagsOf(source),
     casting_time: text(source.casting_time, 60) || "1 action",
     range: text(source.range, 60) || "60 feet",
     components: text(source.components, 120) || "V, S",
@@ -102,7 +135,7 @@ export function normalizeSpellData(raw: unknown): Outcome<HomebrewData> {
     if (checked.mech.resolution === "save" && !checked.mech.save) {
       return { error: "A spell that calls for a save has to say which ability saves." };
     }
-    data.mech = checked.mech;
+    data.mech = atSpellLevel(checked.mech, level);
   }
   return { data };
 }

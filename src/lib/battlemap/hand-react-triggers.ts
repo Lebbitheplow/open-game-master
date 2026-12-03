@@ -185,8 +185,10 @@ const COMES_UP_WHEN = [
 // A reaction spell's card in the fan, from a ring or the caster's own slots
 // (hand-spells.ts spellCard): shut, since the reaction strip deals it when its
 // moment comes (hand-react.ts), and open there it was refused in every state.
-export function waitsForTrigger(spell: string, fromRing = true, t: Translator = enT): Gate {
-  const moment = findNamed(COMES_UP_WHEN, spell, (row) => [row.spell]);
+// `runsAs`: the published spell a workshop copy runs as, whose moment the
+// copy's card comes up for too (hand-react.ts heldAs).
+export function waitsForTrigger(spell: string, fromRing = true, t: Translator = enT, runsAs?: string): Gate {
+  const moment = findNamed(COMES_UP_WHEN, runsAs ?? spell, (row) => [row.spell]);
   return {
     reason: moment
       ? t("{spell} is cast as a reaction: its card comes up when {when}.", { spell, when: t(moment.whenKey) })

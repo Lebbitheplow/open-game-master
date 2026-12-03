@@ -38,6 +38,16 @@ export function mechSpellDamage(input: {
       note: `${thrown} of ${held} darts of ${mech.darts.each}`,
     };
   }
+  if (mech?.dice && spellLevel === 0 && !mech.attacks?.byCasterLevel) {
+    // A cantrip's authored dice grow with the caster's level (SRD 5.1,
+    // Cantrips: at 5th, 11th and 17th), as one whose dice are read from its
+    // text does; a slot adds nothing to it. They were rolled at their base
+    // whatever the level. Eldritch Blast grows by beams instead, not dice.
+    const level = Math.max(1, Math.min(20, Math.floor(input.casterLevel)));
+    const tier = level >= 17 ? 4 : level >= 11 ? 3 : level >= 5 ? 2 : 1;
+    const dice = mech.dice.base.split("+").reduce((sum, term) => (/^\d+d\d+$/.test(term) ? addDice(sum, term, tier - 1) : sum), mech.dice.base);
+    return { dice, note: tier > 1 ? `cantrip scaling at level ${level}: ${dice}` : `cantrip base damage: ${dice}` };
+  }
   if (mech?.dice) {
     const above = Math.max(0, slotLevel - mech.dice.baseLevel);
     const dice = mech.dice.perSlotLevel ? addDice(mech.dice.base, mech.dice.perSlotLevel, above) : mech.dice.base;

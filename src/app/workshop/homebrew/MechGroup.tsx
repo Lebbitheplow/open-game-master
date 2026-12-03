@@ -28,6 +28,15 @@ export function clean(next: Mech): Mech | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
+// A sub-block with `patch` merged in, or nothing when the merged block has
+// no name: decided on the merged value, so clearing the name clears the
+// block. Decided on the old value, clearing a condition's name kept a
+// nameless condition the save then refused.
+export function namedOrNone(current: Mech, patch: Mech): Mech | undefined {
+  const next = { ...current, ...patch };
+  return next.name ? clean(next) : undefined;
+}
+
 export function MechGroup({ title, summary, open: startOpen, children }: { title: string; summary: string; open: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(startOpen);
   return (

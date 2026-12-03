@@ -20,7 +20,8 @@ import { layZone } from "@/lib/battlemap/zones";
 import { zoneRowFor, type ZoneNamed } from "@/lib/battlemap/zones-spells";
 import { tileIndex, type BattleToken, type XY } from "@/lib/battlemap/types";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { areaShapeFromText, blastPickOf, blastTemplate, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
+import { areaShapeFromText, authoredAreaShape, blastPickOf, blastTemplate, runsAsAreaShape, SRD_AREAS, type AreaShape } from "@/lib/battlemap/area-shape";
+import { normalizeSpellMech } from "@/lib/homebrew/gear";
 import { textKey } from "@/lib/language/text-logic";
 import { echoOwnerOf } from "@/lib/dm/mt-fb-echo";
 
@@ -28,10 +29,22 @@ export type { AreaShape } from "@/lib/battlemap/area-shape";
 
 const FEET_PER_TILE = 5;
 
+// Read in the order the Hand's card reads it (hand-area.ts blastAreaFor), so
+// the card and the engine lay one template: a workshop spell's own block, the
+// published spell it runs as, then its words. The engine read the words
+// first and never the block or the spell a copy runs as, so a copy whose
+// words named another shape was laid one way on the card and judged another.
 export function spellAreaShape(spell: string, authors?: string | string[]): AreaShape | null {
   const entry = findSpellByName(spell, authors);
   if (entry) {
-    const found = areaShapeFromText(String(entry.data.desc ?? ""), String(entry.data.range ?? ""));
+    const homebrew = entry.source === "homebrew";
+    const runsAs = homebrew && typeof entry.data.runsAs === "string" ? entry.data.runsAs.trim() : "";
+    const mech = homebrew ? normalizeSpellMech(entry.data.mech) : null;
+    const text = { desc: String(entry.data.desc ?? ""), range: String(entry.data.range ?? "") };
+    const found =
+      authoredAreaShape(mech, text.range) ??
+      (runsAs ? runsAsAreaShape(runsAs, mech, text) : null) ??
+      areaShapeFromText(String(entry.data.desc ?? ""), String(entry.data.range ?? ""));
     if (found) {
       return found;
     }
