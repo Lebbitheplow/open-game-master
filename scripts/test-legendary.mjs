@@ -203,4 +203,18 @@ test("an action the workshop marks legendary is one, at the cost picked, with or
   assert.deepEqual(lined.actions.map((action) => [action.name, action.cost]), [["Tail Sweep", 2]], "one action, at the picked cost");
 });
 
+test("a legendary line that names a marked ability under an unclosed cost tag is that ability, one option at its cost", () => {
+  // The A5e ur-otyugh as the pack prints it: the bracket never closes.
+  const fuzz = { name: "Mental Fuzz", dc: 14, save: "int", damage: "4d6", damageType: "psychic", halfOnSave: true, condition: "stunned", legendaryCost: 2 };
+  const profile = legendaryProfile({
+    attacks: [],
+    traits: [
+      "Legendary action: Mad Dash. The ur-otyugh moves up to half its Speed.",
+      "Legendary action: Mental Fuzz (Costs 2 Actions. The ur-otyugh transmits a burst of psionic static. Each non-aberration within 30 feet makes a DC 14 Intelli...",
+    ],
+    specials: [fuzz],
+  });
+  assert.deepEqual(profile.actions.map((action) => [action.name, action.cost]), [["Mad Dash", 1], ["Mental Fuzz", 2]]);
+});
+
 console.log(`test-legendary: ${passed} passed`);

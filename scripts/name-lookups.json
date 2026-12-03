@@ -2043,7 +2043,7 @@
     "lib/dm/legendary-logic.ts#partial": [["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",2,"ODM's English list of effects worth resisting, over SRD condition names"]],
     "lib/dm/legendary-logic.ts#whole": [["identity",1,"a legendary action's attack by whole name"]],
     "lib/dm/legendary-logic.ts#first": [["key",1,"an option's first way to play when the call names none (one way, unless its line names several)"]],
-    "lib/dm/legendary-logic.ts#whole-single": [["key",1,"a legendary purchase's turn-end key against the current one (ODM's own key)"]],
+    "lib/dm/legendary-logic.ts#whole-single": [["key",1,"a legendary purchase's turn-end key against the current one (ODM's own key)"],["key",1,"a legendary line against a marked ability by abilityKey, the whole name with its cost tag stripped"]],
     "lib/dm/legendary-play.ts#keyed": [["key",1,"a creature's conditionMeta by the condition key it was written under"]],
     "lib/dm/legendary-play.ts#partial": [["key",1,"a refusal that already carries the give-back sentence, ODM's own"]],
     "lib/dm/legendary-purchase.ts#keyed": [["key",1,"the follow-up calls by tool name"]],
