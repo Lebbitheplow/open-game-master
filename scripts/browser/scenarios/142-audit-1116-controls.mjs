@@ -205,6 +205,9 @@ const scenario = {
       await eventually(async () => !(await wakeDealt()), { timeoutMs: 20_000, label: `no Wake card once ${lantern.sleeperName} is 15 feet off` });
 
       // The crossbow fires ordinary bolts unless the shot names the +1 ones.
+      // The fan re-deals once the sleeper is moved; a card picked mid-deal
+      // loses the press, so wait for the Hand to settle first.
+      await untilStill(page);
       await pickCard(t, "Hand Crossbow");
       const ammo = page.getByRole("radiogroup", { name: "Ammunition", exact: true }).locator("visible=true");
       await eventually(() => ammo.count(), { label: "the Hand Crossbow card's Ammunition pick" });
