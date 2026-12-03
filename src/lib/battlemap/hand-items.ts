@@ -58,11 +58,19 @@ export function unnamedBeads(item: Pick<EquipmentItem, "name">): boolean {
 // class lists, so a table's own 4th-level "Fireball" is read at 4th level and
 // a fighter's card for a wizard's workshop spell greys as the server refuses
 // it; else the bundled checklist, else the level the Hand knows of it.
+//
+// A fetched fact without its casting facts names no class lists, so the
+// checklist's stand for a published spell, as use_item reads one the pack
+// has no row of: taken as "on no list", a wizard's card for a scroll of Cure
+// Wounds was open on a server without the pack, and the server refused it.
 export function handScrollFacts(options?: HandOptions): ScrollFactsOf {
   return (spell) => {
     const fetched = options?.spells?.[textKey(spell)];
-    if (fetched) return { name: fetched.facts?.name || spell, level: fetched.level, ...(fetched.facts?.classes ? { classes: fetched.facts.classes } : {}) };
     const listed = checklistSpell(spell);
+    if (fetched) {
+      const classes = fetched.facts ? fetched.facts.classes : listed?.classes;
+      return { name: fetched.facts?.name || listed?.name || spell, level: fetched.level, ...(classes ? { classes } : {}) };
+    }
     if (listed) return listed;
     const known = options ? factFor(spell, options) : null;
     return known ? { name: spell, level: known.level } : null;
