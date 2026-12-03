@@ -144,4 +144,27 @@ await test("A workshop hazard is its author's: another DM's table does not know 
   assert.ok(out.error, "another table laid on this table's poison");
 });
 
+await test("A workshop trap whose failed save restrains with no rounds holds until a STR check against its DC breaks it, not forever.", async () => {
+  // Saved by the workshop's form: "On a failure, also restrained", no
+  // rounds, no escape picked. Before, the restraint had no end: no rest
+  // ends it, clear_condition is refused it, and take_action escape found
+  // nothing to break.
+  await brew("Grasping Vines", {
+    desc: "Vines lash out of the floor.",
+    hazardKind: "trap",
+    trap: { kind: "magic", trigger: "stepping on the moss", save: { ability: "dex", dc: 12, halfOnSave: false }, condition: "restrained", summary: "DC 12 Dexterity save or restrained." },
+  });
+  const caught = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, abilities: { dex: 10, str: 10 } });
+  const sprung = await withDice([2], () => world.invoke("apply_hazard", { type: "trap", trap: "Grasping Vines", characterIds: [caught.id] }));
+  assert.equal(sprung.ok, true, sprung.error);
+  assert.equal(has(caught.id, "restrained"), true, "the failed save left no restraint");
+  const strain = await withDice([11], () => world.invoke("take_action", { characterId: caught.id, action: "escape" }));
+  assert.equal(strain.ok, true, strain.error ?? strain.result?.error);
+  assert.equal(strain.result.success, false, "an 11 broke a DC 12 hold");
+  const free = await withDice([12], () => world.invoke("take_action", { characterId: caught.id, action: "escape" }));
+  assert.equal(free.ok, true, free.error ?? free.result?.error);
+  assert.equal(free.result.success, true);
+  assert.equal(has(caught.id, "restrained"), false);
+});
+
 finish();

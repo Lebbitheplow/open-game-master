@@ -154,3 +154,19 @@ export function findSampleTrap(name: string): SampleTrap | null {
   const key = name.trim().toLowerCase();
   return SAMPLE_TRAPS.find((trap) => textKey(trap.name) === textKey(name) || trap.id === key.replace(/[^a-z]+/g, "_")) ?? null;
 }
+
+// Whether what a failed save leaves holds the creature until it breaks free:
+// a condition the trap gives no rounds, other than prone (standing up ends
+// that). Without it a workshop trap's "On a failure, also restrained" with
+// no duration lasted forever: no rest ends a trap's condition, the model may
+// not lift one the engine keeps (src/lib/dm/ai-gate.ts), and take_action
+// escape found no hold to break (src/lib/dm/trap-escape.ts).
+export function failureHolds(trap: Pick<TrapSpec, "condition" | "rounds">): boolean {
+  const condition = trap.condition?.trim().toLowerCase();
+  return Boolean(condition) && condition !== "prone" && !trap.rounds;
+}
+
+// The trap with that hold written down, for a block stored before it was.
+export function withFailureHold<T extends TrapSpec>(trap: T): T {
+  return failureHolds(trap) && !trap.heldOnFail ? { ...trap, heldOnFail: true } : trap;
+}

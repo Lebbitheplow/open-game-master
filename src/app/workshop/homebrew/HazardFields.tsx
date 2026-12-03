@@ -11,6 +11,7 @@ import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
+import { failureHolds } from "@/lib/srd/trap-specs";
 import type { Data } from "@/app/workshop/homebrew/draft";
 
 // A hazard: a trap apply_hazard springs by name, a poison or a disease the
@@ -79,6 +80,10 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
   const save = sub(block.save);
   const damage = sub(block.damage);
   const escape = sub(block.escape);
+  // A failure's condition with no rounds holds until broken free, as the
+  // server stores it (trap-specs.ts failureHolds), so its escape is asked
+  // for here too and not only for a hold on everyone caught.
+  const holds = failureHolds({ condition: save.ability && block.condition ? String(block.condition) : undefined, rounds: num(block.rounds, 0) || undefined });
   return (
     <>
       <MechGroup title={t("How it works")} summary={String(block.trigger ?? "") || t("its trigger")} open>
@@ -110,9 +115,9 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
         ) : null}
         <div className="col-span-2 space-y-1 sm:col-span-4">
           <span className="text-[11px] text-stone-400">{t("On everyone it catches, save or not")}</span>
-          <ChipList items={list(block.conditionsAlways)} onChange={(next) => put({ conditionsAlways: next.length ? next : undefined, ...(next.length ? {} : { escape: undefined }) })} options={CONDITIONS} labelFor={(value) => conditionWord(value, locale)} prompt={t("Add a condition")} max={4} />
+          <ChipList items={list(block.conditionsAlways)} onChange={(next) => put({ conditionsAlways: next.length ? next : undefined, ...(next.length || holds ? {} : { escape: undefined }) })} options={CONDITIONS} labelFor={(value) => conditionWord(value, locale)} prompt={t("Add a condition")} max={4} />
         </div>
-        {list(block.conditionsAlways).length ? (
+        {list(block.conditionsAlways).length || holds ? (
           <>
             <SelectField
               label={t("Broken free by")}
@@ -124,7 +129,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
             {escape.ability ? <NumberField label={t("Escape DC")} value={num(escape.dc, 10)} min={1} max={30} onChange={(dc) => put({ escape: { ...escape, dc: dc === "" ? 10 : dc } })} /> : null}
           </>
         ) : null}
-        <NumberField label={t("For (rounds)")} value={num(block.rounds, 0) || ""} min={1} max={14400} onChange={(value) => put({ rounds: optional(value) })} hint={t("10 rounds a minute; empty until removed.")} />
+        <NumberField label={t("For (rounds)")} value={num(block.rounds, 0) || ""} min={1} max={14400} onChange={(value) => put({ rounds: optional(value) })} hint={holds ? t("10 rounds a minute; empty until they break free.") : t("10 rounds a minute; empty until removed.")} />
       </MechGroup>
     </>
   );
