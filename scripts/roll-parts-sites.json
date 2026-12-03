@@ -8,9 +8,10 @@
     "the checks a tool rolls inside itself": ["lib/dm/action-common.ts","lib/dm/creature-hold.ts","lib/dm/enemy-reactions.ts","lib/dm/enemy-trap.ts","lib/dm/gear-weapon-hit.ts","lib/dm/grapple.ts","lib/dm/grappler-pin.ts","lib/dm/manacles.ts","lib/dm/net-hold.ts","lib/dm/object-actions.ts","lib/dm/roll-gates.ts","lib/dm/spell-escape.ts","lib/dm/trap-escape.ts"],
     "the checks a GM or a tool asks for by name": ["lib/dm/combat-sides.ts","lib/dm/conscience-voice.ts","lib/dm/encounter-open.ts","lib/dm/encounter-tools.ts","lib/dm/initiative.ts","lib/dm/pact-players.ts","lib/dm/summon-store.ts"],
     "a feature's saves and checks": ["lib/dm/ar-wbf-warlock-ward.ts","lib/dm/ar-ws-alter-memories.ts","lib/dm/attack-blow.ts","lib/dm/aura-menace.ts","lib/dm/authored-spend-divine-clr.ts","lib/dm/authored-spend-more.ts","lib/dm/channel-fear.ts","lib/dm/command-undead.ts","lib/dm/death-strike.ts","lib/dm/draconic-spends.ts","lib/dm/genre-a-dark-fantasy-spends.ts","lib/dm/genre-b-kills.ts","lib/dm/genre-b-post-apocalyptic-pack.ts","lib/dm/genre-cc-a-checks.ts","lib/dm/genre-gb-aeronaut.ts","lib/dm/magic-users-nemesis.ts","lib/dm/mortal-bulwark.ts","lib/dm/spell-thief.ts","lib/dm/srd-defenses.ts"],
-    "the saves and checks the world asks for": ["lib/dm/infusion-reactions.ts","lib/dm/scroll-copy.ts"]
+    "the saves and checks the world asks for": ["lib/dm/infusion-reactions.ts","lib/dm/scroll-copy.ts"],
+    "the dice the world rolls": ["lib/dm/affliction-poisons.ts","lib/dm/between-io.ts","lib/dm/consumables.ts","lib/dm/item-use.ts","lib/dm/regeneration-ring.ts","lib/dm/sword-wounding.ts"]
   },
-  "total": 185,
+  "total": 178,
   "sites": {
     "app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/roll/route.ts": 1,
     "app/api/campaigns/[campaignId]/sheet/route.ts": 1,
@@ -34,20 +35,17 @@
     "lib/dm/authored-spend-divine.ts": 1,
     "lib/dm/authored-spend-effects.ts": 6,
     "lib/dm/authored-turns.ts": 5,
-    "lib/dm/between-io.ts": 1,
     "lib/dm/cast-buff.ts": 3,
     "lib/dm/caster-features.ts": 1,
     "lib/dm/character-roll.ts": 2,
     "lib/dm/combat-actions.ts": 1,
     "lib/dm/combat-features.ts": 1,
     "lib/dm/confusion.ts": 1,
-    "lib/dm/consumables.ts": 1,
     "lib/dm/contest-roll.ts": 3,
     "lib/dm/counter-saves.ts": 2,
     "lib/dm/creature-drain.ts": 1,
     "lib/dm/critical-raise.ts": 1,
     "lib/dm/death.ts": 1,
-    "lib/dm/enemy-damage.ts": 1,
     "lib/dm/enemy-hit.ts": 1,
     "lib/dm/enemy-spell-pool.ts": 1,
     "lib/dm/forced-save.ts": 4,
@@ -73,8 +71,6 @@
     "lib/dm/held-call.ts": 2,
     "lib/dm/hit-dice.ts": 2,
     "lib/dm/improvise.ts": 1,
-    "lib/dm/item-charges.ts": 1,
-    "lib/dm/item-use.ts": 1,
     "lib/dm/jump-move.ts": 1,
     "lib/dm/legendary-play.ts": 3,
     "lib/dm/legendary-steps.ts": 1,
@@ -94,7 +90,6 @@
     "lib/dm/prismatic.ts": 1,
     "lib/dm/reaction-counters.ts": 5,
     "lib/dm/reaction-tools.ts": 8,
-    "lib/dm/regeneration-ring.ts": 1,
     "lib/dm/relationship-tools.ts": 1,
     "lib/dm/resource-tools.ts": 1,
     "lib/dm/roll-card.ts": 9,
@@ -112,7 +107,6 @@
     "lib/dm/stabilize.ts": 1,
     "lib/dm/summon-reactions.ts": 4,
     "lib/dm/ultimate-mercy.ts": 1,
-    "lib/dm/world-tools.ts": 1,
     "lib/roll-parts.ts": 1
   }
 }

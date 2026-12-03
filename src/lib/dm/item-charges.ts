@@ -17,6 +17,7 @@
 import { allocateSeq } from "@/lib/db/campaigns";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { dieParts, dieSaid, itemUsed } from "@/lib/roll-parts";
 import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { rollExpression } from "@/lib/dice";
 import { publishPersisted } from "@/lib/events";
@@ -284,7 +285,7 @@ export function rechargeAtDawn(campaignId: string, from: number, to: number): st
           characterId: sheet.id,
           requestedBy: "dm",
           kind: "custom",
-          detail: `${item.name} regains charges at ${rule.regainAtDusk ? "dusk" : "dawn"}`,
+          parts: dieParts(dieSaid(rule.regainAtDusk ? "regains_dusk" : "regains_dawn", { from: itemUsed(item) })),
           result: rolled,
           // Thrown here, on the server's dice.
           landing: null,

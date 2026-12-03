@@ -11,7 +11,7 @@
 // owned here too: its cast spends nothing but the action.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, checkSaid, itemUsed, saidCheckParts, saveSaid, sheetTarget, type CheckSaid } from "@/lib/roll-parts";
+import { checkParts, checkSaid, dieParts, dieSaid, itemUsed, saidCheckParts, saveSaid, sheetTarget, type CheckSaid, type RollDie } from "@/lib/roll-parts";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { spellFactsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -61,13 +61,15 @@ import { itemSpellTurnProblem, markItemSpellOnTurn } from "@/lib/dm/item-casts";
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { infusionOf } from "@/lib/srd/infusions";
 
-function publishRoll(campaign: Campaign, sheet: CharacterSheet, detail: string, result: RollResult) {
+// A die an item's own rule throws, on a card the table sees. `said`: what it
+// says of itself, in fields (issue #1064, src/lib/roll-parts.ts dieSaid).
+function publishRoll(campaign: Campaign, sheet: CharacterSheet, said: RollDie, result: RollResult) {
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "custom",
-    detail,
+    parts: dieParts(said),
     result,
     // Thrown by the server (item-charges.ts spendChargesMath).
     landing: null,
@@ -390,16 +392,16 @@ export function chargedItemUse(
   }
   readied?.release();
   if ("initial" in math && math.initial) {
-    publishRoll(campaign, sheet, `${carried.name}: charges it holds`, math.initial);
+    publishRoll(campaign, sheet, dieSaid("charges_held", { from: itemUsed(carried) }), math.initial);
   }
   if ("d20" in math && math.d20) {
-    publishRoll(campaign, sheet, `${carried.name}: the last charge`, math.d20);
+    publishRoll(campaign, sheet, dieSaid("last_charge", { from: itemUsed(carried) }), math.d20);
   }
   if ("regained" in math && math.regained) {
-    publishRoll(campaign, sheet, `${carried.name}: charges regained on a 20`, math.regained);
+    publishRoll(campaign, sheet, dieSaid("regained_on_20", { from: itemUsed(carried) }), math.regained);
   }
   if ("overuse" in math && math.overuse) {
-    publishRoll(campaign, sheet, `${carried.name}: used again before dawn`, math.overuse);
+    publishRoll(campaign, sheet, dieSaid("used_before_dawn", { from: itemUsed(carried) }), math.overuse);
   }
   const destroyed = math.destroyed || Boolean(cast?.usesUp);
   const becomes = "becomes" in math ? math.becomes : undefined;

@@ -45,7 +45,7 @@ import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { withOpportunityTurn } from "@/lib/dm/opportunity-strike";
 import { publicDie } from "@/lib/dm/between-io";
 import { rollEnemySave } from "@/lib/dm/forced-save";
-import { saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, foeTarget, nameTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { currentActor, turnInHand } from "@/lib/dm/acting-party";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -323,7 +323,9 @@ export function swallowTurnStart(campaign: Campaign, enemy: EncounterEnemy, hurt
     if ((sheet && sheet.deathSaves?.dead) || (row && row.status !== "alive")) {
       continue;
     }
-    const amount = publicDie(campaign, sheet, acid.dice, `${inside.name}: ${acid.type} inside ${enemy.displayName}`);
+    // Who is inside, by the name the swallower's own list gives them.
+    const who = sheet ? sheetTarget({ id: sheet.id, name: inside.name }) : row ? { ...foeTarget(row), name: inside.name } : nameTarget(inside.kind === "sheet" ? "sheet" : "enemy", inside.name);
+    const amount = publicDie(campaign, sheet, acid.dice, dieParts(dieSaid("inside", { of: foeTarget(enemy), type: acid.type }), who));
     if (sheet) {
       withOpportunityTurn(campaign.id, (turn) => applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount, type: acid.type, reason: `swallowed by ${enemy.displayName}` }));
     } else if (row) {

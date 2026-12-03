@@ -16,7 +16,7 @@ import { rollExpression } from "@/lib/dice";
 import { publicDie } from "@/lib/dm/between-io";
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { checkSaid, foeCheckParts } from "@/lib/roll-parts";
+import { checkSaid, dieParts, dieSaid, effectUsed, foeCheckParts, foeTarget, sheetTarget } from "@/lib/roll-parts";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { isUndeadOrFiend } from "@/lib/dm/attack-rules";
 import { withOpportunityTurn } from "@/lib/dm/opportunity-strike";
@@ -65,7 +65,7 @@ export function burningTurnStart(campaign: Campaign, encounter: Encounter, id: s
     if (enemy.status !== "alive" || !holds(enemy.conditions, BURNING)) {
       return [];
     }
-    const burn = publicDie(campaign, null, "1d4", `${enemy.displayName}: alchemist's fire`);
+    const burn = publicDie(campaign, null, "1d4", dieParts(dieSaid("plain", { from: effectUsed("alchemists_fire") }), foeTarget(enemy)));
     const sheets = listSheets(campaign.id);
     const applied = withOpportunityTurn(campaign.id, (turn) =>
       applyEnemyDamage(campaign, turn, encounter, enemy, burn, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])), "fire", { holdVictory: true }),
@@ -78,7 +78,7 @@ export function burningTurnStart(campaign: Campaign, encounter: Encounter, id: s
   if (!sheet || sheet.currentHp <= 0 || !holds(sheet.conditions, BURNING)) {
     return [];
   }
-  const burn = publicDie(campaign, sheet, "1d4", `${sheet.name}: alchemist's fire`);
+  const burn = publicDie(campaign, sheet, "1d4", dieParts(dieSaid("plain", { from: effectUsed("alchemists_fire") }), sheetTarget(sheet)));
   withOpportunityTurn(campaign.id, (turn) => applyPcDamage(campaign, turn.id, sheet, { amount: burn, type: "fire", reason: "alchemist's fire" }));
   return [`${sheet.name} starts their turn burning and takes ${burn} fire damage (alchemist's fire) before resistances; their action on a DC 10 Dexterity check puts it out (take_action escape).`];
 }

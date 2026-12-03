@@ -5,7 +5,7 @@ import { publishPersisted } from "@/lib/events";
 import { afflictCondition, dropConditions, inForce, liveAfflictions } from "@/lib/dm/afflictions";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { characterSave, publicDie, tableNote, writeAfflictions } from "@/lib/dm/between-io";
-import { saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import type { Affliction } from "@/lib/dm/between-state";
 import { effectiveMaxHp, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { textKey } from "@/lib/language/text-logic";
@@ -74,7 +74,7 @@ function eatMaximum(campaign: Campaign, sheet: CharacterSheet, condition: string
   const key = Object.keys(meta).find((name) => isConditionNamed(name, condition)) ?? condition;
   const max = effectiveMaxHp(sheet);
   // No more than there is to take, so the cure gives back what it took.
-  const lost = Math.min(max, publicDie(campaign, sheet, dice, `${sheet.name}: the disease eats the hit point maximum`));
+  const lost = Math.min(max, publicDie(campaign, sheet, dice, dieParts(dieSaid("eats_maximum"), sheetTarget(sheet))));
   meta[key] = { ...meta[key], rotDrain: (meta[key]?.rotDrain ?? 0) + lost };
   const left = max - lost;
   const updated = patchSheetAudited(campaign.id, sheet.id, {

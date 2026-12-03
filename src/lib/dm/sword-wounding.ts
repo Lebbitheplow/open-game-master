@@ -40,7 +40,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { feetBetween } from "@/lib/dm/combat-features";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { checkSaid, foeTarget, itemUsed, saveSaid } from "@/lib/roll-parts";
+import { checkSaid, dieParts, dieSaid, foeTarget, itemUsed, saveSaid } from "@/lib/roll-parts";
 
 export const SWORD_WOUND = "sword wound";
 const WOUND_DC = 15;
@@ -120,7 +120,7 @@ export function swordWoundTurnStart(campaign: Campaign, encounter: Encounter, en
   if (!enemy || !held) {
     return [];
   }
-  const bleed = publicDie(campaign, null, `${held.stacks}d4`, `${enemy.displayName}: Sword of Wounding`);
+  const bleed = publicDie(campaign, null, `${held.stacks}d4`, dieParts(dieSaid("plain", { from: itemUsed({ name: "Sword of Wounding" }) }), foeTarget(enemy)));
   const sheets = listSheets(campaign.id);
   const applied = inStandInTurn(campaign.id, (turn) =>
     applyEnemyDamage(campaign, turn, encounter, enemy, bleed, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])), "necrotic", { holdVictory: true }),

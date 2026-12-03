@@ -37,6 +37,9 @@
 //     checkSaid or namedCheck; and the same for the helpers a potion's save
 //     and the check an item's spell waits on go through (rollSave in
 //     src/lib/dm/consumables.ts, rollCastCheck in src/lib/dm/item-use.ts);
+//     and the same for a die the world rolls that is neither, unless it is
+//     a call to dieParts or dieSaid, which say the die in fields (publicDie
+//     in src/lib/dm/between-io.ts, publishRoll in src/lib/dm/item-use.ts);
 //   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
 //     rollOn, thrownOn, attackOn.
 //
@@ -55,8 +58,8 @@
 // family's file that still holds another family's roll (the save a
 // creature's hit forces, beside the hit's damage) stays under `sites`, with
 // the count it has left. One whose only roll left goes through a helper
-// that takes its words (a public die a tool throws, src/lib/dm/between-io.ts
-// publicDie) is on neither list: the helper is counted where it hands the words on, and the
+// that takes its words is on neither list: the helper is counted where it
+// hands the words on, and the
 // file is held like any other that writes no sentence to a door. So is a
 // moved family's file the wider scan cannot
 // hold, because it writes a `reason` of another kind (why a save's
@@ -80,8 +83,8 @@
 //
 // What this cannot see, in a file that has not moved: a sentence spread into
 // a door's argument or held in a variable first, a door called by another
-// name, and the callers of a helper that takes words from them (a public
-// die a tool throws): such a helper is counted once, where it hands the words on. In any
+// name, and the callers of a helper that takes words from them: such a
+// helper is counted once, where it hands the words on. In any
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
 // name. And in a file the ledger still counts: a moved roll put back to a
 // sentence while one of the file's counted sentences moves, which leaves
@@ -107,7 +110,17 @@
 // poison's, the weather's and the road's) are held by the sweep where it
 // drives them (an affliction laid, the weather, a forced march, a haggle)
 // and, all of them, by their own suite
-// (scripts/test-enforce-world-roll-words.mjs).
+// (scripts/test-enforce-world-roll-words.mjs). The dice the world rolls
+// that are neither (a poison's, a disease's and a madness's, an item's
+// charges and hours, a hoard's gold) are held by a suite of their own
+// (scripts/test-enforce-world-dice-words.mjs), but for the few its header
+// names, which only scripts/test-roll-words.mjs holds, by their words.
+// And what a die says is held here to the builders: what it names
+// (`from`) is a call to one of them (gearUsed, itemUsed, diseaseUsed,
+// effectUsed), never an object or a name written by hand, and its dice and
+// its kind of harm are values handed in, never words written in the code.
+// One sentence of a die's is what it names and nothing else (DIE_WORDS
+// `plain`), so any sentence at all would fit in a name written there.
 //
 // `node scripts/test-roll-sentence-sites.mjs --counts` prints what the
 // source holds now.
@@ -137,6 +150,11 @@ const BY_SAID = {
   // (src/lib/dm/consumables.ts, src/lib/dm/item-use.ts).
   rollSave: { at: 3, fields: ["saveSaid"] },
   rollCastCheck: { at: 3, fields: CHECK_FIELDS },
+  // A die the table sees that is no save and no check: a duration, what a
+  // poison deals as time passes (src/lib/dm/between-io.ts), and an item's
+  // own dice (src/lib/dm/item-use.ts).
+  publicDie: { at: 3, fields: ["dieParts"] },
+  publishRoll: { at: 2, fields: ["dieSaid"] },
   rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
   rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
   rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },
@@ -184,6 +202,9 @@ const ITEM_NAMED_IN_CODE = new Set(["lib/dm/sword-wounding.ts"]);
 // title and the approach taken (src/lib/dm/scene-tools.ts).
 const NAMED_CHECKS = new Set(["lib/dm/scene-tools.ts"]);
 const namedChecks = [];
+// What a die may name (`dieSaid(id, { from })`): what one of these builds.
+const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed"]);
+const diceByHand = [];
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -275,6 +296,22 @@ function sentencesIn(file, text, key) {
     // A check said as a GM's own words, outside the site whose words are.
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "checkSaid" && node.arguments[0] && !(ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text !== "named") && !NAMED_CHECKS.has(key) && !isUnion(node.arguments[0])) {
       namedChecks.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // A die said by hand: what it names built by no builder, its dice or its
+    // kind of harm written in the code, or its parts made of an object
+    // written there in place of what dieSaid builds.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "dieSaid" && node.arguments[1] && ts.isObjectLiteralExpression(node.arguments[1])) {
+      for (const property of node.arguments[1].properties) {
+        const value = ts.isPropertyAssignment(property) ? property.initializer : null;
+        const field = named(property);
+        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && DIE_NAMES.has(value.expression.text);
+        if ((field === "from" && !built) || ((field === "dice" || field === "type") && value && literalWords(value))) {
+          diceByHand.push(`${key}:${source.getLineAndCharacterOfPosition(property.getStart()).line + 1}`);
+        }
+      }
+    }
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "dieParts" && node.arguments[0] && ts.isObjectLiteralExpression(node.arguments[0]) && key !== "lib/roll-parts.ts") {
+      diceByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
     }
     // The same check's words built by hand, with no builder to read.
     if (ts.isPropertyAssignment(node) && named(node) === "say" && ts.isStringLiteralLike(node.initializer) && node.initializer.text === "named" && !NAMED_CHECKS.has(key)) {
@@ -388,6 +425,9 @@ for (const where of typedByHand) {
 }
 for (const where of namedByHand) {
   problems.push(`${where}: namedUsed, trapUsed, gearUsed, diseaseUsed or itemUsed with words written in the code. It holds what a GM or the model named in words of their own, or the name a row gives; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
+}
+for (const where of diceByHand) {
+  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed or effectUsed builds from a row or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
 }
 for (const where of namedChecks) {
   problems.push(`${where}: a check said as a GM's own words (checkSaid("named", ...)), or by an id this guard cannot read, in a file whose words are the engine's. A check's sentence is one of the engine's own by its id (src/lib/roll-words.ts CHECK_WORDS), so the dictionaries can find it; only a site whose words a GM typed is listed in NAMED_CHECKS.`);
