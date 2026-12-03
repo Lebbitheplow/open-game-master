@@ -266,8 +266,11 @@ export function addToRoster(rows: TemplateEnemy[], monster: string): TemplateEne
 // never be saved in a shape that only fails at the table. Returns the
 // cleaned rows, or the one sentence explaining what was wrong.
 export function checkRoster(rows: TemplateEnemy[]): { rows: TemplateEnemy[] } | { error: string } {
+  // Every line is counted before any is kept: cut to eight lines first, a
+  // ninth line was dropped without a word and the fight saved short of it.
+  // Eight lines are at least eight creatures, so the total's refusal below
+  // says it for any roster longer than that.
   const cleaned = rows
-    .slice(0, TEMPLATE_MAX_ROWS)
     // The count is bounded but NOT clamped to the combatant cap: quietly
     // turning nine goblins into eight would save a template that is not the
     // fight the DM wrote down. The total is refused below instead.
@@ -284,7 +287,7 @@ export function checkRoster(rows: TemplateEnemy[]): { rows: TemplateEnemy[] } | 
       error: `That is ${rosterSize(cleaned)} creatures; a fight takes ${TEMPLATE_MAX_ENEMIES} or fewer.`,
     };
   }
-  return { rows: cleaned };
+  return { rows: cleaned.slice(0, TEMPLATE_MAX_ROWS) };
 }
 
 // What scaling a roster needs to know of each row: its challenge rating,
