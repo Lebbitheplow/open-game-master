@@ -352,8 +352,12 @@ test("no legendary action is offered on the creature's own turn, twice at one tu
   assert.equal(enemyActionsView(encounter({ legendary: { pools: { e1: { actions: 0, resistances: 3 } }, lair: false, lairUsedRound: 0 } }), dragon()).legendary, undefined);
   assert.equal(enemyActionsView(encounter(), dragon({ conditions: ["stunned"] })).legendary, undefined);
   assert.equal(enemyActionsView(encounter({ orderReady: false }), dragon()).legendary, undefined);
-  // A creature with no legendary lines has none.
-  assert.equal(enemyActionsView(encounter(), enemy()).legendary, undefined);
+  // A creature with no legendary lines and no ability marked legendary has
+  // none; one the workshop marks legendary is offered with no line naming it.
+  const plain = enemy();
+  const unmarked = { ...plain, stats: { ...plain.stats, specials: plain.stats.specials.filter((ability) => !ability.legendaryCost) } };
+  assert.equal(enemyActionsView(encounter(), unmarked).legendary, undefined);
+  assert.deepEqual(enemyActionsView(encounter(), plain).legendary?.options.map((option) => [option.name, option.cost]), [["Tail Sweep", 1]]);
 });
 
 test("an option costing more than is left is held with legendary_action's own sentence", () => {
