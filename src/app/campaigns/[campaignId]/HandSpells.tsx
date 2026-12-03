@@ -71,7 +71,7 @@ function toFact(entry: SpellResult): SpellFact {
 }
 
 async function lookUp(name: string, campaignId: string | null): Promise<SpellFact | null> {
-  const response = await fetch(`/api/content/spells?q=${encodeURIComponent(name)}&limit=8${scopeQuery(campaignId, "&")}`);
+  const response = await fetch(`/api/content/spells?q=${encodeURIComponent(name)}&limit=8&held=1${scopeQuery(campaignId, "&")}`);
   if (!response.ok) return null;
   const body = (await response.json()) as { results?: SpellResult[] };
   const wanted = textKey(name);

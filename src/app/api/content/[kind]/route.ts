@@ -96,6 +96,10 @@ export async function GET(
         school: url.searchParams.get("school") ?? undefined,
         attack: url.searchParams.get("attack") === "1",
         exactLevel: url.searchParams.get("exact") === "1",
+        // `held=1` (the Hand's lookup of spells already on a sheet): an
+        // archived homebrew spell still casts (content findSpellByName keeps
+        // it), so its card is dealt too; it is only off new pickers.
+        includeArchived: url.searchParams.get("held") === "1",
       });
       // No pack: the bundled book's spells, whole, for the workshop to copy.
       // `book=1` (the rulebook's "start a copy"): the book's own rows beside
