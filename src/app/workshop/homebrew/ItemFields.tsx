@@ -15,7 +15,6 @@ import {
 import { SRD_ARMOR } from "@/lib/srd/armor";
 import { ITEM_TAGS, listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
 import { hasItemTag } from "@/lib/srd/item-tags";
-import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { WORN_PLACES, WORN_PLACE_BLURBS, WORN_PLACE_LABELS, isWornPlace } from "@/lib/srd/worn-places";
 import {
@@ -46,6 +45,7 @@ import {
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
 import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
+import { WeaponBaseField } from "@/app/workshop/homebrew/WeaponBaseField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
 
@@ -99,34 +99,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         className="mb-1"
       />
       <div className="max-w-sm">
-        {/* The weapon picked stays its base: training with daggers covers
-            a "Moonsilver Dagger", and Bracers of Archery a homebrew longbow
-            (src/lib/srd/weapons.ts weaponBase). */}
-        <Select
-          value={typeof weapon.base === "string" ? weapon.base : ""}
-          label={t("Start from an SRD weapon")}
-          placeholder={t("Start from an SRD weapon...")}
-          options={SRD_WEAPONS.map((entry) => ({
-            value: entry.name,
-            label: entry.name,
-            hint: entry.damage,
-            icon: { kind: "item" as const, key: entry.name, family: "item-weapon" },
-          }))}
-          onChange={(name) => {
-            const srd = SRD_WEAPONS.find((entry) => entry.name === name);
-            if (srd) {
-              onChange({
-                base: srd.name,
-                category: srd.category,
-                kind: srd.kind,
-                damage: srd.damage,
-                properties: srd.properties ?? [],
-                ...(srd.rangeFt ? { rangeFt: srd.rangeFt } : {}),
-                ...(srd.longRangeFt ? { longRangeFt: srd.longRangeFt } : {}),
-              });
-            }
-          }}
-        />
+        <WeaponBaseField weapon={weapon} onChange={onChange} />
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <SelectField

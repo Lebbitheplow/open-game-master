@@ -350,4 +350,17 @@ await test("A workshop magic item tagged only a potion is drunk, and one tagged 
   assert.doesNotMatch(read.error, /kept, not consumed/, "the homebrew magic scroll was refused as an item that is kept");
 });
 
+await test("A weapon's SRD base can be cleared in its form: \"None\" is offered once one is set, and the saved weapon keeps its numbers with no base.", async () => {
+  const { WeaponBaseField, pickWeaponBase } = await import("../src/app/workshop/homebrew/WeaponBaseField.tsx");
+  const built = pickWeaponBase({}, "Dagger");
+  assert.equal(built.base, "Dagger");
+  const cleared = pickWeaponBase({ ...built, damage: "1d6 piercing" }, "");
+  assert.equal("base" in cleared, false, "None left the base in place");
+  assert.equal(cleared.damage, "1d6 piercing", "clearing the base dropped the weapon's own numbers");
+  const saved = await brew("Letter Opener Blade", { itemKind: "weapon", weapon: cleared });
+  assert.equal(saved.data.weapon.base, undefined);
+  const html = renderToStaticMarkup(createElement(WeaponBaseField, { weapon: built, onChange() {} }));
+  assert.match(html, /Start from an SRD weapon/);
+});
+
 finish();
