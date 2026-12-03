@@ -260,6 +260,9 @@ export default {
       // its picture, an <img> the browser would otherwise start dragging
       // itself, which cancelled the pointer and dropped the wand at once.
       await lift(place("held").locator("img").first());
+      // In the apps the game's styles reach only what is inside the element
+      // it is drawn into, so the item under the pointer is drawn there.
+      check(await ghost.evaluate((element) => !document.querySelector(".game-root") || Boolean(element.closest(".game-root"))), "the item carried is drawn where the game's styles reach");
       await toPack();
       await eventually(async () => (await pack.getAttribute("data-drop")) === "over", { label: "the list lit under the wand" });
       await untilStill(page);

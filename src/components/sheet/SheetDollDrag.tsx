@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { DollPlaceId } from "@/components/sheet/paperdoll-logic";
 import type { IconRef } from "@/lib/icons";
+import { overlayRoot } from "@/lib/overlay-root";
 
 // Dragging a carried item's chip onto its place on the paperdoll puts it on:
 // the same change the place's own row makes with a press, which stays the
@@ -203,7 +204,10 @@ export function useDollDrag({
 
 // The item under the pointer while it is carried. On the page's own body, so
 // the sheet's scrolling and its opening motion cannot move or clip it, and
-// never in the pointer's way: the place under it is what the drag reads.
+// never in the pointer's way: the place under it is what the drag reads. In
+// the apps that is the element the game is drawn into (overlay-root.ts):
+// on the body itself it had none of the game's styles there, so it sat
+// unplaced at the foot of the page instead of following the pointer.
 export function DollDragGhost({ x, y, label, icon, over }: { x: number; y: number; label: string; icon: IconRef; over: boolean }) {
   if (typeof document === "undefined") {
     return null;
@@ -222,6 +226,6 @@ export function DollDragGhost({ x, y, label, icon, over }: { x: number; y: numbe
       <GameIcon icon={icon} size="size-6" />
       <span className="truncate">{label}</span>
     </div>,
-    document.body,
+    overlayRoot(),
   );
 }
