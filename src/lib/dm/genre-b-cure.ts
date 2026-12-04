@@ -23,7 +23,8 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { healingParts } from "@/lib/roll-parts";
 import { resolveFormula } from "@/lib/srd/authored-effects";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { spendHitDice } from "@/lib/dm/hit-dice";
@@ -93,7 +94,7 @@ export function genreDraught(ctx: SpendContext, does: DraughtDoes): ToolError | 
   }
   const lines: string[] = [];
   if (canRegain(drinker)) {
-    const rolled = rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", `${ctx.spend.name}: healing`, resolveFormula(does.formula, ctx.held.level, ctx.mods), null).total;
+    const rolled = wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", healingParts(ctx.spend.name), resolveFormula(does.formula, ctx.held.level, ctx.mods), null).total;
     const gained = regainHitPoints(ctx.campaign, ctx.turnId, drinker, rolled, `${ctx.spend.name} (${ctx.sheet.name})`);
     lines.push(`${drinker.name} regains ${gained} hit points (${rolled} rolled).`);
   }

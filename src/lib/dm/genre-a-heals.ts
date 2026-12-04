@@ -13,7 +13,8 @@
 // Miracle Worker on a standing ally went through, and the cures cured nothing.
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { withinFeet } from "@/lib/dm/authored-saves";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { tempHpParts } from "@/lib/roll-parts";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -101,5 +102,5 @@ export function genreStimTemp(campaign: Campaign, defId: string, sheet: Characte
   if (!TERMS[defId]?.stim || !holdsFeature(sheet, "Extraction")) {
     return null;
   }
-  return rollCard(campaign, null, sheet.id, "custom", "Extraction: temporary hit points", "1d6", null).total;
+  return wordedCard(campaign, null, sheet.id, "custom", tempHpParts("Extraction"), "1d6", null).total;
 }

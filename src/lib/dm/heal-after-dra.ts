@@ -19,7 +19,8 @@ import { spellFactsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { healedTarget, healingParts } from "@/lib/roll-parts";
 import { unicornHealing } from "@/lib/dm/spirit-totem";
 import { computeSheetDerived } from "@/lib/srd";
 import { hasCondition } from "@/lib/srd/authored-effects";
@@ -46,7 +47,7 @@ function chaliceHealing(campaign: Campaign, turnId: string, caster: CharacterShe
   const dice = `${(classLevelOf(caster, "druid") || caster.level) >= 10 ? "2d8" : "1d8"}+${wis}`;
   // The druid's own dice (character-roll.ts rollOwnDice): on physical dice
   // their player rolls them, as the spell's own healing.
-  const rolled = Math.max(0, Number(rollOwnDice(campaign, caster, diceFor("Starry Form (Chalice): healing", caster, second), dice).total));
+  const rolled = Math.max(0, Number(rollOwnDice(campaign, caster, healingParts("Starry Form (Chalice)", healedTarget(caster, second)), dice).total));
   const gained = regainHitPoints(campaign, turnId, second, rolled, `Starry Form: Chalice (${caster.name})`);
   return gained > 0 ? [`${second.name} regains ${gained} hit points from the chalice (${dice}).`] : [];
 }

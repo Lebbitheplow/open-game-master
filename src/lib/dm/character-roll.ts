@@ -40,7 +40,7 @@ import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts, RollSaid } from "@/lib/roll-parts";
+import type { RollParts, RollSaid, WordedParts } from "@/lib/roll-parts";
 import { rollSentence, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -242,11 +242,13 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 export function rollOwnDice(
   campaign: Campaign,
   roller: CharacterSheet,
-  detail: string,
+  // The sentence the dice's site wrote, or parts that make their words
+  // (src/lib/roll-parts.ts healingParts, tempHpParts, dicedParts, dieParts).
+  said: string | WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): RollResult {
-  return rollOwnDiceStored(campaign, roller, detail, expression, options).outcome;
+  return rollOwnDiceStored(campaign, roller, said, expression, options).outcome;
 }
 
 type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | null };
@@ -258,12 +260,11 @@ type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | n
 export function rollOwnDiceStored(
   campaign: Campaign,
   roller: CharacterSheet,
-  detail: string,
+  said: string | WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): { outcome: RollResult; roll: StoredRoll | null } {
-  const said = detail.slice(0, 200);
-  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, detail: said, ...(options.mayWait === false ? { mayWait: false } : {}) });
+  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }), ...(options.mayWait === false ? { mayWait: false } : {}) });
   if (!options.flatCard && !outcome.terms.some((term) => term.kind === "dice")) {
     return { outcome, roll: null };
   }
@@ -274,17 +275,12 @@ export function rollOwnDiceStored(
     characterId: roller.id,
     requestedBy: "dm",
     kind: "custom",
-    detail: said,
+    ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }),
     result: outcome,
     turn: options.turn ?? null,
     landing,
   });
   return { outcome, roll };
-}
-
-// What a card for such dice says when they are for somebody else.
-export function diceFor(what: string, roller: Pick<CharacterSheet, "id">, target: Pick<CharacterSheet, "id" | "name">): string {
-  return target.id === roller.id ? what : `${what} on ${target.name}`;
 }
 
 const ROLLED_AGAIN: Partial<Record<RollTag["kind"], string>> = { save: "save", check: "check", death_save: "death save" };

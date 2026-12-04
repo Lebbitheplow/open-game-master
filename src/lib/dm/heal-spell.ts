@@ -38,6 +38,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { rollOwnDiceStored } from "@/lib/dm/character-roll";
+import { dicedParts, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import { authoredHealMax } from "@/lib/srd/authored-economy";
 import { noteHealingRoll } from "@/lib/dm/ar-ws-empowered-healing";
 import { castingAbilityMod, healAdditions, healModifier } from "@/lib/dm/heal-bonus";
@@ -282,7 +283,7 @@ export function castHealingSpell(
     // table wrote) is still thrown here: those calls share what the first
     // one paid, in memory (action-parts-logic.ts OneCasting), and a call held
     // for a roll is run again alone, without it.
-    const { outcome, roll } = rollOwnDiceStored(campaign, caster, `${name} on ${target.name} (${full})`, full, {
+    const { outcome, roll } = rollOwnDiceStored(campaign, caster, dicedParts(spellUsed(name), full, sheetTarget(target)), full, {
       flatCard: true,
       mayWait: !casting || casting.creatures < 2 || casting.oneCall === true,
     });

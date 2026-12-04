@@ -10,7 +10,8 @@
 // Before this both were lines of the GM's prompt.
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 import { removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { STABLE_SOURCE, UNCONSCIOUS } from "@/lib/dm/vitals-logic";
 import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
@@ -29,13 +30,16 @@ export function lastRites(healer: CharacterSheet, patient: CharacterSheet): stri
 
 type Wait = { hours: number; conditions: string[]; conditionMeta: ConditionMetaMap };
 
+// The hit points a Triage patient wakes with.
+const TRIAGE_DIE = "1d4";
+
 // The stable wait a Triage healer leaves: a minute, waking with the d4's hit
 // points; null for any other healer.
 export function triageWait(campaign: Campaign, turn: DmTurn | null, healer: CharacterSheet, patient: CharacterSheet, held: { conditions: string[]; conditionMeta: ConditionMetaMap }): (Wait & { minutes: number; hp: number }) | null {
   if (!holdsFeature(healer, "Triage")) {
     return null;
   }
-  const hp = Math.max(1, dmRoll(campaign.id, turn, "custom", `Triage: hit points ${patient.name} wakes with (1d4)`, "1d4").total);
+  const hp = Math.max(1, wordedDmRoll(campaign.id, turn, "custom", dieParts(dieSaid("wakes_with", { from: featureUsed("Triage"), of: sheetTarget(patient), dice: TRIAGE_DIE })), TRIAGE_DIE).total);
   const mark = `${TRIAGED} (${hp})`;
   return {
     hours: 0,

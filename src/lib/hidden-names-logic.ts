@@ -85,8 +85,9 @@ const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
 // whose it is in front of it ("Goblin's ...").
 const DIE_SOURCE_LATER: ReadonlySet<unknown> = new Set(["hours_of"]);
 // And the ones whose source opens them though they name whose a thing is
-// after it ("Violent Attraction: Aria's hit").
-const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on"]);
+// after it ("Violent Attraction: Aria's hit", "Heroes' Feast: Aria's hit
+// point maximum").
+const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with"]);
 // One sentence of a roll nobody made opens with what it names (roll-words.ts
 // THROWN_WORDS `cast`: "Burning Hands, 3d6 fire"), so `from` keeps its
 // capital there; the other that names something says it after other words

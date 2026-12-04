@@ -17,7 +17,8 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { regainHitPoints } from "@/lib/dm/regain";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 import { computeSheetDerived, findClass } from "@/lib/srd";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
@@ -49,7 +50,7 @@ export function talkingCure(campaign: Campaign, turnId: string | null, restedIds
       if (missing(patient) > 0) {
         const die = findClass(patient.class)?.hitDie ?? 8;
         const con = computeSheetDerived(patient).abilityMods.con;
-        const rolled = rollCard(campaign, null, patient.id, "custom", `${patient.name}: Talking Cure (a hit die)`, `1d${die}${con >= 0 ? "+" : ""}${con}`, null).total;
+        const rolled = wordedCard(campaign, null, patient.id, "custom", dieParts(dieSaid("a_hit_die", { from: featureUsed("Talking Cure") }), sheetTarget(patient)), `1d${die}${con >= 0 ? "+" : ""}${con}`, null).total;
         const gained = regainHitPoints(campaign, turnId, patient, Math.max(0, rolled), `Talking Cure (${alienist.name})`);
         if (gained > 0) {
           parts.push(`regains ${gained} hit points`);

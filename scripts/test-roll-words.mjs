@@ -62,7 +62,7 @@ const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { DISEASES, POISONS } = await import("../src/lib/srd/afflictions.ts");
 const { SAVE_AGAINST } = await import("../src/lib/dm/roll-about.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, isFeatureDie, isTurnedDie, TURNED_DICE_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, HEALING_DICE_VERSION, isFeatureDie, isHealingDie, isTurnedDie, TURNED_DICE_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -285,7 +285,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: TURNED_DICE_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: HEALING_DICE_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1314,7 +1314,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1582,7 +1582,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1880,7 +1880,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2318,10 +2318,10 @@ test("a feature's save that says nothing new is still the third version of the w
   assert.equal(isFeatureCheck({ say: "toString" }), false);
   // A build that does not know the seventh version shows the stored sentence.
   const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
-  assert.equal(makesWords({ ...tendrils, worded: TURNED_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: TURNED_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  assert.equal(makesWords({ ...tendrils, worded: HEALING_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: HEALING_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
   const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
 });
 
 test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
@@ -2936,12 +2936,12 @@ test("a save the world asks for that says nothing new is still the third version
   assert.equal(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), "Aria: CON save against the cold");
   assert.notEqual(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), worldSite("hazard-tools.ts, the cold, hour by hour")[1]);
   // A build that does not know a version shows the stored sentence.
-  assert.equal(makesWords({ ...cold, worded: TURNED_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...cold, worded: HEALING_DICE_VERSION + 1 }), false);
   const rested = worldSite("lifestyle.ts, recuperating")[2];
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
   const haggle = worldSite("shop-tools.ts, a haggle by persuasion")[2];
-  assert.equal(makesWords({ ...haggle, worded: TURNED_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
+  assert.equal(makesWords({ ...haggle, worded: HEALING_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
 });
 
 test("an item is keyed by the content row its carried line is, and put into French by that row where it is carried under the row's own name", () => {
@@ -3856,7 +3856,7 @@ const DICE_SITES = [
 const diceSite = (site) => DICE_SITES.find(([name]) => name === site);
 // The sentences of the world's dice: a feature's damage added its own after
 // them, held with its rows further down.
-const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }) && !isTurnedDie({ say: id }));
+const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }) && !isTurnedDie({ say: id }) && !isHealingDie({ say: id }));
 const CUSTOM = "Roll";
 
 test("each die the world rolls stores the sentence its site wrote by hand before, word for word", () => {
@@ -3935,8 +3935,8 @@ test("a die the world rolls is the ninth version of the words, which no earlier 
   // A build that does not know the version shows the roll by its stored
   // sentence, in English, as it showed it before the dice moved.
   const hours = diceSite("affliction-poisons.ts, the hours a poison lasts");
-  assert.equal(makesWords({ ...hours[2], worded: TURNED_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
+  assert.equal(makesWords({ ...hours[2], worded: HEALING_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what it names alone, and a die that names nothing as nothing.
   assert.equal(rollWords(en, { die: { say: "a_later_one", from: gearUsed("Torpor"), who: ARIA_STRUCK }, worded: DICE_WORDS_VERSION }), "Aria: Torpor");
@@ -4330,10 +4330,10 @@ test("a roll nobody made is the tenth version of the words, which no earlier rea
   // (roll-labels.ts localizeDetail), with its source in front in the
   // reader's language.
   const fall = sourcedSite("hazard-tools.ts, a character's fall");
-  assert.equal(makesWords({ ...fall[2], worded: TURNED_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...fall[2], worded: HEALING_DICE_VERSION + 1 }), false);
   assert.equal(fall[1], "20 ft, 2d6 bludgeoning on Aria");
-  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
-  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
+  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
+  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: HEALING_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what was thrown and on whom.
   assert.equal(rollWords(en, { thrown: { say: "a_later_one", dice: "3d6", type: "fire", at: 4 }, targets: [ARIA_STRUCK], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6 fire on Aria");
@@ -4745,7 +4745,7 @@ test("a feature's damage said as an attack's is the first version of the words, 
   // A build that does not know the eleventh version shows such a roll by its
   // stored sentence, in English, as it showed it before the dice moved.
   const backlash = damageSite("genre-b-spell-hits.ts, Overcharge's backlash");
-  const later = { ...backlash[2], worded: TURNED_DICE_VERSION + 1 };
+  const later = { ...backlash[2], worded: HEALING_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollCardLabel(fr, { kind: "damage", detail: backlash[1], attacker: null, parts: later }, "Aria"), `Aria · ${translate("fr", DAMAGE)} (${backlash[1]})`);
   // A die of the ninth version said with one of these ids (no site writes
@@ -4954,7 +4954,7 @@ test("a turned attack's damage is the second version of the words, and an attack
   // stored sentence, as it did before these moved: in English, with the
   // joining word the reader of sentences has always put into French.
   const again = turnedSite("reaction-tools.ts, Protection has a creature's attack rolled again");
-  const later = { ...again[2], worded: TURNED_DICE_VERSION + 1 };
+  const later = { ...again[2], worded: HEALING_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null, parts: later }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
   assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
@@ -5032,6 +5032,233 @@ test("a creature kept from the table that a turned or rolled-again attack names 
   const other = new Set(["s-1"]);
   assert.equal(sent(rolledAgainParts(dieSaid("again_disadvantage", { from: actionUsed(BITE) }), "Protection", ARIA_STRUCK), ["Again", "Disadvantage"], other).detail, "Bite again, at disadvantage (Protection) vs Aria");
   assert.equal(sent(dieParts(dieSaid("at_ac_unconscious", { from: actionUsed(BITE), at: 14 }), GOBLIN_SAVES, [BODY]), ["Unconscious", "Advantage", "AC"], other).detail, "Goblin: Bite at Aria's body (AC 14, unconscious: advantage)");
+});
+
+// ---- A feature's healing and temporary hit points (issue #1064, step 2) ----
+//
+// The dice of a character's own that heal or shield somebody, by a feature,
+// a spell, an item or a kit, are a die's sentences (roll-words.ts DIE_WORDS),
+// the thirteenth version. This holds the English word for word, what a
+// French, a Spanish and a German table read, the version of each, and a
+// hidden creature.
+
+const { dicedParts, healedTarget, healingParts, tempHpParts } = await import("../src/lib/roll-parts.ts");
+const ARIA_ROLLS = { id: "aria", name: "Aria" };
+const BORIN_HEALED = { id: "borin", name: "Borin" };
+const SPARKY = { id: "sparky", name: "Sparky" };
+const HEALING_POTION = { name: "Potion of Healing" };
+const LIGHT = "Healing Light";
+const CURE = "Cure Wounds";
+const EMPOWERED = "Empowered Healing";
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it (diceFor: the target is named where it is not the roller),
+// and the parts it hands its door now.
+const diceForBefore = (what, roller, target) => (target.id === roller.id ? what : `${what} on ${target.name}`);
+const HEALING_SITES = [
+  ["authored-spend-effects.ts, a feature's healing on its holder", diceForBefore(`${LIGHT}: healing`, ARIA_ROLLS, ARIA_ROLLS), healingParts(LIGHT, healedTarget(ARIA_ROLLS, ARIA_ROLLS))],
+  ["authored-spend-effects.ts, a feature's healing on an ally", diceForBefore(`${LIGHT}: healing`, ARIA_ROLLS, BORIN_HEALED), healingParts(LIGHT, healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["authored-heal-area.ts, one roll shared out", `${"Preserve Life"}: healing`, healingParts("Preserve Life", null)],
+  ["authored-heal-area.ts, a roll for each creature", diceForBefore(`${"Preserve Life"}: healing`, ARIA_ROLLS, BORIN_HEALED), healingParts("Preserve Life", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["ar-ws-lunar-phenomenon.ts, a phenomenon's healing", diceForBefore(`${"Lunar Phenomenon"}: healing`, ARIA_ROLLS, BORIN_HEALED), healingParts("Lunar Phenomenon", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["mt-mr-spends.ts, a monk's healing hand", diceForBefore(`${"Hand of Healing"}: healing`, ARIA_ROLLS, BORIN_HEALED), healingParts("Hand of Healing", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["heal-after-dra.ts, the Chalice's second healing", diceForBefore("Starry Form (Chalice): healing", ARIA_ROLLS, BORIN_HEALED), healingParts("Starry Form (Chalice)", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["genre-b-cure.ts, a cure's healing", `${"Field Cure"}: healing`, healingParts("Field Cure")],
+  ["authored-spend-effects.ts, a feature's temporary hit points", `${"Dark One's Blessing"}: temporary hit points`, tempHpParts("Dark One's Blessing")],
+  ["authored-spend-effects.ts, a condition's temporary hit points on an ally", diceForBefore(`${"Inspiring Word"}: temporary hit points`, ARIA_ROLLS, BORIN_HEALED), tempHpParts("Inspiring Word", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["authored-spend-divine.ts, a paladin's temporary hit points", `${"Rebuke the Violent"}: temporary hit points`, tempHpParts("Rebuke the Violent")],
+  ["authored-spend-divine-dra.ts, a drinker's temporary hit points", diceForBefore(`${"Restorative Reagents"}: temporary hit points`, ARIA_ROLLS, BORIN_HEALED), tempHpParts("Restorative Reagents", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["authored-turns.ts, temporary hit points as a turn starts", `${"Twilight Sanctuary"}: temporary hit points`, tempHpParts("Twilight Sanctuary")],
+  ["genre-a-heals.ts, Extraction", "Extraction: temporary hit points", tempHpParts("Extraction")],
+  ["genre-b-post-apocalyptic-spends.ts, a preacher's temporary hit points", `${"Sermon of Ash"}: temporary hit points`, tempHpParts("Sermon of Ash")],
+  ["cast-buff.ts, a spell's temporary hit points", diceForBefore(`${"False Life"}: temporary hit points`, ARIA_ROLLS, ARIA_ROLLS), tempHpParts(spellUsed("False Life"), healedTarget(ARIA_ROLLS, ARIA_ROLLS))],
+  ["cast-buff.ts, a spell's temporary hit points on another", diceForBefore(`${"False Life"}: temporary hit points`, ARIA_ROLLS, BORIN_HEALED), tempHpParts(spellUsed("False Life"), healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["cast-buff.ts, a variant's temporary hit points", diceForBefore(`${"Bear's Endurance"}: temporary hit points`, ARIA_ROLLS, BORIN_HEALED), tempHpParts("Bear's Endurance", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["cast-buff.ts, a feast's hit point maximum", `${"Heroes' Feast"}: ${"Borin"}'s hit point maximum`, dieParts(dieSaid("hp_maximum", { from: spellUsed("Heroes' Feast"), of: sheetTarget(BORIN_HEALED) }))],
+  ["mt-species-spends.ts, Shifting", `${"Aria"}: Shifting (${"beasthide"}) temporary hit points`, dieParts(dieSaid("temporary_hp_of", { from: featureUsed(`Shifting (${"beasthide"})`) }), sheetTarget(ARIA_ROLLS))],
+  ["authored-turns.ts, hit points regained as a turn starts", `${"Survivor"}: hit points regained`, dieParts(dieSaid("regained", { from: featureUsed("Survivor") }))],
+  ["heal-spell.ts, a healing spell's dice", `${CURE} on ${"Borin"} (${"1d8+3"})`, dicedParts(spellUsed(CURE), "1d8+3", sheetTarget(BORIN_HEALED))],
+  ["heal-spell.ts, a healing spell on its caster", `${CURE} on ${"Aria"} (${"1d8-1"})`, dicedParts(spellUsed(CURE), "1d8-1", sheetTarget(ARIA_ROLLS))],
+  ["ar-ws-empowered-healing.ts, a record that kept no spell", `${EMPOWERED}: ${"healing"} on ${"Borin"} (${"2d8"})`, dieParts(dieSaid("healing_dice_on", { from: featureUsed(EMPOWERED), dice: "2d8" }), null, [sheetTarget(BORIN_HEALED)])],
+  ["resource-tools.ts, a potion drunk", `${diceForBefore(HEALING_POTION.name, ARIA_ROLLS, ARIA_ROLLS)} (${"2d4+2"})`, dicedParts(itemUsed(HEALING_POTION), "2d4+2", healedTarget(ARIA_ROLLS, ARIA_ROLLS))],
+  ["resource-tools.ts, a potion poured for another", `${diceForBefore(HEALING_POTION.name, ARIA_ROLLS, BORIN_HEALED)} (${"2d4+2"})`, dicedParts(itemUsed(HEALING_POTION), "2d4+2", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["resource-tools.ts, a pool that heals its holder", `${"Second Wind"} (${"1d10+4"})`, dicedParts(featureUsed("Second Wind"), "1d10+4")],
+  ["resource-tools.ts, a pool that heals another", `${diceForBefore("Healing Hands", ARIA_ROLLS, BORIN_HEALED)} (${"2d4"})`, dicedParts(featureUsed("Healing Hands"), "2d4", healedTarget(ARIA_ROLLS, BORIN_HEALED))],
+  ["resource-tools.ts, a pool's temporary hit points", `${diceForBefore(`${"Fighting Spirit"} (temporary HP)`, ARIA_ROLLS, ARIA_ROLLS)} (${"5"})`, dicedParts(featureUsed("Fighting Spirit"), "5", healedTarget(ARIA_ROLLS, ARIA_ROLLS), { temporary: true })],
+  ["resource-tools.ts, a pool's temporary hit points on another", `${diceForBefore(`${"Chef"} (temporary HP)`, ARIA_ROLLS, BORIN_HEALED)} (${"1d8"})`, dicedParts(featureUsed("Chef"), "1d8", healedTarget(ARIA_ROLLS, BORIN_HEALED), { temporary: true })],
+  ["resource-tools.ts, the long rests a use stays gone", `${`${"Divine Intervention"}: long rests until it returns`} (${"2d4"})`, dieParts(dieSaid("rests_until_returns", { from: featureUsed("Divine Intervention"), dice: "2d4" }))],
+  ["mutations.ts, Combat Wild Shape", `${"Combat Wild Shape"} (${`${2}d8`})`, dicedParts(featureUsed("Combat Wild Shape"), `${2}d8`)],
+  ["stabilize.ts, the Healer feat's kit", `Healer: a healer's kit use on ${"Borin"} (1d6 + 4 + ${5} Hit Dice)`, dieParts(dieSaid("healers_kit", { at: 5 }), null, [sheetTarget(BORIN_HEALED)])],
+  ["ultimate-mercy.ts, a hand on another", diceForBefore(`${"Aria"}: Hand of Ultimate Mercy`, ARIA_ROLLS, BORIN_HEALED), dieParts(dieSaid("on_target", { from: featureUsed("Hand of Ultimate Mercy") }), sheetTarget(ARIA_ROLLS), [healedTarget(ARIA_ROLLS, BORIN_HEALED)])],
+  ["ultimate-mercy.ts, a hand on the monk", diceForBefore(`${"Aria"}: Hand of Ultimate Mercy`, ARIA_ROLLS, ARIA_ROLLS), dieParts(dieSaid("plain", { from: featureUsed("Hand of Ultimate Mercy") }), sheetTarget(ARIA_ROLLS))],
+  ["maneuver-uses.ts, Rally", `${"Aria"}: Rally`, dieParts(dieSaid("plain", { from: featureUsed("Rally") }), sheetTarget(ARIA_ROLLS))],
+  ["genre-a-cyberpunk-drones.ts, a drone mends itself", `Self-Repair Protocol: ${"Sparky"} regains`, dieParts(dieSaid("owner_regains", { from: featureUsed("Self-Repair Protocol"), of: sheetTarget(SPARKY) }))],
+  ["genre-a-dark-fantasy-vitals.ts, Triage", `Triage: hit points ${"Borin"} wakes with (1d4)`, dieParts(dieSaid("wakes_with", { from: featureUsed("Triage"), of: sheetTarget(BORIN_HEALED), dice: "1d4" }))],
+  ["genre-b-mystery-rest.ts, Talking Cure", `${"Borin"}: Talking Cure (a hit die)`, dieParts(dieSaid("a_hit_die", { from: featureUsed("Talking Cure") }), sheetTarget(BORIN_HEALED))],
+  ["genre-cc-a-turns.ts, Garden of Grief", `Garden of Grief: ${"Borin"}'s hit points regained`, dieParts(dieSaid("owner_regained", { from: featureUsed("Garden of Grief"), of: sheetTarget(BORIN_HEALED) }))],
+];
+const healingSite = (site) => HEALING_SITES.find(([name]) => name === site);
+
+// One site's English is not what it wrote before: Empowered Healing named
+// itself in front of the spell whose dice it rolls again, and names itself
+// after the roll now, as a feature that has an attack rolled again does.
+const EMPOWERED_BEFORE = `${EMPOWERED}: ${CURE} on ${"Borin"} (${"2d8"})`;
+const EMPOWERED_NOW = dicedParts(spellUsed(CURE), "2d8", sheetTarget(BORIN_HEALED), { by: EMPOWERED });
+
+test("a feature's healing and temporary hit points store the sentence their site wrote by hand before, word for word", () => {
+  assert.equal(new Set(HEALING_SITES.map(([site]) => site)).size, HEALING_SITES.length);
+  for (const [site, before, parts] of HEALING_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    const roll = { kind: "custom", detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // The one difference: the feature after the roll, where it stood in front.
+  assert.equal(EMPOWERED_BEFORE, "Empowered Healing: Cure Wounds on Borin (2d8)");
+  assert.equal(rollSentence({ parts: EMPOWERED_NOW }), "Cure Wounds on Borin (2d8) (Empowered Healing)");
+  // Dice the player rolled at the table are marked after the words, as they
+  // were after the sentence.
+  assert.equal(rollSentence({ parts: { ...healingSite("heal-spell.ts, a healing spell's dice")[2], physical: true } }), `${CURE} on Borin (1d8+3) ${PHYSICAL}`);
+  assert.equal(rollSentence({ parts: { ...healingSite("authored-spend-effects.ts, a feature's healing on an ally")[2], physical: true } }), `${LIGHT}: healing on Borin ${PHYSICAL}`);
+});
+
+test("a healing die is the thirteenth version of the words, and one that says nothing new the ninth", () => {
+  assert.deepEqual([TURNED_DICE_VERSION, HEALING_DICE_VERSION], [12, 13]);
+  const added = ["healing", "healing_on", "healing_dice_on", "temporary_hp", "temporary_hp_on", "temporary_hp_of", "regained", "on_target", "dice_after", "dice_after_on", "temporary_dice", "temporary_dice_on", "rests_until_returns", "hp_maximum", "owner_regains", "owner_regained", "wakes_with", "a_hit_die", "healers_kit"];
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isHealingDie({ say: id })), added);
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isHealingDie({ say: id }) && (isFeatureDie({ say: id }) || isTurnedDie({ say: id }))), []);
+  const said = new Set([...HEALING_SITES.map(([, , parts]) => parts.die.say), EMPOWERED_NOW.die.say]);
+  assert.deepEqual(added.filter((id) => !said.has(id)), []);
+  for (const [site, before, parts] of [...HEALING_SITES, ["Empowered Healing", EMPOWERED_BEFORE, EMPOWERED_NOW]]) {
+    assert.equal(makesWords(parts), true, site);
+    assert.equal(parts.worded, parts.die.say === "plain" ? DICE_WORDS_VERSION : HEALING_DICE_VERSION, site);
+    assert.equal(parts.aim, undefined, site);
+    const stored = { detail: before, parts };
+    assert.equal(rollSkill(stored), null, site);
+    assert.equal(rollAbility(stored), null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+  }
+  // Whom the dice are for is named where it is not their roller.
+  assert.equal(healedTarget(ARIA_ROLLS, ARIA_ROLLS), null);
+  assert.deepEqual(healedTarget(ARIA_ROLLS, BORIN_HEALED), { kind: "sheet", id: "borin", name: "Borin" });
+  assert.deepEqual(healingParts(LIGHT, healedTarget(ARIA_ROLLS, BORIN_HEALED)), { die: { say: "healing_on", from: { kind: "feature", name: LIGHT } }, targets: [{ kind: "sheet", id: "borin", name: "Borin" }], worded: HEALING_DICE_VERSION });
+  assert.deepEqual(tempHpParts(spellUsed("False Life")), { die: { say: "temporary_hp", from: { kind: "spell", key: "false life", name: "False Life" } }, worded: HEALING_DICE_VERSION });
+  assert.deepEqual(EMPOWERED_NOW, { die: { say: "dice_after_on", from: { kind: "spell", key: "cure wounds", name: CURE }, dice: "2d8" }, targets: [{ kind: "sheet", id: "borin", name: "Borin" }], notes: [{ typed: EMPOWERED }], worded: HEALING_DICE_VERSION });
+  // A build that does not know the thirteenth version shows such a roll by
+  // its stored sentence, as it did before these moved.
+  const cure = healingSite("heal-spell.ts, a healing spell's dice");
+  const later = { ...cure[2], worded: HEALING_DICE_VERSION + 1 };
+  assert.equal(makesWords(later), false);
+  assert.equal(rollChronicleLead(fr, { kind: "custom", detail: cure[1], attacker: null, parts: later }, undefined), rollChronicleLead(fr, { kind: "custom", detail: cure[1], attacker: null }, undefined));
+  const light = healingSite("authored-spend-effects.ts, a feature's healing on an ally");
+  assert.equal(rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null, parts: { ...light[2], worded: HEALING_DICE_VERSION + 1 } }, undefined), rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null }, undefined));
+  // The words a seat is sent keep each creature by its name and no id.
+  assert.deepEqual(wordParts(cure[2]), { targets: [{ kind: "sheet", name: "Borin" }], die: { say: "dice_after_on", from: { kind: "spell", key: "cure wounds", name: CURE }, dice: "1d8+3" }, worded: HEALING_DICE_VERSION });
+});
+
+// What a French, a Spanish and a German table read of each row.
+const HEALING_READ = {
+  "authored-spend-effects.ts, a feature's healing on its holder": ["Healing Light : soins","Healing Light: curación","Healing Light: Heilung"],
+  "authored-spend-effects.ts, a feature's healing on an ally": ["Healing Light : soins sur Borin","Healing Light: curación sobre Borin","Healing Light: Heilung auf Borin"],
+  "authored-heal-area.ts, one roll shared out": ["Preserve Life : soins","Preserve Life: curación","Preserve Life: Heilung"],
+  "authored-heal-area.ts, a roll for each creature": ["Preserve Life : soins sur Borin","Preserve Life: curación sobre Borin","Preserve Life: Heilung auf Borin"],
+  "ar-ws-lunar-phenomenon.ts, a phenomenon's healing": ["Lunar Phenomenon : soins sur Borin","Lunar Phenomenon: curación sobre Borin","Lunar Phenomenon: Heilung auf Borin"],
+  "mt-mr-spends.ts, a monk's healing hand": ["Hand of Healing : soins sur Borin","Hand of Healing: curación sobre Borin","Hand of Healing: Heilung auf Borin"],
+  "heal-after-dra.ts, the Chalice's second healing": ["Starry Form (Chalice) : soins sur Borin","Starry Form (Chalice): curación sobre Borin","Starry Form (Chalice): Heilung auf Borin"],
+  "genre-b-cure.ts, a cure's healing": ["Field Cure : soins","Field Cure: curación","Field Cure: Heilung"],
+  "authored-spend-effects.ts, a feature's temporary hit points": ["Dark One's Blessing : points de vie temporaires","Dark One's Blessing: puntos de golpe temporales","Dark One's Blessing: temporäre Trefferpunkte"],
+  "authored-spend-effects.ts, a condition's temporary hit points on an ally": ["Inspiring Word : points de vie temporaires sur Borin","Inspiring Word: puntos de golpe temporales sobre Borin","Inspiring Word: temporäre Trefferpunkte auf Borin"],
+  "authored-spend-divine.ts, a paladin's temporary hit points": ["Rebuke the Violent : points de vie temporaires","Rebuke the Violent: puntos de golpe temporales","Rebuke the Violent: temporäre Trefferpunkte"],
+  "authored-spend-divine-dra.ts, a drinker's temporary hit points": ["Restorative Reagents : points de vie temporaires sur Borin","Restorative Reagents: puntos de golpe temporales sobre Borin","Restorative Reagents: temporäre Trefferpunkte auf Borin"],
+  "authored-turns.ts, temporary hit points as a turn starts": ["Twilight Sanctuary : points de vie temporaires","Twilight Sanctuary: puntos de golpe temporales","Twilight Sanctuary: temporäre Trefferpunkte"],
+  "genre-a-heals.ts, Extraction": ["Extraction : points de vie temporaires","Extraction: puntos de golpe temporales","Extraction: temporäre Trefferpunkte"],
+  "genre-b-post-apocalyptic-spends.ts, a preacher's temporary hit points": ["Sermon of Ash : points de vie temporaires","Sermon of Ash: puntos de golpe temporales","Sermon of Ash: temporäre Trefferpunkte"],
+  "cast-buff.ts, a spell's temporary hit points": ["Simulacre de vie : points de vie temporaires","False Life: puntos de golpe temporales","False Life: temporäre Trefferpunkte"],
+  "cast-buff.ts, a spell's temporary hit points on another": ["Simulacre de vie : points de vie temporaires sur Borin","False Life: puntos de golpe temporales sobre Borin","False Life: temporäre Trefferpunkte auf Borin"],
+  "cast-buff.ts, a variant's temporary hit points": ["Bear's Endurance : points de vie temporaires sur Borin","Bear's Endurance: puntos de golpe temporales sobre Borin","Bear's Endurance: temporäre Trefferpunkte auf Borin"],
+  "cast-buff.ts, a feast's hit point maximum": ["Festin des héros : maximum de points de vie de Borin","Heroes' Feast: puntos de golpe máximos de Borin","Heroes' Feast: maximale Trefferpunkte von Borin"],
+  "mt-species-spends.ts, Shifting": ["Aria : Shifting (beasthide), points de vie temporaires","Aria: Shifting (beasthide), puntos de golpe temporales","Aria: Shifting (beasthide), temporäre Trefferpunkte"],
+  "authored-turns.ts, hit points regained as a turn starts": ["Survivor : points de vie récupérés","Survivor: puntos de golpe recuperados","Survivor: zurückgewonnene Trefferpunkte"],
+  "heal-spell.ts, a healing spell's dice": ["Soins sur Borin (1d8+3)","Cure Wounds sobre Borin (1d8+3)","Cure Wounds auf Borin (1d8+3)"],
+  "heal-spell.ts, a healing spell on its caster": ["Soins sur Aria (1d8-1)","Cure Wounds sobre Aria (1d8-1)","Cure Wounds auf Aria (1d8-1)"],
+  "ar-ws-empowered-healing.ts, a record that kept no spell": ["Empowered Healing : soins sur Borin (2d8)","Empowered Healing: curación sobre Borin (2d8)","Empowered Healing: Heilung auf Borin (2d8)"],
+  "resource-tools.ts, a potion drunk": ["Potion de guérison (2d4+2)","Potion of Healing (2d4+2)","Potion of Healing (2d4+2)"],
+  "resource-tools.ts, a potion poured for another": ["Potion de guérison sur Borin (2d4+2)","Potion of Healing sobre Borin (2d4+2)","Potion of Healing auf Borin (2d4+2)"],
+  "resource-tools.ts, a pool that heals its holder": ["Second Wind (1d10+4)","Second Wind (1d10+4)","Second Wind (1d10+4)"],
+  "resource-tools.ts, a pool that heals another": ["Healing Hands sur Borin (2d4)","Healing Hands sobre Borin (2d4)","Healing Hands auf Borin (2d4)"],
+  "resource-tools.ts, a pool's temporary hit points": ["Fighting Spirit (PV temporaires) (5)","Fighting Spirit (PG temporales) (5)","Fighting Spirit (temporäre TP) (5)"],
+  "resource-tools.ts, a pool's temporary hit points on another": ["Chef (PV temporaires) sur Borin (1d8)","Chef (PG temporales) sobre Borin (1d8)","Chef (temporäre TP) auf Borin (1d8)"],
+  "resource-tools.ts, the long rests a use stays gone": ["Divine Intervention : repos longs avant son retour (2d4)","Divine Intervention: descansos largos hasta que vuelve (2d4)","Divine Intervention: lange Rasten bis zur Rückkehr (2d4)"],
+  "mutations.ts, Combat Wild Shape": ["Combat Wild Shape (2d8)","Combat Wild Shape (2d8)","Combat Wild Shape (2d8)"],
+  "stabilize.ts, the Healer feat's kit": ["Soigneur : une utilisation de trousse de soins sur Borin (1d6 + 4 + 5 dés de vie)","Sanador: un uso de kit de sanador sobre Borin (1d6 + 4 + 5 Dados de Golpe)","Heiler: eine Anwendung eines Heilersets auf Borin (1d6 + 4 + 5 Trefferwürfel)"],
+  "ultimate-mercy.ts, a hand on another": ["Aria : Hand of Ultimate Mercy sur Borin","Aria: Hand of Ultimate Mercy sobre Borin","Aria: Hand of Ultimate Mercy auf Borin"],
+  "ultimate-mercy.ts, a hand on the monk": ["Aria : Hand of Ultimate Mercy","Aria: Hand of Ultimate Mercy","Aria: Hand of Ultimate Mercy"],
+  "maneuver-uses.ts, Rally": ["Aria : Rally","Aria: Rally","Aria: Rally"],
+  "genre-a-cyberpunk-drones.ts, a drone mends itself": ["Self-Repair Protocol : Sparky récupère","Self-Repair Protocol: Sparky recupera","Self-Repair Protocol: Sparky gewinnt zurück"],
+  "genre-a-dark-fantasy-vitals.ts, Triage": ["Triage : points de vie de Borin au réveil (1d4)","Triage: puntos de golpe con los que despierta Borin (1d4)","Triage: Trefferpunkte, mit denen Borin erwacht (1d4)"],
+  "genre-b-mystery-rest.ts, Talking Cure": ["Borin : Talking Cure (un dé de vie)","Borin: Talking Cure (un Dado de Golpe)","Borin: Talking Cure (ein Trefferwürfel)"],
+  "genre-cc-a-turns.ts, Garden of Grief": ["Garden of Grief : points de vie récupérés par Borin","Garden of Grief: puntos de golpe recuperados por Borin","Garden of Grief: von Borin zurückgewonnene Trefferpunkte"],
+};
+
+test("a French, a Spanish and a German table read a healing die in their language, each row of them", () => {
+  assert.deepEqual(Object.keys(HEALING_READ).sort(), HEALING_SITES.map(([site]) => site).sort());
+  for (const [site, , parts] of HEALING_SITES) {
+    const [french, spanish, german] = HEALING_READ[site];
+    assert.equal(rollWords(fr, parts), french, site);
+    assert.equal(rollWords(es, parts), spanish, site);
+    assert.equal(rollWords(de, parts), german, site);
+  }
+  assert.equal(rollWords(fr, EMPOWERED_NOW), "Soins sur Borin (2d8) (Empowered Healing)");
+});
+
+test("every sentence added with a feature's healing has its line in French, in Spanish and in German", () => {
+  const catalogs = Object.fromEntries(["fr", "es", "de"].map((locale) => [locale, JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8")).messages]));
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  const words = Object.entries(DIE_WORDS).filter(([id]) => isHealingDie({ say: id })).map(([, sentence]) => sentence);
+  assert.equal(new Set(words).size, 19);
+  // One sentence is its two values and their brackets, the same in every
+  // language.
+  const WORDLESS = "{source} ({dice})";
+  for (const english of words) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.equal(line === english, english === WORDLESS, `${english}, in ${locale}`);
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+});
+
+test("a creature kept from the table that a healing die names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", name: "Bandit" };
+  const sent = (parts, names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind: "custom", detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit/i.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // Whom the dice are for, inside the sentence.
+  const healed = clean(sent(healingParts(LIGHT, sheetTarget(bandit))));
+  assert.equal(healed.detail, "Healing Light: healing on someone unseen");
+  assert.deepEqual(healed.parts.targets, [{ kind: "unseen" }]);
+  assert.equal(rollWords(fr, healed.parts), "Healing Light : soins sur quelqu’un hors de vue");
+  assert.equal(clean(sent(dicedParts(spellUsed(CURE), "1d8+3", sheetTarget(bandit)))).detail, "Cure Wounds on someone unseen (1d8+3)");
+  // A creature a sentence names after what heals.
+  assert.equal(clean(sent(dieParts(dieSaid("hp_maximum", { from: spellUsed("Heroes' Feast"), of: sheetTarget(bandit) })))).detail, "Heroes' Feast: someone unseen's hit point maximum");
+  assert.equal(clean(sent(dieParts(dieSaid("wakes_with", { from: featureUsed("Triage"), of: sheetTarget(bandit), dice: "1d4" })))).detail, "Triage: hit points someone unseen wakes with (1d4)");
+  // Its roller, in front.
+  assert.equal(clean(sent(dieParts(dieSaid("a_hit_die", { from: featureUsed("Talking Cure") }), sheetTarget(bandit)))).detail, "Someone unseen: Talking Cure (a hit die)");
+  // A feature named for a hidden creature is read as any text is, and keeps
+  // its capital where it opens the words.
+  assert.equal(clean(sent(tempHpParts("Bandit's Blessing"))).detail, "Someone unseen's Blessing: temporary hit points");
+  assert.equal(clean(sent(dieParts(dieSaid("owner_regained", { from: featureUsed("Bandit Garden"), of: sheetTarget(BORIN_HEALED) })))).detail, "Someone unseen Garden: Borin's hit points regained");
+  assert.equal(clean(sent(dicedParts(spellUsed(CURE), "2d8", sheetTarget(BORIN_HEALED), { by: "Bandit's Gift" }))).detail, "Cure Wounds on Borin (2d8) (someone unseen's Gift)");
+  // The engine's own words and the dice stay whatever a creature is called.
+  const other = new Set(["s-1"]);
+  assert.equal(sent(healingParts(LIGHT, sheetTarget(BORIN_HEALED)), ["Healing", "On"], other).detail, "someone unseen Light: healing on Borin".replace("someone unseen", "Someone unseen"));
+  assert.equal(sent(dieParts(dieSaid("healers_kit", { at: 5 }), null, [sheetTarget(BORIN_HEALED)]), ["Healer", "Kit", "Hit Dice", "Dice"], other).detail, "Healer: a healer's kit use on Borin (1d6 + 4 + 5 Hit Dice)");
+  assert.equal(sent(dicedParts(featureUsed("Second Wind"), "1d10+4"), ["d10", "1d10"], other).detail, "Second Wind (1d10+4)");
 });
 
 console.log(`\n${passed} roll words tests passed`);

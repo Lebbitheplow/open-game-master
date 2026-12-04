@@ -10,7 +10,8 @@ import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { returnToLife } from "@/lib/dm/heal-spell";
 import { describeMinutes, minutesSinceDeath } from "@/lib/dm/revival";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { dieParts, dieSaid, featureUsed, healedTarget, sheetTarget } from "@/lib/roll-parts";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { computeSheetDerived } from "@/lib/srd";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -38,7 +39,8 @@ export function ultimateMercy(campaign: Campaign, turnId: string, monk: Characte
   const expression = `4d10${wis >= 0 ? "+" : ""}${wis}`;
   // The monk's own dice (character-roll.ts rollOwnDice): on physical dice
   // their player rolls them, before any ki is spent.
-  const rolled = rollOwnDice(campaign, monk, diceFor(`${monk.name}: Hand of Ultimate Mercy`, monk, target), expression).total;
+  const other = healedTarget(monk, target);
+  const rolled = rollOwnDice(campaign, monk, dieParts(dieSaid(other ? "on_target" : "plain", { from: featureUsed("Hand of Ultimate Mercy") }), sheetTarget(monk), other ? [other] : []), expression).total;
   // The ki first, so the use's own patch (feature-spends.ts spend) reads it.
   const resources = { ...monk.resources, ki: { max: ki.max, used: ki.used + KI_COST } };
   const kiPatch = { resources };

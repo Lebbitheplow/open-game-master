@@ -46,6 +46,7 @@ import { answerSave, calmTrigger, openTriggers, recordCalmTrigger, recordTrigger
 import { openTriggersFor, triggerSpecOf } from "@/lib/dm/reaction-triggers";
 import { regainHitPoints } from "@/lib/dm/regain";
 import { rollOwnDice } from "@/lib/dm/character-roll";
+import { dicedParts, dieParts, dieSaid, featureUsed, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 import { fightMarked, markFight } from "@/lib/dm/turn-marks";
 import { textKey } from "@/lib/language/text-logic";
@@ -137,7 +138,13 @@ export function rerollHealing(ctx: SpendContext): Resolution {
   const expression = sizes.map((sides) => `${picked.filter((entry) => entry.sides === sides).length}d${sides}`).join("+");
   // The sorcerer's own dice, as the feature is theirs (character-roll.ts
   // rollOwnDice): on physical dice their player rolls them again.
-  const thrown = rollOwnDice(campaign, sheet, `${spend.name}: ${record.spell ?? "healing"} on ${target.name} (${expression})`, expression, { turn: ctx.turn });
+  const thrown = rollOwnDice(
+    campaign,
+    sheet,
+    record.spell ? dicedParts(spellUsed(record.spell), expression, sheetTarget(target), { by: spend.name }) : dieParts(dieSaid("healing_dice_on", { from: featureUsed(spend.name), dice: expression }), null, [sheetTarget(target)]),
+    expression,
+    { turn: ctx.turn },
+  );
   const fresh = thrown.terms.filter((term): term is DiceTerm => term.kind === "dice").flatMap((term) => term.dice.map((die) => die.value));
   const before = picked.reduce((sum, entry) => sum + entry.value, 0);
   const after = fresh.reduce((sum, value) => sum + value, 0);
