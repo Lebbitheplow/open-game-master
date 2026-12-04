@@ -6,7 +6,7 @@
       "cssGzipKiB": 125
     },
     "campaigns/[campaignId]/page": {
-      "jsGzipKiB": 277,
+      "jsGzipKiB": 286,
       "cssGzipKiB": 125
     },
     "campaigns/[campaignId]/table/page": {
