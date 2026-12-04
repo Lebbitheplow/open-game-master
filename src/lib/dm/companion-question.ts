@@ -31,7 +31,9 @@ export function companionQuestionRefusal(
   return companionCastIsOnlyAQuestion(words, sheet.name, english)
     ? {
       error: `The party asked about capability, not for a cast. Have ${sheet.name} answer in their own voice, explain which options their sheet allows, and wait for a request. No spell was cast and nothing was spent.`,
-      refused: "rules",
+      // A choice only the players can make, as the other unasked refusals
+      // are (player-word.ts): the game does not say no, the call was early.
+      retry: true,
     }
     : null;
 }

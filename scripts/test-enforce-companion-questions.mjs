@@ -25,6 +25,7 @@ world.patch(id, {
 const used = () => world.sheet(id).spellcasting.slots[1].used;
 const now = () => getClock(world.campaignId).instant;
 const cast = (ritual = false) => call("use_spell_slot", { characterId: id, spell: "Detect Magic", ritual });
+let clericId = null;
 
 try {
   await test("Both narrator rule profiles keep companion independence and reason about time and resources.", () => {
@@ -53,8 +54,9 @@ try {
     });
     assert.equal(other.ok, true, other.error);
     const cleric = world.sheet(other.result.characterId);
+    clericId = cleric.id;
     world.patch(cleric.id, {
-      spellcasting: { ...cleric.spellcasting, known: [], prepared: ["Purify Food and Drink", "Bless"], slots: { 1: { max: 2, used: 0 } } },
+      spellcasting: { ...cleric.spellcasting, known: [], prepared: ["Purify Food and Drink", "Bless", "Cure Wounds"], slots: { 1: { max: 2, used: 0 } } },
     });
     const text = describeSheet(world.sheet(cleric.id), "AI companion", false);
     assert.match(text, /Ritual options \(no slot\): Purify Food and Drink/);
@@ -108,6 +110,31 @@ try {
       ), "the GM is told to answer instead of casting");
     });
   }
+
+  // Every spell tool spends through the same guard (use_spell_slot): a heal or
+  // a buff answering a question is refused before its effect lands too.
+  await test("A heal or a buff asked about is not cast either, and nothing of it lands.", async () => {
+    world.patch(hero.id, { currentHp: 1 });
+    const hp = world.sheet(hero.id).currentHp;
+    const ash = world.sheet(clericId).spellcasting.slots[1].used;
+    const rowan = used();
+    const ac = world.sheet(hero.id).conditionMeta;
+    model.script([
+      reply({ calls: [
+        call("heal", { characterId: hero.id, casterId: clericId, spell: "Cure Wounds", level: 1 }),
+        call("cast_buff", { characterId: id, spell: "Mage Armor", targetCharacterIds: [hero.id] }),
+      ] }),
+      reply({ text: "Ash nickt: \"Ja, das kann ich. Soll ich?\"" }),
+    ]);
+    await model.turn(world, "Can you heal me, Ash? And Rowan, can you cast Mage Armor on me?", hero.id, hero.userId);
+    assert.equal(world.sheet(hero.id).currentHp, hp, "no healing landed");
+    assert.equal(world.sheet(clericId).spellcasting.slots[1].used, ash, "the cleric spent no slot");
+    assert.equal(used(), rowan, "the wizard spent no slot");
+    assert.deepEqual(world.sheet(hero.id).conditionMeta, ac, "no buff landed");
+    const told = model.requests.at(-1).messages.filter((message) => message.role === "tool").map((message) => String(message.content));
+    assert.equal(told.filter((text) => text.includes("asked about capability")).length, 2, told.join("\n"));
+    world.patch(hero.id, { currentHp: world.sheet(hero.id).maxHp });
+  });
 
   await test("An unambiguous go-ahead in a safe scene permits the ritual without a slot.", async () => {
     const before = used();
