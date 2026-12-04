@@ -501,15 +501,6 @@ export function spokenLine(text: string): string {
   return /[“”"«»„]/.test(trimmed) ? trimmed : `"${trimmed}"`;
 }
 
-// Whether a player's line opens as speech: the Say box's line, or a line
-// typed in quotation marks. Any language's marks open it, as spokenLine keeps
-// them: read as only '"', a German table's „Wie kommen wir da hoch?“ went to
-// the narrator as an attempt to act, and a climb was rolled for a question
-// (issue 1189).
-export function opensAsSpeech(text: string): boolean {
-  return /^\s*[“”"«»„]/.test(text);
-}
-
 // Every speaker with a line, once, in the order they first speak.
 export function speakersIn(segments: SpeechSegment[]): Speaker[] {
   const seen = new Set<string>();

@@ -4074,7 +4074,7 @@ const TOOLS_CLOSED_PROMPT =
 // Added when the reply this call stands in for was an earlier passage said
 // again (issue 942): told so, the model narrates the new moment.
 const TOOLS_CLOSED_REPEAT_NOTE =
-  " Your last reply repeated one of your earlier narrations word for word: this is a new moment, so tell only what is new since the player's latest action, and never repeat an earlier passage.";
+  " Your last reply repeated one of your earlier narrations almost word for word: this is a new moment, so answer the players' newest lines, tell only what is new since them, and never repeat an earlier passage.";
 // What the table reads when the rescue too was an earlier passage: the turn
 // stops with nothing posted and can be retried, rather than telling the
 // table a scene it already played (issue 942).

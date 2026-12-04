@@ -21,6 +21,20 @@ export function addressesDm(text: string): boolean {
   return AT_DM.test(text);
 }
 
+// A player's line said aloud in character: one that opens on a quotation
+// mark of any table language. The composer's Say wraps plain words in "…"
+// and keeps words that carry marks of their own as written (speech.ts
+// spokenLine), so a German player's „Wofür ist das Seil?“ opens on „, and a
+// French one's « … » on «. Read as opening on " alone, those lines went to
+// the model as an attempt to resolve (issue 1191), and a climb was rolled for
+// a German question (issue 1189). A line may open on ” too, as Swedish and
+// Finnish write it.
+const SAID_ALOUD = /^\s*["“”„«»‹「『]/u;
+
+export function saidAloud(content: string): boolean {
+  return SAID_ALOUD.test(content);
+}
+
 type Line = { authorType: string; content: string };
 
 // The table note left when the answer could not be had. It is not a move,

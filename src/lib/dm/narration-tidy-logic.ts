@@ -194,22 +194,50 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
 // who repeats a line ("I attack it") got back the paragraph the model wrote
 // last time, with no tool, so the new action never happened (gpt-oss-20b and
 // Qwen3.6-35B both did it in a fight of identical lines). Two sentences at
-// least, most of them the last narration's.
+// least, most of them the last narration's, each nearly word for word
+// (sameSentence): a German table asked about a rope and read the book it had
+// opened the turn before told again with a word or two changed (issue 1191).
+// Matched only word for word, that copy was posted as the turn's story, and
+// the paragraph cut below left a piece of the old passage standing.
+//
+// Read as the table would read it: a reply that tells something new in a
+// paragraph of its own and pastes an old one under it keeps the new one, and
+// only the paste is cut (withoutEarlierPassages, issues 1104 and 1109). What
+// is left once the paste is gone is a repeat when most of it is old too, or
+// when nothing is left.
 export function repeatsNarration(text: string, previous: string): boolean {
-  const keys = (value: string) =>
-    (value.match(SENTENCE) ?? []).map((piece) => textKey(piece)).filter((key) => key.length >= MIN_REPEAT_CHARS);
-  const now = keys(text);
-  if (now.length < 2) {
+  const told = longSentences(previous);
+  if (!told.length || longSentences(text).length < 2) {
     return false;
   }
-  const before = new Set(keys(previous));
-  return now.filter((key) => before.has(key)).length / now.length >= 0.6;
+  const old = (sentence: readonly string[]) => told.some((before) => sameSentence(sentence, before));
+  const left = text
+    .split(/\n{2,}/)
+    .map(longSentences)
+    .filter((sentences) => !pastedFrom(sentences, told))
+    .flat();
+  return !left.length || left.filter(old).length / left.length >= 0.6;
 }
 
+// The marks that close a quotation or an aside in the table's languages: a
+// German „…“ closes on “, a French « … » on a » set off by a space.
+const CLOSERS = "\"'”’“»«›‹)\\]」』";
+const CLOSERS_ONLY = new RegExp(`^[${CLOSERS}\\s]+$`, "u");
+const ENDS_ON_QUESTION = new RegExp(`[?？¿؟][\\s${CLOSERS}]*$`, "u");
+
 // The question a narration ends on: its last sentence, when that asks one.
+// A closing mark SENTENCE leaves on its own ("“" after „Was wollt ihr?",
+// " »" after « Que voulez-vous ?) is the end of the sentence before it, so a
+// German or French table's closing question is read as one too.
 export function closingQuestion(text: string): string | null {
-  const last = (text.trim().match(SENTENCE) ?? []).map((piece) => piece.trim()).filter(Boolean).at(-1);
-  return last && /\?["'”’)\]]*$/.test(last) ? last : null;
+  // Untrimmed, so the space a French closer stands after stays with it.
+  const pieces = (text.trim().match(SENTENCE) ?? []).filter((piece) => piece.trim());
+  while (pieces.length > 1 && CLOSERS_ONLY.test(pieces[pieces.length - 1])) {
+    const closer = pieces.pop() ?? "";
+    pieces[pieces.length - 1] += closer;
+  }
+  const last = pieces.at(-1)?.trim();
+  return last && ENDS_ON_QUESTION.test(last) ? last : null;
 }
 
 // The line the newest narrations all ended on, word for word, when at least
@@ -233,6 +261,50 @@ export function repeatedClosing(narrations: readonly string[], runs = 2): string
 // it is untouched.
 export function closingVarietyNote(line: string): string {
   return `[Variety] Your last replies all ended on the same line ("${line}"). End this one another way: on what someone says or does, a sound, or the choice in front of the party, without that line.`;
+}
+
+// A line said aloud in a passage: the words inside a pair of quotation marks
+// of any table language. The pattern is speech-prose.ts QUOTE's, written out
+// here so this module still loads in plain Node.
+const SPOKEN = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„([^„“”\n]{2,600})[“”]|»([^»«\n]{2,600})«/g;
+
+// A line shorter than this may well be said again: "Run!", a name called.
+const MIN_SPOKEN_WORDS = 4;
+
+function spokenLines(text: string): string[][] {
+  return [...text.matchAll(SPOKEN)]
+    .map((match) => textKey(match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").match(WORD) ?? [])
+    .filter((said) => said.length >= MIN_SPOKEN_WORDS);
+}
+
+// The line said aloud in the newest passage that one of the passages just
+// before it already said, word for word or nearly: seven in ten of the
+// longer line's words, looser than a sentence of the story (sameSentence),
+// since a warning said again comes back in other words ("Die alten Götter
+// warnen mich. Hier liegt... eine Falle." from one NPC, then the same from a
+// second, issue 1190). Null when nothing was said again.
+export function repeatedSpeech(narrations: readonly string[], lookback = 3): string | null {
+  const recent = narrations.slice(-lookback);
+  if (recent.length < 2) {
+    return null;
+  }
+  const earlier = recent.slice(0, -1).flatMap(spokenLines);
+  const newest = recent[recent.length - 1];
+  for (const match of newest.matchAll(SPOKEN)) {
+    const line = (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+    const said = textKey(line).match(WORD) ?? [];
+    if (said.length >= MIN_SPOKEN_WORDS && earlier.some((before) => sameSentence(said, before, 0.7))) {
+      return line;
+    }
+  }
+  return null;
+}
+
+// Read after the transcript with the closing note: the table took a warning
+// said a second time as the scene stuck in a loop, and nothing in the prompt
+// told the model it had been heard (issue 1190).
+export function speechVarietyNote(line: string): string {
+  return `[Variety] "${line}" has now been said more than once in your recent replies, in these words or nearly. The table heard it: nobody says it again, nor the same thing in other words. Whoever speaks next answers what the players just said with something new (what they saw, why it matters to them, what they want), or leaves the players room to act.`;
 }
 
 // Whether a reply is mostly one of the recent narrations said again, not only
@@ -259,8 +331,8 @@ function longSentences(text: string): string[][] {
 // One sentence said again with a word or two changed: "You stand over the
 // dead bandit, your breath pluming in the cold air." after "You stand over
 // the dead Sentry, ...". Most of the longer one's words, counted with their
-// repeats.
-function sameSentence(now: readonly string[], before: readonly string[]): boolean {
+// repeats: `share` of them.
+function sameSentence(now: readonly string[], before: readonly string[], share = 0.85): boolean {
   const longer = Math.max(now.length, before.length);
   if (Math.min(now.length, before.length) < 6) {
     return now.join(" ") === before.join(" ");
@@ -277,7 +349,7 @@ function sameSentence(now: readonly string[], before: readonly string[]): boolea
       left.set(word, count - 1);
     }
   }
-  return shared / longer >= 0.85;
+  return shared / longer >= share;
 }
 
 // What the table reads of a turn, with every paragraph the GM already told
@@ -291,6 +363,12 @@ function sameSentence(now: readonly string[], before: readonly string[]): boolea
 // three in four of them stand, nearly word for word, in one earlier passage.
 // The turn is never emptied: a reply that is nothing but old paragraphs
 // stays as it is, for the checks above to send back.
+// Whether a paragraph's long sentences were pasted from one earlier passage:
+// two at least, and three in four of them standing in it nearly word for word.
+function pastedFrom(sentences: readonly (readonly string[])[], passage: readonly (readonly string[])[]): boolean {
+  return sentences.length >= 2 && sentences.filter((sentence) => passage.some((before) => sameSentence(sentence, before))).length / sentences.length >= 0.75;
+}
+
 export function withoutEarlierPassages(parts: readonly string[], earlier: readonly string[]): string[] {
   const told = earlier.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length) {
@@ -302,10 +380,7 @@ export function withoutEarlierPassages(parts: readonly string[], earlier: readon
         .split(/\n{2,}/)
         .filter((paragraph) => {
           const sentences = longSentences(paragraph);
-          if (sentences.length < 2) {
-            return true;
-          }
-          return !told.some((passage) => sentences.filter((sentence) => passage.some((before) => sameSentence(sentence, before))).length / sentences.length >= 0.75);
+          return !told.some((passage) => pastedFrom(sentences, passage));
         })
         .join("\n\n")
         .trim(),
@@ -325,8 +400,11 @@ export function arcBookkeepingPrompt(text: string): string {
   return `[System] That reply wrote the story arc's bookkeeping into the story (${marked.map((piece) => `"${piece}"`).join(", ")}). The table never reads it, and it changes nothing: a waypoint is ticked only by the call that does what it names (grant_item for a thing gained, move_party for a place reached, set_npc or npc_reaction for a person met, end_encounter for a fight won), with that step's number as \`waypoint\`, and a beat ends only with complete_beat. Make the calls this moment needs, then narrate it to the players without any marker.`;
 }
 
+// The players' newest lines may be a question as well as a move: a table
+// that asked about a rope was told a book's passage again, and a note that
+// spoke only of resolving an action pointed nowhere (issue 1191).
 export const REPEATED_NARRATION_PROMPT =
-  "[System] That reply repeats one of your earlier narrations almost word for word. The player has acted again, and this is a new moment. Resolve what they just did with the tools (in a fight: the attack, move or spell they declared, on their turn), then narrate only what is new.";
+  "[System] That reply repeats one of your earlier narrations almost word for word. The players have spoken again, and this is a new moment: answer their newest lines. If they acted, resolve what they just did with the tools (in a fight: the attack, move or spell they declared, on their turn); if they asked or said something, answer that. Then narrate only what is new.";
 
 // An English bold heading for a turn, a round or the fight itself, read only
 // at an English table: "**Bram's Turn**", "**Round 1:**", "**Combat

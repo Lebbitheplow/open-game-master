@@ -21,7 +21,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet } from "@/lib/dm/companion-command";
 import { claimedBy } from "@/lib/dm/narration-slot";
-import { isNarration } from "@/lib/dm/ooc-question";
+import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -29,7 +29,6 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
 import { askedDeedRefusal, askedSwayRefusal, heldRefusal, onlyAsked, readPlayerWord, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
-import { opensAsSpeech } from "@/lib/dm/speech";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 
 // The character's own words since the DM last spoke, table talk and
@@ -92,7 +91,7 @@ export function sentMeanwhile(campaignId: string, characterId: string, turnId: s
       !message.content.startsWith("(ooc)") &&
       message.intent?.card !== "reaction" &&
       !message.cardReturned &&
-      (Boolean(message.intent?.card) || !opensAsSpeech(message.content)),
+      (Boolean(message.intent?.card) || !saidAloud(message.content)),
   );
 }
 

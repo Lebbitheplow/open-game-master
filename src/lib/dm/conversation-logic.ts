@@ -113,8 +113,12 @@ export function conversationNote(conversation: Conversation): string {
   // Said plainly that telling is no check: a note asking for "something the
   // party did not know" had both local models roll History for an elder's
   // memory and Persuasion for a companion asked to come along.
+  // Told that a line given once was heard: held to the answer of whoever
+  // spoke, both local models had that NPC, then a second one, say the same
+  // warning again turn after turn, and the talk went nowhere (issue 1190).
   return (
     opening +
+    `Nobody says again what they already said in this talk: a warning or a claim given once was heard, so the answer adds something new or leaves the players room to act. ` +
     `What the one answering knows, thinks or will do is not a check: roll only for a player's own attempt, such as swaying someone unwilling or reading a lie. ` +
     `No fight starts and nobody arrives somewhere new in this reply unless the players' own words make it happen; if they set out, end on the way there. ` +
     `The arc's open waypoints wait for a pause in the talk.`

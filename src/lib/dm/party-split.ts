@@ -12,7 +12,6 @@ import { listSheets } from "@/lib/db/sheets";
 import { departureNote, departureOpenings } from "@/lib/dm/departure";
 import { currentTurnId } from "@/lib/dm/job-control";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
-import { opensAsSpeech } from "@/lib/dm/speech";
 import { fightingParty } from "@/lib/dm/party-budget";
 import {
   awayIdsOf,
@@ -36,6 +35,7 @@ import {
 import type { PartyState } from "@/lib/dm/party-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
+import { saidAloud } from "@/lib/dm/ooc-question";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The party split up, kept on the party record (issue 951; the rules are in
@@ -167,7 +167,7 @@ export async function readParting(
   if (
     !campaign.gameSettings.narrationGuard ||
     campaign.settings.textProvider === "harness" ||
-    !lines.some((line) => !opensAsSpeech(line.content)) ||
+    !lines.some((line) => !saidAloud(line.content)) ||
     getActiveEncounter(campaign.id)
   ) {
     return clear();
