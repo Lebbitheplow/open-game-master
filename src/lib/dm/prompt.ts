@@ -1781,6 +1781,10 @@ export const requestRollTool = {
           description:
             "The creature's contest skill ('athletics'), when not the usual pairing.",
         },
+        petName: {
+          type: "string",
+          description: "A pet's own check; characterId is its owner.",
+        },
       },
       required: ["kind"],
     },

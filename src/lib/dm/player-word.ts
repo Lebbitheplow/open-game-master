@@ -156,7 +156,9 @@ export function walkHeld(campaignId: string, actor: Pick<DmTurn, "actor"> | null
 // Persuasion toward the one talking (issue #896).
 // The AI's turn only, and never a character the AI plays; asked before
 // anything is rolled or spent.
-export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name">): ToolError | null {
+// `skill`: the check the call rolls; a question that asks for it by name is
+// a request (player-word-logic.ts asksForCheck).
+export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name">, skill?: string): ToolError | null {
   if (actor?.actor !== "ai") {
     return null;
   }
@@ -167,7 +169,7 @@ export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   }
   const lines = ownWordsSinceDm(campaignId, sheet.id).map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
-  return onlyAsked(lines, english) ? { error: askedSwayRefusal(full.name), retry: true } : null;
+  return onlyAsked(lines, english, skill) ? { error: askedSwayRefusal(full.name), retry: true } : null;
 }
 
 // The refusal of a deed's check (a climb, a leap, a sneak: player-word-logic.ts
@@ -181,7 +183,7 @@ export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
 // forced to a check by the scene. In a fight or out of one, for the AI's
 // turn only and never a character the AI plays; asked before anything is
 // rolled.
-export function deedUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheets: readonly Pick<CharacterSheet, "id" | "name">[]): ToolError | null {
+export function deedUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheets: readonly Pick<CharacterSheet, "id" | "name">[], skill?: string): ToolError | null {
   if (actor?.actor !== "ai") {
     return null;
   }
@@ -191,7 +193,7 @@ export function deedUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   }
   const lines = wordsSinceDm(campaignId);
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
-  if (!onlyAsked(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english)) {
+  if (!onlyAsked(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english, skill)) {
     return null;
   }
   const askers = sheets.filter((sheet) => {

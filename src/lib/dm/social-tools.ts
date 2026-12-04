@@ -425,7 +425,7 @@ export function handleSocialCheck(
   // Swaying answers an attempt; a player who only asked a question or
   // listened made none, and is answered in character
   // (src/lib/dm/player-word.ts).
-  const unasked = swayUnasked(campaign.id, turn, sheet);
+  const unasked = swayUnasked(campaign.id, turn, sheet, approachSkill(args.approach) ?? undefined);
   if (unasked) {
     return unasked;
   }

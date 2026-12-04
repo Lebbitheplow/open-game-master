@@ -1088,6 +1088,7 @@ const SITES = {
   "lib/dm/mount-area.ts#areaOnMount": "F a mount's own Dexterity save against an area that caught its rider",
   "lib/dm/mount-blow.ts#mountRider": "F a mount's own save against the rider a creature's hit carries, and the rider's damage, rolled by the server as a pet's are",
   "lib/dm/pet-save-roll.ts#rollPetSave": "F a pet's own save against an area or an effect that caught it, rolled by the server as a mount's is",
+  "lib/dm/pet-check-roll.ts#rollPetCheck": "F a pet's own check from its stat block (request_roll petName, issue 1219), rolled by the server as its saves are",
 };
 // A character's d20 no row of this suite reaches, and what it would take.
 const UNREACHED = {

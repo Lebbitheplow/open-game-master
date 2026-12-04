@@ -39,6 +39,11 @@ export function blockSaveMods(form: { abilities: Partial<Record<SaveAbility, num
 // drake's record keeps no ability scores (pet-build.ts), so they live here.
 const DRAKE_SCORES: Record<SaveAbility, number> = { str: 16, dex: 12, con: 15, int: 8, wis: 14, cha: 8 };
 
+// A drake's check: its block lists no skill, so its ability's modifier.
+export function drakeCheckMod(ability: SaveAbility): number {
+  return modifier(DRAKE_SCORES[ability]);
+}
+
 export function drakeSaveMods(pb: number): PetSaveMods {
   return Object.fromEntries(
     PET_SAVE_ABILITIES.map((ability) => [ability, modifier(DRAKE_SCORES[ability]) + (ability === "dex" || ability === "wis" ? pb : 0)]),

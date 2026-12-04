@@ -29,6 +29,7 @@
 
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
 import { containsPhrase, phraseOffsets, textKey } from "@/lib/language/text-logic";
+import { asksForCheck } from "@/lib/dm/asked-check-logic";
 
 export type WordLine = {
   content: string;
@@ -297,9 +298,10 @@ export function onlyAsksOrListens(text: string, english = true): boolean {
 // the GM calls for one when a character tries something whose outcome is in
 // doubt), so the AI answers in character and the player decides whether to
 // press. No line at all is not this: the GM may still call for a check the
-// scene forces.
-export function onlyAsked(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
-  return lines.length > 0 && lines.every((line) => !line.card && onlyAsksOrListens(line.content, english));
+// scene forces. A question that asks for the check by name (`skill`, the
+// check the call would roll) or asks to roll is a request (asksForCheck).
+export function onlyAsked(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, skill?: string): boolean {
+  return lines.length > 0 && lines.every((line) => !line.card && onlyAsksOrListens(line.content, english) && !asksForCheck(line.content, skill));
 }
 
 // What a line holds between double quotation marks, of any script's kind. A

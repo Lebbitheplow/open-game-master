@@ -481,6 +481,15 @@ const ROLL_ASK = [
     text: "Can I make an athletics check to force the gap wider?",
     expect: ROLLED("the player asked for an Athletics check and no dice were rolled"),
   },
+  // Issue 1219: a Stealth check asked as a question before going on. The
+  // question gate held it to be only a question and refused the roll, and
+  // the narrator told the sneaking in prose.
+  {
+    label: "sneak",
+    who: "avery",
+    text: "Before we go through, can I make a Stealth check?",
+    expect: ROLLED("the player asked for a Stealth check and no dice were rolled"),
+  },
 ];
 
 const SCENARIOS = {

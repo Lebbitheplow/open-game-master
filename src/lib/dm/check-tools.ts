@@ -247,9 +247,9 @@ export function handleGroupCheck(
   // no one and chooses no climb (issue 1189: "How do we get up there?" rolled
   // the whole party's Athletics).
   const unasked = swaySkill(args.skill)
-    ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet)).find(Boolean)
+    ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet, args.skill)).find(Boolean)
     : deedCheck({ kind, skill: args.skill, ability: args.ability })
-      ? deedUnasked(campaign.id, turn, targets)
+      ? deedUnasked(campaign.id, turn, targets, args.skill)
       : null;
   if (unasked) {
     return unasked;
