@@ -4,6 +4,7 @@ import type { InputKind } from "@/app/campaigns/[campaignId]/Composer";
 import type { Floor } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { spotlightNames } from "@/lib/dm/spotlight-logic";
+import { lentOut } from "@/lib/lent-character-logic";
 
 // Whether this player may send right now, and what the box should say while
 // they wait. Four things can hold the composer: the opening narration is
@@ -84,9 +85,15 @@ export function composerGate(
   // exactly the kind of thing someone wants to ask while it plays, and the
   // Ask strip is never blocked, so this only has to spare OOC.
   const narrationBlocked = openingNarrationPlaying && kind !== "ooc";
-  const inputBlocked = floorBlocked || holdBlocked || initiativeBlocked || narrationBlocked;
+  // The player's own character is in somebody else's hands for a while
+  // (issue 997): that person plays them, and the box says so rather than
+  // taking a move the server will refuse. Table talk stays open.
+  const lentSheet = !exempt ? sheets.find((sheet) => sheet.id === actingId && lentOut(sheet, meUserId)) : undefined;
+  const inputBlocked = floorBlocked || holdBlocked || initiativeBlocked || narrationBlocked || Boolean(lentSheet);
   const placeholder = narrationBlocked
     ? t("The Game Master is setting the scene... (OOC still open)")
+    : lentSheet
+      ? t("Another player has {name} for now. Take them back in the Party tab to play... (OOC still open)", { name: lentSheet.name })
     : holdBlocked
       ? floor.mode === "hold" && floor.next.mode === "initiative" && enemyTurns
         ? t("The enemies are taking their turns... (OOC still open)")

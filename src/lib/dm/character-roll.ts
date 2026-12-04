@@ -20,6 +20,7 @@
 // rollExpression: scripts/test-enforce-sweep-dice-sites.mjs walks the source
 // for sites that throw one and fails on a site it has not classified.
 
+import { playerIdOf } from "@/lib/lent-character-logic";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
 import { entryDice, rollExpression, type Advantage, type RollResult } from "@/lib/dice";
 import { heroRollTag, type RollTag } from "@/lib/dice-script-logic";
@@ -93,7 +94,7 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
   if (!sheet.userId || sheet.isCompanion) {
     return null;
   }
-  const preferences = dicePreferencesOf(campaign.id, sheet.userId);
+  const preferences = dicePreferencesOf(campaign.id, playerIdOf(sheet));
   const reason = parkReasonFor(preferences.dicePolicy, preferences.member, kind);
   return reason === "real_dice" || reason === "held" ? reason : null;
 }
@@ -173,7 +174,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   const held = inHeldCall();
   const visible = (roll.visibility ?? "public") === "public";
   const card = {
-    sheet: { id: sheet.id, userId: sheet.userId, name: sheet.name },
+    // The dice go to whoever plays the character now: their stand-in while
+    // one holds them (issue 997), so a roll is not left with a player who
+    // is away.
+    sheet: { id: sheet.id, userId: playerIdOf(sheet), name: sheet.name },
     kind: roll.kind,
     detail: roll.detail,
     expression: roll.expression,

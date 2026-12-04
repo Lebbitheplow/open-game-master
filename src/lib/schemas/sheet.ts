@@ -1012,6 +1012,10 @@ export type CharacterSheet = {
   // the DM plays them (src/lib/dm/companion-command.ts). Out of fights the
   // DM always does.
   commandedBy?: string | null;
+  // The player standing in for this character's own player for a while
+  // (issue 997, src/lib/lent-character-logic.ts); null or absent: its own player.
+  // The play moves, the sheet does not: userId stays the owner.
+  playedBy?: string | null;
   // Personality/voice brief the DM roleplays the companion from.
   personality: string;
   // The cards its player keeps in the visible Hand, in order (issue 231,

@@ -1677,6 +1677,10 @@ function ensureSchema(db: SqliteDatabase) {
     // DM plays them. Out of fights the DM always does
     // (src/lib/dm/companion-command.ts).
     ["commanded_by", `TEXT`],
+    // The player standing in for this character's own player for a while
+    // (issue 997, src/lib/lent-character-logic.ts); NULL = its own player plays it.
+    // The sheet stays the owner's: this moves the play, never user_id.
+    ["played_by", `TEXT`],
     // Who the character is drawn to (src/lib/attraction.ts, issue 501):
     // {genders, note}, '' = unspecified. Identity, set in the builder.
     ["attraction_json", `TEXT NOT NULL DEFAULT ''`],

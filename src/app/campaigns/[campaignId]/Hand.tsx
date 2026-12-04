@@ -1,6 +1,6 @@
 "use client";
 
-import { companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
+import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -332,6 +332,9 @@ function HandInner({
               t,
               [
                 ...offTurnReactors(sheets, meUserId, sheet.id, multiCharacter),
+                // A character held for another player reacts beside the
+                // person's own hero, and their own beside it (issue 997).
+                ...borrowerReactors(sheets, meUserId, sheet.id, activeSheetId),
                 ...(companionsReact ? companionReactors(sheets, meUserId, sheet.id, runsTable) : []),
               ].map((other) => ({
                 sheet: other,

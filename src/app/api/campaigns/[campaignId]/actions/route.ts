@@ -16,6 +16,7 @@ import {
 } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { countMessages, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { borrows } from "@/lib/lent-character-logic";
 import { getSheetById, getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor, gmCompanionTurn } from "@/lib/dm/companion-command";
 import { openHits } from "@/lib/dm/last-hit";
@@ -232,6 +233,10 @@ function actorErrorKey(error: string, t: T): string {
   if (error.endsWith(ordersTail)) {
     return t("{name} follows your orders on their own turn in a fight; the GM plays them otherwise.", { name: error.slice(0, error.length - ordersTail.length) });
   }
+  const lentTail = " is in another player's hands for now. Take them back in the Party tab to play them yourself.";
+  if (error.endsWith(lentTail)) {
+    return t("{name} is in another player's hands for now. Take them back in the Party tab to play them yourself.", { name: error.slice(0, error.length - lentTail.length) });
+  }
   if (error === "Select that character before acting as them.") {
     return t("Select that character before acting as them.");
   }
@@ -328,7 +333,7 @@ export async function POST(
   // whoever's turn it is. Table talk is free, and so is the GM seat playing
   // its turn (gmCompanionTurn), which this used to refuse as the player's.
   const named = parsed.data.characterId ? getSheetById(parsed.data.characterId) : null;
-  const acting = playsCompanion ?? (named && named.campaignId === campaignId && named.userId === user.id ? named : selected);
+  const acting = playsCompanion ?? (named && named.campaignId === campaignId && (named.userId === user.id || borrows(named, user.id)) ? named : selected);
   const held = kind === "ooc" || playsCompanion ? null : dominatedRefusal(campaignId, acting);
   if (held) {
     return Response.json({ error: dominatedKey(held, acting.name, t), dominated: true }, { status: 409 });
@@ -434,6 +439,7 @@ export async function POST(
     characterId: parsed.data.characterId,
     initiativeId: kind !== "ooc" && combatOwnsFloor(floor) ? currentPcId(getActiveEncounter(campaignId)) : undefined,
     reaction: intent?.card === "reaction",
+    talk: kind === "ooc",
     multiCharacter: campaign.gameSettings.multiCharacter,
   });
   if ("error" in actor) {

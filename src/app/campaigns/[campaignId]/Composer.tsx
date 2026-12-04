@@ -21,6 +21,7 @@ import { Hand as CombatHand } from "@/app/campaigns/[campaignId]/Hand";
 import { MonsterHand } from "@/app/campaigns/[campaignId]/MonsterHand";
 import { commandedCharacters, companionReactors, gmTurnCompanion, gmTurnDominated } from "@/lib/player-characters";
 import { ReactAsPicker } from "@/app/campaigns/[campaignId]/ReactAsPicker";
+import { PlayAsPicker } from "@/app/campaigns/[campaignId]/PlayAsPicker";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { NewAdventurerBanner } from "@/app/campaigns/[campaignId]/NewAdventurerBanner";
 import {
@@ -119,6 +120,7 @@ function ComposerInner({
   onSnoozeStory,
   onSubmit,
   speakingAs,
+  playAs,
   reactionsSent,
   onReactionSent,
 }: {
@@ -212,6 +214,10 @@ function ComposerInner({
   onSubmit: (event: FormEvent) => void;
   // Speaking as, for a reaction typed in the box (ReactAsPicker).
   speakingAs?: ComponentProps<typeof ReactAsPicker>;
+  // Playing as, for somebody who holds another player's character
+  // (PlayAsPicker): absent while a turn decides who acts, and for everyone
+  // who holds nobody.
+  playAs?: ComponentProps<typeof PlayAsPicker>;
   // The heroes a reaction was sent for that the GM has not resolved, and the
   // call that adds one (the Hand holds their reaction cards meanwhile).
   reactionsSent?: readonly string[];
@@ -527,6 +533,7 @@ function ComposerInner({
           />
         ) : null}
         {kind === "do" && speakingAs?.reactors.length ? <ReactAsPicker {...speakingAs} /> : null}
+        {(kind === "do" || kind === "say") && playAs?.borrowed.length ? <PlayAsPicker {...playAs} /> : null}
         {kind === "lead" && steersStory ? (
           <div className="reveal mb-2 flex flex-wrap items-center gap-1.5">
             <DirectorPresets campaignId={campaignId} romance={romanceCue} />

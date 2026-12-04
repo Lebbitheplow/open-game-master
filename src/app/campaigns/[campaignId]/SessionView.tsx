@@ -1,7 +1,7 @@
 "use client";
 
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
-import { gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
+import { borrowedCharacters, gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
 import { useTableThemeControl, useThemePrefs } from "@/lib/theme-mode";
 import { EquipmentArtProvider } from "@/components/ui/EquipmentArtProvider";
 import { ThemeOrnaments } from "@/components/ThemeOrnaments";
@@ -212,6 +212,9 @@ function subscribeDicePref(callback: () => void) {
 // No reaction waits on the GM: the same empty list each render, so the Hand's
 // memos that read it keep their cards.
 const NO_SENT_REACTIONS: string[] = [];
+// One empty list for everyone who holds nobody else's character, so the
+// memos that read it do not see a new one on every delta.
+const NO_BORROWED: ReturnType<typeof borrowedCharacters> = [];
 
 // The play table. Header, the story column, the docked context column and
 // the dialogs that float over all three. What lives here is the state the
@@ -550,7 +553,38 @@ export function SessionView({
     initiativeCharacter(sheets, me?.id ?? "", turnCharacterId(state.encounter)) ??
     (gmCompanions ? gmTurnCompanion(sheets, turnCharacterId(state.encounter)) : null) ??
     heldHero;
-  const actingSheet = turnSheet ?? mySheet;
+  // Somebody else's character this player holds for a while (issue 997,
+  // src/lib/lent-character-logic.ts). In a fight its turn is theirs like
+  // any turn; outside one they say which of the two they are playing
+  // (PlayAsPicker). Until they do, a spotlight that names the borrowed hero
+  // and not their own already answers as the one it waits on.
+  const borrowed = useMemo(
+    () => (hostOffers(capabilities, "lentCharacters") ? borrowedCharacters(sheets, me?.id ?? "") : NO_BORROWED),
+    [capabilities, sheets, me?.id],
+  );
+  const [playAsChoice, setPlayAsChoice] = useState<string | null>(null);
+  const spotlitIds = campaign?.floor?.mode === "spotlight" ? campaign.floor.characterIds : undefined;
+  const spotlitBorrowed =
+    spotlitIds && !(mySheet && spotlitIds.includes(mySheet.id)) ? borrowed.find((sheet) => spotlitIds.includes(sheet.id)) : undefined;
+  const playAsSheet = borrowed.find((sheet) => sheet.id === playAsChoice) ?? spotlitBorrowed ?? null;
+  const actingSheet = turnSheet ?? playAsSheet ?? mySheet;
+  const playAsPicker = useMemo(
+    () =>
+      // While a fight holds the floor the turn says who acts.
+      borrowed.length && !turnSheet && campaign?.floor?.mode !== "initiative"
+        ? {
+            own: mySheet?.name ?? "",
+            borrowed: borrowed.map((sheet) => ({
+              id: sheet.id,
+              name: sheet.name,
+              owner: state.members.find((member) => member.userId === sheet.userId)?.username ?? "",
+            })),
+            value: playAsSheet?.id ?? null,
+            onChange: setPlayAsChoice,
+          }
+        : undefined,
+    [borrowed, turnSheet, campaign?.floor?.mode, mySheet?.name, state.members, playAsSheet?.id],
+  );
   // Speaking as, for a reaction typed in the box (issue 685): the box speaks
   // for the hero whose turn it is, so words for another of the person's
   // heroes (or a companion they command) went out as the wrong one. Offered
@@ -1571,6 +1605,7 @@ export function SessionView({
                     onSnoozeStory={snoozeStory}
                     onSubmit={submit}
                     speakingAs={reactAsPicker}
+                    playAs={playAsPicker}
                     reactionsSent={reactionsSent}
                     onReactionSent={markReactionSent}
                   />

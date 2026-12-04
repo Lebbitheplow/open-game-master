@@ -129,6 +129,10 @@
       "count": 1,
       "why": "a legendary creature's onPointer reading: the pointer never rests on an enemy"
     },
+    "lib/dm/lend-character.ts": {
+      "count": 1,
+      "why": "the initiative floor follows the pointer itself (the seat whose turn it is): a character handed over on its own slot takes the floor to its new hands, and the held turn's own rule is the floor's"
+    },
     "lib/dm/mount-tools.ts": {
       "count": 1,
       "why": "names whose turn it is in the refusal; the turn itself is asked of ownTurnOf"

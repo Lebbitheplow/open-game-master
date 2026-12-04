@@ -838,6 +838,32 @@ export function foretoldPromised(turnId: string, characterId: string): number[] 
     .map((entry) => entry.watch?.face as number);
 }
 
+// Who holds a player's character for its own player now, read from the row
+// (src/lib/lent-character-logic.ts borrowerOf is the same rule), or null.
+function borrowerOfSheet(characterId: string): string | null {
+  const row = getDatabase()
+    .prepare(`SELECT user_id, played_by, is_companion FROM character_sheets WHERE id = ?`)
+    .get(characterId) as { user_id: string; played_by: string | null; is_companion: number | null } | undefined;
+  return row && row.is_companion !== 1 && row.played_by && row.played_by !== row.user_id ? row.played_by : null;
+}
+
+// The rolls still waiting on a character go to whoever plays it now (issue
+// 997): handed over mid-roll, the card follows the character. The ids moved.
+export function readdressPendingRolls(campaignId: string, characterId: string, userId: string): string[] {
+  const db = getDatabase();
+  const rows = db
+    .prepare(`SELECT id FROM pending_rolls WHERE campaign_id = ? AND character_id = ? AND status = 'pending' AND user_id <> ?`)
+    .all(campaignId, characterId, userId) as Array<{ id: string }>;
+  if (rows.length) {
+    db.prepare(`UPDATE pending_rolls SET user_id = ? WHERE campaign_id = ? AND character_id = ? AND status = 'pending'`).run(
+      userId,
+      campaignId,
+      characterId,
+    );
+  }
+  return rows.map((row) => row.id);
+}
+
 export function createPendingRoll(input: RollSaid<RollParts> & {
   campaignId: string;
   turnId: string;
@@ -872,9 +898,14 @@ export function createPendingRoll(input: RollSaid<RollParts> & {
 }): PendingRoll {
   const id = crypto.randomUUID();
   ensureParkColumn();
+  // A character in another player's hands rolls from those hands (issue
+  // 997, src/lib/lent-character-logic.ts): asked here, where every site
+  // that parks a roll passes, so none of them leaves the dice with a player
+  // who is away.
+  const userId = (input.characterId && borrowerOfSheet(input.characterId)) || input.userId;
   const line = input.line && makesWords(input.parts) ? input.line : null;
   const carry: PendingCarry | null = input.asked || line ? { ...(input.carry ?? {}), ...(input.asked ? { asked: true as const } : {}), ...(line ? { line } : {}) } : (input.carry ?? null);
-  const preferences = dicePreferencesOf(input.campaignId, input.userId);
+  const preferences = dicePreferencesOf(input.campaignId, userId);
   // A roll parked for somebody with neither preference (a test, a caller
   // that parks by its own rule) is a held roll: the server throws it.
   const parkedFor =
@@ -895,7 +926,7 @@ export function createPendingRoll(input: RollSaid<RollParts> & {
       input.campaignId,
       input.turnId,
       input.toolCallId,
-      input.userId,
+      userId,
       input.characterId,
       input.kind,
       rollSentence(input),
