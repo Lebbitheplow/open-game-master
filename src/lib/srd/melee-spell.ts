@@ -1,6 +1,6 @@
-// Whether a spell's attack is a melee spell attack (SRD 5.1 "make a melee
-// spell attack"): every touch-range attack spell, and the two whose range
-// is Self and whose attack is still a touch.
+// Whether an attack-roll spell uses a five-foot melee attack. This is
+// reach and attack positioning, not whether the attack uses a weapon or
+// a spellcasting ability.
 //
 // Its own pure module so the Hand (src/lib/battlemap/hand-spells.ts) reads
 // the rule pc_attack reads, without pulling in the database-bound module the
@@ -16,5 +16,9 @@
 export function isMeleeSpellAttack(spell: string, rangeKind: string | undefined, attack?: "melee" | "ranged", rangeFeet?: number): boolean {
   // `rangeFeet` is given only for a range in feet; touch and self give none.
   const touchRange = rangeFeet === undefined || rangeFeet <= 5;
-  return (attack === "melee" && touchRange) || rangeKind === "touch" || /^(?:vampiric touch|flame blade)$/i.test(spell.trim());
+  // These two cantrips carry a melee weapon strike despite their spell
+  // range being Self. The ranged default would give them disadvantage
+  // at the only distance at which they can attack (issue #1224).
+  const namedMelee = /^(?:vampiric touch|flame blade|booming blade|green-flame blade)$/i.test(spell.trim());
+  return (attack === "melee" && touchRange) || rangeKind === "touch" || namedMelee;
 }
