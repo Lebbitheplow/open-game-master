@@ -545,7 +545,7 @@ await test("a creature's attack at a knight's echo (use_resource Manifest Echo, 
     by: asEnemy(goblin),
     turn: out.turnId,
     french: "Goblin : Gourdin sur Aria's echo (CA 17)",
-    spanish: "Goblin: Club a Aria's echo (CA 17)",
+    spanish: "Goblin: Club contra Aria's echo (CA 17)",
     german: "Goblin: Club auf Aria's echo (RK 17)",
   });
   assert.equal(made[0].expression, "1d20+4");
@@ -575,7 +575,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     by: asEnemy(goblin),
     turn: far.out.turnId,
     french: "Goblin : Gourdin sur Aria's body (CA 14, inconscient : avantage)",
-    spanish: "Goblin: Club a Aria's body (CA 14, inconsciente: ventaja)",
+    spanish: "Goblin: Club contra Aria's body (CA 14, inconsciente: ventaja)",
     german: "Goblin: Club auf Aria's body (RK 14, bewusstlos: Vorteil)",
   });
   assert.equal(far.made[0].expression, "2d20kh1+4");
@@ -585,7 +585,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     by: asEnemy(goblin),
     turn: far.out.turnId,
     french: "Goblin : Gourdin sur Aria's body",
-    spanish: "Goblin: Club a Aria's body",
+    spanish: "Goblin: Club contra Aria's body",
     german: "Goblin: Club auf Aria's body",
   });
   assert.equal(far.made[1].expression, "1d6+2");
@@ -603,7 +603,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     by: asEnemy(goblin),
     turn: near.out.turnId,
     french: "Goblin : Gourdin sur Aria's body (critique)",
-    spanish: "Goblin: Club a Aria's body (crítico)",
+    spanish: "Goblin: Club contra Aria's body (crítico)",
     german: "Goblin: Club auf Aria's body (kritisch)",
   });
   assert.equal(near.made[1].expression, "1d6+1d6+2");

@@ -53,7 +53,8 @@
 //                   as a save's are;
 //   any other die   as a sentence of the engine's own too (DIE_WORDS), by its
 //                   id: a duration, what a poison or a disease deals as time
-//                   passes, an item's charges. What it names (a poison, an
+//                   passes, an item's charges, a feature's damage, an
+//                   attack rolled again. What it names (a poison, an
 //                   item, a disease) and the creatures it names are said as
 //                   a save's are, and a kind of harm by its type;
 //   a roll nobody   as a sentence of the engine's own too (THROWN_WORDS), by
@@ -1054,8 +1055,9 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string
   const target = (parts.targets ?? []).map((one) => targetWords(t, one)).join(", ");
   const words = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: die.of ? targetWords(t, die.of) : "", target, at: die.at ?? "", dice: die.dice ?? "", type });
   const who = rollerWords(t, die.who);
-  // An attack rolled again says whom it is against after its sentence and
-  // its notes, joined as an attack's target is.
+  // A die's sentence names its targets itself. One with `aim` (an attack
+  // rolled again) names them after its sentence and its notes instead,
+  // joined as an attack's target is.
   const against = parts.aim && target ? `${t(parts.aim, { context: AIM_CONTEXT })} ${target}` : "";
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
 }

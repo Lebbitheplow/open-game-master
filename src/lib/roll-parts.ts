@@ -129,8 +129,10 @@ export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; wh
 
 // The words of a die that is no save and no check (roll-words.ts DIE_WORDS):
 // the dice the world rolls, such as a poison's hours or an item's charges,
-// and a feature's damage where its sentence is more than the feature and
-// whom it strikes (whom it lands on is then the roll's targets).
+// a feature's damage where its sentence is more than the feature and whom
+// it strikes (whom it lands on is then the roll's targets), and the d20 or
+// the damage of an attack a feature has rolled again or that is made at an
+// echo or a body (the attack is then what the die names).
 // How it is said, by the id of one of the engine's sentences; what it names,
 // whose that is and who rolls it, as a save says them (a creature named
 // alone is the source itself: the one a swallowed creature is inside). `at`
@@ -162,10 +164,12 @@ export type RollParts = {
   thrown?: RollThrown;
   targets?: RollTarget[];
   // One creature struck ("Club vs Aria") or everyone an area caught
-  // ("Fireball on Goblin 1, Goblin 2"). "vs" where it is left out.
+  // ("Fireball on Goblin 1, Goblin 2"). "vs" where it is left out. A die
+  // names its targets inside its sentence, so one with `aim` left out says
+  // nothing after it; with `aim`, its targets follow its notes.
   aim?: "vs" | "on";
   // A list, in the order they are said: a roll can carry more than one
-  // ("again, at disadvantage", and the feature that asked for it).
+  // (the weapon in hand, and the feature that asked for the roll).
   notes?: RollNote[];
   purpose?: RollPurpose;
   // What a save resists, one of the engine's own values ("poison",
@@ -484,8 +488,9 @@ export function initiativeParts(who: NamedTarget | null = null, count?: number |
 
 // What a site says of a die it rolls that is no save and no check, for the
 // door that rolls it: how it is said, and what it names. `from` is what the
-// site says it is (gearUsed, itemUsed, diseaseUsed, effectUsed, and for a
-// feature's damage featureUsed or actionUsed), `of` a
+// site says it is (gearUsed, itemUsed, diseaseUsed, effectUsed, for a
+// feature's damage featureUsed or actionUsed, and for an attack rolled again
+// recordedUsed), `of` a
 // creature the sentence names, `at`, `dice` and `type` what its sentence
 // counts and says (RollDie).
 export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: NamedTarget | null; at?: number; dice?: string; type?: string | null } = {}): RollDie {
@@ -505,14 +510,16 @@ export function dieParts(said: RollDie, who: NamedTarget | null = null, targets:
 
 // The attack on a hit's record, as what a roll was made with: a creature's by
 // the action its stat block names, read through the creature attack names; a
-// character's or a trap's by the name the record kept, shown as written.
+// character's or a trap's by the name the record kept, shown as written. A
+// record is read back from storage, so one whose attacker is of no kind
+// known here is shown as written too.
 const SWUNG: Record<"enemy" | "sheet" | "hazard", (name: string) => RollUsed> = {
   enemy: (name) => actionUsed({ name }),
   sheet: namedUsed,
   hazard: namedUsed,
 };
 export function recordedUsed(by: { kind: "enemy" | "sheet" | "hazard" }, attack: string): RollUsed {
-  return SWUNG[by.kind](attack);
+  return (Object.hasOwn(SWUNG, by.kind) ? SWUNG[by.kind] : namedUsed)(attack);
 }
 
 // The d20 of an attack a feature has rolled again: how it is said and the
@@ -653,12 +660,6 @@ export function hitterTarget(by: { kind: "enemy" | "sheet" | "hazard"; id?: stri
 // the party, who is struck as one (src/lib/dm/sheet-foe.ts).
 export function foeTarget(foe: { id: string; displayName: string; slug?: string }): NamedTarget {
   return { kind: isSheetFoe(foe) ? "sheet" : "enemy", id: foe.id, name: foe.displayName };
-}
-
-// A combatant of a fight as a roll's target: a character or a creature, as
-// the fight already tells them apart.
-export function combatantTarget(combatant: { kind: "sheet" | "enemy"; id: string; name: string }): NamedTarget {
-  return { kind: combatant.kind, id: combatant.id, name: combatant.name };
 }
 
 // A character as a roll's target.

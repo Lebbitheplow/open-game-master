@@ -418,7 +418,10 @@ function sentencesIn(file, text, key) {
       for (const property of node.arguments[1].properties) {
         const value = ts.isPropertyAssignment(property) ? property.initializer : null;
         const field = named(property);
-        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && DIE_NAMES.has(value.expression.text);
+        // recordedUsed shows a character's or a trap's attack as written, so
+        // what it is handed is a value read from a record, never words
+        // written in the code.
+        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && DIE_NAMES.has(value.expression.text) && !(value.expression.text === "recordedUsed" && value.arguments.some(literalWords));
         if ((field === "from" && !built) || ((field === "dice" || field === "type") && value && literalWords(value))) {
           diceByHand.push(`${key}:${source.getLineAndCharacterOfPosition(property.getStart()).line + 1}`);
         }

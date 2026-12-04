@@ -4881,7 +4881,7 @@ test("a creature kept from the table that a feature's damage names is \"someone 
 // the English word for word, what a French, a Spanish and a German table
 // read, the version of each, and a hidden creature.
 
-const { combatantTarget, recordedUsed, rolledAgainParts } = await import("../src/lib/roll-parts.ts");
+const { recordedUsed, rolledAgainParts } = await import("../src/lib/roll-parts.ts");
 const BITE = { name: "Bite" };
 const TIDE = "Stand Against the Tide";
 const ECHO = tokenTarget({ kind: "prop", refId: "echo:aria", name: "Aria's echo" });
@@ -4893,8 +4893,8 @@ const TURNED_SITES = [
   ["srd-reactions.ts, a missed attack turned, its d20", rollAgainst(`${BITE.name} again (${TIDE})`, "Wolf"), rolledAgainParts(dieSaid("again", { from: actionUsed(BITE) }), TIDE, WOLF_OWNS)],
   ["srd-reactions.ts, a missed attack turned, its damage", rollAgainst(`${BITE.name} (${TIDE})`, "Wolf"), namedAfter(actionParts(BITE, WOLF_OWNS), TIDE)],
   ["authored-reactions-more.ts, a miss turned onto another creature", rollAgainst(`${BITE.name} (${"Misdirection"})`, "Wolf"), namedAfter(actionParts(BITE, WOLF_OWNS), "Misdirection")],
-  ["ar-ws-charm-miss.ts, a miss turned onto a creature", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Wolf"), namedAfter(actionParts(BITE, combatantTarget({ kind: "enemy", id: WOLF.id, name: "Wolf" })), "Beguiling Defenses")],
-  ["ar-ws-charm-miss.ts, a miss turned onto a character", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Aria"), namedAfter(actionParts(BITE, combatantTarget({ kind: "sheet", id: "aria", name: "Aria" })), "Beguiling Defenses")],
+  ["ar-ws-charm-miss.ts, a miss turned onto a creature", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Wolf"), namedAfter(actionParts(BITE, hitterTarget({ kind: "enemy", id: WOLF.id, name: "Wolf" })), "Beguiling Defenses")],
+  ["ar-ws-charm-miss.ts, a miss turned onto a character", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Aria"), namedAfter(actionParts(BITE, hitterTarget({ kind: "sheet", id: "aria", name: "Aria" })), "Beguiling Defenses")],
   ["reaction-tools.ts, Protection has a creature's attack rolled again", rollAgainst(`${"Bite"} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Protection", ARIA_STRUCK)],
   ["authored-reactions.ts, a feature has a hit rolled again at disadvantage", rollAgainst(`${"Bite"} again, at disadvantage (${"Shadowy Dodge"})`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Shadowy Dodge", ARIA_STRUCK)],
   ["authored-reactions.ts, a reaction has a hit rolled again", rollAgainst(`${"Bite"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Restore Balance", ARIA_STRUCK)],
@@ -4944,9 +4944,8 @@ test("a turned attack's damage is the second version of the words, and an attack
   assert.deepEqual(recordedUsed({ kind: "enemy" }, "Bite"), { kind: "action", name: "Bite" });
   assert.deepEqual(recordedUsed({ kind: "sheet" }, "Longsword"), { kind: "effect", name: "Longsword" });
   assert.deepEqual(recordedUsed({ kind: "hazard" }, SCYTHE), { kind: "effect", name: SCYTHE });
-  // A combatant of a fight, as the fight tells a character from a creature.
-  assert.deepEqual(combatantTarget({ kind: "sheet", id: "aria", name: "Aria", side: "party" }), ARIA_STRUCK);
-  assert.deepEqual(combatantTarget({ kind: "enemy", id: WOLF.id, name: "Wolf" }), { kind: "enemy", id: WOLF.id, name: "Wolf" });
+  // A record read back with an attacker of no kind known here.
+  assert.deepEqual(recordedUsed({ kind: "toString" }, "Bite"), { kind: "effect", name: "Bite" });
   // A die with targets and no `aim` (a feature's damage that lands on a
   // creature its sentence names) says them once, in its sentence.
   assert.equal(rollSentence({ parts: dieParts(dieSaid("onto", { from: featureUsed("Counter-Intrusion") }), null, [GOBLIN_SAVES]) }), "Counter-Intrusion: Goblin");
@@ -4975,10 +4974,10 @@ const TURNED_READ = {
   "authored-reactions.ts, a reaction has a hit rolled again": ["Morsure à nouveau (Restore Balance) c/ Aria", "Bite otra vez (Restore Balance) contra Aria", "Bite erneut (Restore Balance) gegen Aria"],
   "authored-reactions.ts, a character's hit rolled again": ["Longsword à nouveau (Restore Balance) c/ Aria", "Longsword otra vez (Restore Balance) contra Aria", "Longsword erneut (Restore Balance) gegen Aria"],
   "reaction-tools.ts, a trap's hit rolled again": ["Scything Blade à nouveau, avec désavantage (Protection) c/ Aria", "Scything Blade otra vez, con desventaja (Protection) contra Aria", "Scything Blade erneut, mit Nachteil (Protection) gegen Aria"],
-  "mt-fb-echo.ts, a creature's attack at an echo": ["Goblin : Morsure sur Aria's echo (CA 16)", "Goblin: Bite a Aria's echo (CA 16)", "Goblin: Bite auf Aria's echo (RK 16)"],
-  "spirit-projection.ts, a creature's attack at a spirit's body": ["Goblin : Morsure sur Aria's body (CA 14, inconscient : avantage)", "Goblin: Bite a Aria's body (CA 14, inconsciente: ventaja)", "Goblin: Bite auf Aria's body (RK 14, bewusstlos: Vorteil)"],
-  "spirit-projection.ts, what its hit deals": ["Goblin : Morsure sur Aria's body", "Goblin: Bite a Aria's body", "Goblin: Bite auf Aria's body"],
-  "spirit-projection.ts, what its critical hit deals": ["Goblin : Morsure sur Aria's body (critique)", "Goblin: Bite a Aria's body (crítico)", "Goblin: Bite auf Aria's body (kritisch)"],
+  "mt-fb-echo.ts, a creature's attack at an echo": ["Goblin : Morsure sur Aria's echo (CA 16)", "Goblin: Bite contra Aria's echo (CA 16)", "Goblin: Bite auf Aria's echo (RK 16)"],
+  "spirit-projection.ts, a creature's attack at a spirit's body": ["Goblin : Morsure sur Aria's body (CA 14, inconscient : avantage)", "Goblin: Bite contra Aria's body (CA 14, inconsciente: ventaja)", "Goblin: Bite auf Aria's body (RK 14, bewusstlos: Vorteil)"],
+  "spirit-projection.ts, what its hit deals": ["Goblin : Morsure sur Aria's body", "Goblin: Bite contra Aria's body", "Goblin: Bite auf Aria's body"],
+  "spirit-projection.ts, what its critical hit deals": ["Goblin : Morsure sur Aria's body (critique)", "Goblin: Bite contra Aria's body (crítico)", "Goblin: Bite auf Aria's body (kritisch)"],
 };
 
 test("a French, a Spanish and a German table read a turned or rolled-again attack in their language, each row of them", () => {
