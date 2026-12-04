@@ -116,7 +116,9 @@ import {
   extractToolCalls,
   resolveSheetRef,
   type ParsedToolCall,
+  madeRollsLine,
   rollAsksFromClaims,
+  rollsMade,
   salvageTextualToolCalls,
   salvageXmlToolCalls,
   unknownSheetRef,
@@ -2574,7 +2576,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         })
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
-    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets);
+    // Not a roll the turn already made (issue 1193): the reply that tells its
+    // result is read as asking it again.
+    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets, rollsMade(turn.conversation, sheets));
     const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
@@ -2974,7 +2978,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           holdBack();
         }
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
-        turn.conversation.push({ role: "user", content: WRITTEN_ROLL_CORRECTION });
+        // A marker beside the telling of a roll the turn already made labels
+        // that roll: the correction names what was rolled, so it is not
+        // thrown again (issue 1193).
+        const madeLine = madeRollsLine(rollsMade(turn.conversation, sheets), sheets);
+        turn.conversation.push({ role: "user", content: madeLine ? `${WRITTEN_ROLL_CORRECTION} ${madeLine}` : WRITTEN_ROLL_CORRECTION });
         saveDmTurn(turn);
         continue;
       }

@@ -308,6 +308,7 @@ ${
   - comparisons, metaphors and similes; hedged, possible, nearly-happening, hypothetical or negated statements ("the wyvern barely clings to life" is no death; "your blade would miss from here" and "it cannot reach him" are no miss);
   - attempts ("swings at", "strikes toward");
   - events in the past ("yesterday's fireball");
+  - a roll already made: a check or a save the narration gives a result or a number for ("her Insight check comes up 5", "ergibt nur 5") is no roll_ask;
   - a spell cast by anyone outside the party.
 - target, caster${bonds ? ", by, to" : ""}${speakers ? ", character and ref are" : " and character are"} a ref copied exactly as the message lists it in quotes ("goblin", never "Goblin 1" or "goblin (Goblin 1)"). If the narration doesn't say which listed creature it means, leave the claim out.
 - quote: copy the words from the narration exactly, a short span that contains the claim.
