@@ -792,7 +792,6 @@ function CharacterBuilderForm({
           {undoBar("abilities")}
           {owedLine(owed.abilities)}
           <AbilitiesStep
-            active={step === STEP_ORDER.indexOf("abilities")}
             state={state}
             derived={derived}
             race={race}

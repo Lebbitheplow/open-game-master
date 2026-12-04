@@ -36,7 +36,6 @@ import { useRovingGroup } from "./roving";
 import { useContentCampaign } from "@/lib/content-scope";
 import { prefersStillMotion } from "@/lib/effects-mode";
 import { rerollWords } from "@/lib/srd/ability-rerolls";
-import { abilityRequestGuard } from "./ability-request-guard";
 
 export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
 export type AbilityMethod = "standard" | "pointbuy" | "roll";
@@ -74,7 +73,6 @@ const DRAG_TYPE = "application/x-odm-pool";
 // gains (improvements, half-feats, Primal Champion) are displayed but applied
 // by the parent.
 export default function AbilityEditor({
-  active,
   method,
   onMethodChange,
   scores,
@@ -89,7 +87,6 @@ export default function AbilityEditor({
   who = "",
   hp = null,
 }: {
-  active: boolean;
   method: AbilityMethod;
   onMethodChange: (method: AbilityMethod) => void;
   scores: AbilityState;
@@ -129,8 +126,6 @@ export default function AbilityEditor({
   const [asking, setAsking] = useState(false);
   const [rollError, setRollError] = useState("");
   const timers = useRef<number[]>([]);
-  const requests = useRef(abilityRequestGuard());
-  const throwPending = useRef(false);
   // Built at a table, the dice are rolled under that table's rule (its own,
   // or the server's when it set none), and the words say so.
   const campaignId = useContentCampaign();
@@ -163,66 +158,53 @@ export default function AbilityEditor({
     learnRule(answer);
     setOpenPool(answer.open);
   }
-  // The kept six into the tray, settled, no toss.
-  function showKept(answer: AbilityPoolAnswer) {
+  // Six from the server into the tray, settled, no toss, none placed.
+  function settleInTray(answer: AbilityPoolAnswer, kept: string | null | undefined) {
     for (const id of timers.current) window.clearTimeout(id);
     timers.current = [];
     setHeld(null);
     setTossId((id) => id + 1);
     setPhases(answer.pool.map(() => "settled" as const));
-    setKeptAt(answer.createdAt);
+    setKeptAt(kept);
     onPoolChange(answer.pool);
     onSlotsChange(EMPTY_SLOTS);
+  }
+  // The kept six into the tray, as the 4d6 scores.
+  function showKept(answer: AbilityPoolAnswer) {
+    settleInTray(answer, answer.createdAt);
     onScoresChange(scoresFromSlots(EMPTY_SLOTS, answer.pool));
   }
 
-  // Once, when the builder opens. A new character with a kept roll on
-  // record and the 4d6 method already chosen sees it at once, as kept,
-  // instead of a Roll button that would "throw" the same six again;
-  // switching to the method later does the same (switchMethod).
-  const openedWith = useRef({ method, pool });
+  // The method and the six as they stand now. The server's answers come
+  // back after a wait, and by then the player may have picked another
+  // method: an answer lands on what the builder holds when it arrives, not
+  // on what it held when it asked, so it never writes over scores set
+  // another way.
+  const current = useRef({ method, pool });
   useEffect(() => {
-    const guard = requests.current;
-    const request = guard.begin();
-    if (request === null) return;
+    current.current = { method, pool };
+  });
+
+  // Once, when the builder opens. A builder on the 4d6 method with no six
+  // in its tray sees a kept roll on record at once, as kept, instead of a
+  // Roll button that would "throw" the same six again; switching to the
+  // method later does the same (switchMethod).
+  useEffect(() => {
+    let cancelled = false;
     fetchOpenAbilityPool(campaignId).then((answer) => {
-      if (!guard.finish(request) || !answer) {
+      if (cancelled || !answer) {
         return;
       }
       adoptOpen(answer);
-      if (answer.open && openedWith.current.method === "roll" && openedWith.current.pool === null) {
+      if (answer.open && current.current.method === "roll" && current.current.pool === null) {
         showKept(answer.open);
       }
     });
     return () => {
-      guard.invalidate();
-      throwPending.current = false;
+      cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [campaignId]);
-
-  // The parent can also restore a method (for example via Undo), without
-  // going through this component's switchMethod handler.
-  useEffect(() => {
-    const guard = requests.current;
-    return () => {
-      guard.invalidate();
-      throwPending.current = false;
-      setAsking(false);
-    };
-  }, [method]);
-
-  // Wizard steps stay mounted while hidden; leaving this step must still
-  // retire a throw, just as unmounting the page does.
-  useEffect(() => {
-    if (!active) return;
-    const guard = requests.current;
-    return () => {
-      guard.invalidate();
-      throwPending.current = false;
-      setAsking(false);
-    };
-  }, [active]);
+  }, []);
 
   useEffect(() => {
     const pending = timers.current;
@@ -257,10 +239,6 @@ export default function AbilityEditor({
     );
 
   function switchMethod(next: AbilityMethod) {
-    requests.current.invalidate();
-    throwPending.current = false;
-    setAsking(false);
-    setRollError("");
     setHeld(null);
     onMethodChange(next);
     if (next === "roll" && pool === null && openPool) {
@@ -277,20 +255,12 @@ export default function AbilityEditor({
   }
 
   async function throwPool() {
-    if (!rerollOpen || anyRolling || asking || throwPending.current) {
+    if (!rerollOpen || anyRolling || asking) {
       return;
     }
-    // A pending initial read can never overwrite this explicit throw. The
-    // synchronous guard also closes the double-click window before render.
-    requests.current.invalidate();
-    const request = requests.current.begin();
-    if (request === null) return;
-    throwPending.current = true;
     setAsking(true);
     setRollError("");
     const answer = await requestAbilityPool(campaignId);
-    if (!requests.current.finish(request)) return;
-    throwPending.current = false;
     setAsking(false);
     if ("error" in answer) {
       setRollError(answer.error);
@@ -298,6 +268,13 @@ export default function AbilityEditor({
     }
     learnRule(answer);
     setOpenPool(answer);
+    if (current.current.method !== "roll") {
+      // Another method was picked while the dice were out. The six are still
+      // the player's (the server keeps them), so they wait in the tray for a
+      // return to 4d6, and the scores set the other way stay as they are.
+      settleInTray(answer, answer.kept ? answer.createdAt : undefined);
+      return;
+    }
     if (answer.kept) {
       // Already on record: shown as kept, not thrown again (issue #128).
       showKept(answer);
