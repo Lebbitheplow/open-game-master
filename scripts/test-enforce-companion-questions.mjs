@@ -84,6 +84,14 @@ try {
     assert.equal(asks("Can you cast Detect Magic? Cast it as a ritual."), false);
     assert.equal(asks("Can you see beyond the door?"), false);
     assert.equal(asks("Pip, can you cast Detect Magic?"), false);
+    // The tables that play in French and Spanish ask in their own words.
+    assert.equal(asks("Rowan, peux-tu lancer Détection de la magie ?"), true);
+    assert.equal(asks("Est-ce que tu connais un sort pour voir la magie ?"), true);
+    assert.equal(asks("Peux-tu lancer Détection de la magie, s'il te plaît ?"), false);
+    assert.equal(asks("Rowan, ¿puedes lanzar Detectar magia?"), true);
+    assert.equal(asks("¿Conoces algún hechizo de luz?"), true);
+    assert.equal(asks("¿Puedes lanzar Detectar magia, por favor?"), false);
+    assert.equal(asks("¿Puedes abrir la puerta?"), false);
     assert.equal(companionCastIsOnlyAQuestion([
       { content: "Can you cast Detect Magic?" }, { content: "Proceed.", intent: { card: "spell" } },
     ], "Rowan", true), false);
