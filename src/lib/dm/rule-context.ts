@@ -61,6 +61,7 @@ export function ruleContextFor(input: {
     inEncounter: input.inEncounter,
     groups: new Set(input.groups),
     caster: sheets.some(casts),
+    companion: sheets.some((sheet) => sheet.isCompanion && !sheet.summon),
     features: sheets.some((sheet) => Object.keys(sheet.resources ?? {}).length > 0),
     classFeatures: sheets.some(
       (sheet) =>

@@ -29,7 +29,8 @@ let clericId = null;
 
 try {
   await test("Both narrator rule profiles keep companion independence and reason about time and resources.", () => {
-    for (const context of [null, { brief: true }]) {
+    const table = { inEncounter: false, groups: new Set(), caster: true, companion: true };
+    for (const context of [null, table, { ...table, brief: true }]) {
       const rules = dmSystemText(false, context);
       assert.match(rules, /A clear go-ahead for the option just discussed/);
       assert.match(rules, /prefer a ritual when the companion can cast it and there is enough safe time/);
@@ -37,6 +38,13 @@ try {
       assert.match(rules, /respect an explicit choice of method/);
       assert.match(rules, /Do not invent urgency/);
     }
+    // A fight, or a table with no companion, does not carry it; the brief
+    // rules keep it out of their numbered steps.
+    for (const context of [{ ...table, inEncounter: true }, { ...table, companion: false }, { ...table, brief: true, companion: false }]) {
+      assert.doesNotMatch(dmSystemText(false, context), /A clear go-ahead/);
+    }
+    assert.doesNotMatch(dmSystemText(false, { ...table, caster: false }), /prefer a ritual/);
+    assert.match(dmSystemText(false, { ...table, brief: true }), /1\. Read the newest player line[^\n]*\n2\. If the attempt/);
   });
 
   await test("Wizard book-only rituals are presented as legal but missing and non-ritual spells are not.", () => {
