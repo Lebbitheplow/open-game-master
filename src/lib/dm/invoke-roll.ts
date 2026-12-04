@@ -68,6 +68,7 @@ import { applyRollGates, throwGatedContest } from "@/lib/dm/roll-gates";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { badArguments, invalidArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
+import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 
 // A roll the model names as a hit die (#932).
@@ -172,6 +173,15 @@ export function handleRequestRoll(
   // one, only asked (issue 1189, player-word.ts deedUnasked).
   if (sheet && deedCheck(args)) {
     const unasked = deedUnasked(campaignId, turn, [sheet]);
+    if (unasked) {
+      return unasked;
+    }
+  }
+  // A companion the players only asked what they can cast answers from
+  // their sheet; a check in place of the spell is a cast in all but name
+  // (issue 1214, companion-question.ts).
+  if (sheet && (args.kind === "skill_check" || args.kind === "ability_check")) {
+    const unasked = companionCheckRefusal(campaign, turn.id, getSheetById(sheet.id) ?? sheet);
     if (unasked) {
       return unasked;
     }

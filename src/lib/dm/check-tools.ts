@@ -35,6 +35,7 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
+import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { npcDeceiver, seeThroughActs } from "@/lib/dm/scheme-tools";
 
@@ -246,11 +247,14 @@ export function handleGroupCheck(
   // request_roll holds one character's (invoke-roll.ts): a question sways
   // no one and chooses no climb (issue 1189: "How do we get up there?" rolled
   // the whole party's Athletics).
-  const unasked = swaySkill(args.skill)
-    ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet)).find(Boolean)
-    : deedCheck({ kind, skill: args.skill, ability: args.ability })
-      ? deedUnasked(campaign.id, turn, targets)
-      : null;
+  // Nor does a companion asked only what they can cast roll in place of the
+  // spell (issue 1214, companion-question.ts).
+  const unasked =
+    (swaySkill(args.skill)
+      ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet)).find(Boolean)
+      : deedCheck({ kind, skill: args.skill, ability: args.ability })
+        ? deedUnasked(campaign.id, turn, targets)
+        : null) ?? targets.map((sheet) => companionCheckRefusal(campaign, turn.id, getSheetById(sheet.id) ?? sheet)).find(Boolean);
   if (unasked) {
     return unasked;
   }

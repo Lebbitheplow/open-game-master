@@ -6,6 +6,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { describeSheet } = await import("../src/lib/dm/prompt.ts");
 const { dmSystemText } = await import("../src/lib/dm/prompt-rules.ts");
 const { getClock } = await import("../src/lib/db/clock.ts");
+const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 
 const { test, finish } = suite("test-enforce-companion-questions");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, tableLanguage: "german" } });
@@ -114,6 +115,27 @@ try {
     for (const question of ["Can you cast Detect Magic?", "Do you know Identify? Any magic like that?", "Are you good at magic?", "Can you cast spells at all?", "Kannst du Magie entdecken wirken?"]) {
       assert.equal(asks(question), true, question);
     }
+    // A greeting or a call for attention before the name still asks, and so
+    // does the companion's first name alone (issue 1214: "Hey Rowan, kannst
+    // du Detect Magic?" read as no question, and the cast went through).
+    for (const question of [
+      "„Hey Rowan, kannst du Detect Magic?“", "Hallo Rowan, sag mal, kannst du Magie entdecken?",
+      "Hey, can you cast Detect Magic?", "Dis-moi Rowan, peux-tu lancer Détection de la magie ?", "Oye Rowan, ¿puedes lanzar Detectar magia?",
+    ]) {
+      assert.equal(asks(question), true, question);
+    }
+    assert.equal(asks("Hey Pip, can you cast Detect Magic?"), false, "a greeting to someone else asks them");
+    assert.equal(asks("Hey Rowan, could you please cast Detect Magic?"), false, "a polite request behind a greeting is a request");
+    assert.equal(companionCastIsOnlyAQuestion([{ content: "Rowan, kannst du Magie entdecken?" }], "Rowan Ashby", false), true);
+    // A spell on the companion's sheet, named with no word for magic beside
+    // it, is a spell asked about; a verb that shares a spell's name is not.
+    const known = ["Identify", "Cure Wounds", "Shield", "Light"];
+    assert.equal(companionCastIsOnlyAQuestion([{ content: "Rowan, do you know Identify?" }], "Rowan", true, known), true);
+    assert.equal(companionCastIsOnlyAQuestion([{ content: "„Kennst du Cure Wounds?“" }], "Rowan", false, known), true);
+    assert.equal(companionCastIsOnlyAQuestion([{ content: "Rowan, do you know Identify?" }], "Rowan", true), false, "no sheet, no spell named");
+    for (const question of ["Can you shield me?", "Can you light the way?"]) {
+      assert.equal(companionCastIsOnlyAQuestion([{ content: question }], "Rowan", true, known), false, question);
+    }
     // The live go-ahead after a question (a statement, then speech) opens the cast.
     assert.equal(asks('We have all the time in the world down here and nothing is chasing us. "Alright Rowan, go ahead."'), false);
     assert.equal(companionCastIsOnlyAQuestion([
@@ -166,6 +188,57 @@ try {
     const told = model.requests.at(-1).messages.filter((message) => message.role === "tool").map((message) => String(message.content));
     assert.equal(told.filter((text) => text.includes("asked about capability")).length, 2, told.join("\n"));
     world.patch(hero.id, { currentHp: world.sheet(hero.id).maxHp });
+  });
+
+  // Issue 1214: asked "Hey [companion], kannst du Detect Magic?", the GM
+  // rolled the companion's Religion and narrated the auras, a cast in all
+  // but name.
+  await test("A capability question behind a greeting gets no cast and no check in the spell's place.", async () => {
+    const rolled = listRecentRolls(world.campaignId, 500).length;
+    const slots = used();
+    const start = now();
+    model.script([
+      reply({ calls: [
+        call("request_roll", { characterId: id, kind: "skill_check", skill: "religion", dc: 10, reason: "sense the magic here" }),
+        call("group_check", { characterIds: [id], skill: "arcana", dc: 10, reason: "sense the magic here" }),
+        cast(true),
+      ] }),
+      reply({ text: 'Rowan nickt: „Ja, Magie entdecken kann ich, als Ritual in zehn Minuten. Soll ich?“' }),
+    ]);
+    await model.turn(world, "„Hey Rowan, kannst du Detect Magic?“", hero.id, hero.userId);
+    assert.equal(listRecentRolls(world.campaignId, 500).length, rolled, "no check was rolled");
+    assert.equal(used(), slots, "no slot was used");
+    assert.equal(now(), start, "no ritual time elapsed");
+    const told = model.requests.at(-1).messages.filter((message) => message.role === "tool").map((message) => String(message.content));
+    assert.equal(told.filter((text) => text.includes("a check answers no such question")).length, 2, told.join("\n"));
+    assert.ok(told.some((text) => text.includes("asked about capability, not for a cast")), told.join("\n"));
+    assert.ok(told.every((text) => text.includes("Rowan named as the one speaking")), "the answer is the companion's own line");
+  });
+
+  // Issue 1214: the companion offered, "Ja, mach mal" answered, and the cast
+  // went to the player's fighter, whose refusal was narrated as the fighter
+  // trying and failing.
+  await test("A cast the player's fighter cannot make names the companion who holds the spell.", async () => {
+    assert.equal(world.sheet(hero.id).spellcasting ?? null, null, "the hero is no caster");
+    const slots = used();
+    model.script([
+      reply({ calls: [
+        call("use_spell_slot", { characterId: hero.id, spell: "Detect Magic", ritual: true }),
+        call("cast_buff", { characterId: hero.id, spell: "Mage Armor", targetCharacterIds: [hero.id] }),
+        call("use_spell_slot", { characterId: hero.id, spell: "Fireball" }),
+      ] }),
+      reply({ text: "Rowan legt die Hände zusammen und beginnt das Ritual." }),
+    ]);
+    await model.turn(world, "„Ja, mach mal, wir haben ja gerade Zeit.“", hero.id, hero.userId);
+    assert.equal(used(), slots, "nothing was spent");
+    const told = model.requests.at(-1).messages.filter((message) => message.role === "tool").map((message) => String(message.content));
+    assert.equal(told.length, 3, told.join("\n"));
+    assert.match(told[0], new RegExp(`Rowan \\(characterId ${id}\\) can cast Detect Magic`));
+    assert.match(told[0], /"retry":\s*true/);
+    assert.match(told[1], new RegExp(`Rowan \\(characterId ${id}\\) can cast Mage Armor`));
+    // No companion holds Fireball: the fighter's refusal stands as the rules' no.
+    assert.doesNotMatch(told[2], /can cast Fireball/);
+    assert.match(told[2], /"refused":\s*"rules"/);
   });
 
   await test("An unambiguous go-ahead in a safe scene permits the ritual without a slot.", async () => {

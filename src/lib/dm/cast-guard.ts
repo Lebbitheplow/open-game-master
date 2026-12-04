@@ -66,7 +66,7 @@ import { describeCastingTime, type SpellFacts } from "@/lib/srd/spell-facts";
 import { concentratesAtSlot } from "@/lib/srd/spell-duration";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { canAct } from "@/lib/dm/can-act";
-import { companionQuestionRefusal } from "@/lib/dm/companion-question";
+import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-question";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -544,7 +544,12 @@ export function castSpell(
   if (held) {
     // Their own list does not hold it, but a ring they carry might.
     const ring = storerHolding(sheet.equipment, name);
-    return ring ? { ...held, error: `${held.error} ${ring.name} holds it: use_item with spell casts it from there, then cast it with this tool.`, retry: true } : held;
+    if (ring) {
+      return { ...held, error: `${held.error} ${ring.name} holds it: use_item with spell casts it from there, then cast it with this tool.`, retry: true };
+    }
+    // Or a companion who offered it does (issue 1214, companion-question.ts).
+    const offered = turnId ? heldByCompanion(campaign, turnId, sheet, spell, facts, held) : null;
+    return offered ?? held;
   }
   // A spell an invocation or the race casts, which no class list holds
   // (src/lib/srd/granted-casts.ts): its own slot rule, level and counter.
