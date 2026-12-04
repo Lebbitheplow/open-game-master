@@ -76,10 +76,12 @@ export function useVoiceRoom(
   // Mesh signaling nudge from the stream: someone left mail in a mailbox.
   meshSignal: { to: string; version: number } | null = null,
   // The table's transcription switch (docs/vtt-parity-implementation-plan.md
-  // 13.3), and whether a strict floor silences this seat (see micOpen).
-  options: { transcribe?: boolean; floorClosed?: boolean } = {},
+  // 13.3), whether a strict floor silences this seat (see micOpen), and the
+  // table's own voice switch.
+  options: { transcribe?: boolean; floorClosed?: boolean; tableVoiceOn?: boolean } = {},
 ) {
   const transcribe = Boolean(options.transcribe);
+  const tableVoiceOn = options.tableVoiceOn ?? true;
   const floorClosed = Boolean(options.floorClosed);
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const transcribeRef = useRef(transcribe);
@@ -962,8 +964,10 @@ export function useVoiceRoom(
     };
   }, [micMode, setTalking_, status]);
 
-  // Initial availability probe. Runs whether or not anyone is on the call, so
-  // the UI can explain a disabled feature instead of hiding it.
+  // Availability probe. Runs whether or not anyone is on the call, so the UI
+  // can explain a disabled feature instead of hiding it, and again when the
+  // table's switch moves: the call lasts as long as the campaign page, so a
+  // lobby that turned voice on kept saying "Voice chat is off" until a reload.
   useEffect(() => {
     let cancelled = false;
     fetch(`/api/campaigns/${campaignId}/voice`)
@@ -982,7 +986,7 @@ export function useVoiceRoom(
     return () => {
       cancelled = true;
     };
-  }, [campaignId]);
+  }, [campaignId, tableVoiceOn]);
 
   // A token moved, a fight started, or the DM moved somebody between rooms.
   useEffect(() => {
@@ -1108,42 +1112,79 @@ export function useVoiceRoom(
     applyVolumes(audioElementsRef.current, gainsRef.current, volumes.prefs);
   }, [volumes.prefs]);
 
-  return {
-    status,
-    error,
-    muted,
-    handRaised: handShown,
-    toggleHand,
-    sayRange: myEntry?.sayRange ?? "normal",
-    setSayRange,
-    micDevices,
-    micId,
-    selectMic,
-    micMode,
-    selectMicMode,
-    talking,
-    setTalking: setTalking_,
-    reconnecting: status === "reconnecting",
-    transport,
-    peers,
-    available,
-    unavailableReason,
-    join,
-    leave,
-    toggleMute,
-    connected: status === "connected",
-    // Output side: how loud everyone else is, in this browser only. Deafen
-    // deliberately does not touch the microphone. Coupling the two (as chat
-    // apps often do) would fight push-to-talk and the floor rules in
-    // turn-logic.ts, and would turn a private listening choice into something
-    // every other client sees on the roster.
-    peerVolume: volumes.peerVolume,
-    setPeerVolume: volumes.setPeerVolume,
-    togglePeerMute: volumes.togglePeerMute,
-    resetPeerVolume: volumes.resetPeer,
-    masterVolume: volumes.prefs.master,
-    setMasterVolume: volumes.setMaster,
-    deafened: volumes.prefs.deafened,
-    toggleDeafen: volumes.toggleDeafen,
-  };
+  // One object while nothing in it changes: the call is held by the campaign
+  // page (VoiceCall.tsx), which re-renders on every stream event, and the
+  // memoized table header draws it.
+  const sayRange = myEntry?.sayRange ?? "normal";
+  return useMemo(
+    () => ({
+      status,
+      error,
+      muted,
+      handRaised: handShown,
+      toggleHand,
+      sayRange,
+      setSayRange,
+      micDevices,
+      micId,
+      selectMic,
+      micMode,
+      selectMicMode,
+      talking,
+      setTalking: setTalking_,
+      reconnecting: status === "reconnecting",
+      transport,
+      peers,
+      available,
+      unavailableReason,
+      join,
+      leave,
+      toggleMute,
+      connected: status === "connected",
+      // Output side: how loud everyone else is, in this browser only. Deafen
+      // deliberately does not touch the microphone. Coupling the two (as chat
+      // apps often do) would fight push-to-talk and the floor rules in
+      // turn-logic.ts, and would turn a private listening choice into something
+      // every other client sees on the roster.
+      peerVolume: volumes.peerVolume,
+      setPeerVolume: volumes.setPeerVolume,
+      togglePeerMute: volumes.togglePeerMute,
+      resetPeerVolume: volumes.resetPeer,
+      masterVolume: volumes.prefs.master,
+      setMasterVolume: volumes.setMaster,
+      deafened: volumes.prefs.deafened,
+      toggleDeafen: volumes.toggleDeafen,
+    }),
+    [
+      status,
+      error,
+      muted,
+      handShown,
+      toggleHand,
+      sayRange,
+      setSayRange,
+      micDevices,
+      micId,
+      selectMic,
+      micMode,
+      selectMicMode,
+      talking,
+      setTalking_,
+      transport,
+      peers,
+      available,
+      unavailableReason,
+      join,
+      leave,
+      toggleMute,
+      volumes.peerVolume,
+      volumes.setPeerVolume,
+      volumes.togglePeerMute,
+      volumes.resetPeer,
+      volumes.prefs.master,
+      volumes.setMaster,
+      volumes.prefs.deafened,
+      volumes.toggleDeafen,
+    ],
+  );
 }

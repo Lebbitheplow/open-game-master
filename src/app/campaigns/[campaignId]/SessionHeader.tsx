@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ArrowLeft, Check, Coffee } from "lucide-react";
-import { memo, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { memo, useRef, useState, type ReactNode } from "react";
 import { HeaderGlyph } from "@/app/campaigns/[campaignId]/SessionGlyph";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Slider } from "@/components/ui/Slider";
@@ -135,12 +135,12 @@ function HeaderAudioControl({
 //
 // Memoized: the table re-renders on every stream event, and the header
 // changes on almost none of them. SessionView hands it stable callbacks and
-// memoized voice, myDice, narration and ambience objects so the memo holds.
+// memoized myDice, narration and ambience objects so the memo holds; the
+// voice dock draws the campaign page's call (VoiceCall.tsx) by itself.
 export const SessionHeader = memo(function SessionHeader({
   title,
   scene,
   user,
-  voice,
   dice3d,
   onToggleDice3d,
   onCustomizeDice,
@@ -163,7 +163,6 @@ export const SessionHeader = memo(function SessionHeader({
   title: string;
   scene: string;
   user: AccountMenuUser;
-  voice: ComponentProps<typeof VoiceDock>;
   dice3d: boolean;
   onToggleDice3d: () => void;
   // Opens the editor for the player's own dice colours.
@@ -244,7 +243,7 @@ export const SessionHeader = memo(function SessionHeader({
         {/* Every table-wide control on one brass plate; the way out and the
             account menu stay beside it as the app's own furniture. */}
         <div className="session-cluster">
-        <VoiceDock {...voice} />
+        <VoiceDock />
         {/* The dice menu: the dice tray (open or secret rolls) first, then
             who rolls the player's dice, the 3D animation switch, and the
             look of their dice. */}

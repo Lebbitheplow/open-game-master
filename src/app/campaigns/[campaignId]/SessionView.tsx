@@ -11,7 +11,7 @@ import { CoordinationPanel } from "@/app/campaigns/[campaignId]/CoordinationPane
 import { CorrectionReasonChips } from "@/components/CorrectionReasonChips";
 import { haptic, useEffectsRoot, useTurnChime } from "@/lib/effects-mode";
 import { levelForXp } from "@/lib/srd";
-import { hostOffers, transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { fallenHero, heroJoinLevel } from "@/lib/characters/fallen-logic";
 import { SceneTitle } from "@/components/SceneTitle";
 import { askConcentrationSwap, isConcentrationQuestion } from "@/components/concentration-prompt";
@@ -785,14 +785,6 @@ export function SessionView({
     void fetch(`/api/campaigns/${campaignId}/safety/x-card`, { method: "POST" });
   }, [campaignId]);
 
-  // The voice dock's props as one object with a stable identity, so the
-  // memoized header only re-renders when the call itself changes. Who is
-  // speaking is not here: the dock reads it from the live store.
-  const voiceSettings = campaign?.gameSettings?.voice;
-  const turnEnforcement = voiceSettings?.turnEnforcement ?? "soft";
-  const sayRangeRule = Boolean(voiceSettings?.rules?.sayRange);
-  // Nothing records or announces a transcript the server cannot write.
-  const transcribe = Boolean(voiceSettings?.transcribe) && transcribesVoice(capabilities);
   // End the session, or start the next (issue 586), for whoever steers the
   // story or the party lead, at a campaign in play on a host that has it.
   // A test fight is its author's prep, not a table that meets.
@@ -863,39 +855,6 @@ export function SessionView({
   }, [offersFallen, sheets, meId, tableStartLevel]);
   // The fallen hero cannot act: the box says what it is for until the new one joins.
   const fallenPlaceholder = fallen && kind !== "ooc" ? t("{name} has fallen. Use OOC for table talk until your new hero joins.", { name: fallen.name }) : null;
-  const floorUserIds =
-    floor.mode === "spotlight" || floor.mode === "initiative" ? floor.userIds : EMPTY_IDS;
-  const voice = useMemo(
-    () => ({
-      campaignId: campaignId ?? "",
-      meUserId: meId,
-      roster: state.voiceRoster,
-      floorMode: floor.mode,
-      floorUserIds,
-      turnEnforcement,
-      adjudicates: caps.adjudicates,
-      steersStory,
-      sayRangeRule,
-      transcribe,
-      audibilityVersion: state.voiceAudibilityVersion,
-      meshSignal: state.voiceMeshSignal,
-    }),
-    [
-      campaignId,
-      meId,
-      state.voiceRoster,
-      floor.mode,
-      floorUserIds,
-      turnEnforcement,
-      caps.adjudicates,
-      steersStory,
-      sayRangeRule,
-      transcribe,
-      state.voiceAudibilityVersion,
-      state.voiceMeshSignal,
-    ],
-  );
-
   const releaseFloor = useCallback(async () => {
     // The floor this screen showed (floor-expect-logic.ts): a release that
     // lands after the floor moved would skip the next turn instead.
@@ -1391,7 +1350,6 @@ export function SessionView({
         title={campaign.title}
         scene={sceneWithWords(campaign.scene, campaign.party, sheets)}
         user={me}
-        voice={voice}
         dice3d={dice3d}
         onToggleDice3d={toggleDice3d}
         onCustomizeDice={openDiceLook}

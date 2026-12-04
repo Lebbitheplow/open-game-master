@@ -12,6 +12,7 @@ import { navigateTo } from "@/lib/navigation";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import { LoadingBlock } from "@/components/PageSkeleton";
+import { characterViewHref } from "@/app/campaigns/[campaignId]/character-view-logic";
 
 // The detail page's one primary action (docs/visual-overhaul-plan.md 8c.2):
 // take this library character to a table. It lists the campaigns the player
@@ -198,7 +199,7 @@ export function UseInCampaignDialog({
                   <p role="alert" className="motion-shake w-full text-xs text-red-400">
                     {error.text}{" "}
                     {error.taken ? (
-                      <Link href={`/campaigns/${campaign.id}/character?mode=replace`} className="text-amber-200 underline underline-offset-2">
+                      <Link href={characterViewHref(campaign.id, { mode: "replace" })} className="text-amber-200 underline underline-offset-2">
                         {t("Swap characters in its lobby")}
                       </Link>
                     ) : null}

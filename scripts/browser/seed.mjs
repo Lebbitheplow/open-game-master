@@ -3664,6 +3664,31 @@ const voiceTable = campaigns.createCampaign(world.owner.id, {
 });
 campaigns.joinByInviteCode(player.id, voiceTable.inviteCode);
 
+// Issue 1186: a lobby with voice on, the player seated with a ready hero and
+// the lead without one yet, for the call held through the character builder
+// and into play (scenario voice-builder). One per viewport, because the
+// scenario starts the adventure.
+const VOICE_BUILDER_TITLE = "Voice Builder Table";
+const voiceBuilderTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `${VOICE_BUILDER_TITLE} (${viewport})`,
+    description: "A table that talks while it builds.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, voice: { enabled: true, transcribe: false } },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, table.inviteCode);
+  if ("error" in seated) {
+    throw new Error(`could not seat the player at the voice builder table: ${seated.error}`);
+  }
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Wren Hale", class: "rogue", level: 1 }));
+  campaigns.setMemberReady(table.id, player.id, true);
+  voiceBuilderTables[viewport] = table.id;
+}
+
 // Audit 2026-10-26 K01: a quiet table whose music, takes and stings are
 // heard one after another (scenario ambience-takes).
 const SOUND_TITLE = "Sound Table";
@@ -5181,6 +5206,7 @@ const ids = {
   commandTableId: commandTable.id,
   replayTableId: replayTable.id,
   voiceTableId: voiceTable.id,
+  voiceBuilderTables,
   soundTableId: soundTable.id,
   courting,
   conscience,
@@ -5212,6 +5238,7 @@ const ids = {
     [commandTable.id]: COMMAND_TITLE,
     [replayTable.id]: REPLAY_TITLE,
     [voiceTable.id]: VOICE_TITLE,
+    ...Object.fromEntries(Object.entries(voiceBuilderTables).map(([viewport, id]) => [id, `${VOICE_BUILDER_TITLE} (${viewport})`])),
     [soundTable.id]: SOUND_TITLE,
     ...Object.fromEntries(Object.entries(courting).map(([viewport, table]) => [table.id, `${COURTING_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(conscience).map(([viewport, table]) => [table.id, `${CONSCIENCE_TITLE} (${viewport})`])),

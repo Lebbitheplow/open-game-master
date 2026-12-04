@@ -196,7 +196,7 @@ await test("a replacement for a hero the party outgrew joins at the party's leve
 
 await test("the join page says which level it is: the table's start, the fallen hero's, or the party's.", async () => {
   const fs = await import("node:fs");
-  const page = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/character/page.tsx", import.meta.url), "utf8");
+  const page = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/CharacterScreen.tsx", import.meta.url), "utf8");
   assert.match(page, /level > fallen\.level\s*\? t\("\{name\} has fallen\. Your new hero joins at level \{level\}, the level the party has reached\."/);
   assert.match(page, /flow === "join" && startLevel !== null && level > startLevel\s*\? t\("The party has reached level \{level\}, so your hero joins at level \{level\}\."/);
   // The banner above the composer and the library's "Use in a campaign" ask
