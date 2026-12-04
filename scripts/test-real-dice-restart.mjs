@@ -25,12 +25,12 @@ const { test, finish } = suite("test-real-dice-restart");
 
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
-const { createDmTurn, createPendingRoll, getDmTurn, getLatestDmTurnId, listOpenPendingRolls, saveDmTurn } = await import(
-  "../src/lib/db/dm-turns.ts"
-);
+const { createDmTurn, createPendingRoll, getDmTurn, getLatestDmTurnId, listOpenPendingRolls, listRecentDmTurns, saveDmTurn, withdrawPendingRoll } =
+  await import("../src/lib/db/dm-turns.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
-const { getDmStatus } = await import("../src/lib/dm/status.ts");
+const { getDmStatus, setDmStatus } = await import("../src/lib/dm/status.ts");
+const { subscribe } = await import("../src/lib/events.ts");
 const { dmQueueDepth, pauseDmQueue } = await import("../src/lib/dm/queue.ts");
 const { agentTurnFor } = await import("../src/lib/dm/agent-turn.ts");
 const { DM_HALTED_PREFIX } = await import("../src/lib/campaign-types.ts");
@@ -54,6 +54,8 @@ const IN_MEMORY = [
   "__odmDmPauses",
   "__odmDmStatus",
   "__odmTurnRequested",
+  "__odmTurnOwedAfterDice",
+  "__odmTableWait",
   "__odmNarrationSlots",
   "__odmCompaction",
   "__odmDmRecovered",
@@ -235,6 +237,82 @@ await test("A parked turn the table walked past reads idle after a restart, as i
   saveDmTurn(pass);
   await restart();
   assert.equal(getDmStatus(world.campaignId), "idle", "a delegated monster pass put itself on the status line");
+  model.close();
+  world.close();
+});
+
+// Issue 1222. A fight still collecting initiative parks the storyteller's
+// turn on the heroes' own cards before its first model call (turn.ts
+// askForInitiative), so the turn's call index is still 0. After a restart the
+// table read idle, and starting the next session let the table's wait answer
+// the move that turn holds again: the GM told an older scene from the recap
+// while Kara's initiative card was still out, and only her roll brought the
+// story back.
+await test("A turn parked on initiative before its first model call still holds the table after a restart: the next session opens with the recap and no second turn, and the roll tells the held turn once.", async () => {
+  const world = await openWorld({ gameSettings: { ttsEnabled: false, dicePolicy: "real_allowed" } });
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 1, abilities: { str: 16 } });
+  const userId = world.sheet(kara.id).userId;
+  const model = await fakeModel();
+  model.pointAt(world);
+  setMemberRealDice(world.campaignId, userId, true);
+  world.say("dm", "Fog hangs over the bandit camp. A sentry dozes by the fire.");
+  model.script([
+    reply({ calls: [call("start_encounter", { enemies: [{ monster: "goblin", count: 1 }] })] }),
+    reply({ text: "A goblin bursts from the fog, blade drawn." }),
+  ]);
+  await model.turn(world, "I sneak up on the sentry.", kara.id, userId);
+  // The opening's card is closed unrolled, as a stale one is, and the fight
+  // is still collecting initiative.
+  for (const open of listOpenPendingRolls(world.campaignId)) {
+    withdrawPendingRoll(open.id);
+    const opening = getDmTurn(open.turnId);
+    opening.status = "done";
+    saveDmTurn(opening);
+  }
+  setDmStatus(world.campaignId, "idle");
+  model.script([
+    reply({ calls: [call("enemy_attack", { enemyId: world.enemies()[0].id, targetId: kara.id })] }),
+    reply({ text: "The goblin freezes: Kara is already upon it." }),
+  ]);
+  await model.turn(world, "roll for initiative", kara.id, userId);
+  const turnId = getLatestDmTurnId(world.campaignId);
+  assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
+  assert.equal(getDmTurn(turnId).callIndex, 0, "the turn asked the model before the initiative cards");
+  const [card] = listOpenPendingRolls(world.campaignId);
+  assert.equal(card?.kind, "initiative");
+
+  // Session 1 ends there, and the next starts days later, after the host
+  // restarted.
+  const session = await world.route("campaigns/[campaignId]/session");
+  world.signIn(world.owner);
+  assert.equal((await callRoute(session, "POST", { action: "end" }, { campaignId: world.campaignId })).status, 200);
+  getDatabase()
+    .prepare(`UPDATE campaign_events SET payload_json = json_set(payload_json, '$.at', ?) WHERE campaign_id = ? AND type = 'session_ended'`)
+    .run(Date.now() - 9 * 86_400_000, world.campaignId);
+  await restart();
+  assert.equal(getDmStatus(world.campaignId), "awaiting_rolls", "the restart read a turn parked on initiative as idle");
+  const leave = subscribe(world.campaignId, () => {}, userId);
+  const served = model.served();
+  world.signIn(world.owner);
+  assert.equal((await callRoute(session, "POST", { action: "start" }, { campaignId: world.campaignId })).status, 200);
+  await settleQueue(world.campaignId);
+  const asked = model.requests.slice(served);
+  assert.equal(asked.length, 1, `expected the recap alone, the model was asked ${asked.length} times`);
+  assert.match(String(asked[0].messages[0].content), /Previously, on/);
+  assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
+  assert.equal(listRecentDmTurns(world.campaignId, 10).filter((turn) => turn.callIndex > 0 && turn.id !== turnId && turn.createdAt > getDmTurn(turnId).createdAt).length, 0, "a second turn answered the held move");
+
+  // Kara rolls, and the held turn tells the moment once.
+  world.signIn({ id: userId });
+  const submitRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const rolled = await callRoute(submitRoute, "POST", { dice: [18] }, { campaignId: world.campaignId, pendingRollId: card.id });
+  assert.equal(rolled.status, 200, JSON.stringify(rolled.json));
+  await settleQueue(world.campaignId);
+  assert.equal(getDmTurn(turnId).status, "done");
+  const told = listRecentMessages(world.campaignId, 50).filter((message) => message.authorType === "dm" && message.dmTurnId === turnId);
+  assert.equal(told.length, 1);
+  assert.match(told[0].content, /already upon it/);
+  leave();
   model.close();
   world.close();
 });

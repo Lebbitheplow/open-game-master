@@ -391,14 +391,20 @@ export function getAwaitingTurn(campaignId: string): DmTurn | null {
 // was up (src/lib/dm/status.ts reads this when it has no status of its own).
 // Only AI turns count, because a person's adjudications (an opportunity
 // strike, a zone, the console) open turns of their own mid-play without
-// touching the status line. Of those, only one that asked the model
-// (call_index above 0) is the storyteller's: a monster pass a person
-// delegates, or an agent program's turn, never owned the line. An older
-// parked turn the table walked past, with a new action instead of the roll,
-// is not the newest and reads idle, as it did then.
+// touching the status line. Of those, only the storyteller's owns the line:
+// a turn whose conversation opens on the system prompt, as
+// restart-recovery.ts tells it. A monster pass a person delegates, or an agent
+// program's turn, never did. Whether it asked the model is not the test: a
+// fight still collecting initiative parks the storyteller's turn on the
+// heroes' cards before its first call (turn.ts askForInitiative), and read
+// as idle after a restart, the next session's start answered the move that
+// turn holds a second time, from the recap, while the cards were still out
+// (issue 1222). An older parked turn the table walked past, with a new
+// action instead of the roll, is not the newest and reads idle, as it did
+// then.
 export function latestTurnParkedByAi(campaignId: string): boolean {
   const row = newestAiTurn(campaignId);
-  return row?.status === "awaiting_rolls" && row.call_index > 0;
+  return row?.status === "awaiting_rolls" && row.first_role === "system";
 }
 
 // The campaign's newest AI turn: the one a parked roll may still finish
@@ -411,9 +417,10 @@ export function getLatestAiTurnId(campaignId: string): string | null {
 function newestAiTurn(campaignId: string) {
   return getDatabase()
     .prepare(
-      `SELECT id, status, call_index FROM dm_turns WHERE campaign_id = ? AND actor = 'ai' ORDER BY created_at DESC, rowid DESC LIMIT 1`,
+      `SELECT id, status, json_extract(conversation_json, '$[0].role') AS first_role FROM dm_turns
+        WHERE campaign_id = ? AND actor = 'ai' ORDER BY created_at DESC, rowid DESC LIMIT 1`,
     )
-    .get(campaignId) as { id: string; status: DmTurnStatus; call_index: number } | undefined;
+    .get(campaignId) as { id: string; status: DmTurnStatus; first_role: string | null } | undefined;
 }
 
 // The AI turns a process was running when it stopped. After a restart no
