@@ -37,6 +37,7 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, updateStorySettings } = await import("../src/lib/db/campaigns.ts");
 const { compactTurnTools, dmTurnTools, dmTurnTuning, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { TOOLS_CLOSED_NOTE, requestDmMessage } = await import("../src/lib/dm/model.ts");
 
 let passed = 0;
 const ok = (name) => {
@@ -83,6 +84,10 @@ globalThis.fetch = async (url, init) => {
     return sse(fragments([ARGS.slice(0, 20), ARGS.slice(20, 55), ARGS.slice(55)]));
   }
   if (model === "silent") return sse([{ choices: [{ delta: {}, finish_reason: "stop" }] }]);
+  if (model === "dropper" && body.messages.at(-1).content !== TOOLS_CLOSED_NOTE) {
+    return sse([{ choices: [{ delta: { reasoning_content: "Need to call update_location." } }] }, { choices: [{ delta: {}, finish_reason: "stop" }] }]);
+  }
+  if (model === "capped") return sse([{ choices: [{ delta: { reasoning_content: "Thinking on..." } }] }, { choices: [{ delta: {}, finish_reason: "length" }] }]);
   if (model === "leaky" && body.tools?.length) return sse(fragments([ARGS]));
   return sse(text("The tumblers give ", "one by one, and the gate swings open."));
 };
@@ -145,11 +150,53 @@ const tokens = (value) => Math.ceil(JSON.stringify(value).length / 4);
 }
 
 {
+  seen.length = 0;
   const result = await trial("silent");
   assert.equal(result.ok, false);
   assert.equal(result.stages.toolTurn.ok, true);
   assert.match(result.stages.narration.detail, /no narration/);
-  ok("a model that says nothing after the tool result fails the narration");
+  assert.equal(seen.length, 3, "the tool call, the narration, and the narration asked once more");
+  ok("a model that says nothing after the tool result, even told its tools are closed, fails the narration");
+}
+
+{
+  // gpt-oss on llama-server (issue 1188): with the tools closed it still
+  // writes a call, which the server drops, and the reply is empty.
+  seen.length = 0;
+  const result = await trial("dropper");
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.match(result.stages.narration.detail, /told its tools were closed/);
+  assert.equal(seen.length, 3);
+  assert.equal(seen[2].tool_choice, "none", "the tools stay closed");
+  assert.equal(seen[2].messages.at(-1).content, TOOLS_CLOSED_NOTE, "told so, last, after the tool result");
+  assert.deepEqual(seen[2].messages.slice(0, -1), seen[1].messages, "the same prompt ahead of the note, so the server's cache holds");
+  ok("a narration that came back empty with its tools closed is asked again, told so, and passes saying it was");
+}
+
+{
+  // The same for every call that may only write prose, not the trial's alone;
+  // and only for those, and only when the reply did not run out of room.
+  const settings = settingsFor("dropper");
+  const ask = [
+    { role: "system", content: "You are the GM." },
+    { role: "user", content: "Go on." },
+    { role: "assistant", content: "", tool_calls: [{ id: "call_1", type: "function", function: { name: "request_roll", arguments: ARGS } }] },
+    { role: "tool", tool_call_id: "call_1", content: '{"ok":true}' },
+  ];
+  seen.length = 0;
+  const closed = await requestDmMessage(settings, ask, { toolChoice: "none", onDelta: () => {}, meta: { task: "renarrate" } });
+  assert.equal(closed.message?.content, "The tumblers give one by one, and the gate swings open.");
+  assert.equal(closed.toolsClosedRetried, true);
+  assert.equal(seen.length, 2);
+  seen.length = 0;
+  const open = await requestDmMessage(settings, ask, { toolChoice: "auto", tools: trialShape(settings).tools, onDelta: () => {} });
+  assert.equal(open.toolsClosedRetried, undefined);
+  assert.equal(seen.length, 1, "an empty reply with the tools open is the caller's to read");
+  seen.length = 0;
+  const capped = await requestDmMessage(settingsFor("capped"), ask, { toolChoice: "none", onDelta: () => {} });
+  assert.equal(capped.finishReason, "length");
+  assert.equal(seen.length, 1, "a reply cut at its cap would be cut again");
+  ok("only an empty prose-only reply that did not hit its cap is asked again");
 }
 
 {
