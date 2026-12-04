@@ -9668,6 +9668,7 @@
     "Could not reach the server. Your progress is kept; pick the PDF again to carry on.": "Impossible de joindre le serveur. Ta progression est conservée ; rechoisis le PDF pour continuer.",
     "Stopped.": "Arrêté.",
     "The server would not take that. Try again.": "Le serveur a refusé cette requête. Réessaie.",
+    "The PDF reader could not be loaded. Check your connection, reload the page and pick the PDF again.": "Le lecteur de PDF n’a pas pu être chargé. Vérifie ta connexion, recharge la page et rechoisis le PDF.",
     "The import stopped.": "L’import s’est arrêté.",
     "Lost touch with the import.": "Le contact avec l’import a été perdu.",
     "Add an adventure PDF to this world": "Ajouter un PDF d’aventure à ce monde",
