@@ -1,4 +1,4 @@
-// The fifth family, fourth part: a feature's damage, each through its own
+// The fifth family, fifth part: a feature's damage, each through its own
 // door (issue #1064, step 2).
 //
 // The damage a feature deals writes no sentence any more: what a class
@@ -832,7 +832,7 @@ await test("Full Throttle ending (a steam knight's use_resource, then pass_time 
   });
 });
 
-await test("a spirit whose turn ends inside a creature (use_resource Spirit Projection, the spirit moved onto a creature's square, end_turn): the d10 is \"the turn ends inside Goblin\", the creature by its token's name and no id, as the site named it before, which a French table reads \"le tour s’achève à l’intérieur de Goblin\"", async () => {
+await test("a spirit whose turn ends inside a creature (use_resource Spirit Projection, the spirit moved onto a creature's square, end_turn): the d10 is \"the turn ends inside Goblin\", the creature by its id, which a French table reads \"le tour s’achève à l’intérieur de Goblin\"", async () => {
   const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([hero("Aria", "warlock", "The Undead", 20, { abilities: { cha: 16 } })], [{ name: "Goblin" }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 6, 5);
@@ -843,7 +843,7 @@ await test("a spirit whose turn ends inside a creature (use_resource Spirit Proj
   const { made } = await rolled(world, [7, 20], () => world.invoke("end_turn", { characterId: aria.id }));
   holds(oneOf(made, "the turn ends inside Goblin"), {
     before: "the turn ends inside Goblin",
-    parts: die({ say: "ends_inside", of: { kind: "enemy", name: "Goblin" } }),
+    parts: die({ say: "ends_inside", of: { kind: "enemy", id: goblin.id, name: "Goblin" } }),
     sheet: aria,
     french: "le tour s’achève à l’intérieur de Goblin",
     spanish: "el turno termina dentro de Goblin",

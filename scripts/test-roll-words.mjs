@@ -4661,7 +4661,7 @@ test("these sentences differ from the old ones in four ways: a sentence made fro
 // version of each, and a hidden creature.
 
 const de = translator("de");
-const { featureOnParts, featureParts, hitterTarget, namedAfter } = await import("../src/lib/roll-parts.ts");
+const { featureOnParts, featureParts, hitterTarget, namedAfter, tokenTarget } = await import("../src/lib/roll-parts.ts");
 const VIOLENT = "Violent Attraction";
 const DRAKE = "Ember";
 const SCYTHE = "Scything Blade";
@@ -4695,7 +4695,7 @@ const FEATURE_DAMAGE_SITES = [
   ["genre-cc-a-turns.ts, The Crown Descends", `The Crown Descends: ${"Goblin"}`, dieParts(dieSaid("onto", { from: featureUsed("The Crown Descends") }), null, [GOBLIN_SAVES])],
   ["genre-b-spell-hits.ts, Overcharge's backlash", "Overcharge backlash", dieParts(dieSaid("backlash", { from: featureUsed("Overcharge") }))],
   ["genre-b-steampunk-ends.ts, Full Throttle ending", "Full Throttle ends", dieParts(dieSaid("ends", { from: featureUsed("Full Throttle") }))],
-  ["spirit-projection.ts, a turn ended inside a creature", `the turn ends inside ${"Goblin"}`, dieParts(dieSaid("ends_inside", { of: nameTarget("enemy", "Goblin") }))],
+  ["spirit-projection.ts, a turn ended inside a creature", `the turn ends inside ${"Goblin"}`, dieParts(dieSaid("ends_inside", { of: tokenTarget({ kind: "enemy", refId: GOBLIN.id, name: "Goblin" }) }))],
   ["mt-fb-arrow-riders.ts, the Grasping Arrow's brambles", `${"Goblin"}: the Grasping Arrow's brambles as it moves`, dieParts(dieSaid("brambles_moving"), GOBLIN_SAVES)],
   ["reaction-counters.ts, Necrotic Husk", `${"Aria"}: Necrotic Husk`, dieParts(dieSaid("plain", { from: featureUsed("Necrotic Husk") }), ARIA_STRUCK)],
 ];
@@ -4836,8 +4836,24 @@ test("a creature kept from the table that a feature's damage names is \"someone 
   assert.equal(hitter.detail, "Violent Attraction: someone unseen's hit");
   assert.deepEqual(hitter.parts.die.of, { kind: "unseen" });
   assert.equal(clean(sent(dieParts(dieSaid("onto", { from: featureUsed("Counter-Intrusion") }), null, [foeTarget(bandit)]))).detail, "Counter-Intrusion: someone unseen");
-  // A creature a sentence names with no id is hidden by its name.
-  assert.equal(clean(sent(dieParts(dieSaid("ends_inside", { of: nameTarget("enemy", "Bandit") })), ["Bandit"], new Set())).detail, "the turn ends inside someone unseen");
+  // Whatever stands on the square a spirit's turn ends on: a creature and a
+  // character by their id, and the GM's own furniture by the name it was
+  // given, read as any text is.
+  assert.deepEqual(tokenTarget({ kind: "pc", refId: "aria", name: "Aria" }), ARIA_STRUCK);
+  assert.deepEqual(tokenTarget({ kind: "enemy", refId: "bandit-1", name: "Bandit" }), { kind: "enemy", id: "bandit-1", name: "Bandit" });
+  assert.deepEqual(tokenTarget({ kind: "npc", refId: "", name: "Old Tom" }), { kind: "npc", name: "Old Tom" });
+  assert.deepEqual(tokenTarget({ kind: "prop", refId: "", name: "a barrel" }), { kind: "npc", name: "a barrel" });
+  const within = (token, names = ["Bandit"], ids = hidden) => clean(sent(dieParts(dieSaid("ends_inside", { of: tokenTarget(token) })), names, ids)).detail;
+  assert.equal(within({ kind: "enemy", refId: "bandit-1", name: "Bandit" }), "the turn ends inside someone unseen");
+  assert.equal(within({ kind: "enemy", refId: "bandit-1", name: "Bandit" }, []), "the turn ends inside someone unseen");
+  for (const kind of ["prop", "npc"]) {
+    assert.equal(within({ kind, refId: "", name: "Bandit's tent" }), "the turn ends inside someone unseen's tent", kind);
+    assert.equal(within({ kind, refId: "", name: "the Bandit camp fire" }), "the turn ends inside the someone unseen camp fire", kind);
+    assert.equal(within({ kind, refId: "", name: "Bandit" }), "the turn ends inside someone unseen", kind);
+  }
+  // A feature named for a hidden creature opens its sentence, with whose hit
+  // it was after it.
+  assert.equal(clean(sent(dieParts(dieSaid("hit_harder", { from: featureUsed("Bandit Attraction"), of: ARIA_STRUCK })))).detail, "Someone unseen Attraction: Aria's hit");
   // The creature a die is thrown at opens its sentence.
   const brambles = clean(sent(dieParts(dieSaid("brambles_moving"), foeTarget(bandit))));
   assert.equal(brambles.detail, "Someone unseen: the Grasping Arrow's brambles as it moves");

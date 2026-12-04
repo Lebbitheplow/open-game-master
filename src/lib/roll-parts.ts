@@ -484,7 +484,8 @@ export function initiativeParts(who: NamedTarget | null = null, count?: number |
 
 // What a site says of a die it rolls that is no save and no check, for the
 // door that rolls it: how it is said, and what it names. `from` is what the
-// site says it is (gearUsed, itemUsed, diseaseUsed, effectUsed), `of` a
+// site says it is (gearUsed, itemUsed, diseaseUsed, effectUsed, and for a
+// feature's damage featureUsed or actionUsed), `of` a
 // creature the sentence names, `at`, `dice` and `type` what its sentence
 // counts and says (RollDie).
 export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: NamedTarget | null; at?: number; dice?: string; type?: string | null } = {}): RollDie {
@@ -657,6 +658,21 @@ export function npcTarget(npc: { name: string }): NamedTarget {
 // under ("Goblin", for three goblins).
 export function nameTarget(kind: "sheet" | "enemy", name: string): NamedTarget {
   return { kind, name };
+}
+
+// Whatever stands on a square of the board, as a creature a sentence names:
+// a character or a creature of the fight by its id, and the GM's own
+// furniture (a shopkeeper, a barrel) by the name it was given, which has no
+// id and is read as any text is for a hidden creature's name.
+const TOKEN_NAMED: Record<"pc" | "enemy" | "npc" | "prop", { kind: NamedTarget["kind"]; byId: boolean }> = {
+  pc: { kind: "sheet", byId: true },
+  enemy: { kind: "enemy", byId: true },
+  npc: { kind: "npc", byId: false },
+  prop: { kind: "npc", byId: false },
+};
+export function tokenTarget(token: { kind: "pc" | "enemy" | "npc" | "prop"; refId: string; name: string }): NamedTarget {
+  const { kind, byId } = TOKEN_NAMED[token.kind];
+  return { kind, ...(byId ? { id: token.refId } : {}), name: token.name };
 }
 
 // An object as a roll's target, by the name a GM gave it. With none it is

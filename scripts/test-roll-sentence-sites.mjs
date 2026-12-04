@@ -133,9 +133,13 @@
 // file that still holds another roll's sentence stays counted. What its
 // rolls store is held at run time by a suite of its own
 // (scripts/test-enforce-feature-damage-words.mjs). What this cannot see
-// there: a sentence written where a feature's name goes (`featureParts("the
-// wrath of the gods")`), since a feature is named in the code as often as
-// by a row, and the two read alike.
+// there: a sentence written where a name goes, as words or as a template
+// (`featureParts("the wrath of the gods")`, a feature's or an action's name
+// in a die's `from`, the name namedAfter adds, a note typed after a
+// feature), since a feature is named in the code as often as by a row, a
+// name is put together from two there ("Ember's Infused Strikes"), and all
+// of these read alike; and parts written out by hand where a door takes
+// them. The engine suite holds what such a site would store.
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
