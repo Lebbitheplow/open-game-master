@@ -4,7 +4,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { loadCharacter } = await import("../src/app/characters/[characterId]/edit/load-character.ts");
 const original = globalThis.fetch;
 try {
-  for (const [status, error] of [[401, "forbidden"], [403, "forbidden"], [404, "not-found"], [429, "server"], [500, "server"]]) {
+  for (const [status, error] of [[401, "signed-out"], [403, "signed-out"], [404, "not-found"], [429, "server"], [500, "server"]]) {
     globalThis.fetch = async () => new Response("{}", { status });
     assert.deepEqual(await loadCharacter("one"), { error });
   }

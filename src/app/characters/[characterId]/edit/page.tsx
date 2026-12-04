@@ -65,13 +65,12 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
       if ("error" in result) {
         setCharacter(null);
         setLoadError(result.error);
-      } else if (source && "error" in source && source.error !== "not-found") {
-        setCharacter(null);
-        setLoadError(source.error);
       } else {
         setLoadError(null);
         setCharacter(result.character);
         setRole(result.character.role === "companion" ? "companion" : "pc");
+        // The original only lends its name to the copy's notice, which reads
+        // "the original" without it: a failed read of it never blocks the edit.
         setSourceName(source && "character" in source ? source.character.name : "");
       }
       setLoadedTicket(loadTicket);
@@ -149,7 +148,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
         <div className={cn(ui.card, "ornate texture-noise flex flex-col items-center gap-3 px-6 py-8 text-center")}>
           <p role="alert" className="font-serif text-sm text-stone-300">
             {loadError === "network" ? t("Could not reach the server. Check your connection and try again.")
-              : loadError === "forbidden" ? t("You do not have permission to open this character. Sign in and try again.")
+              : loadError === "signed-out" ? t("Your session has ended. Sign in, then try again.")
                 : loadError === "not-found" ? t("Character not found or you do not have access to it.")
                   : t("The server could not load this character. Try again.")}
           </p>

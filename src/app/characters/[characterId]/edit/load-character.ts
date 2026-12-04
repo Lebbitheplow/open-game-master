@@ -1,8 +1,9 @@
-export type CharacterLoadFailure = "network" | "server" | "forbidden" | "not-found";
+export type CharacterLoadFailure = "network" | "server" | "signed-out" | "not-found";
 export type CharacterLoad<T> = { character: T } | { error: CharacterLoadFailure };
 
 // A 404 also conceals another player's character; the route deliberately
-// does not reveal whether such a character exists.
+// does not reveal whether such a character exists. The route answers 401
+// when no one is signed in (an expired session).
 export async function loadCharacter<T>(id: string, signal?: AbortSignal): Promise<CharacterLoad<T>> {
   let response: Response;
   try {
@@ -10,7 +11,7 @@ export async function loadCharacter<T>(id: string, signal?: AbortSignal): Promis
   } catch {
     return { error: "network" };
   }
-  if (response.status === 401 || response.status === 403) return { error: "forbidden" };
+  if (response.status === 401 || response.status === 403) return { error: "signed-out" };
   if (response.status === 404) return { error: "not-found" };
   if (!response.ok) return { error: "server" };
   try {
