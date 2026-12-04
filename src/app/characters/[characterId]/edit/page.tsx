@@ -18,6 +18,7 @@ import { refusalText } from "@/app/characters/builder/refusal";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
 import { loadCharacter, type CharacterLoadFailure } from "./load-character";
+import { CharacterLoadProblem } from "../CharacterLoadProblem";
 
 type LibraryCharacter = {
   id: string;
@@ -145,20 +146,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   if (!character) {
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
-        <div className={cn(ui.card, "ornate texture-noise flex flex-col items-center gap-3 px-6 py-8 text-center")}>
-          <p role="alert" className="font-serif text-sm text-stone-300">
-            {loadError === "network" ? t("Could not reach the server. Check your connection and try again.")
-              : loadError === "signed-out" ? t("Your session has ended. Sign in, then try again.")
-                : loadError === "not-found" ? t("Character not found or you do not have access to it.")
-                  : t("The server could not load this character. Try again.")}
-          </p>
-          <button type="button" className={ui.btnSecondary} onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
-            {t("Try again")}
-          </button>
-          <Link href="/characters" className={ui.btnSecondary}>
-            {t("Back to your library")}
-          </Link>
-        </div>
+        <CharacterLoadProblem error={loadError} onRetry={() => setLoadAttempt((attempt) => attempt + 1)} backLabel={t("Back to your library")} />
       </main>
     );
   }

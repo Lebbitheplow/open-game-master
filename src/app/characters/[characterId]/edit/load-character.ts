@@ -5,6 +5,14 @@ export type CharacterLoad<T> = { character: T } | { error: CharacterLoadFailure 
 // does not reveal whether such a character exists. The route answers 401
 // when no one is signed in (an expired session).
 export async function loadCharacter<T>(id: string, signal?: AbortSignal): Promise<CharacterLoad<T>> {
+  const answer = await loadCharacterAnswer<{ character: T }>(id, signal);
+  return "error" in answer ? answer : { character: answer.data.character };
+}
+
+// The route's whole answer (the sheet page also reads its events and the
+// classes and species the character's rules come from), told apart the same
+// way.
+export async function loadCharacterAnswer<T extends { character: unknown }>(id: string, signal?: AbortSignal): Promise<{ data: T } | { error: CharacterLoadFailure }> {
   let response: Response;
   try {
     response = await fetch(`/api/characters/${encodeURIComponent(id)}`, { signal });
@@ -17,7 +25,7 @@ export async function loadCharacter<T>(id: string, signal?: AbortSignal): Promis
   try {
     const data = await response.json();
     if (!data?.character || typeof data.character !== "object") return { error: "server" };
-    return { character: data.character as T };
+    return { data: data as T };
   } catch {
     return { error: "server" };
   }
