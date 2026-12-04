@@ -16,6 +16,7 @@ import {
 } from "@/lib/pdf-import/reading";
 import { averageHash, detectGrid, mapPagesOf, pixelSpread, type GridGuess } from "@/lib/pdf-import/picture-logic";
 import { readPageFrom, type TextItem } from "@/lib/pdf-import/page-read-logic";
+import { answeringWorker } from "@/lib/pdf-import/worker-start-logic";
 
 // Reading an adventure PDF in the page with pdf.js. The page, not the
 // server, reads the book: the same code then runs on the website and in the
@@ -31,8 +32,11 @@ import { readPageFrom, type TextItem } from "@/lib/pdf-import/page-read-logic";
 // page origin is not the host's: a fetch of "/pdfjs/..." is answered from
 // the app's own copy or the host, where a Worker URL would only look at the
 // app's origin. Failing that, pdf.js runs on the page's own thread, slower
-// but complete. The data files go through the page's fetch for the same
-// reason (useWorkerFetch: false).
+// but complete: a worker is used only once it has answered
+// (worker-start-logic.ts), since one the page's policy refused comes back
+// from `new Worker` all the same and pdf.js would wait on it for good. The
+// data files go through the page's fetch for the same reason
+// (useWorkerFetch: false).
 
 // pdf.js's legacy build, polyfilled: the modern one needs built-ins only the
 // newest engines have, and a phone's WebView or a Safari a few versions back
@@ -49,12 +53,20 @@ async function startWorker(lib: PdfJs): Promise<void> {
     if (!response.ok) throw new Error(`worker ${response.status}`);
     const source = await response.text();
     const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
-    lib.GlobalWorkerOptions.workerPort = new Worker(url, { type: "module" });
-    return;
-  } catch {
-    // No worker here: pdf.js reads on the main thread from the module
-    // itself (it looks for globalThis.pdfjsWorker before asking for one).
+    try {
+      lib.GlobalWorkerOptions.workerPort = await answeringWorker(() => new Worker(url, { type: "module" }));
+      return;
+    } finally {
+      // Running or refused, the worker has read its script by now: the
+      // megabyte behind the address need not stay for the page's life.
+      URL.revokeObjectURL(url);
+    }
+  } catch (error) {
+    // For whoever looks at the console: the import goes on, only slower.
+    console.warn("[pdf-import] the reader's worker did not start; reading on the page's own thread", error);
   }
+  // No worker here: pdf.js reads on the main thread from the module itself
+  // (it looks for globalThis.pdfjsWorker before asking for one).
   const worker = await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs");
   (globalThis as { pdfjsWorker?: unknown }).pdfjsWorker = worker;
 }
