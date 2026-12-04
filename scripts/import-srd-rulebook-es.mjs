@@ -28,7 +28,7 @@
 //   Class, hit points, scores and challenge; a spell's level, school and
 //   components; an item's kind, rarity and attunement; the dice in the
 //   text), and every pair is checked against those again on every run
-//   (scripts/lib/srd-es-entries.mjs). `--suggest <file>` writes the pairing
+//   (scripts/lib/srd-pdf-entries.mjs). `--suggest <file>` writes the pairing
 //   afresh, with the close calls listed for a reader of Spanish to settle.
 //
 // The words are quoted as printed. Nobody who speaks Spanish has read this
@@ -44,9 +44,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { kindOf, readPdf } from "./lib/srd-es-pdf.mjs";
-import { chunksOf, headingLevels, render, squeeze } from "./lib/srd-es-markdown.mjs";
-import { signature, suggest } from "./lib/srd-es-entries.mjs";
+import { kindOf, readPdf } from "./lib/srd-pdf.mjs";
+import { chunksOf, headingLevels, render, squeeze } from "./lib/srd-pdf-markdown.mjs";
+import { signature, suggest } from "./lib/srd-pdf-entries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const enPath = join(root, "src", "lib", "rulebook", "srd-5.1.json");
@@ -83,7 +83,7 @@ function loadBlocks() {
 const OUT_OF_ORDER = { Mago: "T0", Dotes: "T0", Clon: "T3", Búho: "T3m" };
 
 // Where each page starts in the print, in the print's order: the heading's
-// type (srd-es-pdf.mjs kindOf), its words, and the page it opens. "@" opens
+// type (srd-pdf.mjs kindOf), its words, and the page it opens. "@" opens
 // a run of entries. A page runs to the next mark.
 const MARKS = [
   ["legal-information", "T1", "Información legal"],
@@ -316,13 +316,13 @@ for (const [name, run] of Object.entries(runs)) {
   const titles = run.entries.map((entry) => entry.title);
   const twice = titles.filter((title, at) => titles.indexOf(title) !== at);
   if (twice.length) problems.push(`${name}: the print names two entries «${twice.join("», «")}»`);
-  for (const entry of run.entries) entry.sig = signature(run.kind, `${text(entry.blocks)}\n${entry.title}`, false);
+  for (const entry of run.entries) entry.sig = signature(run.kind, `${text(entry.blocks)}\n${entry.title}`, "es");
 }
 
 if (option("--suggest")) {
   const out = {};
   for (const [name, run] of Object.entries(runs)) {
-    const english = run.pages.map((page) => ({ id: page.id, title: page.title, sig: signature(run.kind, `${page.md}\n${page.title}`, true) }));
+    const english = run.pages.map((page) => ({ id: page.id, title: page.title, sig: signature(run.kind, `${page.md}\n${page.title}`, "en") }));
     const { pairs, unpaired } = suggest(english, run.entries);
     out[name] = Object.fromEntries(pairs.map((pair) => [pair.id, pair.es]));
     const close = pairs.filter((pair) => pair.es && pair.margin < 0.1);
@@ -350,7 +350,7 @@ for (const [name, run] of Object.entries(runs)) {
     }
     if (used.has(title)) problems.push(`${name}: «${title}» is paired twice`);
     used.add(title);
-    const english = signature(run.kind, page.md, true);
+    const english = signature(run.kind, page.md, "en");
     if (english.hard !== entry.sig.hard && !entry.section && !PRINTS_DIFFER.has(page.id)) {
       problems.push(`${name}: ${page.id} (${english.hard}) and «${title}» (${entry.sig.hard}) disagree`);
     }
@@ -406,7 +406,7 @@ for (const enPage of en.pages) {
     continue;
   }
   for (const block of source.blocks) block.used ??= enPage.id;
-  const chunks = chunksOf(source.blocks);
+  const chunks = chunksOf(source.blocks, "es");
   if (LISTS_OF_NAMES.has(enPage.id)) {
     for (let at = chunks.length - 1; at >= 0; at -= 1) {
       if (chunks[at].heading || chunks[at].md.includes("\n")) continue;

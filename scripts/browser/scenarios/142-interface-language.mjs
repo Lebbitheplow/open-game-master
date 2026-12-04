@@ -6,6 +6,7 @@
 // brings English back. In the apps the shell applies the device's choice.
 // Spanish goes the same road with its own catalog (issue 1125): Español
 // turns the page to Spanish, a reload stays Spanish, Automatic is English.
+// German the same again (issue 1197): Deutsch turns the page to German.
 import { check, eventually } from "../lib.mjs";
 
 export default {
@@ -33,7 +34,7 @@ export default {
     }
     const hydration = errors.filter((text) => /hydrat|did not match|Minified React error #4(18|19|23|25)/i.test(text));
     check(hydration.length === 0, `no hydration error: ${hydration.join(" | ")}`);
-    const auto = page.locator(`${root}button[aria-pressed]`).filter({ hasText: /Automatique|Automático|Automatic/ }).first();
+    const auto = page.locator(`${root}button[aria-pressed]`).filter({ hasText: /Automatique|Automático|Automatisch|Automatic/ }).first();
     await t.tap(auto);
     await eventually(async () => /^en/.test(await page.evaluate(() => document.documentElement.lang)), { timeoutMs: 20_000, label: "English back on Automatic" });
 
@@ -43,10 +44,10 @@ export default {
     await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "es", { timeoutMs: 20_000, label: "html lang turns es once the catalog is in" });
     await eventually(async () => /Idioma/.test(await page.locator(root || "body").first().innerText()), { timeoutMs: 20_000, label: "the section heading reads Idioma" });
     check(!/Langue/.test(await page.locator(root || "body").first().innerText()), "no French left on a Spanish page");
-    // The four choices sit on one even grid, at a phone's width too.
+    // The five choices sit on one even grid, at a phone's width too.
     await spanish.scrollIntoViewIfNeeded();
-    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español/ }).evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()).map((box) => ({ width: Math.round(box.width), height: Math.round(box.height) })));
-    check(boxes.length === 4 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `four language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
+    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch/ }).evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()).map((box) => ({ width: Math.round(box.width), height: Math.round(box.height) })));
+    check(boxes.length === 5 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `five language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
     await t.shot("spanish-live");
     if (!t.app) {
       await page.reload();
@@ -59,5 +60,24 @@ export default {
     check(hydrationEs.length === 0, `no hydration error in Spanish: ${hydrationEs.join(" | ")}`);
     await t.tap(page.locator(`${root}button[aria-pressed]`).filter({ hasText: /Automático|Automatic/ }).first());
     await eventually(async () => /^en/.test(await page.evaluate(() => document.documentElement.lang)), { timeoutMs: 20_000, label: "English back on Automatic after Spanish" });
+
+    const german = page.locator(`${root}button[aria-pressed]`).filter({ hasText: "Deutsch" }).first();
+    check((await german.count()) === 1, "the Language section offers Deutsch");
+    await t.tap(german);
+    await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "de", { timeoutMs: 20_000, label: "html lang turns de once the catalog is in" });
+    await eventually(async () => /Sprache/.test(await page.locator(root || "body").first().innerText()), { timeoutMs: 20_000, label: "the section heading reads Sprache" });
+    check(!/Idioma|Langue/.test(await page.locator(root || "body").first().innerText()), "no Spanish or French left on a German page");
+    await t.shot("german-live");
+    if (!t.app) {
+      await page.reload();
+      await eventually(async () => /Sprache/.test(await page.locator("body").innerText()), { timeoutMs: 20_000, label: "German after a reload" });
+      const ssr = await (await page.request.get(page.url())).text();
+      check(/lang="de"/.test(ssr), "the server renders <html lang=de> from the cookie");
+      await t.shot("german-reload");
+    }
+    const hydrationDe = errors.filter((text) => /hydrat|did not match|Minified React error #4(18|19|23|25)/i.test(text));
+    check(hydrationDe.length === 0, `no hydration error in German: ${hydrationDe.join(" | ")}`);
+    await t.tap(page.locator(`${root}button[aria-pressed]`).filter({ hasText: /Automatisch|Automatic/ }).first());
+    await eventually(async () => /^en/.test(await page.evaluate(() => document.documentElement.lang)), { timeoutMs: 20_000, label: "English back on Automatic after German" });
   },
 };

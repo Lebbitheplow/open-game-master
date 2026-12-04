@@ -54,7 +54,7 @@ function wholeParagraphs(chapter: StoryChapter): string[] {
 // A chapter whose summary the model failed to write closes under the
 // server's own stand-in title, "Chapter 3" in English (chapter-close.ts).
 // The heading already says "Chapter 3" in the reader's language, so the
-// stand-in would only repeat it, in English at a French or Spanish table.
+// stand-in would only repeat it, in English at a table in another language.
 function titleOf(chapter: StoryChapter): string {
   const title = chapter.title.trim();
   return title === `Chapter ${chapter.index}` ? "" : title;

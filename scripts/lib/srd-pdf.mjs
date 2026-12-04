@@ -1,5 +1,9 @@
-// Reads Wizards of the Coast's Spanish SRD 5.1 (SRD_CC_v5.1_ES.pdf) into
-// styled blocks, for scripts/import-srd-rulebook-es.mjs.
+// Reads one of Wizards of the Coast's translated SRD 5.1 prints into styled
+// blocks, for the importers that bind them (scripts/import-srd-rulebook-es.mjs
+// for SRD_CC_v5.1_ES.pdf, scripts/import-srd-rulebook-de.mjs for
+// SRD_CC_v5.1_DE.pdf). The prints share one layout, fonts and colours; only
+// their words differ, and those are read by srd-pdf-markdown.mjs,
+// srd-pdf-entries.mjs and the importers, told the print's language.
 //
 // The PDF is tagged: its structure tree names every paragraph, table, list
 // and most headings in reading order, which poppler prints with
@@ -19,7 +23,7 @@ const BIG = { maxBuffer: 256 * 1024 * 1024, encoding: "utf8" };
 export function readPdf(pdfPath) {
   let struct;
   let xml;
-  const dir = mkdtempSync(join(tmpdir(), "srd-es-"));
+  const dir = mkdtempSync(join(tmpdir(), "srd-pdf-"));
   try {
     struct = execFileSync("pdfinfo", ["-struct-text", pdfPath], BIG);
     execFileSync("pdftohtml", ["-xml", "-i", "-q", "-fontfullname", pdfPath, join(dir, "book")], BIG);
@@ -35,6 +39,36 @@ export function readPdf(pdfPath) {
   const blocks = parseStruct(struct);
   const report = applyStyles(blocks, parseXml(xml));
   return { blocks, report };
+}
+
+// A table the page prints but the structure tree leaves out, as a table
+// block: the lines under its caption on that page, as `pdftotext -layout`
+// sets them, cut into cells where two spaces or more part the columns.
+// `skip` passes over header lines the tree does carry (only the body is then
+// read); otherwise the first line read is the header. Returns null unless
+// every line read has `columns` cells, so a table set otherwise is never
+// read wrong.
+export function readUntaggedTable(pdfPath, { page, caption, columns, skip = 0 }) {
+  let text;
+  try {
+    text = execFileSync("pdftotext", ["-layout", "-f", String(page), "-l", String(page), pdfPath, "-"], BIG);
+  } catch (error) {
+    if (error.code === "ENOENT") throw new Error("pdftotext (poppler-utils) is needed to read the PDF");
+    throw error;
+  }
+  const lines = text.split("\n");
+  // The caption's words may head the page too (a class's own title): the
+  // caption is the line the table's rows follow.
+  const cells = (line) => line.trim().split(/\s{2,}/);
+  const from = lines.findIndex((line, at) => line.trim() === caption && cells(lines[at + 1 + skip] ?? "").length === columns);
+  if (from < 0) return null;
+  const rows = [];
+  for (const line of lines.slice(from + 1 + skip)) {
+    if (!line.trim()) break;
+    rows.push(cells(line));
+  }
+  if (rows.length < 2 || rows.some((row) => row.length !== columns)) return null;
+  return { type: "table", rows: rows.map((row, at) => row.map((raw, column) => ({ raw, header: (at === 0 && skip === 0) || column === 0 }))) };
 }
 
 // ---- the structure tree ----
