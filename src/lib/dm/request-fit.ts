@@ -274,13 +274,15 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
   if (afterTools) return afterTools;
 
   // 4. Work with no transcript of its own: clip the most expensive
-  // message that can be shortened without losing non-text parts.
+  // message that can be shortened without losing non-text parts. A tool
+  // result stays a candidate: utility work carries no dice, and an Ask's
+  // archive search result is often the bulk of its second call (ask.ts).
   if (!options.history && options.protectFrom === undefined) {
     for (let pass = 0; pass < 4 && cost() > room(); pass += 1) {
       const candidates: { index: number; tokens: number }[] = [];
       for (let index = 0; index < messages.length; index += 1) {
         const message = messages[index];
-        if (message.role === "system" || message.role === "tool" || message.tool_calls || contentText(message.content).length <= 400) {
+        if (message.role === "system" || message.tool_calls || contentText(message.content).length <= 400) {
           continue;
         }
         candidates.push({ index, tokens: messageTokens(message) });

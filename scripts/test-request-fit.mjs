@@ -297,4 +297,19 @@ check("utility fitting skips an image message that cannot shrink and clips anoth
   assert.ok(fit.promptTokens + minOutputTokens <= windowTokens);
 });
 
+check("utility fitting still clips a long tool result, as an Ask's archive search hands back", () => {
+  const archive = `READ-ONLY DATA START\n${words(9_000)}\nREAD-ONLY DATA END`;
+  const messages = [
+    { role: "system", content: words(600) },
+    { role: "user", content: `READ-ONLY DATA START\n${words(300)}\nREAD-ONLY DATA END\n\nQUESTION: who is Mara?` },
+    { role: "assistant", content: "", tool_calls: [{ id: "s", type: "function", function: { name: "search_campaign_records", arguments: "{}" } }] },
+    { role: "tool", tool_call_id: "s", content: archive },
+  ];
+  const fit = fitRequest(messages, { windowTokens: 8_192, minOutputTokens: 1_024, maxOutputTokens: 4_096 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.messages[3].tool_call_id, "s");
+  assert.ok(fit.messages[3].content.length < archive.length);
+  assert.ok(fit.messages[3].content.endsWith("READ-ONLY DATA END"));
+});
+
 console.log(`request-fit: ${passed} tests passed`);
