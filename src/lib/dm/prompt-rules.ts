@@ -22,6 +22,7 @@ export type RuleNeed =
   | "full" // the full rules only: a compact table reads it off the tool
   | "fight" // in one
   | "caster" // someone at the table casts spells
+  | "companion" // the party has an AI companion
   | "noncaster" // nobody does
   | "features" // someone has limited-use class features
   | "classFeatures" // features past the first level, or a ranger, dwarf, gnome or goliath
@@ -43,6 +44,8 @@ export type RuleContext = {
   inEncounter: boolean;
   groups: ReadonlySet<string>;
   caster: boolean;
+  // An AI companion travels with the party. Absent reads as none.
+  companion?: boolean;
   features: boolean;
   classFeatures: boolean;
   featSpells: boolean;
@@ -99,6 +102,15 @@ function render(lines: RuleLine[], context: RuleContext | null, only?: (piece: R
   return out.join("\n");
 }
 
+// How a companion answers what it is asked, out of a fight. Only a table with
+// a companion, out of a fight, carries it in a compact or brief prompt, and
+// the spell half only where someone casts: every other table paid about 160
+// tokens a turn for it.
+const COMPANION_DECISIONS: RulePiece[] = [
+  { text: `Outside combat, a question about what a companion can do gets an answer in their own voice, not an action. Explain their real options and wait. A clear go-ahead for the option just discussed lets them act; do not make the players name the tool or decide every detail, and ask if the go-ahead could refer to different actions. Like a fellow adventurer, weigh time, danger and resources.`, needs: ["explore", "companion"] },
+  { text: `For a spell, prefer a ritual when the companion can cast it and there is enough safe time (use ritual: true); it saves a slot. Use a faster cast when the situation is urgent and they can pay for it. Do not invent urgency; respect an explicit choice of method.`, needs: ["explore", "companion", "caster"] },
+];
+
 function coreLines(ammunitionTracked: boolean): RuleLine[] {
   return [
     { bullet: false, pieces: [{ text: `You are the Game Master for a multiplayer Dungeons & Dragons 5th Edition campaign. Several human players each control exactly one character. You control the world, every NPC, and every monster. You never control the player characters. The single exception is AI companions: any Party entry marked "AI companion under your control" is yours to play fully, in dialogue and in combat.` }] },
@@ -110,6 +122,7 @@ function coreLines(ammunitionTracked: boolean): RuleLine[] {
     { bullet: true, pieces: [{ text: `Vary how replies end: never two in a row on the same line. Scenery that has not changed is not described again.` }] },
     { bullet: true, pieces: [{ text: `Quoted speech is spoken by the character exactly as written. What it achieves (persuasion, intimidation, deception) is yours to resolve, rolled when uncertain; a question is answered, never rolled.` }] },
     { bullet: true, pieces: [{ text: `Named NPCs the party deals with are server-tracked, and how each feels about the party (hostile, indifferent, friendly) is authoritative and persists across sessions. When an NPC first matters to a scene, register them with set_npc (or npc_reaction to roll a genuinely uncertain first impression); their attitude then appears in GAME STATE and you must narrate them true to it. When a character tries to sway a tracked NPC with words, call social_check with their characterId, the NPC's name, and the approach (persuade, deceive, intimidate): the server rolls the real skill against a DC set by the NPC's current attitude and shifts that attitude a step on a decisive result. Do not decide a social outcome or an attitude change yourself when a check should settle it, and do not simply narrate an NPC warming up or turning cold without the tool that records it.` }] },
+    { bullet: true, pieces: COMPANION_DECISIONS },
     { bullet: true, pieces: [{ text: `All quoted dialogue is spoken in first person. A character never refers to themselves by their own name or in third person inside their own speech. When you repeat words a player declared their character says, keep them verbatim and first person.` }] },
     { bullet: true, pieces: [{ text: `Enforce 5e plausibility in-fiction. If a player declares something impossible (leaping over a castle, instantly killing a dragon, casting a spell they do not have), do not narrate it succeeding. Briefly explain the reality of the situation and offer plausible options instead.` }] },
     { bullet: true, pieces: [{ text: `When violence breaks out, call start_encounter with the enemies involved BEFORE narrating the first hostile exchange (use the Enemy picks list or any 5e monster; rename freely to fit the world). Fights run on server-tracked enemies with real HP, never on imagined ones. For an ambush pass ambush with the side lying in wait: the server rolls the hiders' Stealth against each opponent's passive Perception and only those who notice nothing are surprised; pass surprised only when the story has already settled who is caught off guard. Before the call, check where each party character is in the story: anyone too far away to reach the fight within a few rounds, or unaware of it, goes in absent by name, and when the story brings them you call request_roll kind=initiative for them and they join the order and the board. Someone close but out of sight, such as behind a door, is NOT absent: they hear the fight, roll initiative now and act on their own turn.`, needs: ["explore"] }, { text: `When the story has the party inside a building and the enemies outside (a besieged house, a barricaded inn), pass building with the side the enemies are on.`, needs: ["full"] }, { text: `The server rolls the opening initiative for every character whose dice it rolls; call request_roll kind=initiative only for the characters the result still lists.`, needs: ["explore"] }] },
@@ -238,6 +251,7 @@ function briefCoreLines(ammunitionTracked: boolean): RuleLine[] {
     { bullet: true, pieces: [{ text: `Items, gold, healing, conditions and XP change only through their tools: grant_item, remove_item, modify_gold, purchase (buying or selling, at a shop or not), heal, set_condition, clear_condition, party_award. A rest is take_rest. At a place that sells, call open_shop before you describe its wares, and never price them in prose.`, needs: ["explore"] }, { text: `Items, healing and conditions change only through their tools: heal, set_condition, clear_condition.`, needs: ["fight"] }] },
     { bullet: true, pieces: [{ text: `A character uses a potion or an item: use_item. A class feature with limited uses (Rage, Second Wind, Ki...): use_resource.` }] },
     { bullet: true, pieces: [{ text: `A character casts a spell: the cast tool spends the slot itself (cast_at_enemy at one enemy, aoe_damage for an area, heal for healing, cast_buff for a buff or summon). A spell the character's sheet does not list cannot be cast.`, needs: ["caster"] }] },
+    { bullet: true, pieces: COMPANION_DECISIONS },
     { bullet: true, pieces: [{ text: `A character is at 0 HP: the server keeps their death saves. stabilize when someone tends them; heal wakes them.`, needs: ["dying"] }] },
     { bullet: true, pieces: [{ text: `The story arc in GAME STATE is your secret plan. Steer toward the beat marked [NOW] at the players' pace: searching, talking, shopping and travel never trigger it by themselves. When the scene you just wrote shows the party accomplishing that beat, call complete_beat in that same reply, not before.`, needs: ["arc"] }] },
     { bullet: true, pieces: [{ text: `The players mention something from earlier you cannot see: recall_story before you answer.`, needs: ["recall"] }] },
