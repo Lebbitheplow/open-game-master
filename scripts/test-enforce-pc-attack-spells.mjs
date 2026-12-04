@@ -42,10 +42,11 @@ const { resolveOpportunityAttacks } = await import("../src/lib/dm/opportunity.ts
 
 const wizard = world.addHero({
   class: "wizard", level: 5, abilities: { int: 16, con: 14 }, proficiencies: TRAINED,
+  equipment: [{ name: "Dagger", qty: 1 }],
   spellcasting: {
     ability: "int", slots: slotsOf(FULL_CASTER_SLOTS[4]), known: [],
     prepared: ["Invisibility", "Mage Armor", "Vampiric Touch", "Melf's Acid Arrow", "Acid Arrow"],
-    cantrips: ["Shocking Grasp", "Fire Bolt", "Ray of Frost", "Chill Touch"],
+    cantrips: ["Shocking Grasp", "Fire Bolt", "Ray of Frost", "Chill Touch", "Booming Blade", "Green-Flame Blade"],
   },
 });
 const cleric = world.addHero({
@@ -130,6 +131,27 @@ await test("A touch spell attack reaches only a creature beside the caster.", as
   kit.place(enemy.id, 5, 9);
   const far = await kit.swing(wizard.id, enemy.id, [15, 3, 3], { spell: "Shocking Grasp", damage: "2d8" });
   assert.equal(far.ok, false);
+});
+
+for (const spell of ["Booming Blade", "Green-Flame Blade"]) {
+  await test(`${spell} is melee: one d20 beside a hostile creature, no attack beyond 5 feet.`, async () => {
+    const [enemy] = await stage(wizard);
+    const options = { spell, weapon: "Dagger", damage: "1d4" };
+    const close = await kit.swing(wizard.id, enemy.id, [15, 4], options);
+    assert.equal(close.ok, true, close.error);
+    assert.equal(d20Faces(close.toHit).length, 1, "no ranged-in-melee disadvantage");
+    kit.freshTurn();
+    kit.place(enemy.id, 5, 7);
+    const far = await kit.swing(wizard.id, enemy.id, [15, 4], options);
+    assert.equal(far.ok, false, "the attack cannot reach a creature 10 feet away");
+  });
+}
+
+await test("Fire Bolt still has disadvantage beside a hostile creature.", async () => {
+  const [enemy] = await stage(wizard);
+  const close = await kit.swing(wizard.id, enemy.id, [15, 12, 4, 4], { spell: "Fire Bolt", damage: "2d10" });
+  assert.equal(close.ok, true, close.error);
+  assert.equal(d20Faces(close.toHit).length, 2);
 });
 
 // ---- the spell's damage type ----
