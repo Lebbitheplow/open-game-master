@@ -15,7 +15,7 @@
 // Split from action-tools.ts, which re-exports the handler.
 
 import { wordedCard } from "@/lib/dm/roll-card";
-import { featureParts, foeTarget } from "@/lib/roll-parts";
+import { dieSaid, featureParts, foeTarget, recordedUsed, rolledAgainParts, sheetTarget } from "@/lib/roll-parts";
 import { heldAuthored, authoredReactionNamed, heldReaction } from "@/lib/srd/authored-effects";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { cuttingWordsImmunity } from "@/lib/dm/mt-srd-reach";
@@ -50,7 +50,6 @@ import { reactionTimingOf, timingOfDoes, type ReactionTiming, spendsNoReaction }
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { answerKey, answeredBy, attackerFoeId, cutBlow, freshLastHit, heaviestHit, heaviestRaw, hitIdOf, openHitAimed, openHits, plainOfReroll, reactedLate, rerollAttacker, withHitAim, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import type { RollAttacker } from "@/lib/db/rolls";
-import { rollAgainst } from "@/lib/roll-labels";
 import { opportunity, reactionSpell } from "@/lib/dm/reaction-spells";
 import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
@@ -400,7 +399,7 @@ function protection(ctx: Ctx): ToolResult {
         ? first.natural
         : first.advantage === "advantage"
           ? first.faces[0]
-          : Math.min(first.natural, rollCard(campaign, ctx.turn, null, "attack", rollAgainst(`${first.attack ?? record.attack} again, at disadvantage (Protection)`, ally.name), "1d20", rerollAttacker(record)).total);
+          : Math.min(first.natural, wordedCard(campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(record.attacker, first.attack ?? record.attack) }), "Protection", sheetTarget(ally)), "1d20", rerollAttacker(record)).total);
     const total = first.total - first.natural + kept;
     const missed = kept !== 20 && (kept === 1 || total < first.vsAc);
     if (missed) {

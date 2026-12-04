@@ -18,14 +18,15 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { holdsFeature } from "@/lib/srd/trait-rules";
-import { addSheetCondition, rollCard } from "@/lib/dm/action-common";
+import { addSheetCondition } from "@/lib/dm/action-common";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { removeConditions } from "@/lib/dm/condition-logic";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { attackerFoeId, freshLastHit, writeLastHit } from "@/lib/dm/last-hit";
 import type { RollAttacker } from "@/lib/db/rolls";
-import { rollAgainst } from "@/lib/roll-labels";
+import { actionParts, actionUsed, dieSaid, foeTarget, namedAfter, rolledAgainParts } from "@/lib/roll-parts";
 import { READIED } from "@/lib/dm/object-actions";
 import { handlePcAttack } from "@/lib/dm/pc-attack";
 import { noHit, SPENT, spendReaction, type Ctx } from "@/lib/dm/reaction-tools";
@@ -116,14 +117,14 @@ function standAgainstTheTide(ctx: Ctx): ToolResult {
   const ac = enemyAcWithEffects(campaign.id, target);
   const bonus = Number(attack.toHit ?? 0);
   const turned: RollAttacker = { kind: "enemy", id: attacker.id, name: attacker.displayName };
-  const roll = rollCard(campaign, ctx.turn, null, "attack", rollAgainst(`${attack.name} again (Stand Against the Tide)`, target.displayName), `1d20${bonus >= 0 ? "+" : ""}${bonus}`, turned);
+  const roll = wordedCard(campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again", { from: actionUsed(attack) }), "Stand Against the Tide", foeTarget(target)), `1d20${bonus >= 0 ? "+" : ""}${bonus}`, turned);
   const hit = roll.crit !== "nat1" && (roll.crit === "nat20" || roll.total >= ac);
   writeLastHit(campaign.id, { ...record, answered: [...record.answered, "stand against the tide"] });
   spendReaction(ctx);
   if (!hit || !attack.damage) {
     return { ok: true, reaction: "Stand Against the Tide", spent: SPENT(sheet.name), applied: `${attacker.displayName}'s ${attack.name} swings at ${target.displayName} instead: ${roll.total} against AC ${ac} misses.` };
   }
-  const damage = rollCard(campaign, ctx.turn, null, "damage", rollAgainst(`${attack.name} (Stand Against the Tide)`, target.displayName), attack.damage, turned);
+  const damage = wordedCard(campaign, ctx.turn, null, "damage", namedAfter(actionParts(attack, foeTarget(target)), "Stand Against the Tide"), attack.damage, turned);
   const applied = applyEnemyDamage(campaign, ctx.turn, encounter, target, Math.max(0, damage.total), ctx.sheets, ctx.sheetsById, attack.type);
   publishEncounter(campaign.id);
   return {
