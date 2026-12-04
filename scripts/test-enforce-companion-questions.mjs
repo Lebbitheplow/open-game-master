@@ -100,6 +100,22 @@ try {
     assert.equal(asks("¿Conoces algún hechizo de luz?"), true);
     assert.equal(asks("¿Puedes lanzar Detectar magia, por favor?"), false);
     assert.equal(asks("¿Puedes abrir la puerta?"), false);
+    // A question that aims the spell or wants it now is a request at a table.
+    for (const request of [
+      "Rowan, can you cast Cure Wounds on him?", "Can you cast Detect Magic on the chest?",
+      "Can you cast Fire Bolt at the door?", "Can you cast Detect Magic right now?",
+      "Kannst du jetzt Magie entdecken wirken?", "Kannst du Magie entdecken auf die Truhe wirken?",
+      "Peux-tu lancer Détection de la magie sur le coffre ?", "Peux-tu lancer Détection de la magie maintenant ?",
+      "¿Puedes lanzar Detectar magia sobre el cofre?", "¿Puedes lanzar Curar heridas a Aria?", "¿Puedes lanzar Detectar magia ahora?",
+    ]) {
+      assert.equal(asks(request), false, request);
+    }
+    // A pure capability question stays one.
+    for (const question of ["Can you cast Detect Magic?", "Do you know Identify? Any magic like that?", "Are you good at magic?", "Can you cast spells at all?", "Kannst du Magie entdecken wirken?"]) {
+      assert.equal(asks(question), true, question);
+    }
+    // The live go-ahead after a question (a statement, then speech) opens the cast.
+    assert.equal(asks('We have all the time in the world down here and nothing is chasing us. "Alright Rowan, go ahead."'), false);
     assert.equal(companionCastIsOnlyAQuestion([
       { content: "Can you cast Detect Magic?" }, { content: "Proceed.", intent: { card: "spell" } },
     ], "Rowan", true), false);
@@ -142,7 +158,7 @@ try {
       ] }),
       reply({ text: "Ash nickt: \"Ja, das kann ich. Soll ich?\"" }),
     ]);
-    await model.turn(world, "Can you heal me, Ash? And Rowan, can you cast Mage Armor on me?", hero.id, hero.userId);
+    await model.turn(world, "Can you heal, Ash? And Rowan, can you cast Mage Armor?", hero.id, hero.userId);
     assert.equal(world.sheet(hero.id).currentHp, hp, "no healing landed");
     assert.equal(world.sheet(clericId).spellcasting.slots[1].used, ash, "the cleric spent no slot");
     assert.equal(used(), rowan, "the wizard spent no slot");

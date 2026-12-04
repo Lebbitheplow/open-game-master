@@ -1718,7 +1718,7 @@
     "lib/dm/cast-guard.ts#whole": [["identity",1,"a cantrip by whole name"]],
     "lib/dm/cast-guard.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/cast.ts#partial": [["key",1,"the cast's names as last seen, keyed (textKey), to tell which are new and read their earlier lines again (issue 1027)"]],
-    "lib/dm/companion-question-logic.ts#partial": [["search",1,"the addressed companion's whole name at the start of speech; the caster is already fixed by the tool, never chosen here"],["pattern",4,"speech punctuation, capability and polite request syntax; no record named"]],
+    "lib/dm/companion-question-logic.ts#partial": [["search",1,"the addressed companion's whole name at the start of speech; the caster is already fixed by the tool, never chosen here"],["pattern",7,"speech punctuation, capability, polite request, aimed-cast and now syntax; no record named"]],
     "lib/dm/companion-question.ts#partial": [["key",1,"ODM's out-of-character marker, not a record name"]],
     "lib/dm/cast-logic.ts#partial": [["search",1,"NPC names in prose: a name as whole words of a passage's key, which a miss leaves unsent"]],
     "lib/dm/cast-materials.ts#bypass": [["authoring",1,"a spell's material words matched in item names"]],

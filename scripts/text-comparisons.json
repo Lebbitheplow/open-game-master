@@ -1556,7 +1556,7 @@
     "lib/dm/cast-buff.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-buff.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/cast-buff.ts#toLowerCase": [["key",3,"buff variant (tool argument) against the engine's variant list; condition label (engine vocabulary)"]],
-    "lib/dm/companion-question-logic.ts#re-word": [["english-extra",3,"English, German, French and Spanish forms of short spell capability questions and explicit polite requests. A miss leaves the shared companion instruction in force; it does not infer a cast."]],
+    "lib/dm/companion-question-logic.ts#re-word": [["english-extra",6,"English, German, French and Spanish forms of short spell capability questions, explicit polite requests, an aimed cast and now. A miss leaves the shared companion instruction in force; it does not infer a cast."]],
     "lib/dm/cast-guard.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ar-ws-points-offer.ts#str-eq": [["key",1,"the SRD spell Darkness by the key of its whole name"]],
     "lib/dm/cast-guard.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"the 2024-only spell's printed name as revisedOnlySpell returns it"]],
