@@ -22,7 +22,7 @@
 // or mutations.
 
 import type { Campaign } from "@/lib/db/campaigns";
-import { saveSaid } from "@/lib/roll-parts";
+import { foeTarget, saveSaid, sheetTarget, thrownSaid } from "@/lib/roll-parts";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { getEnemy, setEnemyConcentration, type Encounter } from "@/lib/db/encounters";
@@ -180,7 +180,6 @@ export function quakeFissures(campaign: Campaign, encounter: Encounter, map: Bat
 function fallIn(campaign: Campaign, encounter: Encounter, zone: SpellZone, token: BattleToken, dc: number, depth: number): string | null {
   const dice = `${Math.min(20, Math.max(1, Math.floor(depth / 10)))}d6`;
   // A fall: nobody made it, as an enemy's fall (src/lib/dm/enemy-fall.ts).
-  const fall = { note: `${depth} ft into a fissure`, dice, type: "bludgeoning" };
   if (token.kind === "enemy") {
     const enemy = getEnemy(token.refId);
     if (!enemy || enemy.status !== "alive") {
@@ -190,7 +189,7 @@ function fallIn(campaign: Campaign, encounter: Encounter, zone: SpellZone, token
     if (save.success) {
       return `${enemy.displayName} keeps its footing at the fissure's edge.`;
     }
-    const landed = sourceDamage(campaign, null, fallSource(), { names: [enemy.displayName] }, fall).total;
+    const landed = sourceDamage(campaign, null, fallSource(), { targets: [foeTarget(enemy)] }, thrownSaid("fall_fissure", dice, { type: "bludgeoning", at: depth })).total;
     const hurt = hurtEnemy(campaign, encounter, enemy, landed, "bludgeoning", `falling ${depth} feet into a fissure`);
     const standing = getEnemy(enemy.id);
     if (standing?.status === "alive") {
@@ -207,7 +206,7 @@ function fallIn(campaign: Campaign, encounter: Encounter, zone: SpellZone, token
     if (save.success) {
       return `${sheet.name} keeps their footing at the fissure's edge.`;
     }
-    const amount = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, names: [sheet.name] }, fall).total;
+    const amount = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("fall_fissure", dice, { type: "bludgeoning", at: depth })).total;
     applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { noCreature: true, amount, type: "bludgeoning", reason: `fell ${depth} feet into a fissure (${zone.spell})` });
     const standing = getSheetById(sheet.id);
     if (standing && !standing.deathSaves?.dead && !prone(standing.conditions)) {

@@ -40,8 +40,13 @@
 //     and the same for a die the world rolls that is neither, unless it is
 //     a call to dieParts or dieSaid, which say the die in fields (publicDie
 //     in src/lib/dm/between-io.ts, publishRoll in src/lib/dm/item-use.ts);
-//   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst,
-//     rollOn, thrownOn, attackOn.
+//     and the same for the damage of a roll nobody at the table made, unless
+//     it is a call to thrownSaid, which says what was thrown in fields
+//     (sourceDamage and sourceDamageThrown in src/lib/dm/roll-card.ts);
+//   - a call to a sentence builder of src/lib/roll-labels.ts: rollAgainst
+//     or rollOn, and the two that worded a source's roll before it moved
+//     (thrownOn, attackOn), which are gone and may not come back under
+//     those names.
 //
 // In a moved file the scan is wider, since nothing there has a sentence to
 // write: any `detail` written into any object (so one spread into a door's
@@ -121,6 +126,30 @@
 // its kind of harm are values handed in, never words written in the code.
 // One sentence of a die's is what it names and nothing else (DIE_WORDS
 // `plain`), so any sentence at all would fit in a name written there.
+// The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
+// for harm) are held at run time by a suite of their own
+// (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
+// rows, and here to their builders, since one of their sentences is the dice
+// and the kind of harm and nothing else (THROWN_WORDS `plain`): what a
+// source threw is a call to thrownSaid with its sentence's id written there,
+// dice written in the code are written as dice are ("3d6"), a kind of harm
+// written there is one of the thirteen, what it names (`from`) is what
+// trapUsed or spellUsed builds from a value handed in, and nothing is spread
+// into it; whom it lands on is built from rows (sheetTarget, foeTarget,
+// objectTarget), with no words written in the code but the kind a builder
+// takes; and its parts are made by the door alone (thrownParts and
+// sourceAttackParts are called in src/lib/dm/roll-card.ts, and a `thrown`
+// written into an object anywhere else fails). Words written in the code are
+// found at any depth of what is handed over: joined with +, cast, asserted,
+// or passed through a call. A spell with no caster at the table is held the
+// same way where it is handed to castDamage, castersDamage and
+// castersWordedDamage: one of these sentences is the spell and what was
+// thrown, so a sentence written as the spell's name would fit there.
+// What this still cannot see, in these sites as in every other: words held
+// in a variable and handed over by its name (`const whom = "the victim"`), a
+// door or a builder called under another name (`const said = thrownSaid`),
+// and a key written as a computed one (`{ ["thrown"]: ... }`). The engine
+// suite and the sweep hold what such a site would store.
 //
 // `node scripts/test-roll-sentence-sites.mjs --counts` prints what the
 // source holds now.
@@ -155,6 +184,10 @@ const BY_SAID = {
   // own dice (src/lib/dm/item-use.ts).
   publicDie: { at: 3, fields: ["dieParts"] },
   publishRoll: { at: 2, fields: ["dieSaid"] },
+  // The damage of a roll nobody at the table made: a trap's, a fall's, a
+  // draught's, the GM's own dice for harm (src/lib/dm/roll-card.ts).
+  sourceDamage: { at: 4, fields: ["thrownSaid"] },
+  sourceDamageThrown: { at: 4, fields: ["thrownSaid"] },
   rollCharacterCheck: { at: 3, fields: CHECK_FIELDS },
   rollEnemyContest: { at: 4, fields: CHECK_FIELDS },
   rollEnemyAbilityCheck: { at: 5, fields: CHECK_FIELDS },
@@ -205,6 +238,63 @@ const namedChecks = [];
 // What a die may name (`dieSaid(id, { from })`): what one of these builds.
 const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed"]);
 const diceByHand = [];
+// What a source's roll may name (`thrownSaid(id, dice, { from })`): what one
+// of these builds, from a value handed in.
+const THROWN_NAMES = new Set(["trapUsed", "spellUsed"]);
+// The doors of a source's roll, and where whom it lands on is handed.
+const SOURCE_DOORS = { sourceDamage: 3, sourceDamageThrown: 3, sourceAttack: 3 };
+// The builders of a target that take its kind as their first word.
+const KIND_FIRST = new Set(["keptTarget", "nameTarget"]);
+// The builders of a source's parts, and the two modules that call them: the
+// one they live in and the door.
+const THROWN_PARTS = new Set(["thrownParts", "sourceAttackParts"]);
+const THROWN_HOMES = new Set(["lib/roll-parts.ts", "lib/dm/roll-card.ts"]);
+// The thirteen kinds of harm (src/lib/dm/damage-logic.ts DAMAGE_TYPES, which
+// scripts/test-roll-words.mjs holds the words' own list to).
+const HARM = new Set(["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]);
+const DICE_SHAPE = /^[0-9d+\-\s]*$/;
+const thrownByHand = [];
+// The words written in the code anywhere inside an expression, each piece
+// of them: a literal, a template's own text, and the same joined with +,
+// chosen between, cast, asserted, or handed to a call ("searing " + type,
+// ["the wrath", "of the gods"].join(" "), `${feet} ft` as string).
+function writtenPieces(node) {
+  const pieces = [];
+  const look = (at) => {
+    if (ts.isStringLiteral(at) || ts.isNoSubstitutionTemplateLiteral(at)) {
+      pieces.push(at.text);
+    } else if (ts.isTemplateHead(at) || ts.isTemplateMiddle(at) || ts.isTemplateTail(at)) {
+      pieces.push(at.text);
+    }
+    ts.forEachChild(at, look);
+  };
+  look(node);
+  return pieces;
+}
+// Whether any of them is words: a template with nothing written around its
+// values has none.
+const wordsWritten = (node) => writtenPieces(node).some((piece) => piece.trim() !== "");
+// The doors that take a spell's name and the dice of its damage where its
+// caster is no creature and no character at the table: where each is handed.
+// One of a source's sentences is the spell and what was thrown ("{source},
+// {thrown}"), so a sentence written as the spell's name would fit there.
+const CAST_DOORS = { castDamage: { spell: 3, dice: 5 }, castersDamage: { spell: 4, dice: 6 }, castersWordedDamage: { spell: 4, dice: 5 } };
+// Words written anywhere inside a node, but for the kind a target's builder
+// takes first.
+function wordsWithin(node) {
+  let found = false;
+  const look = (at) => {
+    if (ts.isStringLiteral(at) || ts.isNoSubstitutionTemplateLiteral(at) || ts.isTemplateExpression(at)) {
+      const call = at.parent;
+      const kindOfTarget = ts.isCallExpression(call) && ts.isIdentifier(call.expression) && KIND_FIRST.has(call.expression.text) && call.arguments[0] === at && ts.isStringLiteral(at);
+      found ||= !kindOfTarget;
+      return;
+    }
+    ts.forEachChild(at, look);
+  };
+  look(node);
+  return found;
+}
 // Whether a property sits in a roll's `notes`: `notes: [{ typed }]`, or a
 // list built up to it.
 function inNotes(node) {
@@ -312,6 +402,74 @@ function sentencesIn(file, text, key) {
     }
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "dieParts" && node.arguments[0] && ts.isObjectLiteralExpression(node.arguments[0]) && key !== "lib/roll-parts.ts") {
       diceByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // What a source threw, said by hand: its sentence's id not written at
+    // the call, dice or a kind of harm written in the code that are no dice
+    // and none of the thirteen, what it names built by no builder or from
+    // words written there, or anything spread into it.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "thrownSaid") {
+      const where = `${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`;
+      const [say, dice, more] = node.arguments;
+      if (!say || !(ts.isStringLiteral(say) || isUnion(say))) {
+        thrownByHand.push(where);
+      }
+      if (!dice || !writtenPieces(dice).every((piece) => DICE_SHAPE.test(piece))) {
+        thrownByHand.push(where);
+      }
+      if (more && !ts.isObjectLiteralExpression(more)) {
+        thrownByHand.push(where);
+      }
+      for (const property of more && ts.isObjectLiteralExpression(more) ? more.properties : []) {
+        const value = ts.isPropertyAssignment(property) ? property.initializer : null;
+        const field = named(property);
+        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && THROWN_NAMES.has(value.expression.text) && value.arguments[0] && !wordsWritten(value.arguments[0]);
+        if (!field || (field === "from" && !built) || (field === "type" && value && !writtenPieces(value).every((piece) => HARM.has(piece)) ) || (field === "type" && value && ts.isTemplateExpression(value)) || (field === "at" && value && wordsWritten(value))) {
+          thrownByHand.push(where);
+        }
+      }
+    }
+    // A spell with no caster at the table, named in the code, or its dice
+    // or its kind of harm written there as words.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && Object.hasOwn(CAST_DOORS, node.expression.text) && key !== "lib/dm/roll-card.ts") {
+      const where = `${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`;
+      const at = CAST_DOORS[node.expression.text];
+      const spell = node.arguments[at.spell];
+      const thrown = node.arguments[at.dice];
+      // A caster's own later damage names the feature or the spell it is in
+      // the code, which is its family's to move: only the door of a cast with
+      // no caster at all is held to a name handed in.
+      if (node.expression.text === "castDamage" && spell && wordsWritten(spell)) {
+        thrownByHand.push(where);
+      }
+      for (const property of thrown && ts.isObjectLiteralExpression(thrown) ? thrown.properties : []) {
+        const value = ts.isPropertyAssignment(property) ? property.initializer : null;
+        const field = named(property);
+        if (!field || (field === "dice" && value && !writtenPieces(value).every((piece) => DICE_SHAPE.test(piece))) || (field === "type" && value && (!writtenPieces(value).every((piece) => HARM.has(piece)) || ts.isTemplateExpression(value)))) {
+          thrownByHand.push(where);
+        }
+      }
+    }
+    // What was thrown put into a roll's parts after they were made.
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left) && node.left.name.text === "thrown" && ts.isObjectLiteralExpression(node.right) && says(node.right, "say") && key !== "lib/roll-parts.ts") {
+      thrownByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // Whom a source's roll lands on, with words written in the code.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && Object.hasOwn(SOURCE_DOORS, node.expression.text) && node.arguments[SOURCE_DOORS[node.expression.text]] && wordsWithin(node.arguments[SOURCE_DOORS[node.expression.text]])) {
+      thrownByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // An object as a target under a name written in the code.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "objectTarget" && node.arguments[0] && wordsWritten(node.arguments[0])) {
+      thrownByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // A source's parts made anywhere but at its door, or written by hand.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && THROWN_PARTS.has(node.expression.text) && !THROWN_HOMES.has(key)) {
+      thrownByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
+    }
+    // `thrown` is a field of other things too (a weapon thrown): here it is
+    // one of a roll's parts, beside the mark that parts make the words, or
+    // holding a sentence's id.
+    if ((ts.isPropertyAssignment(node) || ts.isShorthandPropertyAssignment(node)) && named(node) === "thrown" && key !== "lib/roll-parts.ts" && (says(node.parent, "worded") || (ts.isPropertyAssignment(node) && ts.isObjectLiteralExpression(node.initializer) && says(node.initializer, "say")))) {
+      thrownByHand.push(`${key}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1}`);
     }
     // The same check's words built by hand, with no builder to read.
     if (ts.isPropertyAssignment(node) && named(node) === "say" && ts.isStringLiteralLike(node.initializer) && node.initializer.text === "named" && !NAMED_CHECKS.has(key)) {
@@ -428,6 +586,9 @@ for (const where of namedByHand) {
 }
 for (const where of diceByHand) {
   problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed or effectUsed builds from a row or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
+}
+for (const where of new Set(thrownByHand)) {
+  problems.push(`${where}: a roll nobody made said by hand. What a source threw is what thrownSaid builds (src/lib/roll-parts.ts): its sentence one of THROWN_WORDS by its id written at the call (src/lib/roll-words.ts), so the dictionaries can find it; dice written in the code written as dice are, and a kind of harm written there one of the thirteen, joined to nothing; what it names (\`from\`) what trapUsed or spellUsed builds from a value handed in; nothing spread into it. A spell with no caster at the table (castDamage, castersDamage, castersWordedDamage) is named by a value handed in, with its dice and its kind of harm held the same way. Whom it lands on is built from rows (sheetTarget, foeTarget, objectTarget), with no words written in the code, and its parts are made by its door alone (src/lib/dm/roll-card.ts).`);
 }
 for (const where of namedChecks) {
   problems.push(`${where}: a check said as a GM's own words (checkSaid("named", ...)), or by an id this guard cannot read, in a file whose words are the engine's. A check's sentence is one of the engine's own by its id (src/lib/roll-words.ts CHECK_WORDS), so the dictionaries can find it; only a site whose words a GM typed is listed in NAMED_CHECKS.`);

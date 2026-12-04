@@ -4,7 +4,7 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { instancesOf, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { checkSaid, trapUsed } from "@/lib/roll-parts";
+import { checkSaid, sheetTarget, thrownSaid, trapUsed } from "@/lib/roll-parts";
 import { trapAt } from "@/lib/srd/table-hazards";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolResult } from "@/lib/dm/tool-errors";
@@ -65,7 +65,7 @@ export function characterTrapEscape(
   const escaped = !check.autoFailed && check.total >= hold.dc;
   // A hunting trap's jaws bite on each failed check (TrapSpec escapeHurts).
   const bitten = !escaped && hold.hurts
-    ? sourceDamage(campaign, turn, trapSource(hold.trap), { characterId: sheet.id, names: [sheet.name] }, { dice: hold.hurts.dice, type: hold.hurts.type }).total
+    ? sourceDamage(campaign, turn, trapSource(hold.trap), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("plain", hold.hurts.dice, { type: hold.hurts.type })).total
     : 0;
   if (bitten > 0 && hold.hurts) {
     applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { amount: bitten, type: hold.hurts.type, noCreature: true, reason: hold.trap });
