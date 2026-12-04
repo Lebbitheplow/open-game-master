@@ -1835,7 +1835,7 @@ const layoutProperties = {
   layoutDescription: {
     type: "string",
     description:
-      "Physical layout: rooms, exits, landmarks, spatial relationships. 2-5 sentences.",
+      "Floor plan from above: rooms, exits, landmarks, where each lies. 2-5 sentences.",
   },
   connections: {
     type: "array",

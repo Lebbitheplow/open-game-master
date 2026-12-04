@@ -26,6 +26,7 @@ const {
   ART_STYLE_NOTE_KEYS,
   ART_STYLE_PRESETS,
   MAP_NEGATIVE,
+  MAP_VIEW,
   artDirection,
   locationMapPrompt,
   scenePrompt,
@@ -106,11 +107,27 @@ try {
 
   await test("a map asks for no lettering and never for labels", () => {
     const prompt = locationMapPrompt("ink map", { name: "The Drowned Ford", layout: "a river crossing" });
-    assert.equal(prompt, "top-down game map, ink map, clear pathways, no text or lettering, The Drowned Ford, a river crossing");
+    assert.equal(prompt, `${MAP_VIEW}, ink map, clear pathways, no text or lettering, The Drowned Ford, a river crossing`);
     assert.doesNotMatch(prompt, /label/i);
-    assert.equal(locationMapPrompt("", { name: "Ford", layout: "" }), "top-down game map, clear pathways, no text or lettering, Ford");
+    assert.equal(locationMapPrompt("", { name: "Ford", layout: "" }), `${MAP_VIEW}, clear pathways, no text or lettering, Ford`);
     assert.match(MAP_NEGATIVE, /letters/);
     assert.doesNotMatch(TEST_MAP_PROMPT, /label/i, "the admin's test map is the tables' map");
+  });
+
+  await test("a map is a plan seen from straight above, never a slanted view (issue 1219)", () => {
+    // A layout that tells of height ("a stair drops", "a lantern hangs
+    // above") came back as a three-quarter or front view. The camera leads
+    // the prompt in plain words; the views to leave out are negatives only,
+    // since a negated noun in the positive prompt is one SDXL paints.
+    const prompt = locationMapPrompt("ink map", { name: "Sluice Vault", layout: "a narrow iron stair drops to a channel; a lantern hangs above three sluice gates" });
+    assert.ok(prompt.startsWith(MAP_VIEW), prompt);
+    assert.match(MAP_VIEW, /directly above/);
+    assert.match(MAP_VIEW, /floor plan/);
+    assert.doesNotMatch(MAP_VIEW, /\bno\b|\bnot\b|isometric|perspective/i, "the camera is asked for, not negated");
+    for (const view of ["isometric", "perspective", "three-quarter", "side view", "horizon"]) {
+      assert.match(MAP_NEGATIVE, new RegExp(view), view);
+    }
+    assert.ok(TEST_MAP_PROMPT.startsWith(MAP_VIEW), "the admin's test map is the tables' map");
   });
 
   await test("no setting asks its maps for labels, and every named setting has a scene look", () => {
@@ -188,8 +205,9 @@ try {
 
   await test("by default a map uses the setting's map look and asks for no lettering", async () => {
     const prompt = await map();
-    assert.ok(prompt.includes(`top-down game map, ${horror.mapStyle}, clear pathways, no text or lettering`), prompt);
+    assert.ok(prompt.includes(`${MAP_VIEW}, ${horror.mapStyle}, clear pathways, no text or lettering`), prompt);
     assert.doesNotMatch(prompt, /labeled areas/);
+    assert.ok(prompt.includes(`Leave out: ${MAP_NEGATIVE}.`), "the agent is told the views to leave out");
   });
 
   await test("a preset changes the next scene and the next map", async () => {
