@@ -34,6 +34,8 @@ import { obscuredFor, silencedImmunity } from "@/lib/dm/zone-rules";
 import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
+import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { npcDeceiver, seeThroughActs } from "@/lib/dm/scheme-tools";
 
 // Two exploration-pillar tools that were pure narration before: a group skill
@@ -240,6 +242,18 @@ export function handleGroupCheck(
     return { error: "No valid characters for the group check; use characterIds from GAME STATE.", retry: true };
   }
   const kind = args.skill ? "skill_check" : "ability_check";
+  // A group's check is each participant's attempt, held to the words as
+  // request_roll holds one character's (invoke-roll.ts): a question sways
+  // no one and chooses no climb (issue 1189: "How do we get up there?" rolled
+  // the whole party's Athletics).
+  const unasked = swaySkill(args.skill)
+    ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet)).find(Boolean)
+    : deedCheck({ kind, skill: args.skill, ability: args.ability })
+      ? deedUnasked(campaign.id, turn, targets)
+      : null;
+  if (unasked) {
+    return unasked;
+  }
   // A trait a participant holds that a field the model left unnamed would
   // call on, asked for before anyone rolls, as request_roll asks
   // (src/lib/srd/roll-keys.ts).
