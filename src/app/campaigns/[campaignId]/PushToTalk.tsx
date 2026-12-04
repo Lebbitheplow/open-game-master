@@ -1,9 +1,11 @@
 "use client";
 
 import { Loader2, Mic } from "lucide-react";
-import type { RefObject } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { cn } from "@/lib/cn";
+import { dictationHintMs } from "@/lib/dictation";
 import { ariaShortcut, formatChord } from "@/lib/dictation-shortcut";
+import { prefersStillMotion } from "@/lib/effects-mode";
 import { useDictation } from "@/lib/use-dictation";
 import { useDictationShortcut, useMacKeyboard } from "@/lib/use-dictation-shortcut";
 import { ui } from "@/lib/ui";
@@ -15,17 +17,80 @@ import { useHoldToDictate } from "@/app/campaigns/[campaignId]/useHoldToDictate"
 // recording itself is useDictation's, shared with the DM's dictation button.
 // The player's dictation key, when one is set in Settings (issue 291),
 // holds the same take from the keyboard, and its name sits on the button.
+//
+// A take that fails leaves a hint over the button. It is about that take
+// only, so it goes once play moves on (issue 1187): the player typing or
+// sending (the box's words changing), a reading's while with nothing else,
+// or the next press. It covers the key's name while it is up.
 export function PushToTalk({
   disabled,
   onTranscript,
   composerRef,
+  draft,
 }: {
   disabled: boolean;
   onTranscript: (text: string) => void;
   composerRef: RefObject<HTMLTextAreaElement | null>;
+  // The message box's words.
+  draft: string;
 }) {
-  const { state: rawState, hint, start, stop, available } = useDictation({ onTranscript });
+  const { state: rawState, hint, clearHint, start, stop, available } = useDictation({ onTranscript });
   const state = rawState === "starting" ? "idle" : rawState;
+  const shown = state === "error" ? hint : "";
+  const hintRef = useRef<HTMLParagraphElement | null>(null);
+
+  // Fades the hint out, then lets it go. A different hint that came up
+  // during the fade is not the one being put away, and stays.
+  const putAway = useCallback(() => {
+    const node = hintRef.current;
+    const text = node?.dataset.hint;
+    const done = () => {
+      if (hintRef.current?.dataset.hint === text) {
+        clearHint();
+      }
+    };
+    if (!node || prefersStillMotion() || typeof node.animate !== "function") {
+      clearHint();
+      return;
+    }
+    const fade = node.animate(
+      [
+        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: "translateY(4px) scale(0.97)" },
+      ],
+      { duration: 180, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" },
+    );
+    fade.onfinish = done;
+    fade.oncancel = done;
+  }, [clearHint]);
+
+  // A reading's while, then the table gets its corner back.
+  useEffect(() => {
+    if (!shown) {
+      return;
+    }
+    const timer = window.setTimeout(putAway, dictationHintMs(shown));
+    return () => window.clearTimeout(timer);
+  }, [shown, putAway]);
+
+  // The box's words changing after the hint came up: the player typed, or
+  // sent. The words a failed long take kept land in the same commit as its
+  // hint, so the box as it stood when the hint appeared is the mark, not
+  // the box before the take.
+  const markRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!shown) {
+      markRef.current = null;
+      return;
+    }
+    if (markRef.current === null) {
+      markRef.current = draft;
+    } else if (draft !== markRef.current) {
+      markRef.current = draft;
+      putAway();
+    }
+  }, [shown, draft, putAway]);
+
   const shortcut = useDictationShortcut();
   const mac = useMacKeyboard();
   const keyed = useHoldToDictate({
@@ -79,7 +144,7 @@ export function PushToTalk({
           <Mic className={cn("size-4", state === "recording" && "animate-pulse")} />
         )}
       </button>
-      {keyName && !(state === "error" && hint) ? (
+      {keyName && !shown ? (
         // The key's name on the button's corner; it lights while held.
         <kbd
           key={keyName}
@@ -97,9 +162,18 @@ export function PushToTalk({
           {keyName}
         </kbd>
       ) : null}
-      {state === "error" && hint ? (
-        <p className="reveal-pop absolute bottom-full right-0 mb-1 w-64 rounded bg-stone-900 px-2 py-1 text-xs text-red-400 shadow">
-          {hint}
+      {shown ? (
+        // Said aloud as it appears, as DictateField's hint is: a player who
+        // cannot see it would otherwise not know the take came to nothing.
+        <p
+          ref={hintRef}
+          key={shown}
+          role="alert"
+          data-hint={shown}
+          data-dictation-hint=""
+          className="reveal-pop absolute bottom-full right-0 mb-1 w-64 rounded bg-stone-900 px-2 py-1 text-xs text-red-400 shadow"
+        >
+          {shown}
         </p>
       ) : null}
     </div>
