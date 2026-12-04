@@ -19,7 +19,7 @@
 // generic path; must not import mutations.ts. The action-pricing helpers are
 // combat-features.ts's.
 
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { featureParts, featureUsed, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { spellStoringItemSpend } from "@/lib/dm/spell-storing-item";
 import { infuseItemSpend } from "@/lib/dm/infuse-item";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
@@ -36,8 +36,7 @@ import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { priceTheAction, publishSheet } from "@/lib/dm/combat-features";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
@@ -216,7 +215,7 @@ function quiveringPalm(campaign: Campaign, turnId: string, sheet: CharacterSheet
   const save = rollEnemySave(campaign.id, enemy, "con", dc, { resist: true, record: { save: saveSaid("against", featureUsed("Quivering Palm")) } });
   price.commit();
   const live = listEnemies(encounter.id).find((entry) => entry.id === enemy.id) ?? enemy;
-  const amount = save.success ? rollCard(campaign, null, sheet.id, "damage", rollAgainst("Quivering Palm", live.displayName), "10d10", sheetAttacker(sheet)).total : live.currentHp;
+  const amount = save.success ? wordedCard(campaign, null, sheet.id, "damage", featureParts("Quivering Palm", foeTarget(live)), "10d10", sheetAttacker(sheet)).total : live.currentHp;
   const sheets = listSheets(campaign.id);
   const turn = getDmTurn(turnId);
   // The damage path wants the DM turn; off one, the aura path lands it.

@@ -4,6 +4,7 @@
 // Protective Spirit, Celestial Resilience. Split from authored-hooks.ts,
 // which holds the attack moments.
 
+import { featureParts, foeTarget } from "@/lib/roll-parts";
 import { guardianSpiritHeal } from "@/lib/dm/spirit-totem";
 import { petDodgeTurnStart } from "@/lib/dm/pet-command";
 import { selfRepairDrones } from "@/lib/dm/genre-a-cyberpunk-drones";
@@ -18,8 +19,7 @@ import { effectiveMaxHp, incapacitatedBy, removeConditionInstances, removeCondit
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { withActor } from "@/lib/dm/acting-party";
@@ -141,7 +141,7 @@ export function authoredTurnStart(campaign: Campaign, encounter: Encounter, comb
             continue;
           }
         }
-        const amount = rollCard(campaign, null, holder.id, "damage", rollAgainst(held.feature, live.displayName), resolveFormula(effect.formula, held.level, modsOf(holder)), sheetAttacker(holder)).total;
+        const amount = wordedCard(campaign, null, holder.id, "damage", featureParts(held.feature, foeTarget(live)), resolveFormula(effect.formula, held.level, modsOf(holder)), sheetAttacker(holder)).total;
         if (amount > 0) {
           // The feature's holder is whose damage it is (acting-party.ts).
           lines.push(withActor({ kind: "sheet", ref: holder.id }, () => hurtEnemy(campaign, encounter, live, amount, effect.type, held.feature)));

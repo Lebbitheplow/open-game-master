@@ -27,7 +27,7 @@
 // that is accepted and writes nothing as dead.
 //
 // Before this each spent its use and handed its sentence back.
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { featureParts, featureUsed, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
@@ -47,10 +47,9 @@ import { FILE, fileHeld, fileNameOf, onFile, openFile } from "@/lib/dm/genre-b-m
 import { getNpcByName } from "@/lib/db/npcs";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { minutesSinceDeath } from "@/lib/dm/revival";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
-import { rollAgainst } from "@/lib/roll-labels";
 import { computeSheetDerived } from "@/lib/srd";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
 import { ARCHETYPE, CHORUS, DEADLINE, DOORSTEP_RITE, DREAM_RITE, EXAMINED, WARY, FERRY_RITE, QUIET_COURT, SPIRIT_ANCHORED, SPIRIT_WARD, STORY_RITE, TRANCE, TRANCE_RITE } from "@/lib/srd/genre-b-mystery-conditions";
@@ -176,7 +175,7 @@ function quietCourt(ctx: SpendContext, calls: boolean): Resolution {
       layEnemyConditionInstance(campaign, fresh, "frightened", { source: sheet.id, rounds: MINUTE });
       lines.push(`${enemy.displayName} is frightened of ${sheet.name} for a minute (WIS ${rolled.total} vs DC ${dc}).`);
     }
-    const dealt = rollCard(campaign, ctx.turn, sheet.id, "damage", rollAgainst(ctx.spend.name, enemy.displayName), "2d8", sheetAttacker(sheet)).total;
+    const dealt = wordedCard(campaign, ctx.turn, sheet.id, "damage", featureParts(ctx.spend.name, foeTarget(enemy)), "2d8", sheetAttacker(sheet)).total;
     const struck = getEnemy(enemy.id) ?? enemy;
     if (ctx.turn) {
       const sheets = listSheets(campaign.id);

@@ -21,7 +21,7 @@
 //
 // Called by authored-spend-effects.ts resolveSpendEffect (kind wild_magic_surge; the barbarian's Wild Surge is kind wild_surge).
 
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { featureParts, featureUsed, saveSaid } from "@/lib/roll-parts";
 import { classSaveDc } from "@/lib/dm/command-undead";
 import { getActiveEncounter, getEnemy, listEnemies } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -32,7 +32,7 @@ import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { regainHitPoints } from "@/lib/dm/regain";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { computeSheetDerived } from "@/lib/srd";
@@ -142,7 +142,7 @@ function burst(ctx: SpendContext, entry: SurgeEntry, effect: Extract<SurgeEntry[
   if (!foes.length && !friends.length) {
     return [`Nobody else stands within ${effect.rangeFt} feet of ${sheet.name}.`];
   }
-  const rolled = rollCard(campaign, ctx.turn, sheet.id, "damage", `${ctx.spend.name}: ${entry.name}`, effect.dice, sheetAttacker(sheet)).total;
+  const rolled = wordedCard(campaign, ctx.turn, sheet.id, "damage", featureParts(`${ctx.spend.name}: ${entry.name}`), effect.dice, sheetAttacker(sheet)).total;
   const lines: string[] = [];
   for (const enemy of foes) {
     const save = rollEnemySave(campaign.id, enemy, effect.save, dc, { magical: true, record: { turn: ctx.turn ?? undefined, save: saveSaid("against", featureUsed(ctx.spend.name)) } });

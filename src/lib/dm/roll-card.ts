@@ -16,7 +16,7 @@ import type { RollAttacker, RollKind, RollSource } from "@/lib/db/rolls";
 import { rollExpression, type RollOptions, type RollResult } from "@/lib/dice";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { actionUsed, castParts, effectUsed, nameTarget, sourceAttackParts, spellUsed, thrownParts, thrownSaid, type NamedTarget, type RollParts, type RollTarget, type ThrownSaid, type WordedParts } from "@/lib/roll-parts";
+import { actionUsed, castParts, effectUsed, type NamedTarget, nameTarget, type RollParts, type RollTarget, sourceAttackParts, spellUsed, thrownParts, thrownSaid, type ThrownSaid, type WordedParts } from "@/lib/roll-parts";
 import { effectSource, gmSource } from "@/lib/roll-sources";
 
 // `turn` is the DM turn the card belongs to, when the site holds one; inside
@@ -286,7 +286,9 @@ function castersRoll(
   }
   // A site that says its words in fields names whom the roll lands on there,
   // and says so where the damage is a spell's second ("second burn").
-  const targets = typeof said === "string" ? (target ? [nameTarget("enemy", target)] : []) : (said.targets ?? []);
+  // A die that names the creature it is thrown at in front ("Goblin: the
+  // Grasping Arrow's brambles as it moves") lands on that creature.
+  const targets = typeof said === "string" ? (target ? [nameTarget("enemy", target)] : []) : (said.targets ?? (said.die?.who ? [said.die.who] : []));
   const again = typeof said !== "string" && (said.notes ?? []).some((note) => "engine" in note && note.engine === "second_burn");
   return sourceDamage(campaign, turn, effectSource(spell), { targets }, again ? thrownSaid("second_burn", thrown.dice, { type: thrown.type }) : thrownSaid("plain", thrown.dice, { type: thrown.type }));
 }
