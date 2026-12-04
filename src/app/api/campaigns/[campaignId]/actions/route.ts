@@ -12,7 +12,9 @@ import {
   claimRecap,
   getFloor,
   combatOwnsFloor,
+  type SpotlightFloor,
 } from "@/lib/db/campaigns";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { countMessages, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
 import { getSheetById, getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor, gmCompanionTurn } from "@/lib/dm/companion-command";
@@ -23,6 +25,7 @@ import { aiTurnRefusal } from "@/lib/workshop/test-seats-logic";
 import type { ActKind } from "@/lib/dm/can-act";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { answerSpotlight } from "@/lib/dm/spotlight-answer";
+import { spotlightAnsweredBy, spotlightNames } from "@/lib/dm/spotlight-logic";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { settleTableWait, waitsForTable } from "@/lib/dm/table-wait";
 import { holdsPostForTable } from "@/lib/dm/table-wait-logic";
@@ -406,18 +409,7 @@ export async function POST(
         { status: 409 },
       );
     }
-    const waitingOn =
-      floor.mode === "spotlight"
-        ? listSheets(campaignId)
-            .filter(
-              (entry) =>
-                floor.userIds.includes(entry.userId) &&
-                !floor.respondedUserIds.includes(entry.userId) &&
-                !heroFell(entry),
-            )
-            .map((entry) => entry.name)
-            .join(", ")
-        : "";
+    const waitingOn = floor.mode === "spotlight" ? spotlightWaitingNames(floor, listSheets(campaignId)) : "";
     return Response.json(
       {
         error: waitingOn
@@ -448,6 +440,27 @@ export async function POST(
     return Response.json({ error: actorErrorKey(actor.error, t), floor }, { status: actor.status });
   }
   const { sheet } = actor;
+  // Under "All active" a spotlight names heroes, not players (issue 1185):
+  // the player of one it names may not answer it as a sibling it does not.
+  if (
+    kind !== "ooc" &&
+    !reactionOffTurn &&
+    !playsCompanion &&
+    floor.mode === "spotlight" &&
+    floor.characterIds?.length &&
+    !spotlightNames(floor, sheet)
+  ) {
+    const names = spotlightWaitingNames(floor, listSheets(campaignId));
+    return Response.json(
+      {
+        error: names
+          ? t("The GM is waiting on {names}. Use OOC for table talk.", { names })
+          : t("It is not your moment to act."),
+        floor,
+      },
+      { status: 409 },
+    );
+  }
   // A companion's reaction from its commander: the server's word on who
   // commands it (a commander who left, or a companion turned on the party,
   // commands nobody), not the sheet's field the screen read.
@@ -544,7 +557,7 @@ export async function POST(
     }
     return Response.json({ resolved: true, ...(refused.length ? { refused: refused.join(" ") } : {}) });
   }
-  const spotlightStillWaiting = kind !== "ooc" && answerSpotlight(campaignId, floor, user.id);
+  const spotlightStillWaiting = kind !== "ooc" && answerSpotlight(campaignId, floor, user.id, sheet.id);
 
   const content =
     kind === "say"
@@ -647,4 +660,13 @@ export async function POST(
   }
 
   return Response.json({ messageId: message.id }, { status: 202 });
+}
+
+// Who a spotlight still waits on, by their heroes' names: the living ones it
+// names that have not answered.
+function spotlightWaitingNames(floor: SpotlightFloor, sheets: CharacterSheet[]): string {
+  return sheets
+    .filter((entry) => !entry.isCompanion && spotlightNames(floor, entry) && !spotlightAnsweredBy(floor, entry) && !heroFell(entry))
+    .map((entry) => entry.name)
+    .join(", ");
 }

@@ -587,11 +587,11 @@ function spotlightSeq(campaignId: string): number {
   for (const row of rows) {
     const floor = JSON.parse(row.payload_json).floor;
     if (floor?.mode !== "spotlight") break;
-    const key = JSON.stringify([floor.prompt, [...floor.userIds].sort()]);
+    const key = JSON.stringify([floor.prompt, [...floor.userIds].sort(), [...(floor.characterIds ?? [])].sort()]);
     if (identity && identity !== key) break;
     identity = key;
     seq = row.seq;
-    if (!floor.respondedUserIds?.length) break;
+    if (!floor.respondedUserIds?.length && !floor.respondedCharacterIds?.length) break;
   }
   return seq;
 }
@@ -623,12 +623,19 @@ function stateFor(sub: Subscription, grant: ConnectionGrant) {
   const encounter = getActiveEncounter(campaign.id);
   const entry = encounter?.order[encounter.turnIndex];
   const narration = getLatestDmMessage(campaign.id);
-  const last = db.prepare(`SELECT MAX(seq) AS seq FROM campaign_messages WHERE campaign_id = ? AND user_id = ? AND author_type = 'player' AND content NOT LIKE '(ooc) %'`)
-    .get(campaign.id, grant.userId) as { seq: number | null };
+  // Where every player fields all their characters, each answers for itself
+  // (issue 1185): a link on one hero is still asked once its player has
+  // posted as another, and a pass names the heroes it was for. A post with no
+  // character, or a pass naming none, answers for every one of the player's.
+  const ownOnly = campaign.gameSettings.multiCharacter === "all_active" ? 1 : 0;
+  const last = db.prepare(`SELECT MAX(seq) AS seq FROM campaign_messages WHERE campaign_id = ? AND user_id = ? AND author_type = 'player' AND content NOT LIKE '(ooc) %'
+    AND (? = 0 OR character_id IS NULL OR character_id = ?)`)
+    .get(campaign.id, grant.userId, ownOnly, sub.character_id) as { seq: number | null };
   // A pass at a table that waits for everyone (src/lib/dm/table-wait.ts)
   // answers the passage as surely as a post does.
-  const passed = db.prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'table_pass' AND json_extract(payload_json, '$.userId') = ?`)
-    .get(campaign.id, grant.userId) as { seq: number | null };
+  const passed = db.prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'table_pass' AND json_extract(payload_json, '$.userId') = ?
+    AND (? = 0 OR json_type(payload_json, '$.characterIds') IS NOT 'array' OR EXISTS (SELECT 1 FROM json_each(payload_json, '$.characterIds') WHERE value = ?))`)
+    .get(campaign.id, grant.userId, ownOnly, sub.character_id) as { seq: number | null };
   const held = db.prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'floor_changed' AND json_extract(payload_json, '$.floor.mode') = 'hold'`)
     .get(campaign.id) as { seq: number | null };
   const gate = Math.max(held.seq ?? 0, safety?.seq ?? 0, tableBreak?.seq ?? 0, session?.seq ?? 0);

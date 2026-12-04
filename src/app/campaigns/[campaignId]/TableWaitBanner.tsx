@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { useT } from "@/lib/locale";
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
-import { formatLeft, type TableWaitView } from "@/lib/dm/table-wait-logic";
+import { formatLeft, seatKey, type TableWaitView } from "@/lib/dm/table-wait-logic";
 
 // Wait for the table (src/lib/dm/table-wait.ts): who the DM is waiting on
 // before its next turn, how long it will wait once someone has answered,
@@ -31,6 +31,10 @@ export function TableWaitBanner({
     return null;
   }
   const mine = wait.waitingOn.some((seat) => seat.userId === meUserId);
+  // A player fielding several heroes (issue 1185) is waited on by each of
+  // them, so their seats keep the heroes' names: "you" would not say which
+  // one still owes the beat.
+  const mySeats = [...wait.waitingOn, ...wait.answered].filter((seat) => seat.userId === meUserId).length;
   const left = wait.deadline ? Math.max(0, Math.ceil((new Date(wait.deadline).getTime() - now) / 1000)) : null;
 
   async function pass() {
@@ -84,13 +88,13 @@ export function TableWaitBanner({
     >
       <span data-table-wait="">
         {wait.waitingOn.map((seat, index) => (
-          <span key={seat.userId}>
+          <span key={seatKey(seat)}>
             {index > 0 ? ", " : ""}
-            {seat.userId === meUserId ? t("you") : seat.name}
+            {seat.userId === meUserId && mySeats < 2 ? t("you") : seat.name}
           </span>
         ))}
         {wait.answered.map((seat, index) => (
-          <span key={seat.userId} className="opacity-50">
+          <span key={seatKey(seat)} className="opacity-50">
             {index > 0 || wait.waitingOn.length ? ", " : ""}
             {seat.name}
             {seat.passed ? t(" (passed)") : <Check className="inline size-3 align-baseline" />}

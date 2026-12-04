@@ -11,6 +11,7 @@ import { floorNoticeKey, liveNotice, type HandNotice } from "@/lib/battlemap/han
 import { useT } from "@/lib/locale";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { TurnHoldNote, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
+import { spotlightAnsweredBy, spotlightHasAnswers } from "@/lib/dm/spotlight-logic";
 
 // Spotlight, held-responses, and initiative banners above the composer;
 // the lead gets the release/skip buttons, the current player gets End turn.
@@ -143,7 +144,7 @@ export function FloorBanners({
       {floor.mode === "spotlight" ? (
         <SessionBanner
           glyph="sense-truesight"
-          title={floor.respondedUserIds.length ? t("Spotlight, waiting on") : t("Spotlight")}
+          title={spotlightHasAnswers(floor) ? t("Spotlight, waiting on") : t("Spotlight")}
           lead={
             spotlighted.some((sheet) => sheet.portrait) ? (
               <span className="flex shrink-0 -space-x-2">
@@ -173,7 +174,7 @@ export function FloorBanners({
             <span>
               {spotlighted.length
                 ? spotlighted.map((sheet, index) => {
-                    const responded = floor.respondedUserIds.includes(sheet.userId);
+                    const responded = spotlightAnsweredBy(floor, sheet);
                     return (
                       <span
                         key={sheet.id}

@@ -28,6 +28,7 @@ import {
   setFloor,
   type Campaign,
 } from "@/lib/db/campaigns";
+import { spotlightOn, spotlightWaiting as spotlightStillWaits } from "@/lib/dm/spotlight-logic";
 import {
   createDmTurn,
   failStaleRunningTurns,
@@ -915,7 +916,7 @@ async function openTurn(
   // for the turn its last answer wakes, so a question asked meanwhile is
   // still only a question.
   const floor = getFloor(campaignId);
-  const spotlightWaiting = floor.mode === "spotlight" && !floor.userIds.every((id) => floor.respondedUserIds.includes(id));
+  const spotlightWaiting = floor.mode === "spotlight" && spotlightStillWaits(floor);
   const oocOnly = !pendingWhispers.length && oocQuestionPending(history, { heldMoves: spotlightWaiting });
 
   // A companion's leaving (issue 503): decided and acted on before the
@@ -2856,14 +2857,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // fight: the initiative order owns the floor there, and a spotlight
     // would block the player whose turn it is (issue 17).
     if (inputCalls.length && !spotlightSet && !fightOwnsFloor(campaignId)) {
-      const floorUserIds = parseSpotlightUserIds(inputCalls[0].rawArguments, sheets, sheetsById);
-      if (floorUserIds) {
-        const floor = {
-          mode: "spotlight" as const,
-          userIds: floorUserIds.userIds,
-          prompt: floorUserIds.prompt,
-          respondedUserIds: [],
-        };
+      const named = parseSpotlightSheets(inputCalls[0].rawArguments, sheets, sheetsById);
+      if (named) {
+        const floor = spotlightOn(named.sheets, named.prompt, campaign.gameSettings.multiCharacter === "all_active");
         setFloor(campaignId, floor);
         publishPersisted(campaignId, "floor_changed", { floor });
         spotlightSet = true;
@@ -4290,7 +4286,7 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
 
 // request_player_input: hands the floor to named players and waits for them.
 // Exported for the adjudication façade, which is why the parsing lives in
-// parseSpotlightUserIds rather than inline in the turn loop: the AI sets this
+// parseSpotlightSheets rather than inline in the turn loop: the AI sets this
 // spotlight from a tool call and a person sets the same one from the console,
 // and they must land on the identical floor state.
 export function handleRequestPlayerInput(
@@ -4304,19 +4300,15 @@ export function handleRequestPlayerInput(
   if (fightOwnsFloor(campaign.id)) {
     return { error: "The initiative order has the floor while the fight runs.", retry: true };
   }
-  const parsed = parseSpotlightUserIds(rawArguments, sheets, sheetsById);
+  const parsed = parseSpotlightSheets(rawArguments, sheets, sheetsById);
   if (!parsed) {
     return { error: "Name at least one living player character to give the floor to.", retry: true };
   }
-  const floor = {
-    mode: "spotlight" as const,
-    userIds: parsed.userIds,
-    prompt: parsed.prompt,
-    respondedUserIds: [],
-  };
+  // Under "All active" each hero named answers for itself (issue 1185).
+  const floor = spotlightOn(parsed.sheets, parsed.prompt, campaign.gameSettings.multiCharacter === "all_active");
   setFloor(campaign.id, floor);
   publishPersisted(campaign.id, "floor_changed", { floor });
-  return { ok: true, waitingOn: parsed.userIds.length };
+  return { ok: true, waitingOn: floor.characterIds?.length ?? floor.userIds.length };
 }
 
 // record_event: a lasting milestone on the character's permanent record
@@ -4609,30 +4601,25 @@ export function handleLocationCall(
   };
 }
 
-function parseSpotlightUserIds(
+function parseSpotlightSheets(
   rawArguments: string,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
-): { userIds: string[]; prompt: string } | null {
+): { sheets: CharacterSheet[]; prompt: string } | null {
   try {
     const parsed = JSON.parse(rawArguments || "{}") as {
       characterIds?: unknown;
       prompt?: unknown;
     };
     const ids = Array.isArray(parsed.characterIds) ? parsed.characterIds.map(String) : [];
-    const userIds = [
-      ...new Set(
-        ids
-          .map((requested) => resolveSheetRef(requested, sheets, sheetsById))
-          // A spotlight on an AI companion would hand the floor to a user
-          // nobody controls and freeze the table; only humans get it. Nor
-          // does a hero who fell (issue 655): the dead answer nothing, and
-          // the floor would wait on a player whose hero cannot act.
-          .filter((sheet): sheet is CharacterSheet => sheet !== null && !sheet.isCompanion && !heroFell(sheet))
-          .map((sheet) => sheet.userId),
-      ),
-    ];
-    return userIds.length ? { userIds, prompt: String(parsed.prompt ?? "") } : null;
+    const named = ids
+      .map((requested) => resolveSheetRef(requested, sheets, sheetsById))
+      // A spotlight on an AI companion would hand the floor to a user
+      // nobody controls and freeze the table; only humans get it. Nor
+      // does a hero who fell (issue 655): the dead answer nothing, and
+      // the floor would wait on a player whose hero cannot act.
+      .filter((sheet): sheet is CharacterSheet => sheet !== null && !sheet.isCompanion && !heroFell(sheet));
+    return named.length ? { sheets: named, prompt: String(parsed.prompt ?? "") } : null;
   } catch {
     return null;
   }

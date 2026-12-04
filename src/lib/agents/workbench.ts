@@ -382,7 +382,7 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
   {
     name: "odm_pass",
     scope: "play",
-    description: "Pass this beat at a table that waits for everyone (tableWait in odm_get_campaign lists who the GM is waiting on): you have nothing to add, so the GM stops waiting on you. Nothing is posted. Refused where the table does not wait, or once you have acted or passed since the last narration.",
+    description: "Pass this beat at a table that waits for everyone (tableWait in odm_get_campaign lists who the GM is waiting on): you have nothing to add, so the GM stops waiting on you. Nothing is posted. Where the table fields all of a player's characters at once, each is waited on by itself: a pass sent with your webhook's subscriptionId is for that character, and one without is for every one of yours still owed. Refused where the table does not wait, or once you have acted or passed since the last narration.",
     properties: { ...campaignIdProp, ...WEBHOOK_GUARD_PROPS },
     required: ["campaignId"],
     method: "POST",
@@ -773,8 +773,10 @@ function seatedAt(userId: string, campaignId: string, characterId: string): bool
 }
 
 // The guarded writes whose routes take the character acting: the actions
-// route, the sheet's level-up and the whisper to the GM.
-const NAMES_CHARACTER = new Set(["odm_take_action", "odm_secret_action", "odm_level_up", "odm_whisper_dm"]);
+// route, the sheet's level-up, the whisper to the GM, and a pass, which at a
+// table fielding all of a player's characters is that character's alone
+// (issue 1185).
+const NAMES_CHARACTER = new Set(["odm_take_action", "odm_secret_action", "odm_level_up", "odm_whisper_dm", "odm_pass"]);
 
 export type WorkbenchOutcome ={ text: string; isError: boolean; campaignId?: string };
 

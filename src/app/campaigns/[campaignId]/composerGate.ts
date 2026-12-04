@@ -3,6 +3,7 @@ import { heroFell } from "@/lib/characters/fallen-logic";
 import type { InputKind } from "@/app/campaigns/[campaignId]/Composer";
 import type { Floor } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { spotlightNames } from "@/lib/dm/spotlight-logic";
 
 // Whether this player may send right now, and what the box should say while
 // they wait. Four things can hold the composer: the opening narration is
@@ -27,6 +28,7 @@ export function composerGate(
     openingNarrationPlaying,
     enemyTurns = false,
     playsTurn = false,
+    actingId = "",
   }: {
   floor: Floor;
   sheets: CharacterSheet[];
@@ -43,6 +45,9 @@ export function composerGate(
   // someone else: a companion nobody commands at a table a person runs
   // (src/lib/player-characters.ts gmTurnCompanion).
   playsTurn?: boolean;
+  // The character this player is acting as. Under "All active" a spotlight
+  // names heroes, so one of theirs it does not name waits (issue 1185).
+  actingId?: string;
 }) {
   const exempt = isFloorExempt(kind);
   // A hero who fell answers nothing: the spotlight names the living, so a
@@ -50,9 +55,13 @@ export function composerGate(
   const living = sheets.filter((sheet) => !heroFell(sheet));
   const spotlighted =
     floor.mode === "spotlight"
-      ? living.filter((sheet) => floor.userIds.includes(sheet.userId))
+      ? living.filter((sheet) => !sheet.isCompanion && spotlightNames(floor, sheet))
       : [];
-  const floorBlocked = floor.mode === "spotlight" && !floor.userIds.includes(meUserId) && !exempt;
+  const floorBlocked =
+    floor.mode === "spotlight" &&
+    !exempt &&
+    (!floor.userIds.includes(meUserId) ||
+      Boolean(floor.characterIds?.length && actingId && !floor.characterIds.includes(actingId)));
   // Held responses: the lead has not opened the floor after the last DM
   // narration.
   const holdBlocked = floor.mode === "hold" && !exempt;
@@ -66,7 +75,8 @@ export function composerGate(
             (sheet) =>
               floor.mode === "hold" &&
               floor.next.mode === "spotlight" &&
-              floor.next.userIds.includes(sheet.userId),
+              !sheet.isCompanion &&
+              spotlightNames(floor.next, sheet),
           )
           .map((sheet) => sheet.name)
       : [];
