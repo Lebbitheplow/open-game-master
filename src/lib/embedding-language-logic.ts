@@ -13,7 +13,7 @@ export type EmbeddingLanguageVerdict = "reads" | "english_only" | "unavailable";
 export type ProbedLanguage = Exclude<TableLanguage, "english">;
 
 // What the language check route answers.
-export type EmbeddingLanguageCheck = { language: ProbedLanguage; verdict: EmbeddingLanguageVerdict };
+export type EmbeddingLanguageCheck = { language: TableLanguage; verdict: EmbeddingLanguageVerdict };
 
 // Measured on the eight probe sentences in all 14 other table languages:
 // all-MiniLM-L6-v2, which reads English only, matched at most 4 (French; most
