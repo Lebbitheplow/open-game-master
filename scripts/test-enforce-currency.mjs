@@ -104,9 +104,9 @@ await test("signed coins need no delta, and coins with no direction move nothing
 
 await test("the GM's game state shows the whole purse, so silver is never read as nothing", () => {
   purse(hero.id, 0, 75);
-  assert.match(describeSheet(world.sheet(hero.id), "Sam", true), /Purse: 7 sp 5 cp/);
+  assert.match(describeSheet(world.sheet(hero.id), "Sam"), /Purse: 7 sp 5 cp/);
   purse(hero.id, 12, 0);
-  assert.match(describeSheet(world.sheet(hero.id), "Sam", true), /Purse: 12 gp/);
+  assert.match(describeSheet(world.sheet(hero.id), "Sam"), /Purse: 12 gp/);
 });
 
 await test("an offer of coins says the coins, and accepting it moves those coins", async () => {

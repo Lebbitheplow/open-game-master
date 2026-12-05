@@ -29,19 +29,19 @@ await test("a hero's look comes to the table with them, and the GM reads it besi
   const hero = world.addHero({ name: "Vell", appearance: LOOK, backstory: "Raised on a hive world." });
   const sheet = world.sheet(hero.id);
   assert.equal(sheet.appearance, LOOK);
-  const block = describeSheet(sheet, "owner", false, {});
+  const block = describeSheet(sheet, "owner", {});
   assert.match(block, new RegExp(`\\n  Appearance: ${LOOK.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\n  Backstory: Raised on a hive world\\.`), block);
 });
 
 await test("a hero with no look says nothing about it, and a compact call keeps the look's start", () => {
   const plain = world.sheet(world.addHero({ name: "Brann" }).id);
   assert.equal(plain.appearance, "");
-  assert.doesNotMatch(describeSheet(plain, "owner", false, {}), /Appearance:/);
+  assert.doesNotMatch(describeSheet(plain, "owner", {}), /Appearance:/);
   const long = `${"Tall and gaunt, with ink-stained fingers and a long coat. ".repeat(8)}`.trim();
   const wordy = world.sheet(world.addHero({ name: "Oswin", appearance: long }).id);
-  const line = describeSheet(wordy, "owner", false, { compact: true }).split("\n").find((row) => row.startsWith("  Appearance: "));
+  const line = describeSheet(wordy, "owner", { compact: true }).split("\n").find((row) => row.startsWith("  Appearance: "));
   assert.ok(line && line.length < long.length, line);
-  assert.equal(describeSheet(wordy, "owner", false, {}).includes(`Appearance: ${long}`), true, "a full call carries it whole");
+  assert.equal(describeSheet(wordy, "owner", {}).includes(`Appearance: ${long}`), true, "a full call carries it whole");
 });
 
 await test("a library character seated at a table keeps the look it was built with", () => {
