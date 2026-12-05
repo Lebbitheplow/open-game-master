@@ -400,7 +400,7 @@ export async function readClaims(
     return [];
   }
   const reading = [
-    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null) },
+    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled")) },
     {
       role: "user" as const,
       content: renderReaderInput(
@@ -514,7 +514,9 @@ export async function readReply(
   sheets: readonly CharacterSheet[],
   turn: Pick<DmTurn, "id" | "conversation" | "resolvedCharacterIds" | "createdAt">,
   text: string,
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[] },
+  // attempts: the turn can still send the narrator back to roll a deed its
+  // prose settled with no check (turn.ts, issue 1226).
+  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
@@ -525,6 +527,7 @@ export async function readReply(
     speech: hasQuotedLine(text),
     aside: true,
     turnOver: Boolean(turnOverFor(campaign.id, turn)),
+    attempts: !state.inEncounter && Boolean(state.attempts),
   });
   let unread = false;
   const claims = await readClaims(campaign, {

@@ -191,6 +191,14 @@ export function handleRequestRoll(
       ),
     );
   }
+  // A check, a save and initiative are a party character's own roll. A call
+  // that left characterId out was refused only as "needs a valid characterId
+  // from GAME STATE": gpt-oss-20b sent the same Stealth check back three
+  // times, the turn ran out of calls, and the sneak was told with no roll
+  // (the sneak smoke of issue 1226). The refusal names who can roll.
+  if (!sheet && (args.kind === "skill_check" || args.kind === "ability_check" || args.kind === "saving_throw" || args.kind === "initiative")) {
+    return toolError(unknownSheetRef("characterId", args.characterId, sheets, `${args.kind} is rolled by the party character who makes it: send it again with their characterId. Nothing was rolled.`));
+  }
   // No stealth on a normal or fast march, and the creature a contest is
   // against (src/lib/dm/roll-gates.ts). Its check, which sets the DC, is
   // thrown below once nothing here can refuse the character's own roll.
