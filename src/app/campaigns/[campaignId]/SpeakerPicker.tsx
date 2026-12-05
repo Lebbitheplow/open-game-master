@@ -3,6 +3,7 @@
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import type { CastMember } from "@/lib/dm/cast";
 import { castFaces } from "@/lib/speaker-faces";
 import type { Speaker } from "@/lib/dm/speech";
@@ -22,22 +23,24 @@ export function SpeakerPicker({
   cast: CastMember[];
   monsters: Array<{ id: string; name: string }>;
 }) {
+  const t = useT();
+  const label = t("Speaking as");
   const value = speaker ? `${speaker.kind}:${speaker.id || speaker.name}` : "narrator";
   const face = speaker?.kind === "npc" ? castFaces(cast.find((member) => member.id === speaker.id))[0] : "";
   // The same three groups the browser's select listed: the narrator alone,
   // then the cast, then whatever stands on the board.
   const options: SelectOption<string>[] = [
-    { value: "narrator", label: "The narrator", icon: { kind: "glyph", key: "tab-story" } },
+    { value: "narrator", label: t("The narrator"), icon: { kind: "glyph", key: "tab-story" } },
     ...cast.map((member) => ({
       value: `npc:${member.id}`,
       label: member.name,
-      group: "The cast",
+      group: t("The cast"),
       icon: { kind: "glyph" as const, key: "system-cast" },
     })),
     ...monsters.map((monster) => ({
       value: `monster:${monster.id}`,
       label: monster.name,
-      group: "On the board",
+      group: t("On the board"),
       icon: { kind: "glyph" as const, key: "system-bestiary" },
     })),
   ];
@@ -61,12 +64,12 @@ export function SpeakerPicker({
       ) : (
         <GameIcon icon={{ kind: "glyph", key: "cue-horn" }} size="size-5" className="shrink-0" />
       )}
-      Speaking as
+      {label}
       <Select
         value={value}
         onChange={choose}
         options={options}
-        label="Speaking as"
+        label={label}
         size="sm"
         className={cn("w-auto min-w-[9rem] max-w-[14rem]", speaker && "border-amber-500/70 text-amber-100")}
       />
