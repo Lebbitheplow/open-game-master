@@ -108,6 +108,30 @@ export default {
       await passed.getByText("Streams its narration after the tool result").scrollIntoViewIfNeeded();
       await t.shot("passed");
 
+      // The exact same check is available before creating a campaign. Just
+      // opening the wizard must never play a model turn.
+      let requests = 0;
+      const countProbe = (request) => {
+        if (request.method() === "POST" && new URL(request.url()).pathname === "/api/admin/backend-probe") requests++;
+      };
+      page.on("request", countProbe);
+      try {
+        await t.open("/?new=1");
+        const wizard = page.getByRole("dialog").filter({ has: page.locator(".wizard-continue") });
+        const preflight = wizard.getByRole("button", { name: "Test backend", exact: true });
+        await eventually(() => preflight.isVisible(), { timeoutMs: 30_000, label: "the campaign wizard offers the saved storyteller test" });
+        check(requests === 0, "opening the wizard did not run a backend test");
+        await t.tap(preflight);
+        await eventually(() => wizard.getByText("plays-well can run the storyteller loop", { exact: false }).isVisible(), {
+          timeoutMs: 60_000,
+          label: "the saved storyteller passes its existing probe in the wizard",
+        });
+        check(requests === 1, "the button used the existing backend probe once");
+        await t.shot("campaign-preflight");
+      } finally {
+        page.off("request", countProbe);
+      }
+
       await point("broken-stream");
       const failed = await testOnce("the test turn's result for a broken stream");
       const said = (await failed.innerText()).replace(/\s+/g, " ");
