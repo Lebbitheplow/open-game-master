@@ -593,7 +593,7 @@
     "app/campaigns/[campaignId]/RollCard.tsx#first": [["key",1,"a roll's first die"]],
     "app/campaigns/[campaignId]/SequenceEditor.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/SessionChatColumn.tsx#fallback": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
-    "app/campaigns/[campaignId]/SessionView.tsx#fallback": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
+    "app/campaigns/[campaignId]/SessionView.tsx#fallback": [["key",2,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/SessionView.tsx#first": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/SessionView.tsx#keyed": [["key",1,"addon view keys"]],
     "app/campaigns/[campaignId]/SessionView.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
@@ -3721,7 +3721,7 @@
     "app/api/campaigns/[campaignId]/actions/route.ts#partial": [
       [
         "parse",
-        7,
+        8,
         "action route payload/text parsing"
       ]
     ],

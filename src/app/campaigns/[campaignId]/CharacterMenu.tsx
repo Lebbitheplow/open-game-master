@@ -11,11 +11,12 @@ import {
   ShieldBan,
   StickyNote,
   UserMinus,
+  Users,
   Volume2,
   VolumeX,
   Wrench,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useT } from "@/lib/locale";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ReportDialog, type ReportTarget } from "@/app/campaigns/[campaignId]/ReportDialog";
@@ -33,6 +34,7 @@ export function CharacterMenu({
   onAdjust,
   onMessage,
   onTrade,
+  onLend,
   canModerate = false,
   canMute = false,
   muted = false,
@@ -47,6 +49,10 @@ export function CharacterMenu({
   onMessage?: () => void;
   // Another player's character, when I have one of my own: offer a trade.
   onTrade?: () => void;
+  // Whoever decides who plays a player's character (issue 997), at a table
+  // with somebody to hand it to: opens the picker on the card. It lives here
+  // so a card carries no picker until somebody asks for one.
+  onLend?: () => void;
   // Another player's character: report and block are offered.
   canModerate?: boolean;
   // The lead or owner looking at another player: mute and unmute.
@@ -55,6 +61,8 @@ export function CharacterMenu({
 }) {
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
   const t = useT();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const lendPicked = useRef(false);
 
   const item =
     "flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-xs text-stone-300 outline-none data-[highlighted]:bg-stone-800";
@@ -95,6 +103,7 @@ export function CharacterMenu({
       <Tooltip content={t("Options for {name}: sheet, notes, message and more", { name: sheet.name })}>
         <DropdownMenu.Trigger asChild>
           <button
+            ref={trigger}
             type="button"
             aria-label={t("Options for {name}", { name: sheet.name })}
             className="tap-reach rounded p-1 text-stone-500 hover:bg-stone-900 hover:text-stone-300"
@@ -108,6 +117,21 @@ export function CharacterMenu({
           align="end"
           sideOffset={4}
           className="panel z-50 min-w-40 rounded-lg p-1"
+          // The picker the menu just opened on this card takes the keyboard,
+          // so the next key chooses a player instead of reopening the menu.
+          onCloseAutoFocus={(event) => {
+            if (!lendPicked.current) {
+              return;
+            }
+            lendPicked.current = false;
+            const choice = trigger.current
+              ?.closest("[data-party-card]")
+              ?.querySelector<HTMLElement>('[data-played-by] [aria-checked="true"]');
+            if (choice) {
+              event.preventDefault();
+              choice.focus();
+            }
+          }}
         >
           <DropdownMenu.Item className={item} onSelect={defer(onViewSheet)}>
             <BookUser className="size-3.5 text-stone-500" /> {t("View sheet")}
@@ -123,6 +147,15 @@ export function CharacterMenu({
           {onTrade ? (
             <DropdownMenu.Item className={item} onSelect={defer(onTrade)}>
               <ArrowLeftRight className="size-3.5 text-stone-500" /> {t("Trade")}
+            </DropdownMenu.Item>
+          ) : null}
+          {onLend ? (
+            <DropdownMenu.Item className={item} onSelect={() => {
+                lendPicked.current = true;
+                onLend();
+              }}
+            >
+              <Users className="size-3.5 text-stone-500" /> {t("Let another player play them")}
             </DropdownMenu.Item>
           ) : null}
           {steersStory ? (

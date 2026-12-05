@@ -1,5 +1,5 @@
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
-import { actingSheetFor } from "@/lib/character-seat";
+import { actingSheetFor, lentRefusal } from "@/lib/character-seat";
 import { dominatedRefusal } from "@/lib/dm/companion-command";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getActiveBoard } from "@/lib/db/encounters";
@@ -35,6 +35,11 @@ export async function POST(
     return Response.json({ error: "No active battle map." }, { status: 404 });
   }
   const sheet = actingSheetFor(campaignId, context.user.id, undefined, encounter);
+  // A character somebody plays for its own player is theirs to walk back.
+  const lent = lentRefusal(sheet, context.user.id);
+  if (lent) {
+    return Response.json({ error: lent }, { status: 409 });
+  }
   // A dominated character's walk is the GM's (companion-command.ts), so is
   // taking one back, as the move route refuses its player the walk.
   const held = sheet ? dominatedRefusal(campaignId, sheet) : null;

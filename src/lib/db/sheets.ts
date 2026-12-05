@@ -104,6 +104,7 @@ type SheetRow = {
   is_companion: number | null;
   companion_kind: string | null;
   commanded_by?: string | null;
+  played_by?: string | null;
   personality: string | null;
   hand_layout_json?: string | null;
   feat_choices_json?: string | null;
@@ -212,6 +213,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
         ? row.companion_kind
         : null,
     commandedBy: row.commanded_by ?? null,
+    playedBy: row.played_by ?? null,
     personality: row.personality ?? "",
     ...handLayoutOf(row.hand_layout_json),
     ...featChoicesOf(row.feat_choices_json),
@@ -255,7 +257,7 @@ const SHEET_COLUMNS = `
   classes_json, hit_dice_pools_json,
   proficiencies_json, equipment_json, gold, copper, feats_json, features_json,
   spellcasting_json, conditions_json, condition_meta_json, resources_json, wild_shape_json, pets_json, summon_json, foretold_json, omen, watching_encounter_id, exhaustion, death_saves_json, concentrating_on, concentration_rounds,
-  portrait_json, notes, backstory, hopes, persona_json, appearance, is_companion, companion_kind, commanded_by, personality, hand_layout_json, feat_choices_json,
+  portrait_json, notes, backstory, hopes, persona_json, appearance, is_companion, companion_kind, commanded_by, played_by, personality, hand_layout_json, feat_choices_json,
   attraction_json, open_to_advances, open_to_pacts, former_sheet_ids_json, created_at, updated_at
 `;
 
@@ -320,6 +322,50 @@ export function setCompanionCommander(sheetId: string, userId: string | null): C
     .prepare(`UPDATE character_sheets SET commanded_by = ?, updated_at = ? WHERE id = ? AND is_companion = 1`)
     .run(userId, nowIso(), sheetId);
   return getSheetById(sheetId);
+}
+
+// The player standing in for a character's own player (issue 997,
+// src/lib/lent-character-logic.ts), or null to give it back. Kept out of patchSheet
+// like the commander: no sheet edit hands a character to somebody. Never an
+// ally's: a player commands one of those instead.
+export function setSheetBorrower(sheetId: string, userId: string | null): CharacterSheet | null {
+  getDatabase()
+    .prepare(`UPDATE character_sheets SET played_by = ?, updated_at = ? WHERE id = ? AND COALESCE(is_companion, 0) = 0`)
+    .run(userId, nowIso(), sheetId);
+  return getSheetById(sheetId);
+}
+
+// Every character at the table goes back to its own player: End session,
+// so a stand-in for tonight is not still one next week. The ids changed.
+export function returnBorrowed(campaignId: string): string[] {
+  const db = getDatabase();
+  const rows = db
+    .prepare(`SELECT id FROM character_sheets WHERE campaign_id = ? AND played_by IS NOT NULL`)
+    .all(campaignId) as Array<{ id: string }>;
+  if (rows.length) {
+    db.prepare(`UPDATE character_sheets SET played_by = NULL, updated_at = ? WHERE campaign_id = ? AND played_by IS NOT NULL`).run(
+      nowIso(),
+      campaignId,
+    );
+  }
+  return rows.map((row) => row.id);
+}
+
+// A member who left the table, or took a GM seat, stands in for nobody. The
+// ids changed.
+export function returnBorrowedBy(campaignId: string, userId: string): string[] {
+  const db = getDatabase();
+  const rows = db
+    .prepare(`SELECT id FROM character_sheets WHERE campaign_id = ? AND played_by = ?`)
+    .all(campaignId, userId) as Array<{ id: string }>;
+  if (rows.length) {
+    db.prepare(`UPDATE character_sheets SET played_by = NULL, updated_at = ? WHERE campaign_id = ? AND played_by = ?`).run(
+      nowIso(),
+      campaignId,
+      userId,
+    );
+  }
+  return rows.map((row) => row.id);
 }
 
 // A sheet seated as a player character that its library row files as an

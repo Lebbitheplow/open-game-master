@@ -970,6 +970,11 @@ export function setHumanDm(campaignId: string, userId: string | null): boolean {
     nowIso(),
     campaignId,
   );
+  // A GM seat holds no party slot, so it plays nobody's character for them
+  // (issue 997, src/lib/lent-character-logic.ts): what they held goes back.
+  if (userId) {
+    db.prepare(`UPDATE character_sheets SET played_by = NULL WHERE campaign_id = ? AND played_by = ?`).run(campaignId, userId);
+  }
   return true;
 }
 
@@ -988,6 +993,11 @@ export function setAssistantDm(campaignId: string, userId: string | null): boole
     nowIso(),
     campaignId,
   );
+  // A GM seat holds no party slot, so it plays nobody's character for them
+  // (issue 997, src/lib/lent-character-logic.ts): what they held goes back.
+  if (userId) {
+    db.prepare(`UPDATE character_sheets SET played_by = NULL WHERE campaign_id = ? AND played_by = ?`).run(campaignId, userId);
+  }
   return true;
 }
 

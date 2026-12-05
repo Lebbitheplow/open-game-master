@@ -1,5 +1,6 @@
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { dominatorOf } from "@/lib/dm/combat-sides-logic";
+import { lentOut, borrows } from "@/lib/lent-character-logic";
 
 export function ownedCharacters(sheets: CharacterSheet[], userId: string): CharacterSheet[] {
   return sheets.filter((sheet) => sheet.userId === userId && !sheet.isCompanion);
@@ -17,16 +18,41 @@ export function commandedCharacters(sheets: CharacterSheet[], userId: string): C
   return userId ? sheets.filter((sheet) => sheet.isCompanion && !sheet.summon && sheet.commandedBy === userId) : [];
 }
 
+// The other players' characters this player stands in for (issue 997,
+// src/lib/lent-character-logic.ts): theirs to play, in and out of fights, until
+// the character goes back to its own player. The sheet itself stays the
+// owner's.
+export function borrowedCharacters(sheets: CharacterSheet[], userId: string): CharacterSheet[] {
+  return sheets.filter((sheet) => borrows(sheet, userId));
+}
+
 // Viewing another sheet does not hand that character the initiative turn.
-// The turn's character is one of the player's own, or a companion they
-// command.
+// The turn's character is one of the player's own, a character they stand
+// in for, or a companion they command. One of their own that somebody
+// stands in for is that person's turn, not theirs.
 export function initiativeCharacter(sheets: CharacterSheet[], userId: string, characterId?: string | null): CharacterSheet | null {
   if (!characterId) return null;
   return (
-    ownedCharacters(sheets, userId).find((sheet) => sheet.id === characterId) ??
+    ownedCharacters(sheets, userId).find((sheet) => sheet.id === characterId && !lentOut(sheet, userId)) ??
+    borrowedCharacters(sheets, userId).find((sheet) => sheet.id === characterId) ??
     commandedCharacters(sheets, userId).find((sheet) => sheet.id === characterId) ??
     null
   );
+}
+
+// The reactions a stand-in may take beside the character acting (issue
+// 997): every character they stand in for, and while one of those acts,
+// their own selected hero, who would otherwise be the one acting.
+export function borrowerReactors(
+  sheets: CharacterSheet[],
+  userId: string,
+  actingId: string | undefined,
+  selectedId?: string,
+): CharacterSheet[] {
+  const borrowed = borrowedCharacters(sheets, userId);
+  if (!borrowed.length) return [];
+  const own = borrowed.some((sheet) => sheet.id === actingId) ? selectedCharacter(sheets, userId, selectedId) : null;
+  return [...(own && !lentOut(own, userId) ? [own] : []), ...borrowed].filter((sheet) => sheet.id !== actingId);
 }
 
 // The companion whose turn it is when nobody at the table commands it: at a
@@ -110,26 +136,45 @@ export function typedReactors(
   const spent = new Set(encounter.reactionsUsed ?? []);
   const seen = new Set<string>();
   const turnHero = sheets.filter((sheet) => sheet.id === turnId);
-  return [...turnHero, ...offTurnReactors(sheets, userId, turnId, multiCharacter), ...commandedCharacters(sheets, userId)].flatMap((sheet) => {
+  return [...turnHero, ...offTurnReactors(sheets, userId, turnId, multiCharacter), ...borrowerReactors(sheets, userId, turnId), ...commandedCharacters(sheets, userId)].flatMap((sheet) => {
     if (seen.has(sheet.id) || !(hit.has(sheet.id) || sheet.id === pinned) || spent.has(sheet.id)) return [];
     seen.add(sheet.id);
     return [{ id: sheet.id, name: sheet.name }];
   });
 }
 
-export function resolveActionCharacter({ sheets, userId, selectedId, characterId, initiativeId, reaction = false, multiCharacter = "off" }: {
+export function resolveActionCharacter({ sheets, userId, selectedId, characterId, initiativeId, reaction = false, talk = false, multiCharacter = "off" }: {
   sheets: CharacterSheet[];
   userId: string;
   selectedId?: string;
   characterId?: string;
   initiativeId?: string | null;
   reaction?: boolean;
+  // Table talk: said by the person, so a character of theirs somebody
+  // stands in for still names them.
+  talk?: boolean;
   multiCharacter?: "off" | "one_active" | "all_active";
 }): { sheet: CharacterSheet } | { error: string; status: number } {
   const selected = selectedCharacter(sheets, userId, selectedId);
   const expected = initiativeCharacter(sheets, userId, initiativeId);
-  const sheet = characterId ? initiativeCharacter(sheets, userId, characterId) : (!reaction && expected) || selected;
+  const lent = characterId ? ownedCharacters(sheets, userId).find((entry) => entry.id === characterId && lentOut(entry, userId)) : undefined;
+  const sheet = characterId ? (initiativeCharacter(sheets, userId, characterId) ?? lent ?? null) : (!reaction && expected) || selected;
   if (!sheet) return { error: "That is not one of your characters.", status: 404 };
+  // A character somebody stands in for is that person's to play (issue
+  // 997): two people moving one hero is what the stand-in is there to stop.
+  // Their own player takes them back first.
+  if (!talk && lentOut(sheet, userId)) {
+    return { error: `${sheet.name} is in another player's hands for now. Take them back in the Party tab to play them yourself.`, status: 409 };
+  }
+  // A character this person stands in for acts when named: on their own
+  // turn while a fight holds the floor, with their reaction between turns,
+  // and freely outside one. The stand-in's own selection stays their own
+  // hero, so the "select them first" rule below is not asked of it.
+  if (borrows(sheet, userId)) {
+    return talk || !initiativeId || initiativeId === sheet.id || (reaction && characterId === sheet.id)
+      ? { sheet }
+      : { error: "Wait for that character's turn in the initiative order. Use OOC for table talk.", status: 409 };
+  }
   // A companion takes orders on its own turn in a fight, and between turns
   // only its reaction (a reaction card, issue 685): its commander plays both.
   if (sheet.isCompanion) {

@@ -11,15 +11,32 @@
 // userIds and respondedUserIds stay filled in (a player is answered once
 // every hero of theirs named has), so whatever reads the floor by player,
 // an older app among them, still reads it right.
+//
+// A character somebody stands in for (issue 997, src/lib/lent-character-logic.ts)
+// is answered for by that person: the seat a spotlight keeps is whoever
+// plays the character now, and a spotlight naming one is kept per character,
+// since its stand-in plays a hero of their own as well.
 import type { SpotlightFloor } from "@/lib/db/campaigns";
+import { playerIdOf, borrowerOf } from "@/lib/lent-character-logic";
 
-type Seat = { id: string; userId: string };
+type Seat = { id: string; userId: string; isCompanion?: boolean; playedBy?: string | null };
+
+// Whoever answers for this character now: its stand-in, else its player.
+function seatUser(sheet: Seat): string {
+  return playerIdOf({ userId: sheet.userId, isCompanion: sheet.isCompanion === true, playedBy: sheet.playedBy });
+}
+
+function lent(sheet: Seat): boolean {
+  return borrowerOf({ userId: sheet.userId, isCompanion: sheet.isCompanion === true, playedBy: sheet.playedBy }) !== null;
+}
 
 // The spotlight on these characters. Per character only where a player may
-// field several at once; elsewhere the player is the seat, and a player who
-// switches heroes mid-spotlight still answers it.
-export function spotlightOn(named: Seat[], prompt: string, perCharacter: boolean): SpotlightFloor {
-  const userIds = [...new Set(named.map((sheet) => sheet.userId))];
+// field several at once, or stands in for one of those named; elsewhere the
+// player is the seat, and a player who switches heroes mid-spotlight still
+// answers it.
+export function spotlightOn(named: Seat[], prompt: string, allActive: boolean): SpotlightFloor {
+  const perCharacter = allActive || named.some(lent);
+  const userIds = [...new Set(named.map(seatUser))];
   const characterIds = [...new Set(named.map((sheet) => sheet.id))];
   return {
     mode: "spotlight",
@@ -36,12 +53,12 @@ function perCharacter(floor: SpotlightFloor): floor is SpotlightFloor & { charac
 
 // Whether the spotlight names this character.
 export function spotlightNames(floor: SpotlightFloor, sheet: Seat): boolean {
-  return perCharacter(floor) ? floor.characterIds.includes(sheet.id) : floor.userIds.includes(sheet.userId);
+  return perCharacter(floor) ? floor.characterIds.includes(sheet.id) : floor.userIds.includes(seatUser(sheet));
 }
 
 // Whether this character has answered the spotlight.
 export function spotlightAnsweredBy(floor: SpotlightFloor, sheet: Seat): boolean {
-  return perCharacter(floor) ? (floor.respondedCharacterIds ?? []).includes(sheet.id) : floor.respondedUserIds.includes(sheet.userId);
+  return perCharacter(floor) ? (floor.respondedCharacterIds ?? []).includes(sheet.id) : floor.respondedUserIds.includes(seatUser(sheet));
 }
 
 // Someone named has answered: a release hands those answers to the GM.
@@ -83,4 +100,43 @@ export function answeredSpotlight(
     floor.characterIds.filter((id) => ownerOf(id) === user).every((id) => respondedCharacterIds.includes(id)),
   );
   return { ...floor, respondedUserIds, respondedCharacterIds };
+}
+
+// The spotlight after a character it may name changed hands (issue 997): a
+// stand-in was named for it, or it went back to its own player. Whoever
+// plays it now is the one waited on, so the table is not left waiting on a
+// player who is away. `sheets` are the table's characters as they stand
+// after the change; `before` is who played this one until now.
+export function spotlightRehanded(floor: SpotlightFloor, sheet: Seat, before: string, sheets: readonly Seat[]): SpotlightFloor {
+  const now = seatUser(sheet);
+  if (now === before) {
+    return floor;
+  }
+  if (!perCharacter(floor)) {
+    // The player was the seat, and the floor kept no characters: the one
+    // waited on changes only when it was this character's player and they
+    // have not answered yet.
+    if (!floor.userIds.includes(before) || floor.respondedUserIds.includes(before)) {
+      return floor;
+    }
+    // Their other characters, were they named, cannot be told from here, so
+    // the spotlight is kept per character from now on, on this one.
+    return {
+      ...floor,
+      userIds: [...new Set(floor.userIds.map((id) => (id === before ? now : id)))],
+      characterIds: sheets.filter((entry) => !entry.isCompanion && (entry.id === sheet.id || (floor.userIds.includes(seatUser(entry)) && seatUser(entry) !== before && seatUser(entry) !== now))).map((entry) => entry.id),
+      respondedCharacterIds: sheets.filter((entry) => !entry.isCompanion && entry.id !== sheet.id && floor.respondedUserIds.includes(seatUser(entry))).map((entry) => entry.id),
+    };
+  }
+  if (!floor.characterIds.includes(sheet.id)) {
+    return floor;
+  }
+  const playerOf = new Map(sheets.map((entry) => [entry.id, seatUser(entry)]));
+  const answered = floor.respondedCharacterIds ?? [];
+  const userIds = [...new Set(floor.characterIds.flatMap((id) => playerOf.get(id) ?? []))];
+  return {
+    ...floor,
+    userIds,
+    respondedUserIds: userIds.filter((user) => floor.characterIds.filter((id) => playerOf.get(id) === user).every((id) => answered.includes(id))),
+  };
 }

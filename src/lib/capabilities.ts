@@ -457,6 +457,12 @@ export const SERVER_FEATURES = {
   // only while bloodied: a host whose block check predates them drops them
   // unread, so the fields stay hidden there.
   monsterAbilityTiming: true,
+  // A player's character played by another player for a while (issue 997,
+  // src/lib/lent-character-logic.ts): the sheet's `playedBy` and PATCH
+  // /api/campaigns/[id]/sheets/[id]/played-by. An older host answers the
+  // route with a 404 and never sends the field, so the picker and the
+  // "playing as" choice are not drawn there.
+  lentCharacters: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
