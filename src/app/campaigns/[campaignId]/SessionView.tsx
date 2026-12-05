@@ -1403,6 +1403,15 @@ export function SessionView({
         exit={headerExit}
         ribbon={headerRibbon}
       />
+      <div role="status" className="relative shrink-0">
+        {state.streamInterrupted ? (
+          <div className="px-3 py-1">
+            <SessionBanner glyph="tab-campaigns" tone="quiet" title={t("Live connection interrupted")}>
+              {t("The table may be out of date until the connection returns.")}
+            </SessionBanner>
+          </div>
+        ) : null}
+      </div>
 
       {/* The table itself. While prep is open it stays laid out under it,
           inert, so nothing in it is torn down or loses its place. */}
