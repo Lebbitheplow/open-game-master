@@ -223,7 +223,7 @@ await test("A Beast Master with no beast is told to GAME STATE, and a compact ca
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
-  const owed = () => describeSheet(world.sheet(ranger.id), "Rhea", false).split("\n").filter((line) => line.includes("Ranger's Companion: no beast"));
+  const owed = () => describeSheet(world.sheet(ranger.id), "Rhea").split("\n").filter((line) => line.includes("Ranger's Companion: no beast"));
   const petsOffered = () => autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets");
   assert.equal(owed().length, 1);
   assert.match(owed()[0], /summon_pet kind beast_companion/);
@@ -255,7 +255,7 @@ await test("A Pact of the Chain warlock with no familiar is told to GAME STATE u
       cantrips: own.spellcasting?.cantrips ?? [],
     },
   });
-  const owed = () => describeSheet(world.sheet(warlock.id), "Kara", false).split("\n").filter((line) => line.includes("Pact of the Chain: no familiar"));
+  const owed = () => describeSheet(world.sheet(warlock.id), "Kara").split("\n").filter((line) => line.includes("Pact of the Chain: no familiar"));
   assert.equal(owed().length, 1);
   assert.match(owed()[0], /cast_buff/);
   const bound = await world.invoke("summon_pet", { characterId: warlock.id, kind: "familiar", form: "imp" });
@@ -358,7 +358,7 @@ await test("A ranger of another subclass is owed no beast, and no pets tools ope
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Hunter", level: 3, maxHp: 28 });
-  assert.doesNotMatch(describeSheet(world.sheet(ranger.id), "Rhea", false), /no beast is bonded/);
+  assert.doesNotMatch(describeSheet(world.sheet(ranger.id), "Rhea"), /no beast is bonded/);
   assert.equal(autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets"), false);
   world.close();
 });

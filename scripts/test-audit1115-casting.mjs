@@ -298,7 +298,7 @@ await test("S07: a wizard and cleric in a Robe of the Archmagi reads each class'
   });
   const { world, sheets: [mage] } = await table([hero]);
   const sheet = world.sheet(mage.id);
-  const text = describeSheet(sheet, "a player", false);
+  const text = describeSheet(sheet, "a player");
   const wizardDc = spellSaveDcFor(sheet, "Magic Missile");
   const clericDc = spellSaveDcFor(sheet, "Cure Wounds");
   // 8 + 3 + 4 (INT 18) + 2, and 8 + 3 + 1 (WIS 12) + 2.

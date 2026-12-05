@@ -113,7 +113,7 @@ await test("a homebrew race and background read as their names: on the sheet, to
   assert.equal(sheet.backgroundLabel, "Bog Warden");
   assert.equal(raceWords(sheet), "Marsh Folk");
   assert.equal(backgroundWords(sheet), "Bog Warden");
-  const line = describeSheet(sheet, "owner", false, {});
+  const line = describeSheet(sheet, "owner", {});
   assert.match(line, /Marsh Folk ranger/);
   assert.match(line, /Background: Bog Warden/);
   assert.doesNotMatch(line, /homebrew:/);

@@ -885,7 +885,7 @@ await test("EQP-24", async () => {
   const on = await world.invoke("handle_item", { characterId: tacked.id, action: "equip", item: "Saddle, Riding" });
   assert.equal(on.ok && !on.result?.error && !on.result?.unchanged, true, JSON.stringify(on.result ?? on.error));
   assert.equal(saddleRow().equipped, true);
-  assert.match(describeSheet(world.sheet(tacked.id), "a player", false), /Worn and in hand: Chain Mail \(/);
+  assert.match(describeSheet(world.sheet(tacked.id), "a player"), /Worn and in hand: Chain Mail \(/);
 });
 
 // adventuring-gear, Block and Tackle: "a block and tackle allows you to hoist

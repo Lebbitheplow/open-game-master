@@ -335,7 +335,6 @@ import {
   relationshipRosterForPrompt,
   romanceEnabled,
 } from "@/lib/dm/relationship-tools";
-import { openToAdvanceNames } from "@/lib/dm/advance-logic";
 import { PARTY_TOOL_NAMES, partyTools } from "@/lib/dm/party-tools";
 import { SCENE_TOOL_NAMES, sceneTools } from "@/lib/dm/scene-tools";
 import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/dm/ambience-tools";
@@ -2082,7 +2081,7 @@ function handleMoreTools(campaign: Campaign, turn: DmTurn, imageEnabled: boolean
       groupGuidance(group, tracksAmmunition(campaign)),
       group === "companions" && companions !== "off" ? companionRules(campaign, companions) : "",
       group === "relationships" && campaign.gameSettings.relationships !== "off"
-        ? `${relationshipRules(campaign.gameSettings.romance !== "off", openToAdvanceNames(campaign, listSheets(campaign.id)), souredLeaving(campaign))}\n\n${tableConscienceRules(campaign, listSheets(campaign.id))}`
+        ? `${relationshipRules(campaign.gameSettings.romance !== "off", souredLeaving(campaign))}\n\n${tableConscienceRules(campaign, listSheets(campaign.id))}`
         : "",
     ]
       .filter(Boolean)

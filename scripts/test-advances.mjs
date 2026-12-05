@@ -281,10 +281,9 @@ test("each answer is told to the DM as itself", () => {
   assert.match(logic.advanceResolutionNote("cancelled", "Mira", "Kael"), /withdrawn/);
 });
 
-test("the relationship rules change only while somebody is open, and only at a table that allows it", () => {
-  assert.equal(logic.advanceRulesLine([]), "");
-  assert.match(logic.advanceRulesLine(["Kael"]), /Kael is open to advances/);
-  assert.match(logic.advanceRulesLine(["Kael", "Nysa"]), /Kael, Nysa are open/);
+test("the relationship rules' exception names nobody (the names are the storyteller's, in the game state), and only a table that allows it has anyone open", () => {
+  assert.match(logic.ADVANCE_RULE, /whose player has opened them to advances/);
+  assert.match(logic.ADVANCE_RULE, /romance_advance with initiator npc/);
   const sheets = [
     { name: "Kael", isCompanion: false, openToAdvances: true },
     { name: "Nysa", isCompanion: false, openToAdvances: false },

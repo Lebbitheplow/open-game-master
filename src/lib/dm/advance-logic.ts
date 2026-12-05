@@ -338,10 +338,10 @@ export function advanceResolutionNote(status: AdvanceResolution, suitorName: str
   }
 }
 
-// The relationship rules' line, only while somebody at the table is open.
-export function advanceRulesLine(openNames: readonly string[]): string {
-  if (!openNames.length) {
-    return "";
-  }
-  return `- One exception to the player leading: ${openNames.join(", ")} ${openNames.length === 1 ? "is" : "are"} open to advances from NPCs. Even then an NPC or companion makes a first move ONLY when a director note says one is ready, toward that character, and only through romance_advance with initiator npc (their words in note). Narrate the approach; never narrate the answer. The player answers on their screen and the table note tells you how.`;
-}
+// The relationship rules' line at a table that plays romance. It names
+// nobody: who is open is each player's own switch, flipped at any moment,
+// and a name here rewrote the cached start of the prompt each time (the
+// sibling of issue 1239's dice rule). The names ride under Storyteller
+// secrets in the game state (src/lib/dm/scheme-tools.ts
+// storytellerLinesForPrompt), in the part read afresh every turn.
+export const ADVANCE_RULE = `- One exception to the player leading: a character whose player has opened them to advances (GAME STATE names them, in the section that is yours alone; nobody else may learn it). Even then an NPC or companion makes a first move ONLY when a director note says one is ready, toward that character, and only through romance_advance with initiator npc (their words in note). Narrate the approach; never narrate the answer. The player answers on their screen and the table note tells you how.`;

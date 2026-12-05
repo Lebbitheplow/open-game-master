@@ -472,7 +472,7 @@ await run("The Great Work Walks: the familiars merge into a juggernaut of twice 
   // The familiars are inside the juggernaut, not owed: building them again
   // would take the juggernaut off the board (genre-gb-familiars.ts).
   const { describeSheet } = await load("lib/dm/prompt.ts");
-  const owed = describeSheet(world.sheet(hero.id), "Ori", false).split("\n").filter((line) => line.startsWith("  Clockwork Familiar: "));
+  const owed = describeSheet(world.sheet(hero.id), "Ori").split("\n").filter((line) => line.startsWith("  Clockwork Familiar: "));
   assert.deepEqual(owed, [], "GAME STATE asks for the familiars while the juggernaut stands");
 });
 

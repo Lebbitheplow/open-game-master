@@ -88,13 +88,13 @@ await test("a live sheet update carries the hopes to their owner, and to nobody 
 });
 
 await test("the GM reads them every turn, out of character, and a small window keeps their start", () => {
-  const line = describeSheet(world.sheet(mira.id), "owner", false, {});
+  const line = describeSheet(world.sheet(mira.id), "owner", {});
   assert.match(line, /Their player hopes the story holds \(out of character; work toward it when it fits, never announce it\): I would love for Mira to fall for Aldric/);
   const long = "a".repeat(400);
   world.patch(other.id, { hopes: long });
-  const compact = describeSheet(world.sheet(other.id), "player", false, { compact: true });
+  const compact = describeSheet(world.sheet(other.id), "player", { compact: true });
   assert.ok(!compact.includes(long), "cut in a small window");
-  assert.doesNotMatch(describeSheet({ ...world.sheet(other.id), hopes: "" }, "player", false, {}), /hopes the story holds/);
+  assert.doesNotMatch(describeSheet({ ...world.sheet(other.id), hopes: "" }, "player", {}), /hopes the story holds/);
 });
 
 await test("Story Setup and the story planner read the hopes too", () => {
