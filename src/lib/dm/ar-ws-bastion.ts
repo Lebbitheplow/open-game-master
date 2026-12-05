@@ -36,12 +36,13 @@ import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { answeredBy, answerKey, cutBlow, freshLastHit, type LastHit } from "@/lib/dm/last-hit";
 import { settleLastHit } from "@/lib/dm/reaction-refund";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import type { SpendDoes } from "@/lib/srd/authored-effects-types";
 import { holdsFeature, isNamed } from "@/lib/srd/feature-names";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 
 type Does = Extract<SpendDoes, { kind: "damage_ward" }>;
 type Resolution = ToolError | { patch?: FullPatchSheetInput; result: Record<string, unknown> };
@@ -148,7 +149,8 @@ export function spendWardDice(
     return { error: `${BASTION_OF_LAW}'s ward takes its dice off damage ${sheet.name} has just taken, and the server has none on record against them this turn. The ward keeps its ${ward.dice}${WARD_DIE}. Nothing was spent.`, refused: "rules" };
   }
   const blow = record.swings[index];
-  const rolled = Math.max(0, rollCard(campaign, getDmTurn(turnId), sheet.id, "custom", `${sheet.name}: ${BASTION_OF_LAW} (${dice}${WARD_DIE})`, `${dice}${WARD_DIE}`, null).total);
+  const spent = `${dice}${WARD_DIE}`;
+  const rolled = Math.max(0, wordedCard(campaign, getDmTurn(turnId), sheet.id, "custom", dieParts(dieSaid("dice_after", { from: featureUsed(BASTION_OF_LAW), dice: spent }), sheetTarget(sheet)), spent, null).total);
   const settled = settleLastHit(campaign, turnId, record, record.swings.map((swing, at) => (at === index ? cutBlow(swing, rolled) : swing)), label, sheets, sheetsById);
   const now = getSheetById(sheet.id) ?? sheet;
   patchSheetAudited(campaign.id, now.id, withWard(now, ward.dice - dice, null), { kind: "use_resource", reason: `${BASTION_OF_LAW}: ${dice}${WARD_DIE} spent off a blow` });

@@ -886,7 +886,7 @@ export function handleAoeDamage(
   );
 
   for (const refId of echoesCaught) {
-    const echo = echoAreaSave(campaign, turn, refId, { ability, dc: saveDc, damage: total, halfOnSave, label: args.spell ?? "the area" });
+    const echo = echoAreaSave(campaign, turn, refId, { ability, dc: saveDc, damage: total, halfOnSave, label: args.spell ?? "the area", from: args.spell ? (enemyUse?.name ? actionUsed({ name: args.spell }) : spellUsed(args.spell)) : effectUsed("the_area") });
     if (echo) results.push(echo);
   }
 

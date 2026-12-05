@@ -51,6 +51,7 @@ import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors
 import { textKey } from "@/lib/language/text-logic";
 import { subclassNamed } from "@/lib/srd/subclass-name";
 import { isNamed } from "@/lib/srd/feature-names";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 
 // Feet between two combatants on the live board, or null with no board.
 export function feetBetween(encounterId: string, a: string, b: string): number | null {
@@ -358,7 +359,7 @@ function divineIntervention(campaign: Campaign, turnId: string, stale: Character
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "ability_check",
-      detail: `${sheet.name}: Divine Intervention (at or under ${level})`,
+      parts: dieParts(dieSaid("at_or_under", { from: featureUsed("Divine Intervention"), at: level }), sheetTarget(sheet)),
       result: outcome,
       // Thrown here, on the server's dice.
       landing: null,

@@ -15,7 +15,7 @@
 // are the refusals the enemy side and the targeting paths meet.
 
 import type { AttackStop } from "@/lib/dm/turn-lines-logic";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMapForEncounter, removeTokenByRef } from "@/lib/db/battle-maps";
@@ -33,6 +33,7 @@ import { partPair } from "@/lib/dm/enemy-riders";
 import { leftBehind } from "@/lib/dm/swallow";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { dieParts, dieSaid, spellUsed } from "@/lib/roll-parts";
 
 export const BLINK = "blink";
 export const BLINKED = "blinked";
@@ -91,7 +92,7 @@ export function blinkTurnEnd(campaign: Campaign, combatantIds: string[]): string
     if (!sheet || !holds(sheet.conditions, BLINK) || holds(sheet.conditions, BLINKED) || sheet.currentHp <= 0) {
       continue;
     }
-    const roll = rollCard(campaign, null, sheet.id, "custom", "Blink (11 or higher: to the Ethereal Plane)", "1d20", null).total;
+    const roll = wordedCard(campaign, null, sheet.id, "custom", dieParts(dieSaid("to_ethereal", { from: spellUsed("Blink") })), "1d20", null).total;
     if (roll < 11) {
       lines.push(`${sheet.name}'s Blink: ${roll}, they stay on the Material Plane.`);
       continue;

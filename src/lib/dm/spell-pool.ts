@@ -7,7 +7,7 @@
 //
 // Imports nothing that imports the cast tools.
 
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, saveEncounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
@@ -20,6 +20,7 @@ import { laySpellConditionsOnEnemy, poolConditionMeta, poolDurationLine } from "
 import type { AoeSpellPlan } from "@/lib/dm/aoe-spell";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { dieParts, dieSaid, spellUsed } from "@/lib/roll-parts";
 
 // Sleep and Color Spray roll one pool of hit points for the casting; what a
 // creature's hit points took out of it is gone for the next one. Kept on
@@ -78,7 +79,7 @@ export function sleepPool(
   const budget = encounter?.turnBudget && encounter.turnBudget.ownerId === caster.id ? encounter.turnBudget : null;
   const carried = input.continuing ? poolLeftOf(budget, spell) : null;
   const dice = addDice(pool.dice, pool.perSlotLevel, Math.max(0, input.slotLevel - input.spellLevel));
-  const rolled = carried ?? rollCard(campaign, null, caster.id, "custom", `${spell}: hit points it can affect`, dice, null).total;
+  const rolled = carried ?? wordedCard(campaign, null, caster.id, "custom", dieParts(dieSaid("can_affect", { from: spellUsed(spell) })), dice, null).total;
   const out: Record<string, unknown> = {
     noSave: true,
     pool: carried === null ? `${dice}: ${rolled} hit points` : `${rolled} hit points left of the casting's roll`,

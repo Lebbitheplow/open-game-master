@@ -3,7 +3,7 @@
 // authored-spends.ts has checked the gate, the need, the pool and the turn;
 // each resolver here refuses before it writes, as every resolver does.
 
-import { featureUsed, healedTarget, healingParts, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, featureUsed, healedTarget, healingParts, saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -20,7 +20,7 @@ import { destroyTrinket } from "@/lib/dm/mt-mr-trinkets";
 import { aspectOfTheWyrm } from "@/lib/dm/mt-mr-dragon";
 import { psionicEnergyDie } from "@/lib/dm/mt-mr-offers-logic";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { rollOwnDice } from "@/lib/dm/character-roll";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -222,7 +222,7 @@ function questionSpirit(ctx: SpendContext): Resolution {
 // credited for move_token (feature-teleport.ts), as Shadow Step's is.
 function psychicTeleport(ctx: SpendContext): Resolution {
   const die = `1${psionicEnergyDie(ctx.held.level)}`;
-  const rolled = rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", `${ctx.spend.name}: distance`, die, null).total;
+  const rolled = wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", dieParts(dieSaid("distance", { from: featureUsed(ctx.spend.name) })), die, null).total;
   const feet = rolled * 10;
   creditFeatureTeleport(ctx.sheet.id, ctx.spend.name, feet);
   return {

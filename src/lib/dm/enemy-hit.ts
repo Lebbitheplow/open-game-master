@@ -10,7 +10,7 @@ import { getEnemy, patchEnemyHp, type EncounterEnemy } from "@/lib/db/encounters
 import { enemyHpCap } from "@/lib/dm/monster-abilities";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { actionParts, actionUsed, foeTarget, riderNote, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { abilityUsed, actionParts, actionUsed, besideParts, dieParts, dieSaid, foeTarget, riderNote, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { publishPersisted } from "@/lib/events";
 import { isValidExpression, rollExpression, type RollResult } from "@/lib/dice";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
@@ -30,7 +30,7 @@ import { saveAgainst } from "@/lib/dm/roll-about";
 import type { ScoreDrain } from "@/lib/bestiary/score-drain-text";
 import { drainConditionName, drainOf } from "@/lib/srd/ability-drain-logic";
 import { effectiveAbilities } from "@/lib/srd/magic-items";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { withHold } from "@/lib/dm/creature-hold";
 import { asPartOfAHit } from "@/lib/dm/acting-party";
 
@@ -371,7 +371,7 @@ function drainScore(campaign: Campaign, turn: DmTurn, enemy: EncounterEnemy, att
   if (!sheet || sheet.deathSaves?.dead || !isValidExpression(drain.dice)) {
     return null;
   }
-  const rolled = Math.max(0, dmRoll(campaign.id, turn, "custom", `${enemy.displayName}'s ${attackName}: ${drain.ability.toUpperCase()} drained from ${sheet.name}`, drain.dice).total);
+  const rolled = Math.max(0, wordedDmRoll(campaign.id, turn, "custom", besideParts(dieParts(dieSaid("drained_from", { from: actionUsed({ name: attackName }), of: foeTarget(enemy) }), null, [sheetTarget(sheet)]), abilityUsed(drain.ability)), drain.dice).total);
   const meta = { ...(sheet.conditionMeta as ConditionMetaMap) };
   const before = drainOf(sheet.conditions, drain.ability);
   const kept = before ? sheet.conditions.filter((name) => name !== before.name) : sheet.conditions;

@@ -36,11 +36,12 @@ import { COMMANDED, GRAPPLING_STRIKE, MANEUVERED, SUPERIORITY_STRIKE, maneuverDi
 import { spendManeuverDie } from "@/lib/dm/maneuver-die";
 import { READIED } from "@/lib/dm/object-actions";
 import { handlePcAttack } from "@/lib/dm/pc-attack";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { reactionMove } from "@/lib/dm/authored-reactions-more";
 import { noHit, settle, spendReaction, type Ctx } from "@/lib/dm/reaction-tools";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
+import { ownDieParts, sheetTarget } from "@/lib/roll-parts";
 
 // Whether the sheet knows this maneuver ("Maneuver: Parry").
 function knows(sheet: CharacterSheet, name: string): boolean {
@@ -122,7 +123,7 @@ function parry(ctx: Ctx): ToolResult {
   spendReaction(ctx);
   const dex = computeSheetDerived(sheet).abilityMods.dex;
   const expression = `1${maneuverDieFor(sheet)}${dex >= 0 ? "+" : ""}${dex}`;
-  const rolled = Math.max(0, rollCard(campaign, ctx.turn, sheet.id, "custom", `${sheet.name}: Parry`, expression, null).total);
+  const rolled = Math.max(0, wordedCard(campaign, ctx.turn, sheet.id, "custom", ownDieParts("Parry", sheetTarget(sheet)), expression, null).total);
   const corrected = record.swings.map((swing, at) => (at === index ? cutBlow(swing, rolled) : swing));
   const settled = settle(ctx, record, corrected, "parry");
   return {
