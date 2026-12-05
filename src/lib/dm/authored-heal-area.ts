@@ -30,7 +30,8 @@ import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { healWalk } from "@/lib/dm/heal-walk-logic";
 import { canRegain, healableHp, regainHitPoints } from "@/lib/dm/regain";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { healedTarget, healingParts } from "@/lib/roll-parts";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { speedFor } from "@/lib/srd";
@@ -114,7 +115,7 @@ export function healArea(ctx: SpendContext, does: HealArea): ToolError | { resul
   // one roll shared out, or one for each creature, which a seat on physical
   // dice rolls one after another.
   const roll = (target?: CharacterSheet) =>
-    Math.max(1, Number(rollOwnDice(campaign, sheet, target ? diceFor(`${ctx.spend.name}: healing`, sheet, target) : `${ctx.spend.name}: healing`, dice, { turn: ctx.turn }).total));
+    Math.max(1, Number(rollOwnDice(campaign, sheet, healingParts(ctx.spend.name, target ? healedTarget(sheet, target) : null), dice, { turn: ctx.turn }).total));
   const shared = does.each ? 0 : roll();
   const healed: string[] = [];
   for (const target of targets) {

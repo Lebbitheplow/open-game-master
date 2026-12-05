@@ -11,7 +11,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { regainHitPoints } from "@/lib/dm/regain";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 import { riggerDrones } from "@/lib/dm/genre-a-summons";
 import { holdsFeature } from "@/lib/srd/trait-rules";
 import { textKey } from "@/lib/language/text-logic";
@@ -63,7 +64,7 @@ export function selfRepairDrones(campaign: Campaign, rigger: CharacterSheet): st
     if (drone.currentHp <= 0 || drone.currentHp >= drone.maxHp || mendedSinceRest(drone, pool.used)) {
       continue;
     }
-    const amount = rollCard(campaign, null, rigger.id, "custom", `Self-Repair Protocol: ${drone.name} regains`, "2d6", null).total;
+    const amount = wordedCard(campaign, null, rigger.id, "custom", dieParts(dieSaid("owner_regains", { from: featureUsed("Self-Repair Protocol"), of: sheetTarget(drone) })), "2d6", null).total;
     const given = regainHitPoints(campaign, null, drone, amount, "Self-Repair Protocol, as the rigger's turn starts");
     if (given <= 0) {
       continue;

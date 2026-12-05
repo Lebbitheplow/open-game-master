@@ -108,6 +108,7 @@ import {
   payForUse,
   rollHealing,
 } from "@/lib/dm/resource-tools";
+import { dicedParts, featureUsed } from "@/lib/roll-parts";
 import { resourceTools } from "@/lib/dm/resource-tool-defs";
 import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/merged-tool-defs";
 import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
@@ -1846,7 +1847,7 @@ function dmMutation(
         if (!math) {
           return { result: spentSlotRefusal(sheet.name, sheet.spellcasting, { level, lowest: 1, what: "Combat Wild Shape", withPact: false }) };
         }
-        const healed = rollHealing(campaign, sheet, "Combat Wild Shape", `${level}d8`);
+        const healed = rollHealing(campaign, sheet, dicedParts(featureUsed("Combat Wild Shape"), `${level}d8`), `${level}d8`);
         const beastHp = Math.min(
           sheet.wildShape.beastMaxHp,
           sheet.wildShape.beastHp + Math.max(1, healed),

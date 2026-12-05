@@ -26,8 +26,8 @@
 //     which take a save's fields alone since their callers moved, so the
 //     type checker refuses a sentence there too;
 //   - a `record: { detail }` option, in any call (a creature's forced save);
-//   - the words handed by position to rollCard, dmRoll, castersDamage,
-//     rollOwnDice or rollOwnDiceStored (a storyteller's secret roll,
+//   - the words handed by position to rollCard, dmRoll or castersDamage
+//     (a storyteller's secret roll,
 //     secretRoll, takes parts alone since the pacts' checks moved, and the
 //     type checker refuses it a sentence);
 //   - what is handed to rollCharacterSave in the place of its sentence,
@@ -146,6 +146,14 @@
 // are a die's sentences (rolledAgainParts, dieSaid), with the attack as what
 // they name. A suite of their own holds what they store
 // (scripts/test-enforce-turned-attack-words.mjs).
+// The dice of a character's own that heal or give temporary hit points
+// (rollOwnDice, rollOwnDiceStored in src/lib/dm/character-roll.ts, and
+// rollHealing in src/lib/dm/resource-tools.ts) are held as a check's doors
+// are: what they are handed in the place of their words is a call to one of
+// the builders of a die's parts (healingParts, tempHpParts, dicedParts,
+// dieParts), and anything else there is counted as a sentence. A suite of
+// their own holds what they store
+// (scripts/test-enforce-healing-dice-words.mjs).
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
@@ -184,13 +192,17 @@ const ledger = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "roll-p
 // Doors handed an object that may say `detail`.
 const BY_FIELD = new Set(["recordRoll", "createPendingRoll", "rollCharacterD20", "rollCharacterDice", "parkHeldCall", "characterSave", "hourlyConSaves"]);
 // Doors handed the words by position.
-const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3, rollOwnDice: 2, rollOwnDiceStored: 2 };
+const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3 };
 // A door handed, at one place, a sentence or what its site says of the roll
 // in fields: a call to the builder of those fields is fields, and anything
 // else there is counted as a sentence (one held in a variable too).
 // A check's doors take what checkSaid builds, or the same with its roller
 // named (namedCheck), which a creature's door hands on to a character's.
 const CHECK_FIELDS = ["checkSaid", "namedCheck"];
+// The dice of a character's own that heal or shield take what one of these
+// builds (src/lib/roll-parts.ts), or a sentence where their site has not
+// moved yet (a feature's own die).
+const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts"];
 const BY_SAID = {
   rollCharacterSave: { at: 5, fields: ["saveSaid"] },
   // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
@@ -203,6 +215,12 @@ const BY_SAID = {
   // poison deals as time passes (src/lib/dm/between-io.ts), and an item's
   // own dice (src/lib/dm/item-use.ts).
   publicDie: { at: 3, fields: ["dieParts"] },
+  // A character's own dice for healing or temporary hit points
+  // (src/lib/dm/character-roll.ts), and the helper a pool's and a potion's go
+  // through (src/lib/dm/resource-tools.ts).
+  rollOwnDice: { at: 2, fields: OWN_DICE_FIELDS },
+  rollOwnDiceStored: { at: 2, fields: OWN_DICE_FIELDS },
+  rollHealing: { at: 2, fields: OWN_DICE_FIELDS },
   publishRoll: { at: 2, fields: ["dieSaid"] },
   // The damage of a roll nobody at the table made: a trap's, a fall's, a
   // draught's, the GM's own dice for harm (src/lib/dm/roll-card.ts).
@@ -259,8 +277,9 @@ const namedChecks = [];
 // A feature's damage names the feature, or the creature's own action a hit
 // made into a critical rolls again (featureUsed, actionUsed).
 // An attack a feature has rolled again names the attack its hit's record
-// kept (recordedUsed).
-const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed", "featureUsed", "actionUsed", "recordedUsed"]);
+// kept (recordedUsed). A spell's healing or its temporary hit points name
+// the spell (spellUsed).
+const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed", "featureUsed", "actionUsed", "recordedUsed", "spellUsed"]);
 const diceByHand = [];
 // What a source's roll may name (`thrownSaid(id, dice, { from })`): what one
 // of these builds, from a value handed in.
@@ -414,7 +433,10 @@ function sentencesIn(file, text, key) {
     // A die said by hand: what it names built by no builder, its dice or its
     // kind of harm written in the code, or its parts made of an object
     // written there in place of what dieSaid builds.
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "dieSaid" && node.arguments[1] && ts.isObjectLiteralExpression(node.arguments[1])) {
+    // The builders themselves (lib/roll-parts.ts healingParts, tempHpParts,
+    // dicedParts) are not read here: they hand dieSaid what their own callers
+    // gave them, which is held where each is called.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "dieSaid" && node.arguments[1] && ts.isObjectLiteralExpression(node.arguments[1]) && key !== "lib/roll-parts.ts") {
       for (const property of node.arguments[1].properties) {
         const value = ts.isPropertyAssignment(property) ? property.initializer : null;
         const field = named(property);
@@ -612,7 +634,7 @@ for (const where of namedByHand) {
   problems.push(`${where}: namedUsed, trapUsed, gearUsed, diseaseUsed or itemUsed with words written in the code. It holds what a GM or the model named in words of their own, or the name a row gives; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
 }
 for (const where of diceByHand) {
-  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed, effectUsed, featureUsed, actionUsed or recordedUsed builds from a row, a name or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
+  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed, effectUsed, featureUsed, actionUsed, recordedUsed or spellUsed builds from a row, a name or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
 }
 for (const where of new Set(thrownByHand)) {
   problems.push(`${where}: a roll nobody made said by hand. What a source threw is what thrownSaid builds (src/lib/roll-parts.ts): its sentence one of THROWN_WORDS by its id written at the call (src/lib/roll-words.ts), so the dictionaries can find it; dice written in the code written as dice are, and a kind of harm written there one of the thirteen, joined to nothing; what it names (\`from\`) what trapUsed or spellUsed builds from a value handed in; nothing spread into it. A spell with no caster at the table (castDamage, castersDamage, castersWordedDamage) is named by a value handed in, with its dice and its kind of harm held the same way. Whom it lands on is built from rows (sheetTarget, foeTarget, objectTarget), with no words written in the code, and its parts are made by its door alone (src/lib/dm/roll-card.ts).`);

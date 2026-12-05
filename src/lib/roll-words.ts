@@ -220,6 +220,14 @@ export const FEATURE_DICE_VERSION = 11;
 // sentence ("Bite again, at disadvantage (Protection) vs Aria").
 export const TURNED_DICE_VERSION = 12;
 
+// The version of the words a die makes where it is one of the sentences
+// added with a feature's healing and temporary hit points (HEALING_DICE):
+// the dice of a character's own that heal or shield somebody, by their
+// feature, spell, item or kit. A build that knows only the first twelve
+// shows such a roll by its stored sentence ("Cure Wounds on Aria (1d8+3)").
+// One that says nothing new ("Aria: Rally") is still made in the ninth.
+export const HEALING_DICE_VERSION = 13;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
@@ -725,7 +733,44 @@ const TURNED_DICE = {
   at_critical: "{source} at {target} (critical)",
 } as const;
 
-export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE, ...TURNED_DICE } as const;
+// The sentences of the dice of a character's own that heal or give
+// temporary hit points, which the twelfth version of the words did not have.
+// `{source}` is what heals: a feature, shown as written, a spell or an item
+// by its row's name. `{target}` is whom the dice are for, where that is not
+// their roller; `{dice}` the dice as they are rolled; `{thing}` and
+// `{owner}` what heals and a creature where a sentence says both apart;
+// `{at}` a number the sentence counts (a creature's Hit Dice).
+const HEALING_DICE = {
+  healing: "{source}: healing",
+  healing_on: "{source}: healing on {target}",
+  // A spell's healing dice rolled again by a feature, on a record that kept
+  // no spell; the feature is what it names.
+  healing_dice_on: "{source}: healing on {target} ({dice})",
+  temporary_hp: "{source}: temporary hit points",
+  temporary_hp_on: "{source}: temporary hit points on {target}",
+  // The same where the feature is named with no colon after it.
+  temporary_hp_of: "{source} temporary hit points",
+  regained: "{source}: hit points regained",
+  // A feature's dice for another creature, by the feature alone.
+  on_target: "{source} on {target}",
+  // A healing spell's, a potion's or a pool's dice, written after it.
+  dice_after: "{source} ({dice})",
+  dice_after_on: "{source} on {target} ({dice})",
+  temporary_dice: "{source} (temporary HP) ({dice})",
+  temporary_dice_on: "{source} (temporary HP) on {target} ({dice})",
+  // How many long rests a use spent stays gone.
+  rests_until_returns: "{source}: long rests until it returns ({dice})",
+  // What a spell or a feature gives one creature, named after it.
+  hp_maximum: "{thing}: {owner}'s hit point maximum",
+  owner_regains: "{thing}: {owner} regains",
+  owner_regained: "{thing}: {owner}'s hit points regained",
+  wakes_with: "{thing}: hit points {owner} wakes with ({dice})",
+  a_hit_die: "{source} (a hit die)",
+  // The Healer feat's use of a healer's kit, with the creature's Hit Dice.
+  healers_kit: "Healer: a healer's kit use on {target} (1d6 + 4 + {at} Hit Dice)",
+} as const;
+
+export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE, ...TURNED_DICE, ...HEALING_DICE } as const;
 export type RollDieId = keyof typeof DIE_WORDS;
 
 // Whether a die is said in a way the tenth version of the words did not
@@ -738,6 +783,12 @@ export function isFeatureDie(die: { say: string }): boolean {
 // made in the twelfth.
 export function isTurnedDie(die: { say: string }): boolean {
   return Object.hasOwn(TURNED_DICE, die.say);
+}
+
+// Whether it is said in a way the twelfth did not have, so it is made in the
+// thirteenth.
+export function isHealingDie(die: { say: string }): boolean {
+  return Object.hasOwn(HEALING_DICE, die.say);
 }
 
 // How a roll nobody at the table made is said (src/lib/roll-sources.ts: a
@@ -854,7 +905,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION || parts?.worded === TURNED_DICE_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION || parts?.worded === TURNED_DICE_VERSION || parts?.worded === HEALING_DICE_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says

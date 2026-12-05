@@ -31,7 +31,8 @@ import { addConditionInstance, type ConditionMeta, type ConditionMetaMap } from 
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import { publishBattleMapUpdate, teleportSquareRefusal } from "@/lib/dm/map-tools";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { healedTarget, healingParts } from "@/lib/roll-parts";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { resolveFormula } from "@/lib/srd/authored-effects";
@@ -70,7 +71,7 @@ export function healOne(ctx: SpendContext, heals: Heals): string {
   }
   const dice = resolveFormula(heals.formula, ctx.held.level, ctx.mods);
   // The holder's own dice (character-roll.ts rollOwnDice), whoever is healed.
-  const rolled = rollOwnDice(ctx.campaign, ctx.sheet, diceFor(`${ctx.spend.name}: healing`, ctx.sheet, target), dice, { turn: ctx.turn }).total;
+  const rolled = rollOwnDice(ctx.campaign, ctx.sheet, healingParts(ctx.spend.name, healedTarget(ctx.sheet, target)), dice, { turn: ctx.turn }).total;
   const gained = regainHitPoints(ctx.campaign, ctx.turnId, target, rolled, `${ctx.spend.name} (${ctx.sheet.name})`);
   return `${target.name} regains ${gained} hit points (${dice}: ${rolled}).`;
 }
