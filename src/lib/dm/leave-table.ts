@@ -34,7 +34,7 @@ import {
 } from "@/lib/db/campaigns";
 import { insertCharacterEvent } from "@/lib/db/character-events";
 import { syncProgressToLibrary } from "@/lib/db/characters";
-import { clearDeparture, getDeparture, recordDeparture } from "@/lib/db/departures";
+import { recordDeparture } from "@/lib/db/departures";
 import { dropVoter, publicDispute } from "@/lib/db/disputes";
 import { getActiveEncounter, saveEncounter } from "@/lib/db/encounters";
 import { listOpenItemProposals, resolveItemProposal } from "@/lib/db/item-proposals";
@@ -346,11 +346,3 @@ export function returnToTable(campaign: Campaign, userId: string): CharacterShee
   }
   return back;
 }
-
-// Whether this player left the table, for the page that tells them so
-// instead of "Campaign not found".
-export function leftTable(campaignId: string, userId: string): boolean {
-  return getDeparture(campaignId, userId) !== null;
-}
-
-export { clearDeparture };
