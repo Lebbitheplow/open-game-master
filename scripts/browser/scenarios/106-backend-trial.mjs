@@ -116,7 +116,13 @@ export default {
       };
       page.on("request", countProbe);
       try {
-        await t.open("/?new=1");
+        if (t.app) {
+          await t.open("/?new=1");
+        } else {
+          await t.open("/");
+          const create = page.locator('[data-tour="tile-new-campaign"]').locator("visible=true").first();
+          await t.tap(create);
+        }
         const wizard = page.getByRole("dialog").filter({ has: page.locator(".wizard-continue") });
         const preflight = wizard.getByRole("button", { name: "Test backend", exact: true });
         await eventually(() => preflight.isVisible(), { timeoutMs: 30_000, label: "the campaign wizard offers the saved storyteller test" });
