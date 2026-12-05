@@ -6,8 +6,8 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { baseCreatureName, chunkSentences, clampSpeed, planSpeech, speechRequests, FIRST_CHUNK_CHARS, CHUNK_CHARS } = await import("../src/lib/tts-segments.ts");
-const { attributeSpeech, linesOf } = await import("../src/lib/dm/speech.ts");
+const { baseCreatureName, chunkSentences, clampSpeed, planSpeech, speechRequests, speechText, FIRST_CHUNK_CHARS, CHUNK_CHARS } = await import("../src/lib/tts-segments.ts");
+const { attributeSpeech, linesOf, segmentsOf } = await import("../src/lib/dm/speech.ts");
 
 // A passage voiced with the lines the server stores for it: here, a
 // person's English prose, read from its words (src/lib/dm/speech.ts).
@@ -114,6 +114,37 @@ test("the stored lines say who speaks, in any language, whatever the words aroun
     [["af_heart", "La porta si apre."], ["bf_emma", "Sei tornato."], ["af_heart", "Sorride."]],
   );
   assert.deepEqual(planSpeech(text, { narratorVoice: "af_heart", cast, lines: [] }).map((part) => part.voice), ["af_heart"], "no stored line, no cut");
+});
+
+test("a line with markdown or a no-break space in it is heard in its speaker's voice, as the transcript draws it (issue 1235)", () => {
+  const marla = { kind: "npc", id: "n1", name: "Marla" };
+  const written = '"Grey Lung," she says, so quietly it barely carries. "It does not rot the flesh, Severin. It *replaces* it. Pryce is _sick_."';
+  const lines = [
+    { line: "Grey Lung,", speaker: marla },
+    { line: "It does not rot the flesh, Severin. It *replaces* it. Pryce is _sick_.", speaker: marla },
+  ];
+  assert.deepEqual(
+    planSpeech(speechText(written), { narratorVoice: "af_heart", cast, lines }).map((part) => [part.voice, part.text]),
+    [
+      ["bf_emma", "Grey Lung,"],
+      ["af_heart", "she says, so quietly it barely carries."],
+      ["bf_emma", "It does not rot the flesh, Severin. It replaces it. Pryce is sick."],
+    ],
+  );
+  // French sets a no-break space inside guillemets and before "?"; the
+  // voices hear a plain one.
+  const french = "Elle se retourne. « Vous  venez ? » Elle attend.";
+  assert.deepEqual(
+    planSpeech(speechText(french), { narratorVoice: "af_heart", cast, lines: [{ line: "Vous  venez ?", speaker: marla }] }).map((part) => [part.voice, part.text]),
+    [["af_heart", "Elle se retourne."], ["bf_emma", "Vous venez ?"], ["af_heart", "Elle attend."]],
+  );
+});
+
+test("the transcript still draws a line with markdown in it as its speaker's", () => {
+  const marla = { kind: "npc", id: "n1", name: "Marla" };
+  const text = 'She leans in. "It *replaces* it."';
+  const segments = segmentsOf(text, [{ line: "It *replaces* it.", speaker: marla }]);
+  assert.deepEqual(segments.map((segment) => [segment.kind, segment.text]), [["prose", "She leans in. "], ["speech", "It *replaces* it."]]);
 });
 
 console.log(`test-tts-segments: ${passed} passed`);
