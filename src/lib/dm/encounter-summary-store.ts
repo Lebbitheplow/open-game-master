@@ -4,6 +4,7 @@
 // a fight.
 
 import { setEncounterSummary, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { listMessageTimesSince } from "@/lib/db/messages";
 import { listNpcs } from "@/lib/db/npcs";
 import { listRollsSince } from "@/lib/db/rolls";
 import { listAuditSince } from "@/lib/db/sheet-audit";
@@ -33,7 +34,8 @@ export function recordEncounterSummary(
 ): void {
   try {
     const endedAt = new Date().toISOString();
-    const rolls: SummaryRoll[] = listRollsSince(campaignId, encounter.createdAt).map((roll) => ({
+    const rolled = listRollsSince(campaignId, encounter.createdAt);
+    const rolls: SummaryRoll[] = rolled.map((roll) => ({
       characterId: roll.characterId,
       attacker: roll.attacker,
       kind: roll.kind,
@@ -52,6 +54,7 @@ export function recordEncounterSummary(
       rounds: encounter.round,
       startedAt: encounter.createdAt,
       endedAt,
+      moments: [...listMessageTimesSince(campaignId, encounter.createdAt), ...rolled.map((roll) => roll.createdAt)],
       enemies,
       // One the fight went on without has no line on its card (issue 740),
       // and still has a sheet, so a roll of theirs during it does not read as

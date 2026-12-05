@@ -214,6 +214,15 @@ export function listMessagesInSeqRange(
   return rows.map(mapMessage);
 }
 
+// When each line since a moment was written, ascending: the table's activity
+// over a span (a fight's time at the table, encounter-summary-store.ts).
+export function listMessageTimesSince(campaignId: string, sinceIso: string): string[] {
+  const rows = getDatabase()
+    .prepare(`SELECT created_at AS createdAt FROM campaign_messages WHERE campaign_id = ? AND created_at >= ? ORDER BY created_at ASC`)
+    .all(campaignId, sinceIso) as Array<{ createdAt: string }>;
+  return rows.map((row) => row.createdAt);
+}
+
 // How many messages exist at or below a seq (compaction watermark resets).
 export function countMessagesUpToSeq(campaignId: string, seq: number): number {
   const row = getDatabase()

@@ -5,7 +5,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { computeEncounterSummary, describeEncounterSummary, fightGameTime, fightGameTimeWords, fightTableTime } = await import("../src/lib/dm/encounter-summary.ts");
+const { computeEncounterSummary, describeEncounterSummary, fightGameTime, fightGameTimeWords, fightTableTime, tableSeconds } = await import("../src/lib/dm/encounter-summary.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 // The words are the dictionary's; the tests read them in English, the source.
 const t = (key, vars) => translate("en", key, vars);
@@ -87,6 +87,36 @@ test("the real time reads as time at the table", () => {
   assert.equal(fightTableTime(t, 750), "13 minutes at the table");
   assert.equal(fightTableTime(t, 20), "1 minute at the table");
   assert.equal(fightTableTime(t, 0), "");
+});
+
+// Issue 1222: a fight begun one evening, left open when the app closed and
+// when the session ended, and won nine days later read "14098 minutes at the
+// table". The quiet stretches between sessions count only as long as a
+// table's wait can run.
+test("time at the table counts the fight's play, not the days it sat open between sessions", () => {
+  const moments = [
+    "2026-11-25T02:52:00.000Z",
+    "2026-11-25T02:55:00.000Z",
+    // The app closed; the next session's first line, three days later.
+    "2026-11-28T01:31:15.000Z",
+    // The session ended there; the next starts a week on.
+    "2026-12-04T21:30:00.000Z",
+    "2026-12-04T21:41:35.000Z",
+    "2026-12-04T21:43:56.000Z",
+  ];
+  const span = { startedAt: "2026-11-25T02:50:50.000Z", endedAt: "2026-12-04T21:50:00.000Z" };
+  const seconds = tableSeconds(span.startedAt, span.endedAt, moments);
+  // 70 s + 3 min, then two quiet stretches held to 15 min each, then 11 min
+  // 35 s, 2 min 21 s and the closing 6 min 4 s.
+  assert.equal(seconds, 70 + 180 + 900 + 900 + 695 + 141 + 364);
+  assert.equal(fightTableTime(t, seconds), "54 minutes at the table");
+  const card = computeEncounterSummary({ outcome: "victory", rounds: 3, ...span, moments, enemies: [], sheets: [], rolls: [], audits: [] });
+  assert.equal(card.seconds, seconds);
+  // A fight played straight through counts every minute of it.
+  assert.equal(tableSeconds("2026-09-13T10:00:00.000Z", "2026-09-13T10:12:30.000Z", ["2026-09-13T10:06:00.000Z"]), 750);
+  // Moments outside the fight's span, out of order or unreadable change nothing.
+  assert.equal(tableSeconds("2026-09-13T10:00:00.000Z", "2026-09-13T10:12:30.000Z", ["2026-09-13T11:00:00.000Z", "nonsense", "2026-09-13T10:06:00.000Z", "2026-09-13T09:00:00.000Z"]), 750);
+  assert.equal(tableSeconds("2026-09-13T10:00:00.000Z", "2026-09-13T09:00:00.000Z"), 0);
 });
 
 test("the fight card shows game time on its tile and the real minutes as time at the table", () => {

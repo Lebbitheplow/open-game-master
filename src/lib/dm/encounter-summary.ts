@@ -68,11 +68,44 @@ export function absentFighters(
   return [...names].map(([id, name]) => ({ id, name }));
 }
 
+// The longest stretch with nothing said or rolled that still counts whole
+// toward a fight's time at the table: the longest a table that waits for
+// everyone holds a beat (game-settings.ts waitForTableSeconds). A longer one
+// is the table away (a session ended mid-fight, the app closed overnight)
+// and counts only this much.
+const TABLE_IDLE_CAP_SECONDS = 15 * 60;
+
+// The real time a fight took at the table: from its start to its end, each
+// quiet stretch between two moments something was said or rolled counted up
+// to TABLE_IDLE_CAP_SECONDS. The span's own two ends were all it read, so a
+// fight left open from one session to the next counted the week between:
+// "14098 minutes at the table" (issue 1222).
+export function tableSeconds(startedAt: string, endedAt: string, moments: readonly string[] = []): number {
+  const start = Date.parse(startedAt);
+  const end = Date.parse(endedAt);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    return 0;
+  }
+  const marks = [
+    start,
+    ...moments.map((moment) => Date.parse(moment)).filter((at) => Number.isFinite(at) && at > start && at < end).sort((a, b) => a - b),
+    end,
+  ];
+  let total = 0;
+  for (let index = 1; index < marks.length; index += 1) {
+    total += Math.min(marks[index] - marks[index - 1], TABLE_IDLE_CAP_SECONDS * 1000);
+  }
+  return Math.round(total / 1000);
+}
+
 export function computeEncounterSummary(input: {
   outcome: string;
   rounds: number;
   startedAt: string;
   endedAt: string;
+  // When something was said or rolled during the fight, for its time at the
+  // table (tableSeconds).
+  moments?: readonly string[];
   // Hit points where the fight's own are known: what the enemies lost is the
   // least the party's side dealt, whichever tool landed it.
   enemies: Array<{ status: string; maxHp?: number; currentHp?: number; conditions?: string[]; conditionMeta?: ConditionMetaMap }>;
@@ -141,7 +174,7 @@ export function computeEncounterSummary(input: {
     0,
   );
   totals.dealt = Math.max(totals.dealt, lost);
-  const seconds = Math.max(0, Math.round((Date.parse(input.endedAt) - Date.parse(input.startedAt)) / 1000)) || 0;
+  const seconds = tableSeconds(input.startedAt, input.endedAt, input.moments);
   return {
     outcome: input.outcome,
     rounds: Math.max(1, input.rounds),
