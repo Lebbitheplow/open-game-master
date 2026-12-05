@@ -383,4 +383,26 @@ await test("a lent hero's gear is used by its holder, never given away on their 
   assert.equal(sword(), 1);
 });
 
+// The rolls go to the holder (createPendingRoll), so the features spent on
+// them follow: before, a lent hero's Inspiration was nobody's to spend, the
+// roll the holder's and the sheet's check its own player's.
+await test("the holder spends the lent hero's Inspiration on the roll asked of them", async () => {
+  const { world, kara, tom, sam } = await table();
+  world.patch(kara.id, { resources: { inspiration: { used: 0, max: 1 } } });
+  lendCharacter(world.campaign(), kara.id, tom.id);
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  const roll = createPendingRoll({ campaignId: world.campaignId, turnId: turn.id, toolCallId: null, userId: sam.id, characterId: kara.id, kind: "skill_check", detail: "stealth", expression: "1d20+2", advantage: "none", dc: 12, reason: "" });
+  assert.equal(roll.userId, tom.id);
+  const { POST } = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/inspiration");
+  const inspire = async (user) => {
+    world.signIn(user);
+    const response = await POST(new Request("http://test/", { method: "POST" }), { params: Promise.resolve({ campaignId: world.campaignId, pendingRollId: roll.id }) });
+    return { status: response.status, body: await response.json() };
+  };
+  assert.equal((await inspire(sam)).status, 403, "her own player is not the one rolling now");
+  const spent = await inspire(tom);
+  assert.equal(spent.status, 200, JSON.stringify(spent.body));
+  assert.equal(getPendingRoll(roll.id).advantage, "advantage");
+});
+
 await finish();

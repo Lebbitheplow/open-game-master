@@ -8,6 +8,7 @@ import { inspiredRoll } from "@/lib/dm/pending-inspiration";
 import { spendInspirationCounter } from "@/lib/dm/roll-riders";
 import { publishPersisted } from "@/lib/events";
 import { requestT } from "@/lib/request-locale";
+import { playerIdOf } from "@/lib/lent-character-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,7 +50,9 @@ export async function POST(
     return Response.json({ error: t("The dice have already landed, so Inspiration can no longer give this roll advantage.") }, { status: 409 });
   }
   const sheet = pending.characterId ? getSheetById(pending.characterId) : null;
-  if (sheet && sheet.userId !== context.user.id) {
+  // Whoever plays the character now spends it: a player standing in for
+  // its own (issue 997), who is asked for its rolls, plays its Inspiration.
+  if (sheet && playerIdOf(sheet) !== context.user.id) {
     return Response.json({ error: t("Only the character's own player spends their Inspiration.") }, { status: 403 });
   }
 
