@@ -290,7 +290,7 @@ const says = (locale, sentence, vars) => translate(locale, sentence, vars);
 assert.equal(says("fr", "{source}: {target}", { source: "X", target: "Y" }), "X : Y");
 assert.equal(says("fr", "{thing}: {owner}'s hit", { thing: "X", owner: "Y" }), "X : le coup de Y");
 assert.equal(says("fr", "{thing}: {owner}'s hit on {target}", { thing: "X", owner: "Y", target: "Z" }), "X : le coup de Y sur Z");
-assert.equal(says("fr", "{source}: the critical's dice", { source: "X" }), "X : les dés du critique");
+assert.equal(says("fr", "{source}: the critical's dice", { source: "X" }), "X : les dés du coup critique");
 assert.equal(says("fr", "{source} backlash", { source: "X" }), "contrecoup de X");
 assert.equal(says("fr", "{source} ends", { source: "X" }), "fin de X");
 assert.equal(says("fr", "the turn ends inside {source}", { source: "X" }), "le tour s’achève à l’intérieur de X");
@@ -779,7 +779,7 @@ await test("Violent Attraction on a character's hit and on a creature's (pc_atta
   }
 });
 
-await test("the dice a hit made into a critical rolls again (enemy_attack hits an ally, use_reaction Runic Shield rolls the d20 again on a 20): \"Club: the critical's dice (Runic Shield)\", the creature's attack by its name and the feature after it in brackets, the creature's roll on the sheet of the character struck, which a French table reads \"Gourdin : les dés du critique (Runic Shield)\"", async () => {
+await test("the dice a hit made into a critical rolls again (enemy_attack hits an ally, use_reaction Runic Shield rolls the d20 again on a 20): \"Club: the critical's dice (Runic Shield)\", the creature's attack by its name and the feature after it in brackets, the creature's roll on the sheet of the character struck, which a French table reads \"Gourdin : les dés du coup critique (Runic Shield)\"", async () => {
   const { world, kit, heroes: [kara, borin], foes: { Goblin: goblin } } = await table([hero("Kara", "fighter", "Rune Knight", 20, { abilities: scores(16) }), fighter("Borin")], [{ name: "Goblin" }]);
   kit.place(kara.id, 5, 5);
   kit.place(borin.id, 5, 7);
@@ -793,7 +793,7 @@ await test("the dice a hit made into a critical rolls again (enemy_attack hits a
     sheet: borin,
     by: asEnemy(goblin),
     turn: out.turnId,
-    french: "Gourdin : les dés du critique (Runic Shield)",
+    french: "Gourdin : les dés du coup critique (Runic Shield)",
   });
 });
 

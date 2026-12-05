@@ -289,7 +289,7 @@ await test("the long rests a use stays gone (use_resource Limited Wish): the d4 
     parts: die({ say: "rests_until_returns", from: feature("Limited Wish"), dice: "1d4" }),
     sheet: nyx,
     french: "Limited Wish : repos longs avant son retour (1d4)",
-    spanish: "Limited Wish: descansos largos hasta que vuelve (1d4)",
+    spanish: "Limited Wish: descansos largos hasta que vuelva (1d4)",
     german: "Limited Wish: lange Rasten bis zur Rückkehr (1d4)",
   });
 });
@@ -504,8 +504,8 @@ await test("a feast's hit point maximum (cast_buff Heroes' Feast over one diner)
     parts: die({ say: "hp_maximum", from: spell("heroes feast", "Heroes' Feast"), of: asSheet(brakk) }),
     sheet: fenn,
     french: "Festin des héros : maximum de points de vie de Brakk",
-    spanish: "Heroes' Feast: puntos de golpe máximos de Brakk",
-    german: "Heroes' Feast: maximale Trefferpunkte von Brakk",
+    spanish: "Heroes' Feast: máximo de puntos de golpe de Brakk",
+    german: "Heroes' Feast: Trefferpunktemaximum von Brakk",
   });
 });
 

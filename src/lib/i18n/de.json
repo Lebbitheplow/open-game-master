@@ -11225,7 +11225,7 @@
     "{source} (temporary HP) ({dice})": "{source} (temporäre TP) ({dice})",
     "{source} (temporary HP) on {target} ({dice})": "{source} (temporäre TP) auf {target} ({dice})",
     "{source}: long rests until it returns ({dice})": "{source}: lange Rasten bis zur Rückkehr ({dice})",
-    "{thing}: {owner}'s hit point maximum": "{thing}: maximale Trefferpunkte von {owner}",
+    "{thing}: {owner}'s hit point maximum": "{thing}: Trefferpunktemaximum von {owner}",
     "{thing}: {owner} regains": "{thing}: {owner} gewinnt zurück",
     "{thing}: {owner}'s hit points regained": "{thing}: von {owner} zurückgewonnene Trefferpunkte",
     "{thing}: hit points {owner} wakes with ({dice})": "{thing}: Trefferpunkte, mit denen {owner} erwacht ({dice})",
