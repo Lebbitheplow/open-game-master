@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
 import { register } from "node:module";
 
 register("./lib/register-routes.mjs", import.meta.url);
@@ -77,7 +78,7 @@ for (const file of ["fr.json", "es.json", "de.json"]) {
       else if (/\.tsx?$/.test(entry.name)) sources.push(full);
     }
   };
-  walk(new URL("../src", import.meta.url).pathname);
+  walk(path.join(import.meta.dirname, "..", "src"));
   const handed = /\b(?:t|tr|say|translate)\(\s*["'`][a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]/;
   const built = /(context:\s*)?`([a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]*)\$\{/g;
   const found = [];
