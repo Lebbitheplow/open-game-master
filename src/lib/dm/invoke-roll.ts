@@ -70,6 +70,7 @@ import { badArguments, invalidArguments, toolError, type ToolResult } from "@/li
 import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
+import { rollPetCheck } from "@/lib/dm/pet-check-roll";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -151,8 +152,9 @@ export function handleRequestRoll(
     args = { ...args, advantage: claim.requested };
   }
   const sheet = resolveSheetRef(args.characterId, sheets, sheetsById);
-  // The dead roll nothing: not a check, not a save, not initiative.
-  if (sheet) {
+  // The dead roll nothing: not a check, not a save, not initiative. A pet's
+  // check is the pet's roll, its owner only named in characterId.
+  if (sheet && !args.petName) {
     const fresh = getSheetById(sheet.id) ?? sheet;
     if (fresh.deathSaves?.dead) {
       return {
@@ -164,7 +166,7 @@ export function handleRequestRoll(
   // A roll to sway someone answers an attempt, and a player who only asked
   // a question or listened made none (src/lib/dm/player-word.ts swayUnasked).
   if (sheet && args.kind === "skill_check" && swaySkill(args.skill)) {
-    const unasked = swayUnasked(campaignId, turn, sheet);
+    const unasked = swayUnasked(campaignId, turn, sheet, args.skill);
     if (unasked) {
       return unasked;
     }
@@ -172,7 +174,7 @@ export function handleRequestRoll(
   // So does a deed's check (a climb, a sneak) when no one at the table chose
   // one, only asked (issue 1189, player-word.ts deedUnasked).
   if (sheet && deedCheck(args)) {
-    const unasked = deedUnasked(campaignId, turn, [sheet]);
+    const unasked = deedUnasked(campaignId, turn, [sheet], args.skill);
     if (unasked) {
       return unasked;
     }
@@ -185,6 +187,11 @@ export function handleRequestRoll(
     if (unasked) {
       return unasked;
     }
+  }
+  // A pet's own check (issue 1219): its owner in characterId, held to the
+  // owner's player's words above as the owner's own check would be.
+  if (args.petName) {
+    return sheet ? rollPetCheck(campaign, turn, getSheetById(sheet.id) ?? sheet, args) : toolError(unknownSheetRef("characterId", args.characterId, sheets, "A pet's check names its owner in characterId and the pet in petName. Nothing was rolled."));
   }
   // A contest is the character's check against the creature, and the server
   // rolls the creature's side. A call that named the creature in characterId,

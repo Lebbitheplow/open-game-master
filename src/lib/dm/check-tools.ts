@@ -251,9 +251,9 @@ export function handleGroupCheck(
   // spell (issue 1214, companion-question.ts).
   const unasked =
     (swaySkill(args.skill)
-      ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet)).find(Boolean)
+      ? targets.map((sheet) => swayUnasked(campaign.id, turn, sheet, args.skill)).find(Boolean)
       : deedCheck({ kind, skill: args.skill, ability: args.ability })
-        ? deedUnasked(campaign.id, turn, targets)
+        ? deedUnasked(campaign.id, turn, targets, args.skill)
         : null) ?? targets.map((sheet) => companionCheckRefusal(campaign, turn.id, getSheetById(sheet.id) ?? sheet)).find(Boolean);
   if (unasked) {
     return unasked;

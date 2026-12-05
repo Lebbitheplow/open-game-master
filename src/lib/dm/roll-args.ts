@@ -95,6 +95,9 @@ export const rollArgsSchema = z.object({
   againstEnemyId: z.string().max(80).optional(),
   againstMonster: z.string().max(80).optional(),
   contestSkill: z.string().max(40).optional(),
+  // A pet's own check, with its owner in characterId (pet-check-roll.ts):
+  // a familiar's or a companion's Perception, rolled from its block.
+  petName: z.string().trim().max(60).optional(),
 }).transform((args) => {
   // Fold a difficulty tier down into a concrete dc so every downstream
   // consumer (success computation, result text) sees one number. An explicit

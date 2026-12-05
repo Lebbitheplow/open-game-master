@@ -1781,6 +1781,10 @@ export const requestRollTool = {
           description:
             "The creature's contest skill ('athletics'), when not the usual pairing.",
         },
+        petName: {
+          type: "string",
+          description: "A pet's own check; characterId is its owner.",
+        },
       },
       required: ["kind"],
     },
@@ -1835,7 +1839,7 @@ const layoutProperties = {
   layoutDescription: {
     type: "string",
     description:
-      "Physical layout: rooms, exits, landmarks, spatial relationships. 2-5 sentences.",
+      "Floor plan from above: rooms, exits, landmarks, where each lies. 2-5 sentences.",
   },
   connections: {
     type: "array",

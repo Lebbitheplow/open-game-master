@@ -294,6 +294,53 @@ await test("A group's roll to sway is held to a question as request_roll's is.",
   assert.equal(refusal(await group({ skill: "persuasion", characterIds: [kara.id, brom.id] })), REFUSAL("Kara"));
 });
 
+// ---- a question that asks for the check is a request (issue 1219) ----
+// A player asked for Stealth before going on; the question was held to be
+// only a question, the roll was refused, and the AI told the sneaking with
+// no dice. A question that names the check's own skill or asks to roll asks
+// for the roll, in any of the server's languages.
+
+const rollsFor = async (call, label) => {
+  world.dice(13);
+  const out = await call();
+  world.clearDice();
+  resolved(out);
+  return label;
+};
+
+for (const [line, name] of [
+  ["Can I make a Stealth check before we go on?", "stealth"],
+  ["Could I roll to climb it?", "athletics"],
+  ["Can I use Acrobatics to cross the beam?", "acrobatics"],
+  ["Can I roll Persuasion on Tamsin?", "persuasion"],
+  ["Kann ich auf Heimlichkeit würfeln?", "stealth"],
+  ["Darf ich eine Athletikprobe machen?", "athletics"],
+  ["Je peux faire un jet de Discrétion ?", "stealth"],
+  ["¿Puedo hacer una tirada de Sigilo?", "stealth"],
+  ["¿Puedo usar Persuasión con Tamsin?", "persuasion"],
+]) {
+  await test(`A question that asks for the check rolls it: ${line}`, async () => {
+    scene([line]);
+    await rollsFor(() => skill(name), name);
+  });
+}
+
+await test("A question that asks for the check by name rolls it through group_check and social_check too.", async () => {
+  scene(["Can we all make a Stealth check to slip past?"]);
+  await rollsFor(() => group({ skill: "stealth" }));
+  scene(["Can I make a Persuasion check on Tamsin?"]);
+  await rollsFor(() => persuade("Tamsin"));
+});
+
+await test("A question that names another check asks for that one only: a Perception question still refuses Athletics, and \"How do we get up there?\" still refuses the climb.", async () => {
+  scene(["Can I make a Perception check?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  scene(["Is there any medicine in the cart?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  scene(["How do we get up there?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+});
+
 // ---- a line in a language's own quotation marks is speech ----
 
 await test("The narrator reads a line in „…“ or «…» as speech, never as an attempt.", async () => {

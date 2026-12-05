@@ -93,10 +93,21 @@ export function typedStyle(settings: ArtSettings, kind: "map" | "scene"): string
 // labels should read, so a map came back with invented or garbled names.
 // The map panel shows the place's name as text already, so the picture
 // carries none. This asks, it cannot guarantee: a model may still letter.
-export const MAP_NEGATIVE = "letters, words, labels, captions, legend, numbers";
+// A map is a plan seen from straight above (issue 1219): "top-down game map"
+// alone gave way to a layout that told of height ("a stair drops", "a
+// lantern hangs above", "a view of three sluice gates"), and the picture came
+// back as a three-quarter or front view, gates standing against a back wall
+// instead of across the channel. The prompt leads with the camera, in plain
+// words rather than negated ones (a negated noun in the positive prompt is
+// one an SDXL model paints), and the views to leave out go in the negative,
+// which ComfyUI's models read and the agent program is told as "Leave out".
+export const MAP_NEGATIVE =
+  "letters, words, labels, captions, legend, numbers, isometric view, perspective, three-quarter view, side view, front view, horizon, sky";
+
+export const MAP_VIEW = "top-down battle map seen from directly above, flat 2D floor plan, orthographic overhead view";
 
 export function locationMapPrompt(style: string, place: { name: string; layout: string }): string {
-  return ["top-down game map", style, "clear pathways", "no text or lettering", place.name, place.layout]
+  return [MAP_VIEW, style, "clear pathways", "no text or lettering", place.name, place.layout]
     .map((part) => part.trim())
     .filter(Boolean)
     .join(", ");

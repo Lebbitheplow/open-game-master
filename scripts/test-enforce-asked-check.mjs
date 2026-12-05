@@ -1,0 +1,140 @@
+// A check a player asks for by name is rolled, never told in prose (issue
+// 1219). In solo play a player asked for Stealth, Perception and their wolf's
+// Perception before going on into a sluice vault; the narrator told what the
+// wolf noticed ("your wolf lifts its muzzle without a growl"), moved the
+// party, and rolled nothing.
+//   - a reply that tells a check the player asked for, with no die rolled and
+//     no check's tool called this turn, is held back, and the model is sent
+//     once to roll it and narrate from the result;
+//   - a turn that rolled, a line that asks for no check, and a character the
+//     AI plays are left alone;
+//   - what asks for dice is read in each language the server plays in, and an
+//     English "roll" or "probe" that asks for nothing ("I roll under the
+//     table") is not an ask.
+// A pet's own check (request_roll petName) is held by test-enforce-pets.mjs,
+// and a question that asks for the check by name by
+// test-enforce-question-no-roll.mjs.
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { suite } from "./lib/enforce-harness.mjs";
+import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
+
+const { test, finish } = suite("test-enforce-asked-check");
+const world = await openWorld({ gameSettings: { ttsEnabled: false } });
+const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+const { asksForDice, askedCheckPrompt, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
+
+const wren = world.addHero({ name: "Wren", class: "ranger", level: 3, abilities: { wis: 14, dex: 14 } });
+
+const model = await fakeModel();
+model.pointAt(world);
+
+const rolled = () => listRecentRolls(world.campaignId, 500).length;
+const perception = () => call("request_roll", { kind: "skill_check", skill: "perception", characterId: wren.id, dc: 12, reason: "listening at the sluice" });
+const lastUser = (index) => model.requests[index]?.messages.at(-1)?.content ?? "";
+
+// ---- the report ----
+
+await test("A reply that tells a Perception check the player asked for, with no roll, is held back and sent once to roll it; the table reads the telling that follows the dice.", async () => {
+  const told = "Nothing stirs below; the water runs on undisturbed.";
+  model.script([
+    reply({ text: told }),
+    reply({ calls: [perception()] }),
+    reply({ text: "You hold still and listen. Somewhere below, a gate groans on its chain." }),
+  ]);
+  model.claims([]);
+  const before = rolled();
+  world.dice(15);
+  const dm = await model.turn(world, "Before we go down, can I make a Perception check?", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 3, "the model was not sent back to roll");
+  assert.equal(lastUser(1), askedCheckPrompt([{ characterId: wren.id, name: "Wren", quote: "Before we go down, can I make a Perception check?" }]));
+  assert.equal(rolled() - before, 1, "the check was not rolled");
+  assert.ok(dm?.content.includes("a gate groans"), `the telling after the dice is missing: ${dm?.content}`);
+  assert.ok(!dm?.content.includes(told), `the telling with no dice reached the table: ${dm?.content}`);
+});
+
+await test("The report's reply: the check told beside move_party is held back the same way, and the move it made stands.", async () => {
+  model.script([
+    reply({
+      text: "The vault is quiet; nothing urges you to stop, and you descend the iron stair.",
+      calls: [call("move_party", { locationName: "Sluice Vault", layoutDescription: "A square stone chamber; an iron stair on the west wall leads down to a channel that runs north to south under three sluice gates.", visionClear: true })],
+    }),
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "stealth", characterId: wren.id, dc: 12 })] }),
+    reply({ text: "You ease down the stair without a sound." }),
+  ]);
+  model.claims([]);
+  const before = rolled();
+  world.dice(14);
+  await model.turn(world, "I'd like to roll Stealth before we go on.", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 3);
+  assert.match(lastUser(1), /^\[System\] Wren \("I'd like to roll Stealth before we go on\.", characterId=/);
+  assert.equal(rolled() - before, 1);
+});
+
+// ---- what stays as it was ----
+
+await test("A turn that rolled the check is not sent back.", async () => {
+  model.script([reply({ calls: [perception()] }), reply({ text: "You catch the drip of water and nothing more." })]);
+  model.claims([]);
+  world.dice(12);
+  await model.turn(world, "Can I make a Perception check?", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 2);
+});
+
+await test("A line that asks for no check is not sent back: the GM rules whether it needs dice.", async () => {
+  model.script([reply({ text: "You start down the stair." })]);
+  model.claims([]);
+  await model.turn(world, "We head down the stair.", wren.id, wren.userId);
+  assert.equal(model.served(), 1);
+});
+
+await test("A check's tool the turn called answers the ask, even refused, and so does any die the turn rolled.", () => {
+  const asked = [{ characterId: "c1", name: "Wren", lines: ["Can I make a Stealth check?"] }];
+  assert.equal(checksAskedUnrolled(asked, [], 0).length, 1);
+  for (const tool of ["request_roll", "group_check", "check_notice", "social_check", "take_action"]) {
+    assert.deepEqual(checksAskedUnrolled(asked, ["move_party", tool], 0), [], tool);
+  }
+  assert.deepEqual(checksAskedUnrolled(asked, ["move_party"], 1), []);
+});
+
+// ---- what asks for dice ----
+
+await test("What asks for dice, in each language the server plays in, and what does not.", () => {
+  for (const line of [
+    "Can I make a Stealth check before we go on?",
+    "I'd like to roll Perception.",
+    "Can my wolf make a Perception check?",
+    "Could I roll to climb it?",
+    "Can I roll for it?",
+    "I roll a d20.",
+    "Investigation check on the gates.",
+    "I make a Wisdom (Perception) check.",
+    "Can I make a Dex save?",
+    "Je peux faire un jet de Discrétion ?",
+    "¿Puedo hacer una tirada de Sigilo?",
+    "¿Puedo tirar Percepción?",
+    "Darf ich eine Athletikprobe machen?",
+    "Kann ich würfeln?",
+    "Wahrnehmungswurf, bitte.",
+  ]) {
+    assert.equal(asksForDice(line), true, line);
+  }
+  for (const line of [
+    "How do we get up there?",
+    "I roll under the table.",
+    "I roll to the side.",
+    "We roll the barrel down the ramp.",
+    "I probe the wall with my staff.",
+    "I check the door.",
+    "¿Puedo tirar de la cuerda?",
+    "Is there any medicine in the cart?",
+  ]) {
+    assert.equal(asksForDice(line), false, line);
+  }
+});
+
+model.close();
+await finish();
