@@ -264,7 +264,7 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
             onChange={(event) => void changeSkip(event.target.checked)}
             className="size-5 accent-amber-400 focus-visible:outline-2 focus-visible:outline-amber-300"
           />
-          {t("Don’t show this again")}
+          {t("Don't show this again")}
         </label>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setSeating(true)} className={cn(ui.btnPrimary, "min-w-0 flex-1 sm:flex-none")}>
