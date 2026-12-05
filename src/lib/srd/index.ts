@@ -46,11 +46,33 @@ export const SRD_SKILLS = skillsJson.skills as SrdSkill[];
 // A skill's name in the reader's language. The French names come from
 // Wizards of the Coast's official French SRD 5.1 (see skills.json's fr
 // field); a name the locale does not carry stays English.
+const SKILL_NAMES_DE = new Map(Object.entries({
+  acrobatics: "Akrobatik",
+  "animal handling": "Mit Tieren umgehen",
+  arcana: "Arkane Kunde",
+  athletics: "Athletik",
+  deception: "Täuschen",
+  history: "Geschichte",
+  insight: "Motiv erkennen",
+  intimidation: "Einschüchtern",
+  investigation: "Nachforschungen",
+  medicine: "Heilkunde",
+  nature: "Naturkunde",
+  perception: "Wahrnehmung",
+  performance: "Auftreten",
+  persuasion: "Überzeugen",
+  religion: "Religion",
+  "sleight of hand": "Fingerfertigkeit",
+  stealth: "Heimlichkeit",
+  survival: "Überlebenskunst",
+}));
+
 export function skillLabel(skillId: string, locale: "en" | "fr" | "es" | "de"): string {
   const skill = SRD_SKILLS.find((entry) => entry.id === skillId.trim().toLowerCase());
   if (!skill) {
     return skillId;
   }
+  if (locale === "de") return SKILL_NAMES_DE.get(skill.name.toLowerCase()) ?? skill.name;
   return locale === "fr" && skill.fr ? skill.fr : skill.name;
 }
 export const SRD_CLASSES = classesJson.classes as SrdClass[];
