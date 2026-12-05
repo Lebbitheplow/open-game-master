@@ -46,7 +46,8 @@ import {
   spellFactsFor,
   subclassIsOffered,
 } from "@/lib/characters/catalog";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { dieParts, dieSaid } from "@/lib/roll-parts";
 import { buildLevelUp } from "@/lib/srd/level-up";
 import { freeCantripCount } from "@/lib/srd/free-cantrips";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -669,16 +670,10 @@ export async function PATCH(
       subclassExtras: subclassExtrasFor(owner),
       // Under hpMethod "rolled" the hit die is a roll the table sees, as
       // every roll the server makes is (PR #61): a dice card on the record.
-      rollDie: (sides) =>
-        rollCard(
-          context.campaign,
-          null,
-          sheet.id,
-          "custom",
-          `level ${parsed.data.level}: hit die d${sides}`,
-          `1d${sides}`,
-          null,
-        ).total,
+      rollDie: (sides) => {
+        const die = `d${sides}`;
+        return wordedCard(context.campaign, null, sheet.id, "custom", dieParts(dieSaid("level_hit_die", { at: parsed.data.level, dice: die })), `1${die}`, null).total;
+      },
     });
     if ("error" in built) {
       return Response.json({ error: built.error }, { status: built.status ?? 400 });

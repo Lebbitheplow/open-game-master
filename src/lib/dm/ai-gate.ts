@@ -21,15 +21,14 @@ import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { payOnTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
-import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
+import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
 import { lentGearHeld } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor } from "@/lib/content";
-import { rollAgainst } from "@/lib/roll-labels";
-import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
+import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
 import { canonicalCondition } from "@/lib/dm/set-condition";
@@ -49,7 +48,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
-import { conditionUsed, foeTarget, keptTarget, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
+import { conditionUsed, effectUsed, featureParts, foeTarget, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
@@ -276,22 +275,23 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     }
     const sheet = ctx.sheetsById.get(targetId);
     const said = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-    // Whom it lands on, as the card says it: a pet by its own name, and a
-    // creature by the name the table may read now (a hidden one stays so).
     const foe = sheet ? null : getEnemy(targetId);
-    const whom = said(args.petName) || sheet?.name || (foe ? shownName(foe.encounterId, foe.id, foe.displayName) : "the target");
-    // The same, as a damage roll's target: a creature kept off the board is
-    // "someone unseen" on the roll's own row, as its words have always had it.
+    // Whom it lands on, as a roll's target: a creature kept off the board is
+    // "someone unseen" on the roll's own row, as its damage's words have
+    // always had it. Healing's wrote the same words with a capital ("Healing
+    // vs Someone unseen"), and reads as damage does now.
     const onto: RollTarget = said(args.petName) ? keptTarget("pet", { name: said(args.petName) }) : sheet ? sheetTarget(sheet) : foe ? (hiddenNow(foe.encounterId).has(foe.id) ? unseenTarget() : foeTarget(foe)) : unnamedTarget();
     // The model's own dice for harm with no creature behind it: the roll of
     // the spell it is, else of the words it gave for it, else the GM's own
     // dice. The hit's record is built from the same two arguments
     // (mutations.ts apply_damage). Whoever it lands on is its target.
-    // Healing is no attack and no damage: it names no roller.
+    // Healing is no attack and no damage: it names no roller. It is said by
+    // the words the model gave for it, shown as written, or is the engine's
+    // own "Healing" where it gave none.
     const rolled =
       what === "damage"
         ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, targets: [onto] }, thrownSaid("plain", dice, { type: said(args.type) }))
-        : rollCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", rollAgainst(said(args.reason).slice(0, 60) || "Healing", whom), dice, null);
+        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", featureParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
     // Dice the gate rolls are no roll the model asked for with request_roll:
     // the call let through below applies them, and the same total sent bare
     // afterwards finds nothing to pay for it.
