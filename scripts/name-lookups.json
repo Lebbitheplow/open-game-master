@@ -2366,7 +2366,7 @@
     "lib/dm/speech.ts#partial": [
       [
         "pattern",
-        18,
+        19,
         "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
       ],
       [
@@ -3104,7 +3104,7 @@
     "lib/tts-render.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/tts-roster.ts#partial": [["key",7,"ODM's own roster keys"]],
     "lib/tts-segments.ts#keyed": [["identity",2,"a voice by textKey of the speaker's name or its base creature"]],
-    "lib/tts-segments.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"segments located in the text they were cut from"]],
+    "lib/tts-segments.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"segments located in the text they were cut from"]],
     "lib/tts-voices.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/tts.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/tts.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
