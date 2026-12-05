@@ -44,7 +44,14 @@
       "higher_level": "The initial thunder damage appears when you reach 5th level (1d8), and increases when you reach 11th level (2d8) and 17th level (3d8). The damage for moving increases when you reach 5th level (2d8), 11th level (3d8), and 17th level (4d8).",
       "mech": {
         "resolution": "attack",
-        "note": "A melee WEAPON attack: resolve with pc_attack and the caster's weapon. On a hit the target takes 1d8 thunder (cantrip scaling) if it willingly moves before the caster's next turn."
+        "weapon": {
+          "reach": "melee",
+          "extra": {
+            "type": "thunder",
+            "tiers": [[5, "1d8"], [11, "2d8"], [17, "3d8"]]
+          }
+        },
+        "note": "On a hit, if the target willingly moves 5 feet or more before the caster's next turn starts, it takes 1d8 thunder (2d8 from 5th level, 3d8 from 11th, 4d8 from 17th) by apply_damage, and the spell ends."
       }
     },
     {
@@ -102,7 +109,14 @@
       "higher_level": "The melee attack deals extra fire damage when you reach 5th level (1d8), 11th level (2d8), and 17th level (3d8), and the fire that leaps to the second creature increases by the same amount.",
       "mech": {
         "resolution": "attack",
-        "note": "A melee WEAPON attack via pc_attack. On a hit, a second creature within 5 feet takes fire damage equal to the spellcasting modifier (apply_damage on it)."
+        "weapon": {
+          "reach": "melee",
+          "extra": {
+            "type": "fire",
+            "tiers": [[5, "1d8"], [11, "2d8"], [17, "3d8"]]
+          }
+        },
+        "note": "On a hit, fire leaps to a second creature within 5 feet of the target: fire damage equal to the spellcasting modifier (plus 1d8 from 5th level, 2d8 from 11th, 3d8 from 17th) by apply_damage."
       }
     },
     {

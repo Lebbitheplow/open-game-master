@@ -270,11 +270,14 @@
         }
       },
       "expect": {
-        "source": "missing",
-        "mechanics": null,
-        "unread": [
-          "weapon attack"
-        ]
+        "source": "parsed",
+        "mechanics": {
+          "resolution": "attack",
+          "weapon": {
+            "reach": "melee"
+          }
+        },
+        "unread": []
       }
     },
     {
@@ -351,7 +354,7 @@
     },
     {
       "id": "spell:dmag/biting-arrow",
-      "why": "a weapon-attack spell whose own cold damage only comes on a reaction: left to the GM",
+      "why": "a weapon-attack spell: the weapon's own attack (issue 1224); its cold damage only comes on a reaction, left to the GM",
       "row": {
         "slug": "biting-arrow",
         "name": "Biting Arrow",
@@ -363,11 +366,15 @@
         }
       },
       "expect": {
-        "source": "missing",
-        "mechanics": null,
+        "source": "parsed",
+        "mechanics": {
+          "resolution": "attack",
+          "weapon": {
+            "reach": "ranged"
+          }
+        },
         "unread": [
-          "damage",
-          "weapon attack"
+          "damage type"
         ]
       }
     },

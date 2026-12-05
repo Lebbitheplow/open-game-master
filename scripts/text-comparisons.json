@@ -1141,6 +1141,7 @@
     "lib/battlemap/hand.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix (written by the builder)"]],
     "lib/battlemap/hand.ts#str-eq": [["key",2,"condition labels (engine vocabulary)"]],
     "lib/battlemap/hand.ts#str-includes": [["english-source",4,"reference: SRD weapon properties (fixed vocabulary of the SRD rows and the workshop's property picker)"]],
+    "lib/battlemap/hand-weapon-spell.ts#str-includes": [["key",1,"a weapon's property list (engine vocabulary)"]],
     "lib/battlemap/hand.ts#str-list": [["key",1,"natural weapon kinds passed to racialNaturalWeapon"]],
     "lib/battlemap/hand.ts#toLowerCase": [
       [
@@ -2847,7 +2848,7 @@
     "lib/srd/spell-duration.ts#str-key": [["table-language",2,"meaning reader: a spell's duration and its higher-level text parsed for rounds and scaling (pack rows, and a homebrew spell's free text; follow-up F)"]],
     "lib/srd/spell-duration.ts#toLowerCase": [["table-language",4,"meaning reader: a spell's duration and its higher-level text parsed for rounds and scaling (pack rows, and a homebrew spell's free text; follow-up F)"]],
     "lib/srd/spell-facts.ts#re-word": [["english-source",1,"a misprint in the pack's own SRD row (Legend Lore's incense), set right before it is read"],["table-language",11,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"],["key",1,"a content-pack row's flag value (\"yes\")"]],
-    "lib/srd/spell-facts.ts#str-eq": [["table-language",2,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"]],
+    "lib/srd/spell-facts.ts#str-eq": [["table-language",2,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"],["key",2,"a mechanics block's weapon reach (engine vocabulary)"]],
     "lib/srd/spell-facts.ts#str-key": [["table-language",1,"meaning reader: a spell's material line (content-pack rows, and homebrew spells' free text) parsed for its price"]],
     "lib/srd/spell-facts.ts#str-startsWith": [["table-language",4,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"]],
     "lib/srd/spell-facts.ts#toLowerCase": [["table-language",3,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"],["english-source",4,"reference: spell names, classes and schools compared whole"]],
@@ -3434,6 +3435,11 @@
     "lib/srd/spell-facts.ts#\\b": [["english-source",2,"a misprint in the pack's own SRD row (Legend Lore's incense), set right before it is read"],["table-language",10,"meaning reader: a spell's casting time, components, material, range and duration (content-pack rows, and homebrew spells' free text) parsed into facts"]],
     "lib/srd/spell-mechanics.ts#\\b": [["table-language",8,"meaning reader: a spell's description and duration (content-pack rows, and homebrew spells' free text) parsed for repeat saves, rounds, areas and self-damage"],["english-source",3,"Deep Magic's and Level Up's own phrasing of saves, halves, weapon attacks, areas and second damage types (content-pack spell text), read beside the SRD's"]],
     "lib/srd/spell-scaling.ts#\\b": [["table-language",21,"meaning reader: a spell's description and higher-level text (content-pack rows, and homebrew spells' free text) parsed for its dice, scaling, save, damage type, condition and attack"],["english-source",11,"Deep Magic's and Level Up's own phrasing of saves, halves, weapon attacks, areas and second damage types (content-pack spell text), read beside the SRD's"]],
+    "lib/srd/weapon-spell.ts#\\b": [["table-language",6,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for an attack the caster makes with their own weapon"]],
+    "lib/srd/weapon-spell.ts#toLowerCase": [["table-language",1,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for an attack the caster makes with their own weapon"]],
+    "lib/srd/weapon-spell.ts#re-word": [["table-language",3,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for an attack the caster makes with their own weapon"]],
+    "lib/srd/weapon-spell.ts#str-eq": [["key",2,"a weapon's kind and the spell's reach (engine vocabulary)"]],
+    "lib/srd/weapon-spell.ts#str-includes": [["key",1,"a weapon's property list (engine vocabulary)"]],
     "lib/srd/spell-scaling.ts#\\w": [["english-source",1,"Deep Magic's and Level Up's own phrasing of saves, halves, weapon attacks, areas and second damage types (content-pack spell text), read beside the SRD's"]],
     "lib/srd/subclass-tables.ts#\\b": [["table-language",3,"meaning reader: the level a feature is gained read from English ordinals in its text (content-pack archetypes and workshop subclasses)"],["english-source",6,"a content-pack subclass's printed spell table (its Level, Spells and affinity headers), the spell names cut from its cells in the catalog's capitals, and \"you learn the X cantrip\" in its features; a workshop subclass stores its spells and skips the parse"]],
     "lib/srd/subclass-tables.ts#[a-z]": [["english-source",4,"a content-pack subclass's printed spell table (its Level, Spells and affinity headers), the spell names cut from its cells in the catalog's capitals, and \"you learn the X cantrip\" in its features; a workshop subclass stores its spells and skips the parse"]],

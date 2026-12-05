@@ -22,6 +22,8 @@ import { COPPER_PER_GOLD, purseCopper } from "@/lib/srd/currency";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
+import { matchWeapon } from "@/lib/srd/weapons";
+import { weaponFitsSpell } from "@/lib/srd/weapon-spell";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { subclassFocus } from "@/lib/dm/ar-wbf-bard-casting-logic";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -262,6 +264,16 @@ export function focusProblem(sheet: Pick<CharacterSheet, "name" | "class" | "cla
     return null;
   }
   if (sheet.equipment.some((item) => hasItemTag(item, "component_pouch")) || subclassFocus(sheet) || holdsFeature(sheet, "Genie's Vessel")) {
+    return null;
+  }
+  // A spell cast through a weapon names that weapon as its material (Booming
+  // Blade's "a melee weapon worth at least 1 sp"): one carried is the
+  // component, and a swordsman with no pouch was refused it (issue 1224).
+  const through = facts.castThrough;
+  if (through && sheet.equipment.some((item) => {
+    const weapon = matchWeapon(item);
+    return weapon !== null && weaponFitsSpell(through, weapon);
+  })) {
     return null;
   }
   if (genre?.kind === "cyberdeck") {

@@ -148,6 +148,13 @@ export type SpellMech = {
   // A melee or ranged spell attack (Inflict Wounds is melee, Fire Bolt is
   // ranged): a melee one is made at touch reach.
   attack?: "melee" | "ranged";
+  // A spell cast through a weapon (Booming Blade, Green-Flame Blade): the
+  // casting is an attack with the caster's own weapon, its roll and its
+  // damage, not a spell attack. `reach` is whether it is a melee or a ranged
+  // weapon attack; `extra` is the damage the spell adds on a hit as its
+  // caster grows, [the caster level it starts at, its dice] ascending
+  // (src/lib/srd/weapon-spell.ts).
+  weapon?: { reach: "melee" | "ranged"; extra?: { type: string; tiers: Array<[number, string]> } };
   // Condition applied to the target on a failed save (or on a hit).
   condition?: SpellCondition;
   // The spell deals no damage, whatever dice its text mentions in passing
