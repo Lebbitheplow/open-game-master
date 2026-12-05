@@ -72,7 +72,7 @@ export function AttractionPicker({
               }
               className={CHIP}
             >
-              {locale === "fr" ? (CHOICE_LABELS_FR[choice.label] ?? choice.label) : choice.label}
+              {locale === "fr" ? (CHOICE_LABELS_FR[choice.label] ?? choice.label) : t(choice.label)}
             </button>
           );
         })}
