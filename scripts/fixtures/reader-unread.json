@@ -4,16 +4,16 @@
     "spell": {
       "entries": 1795,
       "hand-written": 462,
-      "parsed": 746,
-      "missing": 587,
-      "with unread": 208,
+      "parsed": 751,
+      "missing": 582,
+      "with unread": 206,
       "unread": {
         "buff": 155,
         "condition": 11,
-        "damage": 3,
+        "damage type": 3,
         "healing": 9,
         "save": 32,
-        "weapon attack": 9
+        "weapon attack": 4
       }
     },
     "monster": {

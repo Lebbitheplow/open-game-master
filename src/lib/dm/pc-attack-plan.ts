@@ -389,7 +389,7 @@ export function planPcAttack(input: {
   // that is not the Attack action's (a bonus, off-hand or Horde Breaker
   // attack) is paid for its own way.
   const optionRefused = (refused: ToolError): { refused: ToolError } => {
-    if ("retry" in refused && budget && kind !== "spell" && !grantedBonusAction && !args.offHand && !args.bonusAttack && !args.hordeBreaker) {
+    if ("retry" in refused && budget && kind !== "spell" && !built.weaponSpell && !grantedBonusAction && !args.offHand && !args.bonusAttack && !args.hordeBreaker) {
       const swing = spendAttack(budget, sheet.name, { unarmed: profile.weapon === "Unarmed strike" });
       if (!swing.ok) {
         return { refused: toolError(swing) };
@@ -625,7 +625,7 @@ export function planPcAttack(input: {
   // Strike's goes at a third creature, Dread Ambusher's deals 1d8 more
   // (src/lib/dm/turn-extra-attacks-logic.ts).
   const madeBefore = budget?.attacksMade ?? 0;
-  const actionSwing = Boolean(budget) && weaponAttack && !grantedBonusAction && !args.offHand && !args.bonusAttack && !args.hordeBreaker;
+  const actionSwing = Boolean(budget) && weaponAttack && !built.weaponSpell && !grantedBonusAction && !args.offHand && !args.bonusAttack && !args.hordeBreaker;
   const thirdOnly = actionSwing && budget ? distantStrikeRefusal(sheet, budget, encounter.round, madeBefore, attacksAllowedFor(sheet), enemy.displayName) : null;
   if (thirdOnly) {
     return { refused: { error: thirdOnly, refused: "rules" } };
@@ -644,6 +644,7 @@ export function planPcAttack(input: {
     grantedWholeAction: built.grantedWholeAction,
     grantedWithActivation: built.grantedWithActivation,
     grantedActivation: built.grantedActivation,
+    castSwing: Boolean(built.weaponSpell),
     bonusSwing: maneuver?.use === "bonus_swing" ? "Quick Toss" : undefined,
     encounterId: encounter.id,
     enemyId: enemy.id,

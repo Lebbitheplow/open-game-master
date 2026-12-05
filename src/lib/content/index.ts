@@ -19,6 +19,7 @@ import {
 } from "@/lib/srd/spell-facts";
 import { mechSpellDamage } from "@/lib/srd/spell-dice";
 import { bakedSpellMech } from "@/lib/content/baked-spells";
+import { weaponSpellReach } from "@/lib/srd/weapon-spell";
 import {
   authoredSpellRow,
   parseSpellMech,
@@ -844,7 +845,12 @@ export type ResolvedSpellMech = {
 function packSpellMech(entry: SpellEntry): SpellMech | null {
   const stored = entry.source === "open5e" && entry.documentSlug !== AUTHORED_DOCUMENT ? storedReading("spell", entry.slug) : null;
   if (stored && stored.source !== "hand-written") {
-    return stored.mechanics as SpellMech | null;
+    const mech = stored.mechanics as SpellMech | null;
+    // A pack read before weapon spells were stored nothing for Biting Arrow
+    // or Air Wave, and pc_attack rolled them as ranged spell attacks (issue
+    // 1224). A spell attack it did read stays as read.
+    const swing = mech?.attack || mech?.weapon ? null : weaponSpellReach(String(entry.data.desc ?? ""));
+    return swing ? { resolution: "attack", weapon: { reach: swing } } : mech;
   }
   return parseSpellMech({
     desc: String(entry.data.desc ?? ""),

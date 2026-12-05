@@ -37,6 +37,7 @@ import { HIT_ANSWER_COUNTERS } from "@/lib/dm/reaction-kinds";
 import { reactionSpending, TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 import { isMeleeSpellAttack } from "@/lib/srd/melee-spell";
+import { weaponSpellExtra } from "@/lib/srd/weapon-spell";
 import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, rangeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
 import { counterCost, counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
@@ -515,6 +516,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     level: fact.level,
     ...(fact.concentration ? { concentration: true } : {}),
     ...(asAttack && fact.level === 0 && cost === "action" ? { attackCantrip: true } : {}),
+    // Cast through a weapon: deriveHand gives it that weapon's swing
+    // (hand-weapon-spell.ts), as pc_attack swings it.
+    ...(mech.weapon ? { castThrough: { reach: mech.weapon.reach, extra: weaponSpellExtra(mech.weapon, sheet.level), range: facts?.range ?? null } } : {}),
     // A reaction spell (Shield, Hellish Rebuke) is played as a reaction:
     // use_reaction resolves it, off the caster's turn too.
     intent:

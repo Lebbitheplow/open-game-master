@@ -16,6 +16,7 @@
 import authoredSpellsJson from "@/lib/srd/authored-spells.json";
 import spellManifest from "@/lib/srd/manifest/spells.json";
 import { compareNames, textKey } from "@/lib/language/text-logic";
+import { weaponSpellReach } from "@/lib/srd/weapon-spell";
 
 // An action, a bonus action, a reaction, or a number of minutes.
 export type CastingTime = "action" | "bonus" | "reaction" | number;
@@ -48,6 +49,11 @@ export type SpellFacts = {
   // Other names the spell is printed under, lowercased.
   aliases: string[];
   homebrew: boolean;
+  // A spell cast through a weapon (Booming Blade, Biting Arrow): the kind of
+  // weapon it goes through, which is also its material component, so a
+  // carried weapon of that kind serves where a pouch or focus would
+  // (cast-materials.ts focusProblem). Absent for every other spell.
+  castThrough?: "melee" | "ranged";
   // A table's workshop copy: the published spell it runs as, whose area,
   // summons, reaction or transformation the engines lay for it (a renamed
   // Web, "Silkbind", still webs the board). Absent for everything else.
@@ -222,6 +228,10 @@ export function factsFromRow(row: SpellRowLike): SpellFacts {
       };
   const material = materialOf(data);
   const runsAs = row.homebrew && typeof data.runsAs === "string" && data.runsAs.trim() ? data.runsAs.trim() : "";
+  // A block that names the weapon (ODM's own Booming Blade, a workshop copy),
+  // else the words (Deep Magic's Biting Arrow).
+  const block = (data.mech ?? (authoredSpell(row.name) as { mech?: unknown } | null)?.mech) as { weapon?: { reach?: unknown } } | undefined;
+  const through = block?.weapon?.reach === "melee" || block?.weapon?.reach === "ranged" ? block.weapon.reach : weaponSpellReach(String(data.desc ?? ""));
   return {
     name: row.name,
     level: row.level,
@@ -236,6 +246,7 @@ export function factsFromRow(row: SpellRowLike): SpellFacts {
     classes: (row.classes ?? []).map((entry) => entry.trim().toLowerCase()).filter(Boolean),
     aliases: (row.aliases ?? []).map((entry) => entry.trim().toLowerCase()).filter(Boolean),
     homebrew: Boolean(row.homebrew),
+    ...(through ? { castThrough: through } : {}),
     ...(runsAs ? { runsAs } : {}),
   };
 }

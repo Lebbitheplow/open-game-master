@@ -119,6 +119,13 @@ export const spellMechSchema = z.object({
   // second 5d6 was radiant whatever the caster named.
   secondTypeChoice: words().optional(),
   attack: z.enum(["melee", "ranged"]).optional(),
+  // A copy of Booming Blade keeps the weapon it is cast through.
+  weapon: z
+    .object({
+      reach: z.enum(["melee", "ranged"]),
+      extra: z.object({ type: word(), tiers: z.array(z.tuple([int(1, 20), dice])).max(6) }).optional(),
+    })
+    .optional(),
   condition: z.object(conditionBase).optional(),
   noDamage: z.boolean().optional(),
   buff: z

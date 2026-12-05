@@ -58,6 +58,7 @@ import { paidByItem, runningItemSpell } from "@/lib/srd/item-cast-credit";
 import { scrollNumbers } from "@/lib/dm/consumables";
 import { itemCastOpen } from "@/lib/dm/item-casts";
 import { magicItemRiders } from "@/lib/srd/magic-items";
+import { weaponSpellSwing } from "@/lib/dm/pc-attack-weapon-spell";
 
 export type AttackKind = "weapon" | "spell" | "natural" | "granted";
 
@@ -87,6 +88,10 @@ export type BuiltAttack = {
   // The spell a granted attack comes from, when one does: a Globe of
   // Invulnerability or an Antimagic Field turns it as it turns the spell.
   grantedSpell: string | null;
+  // A spell cast through this weapon swing (Booming Blade): the casting
+  // spends its own action, not a swing of the Attack action
+  // (pc-attack-weapon-spell.ts).
+  weaponSpell?: string;
 };
 
 export function buildAttackProfile(
@@ -237,6 +242,21 @@ export function buildAttackProfile(
             error: `No spell called "${spellName}" is known. ${sheet.name}'s spells are ${spellList.join(", ") || "none"}: send the one meant, by the name on the sheet.`,
             retry: true,
           };
+    }
+    // Cast through a weapon (Booming Blade): the weapon's own attack with the
+    // spell's extra on a hit. It rolled as a spell attack with no weapon in
+    // it, and its Self range made it a ranged one (issue 1224).
+    const through = resolvedMech?.mech.weapon;
+    if (through) {
+      return weaponSpellSwing({
+        sheet,
+        spell: spellName,
+        weapon: through,
+        note: resolvedMech?.mech.note,
+        range: spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range,
+        named: args.weapon,
+        swing: (weapon) => buildAttackProfile(campaignId, sheet, { ...args, spell: undefined, damage: undefined, damageType: undefined, weapon }, target),
+      });
     }
     // The content pack knows what this spell rolls at this level, including
     // cantrip scaling the model routinely forgets. Its answer wins; the
