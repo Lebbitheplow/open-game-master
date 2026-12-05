@@ -25,6 +25,7 @@ import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
+import { lentGearHeld } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor } from "@/lib/content";
 import { rollAgainst } from "@/lib/roll-labels";
@@ -103,6 +104,12 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
   // sends them (the console's forms take dice too).
   if (ctx.turn.actor !== "ai") {
     return NUMBER_TOOLS.has(name) && typeof args.dice === "string" ? number(ctx, args, name === "heal" ? "healing" : "damage", targetOf(name, args)) : { args: rawArguments };
+  }
+  // A stand-in plays a lent hero with what it carries; giving its gear away
+  // is its own player's (issue 997, player-word.ts lentGearHeld).
+  const lent = lentGearHeld(ctx.campaign, name, args, ctx.sheetsById);
+  if (lent) {
+    return { result: lent };
   }
   switch (name) {
     case "apply_damage":

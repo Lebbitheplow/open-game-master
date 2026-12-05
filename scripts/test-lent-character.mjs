@@ -23,6 +23,9 @@ const { lendCharacter, returnLentCharacters } = await import("../src/lib/dm/lend
 const { answerSpotlight } = await import("../src/lib/dm/spotlight-answer.ts");
 const { actingSheetFor, lentRefusal, ownSheetFor } = await import("../src/lib/character-seat.ts");
 const { mayReadNotes } = await import("../src/lib/dm/sheet-view.ts");
+const { dispatchAdjudication } = await import("../src/lib/dm/invoke-dispatch.ts");
+const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
 
 // ---- the rule, without a database ----
 
@@ -303,6 +306,81 @@ await test("a holder who takes a GM seat holds nobody", async () => {
   setHumanDm(world.campaignId, tom.id);
   assert.equal(world.sheet(kara.id).playedBy, null, "the seat change gave her back");
   assert.equal(borrowerNow(world.campaign(), world.sheet(kara.id)), null);
+});
+
+// The ruling on issue 997: the holder plays the hero with what it carries,
+// and the gear stays its own player's. Asked for by the holder, every call
+// that would carry it away is refused; used, it is not; a person at the
+// console, and a turn the holder said nothing in, keep their hand.
+await test("a lent hero's gear is used by its holder, never given away on their word", async () => {
+  const { world, kara, bren, ilse, lead, tom, sam } = await table();
+  const sword = () => world.sheet(kara.id).equipment.filter((item) => item.name === "Longsword").length;
+  world.patch(kara.id, { equipment: [{ name: "Longsword", qty: 1 }, { name: "Rope", qty: 1 }], gold: 20 });
+  lendCharacter(world.campaign(), kara.id, tom.id);
+  const line = (userId, characterId, content, authorType = "player") =>
+    insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType, content, userId, characterId });
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  const ai = (name, args) => {
+    const sheets = world.sheets();
+    return dispatchAdjudication(name, JSON.stringify(args), { campaign: world.campaign(), turn, sheets, sheetsById: new Map(sheets.map((sheet) => [sheet.id, sheet])), realDiceUserIds: new Set() });
+  };
+
+  line(tom.id, kara.id, "Kara gives her longsword to the innkeeper and sells the rope.");
+  const away = [
+    ["remove_item", { characterId: kara.id, item: "Longsword", reason: "Given away" }],
+    ["remove_item", { characterId: "Kara", item: "Longsword", reason: "Named, not by id" }],
+    ["handle_item", { characterId: kara.id, action: "hand", item: "Longsword", toCharacterId: bren.id }],
+    ["handle_item", { characterId: kara.id, action: "drop", item: "Longsword" }],
+    ["party_stash", { do: "stow", characterId: kara.id, item: "Rope" }],
+    ["party_stash", { do: "deposit", characterId: kara.id, gold: 5 }],
+    ["purchase", { characterId: kara.id, action: "sell", item: "Rope", price: 1 }],
+  ];
+  for (const [name, args] of away) {
+    const result = await ai(name, args);
+    assert.equal(result.refused, "rules", `${name} ${JSON.stringify(args)}`);
+    assert.match(result.error, /Kara's own player keeps their gear/);
+  }
+  assert.equal(sword(), 1, "nothing left her");
+  assert.equal(world.sheet(kara.id).gold, 20);
+  // Gear coming in is welcome, and the holder's own hero is theirs to give.
+  assert.equal((await ai("grant_item", { characterId: kara.id, item: "Lucky pebble", tags: [] })).error, undefined);
+  assert.ok(world.sheet(kara.id).equipment.some((item) => item.name === "Lucky pebble"));
+  world.patch(bren.id, { equipment: [{ name: "Dagger", qty: 1 }] });
+  assert.equal((await ai("remove_item", { characterId: bren.id, item: "Dagger" })).error, undefined);
+
+  // The person at the console keeps a free hand.
+  const console = await world.invoke("remove_item", { characterId: kara.id, item: "Rope", reason: "The GM's call" });
+  assert.equal(console.ok, true, JSON.stringify(console));
+
+  // A turn the holder said nothing in (the GM has spoken since, and only
+  // another player has) is not the holder asking.
+  line(null, null, "The innkeeper shrugs.", "dm");
+  line(lead.id, ilse.id, "Ilse looks around the room.");
+  assert.equal((await ai("remove_item", { characterId: kara.id, item: "Longsword", reason: "A thief's hand" })).error, undefined);
+  assert.equal(sword(), 0);
+
+  // A Hand card that hands an item over is refused at the actions route,
+  // in the player's own words; her own player, once she is back, plays it.
+  world.patch(kara.id, { equipment: [{ name: "Longsword", qty: 1 }] });
+  const { POST } = await world.route("campaigns/[campaignId]/actions");
+  const play = (user) => {
+    world.signIn(user);
+    return POST(
+      new Request("http://test/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "do", characterId: kara.id, content: "Kara hands Bren her longsword.", intent: { card: "gear", action: "hand", item: "Longsword", targetId: bren.id } }),
+      }),
+      { params: Promise.resolve({ campaignId: world.campaignId }) },
+    );
+  };
+  const refused = await play(tom);
+  assert.equal(refused.status, 409);
+  assert.match((await refused.json()).error, /Kara's own player keeps their gear while you play them/);
+  lendCharacter(world.campaign(), kara.id, null);
+  const own = await play(sam);
+  assert.notEqual(own.status, 409, JSON.stringify(await own.clone().json()));
+  assert.equal(sword(), 1);
 });
 
 await finish();

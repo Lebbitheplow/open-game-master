@@ -446,6 +446,13 @@ export async function POST(
     return Response.json({ error: actorErrorKey(actor.error, t), floor }, { status: actor.status });
   }
   const { sheet } = actor;
+  // A character this player stands in for is played with what it carries,
+  // but its gear stays its own player's (issue 997): a card that hands an
+  // item over or lets it fall is not theirs to play, as the GM's tools
+  // refuse the same thing asked in words (player-word.ts lentGearHeld).
+  if (intent?.card === "gear" && (intent.action === "hand" || intent.action === "drop") && borrows(sheet, user.id)) {
+    return Response.json({ error: t("{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.", { name: sheet.name }), floor }, { status: 409 });
+  }
   // Under "All active" a spotlight names heroes, not players (issue 1185):
   // the player of one it names may not answer it as a sibling it does not.
   if (

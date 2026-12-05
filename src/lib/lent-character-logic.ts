@@ -99,3 +99,38 @@ export function lendRefusal(input: {
   }
   return null;
 }
+
+// The character a GM tool call would carry gear away from, as the call
+// names it (an id or a name), or null for a call that moves nothing out.
+// The ruling on issue 997: a stand-in plays the hero with what the hero
+// carries, so using gear stays open (a potion drunk, ammunition loosed, a
+// scroll read, a focus cast through: use_item and the spell tools never
+// come here), and anything coming in is welcome (grant_item, a purchase,
+// pick_up, a take from the party's pack). Giving it away is the owner's:
+// an item removed, sold, dropped or handed to someone, or put in the
+// party's pack, and coin put in the party's purse.
+export function gearLeaving(name: string, args: Record<string, unknown>): string | null {
+  const ref = typeof args.characterId === "string" ? args.characterId.trim() : "";
+  if (!ref) {
+    return null;
+  }
+  switch (name) {
+    case "remove_item":
+    case "sell_item":
+      return ref;
+    case "purchase":
+      return args.action === "sell" ? ref : null;
+    case "handle_item":
+      return !args.enemyId && (args.action === "drop" || args.action === "hand") ? ref : null;
+    case "party_stash":
+      return args.do === "stow" || args.do === "deposit" ? ref : null;
+    default:
+      return null;
+  }
+}
+
+// The refusal of such a call while the stand-in is the one asking: the game
+// saying no, so the GM narrates around it rather than sending it again.
+export function lentGearRefusal(name: string): string {
+  return `${name} is played by another player for now, and ${name}'s own player keeps their gear: ${name} may use it, but not give, sell, drop or stow it away. Nothing changed. Narrate around it; do not send this again.`;
+}

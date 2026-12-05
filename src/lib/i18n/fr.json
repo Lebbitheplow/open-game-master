@@ -11602,7 +11602,8 @@
     "Who plays {name}": "Qui joue {name}",
     "Played by": "Joué par",
     "Take {name} back": "Reprendre {name}",
-    "Let another player play them": "Laisser un autre joueur le jouer"
+    "Let another player play them": "Laisser un autre joueur le jouer",
+    "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Le joueur de {name} garde son équipement pendant que tu le joues : utilise-le, mais ne le donne pas et ne le lâche pas."
   },
   "contexts": {
     "Arcane": {

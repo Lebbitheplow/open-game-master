@@ -2383,6 +2383,8 @@
     "lib/language/text-logic.ts#[a-z]": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#toLowerCase": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#toUpperCase": [["human",1,"the shared helpers themselves"]],
+    "lib/lent-character-logic.ts#str-case": [["key",1,"the tool names whose calls carry a lent hero's gear away (issue 997): engine vocabulary"]],
+    "lib/lent-character-logic.ts#str-eq": [["key",5,"tool schema enums (purchase's action, handle_item's action, party_stash's do): which calls carry a lent hero's gear away"]],
     "lib/login-throttle.ts#str-eq": [["key",1,"an internal sentinel value"]],
     "lib/login-throttle.ts#toLowerCase": [["key",2,"username (ASCII by design)"]],
     "lib/media-access.ts#LIKE": [["key",9,"upload paths, table names"]],
