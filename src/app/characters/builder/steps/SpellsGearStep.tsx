@@ -931,7 +931,7 @@ function SpellDeskHeader({
           {numbers.slots.length ? (
             <div className="flex gap-1">
               <dt className="text-stone-400">
-                <GameTerm id="spell_slot">{t("Spell slots")}</GameTerm>
+                <GameTerm id="spell_slot">{t("Slots")}</GameTerm>
               </dt>
               <dd className="text-amber-100">
                 {numbers.slots.map((slot) => `${slot.label} ${slot.max}`).join(", ")}
