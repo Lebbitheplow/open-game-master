@@ -1797,6 +1797,8 @@ function ensureSchema(db: SqliteDatabase) {
     // (src/lib/dm/persons-record.ts, issue 713). Its words stand alone for an
     // older screen. Null on every other message.
     ["roll_ids_json", `TEXT`],
+    // Confirmed public ritual receipts attached to the DM passage.
+    ["ritual_outcomes_json", `TEXT`],
     // Which take in variants_json a person wrote by editing the narration
     // (src/app/api/campaigns/[campaignId]/messages/[messageId]/edit): the
     // narrator's takes stay beside it, so an edit never loses the original
