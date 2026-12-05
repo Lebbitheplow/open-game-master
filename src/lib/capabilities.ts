@@ -28,7 +28,7 @@ import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProv
 export type Capabilities = {
   // `model` is the storyteller's name for the title screen's status line
   // ("The DM is awake · qwen3.6-35b"); empty when nothing is configured.
-  story: { configured: boolean; reachable: boolean; model: string };
+  story: { configured: boolean; reachable: boolean; model: string; backendProbe: boolean };
   utility: { configured: boolean };
   // openaiPlace: where the OpenAI-kind image backend sends its requests,
   // "local" or the host's name (see `place` below). needsModel: the backend
@@ -886,6 +886,8 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
     story: {
       configured: storyReady,
       reachable: storyReachable,
+      // The HTTP probe does not test the separate sign-in/agent path.
+      backendProbe: storyReady && (settings.textProvider === "local" || settings.textProvider === "custom"),
       model: storyReady ? storyModelName(configured ? settings : { ...settings, customModel: soleStoryModel, localTextModel: soleStoryModel }) : "",
     },
     utility: { configured: utilityConfigured(settings) },

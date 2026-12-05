@@ -5,12 +5,18 @@ import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 // endpoint never answered, and the dialog assumes everything is available:
 // a flaky capability check must never block creating a campaign.
 export type ServerCapabilities = {
-  story: { configured: boolean; reachable: boolean };
+  story: { configured: boolean; reachable: boolean; backendProbe?: boolean };
   images: { configured: boolean };
   tts: { configured: boolean; provider?: string };
   // The server's language; absent on an older host.
   language?: TableLanguage;
 };
+
+// Only admins can call BackendProbe. Older hosts that do not advertise
+// this story configuration, and agents that use a different test, stay out.
+export function offersCampaignBackendProbe(isAdmin: boolean, data: ServerCapabilities | null): boolean {
+  return isAdmin && data?.story.backendProbe === true;
+}
 
 // What the server cannot do right now, laid over a draft: a missing or
 // silent storyteller puts a person in the seat, and a server with no speech
