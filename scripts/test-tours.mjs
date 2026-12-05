@@ -5,7 +5,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { placeCard, resolveSteps, skipVanished } = await import("../src/lib/tours/logic.ts");
+const { placeCard, resolveSteps, skipVanished, tourCopy } = await import("../src/lib/tours/logic.ts");
 const { finished, legacyKey, mergeLedgers, parseLedger, readDevice, settle, takeLegacy, writeDevice, deviceKey } = await import(
   "../src/lib/tours/account-logic.ts"
 );
@@ -40,6 +40,28 @@ test("resolveSteps keeps centred steps, lights the first present anchor, drops t
       ["b", "tab-battle"],
     ],
   );
+});
+
+test("the complete GM tour has German copy without replacing English or French", () => {
+  for (const step of DM_TOUR) {
+    assert.ok(step.titleDe && step.bodyDe, `missing German GM-tour text: ${step.id}`);
+    assert.notEqual(step.titleDe, step.title);
+    assert.notEqual(step.bodyDe, step.body);
+    assert.deepEqual(tourCopy(step, "de"), { title: step.titleDe, body: step.bodyDe });
+    assert.deepEqual(tourCopy(step, "en"), { title: step.title, body: step.body });
+    assert.deepEqual(tourCopy(step, "fr"), { title: step.titleFr, body: step.bodyFr });
+  }
+  const first = PLAYER_TOUR[0];
+  assert.deepEqual(tourCopy(first, "de"), { title: first.title, body: first.body });
+});
+
+test("the GM speaker menu translates its own labels but keeps character names", () => {
+  const component = readFileSync(new URL("../src/app/campaigns/[campaignId]/SpeakerPicker.tsx", import.meta.url), "utf8");
+  for (const label of ["Speaking as", "The narrator", "The cast", "On the board"]) {
+    assert.ok(component.includes(`t("${label}")`), `untranslated speaker label: ${label}`);
+  }
+  assert.match(component, /label: member\.name/);
+  assert.match(component, /label: monster\.name/);
 });
 
 test("a player at a bare table (no maps, no voice, no narration) still gets a tour", () => {
