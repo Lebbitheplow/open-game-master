@@ -114,6 +114,12 @@ assert.equal(translate("de", "Cancel"), "Abbrechen");
 assert.equal(translate("de", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
 assert.equal(translate("de", "Level {level}", { level: 5 }), "Stufe 5");
 
+// These builder labels preserve the original English and translate as a unit.
+for (const [source, german] of [["Don't show this again", "Nicht mehr anzeigen"], ["Slots", "Zauberplätze"]]) {
+  assert.equal(translate("en", source), source);
+  assert.equal(translate("de", source), german);
+}
+
 // 3. Context disambiguation resolves collisions cleanly
 assert.equal(translate("fr", "On"), "Activé");
 assert.equal(translate("fr", "On", { context: "workshop.homebrew.spellMore.on" }), "Sur");

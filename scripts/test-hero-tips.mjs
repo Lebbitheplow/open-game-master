@@ -19,6 +19,7 @@ async function test(name, fn) {
 }
 
 const { freshPlaySheet, threeThingsToTry, revealLine, afterFirstSave } = await import("../src/lib/characters/hero-tips.ts");
+const { skillLabel } = await import("../src/lib/srd/index.ts");
 
 const base = {
   subclass: "", alignment: "", gender: "", appearance: "", speed: 30, classes: [], hitDicePools: null,
@@ -195,14 +196,22 @@ await test("the hero page is a persistent text page with its own focused heading
   const ready = read("src/app/characters/[characterId]/ready/page.tsx");
   assert.match(ready, /<h1\s[^>]*ref=\{heading\}[^>]*tabIndex=\{-1\}/s, "the heading can take focus");
   assert.match(ready, /heading\.current\?\.focus\(\)/, "and takes it on arrival");
-  assert.match(ready, /Three things to try on your turn/);
-  assert.match(ready, /Don&apos;t show this again/);
-  assert.match(ready, />\s*<GameIcon[^>]*\/> Bring to a table\s*</s);
-  assert.match(ready, /<Link href="\/characters"[^>]*>\s*Done\s*<\/Link>/s);
+  assert.match(ready, /\{t\("Three things to try on your turn"\)\}/);
+  assert.match(ready, /\{t\("Don't show this again"\)\}/);
+  assert.match(ready, /<GameIcon[^>]*\/>\s*\{t\("Bring to a table"\)\}\s*<\/button>/s);
+  assert.match(ready, /<Link href="\/characters"[^>]*>\s*\{t\("Done"\)\}\s*<\/Link>/s);
   assert.match(ready, /<UseInCampaignDialog/, "Bring to a table opens the existing join flow");
   assert.doesNotMatch(ready, /navigateTo\(|router\.push|setTimeout\(\(\) => set(Seating|Character)\(null\)/, "nothing moves the player on by itself");
   assert.match(ready, /const motion = lowEffects \? "" : "reveal"/, "its entrance follows the Effects setting");
   assert.match(ready, /<CharacterPortrait/, "the placeholder shows while the portrait paints");
+});
+
+await test("localized skill names use canonical IDs and keep the fallback", () => {
+  assert.equal(skillLabel("animal_handling", "de"), "Mit Tieren umgehen");
+  assert.equal(skillLabel("sleight_of_hand", "de"), "Fingerfertigkeit");
+  assert.equal(skillLabel("animal_handling", "en"), "Animal Handling");
+  assert.equal(skillLabel("animal_handling", "fr"), "Dressage");
+  assert.equal(skillLabel("custom_skill", "de"), "custom_skill");
 });
 
 console.log(`${passed} hero page checks passed`);

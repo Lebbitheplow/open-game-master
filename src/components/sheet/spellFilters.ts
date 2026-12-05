@@ -2,6 +2,7 @@
 // casting time, read from each tile's own row where it has one (a pack's or
 // a homebrew spell's), else from the bundled spell facts. Pure, so
 // scripts/test-builder-spell-desk.mjs can check it without React.
+import { translate, type TranslateVars } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, spellFlagsOf, type CastingTime } from "@/lib/srd/spell-facts";
 
@@ -131,11 +132,16 @@ export type SpellFilterPicker = {
 // The pickers worth drawing, each only when it can narrow the list: a
 // school or casting time once two are on the page, concentration once some
 // spell asks for it. The ritual filter is a checkbox beside them.
-export function spellFilterPickers(options: SpellFilterOptions): SpellFilterPicker[] {
+type T = (english: string, vars?: TranslateVars) => string;
+
+export function spellFilterPickers(options: SpellFilterOptions, t: T = (english, vars) => translate("en", english, vars)): SpellFilterPicker[] {
   const picker = (key: SpellFilterPicker["key"], label: string, values: Array<{ value: string; label: string }>): SpellFilterPicker => ({
     key,
-    label,
-    options: [{ value: ANY_SPELL_FILTER, label: `${label}: any` }, ...values.map((entry) => ({ value: entry.value, label: `${label}: ${entry.label}` }))],
+    label: t(label),
+    options: [
+      { value: ANY_SPELL_FILTER, label: t("{filter}: any", { filter: t(label) }) },
+      ...values.map((entry) => ({ value: entry.value, label: t("{filter}: {choice}", { filter: t(label), choice: t(entry.label) }) })),
+    ],
   });
   return [
     ...(options.schools.length > 1
