@@ -70,7 +70,7 @@ await test("GAME STATE gives the hit point maximum the hero really has, as the s
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
   const hero = world.addHero({ class: "fighter", level: 5, maxHp: 30 });
   world.patch(hero.id, { exhaustion: 4, currentHp: 15 });
-  assert.match(describeSheet(world.sheet(hero.id), "a player", false), /\n  HP 15\/15 \|/);
+  assert.match(describeSheet(world.sheet(hero.id), "a player"), /\n  HP 15\/15 \|/);
 });
 
 await test("A level the GM sets at the console brings its hit points by the table's method, and a level taken back takes them back", async () => {

@@ -3,7 +3,8 @@ import { setMemberActiveCharacter } from "@/lib/db/campaigns";
 import { getActiveEncounter, type Encounter } from "@/lib/db/encounters";
 import { getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
-import { initiativeCharacter, ownedCharacters } from "@/lib/player-characters";
+import { borrowedCharacters, initiativeCharacter, ownedCharacters } from "@/lib/player-characters";
+import { lentOut } from "@/lib/lent-character-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { heroFell } from "@/lib/characters/fallen-logic";
 
@@ -46,12 +47,26 @@ export function actingSheetFor(
   encounter: Encounter | null = getActiveEncounter(campaignId),
 ): CharacterSheet | null {
   if (characterId) {
-    return ownSheetFor(campaignId, userId, characterId);
+    // A character this player holds for another (issue 997,
+    // src/lib/lent-character-logic.ts) is theirs to act as when named. The
+    // sheet's own routes keep asking ownSheetFor: it stays its owner's.
+    return ownSheetFor(campaignId, userId, characterId) ?? borrowedCharacters(listSheets(campaignId), userId).find((sheet) => sheet.id === characterId) ?? null;
   }
   return (
     initiativeCharacter(listSheets(campaignId), userId, currentPcId(encounter)) ??
     getSheetForUser(campaignId, userId)
   );
+}
+
+// Why this player may not act as their own character right now: somebody
+// plays it for them (issue 997, src/lib/lent-character-logic.ts), and two
+// people moving one hero is what that is there to stop. Null otherwise. The
+// board's view keeps following the character all the same: its player may
+// still watch.
+export function lentRefusal(sheet: CharacterSheet | null, userId: string): string | null {
+  return sheet && lentOut(sheet, userId)
+    ? `${sheet.name} is in another player's hands for now. Take them back in the Party tab to play them yourself.`
+    : null;
 }
 
 // A character just added takes its player's seat, so the one they made is

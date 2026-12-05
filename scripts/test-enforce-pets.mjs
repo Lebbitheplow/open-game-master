@@ -223,7 +223,7 @@ await test("A Beast Master with no beast is told to GAME STATE, and a compact ca
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
-  const owed = () => describeSheet(world.sheet(ranger.id), "Rhea", false).split("\n").filter((line) => line.includes("Ranger's Companion: no beast"));
+  const owed = () => describeSheet(world.sheet(ranger.id), "Rhea").split("\n").filter((line) => line.includes("Ranger's Companion: no beast"));
   const petsOffered = () => autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets");
   assert.equal(owed().length, 1);
   assert.match(owed()[0], /summon_pet kind beast_companion/);
@@ -255,7 +255,7 @@ await test("A Pact of the Chain warlock with no familiar is told to GAME STATE u
       cantrips: own.spellcasting?.cantrips ?? [],
     },
   });
-  const owed = () => describeSheet(world.sheet(warlock.id), "Kara", false).split("\n").filter((line) => line.includes("Pact of the Chain: no familiar"));
+  const owed = () => describeSheet(world.sheet(warlock.id), "Kara").split("\n").filter((line) => line.includes("Pact of the Chain: no familiar"));
   assert.equal(owed().length, 1);
   assert.match(owed()[0], /cast_buff/);
   const bound = await world.invoke("summon_pet", { characterId: warlock.id, kind: "familiar", form: "imp" });
@@ -266,13 +266,99 @@ await test("A Pact of the Chain warlock with no familiar is told to GAME STATE u
   world.close();
 });
 
+// ---- a pet's own check (issue 1219) ----
+// A player asked for their wolf's Perception and the narrator told what it
+// noticed: request_roll rolled only a party character, so a pet had no check.
+// Now request_roll with the owner and petName rolls the pet's own, from its
+// block: an owl's Perception +3 (SRD 5.1), a Beast Master's wolf's +3 with
+// the ranger's proficiency bonus added (Ranger's Companion).
+
+// A wizard who has Find Familiar ready and its 10 gp of incense.
+const familiarOwner = (world) =>
+  world.addHero({ class: "wizard", level: 3, maxHp: 18, gold: 10, abilities: { int: 16, wis: 8 }, spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 } }, known: [], prepared: ["Find Familiar"], cantrips: [] } });
+
+await test("A familiar makes its own check from its form: the owl's Perception is +3, on a card at the table, and a DC is met or missed by it.", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const world = await openWorld();
+  const wizard = familiarOwner(world);
+  const bound = await world.invoke("summon_pet", { characterId: wizard.id, kind: "familiar", form: "owl" });
+  assert.equal(bound.ok, true, bound.error);
+  const before = listRecentRolls(world.campaignId, 50).length;
+  world.dice(10);
+  const out = await world.invoke("request_roll", { characterId: wizard.id, petName: pet(world, wizard).name, kind: "skill_check", skill: "perception", dc: 13 });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual([out.result.total, out.result.dc, out.result.success, out.result.pet], [13, 13, true, pet(world, wizard).name]);
+  assert.equal(listRecentRolls(world.campaignId, 50).length - before, 1, "the pet's check left no card");
+  world.dice(10);
+  const bare = await world.invoke("request_roll", { characterId: wizard.id, petName: "owl", kind: "ability_check", ability: "str" });
+  world.clearDice();
+  assert.equal(bare.result.total, 10 - 4, "an ability check reads the block's score (Strength 3)");
+  world.close();
+});
+
+await test("A Beast Master's wolf adds the ranger's proficiency bonus to the skills its block lists, and only those.", async () => {
+  const world = await openWorld();
+  const ranger = world.addHero({ class: "ranger", subclass: "Beast Master", level: 3, maxHp: 28 });
+  const bound = await world.invoke("summon_pet", { characterId: ranger.id, kind: "beast_companion", form: "wolf" });
+  assert.equal(bound.ok, true, bound.error);
+  world.dice(10);
+  const listed = await world.invoke("request_roll", { characterId: ranger.id, petName: "wolf", kind: "skill_check", skill: "perception" });
+  world.dice(10);
+  const unlisted = await world.invoke("request_roll", { characterId: ranger.id, petName: "wolf", kind: "skill_check", skill: "athletics" });
+  world.clearDice();
+  assert.equal(listed.result.total, 10 + 3 + 2, "Perception +3 and the ranger's +2");
+  assert.equal(unlisted.result.total, 10 + 1, "Athletics is its Strength 12 alone");
+  world.close();
+});
+
+await test("A pet's check is refused for a save, for an ability check that names no ability, for a pet the owner does not have, and for one at 0 hit points, rolling nothing.", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const world = await openWorld();
+  const wizard = familiarOwner(world);
+  assert.equal((await world.invoke("summon_pet", { characterId: wizard.id, kind: "familiar", form: "cat" })).ok, true);
+  const before = listRecentRolls(world.campaignId, 50).length;
+  const save = await world.invoke("request_roll", { characterId: wizard.id, petName: "cat", kind: "saving_throw", ability: "dex", dc: 12 });
+  assert.equal(save.ok, false);
+  assert.match(save.error, /petName rolls a pet's skill_check or ability_check/);
+  const unnamed = await world.invoke("request_roll", { characterId: wizard.id, petName: "cat", kind: "ability_check" });
+  assert.equal(unnamed.ok, false);
+  assert.match(unnamed.error, /Name the pet's skill \(skill_check\) or ability \(ability_check\)/);
+  const stranger = await world.invoke("request_roll", { characterId: wizard.id, petName: "griffon", kind: "skill_check", skill: "perception" });
+  assert.equal(stranger.ok, false);
+  assert.match(stranger.error, /no bound creature called "griffon"/);
+  world.patch(wizard.id, { pets: world.sheet(wizard.id).pets.map((entry) => ({ ...entry, hp: 0 })) });
+  const down = await world.invoke("request_roll", { characterId: wizard.id, petName: "cat", kind: "skill_check", skill: "stealth" });
+  assert.equal(down.ok, false);
+  assert.match(down.error, /is down at 0 hit points and makes no check/);
+  assert.equal(listRecentRolls(world.campaignId, 50).length, before, "a refusal rolled dice");
+  world.close();
+});
+
+await test("A pet's check can be contested: its Stealth against a guard's Perception rolls the guard's side to set the DC.", async () => {
+  const world = await openWorld();
+  const wizard = familiarOwner(world);
+  assert.equal((await world.invoke("summon_pet", { characterId: wizard.id, kind: "familiar", form: "cat" })).ok, true);
+  world.dice(10, 10);
+  const out = await world.invoke("request_roll", { characterId: wizard.id, petName: "cat", kind: "skill_check", skill: "stealth", againstMonster: "guard" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  const guard = Number(/Guard's Perception: (\d+)/.exec(out.result.contest)?.[1]);
+  assert.ok(Number.isFinite(guard), `the guard's side was not rolled: ${out.result.contest}`);
+  // A tie leaves things as they were: the hider stays hidden (SRD 5.1, Contests).
+  assert.equal(out.result.dc, guard, "the guard's total is the DC");
+  assert.equal(out.result.total, 10 + 4, "the cat's Stealth +4");
+  assert.equal(out.result.success, out.result.total >= guard);
+  world.close();
+});
+
 await test("A ranger of another subclass is owed no beast, and no pets tools open for them.", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
   const { profileSignals } = await import("../src/lib/dm/turn.ts");
   const { autoGroups } = await import("../src/lib/dm/tool-profiles.ts");
   const world = await openWorld();
   const ranger = world.addHero({ class: "ranger", subclass: "Hunter", level: 3, maxHp: 28 });
-  assert.doesNotMatch(describeSheet(world.sheet(ranger.id), "Rhea", false), /no beast is bonded/);
+  assert.doesNotMatch(describeSheet(world.sheet(ranger.id), "Rhea"), /no beast is bonded/);
   assert.equal(autoGroups(profileSignals(world.campaign(), world.sheets(), false)).has("pets"), false);
   world.close();
 });

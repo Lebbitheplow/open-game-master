@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { HeroRoutes } from "@/app/campaigns/[campaignId]/HeroRoutes";
+import { CharacterViewLink } from "@/app/campaigns/[campaignId]/CharacterViewLink";
 import { Check, Loader2, Pencil, Play, Trash2, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -30,12 +30,12 @@ function CharacterActions({
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-xs">
       <span className="text-stone-500">{sheet.name}:</span>
-      <Link href={`/campaigns/${campaignId}/character?mode=edit`} className={cn(ui.btnSmall, "min-h-11")}>
+      <CharacterViewLink campaignId={campaignId} mode="edit" className={cn(ui.btnSmall, "min-h-11")}>
         <Pencil className="size-3" /> {t("Edit")}
-      </Link>
-      <Link href={`/campaigns/${campaignId}/character?mode=replace`} className={cn(ui.btnSmall, "min-h-11")}>
+      </CharacterViewLink>
+      <CharacterViewLink campaignId={campaignId} mode="replace" className={cn(ui.btnSmall, "min-h-11")}>
         <UserRound className="size-3" /> {t("Switch")}
-      </Link>
+      </CharacterViewLink>
       <button
         type="button"
         onClick={onRemove}
@@ -175,9 +175,9 @@ export function LobbyActions({
               onRemove={onRemoveCharacter}
             />
             {(campaign.gameSettings?.multiCharacter ?? "off") !== "off" ? (
-              <Link href={`/campaigns/${campaign.id}/character`} className="block text-center text-xs text-amber-300/80 hover:text-amber-200">
+              <CharacterViewLink campaignId={campaign.id} className="block text-center text-xs text-amber-300/80 hover:text-amber-200">
                 {t("Add another character")}
-              </Link>
+              </CharacterViewLink>
             ) : null}
             <button
               type="button"
@@ -220,9 +220,9 @@ export function LobbyActions({
             onRemove={onRemoveCharacter}
           />
           {(campaign.gameSettings?.multiCharacter ?? "off") !== "off" ? (
-            <Link href={`/campaigns/${campaign.id}/character`} className="block text-center text-xs text-amber-300/80 hover:text-amber-200">
+            <CharacterViewLink campaignId={campaign.id} className="block text-center text-xs text-amber-300/80 hover:text-amber-200">
               {t("Add another character")}
-            </Link>
+            </CharacterViewLink>
           ) : null}
           <p className="text-center text-xs text-stone-600">
             {t("Changing your character clears your ready status.")}

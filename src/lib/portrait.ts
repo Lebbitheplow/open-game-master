@@ -22,6 +22,7 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { ancestryOf, findDraconicAncestry } from "@/lib/srd/racial-grants";
 import { npcRoleLabel } from "@/lib/placeholders";
 import { characterPortraitPrompt, idWords, npcPortraitPrompt, type CharacterLook } from "@/lib/portrait-prompt";
+import { portraitDirection, type PortraitDirection } from "@/lib/art-direction";
 import { raceWords } from "@/lib/npc-race";
 
 // One-shot portrait render at character creation. Status lives in memory
@@ -42,6 +43,25 @@ function statusMap(): Map<string, PortraitState> {
 
 export function portraitStatus(characterId: string): PortraitState | null {
   return statusMap().get(characterId) ?? null;
+}
+
+// The table a face is painted for: its art style and world (issue 1237,
+// src/lib/art-direction.ts portraitDirection), and its language, which the
+// words are rewritten from.
+export type PortraitTable = Pick<Campaign, "id" | "settings" | "gameSettings" | "theme">;
+
+function faceDirection(campaign: PortraitTable) {
+  return portraitDirection(campaign.settings, presetFor(campaign.gameSettings), campaign.theme);
+}
+
+// The look goes to the English rewrite with the job's words only when it
+// holds the table's own (its typed style, its theme); the rest is English.
+function lookToRewrite(direction: PortraitDirection): string {
+  return direction.typed ? direction.style : "";
+}
+
+function lookFrom(direction: PortraitDirection, rewritten: string): string {
+  return direction.typed ? rewritten : direction.style;
 }
 
 // A dragonborn's dragon in a word: the builder's choice, or on a campaign
@@ -68,19 +88,27 @@ export function libraryLook(character: LibraryCharacter): CharacterLook {
 }
 
 // What a companion's face is painted from beyond its campaign sheet, which
-// keeps no appearance and no racial choices: the builder's or the library's
-// sheet when it came through one, else only the personality the GM wrote.
+// keeps no racial choices: the builder's or the library's sheet when it came
+// through one, else only the personality the GM wrote. The appearance given
+// here wins over the one the sheet keeps (issue 1238).
 export type CompanionPortraitSource = {
   personality: string;
   appearance?: string;
   ancestry?: string;
+  // A built companion's own backstory, painted as a hero's is. None for a
+  // companion the GM wrote: its brief is its personality, painted below.
+  backstory?: string;
 };
 
 // A companion as a face: the same fields a player's character is painted
-// from (issue 569: the gender used to be left out). Its appearance stands
-// in the appearance's place, or its personality when it has none.
+// from (issue 569: the gender used to be left out). Its appearance is
+// painted whole, as a hero's is: the builder takes 500 characters and shows
+// no shorter limit, and a cut at 300 lost what was written last, a staff or
+// a scar, with nothing to say so (issue 1233). With neither an appearance
+// nor a backstory, its personality stands in.
 export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSource): CharacterLook {
-  const appearance = source.appearance?.trim() ? source.appearance.trim().slice(0, 300) : source.personality.slice(0, 160);
+  const backstory = source.backstory?.trim() ?? "";
+  const appearance = source.appearance?.trim() || sheet.appearance?.trim() || (backstory ? "" : source.personality.slice(0, 160));
   return {
     gender: sheet.gender ?? "",
     race: sheet.raceLabel ?? idWords(sheet.race),
@@ -88,7 +116,7 @@ export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSo
     className: workshopClassName(sheet.class) ?? idWords(sheet.class),
     background: sheet.backgroundLabel ?? idWords(sheet.background),
     appearance,
-    backstory: "",
+    backstory,
   };
 }
 
@@ -137,7 +165,7 @@ export function mirrorToCampaignSheets(
 export function queueCompanionPortrait(
   // The table: its world pack paints the companion in the world's own style
   // rather than its base genre's, and its language is rewritten to English.
-  campaign: Pick<Campaign, "id" | "settings" | "gameSettings">,
+  campaign: PortraitTable,
   sheet: CharacterSheet,
   source: CompanionPortraitSource,
 ): void {
@@ -148,8 +176,9 @@ export function queueCompanionPortrait(
     return enqueueMediaJob(`portrait ${sheet.id}`, async () => {
     map.set(sheet.id, "generating");
     try {
-      const { appearance } = await toEnglishForImage(campaign, { appearance: look.appearance });
-      const prompt = characterPortraitPrompt({ ...look, appearance }, presetFor(campaign.gameSettings).portraitStyle);
+      const direction = faceDirection(campaign);
+      const words = await toEnglishForImage(campaign, { appearance: look.appearance, backstory: look.backstory, look: lookToRewrite(direction) });
+      const prompt = characterPortraitPrompt({ ...look, appearance: words.appearance, backstory: words.backstory }, lookFrom(direction, words.look), direction);
       const settings = configuredDefaultStorySettings();
       const image = await generateStoryImage(settings, {
         prompt,
@@ -190,7 +219,7 @@ export function queueCompanionPortrait(
 // no creation flow waiting on it, so the panel simply shows the face when
 // the row next reports one.
 export function queueNpcPortrait(
-  campaign: Pick<Campaign, "id" | "settings" | "gameSettings">,
+  campaign: PortraitTable,
   npc: {
     id: string;
     // Who they are at a glance (issue 569: both used to be left out), their
@@ -207,12 +236,12 @@ export function queueNpcPortrait(
     personality: string;
   },
 ): void {
-  const style = presetFor(campaign.gameSettings).portraitStyle;
+  const direction = faceDirection(campaign);
   void whenImagesAvailable(() =>
     enqueueMediaJob(`npc portrait ${npc.id}`, async () => {
       try {
-        const { trait, role } = await toEnglishForImage(campaign, { trait: npc.trait, role: npcRoleLabel(npc.role) });
-        const prompt = npcPortraitPrompt({ gender: npc.gender, race: raceWords(npc.race), role, trait, personality: npc.personality }, style);
+        const { trait, role, look } = await toEnglishForImage(campaign, { trait: npc.trait, role: npcRoleLabel(npc.role), look: lookToRewrite(direction) });
+        const prompt = npcPortraitPrompt({ gender: npc.gender, race: raceWords(npc.race), role, trait, personality: npc.personality }, lookFrom(direction, look), direction);
         const settings = configuredDefaultStorySettings();
         const image = await generateStoryImage(settings, {
           prompt,
@@ -239,18 +268,21 @@ export function queueNpcPortrait(
 
 // Fire-and-forget from the creation routes: renders on the serial media
 // queue (single iGPU shared with the DM model) and applies the finished
-// portrait to the library character plus any campaign clones.
-export function queueLibraryPortrait(character: LibraryCharacter): void {
+// portrait to the library character plus any campaign clones. A hero made or
+// seated at a table is painted in that table's look and from its language
+// (issue 1237); one made in the library alone has no table to follow.
+export function queueLibraryPortrait(character: LibraryCharacter, campaign?: PortraitTable): void {
   if (character.sheet.portrait) {
     return;
   }
   const map = statusMap();
-  const prompt = characterPortraitPrompt(libraryLook(character));
+  const look = libraryLook(character);
   void whenImagesAvailable(() => {
     map.set(character.id, "queued");
     return enqueueMediaJob(`portrait ${character.id}`, async () => {
       map.set(character.id, "generating");
       try {
+        const prompt = campaign ? await tablePortraitPrompt(look, campaign) : characterPortraitPrompt(look);
         const settings = configuredDefaultStorySettings();
         const image = await generateStoryImage(settings, {
           prompt,
@@ -276,6 +308,17 @@ export function queueLibraryPortrait(character: LibraryCharacter): void {
       }
     });
   });
+}
+
+// A hero's prompt in the look of the table they sit at, from its language.
+async function tablePortraitPrompt(look: CharacterLook, campaign: PortraitTable): Promise<string> {
+  const direction = faceDirection(campaign);
+  const words = await toEnglishForImage(campaign, {
+    appearance: look.appearance,
+    backstory: look.backstory.slice(0, 200),
+    look: lookToRewrite(direction),
+  });
+  return characterPortraitPrompt({ ...look, appearance: words.appearance, backstory: words.backstory }, lookFrom(direction, words.look), direction);
 }
 
 // Every render above is a promise the UI makes on the creator's behalf ("a

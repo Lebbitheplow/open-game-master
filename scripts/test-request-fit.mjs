@@ -195,4 +195,121 @@ check("a failing utility model is skipped for a while, longer each time, and a s
   assert.deepEqual(afterSuccess(), CLOSED);
 });
 
+
+for (const windowTokens of [8_192, 16_384, 32_768, 65_536]) {
+  check(`${windowTokens}: repeated fits drop history and shrink only old tool results`, () => {
+    const oldResult = JSON.stringify({ total: 17, note: words(2_000) });
+    const latestResult = JSON.stringify({ total: 9, note: words(300) });
+    const messages = [
+      { role: "system", content: words(windowTokens - 3_000) },
+      ...Array.from({ length: 5 }, (_, i) => ({ role: "user", content: `history ${i} ${words(450)}` })),
+      { role: "user", content: "protected instruction" },
+      { role: "assistant", content: "", tool_calls: [{ id: "old" }] },
+      { role: "tool", tool_call_id: "old", content: oldResult },
+      { role: "assistant", content: "", tool_calls: [{ id: "latest" }] },
+      { role: "tool", tool_call_id: "latest", content: latestResult },
+    ];
+    const options = { windowTokens, minOutputTokens: 1_024, maxOutputTokens: 2_048, history: { start: 1, end: 6 }, protectFrom: 7 };
+    for (let pass = 0; pass < 2; pass += 1) {
+      const fit = fitRequest(messages, options);
+      assert.equal(fit.ok, true, fit.reason);
+      assert.ok(fit.dropped > 0);
+      assert.ok(fit.clipped > 0);
+      assert.equal(fit.messages.find((m) => m.content === "protected instruction")?.content, "protected instruction");
+      assert.equal(JSON.parse(fit.messages.find((m) => m.tool_call_id === "old").content).total, 17);
+      assert.ok(fit.messages.find((m) => m.tool_call_id === "old").content.length < oldResult.length);
+      assert.equal(fit.messages.find((m) => m.tool_call_id === "latest").content, latestResult);
+      assert.ok(fit.promptTokens + 1_024 <= windowTokens);
+      assert.equal(messages[8].content, oldResult, "fitting never changes the stored turn");
+      messages.push({ role: "assistant", content: "continued" });
+    }
+  });
+}
+
+check("history boundaries never split a tool exchange or remove protected messages", () => {
+  const messages = [
+    { role: "system", content: words(1_000) },
+    { role: "user", content: words(1_000) },
+    { role: "assistant", content: "", tool_calls: [{ id: "a" }] },
+    { role: "tool", tool_call_id: "a", content: words(2_000) },
+    { role: "user", content: "protected" },
+  ];
+  const fit = fitRequest(messages, { windowTokens: 2_000, minOutputTokens: 512, maxOutputTokens: 1_024, history: { start: 1, end: 4 }, protectFrom: 3 });
+  assert.ok(fit.messages.some((m) => m.tool_calls), "a call whose result is protected stays");
+  assert.ok(fit.messages.some((m) => m.tool_call_id === "a"));
+  assert.ok(fit.messages.some((m) => m.content === "protected"));
+});
+
+check("whole historical tool exchanges leave together", () => {
+  const messages = [
+    { role: "system", content: words(500) },
+    { role: "user", content: words(900) },
+    { role: "assistant", content: "", tool_calls: [{ id: "a" }, { id: "b" }] },
+    { role: "tool", tool_call_id: "a", content: words(900) },
+    { role: "tool", tool_call_id: "b", content: words(900) },
+    { role: "user", content: "latest history" },
+    { role: "user", content: "protected instruction" },
+  ];
+  const fit = fitRequest(messages, { windowTokens: 2_000, minOutputTokens: 512, maxOutputTokens: 1_024, history: { start: 1, end: 6 }, protectFrom: 6 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.dropped, 4);
+  assert.deepEqual(fit.messages.map((m) => m.content), [messages[0].content, "latest history", "protected instruction"]);
+});
+
+check("an image-bearing utility message is never converted to text to make it fit", () => {
+  const content = [{ type: "text", text: words(5_000) }, { type: "image_url", image_url: { url: "data:image/png;base64,test" } }];
+  const fit = fitRequest([{ role: "system", content: "Describe." }, { role: "user", content }], { windowTokens: 2_000, minOutputTokens: 512, maxOutputTokens: 1_024 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.deepEqual(fit.messages[1].content[1], content[1]);
+  assert.ok(fit.messages[1].content[0].text.length < content[0].text.length);
+  assert.ok(fit.promptTokens + 512 <= 2_000);
+});
+
+check("the newest result stays whole even when its call precedes the protected boundary", () => {
+  const result = JSON.stringify({ note: words(2_000) });
+  const messages = [
+    { role: "system", content: words(500) },
+    { role: "assistant", content: "", tool_calls: [{ id: "latest" }] },
+    { role: "tool", tool_call_id: "latest", content: result },
+  ];
+  const fit = fitRequest(messages, { windowTokens: 2_000, minOutputTokens: 512, maxOutputTokens: 1_024, protectFrom: 2 });
+  assert.equal(fit.ok, false);
+  assert.equal(fit.messages[2].content, result);
+});
+
+check("utility fitting skips an image message that cannot shrink and clips another message", () => {
+  const image = { type: "image_url", image_url: { url: "data:image/png;base64,test" } };
+  const illustrated = { role: "user", content: [
+    { type: "text", text: "a".repeat(320) },
+    image,
+    { type: "text", text: "b".repeat(320) },
+  ] };
+  const plain = { role: "user", content: "wxyz ".repeat(280) };
+  const messages = [{ role: "system", content: "Short instructions." }, illustrated, plain];
+  assert.ok(messageTokens(illustrated) > messageTokens(plain));
+  const minOutputTokens = 50;
+  const windowTokens = requestTokens(messages) + minOutputTokens - 130;
+  const fit = fitRequest(messages, { windowTokens, minOutputTokens, maxOutputTokens: 200 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.clipped, 1);
+  assert.deepEqual(fit.messages[1], illustrated);
+  assert.ok(fit.messages[2].content.length < plain.content.length);
+  assert.ok(fit.promptTokens + minOutputTokens <= windowTokens);
+});
+
+check("utility fitting still clips a long tool result, as an Ask's archive search hands back", () => {
+  const archive = `READ-ONLY DATA START\n${words(9_000)}\nREAD-ONLY DATA END`;
+  const messages = [
+    { role: "system", content: words(600) },
+    { role: "user", content: `READ-ONLY DATA START\n${words(300)}\nREAD-ONLY DATA END\n\nQUESTION: who is Mara?` },
+    { role: "assistant", content: "", tool_calls: [{ id: "s", type: "function", function: { name: "search_campaign_records", arguments: "{}" } }] },
+    { role: "tool", tool_call_id: "s", content: archive },
+  ];
+  const fit = fitRequest(messages, { windowTokens: 8_192, minOutputTokens: 1_024, maxOutputTokens: 4_096 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.messages[3].tool_call_id, "s");
+  assert.ok(fit.messages[3].content.length < archive.length);
+  assert.ok(fit.messages[3].content.endsWith("READ-ONLY DATA END"));
+});
+
 console.log(`request-fit: ${passed} tests passed`);

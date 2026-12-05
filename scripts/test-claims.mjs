@@ -602,5 +602,44 @@ await test("A cut sentence of speech takes its closing mark, and one left of a l
   assert.equal(withoutSentences("“A. B. C.” Done.", ["A.", "B.", "C."]), "Done.");
 });
 
+// Issue 1226: a deed the narration settles with no check, read so the turn
+// can send the narrator back to the dice (turn.ts, engine-boundary.ts
+// uncheckedAttempt).
+await test("A settled deed is asked only with the outcome check on, out of a fight with room to roll, and of a party; the reader is told of it only when it is asked.", () => {
+  assert.deepEqual(claimKindsFor({ ...GATE, party: true, attempts: true }), ["cast", "settled"]);
+  assert.ok(!claimKindsFor({ ...GATE, party: true, attempts: false }).includes("settled"));
+  assert.ok(!claimKindsFor({ ...GATE, guard: false, party: true, attempts: true }).includes("settled"), "nothing read with the check off");
+  assert.ok(!claimKindsFor({ ...GATE, party: false, attempts: true }).includes("settled"));
+  assert.match(readerSystem(["stealth"], false, true, null, true), /"kind":"settled"/);
+  assert.match(readerSystem(["stealth"], false, true, null, true), /except a settled claim/);
+  assert.doesNotMatch(readerSystem(["stealth"], false, true, null, false), /settled/);
+});
+
+await test("A settled deed is kept for a party character only, \"you\" being the hero of a party of one, and never on words that only ask.", () => {
+  const text = "The fog swallows your footsteps, and none of them turn to see you move. Do you slip past the last guard?";
+  const kinds = [...ALL, "settled"];
+  const quote = "none of them turn to see you move";
+  const kept = { kind: "settled", character: mira.id, name: "Mira", skill: "stealth", quote };
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote }], context(text, kinds)), [kept]);
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: "you", skill: "stealth", quote }], context(text, kinds)), [kept], "\"you\" is the only hero");
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: "du", skill: "stealth", quote }], context(text, kinds)), [kept]);
+  const two = { ...context(text, kinds), party: new Map([[mira.id, "Mira"], ["b2", "Brom"]]) };
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: "you", skill: "stealth", quote }], two), [], "with two heroes \"you\" is no one in particular");
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: "the guard", skill: "stealth", quote }], context(text, kinds)), []);
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote: "Do you slip past the last guard?" }], context(text, kinds)), [], "a question settles nothing");
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "persuasion", quote }], context(text, kinds)), [], "only the body's own checks");
+  assert.deepEqual(checkClaims([{ kind: "settled", actor: mira.id, skill: "stealth", quote }], context(text, ALL)), [], "not asked, not kept");
+});
+
+await test("Only a deed no check of its character decided this turn is sent back; any check of theirs decides it, initiative does not.", async () => {
+  const { uncheckedAttempt } = await import("../src/lib/dm/engine-boundary.ts");
+  const deed = { kind: "settled", character: mira.id, name: "Mira", skill: "stealth", quote: "none of them see you" };
+  assert.deepEqual(uncheckedAttempt([deed], []), deed);
+  assert.equal(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "skill_check" }]), null);
+  assert.equal(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "ability_check" }]), null);
+  assert.deepEqual(uncheckedAttempt([deed], [{ characterId: "b2", kind: "skill_check" }]), deed, "someone else's roll decides nothing for her");
+  assert.deepEqual(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "initiative" }]), deed);
+});
+
 world.close();
 finish();

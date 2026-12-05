@@ -1,6 +1,8 @@
-// Real-dice awareness in the DM prompt: the PHYSICAL dice marker and the
-// conditional system rule appear only for opted-in players on real_allowed
-// tables.
+// The dice players roll themselves, in the DM prompt (issue 1239): one block
+// for physical dice and for digital dice held for the player, naming each
+// seat's hand and kinds of roll, in the turn-to-turn part of the game state.
+// Nothing of it in the cached rules, so a player's dice choice never rewrites
+// the prompt's start.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -17,10 +19,9 @@ process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { buildGameStateBlock, buildDmMessages, REAL_DICE_RULE } = await import(
-  "../src/lib/dm/prompt.ts"
-);
-const { THIS_MOMENT_HEADING } = await import("../src/lib/prompt-boundary.ts");
+const { buildGameStateBlock, buildDmMessages } = await import("../src/lib/dm/prompt.ts");
+const { HELD_DICE_HEADING, heldDiceBlock } = await import("../src/lib/dm/held-dice-logic.ts");
+const { THIS_MOMENT_HEADING, THIS_TURN_HEADING } = await import("../src/lib/prompt-boundary.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -64,7 +65,7 @@ function makeSheet(overrides = {}) {
   };
 }
 
-function makeState({ dicePolicy = "digital_only", useRealDice = false } = {}) {
+function makeState({ dicePolicy = "digital_only", useRealDice = false, holdRolls = false, diceRolls } = {}) {
   return {
     campaign: {
       id: "camp-1",
@@ -96,6 +97,8 @@ function makeState({ dicePolicy = "digital_only", useRealDice = false } = {}) {
         role: "owner",
         ready: true,
         useRealDice,
+        holdRolls,
+        ...(diceRolls ? { diceRolls } : {}),
         joinedAt: "2026-01-01",
       },
     ],
@@ -105,35 +108,97 @@ function makeState({ dicePolicy = "digital_only", useRealDice = false } = {}) {
   };
 }
 
-test("digital-only table gets no marker and no rule", () => {
-  const state = makeState();
-  assert.equal(buildGameStateBlock(state).includes("PHYSICAL dice"), false);
+// The rules before the turn heading: what a server caches from one turn to
+// the next (stateAfterRules splits the prompt there).
+function cachedRules(state) {
   const system = buildDmMessages(state, [])[0].content;
-  assert.equal(system.includes(REAL_DICE_RULE), false);
+  return system.slice(0, system.indexOf(THIS_TURN_HEADING));
+}
+
+function momentOf(state) {
+  const block = buildGameStateBlock(state);
+  return block.slice(block.indexOf(THIS_MOMENT_HEADING));
+}
+
+test("a table whose dice the server rolls says nothing of held dice", () => {
+  for (const state of [makeState(), makeState({ dicePolicy: "real_allowed" })]) {
+    assert.equal(buildGameStateBlock(state).includes(HELD_DICE_HEADING), false);
+    assert.equal(buildGameStateBlock(state).includes("PHYSICAL"), false);
+  }
 });
 
-test("real_allowed without opt-in gets no marker and no rule", () => {
-  const state = makeState({ dicePolicy: "real_allowed" });
-  assert.equal(buildGameStateBlock(state).includes("PHYSICAL dice"), false);
-  assert.equal(buildDmMessages(state, [])[0].content.includes(REAL_DICE_RULE), false);
-});
-
-test("opted-in player on a real_allowed table gets marker and rule", () => {
+test("a player on physical dice at a table that allows them is named with the faces they enter", () => {
   const state = makeState({ dicePolicy: "real_allowed", useRealDice: true });
-  assert.equal(buildGameStateBlock(state).includes("(rolls PHYSICAL dice)"), true);
-  assert.equal(buildDmMessages(state, [])[0].content.includes(REAL_DICE_RULE), true);
+  const moment = momentOf(state);
+  assert.match(moment, /Dice the players roll themselves/);
+  assert.match(moment, /- Testa, played by kaleb: PHYSICAL dice for every roll \(their roll card waits until they enter the faces they rolled\)\./);
+  assert.match(moment, /never ask anyone for a number/);
+  assert.match(moment, /A pc_attack whose attack roll is theirs pauses twice/);
+  assert.equal(buildGameStateBlock(state).includes("(rolls PHYSICAL dice)"), false, "the Party list no longer carries the mark");
 });
 
-test("opt-in is ignored when the campaign is digital_only", () => {
-  const state = makeState({ dicePolicy: "digital_only", useRealDice: true });
-  assert.equal(buildGameStateBlock(state).includes("PHYSICAL dice"), false);
-  assert.equal(buildDmMessages(state, [])[0].content.includes(REAL_DICE_RULE), false);
+test("a player holding digital rolls is told to press Roll, never to enter a number", () => {
+  const state = makeState({ holdRolls: true });
+  const moment = momentOf(state);
+  assert.match(moment, /- Testa, played by kaleb: on-screen dice for every roll \(their roll card waits until they press Roll; the server draws the number\)\./);
+  assert.equal(moment.includes("PHYSICAL"), false, "digital dice are never called physical");
+  assert.equal(moment.includes("enter the"), false);
 });
 
-test("rule attaches only when a present sheet belongs to a real-dice player", () => {
-  const state = makeState({ dicePolicy: "real_allowed", useRealDice: true });
-  state.sheets = [makeSheet({ userId: "someone-else" })];
-  assert.equal(buildDmMessages(state, [])[0].content.includes(REAL_DICE_RULE), false);
+test("physical dice asked for at a table without them fall back as the game does: held when the player holds, else the server's", () => {
+  const silent = makeState({ dicePolicy: "digital_only", useRealDice: true });
+  assert.equal(buildGameStateBlock(silent).includes(HELD_DICE_HEADING), false);
+  const held = makeState({ dicePolicy: "digital_only", useRealDice: true, holdRolls: true });
+  assert.match(momentOf(held), /on-screen dice for every roll/);
+  assert.equal(momentOf(held).includes("PHYSICAL"), false);
+});
+
+test("a player who chose by kind is described kind by kind, physical first, the server's rest last", () => {
+  const state = makeState({
+    dicePolicy: "real_allowed",
+    diceRolls: { initiative: "digital", attack: "physical", check: "physical", save: "digital", other: "server" },
+  });
+  assert.match(
+    momentOf(state),
+    /- Testa, played by kaleb: PHYSICAL dice for attacks and their damage, checks \(their roll card waits until they enter the faces they rolled\); on-screen dice for initiative, saves \(their roll card waits until they press Roll; the server draws the number\); the server rolls the rest at once\./,
+  );
+});
+
+test("the block rides after the moment heading and the rules before the turn heading never change with a dice choice", () => {
+  const server = makeState({ dicePolicy: "real_allowed" });
+  const physical = makeState({ dicePolicy: "real_allowed", useRealDice: true });
+  const digital = makeState({ dicePolicy: "real_allowed", holdRolls: true });
+  const block = buildGameStateBlock(physical);
+  assert.ok(block.indexOf(HELD_DICE_HEADING) > block.indexOf(THIS_MOMENT_HEADING), "below the moment heading");
+  assert.ok(block.indexOf(HELD_DICE_HEADING) < block.indexOf("=== END GAME STATE ==="));
+  assert.equal(cachedRules(physical), cachedRules(server), "physical dice on: the cached rules are the same bytes");
+  assert.equal(cachedRules(digital), cachedRules(server), "held rolls on: the same");
+  assert.equal(cachedRules(server).includes("PHYSICAL"), false);
+  // A chat model reads the moment after the transcript: the dice ride with it.
+  const after = buildDmMessages({ ...physical, momentAfterHistory: true, stateAfterRules: true }, []);
+  assert.ok(after.at(-1).content.includes(HELD_DICE_HEADING), "the moment message carries the dice");
+  assert.equal(after[0].content.includes(HELD_DICE_HEADING), false);
+});
+
+test("the block names only present characters of the player, never a companion", () => {
+  const away = makeState({ dicePolicy: "real_allowed", useRealDice: true });
+  away.sheets = [makeSheet({ userId: "someone-else" })];
+  assert.equal(buildGameStateBlock(away).includes(HELD_DICE_HEADING), false);
+  const bot = makeState({ dicePolicy: "real_allowed", useRealDice: true });
+  bot.sheets = [makeSheet(), makeSheet({ id: "bot", name: "Guide", isCompanion: true })];
+  const moment = momentOf(bot);
+  assert.match(moment, /- Testa, played by kaleb/);
+  assert.equal(moment.includes("Guide"), false);
+});
+
+test("the block builder itself: empty with no held hand, one line per seat that holds", () => {
+  assert.equal(heldDiceBlock([{ name: "A", player: "a", hands: [] }]), "");
+  const text = heldDiceBlock([
+    { name: "A", player: "a", hands: [] },
+    { name: "B", player: "b", hands: [{ hand: "digital", groups: ["initiative"] }] },
+  ]);
+  assert.equal(text.split("\n").filter((line) => line.startsWith("- ")).length, 1);
+  assert.match(text, /- B, played by b: on-screen dice for initiative \(their roll card waits until they press Roll; the server draws the number\); the server rolls the rest at once\./);
 });
 
 test("human ownership and selection distinguish siblings from AI companions", () => {
@@ -146,6 +211,20 @@ test("human ownership and selection distinguish siblings from AI companions", ()
   assert.ok(block.includes("never an AI companion of yours"));
   assert.ok(block.includes("in a fight the one whose turn it is"));
   assert.ok(block.includes("AI companion under your control"));
+  // A companion's personality: the persona the sheet block prints, never the
+  // backstory labelled as who they are (issue 1234); a GM-written one keeps
+  // its brief.
+  const bots = [
+    makeSheet({ id: "built", userId: "bot-1", name: "Pell", isCompanion: true, libraryCharacterId: "lib-1", backstory: "Born on the barges.", personality: 'trait "Hums"', persona: { trait: "Hums", ideal: "", bond: "", flaw: "" } }),
+    makeSheet({ id: "older", userId: "bot-2", name: "Wynn", isCompanion: true, libraryCharacterId: "lib-2", backstory: "A shepherd from the moors.", personality: "A shepherd from the moors." }),
+    makeSheet({ id: "gm", userId: "bot-3", name: "Ash", isCompanion: true, backstory: "Quiet and watchful.", personality: "Quiet and watchful." }),
+  ];
+  const companions = buildGameStateBlock({ ...state, sheets: [...state.sheets, ...bots] });
+  const control = (name) => companions.split("\n").find((line) => line.includes(`${name} `) && line.includes("AI companion under your control")) ?? "";
+  assert.doesNotMatch(control("Pell"), /personality:/, control("Pell"));
+  assert.match(companions, /Personality: trait "Hums"/);
+  assert.doesNotMatch(control("Wynn"), /personality: A shepherd/, control("Wynn"));
+  assert.match(control("Ash"), /personality: Quiet and watchful\./, control("Ash"));
   // A player can switch the selected character on any input: the section goes in the turn-to-turn part.
   assert.ok(block.indexOf("Players running several characters") > block.indexOf(THIS_MOMENT_HEADING));
   // A one-each table carries none of it: the window stays as it was.

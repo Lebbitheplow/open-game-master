@@ -25,6 +25,8 @@ import { slugOf } from "@/lib/language/text-logic";
 import { registerWorkshopClasses, workshopClassName } from "@/lib/classes/workshop-registry";
 import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-class-registry";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
+import { CharacterLoadProblem } from "./CharacterLoadProblem";
+import { loadCharacterAnswer, type CharacterLoadFailure } from "./edit/load-character";
 import { classWordsAfterLevel } from "@/lib/characters/class-words";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 
@@ -64,6 +66,15 @@ function titleCase(value: string) {
   return value.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
+// What the character route answers, as this page reads it.
+type SheetAnswer = {
+  character: LibraryCharacter;
+  events?: CharacterEvent[];
+  workshopClasses?: unknown[];
+  packClasses?: unknown[];
+  species?: Parameters<typeof registerBrowserSpecies>[0];
+};
+
 export default function CharacterDetailPage({
   params,
 }: {
@@ -75,6 +86,8 @@ export default function CharacterDetailPage({
   const [character, setCharacter] = useState<LibraryCharacter | null>(null);
   const [events, setEvents] = useState<CharacterEvent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<CharacterLoadFailure | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [cloning, setCloning] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -214,21 +227,28 @@ export default function CharacterDetailPage({
   }
 
   useEffect(() => {
-    fetch(`/api/characters/${characterId}`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (data?.character) {
-          // The workshop classes it holds, before anything reads its class.
-          registerWorkshopClasses((data.workshopClasses ?? []) as WorkshopClass[]);
-          registerPackClasses((data.packClasses ?? []) as PackClassTable[]);
-          // And its species' rules: a workshop species' spells (issue #833).
-          registerBrowserSpecies(data.species);
-          setCharacter(data.character);
-          setEvents(data.events ?? []);
-        }
-      })
-      .finally(() => setLoading(false));
-  }, [characterId]);
+    const controller = new AbortController();
+    loadCharacterAnswer<SheetAnswer>(characterId, controller.signal).then((answer) => {
+      if (controller.signal.aborted) {
+        return;
+      }
+      if ("error" in answer) {
+        setLoadError(answer.error);
+      } else {
+        const data = answer.data;
+        setLoadError(null);
+        // The workshop classes it holds, before anything reads its class.
+        registerWorkshopClasses((data.workshopClasses ?? []) as WorkshopClass[]);
+        registerPackClasses((data.packClasses ?? []) as PackClassTable[]);
+        // And its species' rules: a workshop species' spells (issue #833).
+        registerBrowserSpecies(data.species);
+        setCharacter(data.character);
+        setEvents(data.events ?? []);
+      }
+      setLoading(false);
+    });
+    return () => controller.abort();
+  }, [characterId, loadAttempt]);
 
   // While the portrait renders in the background, re-fetch until it lands.
   const portraitPending =
@@ -263,14 +283,14 @@ export default function CharacterDetailPage({
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
         <AppHeader />
-        <div className={cn(ui.card, "ornate texture-noise flex flex-col items-center gap-3 px-6 py-8 text-center")}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/ui/empty-notice-board.webp" alt="" className="h-24 w-32 object-contain opacity-90" />
-          <p className="font-serif text-sm text-stone-300">{t("Character not found.")}</p>
-          <Link href="/characters" className={ui.btnSecondary}>
-            {t("Back to your characters")}
-          </Link>
-        </div>
+        <CharacterLoadProblem
+          error={loadError}
+          onRetry={() => {
+            setLoading(true);
+            setLoadAttempt((attempt) => attempt + 1);
+          }}
+          backLabel={t("Back to your characters")}
+        />
       </main>
     );
   }

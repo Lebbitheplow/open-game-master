@@ -12,6 +12,7 @@
 // engine never stops at: the pointer walked past the dying warlock, rolled
 // the save, and gave the turn away.
 
+import { featureParts } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -20,7 +21,7 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import { effectiveMaxHp, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { registerDeathSaveStandIn } from "@/lib/dm/death";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { withActor } from "@/lib/dm/acting-party";
 import { PRONE } from "@/lib/dm/vitals-logic";
@@ -67,7 +68,7 @@ export function searingVengeance(campaign: Campaign, stale: CharacterSheet): str
   if (!encounter || !near.length) {
     return lines;
   }
-  const amount = rollCard(campaign, null, sheet.id, "damage", "Searing Vengeance", `2d8+${computeSheetDerived(sheet).abilityMods.cha}`, sheetAttacker(sheet)).total;
+  const amount = wordedCard(campaign, null, sheet.id, "damage", featureParts("Searing Vengeance"), `2d8+${computeSheetDerived(sheet).abilityMods.cha}`, sheetAttacker(sheet)).total;
   for (const enemy of near) {
     const live = getEnemy(enemy.id);
     if (!live || live.status !== "alive") {

@@ -13,6 +13,7 @@ const {
   diceChoicesOf,
   diceFlagsOf,
   diceHandFor,
+  heldHandsOf,
   heldRollUserIds,
   mayTypeFaces,
   parkReasonFor,
@@ -162,4 +163,20 @@ test("a choice is read strictly, and says what an older screen's flags come to",
   assert.deepEqual(diceFlagsOf(mixed.diceRolls), { useRealDice: true, holdRolls: true });
 });
 
+
+test("heldHandsOf names each hand a player rolls with, physical first, with the kinds it covers, and nothing for the server's", () => {
+  assert.deepEqual(heldHandsOf("real_allowed", members[3]), []);
+  assert.deepEqual(heldHandsOf("real_allowed", null), []);
+  assert.deepEqual(heldHandsOf("real_allowed", members[0]), [{ hand: "physical", groups: [...ROLL_GROUPS] }]);
+  assert.deepEqual(heldHandsOf("real_allowed", members[1]), [{ hand: "digital", groups: [...ROLL_GROUPS] }]);
+  // Physical dice at a table without them: held where the player holds, the server's otherwise.
+  assert.deepEqual(heldHandsOf("digital_only", members[0]), []);
+  assert.deepEqual(heldHandsOf("digital_only", members[2]), [{ hand: "digital", groups: [...ROLL_GROUPS] }]);
+  const mixed = { useRealDice: true, holdRolls: true, diceRolls: { initiative: "digital", attack: "physical", check: "server", save: "physical", other: "digital" } };
+  assert.deepEqual(heldHandsOf("real_allowed", mixed), [
+    { hand: "physical", groups: ["attack", "save"] },
+    { hand: "digital", groups: ["initiative", "other"] },
+  ]);
+  assert.deepEqual(heldHandsOf("digital_only", mixed), [{ hand: "digital", groups: ["initiative", "attack", "save", "other"] }]);
+});
 console.log(`test-held-rolls: ${passed} checks passed`);

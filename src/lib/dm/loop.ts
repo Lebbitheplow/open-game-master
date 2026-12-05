@@ -3,6 +3,8 @@
 // using runDmTurn via the per-campaign queue.
 import { campaignSeats, getCampaignById, latestSeq } from "@/lib/db/campaigns";
 import { consumeDmCoverTurn } from "@/lib/db/dm-cover";
+import { getAwaitingTurn, listPendingForTurn } from "@/lib/db/dm-turns";
+import { getActiveEncounter } from "@/lib/db/encounters";
 import { coverInEffect } from "@/lib/dm/delegation";
 import { dmQueuePausedFor, enqueueDmJob, onDmQueueDrained } from "@/lib/dm/queue";
 import { listRecentMessages } from "@/lib/db/messages";
@@ -18,10 +20,32 @@ import { SESSION_REASON } from "@/lib/dm/session-hold-logic";
 
 declare global {
   var __odmTurnRequested: Set<string> | undefined;
+  var __odmTurnOwedAfterDice: Set<string> | undefined;
 }
 
 function requested() {
   return (globalThis.__odmTurnRequested ??= new Set<string>());
+}
+
+// The tables owed a turn once the turn parked on a player's dice is told.
+function owedAfterDice() {
+  return (globalThis.__odmTurnOwedAfterDice ??= new Set<string>());
+}
+
+// Whether the table's narration waits on a player's dice outside a fight: a
+// check the storyteller asked for, its card with the player. That turn has
+// not written its narration yet; it does when the dice land
+// (turn.ts resumeDmTurn). A fight keeps its own ways for a story that goes on
+// past a card still open (open-roll-logic.ts), so it is not held here.
+// Only while a card is still out: a row left at "awaiting rolls" with
+// nothing open waits on nobody, and never holds the table.
+function narrationWaitsOnDice(campaignId: string): boolean {
+  const parked = getAwaitingTurn(campaignId);
+  if (!parked || !listPendingForTurn(parked.id).some((pending) => pending.status === "pending")) {
+    return false;
+  }
+  const encounter = getActiveEncounter(campaignId);
+  return !encounter || encounter.kind === "scene";
 }
 
 // Coalesces DM turns so rapid-fire player actions cannot pile up N full
@@ -64,6 +88,18 @@ export function requestDmTurn(campaignId: string): boolean {
   if (dmQueuePausedFor(campaignId, SESSION_REASON)) {
     return false;
   }
+  // A line posted while the narration waits on a player's dice belongs after
+  // that narration (narration-slot.ts holds its place above the line), as a
+  // line posted while a turn runs waits behind it in the queue. Nothing held
+  // the queue for a parked turn, so the turn the line asked for ran at once:
+  // its prompt read the move the parked turn answers with no reply under it,
+  // and the GM told that move again (the book read twice, issue 1191) and
+  // played its card again. The turn is owed instead, and asked for once the
+  // parked one is told (the drained hook below).
+  if (narrationWaitsOnDice(campaignId)) {
+    owedAfterDice().add(campaignId);
+    return false;
+  }
   requested().add(campaignId);
   // Show players the DM noticed immediately, even while an earlier turn is
   // still holding the queue (do not stomp that turn's live status).
@@ -103,6 +139,14 @@ onDmQueueDrained((campaignId) => {
   const campaign = getCampaignById(campaignId);
   if (campaign && waitsForTable(campaign) && settleTableWait(campaignId)) {
     requestDmTurn(campaignId);
+  }
+  // The turn a line asked for while the narration waited on dice, now that
+  // it is told (or closed): asked for when a line still waits on the GM.
+  if (owedAfterDice().has(campaignId) && !narrationWaitsOnDice(campaignId)) {
+    owedAfterDice().delete(campaignId);
+    if (lineAwaitsGm(listRecentMessages(campaignId, 20))) {
+      requestDmTurn(campaignId);
+    }
   }
 });
 

@@ -21,7 +21,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import { sourceDamageThrown } from "@/lib/dm/roll-card";
 import { harmSource } from "@/lib/roll-sources";
 import { getBattleMapForEncounter, listHiddenRefIds } from "@/lib/db/battle-maps";
-import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
+import { actionUsed, areaParts, damageNote, effectUsed, foeTarget, type NamedTarget, saveSaid, sheetTarget, spellUsed, thrownSaid } from "@/lib/roll-parts";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { isValidExpression, rollExpression } from "@/lib/dice";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
@@ -494,7 +494,7 @@ export function handleAoeDamage(
     }
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
-    const area = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell) : null;
+    const area = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
     if (area) {
       const problem = areaProblem({
         encounterId: encounter.id,
@@ -540,7 +540,6 @@ export function handleAoeDamage(
     ...enemyTargets.filter((enemy) => !unseen.includes(enemy.id)).map((enemy) => foeTarget(enemy)),
     ...pcTargets.filter((sheet) => !plan?.sculpted.includes(sheet.id)).map((sheet) => sheetTarget(sheet)),
   ];
-  const caught = caughtTargets.map((target) => target.name);
   // A character's area that names no spell (a dragonborn's breath) is still
   // theirs. A caster whose token is hidden is not named, as a hidden
   // creature it catches is not (the tracker's word for it).
@@ -605,7 +604,7 @@ export function handleAoeDamage(
         // An area no creature made is the roll of the spell it is, else of
         // the words the GM gave for it, else the GM's own dice, and says
         // what it threw, as every source's roll does.
-        sourceDamageThrown(campaign, turn, harmSource(args.spell, args.reason), { names: caught }, { dice: expression, type }, outcome);
+        sourceDamageThrown(campaign, turn, harmSource(args.spell, args.reason), { targets: caughtTargets }, thrownSaid("plain", expression, { type }), outcome);
         continue;
       }
       recordRoll({

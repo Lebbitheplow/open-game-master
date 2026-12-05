@@ -67,9 +67,21 @@ export async function sendBook(
   const withT = typeof args[0] === "function";
   const t = (withT ? args[0] : enT) as SendBookT;
   const [file, options] = (withT ? args.slice(1) : args) as [File, SendOptions];
-  const { openBook } = await import("@/lib/pdf-import/read-pdf");
   options.onProgress({ phase: "opening", done: 0, total: 0 });
-  const book = await openBook(file);
+  // The reader arrives in pieces asked for only now: this module, pdf.js,
+  // and its worker or the copy that reads on the page's own thread. One
+  // that does not arrive (a dropped connection, a page older than its
+  // server) used to end the pick with the browser's own sentence naming a
+  // script file; the GM is told what to do instead.
+  let reader: typeof import("@/lib/pdf-import/read-pdf");
+  try {
+    reader = await import("@/lib/pdf-import/read-pdf");
+    await reader.loadPdfJs();
+  } catch (error) {
+    console.warn("[pdf-import] the PDF reader could not be loaded", error);
+    throw new Error(t("The PDF reader could not be loaded. Check your connection, reload the page and pick the PDF again."));
+  }
+  const book = await reader.openBook(file);
   try {
     const opened = options.continueId
       ? { import: { id: options.continueId } as ImportView }

@@ -16,8 +16,14 @@ import type { Ability } from "@/lib/schemas/sheet";
 import { ALL_SKILLS } from "@/lib/content/mechanics";
 import { textKey } from "@/lib/language/text-logic";
 import { HOMEBREW_DESC_MAX, HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
+import type { MagicItemEffect } from "@/lib/srd/magic-items";
 
-export type ClassFeatureRow = { n: string; d: string };
+// `uses`: the feature's limited uses, a card at the table
+// (src/lib/srd/workshop-uses.ts). `effects`: its standing effects
+// (src/lib/srd/workshop-effects.ts), checked by the save
+// (src/lib/homebrew/gear.ts) before this module sees them.
+export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
 
 // What the workshop keeps for a class.
 export type WorkshopClassData = {
@@ -209,10 +215,16 @@ export function normalizeClassData(raw: Record<string, unknown>): { data: Worksh
       continue;
     }
     const kept = rows
-      .map((row) => ({
-        n: String((row as ClassFeatureRow)?.n ?? "").trim().slice(0, FEATURE_LIMITS.name),
-        d: String((row as ClassFeatureRow)?.d ?? "").trim().slice(0, FEATURE_LIMITS.text),
-      }))
+      .map((row): ClassFeatureRow => {
+        const uses = checkWorkshopUse((row as ClassFeatureRow)?.uses);
+        const effects = (row as ClassFeatureRow)?.effects;
+        return {
+          n: String((row as ClassFeatureRow)?.n ?? "").trim().slice(0, FEATURE_LIMITS.name),
+          d: String((row as ClassFeatureRow)?.d ?? "").trim().slice(0, FEATURE_LIMITS.text),
+          ...(uses ? { uses } : {}),
+          ...(Array.isArray(effects) && effects.length ? { effects } : {}),
+        };
+      })
       .filter((row) => row.n);
     if (kept.length) {
       levels[String(level)] = [...(levels[String(level)] ?? []), ...kept].slice(0, FEATURE_LIMITS.perLevel);

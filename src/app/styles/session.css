@@ -256,6 +256,18 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   color: var(--color-stone-200);
 }
 
+/* The story so far in a newcomer's gate (StorySoFar.tsx). The gate sits
+   where the composer does, so the story scrolls inside it and the ways to a
+   hero stay on screen under it. */
+.story-so-far-scroll {
+  max-height: min(34vh, 20rem);
+  border-radius: 0.5rem;
+}
+/* A phone has no room for both: the story keeps a few lines and scrolls. */
+@media (max-width: 639px) {
+  .story-so-far-scroll { max-height: min(18vh, 10rem); }
+}
+
 /* ---- Banners above the composer and in the transcript ---- */
 .session-banner {
   --banner-rim: rgba(212, 171, 58, 0.4);

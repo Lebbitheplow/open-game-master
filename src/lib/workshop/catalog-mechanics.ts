@@ -2,6 +2,7 @@ import { getEntryDetail, spellMechanicsFor, spellRowsOnList } from "@/lib/conten
 import { optionIdFor, packRaceOptions } from "@/lib/content/race-options";
 import { armorNamed } from "@/lib/srd/armor";
 import { magicItemBonus } from "@/lib/srd/item-row";
+import { itemRow } from "@/lib/srd/item-tags";
 import { checkRidersNamed } from "@/lib/srd/item-check-riders";
 import { itemSpellsOf } from "@/lib/srd/item-spells";
 import { gearDefNamed } from "@/lib/srd/magic-gear";
@@ -19,7 +20,7 @@ import { subclassNamesFor } from "@/lib/srd/features";
 import { bundledRaceTraitText, rulebookPageIdFor } from "@/lib/rulebook/catalog-rows";
 import { traitParagraphs } from "@/lib/workshop/species-traits";
 import type { RulebookPage } from "@/lib/rulebook/types";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { thirdCasterProfileForPackSubclass } from "@/lib/srd/third-caster";
 import { bundledSpeciesSpells } from "@/lib/srd/racial-grants";
 import { classMechanicsOf } from "@/lib/workshop/class-catalog";
@@ -65,7 +66,9 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   const armor = def?.base?.kind === "armor" ? armorNamed(def.base.name) : def?.base || weapon ? null : armorNamed(name);
   out.itemKind = magic ? "magic_item" : weapon ? "weapon" : armor ? "armor" : "gear";
   if (weapon) {
-    out.weapon = weapon;
+    // The row it is, so the copy renamed "Moonsilver Dagger" is still
+    // trained, and ridden, as a dagger.
+    out.weapon = { ...weapon, base: weapon.name };
   }
   if (armor) {
     out.armor = armor;
@@ -126,7 +129,13 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   if (isWornPlace(place)) {
     out.wornOn = place;
   }
-  return out.itemKind === "gear" && !magic ? null : out;
+  // A healing potion's dice, so a copy renamed "Elderberry Tonic" heals what
+  // the potion it started from heals (the copy's "Heals").
+  const heals = !weapon && !armor ? itemRow({ name })?.potion?.heals : undefined;
+  if (heals) {
+    out.heals = heals;
+  }
+  return out.itemKind === "gear" && !magic && !heals ? null : out;
 }
 
 // A published subclass as a workshop subclass's data: its features by level,
@@ -271,10 +280,8 @@ export function backgroundMechanicsOf(row: Row & { slug?: string; documentSlug?:
 // their grants, for "start from": those whose name holds `q`, less any a
 // row in `results` already stands for.
 export function bundledBackgroundRows(q: string, results: Array<{ slug: string }>): Array<Record<string, unknown>> {
-  const wanted = textKey(q);
   const held = new Set(results.map((row) => row.slug.toLowerCase().replace(/-/g, "_")));
-  return srdBackgroundOptions()
-    .filter((option) => !held.has(option.id) && (!wanted || textKey(option.name).includes(wanted)))
+  return searchNamed(srdBackgroundOptions().filter((option) => !held.has(option.id)), q, (option) => [option.name])
     .slice(0, 120)
     .map((option) => ({
       slug: option.id,
@@ -304,10 +311,8 @@ export function bundledBackgroundRows(q: string, results: Array<{ slug: string }
 // (`table`), less any a row in `results` already stands for.
 export function bundledRaceRows(q: string, results: Array<{ name: string }>): Array<Record<string, unknown>> {
   // Every word, in any order: "hill dwarf" finds the builder's "Dwarf (Hill)".
-  const words = textKey(q).split(" ").filter(Boolean);
   const held = new Set(results.map((row) => textKey(row.name)));
-  return srdRaceOptions()
-    .filter((option) => !held.has(textKey(option.name)) && words.every((word) => textKey(option.name).includes(word)))
+  return searchNamed(srdRaceOptions().filter((option) => !held.has(textKey(option.name))), q, (option) => [option.name])
     .map((option) => {
       // The traits in the bundled book's words where it prints them.
       const words = bundledRaceTraitText(option.name);
@@ -328,10 +333,8 @@ export function bundledRaceRows(q: string, results: Array<{ name: string }>): Ar
 
 export function bundledArchetypeRows(classSlug: string, q: string, results: Array<{ name: string }>): Array<Record<string, unknown>> {
   const classId = classSlug.trim().toLowerCase();
-  const wanted = textKey(q);
   const held = new Set(results.map((row) => textKey(row.name)));
-  return subclassNamesFor(classId)
-    .filter((name) => !held.has(textKey(name)) && (!wanted || textKey(name).includes(wanted)))
+  return searchNamed(subclassNamesFor(classId).filter((name) => !held.has(textKey(name))), q, (name) => [name])
     .map((name) => {
       const row = { name, source: "bundled", data: { desc: "" } };
       return {
@@ -397,7 +400,8 @@ function withMechanicsOnly(kind: string, results: unknown[], params: { classSlug
   }
   if (kind === "archetypes") {
     return results.map((row) => {
-      const table = archetypeMechanicsOf(row as Row, String(params.classSlug ?? "").toLowerCase());
+      // A row of a search across classes says whose it is (archetype-start.ts).
+      const table = archetypeMechanicsOf(row as Row, String((row as { classSlug?: string }).classSlug ?? params.classSlug ?? "").toLowerCase());
       return table ? { ...(row as Row), table } : row;
     });
   }

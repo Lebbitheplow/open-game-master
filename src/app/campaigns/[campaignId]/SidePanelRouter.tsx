@@ -4,6 +4,7 @@ import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from 
 import { initiativeCharacter } from "@/lib/player-characters";
 import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, ScrollText, ShoppingBag, Users } from "lucide-react";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmBeat } from "@/lib/db/dm-beats";
 import { ConsoleOutcomeBanner } from "@/app/campaigns/[campaignId]/ConsoleOutcomeBanner";
@@ -327,6 +328,16 @@ export function SidePanelRouter({
     assistantDmUserId: campaign?.assistantDmUserId ?? null,
   };
   const humanDmTable = hasHumanDm(dmSeats);
+  // Who may hand a player's character to another player for a while (issue
+  // 997), on a host that takes it: an older one has no such route.
+  const lendsCharacters = hostOffers(useCapabilities(), "lentCharacters");
+  const seatMode = campaign?.gameSettings?.dmMode ?? "ai";
+  const seatGm = campaign?.dmUserId ?? null;
+  const seatCoGm = campaign?.assistantDmUserId ?? null;
+  const lendSeats = useMemo(
+    () => (lendsCharacters ? { dmMode: seatMode, humanDmUserId: seatGm, assistantDmUserId: seatCoGm, leadUserId } : undefined),
+    [lendsCharacters, seatMode, seatGm, seatCoGm, leadUserId],
+  );
 
   // Theatre inserts (docs/vtt-parity-implementation-plan.md 8.3): the
   // speakers of the latest DM passage, when the table asked for faces.
@@ -471,6 +482,7 @@ export function SidePanelRouter({
                 spotlightUserIds={spotlightUserIds}
                 onlineUserIds={onlineUserIds}
                 steersStory={steersStory}
+                lendSeats={lendSeats}
                 leadUserId={leadUserId}
                 canTransferLead={canTransferLead}
                 notes={notes}

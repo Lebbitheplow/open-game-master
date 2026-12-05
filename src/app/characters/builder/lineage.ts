@@ -9,9 +9,10 @@ import { GENDERS } from "@/lib/gender";
 import { characterPlaceholder, normalizeGender, raceFamily } from "@/lib/placeholders";
 import type { Ability } from "@/lib/schemas/sheet";
 import { canonicalRaceId, srdRaceFor } from "@/lib/content/race-options";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { SRD_SKILLS } from "@/lib/srd";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
+import { pluralOf } from "@/lib/messages-logic";
 
 const BASE = "/assets/placeholders";
 
@@ -297,20 +298,33 @@ export function asiChoiceChip(entry: Pick<LineageEntry, "asiChoice" | "variants"
 const COUNT_WORD: Record<number, string> = { 1: "One", 2: "Two", 3: "Three", 4: "Four" };
 export const countWord = (count: number) => COUNT_WORD[count] ?? String(count);
 
+type Translate = (key: string, vars?: Record<string, string | number>) => string;
+
+// A count's sentence in the reader's language: the one/other pair the
+// catalogs keep (pluralOf), or, with no translator, the test-pinned English.
+function pluralSay(t?: Translate) {
+  const tp = typeof t === "function" ? pluralOf(t) : null;
+  return (one: string, other: string, vars: Record<string, string | number> & { count: number }, english: string) =>
+    tp ? tp(one, other, vars) : english;
+}
+
 // Everything the lineage leaves to the player, which is what the section
 // under the grid is there to collect. `t` reads them in the reader's
-// language (builder.lineage.choices.*); without it the test-pinned English
-// stands.
-export function lineageChoices(entry: LineageEntry, t?: (key: string, vars?: Record<string, string | number>) => string): string[] {
-  const say = (key: string, vars: Record<string, string | number>, english: string) =>
-    typeof t === "function" ? t(key, vars) : english;
+// language; without it the test-pinned English stands. The key handed to `t`
+// is the English sentence itself, as everywhere: a catalog is keyed by the
+// English, and translate() shows a key it has no entry for as it is, so a
+// dotted id ("builder.lineage.choices.language_one") was what every reader
+// saw (issue 1232).
+export function lineageChoices(entry: LineageEntry, t?: Translate): string[] {
+  const plural = pluralSay(t);
   const out: string[] = [];
   if (entry.asiChoice) {
     out.push(
       entry.asiChoice.amounts
         ? `${countWord(entry.asiChoice.count)} abilities to raise, by ${entry.asiChoice.amounts.join(" and ")}`
-        : say(
-            `builder.lineage.choices.ability_${entry.asiChoice.count === 1 ? "one" : "other"}`,
+        : plural(
+            "One ability to raise by {amount}",
+            "{count} abilities to raise by {amount}",
             { count: entry.asiChoice.count, amount: entry.asiChoice.amount },
             `${countWord(entry.asiChoice.count)} ${entry.asiChoice.count === 1 ? "ability" : "abilities"} to raise by ${entry.asiChoice.amount}`,
           ),
@@ -318,8 +332,9 @@ export function lineageChoices(entry: LineageEntry, t?: (key: string, vars?: Rec
   }
   if (entry.bonusLanguages) {
     out.push(
-      say(
-        `builder.lineage.choices.language_${entry.bonusLanguages === 1 ? "one" : "other"}`,
+      plural(
+        "One bonus language",
+        "{count} bonus languages",
         { count: entry.bonusLanguages },
         `${countWord(entry.bonusLanguages)} bonus ${entry.bonusLanguages === 1 ? "language" : "languages"}`,
       ),
@@ -327,8 +342,9 @@ export function lineageChoices(entry: LineageEntry, t?: (key: string, vars?: Rec
   }
   if (entry.skillChoice) {
     out.push(
-      say(
-        `builder.lineage.choices.skill_${entry.skillChoice.count === 1 ? "one" : "other"}`,
+      plural(
+        "One skill proficiency",
+        "{count} skill proficiencies",
         { count: entry.skillChoice.count },
         `${countWord(entry.skillChoice.count)} skill ${entry.skillChoice.count === 1 ? "proficiency" : "proficiencies"}`,
       ),
@@ -336,8 +352,9 @@ export function lineageChoices(entry: LineageEntry, t?: (key: string, vars?: Rec
   }
   if (entry.cantripChoice) {
     out.push(
-      say(
-        `builder.lineage.choices.cantrip_${entry.cantripChoice.count === 1 ? "one" : "other"}`,
+      plural(
+        "One {list} cantrip",
+        "{count} {list} cantrips",
         { count: entry.cantripChoice.count, list: entry.cantripChoice.list },
         `${countWord(entry.cantripChoice.count)} ${entry.cantripChoice.list} ${entry.cantripChoice.count === 1 ? "cantrip" : "cantrips"}`,
       ),
@@ -345,8 +362,9 @@ export function lineageChoices(entry: LineageEntry, t?: (key: string, vars?: Rec
   }
   if (entry.toolChoice) {
     out.push(
-      say(
-        `builder.lineage.choices.tool_${entry.toolChoice.count === 1 ? "one" : "other"}`,
+      plural(
+        "One set of artisan's tools",
+        "{count} sets of artisan's tools",
         { count: entry.toolChoice.count },
         `${countWord(entry.toolChoice.count)} ${entry.toolChoice.count === 1 ? "set" : "sets"} of artisan's tools`,
       ),
@@ -363,7 +381,7 @@ export type ParsedTrait = { head: string; body: string | null };
 // feature's name and the line itself is the mechanic; and a bare line, which
 // may name a choice this step collects. A bare line with nothing behind it is
 // a locked row: a name with no chevron.
-export function parseTrait(line: string, entry: LineageEntry, t?: (key: string, vars?: Record<string, string | number>) => string): ParsedTrait {
+export function parseTrait(line: string, entry: LineageEntry, t?: Translate): ParsedTrait {
   const text = line.trim();
   const inverted = /^\+/.test(text) || /proficienc(y|ies)[^(]*\(/i.test(text);
   const match = inverted ? null : /^([^(]+?)\s*\((.+)\)$/.exec(text);
@@ -373,12 +391,14 @@ export function parseTrait(line: string, entry: LineageEntry, t?: (key: string, 
   }
   const say = (key: string, vars: Record<string, string | number>, english: string) =>
     typeof t === "function" ? t(key, vars) : english;
+  const plural = pluralSay(t);
   if (/language/i.test(text) && entry.bonusLanguages) {
     const count = entry.bonusLanguages;
     return {
       head: text,
-      body: say(
-        `builder.lineage.trait.language_${count === 1 ? "one" : "other"}`,
+      body: plural(
+        "One more tongue of your choice, asked for on this step.",
+        "{count} more tongues of your choice, asked for on this step.",
         { count },
         `${countWord(count)} more ${count === 1 ? "tongue" : "tongues"} of your choice, asked for on this step.`,
       ),
@@ -388,8 +408,9 @@ export function parseTrait(line: string, entry: LineageEntry, t?: (key: string, 
     const { count, list } = entry.cantripChoice;
     return {
       head: text,
-      body: say(
-        `builder.lineage.trait.cantrip_${count === 1 ? "one" : "other"}`,
+      body: plural(
+        "One {list} cantrip of your choice, asked for on this step.",
+        "{count} {list} cantrips of your choice, asked for on this step.",
         { count, list },
         `${countWord(count)} ${list} ${count === 1 ? "cantrip" : "cantrips"} of your choice, asked for on this step.`,
       ),
@@ -496,10 +517,10 @@ export function filterGroups<T extends { name: string; meta?: string; tagline?: 
   groups: Array<CardGroupLike<T>>,
   query: string,
 ): Array<CardGroupLike<T>> {
-  const words = textKey(query).split(" ").filter(Boolean);
-  if (!words.length) {
+  if (!textKey(query)) {
     return groups;
   }
+  const found = nameSearch(query);
   return groups
     .map((group) => ({
       ...group,
@@ -507,8 +528,7 @@ export function filterGroups<T extends { name: string; meta?: string; tagline?: 
         const haystackText = [option.name, option.meta, option.tagline, ...(option.chips ?? []), ...(option.keywords ?? [])]
           .filter(Boolean)
           .join(" ");
-        const haystack = textKey(haystackText);
-        return words.every((word) => haystack.includes(word));
+        return found(option.name, haystackText) !== null;
       }),
     }))
     .filter((group) => group.options.length > 0);

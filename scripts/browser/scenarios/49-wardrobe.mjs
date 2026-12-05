@@ -11,7 +11,8 @@
 // there, by finger and by keyboard, clean under axe by day and by night.
 // With a mouse a carried item's chip is dragged onto its place, which puts
 // it on as the place's own row does, the question before a second cloak
-// included.
+// included, and what is worn is dragged from its place back onto the list
+// to take it off.
 // Runs on the website and inside the app's own screens.
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
@@ -210,6 +211,72 @@ export default {
       await eventually(async () => (await place("held").getAttribute("data-filled")) === "true", { label: "the In hand tile filled" });
       check((await place("held").getAttribute("data-drop")) === null, "the light goes out with the drop");
 
+      // The way back: what is worn is carried from its place onto the list.
+      const pack = sheet.locator("[data-doll-pack]").first();
+      // Picks up what a locator shows on the doll and moves it clear of where it sat.
+      const lift = async (from) => {
+        await from.evaluate((element) => element.scrollIntoView({ block: "center" }));
+        const at = await middle(from);
+        await page.mouse.move(at.x, at.y);
+        await page.mouse.down();
+        await page.mouse.move(at.x + 12, at.y - 12, { steps: 3 });
+        await eventually(() => ghost.count(), { label: "something picked up off the doll" });
+      };
+      // Carries it on to the list, the sheet scrolled by the wheel when the list is above the fold.
+      const toPack = async () => {
+        let to = await middle(pack);
+        if (to.y < 90) {
+          await page.mouse.wheel(0, to.y - 300);
+          await eventually(async () => ((await middle(pack)).y >= 90 ? true : null), { label: "the list scrolled into reach" });
+          to = await middle(pack);
+        }
+        await page.mouse.move(to.x, to.y, { steps: 8 });
+      };
+      check((await place("held").getAttribute("data-doll-carry")) === "Wand of Magic Missiles", "the In hand place hands over the wand in it");
+      check((await place("head").getAttribute("data-doll-carry")) === null, "an empty place hands over nothing");
+      // A press that does not move is still a press: the place opens and shuts.
+      const wasOpen = await place("held").getAttribute("aria-expanded");
+      await place("held").evaluate((element) => element.scrollIntoView({ block: "center" }));
+      const press = await middle(place("held"));
+      await page.mouse.click(press.x, press.y);
+      await eventually(async () => (await place("held").getAttribute("aria-expanded")) !== wasOpen, { label: "a press on a place that can be picked up still opening it" });
+      const again = await middle(place("held"));
+      await page.mouse.click(again.x, again.y);
+      await eventually(async () => (await place("held").getAttribute("aria-expanded")) === wasOpen, { label: "and shutting it" });
+
+      // Let go anywhere but the list, and it stays on.
+      await lift(place("held"));
+      check((await pack.getAttribute("data-drop")) === "fits", "the list is lit while something worn is carried");
+      check((await place("held").getAttribute("data-drop")) === "lifted", "the place it left stands back");
+      const head = await middle(place("head"));
+      await page.mouse.move(head.x, head.y, { steps: 5 });
+      await page.mouse.up();
+      await eventually(async () => (await ghost.count()) === 0, { label: "the wand let go over the doll" });
+      await page.waitForTimeout(400);
+      check((await gear())["Wand of Magic Missiles"]?.equipped === true, "a drop off the list takes nothing off");
+      check((await place("head").getAttribute("aria-expanded")) !== "true", "and presses no place");
+
+      // On the list: lit under the pointer, and off once let go. Picked up by
+      // its picture, an <img> the browser would otherwise start dragging
+      // itself, which cancelled the pointer and dropped the wand at once.
+      await lift(place("held").locator("img").first());
+      // In the apps the game's styles reach only what is inside the element
+      // it is drawn into, so the item under the pointer is drawn there.
+      check(await ghost.evaluate((element) => !document.querySelector(".game-root") || Boolean(element.closest(".game-root"))), "the item carried is drawn where the game's styles reach");
+      await toPack();
+      await eventually(async () => (await pack.getAttribute("data-drop")) === "over", { label: "the list lit under the wand" });
+      await untilStill(page);
+      await t.shot("drag-off");
+      const offTheme = await setTheme(DAY);
+      await page.waitForTimeout(800);
+      await t.shot("drag-off-day");
+      await setTheme(offTheme);
+      await page.mouse.up();
+      await eventually(async () => (await gear())["Wand of Magic Missiles"]?.equipped === false, { label: "the wand packed by the drop" });
+      await eventually(async () => (await place("held").getAttribute("data-filled")) === null, { label: "the In hand tile emptied" });
+      check((await pack.getAttribute("data-drop")) === null, "the list's light goes out with the drop");
+      check((await chip("Wand of Magic Missiles").getAttribute("data-grab")) === "", "and the wand's chip can be picked up again");
+
       // A second cloak dropped on the shoulders asks first, as its row does.
       await carry(ELVENKIND, "cloak");
       await page.mouse.up();
@@ -316,6 +383,37 @@ export default {
     }, { label: "both cloaks stored, the second on the DM's say" });
     await eventually(() => rowOf(PROTECTION).getByText("beside another").count(), { label: "the beside-another mark" });
     await t.shot("both");
+
+    // Two cloaks on one place: the place cannot say which is meant, so each
+    // is carried off by its own row in the open place.
+    if (viewport === "desktop") {
+      const ghost = page.locator("[data-doll-ghost]");
+      const pack = sheet.locator("[data-doll-pack]").first();
+      check((await place("cloak").getAttribute("data-doll-carry")) === null, "a place holding two hands over neither");
+      check((await rowOf(PROTECTION).getAttribute("data-doll-carry")) === PROTECTION, "its rows can each be picked up");
+      const name = rowOf(PROTECTION).locator("span.truncate").first();
+      await name.evaluate((element) => element.scrollIntoView({ block: "center" }));
+      const from = await name.boundingBox();
+      await page.mouse.move(from.x + 10, from.y + from.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(from.x + 22, from.y - 12, { steps: 3 });
+      await eventually(() => ghost.count(), { label: "the cloak's row picked up" });
+      let to = await pack.boundingBox();
+      if (to.y + to.height / 2 < 90) {
+        await page.mouse.wheel(0, to.y + to.height / 2 - 300);
+        await eventually(async () => {
+          const box = await pack.boundingBox();
+          return box.y + box.height / 2 >= 90 ? true : null;
+        }, { label: "the list scrolled into reach" });
+        to = await pack.boundingBox();
+      }
+      await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+      await page.mouse.up();
+      await eventually(async () => {
+        const now = await gear();
+        return now[PROTECTION]?.equipped === false && now[ELVENKIND]?.equipped === true;
+      }, { label: "the one cloak carried off, the other left on" });
+    }
 
     // The workshop: a homebrew mantle worn on the shoulders. The shelf is
     // the user's, shared by every run, so the name is this run's own.

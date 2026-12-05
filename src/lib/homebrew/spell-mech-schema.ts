@@ -119,6 +119,13 @@ export const spellMechSchema = z.object({
   // second 5d6 was radiant whatever the caster named.
   secondTypeChoice: words().optional(),
   attack: z.enum(["melee", "ranged"]).optional(),
+  // A copy of Booming Blade keeps the weapon it is cast through.
+  weapon: z
+    .object({
+      reach: z.enum(["melee", "ranged"]),
+      extra: z.object({ type: word(), tiers: z.array(z.tuple([int(1, 20), dice])).max(6) }).optional(),
+    })
+    .optional(),
   condition: z.object(conditionBase).optional(),
   noDamage: z.boolean().optional(),
   buff: z
@@ -171,6 +178,7 @@ export const spellMechSchema = z.object({
   targets: z.object({ count: int(1, 100), perSlotLevel: int(0, 10).optional() }).optional(),
   area: z.boolean().optional(),
   areaFeet: feet.optional(),
+  areaShape: z.enum(["sphere", "cube", "cone", "line", "cylinder"]).optional(),
   repeat: z.enum(["action", "bonus", "free"]).optional(),
   // Witch Bolt's beam on later turns: unnamed here, the parse dropped it, and
   // a workshop copy's later turns dealt nothing.

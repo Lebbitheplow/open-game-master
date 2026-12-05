@@ -237,4 +237,66 @@ test("the one-line summary says when the numbers disagree with the label", () =>
   assert.equal(honest.includes("the numbers say"), !readMonster(draftFromCr("B", 1)).agrees);
 });
 
+test("a legendary option's own attack (a dragon's Tail) survives a save and a read, and one that cannot be rolled is left out", () => {
+  const tail = { name: "Tail", toHit: 11, damage: "2d8+6", type: "bludgeoning" };
+  const { draft } = checkMonsterDraft({ ...goblin, legendaryAttacks: [tail, { name: "Broken", toHit: 3, damage: "lots", type: "fire" }] });
+  assert.deepEqual(draft.stats.legendaryAttacks?.map((attack) => attack.name), ["Tail"]);
+  const back = draftFromData(draft.name, draftToData(draft, ""));
+  assert.deepEqual(back.stats.legendaryAttacks?.map((attack) => [attack.name, attack.damage]), [["Tail", "2d8+6"]], "a read dropped the legendary attack");
+  assert.equal(checkMonsterDraft(goblin).draft.stats.legendaryAttacks, undefined);
+});
+
+const { LASTS_CHOICES, lastsChoice, lastsPatch } = await import("../src/lib/bestiary/lasts-logic.ts");
+test("the editor's Lasts picker writes one end the engine reads, and the block check keeps it with a bonus action and the More fields", () => {
+  for (const choice of LASTS_CHOICES) {
+    assert.equal(lastsChoice({ rounds: 3, ...lastsPatch(choice, { rounds: 3 }) }), choice === "rounds" ? "rounds" : choice);
+  }
+  assert.deepEqual(lastsPatch("end:target", { rounds: 10 }), { rounds: undefined, until: { edge: "end", whose: "target" }, untilLongRest: undefined });
+  const gaze = {
+    name: "Petrifying Gaze", save: "con", dc: 12, condition: "restrained", ...lastsPatch("end:target", {}),
+    bonusAction: true, oncePer: "turn", also: ["blinded"], failBy: { margin: 5, condition: "petrified" },
+    immuneAfter: { rounds: 14400, onEnd: false }, endsOnDamage: true,
+  };
+  const { draft } = checkMonsterDraft({ ...goblin, specials: [gaze, { name: "Second Look", save: "wis", dc: 12, partOf: "Petrifying Gaze", group: "Petrifying Gaze" }] });
+  const [kept, second] = draft.stats.specials;
+  assert.deepEqual(kept.until, { edge: "end", whose: "target" });
+  assert.equal(kept.bonusAction, true);
+  assert.equal(kept.oncePer, "turn");
+  assert.deepEqual(kept.also, ["blinded"]);
+  assert.deepEqual(kept.failBy, { margin: 5, condition: "petrified" });
+  assert.equal(kept.immuneAfter.rounds, 14400);
+  assert.equal(kept.endsOnDamage, true);
+  assert.equal(second.partOf, "Petrifying Gaze");
+  assert.equal(second.group, "Petrifying Gaze");
+});
+
+const { sharedUseOptions, sharedUseValue, shareUses } = await import("../src/lib/bestiary/shared-uses-logic.ts");
+const { limitKey } = await import("../src/lib/dm/monster-abilities.ts");
+
+test("a shared recharge is picked by the label the engine keys it under, written on both abilities, and never split unasked", () => {
+  // A copied pack dragon: both breaths under "Breath Weapons", no option
+  // the picker offered by name.
+  const dragon = [
+    { name: "Fire Breath", group: "Breath Weapons", save: "dex", dc: 21, recharge: 5 },
+    { name: "Cold Breath", group: "Breath Weapons", save: "con", dc: 21, recharge: 5 },
+    { name: "Frightful Presence", save: "wis", dc: 19 },
+  ];
+  assert.equal(sharedUseValue(dragon, 1), "Breath Weapons", "the picker showed blank for a pack dragon's breath");
+  assert.deepEqual(sharedUseOptions(dragon, 1).map((option) => option.value), ["Breath Weapons", "Frightful Presence"]);
+  // Picking the group's label on a third ability joins it to both.
+  const three = shareUses(dragon, 2, "Breath Weapons");
+  assert.equal(new Set(three.map(limitKey)).size, 1);
+  // Picking an ability in no group labels both, so the engine keys them together.
+  const hand = [{ name: "Acid Spray", recharge: 5 }, { name: "Acid Pool", recharge: 5 }];
+  const linked = shareUses(hand, 1, "Acid Spray");
+  assert.deepEqual(linked.map((row) => row.group), ["Acid Spray", "Acid Spray"]);
+  assert.equal(limitKey(linked[0]), limitKey(linked[1]));
+  assert.equal(sharedUseValue(linked, 0), "Acid Spray");
+  // "None" on the ability the label names frees the other too, which that
+  // name alone would still have tied to it.
+  const freed = shareUses(linked, 0, "");
+  assert.notEqual(limitKey(freed[0]), limitKey(freed[1]), "None left the two still sharing");
+  assert.equal("group" in freed[0], false);
+});
+
 console.log(`monster draft: ${passed} assertions passed.`);

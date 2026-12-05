@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Check, Plus, Search, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { NumberStepper } from "@/components/ui/NumberStepper";
@@ -13,8 +12,8 @@ import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
 import { ALL_SKILLS } from "@/lib/content/mechanics";
 import { TOOL_PROFICIENCIES } from "@/lib/workshop/pickers";
-import { engineRunsFeature, FEATURE_CLASSES, type CatalogFeature } from "@/lib/workshop/feature-catalog";
-import { classFeatureCatalog } from "@/lib/workshop/class-feature-catalog";
+import { engineRunsFeature, FEATURE_CLASSES } from "@/lib/workshop/feature-catalog";
+import { BorrowFeature } from "@/app/workshop/homebrew/BorrowFeature";
 import {
   ABILITIES,
   ARMOR_TRAINING,
@@ -35,6 +34,9 @@ import { featureCounts } from "@/lib/homebrew/limits";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 
 // A class: the numbers every class has (hit die, saves, skills, training,
 // how it casts), the level its subclass is picked at, and its features by
@@ -46,7 +48,20 @@ import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 
 type Flat = { level: number; feature: ClassFeatureRow };
 
-const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+// A row with its uses, or without them once switched off.
+function withUses(feature: ClassFeatureRow, uses: WorkshopUse | undefined): ClassFeatureRow {
+  const rest = { ...feature };
+  delete rest.uses;
+  return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its standing effects, or without them once the last is gone.
+function withEffects(feature: ClassFeatureRow, effects: ClassFeatureRow["effects"]): ClassFeatureRow {
+  const rest = { ...feature };
+  delete rest.effects;
+  return effects?.length ? { ...rest, effects } : rest;
+}
+
 const ABILITY_KEYS = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as const;
 const SKILL_LABELS = Object.fromEntries(ALL_SKILLS.map((id) => [id, id.replace(/_/g, " ")])) as Record<string, string>;
 const CASTING = [
@@ -76,57 +91,6 @@ function engineTag(name: string): string | null {
     if (tag) return tag;
   }
   return null;
-}
-
-function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeature) => void; taken: Set<string>; full: Set<number> }) {
-  const t = useT();
-  const [query, setQuery] = useState("");
-  const all = classFeatureCatalog();
-  const results = useMemo(() => {
-    const wanted = textKey(query);
-    if (wanted.length < 2) return [];
-    return all.filter((entry) => textKey(entry.name).includes(wanted) || textKey(entry.subclass).includes(wanted)).slice(0, 24);
-  }, [all, query]);
-  return (
-    <div className="space-y-1.5">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Borrow a feature from any class: extra attack, sneak attack, wild shape...")}
-          aria-label={t("Find a published class or subclass feature to borrow")}
-          className={cn(ui.input, "w-full pl-7 text-sm")}
-        />
-      </div>
-      {results.length ? (
-        <ul className="reveal stagger-up max-h-64 space-y-1 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/60 p-1.5">
-          {results.map((entry) => {
-            const done = taken.has(textKey(entry.name));
-            const levelFull = !done && full.has(entry.level);
-            return (
-              <li key={`${entry.classId}/${entry.subclass}/${entry.name}`} className="flex items-start gap-2">
-                <button
-                  type="button"
-                  disabled={done || levelFull}
-                  onClick={() => onPick(entry)}
-                  className={cn(ui.btnSmall, addChip, "shrink-0", done && "border-emerald-500/40 text-emerald-200")}
-                >
-                  {done ? <Check className="size-3" /> : levelFull ? null : <Plus className="size-3" />} {t("Level {level}", { level: entry.level })}
-                  {levelFull ? ` ${t("full")}` : ""}
-                </button>
-                <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({capital(entry.classId)}
-                  {entry.subclass ? `, ${entry.subclass}` : ""})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-    </div>
-  );
 }
 
 function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
@@ -183,6 +147,14 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
                 rows={2}
                 onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}
                 className={cn(ui.input, "w-full resize-y text-sm")}
+              />
+              <FeatureUsesFields
+                value={row.feature.uses}
+                onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
+              />
+              <FeatureEffectsFields
+                value={row.feature.effects}
+                onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
               />
             </div>
             <button type="button" aria-label={t("Remove {name}", { name: row.feature.n || t("feature") })} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

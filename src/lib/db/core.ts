@@ -19,6 +19,9 @@ import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import type { WornMagicItem } from "@/lib/srd/magic-items";
 import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
+import { tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { registerFeatureEffectReader } from "@/lib/srd/workshop-effects";
+import { registerWorkshopTextReader, registerWorkshopUseReader } from "@/lib/srd/workshop-uses";
 import { registerTableHazardReader } from "@/lib/srd/table-hazards";
 import { tableHazardsFrom } from "@/lib/db/table-hazards";
 import { ROW_TEXT, settleLoreTexts } from "@/lib/worldforge/account";
@@ -38,6 +41,20 @@ let resyncingDb: SqliteDatabase | null = null;
 registerTableFeatReader((campaignId) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? tableFeatsFrom(db, campaignId) : new Map();
+});
+// And the uses its workshop features carry (src/lib/srd/workshop-uses.ts).
+registerWorkshopUseReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableUsesFrom(db, campaignId) : new Map();
+});
+registerWorkshopTextReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableFeatureTextsFrom(db, campaignId) : new Map();
+});
+// And the standing effects they carry (src/lib/srd/workshop-effects.ts).
+registerFeatureEffectReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableFeatureEffectsFrom(db, campaignId) : new Map();
 });
 // And its traps, poisons and diseases (src/lib/srd/table-hazards.ts).
 registerTableHazardReader((campaignId) => {
@@ -1568,6 +1585,9 @@ function ensureSchema(db: SqliteDatabase) {
   // table the AI runs start under that player's orders in fights, as new ones
   // do (src/lib/dm/companion-command.ts defaultCommander).
   const sheetsNeedCommanders = !sheetColumns.some((column) => column.name === "commanded_by");
+  // And for the appearance (issue 1238): a sheet seated before the column
+  // takes the look its library entry was built with.
+  const sheetsNeedAppearance = !sheetColumns.some((column) => column.name === "appearance");
 
   addColumns("homebrew_entries", [
     // Set when the author forgets an entry (src/lib/db/homebrew.ts
@@ -1660,6 +1680,10 @@ function ensureSchema(db: SqliteDatabase) {
     // DM plays them. Out of fights the DM always does
     // (src/lib/dm/companion-command.ts).
     ["commanded_by", `TEXT`],
+    // The player standing in for this character's own player for a while
+    // (issue 997, src/lib/lent-character-logic.ts); NULL = its own player plays it.
+    // The sheet stays the owner's: this moves the play, never user_id.
+    ["played_by", `TEXT`],
     // Who the character is drawn to (src/lib/attraction.ts, issue 501):
     // {genders, note}, '' = unspecified. Identity, set in the builder.
     ["attraction_json", `TEXT NOT NULL DEFAULT ''`],
@@ -1686,7 +1710,24 @@ function ensureSchema(db: SqliteDatabase) {
     // personaSchema) as JSON; '' = none given. Party-visible like the
     // backstory, and synced back to the library with it.
     ["persona_json", `TEXT NOT NULL DEFAULT ''`],
+    // What the character looks like, the builder's Appearance field (issue
+    // 1238): it fed only the portrait and was dropped at the seat, so the GM
+    // described heroes against the face the players were looking at. Party-
+    // visible like the backstory, read by the GM in the sheet block. Copied
+    // from the library at the seat; no in-play edit writes it.
+    ["appearance", `TEXT NOT NULL DEFAULT ''`],
   ]);
+
+  if (sheetsNeedAppearance) {
+    db.prepare(
+      `UPDATE character_sheets SET appearance = COALESCE((
+         SELECT substr(trim(CAST(json_extract(l.sheet_json, '$.appearance') AS TEXT)), 1, 500)
+         FROM library_characters l
+         WHERE l.id = character_sheets.library_character_id AND json_valid(l.sheet_json)
+       ), '')
+       WHERE library_character_id IS NOT NULL`,
+    ).run();
+  }
 
   if (sheetsNeedAcOverride) {
     db.prepare(`UPDATE character_sheets SET ac_override = 1`).run();
@@ -3808,12 +3849,12 @@ function resyncSheetResources(db: SqliteDatabase): { checked: number; changed: n
   const sheets = db
     .prepare(
       `SELECT id, campaign_id, class, subclass, race, level, abilities_json, features_json, resources_json,
-              classes_json, feats_json, proficiencies_json, equipment_json, alignment
+              classes_json, feats_json, proficiencies_json, equipment_json, alignment, background
          FROM character_sheets`,
     )
     .all() as Array<{
     equipment_json: string | null;
-    alignment: string | null;
+    alignment: string | null; background: string | null;
     id: string;
     campaign_id: string;
     class: string;
@@ -3878,7 +3919,7 @@ function resyncSheetResources(db: SqliteDatabase): { checked: number; changed: n
         multiclass ? classes : undefined,
         rowFeats,
         row.campaign_id,
-        { race: row.race },
+        { race: row.race, class: row.class, subclass: row.subclass ?? "", classes, background: row.background ?? "" },
         // An Ioun Stone of Mastery's +1 (src/lib/srd/proficiency.ts): left
         // out, every restart shrank the counters it had raised.
         proficiencyBonusOf({

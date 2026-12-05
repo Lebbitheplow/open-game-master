@@ -8,7 +8,9 @@ import {
   closingVarietyNote,
   createOrphanCloserFilter,
   repeatedClosing,
+  repeatedSpeech,
   repeatsNarration,
+  speechVarietyNote,
   tableNarrationParts,
   withoutLineLabels,
   withoutCombatBookkeeping,
@@ -299,6 +301,40 @@ check("a paragraph pasted from an earlier passage is cut; what is new, a short l
     withoutEarlierPassages(["The silence that follows is heavy, broken only by the crackle of the distant fire. From the tents, voices call out, confused and wary.", "A horn sounds from the stockade, long and low, and every head in the camp turns toward it."], before),
     ["A horn sounds from the stockade, long and low, and every head in the camp turns toward it."],
   );
+});
+
+// Issue 1191: a German table asked about a rope and read the book passage
+// of the turn before told again with a word changed.
+check("a reply that is an earlier passage with a word or two changed is a repeat; a new paragraph over a pasted one is not", () => {
+  const book =
+    "Im Buch beschreibt ein Mönch die Krypta unter der Kapelle. Er schreibt von einem Brunnen, dessen Wasser in Vollmondnächten silbern leuchtet.";
+  assert.equal(repeatsNarration(book.replace("Er schreibt von", "Er erzählt von"), book), true, "one verb changed");
+  assert.equal(repeatsNarration(`${book.replace("Er schreibt von", "Er erzählt von")}\n\nWas tust du?`, book), true, "a closing question is nothing new");
+  const pasted = `Bran knotet das Seil an den Haken und lässt sich langsam in den dunklen Schacht hinab.\n\n${book}`;
+  assert.equal(repeatsNarration(pasted, book), false, "the new paragraph stands, and only the paste is cut (withoutEarlierPassages)");
+  assert.deepEqual(withoutEarlierPassages([pasted], [book]), ["Bran knotet das Seil an den Haken und lässt sich langsam in den dunklen Schacht hinab."]);
+  const other = "Das Seil ist alt, aber fest geknotet. Jemand hat es an einen Haken über dem Brunnenschacht gebunden.";
+  assert.equal(repeatsNarration(other, book), false);
+});
+
+check("a closing question in German or French quotation marks is read as one, so the same closing line is noticed at those tables too", () => {
+  assert.equal(closingQuestion("Der Wirt lehnt sich vor. „Was wollt ihr hier?“"), "„Was wollt ihr hier?“");
+  assert.equal(closingQuestion("Le garde se penche. « Que voulez-vous ? »"), "« Que voulez-vous ? »");
+  assert.equal(closingQuestion("Der Wirt lehnt sich vor. »Was wollt ihr hier?«"), "»Was wollt ihr hier?«");
+  assert.equal(closingQuestion("Der Wirt nickt. „Gut.“"), null);
+  assert.equal(repeatedClosing(["Die Tür knarrt. „Was tut Bran?“", "Der Wind heult. „Was tut Bran?“"]), "„Was tut Bran?“");
+});
+
+// Issue 1190: one NPC, then a second, came back to the same warning.
+check("a line said aloud again in the newest passages is found, nearly word for word; a short call or a new line is not", () => {
+  const first = "Die alte Seherin hebt die Hand. „Die alten Götter warnen mich. Hier liegt... eine Falle.“";
+  const second = "Der Jäger nickt düster. „Die Götter warnen uns. Hier liegt eine Falle.“";
+  assert.equal(repeatedSpeech([first, second]), "Die Götter warnen uns. Hier liegt eine Falle.");
+  assert.equal(repeatedSpeech([first, "Der Jäger zeigt auf den Boden. „Seht ihr die Spuren dort? Jemand war vor uns hier.“"]), null);
+  assert.equal(repeatedSpeech(['"Run!" the guard shouts.', '"Run!" she shouts again.']), null, "a short call may be said again");
+  assert.equal(repeatedSpeech([second]), null, "said once");
+  assert.equal(repeatedSpeech([first, "The wind howls.", "Nothing moves.", second]), null, "only the newest passages count");
+  assert.match(speechVarietyNote("Hier liegt eine Falle."), /^\[Variety\] "Hier liegt eine Falle\." has now been said more than once/);
 });
 
 console.log(`narration tidy: ${passed} checks passed`);

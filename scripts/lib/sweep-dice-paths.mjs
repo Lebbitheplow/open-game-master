@@ -209,10 +209,19 @@ export async function runPaths(suiteName, kinds) {
     .filter((name) => mechOf(name)?.resolution === "attack")
     .sort();
   for (const spell of SPELLS) {
+    // A spell cast through a weapon (Booming Blade, Biting Arrow) swings one
+    // the mage carries (issue 1224): a longsword, or a longbow for a shot.
+    const through = mechOf(spell).weapon;
+    const weapon = through ? (through.reach === "melee" ? "Longsword" : "Longbow") : null;
     rows.push({
       id: `spell.${spell}`,
       hero: "mage",
-      cases: [{ label: spell, args: { spell }, ranged: mechOf(spell).attack !== "melee" && !/touch|grasp|inflict|contagion|primal savagery|thorn whip/i.test(spell), sheetPatch: { spellcasting: { ...BASE.mage.spellcasting, prepared: [spell], known: [spell], cantrips: [spell] } } }],
+      cases: [{
+        label: spell,
+        args: { spell },
+        ranged: through ? through.reach === "ranged" : mechOf(spell).attack !== "melee" && !/touch|grasp|inflict|contagion|primal savagery|thorn whip/i.test(spell),
+        sheetPatch: { spellcasting: { ...BASE.mage.spellcasting, prepared: [spell], known: [spell], cantrips: [spell] }, ...(weapon ? { equipment: gearFor(weapon) } : {}) },
+      }],
     });
   }
 
@@ -234,7 +243,6 @@ export async function runPaths(suiteName, kinds) {
   };
   Object.assign(SKIP, {
     "spell.Plane Shift": "needs a forked rod worth 250 gp attuned to a plane",
-    "spell.Green-Flame Blade": "a weapon attack the spell rides: pc_attack asks for its damage dice",
     "spell.Magic Stone": "the stones are thrown as weapons: pc_attack asks for the damage dice",
     "spell.Vampiric Touch": "its later attacks within the spell's minute cost no slot, so of four paths run inside one minute only the first pays: an artifact of this harness (checked by hand: with the clock moved on, each path pays). test-enforce-real-dice-parity.mjs holds its healing by hand",
     "option.weapon": "every weapon is a row above",

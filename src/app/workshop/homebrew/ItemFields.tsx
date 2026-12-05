@@ -1,20 +1,17 @@
 "use client";
 
-import { Plus, X } from "lucide-react";
 import {
   ARMOR_CATEGORIES,
-  EFFECT_KINDS,
   GEAR_LIMITS,
   ITEM_KINDS,
   RARITIES,
   WEAPON_CATEGORIES,
   WEAPON_PROPERTIES,
-  describeEffect,
   type ItemKind,
 } from "@/lib/homebrew/gear";
 import { SRD_ARMOR } from "@/lib/srd/armor";
-import { ITEM_TAGS, type ItemTag } from "@/lib/schemas/item-tags";
-import { SRD_WEAPONS } from "@/lib/srd/weapons";
+import { ITEM_TAGS, listedItemTags, type ItemTag } from "@/lib/schemas/item-tags";
+import { hasItemTag } from "@/lib/srd/item-tags";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { WORN_PLACES, WORN_PLACE_BLURBS, WORN_PLACE_LABELS, isWornPlace } from "@/lib/srd/worn-places";
 import {
@@ -26,21 +23,23 @@ import {
   ToggleChips,
 } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
-import { EffectStepper, MORE_EFFECT_LABELS, MoreEffectFields, startingEffect } from "@/app/workshop/homebrew/ItemEffectFields";
-import { cn } from "@/lib/cn";
-import { ui } from "@/lib/ui";
+import { ItemEffectsBlock } from "@/app/workshop/homebrew/EffectListFields";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
-import { FieldLabel, addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import {
   ArmorRidersBlock,
   AttunementBlock,
   ChargesBlock,
   ChecksBlock,
+  HealsField,
   ItemSpellsBlock,
+  RunsAsField,
+  ScrollSpellField,
   WeaponRidersBlock,
 } from "@/app/workshop/homebrew/ItemMagicFields";
+import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
+import { WeaponBaseField } from "@/app/workshop/homebrew/WeaponBaseField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
 
@@ -94,29 +93,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         className="mb-1"
       />
       <div className="max-w-sm">
-        <Select
-          value=""
-          label={t("Start from an SRD weapon")}
-          placeholder={t("Start from an SRD weapon...")}
-          options={SRD_WEAPONS.map((entry) => ({
-            value: entry.name,
-            label: entry.name,
-            hint: entry.damage,
-            icon: { kind: "item" as const, key: entry.name, family: "item-weapon" },
-          }))}
-          onChange={(name) => {
-            const srd = SRD_WEAPONS.find((entry) => entry.name === name);
-            if (srd) {
-              onChange({
-                category: srd.category,
-                kind: srd.kind,
-                damage: srd.damage,
-                properties: srd.properties ?? [],
-                ...(srd.rangeFt ? { rangeFt: srd.rangeFt } : {}),
-              });
-            }
-          }}
-        />
+        <WeaponBaseField weapon={weapon} onChange={onChange} />
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <SelectField
@@ -165,6 +142,19 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
           max={600}
           onChange={(rangeFt) => set({ rangeFt: rangeFt === "" ? undefined : rangeFt })}
         />
+        {/* Only a weapon that reaches at range has a long range: past the
+            normal one and inside this, a shot is at disadvantage. */}
+        {num(weapon.rangeFt) ? (
+          <NumberField
+            label={t("Long range (ft)")}
+            value={num(weapon.longRangeFt)}
+            min={0}
+            max={1200}
+            step={5}
+            onChange={(longRangeFt) => set({ longRangeFt: longRangeFt === "" ? undefined : longRangeFt })}
+            hint={t("Shots past the range and up to this are at disadvantage. Empty: twice the range.")}
+          />
+        ) : null}
       </div>
       <Field
         label={t("Properties")}
@@ -267,97 +257,6 @@ function ArmorBlock({ armor, onChange }: { armor: Armor; onChange: (next: Armor)
   );
 }
 
-const EFFECT_LABELS: Record<(typeof EFFECT_KINDS)[number], string> = {
-  ac_bonus: "AC bonus",
-  ac_unarmored: "AC bonus while unarmoured",
-  save_bonus: "Saving throw bonus",
-  set_ability: "Sets an ability score",
-  resistance: "Resistance",
-  ...MORE_EFFECT_LABELS,
-};
-
-function EffectsBlock({
-  effects,
-  onChange,
-}: {
-  effects: MagicItemEffect[];
-  onChange: (next: MagicItemEffect[]) => void;
-}) {
-  const t = useT();
-  const update = (index: number, next: MagicItemEffect) =>
-    onChange(effects.map((effect, at) => (at === index ? next : effect)));
-  return (
-    <div className="space-y-1.5 text-sm">
-      <SectionHead title={t("Standing effects")} glyph="cue-arcane" className="mb-1" />
-      <FieldLabel>{t("The engine applies these while the item is worn, and attuned if it needs it")}</FieldLabel>
-      {effects.map((effect, index) => (
-        <div key={index} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-56">
-          <Select<(typeof EFFECT_KINDS)[number]>
-            value={effect.kind}
-            label={t("Effect kind")}
-            options={EFFECT_KINDS.map((kind) => ({ value: kind, label: t(EFFECT_LABELS[kind]) }))}
-            onChange={(kind) => update(index, startingEffect(kind))}
-          />
-          </span>
-          {"amount" in effect && typeof effect.amount === "number" && effect.kind !== "increase_ability" ? (
-            <EffectStepper
-              label={t("Amount")}
-              value={effect.amount}
-              min={-GEAR_LIMITS.bonusMax}
-              max={GEAR_LIMITS.bonusMax}
-              onChange={(amount) => update(index, { ...effect, amount })}
-            />
-          ) : null}
-          {effect.kind === "set_ability" ? (
-            <>
-              <span className="w-32">
-                <Select
-                  value={effect.ability}
-                  label={t("Ability")}
-                  options={(["str", "dex", "con", "int", "wis", "cha"] as const).map((ability) => ({
-                    value: ability,
-                    label: ability.toUpperCase(),
-                    icon: { kind: "glyph" as const, key: `ability-${ability}` },
-                  }))}
-                  onChange={(ability) => update(index, { ...effect, ability })}
-                />
-              </span>
-              <EffectStepper label={t("Score")} value={effect.score} min={3} max={30} onChange={(score) => update(index, { ...effect, score })} />
-            </>
-          ) : null}
-          {effect.kind === "resistance" ? (
-            <ToggleChips
-              options={DAMAGE_TYPES}
-              selected={effect.types}
-              onChange={(types) => update(index, { ...effect, types })}
-            />
-          ) : null}
-          <MoreEffectFields effect={effect} update={(next) => update(index, next)} />
-          <span className="text-[11px] text-stone-500">{describeEffect(effect)}</span>
-          <button
-            type="button"
-            aria-label={t("Remove effect")}
-            onClick={() => onChange(effects.filter((_, at) => at !== index))}
-            className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-      ))}
-      {effects.length < GEAR_LIMITS.effectsMax ? (
-        <button
-          type="button"
-          onClick={() => onChange([...effects, { kind: "ac_bonus", amount: 1 }])}
-          className={cn(ui.btnSmall, addChip, "text-xs")}
-        >
-          <Plus className="size-3" /> {t("Add an effect")}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
 export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Data) => void }) {
   const t = useT();
   const set = (patch: Data) => onChange({ ...data, ...patch });
@@ -423,6 +322,15 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           labels={TAG_LABELS}
         />
       </Field>
+      {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}
+      <RunsAsField data={data} set={set} />
+      {/* A weapon is wielded and a suit worn, never eaten. */}
+      {(itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <HealsField data={data} set={set} />
+          <WhenUsedField data={data} set={set} />
+        </div>
+      ) : null}
 
       {itemKind === "weapon" ? <WeaponBlock weapon={weapon} onChange={(next) => set({ weapon: next })} /> : null}
       {itemKind === "armor" ? <ArmorBlock armor={armor} onChange={(next) => set({ armor: next })} /> : null}
@@ -437,7 +345,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
               onChange={(requiresAttunement) => set({ requiresAttunement })}
             />
           </div>
-          <EffectsBlock effects={effects} onChange={(next) => set({ effects: next })} />
+          <ItemEffectsBlock effects={effects} onChange={(next) => set({ effects: next })} />
           <div className="flex flex-wrap gap-3">
             <CheckField
               label={t("It is also a weapon")}

@@ -118,7 +118,7 @@ import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
-import { characterCallUnasked, wordsThisTurn } from "@/lib/dm/player-word";
+import { characterCallUnasked, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
 import {
   applyExtraEncounterCall,
@@ -1345,6 +1345,15 @@ function handleEndTurn(
   // player ends it: the End Turn button, or their own words. A character the
   // AI plays is its to end.
   if (turn.actor === "ai" && !aiPlaysSheet(campaign, sheet)) {
+    // Nor a move their player sent while this reply was being written, which
+    // it never read (issue 1103): the server took it and owes it the next
+    // reply, and that reply ends the turn if the move does.
+    if (sentMeanwhile(campaign.id, sheet.id, turn.id)) {
+      return {
+        error: `${sheet.name}'s player sent another move while this reply was being written, so the turn stays open and nothing was changed. Narrate what has resolved and stop: the next reply answers that move.`,
+        refused: "rules",
+      };
+    }
     const owed = turnStillOwes(campaign.id, sheet.id);
     const endsInWords = campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, sheet.id));
     if (!endsInWords && (owed.swings > 0 || owed.bonusSwing)) {

@@ -17,7 +17,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { DmWorkbenchPanel } from "@/app/campaigns/[campaignId]/DmWorkbenchPanel";
 import { EncounterForm } from "@/app/workshop/encounters/EncounterForm";
-import { EncounterRows } from "@/app/workshop/encounters/EncounterRows";
+import { ArrivalWarnings, EncounterRows } from "@/app/workshop/encounters/EncounterRows";
 import {
   EMPTY_ENCOUNTER_DRAFT,
   type EncounterDraft,
@@ -587,6 +587,7 @@ export function DmEncounterPrepPanel({
                         {template.battlefield ? t(" on {name}", { name: template.battlefield }) : ""}
                       </p>
                       <DifficultyLine readout={template.readout} cue={cue} />
+                      <ArrivalWarnings readout={template.readout} />
                       {template.notes ? (
                         <p className="reveal mt-0.5 whitespace-pre-wrap text-[11px] text-stone-500">
                           {template.notes}

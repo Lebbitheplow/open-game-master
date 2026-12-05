@@ -2,15 +2,123 @@
   "note": "Advisories npm audit reports that are accepted for now, each with why and until when. scripts/check-audit.mjs fails on any high or critical advisory not listed here, and on any entry past its expiry, so an exception is looked at again rather than forgotten.",
   "exceptions": [
     {
-      "advisory": "GHSA-fc5q-39xc-vjpf",
-      "package": "picomatch",
-      "reason": "Reached only through development tools (eslint-config-next > fast-glob > micromatch, knip, vitest and vite), which match this repo's own glob patterns, never input from a player or the network; `npm ls picomatch --omit=dev` is empty, so the server and the apps ship none. No patched picomatch exists: the advisory covers every release up to 4.0.7, the newest.",
-      "expires": "2026-12-18"
-    },
-    {
       "advisory": "GHSA-25mm-r35j-6hgm",
       "package": "tar",
-      "reason": "Reached only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release with the streaming tar.extract; the advisory is a hang in UnpackSync, which nothing here calls, and no server or app code imports tar. The fix is tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22), and tar 8 needs Node 22 and is a new major under mediasoup's installer.",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-6wwr-g865-f46r",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-72fp-85cc-g945",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-98v3-7xjr-fg83",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 and 2026-12-02, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
+      "expires": "2026-12-15"
+    },
+    {
+      "advisory": "GHSA-9239-v992-p74f",
+      "package": "tar",
+      "reason": "One of the node-tar advisories published 2026-12-01 to 2026-12-05, every one fixed only in tar 8.0.0, which mediasoup 3.32.2 (the newest) does not accept yet (it asks for ^7.5.22). tar reaches this repo only through mediasoup's install script (node_modules/mediasoup/npm-scripts.mjs), which unpacks mediasoup's own prebuilt worker from its GitHub release over HTTPS; no server or app code imports tar, and no player's archive reaches it. The client repository accepts the same advisories until the same date.",
       "expires": "2026-12-15"
     }
   ]

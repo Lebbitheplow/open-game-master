@@ -814,7 +814,10 @@ const OMITTED_ON_PURPOSE = {
   // person running the table knows it.
   take_action: ["mount", "scene", "distanceFt"],
   enemy_attack: ["advantageSource", "targetMount"],
-  request_roll: ["advantageSource", "seenIn"],
+  // A pet's own check (issue 1219): a person at the console rolls it as
+  // "Something else" with the pet's d20 and bonus, read off its block; the
+  // model names the pet and the server reads the block for it.
+  request_roll: ["advantageSource", "seenIn", "petName"],
   // The light on what a check by sight looks at, where it is not the light
   // the roller stands in (src/lib/dm/place-light.ts rollerLight). Only the
   // model is held to naming the sense in the dark; a person at the console

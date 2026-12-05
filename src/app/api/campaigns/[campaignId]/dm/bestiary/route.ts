@@ -4,6 +4,7 @@ import { documentTitle, getEntryDetail, searchMonsters } from "@/lib/content";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { rulebookPageIdFor } from "@/lib/rulebook/catalog-rows";
 import { reskinFor, rosterLabel, searchSrdTable } from "@/lib/bestiary";
+import { textKey } from "@/lib/language/text-logic";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { normalizeCreatureType, parseMonster } from "@/lib/bestiary/statblock";
 import {
@@ -60,6 +61,8 @@ export async function GET(
         slug: entry.slug,
         name: entry.name,
         source: entry.source,
+        // The book it is from, for its row: two books' goblins are two blocks.
+        ...(entry.document ? { document: entry.document } : {}),
         // What it uses that this game does not play, and whether its block
         // is the reader's unchecked best effort, for its labels.
         ...(entry.needs?.length ? { needs: entry.needs } : {}),
@@ -93,10 +96,27 @@ export async function GET(
   );
   return Response.json({
     monsters,
-    found: [...found, ...table],
+    // The roster adds a creature by its name, and a name deploys one block
+    // (resolveMonster reads the first published creature of that name), so
+    // there the other books' creatures of a name were chips that did the
+    // same thing twice: a GM saw two Goblins, two Owlbears and every dragon
+    // doubled. The forge copies a block by its slug and keeps them all.
+    found: query.play ? firstOfEachName([...found, ...table]) : [...found, ...table],
     // For the thumbnails: a high-rating monster draws this setting's boss
     // plate (src/lib/placeholders.ts).
     genre: context.campaign.gameSettings.genre,
+  });
+}
+
+function firstOfEachName<T extends { name: string }>(rows: T[]): T[] {
+  const seen = new Set<string>();
+  return rows.filter((row) => {
+    const key = textKey(row.name);
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
   });
 }
 

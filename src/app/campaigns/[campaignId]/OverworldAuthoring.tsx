@@ -11,7 +11,7 @@ import {
   OVERWORLD_PARAM_LABELS,
   type OverworldParams,
 } from "@/lib/overworld/logic";
-import { OVERWORLD_SIZES, sizeLabel, sizeLabelKey, type OverworldSize } from "@/lib/overworld/features";
+import { OVERWORLD_SIZES, sizeLabel, sizeName, type OverworldSize } from "@/lib/overworld/features";
 import type { OverworldData } from "@/app/campaigns/[campaignId]/overworldDraw";
 import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import { DictateField } from "@/components/DictateField";
@@ -207,7 +207,7 @@ export function OverworldAuthoring({
                 ...(sizeId === "custom" ? [{ value: "custom", label: sizeLabel(t, size) }] : []),
                 ...OVERWORLD_SIZES.map((entry) => ({
                   value: entry.id as string,
-                  label: t("{label} ({width} by {height})", { label: t(sizeLabelKey(entry.id)), width: entry.width, height: entry.height }),
+                  label: t("{label} ({width} by {height})", { label: sizeName(t, entry.id), width: entry.width, height: entry.height }),
                 })),
               ]}
             />

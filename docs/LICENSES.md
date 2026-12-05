@@ -88,6 +88,28 @@ the print's own legal notice («Información legal») as its last page. The
 interface's own Spanish (`src/lib/i18n/es.json`) is a machine translation of
 this project's English strings, under the project's own license.
 
+`src/lib/rulebook/srd-5.1-de.json` is the same book again in Wizards of the
+Coast's official German translation, the Systemreferenzdokument 5.1
+(`SRD_CC_v5.1_DE.pdf`, https://dnd.wizards.com/de/resources/systems-reference-document),
+which a reader whose interface is in German reads instead. It is built by
+`scripts/import-srd-rulebook-de.mjs`, which reads the PDF itself, binds the
+print's pages under the English book's page ids and quotes its text as
+printed. It is licensed under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/legalcode.de) and carries the
+German attribution statement Wizards asks for:
+
+> Dieses Werk enthält Material aus dem Systemreferenzdokument 5.1 („SRD 5.1”)
+> von Wizards of the Coast LLC, das unter
+> https://dnd.wizards.com/de/resources/systems-reference-document verfügbar
+> ist. Das SRD 5.1 ist lizenziert gemäß der Lizenz Creative Commons
+> Namensnennung 4.0 International, die unter
+> https://creativecommons.org/licenses/by/4.0/legalcode.de verfügbar ist.
+
+The German rulebook shows the attribution on its contents page and ends with
+the print's own legal notice («Rechtliche Informationen») as its last page. The
+interface's own German (`src/lib/i18n/de.json`) is a machine translation of
+this project's English strings, under the project's own license.
+
 ### The SRD 5.1 goods in the content pack
 
 The seven equipment packs, ammunition bundles, mounts and tack the Open5e v1

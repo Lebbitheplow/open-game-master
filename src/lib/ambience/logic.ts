@@ -131,6 +131,74 @@ export function combatGuess(
   return current.music && FIGHT_MUSIC.has(current.music) ? { music: options.placeMusic || null } : {};
 }
 
+// ---- the sky ----
+
+// Beds only the sky plays. The campaign's weather puts them on and takes
+// them off again; a place never stores one (catalog.ts NOT_PLACES).
+export const SKY_BEDS = new Set(["rain", "storm", "wind"]);
+
+// Beds the weather can be heard over: out of doors, or the sky's own. A
+// dungeon keeps its drip whatever the sky is doing.
+export const OUTDOOR_BEDS = new Set([
+  "forest", "deep_forest", "jungle", "swamp", "desert", "mountain", "tundra", "plains",
+  "river", "waterfall", "coast", "ship", "camp", "graveyard", "ruins", "wind", "rain",
+  "storm", "night", "market", "crowd", "town", "city",
+]);
+
+function skyStale(playing: string | null, skyBed: string | null): boolean {
+  return Boolean(playing && SKY_BEDS.has(playing) && playing !== skyBed);
+}
+
+// What a bed sounds like under this sky: out of doors the weather is louder
+// than the place, so the road in a storm plays the storm, as it does when
+// the storm breaks while they are on it.
+export function underSky(bed: string | null, skyBed: string | null): string | null {
+  return bed && skyBed && OUTDOOR_BEDS.has(bed) ? skyBed : bed;
+}
+
+// The guess for a change of sky, for applyAuto. Rough weather takes the bed
+// wherever it can be heard (silence too). When the sky stops making the
+// sound that is playing, the bed goes back to `under`: the place's own bed,
+// or what the table plays without one. Without that second half the rain
+// played on after the story said it had stopped (#1192).
+export function skyGuess(
+  playing: string | null,
+  skyBed: string | null,
+  under: string | null,
+): { bed?: string | null } {
+  if (playing && !OUTDOOR_BEDS.has(playing)) {
+    return {};
+  }
+  if (skyBed) {
+    return { bed: skyBed };
+  }
+  return skyStale(playing, skyBed) ? { bed: under && !SKY_BEDS.has(under) ? under : null } : {};
+}
+
+// The bed for arriving at a place, or undefined to keep what is playing.
+// The place's own bed, under the sky. A place with no kind keeps what is
+// playing, unless that is the sound of the place they left (#929) or a sky
+// the weather no longer makes (#1192): then the sky, the table's tone, or
+// silence.
+export function arrivalBed(
+  playing: string | null,
+  options: { placeBed: string | null; leftBed: string | null; skyBed: string | null; toneBed: string | null },
+): string | null | undefined {
+  const { leftBed, skyBed, toneBed } = options;
+  // A place stored with a sky bed before the catalog kept them out would
+  // replay the rain after the sky cleared.
+  const placeBed = options.placeBed && !SKY_BEDS.has(options.placeBed) ? options.placeBed : null;
+  if (placeBed) {
+    return underSky(placeBed, skyBed);
+  }
+  const stale = Boolean(playing && leftBed && playing === leftBed) || skyStale(playing, skyBed);
+  if (playing && !stale) {
+    return undefined;
+  }
+  // Silence (null) only for a sound left behind; nothing playing stays so.
+  return skyBed ?? toneBed ?? (stale ? null : undefined);
+}
+
 // ---- describing it ----
 
 // One line for the table note and for the tool result the model reads back.

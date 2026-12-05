@@ -42,7 +42,7 @@ import { abilityRefusal, enemyHpCap, findMonsterAbility, hasTrait, REGENERATION_
 import { absorbs, relentlessThreshold } from "@/lib/dm/monster-traits";
 import { fallsRegenerating, regeneratingDown } from "@/lib/dm/regeneration";
 import { rollEnemySave } from "@/lib/dm/forced-save";
-import { saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { settleFrenzies } from "@/lib/dm/frenzy";
 import { endTurnBoundAtFightEnd } from "@/lib/dm/condition-tick";
 import { settleFullThrottle } from "@/lib/dm/genre-b-steampunk-ends";
@@ -60,7 +60,7 @@ import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { sheetSide, standingOn } from "@/lib/dm/combatant";
 import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damage";
 import { fallenFoeSheetsXp } from "@/lib/dm/sheet-foe";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { getClock } from "@/lib/db/clock";
 import { outcomeShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
 import { releaseHeldSteps } from "@/lib/dm/romance-held";
@@ -572,7 +572,7 @@ export function applyEnemyDamage(
     // 1d4 hours (SRD 5.1); the die is rolled now, for the GM alone, so a later
     // fight finds the creature as the clock left it (issue #667).
     const out = knockout
-      ? knockedOutConditions(enemy, dmRoll(campaign.id, turn, "custom", `${enemy.displayName}: hours until they come to`, "1d4").total)
+      ? knockedOutConditions(enemy, wordedDmRoll(campaign.id, turn, "custom", dieParts(dieSaid("come_to"), foeTarget(enemy)), "1d4").total)
       : regeneratingDown(enemy.conditions, enemy.conditionMeta);
     patchEnemyConditions(enemy.id, out.conditions, out.meta);
   }

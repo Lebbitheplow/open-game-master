@@ -19,7 +19,7 @@ import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { effectiveMaxHp, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { withoutSourceOf } from "@/lib/dm/affliction-instances-logic";
 import { settleOnDamage } from "@/lib/dm/spell-effects";
-import { diseaseUsed, effectUsed, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, diseaseUsed, effectUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { exhaustionPatch } from "@/lib/dm/vitals-logic";
@@ -226,7 +226,7 @@ export function infectWorkshopDisease(
     }
   }
   const clock = getClock(campaign.id);
-  const amount = /^\d+$/.test(spec.onset.dice) ? Number(spec.onset.dice) : publicDie(campaign, sheet, spec.onset.dice, `${own.name}: ${spec.onset.unit} until symptoms`);
+  const amount = /^\d+$/.test(spec.onset.dice) ? Number(spec.onset.dice) : publicDie(campaign, sheet, spec.onset.dice, dieParts(dieSaid(spec.onset.unit === "days" ? "symptoms_days" : "symptoms_hours", { from: diseaseUsed({ name: own.name }) })));
   const minutes = amount * (spec.onset.unit === "days" ? MINUTES_PER_DAY : 60);
   let record: Affliction = { kind: "disease", id: own.id, conditions: [], onsetAt: clock.instant + minutes, disease: { name: own.name, spec } };
   if (input.symptomsNow || minutes <= 0) {
@@ -305,7 +305,7 @@ export function infectDisease(
     }
   }
   const clock = getClock(campaign.id);
-  const amount = disease.onset.dice === "1" ? 1 : publicDie(campaign, sheet, disease.onset.dice, `${disease.name}: ${disease.onset.unit} until symptoms`);
+  const amount = disease.onset.dice === "1" ? 1 : publicDie(campaign, sheet, disease.onset.dice, dieParts(dieSaid(disease.onset.unit === "days" ? "symptoms_days" : "symptoms_hours", { from: diseaseUsed(disease) })));
   const minutes = amount * (disease.onset.unit === "days" ? MINUTES_PER_DAY : 60);
   let record: Affliction = { kind: "disease", id: disease.id, conditions: [], onsetAt: clock.instant + minutes };
   if (input.symptomsNow) {
@@ -368,7 +368,7 @@ export function inflictMadness(
       return { ok: true, resisted: true, note: `${sheet.name} keeps their mind (${ability.toUpperCase()} save ${save.total} vs DC ${input.saveDc}).` };
     }
   }
-  const roll = publicDie(campaign, sheet, "1d100", `${sheet.name}: ${kind}-term madness`);
+  const roll = publicDie(campaign, sheet, "1d100", dieParts(dieSaid(kind === "short" ? "madness_short" : kind === "long" ? "madness_long" : "madness_indefinite"), sheetTarget(sheet)));
   const list = liveAfflictions(campaign.id, sheet);
   const clock = getClock(campaign.id);
   if (kind === "indefinite") {
@@ -381,11 +381,11 @@ export function inflictMadness(
   let conditions = effect.conditions;
   if (!conditions.length) {
     // Long-term 56 to 65: blinded (25%) or deafened (75%).
-    conditions = [publicDie(campaign, sheet, "1d4", `${sheet.name}: blinded on a 1, deafened otherwise`) === 1 ? "blinded" : "deafened"];
+    conditions = [publicDie(campaign, sheet, "1d4", dieParts(dieSaid("blinded_or_deafened"), sheetTarget(sheet))) === 1 ? "blinded" : "deafened"];
   }
   const duration = kind === "short"
-    ? publicDie(campaign, sheet, "1d10", `${sheet.name}: minutes of short-term madness`)
-    : publicDie(campaign, sheet, "1d10", `${sheet.name}: tens of hours of long-term madness`) * 10 * 60;
+    ? publicDie(campaign, sheet, "1d10", dieParts(dieSaid("madness_minutes"), sheetTarget(sheet)))
+    : publicDie(campaign, sheet, "1d10", dieParts(dieSaid("madness_hours"), sheetTarget(sheet))) * 10 * 60;
   const held: string[] = [];
   for (const condition of conditions) {
     // A short madness counts down on the condition itself; a long one (up to
@@ -520,7 +520,7 @@ export function afflictionsAfterLongRest(campaign: Campaign, turnId: string, res
         const dc = entry.dc ?? 13;
         const save = characterSave(campaign, sheet, { ability: "con", dc, said: saveSaid("after_rest", effectUsed("cackle_fever"), { named: true }), against: "disease", advantage: recuperated });
         if (save.success) {
-          const drop = publicDie(campaign, sheet, "1d6", `${sheet.name}: cackle fever's DC drops`);
+          const drop = publicDie(campaign, sheet, "1d6", dieParts(dieSaid("cackle_dc"), sheetTarget(sheet)));
           if (dc - drop <= 0) {
             dropConditions(campaign.id, sheet.id, entry.conditions, DISEASES.cackle_fever.name);
             lines.push(`${sheet.name} recovers from cackle fever.`);
@@ -647,7 +647,7 @@ export function afflictionStress(campaign: Campaign, turnId: string, sheetId: st
     if (!save.success) {
       inLaughter = true;
       try {
-        const psychic = publicDie(campaign, sheet, "1d10", `${sheet.name}: cackle fever's mad laughter`);
+        const psychic = publicDie(campaign, sheet, "1d10", dieParts(dieSaid("cackle_mad_laughter"), sheetTarget(sheet)));
         applyPcDamage(campaign, turnId, getSheetById(sheet.id) ?? sheet, { amount: psychic, type: "psychic", reason: "cackle fever's mad laughter" });
         afflictCondition(campaign, turnId, sheet.id, "incapacitated", { rounds: 10, saveAbility: "con", saveDc: dc, source: "cackle fever" });
         lines.push(`${sheet.name} is seized by mad laughter (cackle fever, ${cause}): ${psychic} psychic damage and incapacitated for a minute, a CON save at the end of each turn ends it.`);

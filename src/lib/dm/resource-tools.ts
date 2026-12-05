@@ -7,14 +7,15 @@ import { shadowInvisibility, shadowLightProblem } from "@/lib/dm/one-with-shadow
 import { getSheetById } from "@/lib/db/sheets";
 import { breakConcentration, droppedLine, setConcentration } from "@/lib/dm/concentration";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
-import { diceFor as healingOn, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { dicedParts, dieParts, dieSaid, featureUsed, healedTarget, itemUsed, type WordedParts } from "@/lib/roll-parts";
 import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
 import { ELEMENTAL_WILD_SHAPE_COST, elementalWildShape, wildShapeUse, type WildShapeAsk } from "@/lib/dm/wild-shape-use";
 import { RAGE_FIRST, withoutRageFirst } from "@/lib/dm/mt-srd-barbarian";
 import { targetReachProblem } from "@/lib/dm/mt-srd-reach";
 import { canRegain, regainRoom } from "@/lib/dm/regain";
-import { heldUnlimitedState, isUnlimited, matchResource, RAGING, rechargeOf, recoveringPrefix, resourceLevel, type ResourceDef, type SaveAbilityId, type SaveTerms, sheetCatalog } from "@/lib/srd/class-resources";
+import { heldUnlimitedState, isUnlimited, RAGING, rechargeOf, recoveringPrefix, resourceLevel, type ResourceDef, type SaveAbilityId, type SaveTerms, sheetCounter } from "@/lib/srd/class-resources";
 import { counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { rallyMark, rallyRefusal } from "@/lib/dm/ar-wbf-feat-rally";
 import { treatsRefusal } from "@/lib/dm/ar-wbf-feat-treats";
@@ -94,13 +95,17 @@ export function holdConcentration(campaign: Campaign, turnId: string | null, she
 // it: it was sent to the table as it was rolled and then never seen again.
 // A flat amount (Unearthly Recovery's half the maximum) has nothing to roll
 // and is never waited on (character-roll.ts).
+//
+// What the dice say is parts that make their words, with the dice written
+// after what heals (src/lib/roll-parts.ts dicedParts: "Second Wind
+// (1d10+4)").
 export function rollHealing(
   campaign: Campaign,
   roller: CharacterSheet,
-  detail: string,
+  said: WordedParts,
   expression: string,
 ): number {
-  return rollOwnDice(campaign, roller, `${detail} (${expression})`, expression, { flatCard: true }).total;
+  return rollOwnDice(campaign, roller, said, expression, { flatCard: true }).total;
 }
 
 export function computeUseItem(
@@ -129,9 +134,9 @@ export function computeUseItem(
   };
   if (effect.kind === "healing") {
     if (target.deathSaves?.dead) {
-      return { error: `${target.name} is DEAD; a potion cannot help.`, refused: "rules" };
+      return { error: `${target.name} is DEAD; ${carried.name} cannot help.`, refused: "rules" };
     }
-    const total = rollHealing(campaign, sheet, healingOn(carried.name, sheet, target), effect.expression);
+    const total = rollHealing(campaign, sheet, dicedParts(itemUsed(carried), effect.expression, healedTarget(sheet, target)), effect.expression);
     base.healTarget = { characterId: target.id, amount: Math.max(1, total) };
     base.result.healingRolled = total;
   }
@@ -319,7 +324,7 @@ export function payForUse(
 // The marker a spend leaves when its use returns only after a rolled number
 // of long rests: "<name> recovering (n)", counted down by each long rest.
 function recoveryMarker(campaign: Campaign, sheet: CharacterSheet, def: ResourceDef): { conditions: string[]; note: string } {
-  const rests = Math.max(1, rollHealing(campaign, sheet, `${def.displayName}: long rests until it returns`, def.recovers ?? "1"));
+  const rests = Math.max(1, rollHealing(campaign, sheet, dieParts(dieSaid("rests_until_returns", { from: featureUsed(def.displayName), dice: def.recovers ?? "1" })), def.recovers ?? "1"));
   const prefix = recoveringPrefix(def.displayName);
   return {
     conditions: [...sheet.conditions.filter((entry) => !isConditionNamed(entry, prefix)), `${prefix} (${rests})`],
@@ -410,7 +415,7 @@ function reachRefusal(
 // a pool of healing dice, a feature's healing roll), or null. Its target is a
 // character named by targetCharacterId, and the user when none is named.
 export function characterHealNamed(sheet: CharacterSheet, resourceName: string): string | null {
-  const def = matchResource(resourceName, sheetCatalog(sheet));
+  const def = sheetCounter(resourceName, sheet);
   return def && (def.effect.kind === "heal_pool" || def.effect.kind === "heal_dice_pool" || def.effect.kind === "heal_target") ? def.displayName : null;
 }
 
@@ -436,7 +441,7 @@ export function computeUseResource(
   more: { square?: Square; slotLevel?: number } = {},
 ): Outcome | ToolError {
   const square = more.square;
-  const def = matchResource(resourceName, sheetCatalog(sheet));
+  const def = sheetCounter(resourceName, sheet);
   const state = def ? (sheet.resources[def.id] ?? heldUnlimitedState(def, sheet) ?? undefined) : undefined;
   if (!def || !state) {
     const available = Object.keys(sheet.resources);
@@ -698,7 +703,7 @@ export function computeUseResource(
     case "heal_self": {
       // "halfmax": half the character's hit point maximum (Unearthly Recovery).
       const expression = def.effect.dice(fxLevel, fxMods).replace(/\bhalfmax\b/g, String(Math.floor(effectiveMaxHp(sheet) / 2)));
-      const total = rollHealing(campaign, sheet, def.displayName, expression);
+      const total = rollHealing(campaign, sheet, dicedParts(featureUsed(def.displayName), expression), expression);
       outcome.healTarget = { characterId: sheet.id, amount: Math.max(1, total) };
       outcome.result.healingRolled = total;
       return outcome;
@@ -730,7 +735,7 @@ export function computeUseResource(
       if (beyond) {
         return beyond;
       }
-      const total = rollHealing(campaign, sheet, healingOn(def.displayName, sheet, target), `${amount}${def.effect.die}`);
+      const total = rollHealing(campaign, sheet, dicedParts(featureUsed(def.displayName), `${amount}${def.effect.die}`, healedTarget(sheet, target)), `${amount}${def.effect.die}`);
       outcome.healTarget = { characterId: target.id, amount: Math.max(1, total) };
       outcome.result.healingRolled = total;
       outcome.result.healed = `${total} HP to ${target.name}`;
@@ -754,7 +759,7 @@ export function computeUseResource(
       // Perfected Formula: each healing die counts as at least half its faces
       // (genre-a-cyberpunk-programs.ts healDiceFloor).
       const expression = healDiceFloor(sheet, def.effect.dice(fxLevel, fxMods));
-      const total = rollHealing(campaign, sheet, healingOn(def.displayName, sheet, target), expression);
+      const total = rollHealing(campaign, sheet, dicedParts(featureUsed(def.displayName), expression, healedTarget(sheet, target)), expression);
       outcome.healTarget = { characterId: target.id, amount: Math.max(1, total) };
       outcome.result.healingRolled = total;
       const temp = genreStimTemp(campaign, def.id, sheet);
@@ -779,7 +784,7 @@ export function computeUseResource(
       const expression = def.effect.dice(fxLevel, fxMods);
       const total = Math.max(
         1,
-        rollHealing(campaign, sheet, healingOn(`${def.displayName} (temporary HP)`, sheet, target), expression),
+        rollHealing(campaign, sheet, dicedParts(featureUsed(def.displayName), expression, healedTarget(sheet, target), { temporary: true }), expression),
       );
       // 5e temporary hit points never stack; the higher value stands.
       if (target.tempHp >= total) {
@@ -834,7 +839,7 @@ export function computeUseResource(
           rollHealing(
             campaign,
             sheet,
-            healingOn(`${def.displayName} (temporary HP)`, sheet, recipient),
+            dicedParts(featureUsed(def.displayName), effect.tempHp(fxLevel, fxMods), healedTarget(sheet, recipient), { temporary: true }),
             // At the granting class's level, as the effect's other dice
             // are: Fighting Spirit's 5 / 10 / 15 are fighter levels and
             // Form of Dread adds the warlock level (a fighter 3 / wizard 7

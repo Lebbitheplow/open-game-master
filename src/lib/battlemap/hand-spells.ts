@@ -25,7 +25,7 @@ import { counterSpendCards, pickLabel, playedAsSpendCard } from "@/lib/battlemap
 import { authoredSpendFor, gateHolds } from "@/lib/srd/authored-effects";
 import { nameChoice } from "@/lib/srd/feature-names";
 import { affinityCastType } from "@/lib/srd/dragon-ancestor";
-import { heldAtWill, rechargeOf, resourceDef, resourceLevel, type ResourceDef, resourceName } from "@/lib/srd/class-resources";
+import { heldAtWill, rechargeOf, resourceLevel, type ResourceDef, resourceName, sheetResourceDef } from "@/lib/srd/class-resources";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
@@ -37,7 +37,8 @@ import { HIT_ANSWER_COUNTERS } from "@/lib/dm/reaction-kinds";
 import { reactionSpending, TRIGGERED_COUNTERS } from "@/lib/srd/trigger-table";
 import { waitsForTrigger } from "@/lib/battlemap/hand-react-triggers";
 import { isMeleeSpellAttack } from "@/lib/srd/melee-spell";
-import { bundledSpellFacts, bundledSpellSchool, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
+import { weaponSpellExtra } from "@/lib/srd/weapon-spell";
+import { bundledSpellFacts, bundledSpellSchool, castingTimeFrom, rangeFrom, type CastingTime, type SpellRange } from "@/lib/srd/spell-facts";
 import { aoeSpendFor } from "@/lib/srd/aoe-spend";
 import { counterCost, counterGate, counterSaveDc, otherPrice } from "@/lib/srd/counter-rules";
 import { inFightOf, polymorphChoice, wildShapeChoice } from "@/lib/battlemap/hand-counters";
@@ -199,12 +200,13 @@ export function spellChoice(mech: SpellMech, t: T = enT): HandChoice | undefined
   return undefined;
 }
 
+// The cast guard's own reading of the casting time (spell-facts.ts
+// castingTimeFrom): a homebrew spell whose time reads "Action" or "an action"
+// was castable and had no card. Minutes and hours do not fit in a turn, so
+// such a spell stays off the hand.
 export function castingCost(castingTime: string): HandCost | null {
-  const text = castingTime.toLowerCase();
-  if (text.includes("bonus")) return "bonus";
-  if (text.includes("reaction")) return "reaction";
-  // Minutes and hours do not fit in a turn, so the spell stays off the hand.
-  return /^1 action\b/.test(text.trim()) || text.trim() === "" ? "action" : null;
+  const time = castingTimeFrom(castingTime);
+  return typeof time === "number" ? null : time;
 }
 
 // How many darts, rays, beams or creatures one casting holds at this slot
@@ -309,7 +311,14 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   });
   let damage: string | null = beam ?? (mech.resolution === "heal" || mech.resolution === "buff" ? null : rolled?.dice ?? null);
   let heals = false;
-  if (mech.resolution === "heal") {
+  if (mech.resolution === "heal" && mech.healing) {
+    // Healing that is a number (Heal's 70, +10 a slot level above), landed
+    // as it stands, with no modifier and nothing a feature adds, as the heal
+    // tool lands it (heal-spell.ts). The card read dice from the words only,
+    // and showed none for a spell the DM gave a number.
+    heals = true;
+    damage = String(mech.healing.flat + (mech.healing.perSlotLevel ?? 0) * Math.max(0, (castLevel ?? fact.level) - fact.level));
+  } else if (mech.resolution === "heal") {
     // upcastDamage reads a healing step too, so a higher slot heals more.
     const healing = scaled?.dice ?? baseHealingDice(fact.desc);
     heals = true;
@@ -334,6 +343,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // The engine's own facts (casting time, components, material cost, range)
   // for the engine's own gates below.
   const facts = fact.facts ?? bundledSpellFacts(name);
+  // A workshop spell's range when no bundled row gives one: its own words, so
+  // "melee (touch)" on a 30-foot spell reads as a reach, as pc_attack reads it.
+  const spellReach = facts?.range ?? rangeFrom(fact.range ?? "");
   const dc = mech.resolution === "save" && mech.save ? (stored ? stored.entry.saveDc ?? null : spellSaveDcFor(sheet, name)) : null;
   const save = dc !== null && mech.save ? { ability: SAVE_LABEL[mech.save] ?? mech.save.toUpperCase(), dc } : null;
   const type: HandCardType =
@@ -362,7 +374,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   }
   // A spell attack carries what pc_attack adds to any attack its caster
   // makes (hand-attack-lines.ts): Bless's die on the roll, Hex's on the hit.
-  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, facts?.range.kind), options.board?.attackAura) : null;
+  const struck = toHit !== null ? spellAttackLines(sheet, toHit, isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined), options.board?.attackAura) : null;
   if (struck?.onHit && damage) damage = `${damage}${struck.onHit}`;
   const dice = heals
     ? damage ? t("heals {dice}", { dice: damage }) : t("heals")
@@ -439,7 +451,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const hushed = Boolean(options.board?.silence && components.facts?.verbal);
   const byPoints = stored || beam ? null : pointsForCard(sheet, engine, facts, slotLevel, { components: Boolean(components.problem) || hushed || "error" in material, slot: Boolean(slotRefusal && "error" in slotRefusal) });
   const bare = Boolean(byPoints?.bare);
-  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, facts?.range.kind);
+  const melee = mech.resolution === "attack" && isMeleeSpellAttack(engine, spellReach.kind, fact.mech?.attack, spellReach.kind === "feet" ? spellReach.feet : undefined);
   if (melee) notes.unshift(t("Melee spell attack: a creature beside you."));
   const metamagic = stored
     ? null
@@ -504,6 +516,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     level: fact.level,
     ...(fact.concentration ? { concentration: true } : {}),
     ...(asAttack && fact.level === 0 && cost === "action" ? { attackCantrip: true } : {}),
+    // Cast through a weapon: deriveHand gives it that weapon's swing
+    // (hand-weapon-spell.ts), as pc_attack swings it.
+    ...(mech.weapon ? { castThrough: { reach: mech.weapon.reach, extra: weaponSpellExtra(mech.weapon, sheet.level), range: facts?.range ?? null } } : {}),
     // A reaction spell (Shield, Hellish Rebuke) is played as a reaction:
     // use_reaction resolves it, off the caster's turn too.
     intent:
@@ -541,7 +556,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const blast =
     plain || zone || !blasts || (mech.resolution !== "save" && mech.resolution !== "auto")
       ? null
-      : blastAreaFor({ spell: name, runsAs: fact.runsAs }, { desc: fact.desc, range: fact.range }, slotLevel ?? (fact.level || null), mech.damageType ?? "");
+      : blastAreaFor({ spell: name, runsAs: fact.runsAs }, { desc: fact.desc, range: fact.range }, slotLevel ?? (fact.level || null), mech.damageType ?? "", fact.mech);
   const area = zone ?? blast;
   if (area) card.area = area;
   if (blast?.pick === "none") card.target = "none";
@@ -562,7 +577,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // deals it then (hand-react.ts), in this card's place (withReactions): open
   // here it was refused in every state, out of a fight too. A ring's own gates
   // already say so (hand-ring.ts waitsForTrigger).
-  const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t) : null;
+  const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t, fact.runsAs) : null;
   if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: `${stored.ring} casts ${name} with its user's own spell numbers, and ${sheet.name} has none.`, spent: false } : null);
   return gated(
     card,
@@ -689,7 +704,8 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
   // An at-will feature (One with Shadows) has no counter on the sheet: its
   // card comes from the feature held, and reads no uses.
   for (const [id, state] of [...Object.entries(sheet.resources), ...heldAtWill(sheet)]) {
-    const def = resourceDef(id);
+    // A workshop feature's counter under the feature's own name.
+    const def = sheetResourceDef(id, sheet);
     // A spell's free uses (a race's, a feat's free cast) ride the spell's
     // own card, which spends them (spellCard).
     if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id)) continue;

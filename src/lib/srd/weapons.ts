@@ -7,7 +7,7 @@
 
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms, spellingIndex } from "@/lib/srd/name-forms";
-import { rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
+import { isWorkshopRow, rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
 import { packBaseOf } from "@/lib/srd/pack-bases";
 import { gearDefFor } from "@/lib/srd/magic-gear";
 
@@ -25,7 +25,17 @@ export type SrdWeapon = {
   // made at disadvantage. Absent on a homebrew weapon saved before the field
   // existed, which reaches twice its normal range as it always did.
   longRangeFt?: number;
+  // The SRD weapon a workshop weapon is built on ("Dagger" for a
+  // "Moonsilver Dagger"): weapon training, a monk's weapons and a worn
+  // item's riders read it, since none names the homebrew one.
+  base?: string;
 };
+
+// The table weapon a weapon is for the rules that name weapons: a workshop
+// weapon's base, else its own name.
+export function weaponBase(weapon: SrdWeapon): string {
+  return weapon.base ?? weapon.name;
+}
 
 // SRD 5.1 long ranges by normal range. Every SRD weapon's long range is
 // three or four times its normal one, so the table is written out rather
@@ -169,8 +179,14 @@ export function weaponNamed(term: string): SrdWeapon | null {
 }
 
 // The weapon a carried item's row is by name (src/lib/srd/item-row.ts), or
-// the one a pack row of another document is built on (pack-bases.ts).
+// the one a pack row of another document is built on (pack-bases.ts). A
+// workshop entry is the weapon its own block says (item-row.ts
+// isWorkshopRow): a Dagger copy its author made a plain "Letter Opener" is
+// no dagger.
 export function rowWeapon(item: RowItem): SrdWeapon | null {
+  if (isWorkshopRow(item)) {
+    return null;
+  }
   return weaponNamed(rowName(item)) ?? weaponNamed(packBaseOf(item) ?? "");
 }
 
@@ -239,7 +255,7 @@ export function isWeaponProficient(weaponProfs: string[], weapon: SrdWeapon): bo
   ) {
     return true;
   }
-  return specific.some((entry) => entry.name === weapon.name);
+  return specific.some((entry) => entry.name === weaponBase(weapon));
 }
 
 // Average roll of "XdY ..." for ranking picks; flat numbers pass through.

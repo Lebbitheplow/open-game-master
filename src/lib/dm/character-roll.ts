@@ -20,6 +20,7 @@
 // rollExpression: scripts/test-enforce-sweep-dice-sites.mjs walks the source
 // for sites that throw one and fails on a site it has not classified.
 
+import { playerIdOf } from "@/lib/lent-character-logic";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
 import { entryDice, rollExpression, type Advantage, type RollResult } from "@/lib/dice";
 import { heroRollTag, type RollTag } from "@/lib/dice-script-logic";
@@ -40,7 +41,7 @@ import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts, RollSaid } from "@/lib/roll-parts";
+import type { RollParts, RollSaid, WordedParts } from "@/lib/roll-parts";
 import { rollSentence, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -93,7 +94,7 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
   if (!sheet.userId || sheet.isCompanion) {
     return null;
   }
-  const preferences = dicePreferencesOf(campaign.id, sheet.userId);
+  const preferences = dicePreferencesOf(campaign.id, playerIdOf(sheet));
   const reason = parkReasonFor(preferences.dicePolicy, preferences.member, kind);
   return reason === "real_dice" || reason === "held" ? reason : null;
 }
@@ -173,7 +174,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   const held = inHeldCall();
   const visible = (roll.visibility ?? "public") === "public";
   const card = {
-    sheet: { id: sheet.id, userId: sheet.userId, name: sheet.name },
+    // The dice go to whoever plays the character now: their stand-in while
+    // one holds them (issue 997), so a roll is not left with a player who
+    // is away.
+    sheet: { id: sheet.id, userId: playerIdOf(sheet), name: sheet.name },
     kind: roll.kind,
     detail: roll.detail,
     expression: roll.expression,
@@ -242,11 +246,13 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 export function rollOwnDice(
   campaign: Campaign,
   roller: CharacterSheet,
-  detail: string,
+  // The sentence the dice's site wrote, or parts that make their words
+  // (src/lib/roll-parts.ts healingParts, tempHpParts, dicedParts, dieParts).
+  said: string | WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): RollResult {
-  return rollOwnDiceStored(campaign, roller, detail, expression, options).outcome;
+  return rollOwnDiceStored(campaign, roller, said, expression, options).outcome;
 }
 
 type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | null };
@@ -258,12 +264,11 @@ type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | n
 export function rollOwnDiceStored(
   campaign: Campaign,
   roller: CharacterSheet,
-  detail: string,
+  said: string | WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): { outcome: RollResult; roll: StoredRoll | null } {
-  const said = detail.slice(0, 200);
-  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, detail: said, ...(options.mayWait === false ? { mayWait: false } : {}) });
+  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }), ...(options.mayWait === false ? { mayWait: false } : {}) });
   if (!options.flatCard && !outcome.terms.some((term) => term.kind === "dice")) {
     return { outcome, roll: null };
   }
@@ -274,17 +279,12 @@ export function rollOwnDiceStored(
     characterId: roller.id,
     requestedBy: "dm",
     kind: "custom",
-    detail: said,
+    ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }),
     result: outcome,
     turn: options.turn ?? null,
     landing,
   });
   return { outcome, roll };
-}
-
-// What a card for such dice says when they are for somebody else.
-export function diceFor(what: string, roller: Pick<CharacterSheet, "id">, target: Pick<CharacterSheet, "id" | "name">): string {
-  return target.id === roller.id ? what : `${what} on ${target.name}`;
 }
 
 const ROLLED_AGAIN: Partial<Record<RollTag["kind"], string>> = { save: "save", check: "check", death_save: "death save" };

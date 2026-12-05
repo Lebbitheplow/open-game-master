@@ -1,6 +1,6 @@
 "use client";
 
-import { companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
+import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -313,13 +313,13 @@ function HandInner({
     () =>
       sheet && turn
         ? holdSentReactions(
-            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined),
+            reactionCards(t, sheet, turn, hits ?? [], sheets, reactionsOnly ? sheet.name : t("you"), hostFeet, encounter.lastSaves, ownFeet ? creatures : undefined, ownFeet && unseen ? new Set(unseen) : undefined, spells),
             reactionsSent,
             sheet.id,
             t,
           )
         : [],
-    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, t],
+    [sheet, turn, hits, sheets, reactionsOnly, reactionsSent, hostFeet, encounter.lastSaves, ownFeet, creatures, unseen, spells, t],
   );
   // A player's other characters hit while this one acts (a person playing
   // several heroes), and the companions they play: their reactions too, each
@@ -332,6 +332,9 @@ function HandInner({
               t,
               [
                 ...offTurnReactors(sheets, meUserId, sheet.id, multiCharacter),
+                // A character held for another player reacts beside the
+                // person's own hero, and their own beside it (issue 997).
+                ...borrowerReactors(sheets, meUserId, sheet.id, activeSheetId),
                 ...(companionsReact ? companionReactors(sheets, meUserId, sheet.id, runsTable) : []),
               ].map((other) => ({
                 sheet: other,

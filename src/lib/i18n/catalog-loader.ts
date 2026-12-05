@@ -22,6 +22,7 @@ const FETCH: Record<Locale, () => Promise<unknown>> = {
       return catalog;
     }),
   es: () => import("./es.json"),
+  de: () => import("./de.json"),
 };
 
 export function loadCatalog(locale: Locale): Promise<void> {

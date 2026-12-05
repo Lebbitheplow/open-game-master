@@ -341,7 +341,8 @@ export function buildLevelUp(
       return refuse(raised.error);
     }
     abilities = raised.abilities;
-    const save = featSaveProficiency(facts.name, raised.raised, facts.desc);
+    // A workshop feat that runs as Resilient gives Resilient's save.
+    const save = featSaveProficiency(facts.runsAs ?? facts.name, raised.raised, facts.desc);
     if (save) {
       featSaves.push(save);
     }

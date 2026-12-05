@@ -365,6 +365,19 @@ export const SERVER_FEATURES = {
   // class. An older host drops the fields unread (the class falls back to
   // the wizard's list), so the editor offers none of them there.
   customSpellLists: true,
+  // A workshop feature's limited uses (src/lib/srd/workshop-uses.ts): the
+  // `uses` on a class or subclass feature row and a feat, a background's
+  // `featureUses` and a species' `traitUses`, each a card in the Hand. An
+  // older host drops the fields unread on save, so the editors offer the
+  // "Limited use" section only here.
+  workshopUses: true,
+  // A workshop feature's standing effects (src/lib/srd/workshop-effects.ts):
+  // the `effects` on a class or subclass feature row and a feat, a
+  // background's `featureEffects` and a species' `traitEffects`, added to
+  // the AC, saves, defences and speeds with a magic item's. An older host
+  // drops the fields unread on save, so the editors offer the "Always on"
+  // section only here.
+  featureEffects: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak
@@ -405,6 +418,51 @@ export const SERVER_FEATURES = {
   // flags sent beside it. The picker offers its three kinds of dice there
   // and no choice by roll type.
   diceByRollType: true,
+  // The workshop's "Borrow a feature" box asks GET /api/content/features
+  // for the class and subclass features past the SRD's twelve classes (the
+  // settings' classes, the pack's own subclasses, the table's workshop
+  // ones), which an older host answers with a 404. The box asks nothing
+  // there and searches the browser's own tables, as it always did.
+  featureSearch: true,
+  // An item's "Heals" in the workshop (`heals` in its data): what eating,
+  // drinking or using it heals, rolled by use_item and dealt as a Hand card.
+  // An older host drops it unread, so the field stays hidden there.
+  itemHeals: true,
+  // A magic weapon's "Save on a hit" rows in the workshop (`onHit` in its
+  // weaponRiders): the save a creature hit makes or falls to a condition,
+  // as Giant Slayer's. An older host's schema drops them unread, so the
+  // rows stay hidden there.
+  weaponOnHit: true,
+  // How a workshop item casts: the spell a scroll holds (`scrollSpell`) and
+  // a spell row's "Used up when cast", "Bonus action" and "Attack bonus".
+  // An older host drops them unread, so the controls stay hidden there.
+  itemCastFields: true,
+  // An item's "Runs as" in the workshop (`runsAs`): the published item the
+  // engines run it as under its own name, which a copy starts with. An
+  // older host drops it unread, so the field stays hidden there.
+  itemRunsAs: true,
+  // An item's "When used" in the workshop (`whenUsed`): what drinking,
+  // eating or using it does, in the potions' words the engine runs. An
+  // older host drops it unread, so the field stays hidden there.
+  itemWhenUsed: true,
+  // A workshop spell's area shape (spell block `areaShape`), which lays its
+  // blast's template on the card and the board. An older host's spell schema
+  // strips it unread, so the picker stays hidden there rather than lose the
+  // shape the author chose on save.
+  spellAreaShape: true,
+  // The monster editor's ability fields beyond rounds (a bonus action, a
+  // turn-tied or long-rest end, a shared limit, a second save, conditions
+  // laid beside, a worse one past a margin, immunity after a success, an end
+  // on damage), an attack's turn-tied or long-rest end and a regeneration
+  // only while bloodied: a host whose block check predates them drops them
+  // unread, so the fields stay hidden there.
+  monsterAbilityTiming: true,
+  // A player's character played by another player for a while (issue 997,
+  // src/lib/lent-character-logic.ts): the sheet's `playedBy` and PATCH
+  // /api/campaigns/[id]/sheets/[id]/played-by. An older host answers the
+  // route with a 404 and never sends the field, so the picker and the
+  // "playing as" choice are not drawn there.
+  lentCharacters: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

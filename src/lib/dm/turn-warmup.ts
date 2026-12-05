@@ -15,7 +15,7 @@
 // never competes with play: it runs as background work, and stops the moment
 // any table's turn calls the same narrator (a two-slot server shares one
 // cache, and two long prompts do not fit it together).
-import { campaignSeats, getCampaignById, listMembers } from "@/lib/db/campaigns";
+import { campaignSeats, getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { createDmJobControl, runInDmJob, type DmJobControl } from "@/lib/dm/job-control";
@@ -163,7 +163,6 @@ function rulesNow(campaignId: string, inFight: boolean): string | null {
   }
   return turnRulesMessage({
     campaign,
-    members: listMembers(campaignId),
     sheets: listSheets(campaignId),
     relationships: campaign.gameSettings.relationships === "off" ? [] : relationshipRosterForPrompt(campaignId),
     ruleContext: null,

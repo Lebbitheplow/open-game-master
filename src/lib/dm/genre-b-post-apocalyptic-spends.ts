@@ -28,7 +28,8 @@ import { publishPersisted } from "@/lib/events";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { removeConditions } from "@/lib/dm/condition-logic";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { tempHpParts } from "@/lib/roll-parts";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { resolveFormula } from "@/lib/srd/authored-effects";
@@ -73,7 +74,7 @@ function shepherd(ctx: SpendContext): Result {
   if (encounter && !withinFeet(encounter.id, sheet.id, first.id, 30)) {
     return { error: `${first.name} is beyond 30 feet of ${sheet.name}; ${ctx.spend.name} reaches no further. Nothing was spent.`, refused: "rules" };
   }
-  const amount = Math.max(0, Number(rollCard(campaign, ctx.turn, sheet.id, "custom", `${ctx.spend.name}: temporary hit points`, resolveFormula("level+wis", ctx.held.level, ctx.mods), null).total));
+  const amount = Math.max(0, Number(wordedCard(campaign, ctx.turn, sheet.id, "custom", tempHpParts(ctx.spend.name), resolveFormula("level+wis", ctx.held.level, ctx.mods), null).total));
   const flock = [first];
   if (holdsGenreFeature(sheet, "waste_preacher", "Congregation")) {
     const second = alliesWithin(ctx, 30)

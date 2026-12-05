@@ -121,6 +121,7 @@ test("the note asks for that person's answer and holds the fight, the arrival an
   assert.ok(note.includes("No fight starts"));
   assert.ok(note.includes("if they set out, end on the way there"));
   assert.ok(note.includes("open waypoints wait for a pause"));
+  assert.ok(note.includes("Nobody says again what they already said in this talk"), "a warning given once is said again turn after turn (issue 1190)");
   assert.ok(conversationNote({ with: "Mira", answering: ["A", "B"] }).startsWith("IN CONVERSATION: A and B are talking"));
   assert.ok(conversationNote({ with: "Mira", answering: [] }).startsWith("IN CONVERSATION: A player is talking"));
   const nameless = conversationNote({ with: null, answering: ["Mira Vale"] });

@@ -16,6 +16,8 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName, subclassName } from "@/lib/content/names";
 import { CharacterPortrait, ui } from "@/lib/ui";
 import { UseInCampaignDialog } from "../UseInCampaignDialog";
+import { CharacterLoadProblem } from "../CharacterLoadProblem";
+import { loadCharacter, type CharacterLoadFailure } from "../edit/load-character";
 
 // The hero page (backlog F23 and F26): where a new character lands after
 // its first save. A text page, not a toast: its own heading, which takes
@@ -55,6 +57,8 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
   const locale = useLocale();
   const [character, setCharacter] = useState<ReadyCharacter | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<CharacterLoadFailure | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [seating, setSeating] = useState(false);
   const [skip, setSkip] = useState(false);
   const [skipError, setSkipError] = useState("");
@@ -63,17 +67,22 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
   const lowEffects = useLowEffects();
 
   useEffect(() => {
-    fetch(`/api/characters/${characterId}`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (data?.character) setCharacter(data.character);
-      })
-      .finally(() => setLoading(false));
+    const controller = new AbortController();
+    loadCharacter<ReadyCharacter>(characterId, controller.signal).then((answer) => {
+      if (controller.signal.aborted) return;
+      if ("error" in answer) setLoadError(answer.error);
+      else {
+        setLoadError(null);
+        setCharacter(answer.character);
+      }
+      setLoading(false);
+    });
     fetch("/api/profile", { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => setSkip(data?.settings?.skipHeroPage === true))
       .catch(() => {});
-  }, [characterId]);
+    return () => controller.abort();
+  }, [characterId, loadAttempt]);
 
   // Focus moves to the heading once, when the page has something to say,
   // so a screen reader starts at the character's name.
@@ -145,12 +154,14 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
         <AppHeader />
-        <div className={cn(ui.card, "ornate texture-noise flex flex-col items-center gap-3 px-6 py-8 text-center")}>
-          <p className="font-serif text-sm text-stone-300">{t("Character not found.")}</p>
-          <Link href="/characters" className={ui.btnSecondary}>
-            {t("Back to your library")}
-          </Link>
-        </div>
+        <CharacterLoadProblem
+          error={loadError}
+          onRetry={() => {
+            setLoading(true);
+            setLoadAttempt((attempt) => attempt + 1);
+          }}
+          backLabel={t("Back to your library")}
+        />
       </main>
     );
   }

@@ -27,6 +27,7 @@ import { readPage, rowOfBlock } from "./lib/srd-bestiary.mjs";
 const { test, finish } = suite("test-enforce-swallow");
 
 const { parseMonster } = await import("../src/lib/bestiary/statblock.ts");
+const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 
 const book = JSON.parse(fs.readFileSync(new URL("../src/lib/rulebook/srd-5.1.json", import.meta.url), "utf8"));
 function srd(title) {
@@ -142,6 +143,14 @@ await test("Its acid at the start of each of its turns, as the engine walks the 
   assert.equal(ended.error, undefined, JSON.stringify(ended));
   assert.equal(world.sheet(kara.id).currentHp, hp - 12, "12 acid as its turn starts");
   assert.ok(holds(kara.id, "swallowed"), "still inside");
+  // The acid's dice say their words in fields (issue #1064): who is inside,
+  // the kind of harm by its type and the swallower, and the sentence the
+  // site wrote by hand before is the one stored.
+  const acid = listRecentRolls(world.campaignId, 20).find((roll) => roll.kind === "custom" && roll.parts?.die?.say === "inside");
+  assert.ok(acid, "the acid's dice are on no record");
+  assert.equal(acid.detail, `Kara: acid inside ${foe.displayName}`);
+  assert.deepEqual(acid.parts, { die: { say: "inside", of: { kind: "enemy", id: foe.id, name: foe.displayName }, type: "acid", who: { kind: "sheet", id: kara.id, name: "Kara" } }, worded: 9 });
+  assert.equal(acid.characterId, kara.id);
 });
 
 await test("Thirty damage from inside in one turn: the worm fails its Constitution save at that turn's end and regurgitates her, prone beside it", async () => {

@@ -6,6 +6,7 @@ import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { runningDmJob } from "@/lib/dm/queue";
 import { endSession, sessionHoldOn, startSession } from "@/lib/dm/session-hold";
+import { returnLentCharacters } from "@/lib/dm/lend-character";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { resumeTable, tableBreakOn } from "@/lib/dm/table-break";
 import { settleTableWait } from "@/lib/dm/table-wait";
@@ -73,6 +74,11 @@ export async function POST(
     // nobody is on. Lifted after, so the queue is never open between.
     if (!already && tableBreakOn(campaignId)) {
       resumeTable(campaignId, user);
+    }
+    // Whoever played a character for its own player tonight gives it back
+    // (issue 997): nobody is still playing somebody else's hero next week.
+    if (!already) {
+      returnLentCharacters(campaign);
     }
     // A table waiting for everyone stops its clock until the next session.
     settleTableWait(campaignId);

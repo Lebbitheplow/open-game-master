@@ -128,3 +128,14 @@ export function personaLine(persona: Partial<Persona> | null | undefined): strin
     .map((key) => `${key} "${given[key]}"`)
     .join("; ");
 }
+
+// What a companion built as a character is like, for its sheet's
+// personality column: the trait, ideal, bond and flaw its player chose, and
+// its backstory only when none was given. The column was handed the
+// backstory whole, so the story planner, GAME STATE's party list and the
+// person behind the sheet read the opening of a life story as who the
+// companion is (issue 1234). A companion the GM writes has only its brief,
+// which is both its personality and its backstory, and keeps it.
+export function companionPersonality(sheet: { persona?: Partial<Persona> | null; backstory?: string | null }): string {
+  return personaLine(sheet.persona) || (sheet.backstory ?? "").trim();
+}

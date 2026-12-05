@@ -29,6 +29,7 @@ import { relockOrder } from "@/lib/workshop/fight-setup-order";
 import { describeFightSetup, setupDice, type FightSetup, type SetupParty } from "@/lib/workshop/fight-setup-logic";
 import { setDiceScript } from "@/lib/db/dice-scripts";
 import { TEST_ALLY_LIMIT, testCompanionsSetting, testFightDmMode } from "@/lib/workshop/test-seats-logic";
+import { companionPersonality } from "@/lib/backgrounds/persona-logic";
 
 // A test fight (issue 553): one of a workshop's prepared fights, played.
 //
@@ -174,7 +175,7 @@ function allySeats(workshop: Campaign, userId: string, allyIds: string[]): Seats
     if (!admitted.ok) {
       return { ok: false, error: admitted.error };
     }
-    seats.push({ name: character.name, level: character.level, sheet: admitted.sheet, ally: { personality: admitted.sheet.backstory ?? "" } });
+    seats.push({ name: character.name, level: character.level, sheet: admitted.sheet, ally: { personality: companionPersonality(admitted.sheet) } });
   }
   return { ok: true, seats };
 }

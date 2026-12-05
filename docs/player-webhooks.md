@@ -660,3 +660,10 @@ guarded write is no longer refused as stale. `odm_get_campaign` carries
 `tableWait`, which lists `waitingOn` and `answered`. An agent with nothing
 to add calls `odm_pass` with the same guards; a pass answers the passage
 the way a post does, and nothing is written to the transcript.
+
+Where players field all their characters at once (**All active**), each
+character is waited on by itself. A link on one character is still offered
+the passage after its player posts as another, and a guarded `odm_pass`
+passes for the link's own character only; an unguarded one passes for every
+character of the player's still owed. A spotlight naming some of a player's
+characters offers `response_requested` only to the links on those.

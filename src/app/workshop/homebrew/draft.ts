@@ -76,6 +76,64 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
   }
 }
 
+// The block a hazard starts with when its kind is picked: what the editor
+// shows before anything is chosen (an injury poison at DC 10, a disease
+// caught on a DC 11 CON save with symptoms in 1d4 days). The fields showed
+// those values without storing them, so a new poison or disease was refused
+// on save until each was picked again (src/lib/homebrew/hazard-data.ts
+// requires them). A block already written is kept.
+const HAZARD_SEEDS: Record<string, Data> = {
+  trap: { kind: "mechanical", trigger: "", summary: "" },
+  poison: { type: "injury", dc: 10, summary: "" },
+  disease: { infect: { ability: "con", dc: 11 }, onset: { dice: "1d4", unit: "days" }, exhaustion: 0, summary: "" },
+};
+
+export function withHazardKind(data: Data, hazardKind: string): Data {
+  const held = data[hazardKind];
+  const seed = HAZARD_SEEDS[hazardKind];
+  return { ...data, hazardKind, ...(seed && !(held && typeof held === "object") ? { [hazardKind]: seed } : {}) };
+}
+
+// A trap's save taken away: its damage is then damage nobody saves against
+// and its failure's condition one on everyone caught, moved where the form
+// shows them, rather than hidden under a save that is gone and never dealt.
+// The damage takes a free row of the four or joins one of its own type;
+// with neither, or no room for the condition, the save stays and the editor
+// says what to clear first, where before the fifth was cut off unsaid.
+export function trapWithoutSave(block: Data): { patch: Data } | { full: "damage" | "condition" } {
+  const damage = (block.damage ?? {}) as { dice?: string; type?: string };
+  const hits = Array.isArray(block.hit) ? (block.hit as Array<{ dice?: string; type?: string }>) : [];
+  const always = Array.isArray(block.conditionsAlways) ? (block.conditionsAlways as string[]) : [];
+  const condition = typeof block.condition === "string" ? block.condition : "";
+  let hit = hits;
+  if (damage.dice) {
+    const type = damage.type ?? "piercing";
+    const same = hits.findIndex((part) => part.type === type);
+    const joined = same >= 0 ? `${hits[same].dice}+${damage.dice}` : "";
+    if (hits.length < 4) {
+      hit = [...hits, { dice: damage.dice, type }];
+    } else if (same >= 0 && joined.length <= 40) {
+      hit = hits.map((part, at) => (at === same ? { ...part, dice: joined } : part));
+    } else {
+      return { full: "damage" };
+    }
+  }
+  const moves = condition && !always.includes(condition);
+  if (moves && always.length >= 4) {
+    return { full: "condition" };
+  }
+  return {
+    patch: {
+      save: undefined,
+      damage: undefined,
+      condition: undefined,
+      heldOnFail: undefined,
+      ...(damage.dice ? { hit } : {}),
+      ...(moves ? { conditionsAlways: [...always, condition] } : {}),
+    },
+  };
+}
+
 // What the validator would say about this draft at this table. An item or a
 // spell the normalizer refuses is one finding: the refusal, verbatim.
 // `savedName`: the name the entry was saved under, when it already exists.
@@ -308,6 +366,10 @@ export function draftFromCatalog(
           // (catalog-mechanics.ts), so the copy works the same way.
           ...(entry.gear ?? {}),
           ...(pounds !== null && entry.gear?.weight === undefined ? { weight: pounds } : {}),
+          // The published item it runs as, under its own name: a renamed
+          // Alchemist's Fire is thrown, a renamed Potion of Invisibility
+          // drunk, as the one it started from (src/lib/srd/item-row.ts).
+          runsAs: entry.name,
           copiedFrom,
         },
       };

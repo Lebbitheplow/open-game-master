@@ -510,6 +510,7 @@ export function HandAimBar({
                     )}
                   >
                     {option.label}
+                    {option.detail ? <span className="ml-1.5 text-[10px] opacity-75">{option.detail}</span> : null}
                   </button>
                 </Tooltip>
               );

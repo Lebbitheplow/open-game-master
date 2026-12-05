@@ -3,7 +3,7 @@
 // authored-spends.ts has checked the gate, the need, the pool and the turn;
 // each resolver here refuses before it writes, as every resolver does.
 
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { featureUsed, healedTarget, healingParts, saveSaid } from "@/lib/roll-parts";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -21,7 +21,7 @@ import { aspectOfTheWyrm } from "@/lib/dm/mt-mr-dragon";
 import { psionicEnergyDie } from "@/lib/dm/mt-mr-offers-logic";
 import { canRegain, regainHitPoints } from "@/lib/dm/regain";
 import { rollCard } from "@/lib/dm/roll-card";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
@@ -91,7 +91,7 @@ function handOfHealing(ctx: SpendContext, flurry: boolean, reachFt: number): Res
   }
   const dice = `1${martialArtsDie(ctx.held.level)}+${ctx.mods.wis ?? 0}`.replace("+-", "-");
   // The monk's own dice (character-roll.ts rollOwnDice), whoever is healed.
-  const rolled = rollOwnDice(campaign, sheet, diceFor(`${name}: healing`, sheet, ally), dice, { turn: ctx.turn }).total;
+  const rolled = rollOwnDice(campaign, sheet, healingParts(name, healedTarget(sheet, ally)), dice, { turn: ctx.turn }).total;
   const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${name} (${sheet.name})`);
   const ended = physiciansTouch(ctx, ally);
   if (flurry && encounter && budget) {

@@ -10,7 +10,8 @@
 
 import { recordCast } from "@/lib/dm/last-save";
 import { shareSpell } from "@/lib/dm/pet-command";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
+import { rollOwnDice } from "@/lib/dm/character-roll";
+import { dieParts, dieSaid, healedTarget, sheetTarget, spellUsed, tempHpParts } from "@/lib/roll-parts";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -48,7 +49,8 @@ import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
-import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema } from "@/lib/dm/zone-args";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
@@ -147,7 +149,9 @@ export function handleCastBuff(
   // fighter's Darkness) needs none either: cast-rules.ts judges its use.
   const grantedSpell = grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)));
   if (!castsSpells(sheet) && !grantedSpell && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
-    return { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
+    const refusal: ToolError = { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
+    // A companion's offer answered with a yes is theirs to cast (issue 1214).
+    return heldByCompanion(campaign, turn.id, sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)), refusal) ?? refusal;
   }
   // Animate Dead's and Create Undead's command is the spell's bonus action,
   // no casting: asked before the cast guard, which would refuse a 1-minute
@@ -476,7 +480,7 @@ export function handleCastBuff(
     // Heroes' Feast rolls each diner's 2d10; it rides in the name as Aid's does.
     // The caster's own dice, as the temporary hit points below are
     // (character-roll.ts rollOwnDice): whoever they are for.
-    const feast = resolvedMech.mech.maxHpDice ? rollOwnDice(campaign, sheet, `${args.spell}: ${target.name}'s hit point maximum`, resolvedMech.mech.maxHpDice, { turn }).total : 0;
+    const feast = resolvedMech.mech.maxHpDice ? rollOwnDice(campaign, sheet, dieParts(dieSaid("hp_maximum", { from: spellUsed(args.spell), of: sheetTarget(target) })), resolvedMech.mech.maxHpDice, { turn }).total : 0;
     const outcome = handleSetCondition(
       campaign,
       turn.id,
@@ -517,9 +521,9 @@ export function handleCastBuff(
     const tempHp = buff.tempHp
       ? buff.tempHp.base +
         (buff.tempHp.perSlotLevel ?? 0) * above +
-        (buff.tempHp.dice ? rollOwnDice(campaign, sheet, diceFor(`${args.spell}: temporary hit points`, sheet, target), buff.tempHp.dice, { turn }).total : 0)
+        (buff.tempHp.dice ? rollOwnDice(campaign, sheet, tempHpParts(spellUsed(args.spell), healedTarget(sheet, target)), buff.tempHp.dice, { turn }).total : 0)
       : tempDice
-        ? rollOwnDice(campaign, sheet, diceFor(`${condition}: temporary hit points`, sheet, target), tempDice, { turn }).total
+        ? rollOwnDice(campaign, sheet, tempHpParts(condition, healedTarget(sheet, target)), tempDice, { turn }).total
         : 0;
     if (tempHp > 0) {
       const now = getSheetById(target.id);

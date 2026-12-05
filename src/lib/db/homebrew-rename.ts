@@ -11,6 +11,8 @@ import { renamerOf, renameSheetRefs, type SheetRefKind, type SheetRenamer } from
 import { renameHomebrewDataRefs, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
 import { renamePrepRefs } from "@/lib/db/prep-refs";
 import { textKey } from "@/lib/language/text-logic";
+import { zoneKey } from "@/lib/battlemap/zones-spells";
+import { SET_TRAP } from "@/lib/battlemap/zones-gear";
 import type { GameSettings } from "@/lib/schemas/game-settings";
 
 // A rename in the author's own Homebrew or bestiary, carried to everything
@@ -154,6 +156,50 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
   return changedIds;
 }
 
+// A trap already set on one of the table's boards names its trap (set-traps.ts
+// reads it with trapAt): left on the old name, it was found by nothing and
+// never sprang. Returns how many boards changed.
+function carrySetTraps(campaignId: string, from: string, to: string): number {
+  const db = getDatabase();
+  const rows = db.prepare(`SELECT id, spell_zones_json FROM battle_maps WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; spell_zones_json: string | null }>;
+  let changed = 0;
+  for (const row of rows) {
+    let touched = false;
+    const zones = parseJson<unknown[]>(row.spell_zones_json ?? "[]", []).map((zone) => {
+      const named = zone as { spell?: unknown; runsAs?: unknown } | null;
+      if (!named || typeof named.spell !== "string" || textKey(named.spell) !== textKey(from) || zoneKey({ spell: named.spell, runsAs: typeof named.runsAs === "string" ? named.runsAs : undefined }) !== zoneKey(SET_TRAP)) {
+        return zone;
+      }
+      touched = true;
+      return { ...named, spell: to };
+    });
+    if (touched) {
+      db.prepare(`UPDATE battle_maps SET spell_zones_json = ? WHERE id = ?`).run(JSON.stringify(zones), row.id);
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
+// The holds a renamed trap has on a table's enemies, renamed with it. A
+// hold names its trap as its source and take_action escape reads the trap
+// by that name (src/lib/dm/trap-escape.ts), so under the old one an enemy
+// caught in it was held by nothing it could break free of. A character's
+// holds and the traps they carry follow through carrySheets above.
+function carryEnemyTrapHolds(campaignId: string, from: string, to: string): number {
+  const db = getDatabase();
+  const foes = db.prepare(`SELECT id, condition_meta_json FROM encounter_enemies WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; condition_meta_json: string | null }>;
+  let changed = 0;
+  for (const foe of foes) {
+    const meta = rewriteField(parseJson<unknown>(foe.condition_meta_json ?? "{}", {}), "source", from, to);
+    if (meta.changed) {
+      db.prepare(`UPDATE encounter_enemies SET condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(meta.value), foe.id);
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
 // Carries a rename that has just been written. `before` is the entry as it
 // was. Runs inside the caller's transaction; returns what it carried and the
 // table sheets to announce once that transaction has committed.
@@ -227,6 +273,9 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
     }
     if (before.kind === "monster" || before.kind === "item") {
       carried.prep += renamePrepRefs(table.id, { [before.kind]: new Map([[textKey(from), to]]) });
+    }
+    if (before.kind === "hazard") {
+      carried.prep += carrySetTraps(table.id, from, to) + carryEnemyTrapHolds(table.id, from, to);
     }
     if (before.kind === "spell") {
       const renameSpell = renamerOf([{ kind: "spell", from, to }]);

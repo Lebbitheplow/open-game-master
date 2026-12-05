@@ -29,7 +29,7 @@ const first = await openWorld();
 const sheetRoute = await first.route("campaigns/[campaignId]/sheet");
 first.close();
 
-const state = (world, id) => describeSheet(world.sheet(id), "Ori", false).split("\n");
+const state = (world, id) => describeSheet(world.sheet(id), "Ori").split("\n");
 
 // The player's own level-up, through the route a player's dialog sends.
 async function levelUp(world, id) {

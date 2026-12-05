@@ -151,6 +151,18 @@ function choiceOf(paragraph: Paragraph): SpeciesVariantGroup | null {
 const sentences = (text: string) =>
   text.replace(/[*_]/g, "").split(/(?<=[.!?])\s+(?=[A-Z])/).map((sentence) => sentence.trim()).filter(Boolean);
 
+// A workshop species' sentence that states a rule of the holder's own: its
+// subject is "you" or the holder's own ("your bite"), after at most a short
+// opening phrase ("In addition, you ..."). A published species' prose
+// states its rules so; a GM's words also tell of others and of hearsay
+// ("Your people hate the dwarves, who are immune to poison", "Some say you
+// have resistance to fire damage, though the elders deny it"), and those,
+// like a negated or hedged sentence, are words for the table, not rules.
+const ADDRESSED = /^(?:[^,]{0,40},\s*)?(?:you|your)\b/i;
+const OTHERS = /^(?:[^,]{0,40},\s*)?your (?:people|kin|kind|kinsfolk|folk|companions?|allies|ally|friends?|party|clan|family|elders|ancestors|enemies|foes|children)\b/i;
+const HEDGED = /\b(?:not|never|no longer|don't|doesn't|lacks?|might|perhaps|maybe|supposedly|rumou?red|said to|some say|it is said|legends? (?:say|tell)|claim|believe|deny|denies)\b/i;
+const addressed = (sentence: string) => ADDRESSED.test(sentence) && !OTHERS.test(sentence) && !HEDGED.test(sentence);
+
 // A sentence that holds only for a while, on a condition, or once the
 // character acts: never a standing grant.
 const CONDITIONAL = /^(?:during|while|when|whenever|if|until|starting at|once|after|as an action|as a bonus action|as a reaction|you can use|for (?:1|one) minute)\b/i;
@@ -259,7 +271,11 @@ function taughtSpells(text: string): SpeciesSpellGroup | null {
 const titleCase = (words: string) =>
   words.trim().split(/\s+/).map((word, index) => (index > 0 && /^(?:of|the|and|from|to)$/i.test(word) ? word.toLowerCase() : capital(word.toLowerCase()))).join(" ");
 
-export function speciesProseGrants(data: { vision?: unknown; traits?: unknown }): SpeciesProseGrants {
+// `skip`: a paragraph not read, by its trait's name (a workshop species'
+// trait the engine already runs by name, src/lib/content/race-options.ts).
+// `ownOnly`: a workshop species' words, read only where they are addressed
+// to the holder (`addressed`).
+export function speciesProseGrants(data: { vision?: unknown; traits?: unknown }, skip?: (name: string) => boolean, ownOnly = false): SpeciesProseGrants {
   const out: SpeciesProseGrants = { lines: [], skills: [], weapons: [], armor: [], tools: [] };
   const add = (line: string) => {
     if (!out.lines.includes(line)) {
@@ -276,7 +292,11 @@ export function speciesProseGrants(data: { vision?: unknown; traits?: unknown })
 
   const saveAgainst: string[] = [];
   const spellSaves: string[] = [];
-  for (const paragraph of paragraphs(String(data.traits ?? ""))) {
+  for (const read of paragraphs(String(data.traits ?? ""))) {
+    if (skip?.(read.name)) {
+      continue;
+    }
+    const paragraph = ownOnly ? { ...read, text: sentences(read.text).filter(addressed).join(" ") } : read;
     for (const sentence of sentences(paragraph.text)) {
       if (CONDITIONAL.test(sentence)) {
         continue;

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { createCharacter, getCharacterForUser } from "@/lib/db/characters";
+import { authoredCompanion, createCharacter, getCharacterForUser } from "@/lib/db/characters";
+import { tableAuthors } from "@/lib/db/homebrew";
 import { adaptSheetToLevel } from "@/lib/characters/adapt";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
@@ -16,6 +17,7 @@ import { createSheetSchema } from "@/lib/schemas/sheet";
 import { publishWithSeq } from "@/lib/events";
 import { classWords, raceWords } from "@/lib/sheet-words";
 import { isPlaytest } from "@/lib/workshop/kind";
+import { companionPersonality } from "@/lib/backgrounds/persona-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -94,7 +96,9 @@ export async function POST(
   // bring them without building them again. Its progress goes back there
   // with "Save to my characters" and at the campaign's end.
   const fromId = "libraryCharacterId" in parsed.data ? parsed.data.libraryCharacterId : parsed.data.fromLibraryCharacterId;
-  const from = fromId ? getCharacterForUser(context.user.id, fromId) : null;
+  // Or one the table's authors put on its workshop's Party roster, which the
+  // party lead brings in though it is not theirs.
+  const from = fromId ? (getCharacterForUser(context.user.id, fromId) ?? authoredCompanion(campaignId, tableAuthors(campaignId), { id: fromId })) : null;
   if (fromId && (!from || from.role !== "companion")) {
     return Response.json({ error: "That companion is not in your library." }, { status: 404 });
   }
@@ -149,7 +153,7 @@ export async function POST(
   const kept = test ? null : (from ?? createCharacter(context.user.id, level, input, "companion"));
   admitted.settle();
 
-  const { sheet } = finalizeNewCompanion(campaign, level, input, "party", input.backstory ?? "", kept?.id ?? null);
+  const { sheet } = finalizeNewCompanion(campaign, level, input, "party", companionPersonality(input), kept?.id ?? null);
 
   // Active session: a table note so the DM writes them into the scene next
   // turn. In the lobby the opening narration already reads every party sheet.

@@ -176,8 +176,16 @@ export function sameItemRow(a: EquipmentRow, b: EquipmentRow): boolean {
     isIdentified(a) === isIdentified(b) &&
     (a.slug ?? "") === (b.slug ?? "") &&
     a.spell === b.spell &&
-    a.srdName === b.srdName
+    sameEntry(a, b)
   );
+}
+
+// Whether two rows are read through one entry: its srdName, else its own name
+// (src/lib/srd/item-row.ts). A line saved with no srdName and one sent with
+// its own name as srdName are one entry, so one stack: they used to stay two
+// lines of "Rations (1 day)" on one sheet (issue 1165's screenshots).
+function sameEntry(a: Pick<EquipmentRow, "name" | "srdName">, b: Pick<EquipmentRow, "name" | "srdName">): boolean {
+  return a.srdName === b.srdName || textKey(a.srdName || a.name) === textKey(b.srdName || b.name);
 }
 
 // A row added to a pack, merged into the same thing when it is there. A
@@ -258,7 +266,7 @@ export function grantItemMath(
   // Two scrolls of different spells, or two potions of different rows, are
   // two things, whatever they are called.
   const index = equipment.findIndex(
-    (item) => textKey(item.name) === textKey(named) && isIdentified(item) === known && item.spell === facts.spell && item.srdName === facts.srdName,
+    (item) => textKey(item.name) === textKey(named) && isIdentified(item) === known && item.spell === facts.spell && sameEntry(item, { name: named, srdName: facts.srdName }),
   );
   if (index < 0) {
     return {

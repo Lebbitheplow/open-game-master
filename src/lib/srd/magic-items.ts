@@ -34,6 +34,7 @@ import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
 import { alignmentIs } from "@/lib/srd/alignment";
 import { bareReplica, infusionMagicDef, replicaOf } from "@/lib/srd/infusions";
+import { heldFeatureEffects } from "@/lib/srd/workshop-effects";
 
 // The minimal item shape the magic-item engine reads: a name and its worn
 // state. The full EquipmentItem satisfies this. `gear.magic` is a homebrew
@@ -131,13 +132,19 @@ export type Wearer = {
   conditions?: string[];
   class?: string;
   level?: number;
-  classes?: Array<{ id: string; level?: number }>;
+  classes?: Array<{ id: string; level?: number; subclass?: string }>;
   race?: string;
   alignment?: string;
   spellcasting?: unknown;
   // Use Magic Device (Thief 13) ignores class, race and level requirements;
   // the genre features that make a weapon magic (genre-b-combat.ts genreWornRiders).
   features?: Array<{ name: string }>;
+  // The table and what the character holds there, for the standing effects
+  // of its workshop features and feats (src/lib/srd/workshop-effects.ts).
+  campaignId?: string | null;
+  feats?: string[];
+  subclass?: string;
+  background?: string;
 };
 
 const MAGIC_ITEMS = (magicItemsJson as { items: MagicItemDef[] }).items;
@@ -184,6 +191,14 @@ export function matchMagicItem(item: RowItem): MagicItemDef | null {
   return magicItemNamed(rowName(item));
 }
 
+// Whether a carried line is a magic item: its table row's, or a workshop
+// entry's own magic block (src/lib/homebrew/item-data.ts), which no table
+// row names. What senses magic or shows found loot asks this, so a homebrew
+// ring is magic there too.
+export function isMagicItem(item: RowItem & { gear?: unknown }): boolean {
+  return Boolean((item.gear as { magic?: unknown } | undefined)?.magic) || matchMagicItem(item) !== null;
+}
+
 // The magic item a name names, if any: its whole name, case and spacing
 // aside, or a composite the magic gear table knows ("Chain Mail of Fire
 // Resistance" is Armor of Fire Resistance, src/lib/srd/magic-gear.ts). A "+1"
@@ -219,6 +234,9 @@ export type MagicItemRiders = {
   weaponRiders: WornWeaponRider[];
   // Names of the items actually contributing, for the sheet breakdown.
   sources: string[];
+  // And of the workshop features and feats whose standing effects are in
+  // the sums (src/lib/srd/workshop-effects.ts).
+  featureSources: string[];
 };
 
 function isSpellcaster(wearer: Wearer): boolean {
@@ -277,6 +295,60 @@ function itemActive(
   return Boolean(item.attuned) && (!wearer || mayAttune(def, wearer));
 }
 
+// One effect added to the sums; whether it counted. `name` is the item's or
+// the feature's, for the lines that say where a bonus came from.
+function addEffect(riders: MagicItemRiders, effect: MagicItemEffect, name: string, wearer: Wearer | undefined): boolean {
+  switch (effect.kind) {
+    case "ac_bonus":
+      riders.acBonus += effect.amount;
+      return true;
+    case "ac_unarmored":
+      riders.acUnarmoredBonus = Math.max(riders.acUnarmoredBonus, effect.amount);
+      return true;
+    case "save_bonus":
+      riders.saveBonus += effect.amount;
+      return true;
+    case "set_ability":
+      riders.abilitySet[effect.ability] = Math.max(riders.abilitySet[effect.ability] ?? 0, effect.score);
+      return true;
+    case "resistance":
+      riders.resistances.push(...effect.types);
+      return true;
+    case "increase_ability":
+      riders.abilityIncreases.push({ ability: effect.ability, amount: effect.amount, max: effect.max });
+      return true;
+    case "spell_attack_bonus": {
+      const held = [textKey(wearer?.class ?? ""), ...(wearer?.classes ?? []).map((entry) => textKey(entry.id))];
+      if (effect.classes && wearer && !effect.classes.some((klass) => held.includes(klass))) {
+        return false;
+      }
+      // A Wand of the War Mage named with no +N gives no number to add.
+      riders.spellAttackBonus += effect.amount === "named" ? magicItemBonus(name) : effect.amount;
+      return true;
+    }
+    case "spell_dc_bonus":
+      riders.spellDcBonus += effect.amount;
+      return true;
+    case "spell_save_advantage":
+      riders.spellSaveAdvantage.push(name);
+      return true;
+    case "immunity":
+      riders.immunities.push(...effect.types);
+      return true;
+    case "condition_immunity":
+      riders.conditionImmunities.push(...effect.conditions.map((condition) => ({ condition, because: name })));
+      return true;
+    case "speed":
+      riders.speeds.push({ mode: effect.mode, feet: effect.feet });
+      return true;
+    case "weapon_rider":
+      riders.weaponRiders.push({ weapons: effect.weapons, ranged: effect.ranged, attack: effect.attack, damage: effect.damage, proficient: effect.proficient, unarmed: effect.unarmed, source: name });
+      return true;
+    default:
+      return false;
+  }
+}
+
 // Everything the sheet's magic items grant, aggregated. `wearer` is the
 // sheet itself wherever one is to hand.
 export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): MagicItemRiders {
@@ -295,6 +367,7 @@ export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): Ma
     speeds: [],
     weaponRiders: [],
     sources: [],
+    featureSources: [],
   };
   // One copy of an item is all a creature can be attuned to, and wearing two
   // of the same ring is wearing one ring's magic.
@@ -307,72 +380,22 @@ export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): Ma
     counted.add(def.match);
     let contributed = false;
     for (const effect of def.effects) {
-      switch (effect.kind) {
-        case "ac_bonus":
-          riders.acBonus += effect.amount;
-          contributed = true;
-          break;
-        case "ac_unarmored":
-          riders.acUnarmoredBonus = Math.max(riders.acUnarmoredBonus, effect.amount);
-          contributed = true;
-          break;
-        case "save_bonus":
-          riders.saveBonus += effect.amount;
-          contributed = true;
-          break;
-        case "set_ability":
-          riders.abilitySet[effect.ability] = Math.max(
-            riders.abilitySet[effect.ability] ?? 0,
-            effect.score,
-          );
-          contributed = true;
-          break;
-        case "resistance":
-          riders.resistances.push(...effect.types);
-          contributed = true;
-          break;
-        case "increase_ability":
-          riders.abilityIncreases.push({ ability: effect.ability, amount: effect.amount, max: effect.max });
-          contributed = true;
-          break;
-        case "spell_attack_bonus": {
-          const held = [textKey(wearer?.class ?? ""), ...(wearer?.classes ?? []).map((entry) => textKey(entry.id))];
-          if (effect.classes && wearer && !effect.classes.some((name) => held.includes(name))) {
-            break;
-          }
-          // A Wand of the War Mage named with no +N gives no number to add.
-          riders.spellAttackBonus += effect.amount === "named" ? magicItemBonus(item.name) : effect.amount;
-          contributed = true;
-          break;
-        }
-        case "spell_dc_bonus":
-          riders.spellDcBonus += effect.amount;
-          contributed = true;
-          break;
-        case "spell_save_advantage":
-          riders.spellSaveAdvantage.push(item.name);
-          contributed = true;
-          break;
-        case "immunity":
-          riders.immunities.push(...effect.types);
-          contributed = true;
-          break;
-        case "condition_immunity":
-          riders.conditionImmunities.push(...effect.conditions.map((condition) => ({ condition, because: item.name })));
-          contributed = true;
-          break;
-        case "speed":
-          riders.speeds.push({ mode: effect.mode, feet: effect.feet });
-          contributed = true;
-          break;
-        case "weapon_rider":
-          riders.weaponRiders.push({ weapons: effect.weapons, ranged: effect.ranged, attack: effect.attack, damage: effect.damage, proficient: effect.proficient, unarmed: effect.unarmed, source: item.name });
-          contributed = true;
-          break;
-      }
+      contributed = addEffect(riders, effect, item.name, wearer) || contributed;
     }
     if (contributed) {
       riders.sources.push(item.name);
+    }
+  }
+  // A workshop feature's or feat's standing effects: no attunement and
+  // nothing worn, only the feature held, so they count past the item cap
+  // and with no equipment at all.
+  for (const held of heldFeatureEffects(wearer ?? {})) {
+    let contributed = false;
+    for (const effect of held.effects) {
+      contributed = addEffect(riders, effect, held.name, wearer) || contributed;
+    }
+    if (contributed) {
+      riders.featureSources.push(held.name);
     }
   }
   riders.resistances = [...new Set(riders.resistances)];

@@ -14,7 +14,11 @@ import type { MonsterDraft } from "@/lib/bestiary/monster-draft";
 import type { MonsterAbility } from "@/lib/dm/monster-abilities";
 import type { RoutineStep } from "@/lib/bestiary/multiattack-text";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Field, FieldLabel, OptionalStepper, addChip, chip, chipOn, chipRow, rowIcon } from "@/app/workshop/kit";
+import { LastsPicker } from "@/app/workshop/bestiary/LastsPicker";
+import { AbilityMore } from "@/app/workshop/bestiary/AbilityMore";
+import { sharedUseOptions, sharedUseValue, shareUses } from "@/lib/bestiary/shared-uses-logic";
 
 // The actions with numbers the engine runs (src/lib/dm/enemy-casting.ts,
 // legendary-tools.ts): a breath weapon's DC, dice and recharge, a gaze's
@@ -29,14 +33,21 @@ function clean<T extends object>(value: T): T {
   return Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined && entry !== "")) as T;
 }
 
-function AbilityRow({ ability, onChange, onRemove, conditionList, typeList }: {
+function AbilityRow({ ability, others, sharing, onChange, onRemove, conditionList, typeList }: {
   ability: MonsterAbility;
+  // The block's other abilities by name, for a save ridden.
+  others: string[];
+  sharing: Parameters<typeof AbilityMore>[0]["sharing"];
   onChange: (next: MonsterAbility) => void;
   onRemove: () => void;
   conditionList: string;
   typeList: string;
 }) {
   const t = useT();
+  // A bonus action, a turn-tied or long-rest end and the "More" fields: an
+  // older host's block check may drop them unread (SERVER_FEATURES
+  // monsterAbilityTiming), so they are offered only where they are kept.
+  const timing = hostOffers(useCapabilities(), "monsterAbilityTiming");
   const set = (patch: Partial<MonsterAbility>) => onChange(clean({ ...ability, ...patch }));
   const rechargeOptions = [
     { value: "", label: t("No recharge") },
@@ -70,7 +81,7 @@ function AbilityRow({ ability, onChange, onRemove, conditionList, typeList }: {
         </Field>
         <Field label={t("Legendary")}>
           <span className="block w-44">
-            <Select label={t("Legendary action cost")} size="sm" value={ability.legendaryCost ? String(ability.legendaryCost) : ""} onChange={(next) => set({ legendaryCost: next ? Number(next) : undefined })} options={costOptions} />
+            <Select label={t("Legendary action cost")} size="sm" value={ability.legendaryCost ? String(ability.legendaryCost) : ""} onChange={(next) => set({ legendaryCost: next ? Number(next) : undefined, ...(next ? { bonusAction: undefined } : {}) })} options={costOptions} />
           </span>
         </Field>
         <button type="button" aria-label={t("Remove {name}", { name: ability.name || t("ability") })} onClick={onRemove} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
@@ -106,9 +117,13 @@ function AbilityRow({ ability, onChange, onRemove, conditionList, typeList }: {
         </Field>
         {ability.condition ? (
           <>
-            <Field label={t("Rounds")}>
-              <OptionalStepper label={t("Rounds")} min={1} max={100} fallback={10} value={ability.rounds} onChange={(rounds) => set({ rounds: rounds === "" ? undefined : rounds })} />
-            </Field>
+            {timing ? (
+              <LastsPicker value={ability} roundsLabel={t("Rounds")} onChange={(patch) => set(patch)} />
+            ) : (
+              <Field label={t("Rounds")}>
+                <OptionalStepper label={t("Rounds")} min={1} max={100} fallback={10} value={ability.rounds} onChange={(rounds) => set({ rounds: rounds === "" ? undefined : rounds })} />
+              </Field>
+            )}
             <Field label={t("Save again each turn")}>
               <Switch label={t("Repeat the save at the end of each turn")} on={ability.repeatSave === true} onChange={(on) => set({ repeatSave: on || undefined })} />
             </Field>
@@ -117,7 +132,13 @@ function AbilityRow({ ability, onChange, onRemove, conditionList, typeList }: {
         <Field label={t("Magical")}>
           <Switch label={t("Magic Resistance applies")} on={ability.magical === true} onChange={(on) => set({ magical: on || undefined })} />
         </Field>
+        {timing && !ability.legendaryCost ? (
+          <Field label={t("Bonus action")}>
+            <Switch label={t("It uses this as its bonus action, beside its action")} on={ability.bonusAction === true} onChange={(on) => set({ bonusAction: on || undefined })} />
+          </Field>
+        ) : null}
       </div>
+      {timing ? <AbilityMore ability={ability} others={others} sharing={sharing} set={set} /> : null}
     </div>
   );
 }
@@ -145,6 +166,8 @@ export function AbilitiesEditor({ draft, onChange }: Props) {
         <AbilityRow
           key={index}
           ability={ability}
+          others={specials.filter((_, at) => at !== index).map((row) => row.name.trim()).filter(Boolean)}
+          sharing={{ value: sharedUseValue(specials, index), options: sharedUseOptions(specials, index), onChange: (choice) => setSpecials(shareUses(specials, index, choice)) }}
           conditionList={conditionList}
           typeList={typeList}
           onChange={(next) => setSpecials(specials.map((row, at) => (at === index ? next : row)))}
@@ -165,6 +188,7 @@ export function AbilitiesEditor({ draft, onChange }: Props) {
 
 export function RegenerationEditor({ draft, onChange }: Props) {
   const t = useT();
+  const timing = hostOffers(useCapabilities(), "monsterAbilityTiming");
   const regeneration = draft.stats.regeneration;
   const set = (next: MonsterDraft["stats"]["regeneration"]) => onChange({ ...draft, stats: { ...draft.stats, regeneration: next } });
   return (
@@ -194,6 +218,12 @@ export function RegenerationEditor({ draft, onChange }: Props) {
             <Switch label={t("Dies only if it starts its turn at 0 hit points")} on={regeneration.diesOnlyAtTurnStart === true} onChange={(on) => set({ ...regeneration, ...(on ? { diesOnlyAtTurnStart: true } : { diesOnlyAtTurnStart: undefined }) })} />
             {t("Dies only if it starts its turn at 0 hit points")}
           </span>
+          {timing ? (
+            <span className="flex items-center gap-2 text-[11px] text-stone-400">
+              <Switch label={t("Regenerates only while it has half its hit points or fewer")} on={regeneration.whileBloodied === true} onChange={(on) => set({ ...regeneration, ...(on ? { whileBloodied: true } : { whileBloodied: undefined }) })} />
+              {t("Only while it has half its hit points or fewer")}
+            </span>
+          ) : null}
         </div>
       ) : null}
     </div>

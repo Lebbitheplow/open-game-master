@@ -7,7 +7,7 @@
 // Poison" never shadows the book's.
 
 import { findDisease, findPoison, type DiseaseSpec, type Poison } from "@/lib/srd/afflictions";
-import { findSampleTrap, type TrapSpec } from "@/lib/srd/trap-specs";
+import { findSampleTrap, playableTrap, type TrapSpec } from "@/lib/srd/trap-specs";
 import { textKey } from "@/lib/language/text-logic";
 
 export type HazardKind = "trap" | "poison" | "disease";
@@ -52,7 +52,7 @@ export function trapAt(name: string, campaignId: string | null | undefined): { n
     return { name: sample.name, trap: sample };
   }
   const own = tableHazard(name, campaignId, "trap");
-  return own ? { name: own.name, trap: own.trap } : null;
+  return own ? { name: own.name, trap: playableTrap(own.trap) } : null;
 }
 
 // A disease of the table's (the SRD's three are findDisease's).

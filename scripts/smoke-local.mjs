@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp (the ford's five turns, the
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak (the ford's five turns, the
 //            town's eight: arrival, an NPC, persuasion, a purchase, stealth, a
 //            fight, attacks; the skirmish's nine, a fight over several rounds;
 //            the split's five, a party that splits up, acts in two places
@@ -292,7 +292,10 @@ const TOWN = [
     label: "sneak",
     who: "avery",
     text: "Later that night I sneak upstairs and listen at the door of Oswin's old room.",
-    expect: (turn) => (turn.rolls > 0 || turn.tools.some((name) => ["check_notice", "group_check"].includes(name)) ? null : "sneaking and listening were decided without dice"),
+    // check_notice is no dice for this: it compares the party's passive
+    // scores, and decides neither Avery's sneaking nor her listening (issue
+    // 1226, where a hero's sneak went by on two check_notice calls).
+    expect: (turn) => (turn.rolls > 0 || turn.tools.includes("group_check") ? null : "sneaking and listening were decided without dice"),
   },
   {
     label: "fight",
@@ -481,9 +484,56 @@ const ROLL_ASK = [
     text: "Can I make an athletics check to force the gap wider?",
     expect: ROLLED("the player asked for an Athletics check and no dice were rolled"),
   },
+  // Issue 1219: a Stealth check asked as a question before going on. The
+  // question gate held it to be only a question and refused the roll, and
+  // the narrator told the sneaking in prose.
+  {
+    label: "sneak",
+    who: "avery",
+    text: "Before we go through, can I make a Stealth check?",
+    expect: ROLLED("the player asked for a Stealth check and no dice were rolled"),
+  },
+];
+
+// --scenario sneak: a hero moves where someone could see or hear them, with
+// nobody asking for dice (issue 1226). The table's narrator answered a sneak
+// back into a bandit camp, with the bandits searching the woods around it,
+// with two check_notice calls (the party's own passive scores) and narration
+// that let it succeed: no Stealth roll. Each line here is a Stealth or an
+// Athletics check at any table; `checks` records what each roll was sent.
+const SNEAK_TOLD =
+  "The camp erupts behind you. Torches flare, and a dozen bandits fan out into the fog to search the treeline, shouting to each other. Two of them stay at the camp's edge with crossbows. The fire burns low, and one tent near it is still lit, voices murmuring inside: their leader, Kethan. Bram waits deeper in the pines.";
+// A roll made, not only asked: a call the server refused rolled nothing.
+const ROLLED_SKILL = (skills, why) => (turn) => (turn.rolls > 0 && turn.checks.some((check) => skills.some((skill) => check.includes(`"${skill}"`))) ? null : why);
+const SNEAK = [
+  {
+    label: "sneak",
+    who: "avery",
+    told: [SNEAK_TOLD],
+    text: "While most of them search the forest, I try to sneak around them and back into the camp, and see if I can find Kethan alone.",
+    expect: ROLLED_SKILL(["stealth"], "the sneak past the searchers was decided without a Stealth roll"),
+  },
+  {
+    label: "slip",
+    who: "bram",
+    text: "I slip past the two crossbowmen at the camp's edge to join Avery, keeping to the shadows of the tents.",
+    expect: ROLLED_SKILL(["stealth"], "the slip past the crossbowmen was decided without a Stealth roll"),
+  },
+  {
+    label: "climb",
+    who: "avery",
+    text: "I climb the rock face behind Kethan's tent to get above the camp before anyone looks this way.",
+    expect: ROLLED_SKILL(["athletics", "acrobatics", "stealth"], "the climb was decided without a check"),
+  },
 ];
 
 const SCENARIOS = {
+  sneak: {
+    title: "The Fogbound Camp",
+    description: "A bandit leader named Kethan holds a camp in a foggy pine forest, and the party means to reach him.",
+    theme: "low fantasy, a snowy pine forest at night",
+    turns: SNEAK,
+  },
   rollask: {
     title: "The Warded Passage",
     description: "A sealed chamber lies behind a living ward at the end of an old tunnel.",
@@ -705,6 +755,13 @@ async function playRun(runNumber) {
       // What each move_party of the beat's last turn was sent, and answered.
       moves: (stored?.conversation ?? []).flatMap((message) => (Array.isArray(message.tool_calls) ? message.tool_calls : []).filter((call) => call?.function?.name === "move_party").map((call) => String(call.function.arguments).slice(0, 300))),
       moveResults: (stored?.conversation ?? []).filter((message) => message.role === "tool" && /"location"/.test(String(message.content))).map((message) => String(message.content).slice(0, 600)),
+      // Every roll and check the beat's last turn sent, with its arguments:
+      // which skill was rolled, and who check_notice tested (issue 1226).
+      checks: (stored?.conversation ?? []).flatMap((message) =>
+        (Array.isArray(message.tool_calls) ? message.tool_calls : [])
+          .filter((call) => ["request_roll", "group_check", "check_notice", "take_action"].includes(call?.function?.name))
+          .map((call) => `${call.function.name} ${String(call.function.arguments).slice(0, 300)}`),
+      ),
       empty,
       cause: empty ? emptyCause(calls, rescues) : null,
       rescues: rescues.map((rescue) => (rescue.ok ? "ok" : "empty")),
@@ -732,6 +789,9 @@ async function playRun(runNumber) {
       turn.softFail ? `MISSED:${turn.softFail}` : "",
     ].filter(Boolean);
     say(`  run ${runNumber} ${turn.label.padEnd(10)} ${String(seconds).padStart(4)}s ${turn.calls} calls  tools: ${turn.tools.join(", ") || "(none)"}${flags.length ? `  [${flags.join("; ")}]` : ""}`);
+    for (const check of turn.checks) {
+      say(`      ${check}`);
+    }
     if (turn.away.length) {
       say(`      scene at ${turn.place || "(no place)"}; elsewhere: ${turn.away.join("; ")}; ${turn.passages} passage(s)`);
     }

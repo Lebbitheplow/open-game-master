@@ -19,11 +19,12 @@ const LOCALE_KEY = "odm.locale";
 
 const ServerLocaleContext = createContext<Locale>("en");
 
-// The page the server rendered in French or Spanish hydrates in it: until
-// the catalog's chunk is in (catalog-loader.ts), the tree waits under
+// The page the server rendered in French, Spanish or German hydrates in it:
+// until the catalog's chunk is in (catalog-loader.ts), the tree waits under
 // Suspense and React keeps the server's HTML, rather than hydrating English
 // over it and throwing the page away. On the server the catalogs are already
-// installed (fr-catalog.ts, es-catalog.ts), so nothing waits there.
+// installed (fr-catalog.ts, es-catalog.ts, de-catalog.ts), so nothing waits
+// there.
 function CatalogGate({ locale, children }: { locale: Locale; children: ReactNode }) {
   use(loadCatalog(locale));
   return <>{children}</>;

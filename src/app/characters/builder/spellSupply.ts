@@ -1,3 +1,4 @@
+import { pluralOf } from "@/lib/messages-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { spellOnListKey } from "@/lib/classes/class-spell-list";
 import { checklistSpell, checklistSpellsOn, spellLevelOf } from "@/lib/srd/spell-lists";
@@ -135,13 +136,16 @@ export function spellShortageLines(input: {
   listCap: number | null;
   listVerb: "prepare" | "know" | "write in your spellbook";
   maxSpellLevel: number;
-  // The reader's words (builder.spellshortage.*); without it the English
+  // The reader's words; without it the English
   // this pass's tests read.
   t?: (key: string, vars?: Record<string, string | number>) => string;
 }): string[] {
   const { className, supply, cantripCap, listCap, listVerb, maxSpellLevel, t } = input;
   const say = (key: string, vars: Record<string, string | number>, english: string) =>
     typeof t === "function" ? t(key, vars) : english;
+  // The English sentence is the key, as everywhere: a dotted id was shown as
+  // it was written (issue 1232). With no translator it reads in English.
+  const plural = pluralOf(t);
   const lines: string[] = [];
   const line = (have: number, cap: number, one: string, many: string, may: string) => {
     const word = have === 1 ? one : many;
@@ -155,7 +159,7 @@ export function spellShortageLines(input: {
           : say(" Take all {have};", { have }, ` Take all ${have};`);
     const tail =
       have === 0
-        ? say(`builder.spellshortage.tailNone_${missing === 1 ? "one" : "other"}`, { count: missing }, missing === 1 ? " The missing one does not stop you saving." : ` The ${missing} missing ones do not stop you saving.`)
+        ? plural(" The missing one does not stop you saving.", " The {count} missing ones do not stop you saving.", { count: missing })
         : missing === 1
           ? say(" the missing one does not stop you saving.", {}, " the missing one does not stop you saving.")
           : say(" the {count} missing ones do not stop you saving.", { count: missing }, ` the ${missing} missing ones do not stop you saving.`);

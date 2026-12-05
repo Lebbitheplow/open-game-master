@@ -222,6 +222,16 @@ export async function adventurePdf() {
   return Buffer.from(await doc.save());
 }
 
+// The smallest book there is, for a check that is about the reader starting
+// and not about what a book holds: one page, one line, a title.
+export async function onePagePdf(title = "One Page Book") {
+  const doc = await PDFDocument.create();
+  doc.setTitle(title);
+  const page = doc.addPage([420, 300]);
+  page.drawText("The ferry leaves at dusk.", { x: 40, y: 220, size: 14, font: await doc.embedFont(StandardFonts.Helvetica) });
+  return Buffer.from(await doc.save());
+}
+
 // An Old-School module of two pages, for the review's Match to SRD 5.1: a
 // creature the SRD has outright (Skeleton), one whose name only ends in an
 // SRD one (Starved Grey Ooze), and one the SRD has no name for (Glass

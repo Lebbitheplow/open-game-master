@@ -14,7 +14,7 @@ const { getContentDb } = await import("../src/lib/content/db.ts");
 const { parseMonster } = await import("../src/lib/bestiary/statblock.ts");
 const { draftFromData, draftFromStats, draftToData } = await import("../src/lib/bestiary/monster-draft.ts");
 const { spellMechanicsFor } = await import("../src/lib/content/index.ts");
-const { MECH_OVERRIDES } = await import("../src/lib/srd/spell-mechanics.ts");
+const { bundledSpellRows } = await import("../src/lib/rulebook/catalog-rows.ts");
 const { normalizeHomebrewData, normalizeSpellMech } = await import("../src/lib/homebrew/gear.ts");
 const { draftFromCatalog } = await import("../src/app/workshop/homebrew/draft.ts");
 const { withMechanics, itemMechanicsOf, archetypeMechanicsOf, raceMechanicsOf, featMechanicsOf } = await import("../src/lib/workshop/catalog-mechanics.ts");
@@ -168,14 +168,11 @@ function spellRows() {
       .all()
       .map((row) => ({ name: row.name, level: row.level, school: row.school, source: "open5e", data: JSON.parse(row.data_json) }));
   }
-  // No pack: the spells the overrides answer for, with only a description.
-  return Object.keys(MECH_OVERRIDES).map((key) => ({
-    name: key.replace(/\b\w/g, (letter) => letter.toUpperCase()),
-    level: 1,
-    school: "evocation",
-    source: "open5e",
-    data: { desc: `The ${key} spell.` },
-  }));
+  // No pack: the bundled book's spells, as the content route hands them to
+  // "start from" (src/app/api/content/[kind]/route.ts). Rows made up of a
+  // name at 1st level put the copy's upcast at 1st (gear.ts atSpellLevel)
+  // while the published spell kept its own.
+  return bundledSpellRows();
 }
 
 test("every SRD spell copied into the workshop casts with the block the published spell casts with", () => {

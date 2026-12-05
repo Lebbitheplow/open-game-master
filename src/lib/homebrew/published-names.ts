@@ -4,6 +4,8 @@ import { magicItemNamed } from "@/lib/srd/magic-items";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { textKey } from "@/lib/language/text-logic";
+import { findDisease, findPoison } from "@/lib/srd/afflictions";
+import { findSampleTrap } from "@/lib/srd/trap-specs";
 
 // A workshop entry under a published name is never that entry at the table:
 // a spell called Revivify is the published Revivify on every list, a feat
@@ -12,7 +14,9 @@ import { textKey } from "@/lib/language/text-logic";
 // in the editor (this, pure, against the bundled names) and on the server
 // (src/app/api/homebrew, which adds the content pack's names), with the
 // reason and what to do instead. Kinds whose entries are picked by their own
-// id (species, backgrounds, subclasses, hazards) can share a name freely.
+// id (species, backgrounds, subclasses) can share a name freely. A hazard is
+// found by name, the SRD's first (src/lib/srd/table-hazards.ts), so a
+// workshop "Wyvern Poison" was saved and then never read.
 
 const key = textKey;
 
@@ -41,6 +45,12 @@ export function publishedNameProblem(kind: string, name: string, morePublished?:
       Boolean(morePublished?.(name));
     if (exact) {
       return `${name.trim()} is published gear's name, and on a sheet that name is the published item, whatever this entry says. Give yours a name of its own.`;
+    }
+  }
+  if (kind === "hazard") {
+    const known = findSampleTrap(name)?.name ?? findPoison(name)?.name ?? findDisease(name)?.name ?? null;
+    if (known) {
+      return `${known} is an SRD trap, poison or disease, and at a table that name is always the SRD's. Give yours a name of its own.`;
     }
   }
   return null;

@@ -84,7 +84,7 @@ await test("the chooser lists the player's own heroes, then an adventure's prege
 });
 
 await test("the join page opens on the chooser, and every pick goes through the confirm sheet", () => {
-  const page = read("src/app/campaigns/[campaignId]/character/page.tsx");
+  const page = read("src/app/campaigns/[campaignId]/CharacterScreen.tsx");
   assert.match(page, /<HeroChooser/);
   assert.doesNotMatch(page, /pickFromLibrary/, "a library hero is seated in one tap again");
   const chooser = read("src/app/campaigns/[campaignId]/HeroChooser.tsx");
@@ -100,7 +100,7 @@ await test("the join page opens on the chooser, and every pick goes through the 
 await test("Help me build opens the quiz at the table's level, and its hero goes through the confirm sheet", () => {
   const chooser = read("src/app/campaigns/[campaignId]/HeroChooser.tsx");
   assert.match(chooser, /onClick=\{onHelpMeBuild\}[\s\S]*\{t\("Help me build"\)\}/, "the door's label reads through the dictionary (the chooser and builder i18n passes)");
-  const page = read("src/app/campaigns/[campaignId]/character/page.tsx");
+  const page = read("src/app/campaigns/[campaignId]/CharacterScreen.tsx");
   // The chooser's door opens the builder on its own quiz (no second engine).
   assert.match(page, /onHelpMeBuild=\{\(\) => \{\s*setHelped\(true\);\s*setMode\("create"\);/);
   assert.match(page, /openQuiz=\{helped\}/);

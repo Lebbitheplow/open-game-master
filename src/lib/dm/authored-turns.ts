@@ -4,6 +4,7 @@
 // Protective Spirit, Celestial Resilience. Split from authored-hooks.ts,
 // which holds the attack moments.
 
+import { dieParts, dieSaid, featureParts, featureUsed, foeTarget, tempHpParts } from "@/lib/roll-parts";
 import { guardianSpiritHeal } from "@/lib/dm/spirit-totem";
 import { petDodgeTurnStart } from "@/lib/dm/pet-command";
 import { selfRepairDrones } from "@/lib/dm/genre-a-cyberpunk-drones";
@@ -18,8 +19,7 @@ import { effectiveMaxHp, incapacitatedBy, removeConditionInstances, removeCondit
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { textKey } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { withActor } from "@/lib/dm/acting-party";
@@ -94,7 +94,7 @@ export function authoredTurnStart(campaign: Campaign, encounter: Encounter, comb
         if (effect.spends && (!pool || pool.used >= pool.max)) {
           continue;
         }
-        const amount = rollCard(campaign, null, sheet.id, "custom", `${held.feature}: hit points regained`, resolveFormula(effect.formula, held.level, modsOf(sheet)), null).total;
+        const amount = wordedCard(campaign, null, sheet.id, "custom", dieParts(dieSaid("regained", { from: featureUsed(held.feature) })), resolveFormula(effect.formula, held.level, modsOf(sheet)), null).total;
         const given = heal(campaign, getSheetById(id) ?? sheet, amount);
         if (given > 0) {
           lines.push(`${held.feature}: ${sheet.name} regains ${given} hit points.`);
@@ -141,7 +141,7 @@ export function authoredTurnStart(campaign: Campaign, encounter: Encounter, comb
             continue;
           }
         }
-        const amount = rollCard(campaign, null, holder.id, "damage", rollAgainst(held.feature, live.displayName), resolveFormula(effect.formula, held.level, modsOf(holder)), sheetAttacker(holder)).total;
+        const amount = wordedCard(campaign, null, holder.id, "damage", featureParts(held.feature, foeTarget(live)), resolveFormula(effect.formula, held.level, modsOf(holder)), sheetAttacker(holder)).total;
         if (amount > 0) {
           // The feature's holder is whose damage it is (acting-party.ts).
           lines.push(withActor({ kind: "sheet", ref: holder.id }, () => hurtEnemy(campaign, encounter, live, amount, effect.type, held.feature)));
@@ -172,7 +172,7 @@ export function authoredTurnEnd(campaign: Campaign, combatantIds: string[]): str
       if (effect.belowHalf && now.currentHp >= Math.ceil(effectiveMaxHp(now) / 2)) {
         continue;
       }
-      const amount = rollCard(campaign, null, now.id, "custom", `${held.feature}: hit points regained`, resolveFormula(effect.formula, held.level, modsOf(now)), null).total;
+      const amount = wordedCard(campaign, null, now.id, "custom", dieParts(dieSaid("regained", { from: featureUsed(held.feature) })), resolveFormula(effect.formula, held.level, modsOf(now)), null).total;
       const given = heal(campaign, now, amount);
       if (given > 0) {
         lines.push(`${held.feature}: ${now.name} regains ${given} hit points.`);
@@ -226,7 +226,7 @@ function turnEndAuras(campaign: Campaign, combatantIds: string[]): string[] {
           lines.push(`${held.feature}: ${now.name} is no longer ${ending}${next.ended ? "" : " by one of its sources"}.`);
           continue;
         }
-        const amount = rollCard(campaign, null, holder.id, "custom", `${held.feature}: temporary hit points`, resolveFormula(effect.tempHp, held.level, modsOf(holder)), null).total;
+        const amount = wordedCard(campaign, null, holder.id, "custom", tempHpParts(held.feature), resolveFormula(effect.tempHp, held.level, modsOf(holder)), null).total;
         if (setTempHp(campaign, now, amount)) {
           lines.push(`${held.feature}: ${now.name} gains ${amount} temporary hit points.`);
         }

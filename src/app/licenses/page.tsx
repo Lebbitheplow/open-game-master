@@ -79,6 +79,16 @@ export default function LicensesPage() {
           </span>
         </p>
         <p>
+          A reader whose interface is in German reads it in Wizards of the Coast&rsquo;s official German
+          translation, the <span lang="de">Systemreferenzdokument 5.1</span>, under the same license.{" "}
+          <span lang="de">
+            Dieses Werk enthält Material aus dem Systemreferenzdokument 5.1 („SRD 5.1”) von Wizards of the
+            Coast LLC, das unter https://dnd.wizards.com/de/resources/systems-reference-document verfügbar
+            ist. Das SRD 5.1 ist lizenziert gemäß der Lizenz Creative Commons Namensnennung 4.0
+            International, die unter https://creativecommons.org/licenses/by/4.0/legalcode.de verfügbar ist.
+          </span>
+        </p>
+        <p>
           Expanded character options, spells, items, and monsters are imported from the{" "}
           <span className="text-stone-100">Open5e</span> dataset (open5e.com), which
           aggregates open-licensed tabletop content. Each source document and its license

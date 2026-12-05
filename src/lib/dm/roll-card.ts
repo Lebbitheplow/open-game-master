@@ -16,8 +16,7 @@ import type { RollAttacker, RollKind, RollSource } from "@/lib/db/rolls";
 import { rollExpression, type RollOptions, type RollResult } from "@/lib/dice";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { attackOn, thrownOn, type Thrown } from "@/lib/roll-labels";
-import { actionUsed, castParts, effectUsed, spellUsed, type NamedTarget, type RollParts, type WordedParts } from "@/lib/roll-parts";
+import { actionUsed, castParts, effectUsed, type NamedTarget, nameTarget, type RollParts, type RollTarget, sourceAttackParts, spellUsed, thrownParts, thrownSaid, type ThrownSaid, type WordedParts } from "@/lib/roll-parts";
 import { effectSource, gmSource } from "@/lib/roll-sources";
 
 // `turn` is the DM turn the card belongs to, when the site holds one; inside
@@ -146,23 +145,28 @@ export const enemyAttacker = (enemy: { id: string; displayName: string }): RollA
 // keeps the words the GM typed for it.
 export const cardRoller = (sheet: { id: string; name: string } | null | undefined): RollAttacker => (sheet ? sheetAttacker(sheet) : gmSource());
 
-// What a source's roll threw, with its dice.
-type Dice = Thrown & { dice: string };
+// The dice a cast's damage is rolled with, and its kind of harm.
+type Dice = { dice: string; type?: string };
+
+// Whom a source's roll lands on: each a target, as an area's creatures are.
+// `characterId` is the character it lands on, when it lands on one.
+type Landed = { characterId?: string | null; targets: readonly RollTarget[] };
 
 // The damage of a roll nobody at the table made (issue 915, ruling 2), on
 // record. The source is the roller and goes in front of the card, so no site
-// writes this roll's words: they are what was thrown and on whom
-// (roll-labels.ts thrownOn), and never the source a second time.
-// `characterId` is the character it lands on, when it lands on one.
+// writes this roll's words: it says what was thrown in fields (roll-parts.ts
+// thrownSaid) and on whom, and never the source a second time
+// (issue #1064: src/lib/roll-words.ts makes the words, in the reader's
+// language).
 export function sourceDamage(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
   source: RollSource,
-  on: { characterId?: string | null; names: string[] },
-  thrown: Dice,
+  on: Landed,
+  thrown: ThrownSaid,
   options?: RollOptions,
 ): RollResult {
-  return rollCard(campaign, turn, on.characterId ?? null, "damage", thrownOn(thrown, on.names), thrown.dice, source, options);
+  return wordedCard(campaign, turn, on.characterId ?? null, "damage", thrownParts(thrown, on.targets), thrown.dice, source, options);
 }
 
 // The same, for a site that has thrown the dice itself (an area's, with its
@@ -171,8 +175,8 @@ export function sourceDamageThrown(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
   source: RollSource,
-  on: { characterId?: string | null; names: string[] },
-  thrown: Dice,
+  on: Landed,
+  thrown: ThrownSaid,
   result: RollResult,
 ): void {
   recordRoll({
@@ -180,7 +184,7 @@ export function sourceDamageThrown(
     characterId: on.characterId ?? null,
     requestedBy: "dm",
     kind: "damage",
-    detail: thrownOn(thrown, on.names),
+    parts: thrownParts(thrown, on.targets),
     result,
     attacker: source,
     turn,
@@ -194,11 +198,11 @@ export function sourceAttack(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
   source: RollSource,
-  on: { characterId?: string | null; name: string },
+  on: { characterId?: string | null; target: RollTarget },
   ac: number,
   expression: string,
 ): RollResult {
-  return rollCard(campaign, turn, on.characterId ?? null, "attack", attackOn(on.name, ac), expression, source);
+  return wordedCard(campaign, turn, on.characterId ?? null, "attack", sourceAttackParts(on.target, ac), expression, source);
 }
 
 // The damage of a spell or effect cast at one target. A creature's cast says
@@ -225,8 +229,9 @@ export function castDamage(
     const used = !spell ? effectUsed("effect") : by.kind === "enemy" ? actionUsed({ name: spell }) : spellUsed(spell);
     return wordedCard(campaign, turn, characterId, "damage", castParts(used, on), thrown.dice, by);
   }
-  const note = spell && by.hazard !== "effect" ? spell : undefined;
-  return sourceDamage(campaign, turn, by, { characterId, names: [on.name] }, { ...thrown, note });
+  // The spell is said as a cast's is: by the name it was cast under, which
+  // the spells' names put into the reader's language where they have it.
+  return sourceDamage(campaign, turn, by, { characterId, targets: [on] }, spell && by.hazard !== "effect" ? thrownSaid("cast", thrown.dice, { type: thrown.type, from: spellUsed(spell) }) : thrownSaid("plain", thrown.dice, { type: thrown.type }));
 }
 
 // Later damage of a spell or feature (a curse's rider, a second burn),
@@ -234,7 +239,8 @@ export function castDamage(
 // sheet is there it is their roll, worded as its site words it: in fields
 // where its family has moved, else by the sentence the site wrote. A creature
 // that cast it (`foe`) rolls it the same way. With neither left, the spell
-// is the source, and the card says what it throws.
+// is the source, and the card says what it throws, in fields. `target` is
+// whom it lands on, by name.
 export function castersDamage(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
@@ -249,18 +255,18 @@ export function castersDamage(
 }
 
 // The same for a site whose family says its words in fields (issue #1064):
-// it hands the roll's parts, and writes no sentence.
+// it hands the roll's parts, and writes no sentence. Whom the roll lands on
+// is the parts' own targets.
 export function castersWordedDamage(
   campaign: Pick<Campaign, "id">,
   turn: DmTurn | null,
   caster: { id: string; name: string } | null | undefined,
   parts: WordedParts,
   spell: string,
-  target: string,
   thrown: Dice,
   foe?: { id: string; displayName: string } | null,
 ): RollResult {
-  return castersRoll(campaign, turn, caster, parts, spell, target, thrown, foe);
+  return castersRoll(campaign, turn, caster, parts, spell, null, thrown, foe);
 }
 
 function castersRoll(
@@ -269,7 +275,7 @@ function castersRoll(
   caster: { id: string; name: string } | null | undefined,
   said: string | WordedParts,
   spell: string,
-  target: string,
+  target: string | null,
   thrown: Dice,
   foe?: { id: string; displayName: string } | null,
 ): RollResult {
@@ -278,7 +284,13 @@ function castersRoll(
     const characterId = caster ? caster.id : null;
     return typeof said === "string" ? rollCard(campaign, turn, characterId, "damage", said, thrown.dice, by) : wordedCard(campaign, turn, characterId, "damage", said, thrown.dice, by);
   }
-  return sourceDamage(campaign, turn, effectSource(spell), { names: [target] }, thrown);
+  // A site that says its words in fields names whom the roll lands on there,
+  // and says so where the damage is a spell's second ("second burn").
+  // A die that names the creature it is thrown at in front ("Goblin: the
+  // Grasping Arrow's brambles as it moves") lands on that creature.
+  const targets = typeof said === "string" ? (target ? [nameTarget("enemy", target)] : []) : (said.targets ?? (said.die?.who ? [said.die.who] : []));
+  const again = typeof said !== "string" && (said.notes ?? []).some((note) => "engine" in note && note.engine === "second_burn");
+  return sourceDamage(campaign, turn, effectSource(spell), { targets }, again ? thrownSaid("second_burn", thrown.dice, { type: thrown.type }) : thrownSaid("plain", thrown.dice, { type: thrown.type }));
 }
 
 // A roll the players are not shown (an enemy's initiative, its stealth, a

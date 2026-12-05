@@ -11,7 +11,7 @@
 // owned here too: its cast spends nothing but the action.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, checkSaid, itemUsed, saidCheckParts, saveSaid, sheetTarget, type CheckSaid } from "@/lib/roll-parts";
+import { checkParts, checkSaid, dieParts, dieSaid, itemUsed, saidCheckParts, saveSaid, sheetTarget, type CheckSaid, type RollDie } from "@/lib/roll-parts";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { spellFactsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -41,12 +41,12 @@ import {
 } from "@/lib/dm/item-charges";
 import { chargeNoun, chargesShort, itemPowersOf, powerNamed, regainWhen } from "@/lib/srd/item-charge-rules";
 import { itemPowerUse, powerShort, withPowerSpent } from "@/lib/dm/item-powers";
-import { matchMagicItem } from "@/lib/srd/magic-items";
+import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
 import { gearDefOfRow, type ChargeRule } from "@/lib/srd/magic-gear";
 import { characterSave } from "@/lib/dm/between-io";
 import { raiseExhaustion } from "@/lib/dm/set-condition";
 import { studyBook } from "@/lib/dm/book-study";
-import { linesNamed } from "@/lib/srd/item-row";
+import { itemRunsAs, linesNamed } from "@/lib/srd/item-row";
 import { beadForSpell, beadRefusal, beadsOf } from "@/lib/srd/prayer-beads";
 import { getSheetById } from "@/lib/db/sheets";
 import { getClock } from "@/lib/db/clock";
@@ -61,13 +61,15 @@ import { itemSpellTurnProblem, markItemSpellOnTurn } from "@/lib/dm/item-casts";
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { infusionOf } from "@/lib/srd/infusions";
 
-function publishRoll(campaign: Campaign, sheet: CharacterSheet, detail: string, result: RollResult) {
+// A die an item's own rule throws, on a card the table sees. `said`: what it
+// says of itself, in fields (issue #1064, src/lib/roll-parts.ts dieSaid).
+function publishRoll(campaign: Campaign, sheet: CharacterSheet, said: RollDie, result: RollResult) {
   recordRoll({
     campaignId: campaign.id,
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "custom",
-    detail,
+    parts: dieParts(said),
     result,
     // Thrown by the server (item-charges.ts spendChargesMath).
     landing: null,
@@ -376,7 +378,8 @@ export function chargedItemUse(
   // SRD 5.1, Pearl of Power: "regain one expended spell slot. If the
   // expended slot was of 4th level or higher, the new slot is 3rd level":
   // read as the ring reads it, the highest spent slot of 3rd level or lower.
-  const refuelling = infusionOf(carried)?.def.name === "Spell-Refueling Ring" || matchMagicItem(carried)?.name === "Pearl of Power";
+  // A workshop copy of the pearl is the row it runs as (item-row.ts itemRunsAs).
+  const refuelling = infusionOf(carried)?.def.name === "Spell-Refueling Ring" || (matchMagicItem(carried) ?? magicItemNamed(itemRunsAs(carried) ?? ""))?.name === "Pearl of Power";
   const refuel = refuelling ? refuelLevel(sheet) : null;
   if (refuelling && !refuel) {
     return { error: `${sheet.name} has no spent spell slot of 3rd level or lower for ${carried.name} to recover. Nothing was spent.`, refused: "rules" };
@@ -390,16 +393,16 @@ export function chargedItemUse(
   }
   readied?.release();
   if ("initial" in math && math.initial) {
-    publishRoll(campaign, sheet, `${carried.name}: charges it holds`, math.initial);
+    publishRoll(campaign, sheet, dieSaid("charges_held", { from: itemUsed(carried) }), math.initial);
   }
   if ("d20" in math && math.d20) {
-    publishRoll(campaign, sheet, `${carried.name}: the last charge`, math.d20);
+    publishRoll(campaign, sheet, dieSaid("last_charge", { from: itemUsed(carried) }), math.d20);
   }
   if ("regained" in math && math.regained) {
-    publishRoll(campaign, sheet, `${carried.name}: charges regained on a 20`, math.regained);
+    publishRoll(campaign, sheet, dieSaid("regained_on_20", { from: itemUsed(carried) }), math.regained);
   }
   if ("overuse" in math && math.overuse) {
-    publishRoll(campaign, sheet, `${carried.name}: used again before dawn`, math.overuse);
+    publishRoll(campaign, sheet, dieSaid("used_before_dawn", { from: itemUsed(carried) }), math.overuse);
   }
   const destroyed = math.destroyed || Boolean(cast?.usesUp);
   const becomes = "becomes" in math ? math.becomes : undefined;

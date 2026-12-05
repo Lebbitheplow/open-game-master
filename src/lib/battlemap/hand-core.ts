@@ -198,6 +198,11 @@ export type HandCard = {
   // An attack that is the whole action, not a swing of the Attack action
   // (Flame Blade, hand-granted.ts): afterCommit spends the action for it.
   wholeAction?: boolean;
+  // A spell cast through a weapon (Booming Blade, src/lib/srd/weapon-spell.ts):
+  // the kind of weapon, the spell's dice on a hit at the caster's level, and
+  // its range. deriveHand gives the card the swing of the weapon pc_attack
+  // casts it through (hand-weapon-spell.ts). Absent on every other card.
+  castThrough?: { reach: "melee" | "ranged"; extra: { dice: string; type: string } | null; range: { kind: string; feet?: number; areaFeet?: number } | null };
   // A cantrip that is one attack of the Attack action (the Bladesinger's
   // Extra Attack, src/lib/dm/ar-ws-cantrip-attack.ts): afterCommit counts it
   // as the engine does.
@@ -265,7 +270,10 @@ export type HandSummon = {
 export type HandChoice = {
   arg: "condition" | "variant" | "readySpell" | "item" | "mount";
   label: string;
-  options: Array<{ value: string; label: string; note?: string }>;
+  // `note` is the option's longer words, shown on hover or focus; `detail`
+  // a few words the chip itself shows, for what a finger on a phone must see
+  // before it picks (what a loaf or a potion heals).
+  options: Array<{ value: string; label: string; note?: string; detail?: string }>;
   // What is sent when the player picks none (the first option otherwise).
   fallback?: string;
   // A readied spell's slot level, by spell name (take_action's `level`).

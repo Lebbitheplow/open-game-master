@@ -930,6 +930,45 @@ const regionTables = {};
   }
 }
 
+// A table of three whose third player is away (scenario lent-character,
+// issue 997): the lead's Ilse, the player's Kara, and Dunmore, whose own
+// player never signs in. The lead hands Dunmore to somebody for the night.
+// One per viewport: the scenario changes who plays him.
+const LENT_TITLE = "The Empty Chair";
+const lentTables = {};
+{
+  const away = world.addUser("away");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${LENT_TITLE} (${viewport})`,
+      description: "Three at the table, one of them away tonight.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    for (const user of [player, away]) {
+      const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(table.id).inviteCode);
+      if (seated.error) {
+        throw new Error(`${user.username} could not join ${table.title}: ${seated.error}`);
+      }
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const ilse = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilse Marrow", class: "cleric", level: 3 }));
+    const kara = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    const dunmore = sheets.createSheet(table.id, away.id, 3, heroInput({ name: "Dunmore", class: "fighter", level: 3 }));
+    messages.insertCampaignMessage({
+      campaignId: table.id,
+      seq: campaigns.allocateSeq(table.id),
+      authorType: "dm",
+      speech: [],
+      content: "Rain on the shutters of the Gilded Heron. Three chairs at the corner table, and a map nobody has unrolled yet.",
+    });
+    lentTables[viewport] = { id: table.id, ilse: ilse.id, kara: kara.id, dunmore: dunmore.id, away: away.username };
+  }
+}
+
 for (const user of [world.owner, player, ...tourAccounts]) {
   setUserPassword(user.id, await hashPassword(PASSWORD), false);
 }
@@ -3664,6 +3703,31 @@ const voiceTable = campaigns.createCampaign(world.owner.id, {
 });
 campaigns.joinByInviteCode(player.id, voiceTable.inviteCode);
 
+// Issue 1186: a lobby with voice on, the player seated with a ready hero and
+// the lead without one yet, for the call held through the character builder
+// and into play (scenario voice-builder). One per viewport, because the
+// scenario starts the adventure.
+const VOICE_BUILDER_TITLE = "Voice Builder Table";
+const voiceBuilderTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `${VOICE_BUILDER_TITLE} (${viewport})`,
+    description: "A table that talks while it builds.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, voice: { enabled: true, transcribe: false } },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, table.inviteCode);
+  if ("error" in seated) {
+    throw new Error(`could not seat the player at the voice builder table: ${seated.error}`);
+  }
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Wren Hale", class: "rogue", level: 1 }));
+  campaigns.setMemberReady(table.id, player.id, true);
+  voiceBuilderTables[viewport] = table.id;
+}
+
 // Audit 2026-10-26 K01: a quiet table whose music, takes and stings are
 // heard one after another (scenario ambience-takes).
 const SOUND_TITLE = "Sound Table";
@@ -3772,6 +3836,103 @@ for (const viewport of ["desktop", "phone"]) {
     content: "Ilsa falls on the barrow road, and the wights fall back into the dark. Oren kneels beside her.",
   });
   fallenTables[viewport] = table.id;
+}
+
+// A table well into its story that the lead joins while it is in play (the
+// story-so-far scenario): four closed chapters over two acts, the first act
+// ended with its recap, a fifth chapter open, and the lead a member with no
+// hero yet. The player runs it, so the lead comes in by the invite code as
+// any newcomer does. Nothing in the scenario changes it: one for both
+// viewports.
+const STORY_SO_FAR_TITLE = "The Lantern Road";
+const storySoFarTable = campaigns.createCampaign(player.id, {
+  title: STORY_SO_FAR_TITLE,
+  description: "A long road north, already four chapters old.",
+  theme: "high-fantasy",
+  maxPlayers: 4,
+  startingLevel: 3,
+  difficulty: "normal",
+  gameSettings: { ttsEnabled: false, midGameJoinOpen: true },
+});
+{
+  const chapterRows = await import("../../src/lib/db/chapters.ts");
+  const arcLogic = await import("../../src/lib/dm/arc-logic.ts");
+  const tableId = storySoFarTable.id;
+  campaigns.setCampaignStatus(tableId, "active");
+  sheets.createSheet(tableId, player.id, 3, heroInput({ name: "Maren Voss", class: "ranger", level: 3 }));
+  const narrate = (content) =>
+    messages.insertCampaignMessage({ campaignId: tableId, seq: campaigns.allocateSeq(tableId), authorType: "dm", speech: [], content }).seq;
+  const closed = [
+    {
+      act: 1,
+      title: "The Toll at Harrow Bridge",
+      line: "The warden of Harrow Bridge names his price: a song, sung true, for each traveller who crosses.",
+      summary: "Maren reached Harrow Bridge with the lantern-maker's letter and found the warden taking tolls in songs. She paid with her mother's lullaby and learned that the lanterns along the north road had been going out one by one.",
+      highlights: ["Maren paid the bridge toll with her mother's lullaby."],
+    },
+    {
+      act: 1,
+      title: "Nine Dark Lanterns",
+      line: "The ninth lantern post stands cold. Something has scraped the glass clean from the inside.",
+      summary: "North of the bridge Maren counted nine dead lanterns and tracked the thing that emptied them to a culvert under the road. It fled from her torch, and it left a child's shoe behind.",
+      highlights: ["Maren found a child's shoe where the lantern-eater had nested."],
+    },
+    {
+      act: 2,
+      title: "The Chandler's Daughter",
+      line: "In Tallow Row the chandler will not say her daughter's name, and every window is shuttered by noon.",
+      summary: "In Tallow Row the chandler admitted that her daughter Wick had walked out with the last lit lantern eleven nights ago. The town had agreed not to speak of it.",
+      highlights: ["The chandler admitted her daughter Wick took the last lit lantern north."],
+    },
+    {
+      act: 2,
+      title: "What the Fen Keeps",
+      line: "The fen takes the road a mile past the last house. A single light moves out on the water.",
+      summary:
+        "Maren followed Wick's light into the fen and found the girl alive, tending a ring of stolen flames around a drowned shrine. Wick would not leave: the lights, she said, were all that kept *the sleeper* under the water asleep.\n\nMaren promised to find another way to keep it sleeping, and Wick gave her three nights before she lit the last lantern for good.",
+      highlights: ["Wick is alive, and keeping something asleep under the fen.", "Maren has three nights to find another way."],
+    },
+  ];
+  for (const entry of closed) {
+    narrate(entry.line);
+    const seqEnd = narrate("The road waits to see what Maren does next.");
+    chapterRows.closeChapterRow(chapterRows.ensureOpenChapter(tableId).id, {
+      title: entry.title,
+      summary: entry.summary,
+      highlights: entry.highlights,
+      seqEnd,
+      act: entry.act,
+      saga: 1,
+    });
+  }
+  const open = chapterRows.ensureOpenChapter(tableId);
+  chapterRows.setChapterAct(open.id, 2, 1);
+  campaigns.setStoryArc(
+    tableId,
+    arcLogic.normalizeStoryArc({
+      premise: "STORY-SECRET the sleeper under the fen is the lantern-maker's first apprentice.",
+      antagonist: "STORY-SECRET the lantern-maker",
+      acts: 2,
+      beats: [
+        { text: "STORY-SECRET the dark lanterns lead north", status: "done", act: 1 },
+        { text: "STORY-SECRET the sleeper stirs", status: "active", act: 2 },
+      ],
+      actRecaps: [
+        {
+          act: 1,
+          sagaIndex: 1,
+          title: "The Dark Road",
+          recap: "You carried the lantern-maker's letter north, paid the warden of Harrow Bridge in song, and found the road's lanterns emptied one by one by something that fears fire.",
+        },
+      ],
+    }),
+  );
+  narrate("First night of three. Back in Tallow Row the chandler has every candle in the shop burning, and a stranger is waiting at her counter.");
+  narrate("The stranger turns as the door opens. Rain runs from a hood the colour of lamp oil.");
+  const cameIn = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(tableId).inviteCode);
+  if ("error" in cameIn) {
+    throw new Error(`could not bring the lead into ${STORY_SO_FAR_TITLE} in play: ${cameIn.error}`);
+  }
 }
 
 // Issue #622: a hero lies dying outside a fight at a person's table. The GM
@@ -4972,6 +5133,8 @@ const creatorAudit = {};
 const ids = {
   creatorAudit,
   fallenTables,
+  storySoFarTableId: storySoFarTable.id,
+  lentTables,
   clockTables,
   auditFields,
   audit1116,
@@ -5083,6 +5246,7 @@ const ids = {
   commandTableId: commandTable.id,
   replayTableId: replayTable.id,
   voiceTableId: voiceTable.id,
+  voiceBuilderTables,
   soundTableId: soundTable.id,
   courting,
   conscience,
@@ -5114,6 +5278,7 @@ const ids = {
     [commandTable.id]: COMMAND_TITLE,
     [replayTable.id]: REPLAY_TITLE,
     [voiceTable.id]: VOICE_TITLE,
+    ...Object.fromEntries(Object.entries(voiceBuilderTables).map(([viewport, id]) => [id, `${VOICE_BUILDER_TITLE} (${viewport})`])),
     [soundTable.id]: SOUND_TITLE,
     ...Object.fromEntries(Object.entries(courting).map(([viewport, table]) => [table.id, `${COURTING_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(conscience).map(([viewport, table]) => [table.id, `${CONSCIENCE_TITLE} (${viewport})`])),
@@ -5124,6 +5289,8 @@ const ids = {
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
+    [storySoFarTable.id]: STORY_SO_FAR_TITLE,
+    ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
     ...audit1116Titles,

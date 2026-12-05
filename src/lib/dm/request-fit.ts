@@ -168,6 +168,23 @@ function withContent(message: FitMessage, text: string): FitMessage {
 const GAP_MARKER_CHARS = 90;
 
 function clipTo(message: FitMessage, tokens: number, floorChars: number): FitMessage | null {
+  if (Array.isArray(message.content)) {
+    const parts = message.content;
+    let longest = -1;
+    for (let index = 0; index < parts.length; index += 1) {
+      const part = parts[index];
+      if (part?.type === "text" && typeof part.text === "string" && (longest < 0 || part.text.length > parts[longest].text.length)) {
+        longest = index;
+      }
+    }
+    if (longest < 0) return null;
+    const text = parts[longest].text as string;
+    const chars = Math.max(floorChars, text.length - Math.max(0, messageTokens(message) - tokens) * 4 - GAP_MARKER_CHARS);
+    if (chars >= text.length) return null;
+    const content = [...parts];
+    content[longest] = { ...content[longest], text: clipKeepingEnds(text, chars, Math.round(chars * 0.3), gap) };
+    return { ...message, content };
+  }
   const text = contentText(message.content);
   const chars = Math.max(floorChars, (tokens - MESSAGE_FRAMING_TOKENS) * 4 - GAP_MARKER_CHARS);
   if (chars >= text.length) {
@@ -202,14 +219,15 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
 
   // 1. The oldest transcript lines, keeping the newest.
   if (options.history) {
-    let end = Math.min(options.history.end, messages.length);
+    let end = Math.min(options.history.end, options.protectFrom ?? messages.length, messages.length);
     const start = Math.max(1, options.history.start);
     while (end - start > 1 && cost() > room()) {
       // Drop a whole exchange unit: an assistant's tool calls go with their
       // results, so no call is ever left unanswered.
       let unit = 1;
+      if (messages[start]?.role === "system" || messages[start]?.role === "tool") break;
       if (messages[start]?.tool_calls) {
-        while (start + unit < end && messages[start + unit]?.role === "tool") unit += 1;
+        while (start + unit < messages.length && messages[start + unit]?.role === "tool") unit += 1;
       }
       if (end - start - unit < 1) break;
       messages.splice(start, unit);
@@ -220,30 +238,29 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
     if (fitted) return fitted;
     // 2. The newest line itself, at its middle.
     const newest = end - 1;
-    if (newest >= start && messages[newest]) {
+    while (cost() > room() && newest >= start && messages[newest] && messages[newest].role !== "system" && messages[newest].role !== "tool" && !messages[newest].tool_calls) {
       const over = cost() - room();
       const target = scaled(messageTokens(messages[newest]), calibration) - over;
       const cut = clipTo(messages[newest], Math.floor(target / calibration), MIN_CLIPPED_LINE_CHARS);
-      if (cut) {
-        messages[newest] = cut;
-        clipped += 1;
-      }
+      if (!cut || messageTokens(cut) >= messageTokens(messages[newest])) break;
+      messages[newest] = cut;
+      clipped += 1;
     }
     const afterClip = done();
     if (afterClip) return afterClip;
   }
 
   // 3. Tool results before the latest call: their long fields shrink.
-  const protectFrom = options.protectFrom ?? messages.length;
+  // History was removed from a copy, so the turn's boundary moves with it.
+  const protectFrom = options.protectFrom === undefined ? messages.length : Math.max(0, options.protectFrom - dropped);
   let lastCall = -1;
-  for (let index = messages.length - 1; index >= protectFrom; index -= 1) {
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
     if (messages[index].role === "assistant" && messages[index].tool_calls) {
       lastCall = index;
       break;
     }
   }
-  for (let index = protectFrom; index < messages.length && cost() > room(); index += 1) {
-    if (lastCall >= 0 && index > lastCall) break;
+  for (let index = protectFrom; lastCall >= 0 && index < lastCall && cost() > room(); index += 1) {
     const message = messages[index];
     if (message.role !== "tool") continue;
     const text = contentText(message.content);
@@ -256,22 +273,35 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
   const afterTools = done();
   if (afterTools) return afterTools;
 
-  // 4. Work with no transcript of its own: the longest message that is not
-  // the system prompt, clipped at its middle.
+  // 4. Work with no transcript of its own: clip the most expensive
+  // message that can be shortened without losing non-text parts. A tool
+  // result stays a candidate: utility work carries no dice, and an Ask's
+  // archive search result is often the bulk of its second call (ask.ts).
   if (!options.history && options.protectFrom === undefined) {
     for (let pass = 0; pass < 4 && cost() > room(); pass += 1) {
-      let longest = -1;
+      const candidates: { index: number; tokens: number }[] = [];
       for (let index = 0; index < messages.length; index += 1) {
-        if (messages[index].role === "system") continue;
-        if (longest < 0 || messageTokens(messages[index]) > messageTokens(messages[longest])) longest = index;
+        const message = messages[index];
+        if (message.role === "system" || message.tool_calls || contentText(message.content).length <= 400) {
+          continue;
+        }
+        candidates.push({ index, tokens: messageTokens(message) });
       }
-      if (longest < 0) break;
+      candidates.sort((a, b) => b.tokens - a.tokens);
       const over = cost() - room();
-      const target = scaled(messageTokens(messages[longest]), calibration) - over;
-      const cut = clipTo(messages[longest], Math.floor(target / calibration), 400);
-      if (!cut) break;
-      messages[longest] = cut;
-      clipped += 1;
+      let reduced = false;
+      for (const { index, tokens } of candidates) {
+        const target = scaled(tokens, calibration) - over;
+        const cut = clipTo(messages[index], Math.floor(target / calibration), 400);
+        // An image can make a message the most expensive even when no
+        // text part can be shortened. Try the next candidate instead.
+        if (!cut || messageTokens(cut) >= tokens) continue;
+        messages[index] = cut;
+        clipped += 1;
+        reduced = true;
+        break;
+      }
+      if (!reduced) break;
     }
     const afterLongest = done();
     if (afterLongest) return afterLongest;

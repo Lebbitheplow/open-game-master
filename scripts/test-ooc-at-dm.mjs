@@ -10,7 +10,7 @@ import { failure, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-ooc-at-dm");
 
-const { addressesDm, isNarration, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX } = await import(
+const { addressesDm, isNarration, oocQuestionPending, oocAnswer, OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, saidAloud } = await import(
   "../src/lib/dm/ooc-question.ts"
 );
 const { getLatestDmMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
@@ -19,6 +19,15 @@ const { declaredThisTurn } = await import("../src/lib/dm/player-word.ts");
 const { getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
 const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
 const { getDmStatus } = await import("../src/lib/dm/status.ts");
+
+await test("A line said aloud opens on a quotation mark of any table language; a move, table talk or a quote inside a move is no line said aloud (issue 1191).", () => {
+  for (const line of ['"Who goes there?"', "“Who goes there?”", "„Wofür ist das Seil?“", "»Wofür ist das Seil?«", "« Qui va là ? »", "「誰だ？」", '  "Wait."']) {
+    assert.equal(saidAloud(line), true, line);
+  }
+  for (const line of ["I search the shelves.", "Ich frage: „Wofür ist das Seil?“", "(ooc) brb", "'Tis late, I say."]) {
+    assert.equal(saidAloud(line), false, line);
+  }
+});
 
 await test("@GM is a word anywhere in the line, any case; an email address or a word that only starts with it is not.", () => {
   for (const line of ["@GM can I jump that gap?", "quick one @gm, does the guard look nervous?", "(@GM) is it night yet", "ok @Gm: rules question"]) {

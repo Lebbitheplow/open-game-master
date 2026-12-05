@@ -39,7 +39,7 @@
 //
 // Called from the use_resource arm of src/lib/dm/mutations.ts before the
 // generic path; must not import mutations.ts.
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, featureUsed, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { holdsTinker, tinker } from "@/lib/dm/rock-gnome-tinker";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
@@ -328,7 +328,7 @@ function shifting(campaign: Campaign, sheet: CharacterSheet, form: (typeof SHIFT
   // The level plus the Constitution modifier, at least 1.
   const base = Math.max(1, sheet.level + computeSheetDerived(sheet).abilityMods.con);
   const extra = "extraTempHp" in form ? form.extraTempHp : null;
-  const tempHp = extra ? Math.max(base, rollOwnDice(campaign, sheet, `${sheet.name}: Shifting (${form.subtype}) temporary hit points`, `${base}+${extra}`).total) : base;
+  const tempHp = extra ? Math.max(base, rollOwnDice(campaign, sheet, dieParts(dieSaid("temporary_hp_of", { from: featureUsed(`Shifting (${form.subtype})`) }), sheetTarget(sheet)), `${base}+${extra}`).total) : base;
   const updated = patchSheet(sheet.id, {
     resources: { ...sheet.resources, [SHIFTING_COUNTER]: { max: state.max, used: state.used + 1 } },
     ...(tempHp > sheet.tempHp ? { tempHp } : {}),

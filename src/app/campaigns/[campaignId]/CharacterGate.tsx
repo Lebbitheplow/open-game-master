@@ -1,25 +1,31 @@
 "use client";
 
 import { UserPlus } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useT } from "@/lib/locale";
 import { HeroRoutes } from "@/app/campaigns/[campaignId]/HeroRoutes";
 import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
+import { StorySoFar } from "@/app/campaigns/[campaignId]/StorySoFar";
 
 // Replaces the composer for a member who joined an active campaign but has
 // no character yet: the same three ways to a hero as the lobby, so a friend
 // who joined mid-game can take a ready-made one and be in the scene in a
-// minute. The DM is told to write the newcomer in either way.
+// minute. The DM is told to write the newcomer in either way. The story so
+// far sits above the three ways: the newcomer was not there for it, and what
+// has happened is what they pick or build a hero for.
 export function CharacterGate({ campaignId }: { campaignId: string }) {
   const t = useT();
   return (
-    <div className="border-t border-stone-800 p-4">
+    // Taller than the column on a phone once the story is in it: it scrolls
+    // rather than push the last way to a hero under the bottom bar.
+    <div className="min-h-0 overflow-y-auto border-t border-stone-800 p-4">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-xl border border-amber-900/60 bg-amber-950/20 px-4 py-4 text-center">
         <UserPlus className="size-6 text-amber-300" />
         <div>
           <p className="font-serif text-base text-stone-100">{t("The adventure is underway.")}</p>
           <p className="mt-1 text-sm text-stone-400">{t("Pick a hero to step into the scene. The GM writes them in.")}</p>
         </div>
+        <StorySoFar campaignId={campaignId} />
         <HeroRoutes campaignId={campaignId} className="w-full text-left" />
       </div>
     </div>
@@ -31,10 +37,33 @@ export function CharacterGate({ campaignId }: { campaignId: string }) {
 // table: the chronicle, table talk and the board stay theirs, so this sits
 // above the composer instead of replacing it, and opens the same three ways
 // to a hero when they are ready. The new one joins at the level the fallen
-// hero reached, and the GM is told whose place they take.
-export function FallenHeroBanner({ campaignId, name, level }: { campaignId: string; name: string; level: number }) {
+// hero reached, or the party's if it has passed that, and the GM is told
+// whose place they take.
+//
+// `level` is what the table can work out for itself, the fallen hero's own.
+// The door decides (GET /sheet joinLevel, src/lib/characters/hero-door.ts):
+// a party that levelled on while the hero lay dead is joined at its level,
+// which the door reads from who is in play, so the banner asks it and says
+// that number once it has it.
+export function FallenHeroBanner({ campaignId, name, level: ownLevel }: { campaignId: string; name: string; level: number }) {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const [doorLevel, setDoorLevel] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/campaigns/${campaignId}/sheet`, { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (live && typeof data?.joinLevel === "number") {
+          setDoorLevel(data.joinLevel);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [campaignId, name]);
+  const level = doorLevel ?? ownLevel;
   const routesId = useId();
   return (
     <div className="border-t border-stone-800 px-3 pt-3" data-fallen-hero="">

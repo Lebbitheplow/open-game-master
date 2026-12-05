@@ -30,6 +30,7 @@ import {
   type HandCard,
   type HandTarget,
   type HandTurn,
+  type SpellFact,
 } from "@/lib/battlemap/hand-core";
 import { freeUseOf, namedSpellGlyph, spellNames } from "@/lib/battlemap/hand-spells";
 import { spellTargetWords } from "@/lib/battlemap/spell-glyph-logic";
@@ -125,20 +126,37 @@ function aimedIntent<T extends HandCard["intent"]>(intent: T, hit: PublicLastHit
   return hit.id && intent.card === "reaction" ? { ...intent, hit: hit.id } : intent;
 }
 
+// The sheet's own spell that answers as `spell` does: the spell by that
+// name, or a table's workshop copy that runs as it ("Ward of Glass" running
+// as Shield). The copy is cast under its own name and use_reaction resolves
+// it as the spell it runs as (reaction-spells.ts); the strip looked for the
+// published name alone, so a copy never had a card to play.
+function heldAs(sheet: CharacterSheet, spell: string, spells?: Record<string, SpellFact>): string | null {
+  const names = spellNames(sheet);
+  return findNamed(names, spell, (name) => [name]) ?? names.find((name) => {
+    const runsAs = spells?.[textKey(name)]?.runsAs;
+    return Boolean(runsAs) && textKey(runsAs ?? "") === textKey(spell);
+  }) ?? null;
+}
+
 // A reaction spell the sheet holds, gated as the cast guard gates it.
 function spellReaction(
   t: Translator,
   sheet: CharacterSheet,
   turn: HandTurn,
-  spell: string,
+  published: string,
   prompt: string,
   rules: string | ((level: number) => string),
   target: HandTarget,
   hit: PublicLastHit,
   idTail = "",
+  spells?: Record<string, SpellFact>,
 ): HandCard | null {
-  if (!spellNames(sheet).some((name) => textKey(name) === textKey(spell))) return null;
-  const facts = bundledSpellFacts(spell);
+  const spell = heldAs(sheet, published, spells);
+  if (!spell) return null;
+  // A workshop copy's own facts (its level, components and range), else the
+  // published spell's.
+  const facts = spells?.[textKey(spell)]?.facts ?? bundledSpellFacts(spell) ?? bundledSpellFacts(published);
   // A race's free use (a tiefling's Infernal Legacy) answers without a slot
   // while it is left, at the level the trait casts it (issue #833): the card
   // once asked every tiefling fighter for a slot, and sent a tiefling
@@ -156,7 +174,7 @@ function spellReaction(
     { type: "spell", rules: typeof rules === "function" ? rules(level) : rules, resource: free?.free ? free.line : slot ? slotLine(slot, t) : t("No slots"), icon: { kind: "spell", key: spell, family: null }, ...spellFace(spell, target), ...(target !== "none" && facts?.range.kind === "feet" ? { range: reachLabel(facts.range.feet, t) } : {}), ...answering(hit) },
   );
   const problem = (refusal: ToolError | null): Gate => (refusal ? { reason: refusal.error, spent: false } : null);
-  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(spell) === "answers";
+  const fallen = droppedByThisHit(sheet, hit) && reactionTimingOf(published) === "answers";
   return gated(
     card,
     fallen ? stoodGate(sheet, turn, hit, t) : standingGate(sheet, turn, "reaction", t),
@@ -295,15 +313,17 @@ export function holdSentReactions(cards: HandCard[], sent: readonly string[], se
 // once, against the earliest, since its +5 covers every hit after it too.
 export function reactionCards(
   ...args:
-    | [t: Translator, sheet: CharacterSheet, turn: HandTurn, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, self?: string, feet?: Record<string, number>, saves?: PublicSave[], foes?: Array<{ id: string }>, unseen?: Unseen]
+    // `spells`: the facts the Hand fetched for the sheet's spells (HandSpells.tsx),
+    // which say what a workshop copy runs as.
+    | [t: Translator, sheet: CharacterSheet, turn: HandTurn, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, self?: string, feet?: Record<string, number>, saves?: PublicSave[], foes?: Array<{ id: string }>, unseen?: Unseen, spells?: Record<string, SpellFact>]
     // Upstream's suites call the plain form without a translator.
-    | [sheet: CharacterSheet, turn: HandTurn, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, self?: string, feet?: Record<string, number>, saves?: PublicSave[], foes?: Array<{ id: string }>, unseen?: Unseen]
+    | [sheet: CharacterSheet, turn: HandTurn, hits: PublicLastHit[], party: Array<Pick<CharacterSheet, "id" | "name">>, self?: string, feet?: Record<string, number>, saves?: PublicSave[], foes?: Array<{ id: string }>, unseen?: Unseen, spells?: Record<string, SpellFact>]
 ): HandCard[] {
   // Both call shapes: the components pass the translator first (t-first, the
   // agoLabel pattern), the plain form reads the dictionary's English.
   const withT = typeof args[0] === "function";
   const t = (withT ? args[0] : enT) as Translator;
-  const [sheet, turn, hits, party, selfWord, feet, saves, foes, unseen] = (withT ? args.slice(1) : args) as [
+  const [sheet, turn, hits, party, selfWord, feet, saves, foes, unseen, spells] = (withT ? args.slice(1) : args) as [
     CharacterSheet,
     HandTurn,
     PublicLastHit[],
@@ -313,6 +333,7 @@ export function reactionCards(
     PublicSave[]?,
     Array<{ id: string }>?,
     Unseen?,
+    Record<string, SpellFact>?,
   ];
   const self = selfWord ?? t("you");
   const saveList = saves ?? [];
@@ -382,6 +403,8 @@ export function reactionCards(
       shieldable.length > 1 ? t("+5 AC against these attacks: every swing the +5 beats misses.") : t("+5 AC against the attack that hit: a swing the +5 beats misses."),
       "none",
       shieldable[0],
+      "",
+      spells,
     );
     if (shield) cards.push(shield);
     cards.push(
@@ -419,7 +442,7 @@ export function reactionCards(
         });
       }
       if (hit.attackerId && !answered(hit, "Hellish Rebuke")) {
-        const rebuke = spellReaction(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: hit.attacker, dice: `${level + 1}d10` }), "enemy", hit, tail(hit));
+        const rebuke = spellReaction(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: hit.attacker, dice: `${level + 1}d10` }), "enemy", hit, tail(hit), spells);
         if (rebuke) cards.push(rebuke);
         cards.push(...ringReactions(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: hit.attacker, dice: `${level + 1}d10` }), "enemy", hit, tail(hit)));
       }
@@ -429,7 +452,7 @@ export function reactionCards(
     }
     if (hit.source === "fall" && !answered(hit, "Feather Fall")) {
       // The caster's own Feather Fall too: its card in the Hand waits for this.
-      const fall = spellReaction(t, sheet, turn, "Feather Fall", prompt, t("You drift down and land on your feet: the fall deals you nothing."), "none", hit, tail(hit));
+      const fall = spellReaction(t, sheet, turn, "Feather Fall", prompt, t("You drift down and land on your feet: the fall deals you nothing."), "none", hit, tail(hit), spells);
       if (fall) cards.push(fall);
       cards.push(...ringReactions(t, sheet, turn, "Feather Fall", prompt, t("You drift down and land on your feet: the fall deals you nothing."), "none", hit, tail(hit)));
     }
@@ -566,9 +589,12 @@ export function reactionCards(
   // record holds it, the save does (src/lib/dm/last-save.ts noteSaveDamage).
   for (const save of saveList.filter((entry) => (entry.kind ?? "save") === "save" && entry.characterId === sheet.id && (entry.damage?.amount ?? 0) > 0 && entry.forcerId)) {
     const hurt: PublicLastHit = { characterId: sheet.id, attacker: save.forcer, attackerId: save.forcerId, attack: save.spell ?? "spell", type: save.damage?.type ?? "", ranged: true, source: "attack", hit: true, hits: 1, damage: save.damage?.amount ?? 0, answered: save.answered ?? [] };
-    if (cards.some((entry) => entry.name === "Hellish Rebuke" && entry.answers?.attackerId === save.forcerId)) continue;
+    // A copy's card carries the copy's own name ("Infernal Retort"), so the
+    // one already dealt for this attacker is found under that name.
+    const rebukeName = heldAs(sheet, "Hellish Rebuke", spells) ?? "Hellish Rebuke";
+    if (cards.some((entry) => entry.name === rebukeName && entry.answers?.attackerId === save.forcerId)) continue;
     const prompt = t("{forcer}'s {spell} hurt {whom} for {damage}{type}", { forcer: save.forcer, spell: save.spell ?? t("spell"), whom: self, damage: hurt.damage, type: hurt.type ? ` ${hurt.type}` : "" });
-    const rebuke = spellReaction(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: save.forcer, dice: `${level + 1}d10` }), "enemy", hurt, `~${save.id}`);
+    const rebuke = spellReaction(t, sheet, turn, "Hellish Rebuke", prompt, (level) => t("{attacker} makes a DEX save against {dice} fire.", { attacker: save.forcer, dice: `${level + 1}d10` }), "enemy", hurt, `~${save.id}`, spells);
     if (rebuke) cards.push(rebuke);
   }
   // A reaction that may instead add to a save just failed (Arcane Deflection's

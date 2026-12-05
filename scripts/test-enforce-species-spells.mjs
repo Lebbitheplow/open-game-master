@@ -191,7 +191,7 @@ await test("at 3rd level Detect Thoughts arrives: one use a long rest, cast with
   assert.match(card.description, /No slot: 1 of 1 free uses left until a long rest\./);
   // 8 + proficiency 2 + Charisma 8 (-1): the option's ability.
   assert.equal(spellSaveDcFor(third, "Detect Thoughts"), 9);
-  assert.match(describeSheet(third, "the owner", false), /Species spells \(no slot, spell tools spend them\): Mage Hand \(at will CHA DC 9\); Detect Thoughts \(L2, 1\/1 per long rest CHA DC 9\)/);
+  assert.match(describeSheet(third, "the owner"), /Species spells \(no slot, spell tools spend them\): Mage Hand \(at will CHA DC 9\); Detect Thoughts \(L2, 1\/1 per long rest CHA DC 9\)/);
   const out = await cast(hero, "Detect Thoughts");
   assert.equal(out.ok, true, out.error);
   assert.equal(out.result.slotLevel, 2);
@@ -295,7 +295,7 @@ await test("a species with no spells, and the SRD tiefling, play as they did", a
   const ashen = seat(made.json.character, 5, { name: "Cinder" });
   assert.deepEqual(innate(table.sheet(ashen.id)), []);
   assert.deepEqual(Object.keys(table.sheet(ashen.id).resources).filter((id) => id.startsWith("racial_")), []);
-  assert.match(describeSheet(table.sheet(ashen.id), "the owner", false), /Spellcasting: none \(cannot cast any spells\)/);
+  assert.match(describeSheet(table.sheet(ashen.id), "the owner"), /Spellcasting: none \(cannot cast any spells\)/);
   const tiefling = table.addHero({ name: "Ash", race: "tiefling", class: "fighter", level: 3 });
   assert.deepEqual(table.sheet(tiefling.id).resources.racial_hellish_rebuke, { max: 1, used: 0 });
   assert.equal(table.sheet(tiefling.id).resources.racial_darkness, undefined);

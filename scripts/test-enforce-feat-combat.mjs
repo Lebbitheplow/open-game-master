@@ -555,7 +555,7 @@ await test("Savage Attacker (2014): once a turn a melee hit's weapon dice are ro
 
 await test("the DM prompt carries every feat's rules, and a content pack feat's numbers reach the derived sheet (issue #147)", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
-  const line = describeSheet(world.sheet(lucky.id), "Tester", false);
+  const line = describeSheet(world.sheet(lucky.id), "Tester");
   assert.match(line, /Lucky \[server\]: You have three luck points/);
   const { getContentDb } = await import("../src/lib/content/db.ts");
   if (getContentDb()) {

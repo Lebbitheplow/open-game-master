@@ -14,7 +14,9 @@ const SAID = "I search the altar for a hidden catch";
 
 async function installRecognizer(page) {
   await page.evaluate((said) => {
-    const state = { starts: 0, stops: 0, cancels: 0, live: false, delay: 0, language: null };
+    // `heard` stands in for what the recognizer caught; "" is a take that
+    // came to nothing (a short press, or a held mic with no one speaking).
+    const state = { starts: 0, stops: 0, cancels: 0, live: false, delay: 0, language: null, heard: said };
     window.__dictation = state;
     window.odmDictation = {
       async start(handlers, options) {
@@ -26,7 +28,7 @@ async function installRecognizer(page) {
       async stop() {
         state.stops += 1;
         state.live = false;
-        return said;
+        return state.heard;
       },
       async cancel() {
         state.cancels += 1;
@@ -190,6 +192,44 @@ export default {
     await eventually(async () => (await counts(page)).live, { label: "a take held on the mic button" });
     await page.mouse.up();
     await eventually(async () => (await counts(page)).stops === seen.stops + 1, { label: "the button's take ended" });
+
+    // Issue 1187: a take that comes to nothing leaves a hint over the mic,
+    // in place of the key's name, and it goes once play moves on: the
+    // player typing, or a reading's while with nothing else. It used to
+    // stay until the next press, for the rest of a night typed by hand.
+    const hint = page.locator(`${root}[data-dictation-hint]`).locator("visible=true").first();
+    const emptyTake = async (label) => {
+      await page.evaluate(() => {
+        window.__dictation.heard = "";
+      });
+      await page.keyboard.down("Alt");
+      await page.keyboard.down("KeyM");
+      await eventually(async () => (await counts(page)).live, { label: `${label}: the take listening` });
+      await page.keyboard.up("KeyM");
+      await page.keyboard.up("Alt");
+      await eventually(() => hint.count(), { label: `${label}: the hint up` });
+      check(/No words came through/.test((await hint.textContent()) ?? ""), `${label}: the hint says the take heard nothing`);
+      check((await hint.getAttribute("role")) === "alert", `${label}: the hint is announced`);
+      check((await page.locator(`${root}kbd[data-dictation-key="Alt+M"]`).locator("visible=true").count()) === 0, `${label}: the hint covers the key's name`);
+    };
+    await box.click();
+    await box.fill("");
+    await emptyTake("typing");
+    await untilStill(page);
+    await t.shot("empty-take");
+    await box.pressSequentially("I", { delay: 20 });
+    await eventually(async () => (await hint.count()) === 0, { label: "the hint put away by typing" });
+    await eventually(() => badge.count(), { label: "the key's name back once the hint went" });
+    await box.fill("");
+    await emptyTake("waiting");
+    // Time is the check: the hint holds a reading's while (six seconds for
+    // this one) and then goes on its own.
+    await sleep(2_000);
+    check((await hint.count()) === 1, "the hint stays long enough to read");
+    await eventually(async () => (await hint.count()) === 0, { timeoutMs: 10_000, label: "the hint gone on its own" });
+    await page.evaluate((said) => {
+      window.__dictation.heard = said;
+    }, SAID);
 
     // Nothing was sent: the words wait for Send.
     // Time is the check: a post the take made would land within this while.

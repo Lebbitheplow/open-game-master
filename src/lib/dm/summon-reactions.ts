@@ -21,9 +21,10 @@
 // (held-turn.ts withoutReactionsOf): taking it leaves the owner's reaction
 // theirs. A new reaction of a summoned creature or a pet is a branch here.
 
+import { wordedCard } from "@/lib/dm/roll-card";
+import { featureParts, foeTarget } from "@/lib/roll-parts";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
-import { rollCard } from "@/lib/dm/action-common";
 import { WEAPON_HIT } from "@/lib/dm/action-budget";
 import { rollHitAgainAtDisadvantage } from "@/lib/dm/authored-reactions";
 import { withinFeet } from "@/lib/dm/authored-saves";
@@ -36,7 +37,6 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { defenderUpgrade, STEEL_DEFENDER } from "@/lib/dm/summon-defender";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
-import { rollAgainst } from "@/lib/roll-labels";
 import { computeSheetDerived } from "@/lib/srd";
 import { PET_REACTION_PREFIX } from "@/lib/srd/authored-effects-more";
 import { isNamed } from "@/lib/srd/feature-names";
@@ -83,7 +83,7 @@ export function summonReaction(ctx: Ctx): ToolResult | null {
   if (artificer && defenderUpgrade(artificer) > 0 && attacker && attacker.status === "alive") {
     const int = computeSheetDerived(artificer).abilityMods.int;
     const expression = int > 0 ? `1d4+${int}` : int < 0 ? `1d4${int}` : "1d4";
-    const rolled = rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "damage", rollAgainst(`${DEFLECT_ATTACK} (Improved Defender)`, attacker.displayName), expression, { kind: "sheet", id: ctx.sheet.id, name: ctx.sheet.name });
+    const rolled = wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "damage", featureParts(`${DEFLECT_ATTACK} (Improved Defender)`, foeTarget(attacker)), expression, { kind: "sheet", id: ctx.sheet.id, name: ctx.sheet.name });
     const amount = Math.max(0, rolled.total);
     out.rolled = `${expression}: ${amount} force`;
     if (amount > 0) {
@@ -148,7 +148,7 @@ export function petReaction(ctx: Ctx): ToolResult | null {
   const essence = drake.immune?.trim() || "fire";
   const out: Record<string, unknown> = {};
   if (struck.status === "alive") {
-    const rolled = rollCard(ctx.campaign, ctx.turn, sheet.id, "damage", rollAgainst(`${drake.name}'s ${INFUSED_STRIKES}`, struck.displayName), "1d6", { kind: "sheet", id: sheet.id, name: sheet.name });
+    const rolled = wordedCard(ctx.campaign, ctx.turn, sheet.id, "damage", featureParts(`${drake.name}'s ${INFUSED_STRIKES}`, foeTarget(struck)), "1d6", { kind: "sheet", id: sheet.id, name: sheet.name });
     out.rolled = `1d6: ${rolled.total} ${essence}`;
     Object.assign(out, applyEnemyDamage(ctx.campaign, ctx.turn, encounter, struck, rolled.total, ctx.sheets, ctx.sheetsById, essence, { magical: true }));
     publishEncounter(ctx.campaign.id);

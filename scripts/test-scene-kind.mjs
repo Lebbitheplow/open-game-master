@@ -122,5 +122,63 @@ await test("Leaving a place for one with no kind leaves its sound behind (#929).
   assert.notEqual(getAmbience(world.campaignId).bed, "tavern", "the tavern does not follow the party up the road");
 });
 
+// #1192: the story said the rain had stopped and the rain played on. The
+// weather put the rain bed on and nothing ever took it off: a sky with no
+// sound of its own left the bed where it was until the party moved. Nothing
+// here reads the story's words, so a German table hears the same.
+await test("The rain stops when the sky clears, and the place's own sound comes back (#1192).", async () => {
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  const wood = await world.invoke("move_party", { name: "Der Dunkelwald", scene: "forest" });
+  assert.ok(wood.ok, wood.error);
+  assert.equal(getAmbience(world.campaignId).bed, "forest");
+  await world.invoke("set_weather", { sky: "rain", reason: "Es beginnt zu regnen." });
+  assert.equal(getAmbience(world.campaignId).bed, "rain", "the rain is heard in the wood");
+  await world.invoke("set_weather", { sky: "overcast", reason: "Der Regen hat aufgehört." });
+  assert.equal(getAmbience(world.campaignId).bed, "forest", "the rain stops with the sky");
+  await world.invoke("set_weather", { sky: "storm" });
+  assert.equal(getAmbience(world.campaignId).bed, "storm");
+  await world.invoke("set_weather", { sky: "snow" });
+  assert.equal(getAmbience(world.campaignId).bed, "wind", "the storm's gale blows on through the snow");
+  await world.invoke("set_weather", { sky: "snow", wind: "calm" });
+  assert.equal(getAmbience(world.campaignId).bed, "forest", "snow falls quietly: the storm does not play on");
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+});
+
+await test("Rough weather follows the party outdoors and stays out of doors (#1192).", async () => {
+  await world.invoke("set_weather", { sky: "rain" });
+  const plain = await world.invoke("move_party", { name: "Die Ebene", scene: "plains" });
+  assert.ok(plain.ok, plain.error);
+  assert.equal(getAmbience(world.campaignId).bed, "rain", "rain on the road plays the rain, not the birdsong");
+  const inn = await world.invoke("move_party", { name: "Zum Eber", scene: "tavern" });
+  assert.ok(inn.ok, inn.error);
+  assert.equal(getAmbience(world.campaignId).bed, "tavern", "indoors the tavern plays");
+  const street = await world.invoke("move_party", { name: "Die Gasse" });
+  assert.ok(street.ok, street.error);
+  assert.equal(getAmbience(world.campaignId).bed, "rain", "back out into the rain");
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  assert.notEqual(getAmbience(world.campaignId).bed, "rain", "a place with no kind lets the rain go too");
+  await world.invoke("set_weather", { sky: "rain" });
+  await world.beginFight([{ monster: "goblin", count: 1 }], { scene: "forest" });
+  assert.equal(getAmbience(world.campaignId).bed, "rain", "a fight on the road in the rain is fought in the rain");
+  const over = await world.invoke("end_encounter", { outcome: "victory" });
+  assert.ok(over.ok, over.error);
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  assert.notEqual(getAmbience(world.campaignId).bed, "rain", "and the rain stops after the fight too");
+});
+
+await test("Rain left playing under a clear sky is let go at the next place, and a held rain stays (#1192).", async () => {
+  const { setAmbience } = await import("../src/lib/db/ambience.ts");
+  setAmbience(world.campaignId, { bed: "rain", music: null, held: [], updatedAt: "" });
+  const road = await world.invoke("move_party", { name: "Der Hohlweg" });
+  assert.ok(road.ok, road.error);
+  assert.notEqual(getAmbience(world.campaignId).bed, "rain", "a stuck rain from before the fix stops at the next move");
+  const held = await world.invoke("set_ambience", { bed: "rain", hold: true });
+  assert.ok(held.ok, held.error);
+  await world.invoke("set_weather", { sky: "overcast" });
+  assert.equal(getAmbience(world.campaignId).bed, "rain", "rain the table held is the table's decision");
+  const unset = await world.invoke("set_ambience", { bed: "none" });
+  assert.ok(unset.ok, unset.error);
+});
+
 world.close();
 finish();

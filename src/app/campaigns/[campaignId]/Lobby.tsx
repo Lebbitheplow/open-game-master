@@ -24,7 +24,6 @@ import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
 import { mayWritePartyBackstory } from "@/lib/dm/party-story";
 import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
 import { VoicePanel } from "@/app/campaigns/[campaignId]/VoicePanel";
-import { useVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
 import { resolveCompanionMode } from "@/lib/schemas/game-settings";
 import { isPrimaryDm, lobbyBlocker, partySlotCount, viewerCaps } from "@/lib/dm/viewer";
 import { lobbyNext } from "@/lib/dm/lobby-next";
@@ -85,7 +84,6 @@ export function Lobby({
   const { campaign, me, members, sheets } = state;
   const prep = mode === "prep";
   const t = useT();
-  const voiceSpeaking = useVoiceSpeaking();
   // The call records and announces a transcript only where it can be written.
   const transcribes = transcribesVoice(useCapabilities());
   const [busy, setBusy] = useState(false);
@@ -699,17 +697,7 @@ export function Lobby({
           {/* In prep the call is the table header's, live above this. */}
           {!isSolo && !prep ? (
             <section className="reveal lobby-enter order-7 mb-6" style={enter(3)}>
-              <VoicePanel
-                campaignId={campaign.id}
-                meUserId={me.id}
-                roster={state.voiceRoster}
-                speaking={voiceSpeaking}
-                audibilityVersion={state.voiceAudibilityVersion}
-                meshSignal={state.voiceMeshSignal}
-                adjudicates={adjudicates}
-                steersStory={steersStory}
-                transcribe={campaign.gameSettings.voice.transcribe && transcribes}
-              />
+              <VoicePanel />
               {campaign.gameSettings.voice.transcribe && transcribes ? (
                 <p className="reveal mt-2 text-xs text-amber-300/80">
                   {t("This table is transcribed: while voice is on, what each person says is written down with their name for the story log. Turn it off in campaign settings.")}

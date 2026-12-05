@@ -66,6 +66,7 @@ import { describeCastingTime, type SpellFacts } from "@/lib/srd/spell-facts";
 import { concentratesAtSlot } from "@/lib/srd/spell-duration";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { canAct } from "@/lib/dm/can-act";
+import { companionQuestionRefusal, heldByCompanion } from "@/lib/dm/companion-question";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
 import { attacksAllowedFor, budgetFor, markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -400,6 +401,15 @@ export function castSpell(
   // War Caster's opportunity spell is a one-action spell cast with the
   // reaction (src/lib/dm/ar-wbf-feat-warcaster-logic.ts).
   const reactionTime = !input.storing && (facts?.castingTime === "reaction" || via === "reaction" || castsAsOpportunity(sheet.id));
+  // Answering a capability question should not start a companion's
+  // casting, even when it would be free. Their combat turns, reactions
+  // and a casting already in progress are not replies to a question.
+  if (turnId && sheet.isCompanion && !sheet.summon && !inFight && !completing && !reactionTime && !input.dryRun) {
+    const unasked = companionQuestionRefusal(campaign, turnId, sheet);
+    if (unasked) {
+      return unasked;
+    }
+  }
   // A summoning spell's creatures come through cast_buff (summon-cast.ts),
   // once its casting is done when that takes a minute in a fight.
   const summoning = via === "slot" && !input.dryRun && !input.storing && holdRounds === null ? summonSlotProblem(engine) : null;
@@ -534,7 +544,12 @@ export function castSpell(
   if (held) {
     // Their own list does not hold it, but a ring they carry might.
     const ring = storerHolding(sheet.equipment, name);
-    return ring ? { ...held, error: `${held.error} ${ring.name} holds it: use_item with spell casts it from there, then cast it with this tool.`, retry: true } : held;
+    if (ring) {
+      return { ...held, error: `${held.error} ${ring.name} holds it: use_item with spell casts it from there, then cast it with this tool.`, retry: true };
+    }
+    // Or a companion who offered it does (issue 1214, companion-question.ts).
+    const offered = turnId ? heldByCompanion(campaign, turnId, sheet, spell, facts, held) : null;
+    return offered ?? held;
   }
   // A spell an invocation or the race casts, which no class list holds
   // (src/lib/srd/granted-casts.ts): its own slot rule, level and counter.

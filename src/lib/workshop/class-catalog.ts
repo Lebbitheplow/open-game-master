@@ -15,7 +15,7 @@ import { classMechanics } from "@/lib/content/mechanics";
 import { findCustomClass } from "@/lib/classes";
 import { CUSTOM_LIST_MAX, CUSTOM_SPELL_LIST, SPELL_LISTS, type ClassFeatureRow, type WorkshopClassData } from "@/lib/homebrew/class-data";
 import { checklistSpellsOn } from "@/lib/srd/spell-lists";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 
 type Row = { name: string; slug?: string; source?: string; data: Record<string, unknown> };
 
@@ -117,9 +117,8 @@ export function classMechanicsOf(row: Row, spellsOf: (classId: string) => string
 // The bundled classes no row in `results` already stands for, whose name
 // holds `q`, as catalog rows with their tables.
 export function bundledClassRows(q: string, results: Array<{ name: string }>): Array<Record<string, unknown>> {
-  const wanted = textKey(q);
   const held = new Set(results.map((row) => textKey(row.name)));
-  return ALL_CLASSES.filter((klass) => !held.has(textKey(klass.name)) && (!wanted || textKey(klass.name).includes(wanted))).flatMap((klass) => {
+  return searchNamed(ALL_CLASSES.filter((klass) => !held.has(textKey(klass.name))), q, (klass) => [klass.name]).flatMap((klass) => {
     const table = bundledClassTable(klass.id);
     return table
       ? [

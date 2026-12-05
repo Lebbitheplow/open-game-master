@@ -2,7 +2,8 @@
 
 import { Check, Loader2, RefreshCw, X, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { registerOutput, releaseOutput } from "@/lib/audio-devices";
+import { playSampleClip, sampleFailureText, type SampleClip } from "@/lib/sample-clip";
+import type { SampleFailure } from "@/lib/sample-clip-logic";
 import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
 import { honoursNegative } from "@/lib/image-models/workflow";
 import { ui } from "@/lib/ui";
@@ -429,12 +430,15 @@ function NarrationTest({ body }: { body: Record<string, string> }) {
   const t = useT();
   const [testing, setTesting] = useState(false);
   const [result, setResult] = useState<TestResult | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [playback, setPlayback] = useState<SampleFailure | null>(null);
+  const sampleRef = useRef<SampleClip | null>(null);
 
   async function test() {
     setTesting(true);
     setResult(null);
-    audioRef.current?.pause();
+    setPlayback(null);
+    sampleRef.current?.stop();
+    sampleRef.current = null;
     try {
       const response = await fetch("/api/admin/tts-test", {
         method: "POST",
@@ -442,14 +446,12 @@ function NarrationTest({ body }: { body: Record<string, string> }) {
         body: JSON.stringify(body),
       });
       const data = (await response.json().catch(() => null)) as TestResult | null;
-      setResult(data ?? { ok: false, error: t("The test request failed without an answer.") });
       if (data?.ok && data.audio) {
-        if (audioRef.current) releaseOutput(audioRef.current);
-        const audio = registerOutput(new Audio(data.audio));
-        audioRef.current = audio;
-        audio.onended = () => releaseOutput(audio);
-        void audio.play().catch(() => {});
+        const played = await playSampleClip(data.audio);
+        sampleRef.current = played.clip;
+        setPlayback(played.failure);
       }
+      setResult(data ?? { ok: false, error: t("The test request failed without an answer.") });
     } catch {
       setResult({ ok: false, error: t("Could not reach this server.") });
     } finally {
@@ -466,7 +468,13 @@ function NarrationTest({ body }: { body: Record<string, string> }) {
         <p role="status" className="live-in flex items-center gap-1 text-sm text-emerald-400">
           <Check className="tick-in size-4" /> {t("Spoken by {model} in the voice {voice}.", { model: result.model ?? "", voice: result.voice ?? "" })}
         </p>
-      ) : result ? (
+      ) : null}
+      {result?.ok && playback ? (
+        <p role="alert" className="motion-shake flex items-start gap-1 text-sm text-red-400" data-sample-unheard>
+          <X className="mt-0.5 size-4 shrink-0" /> {sampleFailureText(t, playback)}
+        </p>
+      ) : null}
+      {result && !result.ok ? (
         <p role="alert" className="motion-shake flex items-start gap-1 text-sm text-red-400">
           <X className="mt-0.5 size-4 shrink-0" /> {result.error || t("The speech server did not answer.")}
         </p>

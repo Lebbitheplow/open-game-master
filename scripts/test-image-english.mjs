@@ -237,7 +237,9 @@ const IMAGE_CALLS = {
   "src/lib/dm/world-ai.ts": { story: 1, fixed: 0 },
   // A companion's and an NPC's portrait; a library character's has no
   // campaign, so no table language.
-  "src/lib/portrait.ts": { story: 2, fixed: 1 },
+  // A library hero is story text too: rewritten when painted for a table
+  // (issue 1237), which is the one place a table language is known.
+  "src/lib/portrait.ts": { story: 3, fixed: 0 },
   // The agent program's test picture: a fixed English prompt.
   "src/lib/harness/picture-test.ts": { story: 0, fixed: 1 },
 };

@@ -2,7 +2,7 @@ import { gearDefFor, gearDefOfRow, gearRidersActive } from "@/lib/srd/magic-gear
 import { isDwarf, speciesRulesFor, type SpeciesRules } from "@/lib/srd/race-id";
 import { textKey } from "@/lib/language/text-logic";
 import { pluralForms } from "@/lib/srd/name-forms";
-import { magicItemBonus, rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
+import { isWorkshopRow, magicItemBonus, rowName, withoutBonus, type RowItem } from "@/lib/srd/item-row";
 import { armorSpellings as around, SRD_ARMOR, type SrdArmor } from "@/lib/srd/armor-table";
 import { packBaseOf } from "@/lib/srd/pack-bases";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -55,7 +55,11 @@ export function armorNamed(term: string): SrdArmor | null {
 
 // The armor a carried item's row is by name (src/lib/srd/item-row.ts), or
 // the one a pack row of another document is built on (pack-bases.ts).
+// A workshop entry is the suit its own block says (item-row.ts isWorkshopRow).
 export function rowArmor(item: RowItem): SrdArmor | null {
+  if (isWorkshopRow(item)) {
+    return null;
+  }
   return armorNamed(rowName(item)) ?? armorNamed(packBaseOf(item) ?? "");
 }
 

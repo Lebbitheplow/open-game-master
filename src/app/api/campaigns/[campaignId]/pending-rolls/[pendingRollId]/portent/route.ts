@@ -12,6 +12,7 @@ import { landedBody, landPendingRoll } from "@/lib/dm/pending-roll-land";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { publishPersisted } from "@/lib/events";
 import { requestT } from "@/lib/request-locale";
+import { playerIdOf } from "@/lib/lent-character-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -61,7 +62,9 @@ export async function POST(
     return Response.json({ error: t("Portent can be used here on an ability check or a saving throw.") }, { status: 409 });
   }
   const sheet = pending.characterId ? getSheetById(pending.characterId) : null;
-  if (!sheet || sheet.userId !== context.user.id) {
+  // Whoever plays the character now: a stand-in for its own player (issue
+  // 997) is asked for its rolls, and plays its Portent on them.
+  if (!sheet || playerIdOf(sheet) !== context.user.id) {
     return Response.json({ error: t("Only the character's own player uses their Portent.") }, { status: 403 });
   }
   const { value } = parsed.data;

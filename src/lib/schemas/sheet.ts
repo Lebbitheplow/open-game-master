@@ -534,7 +534,8 @@ export const createSheetSchema = z.object({
   // Optional rather than defaulted: a sheet written before the field (a
   // pregen, a library blob, a file) simply has none, which is blank.
   attraction: attractionSchema.optional(),
-  // Free-text physical description; feeds the auto-generated portrait.
+  // Free-text physical description; feeds the auto-generated portrait and,
+  // on the campaign sheet, the GM (src/lib/dm/prompt.ts describeSheet).
   appearance: z.string().trim().max(500).default(""),
   abilities: abilityScoresSchema,
   maxHp: z.number().int().min(1).max(500),
@@ -999,6 +1000,11 @@ export type CharacterSheet = {
   backstory: string;
   // Trait, ideal, bond and flaw (personaSchema); absent when none was given.
   persona?: Persona;
+  // How they look, the builder's Appearance field (createSheetSchema), copied
+  // at the seat: the GM reads it beside the backstory (issue 1238), and the
+  // portrait is painted from it. Optional only for test doubles, every
+  // stored sheet reads one.
+  appearance?: string;
   // The player's hopes for this story (createSheetSchema). Blanked like the
   // notes for anyone but the owner and a DM seat; optional only for test
   // doubles, every stored sheet reads one.
@@ -1012,6 +1018,10 @@ export type CharacterSheet = {
   // the DM plays them (src/lib/dm/companion-command.ts). Out of fights the
   // DM always does.
   commandedBy?: string | null;
+  // The player standing in for this character's own player for a while
+  // (issue 997, src/lib/lent-character-logic.ts); null or absent: its own player.
+  // The play moves, the sheet does not: userId stays the owner.
+  playedBy?: string | null;
   // Personality/voice brief the DM roleplays the companion from.
   personality: string;
   // The cards its player keeps in the visible Hand, in order (issue 231,

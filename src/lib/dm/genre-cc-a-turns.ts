@@ -14,6 +14,7 @@
 //     off a creature no longer near one or once the swarm is gone.
 //
 // The swarm's squares are the area the Rat Tide laid (zones-genre-cc-a.ts).
+import { dieParts, dieSaid, featureUsed, foeTarget, sheetTarget } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef, listStandings } from "@/lib/db/battle-maps";
 import { getEnemy, listEnemies, patchEnemyConditions, type Encounter } from "@/lib/db/encounters";
@@ -21,7 +22,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { regainHitPoints } from "@/lib/dm/regain";
-import { castersDamage, rollCard } from "@/lib/dm/roll-card";
+import { castersWordedDamage, wordedCard } from "@/lib/dm/roll-card";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { liveZones } from "@/lib/dm/zone-store";
 import { chebyshev } from "@/lib/battlemap/types";
@@ -68,7 +69,7 @@ function crownBites(campaign: Campaign, encounter: Encounter, ids: string[]): st
       continue;
     }
     const lord = getSheetById(String(((enemy.conditionMeta ?? {}) as ConditionMetaMap)[held]?.source ?? ""));
-    const amount = castersDamage(campaign, null, lord, `The Crown Descends: ${enemy.displayName}`, "The Crown Descends", enemy.displayName, { dice: "1d6", type: "piercing" }).total;
+    const amount = castersWordedDamage(campaign, null, lord, dieParts(dieSaid("onto", { from: featureUsed("The Crown Descends") }), null, [foeTarget(enemy)]), "The Crown Descends", { dice: "1d6", type: "piercing" }).total;
     lines.push(hurtEnemy(campaign, encounter, enemy, amount, "piercing", "The Crown Descends", true));
   }
   return lines;
@@ -88,7 +89,7 @@ function gardenHeals(campaign: Campaign, board: Board, ids: string[]): string[] 
       continue;
     }
     const knight = getSheetById(garden.casterId);
-    const amount = rollCard(campaign, null, knight?.id ?? null, "custom", `Garden of Grief: ${sheet.name}'s hit points regained`, "1d6", null).total;
+    const amount = wordedCard(campaign, null, knight?.id ?? null, "custom", dieParts(dieSaid("owner_regained", { from: featureUsed("Garden of Grief"), of: sheetTarget(sheet) })), "1d6", null).total;
     const given = regainHitPoints(campaign, null, sheet, amount, "Garden of Grief");
     if (given > 0) {
       lines.push(`Garden of Grief: ${sheet.name} regains ${given} hit points among the black roses.`);

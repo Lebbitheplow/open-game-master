@@ -36,7 +36,7 @@ await test("V01: the party panel says a familiar in its pocket dimension is away
   assert.equal(away.ok, true, away.error);
   assert.equal(typeof sheetState.petAwayNote, "function", "the panel has no word for a pocketed familiar");
   assert.match(sheetState.petAwayNote(hoot()) ?? "", /pocket dimension/);
-  assert.match(describeSheet(world.sheet(mage.id), "a player", false), /Hoot \(owl familiar\): in its pocket dimension/i);
+  assert.match(describeSheet(world.sheet(mage.id), "a player"), /Hoot \(owl familiar\): in its pocket dimension/i);
 });
 
 // V02. SRD 5.1, Hit Points: "A creature can't regain more hit points than its
@@ -100,7 +100,7 @@ await test("V04: GAME STATE, the party panel and the sheet give a character the 
   assert.equal(shaped.ok, true, shaped.error);
   world.patch(druid.id, { conditions: ["barkskin"] });
   assert.equal(acWithEffects(world.campaignId, world.sheet(druid.id)), 16, "the staging: a Barkskinned wolf is AC 16");
-  const told = describeSheet(world.sheet(druid.id), "a player", false);
+  const told = describeSheet(world.sheet(druid.id), "a player");
   assert.match(told, /\| AC 16 \|/, `the hero line: ${told.split("\n")[1]}`);
   assert.match(told, /beast HP, AC 16\b/, "the beast line");
   assert.equal(sheetState.acView?.(world.sheet(druid.id)).ac, 16, "the party panel and the sheet");
@@ -110,7 +110,7 @@ await test("V04: GAME STATE, the party panel and the sheet give a character the 
   assert.equal(cursed.ok, true, cursed.error);
   const engine = acWithEffects(world.campaignId, world.sheet(fighter.id));
   assert.equal(engine, world.sheet(fighter.id).ac - 2, "the staging: the curse lowers the AC attacks meet");
-  assert.match(describeSheet(world.sheet(fighter.id), "a player", false), new RegExp(`\\| AC ${engine} \\|`));
+  assert.match(describeSheet(world.sheet(fighter.id), "a player"), new RegExp(`\\| AC ${engine} \\|`));
 });
 
 // V05. SRD 5.1, Slow: "it can't use reactions", "On its turn, it can use
@@ -212,7 +212,7 @@ await test("V08: GAME STATE names the spell a hero with no spellcasting block is
   const hero = world.addHero({ class: "fighter", level: 5, race: "tiefling", maxHp: 44, proficiencies: { ...TRAINED } });
   world.patch(hero.id, { concentratingOn: "Darkness" });
   assert.equal(world.sheet(hero.id).spellcasting ?? null, null, "the staging: no spellcasting block");
-  const told = describeSheet(world.sheet(hero.id), "a player", false);
+  const told = describeSheet(world.sheet(hero.id), "a player");
   assert.match(told, /Concentrating on: Darkness/, told.split("\n").filter((line) => /spell|Spell/.test(line)).join(" / "));
 });
 

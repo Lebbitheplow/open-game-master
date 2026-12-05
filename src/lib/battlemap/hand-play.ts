@@ -221,14 +221,14 @@ export function costLabel(cost: HandCost, t: T = enT): string {
 }
 
 // The save ability as the reader's abbreviation: the card carries the engine's
-// own (SAVE_LABEL's "WIS"); the workshop's saveAbbr keys give the reader's
-// print ("SAG"), English riding as it was spelled.
+// own (SAVE_LABEL's "WIS"), which is itself the catalogs' key for the
+// reader's print ("SAG"). The dotted saveAbbr id this used to look up had no
+// entry in any catalog, so every reader got the English (issue 1232). A code
+// that is not one of the six keeps the card's own spelling.
+const SAVE_CODES: Record<string, string> = { str: "STR", dex: "DEX", con: "CON", int: "INT", wis: "WIS", cha: "CHA" };
 function saveAbbr(ability: string, t: T): string {
-  const key = `workshop.bestiary.stats.saveAbbr.${ability.trim().toLowerCase()}`;
-  const word = t(key);
-  // translate() renders an unknown key as itself: a code the table does not
-  // carry keeps the card's own abbreviation.
-  return word === key ? ability : word;
+  const code = SAVE_CODES[ability.trim().toLowerCase()];
+  return code ? t(code) : ability;
 }
 
 function mean(expression: string): string | null {
@@ -426,6 +426,9 @@ export function composeSentence(
       case "hand":
         return `I hand my ${item} to ${who || "my ally"}.`;
       case "use":
+        if (card.id === "gear:consume") {
+          return aim && aim.kind !== "self" ? `I use my ${item} on ${who}.` : `I use my ${item}.`;
+        }
         return aim && aim.kind !== "self" ? `I give ${who} my ${item} to drink.` : `I drink my ${item}.`;
     }
   }
@@ -573,6 +576,9 @@ export function composeDisplaySentence(
       case "hand":
         return t("I hand my {item} to {who}.", { item, who: who || t("my ally") });
       case "use":
+        if (card.id === "gear:consume") {
+          return aim && aim.kind !== "self" ? t("I use my {item} on {who}.", { who, item }) : t("I use my {item}.", { item });
+        }
         return aim && aim.kind !== "self" ? t("I give {who} my {item} to drink.", { who, item }) : t("I drink my {item}.", { item });
     }
   }

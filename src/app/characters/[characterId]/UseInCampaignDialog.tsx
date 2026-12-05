@@ -12,6 +12,7 @@ import { navigateTo } from "@/lib/navigation";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import { LoadingBlock } from "@/components/PageSkeleton";
+import { characterViewHref } from "@/app/campaigns/[campaignId]/character-view-logic";
 
 // The detail page's one primary action (docs/visual-overhaul-plan.md 8c.2):
 // take this library character to a table. It lists the campaigns the player
@@ -30,7 +31,8 @@ type CampaignRow = {
   status?: string;
   kind?: string;
   isWorkshop?: boolean;
-  // The level every character plays at on this table.
+  // The level the table began at, and every seat's level in its lobby. A
+  // table in play seats a hero at the level its door says (joinLevels below).
   startingLevel?: number;
 };
 
@@ -78,6 +80,30 @@ export function UseInCampaignDialog({
     };
   }, [reloads, settle, t]);
 
+  // The level a hero joins a table in play at is its door's to say (GET
+  // /sheet joinLevel, src/lib/characters/hero-door.ts): the party's once it
+  // has passed the start, or the level a fallen hero of theirs reached. The
+  // list only carries the start, so each table in play is asked; until it
+  // answers, and from a host that does not say, the row reads the start.
+  const [joinLevels, setJoinLevels] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (companion || !campaigns) return;
+    let cancelled = false;
+    for (const row of campaigns.filter((entry) => entry.status === "active")) {
+      fetch(`/api/campaigns/${row.id}/sheet`, { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (!cancelled && typeof data?.joinLevel === "number") {
+            setJoinLevels((current) => ({ ...current, [row.id]: data.joinLevel }));
+          }
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [campaigns, companion]);
+
   async function seat(campaign: CampaignRow) {
     setBusyId(campaign.id);
     setError(null);
@@ -116,7 +142,7 @@ export function UseInCampaignDialog({
       width="w-[min(92vw,30rem)]"
     >
       <p className="mb-3 text-xs leading-5 text-stone-400">
-        {companion ? t("The table gets its own copy of the sheet as a party companion the GM plays, at the party's level. Only whoever runs the story can bring one in, and only where the table allows companions. Your library keeps this one as it is.") : t("The table gets its own copy of the sheet, adapted to its starting level. Your library keeps this one as it is.")}
+        {companion ? t("The table gets its own copy of the sheet as a party companion the GM plays, at the party's level. Only whoever runs the story can bring one in, and only where the table allows companions. Your library keeps this one as it is.") : t("The table gets its own copy of the sheet, adapted to the level it plays at. Your library keeps this one as it is.")}
       </p>
       {campaigns === null && loadError ? (
         <LoadFailed error={loadError} onRetry={() => setReloads((current) => current + 1)} />
@@ -138,6 +164,7 @@ export function UseInCampaignDialog({
         <ul className="stagger space-y-2">
           {campaigns.map((campaign) => {
             const seated = seatedIn.includes(campaign.id);
+            const playsAt = campaign.id in joinLevels ? joinLevels[campaign.id] : campaign.startingLevel;
             return (
               <li key={campaign.id} className="plate-row">
                 <GameIcon icon={{ kind: "glyph", key: "tab-campaigns" }} size="size-8" />
@@ -145,15 +172,15 @@ export function UseInCampaignDialog({
                   <span className="block truncate font-display text-sm tracking-wide text-amber-100">{campaign.title}</span>
                   <span className="block text-[11px] text-stone-500">
                     {seated ? t("Already at this table") : campaign.status === "lobby" ? t("In the lobby") : t("In play", { context: "characters.use.inPlay" })}
-                    {campaign.startingLevel ? t(" · plays at level {level}", { level: campaign.startingLevel }) : ""}
+                    {playsAt ? t(" · plays at level {level}", { level: playsAt }) : ""}
                   </span>
                   {!seated &&
                   characterLevel !== undefined &&
-                  campaign.startingLevel &&
-                  campaign.startingLevel !== characterLevel ? (
+                  playsAt &&
+                  playsAt !== characterLevel ? (
                     <span className="block text-[11px] text-amber-300">
-                      {t("{name} joins as level {level}, not {own}:", { name: characterName, level: campaign.startingLevel, own: characterLevel })}
-                      {campaign.startingLevel < characterLevel
+                      {t("{name} joins as level {level}, not {own}:", { name: characterName, level: playsAt, own: characterLevel })}
+                      {playsAt < characterLevel
                         ? t(" hit points, slots, improvements and spells above that level are left behind.")
                         : t(" the sheet is raised to that level; choose the extra spells from the sheet.")}
                     </span>
@@ -172,7 +199,7 @@ export function UseInCampaignDialog({
                   <p role="alert" className="motion-shake w-full text-xs text-red-400">
                     {error.text}{" "}
                     {error.taken ? (
-                      <Link href={`/campaigns/${campaign.id}/character?mode=replace`} className="text-amber-200 underline underline-offset-2">
+                      <Link href={characterViewHref(campaign.id, { mode: "replace" })} className="text-amber-200 underline underline-offset-2">
                         {t("Swap characters in its lobby")}
                       </Link>
                     ) : null}

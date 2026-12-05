@@ -9,7 +9,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { describeNpc, draftFrom } from "@/lib/npcs/forge";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
 
 // The cast, two ways. CastChips is the DM console's compact row of names,
@@ -121,11 +121,7 @@ function wants(npc: Npc): string {
 }
 
 function matches(npc: Npc, query: string): boolean {
-  const needle = textKey(query);
-  if (!needle) {
-    return true;
-  }
-  return [npc.name, ...npc.aliases].some((name) => textKey(name).includes(needle));
+  return nameSearch(query)(npc.name, ...npc.aliases) !== null;
 }
 
 export function CastRows({ npcs, onOpen, factionNames }: Omit<ListProps, "selectedId">) {

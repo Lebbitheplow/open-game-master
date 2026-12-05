@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
 import { register } from "node:module";
 
 register("./lib/register-routes.mjs", import.meta.url);
@@ -8,17 +9,19 @@ const { translate, translatePlural, catalogInstalled } = await import("../src/li
 
 // 0. A catalog is installed, never imported by the translator: imported, its
 // 1 MB rode in every page's first load (scripts/bundle-budget.json). Until it
-// is in, French and Spanish read English; the server's modules install them,
-// a browser fetches each as its own chunk.
+// is in, French, Spanish and German read English; the server's modules install
+// them, a browser fetches each as its own chunk.
 assert.equal(catalogInstalled("fr"), false);
 assert.equal(catalogInstalled("es"), false);
+assert.equal(catalogInstalled("de"), false);
 assert.equal(translate("fr", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("es", "Loading…"), "Loading…", "no catalog yet: the English source");
+assert.equal(translate("de", "Loading…"), "Loading…", "no catalog yet: the English source");
 for (const file of ["../src/lib/i18n/translate.ts", "../src/lib/messages-logic.ts", "../src/lib/locale.tsx"]) {
   const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
-  assert.doesNotMatch(source, /^import[^;]*(?:fr|es)\.json/m, `${file} imports a catalog into every page`);
+  assert.doesNotMatch(source, /^import[^;]*(?:fr|es|de)\.json/m, `${file} imports a catalog into every page`);
 }
-for (const locale of ["fr", "es"]) {
+for (const locale of ["fr", "es", "de"]) {
   assert.ok(fs.readFileSync(new URL("../src/lib/i18n/catalog-loader.ts", import.meta.url), "utf8").includes(`import("./${locale}.json")`), `the browser fetches the ${locale} catalog on demand`);
   for (const file of ["../src/lib/request-locale.ts", "../src/app/layout.tsx", "../src/instrumentation.ts"]) {
     assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(`i18n/${locale}-catalog`), `${file} installs the ${locale} catalog on the server`);
@@ -29,15 +32,19 @@ assert.equal(catalogInstalled("fr"), true);
 assert.equal(catalogInstalled("es"), false, "one language's catalog is not another's");
 await import("../src/lib/i18n/es-catalog.ts");
 assert.equal(catalogInstalled("es"), true);
+assert.equal(catalogInstalled("de"), false);
+await import("../src/lib/i18n/de-catalog.ts");
+assert.equal(catalogInstalled("de"), true);
 const { localeFromAcceptLanguage, localeOfServerLanguage, localeOfTableLanguage, resolveLocale, resolveRequestLocale } = await import("../src/lib/i18n/locale.ts");
 const { localeTag } = await import("../src/lib/messages-logic.ts");
 const frCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8"));
 const esCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8"));
+const deCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8"));
 
 // JSON.parse keeps the last of two equal keys without a word, so a key that
 // two branches each add merges cleanly and one translation silently wins.
 // Walk the text itself: within each object every key is said once.
-for (const file of ["fr.json", "es.json"]) {
+for (const file of ["fr.json", "es.json", "de.json"]) {
   const text = fs.readFileSync(new URL(`../src/lib/i18n/${file}`, import.meta.url), "utf8");
   const seen = [new Set()];
   const repeated = [];
@@ -55,6 +62,40 @@ for (const file of ["fr.json", "es.json"]) {
   assert.deepEqual(repeated, [], `${file} says each key once within its object`);
 }
 
+// The catalogs are keyed by the English, and translate() shows a key it has
+// no entry for as it is. So a dotted id handed to a translator
+// ("builder.lineage.choices.language_one") is what every reader sees, in
+// every language (issue 1232: the lineage choices, the spell-shortage line,
+// a roll table's coverage, the region map's brushes and sizes, the home
+// badge). A dotted id belongs only in a `context`. Walk the source: no
+// translator is handed one, and no id is built to be handed one.
+{
+  const sources = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) sources.push(full);
+    }
+  };
+  walk(path.join(import.meta.dirname, "..", "src"));
+  const handed = /\b(?:t|tr|say|translate)\(\s*["'`][a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]/;
+  const built = /(context:\s*)?`([a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]*)\$\{/g;
+  const found = [];
+  for (const file of sources) {
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, index) => {
+      if (/^\s*(\/\/|\*)/.test(line)) return;
+      if (handed.test(line)) found.push(`${file}:${index + 1}`);
+      for (const match of line.matchAll(built)) {
+        // A context is meant to be a dotted id; a storage key is no message.
+        if (!match[1] && !match[2].startsWith("odm.")) found.push(`${file}:${index + 1}`);
+      }
+    });
+  }
+  assert.deepEqual(found, [], "a dotted id is handed to a translator as its key");
+}
+
 // 1. English returns the source string verbatim with interpolation
 assert.equal(translate("en", "Loading…"), "Loading…");
 assert.equal(translate("en", "Level {level}", { level: 5 }), "Level 5");
@@ -67,6 +108,11 @@ assert.equal(translate("es", "Loading…"), "Cargando…");
 assert.equal(translate("es", "Cancel"), "Cancelar");
 assert.equal(translate("es", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
 assert.equal(translate("es", "Level {level}", { level: 5 }), "Nivel 5");
+// German too, from de.json.
+assert.equal(translate("de", "Loading…"), "Wird geladen…");
+assert.equal(translate("de", "Cancel"), "Abbrechen");
+assert.equal(translate("de", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
+assert.equal(translate("de", "Level {level}", { level: 5 }), "Stufe 5");
 
 // 3. Context disambiguation resolves collisions cleanly
 assert.equal(translate("fr", "On"), "Activé");
@@ -81,26 +127,41 @@ assert.equal(translatePlural("fr", "{count} day", "{count} days", { count: 2 }),
 assert.equal(translatePlural("es", "{count} day", "{count} days", { count: 0 }), "0 días");
 assert.equal(translatePlural("es", "{count} day", "{count} days", { count: 1 }), "1 día");
 assert.equal(translatePlural("es", "{count} day", "{count} days", { count: 2 }), "2 días");
+// German as well.
+assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 0 }), "0 Tage");
+assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 1 }), "1 Tag");
+assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 2 }), "2 Tage");
 
 // 5. Server-side locale resolution priority: saved > cookie > Accept-Language > en
 assert.equal(resolveLocale({ savedLocale: "fr", cookieHeader: "odm_locale=en", acceptLanguage: "en-US" }), "fr");
 assert.equal(resolveLocale({ cookieHeader: "foo=1; odm_locale=fr", acceptLanguage: "en-US" }), "fr");
 assert.equal(resolveLocale({ acceptLanguage: "fr-CA,fr;q=0.9,en;q=0.8" }), "fr");
-assert.equal(localeFromAcceptLanguage("de-DE,it;q=0.8"), "en");
+assert.equal(localeFromAcceptLanguage("it-IT,pt;q=0.8"), "en");
 // Spanish is found the same ways: the reader's choice, the cookie, a Spanish
 // server, the browser's languages (whatever the country).
 assert.equal(resolveLocale({ savedLocale: "es", cookieHeader: "odm_locale=fr", acceptLanguage: "en-US" }), "es");
 assert.equal(resolveLocale({ cookieHeader: "odm_locale=es", acceptLanguage: "en-US" }), "es");
 assert.equal(resolveLocale({ acceptLanguage: "es-419,es;q=0.9,en;q=0.8" }), "es");
-assert.equal(localeFromAcceptLanguage("de-DE,es;q=0.8"), "es");
+assert.equal(localeFromAcceptLanguage("it-IT,es;q=0.8"), "es");
 assert.equal(localeFromAcceptLanguage("es-AR"), "es");
 assert.equal(localeOfServerLanguage("spanish"), "es");
 assert.equal(resolveLocale({ serverLocale: localeOfServerLanguage("spanish"), acceptLanguage: "en-US" }), "es");
 assert.equal(resolveLocale({ cookieHeader: "odm_locale=en", serverLocale: "es", acceptLanguage: "es-ES" }), "en");
 assert.equal(localeOfTableLanguage("spanish"), "es");
 assert.equal(localeOfTableLanguage("french"), "fr");
-assert.equal(localeOfTableLanguage("german"), "en", "a table language the menus do not have reads English");
+assert.equal(localeOfTableLanguage("italian"), "en", "a table language the menus do not have reads English");
 assert.equal(localeTag("es"), "es");
+// German the same ways, whatever the country (Germany, Austria,
+// Switzerland).
+assert.equal(resolveLocale({ savedLocale: "de", cookieHeader: "odm_locale=fr", acceptLanguage: "en-US" }), "de");
+assert.equal(resolveLocale({ cookieHeader: "odm_locale=de", acceptLanguage: "en-US" }), "de");
+assert.equal(resolveLocale({ acceptLanguage: "de-AT,de;q=0.9,en;q=0.8" }), "de");
+assert.equal(localeFromAcceptLanguage("de-CH"), "de");
+assert.equal(localeFromAcceptLanguage("it-IT,de;q=0.8,es;q=0.5"), "de");
+assert.equal(localeOfServerLanguage("german"), "de");
+assert.equal(resolveLocale({ serverLocale: localeOfServerLanguage("german"), acceptLanguage: "en-US" }), "de");
+assert.equal(localeOfTableLanguage("german"), "de");
+assert.equal(localeTag("de"), "de");
 assert.equal(localeTag("fr"), "fr-FR");
 // A French server opens in French for a reader who chose nothing; their own
 // choice still wins, and an English server (every server's default) leaves
@@ -131,7 +192,7 @@ const varsOf = (s) =>
     .map((m) => m[1])
     .filter((v) => v !== "article")
     .sort();
-for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog]]) {
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog]]) {
   for (const [en, said] of Object.entries(catalog.messages)) {
     assert.deepEqual(varsOf(said), varsOf(en), `${name}: placeholder mismatch in messages for: ${en}`);
   }
@@ -148,17 +209,20 @@ for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog]]) 
   }
 }
 
-// 7. The Spanish catalog is the French one's twin: the two are filled from the
-// same English strings, so a string one carries and the other does not is a
-// screen that reads half in English. (A new English string lands in neither
-// until its translation is added, and reads English meanwhile.)
-for (const part of ["messages", "plurals"]) {
-  const missing = Object.keys(frCatalog[part]).filter((key) => !Object.hasOwn(esCatalog[part], key));
-  assert.deepEqual(missing.slice(0, 5), [], `es.json lacks ${missing.length} ${part} that fr.json carries`);
-}
-for (const [en, ctxMap] of Object.entries(frCatalog.contexts)) {
-  for (const ctx of Object.keys(ctxMap)) {
-    assert.ok(esCatalog.contexts[en]?.[ctx] !== undefined, `es.json lacks the ${ctx} sense of: ${en}`);
+// 7. The Spanish and German catalogs are the French one's twins: all are
+// filled from the same English strings, so a string one carries and another
+// does not is a screen that reads half in English. (A new English string
+// lands in none until its translation is added, and reads English
+// meanwhile.)
+for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog]]) {
+  for (const part of ["messages", "plurals"]) {
+    const missing = Object.keys(frCatalog[part]).filter((key) => !Object.hasOwn(catalog[part], key));
+    assert.deepEqual(missing.slice(0, 5), [], `${name} lacks ${missing.length} ${part} that fr.json carries`);
+  }
+  for (const [en, ctxMap] of Object.entries(frCatalog.contexts)) {
+    for (const ctx of Object.keys(ctxMap)) {
+      assert.ok(catalog.contexts[en]?.[ctx] !== undefined, `${name} lacks the ${ctx} sense of: ${en}`);
+    }
   }
 }
 // A word English spells one way and the game means two: the button saves,
@@ -169,10 +233,15 @@ assert.equal(translate("es", "Cover"), "Portada", "a campaign's cover");
 assert.equal(translate("es", "Cover", { context: "rulebook.quick" }), "Cobertura", "cover from an arrow");
 assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Couverture", "French says both with one word");
 assert.equal(translate("es", "Conditions"), "Estados", "the official word, as the Spanish book's appendix has it");
+assert.equal(translate("de", "Save"), "Speichern");
+assert.equal(translate("de", "Save", { context: "workshop.bestiary.attack.save" }), "Rettungswurf");
+assert.equal(translate("de", "Conditions"), "Zustände", "the official word of the German print");
 // No em dash where the English has none (the house style; scripts and copy
 // alike).
-for (const [en, said] of Object.entries(esCatalog.messages)) {
-  assert.ok(en.includes("\u2014") || !said.includes("\u2014"), `es.json adds an em dash to: ${en}`);
+for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog]]) {
+  for (const [en, said] of Object.entries(catalog.messages)) {
+    assert.ok(en.includes("\u2014") || !said.includes("\u2014"), `${name} adds an em dash to: ${en}`);
+  }
 }
 
 console.log("test-i18n-gettext: all assertions and catalog placeholder checks passed");

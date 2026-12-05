@@ -41,10 +41,21 @@ export const OVERWORLD_BRUSHES = [
 ] as const;
 export type OverworldBrush = (typeof OVERWORLD_BRUSHES)[number];
 
-// Written for a person looking at a map, not for the tile alphabet: the
-// message key per brush, read in the interface's language at render.
-export function brushLabelKey(brush: OverworldBrush): string {
-  return `overworld.brush.${brush}`;
+// Written for a person looking at a map, not for the tile alphabet, and read
+// in the interface's language at render. The catalogs are keyed by the
+// English word; the dotted id this used to hand t had no entry and was
+// painted on the palette as it was written (issue 1232).
+const BRUSH_WORDS: Record<OverworldBrush, string> = {
+  water: "Water",
+  plains: "Plains",
+  forest: "Forest",
+  hills: "Hills",
+  mountains: "Mountains",
+  swamp: "Swamp",
+};
+
+export function brushLabel(t: T, brush: OverworldBrush): string {
+  return t(BRUSH_WORDS[brush], { context: `overworld.brush.${brush}` });
 }
 
 // Exported so a palette can colour each brush with the same swatch the map

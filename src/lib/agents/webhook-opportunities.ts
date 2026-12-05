@@ -1,4 +1,5 @@
 import type { Floor } from "@/lib/db/campaigns";
+import { spotlightAnsweredBy, spotlightNames } from "@/lib/dm/spotlight-logic";
 
 export type PlayerOpportunity = {
   type: "turn_started" | "roll_requested" | "response_requested" | "level_up_available" | "offer_received" | "whisper_received";
@@ -88,7 +89,11 @@ function tableOpportunities(s: OpportunityState): PlayerOpportunity[] {
     }];
   }
   if (s.floor.mode === "spotlight") {
-    return s.floor.userIds.includes(s.userId) && !s.floor.respondedUserIds.includes(s.userId)
+    // Under "All active" the spotlight names heroes (issue 1185): a link on
+    // a sibling it does not name is not asked, and one already answered as
+    // that hero is not asked again.
+    const seat = { id: s.characterId, userId: s.userId };
+    return spotlightNames(s.floor, seat) && !spotlightAnsweredBy(s.floor, seat)
       ? [{ type: "response_requested", opportunityId: `spotlight:${s.floorSeq}`, characterId: s.characterId }]
       : [];
   }

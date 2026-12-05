@@ -208,4 +208,61 @@ await test("The lead cannot cue a fight the storyteller would only hold.", async
   world.close();
 });
 
+await test("A prepared fight's reinforcement waves are costed as add_enemies will cost them: a name nobody knows, more than eight standing, past the ceiling.", async () => {
+  const { world } = await table();
+  const wave = (round, enemies) => ({ trigger: { kind: "round", round }, actions: [{ kind: "reinforce", enemies, at: "any" }] });
+  const events = [
+    wave(2, [{ monster: "Nobody Real", count: 1 }]),
+    wave(3, [{ monster: "goblin", count: 7 }]),
+    wave(4, [{ monster: "ogre", count: 1 }]),
+    wave(5, [{ monster: "goblin", count: 1 }]),
+  ];
+  // Two goblins and the wave: nine standing is past the eight a fight takes;
+  // an ogre beside them is 550 XP of three at x2.5, 1375 against 500; one
+  // more goblin is 150 at x2.5, 375, and arrives.
+  const readout = templateDifficulty(world.campaign(), [{ monster: "goblin", count: 2 }], { events });
+  assert.deepEqual(readout.arrivals.map((problem) => [problem.event, problem.kind]), [[1, "unknown"], [2, "tooMany"], [3, "tooDeadly"]]);
+  assert.equal(readout.arrivals[0].name, "Nobody Real");
+  assert.equal(readout.arrivals[1].count, 9);
+  assert.equal(readout.arrivals[2].ceiling, readout.ceiling);
+  world.close();
+});
+
+await test("A wave that comes when a creature falls is costed without that creature, not the one at its place in a list where mounts follow their riders.", async () => {
+  const { world } = await table();
+  // Slot 0 is the goblin on its wolf, slot 1 the ogre. The ogre falls and a
+  // goblin comes: a goblin, its wolf and the newcomer, 150 XP of three at
+  // x2.5, 375 against 500. Taken out at index 1, the wolf went instead, and
+  // the ogre's 450 made the wave read 1375, past the ceiling.
+  const events = [{ trigger: { kind: "falls", slot: 1 }, actions: [{ kind: "reinforce", enemies: [{ monster: "goblin", count: 1 }], at: "any" }] }];
+  const readout = templateDifficulty(world.campaign(), [{ monster: "goblin riding wolf", count: 1 }, { monster: "ogre", count: 1 }], { events });
+  assert.equal(readout.unknownMonster, null);
+  assert.deepEqual(readout.arrivals, [], JSON.stringify(readout.arrivals));
+  world.close();
+});
+
+await test("A prepared fight's roster takes the shorthand Start a fight takes: a reskin's name, an invented foe's challenge rating.", async () => {
+  const { world } = await table();
+  const fight = prepare(world, "Toll road", [{ monster: "bandit as Toll Raider", count: 1 }, { monster: "Sludge Wraith cr 1/4", count: 1 }]);
+  const readout = templateDifficulty(world.campaign(), fight.enemies);
+  assert.equal(readout.unknownMonster, null, "the readout took the shorthand for a monster's name");
+  const out = await call(world, "run_prepared_encounter", { name: "Toll road" });
+  assert.equal(out.error, undefined, JSON.stringify(out));
+  assert.deepEqual(world.enemies().map((enemy) => enemy.displayName).sort(), ["Sludge Wraith", "Toll Raider"]);
+  world.close();
+});
+
+await test("A prepared fight whose every creature starts hidden opens as their ambush, unless the door says who is caught off guard.", async () => {
+  const { preparedOpening } = await import("../src/lib/dm/fight-opening.ts");
+  const { world } = await table();
+  const fight = prepare(world, "Reed bed", [{ monster: "goblin", count: 2 }], false);
+  const all = { ...fight, extras: { ...fight.extras, hidden: [0, 1] } };
+  assert.equal(preparedOpening(all, all.enemies, {}).args.ambush, "enemies", "every goblin hidden and nobody lay in wait");
+  assert.equal(preparedOpening(all, all.enemies, { surprised: "none" }).args.ambush, undefined, "the door's word was overridden");
+  assert.equal(preparedOpening(all, all.enemies, { ambush: "party" }).args.ambush, "party");
+  const one = { ...fight, extras: { ...fight.extras, hidden: [1] } };
+  assert.equal(preparedOpening(one, one.enemies, {}).args.ambush, undefined, "one lurker made the whole side an ambush");
+  world.close();
+});
+
 finish();

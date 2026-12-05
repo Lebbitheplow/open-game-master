@@ -20,7 +20,12 @@ import { readSpeciesSpells, speciesSpellsSummary } from "@/lib/content/species-s
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
-import { heldTraitNames, resistanceTrait, resistedByTraits, withTrait } from "@/lib/workshop/species-traits";
+import { heldTraitNames, MOVE_MODES, movesByTraits, resistanceTrait, resistedByTraits, speedTrait, traitParagraphs, withTrait, type MoveMode } from "@/lib/workshop/species-traits";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import type { MagicItemEffect } from "@/lib/srd/magic-items";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import { textKey } from "@/lib/language/text-logic";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { RACE_LIMITS } from "@/lib/homebrew/race-data";
@@ -215,7 +220,40 @@ function Training({ data, set }: Props) {
       {cantrip.list ? (
         <NumberField label={t("Cantrips", { context: "workshop.homebrew.species.cantrips" })} value={num(cantrip.count, 1)} min={1} max={3} onChange={(count) => set({ cantripChoice: { list: cantrip.list, count: count || 1 } })} />
       ) : null}
+      <CopiedPicks data={data} set={set} />
     </MechGroup>
+  );
+}
+
+// The picks a copy of a published species carries that the fields above do
+// not write (a copied gearforged's weapons of choice, a human chassis's
+// skills or tools and its expertise, a shade's Living Origin): the builder
+// asks the player for them, so they are shown here, each with a way to
+// remove it, where before the species asked for them unseen.
+function CopiedPicks({ data, set }: Props) {
+  const t = useT();
+  const weapon = sub(data.weaponChoice);
+  const picks = [
+    weapon.count ? { key: "weaponChoice", text: t("{count} weapons of the player's choice, from {list}", { count: num(weapon.count), list: list(weapon.from).slice(0, 6).join(", ") + (list(weapon.from).length > 6 ? "..." : "") }) } : null,
+    num(sub(data.trainingChoice).count) ? { key: "trainingChoice", text: t("{count} skills or tools of the player's choice", { count: num(sub(data.trainingChoice).count) }) } : null,
+    num(data.expertiseChoice) ? { key: "expertiseChoice", text: t("Expertise in {count} of its skills, the player's choice", { count: num(data.expertiseChoice) }) } : null,
+    data.livingOrigin === true ? { key: "livingOrigin", text: t("A living origin: the player picks the people it was in life") } : null,
+  ].filter((pick): pick is { key: string; text: string } => Boolean(pick));
+  if (!picks.length) return null;
+  return (
+    <div className="col-span-2 space-y-1 sm:col-span-4" data-species-copied-picks>
+      <span className="text-[11px] text-stone-400">{t("Also asks the player, from the species it was copied from")}</span>
+      <ul className="space-y-1">
+        {picks.map((pick) => (
+          <li key={pick.key} className="live-in flex items-center gap-2 text-xs text-stone-200">
+            <span className="min-w-0 flex-1">{pick.text}</span>
+            <button type="button" aria-label={t("Remove {name}", { name: pick.text })} onClick={() => set({ [pick.key]: undefined })} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
+              <X className="size-3.5" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -290,6 +328,8 @@ export function SpeciesFields({ data, set }: Props) {
         />
         <TraitsRead traits={String(data.traits ?? "")} />
         <Resistances traits={String(data.traits ?? "")} onChange={(traits) => set({ traits })} />
+        <Moves traits={String(data.traits ?? "")} walk={speed} onChange={(traits) => set({ traits })} />
+        <TraitUses data={data} set={set} />
         <DraconicNote traits={String(data.traits ?? "")} choice={Boolean(data.variants)} />
       </div>
     </div>
@@ -306,6 +346,61 @@ function TraitsRead({ traits }: { traits: string }) {
     <p data-species-traits className="text-[11px] text-stone-400">
       {names.length ? t("Traits the table reads: {list}.", { list: names.join(", ") }) : t("The table reads no traits yet.")}
     </p>
+  );
+}
+
+// How the species moves at the table besides walking, and a pick for
+// another speed, written as a trait the board reads (species-traits.ts
+// speedTrait) at the species' walking speed, where it stays editable.
+function Moves({ traits, walk, onChange }: { traits: string; walk: number; onChange: (traits: string) => void }) {
+  const t = useT();
+  const moves = movesByTraits(traits);
+  const words: Record<MoveMode, string> = { fly: t("flies"), swim: t("swims"), climb: t("climbs") };
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400" data-species-moves>
+      <span>{moves.length ? t("Moves at the table: walks, and {list}.", { list: moves.map((mode) => words[mode]).join(", ") }) : t("Only walks at the table.")}</span>
+      <AddFromList
+        prompt={t("Add a speed")}
+        options={MOVE_MODES.filter((mode) => !moves.includes(mode)).map((mode) => ({ value: mode, label: { fly: t("Flying"), swim: t("Swimming"), climb: t("Climbing") }[mode] }))}
+        onPick={(mode) => onChange(withTrait(traits, speedTrait(mode as MoveMode, walk)))}
+      />
+    </div>
+  );
+}
+
+// Each trait's limited uses (src/lib/srd/workshop-uses.ts): a breath, a
+// once-a-rest heal, dealt as a card at the table. Stored by the trait's name;
+// a trait renamed or removed takes its uses with it on the next save.
+// And each trait's standing effects (src/lib/srd/workshop-effects.ts), kept
+// the same way.
+function TraitUses({ data, set }: Props) {
+  const t = useT();
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "workshopUses") || hostOffers(capabilities, "featureEffects");
+  const names = [...traitParagraphs(String(data.traits ?? "")).keys()];
+  const held = Array.isArray(data.traitUses) ? (data.traitUses as Array<{ trait: string } & Record<string, unknown>>) : [];
+  const heldEffects = Array.isArray(data.traitEffects) ? (data.traitEffects as Array<{ trait: string; effects: MagicItemEffect[] }>) : [];
+  if (!offered || !names.length) return null;
+  const named = (trait: string) => names.some((name) => textKey(name) === textKey(trait));
+  const write = (trait: string, uses: WorkshopUse | undefined) => {
+    const rest = held.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
+    set({ traitUses: uses ? [...rest, { trait, ...uses }] : rest.length ? rest : undefined });
+  };
+  const writeEffects = (trait: string, effects: MagicItemEffect[] | undefined) => {
+    const rest = heldEffects.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
+    set({ traitEffects: effects ? [...rest, { trait, effects }] : rest.length ? rest : undefined });
+  };
+  return (
+    <div className="space-y-1" data-species-trait-uses>
+      {names.map((name) => (
+        <div key={name} className="space-y-1">
+          <span className="text-[11px] text-stone-300">{name}</span>
+          <FeatureUsesFields value={held.find((entry) => textKey(entry.trait) === textKey(name))} onChange={(uses) => write(name, uses)} />
+          <FeatureEffectsFields value={heldEffects.find((entry) => textKey(entry.trait) === textKey(name))?.effects} onChange={(effects) => writeEffects(name, effects)} />
+        </div>
+      ))}
+      <p className="text-[11px] text-stone-500">{t("A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.")}</p>
+    </div>
   );
 }
 

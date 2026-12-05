@@ -46,9 +46,12 @@
   .kit-select-sm { height: 2.5rem; }
 }
 .kit-select:hover { border-color: rgba(212, 171, 58, 0.45); }
+/* Keyboard focus is an outline, which a painted theme's material (its
+   border and shadow, theme-materials.css) cannot paint over: the glow alone
+   vanished under it and a keyboard user lost their place. */
+.kit-select:focus-visible { outline: 2px solid rgba(232, 196, 90, 0.95); outline-offset: 2px; }
 .kit-select:focus-visible,
 .kit-select[data-state="open"] {
-  outline: none;
   border-color: rgba(212, 171, 58, 0.65);
   box-shadow: 0 2px 6px rgba(4, 2, 12, 0.45) inset, 0 0 0 3px rgba(212, 171, 58, 0.16), 0 0 22px rgba(212, 171, 58, 0.1);
 }
@@ -101,6 +104,10 @@
 }
 .kit-stepper-sm { height: 2rem; border-radius: 0.4rem; }
 .kit-stepper:focus-within { border-color: rgba(212, 171, 58, 0.65); box-shadow: 0 2px 6px rgba(4, 2, 12, 0.45) inset, 0 0 0 3px rgba(212, 171, 58, 0.16); }
+/* Which of the stepper's three parts has the keyboard: the faint ring round
+   the whole stepper did not say, and in a painted theme it did not show. */
+.kit-stepper-btn:focus-visible,
+.kit-stepper-figure:focus-visible { outline: 2px solid rgba(232, 196, 90, 0.95); outline-offset: -2px; }
 .kit-stepper[data-disabled] { opacity: 0.5; }
 .kit-stepper-btn {
   display: grid;

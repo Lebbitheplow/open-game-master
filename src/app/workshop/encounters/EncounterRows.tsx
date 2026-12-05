@@ -87,6 +87,29 @@ export function DifficultyPill({ readout }: { readout: TemplateReadout }) {
   );
 }
 
+// A reinforcement wave the fight would refuse, said where the fight's cost
+// is: refused at the table, it became a GM note in the middle of the fight.
+export function ArrivalWarnings({ readout }: { readout: TemplateReadout }) {
+  const t = useT();
+  const problems = readout.arrivals ?? [];
+  if (!problems.length) {
+    return null;
+  }
+  return (
+    <ul className="space-y-0.5 text-[11px] text-amber-400">
+      {problems.map((problem) => (
+        <li key={`${problem.event}-${problem.kind}`}>
+          {problem.kind === "unknown"
+            ? t("Event {event}: nothing in this world is called \"{name}\", so nobody arrives.", { event: problem.event, name: problem.name })
+            : problem.kind === "tooMany"
+              ? t("Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.", { event: problem.event, count: problem.count })
+              : t("Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.", { event: problem.event, xp: problem.xp.toLocaleString(), ceiling: problem.ceiling.toLocaleString() })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function BudgetBar({
   readout,
   thresholds,
@@ -140,6 +163,7 @@ export function BudgetBar({
           : "."}
         {readout.tooDeadly ? ` ${t("The engine will refuse this as written.")}` : ""}
       </p>
+      <ArrivalWarnings readout={readout} />
     </div>
   );
 }

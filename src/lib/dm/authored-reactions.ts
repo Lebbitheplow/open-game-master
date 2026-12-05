@@ -11,7 +11,8 @@
 // Before this every one of them fell to use_reaction's last branch: the
 // reaction was spent and the effect was "resolved from its own text".
 
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { dieSaid, featureParts, featureUsed, foeTarget, recordedUsed, rolledAgainParts, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { bothBonded, teleportBeside } from "@/lib/dm/protective-bond";
 import { SOUL_TRINKET, gainTrinket } from "@/lib/dm/mt-mr-trinkets";
 import { rollSurge } from "@/lib/dm/mt-fb-wild-surge";
@@ -51,7 +52,6 @@ import { answerKey, answerLabel, answeredBy, attackerFoeId, carryCuts, critTurns
 import { vowedFoe } from "@/lib/srd/vow-of-enmity";
 import { ENTROPIC_EDGE, reachAtLevel } from "@/lib/dm/reaction-kinds";
 import { answerSave, kindOf, MENTAL, openSaves, openTriggers, recordTrigger, savedIt, type LastSave, damageDealtBy } from "@/lib/dm/last-save";
-import { rollAgainst } from "@/lib/roll-labels";
 import { applyPcDamage, blowDefenses, meetDefenses } from "@/lib/dm/pc-damage";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { stopReaches } from "@/lib/dm/chronal-shift";
@@ -227,7 +227,7 @@ export function rollHitAgainAtDisadvantage(
       ? swing.natural
       : swing.advantage === "advantage"
         ? (swing.faces[0] ?? swing.natural)
-        : Math.min(swing.natural, rollCard(ctx.campaign, ctx.turn, null, "attack", rollAgainst(`${swing.attack ?? hit.record.attack} again, at disadvantage (${name})`, ctx.sheet.name), "1d20", rerollAttacker(hit.record)).total);
+        : Math.min(swing.natural, wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hit.record.attacker, swing.attack ?? hit.record.attack) }), name, sheetTarget(ctx.sheet)), "1d20", rerollAttacker(hit.record)).total);
   const total = swing.total - swing.natural + kept;
   const missed = kept !== 20 && (kept === 1 || total < swing.vsAc);
   if (!missed) {
@@ -698,7 +698,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       }
       // One d20 in place of the die that counted, even from a roll with advantage:
       // the new roll is the one used, so the other die does not save the hit.
-      const natural = rollCard(ctx.campaign, ctx.turn, null, "attack", rollAgainst(`${swing.attack ?? hit.record.attack} again (${reaction.name})`, ally.name), "1d20", rerollAttacker(hit.record)).total;
+      const natural = wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again", { from: recordedUsed(hit.record.attacker, swing.attack ?? hit.record.attack) }), reaction.name, sheetTarget(ally)), "1d20", rerollAttacker(hit.record)).total;
       const total = swing.total - swing.natural + natural;
       const lands = natural === 20 || (natural !== 1 && total >= swing.vsAc);
       if (!lands) {
@@ -911,7 +911,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       }
       const formula = resolveFormula(does.amount, held.level, modsOf(holder));
       const expression = wrath ? String(maximumOf(formula)) : formula;
-      let amount = rollCard(ctx.campaign, ctx.turn, holder.id, "damage", rollAgainst(reaction.name, enemy.displayName), expression, { kind: "sheet", id: holder.id, name: holder.name }).total;
+      let amount = wordedCard(ctx.campaign, ctx.turn, holder.id, "damage", featureParts(reaction.name, foeTarget(enemy)), expression, { kind: "sheet", id: holder.id, name: holder.name }).total;
       const out: Record<string, unknown> = { rolled: `${expression}: ${amount}`, ...(does.orType ? { type } : {}), ...(wrath ? { destructiveWrath: WRATH_NOTE } : {}) };
       if (does.save) {
         const dc = saveDc(holder, does.save.dcAbility);

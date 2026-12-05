@@ -140,6 +140,54 @@ await test("an entry that is not the caller's own companion is never the source"
   assert.equal(seated("Osk", table), undefined);
 });
 
+await test("a companion the table's GM put on a workshop's Party roster joins from the party lead's door and from add_companion by name", async () => {
+  const { table } = await freshTable();
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { linkWorkshop } = await import("../src/lib/db/campaign-workshops.ts");
+  const { createWorkshop } = await import("../src/lib/db/workshops.ts");
+  const gm = table.addUser("gm");
+  getDatabase().prepare(`UPDATE campaigns SET human_dm_user_id = ? WHERE id = ?`).run(gm.id, table.campaignId);
+  const roster = createWorkshop(gm.id, { title: "The Roster" }).id;
+  const elsewhere = createWorkshop(gm.id, { title: "Another Campaign" }).id;
+  // A roster for another campaign of the GM's, which this table does not
+  // start from: neither door draws from it.
+  const stray = characters.createCharacter(gm.id, 1, built("Corwen"), "companion", elsewhere);
+  const strayBrought = await call(CREATE, "POST", table.owner, { libraryCharacterId: stray.id }, {}, table);
+  assert.equal(strayBrought.status, 404, "a companion from a workshop this table does not draw from was brought in");
+  linkWorkshop(table.campaignId, roster);
+  const maelis = characters.createCharacter(gm.id, 1, built("Maelis"), "companion", roster);
+  const brought = await call(CREATE, "POST", table.owner, { libraryCharacterId: maelis.id }, {}, table);
+  assert.equal(brought.status, 201, JSON.stringify(brought.json));
+  assert.equal(seated("Maelis", table).libraryCharacterId, maelis.id);
+  // A second roster companion, named by the GM's call: the written sheet, not
+  // a stranger built from the class sent.
+  const tamsin = characters.createCharacter(gm.id, 1, built("Tamsin", { gender: "Female" }), "companion", roster);
+  const added = await table.invoke("add_companion", { name: "Tamsin", class: "wizard", gender: "Female", personality: "Quiet and watchful.", kind: "party" });
+  assert.equal(added.ok, true, added.error ?? added.result?.error);
+  assert.equal(added.result.fromRoster, true, JSON.stringify(added.result));
+  assert.equal(seated("Tamsin", table).libraryCharacterId, tamsin.id);
+  assert.equal(seated("Tamsin", table).class, "fighter", "built from the class sent, not the roster's sheet");
+  // One of the GM's own companions on no roster is still only theirs to
+  // bring (a table holds two, so on a table of its own).
+  const { table: other } = await freshTable();
+  getDatabase().prepare(`UPDATE campaigns SET human_dm_user_id = ? WHERE id = ?`).run(gm.id, other.campaignId);
+  const hollin = characters.createCharacter(gm.id, 1, built("Hollin"), "companion");
+  const refused = await call(CREATE, "POST", other.owner, { libraryCharacterId: hollin.id }, {}, other);
+  assert.equal(refused.status, 404, "a companion on no roster was brought in");
+  // Nor does add_companion bind the other workshop's companion by name.
+  const strayAdded = await other.invoke("add_companion", { name: "Corwen", class: "wizard", gender: "Male", personality: "Dry wit.", kind: "party" });
+  assert.equal(strayAdded.ok, true, strayAdded.error ?? strayAdded.result?.error);
+  assert.notEqual(strayAdded.result.fromRoster, true, "add_companion bound another workshop's roster companion");
+  assert.equal(seated("Corwen", other).libraryCharacterId ?? null, null);
+  // A guest ally is no one's library entry, even one named like a roster
+  // companion of a workshop the table draws from.
+  characters.createCharacter(gm.id, 1, built("Wren"), "companion", roster);
+  const guest = await table.invoke("add_companion", { name: "Wren", class: "wizard", gender: "Female", personality: "Bright.", kind: "guest" });
+  assert.equal(guest.ok, true, guest.error ?? guest.result?.error);
+  assert.notEqual(guest.result.fromRoster, true, "a guest ally was bound to a roster entry");
+  assert.equal(seated("Wren", table).libraryCharacterId ?? null, null);
+});
+
 // One the GM wrote in, as add_companion makes it: the voice it is played
 // from is its personality, and no library entry stands behind it. Its own
 // table, with the room the doors above used up.
@@ -219,6 +267,46 @@ await test("an older host, with no keep route, offers no Save to my characters a
   assert.equal(hostOffers({ ...older, features: { keepCompanion: true } }, "keepCompanion"), true);
   assert.match(read("src/app/campaigns/[campaignId]/PartyPanel.tsx"), /const canKeep = hostOffers\(capabilities, "keepCompanion"\);/);
   assert.match(read("src/app/campaigns/[campaignId]/CompanionBuilderDialog.tsx"), /const keepsCompanions = hostOffers\(useCapabilities\(\), "keepCompanion"\);[\s\S]*\{keepsCompanions \? ` \$\{t\("They are kept in your characters too, so another campaign can bring them along\."\)\}`/);
+});
+
+// A builder companion's personality is the persona its player chose, not a
+// copy of its backstory (issue 1234): the column used to be handed the
+// backstory whole, so the planner and GAME STATE read the opening of a life
+// story as who the companion is, and the person behind the sheet was seeded
+// from it.
+await test("a companion built at the table is who its persona says, and its backstory stays its backstory", async () => {
+  const { table } = await freshTable();
+  const backstory = "Born on the river barges, Pell learned to swim before he could walk and to lie before he could swim.";
+  const persona = { trait: "Hums when he is nervous", ideal: "Freedom", bond: "", flaw: "Cannot keep a secret" };
+  const made = await call(CREATE, "POST", table.owner, { sheet: built("Pell", { backstory, persona }) }, {}, table);
+  assert.equal(made.status, 201, JSON.stringify(made.json));
+  const pell = seated("Pell", table);
+  assert.equal(pell.personality, 'trait "Hums when he is nervous"; ideal "Freedom"; flaw "Cannot keep a secret"');
+  assert.equal(pell.backstory, backstory);
+  const { getNpcByName } = await import("../src/lib/db/npcs.ts");
+  assert.doesNotMatch(getNpcByName(table.campaignId, "Pell")?.trait ?? "", /river barges/, "the person behind the sheet is not seeded from the backstory");
+  const { partyCompositionContext } = await import("../src/lib/dm/arc.ts");
+  const planned = partyCompositionContext(table.campaignId);
+  assert.match(planned, /Pell is an AI party companion \(personality: trait "Hums when he is nervous"/);
+  assert.doesNotMatch(planned, /river barges/);
+
+  // With no persona, the backstory stands in, and the planner is told it is one.
+  const plain = await call(CREATE, "POST", table.owner, { sheet: built("Wynn", { backstory: "A shepherd from the high moors." }) }, {}, table);
+  assert.equal(plain.status, 201, JSON.stringify(plain.json));
+  assert.equal(seated("Wynn", table).personality, "A shepherd from the high moors.");
+  assert.match(partyCompositionContext(table.campaignId), /Wynn is an AI party companion \(backstory: A shepherd from the high moors\.\)/);
+});
+
+await test("every door that seats a character as a companion reads its persona", () => {
+  for (const file of [
+    "src/app/api/campaigns/[campaignId]/companions/create/route.ts",
+    "src/app/api/campaigns/[campaignId]/companions/adopt/route.ts",
+    "src/lib/workshop/test-fight.ts",
+  ]) {
+    const source = read(file);
+    assert.match(source, /companionPersonality\(/, file);
+    assert.doesNotMatch(source, /"party", input\.backstory|personality: admitted\.sheet\.backstory|sheet\.personality \|\| sheet\.backstory/, file);
+  }
 });
 
 finish();

@@ -100,7 +100,7 @@ export function formatCopper(total: number): string {
 // "5 pp 5 gp" for a 55 gp item made every Market tile a sum.
 // `space` goes between a coin's number and its code: a narrow cell passes a
 // no-break space, so it breaks between coins and never inside one.
-export function formatPrice(total: number, space = " ", locale: "en" | "fr" | "es" = "en"): string {
+export function formatPrice(total: number, space = " ", locale: "en" | "fr" | "es" | "de" = "en"): string {
   const value = Math.max(0, Math.round(total));
   const gp = locale === "fr" ? "po" : "gp";
   const sp = locale === "fr" ? "pa" : "sp";

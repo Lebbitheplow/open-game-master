@@ -9,7 +9,7 @@
 
 import { countsAsWorn } from "@/lib/srd/wear-slots";
 import { textKey } from "@/lib/language/text-logic";
-import { rowName, type RowItem } from "@/lib/srd/item-row";
+import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import type { RollKey } from "@/lib/srd/roll-keys";
 
 type Skill = string;
@@ -92,8 +92,10 @@ type NamedRiders = {
 };
 
 // What a carried item adds to checks, by its row (src/lib/srd/item-row.ts).
+// A workshop entry's are its own block's (homebrewRow), never the published
+// row's: a Gloves of Thievery copy whose author cleared its checks adds none.
 export function checkRidersOf(item: RowItem): NamedRiders | null {
-  return checkRidersNamed(rowName(item));
+  return isWorkshopRow(item) ? null : checkRidersNamed(rowName(item));
 }
 
 // What a published item adds to checks, in the workshop's words, for a copy
@@ -165,7 +167,7 @@ export type ItemCheckRiders = {
 function countingRows(equipment: CarriedItem[] | undefined): CheckRiderRow[] {
   const rows: CheckRiderRow[] = [];
   for (const item of equipment ?? []) {
-    const row = homebrewRow(item) ?? rowFor(rowName(item));
+    const row = homebrewRow(item) ?? (isWorkshopRow(item) ? null : rowFor(rowName(item)));
     if (!row || rows.includes(row) || rows.some((seen) => seen.names[0] === row.names[0] && seen.effect === row.effect)) {
       continue;
     }

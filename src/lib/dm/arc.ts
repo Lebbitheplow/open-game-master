@@ -6,6 +6,8 @@ import { retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
+import { personaLine } from "@/lib/backgrounds/persona-logic";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { backgroundWords, classWords, raceWords } from "@/lib/sheet-words";
 import { presetFor, packWorldHints } from "@/lib/worlds/preset";
 import { nameRegisterHint } from "@/lib/genres";
@@ -155,12 +157,32 @@ const PET_PLANNING: Record<string, string> = {
   other: "plan a moment where this creature companion matters",
 };
 
-function partyCompositionContext(campaignId: string): string {
+// Who a companion is, for the planner. One built as a character is who its
+// persona says. One kept in a library with no persona, or made before issue
+// 1234, holds a copy of its backstory in the personality column: the
+// planner is told it is the backstory, since the opening of a life story
+// labelled as personality read as who they are. A companion the GM wrote
+// has only its brief.
+function companionTold(sheet: CharacterSheet): string {
+  const persona = personaLine(sheet.persona);
+  if (persona) {
+    return ` (personality: ${persona.slice(0, 120)})`;
+  }
+  if (!sheet.personality) {
+    return "";
+  }
+  const copied = Boolean(sheet.libraryCharacterId) && sheet.personality === sheet.backstory;
+  return ` (${copied ? "backstory" : "personality"}: ${sheet.personality.slice(0, 120)})`;
+}
+
+// The party as the planner reads it. Exported for its suite
+// (scripts/test-companion-library.mjs).
+export function partyCompositionContext(campaignId: string): string {
   const lines: string[] = [];
   for (const sheet of listSheets(campaignId)) {
     if (sheet.isCompanion) {
       lines.push(
-        `- ${sheet.name} is an AI ${sheet.companionKind === "guest" ? "guest ally" : "party companion"}${sheet.personality ? ` (personality: ${sheet.personality.slice(0, 120)})` : ""}: give them a personal stake somewhere in the saga.`,
+        `- ${sheet.name} is an AI ${sheet.companionKind === "guest" ? "guest ally" : "party companion"}${companionTold(sheet)}: give them a personal stake somewhere in the saga.`,
       );
       continue;
     }

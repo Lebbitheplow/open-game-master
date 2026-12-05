@@ -26,6 +26,7 @@
 //     necrotic damage, you regain hit points equal to half of it").
 // The passage itself is the board's (ar-ws-umbral-logic.ts
 // movesThroughEverything, read by passage.ts pcMoveTraits).
+import { actionUsed, dieParts, dieSaid, foeTarget, tokenTarget } from "@/lib/roll-parts";
 import { regainHitPoints } from "@/lib/dm/regain";
 import { getBattleMapForEncounter, insertToken, listStandings, listTokens, removeTokenByRef } from "@/lib/db/battle-maps";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -41,7 +42,7 @@ import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { currentActor } from "@/lib/dm/acting-party";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
-import { enemyAttacker, rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { enemyAttacker, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { noneNamed, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -132,7 +133,7 @@ export function enemyStrikesBody(
   const ac = effectiveAcFor(owner);
   // Attacks against an unconscious creature have advantage (SRD 5.1,
   // Conditions, Unconscious).
-  const rolled = rollCard(campaign, turn, null, "attack", `${enemy.displayName}: ${attack.name} at ${body.name} (AC ${ac}, unconscious: advantage)`, `2d20kh1${attack.toHit >= 0 ? "+" : ""}${attack.toHit}`, enemyAttacker(enemy));
+  const rolled = wordedCard(campaign, turn, null, "attack", dieParts(dieSaid("at_ac_unconscious", { from: actionUsed(attack), at: ac }), foeTarget(enemy), [tokenTarget(body)]), `2d20kh1${attack.toHit >= 0 ? "+" : ""}${attack.toHit}`, enemyAttacker(enemy));
   const natural = rolled.natural ?? 0;
   const hit = natural === 20 || (natural !== 1 && rolled.total >= ac);
   const live = getActiveEncounter(campaign.id) ?? encounter;
@@ -145,7 +146,7 @@ export function enemyStrikesBody(
   // within 5 feet of the creature" (Unconscious).
   const striker = listStandings(map.id).find((token) => token.kind === "enemy" && token.refId === enemy.id);
   const critical = natural === 20 || Boolean(striker && apart(striker, body) <= 1);
-  const damage = rollCard(campaign, turn, null, "damage", `${enemy.displayName}: ${attack.name} at ${body.name}${critical ? " (critical)" : ""}`, critical ? critDamageExpression(attack.damage) : attack.damage, enemyAttacker(enemy));
+  const damage = wordedCard(campaign, turn, null, "damage", dieParts(dieSaid(critical ? "at_critical" : "at", { from: actionUsed(attack) }), foeTarget(enemy), [tokenTarget(body)]), critical ? critDamageExpression(attack.damage) : attack.damage, enemyAttacker(enemy));
   const amount = Math.max(0, damage.total);
   const hurt = amount > 0 && turn
     ? applyPcDamage(campaign, turn.id, getSheetById(owner.id) ?? owner, { amount, type: attack.type, reason: `${enemy.displayName}'s ${attack.name} at ${owner.name}'s body` })
@@ -185,7 +186,7 @@ export function projectionTurnEnd(campaign: Campaign, combatantIds: string[]): s
     // spell area's turn-end strike has (zone-triggers.ts).
     const turn = openStandInTurn(campaign.id);
     try {
-      const rolled = rollCard(campaign, turn, sheet.id, "damage", `the turn ends inside ${inside.name}`, INSIDE_DAMAGE, sheetAttacker(sheet));
+      const rolled = wordedCard(campaign, turn, sheet.id, "damage", dieParts(dieSaid("ends_inside", { of: tokenTarget(inside) })), INSIDE_DAMAGE, sheetAttacker(sheet));
       const hurt = applyPcDamage(campaign, turn.id, sheet, { amount: rolled.total, type: "force", reason: `the spirit's turn ended inside ${inside.name}` });
       lines.push(`${sheet.name}'s spirit ends its turn inside ${inside.name} and takes ${"error" in hurt ? rolled.total : (hurt.damageApplied ?? rolled.total)} force damage.`);
     } finally {

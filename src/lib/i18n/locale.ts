@@ -7,8 +7,9 @@ export function parseLocale(raw: string | null | undefined): Locale | null {
 }
 
 // The menus' language a table language asks for, where the menus have it:
-// French and Spanish, the translations the menus have besides English.
-const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es" };
+// French, Spanish and German, the translations the menus have besides
+// English.
+const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es", german: "de" };
 
 // The menus' language a server's own language asks for (global config
 // serverLanguage, set by its admin). English is every server's default and
@@ -26,7 +27,7 @@ export function localeOfTableLanguage(language: string | null | undefined): Loca
 }
 
 // The interface language a BCP 47 tag names ("fr-CA" is French, "es-419"
-// Spanish), or null for a language the menus do not have.
+// Spanish, "de-AT" German), or null for a language the menus do not have.
 export function localeOfTag(tag: string): Locale | null {
   const language = tag.trim().toLowerCase().split("-")[0];
   return isLocale(language) ? language : null;
@@ -57,7 +58,12 @@ function cookieValue(cookieHeader: string | null, name: string): string | null {
     const eq = part.indexOf("=");
     if (eq === -1) continue;
     if (part.slice(0, eq).trim() === name) {
-      return decodeURIComponent(part.slice(eq + 1).trim());
+      try {
+        return decodeURIComponent(part.slice(eq + 1).trim());
+      } catch {
+        // A malformed cookie must not prevent the remaining locale fallbacks.
+        return null;
+      }
     }
   }
   return null;

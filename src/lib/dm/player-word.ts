@@ -19,15 +19,18 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { listRecentMessages } from "@/lib/db/messages";
 import { getSheetById } from "@/lib/db/sheets";
 import { canAct } from "@/lib/dm/can-act";
-import { aiPlaysSheet } from "@/lib/dm/companion-command";
-import { isNarration } from "@/lib/dm/ooc-question";
+import { aiPlaysSheet, borrowerNow } from "@/lib/dm/companion-command";
+import { gearLeaving, lentGearRefusal } from "@/lib/lent-character-logic";
+import { claimedBy } from "@/lib/dm/narration-slot";
+import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedSwayRefusal, heldRefusal, onlyAsked, readPlayerWord, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { askedDeedRefusal, askedSwayRefusal, heldRefusal, onlyAsked, readPlayerWord, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
+import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 
 // The character's own words since the DM last spoke, table talk and
 // reactions aside. A reaction card answers a hit in somebody else's turn
@@ -40,17 +43,56 @@ import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 // in the prompt that turn answers. It is the next turn's, as a card played
 // while a turn narrates is (turn.ts cardsToSettle).
 function ownWordsSinceDm(campaignId: string, characterId: string, until?: string) {
+  return wordsSinceDm(campaignId, until).filter((message) => message.characterId === characterId);
+}
+
+// Every line since the DM last spoke. An out-of-character answer in between
+// leaves the move standing.
+function sinceDm(campaignId: string) {
   const messages = listRecentMessages(campaignId, 50);
-  // An out-of-character answer in between leaves the move standing.
-  const since = messages.slice(messages.findLastIndex(isNarration) + 1);
+  return messages.slice(messages.findLastIndex(isNarration) + 1);
+}
+
+// Every player's words since the DM last spoke, table talk and reactions
+// aside (ownWordsSinceDm says why a reaction is left out).
+function wordsSinceDm(campaignId: string, until?: string) {
   const began = until ? Date.parse(until) : Number.NaN;
-  return since.filter(
+  return sinceDm(campaignId).filter(
     (message) =>
       message.authorType === "player" &&
-      message.characterId === characterId &&
       !message.content.startsWith("(ooc)") &&
       message.intent?.card !== "reaction" &&
       !(Date.parse(message.createdAt) > began),
+  );
+}
+
+// Whether the character's player sent another move after the DM turn that
+// began at `since` (issue 1103): a card from the Hand, or a line that is more
+// than speech. The reply under way never read it, so that reply ends nothing
+// of the turn it belongs to. The server takes a move sent while the GM is
+// answering and owes it a turn of its own (loop.ts requestDmTurn); ended
+// here, the fight moved on, and the move came back as "the fight moved on
+// before the GM answered it" or was answered on somebody else's turn. Table
+// talk, a reaction's answer and a word said in character keep nothing open.
+//
+// Told by the place the turn's narration holds (narration-slot.ts): the
+// first thing posted while a turn runs makes it claim one, and every line
+// after has a later seq. When the turn's row was made says less: a turn a
+// program or a person's cover drives answers lines posted after it.
+export function sentMeanwhile(campaignId: string, characterId: string, turnId: string): boolean {
+  const claimed = claimedBy(campaignId, turnId);
+  if (claimed === null) {
+    return false;
+  }
+  return listRecentMessages(campaignId, 50).some(
+    (message) =>
+      message.authorType === "player" &&
+      message.characterId === characterId &&
+      message.seq > claimed &&
+      !message.content.startsWith("(ooc)") &&
+      message.intent?.card !== "reaction" &&
+      !message.cardReturned &&
+      (Boolean(message.intent?.card) || !saidAloud(message.content)),
   );
 }
 
@@ -115,7 +157,9 @@ export function walkHeld(campaignId: string, actor: Pick<DmTurn, "actor"> | null
 // Persuasion toward the one talking (issue #896).
 // The AI's turn only, and never a character the AI plays; asked before
 // anything is rolled or spent.
-export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name">): ToolError | null {
+// `skill`: the check the call rolls; a question that asks for it by name is
+// a request (player-word-logic.ts asksForCheck).
+export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name">, skill?: string): ToolError | null {
   if (actor?.actor !== "ai") {
     return null;
   }
@@ -126,7 +170,38 @@ export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   }
   const lines = ownWordsSinceDm(campaignId, sheet.id).map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
-  return onlyAsked(lines, english) ? { error: askedSwayRefusal(full.name), retry: true } : null;
+  return onlyAsked(lines, english, skill) ? { error: askedSwayRefusal(full.name), retry: true } : null;
+}
+
+// The refusal of a deed's check (a climb, a leap, a sneak: player-word-logic.ts
+// deedCheck) that no one at the table chose, or null: every line any player
+// wrote since the DM last spoke only asks or listens, and a character the
+// check is for wrote one of them. Issue 1189: "How do we get up there?" was
+// answered with the party climbing and a roll for each of them. A question
+// is answered from what the characters see and know, and the players then
+// choose what to try. One player's "We climb" is everyone's choice, and so is
+// the lead's direction; a character whose player said nothing may still be
+// forced to a check by the scene. In a fight or out of one, for the AI's
+// turn only and never a character the AI plays; asked before anything is
+// rolled.
+export function deedUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheets: readonly Pick<CharacterSheet, "id" | "name">[], skill?: string): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || sinceDm(campaignId).some((message) => message.authorType === "system" && message.content.startsWith(LEAD_NOTE_PREFIX))) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  if (!onlyAsked(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english, skill)) {
+    return null;
+  }
+  const askers = sheets.filter((sheet) => {
+    const full = getSheetById(sheet.id);
+    return full && !aiPlaysSheet(campaign, full) && lines.some((line) => line.characterId === sheet.id);
+  });
+  return askers.length ? { error: askedDeedRefusal(askers.map((sheet) => sheet.name)), retry: true } : null;
 }
 
 // Reads the words of the character a call names at a table in another
@@ -248,4 +323,29 @@ export function characterCallUnasked(
     return null;
   }
   return { error: unaskedRefusal(sheet.name, word), retry: true };
+}
+
+// Whether this person wrote any of the lines the GM's turn answers, table
+// talk included: what they asked for in play.
+function spokeSinceDm(campaignId: string, userId: string): boolean {
+  return sinceDm(campaignId).some((message) => message.authorType === "player" && message.userId === userId);
+}
+
+// The refusal of a call that would give away the gear of a character
+// another player stands in for, when that stand-in is who the turn answers
+// (issue 997, src/lib/lent-character-logic.ts gearLeaving): they play the
+// hero with what it carries, and its own player keeps it. Asked of the AI's
+// turn only (ai-gate.ts): a person at the console keeps a free hand. A turn
+// whose input holds no line of the stand-in's (the owner's table talk, the
+// enemies' turns) is not the stand-in asking. Null otherwise.
+export function lentGearHeld(campaign: Campaign, name: string, args: Record<string, unknown>, sheetsById: Map<string, CharacterSheet>): ToolError | null {
+  const ref = gearLeaving(name, args);
+  const named = ref ? resolveSheetRef(ref, [...sheetsById.values()], sheetsById) : null;
+  // Read fresh: the hand-over may have come after the turn read its sheets.
+  const sheet = named ? getSheetById(named.id) : null;
+  const holder = sheet ? borrowerNow(campaign, sheet) : null;
+  if (!sheet || !holder || !spokeSinceDm(campaign.id, holder)) {
+    return null;
+  }
+  return { error: lentGearRefusal(sheet.name), refused: "rules" };
 }

@@ -300,9 +300,9 @@ await test("D08: GAME STATE gives the speed exhaustion leaves", async () => {
   const { describeSheet } = await import("../src/lib/dm/prompt.ts");
   const tired = field.addHero({ name: "Tamsin", class: "barbarian", level: 3, maxHp: 30, speed: 30 });
   field.patch(tired.id, { exhaustion: 2 });
-  assert.match(describeSheet(field.sheet(tired.id), "a player", false), /\| Speed 15 \|/);
+  assert.match(describeSheet(field.sheet(tired.id), "a player"), /\| Speed 15 \|/);
   field.patch(tired.id, { exhaustion: 5 });
-  assert.match(describeSheet(field.sheet(tired.id), "a player", false), /\| Speed 0 \|/);
+  assert.match(describeSheet(field.sheet(tired.id), "a player"), /\| Speed 0 \|/);
 });
 
 await test("D08: a Dash at exhaustion 5 is refused and spends nothing", async () => {

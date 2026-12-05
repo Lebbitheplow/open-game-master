@@ -590,4 +590,36 @@ test("while the guess holds two blades, the Draw card offers no draw that would 
   assert.deepEqual(bow.choice.options.map((option) => option.value), ["Longbow"]);
 });
 
+test("a workshop item that heals and is no potion is a card of its own, and each row says what it heals", () => {
+  const bread = { name: "Baker's Bread", qty: 3, tags: ["food"], gear: { tags: ["food"], heals: "5" } };
+  const potion = { name: "Potion of Healing", qty: 1 };
+  const cards = deriveHand(sheet({ equipment: [bread, potion] }), FRESH_TURN);
+  const eat = byId(cards, "gear:consume");
+  assert.equal(eat.cost, "action");
+  assert.equal(eat.target, "ally");
+  assert.deepEqual(eat.choice.options, [{ value: "Baker's Bread", label: "Baker's Bread", note: "×3 · heals 5", detail: "×3 · heals 5" }]);
+  // The potion keeps its own card, with its dice beside it; the loaf is not on it.
+  const drink = byId(cards, "gear:potion");
+  assert.deepEqual(drink.choice.options, [{ value: "Potion of Healing", label: "Potion of Healing", note: "heals 2d4+2", detail: "heals 2d4+2" }]);
+  // A workshop potion that heals sits on the potion card, not on both.
+  const tonic = { name: "Elderberry Tonic", qty: 1, tags: ["potion"], gear: { tags: ["potion"], heals: "1d4+1" } };
+  const both = deriveHand(sheet({ equipment: [tonic] }), FRESH_TURN);
+  assert.equal(byId(both, "gear:consume"), undefined);
+  assert.deepEqual(byId(both, "gear:potion").choice.options.map((option) => option.note), ["heals 1d4+1"]);
+  // With the action spent the card waits, as the potion's does.
+  // Tagged only a healing potion, it is still a potion to drink.
+  const draught = { name: "Healing Draught", qty: 1, tags: ["healing_potion"] };
+  assert.deepEqual(byId(deriveHand(sheet({ equipment: [draught] }), FRESH_TURN), "gear:potion").choice.options.map((option) => option.value), ["Healing Draught"]);
+  const spent = deriveHand(sheet({ equipment: [bread] }), { ...FRESH_TURN, actionUsed: true });
+  assert.notEqual(byId(spent, "gear:consume").disabled, null);
+  const mira = { id: "s2", name: "Mira", kind: "ally" };
+  const me = { id: "s1", name: "Kael", kind: "self" };
+  assert.equal(composeSentence(eat, me), "I use my Baker's Bread.");
+  assert.equal(composeSentence(eat, mira), "I use my Baker's Bread on Mira.");
+  const body = intentBody(eat, mira);
+  assert.equal(body.card, "gear");
+  assert.equal(body.action, "use");
+  assert.equal(body.item, "Baker's Bread");
+});
+
 console.log(`test-hand-gear: ${passed} passed`);

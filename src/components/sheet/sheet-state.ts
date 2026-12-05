@@ -29,7 +29,7 @@ import { UNLIMITED_USES, resourceDef } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { translate, type Locale } from "@/lib/messages-logic";
 import { chargeMax, chargeRuleOf, chargesLeft } from "@/lib/srd/item-charge-rules";
-import { gearDefFor } from "@/lib/srd/magic-gear";
+import { gearDefFor, gearDefOfRow } from "@/lib/srd/magic-gear";
 import { matchMagicItem } from "@/lib/srd/magic-items";
 import { oneOfKind, wearSlotOf, wornButIdle } from "@/lib/srd/wear-slots";
 import { isWorn, matchArmor, wearingIsExplicit } from "@/lib/srd/armor";
@@ -257,7 +257,9 @@ export type ItemStatus = {
 export function itemStatus(t: Translator, sheet: CharacterSheet, item: EquipmentItem): ItemStatus {
   const rule = chargeRuleOf(item);
   const charges = rule ? t("{left}/{max} charges", { left: chargesLeft(item, rule), max: chargeMax(rule) }) : null;
-  const cursed = Boolean(item.attuned && gearDefFor(item)?.cursed);
+  // A workshop item's curse is its own block's (gearDefOfRow), never a
+  // table row's: read by the table alone, a cursed homebrew ring had no badge.
+  const cursed = Boolean(item.attuned && gearDefOfRow(item)?.cursed);
   const refusal = attunementRefusal(sheet, { [item.name]: { attuned: !(item.attuned || item.attuning) } });
   const stored = isSpellStorer(item) ? storedSpellsSummary(item) : null;
   return { charges, stored, attuning: Boolean(item.attuning), cursed, attuneRefusal: refusal };

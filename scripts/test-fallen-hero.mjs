@@ -12,7 +12,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { LEGAL_FIGHTER, PORTRAIT } from "./lib/enforce-creation.mjs";
 
 const { test, finish } = suite("test-fallen-hero");
-const { fallenHero, heroDoorOpen, heroJoinLevel } = await import("../src/lib/characters/fallen-logic.ts");
+const { fallenHero, heroDoorOpen, heroJoinLevel, partyLevel } = await import("../src/lib/characters/fallen-logic.ts");
 const sheets = await import("../src/lib/db/sheets.ts");
 const messages = await import("../src/lib/db/messages.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
@@ -40,6 +40,18 @@ await test("the rule: a replacement joins at the level the highest fallen hero r
   assert.equal(heroJoinLevel([hero("Mira", 2, { deathSaves: DEAD })], 4), 4, "the table's start is the floor");
   assert.equal(fallenHero([hero("Mira", 7, { deathSaves: DEAD }), hero("Tam", 5, { deathSaves: DEAD })])?.name, "Mira");
   assert.equal(fallenHero([hero("Wolf", 9, { isCompanion: true, deathSaves: DEAD })]), null, "a companion is never the player's fallen hero");
+});
+
+await test("the rule: at a table in play a hero joins at the party's level, the rounded average of its living heroes.", () => {
+  assert.equal(partyLevel([]), 0);
+  assert.equal(partyLevel([5, 5, 4]), 5);
+  assert.equal(partyLevel([5, 4]), 5, "a half rounds up, as it does for an ally the GM plays");
+  assert.equal(partyLevel([5, 4, 4]), 4);
+  assert.equal(heroJoinLevel([], 1, [5, 5, 5]), 5, "a newcomer to a party of fives");
+  assert.equal(heroJoinLevel([], 6, [5, 5]), 6, "the table's start is still the floor");
+  assert.equal(heroJoinLevel([hero("Mira", 3, { deathSaves: DEAD })], 1, [5, 5]), 5, "a replacement for a hero the party outgrew");
+  assert.equal(heroJoinLevel([hero("Mira", 7, { deathSaves: DEAD })], 1, [5, 5]), 7, "a fallen hero who was ahead of the party keeps their level");
+  assert.equal(heroJoinLevel([], 1, [20, 20, 20]), 20);
 });
 
 // A table in play that fields one character each, the player's level 5
@@ -75,6 +87,125 @@ await test("GET /sheet tells the builder the level a fallen hero's replacement j
   assert.equal(answer.json.joinLevel, 5);
   assert.deepEqual(answer.json.fallen, { name: "Mira Vale", level: 5 });
   table.world.close();
+});
+
+// A friend who joins a table in play. The campaign began at level 1 and the
+// party has since reached level 5: every door seated the newcomer at level
+// 1, and their first fight was measured against a party of fives.
+async function tableInPlay({ levels = [5, 5, 5], startingLevel = 1, status = "active", gameSettings = {} } = {}) {
+  const world = await openWorld({ campaign: { startingLevel }, status, gameSettings: { multiCharacter: "off", midGameJoinOpen: true, ...gameSettings } });
+  const campaigns = await import("../src/lib/db/campaigns.ts");
+  const party = levels.map((level, index) => world.addHero({ name: `Veteran ${index + 1}`, level }));
+  const newcomer = world.addUser("newcomer");
+  const joined = campaigns.joinByInviteCode(newcomer.id, campaigns.getCampaignById(world.campaignId).inviteCode);
+  assert.ok(!("error" in joined), JSON.stringify(joined));
+  world.signIn(newcomer);
+  async function call(name, method, body) {
+    const mod = await world.route(name);
+    const request = new Request("http://test/", {
+      method,
+      headers: { "content-type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const response = await mod[method](request, { params: Promise.resolve({ campaignId: world.campaignId }) });
+    return { status: response.status, json: await response.json() };
+  }
+  const setLevel = (id, level) => getDatabase().prepare("UPDATE character_sheets SET level = ? WHERE id = ?").run(level, id);
+  return { world, campaigns, party, newcomer, call, setLevel };
+}
+
+await test("a friend who joins a party that has reached level 5 is told level 5, and a ready-made hero is seated at it.", async () => {
+  const table = await tableInPlay();
+  const answer = await table.call("campaigns/[campaignId]/sheet", "GET");
+  assert.equal(answer.json.joinLevel, 5);
+  assert.equal(answer.json.fallen, null);
+  const seated = await table.call("campaigns/[campaignId]/sheet/pregen", "POST", { id: "kara" });
+  assert.equal(seated.status, 201, JSON.stringify(seated.json));
+  assert.equal(seated.json.sheet.level, 5);
+  assert.equal(sheets.getSheetById(seated.json.sheet.id).hitDice.total, 5, "built for the level, not marked with it");
+  table.world.close();
+});
+
+await test("a hero from the library and one the builder made join the party at its level too.", async () => {
+  const fromLibrary = await tableInPlay({ levels: [4, 4] });
+  const made = await fromLibrary.world.route("characters").then(async (mod) => {
+    const response = await mod.POST(
+      new Request("http://test/", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ level: 1, sheet: { ...LEGAL_FIGHTER, name: "Oren Ash", portrait: PORTRAIT } }),
+      }),
+    );
+    return { status: response.status, json: await response.json() };
+  });
+  assert.equal(made.status, 201, JSON.stringify(made.json));
+  const seated = await fromLibrary.call("campaigns/[campaignId]/sheet", "POST", { libraryCharacterId: made.json.character.id });
+  assert.equal(seated.status, 201, JSON.stringify(seated.json));
+  assert.equal(seated.json.sheet.level, 4);
+  // The confirm sheet judges the hero at the level they will play.
+  const other = await tableInPlay({ levels: [4, 4] });
+  const preview = await other.call("campaigns/[campaignId]/sheet/preview", "POST", { pregenId: "kara" });
+  assert.equal(preview.status, 200, JSON.stringify(preview.json));
+  assert.equal(preview.json.preview.toLevel, 4, JSON.stringify(preview.json.preview));
+  fromLibrary.world.close();
+  other.world.close();
+});
+
+await test("the party is its living heroes in play: not the dead, not an ally the GM plays, not a hero waiting on a bench.", async () => {
+  const table = await tableInPlay({ levels: [3, 3, 9], gameSettings: { companions: "full" } });
+  const level = async () => (await table.call("campaigns/[campaignId]/sheet", "GET")).json.joinLevel;
+  assert.equal(await level(), 5, "three, three and nine");
+  table.world.patch(table.party[2].id, { deathSaves: DEAD, currentHp: 0 });
+  assert.equal(await level(), 3, "the level 9 hero fell");
+  await table.world.invoke("add_companion", { name: "Seren", class: "paladin", gender: "Female", personality: "Stern.", kind: "party" });
+  table.setLevel(table.world.sheets().find((sheet) => sheet.name === "Seren").id, 15);
+  assert.equal(await level(), 3, "an ally is not measured");
+  table.world.close();
+
+  const benched = await tableInPlay({ levels: [6], gameSettings: { multiCharacter: "one_active" } });
+  const owner = benched.party[0];
+  const spare = sheets.createSheet(benched.world.campaignId, owner.userId, 1, { ...sheets.getSheetById(owner.id), name: "Spare" });
+  benched.campaigns.setMemberActiveCharacter(benched.world.campaignId, owner.userId, owner.id);
+  assert.ok(spare.id);
+  assert.equal((await benched.call("campaigns/[campaignId]/sheet", "GET")).json.joinLevel, 6, "the level 1 spare waits on the bench");
+  benched.world.close();
+});
+
+await test("a lobby seats everyone at the table's start, and a table that began above its party keeps its start.", async () => {
+  const lobby = await tableInPlay({ levels: [4, 4], startingLevel: 2, status: "lobby" });
+  assert.equal((await lobby.call("campaigns/[campaignId]/sheet", "GET")).json.joinLevel, 2);
+  lobby.world.close();
+  const high = await tableInPlay({ levels: [3, 3], startingLevel: 5 });
+  assert.equal((await high.call("campaigns/[campaignId]/sheet", "GET")).json.joinLevel, 5);
+  high.world.close();
+});
+
+await test("a replacement for a hero the party outgrew joins at the party's level.", async () => {
+  const table = await fallenTable({ level: 2 });
+  table.world.addHero({ name: "Oren Dusk", level: 6 });
+  table.world.addHero({ name: "Tam Reed", level: 6 });
+  table.world.signIn(table.player);
+  const answer = await table.call("campaigns/[campaignId]/sheet", "GET");
+  assert.equal(answer.json.joinLevel, 6);
+  assert.deepEqual(answer.json.fallen, { name: "Mira Vale", level: 2 });
+  const seated = await table.call("campaigns/[campaignId]/sheet/pregen", "POST", { id: "kara" });
+  assert.equal(seated.status, 201, JSON.stringify(seated.json));
+  assert.equal(seated.json.sheet.level, 6);
+  table.world.close();
+});
+
+await test("the join page says which level it is: the table's start, the fallen hero's, or the party's.", async () => {
+  const fs = await import("node:fs");
+  const page = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/CharacterScreen.tsx", import.meta.url), "utf8");
+  assert.match(page, /level > fallen\.level\s*\? t\("\{name\} has fallen\. Your new hero joins at level \{level\}, the level the party has reached\."/);
+  assert.match(page, /flow === "join" && startLevel !== null && level > startLevel\s*\? t\("The party has reached level \{level\}, so your hero joins at level \{level\}\."/);
+  // The banner above the composer and the library's "Use in a campaign" ask
+  // the door instead of working the level out from the table's start.
+  const gate = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/CharacterGate.tsx", import.meta.url), "utf8");
+  assert.match(gate, /setDoorLevel\(data\.joinLevel\)/);
+  const use = fs.readFileSync(new URL("../src/app/characters/[characterId]/UseInCampaignDialog.tsx", import.meta.url), "utf8");
+  assert.match(use, /const playsAt = campaign\.id in joinLevels \? joinLevels\[campaign\.id\] : campaign\.startingLevel;/);
+  assert.doesNotMatch(use, /level: campaign\.startingLevel/);
 });
 
 await test("a ready-made hero takes the fallen hero's place at level 5, and the GM is told whose place it is.", async () => {
@@ -244,7 +375,8 @@ await test("a player whose hero lives is still refused a second one at a one-cha
   assert.equal(built.status, 409);
   const answer = await table.call("campaigns/[campaignId]/sheet", "GET");
   assert.equal(answer.json.fallen, null);
-  assert.equal(answer.json.joinLevel, 1);
+  // Their living level 2 hero is the party a hero would join.
+  assert.equal(answer.json.joinLevel, 2);
   table.world.close();
 });
 

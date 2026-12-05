@@ -2,7 +2,7 @@
 // has checked the gate, the pool and the turn). Each resolver refuses before
 // it writes; the caller then spends the pool and the turn.
 
-import { checkSaid, featureUsed, foeCheckParts, foeTarget, saveSaid, sheetTarget, skillUsed } from "@/lib/roll-parts";
+import { checkSaid, featureParts, featureUsed, foeCheckParts, foeTarget, healedTarget, healingParts, saveSaid, sheetTarget, skillUsed, tempHpParts } from "@/lib/roll-parts";
 import { familiarWork } from "@/lib/dm/genre-gb-familiars";
 import { genreCcSpend } from "@/lib/dm/genre-cc-a-spends";
 import { memoryOffBoard, stripMemory } from "@/lib/dm/ar-ws-alter-memories";
@@ -66,9 +66,8 @@ import { companionGoes, companionOf, healOne, healRefusal, layLunarWard, veil } 
 import { summonGenreCompanion } from "@/lib/dm/genre-a-summons";
 import { horrorMarkCondition } from "@/lib/dm/genre-a-horror-marks";
 import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
-import { rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
-import { diceFor, rollOwnDice } from "@/lib/dm/character-roll";
-import { rollAgainst } from "@/lib/roll-labels";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
+import { rollOwnDice } from "@/lib/dm/character-roll";
 import { namedOption, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey, words } from "@/lib/language/text-logic";
 import { creatureTypeOf } from "@/lib/bestiary/creature-type";
@@ -104,7 +103,7 @@ const DAMAGE_WORDS = new Set(["acid", "bludgeoning", "cold", "fire", "force", "l
 
 // A spend's damage on one enemy, as the holder's dice card.
 export const damageDice = (ctx: SpendContext, enemy: EncounterEnemy, dice: string) =>
-  rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "damage", rollAgainst(ctx.spend.name, enemy.displayName), dice, sheetAttacker(ctx.sheet)).total;
+  wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "damage", featureParts(ctx.spend.name, foeTarget(enemy)), dice, sheetAttacker(ctx.sheet)).total;
 
 export type SpendContext = {
   // The once-per-turn marks of the holder's own turn; absent off it.
@@ -329,7 +328,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
       // use is known to land: a seat on physical dice is not asked for dice a
       // refusal would throw away.
       const rollTempHp = (ally: CharacterSheet) =>
-        does.tempHp ? Math.max(0, Number(rollOwnDice(campaign, sheet, diceFor(`${ctx.spend.name}: temporary hit points`, sheet, ally), formula(ctx, does.tempHp), { turn: ctx.turn }).total)) : 0;
+        does.tempHp ? Math.max(0, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name, healedTarget(sheet, ally)), formula(ctx, does.tempHp), { turn: ctx.turn }).total)) : 0;
       if (aim === "enemy") {
         const enemy = targetEnemy(ctx);
         if ("error" in enemy) {
@@ -604,7 +603,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
     case "reroll_save":
       return rerollLastSave(ctx);
     case "temp_hp": {
-      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, `${ctx.spend.name}: temporary hit points`, formula(ctx, does.formula), { turn: ctx.turn }).total));
+      const amount = Math.max(1, Number(rollOwnDice(campaign, sheet, tempHpParts(ctx.spend.name), formula(ctx, does.formula), { turn: ctx.turn }).total));
       if (!does.allies) {
         return {
           patch: amount > sheet.tempHp ? { tempHp: amount } : {},
@@ -776,7 +775,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
         if (reachRefusal) {
           return reachRefusal;
         }
-        const rolled = rollOwnDice(campaign, sheet, diceFor(`${ctx.spend.name}: healing`, sheet, ally), formula(ctx, does.formula), { turn: ctx.turn }).total;
+        const rolled = rollOwnDice(campaign, sheet, healingParts(ctx.spend.name, healedTarget(sheet, ally)), formula(ctx, does.formula), { turn: ctx.turn }).total;
         const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${ctx.spend.name} (${sheet.name})`);
         return { result: { healed: `${ally.name} regains ${gained} hit points (${rolled} rolled).` } };
       }
@@ -1103,7 +1102,7 @@ function saveAreaSaves(ctx: SpendContext, does: Extract<SpendDoes, { kind: "save
     lines.push(`No creature ${ctx.spend.name} affects is within ${does.rangeFt} feet of ${sheet.name}.`);
   }
   const dc = saveDc(ctx, does.dcAbility);
-  const rolled = does.dice && targets.length ? rollCard(campaign, ctx.turn, sheet.id, "damage", ctx.spend.name, formula(ctx, does.dice), sheetAttacker(sheet)).total : 0;
+  const rolled = does.dice && targets.length ? wordedCard(campaign, ctx.turn, sheet.id, "damage", featureParts(ctx.spend.name), formula(ctx, does.dice), sheetAttacker(sheet)).total : 0;
   for (const enemy of targets) {
     const save = rollEnemySave(campaign.id, enemy, does.save, dc, {
       magical: true,

@@ -15,6 +15,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { floorExpectOf } from "@/lib/dm/floor-expect-logic";
 import { useT, useTp } from "@/lib/locale";
+import { spotlightAnsweredBy, spotlightNames } from "@/lib/dm/spotlight-logic";
 
 // The translator's shape, for the label helper below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -97,7 +98,7 @@ export function LeadFloorControl({
   const players = sheets.filter((sheet) => !sheet.isCompanion && !heroFell(sheet));
   const spotlighted =
     floor.mode === "spotlight"
-      ? players.filter((sheet) => floor.userIds.includes(sheet.userId))
+      ? players.filter((sheet) => spotlightNames(floor, sheet))
       : [];
 
   async function post(body: FloorRequest): Promise<boolean> {
@@ -238,7 +239,7 @@ export function LeadFloorControl({
                   players
                     .filter(
                       (sheet) =>
-                        floor.next.mode === "spotlight" && floor.next.userIds.includes(sheet.userId),
+                        floor.next.mode === "spotlight" && spotlightNames(floor.next, sheet),
                     )
                     .map((sheet) => sheet.name)
                     .join(", ") || t("someone"),
@@ -253,7 +254,7 @@ export function LeadFloorControl({
               ) : null}
               <ul className="space-y-0.5 text-xs">
                 {spotlighted.map((sheet) => {
-                  const answered = floor.respondedUserIds.includes(sheet.userId);
+                  const answered = spotlightAnsweredBy(floor, sheet);
                   return (
                     <li
                       key={sheet.id}

@@ -31,7 +31,7 @@ import {
   type EditorKind,
   type HomebrewEntryView,
 } from "@/app/workshop/homebrew/types";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { workshopClassId } from "@/lib/homebrew/class-data";
 import { useT } from "@/lib/locale";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
@@ -200,15 +200,9 @@ export function HomebrewPanel({
   }, [itemName]);
 
   const ofKind = entries.filter((entry) => entry.kind === kind);
-  const needle = textKey(query);
+  const found = nameSearch(query);
   const shown = sortRows(
-    needle
-      ? ofKind.filter((entry) =>
-          [entry.name, String(entry.data.desc ?? ""), describeHomebrew(entry.kind, entry.data)].some((text) =>
-            textKey(text).includes(needle),
-          ),
-        )
-      : ofKind,
+    ofKind.filter((entry) => found(entry.name, String(entry.data.desc ?? ""), describeHomebrew(entry.kind, entry.data)) !== null),
     sort,
     (entry) => entry.name,
   );

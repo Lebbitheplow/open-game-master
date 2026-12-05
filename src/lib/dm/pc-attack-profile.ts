@@ -14,7 +14,7 @@ import { brawlerUnarmed } from "@/lib/srd/feat-combat";
 import { getMounts } from "@/lib/db/mounts";
 import { isValidExpression } from "@/lib/dice";
 import { acBreakdownFor, computeSheetDerived, spellAbilityFor, spellAttackFor, type SheetDerived, castsSpells } from "@/lib/srd";
-import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
+import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor, storedSpellAttack } from "@/lib/content";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
 import { isMeleeSpellAttack } from "@/lib/dm/spell-attack-riders";
@@ -58,6 +58,7 @@ import { paidByItem, runningItemSpell } from "@/lib/srd/item-cast-credit";
 import { scrollNumbers } from "@/lib/dm/consumables";
 import { itemCastOpen } from "@/lib/dm/item-casts";
 import { magicItemRiders } from "@/lib/srd/magic-items";
+import { weaponSpellSwing } from "@/lib/dm/pc-attack-weapon-spell";
 
 export type AttackKind = "weapon" | "spell" | "natural" | "granted";
 
@@ -87,6 +88,10 @@ export type BuiltAttack = {
   // The spell a granted attack comes from, when one does: a Globe of
   // Invulnerability or an Antimagic Field turns it as it turns the spell.
   grantedSpell: string | null;
+  // A spell cast through this weapon swing (Booming Blade): the casting
+  // spends its own action, not a swing of the Attack action
+  // (pc-attack-weapon-spell.ts).
+  weaponSpell?: string;
 };
 
 export function buildAttackProfile(
@@ -238,12 +243,30 @@ export function buildAttackProfile(
             retry: true,
           };
     }
+    // Cast through a weapon (Booming Blade): the weapon's own attack with the
+    // spell's extra on a hit. It rolled as a spell attack with no weapon in
+    // it, and its Self range made it a ranged one (issue 1224).
+    const through = resolvedMech?.mech.weapon;
+    if (through) {
+      return weaponSpellSwing({
+        sheet,
+        spell: spellName,
+        weapon: through,
+        note: resolvedMech?.mech.note,
+        range: spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range,
+        named: args.weapon,
+        swing: (weapon) => buildAttackProfile(campaignId, sheet, { ...args, spell: undefined, damage: undefined, damageType: undefined, weapon }, target),
+      });
+    }
     // The content pack knows what this spell rolls at this level, including
     // cantrip scaling the model routinely forgets. Its answer wins; the
     // model's dice are the fallback for spells that do not parse.
+    // The table's authors, as every other cast path reads them: a spell the
+    // DM wrote was looked up among the player's own homebrew, found nothing,
+    // and the Hand's card (which sends no dice) was refused.
     const scaled = spellDamageFor({
       spell: spellName,
-      userId: sheet.userId,
+      userIds: sheetSpellAuthors(sheet),
       casterLevel: sheet.level,
     });
     // A spell attack that deals no damage (Ray of Enfeeblement) rolls none.
@@ -297,7 +320,11 @@ export function buildAttackProfile(
     // A melee spell attack (a touch) is a melee attack: it reaches only the
     // creature beside the caster, and the rules for ranged attacks do not
     // apply to it.
-    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), spellFactsFor(spellName, sheetSpellAuthors(sheet))?.range.kind);
+    // Only a workshop spell's own stored block says "melee (touch)", as the
+    // Hand's card reads it (fact.mech): the resolved block may be the spell
+    // a copy runs as, or one parsed from words, and the two disagreed.
+    const storedAttack = facts?.homebrew ? storedSpellAttack(spellName, sheetSpellAuthors(sheet)) : undefined;
+    const melee = isMeleeSpellAttack(spellEngineName(spellName, sheetSpellAuthors(sheet)), facts?.range.kind, storedAttack, facts?.range.kind === "feet" ? facts.range.feet : undefined);
     // The spell's row, where the content knows the spell, named as it was
     // cast: a spell answers to more names than its row's own (the bundled
     // data keeps "Acid Arrow" as "Melf's Acid Arrow", a content pack the

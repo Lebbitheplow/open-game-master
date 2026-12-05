@@ -314,7 +314,7 @@ await check("issue 942: the tools-closed narration that copies an earlier passag
   const result = await run("Rescue copies", ["empty", "empty", "loot", "narrate"]);
   assert.equal(result.newest, NARRATION, `got: ${result.newest}`);
   assert.equal(result.calls, 4);
-  assert.ok(asked(result.requests[3], /repeated one of your earlier narrations word for word/), "the second rescue says why");
+  assert.ok(asked(result.requests[3], /repeated one of your earlier narrations almost word for word/), "the second rescue says why");
   assert.equal(result.dm.filter((m) => m.content === LOOT).length, 1, "the copy was never posted");
 });
 

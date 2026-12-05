@@ -1,7 +1,7 @@
 import { turnLedger, writeTurnLedger } from "@/lib/dm/turn-marks";
 import { authoredPaceFactor } from "@/lib/srd/authored-effects";
 import { z } from "zod";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { type Campaign } from "@/lib/db/campaigns";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { chargeLifestyle } from "@/lib/dm/lifestyle";
@@ -12,7 +12,7 @@ import { publishWithSeq } from "@/lib/events";
 import { asSentence, textKey } from "@/lib/language/text-logic";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { resolveSheetRef } from "@/lib/dm/rolls";
-import { effectUsed, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, effectUsed, saveSaid } from "@/lib/roll-parts";
 import { exhaustionDeaths, hourlyConSaves, type HourSave } from "@/lib/dm/endurance";
 import {
   hoardItemCount,
@@ -253,7 +253,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "set_weather",
       description:
-        "Change the weather over the table when the story calls for it (a storm rolls in, the fog lifts). The server rolls weather on its own at each dawn and on long journeys; call this only to overrule it. Rain and fog cut what anyone sees and give disadvantage on Perception by sight; a gale gives disadvantage on ranged attacks past 30 feet; frigid or hot air is a hazard on a long march; the board's light follows the sky outdoors.",
+        "Change the weather over the table. The server rolls weather on its own at each dawn and on long journeys; call this when your story changes it instead (a storm rolls in, the rain stops), so the board and the sound follow. Rain and fog cut what anyone sees and give disadvantage on Perception by sight; a gale gives disadvantage on ranged attacks past 30 feet; frigid or hot air is a hazard on a long march; the board's light follows the sky outdoors.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -425,8 +425,8 @@ export function handleRollTreasure(
     };
   }
   const tier = treasureTierForCr(args.cr);
-  const { dice, mult, label } = treasureGoldRoll(tier, Boolean(args.individual));
-  const gold = rollCard(campaign, turn, null, "custom", label, dice, null).total * mult;
+  const { dice, mult } = treasureGoldRoll(tier, Boolean(args.individual));
+  const gold = wordedCard(campaign, turn, null, "custom", dieParts(dieSaid(mult === 1 ? "treasure" : "treasure_times", { dice, ...(mult === 1 ? {} : { at: mult }) })), dice, null).total * mult;
   const share = Math.floor(gold / recipients.length);
   const reason = (args.reason ?? "").trim() || "treasure";
   const paid: Array<{ name: string; gold: number }> = [];

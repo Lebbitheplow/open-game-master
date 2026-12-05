@@ -62,6 +62,9 @@ export function spendAttackEconomy(input: {
   // and what that activation spent (an action for Arcane Sword).
   grantedWithActivation?: string | null;
   grantedActivation?: "action" | "bonus";
+  // A weapon swing that is a spell's casting (Booming Blade): the cast guard
+  // charges its casting time, as for any attack-roll spell.
+  castSwing?: boolean;
   encounterId: string;
   enemyId: string;
 }):
@@ -103,7 +106,7 @@ export function spendAttackEconomy(input: {
   }
   if (budget) {
     const usesAttackAction =
-      !grantedBonusAction && !input.grantedWholeAction && !bonusSwing && !args.offHand && !options.bonusAttack && !options.hordeBreaker && kind !== "spell" && !multiattack;
+      !grantedBonusAction && !input.grantedWholeAction && !bonusSwing && !args.offHand && !options.bonusAttack && !options.hordeBreaker && kind !== "spell" && !input.castSwing && !multiattack;
     if (usesAttackAction) {
       // Powder Discipline: a firearm reloads without costing the attack (genre-b-steampunk-moves.ts).
       const loading = reloadsFreely(sheet, weaponNamed(profile.base ?? "")) ? null : loadingProblem({ who: sheet.name, profile, budget, feats: sheet.feats, campaignId: sheet.campaignId });
@@ -145,7 +148,7 @@ export function spendAttackEconomy(input: {
         ? { ok: true as const, budget: claimHordeBreaker(budget), note: "Horde Breaker: an extra attack, once a turn" }
         : args.offHand
         ? spendAction(budget, "bonus", "an off-hand attack", sheet.name)
-        : kind === "spell"
+        : kind === "spell" || input.castSwing
           ? // The cast guard charges the casting time in pc-attack.ts.
             { ok: true as const, budget }
           : // The Auto-Loader Harness's extra firearm attack rides this spend

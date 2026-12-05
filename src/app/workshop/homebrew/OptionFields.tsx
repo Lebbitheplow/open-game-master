@@ -7,6 +7,8 @@ import type { Data } from "@/app/workshop/homebrew/draft";
 import { ArchetypeFields } from "@/app/workshop/homebrew/ArchetypeFields";
 import { SpeciesFields } from "@/app/workshop/homebrew/SpeciesFields";
 import { BackgroundFields } from "@/app/workshop/homebrew/BackgroundFields";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import { engineFeatNames } from "@/lib/srd/feat-effects";
 import { compareNames } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
@@ -45,6 +47,12 @@ function FeatFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
         onChange={(runsAs) => set({ runsAs: runsAs || undefined })}
         hint={t("A published feat whose rules the server applies under this feat's name (a renamed Sharpshooter). Its own text is read for what it grants either way.")}
       />
+      <div className="sm:col-span-2">
+        <FeatureUsesFields value={data.uses} onChange={(uses) => set({ uses })} />
+      </div>
+      <div className="sm:col-span-2">
+        <FeatureEffectsFields value={data.effects} onChange={(effects) => set({ effects })} />
+      </div>
     </div>
   );
 }

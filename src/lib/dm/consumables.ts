@@ -19,7 +19,9 @@
 // spell off your list is unintelligible.
 
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, checkSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, type SaveSaid } from "@/lib/roll-parts";
+import { usedAsName } from "@/lib/srd/item-row";
+import { normalizeWhenUsed, type WhenUsed } from "@/lib/homebrew/when-used";
+import { checkParts, checkSaid, dieParts, dieSaid, forcedSaveParts, itemUsed, saidCheckParts, saveParts, saveSaid, sheetTarget, thrownSaid, type SaveSaid } from "@/lib/roll-parts";
 import { coatWithPoison, poisonCoatRefusal } from "@/lib/dm/attack-onhit";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -33,7 +35,7 @@ import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { checklistSpell } from "@/lib/srd/spell-lists";
-import { highestSlotLevel, scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable } from "@/lib/srd/scrolls";
+import { highestSlotLevel, scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable, type ScrollFactsOf } from "@/lib/srd/scrolls";
 // The credits live in the database on the server (src/lib/db/item-cast-credits.ts).
 import "@/lib/db/item-cast-credits";
 import { recordItemCast } from "@/lib/srd/item-cast-credit";
@@ -41,15 +43,15 @@ import { markItemSpellOnTurn } from "@/lib/dm/item-casts";
 import { casterStateProblem } from "@/lib/dm/cast-rules";
 import { afflictCondition, afflictionConditionsFor } from "@/lib/dm/afflictions";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
-import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
+import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
 import { itemSource } from "@/lib/roll-sources";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { hasItemTag, itemRow, type TaggedItem } from "@/lib/srd/item-tags";
+import { hasItemTag, usedAsRow, type TaggedItem } from "@/lib/srd/item-tags";
 import { findSpellByName } from "@/lib/content";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { scrollCastLevel } from "@/lib/srd/ar-ws-conjured";
-import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { sheetSpellAuthors, spellAuthorsFor } from "@/lib/dm/spell-authors";
 
 // A carried scroll and the spell it holds (the inventory entry's `spell`).
 type ScrollItem = TaggedItem & { spell?: string; conjured?: EquipmentItem["conjured"] };
@@ -102,8 +104,15 @@ const POTION_PLANS: Record<string, PotionPlan> = {
 // What a potion does, from the row it names, or null for anything that is
 // not a potion (a healing potion keeps its own path). A potion whose effect
 // the engines do not hold is narrated.
+//
+// A workshop item's own "When used" comes first (src/lib/homebrew/
+// when-used.ts): its author said what it does, whatever row it runs as.
 export function potionPlan(item: TaggedItem): PotionPlan | null {
-  const row = itemRow(item);
+  const own = item.identified === false ? null : normalizeWhenUsed(item.gear?.whenUsed);
+  if (own) {
+    return planOf(own);
+  }
+  const row = usedAsRow(item);
   if (row?.potion?.strength) {
     return { kind: "giant", score: row.potion.strength };
   }
@@ -113,6 +122,25 @@ export function potionPlan(item: TaggedItem): PotionPlan | null {
   }
   const plan = row ? POTION_PLANS[textKey(row.name)] : undefined;
   return plan ?? (hasItemTag(item, "potion") ? { kind: "narrated" } : null);
+}
+
+// A "When used" in the plan the potions are run by. An antitoxin's
+// advantage is the mark every save against poison reads (trait-rules.ts).
+function planOf(own: WhenUsed): PotionPlan {
+  switch (own.kind) {
+    case "condition":
+      return { kind: "condition", condition: own.condition, minutes: own.minutes };
+    case "resistance":
+      return { kind: "condition", condition: `protection from energy (${own.type})`, minutes: own.minutes };
+    case "antitoxin":
+      return { kind: "condition", condition: "antitoxin", minutes: 60 };
+    case "flying":
+      return { kind: "flying", minutes: own.minutes };
+    case "giant":
+      return { kind: "giant", score: own.score };
+    default:
+      return { kind: own.kind };
+  }
 }
 
 export { scrollNumbers, scrollSpell };
@@ -140,15 +168,24 @@ export function scrollSpellFor(
   return { spell: known.name };
 }
 
+// The spell a scroll holds as its reader's table knows it: the pack's or the
+// table's workshop spell, else the bundled checklist. Read by the checklist
+// alone, a scroll of a homebrew 5th-level spell was read by anyone as a
+// 1st-level one, with no check and on no class's list.
+export function scrollSpellFacts(authors: string[]): ScrollFactsOf {
+  return (spell) => findSpellByName(spell, authors) ?? checklistSpell(spell);
+}
+
 // A refusal that must come before the item is spent: a scroll whose spell
 // is not on the reader's class list cannot be read, and stays in the pack.
 export function consumableRefusal(sheet: CharacterSheet, item: ScrollItem): ToolError | null {
+  const factsOf = scrollSpellFacts(sheetSpellAuthors(sheet));
   // A vial of basic poison needs a weapon to coat (src/lib/dm/attack-onhit.ts).
   const coat = poisonCoatRefusal(sheet, item);
   if (coat) {
     return coat;
   }
-  const unreadable = scrollUnreadable(sheet, item);
+  const unreadable = scrollUnreadable(sheet, item, factsOf);
   if (unreadable) {
     return { error: unreadable, refused: "rules" };
   }
@@ -162,11 +199,11 @@ export function consumableRefusal(sheet: CharacterSheet, item: ScrollItem): Tool
   // A scroll above what they can cast needs a spellcasting ability check.
   // One that cannot be made at all (no spellcasting ability on the sheet)
   // leaves the scroll unread and whole, rather than spent on a check of 0.
-  const dc = scrollCheckDc(sheet, item);
+  const dc = scrollCheckDc(sheet, item, factsOf);
   if (dc !== null && sheet.spellcasting) {
     const resolved = resolveRollExpression({ kind: "ability_check", ability: sheet.spellcasting.ability, dc } as unknown as RollArgs, sheet);
     if ("error" in resolved) {
-      const name = checklistSpell(scrollSpell(item) ?? "")?.name ?? scrollSpell(item);
+      const name = factsOf(scrollSpell(item) ?? "")?.name ?? scrollSpell(item);
       return { error: `${sheet.name} cannot make the spellcasting ability check a scroll of ${name} needs (${resolved.error}); the scroll stays in the pack.`, refused: "rules" };
     }
   }
@@ -211,14 +248,17 @@ export function applyConsumable(
   }
   // Eyebright ointment on the eyes before a long rest keeps sight rot from
   // worsening; three doses cure it (src/lib/dm/afflictions.ts).
-  if (EYEBRIGHT.has(textKey(itemName))) {
+  // A workshop copy is used up as the row it runs as (src/lib/srd/item-row.ts usedAsName).
+  const row = usedAsName(item);
+  if (EYEBRIGHT.has(textKey(row))) {
     afflictCondition(campaign, turnId, target.id, "eyebright ointment", { source: "Eyebright ointment" });
     return { effect: `${target.name}'s eyes are dressed with Eyebright: their sight rot does not worsen after the next long rest.` };
   }
   // Antitoxin: advantage on saves against poison for an hour, read by every
   // save against poison (src/lib/srd/trait-rules.ts). "It confers no
   // benefit to undead or constructs": a character sheet is neither.
-  if (ANTITOXIN && matchGear(itemName) === ANTITOXIN) {
+  // A workshop draught whose "When used" is an antitoxin's reads the same.
+  if ((ANTITOXIN && matchGear(row) === ANTITOXIN) || (item.identified !== false && normalizeWhenUsed(item.gear?.whenUsed)?.kind === "antitoxin")) {
     const drunk = condition(campaign, turnId, target, "antitoxin", 60, reason);
     return "error" in drunk
       ? { effect: `No effect: ${String(drunk.error)}` }
@@ -265,7 +305,7 @@ export function applyConsumable(
       return { effect: `${sheet.name}'s Strength is ${plan.score} for an hour (if it was lower).` };
     }
     case "condition": {
-      const minutes = plan.hoursDice ? 60 * rollCard(campaign, null, sheet.id, "custom", `${itemName}: hours it lasts`, plan.hoursDice, null).total : plan.minutes;
+      const minutes = plan.hoursDice ? 60 * wordedCard(campaign, null, sheet.id, "custom", dieParts(dieSaid("hours_lasts", { from: itemUsed(item) })), plan.hoursDice, null).total : plan.minutes;
       const applied = condition(campaign, turnId, sheet, plan.condition, minutes, reason);
       return "error" in applied
         ? { effect: `No effect: ${String(applied.error)}` }
@@ -280,7 +320,7 @@ export function applyConsumable(
     }
     case "poison": {
       // Nobody rolled it: the roll is the draught's, and the drinker its target.
-      const damage = sourceDamage(campaign, null, itemSource(itemName), { characterId: sheet.id, names: [sheet.name] }, { dice: "3d6", type: "poison" });
+      const damage = sourceDamage(campaign, null, itemSource(itemName), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("plain", "3d6", { type: "poison" }));
       const hurt = applyPcDamage(campaign, turnId, sheet, { amount: damage.total, type: "poison", reason });
       const save = rollSave(campaign, getSheetById(sheet.id) ?? sheet, 13, saveSaid("vs", itemUsed(item), { named: true }));
       if (save.success) {
@@ -317,7 +357,7 @@ function poisonCourse(campaign: Campaign, turnId: string, sheetId: string, item:
       break;
     }
     rounds += 1;
-    const hit = sourceDamage(campaign, null, itemSource(itemName), { characterId: before.id, names: [before.name] }, { note: `turn ${rounds}`, dice: `${dice}d6`, type: "poison" });
+    const hit = sourceDamage(campaign, null, itemSource(itemName), { characterId: before.id, targets: [sheetTarget(before)] }, thrownSaid("at_turn", `${dice}d6`, { type: "poison", at: rounds }));
     dealt += hit.total;
     applyPcDamage(campaign, turnId, before, { amount: hit.total, type: "poison", reason: itemName });
     const after = getSheetById(sheetId);
@@ -357,7 +397,7 @@ function rollSave(campaign: Campaign, sheet: CharacterSheet, dc: number, said: S
 // Reading a scroll the reader's class can cast from: a spell above what they
 // can cast needs a check against DC 10 + its level first.
 function readScroll(campaign: Campaign, turnId: string, reader: CharacterSheet, spell: string, scroll: ScrollItem): Record<string, unknown> {
-  const known = checklistSpell(spell);
+  const known = scrollSpellFacts(spellAuthorsFor(campaign))(spell);
   const own = known?.level ?? 1;
   // A Master Scrivener's scroll is cast one level higher, with the table's
   // numbers for that level (src/lib/srd/ar-ws-conjured.ts).

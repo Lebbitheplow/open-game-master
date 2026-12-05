@@ -12,6 +12,19 @@
 // not this character's, a check that reads the question (Insight) still
 // rolls, the person at the console keeps a free hand, and a companion the AI
 // plays is the AI's to roll for.
+//
+// Issue 1189: the same holds for a deed's check. A German table's Say line
+// asked how the party could get up to a higher place, and the AI had them
+// climb and rolled for the whole party. A check of a deed (Athletics,
+// Acrobatics, Stealth, Sleight of Hand, Animal Handling, Performance, a bare
+// Strength or Dexterity check), by request_roll or group_check, is refused
+// while every line any player wrote since the DM last spoke only asks and a
+// character it is for asked one; one player's "We climb", or the lead's
+// direction, is the table's choice, and a check that answers the question
+// (Perception, Investigation) still rolls. group_check is held to a question
+// as request_roll is for a roll to sway, which it was not. And a line in a
+// language's own quotation marks („…“, «…») is speech as '"…"' is: the
+// narrator read it as an attempt to act.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -21,6 +34,7 @@ const { test, finish } = suite("test-enforce-question-no-roll");
 const world = await openWorld({ campaign: { maxPlayers: 20 }, gameSettings: { ttsEnabled: false } });
 const ai = await aiEngine(world);
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+const messages = await import("../src/lib/db/messages.ts");
 
 const kara = world.addHero({ name: "Kara", abilities: { cha: 16, wis: 14 } });
 const brom = world.addHero({ name: "Brom", abilities: { cha: 12 } });
@@ -155,6 +169,205 @@ await test("A companion the AI plays is the AI's to roll for.", async () => {
   const out = await skill("persuasion", corin);
   world.clearDice();
   assert.equal(typeof resolved(out).total, "number");
+});
+
+// ---- a deed's check (issue 1189) ----
+
+const DEED = (names) =>
+  `${names}'s ${names.includes(" and ") ? "players" : "player"} only asked a question or listened, and a check answers something a character tries, which a question is not, so nothing was rolled. Answer the question from what the characters see and know (what is there, the ways it could be done, how hard each looks), then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then tries it, that attempt is the roll.`;
+const group = (fields) => ai.invoke("group_check", { difficulty: "moderate", ...fields });
+const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+const { buildDmMessages } = await import("../src/lib/dm/prompt.ts");
+const { sentMeanwhile } = await import("../src/lib/dm/player-word.ts");
+const { spokenLine } = await import("../src/lib/dm/speech.ts");
+
+for (const line of ['"How do we get up there?"', "How could we get up to the ledge?", "„How do we get up there?“", "«How do we get up there?»"]) {
+  await test(`A question chooses no deed: Athletics, Acrobatics, Stealth, a Strength check and the party's group Athletics are refused, rolling nothing: ${line}`, async () => {
+    scene([line]);
+    const before = rolls();
+    for (const name of ["athletics", "Acrobatics", "stealth", "sleight_of_hand"]) {
+      assert.equal(refusal(await skill(name)), DEED("Kara"), name);
+    }
+    assert.equal(refusal(await ai.invoke("request_roll", { characterId: kara.id, kind: "ability_check", ability: "str", difficulty: "moderate" })), DEED("Kara"));
+    assert.equal(refusal(await group({ skill: "athletics" })), DEED("Kara"));
+    assert.equal(refusal(await group({ skill: "athletics", characterIds: [kara.id, corin.id] })), DEED("Kara"));
+    assert.equal(rolls(), before, "a refusal rolled dice");
+  });
+}
+
+await test("The report's table: a German Say line asks, and the whole party's climb is refused.", async () => {
+  updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
+  try {
+    for (const line of [spokenLine("Wie kommen wir da hoch?"), spokenLine("„Wie kommen wir da hoch?“")]) {
+      scene([line]);
+      const before = rolls();
+      assert.equal(refusal(await group({ skill: "athletics" })), DEED("Kara"), line);
+      assert.equal(refusal(await skill("athletics")), DEED("Kara"), line);
+      assert.equal(rolls(), before, "a refusal rolled dice");
+    }
+  } finally {
+    updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
+
+await test("Two players who both only asked are named together.", async () => {
+  scene(["How do we get up there?"]);
+  world.say("player", "Is there a path around?", brom);
+  assert.equal(refusal(await group({ skill: "athletics" })), DEED("Kara and Brom"));
+});
+
+await test("One player's choice is the table's: Kara asks, Brom says they climb, and Kara's Athletics and the group's roll.", async () => {
+  scene(["How do we get up there?"]);
+  world.say("player", "We climb. I go first and find the handholds.", brom);
+  world.dice(14);
+  const out = await group({ skill: "athletics" });
+  world.clearDice();
+  resolved(out);
+  scene(["How do we get up there?"]);
+  world.say("player", "Let's climb it.", brom);
+  world.dice(14);
+  const single = await skill("athletics");
+  world.clearDice();
+  assert.equal(typeof resolved(single).total, "number");
+});
+
+await test("The lead's direction is the table's choice too.", async () => {
+  scene(["How do we get up there?"]);
+  world.say("system", "[Party lead direction] The party climbs the cliff.");
+  world.dice(14);
+  const out = await group({ skill: "athletics" });
+  world.clearDice();
+  resolved(out);
+});
+
+await test("Once the DM has answered, the player's climb is the attempt, and it rolls.", async () => {
+  scene(["How do we get up there?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  scene(["I climb the cracked face, hand over hand."]);
+  world.dice(14);
+  const out = await skill("athletics");
+  world.clearDice();
+  assert.equal(typeof resolved(out).total, "number");
+});
+
+await test("A check that answers the question still rolls: Perception, Investigation and a group Perception after only a question.", async () => {
+  scene(["How do we get up there?"]);
+  for (const name of ["perception", "investigation"]) {
+    world.dice(12);
+    const out = await skill(name);
+    world.clearDice();
+    assert.equal(typeof resolved(out).total, "number", name);
+  }
+  world.dice(12);
+  const out = await group({ skill: "perception" });
+  world.clearDice();
+  resolved(out);
+});
+
+await test("A player who said nothing is not this: Brom's Athletics rolls when only Kara asked, and the group rolls when no one spoke.", async () => {
+  scene(["How do we get up there?"]);
+  world.dice(12);
+  const out = await skill("athletics", brom);
+  world.clearDice();
+  assert.equal(typeof resolved(out).total, "number");
+  scene([]);
+  world.dice(12);
+  const quiet = await group({ skill: "athletics" });
+  world.clearDice();
+  resolved(quiet);
+});
+
+await test("A companion the AI plays climbs at the AI's word, and the console keeps a free hand.", async () => {
+  scene(["How do we get up there?"]);
+  world.dice(12);
+  const climbs = await group({ skill: "athletics", characterIds: [corin.id] });
+  world.clearDice();
+  resolved(climbs);
+  world.dice(12);
+  const ruled = await world.invoke("group_check", { skill: "athletics", difficulty: "moderate" });
+  world.clearDice();
+  resolved(ruled);
+});
+
+await test("A group's roll to sway is held to a question as request_roll's is.", async () => {
+  scene(["Corin, do you know this road?"]);
+  assert.equal(refusal(await group({ skill: "persuasion", characterIds: [kara.id, brom.id] })), REFUSAL("Kara"));
+});
+
+// ---- a question that asks for the check is a request (issue 1219) ----
+// A player asked for Stealth before going on; the question was held to be
+// only a question, the roll was refused, and the AI told the sneaking with
+// no dice. A question that names the check's own skill or asks to roll asks
+// for the roll, in any of the server's languages.
+
+const rollsFor = async (call, label) => {
+  world.dice(13);
+  const out = await call();
+  world.clearDice();
+  resolved(out);
+  return label;
+};
+
+for (const [line, name] of [
+  ["Can I make a Stealth check before we go on?", "stealth"],
+  ["Could I roll to climb it?", "athletics"],
+  ["Can I use Acrobatics to cross the beam?", "acrobatics"],
+  ["Can I roll Persuasion on Tamsin?", "persuasion"],
+  ["Kann ich auf Heimlichkeit würfeln?", "stealth"],
+  ["Darf ich eine Athletikprobe machen?", "athletics"],
+  ["Je peux faire un jet de Discrétion ?", "stealth"],
+  ["¿Puedo hacer una tirada de Sigilo?", "stealth"],
+  ["¿Puedo usar Persuasión con Tamsin?", "persuasion"],
+]) {
+  await test(`A question that asks for the check rolls it: ${line}`, async () => {
+    scene([line]);
+    await rollsFor(() => skill(name), name);
+  });
+}
+
+await test("A question that asks for the check by name rolls it through group_check and social_check too.", async () => {
+  scene(["Can we all make a Stealth check to slip past?"]);
+  await rollsFor(() => group({ skill: "stealth" }));
+  scene(["Can I make a Persuasion check on Tamsin?"]);
+  await rollsFor(() => persuade("Tamsin"));
+});
+
+await test("A question that names another check asks for that one only: a Perception question still refuses Athletics, and \"How do we get up there?\" still refuses the climb.", async () => {
+  scene(["Can I make a Perception check?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  scene(["Is there any medicine in the cart?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  scene(["How do we get up there?"]);
+  assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+});
+
+// ---- a line in a language's own quotation marks is speech ----
+
+await test("The narrator reads a line in „…“ or «…» as speech, never as an attempt.", async () => {
+  scene(["„Wie kommen wir da hoch?“", "«On monte comment ?»", '"How do we get up?"', "I look for a way up."]);
+  const state = { campaign: world.campaign(), members: [], sheets: world.sheets(), recentRolls: [], storySummary: "", contextLimitTokens: 32_000 };
+  const text = buildDmMessages(state, messages.listRecentMessages(world.campaignId, 10))
+    .map((message) => message.content)
+    .join("\n");
+  for (const line of ["„Wie kommen wir da hoch?“", "«On monte comment ?»", '"How do we get up?"']) {
+    assert.ok(text.includes(`[Kara] ${line}`), `${line} reads as speech`);
+    assert.ok(!text.includes(`[Kara | attempt] ${line}`), `${line} read as an attempt`);
+  }
+  assert.ok(text.includes("[Kara | attempt] I look for a way up."), "a deed still reads as an attempt");
+});
+
+await test("A line in „…“ said while a turn narrates is speech, and keeps no turn open (sentMeanwhile).", async () => {
+  const { claimNarrationSeq, narrationShown } = await import("../src/lib/dm/narration-slot.ts");
+  const { getDmTurn, saveDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  scene([]);
+  const turnId = ai.turn().id;
+  saveDmTurn({ ...getDmTurn(turnId), status: "running" });
+  narrationShown(world.campaignId, turnId);
+  claimNarrationSeq(world.campaignId);
+  world.say("player", "„Halt!“", kara);
+  assert.equal(sentMeanwhile(world.campaignId, kara.id, turnId), false);
+  world.say("player", "Ich springe zur Seite.", kara);
+  assert.equal(sentMeanwhile(world.campaignId, kara.id, turnId), true);
 });
 
 finish();

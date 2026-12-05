@@ -46,8 +46,8 @@ await test("the lobby, a solo table and the mid-game gate all offer the three ro
   assert.match(gate, /<HeroRoutes campaignId=\{campaignId\}/);
   const routes = read("src/app/campaigns/[campaignId]/HeroRoutes.tsx");
   for (const route of ["ready", "library", "build"]) assert.match(routes, new RegExp(`route="${route}"`));
-  assert.match(routes, /\$\{page\}\?start=new/, "the builder shortcut is kept");
-  const page = read("src/app/campaigns/[campaignId]/character/page.tsx");
+  assert.match(routes, /door=\{\{ start: "new" \}\}/, "the builder shortcut is kept");
+  const page = read("src/app/campaigns/[campaignId]/CharacterScreen.tsx");
   const chooser = read("src/app/campaigns/[campaignId]/HeroChooser.tsx");
   assert.match(page, /<HeroChooser/, "the join page opens on the hero chooser");
   assert.match(chooser, /flow === "join" \? <PregenPicker/, "which offers ready-made heroes beside the library");

@@ -142,6 +142,29 @@ export function repeatedToolChoice(...grants: Array<string[] | undefined>): Tool
   };
 }
 
+// The workshop background editor's open tool picks, stored in English
+// whatever the editor's language: the readers below know English only.
+export const OPEN_TOOL_PICKS = ["One type of gaming set", "One type of musical instrument", "One type of artisan's tools"] as const;
+
+// One of those picks as an editor in French or Spanish stored it before the
+// picks were kept in English ("Un ensemble de jeux, au choix"), read back as
+// the English pick, so a background saved that way grants its pick again;
+// anything else as written. The words are the ones the editor stored, kept
+// here: a browser in English has no French or Spanish catalog installed, so
+// reading them off the catalogs found the pick on the server only.
+const STORED_OPEN_PICKS: ReadonlyMap<string, (typeof OPEN_TOOL_PICKS)[number]> = new Map([
+  [textKey("Un ensemble de jeux, au choix"), "One type of gaming set"],
+  [textKey("Un instrument de musique, au choix"), "One type of musical instrument"],
+  [textKey("Des outils d’artisan, au choix"), "One type of artisan's tools"],
+  [textKey("Un tipo de juego"), "One type of gaming set"],
+  [textKey("Un tipo de instrumento musical"), "One type of musical instrument"],
+  [textKey("Un tipo de herramientas de artesano"), "One type of artisan's tools"],
+]);
+
+export function englishToolEntry(entry: string): string {
+  return STORED_OPEN_PICKS.get(textKey(entry)) ?? entry;
+}
+
 const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, a: 1, any: 1 };
 
 // The pick a tool entry stands for, or null when the entry names a tool.

@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { MonsterTile } from "@/lib/ui";
 import { crLabel } from "@/lib/bestiary/derive-cr";
 import { addToRoster, formatRoster, parseRoster } from "@/lib/dm/encounter-template-logic";
-import { textKey } from "@/lib/language/text-logic";
+import { nameSearch } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 
 const input =
@@ -75,10 +75,9 @@ export function MonsterRosterPicker({
             setGenre(payload.genre ?? "");
             // The DM's own monsters first: a boss built in this workshop is
             // the one they came looking for.
+            const found = nameSearch(term);
             const mine = payload.monsters
-              .filter((monster) =>
-                textKey(monster.draft.name).includes(textKey(term)),
-              )
+              .filter((monster) => found(monster.draft.name) !== null)
               .map((monster) => ({
                 slug: monster.slug,
                 name: monster.draft.name,

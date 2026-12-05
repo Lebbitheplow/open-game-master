@@ -27,6 +27,7 @@ import {
   secondDamageTypeFor,
 } from "@/lib/srd/spell-scaling";
 import { spellNamesOf } from "@/lib/srd/spell-facts";
+import { weaponSpellReach } from "@/lib/srd/weapon-spell";
 import { MECH_OVERRIDES } from "@/lib/srd/spell-mech-overrides";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { textKey } from "@/lib/language/text-logic";
@@ -91,6 +92,13 @@ export function parseSpellMech(input: { desc: string; higherLevel?: string; dura
   if (attack) {
     const type = damageTypeFor(desc);
     return { resolution: "attack", attack, ...typesOf(desc, type) };
+  }
+  // Cast through a weapon (Biting Arrow, Air Wave): the weapon's attack,
+  // which pc_attack swings (src/lib/srd/weapon-spell.ts). Read before the
+  // save, which a hit may ask for after it.
+  const swing = weaponSpellReach(desc);
+  if (swing) {
+    return { resolution: "attack", weapon: { reach: swing } };
   }
   const save = saveAbilityFor(desc);
   if (save) {

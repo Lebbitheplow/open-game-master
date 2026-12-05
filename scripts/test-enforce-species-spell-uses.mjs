@@ -303,7 +303,7 @@ await test("the GM's line leaves out a spell a class list already shows: a tiefl
     name: "Vex", race: "tiefling", class: "wizard", level: 3, abilities: { int: 16, cha: 14 },
     spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } }, prepared: ["Shield"], known: [], cantrips: ["Thaumaturgy", "Fire Bolt"] },
   });
-  const line = describeSheet(bench.sheet(wizard.id), "the owner", false).split("\n").find((entry) => /Species spells|Spells from their species/.test(entry)) ?? "";
+  const line = describeSheet(bench.sheet(wizard.id), "the owner").split("\n").find((entry) => /Species spells|Spells from their species/.test(entry)) ?? "";
   assert.match(line, /Hellish Rebuke/);
   assert.doesNotMatch(line, /Thaumaturgy/);
 });

@@ -35,6 +35,7 @@ import {
 import type { PartyState } from "@/lib/dm/party-logic";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
+import { saidAloud } from "@/lib/dm/ooc-question";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The party split up, kept on the party record (issue 951; the rules are in
@@ -166,7 +167,7 @@ export async function readParting(
   if (
     !campaign.gameSettings.narrationGuard ||
     campaign.settings.textProvider === "harness" ||
-    !lines.some((line) => !line.content.startsWith('"')) ||
+    !lines.some((line) => !saidAloud(line.content)) ||
     getActiveEncounter(campaign.id)
   ) {
     return clear();

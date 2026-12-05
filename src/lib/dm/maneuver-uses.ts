@@ -27,6 +27,7 @@ import { COMMANDED, SUPERIORITY_STRIKE, maneuverDieFor } from "@/lib/dm/maneuver
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import type { ResourceCharge } from "@/lib/dm/resource-turn";
 import { rollOwnDice } from "@/lib/dm/character-roll";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import { untilTurnEnd } from "@/lib/dm/turn-end";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
@@ -60,7 +61,7 @@ export function rally(campaign: Campaign, sheet: CharacterSheet, targetId: strin
   // The fighter's own die, whoever it steadies (character-roll.ts
   // rollOwnDice). The card joins the call's turn: it was pushed onto a copy
   // of the turn read here, and never reached the chronicle.
-  const rolled = Math.max(0, rollOwnDice(campaign, sheet, `${sheet.name}: Rally`, expression).total);
+  const rolled = Math.max(0, rollOwnDice(campaign, sheet, dieParts(dieSaid("plain", { from: featureUsed("Rally") }), sheetTarget(sheet)), expression).total);
   const fresh = getSheetById(ally.id) ?? ally;
   // Temporary hit points do not stack: the better of the two stays.
   const kept = Math.max(fresh.tempHp ?? 0, rolled);

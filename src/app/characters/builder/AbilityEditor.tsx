@@ -158,24 +158,37 @@ export default function AbilityEditor({
     learnRule(answer);
     setOpenPool(answer.open);
   }
-  // The kept six into the tray, settled, no toss.
-  function showKept(answer: AbilityPoolAnswer) {
+  // Six from the server into the tray, settled, no toss, none placed.
+  function settleInTray(answer: AbilityPoolAnswer, kept: string | null | undefined) {
     for (const id of timers.current) window.clearTimeout(id);
     timers.current = [];
     setHeld(null);
     setTossId((id) => id + 1);
     setPhases(answer.pool.map(() => "settled" as const));
-    setKeptAt(answer.createdAt);
+    setKeptAt(kept);
     onPoolChange(answer.pool);
     onSlotsChange(EMPTY_SLOTS);
+  }
+  // The kept six into the tray, as the 4d6 scores.
+  function showKept(answer: AbilityPoolAnswer) {
+    settleInTray(answer, answer.createdAt);
     onScoresChange(scoresFromSlots(EMPTY_SLOTS, answer.pool));
   }
 
-  // Once, when the builder opens. A new character with a kept roll on
-  // record and the 4d6 method already chosen sees it at once, as kept,
-  // instead of a Roll button that would "throw" the same six again;
-  // switching to the method later does the same (switchMethod).
-  const openedWith = useRef({ method, pool });
+  // The method and the six as they stand now. The server's answers come
+  // back after a wait, and by then the player may have picked another
+  // method: an answer lands on what the builder holds when it arrives, not
+  // on what it held when it asked, so it never writes over scores set
+  // another way.
+  const current = useRef({ method, pool });
+  useEffect(() => {
+    current.current = { method, pool };
+  });
+
+  // Once, when the builder opens. A builder on the 4d6 method with no six
+  // in its tray sees a kept roll on record at once, as kept, instead of a
+  // Roll button that would "throw" the same six again; switching to the
+  // method later does the same (switchMethod).
   useEffect(() => {
     let cancelled = false;
     fetchOpenAbilityPool(campaignId).then((answer) => {
@@ -183,7 +196,7 @@ export default function AbilityEditor({
         return;
       }
       adoptOpen(answer);
-      if (answer.open && openedWith.current.method === "roll" && openedWith.current.pool === null) {
+      if (answer.open && current.current.method === "roll" && current.current.pool === null) {
         showKept(answer.open);
       }
     });
@@ -255,6 +268,13 @@ export default function AbilityEditor({
     }
     learnRule(answer);
     setOpenPool(answer);
+    if (current.current.method !== "roll") {
+      // Another method was picked while the dice were out. The six are still
+      // the player's (the server keeps them), so they wait in the tray for a
+      // return to 4d6, and the scores set the other way stay as they are.
+      settleInTray(answer, answer.kept ? answer.createdAt : undefined);
+      return;
+    }
     if (answer.kept) {
       // Already on record: shown as kept, not thrown again (issue #128).
       showKept(answer);

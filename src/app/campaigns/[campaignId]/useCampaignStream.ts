@@ -54,6 +54,7 @@ import { announceDmStatus } from "@/lib/dm-status-event";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
+import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
 import { sessionHoldFrom, type SessionHold } from "@/lib/dm/session-hold-logic";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
@@ -1436,6 +1437,8 @@ export function useCampaignStream(campaignId: string) {
     boardUpRef.current = Boolean(state.battleMap);
   }, [state.battleMap]);
 
+  // Whether a snapshot has been shown, so a later unreachable refresh keeps it.
+  const shownRef = useRef(false);
   // Loads the snapshot and returns its latestSeq so the event stream can
   // start exactly where the snapshot left off. `quiet` is the stream probe:
   // a server that cannot be reached is left alone (the stream is still
@@ -1471,6 +1474,8 @@ export function useCampaignStream(campaignId: string) {
       registerPackClasses((data.packClasses ?? []) as PackClassTable[]);
       // The table's whole list: a feat its DM forgot leaves with it.
       registerBrowserTableFeats(data.feats ?? {}, campaignId, { replace: true });
+      // And the standing effects of its workshop features (an older host sends none).
+      registerBrowserFeatureEffects(data.featureEffects, campaignId);
       dispatch({
         type: "snapshot",
         payload: {
@@ -1525,9 +1530,14 @@ export function useCampaignStream(campaignId: string) {
           lastSeq,
         },
       });
+      shownRef.current = true;
       return lastSeq;
     } catch {
-      if (!quiet) {
+      // Only a page with nothing to show says the server is out of reach. A
+      // refresh after an action that hits a blip keeps the table, as the
+      // stream's own probe does: the error page in its place unmounted the
+      // lobby or the table, and the voice call with them (issue 1186).
+      if (!quiet && !shownRef.current) {
         dispatch({ type: "error", error: "Could not reach the server." });
       }
       return 0;

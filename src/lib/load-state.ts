@@ -13,8 +13,9 @@ import { useCallback, useState } from "react";
 
 // Pure logic: the translator comes in as the first argument (the agoLabel
 // pattern), so the composed sentence reads in the caller's locale. The
-// caller also names its list — an already translated label, usually
-// `t("load.label.lore")` or the like.
+// caller also names its list: an already translated label, its English the
+// key, as `t("The cast", { context: "load.label.cast" })` (a dotted id as
+// the key would show as it is written).
 export type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
 export type LoadOutcome<T> = { payload: T; error: null } | { payload: null; error: string };

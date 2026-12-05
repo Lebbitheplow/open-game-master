@@ -148,6 +148,13 @@ export type SpellMech = {
   // A melee or ranged spell attack (Inflict Wounds is melee, Fire Bolt is
   // ranged): a melee one is made at touch reach.
   attack?: "melee" | "ranged";
+  // A spell cast through a weapon (Booming Blade, Green-Flame Blade): the
+  // casting is an attack with the caster's own weapon, its roll and its
+  // damage, not a spell attack. `reach` is whether it is a melee or a ranged
+  // weapon attack; `extra` is the damage the spell adds on a hit as its
+  // caster grows, [the caster level it starts at, its dice] ascending
+  // (src/lib/srd/weapon-spell.ts).
+  weapon?: { reach: "melee" | "ranged"; extra?: { type: string; tiers: Array<[number, string]> } };
   // Condition applied to the target on a failed save (or on a hit).
   condition?: SpellCondition;
   // The spell deals no damage, whatever dice its text mentions in passing
@@ -215,6 +222,11 @@ export type SpellMech = {
   // The area's size in feet (a radius, a cube's side, a cone's or a line's
   // length): how far past the spell's range a caught creature may stand.
   areaFeet?: number;
+  // The area's shape, for a workshop spell whose words do not say it (a
+  // published row's shape is read from its text or src/lib/battlemap/
+  // area-shape.ts SRD_AREAS). With `areaFeet` it lays the blast's template
+  // on the board and on the card.
+  areaShape?: "sphere" | "cube" | "cone" | "line" | "cylinder";
   // While the caster concentrates, the effect comes again at this cost and
   // no slot: an action (Call Lightning), a bonus action (Heat Metal,
   // Flaming Sphere), or nothing of the caster's (Moonbeam, Cloudkill: it

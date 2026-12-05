@@ -20,7 +20,7 @@ import type { DepartingSheet } from "@/app/campaigns/[campaignId]/departing";
 import { KitButton } from "./PanelKit";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { PartyOrderBar, PartyOrderHandle, usePartyOrder } from "./PartyOrder";
-import { useEffect, useId, useState, Suspense, lazy } from "react";
+import { useEffect, useId, useState, Suspense, lazy, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { CountPop } from "@/components/ui/Reveal";
@@ -31,6 +31,8 @@ import { CharacterSheetDialog } from "@/app/campaigns/[campaignId]/CharacterShee
 import { TradeDialog } from "@/app/campaigns/[campaignId]/TradeDialog";
 import { CompanionBuilderDialog } from "@/app/campaigns/[campaignId]/CompanionBuilderDialog";
 import { CompanionCommand } from "@/app/campaigns/[campaignId]/CompanionCommand";
+import { canLend, PlayedBy } from "@/app/campaigns/[campaignId]/PlayedBy";
+import { borrowerOf } from "@/lib/lent-character-logic";
 import { CompanionPaintButton } from "@/app/campaigns/[campaignId]/CompanionPaintButton";
 import { CompanionKeepButton } from "@/app/campaigns/[campaignId]/CompanionKeepButton";
 import { CompanionBondLine, useRomanceBonds } from "@/app/campaigns/[campaignId]/CompanionBondLine";
@@ -44,7 +46,7 @@ import type { Note } from "@/lib/db/notes";
 import type { Genre, LastingCompanionBlock } from "@/lib/schemas/game-settings";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier } from "@/lib/srd";
-import { resourceName } from "@/lib/srd/class-resources";
+import { sheetResourceName } from "@/lib/srd/class-resources";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
 import { usePackArt } from "@/lib/worlds/use-pack-art";
@@ -254,6 +256,7 @@ export function PartyPanel({
   onlineUserIds = [],
   embedded = false,
   steersStory = false,
+  lendSeats,
   leadUserId = "",
   canTransferLead = false,
   notes = [],
@@ -316,6 +319,10 @@ export function PartyPanel({
   onlineUserIds?: string[];
   embedded?: boolean;
   steersStory?: boolean;
+  // The seats that say who may hand a player's character to another player
+  // for a while (issue 997, PlayedBy), on a host that offers it. Absent:
+  // the picker is not drawn.
+  lendSeats?: ComponentProps<typeof PlayedBy>["seats"];
   leadUserId?: string;
   canTransferLead?: boolean;
   notes?: Note[];
@@ -373,6 +380,8 @@ export function PartyPanel({
   const [notesSheetId, setNotesSheetId] = useState("");
   const [buildingCompanion, setBuildingCompanion] = useState(false);
   const [tradingWithId, setTradingWithId] = useState("");
+  // The card whose "Played by" picker the menu opened (issue 997).
+  const [lendingSheetId, setLendingSheetId] = useState("");
   const [switching, setSwitching] = useState("");
   const [switchError, setSwitchError] = useState("");
   const tradingWith = sheets.find((sheet) => sheet.id === tradingWithId);
@@ -608,6 +617,11 @@ export function PartyPanel({
                     : undefined
                 }
                 onTrade={mySheet && sheet.id !== mySheet.id ? () => setTradingWithId(sheet.id) : undefined}
+                onLend={
+                  campaignId && lendSeats && !sheet.isCompanion && !borrowerOf(sheet) && canLend(sheet, sheets, members, lendSeats, meUserId)
+                    ? () => setLendingSheetId((open) => (open === sheet.id ? "" : sheet.id))
+                    : undefined
+                }
                 canModerate={!mine && !sheet.isCompanion}
                 canMute={canTransferLead && !mine && !sheet.isCompanion}
                 muted={Boolean(
@@ -813,7 +827,7 @@ export function PartyPanel({
                     className="rounded-full border border-stone-700/50 bg-stone-950/60 px-2 py-0.5 text-[10px] text-stone-300"
                     title={t("Limited-use resource: remaining/max")}
                   >
-                    {t(resourceName(id))} {state.max - state.used}/{state.max}
+                    {t(sheetResourceName(id, sheet))} {state.max - state.used}/{state.max}
                   </span>
                 ))}
               </div>
@@ -876,6 +890,10 @@ export function PartyPanel({
               >
                 <Sparkles className="size-3.5" /> {t("Level up to {level}", { level: levelUpLevel })}
               </KitButton>
+            ) : null}
+
+            {campaignId && lendSeats && !sheet.isCompanion ? (
+              <PlayedBy campaignId={campaignId} sheet={sheet} sheets={sheets} members={members} meUserId={meUserId} seats={lendSeats} open={lendingSheetId === sheet.id} />
             ) : null}
 
             {campaignId && sheet.isCompanion && !sheet.summon && !offSide(encounter, sheet.id, "pc") ? (

@@ -76,7 +76,15 @@
 //           its sentence fails its row. A save said in fields names in its
 //           sentence whoever its fields name, and what forces it has a
 //           real key too. A missing French line fails nothing: the words
-//           read in English.
+//           read in English. The rolls nobody made (a trap's attack and
+//           its damage, a fall's, a named hazard's) are a family by who
+//           rolled them and not by their row: on every row, an attack or
+//           a damage roll whose roller is a source says what was thrown in
+//           fields (`thrown`), in a sentence of THROWN_WORDS that fits its
+//           kind, with dice written as dice, in the tenth version of the
+//           words. The rows that store one are listed (SOURCED_ROWS), and
+//           a row that stores one unlisted, or is listed and stores none,
+//           fails.
 //
 // One function does all of these (src/lib/dm/roll-record.ts recordRoll), and
 // every row passes all six. `rows` in scripts/roll-record-sites.json held
@@ -108,7 +116,7 @@ const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { ABILITIES, rollAbility, rollKeepsConcentration, rollPhysical, rollSkill, rollWeaponRow } = await import("../src/lib/roll-parts.ts");
-const { makesWords, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence } = await import("../src/lib/roll-words.ts");
+const { makesWords, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, THROWN_WORDS, THROWN_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 const { matchWeapon, UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
 const { matchArmor } = await import("../src/lib/srd/armor.ts");
 const { matchGear } = await import("../src/lib/srd/adventuring-gear.ts");
@@ -525,7 +533,9 @@ const FAMILY_ROLLS = {
   [SAVES]: (said) => said.kind === "saving_throw",
   [TOOL_CHECKS]: (said) => said.kind === "skill_check" || said.kind === "ability_check",
   [ASKED]: (said) => ASKED_KINDS.includes(said.kind),
-  [WORLD]: (said) => WORLD_KINDS.includes(said.kind),
+  // And a die of such a row that is neither (a poison's damage, the hours it
+  // lasts, a madness's length): it says its words in fields too.
+  [WORLD]: (said) => WORLD_KINDS.includes(said.kind) || said.kind === "custom",
 };
 // The kinds of roll a row of a family stores at least one of, to be a row of
 // it: an attack, but for a cast's row, which stores its damage or the save
@@ -610,6 +620,27 @@ const REAL_KEY = {
   action: (key, used) => textKey(used.name).endsWith(` ${key}`),
 };
 
+// The rolls nobody made: the attack and the damage of a source that is no
+// creature and no character (a trap's, a fall's, a named hazard's). They are
+// a family by who rolled them and not by their row, since a hazard's row
+// stores a save of another family beside them: every one of them, on any
+// row, says its words in fields (src/lib/roll-parts.ts thrownSaid).
+const SOURCED = "the rolls nobody made";
+const sourced = (said) => strike(said) && said.attacker?.kind === "hazard";
+// The rows that store one, so that none of them goes quiet unseen: a fall, a
+// hazard with dice of its own (with a save, and on a caster who is
+// concentrating), a hazard cast at a character, and a trap, each one of the
+// bundled list but the net, which holds whoever it falls on and harms nobody.
+const HARMLESS_TRAPS = new Set(["Falling Net"]);
+const SOURCED_ROWS = new Set([
+  "cast_at_player.hazard",
+  "concentration.damage",
+  "apply_hazard.falling",
+  "apply_hazard.generic",
+  "apply_hazard.trap",
+  ...optionsOf("apply_hazard", "trap").filter((trap) => !HARMLESS_TRAPS.has(trap)).map((trap) => `apply_hazard.trap.${trap}`),
+]);
+
 // What is wrong with the words of a roll, or of a card dealt for one: for
 // parts that make the words, their structure; for a row of a family that
 // has moved, that they do.
@@ -617,9 +648,32 @@ function wordsGaps(said, family) {
   const parts = said.parts;
   const own = Boolean(FAMILY_ROLLS[family]?.(said));
   if (!makesWords(parts)) {
+    if (sourced(said)) {
+      return [`its site wrote its own sentence, and its family ("${SOURCED}") says its words in fields (src/lib/roll-parts.ts)`];
+    }
     return family && own ? [`its site wrote its own sentence, and its family ("${family}") says its words in fields (src/lib/roll-parts.ts)`] : [];
   }
   const gaps = [];
+  // A source's roll says what was thrown and nothing of the families before:
+  // its dice written as dice, and the roll's own number where it is an
+  // attack.
+  if (sourced(said)) {
+    const thrown = parts.thrown;
+    if (!thrown) {
+      gaps.push("its source is no creature and no character, and its parts do not say what was thrown (`thrown`)");
+    } else if (!Object.hasOwn(THROWN_WORDS, thrown.say)) {
+      gaps.push(`what was thrown is said as "${thrown.say}", which is no sentence of THROWN_WORDS (src/lib/roll-words.ts)`);
+    } else if ((thrown.say === "attack") !== (said.kind === "attack")) {
+      gaps.push(`a ${said.kind} roll is said as "${thrown.say}"`);
+    } else if (said.kind === "damage" && !/^[0-9d+\- ]+$/.test(thrown.dice ?? "")) {
+      gaps.push(`its dice, "${thrown.dice}", are not written as dice`);
+    }
+    if (parts.worded !== THROWN_WORDS_VERSION) {
+      gaps.push(`its words are version ${parts.worded}, and a source's roll is version ${THROWN_WORDS_VERSION}`);
+    }
+  } else if (parts.thrown) {
+    gaps.push("it says what a source threw (`thrown`), and its roller is a creature or a character");
+  }
   if (said.detail !== rollSentence(said)) {
     gaps.push(`its stored sentence is not the one its parts make, "${rollSentence(said)}"`);
   }
@@ -627,16 +681,22 @@ function wordsGaps(said, family) {
   if (used?.key && !(REAL_KEY[used.kind] ?? (() => false))(used.key, used, family)) {
     gaps.push(`its key "${used.key}" is no row of what it says it is (${used.kind})`);
   }
-  // A save's own words, and a check's: what it is against has a real key
-  // too, and whoever it names is in its sentence.
-  const saidIn = parts.save ?? parts.check;
+  // A save's own words, a check's, and those of a die that is neither: what
+  // it is against or names has a real key too, and whoever it names is in
+  // its sentence.
+  const saidIn = parts.save ?? parts.check ?? parts.die ?? parts.thrown;
   const from = saidIn?.from;
-  if (from?.key && !(REAL_KEY[from.kind] ?? (() => false))(from.key, from, family)) {
-    gaps.push(`what its save or its check is against has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
+  // The spell a source throws is keyed by the name it was cast under, as a
+  // cast's is.
+  if (from?.key && !(REAL_KEY[from.kind] ?? (() => false))(from.key, from, parts.thrown ? CASTS : family)) {
+    gaps.push(`what its save, its check, its die or its source's roll names has the key "${from.key}", which is no row of what it says it is (${from.kind})`);
+  }
+  if (parts.thrown && from && (!from.name || !said.detail.includes(from.name))) {
+    gaps.push(`its words do not name ${from.name ?? `a ${from.kind}`}, which its source's roll names`);
   }
   for (const named of [saidIn?.who, saidIn?.of]) {
     if (named && named.kind !== "unseen" && (!named.name || !said.detail.includes(named.name))) {
-      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save or its check names`);
+      gaps.push(`its words do not name ${named.name ?? `a ${named.kind}`}, whom its save, its check or its die names`);
     }
   }
   for (const note of parts.notes ?? []) {
@@ -653,7 +713,7 @@ function wordsGaps(said, family) {
     gaps.push("it carries a single `note`, which nothing reads: a roll's notes are a list");
   }
   for (const target of parts.targets ?? []) {
-    if (target.kind !== "object" && !target.name) {
+    if (target.kind !== "object" && target.kind !== "unnamed" && target.kind !== "unseen" && !target.name) {
       gaps.push(`a target of kind ${target.kind} has no name`);
     } else if (target.name && !said.detail.includes(target.name)) {
       gaps.push(`its words do not name ${target.name}, whom it is against`);
@@ -662,7 +722,7 @@ function wordsGaps(said, family) {
   return gaps;
 }
 
-function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, family = null) {
+function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, family = null, sourcedRow = false) {
   const rolls = rollsAfter(world.campaignId, mark);
   const problems = { home: [], sent: [], roller: [], asked: [], parts: [], words: [] };
   // The cards the seat was dealt, as they were kept.
@@ -670,6 +730,12 @@ function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, f
     const kept = getDatabase().prepare("SELECT detail, parts_json FROM pending_rolls WHERE id = ?").get(card.id);
     const dealt = { kind: card.kind, characterId: hero.id, detail: kept?.detail ?? "", parts: typeof kept?.parts_json === "string" ? JSON.parse(kept.parts_json) : null };
     problems.words.push(...wordsGaps(dealt, family).map((gap) => `the ${card.kind} card "${dealt.detail}": ${gap}`));
+  }
+  if (sourcedRow && !rolls.some((roll) => sourced(roll) && makesWords(roll.parts) && roll.parts.thrown)) {
+    problems.words.push(`the row is listed as one that stores a roll of "${SOURCED}" and stored none that says what was thrown`);
+  }
+  if (!sourcedRow && rolls.some(sourced)) {
+    problems.words.push(`the row stored a roll of "${SOURCED}" and is not listed as one that does (SOURCED_ROWS)`);
   }
   const kinds = FAMILY_KINDS[family] ?? ["attack"];
   if (family && !rolls.some((roll) => kinds.includes(roll.kind) && FAMILY_ROLLS[family](roll))) {
@@ -808,7 +874,7 @@ async function run(entry, door, seed) {
   }
   // The verdict is read before the seat answers: the dice it enters now are
   // its own, and the call runs on with them.
-  const record = recordProblems(mark, seq, await enterParked(), /^(apply_hazard|cast_at_player\.hazard|concentration\.damage)/.test(entry.id), door === "ai" && entry.tool === "request_roll", WORDED_ROWS[entry.id] ?? null);
+  const record = recordProblems(mark, seq, await enterParked(), /^(apply_hazard|cast_at_player\.hazard|concentration\.damage)/.test(entry.id), door === "ai" && entry.tool === "request_roll", WORDED_ROWS[entry.id] ?? null, SOURCED_ROWS.has(entry.id));
   spy.take();
   return { verdict, where: where.filter((id) => !RULED_SITES[id]), out, parked, dice, record };
 }
@@ -1022,6 +1088,7 @@ const SITES = {
   "lib/dm/mount-area.ts#areaOnMount": "F a mount's own Dexterity save against an area that caught its rider",
   "lib/dm/mount-blow.ts#mountRider": "F a mount's own save against the rider a creature's hit carries, and the rider's damage, rolled by the server as a pet's are",
   "lib/dm/pet-save-roll.ts#rollPetSave": "F a pet's own save against an area or an effect that caught it, rolled by the server as a mount's is",
+  "lib/dm/pet-check-roll.ts#rollPetCheck": "F a pet's own check from its stat block (request_roll petName, issue 1219), rolled by the server as its saves are",
 };
 // A character's d20 no row of this suite reaches, and what it would take.
 const UNREACHED = {

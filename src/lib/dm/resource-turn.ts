@@ -16,7 +16,7 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { conditionTurnShape } from "@/lib/srd/condition-effects";
 import { withoutRageFirst } from "@/lib/dm/mt-srd-barbarian";
-import { matchResource, RAGING, type ResourceAction, sheetCatalog } from "@/lib/srd/class-resources";
+import { RAGING, type ResourceAction, sheetCounter } from "@/lib/srd/class-resources";
 import { ACTION_SURGED, RAGE_ENTERED, spendAction, spendAttack } from "@/lib/dm/action-budget";
 import { canAct } from "@/lib/dm/can-act";
 import { heldTurnRefusal } from "@/lib/dm/held-turn";
@@ -52,7 +52,7 @@ export function prepareResourceCharge(
   // different things (Channel Divinity's Turn Undead is an action).
   override?: ResourceAction,
 ): ResourceCharge {
-  const found = matchResource(resourceName, sheetCatalog(sheet));
+  const found = sheetCounter(resourceName, sheet);
   const def = found && override ? { ...found, action: override } : found;
   const encounter = getActiveEncounter(campaign.id);
   // Out of a fight there is no turn to charge, and a feature whose uses cost

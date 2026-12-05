@@ -438,6 +438,14 @@ export function useDictation({
     [cancel],
   );
 
+  // A hint put away (dismissed, timed out, or overtaken by typing) also ends
+  // the error, so nothing keyed on the state still reads the take as failed.
+  // A take that has begun since is left as it is.
+  const clearHint = useCallback(() => {
+    setHint("");
+    setState((current) => (current === "error" ? "idle" : current));
+  }, []);
+
   const busy = state === "starting" || state === "recording";
   return {
     state,
@@ -452,7 +460,7 @@ export function useDictation({
     stop,
     cancel,
     meterRef,
-    clearHint: () => setHint(""),
+    clearHint,
   };
 }
 

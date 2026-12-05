@@ -67,8 +67,10 @@ import { moteAfterRoll, moteOf } from "@/lib/dm/authored-mote";
 import { applyRollGates, throwGatedContest } from "@/lib/dm/roll-gates";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
 import { badArguments, invalidArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { swayUnasked } from "@/lib/dm/player-word";
-import { swaySkill } from "@/lib/dm/player-word-logic";
+import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
+import { companionCheckRefusal } from "@/lib/dm/companion-question";
+import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
+import { rollPetCheck } from "@/lib/dm/pet-check-roll";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -150,8 +152,9 @@ export function handleRequestRoll(
     args = { ...args, advantage: claim.requested };
   }
   const sheet = resolveSheetRef(args.characterId, sheets, sheetsById);
-  // The dead roll nothing: not a check, not a save, not initiative.
-  if (sheet) {
+  // The dead roll nothing: not a check, not a save, not initiative. A pet's
+  // check is the pet's roll, its owner only named in characterId.
+  if (sheet && !args.petName) {
     const fresh = getSheetById(sheet.id) ?? sheet;
     if (fresh.deathSaves?.dead) {
       return {
@@ -163,10 +166,32 @@ export function handleRequestRoll(
   // A roll to sway someone answers an attempt, and a player who only asked
   // a question or listened made none (src/lib/dm/player-word.ts swayUnasked).
   if (sheet && args.kind === "skill_check" && swaySkill(args.skill)) {
-    const unasked = swayUnasked(campaignId, turn, sheet);
+    const unasked = swayUnasked(campaignId, turn, sheet, args.skill);
     if (unasked) {
       return unasked;
     }
+  }
+  // So does a deed's check (a climb, a sneak) when no one at the table chose
+  // one, only asked (issue 1189, player-word.ts deedUnasked).
+  if (sheet && deedCheck(args)) {
+    const unasked = deedUnasked(campaignId, turn, [sheet], args.skill);
+    if (unasked) {
+      return unasked;
+    }
+  }
+  // A companion the players only asked what they can cast answers from
+  // their sheet; a check in place of the spell is a cast in all but name
+  // (issue 1214, companion-question.ts).
+  if (sheet && (args.kind === "skill_check" || args.kind === "ability_check")) {
+    const unasked = companionCheckRefusal(campaign, turn.id, getSheetById(sheet.id) ?? sheet);
+    if (unasked) {
+      return unasked;
+    }
+  }
+  // A pet's own check (issue 1219): its owner in characterId, held to the
+  // owner's player's words above as the owner's own check would be.
+  if (args.petName) {
+    return sheet ? rollPetCheck(campaign, turn, getSheetById(sheet.id) ?? sheet, args) : toolError(unknownSheetRef("characterId", args.characterId, sheets, "A pet's check names its owner in characterId and the pet in petName. Nothing was rolled."));
   }
   // A contest is the character's check against the creature, and the server
   // rolls the creature's side. A call that named the creature in characterId,
@@ -182,6 +207,14 @@ export function handleRequestRoll(
         "A contest is ONE request_roll for the party character who makes the check, with their own skill; the creature goes in againstEnemyId or againstMonster, and the server rolls its side. Nothing was rolled.",
       ),
     );
+  }
+  // A check, a save and initiative are a party character's own roll. A call
+  // that left characterId out was refused only as "needs a valid characterId
+  // from GAME STATE": gpt-oss-20b sent the same Stealth check back three
+  // times, the turn ran out of calls, and the sneak was told with no roll
+  // (the sneak smoke of issue 1226). The refusal names who can roll.
+  if (!sheet && (args.kind === "skill_check" || args.kind === "ability_check" || args.kind === "saving_throw" || args.kind === "initiative")) {
+    return toolError(unknownSheetRef("characterId", args.characterId, sheets, `${args.kind} is rolled by the party character who makes it: send it again with their characterId. Nothing was rolled.`));
   }
   // No stealth on a normal or fast march, and the creature a contest is
   // against (src/lib/dm/roll-gates.ts). Its check, which sets the DC, is

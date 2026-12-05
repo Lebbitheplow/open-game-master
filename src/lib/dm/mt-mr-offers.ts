@@ -21,7 +21,7 @@ import { markReactionUsed, storeBudget } from "@/lib/dm/turn-budget";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { kenseiWeapons } from "@/lib/srd/mt-mr-kensei";
-import { matchWeapon } from "@/lib/srd/weapons";
+import { matchWeapon, weaponBase } from "@/lib/srd/weapons";
 
 // The facts of an attack the offers read: the weapon by the record's own
 // fields, the turn by the encounter's budget.
@@ -31,7 +31,7 @@ export function swingFacts(campaignId: string, sheet: CharacterSheet, record: Pi
   const ownTurn = Boolean(encounter && budgetApplies(budget, sheet.id, encounter.round));
   const srd = record.base ? matchWeapon({ name: record.base }) : null;
   return {
-    monkWeapon: record.unarmed !== true && Boolean(srd) && (isMonkWeapon(srd) || kenseiWeapons(sheet).includes(textKey(srd!.name))),
+    monkWeapon: record.unarmed !== true && Boolean(srd) && (isMonkWeapon(srd) || kenseiWeapons(sheet).includes(textKey(weaponBase(srd!)))),
     psychicBlade: textKey(record.weapon ?? "") === "psychic blade",
     ownTurn,
     accuracyUsed: Boolean(ownTurn && budget?.oncePerTurn.includes(ACCURACY_MARK)),

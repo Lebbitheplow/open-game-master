@@ -37,6 +37,10 @@ export type PickerEntry = {
   gear?: Record<string, unknown>;
   // A subclass's features by level and its always-prepared spells.
   table?: Record<string, unknown>;
+  // The class a subclass is of, on a search across classes (anyClass=1,
+  // src/lib/workshop/archetype-start.ts).
+  classSlug?: string;
+  className?: string;
 };
 
 

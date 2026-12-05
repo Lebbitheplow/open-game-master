@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { Loader2, Search } from "lucide-react";
+import { BookLine } from "@/components/ui/BookLine";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeContentEntry, spellSummary } from "@/lib/help";
@@ -30,6 +32,7 @@ export function ContentPick({
   onPick,
   className,
   extraParams,
+  field,
 }: {
   kind: "spells" | "items" | "monsters" | "conditions" | "feats";
   placeholder: string;
@@ -37,6 +40,9 @@ export function ContentPick({
   onPick: (entry: PickerEntry) => void;
   className?: string;
   extraParams?: Record<string, string>;
+  // Sized as a form's text field rather than a compact add-row search, where
+  // it stands among a form's fields (an item's "Runs as").
+  field?: boolean;
 }) {
   const { query, setQuery, results, open, setOpen, loading, unavailable, failed } = useContentSearch(
     kind,
@@ -54,6 +60,36 @@ export function ContentPick({
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, [setOpen]);
 
+  // The list opens on focus so a picker can be browsed without typing, but
+  // Tab then walked every row and its info button (65 presses past an
+  // item's "Runs as"). A list nobody has typed into closes on Tab, before the
+  // browser moves focus, so Tab goes on to the next field; once letters are
+  // typed, Tab goes to the first match as it always has. The arrow keys walk
+  // the rows either way.
+  const onInputKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Tab" && open && !query.trim()) {
+      flushSync(() => setOpen(false));
+    } else if (event.key === "ArrowDown" && open) {
+      event.preventDefault();
+      container.current?.querySelector<HTMLButtonElement>("li > button")?.focus();
+    } else if (event.key === "Escape" && open) {
+      setOpen(false);
+    }
+  };
+  const onRowKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Escape") return;
+    event.preventDefault();
+    const rows = [...(container.current?.querySelectorAll<HTMLButtonElement>("li > button:first-child") ?? [])];
+    const at = rows.findIndex((row) => row.parentElement?.contains(document.activeElement));
+    const input = container.current?.querySelector<HTMLInputElement>("input");
+    if (event.key === "Escape" || (event.key === "ArrowUp" && at <= 0)) {
+      if (event.key === "Escape") setOpen(false);
+      input?.focus();
+      return;
+    }
+    rows[Math.max(0, Math.min(rows.length - 1, at + (event.key === "ArrowDown" ? 1 : -1)))]?.focus();
+  };
+
   // No content pack: there is no catalog to pick from, and the field beside
   // this takes the name typed. A failed request is not that: the box stays,
   // says so, and a new letter asks again.
@@ -67,9 +103,10 @@ export function ContentPick({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => results.length && setOpen(true)}
+          onKeyDown={onInputKey}
           placeholder={placeholder}
           aria-label={label}
-          className={cn(input, "w-full pl-7")}
+          className={cn(input, "w-full pl-7", field && "rounded-lg py-2 text-sm")}
         />
         {loading ? (
           <Loader2 className="absolute right-2 top-1/2 size-3.5 -translate-y-1/2 animate-spin text-stone-500" />
@@ -90,15 +127,19 @@ export function ContentPick({
             <li key={entry.slug} className="flex items-center gap-1 pr-2 hover:bg-stone-800">
               <button
                 type="button"
+                onKeyDown={onRowKey}
                 onClick={() => {
                   onPick(entry);
                   setQuery("");
                   setOpen(false);
                 }}
-                className="flex grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
+                className="flex min-w-0 grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
               >
-                <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
-                <span className="text-[11px] text-stone-500">
+                <span className="flex min-w-0 flex-col">
+                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
+                  <BookLine entry={entry} className="truncate text-[11px]" />
+                </span>
+                <span className="shrink-0 text-[11px] text-stone-500">
                   {entry.level !== undefined ? `level ${entry.level}` : entry.rarity || entry.kind || ""}
                 </span>
               </button>

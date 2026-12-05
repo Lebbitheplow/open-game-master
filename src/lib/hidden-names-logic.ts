@@ -10,7 +10,9 @@
 //
 // Pure, for the test suite.
 
+import type { HazardKind, RollAttacker, RollKind } from "@/lib/db/rolls";
 import { textKey } from "@/lib/language/text-logic";
+import type { RollRow, RollTarget, RollUsed } from "@/lib/roll-parts";
 
 export const UNSEEN_NAME = "someone unseen";
 
@@ -52,9 +54,13 @@ function writtenBefore(record: Record<string, unknown>, since: string | undefine
 // one sentence named below it never opens the save's words, so a name
 // replaced at its start is in lower case there, as it was when the sentence
 // itself was read. A check's own words
-// (RollCheck) name creatures in the same places and are read the same way.
+// (RollCheck) name creatures in the same places and are read the same way,
+// and so do those of a die that is neither (RollDie). What a source threw
+// (RollThrown) names no creature of its own: whom it lands on is among the
+// roll's targets. What it names (`from`: a trap, a spell) is read as a
+// save's is.
 function isSaid(key: string, value: unknown): value is Record<string, unknown> {
-  return (key === "save" || key === "check") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
+  return (key === "save" || key === "check" || key === "die" || key === "thrown") && Boolean(value) && typeof value === "object" && !Array.isArray(value) && typeof (value as Record<string, unknown>).say === "string";
 }
 // Some of a check's sentences open with what they name (roll-words.ts
 // CHECK_WORDS: `named`, a scene's check under the GM's own title, and a
@@ -72,14 +78,38 @@ function isSaid(key: string, value: unknown): value is Record<string, unknown> {
 const SOURCE_OPENS: ReadonlySet<unknown> = new Set(["named", "rerolled", "feature", "feature_advantage"]);
 const CHECK_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["item_check"]);
 const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
+// A die's sentences (roll-words.ts DIE_WORDS) open with what they name, or
+// say it right after the roller's colon ("Aria: Serpent Venom", "Wand of
+// Wonder: charges it holds"), so `from` keeps its capital there. One says it
+// after other words ("hours of Serpent Venom"), and so does any that names
+// whose it is in front of it ("Goblin's ...").
+const DIE_SOURCE_LATER: ReadonlySet<unknown> = new Set(["hours_of"]);
+// And the ones whose source opens them though they name whose a thing is
+// after it ("Violent Attraction: Aria's hit", "Heroes' Feast: Aria's hit
+// point maximum").
+const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with"]);
+// One sentence of a roll nobody made opens with what it names (roll-words.ts
+// THROWN_WORDS `cast`: "Burning Hands, 3d6 fire"), so `from` keeps its
+// capital there; the other that names something says it after other words
+// ("20 ft into Spiked Pit").
+const THROWN_SOURCE_OPENS: ReadonlySet<unknown> = new Set(["cast"]);
+// What a die says besides, and what a source threw: its dice, where they are written as dice are
+// ("4d6", "2d10+3"), and a kind of harm that is one of the engine's thirteen
+// (src/lib/dm/damage-logic.ts DAMAGE_TYPES, which scripts/test-roll-words.mjs
+// holds this list to). Neither is text a creature's name can be in. Anything
+// else in those two fields is read as any text is: a kind of harm a stat
+// block wrote in other words.
+export const DAMAGE_TYPE_IDS: ReadonlySet<unknown> = new Set(["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]);
+const DICE_WRITTEN = /^[0-9d+\-\s]+$/;
+const dieOwn = (field: string, key: string, inner: unknown) => (field === "die" || field === "thrown") && ((key === "dice" && typeof inner === "string" && DICE_WRITTEN.test(inner)) || (key === "type" && DAMAGE_TYPE_IDS.has(inner)));
 // `unkey`: what leaves a key that names a hidden creature out of `from`
 // (hideNames, below).
 function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown, unkey: (sent: unknown, kept: unknown) => unknown = (sent) => sent): Record<string, unknown> {
-  const opens = field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
+  const opens = field === "thrown" ? THROWN_SOURCE_OPENS.has(save.say) : field === "die" ? !DIE_SOURCE_LATER.has(save.say) && (!save.of || DIE_SOURCE_BEFORE_OWNER.has(save.say)) : field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,
-      key === "who" || key === "of" ? seen(inner) : key === "say" ? inner : key === "from" ? unkey(opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner), inner) : rest(inner),
+      key === "who" || key === "of" ? seen(inner) : key === "say" || dieOwn(field, key, inner) ? inner : field === "thrown" && key === "type" ? afterDice(rest(inner), inner) : key === "from" ? unkey(opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner), inner) : rest(inner),
     ]),
   );
 }
@@ -119,6 +149,46 @@ function engineIds(key: string, value: unknown, rest: (value: unknown) => unknow
   }
   return undefined;
 }
+// What kind of thing a roll's record is (`kind`: a roll's "damage", its
+// roller's "hazard", a target's "object", what was used's "trap") and what a
+// source is (`hazard`: "fall", "trap", src/lib/roll-sources.ts) are the
+// engine's own ids too. They are no text a creature's name can be in:
+// replaced, a hidden "Trap" made a trap's roll name no source, and a hidden
+// "Damage" took the kind off every damage roll. The lists are closed, and
+// the types they are written against refuse one that misses an id or holds
+// one more. Anything else under those two keys, in a roll or in any other
+// record sent to a seat, is read as text, as it always was.
+const ROLL_KIND_IDS: Record<RollKind | RollAttacker["kind"] | RollTarget["kind"] | RollUsed["kind"] | RollRow["kind"], true> = {
+  skill_check: true,
+  saving_throw: true,
+  ability_check: true,
+  attack: true,
+  damage: true,
+  initiative: true,
+  custom: true,
+  sheet: true,
+  enemy: true,
+  pet: true,
+  hazard: true,
+  mount: true,
+  npc: true,
+  object: true,
+  unseen: true,
+  unnamed: true,
+  weapon: true,
+  spell: true,
+  feature: true,
+  item: true,
+  trap: true,
+  skill: true,
+  ability: true,
+  tool: true,
+  action: true,
+  effect: true,
+  condition: true,
+};
+const HAZARD_IDS: Record<HazardKind, true> = { fall: true, gm: true, trap: true, item: true, effect: true, named: true };
+const ownId = (key: string, value: unknown) => typeof value === "string" && ((key === "kind" && Object.hasOwn(ROLL_KIND_IDS, value)) || (key === "hazard" && Object.hasOwn(HAZARD_IDS, value)));
 // The same words where they open a sentence (the walk below writes them).
 const OPENING_UNSEEN = "Someone unseen";
 function midSentence(sent: unknown, kept: unknown, field: "name" | "typed" = "name"): unknown {
@@ -129,6 +199,13 @@ function midSentence(sent: unknown, kept: unknown, field: "name" | "typed" = "na
     return sent;
   }
   return { ...(sent as Record<string, unknown>), [field]: `${UNSEEN_NAME}${name.slice(OPENING_UNSEEN.length)}` };
+}
+
+// A kind of harm a source threw that is none of the thirteen is text, and
+// stands after the dice ("3d6 bile"): a name replaced at its start is in
+// lower case there, as it was when the sentence itself was read.
+function afterDice(sent: unknown, kept: unknown): unknown {
+  return typeof sent === "string" && typeof kept === "string" ? (midSentence({ name: sent }, { name: kept }) as { name: string }).name : sent;
 }
 
 // Only whom a roll is against, by id: for a payload no hidden name is in.
@@ -256,8 +333,15 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   };
   const target = (value: unknown): unknown => {
     const named = value && typeof value === "object" ? (value as Record<string, unknown>) : null;
-    if (!named || named.kind === "object" || typeof named.name !== "string") {
+    if (!named || typeof named.name !== "string") {
       return walk(value);
+    }
+    // An object is named in a person's words, which are read as any text
+    // is. It never opens a roll's words ("3d6 fire on the oak door"), so a
+    // name replaced at its start is in lower case, as it was while the
+    // roll's words were a sentence.
+    if (named.kind === "object") {
+      return midSentence({ ...named, name: walk(named.name) }, named);
     }
     const unseen = typeof named.id === "string" ? ids.has(named.id) : whole.has(textKey(named.name));
     if (unseen) {
@@ -293,7 +377,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner));
+        out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner));
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

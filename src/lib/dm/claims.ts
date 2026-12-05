@@ -7,7 +7,7 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
 import { getSheetById } from "@/lib/db/sheets";
-import { playerWord, wordsThisTurn } from "@/lib/dm/player-word";
+import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { arcTextTimeoutMs } from "@/lib/model-client";
@@ -116,7 +116,7 @@ export function liveStateFor(campaignId: string): LiveState | null {
 // ("Jason (12) > The Sentry (12). It is your turn.") was read as handing the
 // turn on, the player's turn ended before they had one, and the enemies
 // went.
-export function turnOverFor(campaignId: string, turn: Pick<DmTurn, "resolvedCharacterIds" | "createdAt" | "conversation">): string | null {
+export function turnOverFor(campaignId: string, turn: Pick<DmTurn, "id" | "resolvedCharacterIds" | "createdAt" | "conversation">): string | null {
   const encounter = getActiveEncounter(campaignId);
   if (!encounter || !encounter.orderReady || encounter.kind === "scene") {
     return null;
@@ -130,6 +130,12 @@ export function turnOverFor(campaignId: string, turn: Pick<DmTurn, "resolvedChar
     return null;
   }
   if (encounter.createdAt >= turn.createdAt && !ruledFor(turn.conversation, sheet, OPENS_NO_TURN)) {
+    return null;
+  }
+  // A third (issue 1103): their player sent another move while this DM turn
+  // was running. The narration read the move before it and not this one, so
+  // the next reply answers it on a turn that is still theirs.
+  if (sentMeanwhile(campaignId, sheet.id, turn.id)) {
     return null;
   }
   // A player who chose to stay put and do nothing may have the turn handed
@@ -394,7 +400,7 @@ export async function readClaims(
     return [];
   }
   const reading = [
-    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null) },
+    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled")) },
     {
       role: "user" as const,
       content: renderReaderInput(
@@ -508,7 +514,9 @@ export async function readReply(
   sheets: readonly CharacterSheet[],
   turn: Pick<DmTurn, "id" | "conversation" | "resolvedCharacterIds" | "createdAt">,
   text: string,
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[] },
+  // attempts: the turn can still send the narrator back to roll a deed its
+  // prose settled with no check (turn.ts, issue 1226).
+  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
@@ -519,6 +527,7 @@ export async function readReply(
     speech: hasQuotedLine(text),
     aside: true,
     turnOver: Boolean(turnOverFor(campaign.id, turn)),
+    attempts: !state.inEncounter && Boolean(state.attempts),
   });
   let unread = false;
   const claims = await readClaims(campaign, {

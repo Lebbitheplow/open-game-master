@@ -26,7 +26,7 @@
 
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { rowName, type RowItem } from "@/lib/srd/item-row";
+import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import { beadsCast, beadsOf } from "@/lib/srd/prayer-beads";
 import { deviceSpells } from "@/lib/srd/genre-gb-device";
 
@@ -341,13 +341,18 @@ function onlyItsBeads(name: string, spells: ItemSpell[]): ItemSpell[] {
   return beads ? spells.filter((entry) => beadsCast(beads, entry.spell)) : spells;
 }
 
-// The spells a carried row casts: a workshop item's own list when it carries
-// one (src/lib/homebrew/item-data.ts), else the table's by its row
-// (src/lib/srd/item-row.ts), so a "Bacchetta dei dardi" listed as a Wand of
-// Magic Missiles casts them.
+// The spells a carried row casts: a workshop item's own list (src/lib/homebrew/
+// item-data.ts), else the table's by its row (src/lib/srd/item-row.ts), so a
+// "Bacchetta dei dardi" listed as a Wand of Magic Missiles casts them. A
+// workshop entry casts its own list alone (isWorkshopRow): a wand copy whose
+// author took its spells off casts nothing, rather than the published wand's
+// spells with no charges to spend on them.
 export function itemSpellsOfRow(item: RowItem & { gear?: unknown }): ItemSpell[] {
   const own = (item.gear as { spells?: ItemSpell[] } | undefined)?.spells;
-  return Array.isArray(own) && own.length ? own : onlyItsBeads(item.name, itemSpellsOf(rowName(item)));
+  if (Array.isArray(own) && own.length) {
+    return own;
+  }
+  return isWorkshopRow(item) ? [] : onlyItsBeads(item.name, itemSpellsOf(rowName(item)));
 }
 
 // What casting `spell` from this item costs for `charges` spent (the fewest

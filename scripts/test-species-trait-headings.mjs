@@ -69,7 +69,12 @@ test("a trait paragraph is its own after one written another way, and its resist
   const traits = "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**Ember Blood.** You have resistance to fire damage.";
   assert.deepEqual([...traitParagraphs(traits).keys()], ["Marsh Stride", "Ember Blood"]);
   assert.equal(traitParagraphs(traits).get("Marsh Stride"), "Difficult terrain in wetlands costs you no extra movement.");
-  assert.deepEqual(unreadResistances(traits), [{ trait: "Ember Blood", types: ["fire"] }]);
+  // A sentence that states the resistance outright is read as a pack
+  // species' is (race-options.ts workshopTraitNames); one that holds only a
+  // while is still named as unread.
+  assert.deepEqual(unreadResistances(traits), []);
+  const passing = `${traits}\n\n**Storm Heart.** While raging, you have resistance to lightning damage.`;
+  assert.deepEqual(unreadResistances(passing), [{ trait: "Storm Heart", types: ["lightning"] }]);
 });
 
 test("a hand-typed trait is held: Add a published trait neither repeats it nor hides it", () => {

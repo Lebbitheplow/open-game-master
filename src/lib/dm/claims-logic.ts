@@ -17,7 +17,13 @@ import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 
-export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond"] as const;
+export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
+
+// The skills a deed the narration settles is read for (the settled kind):
+// the body's own checks, which someone or something could stop. A word with
+// someone, a search or a recollection is no deed a sneak's watchers could
+// catch, and is left to the rules the narrator already has.
+export const ATTEMPT_SKILLS = ["stealth", "athletics", "acrobatics", "sleight_of_hand"] as const;
 export type ClaimKind = (typeof CLAIM_KINDS)[number];
 
 export const ROLL_ASK_CHECKS = ["skill", "ability", "save", "initiative"] as const;
@@ -51,7 +57,10 @@ export type NarrationClaim =
   | { kind: "deed"; character: string; name: string; deed: DeedKind; quote: string }
   // A romantic move or a kindness one person makes toward another (issue
   // 641, src/lib/dm/story-moves-logic.ts).
-  | BondClaim;
+  | BondClaim
+  // A party character's risky deed the narration settles now, by id, name
+  // and the skill that decides it (issue 1226).
+  | { kind: "settled"; character: string; name: string; skill: (typeof ATTEMPT_SKILLS)[number]; quote: string };
 
 // Which claims a piece of narration could contradict or trigger, from
 // engine state alone. A kind the turn gives no ground truth for is never
@@ -97,6 +106,10 @@ export type ReaderGate = {
   // someone tracked that nothing recorded can be caught (issue 641). Asked
   // only of a passage that names someone it could be about (claims.ts).
   bonds?: boolean;
+  // No fight runs, the one correction for a deed the prose settled with no
+  // check is unspent, and a call is left to roll it in: a sneak past watchers
+  // or a climb the narration lets succeed or fail with no die (issue 1226).
+  attempts?: boolean;
 };
 
 // One read of a passage: the kinds it was asked and the claims that
@@ -140,10 +153,16 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   if (gate.guard && gate.bonds) {
     kinds.push("bond");
   }
+  if (gate.guard && gate.attempts && gate.party) {
+    kinds.push("settled");
+  }
   return kinds;
 }
 
 const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
+  // Narrow on purpose: a claim here sends the narrator back to the dice, so
+  // the ordinary and the unsettled are listed as no claim.
+  settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
   hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature. target is the creature struck, never the attacker.',
   miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" is a miss on Mira, not on the bandit.',
   dies: '{"kind":"dies","target":REF,"quote":Q}: that creature dies, is killed, or is now a corpse.',
@@ -284,8 +303,11 @@ export function quoteAsks(text: string, quote: string): boolean {
 // way, only on a read that asks it: "romance" at a table where romance is on,
 // "kindness" where only the kindnesses are asked. Such a read also carries the
 // players' words for it, and its moves are often made in a quoted line.
-export function readerSystem(skillIds: readonly string[], speakers: boolean, alongside = false, bonds: "romance" | "kindness" | null = null): string {
-  const kinds = CLAIM_KINDS.filter((kind) => (speakers || kind !== "speaker") && (bonds !== null || kind !== "bond"));
+// A deed settled with no check (the settled kind, issue 1226) is listed the
+// same way, only on a read that asks it, so every other read keeps the
+// instructions it was measured with.
+export function readerSystem(skillIds: readonly string[], speakers: boolean, alongside = false, bonds: "romance" | "kindness" | null = null, attempts = false): string {
+  const kinds = CLAIM_KINDS.filter((kind) => (speakers || kind !== "speaker") && (bonds !== null || kind !== "bond") && (attempts || kind !== "settled"));
   const line = (kind: ClaimKind) => (kind === "bond" ? bondKindLine(bonds === "romance") : KIND_LINES[kind]);
   return `You read one passage of a tabletop RPG game master's narration and list what it states as happening now, as claims. You do not judge whether a claim is true: the game engine does that. The narration may be in any language; spell names in claims are the English SRD names (the narration may use its own language's name).
 
@@ -306,8 +328,9 @@ ${
   - anything inside quoted dialogue, numbers included${bonds ? " (a bond excepted: a move or an answer made in words counts)" : ""};
   - what a character reports, boasts, swears or claims ("the innkeeper insists the boar was slain" is no death);
   - comparisons, metaphors and similes; hedged, possible, nearly-happening, hypothetical or negated statements ("the wyvern barely clings to life" is no death; "your blade would miss from here" and "it cannot reach him" are no miss);
-  - attempts ("swings at", "strikes toward");
+  - attempts ("swings at", "strikes toward")${attempts ? ', except a settled claim: a party character\'s try whose ending the narration tells ("you slip past them unseen")' : ""};
   - events in the past ("yesterday's fireball");
+  - a roll already made: a check or a save the narration gives a result or a number for ("her Insight check comes up 5", "ergibt nur 5") is no roll_ask;
   - a spell cast by anyone outside the party.
 - target, caster${bonds ? ", by, to" : ""}${speakers ? ", character and ref are" : " and character are"} a ref copied exactly as the message lists it in quotes ("goblin", never "Goblin 1" or "goblin (Goblin 1)"). If the narration doesn't say which listed creature it means, leave the claim out.
 - quote: copy the words from the narration exactly, a short span that contains the claim.
@@ -393,6 +416,7 @@ const claimSchema = z.discriminatedUnion("kind", [
     .refine((claim) => Boolean(claim.ref || claim.name)),
   z.object({ kind: z.literal("deed"), actor: z.string().min(1).max(120), deed: z.enum(DEED_KINDS), quote: quoteField }),
   z.object({ kind: z.literal("bond"), move: z.enum(BOND_MOVES), by: z.string().min(1).max(120), to: z.string().min(1).max(120), quote: quoteField }),
+  z.object({ kind: z.literal("settled"), actor: z.string().min(1).max(120), skill: z.enum(ATTEMPT_SKILLS), quote: quoteField }),
 ]);
 const replySchema = z.object({ claims: z.array(z.unknown()).max(40) });
 
@@ -467,6 +491,16 @@ function speakerLine(text: string, quote: string): string | null {
   const words = marked?.[0] === quote.trim() ? quotedText(marked) : quote;
   const lines = [...text.matchAll(QUOTE)].map(quotedText).filter((line) => squash(line).includes(squash(words)));
   return lines.length === 1 ? lines[0] : null;
+}
+
+// The second person, in the table's languages: the reader is told that
+// "you" is the only hero when the party has one, and gpt-oss-20b then wrote
+// the settled claim's actor as "you" rather than that hero's ref (the
+// narration of issue 1226, every read). Only a party of one is answered so.
+const SECOND_PERSON = new Set(["you", "du", "dich", "tu", "toi", "vous", "tú", "usted"]);
+
+function soleHeroAddressed(actor: string, party: ReadonlyMap<string, string>): string | null {
+  return party.size === 1 && SECOND_PERSON.has(textKey(actor)) ? [...party.keys()][0] : null;
 }
 
 // The claims that may act: shaped as their kind, asked for, quoting the
@@ -553,6 +587,15 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const name = context.party.get(claim.actor);
         if (name) {
           kept.push({ kind: "deed", character: claim.actor, name, deed: claim.deed, quote: claim.quote });
+        }
+        break;
+      }
+      // A party character's, in words that only ask settle nothing.
+      case "settled": {
+        const actor = context.party.has(claim.actor) ? claim.actor : soleHeroAddressed(claim.actor, context.party);
+        const name = actor ? context.party.get(actor) : undefined;
+        if (actor && name && !quoteAsks(context.text, claim.quote)) {
+          kept.push({ kind: "settled", character: actor, name, skill: claim.skill, quote: claim.quote });
         }
         break;
       }

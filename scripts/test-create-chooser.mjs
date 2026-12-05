@@ -13,7 +13,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-create-chooser");
 const { CREATE_CHOICES, offeredWays, stepUnavailable, choiceLabel, choiceBlurb, choiceLands } = await import("../src/lib/workshop/create-choices.ts");
-const { isSystemId } = await import("../src/app/workshop/[workshopId]/systems.ts");
+const { isSystemId, systemCount } = await import("../src/app/workshop/[workshopId]/systems.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 const { typeFor, defaultTypes } = await import("../src/lib/worldforge/model.ts");
 const { worldView } = await import("../src/lib/db/world-forge.ts");
@@ -172,6 +172,16 @@ await test("An item's entry files under Artifact; a record this table cannot use
   assert.equal((await giveEntry({ kind: "spell", ref: "fireball" })).status, 400);
   assert.notEqual((await giveEntry({ kind: "item", ref: `homebrew:${lantern.id}` }, stranger)).status, 200);
   assert.equal(worldView(shop).entities.length, before, "a refused call still wrote an entry");
+});
+
+await test("Each Workshop tile counts in words, never a catalog key: \"3 fights\", \"1 person\", \"2 monsters\".", () => {
+  const t = (key, vars) => translate("en", key, vars);
+  const workshop = { contents: { encounters: 3, npcs: 1, tables: 1, maps: 2, lore: 0 } };
+  assert.equal(systemCount(t, "encounters", workshop, null).phrase, "3 fights");
+  assert.equal(systemCount(t, "cast", workshop, null).phrase, "1 person");
+  assert.equal(systemCount(t, "tables", workshop, null).phrase, "1 table");
+  assert.equal(systemCount(t, "bestiary", workshop, 2).phrase, "2 monsters");
+  assert.equal(systemCount(t, "homebrew", workshop, null, 1).phrase, "1 piece of homebrew");
 });
 
 world.close();

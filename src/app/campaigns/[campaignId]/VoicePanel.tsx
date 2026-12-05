@@ -21,75 +21,33 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { VoiceRooms, VoiceSettings } from "@/app/campaigns/[campaignId]/VoicePanelParts";
 import { canRecordTranscript } from "@/app/campaigns/[campaignId]/transcript-capture";
-import { useVoiceRoom } from "@/app/campaigns/[campaignId]/useVoiceRoom";
+import { useVoiceCall } from "@/app/campaigns/[campaignId]/VoiceCall";
+import { useVoiceSpeaking } from "@/app/campaigns/[campaignId]/liveStore";
 import { VoicePeerRow } from "@/app/campaigns/[campaignId]/VoicePeerRow";
 import { useT } from "@/lib/locale";
-import {
-  FLOOR_VOICE_KEYS,
-  TRANSMIT_BLOCK_KEYS,
-  mayTransmit,
-  type TurnEnforcement,
-  type VoiceFloorMode,
-} from "@/lib/voice/turn-logic";
-import type { VoiceChannelView, VoiceRosterEntry } from "@/lib/voice/types";
+import { FLOOR_VOICE_KEYS, TRANSMIT_BLOCK_KEYS, mayTransmit } from "@/lib/voice/turn-logic";
+import type { VoiceChannelView } from "@/lib/voice/types";
 
 // The voice menu. Shown in the lobby while people pick characters and in the
 // session side panel during play, from the same component, because "who is on
 // the call" is the same question in both places.
-export function VoicePanel({
-  campaignId,
-  meUserId,
-  roster,
-  speaking,
-  floorMode = "open",
-  floorUserIds = [],
-  turnEnforcement = "soft",
-  adjudicates = false,
-  steersStory = false,
-  sayRangeRule = false,
-  audibilityVersion = 0,
-  meshSignal = null,
-  compact = false,
-  transcribe = false,
-}: {
-  campaignId: string;
-  meUserId: string;
-  // From the campaign SSE stream; null until the first roster event.
-  roster: VoiceRosterEntry[] | null;
-  speaking?: { userId: string; at: number } | null;
-  floorMode?: VoiceFloorMode;
-  floorUserIds?: string[];
-  turnEnforcement?: TurnEnforcement;
-  adjudicates?: boolean;
-  // Gates the breakout-room controls. Separate from adjudicates because the
-  // channels route asks for story authority, which an AI campaign's lead
-  // holds without ever holding the DM seat.
-  steersStory?: boolean;
-  // Whether the say-range rule is on, which is the only thing that makes the
-  // whisper/shout selector meaningful.
-  sayRangeRule?: boolean;
-  audibilityVersion?: number;
-  // Mesh signaling nudge from the stream, threaded to the hook.
-  meshSignal?: { to: string; version: number } | null;
-  compact?: boolean;
-  // The table's transcription switch (13.3).
-  transcribe?: boolean;
-}) {
-  // The same rule the server enforces, asked here to label the UI. The
-  // server is what actually pauses a producer; in mesh, where no server
-  // carries the audio, the hook closes the track itself so "you are muted"
-  // stays true (src/lib/voice/turn-logic.ts).
+export function VoicePanel({ compact = false }: { compact?: boolean }) {
+  // The call is the campaign page's (VoiceCall.tsx): this only draws it, so
+  // the lobby's panel, the table header's dock and the builder's dock are
+  // the same call, and none of them hangs it up by going away.
+  const { room: voice, table } = useVoiceCall();
+  const { campaignId, meUserId, roster, floorMode, floorUserIds, turnEnforcement, adjudicates, steersStory, sayRangeRule, transcribe } = table;
+  // Who is talking ticks for as long as the call lasts; read here, where it
+  // is drawn.
+  const speaking = useVoiceSpeaking();
   const t = useT();
+  // The same rule the server enforces, asked here to label the UI.
   const myVerdict = mayTransmit(
     floorMode,
     floorUserIds,
     { userId: meUserId, adjudicates },
     turnEnforcement,
   );
-  const voice = useVoiceRoom(campaignId, roster, meUserId, audibilityVersion, meshSignal, {
-    transcribe,
-    floorClosed: turnEnforcement === "strict" && !myVerdict.mayTransmit,
-  });
   const [channels, setChannels] = useState<VoiceChannelView[]>([]);
   // Why the last room change did not go through, said where it was asked.
   const [roomError, setRoomError] = useState("");
@@ -103,6 +61,12 @@ export function VoicePanel({
   // promise chain rather than an awaited helper so the state update plainly
   // happens in a callback rather than in the effect body.
   useEffect(() => {
+    // Side rooms live in the call itself (the route reads the live room), so
+    // with nobody on it there are none to fetch. Asked anyway, a table with
+    // voice switched off answered 403 on every load.
+    if (!roster?.length) {
+      return;
+    }
     let cancelled = false;
     fetch(`/api/campaigns/${campaignId}/voice/channels`)
       .then((response) => (response.ok ? response.json() : null))

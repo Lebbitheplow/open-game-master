@@ -52,7 +52,7 @@ function withReadout(
     const setup = getTemplateSetup(template.id);
     return {
       ...template,
-      readout: templateDifficulty(campaign, template.enemies),
+      readout: templateDifficulty(campaign, template.enemies, template.extras),
       setup: setup ? describeFightSetup(setup) : null,
       // A party from another table is no party a test here can seat again
       // (fight-setup-logic.ts portableSetup): the Test sheet offers none.
@@ -117,7 +117,7 @@ export async function POST(
     createdByUserId: context.user.id,
   });
   return Response.json(
-    { template: { ...template, readout: templateDifficulty(context.campaign, template.enemies) } },
+    { template: { ...template, readout: templateDifficulty(context.campaign, template.enemies, template.extras) } },
     { status: 201 },
   );
 }

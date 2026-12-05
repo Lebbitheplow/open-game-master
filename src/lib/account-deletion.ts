@@ -137,6 +137,10 @@ export function purgeAccount(userId: string) {
       db.prepare(`UPDATE campaigns SET ${column} = NULL WHERE ${column} = ?`).run(userId);
     }
 
+    // A character they were playing for its own player goes back to that
+    // player (issue 997, src/lib/lent-character-logic.ts).
+    db.prepare(`UPDATE character_sheets SET played_by = NULL WHERE played_by = ?`).run(userId);
+
     // The transcript keeps its words, minus the link to a person.
     db.prepare(`UPDATE campaign_messages SET user_id = NULL WHERE user_id = ?`).run(userId);
     // The usage ledger too: counts stay, the name goes.

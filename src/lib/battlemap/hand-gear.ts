@@ -21,7 +21,7 @@ import { dualWields } from "@/lib/dm/attack-rules";
 import { hasFastHands } from "@/lib/dm/bonus-routes";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { wearingIsExplicit } from "@/lib/srd/armor";
-import { itemTags } from "@/lib/srd/item-tags";
+import { healsByEntry, healsOf, itemTags } from "@/lib/srd/item-tags";
 import { textKey } from "@/lib/language/text-logic";
 import {
   budgetOf,
@@ -99,6 +99,21 @@ function once<T>(rows: T[], key: (row: T) => string): T[] {
 }
 
 const rowPick = (item: EquipmentItem) => ({ value: item.name, label: item.name, ...(item.qty > 1 ? { note: `×${item.qty}` } : {}) });
+
+// A potion by either tag: one tagged only a healing potion is still drunk
+// (use_item heals it by that tag, src/lib/dm/item-logic.ts).
+const isPotion = (item: EquipmentItem) => {
+  const tags = itemTags(item);
+  return tags.includes("potion") || tags.includes("healing_potion");
+};
+
+// A row that heals says how much beside its count, so a player picks the loaf
+// that heals 5 over the potion that heals 2d4+2 without opening either.
+const healPick = (item: EquipmentItem, t: T) => {
+  const heals = healsOf(item);
+  const detail = [item.qty > 1 ? `×${item.qty}` : "", heals ? t("heals {dice}", { dice: heals }) : ""].filter(Boolean).join(" · ");
+  return { value: item.name, label: item.name, ...(detail ? { note: detail, detail } : {}) };
+};
 
 // What the interaction costs now: nothing while it is unspent, the Use an
 // Object action after (Fast Hands' bonus action for a thief), in the
@@ -273,7 +288,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
       const kind = gearKindOf(item);
       if (kind === "armor" || kind === "shield" || (kind === "worn" && item.equipped === true)) return false;
       const tags = itemTags(item);
-      return kind === "weapon" || tags.includes("potion") || tags.includes("scroll") || tags.includes("consumable");
+      return kind === "weapon" || isPotion(item) || tags.includes("scroll") || tags.includes("consumable") || healsByEntry(item);
     }),
     (item) => item.name,
   );
@@ -294,17 +309,35 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
   }
 
   // A potion, drunk or poured down an ally's throat: an action (use_item).
-  const potions = once(equipment.filter((item) => itemTags(item).includes("potion")), (item) => item.name);
+  const potions = once(equipment.filter(isPotion), (item) => item.name);
   if (potions.length) {
     cards.push(
       gated(
         card("potion", t("Drink a potion"), "use", "action", t("An action, for you or an ally within reach: a dying ally drinks too."), { kind: "item", key: potions[0].name, family: "item-gear" }, {
           target: "ally",
           range: t("Touch"),
-          choice: pick(t("Potion"), potions.map(rowPick)),
+          choice: pick(t("Potion"), potions.map((item) => healPick(item, t))),
         }, t),
         standing,
         costGate("action", turn, sheet, "drinking a potion", t),
+      ),
+    );
+  }
+
+  // A workshop item that heals and is no potion (a baker's loaf, a salve):
+  // eaten or put on yourself or an ally within reach, an action, as a potion
+  // is (use_item rolls what its entry heals).
+  const healers = once(equipment.filter((item) => healsByEntry(item) && !isPotion(item)), (item) => item.name);
+  if (healers.length) {
+    cards.push(
+      gated(
+        card("consume", t("Use a healing item"), "use", "action", t("An action, for you or an ally within reach: it is used up, and heals what it says."), { kind: "item", key: healers[0].name, family: "item-gear" }, {
+          target: "ally",
+          range: t("Touch"),
+          choice: pick(t("Item"), healers.map((item) => healPick(item, t))),
+        }, t),
+        standing,
+        costGate("action", turn, sheet, "using an item", t),
       ),
     );
   }

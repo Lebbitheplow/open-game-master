@@ -12,8 +12,11 @@ import {
   claimRecap,
   getFloor,
   combatOwnsFloor,
+  type SpotlightFloor,
 } from "@/lib/db/campaigns";
+import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { countMessages, insertCampaignMessage, listRecentMessages } from "@/lib/db/messages";
+import { borrows } from "@/lib/lent-character-logic";
 import { getSheetById, getSheetForUser, listSheets } from "@/lib/db/sheets";
 import { aiTurnNamedBySeat, commandedSheet, dominatedRefusal, gmCompanionReactor, gmCompanionTurn } from "@/lib/dm/companion-command";
 import { openHits } from "@/lib/dm/last-hit";
@@ -23,6 +26,7 @@ import { aiTurnRefusal } from "@/lib/workshop/test-seats-logic";
 import type { ActKind } from "@/lib/dm/can-act";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { answerSpotlight } from "@/lib/dm/spotlight-answer";
+import { spotlightAnsweredBy, spotlightNames } from "@/lib/dm/spotlight-logic";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { settleTableWait, waitsForTable } from "@/lib/dm/table-wait";
 import { holdsPostForTable } from "@/lib/dm/table-wait-logic";
@@ -229,6 +233,10 @@ function actorErrorKey(error: string, t: T): string {
   if (error.endsWith(ordersTail)) {
     return t("{name} follows your orders on their own turn in a fight; the GM plays them otherwise.", { name: error.slice(0, error.length - ordersTail.length) });
   }
+  const lentTail = " is in another player's hands for now. Take them back in the Party tab to play them yourself.";
+  if (error.endsWith(lentTail)) {
+    return t("{name} is in another player's hands for now. Take them back in the Party tab to play them yourself.", { name: error.slice(0, error.length - lentTail.length) });
+  }
   if (error === "Select that character before acting as them.") {
     return t("Select that character before acting as them.");
   }
@@ -325,7 +333,7 @@ export async function POST(
   // whoever's turn it is. Table talk is free, and so is the GM seat playing
   // its turn (gmCompanionTurn), which this used to refuse as the player's.
   const named = parsed.data.characterId ? getSheetById(parsed.data.characterId) : null;
-  const acting = playsCompanion ?? (named && named.campaignId === campaignId && named.userId === user.id ? named : selected);
+  const acting = playsCompanion ?? (named && named.campaignId === campaignId && (named.userId === user.id || borrows(named, user.id)) ? named : selected);
   const held = kind === "ooc" || playsCompanion ? null : dominatedRefusal(campaignId, acting);
   if (held) {
     return Response.json({ error: dominatedKey(held, acting.name, t), dominated: true }, { status: 409 });
@@ -406,18 +414,7 @@ export async function POST(
         { status: 409 },
       );
     }
-    const waitingOn =
-      floor.mode === "spotlight"
-        ? listSheets(campaignId)
-            .filter(
-              (entry) =>
-                floor.userIds.includes(entry.userId) &&
-                !floor.respondedUserIds.includes(entry.userId) &&
-                !heroFell(entry),
-            )
-            .map((entry) => entry.name)
-            .join(", ")
-        : "";
+    const waitingOn = floor.mode === "spotlight" ? spotlightWaitingNames(floor, listSheets(campaignId)) : "";
     return Response.json(
       {
         error: waitingOn
@@ -442,12 +439,41 @@ export async function POST(
     characterId: parsed.data.characterId,
     initiativeId: kind !== "ooc" && combatOwnsFloor(floor) ? currentPcId(getActiveEncounter(campaignId)) : undefined,
     reaction: intent?.card === "reaction",
+    talk: kind === "ooc",
     multiCharacter: campaign.gameSettings.multiCharacter,
   });
   if ("error" in actor) {
     return Response.json({ error: actorErrorKey(actor.error, t), floor }, { status: actor.status });
   }
   const { sheet } = actor;
+  // A character this player stands in for is played with what it carries,
+  // but its gear stays its own player's (issue 997): a card that hands an
+  // item over or lets it fall is not theirs to play, as the GM's tools
+  // refuse the same thing asked in words (player-word.ts lentGearHeld).
+  if (intent?.card === "gear" && (intent.action === "hand" || intent.action === "drop") && borrows(sheet, user.id)) {
+    return Response.json({ error: t("{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.", { name: sheet.name }), floor }, { status: 409 });
+  }
+  // Under "All active" a spotlight names heroes, not players (issue 1185):
+  // the player of one it names may not answer it as a sibling it does not.
+  if (
+    kind !== "ooc" &&
+    !reactionOffTurn &&
+    !playsCompanion &&
+    floor.mode === "spotlight" &&
+    floor.characterIds?.length &&
+    !spotlightNames(floor, sheet)
+  ) {
+    const names = spotlightWaitingNames(floor, listSheets(campaignId));
+    return Response.json(
+      {
+        error: names
+          ? t("The GM is waiting on {names}. Use OOC for table talk.", { names })
+          : t("It is not your moment to act."),
+        floor,
+      },
+      { status: 409 },
+    );
+  }
   // A companion's reaction from its commander: the server's word on who
   // commands it (a commander who left, or a companion turned on the party,
   // commands nobody), not the sheet's field the screen read.
@@ -544,7 +570,7 @@ export async function POST(
     }
     return Response.json({ resolved: true, ...(refused.length ? { refused: refused.join(" ") } : {}) });
   }
-  const spotlightStillWaiting = kind !== "ooc" && answerSpotlight(campaignId, floor, user.id);
+  const spotlightStillWaiting = kind !== "ooc" && answerSpotlight(campaignId, floor, user.id, sheet.id);
 
   const content =
     kind === "say"
@@ -647,4 +673,13 @@ export async function POST(
   }
 
   return Response.json({ messageId: message.id }, { status: 202 });
+}
+
+// Who a spotlight still waits on, by their heroes' names: the living ones it
+// names that have not answered.
+function spotlightWaitingNames(floor: SpotlightFloor, sheets: CharacterSheet[]): string {
+  return sheets
+    .filter((entry) => !entry.isCompanion && spotlightNames(floor, entry) && !spotlightAnsweredBy(floor, entry) && !heroFell(entry))
+    .map((entry) => entry.name)
+    .join(", ");
 }

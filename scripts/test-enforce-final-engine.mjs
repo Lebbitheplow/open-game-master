@@ -146,9 +146,9 @@ await test("The prompt sends subclass features to use_resource by name, their ch
 await test("GAME STATE tags a subclass feature the engine holds with how it is held.", () => {
   const forge = hero({ class: "cleric", subclass: "Forge Domain", level: 6 });
   const kensei = hero({ class: "monk", subclass: "Way of the Kensei", level: 6 });
-  const forgeLine = describeSheet(world.sheet(forge.id), "player", false);
+  const forgeLine = describeSheet(world.sheet(forge.id), "player");
   assert.match(forgeLine, /Soul of the Forge \([^)]*\) \[server\]/);
-  const kenseiLine = describeSheet(world.sheet(kensei.id), "player", false);
+  const kenseiLine = describeSheet(world.sheet(kensei.id), "player");
   assert.match(kenseiLine, /Kensei's Shot \([^)]*\) \[use_resource\]/);
 });
 

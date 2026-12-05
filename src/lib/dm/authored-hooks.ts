@@ -21,6 +21,7 @@
 // hit points, concentration, death, the token), so this module never imports
 // enemy-damage.ts, which reaches it.
 
+import { featureParts, foeTarget } from "@/lib/roll-parts";
 import { regainHitPoints } from "@/lib/dm/regain";
 import { packHunting } from "@/lib/dm/genre-cc-a-vermin";
 import { defenderDodging } from "@/lib/dm/defender-dodge";
@@ -71,8 +72,7 @@ import { naturalWeaponOnHit } from "@/lib/dm/authored-attacks";
 import { weaponNamed } from "@/lib/srd/weapons";
 import { authoredNaturalWeapon } from "@/lib/srd/authored-effects-more";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { castersDamage, rollCard, sheetAttacker } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { castersWordedDamage, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { noteCurseHeal } from "@/lib/dm/master-of-hexes";
 
 function fielded(campaignId: string): CharacterSheet[] {
@@ -296,7 +296,7 @@ export function authoredAfterHit(
     const amount =
       effect.formula === "half_dealt"
         ? Math.floor((input.taken ?? input.dealt) / 2)
-        : Number(rollCard(campaign, null, target.id, "damage", rollAgainst(held.feature, live.displayName), resolveFormula(effect.formula, held.level, modsOf(target)), sheetAttacker(target)).total);
+        : Number(wordedCard(campaign, null, target.id, "damage", featureParts(held.feature, foeTarget(live)), resolveFormula(effect.formula, held.level, modsOf(target)), sheetAttacker(target)).total);
     if (amount > 0) {
       lines.push(retaliate(campaign, input, target, live, amount, effect.type, held.feature));
     }
@@ -308,7 +308,7 @@ export function authoredAfterHit(
   // melee attack takes 1d4 fire (affinity-cast.ts markFlamesCast lays them).
   const live = getEnemy(input.attacker.id);
   if (!input.ranged && live?.status === "alive" && target.conditions.some((entry) => textKey(entry) === FLAMES_OF_PHLEGETHOS)) {
-    const burn = Number(rollCard(campaign, null, target.id, "damage", rollAgainst("Flames of Phlegethos", live.displayName), "1d4", sheetAttacker(target)).total);
+    const burn = Number(wordedCard(campaign, null, target.id, "damage", featureParts("Flames of Phlegethos", foeTarget(live)), "1d4", sheetAttacker(target)).total);
     if (burn > 0) {
       lines.push(retaliate(campaign, input, target, live, burn, "fire", "Flames of Phlegethos"));
     }
@@ -466,7 +466,7 @@ export function authoredOnHit(
       delete meta[cursed];
       patchEnemyConditions(enemy.id, cleared, meta);
       const cleric = getSheetById(curse.source);
-      const amount = castersDamage(campaign, null, cleric, rollAgainst("Order's Wrath", enemy.displayName), "Order's Wrath", enemy.displayName, { dice: curse.dice ?? "2d8", type: curse.type ?? "psychic" }).total;
+      const amount = castersWordedDamage(campaign, null, cleric, featureParts("Order's Wrath", foeTarget(enemy)), "Order's Wrath", { dice: curse.dice ?? "2d8", type: curse.type ?? "psychic" }).total;
       const fresh = getEnemy(enemy.id);
       if (fresh) {
         lines.push(hurtEnemy(campaign, encounter, fresh, amount, curse.type ?? "psychic", "Order's Wrath"));

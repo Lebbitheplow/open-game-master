@@ -12,6 +12,7 @@
 
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { dieParts, dieSaid, itemUsed } from "@/lib/roll-parts";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { diceExpression, rollExpression } from "@/lib/dice";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
@@ -66,7 +67,7 @@ function ringHeals(campaign: Campaign, sheet: CharacterSheet, marks: number) {
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "custom",
-    detail: `${REGENERATION_RING}: ${dice * 10} minutes`,
+    parts: dieParts(dieSaid("for_minutes", { from: itemUsed({ name: REGENERATION_RING }), at: dice * 10 })),
     result: rolled,
     // Thrown here, on the server's dice.
     landing: null,

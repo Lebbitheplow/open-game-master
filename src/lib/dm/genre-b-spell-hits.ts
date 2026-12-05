@@ -32,6 +32,7 @@
 //
 // A rider never strikes the caster's own side: Volatile Chain "may" splash, so
 // it takes an enemy beside the target or nobody.
+import { dieParts, dieSaid, featureOnParts, featureUsed, foeTarget } from "@/lib/roll-parts";
 import { greatWorkAtMaximum } from "@/lib/dm/genre-gb-alchemy";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -43,7 +44,7 @@ import { removeConditions } from "@/lib/dm/condition-logic";
 import { layEnemyConditionInstance } from "@/lib/dm/enemy-condition-lay";
 import { applyEnemyDamage } from "@/lib/dm/enemy-damage";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import { publishPersisted } from "@/lib/events";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -131,7 +132,7 @@ type Land = {
 
 function strike(input: Land, target: EncounterEnemy, dice: string, type: string, label: string): number {
   // A flat number rolls no card (roll-card.ts returns it as it stands).
-  const amount = rollCard(input.campaign, input.turn, input.sheet.id, "damage", `${label} on ${target.displayName}`, dice, { kind: "sheet", id: input.sheet.id, name: input.sheet.name }).total ?? 0;
+  const amount = wordedCard(input.campaign, input.turn, input.sheet.id, "damage", featureOnParts(label, foeTarget(target)), dice, { kind: "sheet", id: input.sheet.id, name: input.sheet.name }).total ?? 0;
   if (amount <= 0) {
     return 0;
   }
@@ -228,7 +229,7 @@ export function genreBSpellLanded(input: Land): string[] {
   // Overcharge: "you take 1d10 lightning backlash", once the maximum landed.
   if (input.first && holdsGenreFeature(caster, "aether_channeler", "Overcharge") && holdsMark(caster, OVERCHARGE_MARK)) {
     caster = spendMark(caster, OVERCHARGE_MARK);
-    const backlash = rollCard(input.campaign, input.turn, caster.id, "damage", "Overcharge backlash", "1d10", { kind: "sheet", id: caster.id, name: caster.name }).total ?? 0;
+    const backlash = wordedCard(input.campaign, input.turn, caster.id, "damage", dieParts(dieSaid("backlash", { from: featureUsed("Overcharge") })), "1d10", { kind: "sheet", id: caster.id, name: caster.name }).total ?? 0;
     const hurt = backlash > 0 ? applyPcDamage(input.campaign, input.turn.id, caster, { amount: backlash, type: "lightning", reason: "Overcharge backlash" }) : null;
     lines.push(`Overcharge: the art's dice were at their maximum; ${caster.name} takes ${backlash} lightning backlash${hurt && "hp" in hurt ? ` (${String(hurt.hp)})` : ""}.`);
   }

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { BUILDING_SIDES, MAX_OPENINGS, holdsBuilding } from "@/lib/battlemap/building";
-import type { TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { fightLine, rosterSize, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
 
 // A fight's opening options, and the initiative ask, taken by every door that
 // opens a fight: the console's start_encounter, the AI's start_encounter and
@@ -81,11 +82,24 @@ export function preparedOpening(
   const ground = template.map.scene || asked.scene || "";
   const scene = ground && !(building && !holdsBuilding(ground)) ? ground : undefined;
   const rest = Object.fromEntries(Object.entries(asked).filter(([name]) => name !== "building" && name !== "scene"));
+  // A fight whose every creature starts hidden lies in wait for the party:
+  // an ambush, rolled as start_encounter rolls one, unless the door said who
+  // is caught off guard. Before this the prep could hide them all and the
+  // party still acted first, for no setting a saved fight keeps says
+  // otherwise. A lair needs no such default: start_encounter gives one to a
+  // fight with a creature whose block prints lair actions
+  // (legendary-tools.ts initLegendaryPools).
+  const hidden = new Set(template.extras.hidden);
+  const lyingInWait = asked.ambush === undefined && asked.surprised === undefined && hidden.size > 0 && hidden.size >= rosterSize(template.enemies);
   return {
     args: {
-      enemies: roster,
+      // Each line read as a typed one is ("bandit as Raider", "goblin riding
+      // wolf", "Sludge Wraith cr 2"): sent whole, start_encounter took the
+      // shorthand the roster's form offers for part of the monster's name.
+      enemies: roster.map((row) => fightLine(row, (words) => Boolean(storedRace(words)))),
       summary: template.notes.split("\n")[0]?.slice(0, 200) || template.name,
       ...rest,
+      ...(lyingInWait ? { ambush: "enemies" } : {}),
       ...(scene ? { scene } : {}),
       ...(building ? { building } : {}),
     },

@@ -54,6 +54,7 @@ import {
   type HandTurn,
 } from "@/lib/battlemap/hand-core";
 import { featureCards, spellCards, spellNames } from "@/lib/battlemap/hand-spells";
+import { throughWeapon } from "@/lib/battlemap/hand-weapon-spell";
 import { itemSpellCards, itemSpellNames } from "@/lib/battlemap/hand-items";
 import { ringSpellCards, ringSpellNames } from "@/lib/battlemap/hand-ring";
 import { intimidatingPresenceCards, subclassSpendCards } from "@/lib/battlemap/hand-subclass";
@@ -711,18 +712,21 @@ function darkBound(card: HandCard, board: HandOptions["board"]): HandCard {
 // feature resources' names and guidance, class-resources-fr.ts).
 export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, options: HandOptions = {}, t: T = enT, locale: Locale = "en"): HandCard[] {
   const riders = combatRiders(sheet);
-  const spells = spellCards(sheet, turn, riders, options, t);
+  const attacks = attackCards(sheet, turn, riders, options, t);
+  // A spell cast through a weapon shows that weapon's swing (hand-weapon-spell.ts).
+  const swung = (card: HandCard) => throughWeapon(card, sheet, attacks, t);
+  const spells = spellCards(sheet, turn, riders, options, t).map(swung);
   // Arcane Abeyance's and Master Scrivener's counters are the door cards'
   // (hand-feature-doors.ts), which name the spell their engines need.
   const features = featureCards(sheet, turn, t, locale).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
   // By name, and by the spend a card plays (Arcane Jolt's two cards are one spend, and so are Cauterizing Flames' two reactions).
   const taken = new Set(features.flatMap((card) => [textKey(card.name), ...(card.intent.card === "reaction" ? [textKey(card.intent.feature)] : []), ...(card.intent.card === "feature" && card.intent.resourceId ? [textKey(card.intent.resourceId)] : [])]));
   return [
-    ...attackCards(sheet, turn, riders, options, t),
+    ...attacks,
     ...riderCards(sheet, turn, riders, t),
     ...spells,
-    ...ringSpellCards(sheet, turn, riders, options),
-    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t)),
+    ...ringSpellCards(sheet, turn, riders, options).map(swung),
+    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
     ...features,
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),

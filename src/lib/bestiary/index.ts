@@ -13,7 +13,7 @@ import horrorJson from "@/lib/bestiary/horror.json";
 import mysteryJson from "@/lib/bestiary/mystery.json";
 import postApocalypticJson from "@/lib/bestiary/post-apocalyptic.json";
 import steampunkJson from "@/lib/bestiary/steampunk.json";
-import { byName, findNamed, textKey } from "@/lib/language/text-logic";
+import { byName, findNamed, searchNamed, textKey } from "@/lib/language/text-logic";
 import { SRD_CREATURES, senseWords, type SrdCreature } from "@/lib/srd/srd-creatures";
 import { enemyAttackOf } from "@/lib/srd/creature-attacks";
 import { proficiencyBonus } from "@/lib/srd";
@@ -152,13 +152,14 @@ function fromSrdTable(ref: string, slug: string): { name: string; slug: string; 
 // encounter roster and a fight event's arrivals found no goblin to add while
 // a goblin typed by hand fought. With the pack, its rows answer instead.
 export function searchSrdTable(q: string, options: { limit?: number; maxCr?: number } = {}): SrdCreature[] {
-  const needle = textKey(q);
-  if (!needle || getContentDb()) {
+  if (!textKey(q) || getContentDb()) {
     return [];
   }
-  return SRD_CREATURES.filter((creature) => textKey(creature.name).includes(needle) && (options.maxCr === undefined || creature.cr <= options.maxCr))
-    .sort(byName)
-    .slice(0, options.limit ?? 25);
+  return searchNamed(
+    SRD_CREATURES.filter((creature) => options.maxCr === undefined || creature.cr <= options.maxCr).sort(byName),
+    q,
+    (creature) => [creature.name],
+  ).slice(0, options.limit ?? 25);
 }
 
 function tableStats(creature: SrdCreature): EnemyStats {
@@ -290,7 +291,10 @@ export function resolveMonster(
   if (own) {
     return { slug: own.slug, baseName: own.draft.name, reskinName: null, stats: own.draft.stats };
   }
-  const best = exact ?? searched.find((entry) => entry.source === "open5e");
+  // The nearest is still one whose name holds the whole of what was written
+  // ("wolf" a Dire Wolf): the search's looser readings are for a person
+  // choosing from a list, and here would deploy an Orc for an "Orcus".
+  const best = exact ?? searched.find((entry) => entry.source === "open5e" && textKey(entry.name).includes(textKey(trimmed)));
   if (best && best.source === "open5e") {
     const cr = typeof best.data.cr === "number" ? best.data.cr : 0;
     return {

@@ -14,6 +14,7 @@ import { campaignSeats, getCampaignById, type Campaign } from "@/lib/db/campaign
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { getLatestDmMessage } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
+import { fieldedSheets } from "@/lib/dm/roster";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { coverInEffect } from "@/lib/dm/delegation";
 import { getDmStatus } from "@/lib/dm/status";
@@ -25,7 +26,7 @@ import { tableBreakOn } from "@/lib/dm/table-break";
 import { sessionHoldOn } from "@/lib/dm/session-hold";
 import { breakRefusal } from "@/lib/dm/table-break-logic";
 import { runsAiTurns } from "@/lib/workshop/kind";
-import { decideTableWait, type TableSeat, type TableWaitDecision, type TableWaitView } from "./table-wait-logic";
+import { decideTableWait, seatKey, type TableSeat, type TableWaitDecision, type TableWaitView } from "./table-wait-logic";
 import { sessionRefusal } from "@/lib/dm/session-hold-logic";
 
 export type { TableWaitView } from "./table-wait-logic";
@@ -62,30 +63,49 @@ export function waitsForTable(campaign: Campaign): boolean {
   return !hasHumanDm(campaignSeats(campaign)) || covering;
 }
 
-// The player seats, one per person, named by their first character, or by
-// the first one still alive once that one has fallen: a player who brought
-// in a new hero (src/lib/characters/hero-door.ts) is waited on by the new
-// hero's name, not the dead one's. A seat whose every hero has fallen is
-// kept, marked, so the table can leave it out: the dead answer nothing.
-// joinedAt is when the seat's hero sat down, so an answer from before a
-// new hero arrived (a pass made while the old one lay dead) is not theirs.
+// The player seats, one per person, named by their character in play (the
+// selected one under "One active"), else their first, or by the first one
+// still alive once that one has fallen: a player who brought in a new hero
+// (src/lib/characters/hero-door.ts) is waited on by the new hero's name, not
+// the dead one's. A seat whose every hero has fallen is kept, marked, so the
+// table can leave it out: the dead answer nothing. joinedAt is when the
+// seat's hero sat down, so an answer from before a new hero arrived (a pass
+// made while the old one lay dead) is not theirs.
+//
+// Under "All active" every fielded character is a seat of its own (issue
+// 1185): a player running two heroes owes the beat two answers, and a post
+// as one of them used to answer for both, so the turn fired once anyone else
+// posted and the second hero was skipped.
 type PlayerSeat = TableSeat & { fell: boolean; joinedAt: number };
 
+function seatsPerCharacter(campaign: Campaign): boolean {
+  return campaign.gameSettings.multiCharacter === "all_active";
+}
+
 function playerSeats(campaign: Campaign): PlayerSeat[] {
+  const sheets = listSheets(campaign.id).filter((sheet) => !sheet.isCompanion && sheet.userId && sheet.userId !== campaign.dmUserId);
+  const toSeat = (sheet: (typeof sheets)[number], characterId?: string): PlayerSeat => {
+    const joinedAt = Date.parse(sheet.createdAt);
+    return {
+      userId: sheet.userId,
+      name: sheet.name,
+      ...(characterId ? { characterId } : {}),
+      fell: heroFell(sheet),
+      joinedAt: Number.isFinite(joinedAt) ? joinedAt : 0,
+    };
+  };
+  if (seatsPerCharacter(campaign)) {
+    return sheets.map((sheet) => toSeat(sheet, sheet.id));
+  }
+  // The one in play leads, so a player seated under "One active" is named
+  // by the hero they are playing.
+  const fielded = new Set(fieldedSheets(campaign, sheets).map((sheet) => sheet.id));
+  const ordered = [...sheets.filter((sheet) => fielded.has(sheet.id)), ...sheets.filter((sheet) => !fielded.has(sheet.id))];
   const seats = new Map<string, PlayerSeat>();
-  for (const sheet of listSheets(campaign.id)) {
-    if (sheet.isCompanion || !sheet.userId || sheet.userId === campaign.dmUserId) {
-      continue;
-    }
+  for (const sheet of ordered) {
     const held = seats.get(sheet.userId);
     if (!held || (held.fell && !heroFell(sheet))) {
-      const joinedAt = Date.parse(sheet.createdAt);
-      seats.set(sheet.userId, {
-        userId: sheet.userId,
-        name: sheet.name,
-        fell: heroFell(sheet),
-        joinedAt: Number.isFinite(joinedAt) ? joinedAt : 0,
-      });
+      seats.set(sheet.userId, toSeat(sheet));
     }
   }
   return [...seats.values()];
@@ -130,18 +150,24 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
     return null;
   }
   const db = getDatabase();
+  const perCharacter = seatsPerCharacter(campaign);
   const allSeats = playerSeats(campaign);
-  const seatOf = new Map(allSeats.map((seat) => [seat.userId, seat]));
-  const seats: TableSeat[] = allSeats.filter((seat) => !seat.fell).map(({ userId, name }) => ({ userId, name }));
+  const seatOf = new Map(allSeats.map((seat) => [seatKey(seat), seat]));
+  const seats: TableSeat[] = allSeats
+    .filter((seat) => !seat.fell)
+    .map((seat) => ({ userId: seat.userId, name: seat.name, ...(seat.characterId ? { characterId: seat.characterId } : {}) }));
   const names = new Map(seats.map((seat) => [seat.userId, seat.name]));
+  const sheetNames = new Map(listSheets(campaignId).map((sheet) => [sheet.id, sheet.name]));
   // An answer counts for the seat's living hero only: not from a player
   // whose heroes have all fallen, and not from before their new hero sat
   // down, so a replacement starts the beat unanswered.
-  const counts = (answer: { userId: string; at: number }) => {
-    const seat = seatOf.get(answer.userId);
+  const counts = (answer: TableSeat & { at: number }) => {
+    const seat = seatOf.get(perCharacter ? seatKey(answer) : answer.userId);
     return !seat || (!seat.fell && answer.at >= seat.joinedAt);
   };
-  const sheetNames = new Map(listSheets(campaignId).map((sheet) => [sheet.id, sheet.name]));
+  // Where seats are characters, an answer is named by its character.
+  const nameOf = (userId: string, characterId: string | null | undefined) =>
+    (perCharacter ? sheetNames.get(characterId ?? "") : undefined) ?? names.get(userId) ?? sheetNames.get(characterId ?? "") ?? "A player";
   const posts = (
     db
       .prepare(
@@ -152,7 +178,8 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
       .all(campaignId, window.since) as Array<{ userId: string; characterId: string | null; createdAt: string }>
   ).map((row) => ({
     userId: row.userId,
-    name: names.get(row.userId) ?? sheetNames.get(row.characterId ?? "") ?? "A player",
+    ...(row.characterId ? { characterId: row.characterId } : {}),
+    name: nameOf(row.userId, row.characterId),
     at: new Date(row.createdAt).getTime(),
   })).filter(counts);
   const passes = (
@@ -160,12 +187,23 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
       .prepare(`SELECT payload_json AS payload, created_at AS createdAt FROM campaign_events WHERE campaign_id = ? AND type = 'table_pass' AND seq > ? ORDER BY seq ASC`)
       .all(campaignId, window.since) as Array<{ payload: string; createdAt: string }>
   )
-    .map((row) => ({
-      userId: String((JSON.parse(row.payload) as { userId?: unknown }).userId ?? ""),
-      at: new Date(row.createdAt).getTime(),
-    }))
-    .filter((pass) => pass.userId && counts(pass))
-    .map((pass) => ({ ...pass, name: names.get(pass.userId) ?? "A player" }));
+    .flatMap((row) => {
+      const payload = JSON.parse(row.payload) as { userId?: unknown; characterIds?: unknown };
+      const userId = String(payload.userId ?? "");
+      const at = new Date(row.createdAt).getTime();
+      if (!userId) {
+        return [];
+      }
+      if (!perCharacter) {
+        return [{ userId, name: nameOf(userId, null), at }];
+      }
+      // A pass names the characters it was made for. One naming none (made
+      // before seats could be characters) passes for each of the player's.
+      const named = Array.isArray(payload.characterIds) ? payload.characterIds.map(String) : null;
+      const characterIds = named ?? allSeats.filter((seat) => seat.userId === userId).map((seat) => seat.characterId ?? "");
+      return characterIds.filter(Boolean).map((characterId) => ({ userId, characterId, name: nameOf(userId, characterId), at }));
+    })
+    .filter(counts);
   const here = new Set([...onlineUserIds(campaignId), ...agentUserIds(campaignId)]);
   return decideTableWait({
     present: seats.filter((seat) => here.has(seat.userId)),
@@ -174,6 +212,7 @@ function decisionFor(campaignId: string, now: number): TableWaitDecision | null 
     openedAt: window.openedAt,
     seconds: campaign.gameSettings.waitForTableSeconds,
     now,
+    perCharacter,
   });
 }
 
@@ -283,7 +322,12 @@ export type PassResult = { ok: true; fire: boolean } | { ok: false; status: numb
 
 // A player says "go on without me" for this beat. Refused where there is no
 // waiting to pass on, and once the player has already acted or passed.
-export function passTable(campaignId: string, userId: string): PassResult {
+//
+// Where seats are characters (issue 1185) a pass is for the character named,
+// else for every one of the player's still owed: one press of Pass says
+// "nothing more from me", and an agent linked to one hero passes for that
+// hero alone.
+export function passTable(campaignId: string, userId: string, characterId?: string): PassResult {
   const campaign = getCampaignById(campaignId);
   const between = sessionHoldOn(campaignId);
   if (between) {
@@ -315,17 +359,39 @@ export function passTable(campaignId: string, userId: string): PassResult {
   if (!decision.gathering) {
     return { ok: false, status: 409, error: "Nobody else is at the table to wait for: your post is answered as it lands." };
   }
-  if (decision.view.answered.some((seat) => seat.userId === userId)) {
-    return { ok: false, status: 409, error: "You have already answered this beat." };
-  }
-  const seat = playerSeats(campaign).find((held) => held.userId === userId);
-  if (!seat) {
+  const mine = playerSeats(campaign).filter((held) => held.userId === userId);
+  if (!mine.length) {
     return { ok: false, status: 400, error: "You need a character to pass." };
   }
-  if (seat.fell) {
-    return { ok: false, status: 409, error: `${seat.name} has fallen, so the GM is not waiting on you. Bring in a new hero to rejoin the table.` };
+  if (!seatsPerCharacter(campaign)) {
+    if (decision.view.answered.some((seat) => seat.userId === userId)) {
+      return { ok: false, status: 409, error: "You have already answered this beat." };
+    }
+    // One seat per player here (playerSeats).
+    const seat = playerSeats(campaign).find((held) => held.userId === userId);
+    if (seat?.fell) {
+      return { ok: false, status: 409, error: `${seat.name} has fallen, so the GM is not waiting on you. Bring in a new hero to rejoin the table.` };
+    }
+    publishPersisted(campaignId, "table_pass", { userId });
+    return { ok: true, fire: settleTableWait(campaignId) };
   }
-  publishPersisted(campaignId, "table_pass", { userId });
+  const answered = new Set(decision.view.answered.map((seat) => seatKey(seat)));
+  const named = characterId ? mine.find((seat) => seat.characterId === characterId) : null;
+  if (characterId && !named) {
+    return { ok: false, status: 400, error: "That is not one of your characters." };
+  }
+  if (named?.fell) {
+    return { ok: false, status: 409, error: `${named.name} has fallen, so the GM is not waiting on them. Bring in a new hero to rejoin the table.` };
+  }
+  if (!named && mine.every((seat) => seat.fell)) {
+    const names = mine.map((seat) => seat.name).join(", ");
+    return { ok: false, status: 409, error: `${names}: all of yours have fallen, so the GM is not waiting on you. Bring in a new hero to rejoin the table.` };
+  }
+  const owed = (named ? [named] : mine).filter((seat) => !seat.fell && !answered.has(seatKey(seat)));
+  if (!owed.length) {
+    return { ok: false, status: 409, error: named ? `${named.name} has already answered this beat.` : "You have already answered this beat." };
+  }
+  publishPersisted(campaignId, "table_pass", { userId, characterIds: owed.map((seat) => seat.characterId) });
   return { ok: true, fire: settleTableWait(campaignId) };
 }
 

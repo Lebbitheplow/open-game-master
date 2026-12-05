@@ -17,6 +17,8 @@ import type { BuilderRole } from "@/app/characters/builder/steps/FinishStep";
 import { refusalText } from "@/app/characters/builder/refusal";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
+import { loadCharacter, type CharacterLoadFailure } from "./load-character";
+import { CharacterLoadProblem } from "../CharacterLoadProblem";
 
 type LibraryCharacter = {
   id: string;
@@ -44,40 +46,38 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   const wholeBuild = search.get("whole") === "1";
   const [character, setCharacter] = useState<LibraryCharacter | null>(null);
   const [sourceName, setSourceName] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loadedTicket, setLoadedTicket] = useState("");
+  const [loadError, setLoadError] = useState<CharacterLoadFailure | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const loadTicket = JSON.stringify([characterId, copyOf, loadAttempt]);
+  const loading = loadedTicket !== loadTicket;
   const [role, setRole] = useState<BuilderRole>("pc");
   const [busy, setBusy] = useState(false);
   const [discarding, setDiscarding] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     Promise.all([
-      fetch(`/api/characters/${characterId}`).then((response) => (response.ok ? response.json() : null)),
-      copyOf
-        ? fetch(`/api/characters/${copyOf}`).then((response) => (response.ok ? response.json() : null))
-        : Promise.resolve(null),
-    ])
-      .then(([data, source]) => {
-        if (cancelled) {
-          return;
-        }
-        if (data?.character) {
-          setCharacter(data.character);
-          setRole(data.character.role === "companion" ? "companion" : "pc");
-        }
-        setSourceName(source?.character?.name ?? "");
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [characterId, copyOf]);
+      loadCharacter<LibraryCharacter>(characterId, controller.signal),
+      copyOf ? loadCharacter<LibraryCharacter>(copyOf, controller.signal) : Promise.resolve(null),
+    ]).then(([result, source]) => {
+      if (controller.signal.aborted) return;
+      if ("error" in result) {
+        setCharacter(null);
+        setLoadError(result.error);
+      } else {
+        setLoadError(null);
+        setCharacter(result.character);
+        setRole(result.character.role === "companion" ? "companion" : "pc");
+        // The original only lends its name to the copy's notice, which reads
+        // "the original" without it: a failed read of it never blocks the edit.
+        setSourceName(source && "character" in source ? source.character.name : "");
+      }
+      setLoadedTicket(loadTicket);
+    });
+    return () => controller.abort();
+  }, [characterId, copyOf, loadTicket]);
 
   const tables = character?.campaigns ?? [];
   const nextLevel = character && levelUp && character.level < 20 ? character.level + 1 : null;
@@ -146,12 +146,7 @@ function EditCharacterInner({ characterId }: { characterId: string }) {
   if (!character) {
     return (
       <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
-        <div className={cn(ui.card, "ornate texture-noise flex flex-col items-center gap-3 px-6 py-8 text-center")}>
-          <p className="font-serif text-sm text-stone-300">{t("Character not found.")}</p>
-          <Link href="/characters" className={ui.btnSecondary}>
-            {t("Back to your library")}
-          </Link>
-        </div>
+        <CharacterLoadProblem error={loadError} onRetry={() => setLoadAttempt((attempt) => attempt + 1)} backLabel={t("Back to your library")} />
       </main>
     );
   }

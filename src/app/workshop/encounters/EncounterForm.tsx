@@ -7,7 +7,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { Field } from "@/app/workshop/kit";
 import { sceneOptions } from "@/lib/ambience/catalog";
-import { TEMPLATE_NAME_MAX } from "@/lib/dm/encounter-template-logic";
+import { TEMPLATE_HINT_MAX, TEMPLATE_NAME_MAX, TEMPLATE_NOTES_MAX } from "@/lib/dm/encounter-template-logic";
 import { MonsterRosterPicker } from "@/app/campaigns/[campaignId]/MonsterRosterPicker";
 import { EncounterExtras } from "@/app/workshop/encounters/EncounterExtras";
 import type { EncounterDraft, MapOption } from "@/app/workshop/encounters/types";
@@ -84,11 +84,15 @@ export function EncounterForm({
       <SectionHead title={t("Where it happens")} glyph="system-maps" className="mb-1 pt-1" />
       <input
         value={value.battlefield}
+        maxLength={TEMPLATE_HINT_MAX}
         onChange={(event) => set({ battlefield: event.target.value })}
         placeholder={t("a rope bridge over a gorge")}
         aria-label={t("Battlefield")}
         className={field}
       />
+      {/* The box stops taking letters at the cap; say so, or it reads as a
+          stuck keyboard. */}
+      {value.battlefield.length >= TEMPLATE_HINT_MAX ? <p role="status" className="text-[11px] text-amber-400">{t("Up to {max} characters.", { max: TEMPLATE_HINT_MAX })}</p> : null}
       <Field label={t("Kind of ground")}>
         <Select
           label={t("Kind of ground")}
@@ -118,9 +122,12 @@ export function EncounterForm({
         onChange={(extras) => set({ extras })}
       />
       <SectionHead title={t("Notes")} glyph="tab-notes" className="mb-1 pt-1" />
-      <DictateField label={t("Encounter notes")} onTranscript={(text) => set({ notes: appendDictation(value.notes, text) })}>
+      {/* Held to what the save takes (the route's schema): past it, the save
+          was refused as "needs a name and a roster", which named neither. */}
+      <DictateField label={t("Encounter notes")} onTranscript={(text) => set({ notes: appendDictation(value.notes, text).slice(0, TEMPLATE_NOTES_MAX) })}>
         <textarea
           value={value.notes}
+          maxLength={TEMPLATE_NOTES_MAX}
           onChange={(event) => set({ notes: event.target.value })}
           rows={2}
           placeholder={t("Tactics, what they want, when they run.")}
@@ -128,6 +135,7 @@ export function EncounterForm({
           className={field}
         />
       </DictateField>
+      {value.notes.length >= TEMPLATE_NOTES_MAX ? <p role="status" className="text-[11px] text-amber-400">{t("Up to {max} characters.", { max: TEMPLATE_NOTES_MAX })}</p> : null}
       <button
         type="button"
         disabled={busy || !value.name.trim() || !value.enemies.trim()}

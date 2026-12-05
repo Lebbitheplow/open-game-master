@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { subclassLevelFor } from "@/lib/srd/features";
-import { Check, Plus, Search, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { SpellSearch } from "@/app/workshop/homebrew/SpellListFields";
@@ -10,7 +11,7 @@ import { NumberStepper } from "@/components/ui/NumberStepper";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SelectField } from "@/app/workshop/homebrew/fields";
 import { CLASS_IDS } from "@/app/workshop/homebrew/types";
-import { engineRunsFeature, subclassFeatureCatalog, type CatalogFeature } from "@/lib/workshop/feature-catalog";
+import { engineRunsFeature } from "@/lib/workshop/feature-catalog";
 import { addChip, rowIcon } from "@/app/workshop/kit";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { textKey } from "@/lib/language/text-logic";
@@ -26,6 +27,10 @@ import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL } from "@/lib/homebrew/class-
 import { featureCounts } from "@/lib/homebrew/limits";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFields";
+import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
+import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import type { MagicItemEffect } from "@/lib/srd/magic-items";
 
 // A subclass: its class, its features by level and the always-prepared
 // spells it hands out (a domain's, an oath's). A character who takes it is
@@ -33,8 +38,22 @@ import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFiel
 // feature borrowed from a published subclass keeps the name the engines run
 // it by, and the row says so.
 
-type FeatureRow = { n: string; d: string };
+type FeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
 type Flat = { level: number; feature: FeatureRow };
+
+// A row with its uses, or without them once switched off.
+function withUses(feature: FeatureRow, uses: WorkshopUse | undefined): FeatureRow {
+  const rest = { ...feature };
+  delete rest.uses;
+  return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its standing effects, or without them once the last is gone.
+function withEffects(feature: FeatureRow, effects: MagicItemEffect[] | undefined): FeatureRow {
+  const rest = { ...feature };
+  delete rest.effects;
+  return effects?.length ? { ...rest, effects } : rest;
+}
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
@@ -43,58 +62,9 @@ const ABILITY_KEYS = { int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as 
 // A class with Spellcasting of its own: its subclass's spells join that.
 const casterClass = (classId: string) => !subclassMayCast(classId);
 
-function BorrowFeature({ onPick, taken, full }: { onPick: (feature: CatalogFeature) => void; taken: Set<string>; full: Set<number> }) {
-  const t = useT();
-  const [query, setQuery] = useState("");
-  const all = subclassFeatureCatalog();
-  const results = useMemo(() => {
-    const wanted = textKey(query);
-    if (wanted.length < 2) return [];
-    return all
-      .filter((entry) => textKey(entry.name).includes(wanted) || textKey(entry.subclass).includes(wanted))
-      .slice(0, 24);
-  }, [all, query]);
-  return (
-    <div className="space-y-1.5">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-stone-500" />
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("Borrow a feature from any subclass: improved critical, vow of enmity...")}
-          aria-label={t("Find a published subclass feature to borrow")}
-          className={cn(ui.input, "w-full pl-7 text-sm")}
-        />
-      </div>
-      {results.length ? (
-        <ul className="reveal stagger-up max-h-64 space-y-1 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/60 p-1.5">
-          {results.map((entry) => {
-            const key = `${entry.classId}/${entry.subclass}/${entry.name}`;
-            const done = taken.has(textKey(entry.name));
-            const levelFull = !done && full.has(entry.level);
-            return (
-              <li key={key} className="flex items-start gap-2">
-                <button
-                  type="button"
-                  disabled={done || levelFull}
-                  onClick={() => onPick(entry)}
-                  className={cn(ui.btnSmall, addChip, "shrink-0", done && "border-emerald-500/40 text-emerald-200")}
-                >
-                  {done ? <Check className="size-3" /> : levelFull ? null : <Plus className="size-3" />} {t("Level {level}", { level: entry.level })}
-                  {levelFull ? ` ${t("full")}` : ""}
-                </button>
-                <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({capital(entry.classId)}, {entry.subclass})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
+// The borrow box and the class tables it searches load when a subclass is
+// opened, not with the workshop (scripts/bundle-budget.json).
+const BorrowFeature = dynamic(() => import("@/app/workshop/homebrew/BorrowFeature").then((module) => module.BorrowFeature));
 
 // Spells by the class level they arrive at: the always-prepared ones a
 // subclass hands out (`spells`), or the ones it adds to what its class may
@@ -315,6 +285,14 @@ export function ArchetypeFields({
                   rows={2}
                   onChange={(event) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: { ...entry.feature, d: event.target.value } } : entry)))}
                   className={cn(ui.input, "w-full resize-y text-sm")}
+                />
+                <FeatureUsesFields
+                  value={row.feature.uses}
+                  onChange={(uses) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withUses(entry.feature, uses) } : entry)))}
+                />
+                <FeatureEffectsFields
+                  value={row.feature.effects}
+                  onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
                 />
               </div>
               <button type="button" aria-label={t("Remove feature")} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

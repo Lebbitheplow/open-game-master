@@ -92,7 +92,8 @@ test("a search a person types finds pack names across Unicode case, form and spa
   assert.deepEqual(names(searchItems({ q: "", kind: "weapon" })), ["Longsword", "Longsword +1", "Schwert der Straße"]);
   // A bonus is searched as written: "+1" is not any name holding a "1".
   assert.deepEqual(names(searchItems({ q: "+1" })), ["Longsword +1"]);
-  assert.deepEqual(names(searchItems({ q: "1" })), ["Longsword +1", "Mason's Tools (10 GP)"]);
+  // The nearest find first: a word that starts with "1", then a "1" inside one.
+  assert.deepEqual(names(searchItems({ q: "1" })), ["Mason's Tools (10 GP)", "Longsword +1"]);
   // Symbols alone key to nothing: the search is an empty box.
   assert.equal(searchItems({ q: "&" }).length, searchItems({}).length);
   assert.deepEqual(names(searchMonsters({ q: "ölmühle" })), ["Ölmühle-Golem"]);

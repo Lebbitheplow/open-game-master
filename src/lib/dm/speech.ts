@@ -391,16 +391,30 @@ export function hasQuotedLine(text: string): boolean {
   return [...text.matchAll(QUOTE)].length > 0;
 }
 
+// The marks the narration voices never read: markdown's emphasis, headings,
+// block quotes and code (src/lib/tts-segments.ts speechText).
+export const UNSPOKEN_MARKS = /[*_#>`]/g;
+
+// A line as the voices hear it: without those marks, its spaces single and
+// plain. French sets a no-break space before "?" and "!".
+export function spokenKey(line: string): string {
+  return line.replace(UNSPOKEN_MARKS, "").replace(/\s+/g, " ").trim();
+}
+
 // The message as prose and speech, from the lines stored with it: a quote
 // whose words a stored line holds is that speaker's, every other quote
-// stays prose.
+// stays prose. The lines are stored as written, while the voices read the
+// text without its markdown and with single spaces, so a quote is also
+// matched as it is heard: "It *replaces* it." kept its speaker's face in the
+// transcript but went to the narrator's voice (issue 1235).
 export function segmentsOf(text: string, lines: readonly SpokenLine[]): SpeechSegment[] {
   const byWords = new Map(lines.map((entry) => [entry.line, entry.speaker]));
+  const bySound = new Map(lines.map((entry) => [spokenKey(entry.line), entry.speaker]));
   const out: SpeechSegment[] = [];
   let last = 0;
   for (const match of text.matchAll(QUOTE)) {
     const words = quotedText(match);
-    const speaker = byWords.get(words);
+    const speaker = byWords.get(words) ?? bySound.get(spokenKey(words));
     if (!speaker) {
       continue;
     }

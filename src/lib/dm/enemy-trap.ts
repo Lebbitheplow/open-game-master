@@ -25,7 +25,7 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { mergeAdvantage, rollDerivation, removeConditions, wakesOnDamage, type ConditionMeta } from "@/lib/dm/condition-logic";
 import { rollEnemySave, settleFailedSave, type SaveOrigin } from "@/lib/dm/forced-save";
-import { checkSaid, foeCheckParts, namedCheck, saveSaid, trapUsed, type CheckSaid } from "@/lib/roll-parts";
+import { checkSaid, foeCheckParts, foeTarget, namedCheck, saveSaid, thrownSaid, trapUsed, type CheckSaid } from "@/lib/roll-parts";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { enemyExhaustion } from "@/lib/dm/monster-abilities";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
@@ -126,7 +126,7 @@ export function springOnEnemy(
     const ac = enemyAcWithEffects(campaign.id, live());
     const sign = trap.attackBonus >= 0 ? "+" : "-";
     // The trap's own roll: it is named in front, and the creature is its target.
-    const attack = sourceAttack(campaign, turn, by, { name: start.displayName }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);
+    const attack = sourceAttack(campaign, turn, by, { target: foeTarget(start) }, ac, `1d20${sign}${Math.abs(trap.attackBonus)}`);
     const hit = attack.crit !== "nat1" && (attack.crit === "nat20" || attack.total >= ac);
     if (!hit) {
       return { name: start.displayName, hit: false, note: `${name} misses ${start.displayName} (${attack.crit === "nat1" ? "a natural 1" : `${attack.total} vs AC ${ac}`}).` };
@@ -147,7 +147,7 @@ export function springOnEnemy(
           multiplyNumeric: campaign.gameSettings?.variantRules?.criticalDamageMods,
         })
       : part.dice;
-    const amount = /^\d+$/.test(dice) ? Number(dice) : sourceDamage(campaign, turn, by, { names: [start.displayName] }, { dice, type: part.type }).total;
+    const amount = /^\d+$/.test(dice) ? Number(dice) : sourceDamage(campaign, turn, by, { targets: [foeTarget(start)] }, thrownSaid("plain", dice, { type: part.type })).total;
     if (amount > 0) {
       lines.push(`${land(amount, part.type)} ${part.type}.`);
     }
@@ -178,7 +178,7 @@ export function springOnEnemy(
   }
   const hpBefore = live().currentHp;
   if (trap.damage && (!save.success || halfOnSave)) {
-    const rolled = sourceDamage(campaign, turn, by, { names: [start.displayName] }, { dice: trap.damage.dice, type: trap.damage.type }).total;
+    const rolled = sourceDamage(campaign, turn, by, { targets: [foeTarget(start)] }, thrownSaid("plain", trap.damage.dice, { type: trap.damage.type })).total;
     const amount = save.success ? Math.floor(rolled / 2) : rolled;
     if (amount > 0) {
       lines.push(`${land(amount, trap.damage.type)} ${trap.damage.type}${save.success ? " (half, on the save)" : ""}.`);
@@ -236,7 +236,7 @@ export function enemyTrapEscape(campaign: Campaign, turn: DmTurn, enemy: Encount
   const escaped = total >= hold.dc;
   let bitten = 0;
   if (!escaped && hold.hurts) {
-    bitten = sourceDamage(campaign, turn, trapSource(hold.trap), { names: [enemy.displayName] }, { dice: hold.hurts.dice, type: hold.hurts.type }).total;
+    bitten = sourceDamage(campaign, turn, trapSource(hold.trap), { targets: [foeTarget(enemy)] }, thrownSaid("plain", hold.hurts.dice, { type: hold.hurts.type })).total;
     if (bitten > 0) {
       // The party, for the XP if the bite ends the fight.
       const party = fieldedSheets(campaign);

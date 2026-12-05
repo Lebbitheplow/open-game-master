@@ -83,4 +83,52 @@ await test("A workshop background is its author's: another DM's table does not o
   assert.equal(backgroundGrantsFor(fence.id, stranger.id), null);
 });
 
+// The old picks were read back off the installed catalogs, which an English
+// browser never loads: the server read a French GM's gaming set, the
+// browser showed the character none. The server's catalogs are set aside
+// for the test, as an English browser holds none.
+await test("A pick stored in French or Spanish reads back as the English pick with no catalog installed.", async () => {
+  const { catalogInstalled } = await import("../src/lib/i18n/translate.ts");
+  const { englishToolEntry } = await import("../src/lib/srd/tool-choices.ts");
+  const { backgroundMechanics } = await import("../src/lib/content/mechanics.ts");
+  const held = globalThis.__odmI18nCatalogs;
+  globalThis.__odmI18nCatalogs = {};
+  try {
+    assert.equal(catalogInstalled("fr") || catalogInstalled("es"), false);
+    const stored = ["Un ensemble de jeux, au choix", "Des outils d’artisan, au choix", "Un tipo de instrumento musical", "Un tipo de juego"];
+    const english = ["One type of gaming set", "One type of artisan's tools", "One type of musical instrument", "One type of gaming set"];
+    assert.deepEqual(stored.map(englishToolEntry), english);
+    assert.deepEqual(backgroundMechanics({ grants: { skills: ["insight", "persuasion"], tools: stored, languages: 0, knownLanguages: [], equipment: [], purse: 10 } }).tools, english);
+    assert.equal(englishToolEntry("Dice set"), "Dice set");
+  } finally {
+    globalThis.__odmI18nCatalogs = held;
+  }
+});
+
+// The background editor stored its open tool picks in the GM's interface
+// language ("Un ensemble de jeux, au choix"), and every reader of a
+// background's tools knows English only, so a French GM's background offered
+// its character no gaming set. The picks are stored in English now; one
+// stored the old way is read back as the English pick.
+await test("A workshop background's open tool pick grants its pick whatever language the GM's editor spoke.", async () => {
+  await import("../src/lib/i18n/fr-catalog.ts");
+  await import("../src/lib/i18n/es-catalog.ts");
+  const { translate } = await import("../src/lib/i18n/translate.ts");
+  const { toolChoiceOf } = await import("../src/lib/srd/tool-choices.ts");
+  const { backgroundMechanics } = await import("../src/lib/content/mechanics.ts");
+  const french = translate("fr", "One type of gaming set");
+  const spanish = translate("es", "One type of musical instrument");
+  assert.notEqual(french, "One type of gaming set", "the French catalog is not installed");
+  world.signIn(world.owner);
+  const grants = { skills: ["insight", "persuasion"], tools: [french, spanish], languages: 0, knownLanguages: [], equipment: [], purse: 10 };
+  const response = await homebrew.POST(new Request("http://test/", { method: "POST", body: JSON.stringify({ kind: "background", name: "Card Sharp", data: { desc: "", grants } }) }));
+  const body = await response.json();
+  assert.equal(response.status, 201, JSON.stringify(body));
+  assert.deepEqual(body.entry.data.grants.tools, ["One type of gaming set", "One type of musical instrument"]);
+  // One saved before the fix, read as it is stored.
+  const stored = backgroundMechanics({ grants }).tools;
+  assert.deepEqual(stored, ["One type of gaming set", "One type of musical instrument"]);
+  assert.equal(toolChoiceOf(stored[0])?.label, "gaming set");
+});
+
 finish();

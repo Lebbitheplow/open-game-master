@@ -43,7 +43,8 @@ import { builderCasting, builderClassListSlots, builderSpellAdvice, builderSpell
 import { builderAsiSlotLevels, castingIndexOf, classCasts, primaryLevelOf, type ExtraClass, type SpellLists } from "./multiclassBuild";
 import { abilityMod, proficiencyBonus } from "@/lib/srd";
 import { grantedSkillSources } from "./reconcile";
-import { authoredFeatDesc } from "@/lib/srd/feat-effects";
+import { authoredFeatDesc, tableFeat } from "@/lib/srd/feat-effects";
+import { useContentCampaign } from "@/lib/content-scope";
 import { applyFeatGrants, featGrantSpec, type FeatGrantSpec } from "@/lib/srd/feat-grants";
 import { applySubclassTraining, grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-training";
 import { featSpellGrants, featSpellNames } from "@/lib/srd/feat-spells";
@@ -65,6 +66,11 @@ import { ALL_SKILLS } from "@/lib/content/mechanics";
 // drafted pregens (src/lib/characters/pregen-drafts.ts) are built by the
 // quick-build engine against exactly the numbers the wizard would show.
 let memoize: <T>(compute: () => T, deps: DependencyList) => T = useReactMemo;
+// The table the character is built for, read from the content scope in a
+// render. deriveBuilder runs outside one (a workshop's drafted pregens, a
+// test fight's stand-ins, on the server), where reading a context throws, so
+// it swaps this for the table its caller names, or none.
+let readContentCampaign: () => string | null = useContentCampaign;
 function useMemo<T>(compute: () => T, deps: DependencyList): T {
   return memoize(compute, deps);
 }
@@ -410,22 +416,18 @@ export function useBuilderDerived({
   // throw Resilient adds: what every number on screen is worked out from.
   const raceId = race?.id;
   const { feats: racialFeatNames, racialFeatAbility } = state;
+  // The table the character is built for, whose workshop feats useFeatDescs
+  // registered: one run as Resilient gives Resilient's save, as the server's.
+  const contentCampaign = readContentCampaign();
   // The half-feats in the server's order: the improvements' first, then the
   // race's own feat (a variant human's).
   const halfFeatList = useMemo(() => {
     const asiChoicesMade = activeAsiChoices.filter((choice): choice is AsiChoice => choice !== null);
-    const all = halfFeatPicks(
-      {
-        asiChoices: asiChoicesMade,
-        feats: racialFeatNames,
-        racialChoices: { featAbility: racialFeatAbility },
-      },
-      raceId ? racialFeatCount(raceId) : 0,
-      featDescOf,
-    );
+    const holder = { asiChoices: asiChoicesMade, feats: racialFeatNames, racialChoices: { featAbility: racialFeatAbility } };
+    const all = halfFeatPicks(holder, raceId ? racialFeatCount(raceId) : 0, featDescOf, (feat) => tableFeat(feat, contentCampaign)?.runsAs);
     const fromImprovements = halfFeatPicks({ asiChoices: asiChoicesMade }, 0, featDescOf).length;
     return { all, racial: all.slice(fromImprovements) };
-  }, [activeAsiChoices, racialFeatNames, racialFeatAbility, raceId, featDescOf]);
+  }, [activeAsiChoices, racialFeatNames, racialFeatAbility, raceId, featDescOf, contentCampaign]);
   const halfFeats = useMemo(() => {
     if (!improved) {
       return null;
@@ -1351,14 +1353,17 @@ export type BuilderDerived = ReturnType<typeof useBuilderDerived>;
 // useBuilderDerived run once outside a render, each memo simply computed:
 // what scripts/lib/enforce-builder.mjs does for the test suites, without
 // reaching into React. Synchronous, so no render can interleave.
-export function deriveBuilder(input: Parameters<typeof useBuilderDerived>[0]): BuilderDerived {
+export function deriveBuilder(input: Parameters<typeof useBuilderDerived>[0], campaignId: string | null = null): BuilderDerived {
   const before = memoize;
+  const beforeCampaign = readContentCampaign;
   memoize = (compute) => compute();
+  readContentCampaign = () => campaignId;
   try {
     // eslint-disable-next-line react-hooks/rules-of-hooks -- no hook state is read: every memo is computed in place
     return useBuilderDerived(input);
   } finally {
     memoize = before;
+    readContentCampaign = beforeCampaign;
   }
 }
 

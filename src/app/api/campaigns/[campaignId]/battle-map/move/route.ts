@@ -4,7 +4,7 @@ import { endShadowInvisibility } from "@/lib/dm/one-with-shadows";
 import { cloakIntoLight } from "@/lib/dm/mt-mr-spends";
 import { tokenSides } from "@/lib/dm/combatant";
 import { z } from "zod";
-import { actingSheetFor } from "@/lib/character-seat";
+import { actingSheetFor, lentRefusal } from "@/lib/character-seat";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getFloor } from "@/lib/db/campaigns";
 import { getActiveBoard, listEnemies } from "@/lib/db/encounters";
@@ -124,6 +124,11 @@ export async function POST(
   const token = sheet ? getTokenByRef(map.id, sheet.id) : null;
   if (!sheet || !token) {
     return Response.json({ error: "You have no token on this map." }, { status: 400 });
+  }
+  // A character somebody plays for its own player is theirs to walk.
+  const lent = lentRefusal(sheet, user.id);
+  if (lent) {
+    return Response.json({ error: lent }, { status: 409 });
   }
   // A character dominated by the other side is the GM's to play until the
   // charm ends (src/lib/dm/companion-command.ts), its walk included: the

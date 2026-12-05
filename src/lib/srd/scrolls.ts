@@ -9,12 +9,25 @@
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { checklistSpell } from "@/lib/srd/spell-lists";
 
-type ScrollRow = { identified?: boolean; spell?: string };
+type ScrollRow = { identified?: boolean; spell?: string; gear?: { [field: string]: unknown } | null };
 
-// The spell a scroll holds: the one the tool that gave it named, never a
-// spell read in its name.
+// What a reading needs of the scroll's spell: its level and the class lists
+// it is on. The bundled checklist knows every official spell; a table's
+// workshop spell is the server's to look up (src/lib/dm/consumables.ts
+// scrollSpellFacts), and the Hand knows its level from the facts it
+// fetched. Classes left out are a list nobody here can judge.
+export type ScrollSpellFacts = { name: string; level: number; classes?: string[] };
+export type ScrollFactsOf = (spell: string) => ScrollSpellFacts | null;
+
+// The spell a scroll holds: the one the tool that gave it named, else the
+// one a workshop scroll's entry holds ("The spell it holds"), never a spell
+// read in its name.
 export function scrollSpell(item: ScrollRow): string | null {
-  return item.identified === false ? null : (item.spell ?? null);
+  if (item.identified === false) {
+    return null;
+  }
+  const own = item.gear?.scrollSpell;
+  return item.spell ?? (typeof own === "string" && own ? own : null);
 }
 
 // SRD 5.1 Spell Scroll table: the save DC and attack bonus by spell level.
@@ -26,10 +39,12 @@ export function scrollNumbers(level: number): { saveDc: number; attackBonus: num
   return { saveDc: 19, attackBonus: 11 };
 }
 
-function classSlugs(sheet: CharacterSheet): string[] {
-  const ids = sheet.classes?.length ? sheet.classes.map((entry) => entry.id) : [sheet.class];
+// Class ids as both a sheet and a spell's class lists may write them.
+function classSlugs(ids: string[]): string[] {
   return ids.map((id) => id.trim().toLowerCase());
 }
+
+const sheetClasses = (sheet: CharacterSheet) => classSlugs(sheet.classes?.length ? sheet.classes.map((entry) => entry.id) : [sheet.class]);
 
 // The highest spell level this character can cast with a slot.
 export function highestSlotLevel(sheet: CharacterSheet): number {
@@ -42,10 +57,12 @@ export function highestSlotLevel(sheet: CharacterSheet): number {
 }
 
 // Why this reader cannot read this scroll at all, or null.
-export function scrollUnreadable(sheet: CharacterSheet, item: ScrollRow): string | null {
+// A workshop spell on no class's list is on nobody's to refuse it by.
+export function scrollUnreadable(sheet: CharacterSheet, item: ScrollRow, factsOf: ScrollFactsOf = checklistSpell): string | null {
   const spell = scrollSpell(item);
-  const known = spell ? checklistSpell(spell) : null;
-  if (!known || (sheet.spellcasting && known.classes.some((slug) => classSlugs(sheet).includes(slug)))) {
+  const known = spell ? factsOf(spell) : null;
+  const lists = classSlugs(known?.classes ?? []);
+  if (!known || !lists.length || (sheet.spellcasting && lists.some((slug) => sheetClasses(sheet).includes(slug)))) {
     return null;
   }
   return `${known.name} is not on ${sheet.name}'s class spell list, so the scroll is unintelligible to them; it stays in the pack for someone who can read it.`;
@@ -53,8 +70,8 @@ export function scrollUnreadable(sheet: CharacterSheet, item: ScrollRow): string
 
 // The check the reading waits on, or null: the DC, for a spell above what they
 // can cast.
-export function scrollCheckDc(sheet: CharacterSheet, item: ScrollRow): number | null {
+export function scrollCheckDc(sheet: CharacterSheet, item: ScrollRow, factsOf: ScrollFactsOf = checklistSpell): number | null {
   const spell = scrollSpell(item);
-  const known = spell ? checklistSpell(spell) : null;
+  const known = spell ? factsOf(spell) : null;
   return known && sheet.spellcasting && known.level > highestSlotLevel(sheet) ? 10 + known.level : null;
 }

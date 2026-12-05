@@ -7,7 +7,7 @@ import { ui } from "@/lib/ui";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { FieldLabel } from "@/app/workshop/kit";
 import { heldTraitNames, publishedTraits, withTrait, type PublishedTrait } from "@/lib/workshop/species-traits";
-import { textKey } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 
 // "Add a published trait": a search over every trait the catalog's species
@@ -58,10 +58,8 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
   }
 
   const held = new Set(heldTraitNames(traits).map(textKey));
-  const words = textKey(query);
-  const shown = (catalog ?? []).filter(
-    (trait) => !words || textKey(trait.name).includes(words) || trait.from.some((name) => textKey(name).includes(words)),
-  );
+  // By the trait's name or a species that has it, the nearest find first.
+  const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, ...trait.from]);
   const t = useT();
 
   return (

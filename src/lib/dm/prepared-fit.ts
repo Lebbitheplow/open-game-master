@@ -2,7 +2,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { resolveEnemyRequests, type ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { partyLevelsFor, rosterBudget } from "@/lib/dm/party-budget";
-import { scaleRoster, type RowWeight, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { fightLine, scaleRoster, type RowWeight, type TemplateEnemy } from "@/lib/dm/encounter-template-logic";
+import { storedRace } from "@/lib/npc-race";
 
 // Whether a prepared fight runs for the party in front of it (issue 520).
 //
@@ -34,7 +35,7 @@ export function preparedFit(campaign: Campaign, rows: TemplateEnemy[], levels: n
   const authors = spellAuthorsFor(campaign);
   const resolved: ResolvedEnemyRequest[] = [];
   for (const row of rows) {
-    const outcome = resolveEnemyRequests(campaign.gameSettings, [{ monster: row.monster, count: 1 }], authors, campaign.id);
+    const outcome = resolveEnemyRequests(campaign.gameSettings, [fightLine({ monster: row.monster, count: 1 }, (words) => Boolean(storedRace(words)))], authors, campaign.id);
     if (!("resolved" in outcome)) {
       return { kind: "unknown", monster: "unknownMonster" in outcome ? outcome.unknownMonster : "unknownReturning" in outcome ? outcome.unknownReturning : outcome.badMount };
     }

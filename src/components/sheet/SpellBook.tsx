@@ -13,7 +13,7 @@ import { contentSlug, describeContentEntry, spellRowConcentrates, spellSummary }
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import { replayAnimation } from "@/lib/motion/replay";
 import { spellSupportFor, spellSupportWord } from "@/lib/srd/spell-support";
-import { compareNames, textKey } from "@/lib/language/text-logic";
+import { compareNames, nameSearch, textKey } from "@/lib/language/text-logic";
 import { contentName } from "@/lib/content/names";
 import {
   ANY_SPELL_FILTER,
@@ -197,8 +197,11 @@ export function SpellBook({
   const filtering = Boolean(factsByName) && spellFilterActive(live);
   // A search or a filter shows every level at once.
   const narrowed = Boolean(needle) || filtering;
+  // By the name the tile shows (the reader's language) or the one it is
+  // stored under, read as every search box reads a name.
+  const found = nameSearch(filter);
   const passes = (tile: SpellTile) =>
-    (!needle || textKey(tile.label ?? tile.name).includes(needle)) &&
+    found(shownName(tile), tile.name) !== null &&
     (!filtering || matchesSpellFilter(factsByName?.get(tile.name) ?? spellDeskFacts(tile), live));
   // The level row says which level is chosen only once mounted. The travelling
   // pill (src/lib/motion/pill.ts) decorates every pill group that has a chosen

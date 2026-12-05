@@ -4,9 +4,9 @@ import { matchArmor } from "@/lib/srd/armor";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { ITEM_EN_BY_FR } from "@/lib/srd/item-names-fr";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { hasItemTag, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
+import { healsByEntry, healsOf, itemRow, itemTags, type TaggedItem } from "@/lib/srd/item-tags";
 import { magicItemNamed, matchMagicItem } from "@/lib/srd/magic-items";
-import { lineNamed, linesNamed, magicItemBonus } from "@/lib/srd/item-row";
+import { lineNamed, linesNamed, magicItemBonus, usedAsName, type RowItem } from "@/lib/srd/item-row";
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
@@ -19,15 +19,14 @@ export type ConsumableEffect =
   | { kind: "healing"; expression: string }
   | { kind: "generic" };
 
-// What using this item does. A healing potion gets the dice the SRD's
-// Potions of Healing table gives its kind (src/lib/srd/item-tags.ts), a plain
+// What using this item does. A workshop item heals what its entry says
+// (a baker's loaf's 5); a healing potion gets the dice the SRD's Potions of
+// Healing table gives its kind (src/lib/srd/item-tags.ts healsOf), a plain
 // Potion of Healing's when it names none; everything else is a generic
 // consumable (decrement only, model narrates the effect).
 export function consumableEffect(item: TaggedItem): ConsumableEffect {
-  if (!hasItemTag(item, "healing_potion")) {
-    return { kind: "generic" };
-  }
-  return { kind: "healing", expression: itemRow(item)?.potion?.heals ?? "2d4+2" };
+  const heals = healsOf(item);
+  return heals ? { kind: "healing", expression: heals } : { kind: "generic" };
 }
 
 // The carried item a tool's name picks out (src/lib/srd/item-row.ts
@@ -53,8 +52,16 @@ export function carriedItemsMatching(equipment: EquipmentItem[], term: string): 
 // holds that its tags do not call consumable: a Prayer Mat or an Ioun Stone
 // has no durable word in its name, and use_item took one out of the pack as
 // if drunk (its charges and its spells are item-use.ts's, asked before this).
+//
+// A workshop item is what its own entry's blocks say (its gear snapshot,
+// src/lib/homebrew/item-data.ts): no SRD table names a "Moonsilver Dagger",
+// so asked only by the tables, use_item threw a homebrew sword, suit or
+// wand away as if drunk.
+const USED_UP: readonly ItemTag[] = ["potion", "healing_potion", "scroll"];
+
 export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolError | null {
   const tags = itemTags(item);
+  const own = item.identified === false ? undefined : item.gear;
   if (tags.includes("kept")) {
     return { error: tags.includes("water")
       ? "a waterskin is drunk from and refilled, never used up; narrate the drink without use_item."
@@ -65,18 +72,24 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
   // A dagger or a javelin is a weapon first: thrown, it is spent by the
   // attack; used here it would vanish for nothing. A potion or an oil the
   // weapon tables also name is the potion.
-  if (matchWeapon(item) && !tags.includes("potion") && !tags.includes("scroll")) {
+  if ((matchWeapon(item) || own?.weapon) && !tags.includes("potion") && !tags.includes("scroll")) {
     return { error: tags.includes("consumable")
       ? "it is a weapon; attacks with it go through pc_attack, which tracks thrown and ammunition use."
       : "it is a weapon; attacks with it go through pc_attack.", retry: true };
   }
-  if (tags.includes("consumable")) {
+  // A workshop item that heals, or does something else when used, is used
+  // up by it: a loaf the author filed as food or as a magic item is still
+  // eaten, a homebrew draught still drunk.
+  // A potion is drunk and a scroll read whatever else the item is: every
+  // workshop magic item carries a magic block, which alone reads as kept
+  // below, so a homebrew magic potion or scroll was refused as a wand.
+  if (tags.includes("consumable") || healsByEntry(item) || own?.whenUsed || USED_UP.some((tag) => tags.includes(tag))) {
     return null;
   }
-  if (matchArmor(item)) {
+  if (matchArmor(item) || own?.armor) {
     return { error: "it is armor, worn rather than used up.", retry: true };
   }
-  const magic = item.identified === false ? null : matchMagicItem(item);
+  const magic = item.identified === false ? null : (matchMagicItem(item) ?? (own?.magic as { requiresAttunement?: boolean } | undefined) ?? null);
   // SRD 5.1, Attunement: without it a creature gains only an item's
   // nonmagical benefits.
   if (magic?.requiresAttunement && !item.attuned) {
@@ -99,8 +112,10 @@ export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolEr
 // for a creature, take_action use_object for an object or oil poured on the
 // ground (object-actions.ts objectAction spends it). Out of a fight there is
 // no attack to roll, and use_item spends it as before.
-export function thrownFlaskProblem(user: string, item: string, inFight: boolean): ToolError | null {
-  if (!inFight || !gearWeaponFor(item)?.thrown) {
+// A workshop copy is thrown as the flask it runs as (item-row.ts usedAsName).
+export function thrownFlaskProblem(user: string, carried: RowItem, inFight: boolean): ToolError | null {
+  const item = carried.name;
+  if (!inFight || !gearWeaponFor(usedAsName(carried))?.thrown) {
     return null;
   }
   return {

@@ -317,7 +317,8 @@ export function applySeatPicks(
       }
       abilities = raised.abilities;
       raisedBy.set(textKey(facts.name), raised.raised);
-      const save = featSaveProficiency(facts.name, raised.raised, facts.desc);
+      // A workshop feat that runs as Resilient gives Resilient's save.
+      const save = featSaveProficiency(facts.runsAs ?? facts.name, raised.raised, facts.desc);
       if (save) {
         featSaves.push(save);
       }

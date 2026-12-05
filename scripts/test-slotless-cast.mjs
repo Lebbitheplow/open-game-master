@@ -61,9 +61,21 @@ const sefa = world.addHero({
 });
 
 const LONG = " The lantern light steadies over the ford, and the rushes stop their whispering as if the river itself listened.";
-// Each turn tells it in its own words: a narration that repeats the last
-// one word for word is sent back for that alone.
-const prose = (n) => `Sefa lifts her holy symbol${" and".repeat(n)} a blessing settles over Kara like warm light.${LONG}`;
+// Each turn tells it in its own words: a narration that repeats an earlier
+// one nearly word for word is sent back for that alone.
+const WAYS = [
+  "lifts her holy symbol high",
+  "raises the silver sun disc",
+  "presses her palm to the amulet",
+  "whispers the old hymn of dawn",
+  "touches the shrine stone twice",
+  "kneels and murmurs a quiet prayer",
+  "sings the river psalm softly",
+  "draws the warding sign in the air",
+  "bows her head over the reliquary",
+  "breathes the name of her goddess",
+];
+const prose = (n) => `Sefa ${WAYS[n % WAYS.length]}, and a blessing settles over Kara like warm light.${LONG}`;
 const QUOTE = "a blessing settles over Kara like warm light";
 const castClaim = { kind: "cast", caster: sefa.id, spell: "Bless", quote: QUOTE };
 const asked = () => model.requests.flatMap((request) => request.messages).filter((message) => message.role === "user").map((message) => String(message.content));

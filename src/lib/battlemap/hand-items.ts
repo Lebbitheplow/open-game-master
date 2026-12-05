@@ -29,7 +29,7 @@ import { chargeMax, chargeRuleOf, chargesLeft, chargesShort } from "@/lib/srd/it
 import { linesNamed } from "@/lib/srd/item-row";
 import { itemSpellsOfRow, type ItemSpell } from "@/lib/srd/item-spells";
 import { hasItemTag } from "@/lib/srd/item-tags";
-import { scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable } from "@/lib/srd/scrolls";
+import { scrollCheckDc, scrollNumbers, scrollSpell, scrollUnreadable, type ScrollFactsOf } from "@/lib/srd/scrolls";
 import { isSpellStorer } from "@/lib/srd/spell-storing";
 import { scrollCastLevel } from "@/lib/srd/ar-ws-conjured";
 import { beadRefusal, beadsOf, isPrayerNecklace } from "@/lib/srd/prayer-beads";
@@ -53,11 +53,36 @@ export function unnamedBeads(item: Pick<EquipmentItem, "name">): boolean {
   return isPrayerNecklace(item.name) && !beadsOf(item.name);
 }
 
+// A scroll's spell as use_item reads it (src/lib/dm/consumables.ts
+// scrollSpellFacts): the one the Hand fetched for the table first, with its
+// class lists, so a table's own 4th-level "Fireball" is read at 4th level and
+// a fighter's card for a wizard's workshop spell greys as the server refuses
+// it; else the bundled checklist, else the level the Hand knows of it.
+//
+// A fetched fact without its casting facts names no class lists, so the
+// checklist's stand for a published spell, as use_item reads one the pack
+// has no row of: taken as "on no list", a wizard's card for a scroll of Cure
+// Wounds was open on a server without the pack, and the server refused it.
+export function handScrollFacts(options?: HandOptions): ScrollFactsOf {
+  return (spell) => {
+    const fetched = options?.spells?.[textKey(spell)];
+    const listed = checklistSpell(spell);
+    if (fetched) {
+      const classes = fetched.facts ? fetched.facts.classes : listed?.classes;
+      return { name: fetched.facts?.name || listed?.name || spell, level: fetched.level, ...(classes ? { classes } : {}) };
+    }
+    if (listed) return listed;
+    const known = options ? factFor(spell, options) : null;
+    return known ? { name: spell, level: known.level } : null;
+  };
+}
+
 // Each spell of each item the engine would cast it from. Two scrolls under one name
 // read the first it finds, so that is the one card; the other is dealt when the
 // first has gone. A mystery item deals nothing until it is named.
-export function itemCastRows(sheet: Pick<CharacterSheet, "equipment">): ItemCastRow[] {
+export function itemCastRows(sheet: Pick<CharacterSheet, "equipment">, options?: HandOptions): ItemCastRow[] {
   const seen = new Set<string>();
+  const factsOf = handScrollFacts(options);
   return sheet.equipment.flatMap((item): ItemCastRow[] => {
     // A necklace whose beads the GM has not named deals none: the card would
     // let its player pick a bead nobody gave them (prayer-beads.ts).
@@ -67,7 +92,7 @@ export function itemCastRows(sheet: Pick<CharacterSheet, "equipment">): ItemCast
       const key = textKey(item.name);
       if (seen.has(key)) return [];
       seen.add(key);
-      const known = checklistSpell(held);
+      const known = factsOf(held);
       // One higher from a Master Scrivener's scroll, as it is read (consumables.ts).
       const level = scrollCastLevel(item, known?.level ?? 1);
       const numbers = scrollNumbers(level);
@@ -98,10 +123,10 @@ const WORD_KEY = { str: "Strength", dex: "Dexterity", con: "Constitution", int: 
 
 // What the card's face says of paying for it: no slot, and what it does take. The
 // item is in the card's name, and the face has room for a line or two.
-function paying(sheet: CharacterSheet, { item, entry, scroll }: ItemCastRow, t: T): string {
+function paying(sheet: CharacterSheet, { item, entry, scroll }: ItemCastRow, factsOf: ScrollFactsOf, t: T): string {
   const tp = pluralOf(t);
   if (scroll) {
-    const dc = scrollCheckDc(sheet, item);
+    const dc = scrollCheckDc(sheet, item, factsOf);
     const ability = sheet.spellcasting ? t(WORD_KEY[sheet.spellcasting.ability]) : "";
     return t("No slot: the scroll is used up.{dc}", { dc: dc !== null ? t(" A DC {dc} {ability} check first: a failure loses the scroll and casts nothing.", { dc, ability }) : "" });
   }
@@ -121,7 +146,7 @@ export function itemCastHeld({ entry, scroll }: Pick<ItemCastRow, "entry" | "scr
   return !scroll && !entry.bonusAction && !entry.asAction && castingCost(fact.castingTime) === null;
 }
 
-function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact: SpellFact, cost: HandCost, done: boolean, t: T): Gate[] {
+function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact: SpellFact, cost: HandCost, done: boolean, factsOf: ScrollFactsOf, t: T): Gate[] {
   const { item, entry, scroll } = row;
   const paid = done || new Set(turn.marks ?? []).has(spellDrawnMark(entry.spell));
   const held = castingOf(sheet);
@@ -134,7 +159,7 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact:
   const standing = standingGate(sheet, turn, cost === "bonus" ? "bonus" : "action", t);
   const pay = paid ? null : costGate(cost, turn, sheet, `using ${item.name}`, t);
   if (scroll) {
-    return [reason(scrollUnreadable(sheet, item)), standing, pay];
+    return [reason(scrollUnreadable(sheet, item, factsOf)), standing, pay];
   }
   const rule = chargeRuleOf(item);
   const short = rule ? chargesShort(item, rule, entry.charges) : null;
@@ -157,7 +182,8 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: ItemCastRow, fact:
 
 export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders, options: HandOptions, t: T = enT): HandCard[] {
   const tp = pluralOf(t);
-  return itemCastRows(sheet).flatMap((row) => {
+  const factsOf = handScrollFacts(options);
+  return itemCastRows(sheet, options).flatMap((row) => {
     const { item, entry, scroll } = row;
     const fact: SpellFact = factFor(entry.spell, options) ?? { level: entry.level, school: "", castingTime: "", range: "", desc: "", higherLevel: "", concentration: false };
     const cost: HandCost = entry.bonusAction ? "bonus" : "action";
@@ -179,13 +205,13 @@ export function itemSpellCards(sheet: CharacterSheet, turn: HandTurn, riders: Co
       },
       holds: long && Boolean(turn.table) && !done,
       free: done,
-      gates: gatesFor(sheet, turn, row, fact, cost, done, t),
+      gates: gatesFor(sheet, turn, row, fact, cost, done, factsOf, t),
       item: {
         id: `spell:item:${textKey(item.name)}:${textKey(entry.spell)}`,
         name: scroll ? t("Scroll: {spell}", { spell: entry.spell }) : t("{item}: {spell}", { item: item.name, spell: entry.spell }),
         cost,
         resource: resourceLine(row, t),
-        note: `${paying(sheet, row, t)}${long && turn.table && !done ? t(" It takes turns to cast: this begins it and holds your action each turn, and the item pays when it is done.") : ""}`,
+        note: `${paying(sheet, row, factsOf, t)}${long && turn.table && !done ? t(" It takes turns to cast: this begins it and holds your action each turn, and the item pays when it is done.") : ""}`,
       },
       fromItem: scroll
         ? { key: "scrolls", label: t("Scrolls"), note: "" }

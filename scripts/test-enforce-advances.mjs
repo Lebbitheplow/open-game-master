@@ -25,6 +25,7 @@ const { tickAdvances, advanceDirectorNotes } = await import("../src/lib/dm/advan
 const { advanceNpcAgency } = await import("../src/lib/dm/npc-agency.ts");
 const { OFFER_NOTE_PREFIX } = await import("../src/lib/dm/proposal-logic.ts");
 const { buildGameStateBlock, describeSheet, relationshipRules } = await import("../src/lib/dm/prompt.ts");
+const { storytellerLinesForPrompt } = await import("../src/lib/dm/scheme-tools.ts");
 const { npcRosterForPrompt } = await import("../src/lib/dm/social-tools.ts");
 
 const world = await openWorld();
@@ -106,15 +107,20 @@ await test("the opt-in is the owner's alone, off by default, and needs a romance
 });
 
 await test("the DM is told who is open, their gender and who they are drawn to", async () => {
-  const kaelLine = describeSheet(world.sheet(kael.id), "kael", false, { romance: true, advances: true });
+  const kaelLine = describeSheet(world.sheet(kael.id), "kael", { romance: true, advances: true });
   assert.match(kaelLine, /Gender: Male \| Open to advances from NPCs/);
-  const nysaLine = describeSheet(world.sheet(nysa.id), "nysa", false, { romance: true, advances: true });
+  const nysaLine = describeSheet(world.sheet(nysa.id), "nysa", { romance: true, advances: true });
   assert.match(nysaLine, /Gender: Female \| Drawn to: women \| Open to advances from NPCs/);
-  assert.doesNotMatch(describeSheet(world.sheet(nysa.id), "nysa", false, {}), /Drawn to|Open to advances/, "nothing without romance");
+  assert.doesNotMatch(describeSheet(world.sheet(nysa.id), "nysa", {}), /Drawn to|Open to advances/, "nothing without romance");
   const mira = npcRosterForPrompt(world.campaignId, { romance: true }).find((npc) => npc.name === "Mira");
   assert.equal(mira.identity, "Female, drawn to men");
-  assert.match(relationshipRules(true, ["Kael", "Nysa"]), /Kael, Nysa are open to advances from NPCs/);
-  assert.doesNotMatch(relationshipRules(true, []), /open to advances/, "unchanged while nobody is open");
+  // The cached rules carry the exception with no name in it, so a player's
+  // switch never rewrites them; the names ride under Storyteller secrets.
+  assert.match(relationshipRules(true), /whose player has opened them to advances/);
+  assert.doesNotMatch(relationshipRules(true), /Kael|Nysa/, "no name in the cached rules");
+  assert.doesNotMatch(relationshipRules(false), /opened them to advances/, "nothing without romance");
+  const secrets = storytellerLinesForPrompt(world.campaign(), world.sheets(), []);
+  assert.ok(secrets.some((line) => /Open to advances from NPCs \(each player's private choice; never mention it at the table\): Kael, Nysa\./.test(line)), secrets.join("\n"));
   const state = {
     campaign: world.campaign(),
     members: campaigns.listMembers(world.campaignId),

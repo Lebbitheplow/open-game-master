@@ -379,7 +379,7 @@ export function curseBurn(
     return null;
   }
   const caster = getSheetById(casterId);
-  const rolled = castersWordedDamage(campaign, turn, caster, castParts("Bestow Curse", foeTarget(enemy)), "Bestow Curse", enemy.displayName, { dice: rider.dice, type: rider.type }).total;
+  const rolled = castersWordedDamage(campaign, turn, caster, castParts("Bestow Curse", foeTarget(enemy)), "Bestow Curse", { dice: rider.dice, type: rider.type }).total;
   const applied = applyEnemyDamage(campaign, turn, encounter, enemy, rolled, sheets, sheetsById, rider.type, { magical: true, spell: true });
   // The curse's own necrotic killed it (ar-ws-harvest.ts).
   const onKill = applied.dead ? spellKill(campaign, encounter, enemy, casterId, { spell: "Bestow Curse" }) : [];

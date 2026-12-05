@@ -28,7 +28,7 @@ function asked(): Set<string> {
   return globalThis.__odmFightPortraits;
 }
 
-type PaintingCampaign = Pick<Campaign, "id" | "settings" | "gameSettings">;
+type PaintingCampaign = Pick<Campaign, "id" | "settings" | "gameSettings" | "theme">;
 
 // The Cast members among these enemies who want a face painted, each once.
 export function castToPaint(campaign: PaintingCampaign, enemies: ReadonlyArray<{ npcId?: string | null }>): Npc[] {

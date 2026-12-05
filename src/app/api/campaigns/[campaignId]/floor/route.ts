@@ -11,6 +11,7 @@ import { keepRollsLeftBehind } from "@/lib/dm/pending-roll-land";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { settleTableWait, tableWaitHasAnswers } from "@/lib/dm/table-wait";
 import { publishPersisted } from "@/lib/events";
+import { spotlightHasAnswers, spotlightOn } from "@/lib/dm/spotlight-logic";
 import { floorMoved, floorMovedLine } from "@/lib/dm/floor-expect-logic";
 
 export const runtime = "nodejs";
@@ -84,27 +85,18 @@ export async function POST(
       next = { mode: "hold", next: { mode: "open" } };
     } else {
       const wantedIds = new Set(parsed.data?.characterIds ?? []);
-      const userIds = [
-        ...new Set(
-          listSheets(campaignId)
-            // A hero who fell answers nothing (issue 655): the floor would
-            // wait on them until someone released it.
-            .filter((sheet) => wantedIds.has(sheet.id) && !sheet.isCompanion && !heroFell(sheet))
-            .map((sheet) => sheet.userId),
-        ),
-      ];
-      if (!userIds.length) {
+      const named = listSheets(campaignId)
+        // A hero who fell answers nothing (issue 655): the floor would
+        // wait on them until someone released it.
+        .filter((sheet) => wantedIds.has(sheet.id) && !sheet.isCompanion && !heroFell(sheet));
+      if (!named.length) {
         return Response.json(
           { error: "Pick at least one living player character to give the floor to." },
           { status: 400 },
         );
       }
-      next = {
-        mode: "spotlight",
-        userIds,
-        prompt: parsed.data?.prompt ?? "",
-        respondedUserIds: [],
-      };
+      // Under "All active" each hero picked answers for itself (issue 1185).
+      next = spotlightOn(named, parsed.data?.prompt ?? "", context.campaign.gameSettings.multiCharacter === "all_active");
     }
     setFloor(campaignId, next);
     publishPersisted(campaignId, "floor_changed", { floor: next });
@@ -156,7 +148,7 @@ export async function POST(
     floor.mode === "hold" && floor.next.mode === "spotlight" ? floor.next : floorAfterRelease(campaignId);
   setFloor(campaignId, next);
   publishPersisted(campaignId, "floor_changed", { floor: next });
-  if (floor.mode === "spotlight" && floor.respondedUserIds.length) {
+  if (floor.mode === "spotlight" && spotlightHasAnswers(floor)) {
     requestDmTurn(campaignId);
   } else if (settleTableWait(campaignId)) {
     // A move posted while the narration was still being written, at a table

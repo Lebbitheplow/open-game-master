@@ -5,9 +5,11 @@
 import { getGlobalConfig } from "@/lib/db/app-settings";
 import { localeOfServerLanguage, resolveRequestLocale } from "@/lib/i18n/locale";
 import { isLocale, translate, type Locale, type TranslateVars } from "@/lib/i18n/translate";
-// Routes answer in French or Spanish with the catalog installed (translate.ts).
+// Routes answer in French, Spanish or German with the catalog installed
+// (translate.ts).
 import "@/lib/i18n/fr-catalog";
 import "@/lib/i18n/es-catalog";
+import "@/lib/i18n/de-catalog";
 
 export type BookLocale = Locale;
 

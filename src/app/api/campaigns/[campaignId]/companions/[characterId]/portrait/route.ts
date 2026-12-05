@@ -39,7 +39,8 @@ export async function POST(
     return Response.json({ ok: true, status: state }, { status: 202 });
   }
   // A companion kept in the library is painted from its entry too: the
-  // appearance and the dragon the campaign sheet does not keep. An entry
+  // dragon the campaign sheet does not keep, and the appearance as the entry
+  // has it now (the sheet's own, issue 1238, is read when it has none). An entry
   // wearing the same face gives it up, and takes the new one when it lands.
   const kept = sheet.libraryCharacterId ? getCharacter(sheet.libraryCharacterId) : null;
   if (kept && sheet.portrait && kept.sheet.portrait?.url === sheet.portrait.url) {
@@ -51,6 +52,7 @@ export async function POST(
     personality: cleared.personality,
     appearance: kept?.sheet.appearance,
     ancestry: kept?.sheet.racialChoices?.ancestry,
+    backstory: kept?.sheet.backstory,
   });
   return Response.json({ ok: true, status: "queued" }, { status: 202 });
 }

@@ -25,10 +25,10 @@ import { hasTrait } from "@/lib/dm/monster-abilities";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import { settle, type Ctx } from "@/lib/dm/reaction-tools";
 import { blowLandsOn } from "@/lib/dm/redirect-target";
-import { enemyAttacker, rollCard } from "@/lib/dm/roll-card";
+import { enemyAttacker, wordedCard } from "@/lib/dm/roll-card";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { rollAgainst } from "@/lib/roll-labels";
+import { actionParts, hitterTarget, namedAfter } from "@/lib/roll-parts";
 
 // The open attack on this character that missed and this reaction has not
 // answered, with the swing that missed; null when there is none.
@@ -78,7 +78,7 @@ export function landTurnedMiss(ctx: Ctx, encounter: Encounter, found: { record: 
   if (!against.lands || !attack || !attacker) {
     return { applied: `The attack turns onto ${taker.name} and misses them too (${swing.total} against AC ${against.ac}).` };
   }
-  const rolled = Math.max(0, rollCard(ctx.campaign, ctx.turn, null, "damage", rollAgainst(`${attack.name} (${feature})`, taker.name), attack.damage!, enemyAttacker(attacker)).total);
+  const rolled = Math.max(0, wordedCard(ctx.campaign, ctx.turn, null, "damage", namedAfter(actionParts(attack, hitterTarget(taker)), feature), attack.damage!, enemyAttacker(attacker)).total);
   const type = attack.type ?? record.type;
   const magical = hasTrait(attacker?.stats, "magicWeapons") || attack.magical === true || attack.spellAttack === true;
   const applied =

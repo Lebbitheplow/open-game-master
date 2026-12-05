@@ -1,6 +1,6 @@
 import { ABILITIES, fitName, LANGUAGE_NAME_MAX, type Ability } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
-import { canonicalToolName } from "@/lib/srd/tool-choices";
+import { canonicalToolName, englishToolEntry } from "@/lib/srd/tool-choices";
 import type { SpeciesVariantGroup } from "@/lib/content/species-variants";
 import type { SpeciesSpellGroup } from "@/lib/content/species-spells";
 
@@ -780,7 +780,7 @@ export function backgroundMechanics(data: Record<string, unknown>): BackgroundMe
     return {
       skills: grants.skills,
       ...(grants.skillChoice && grants.skillChoice.count > 0 ? { skillChoice: grants.skillChoice } : {}),
-      tools: grants.tools ?? [],
+      tools: (grants.tools ?? []).map(englishToolEntry),
       languages: Number(grants.languages) || 0,
       knownLanguages: grants.knownLanguages ?? [],
       equipment: grants.equipment ?? [],

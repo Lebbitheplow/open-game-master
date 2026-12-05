@@ -14,6 +14,7 @@
 // with a spell attack and a save spell carries the rider once. "One target":
 // the first creature of a casting; a creature the spell killed takes none,
 // and the claim is kept for the next.
+import { featureOnParts, foeTarget } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
@@ -21,7 +22,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { claimOncePerTurn } from "@/lib/dm/action-budget";
 import { applyEnemyDamage } from "@/lib/dm/enemy-damage";
 import { programRiders } from "@/lib/dm/genre-a-cyberpunk-programs";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { attacksAllowedFor, budgetFor, storeBudget } from "@/lib/dm/turn-budget";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -67,7 +68,7 @@ export function programSpellLanded(input: {
       continue;
     }
     // A flat number rolls no card (roll-card.ts returns it as it stands).
-    const amount = rollCard(input.campaign, input.turn, caster.id, "damage", `${rider.feature} on ${target.displayName}`, rider.dice, { kind: "sheet", id: caster.id, name: caster.name }).total ?? 0;
+    const amount = wordedCard(input.campaign, input.turn, caster.id, "damage", featureOnParts(rider.feature, foeTarget(target)), rider.dice, { kind: "sheet", id: caster.id, name: caster.name }).total ?? 0;
     if (amount <= 0) {
       continue;
     }

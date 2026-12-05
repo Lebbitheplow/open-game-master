@@ -138,6 +138,83 @@ await test("A workshop subclass sits under a workshop class and grants its featu
   assert.ok(names.includes("Ashen Ward"), names.join(", "));
 });
 
+// The class and subclass editors promise "a borrowed feature keeps its name
+// so the engine runs it", but a counter written for one class (the
+// fighter's Indomitable, the rogue's Stroke of Luck) refused the feature
+// granted by any other, so a workshop class or subclass that borrowed one
+// had no counter, no card and no use_resource.
+await test("A feature a workshop class or subclass borrows from a published class has its counter, sized by the class that grants it.", async () => {
+  const { populateResources, matchResource } = await import("../src/lib/srd/class-resources.ts");
+  const made = await brew("class", "Warden", {
+    ...SPELLBLADE,
+    casterType: "none",
+    levels: { 1: [{ n: "Stroke of Luck", d: "Turn a miss into a hit." }], 9: [{ n: "Indomitable", d: "Reroll a failed save." }] },
+  });
+  assert.equal(made.status, 201, JSON.stringify(made.body));
+  const wardenId = workshopClassId(made.body.entry.id);
+  const hero = world.addHero({ name: "Brannoc", class: wardenId, level: 13 });
+  const sheet = world.sheet(hero.id);
+  const resources = populateResources(sheet.features, 13, {}, sheet.resources, [{ id: wardenId, level: 13 }]);
+  assert.deepEqual([resources.indomitable?.max, resources.stroke_of_luck?.max], [2, 1], `a Warden 13 holds ${JSON.stringify(resources)}`);
+  assert.equal(matchResource("Indomitable", [wardenId])?.id, "indomitable", "use_resource found no Indomitable for a Warden");
+  // Multiclassed, the borrowed uses follow the Warden's levels, not the
+  // fighter's.
+  const multi = populateResources([{ name: "Indomitable", classId: wardenId, source: "class" }], 15, {}, undefined, [{ id: wardenId, level: 13 }, { id: "fighter", level: 2 }]);
+  assert.equal(multi.indomitable?.max, 2);
+  // A workshop subclass of the barbarian that borrows the rogue's Stroke of
+  // Luck: its feature is granted under the barbarian.
+  const sub = populateResources([{ name: "Stroke of Luck", classId: "barbarian", source: "class" }], 17, {}, undefined, [{ id: "barbarian", level: 17 }]);
+  assert.equal(sub.stroke_of_luck?.max, 1, "a barbarian subclass's borrowed Stroke of Luck had no counter");
+  assert.equal(matchResource("Stroke of Luck", ["barbarian"])?.id, "stroke_of_luck");
+  // A barbarian's Indomitable Might is its own feature, never the fighter's.
+  assert.equal(populateResources([{ name: "Indomitable Might", classId: "barbarian", source: "class" }], 18, {}, undefined).indomitable, undefined);
+});
+
+// Two published classes may name a feature alike for rules of their own
+// (the ranger's Vanish and the grifter's), so a borrowed name is never
+// another class's own feature: every bundled class and subclass, at 20th
+// level, holds only counters its own class was written for.
+await test("No bundled class or subclass is handed another class's counter by a feature of its own.", async () => {
+  const { populateResources, matchResource, RESOURCE_DEFS } = await import("../src/lib/srd/class-resources.ts");
+  const { subclassNamesFor } = await import("../src/lib/srd/features.ts");
+  const SRD_CLASSES = new Set(["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"]);
+  const workshopId = workshopClassId("walk");
+  const classIds = new Set(RESOURCE_DEFS.flatMap((def) => def.grantedBy ?? []));
+  const wrong = [];
+  for (const id of classIds) {
+    for (const subclass of ["", ...subclassNamesFor(id)]) {
+      const features = classFeaturesFor(id, subclass, 20).map((feature) => ({ ...feature, classId: id }));
+      for (const key of Object.keys(populateResources(features, 20, {}, undefined, [{ id, level: 20 }]))) {
+        const def = RESOURCE_DEFS.find((row) => (row.into ?? row.id) === key);
+        if (def?.grantedBy?.length && !def.grantedBy.includes(id)) wrong.push(`${id} ${subclass}: ${key}`);
+      }
+      // The same features borrowed by a workshop class: an SRD class's
+      // counter is borrowed, a genre class's never (the ranger's Vanish is
+      // no grifter's, Eloquence's Silver Tongue no mystery class's).
+      const borrowed = features.map((feature) => ({ ...feature, classId: workshopId }));
+      for (const key of Object.keys(populateResources(borrowed, 20, {}, undefined, [{ id: workshopId, level: 20 }]))) {
+        const def = RESOURCE_DEFS.find((row) => (row.into ?? row.id) === key);
+        if (def?.grantedBy?.length && !def.grantedBy.every((granting) => SRD_CLASSES.has(granting))) wrong.push(`workshop ${id} ${subclass}: ${key}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+  for (const name of ["Vanish", "Silver Tongue"]) {
+    assert.deepEqual(Object.keys(populateResources([{ name, classId: workshopId, source: "class" }], 20, {}, undefined)), [], `a workshop class's ${name} got a genre class's counter`);
+    assert.equal(matchResource(name, [workshopId]), null, `use_resource found a genre class's ${name} for a workshop class`);
+  }
+});
+
+// The editors' "The engine runs it" badge asked every engine but the counters,
+// so Action Surge, Rage, Second Wind and Ki read as words for the GM.
+await test("A borrowed feature with uses the engine counts says so in the editor.", async () => {
+  const { engineRunsFeature } = await import("../src/lib/workshop/feature-catalog.ts");
+  for (const [classId, name] of [["fighter", "Action Surge"], ["fighter", "Second Wind"], ["barbarian", "Rage"], ["monk", "Ki"], ["barbarian", "Stroke of Luck"]]) {
+    assert.ok(engineRunsFeature(classId, name), `${name} under the ${classId} read as words only`);
+  }
+  assert.equal(engineRunsFeature("fighter", "Arcane Strike"), null);
+});
+
 await test("The campaign snapshot sends the table's workshop classes to the browser.", async () => {
   world.signIn(world.owner);
   const route = await world.route("campaigns/[campaignId]");

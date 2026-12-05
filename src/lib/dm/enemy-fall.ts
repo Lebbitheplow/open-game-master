@@ -8,6 +8,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getEnemy, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { sourceDamageThrown } from "@/lib/dm/roll-card";
+import { foeTarget, thrownSaid } from "@/lib/roll-parts";
 import { fallSource } from "@/lib/roll-sources";
 import { rollExpression } from "@/lib/dice";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
@@ -29,7 +30,7 @@ export function enemyFalls(
   }
   const outcome = rollExpression(dice);
   // Nobody made it: the roll names the fall.
-  sourceDamageThrown(campaign, turn, fallSource(), { names: [enemy.displayName] }, { note: `${feet} ft`, dice, type: "bludgeoning" }, outcome);
+  sourceDamageThrown(campaign, turn, fallSource(), { targets: [foeTarget(enemy)] }, thrownSaid("fall", dice, { type: "bludgeoning", at: feet }), outcome);
   const applied = applyEnemyDamage(
     campaign,
     turn,
