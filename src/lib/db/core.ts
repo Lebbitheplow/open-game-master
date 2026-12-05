@@ -1585,6 +1585,9 @@ function ensureSchema(db: SqliteDatabase) {
   // table the AI runs start under that player's orders in fights, as new ones
   // do (src/lib/dm/companion-command.ts defaultCommander).
   const sheetsNeedCommanders = !sheetColumns.some((column) => column.name === "commanded_by");
+  // And for the appearance (issue 1238): a sheet seated before the column
+  // takes the look its library entry was built with.
+  const sheetsNeedAppearance = !sheetColumns.some((column) => column.name === "appearance");
 
   addColumns("homebrew_entries", [
     // Set when the author forgets an entry (src/lib/db/homebrew.ts
@@ -1703,7 +1706,24 @@ function ensureSchema(db: SqliteDatabase) {
     // personaSchema) as JSON; '' = none given. Party-visible like the
     // backstory, and synced back to the library with it.
     ["persona_json", `TEXT NOT NULL DEFAULT ''`],
+    // What the character looks like, the builder's Appearance field (issue
+    // 1238): it fed only the portrait and was dropped at the seat, so the GM
+    // described heroes against the face the players were looking at. Party-
+    // visible like the backstory, read by the GM in the sheet block. Copied
+    // from the library at the seat; no in-play edit writes it.
+    ["appearance", `TEXT NOT NULL DEFAULT ''`],
   ]);
+
+  if (sheetsNeedAppearance) {
+    db.prepare(
+      `UPDATE character_sheets SET appearance = COALESCE((
+         SELECT substr(trim(CAST(json_extract(l.sheet_json, '$.appearance') AS TEXT)), 1, 500)
+         FROM library_characters l
+         WHERE l.id = character_sheets.library_character_id AND json_valid(l.sheet_json)
+       ), '')
+       WHERE library_character_id IS NOT NULL`,
+    ).run();
+  }
 
   if (sheetsNeedAcOverride) {
     db.prepare(`UPDATE character_sheets SET ac_override = 1`).run();

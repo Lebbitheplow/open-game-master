@@ -196,7 +196,7 @@ export function draftMessages(input: { worldName: string; name: string; typeName
 export function paintPrompt(shelf: Shelf, typeName: string, about: string, style: string): string {
   const what =
     shelf === "npc"
-      ? "Tabletop RPG character portrait, head and shoulders, centered, looking at viewer"
+      ? "Character portrait, head and shoulders, centered, looking at viewer"
       : shelf === "location"
         ? "Sweeping fantasy landscape painting of a place, atmospheric, cinematic lighting, matte painting"
         : shelf === "faction"

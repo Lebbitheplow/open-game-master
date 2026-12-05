@@ -67,7 +67,7 @@ export async function POST(
   const libraryCharacter = createCharacter(context.user.id, door.level, seated);
   const sheet = createSheet(campaignId, context.user.id, door.level, seated, libraryCharacter.id);
   admitted.settle();
-  queueLibraryPortrait(libraryCharacter);
+  queueLibraryPortrait(libraryCharacter, context.campaign);
   seatAddedSheet(context.campaign, context.user.id, sheet.id);
   publishPersisted(campaignId, "sheet_updated", { sheet });
   announceMidGameJoin(context, sheet, door.fallen?.name);

@@ -29,9 +29,13 @@ const {
   MAP_VIEW,
   artDirection,
   locationMapPrompt,
+  portraitDirection,
   scenePrompt,
   typedStyle,
 } = await import("../src/lib/art-direction.ts");
+const { characterPortraitPrompt, npcPortraitPrompt } = await import("../src/lib/portrait-prompt.ts");
+const { queueLibraryPortrait, queueNpcPortrait } = await import("../src/lib/portrait.ts");
+const { buildCoverPrompt } = await import("../src/lib/campaign-cover.ts");
 const { ART_STYLES, ART_STYLE_TEXT_MAX } = await import("../src/lib/types.ts");
 const { GENRE_PRESETS } = await import("../src/lib/genres.ts");
 const { normalizeSettings } = await import("../src/lib/db/settings.ts");
@@ -154,6 +158,62 @@ try {
     assert.equal(worldPackSchema.shape.sceneStyle.parse(undefined), "");
   });
 
+  // ---- faces (issue 1237) ----
+
+  const FACE = { portraitStyle: "setting face words" };
+  const LOOK = { gender: "Male", race: "human", className: "sorcerer", background: "hermit", appearance: "a shaved head", backstory: "" };
+
+  await test("a face follows the setting until the table picks a look, then the look leads and the world follows", () => {
+    assert.deepEqual(portraitDirection(art("setting"), FACE), { style: FACE.portraitStyle, picked: false, typed: false });
+    assert.deepEqual(portraitDirection(art("ink"), FACE), { style: `${ART_STYLE_PRESETS.ink.scene}, ${FACE.portraitStyle}`, picked: true, typed: false });
+    assert.deepEqual(portraitDirection(art("custom", "", "  grimdark gothic sci-fi  "), FACE), {
+      style: `grimdark gothic sci-fi, ${FACE.portraitStyle}`,
+      picked: true,
+      typed: true,
+    });
+    assert.deepEqual(portraitDirection(art("custom", "survey map", ""), FACE), { style: FACE.portraitStyle, picked: false, typed: false }, "a blank scene style keeps the setting's face");
+  });
+
+  await test("a Custom setting has no face words, so the table's style and its theme say what world the face is from", () => {
+    const custom = GENRE_PRESETS.find((preset) => preset.id === "custom");
+    assert.equal(custom.portraitStyle, "", "the issue's premise");
+    assert.deepEqual(portraitDirection(art("custom", "", "grimdark gothic sci-fi"), custom, "The far future of a dying empire"), {
+      style: "grimdark gothic sci-fi, The far future of a dying empire",
+      picked: true,
+      typed: true,
+    });
+    // The theme is the table's own words, so it goes to the English rewrite.
+    assert.deepEqual(portraitDirection(art("setting"), custom, " The far future "), { style: "The far future", picked: false, typed: true });
+    assert.deepEqual(portraitDirection(art("painted"), custom, "La fin des temps"), { style: `${ART_STYLE_PRESETS.painted.scene}, La fin des temps`, picked: true, typed: true });
+    assert.deepEqual(portraitDirection(art("setting"), custom), { style: "", picked: false, typed: false });
+    assert.equal(portraitDirection(art("setting"), FACE, "ignored").style, FACE.portraitStyle, "a setting with face words keeps them");
+  });
+
+  await test("the face's style leads its prompt, the frame names no tabletop game, and a picked look drops the painted finish", () => {
+    const plain = characterPortraitPrompt(LOOK);
+    assert.match(plain, /^Character portrait, head and shoulders/);
+    assert.doesNotMatch(plain, /Tabletop RPG/);
+    assert.match(plain, /Detailed digital painting/);
+    const styled = characterPortraitPrompt(LOOK, "grimdark gothic sci-fi", { picked: true });
+    assert.match(styled, /^grimdark gothic sci-fi\. Character portrait/);
+    assert.match(styled, /\. Male human sorcerer\. hermit background\. a shaved head\. Plain dark background$/);
+    assert.doesNotMatch(styled, /digital painting/);
+    assert.match(characterPortraitPrompt(LOOK, "high fantasy"), /^high fantasy\. Character portrait.*Detailed digital painting/);
+    const npc = npcPortraitPrompt({ gender: "Female", role: "Guard", trait: "a broken nose", personality: "gruff" }, "ink wash", { picked: true });
+    assert.match(npc, /^ink wash\. Character portrait, head and shoulders, centered, looking at viewer\. Female Guard\. a broken nose\. gruff\. Plain dark background$/);
+  });
+
+  await test("a cover takes the table's look for faces, and the setting's words when it has none", () => {
+    const input = { title: "", description: "", theme: "", genre: "horror" };
+    const horrorFaces = GENRE_PRESETS.find((preset) => preset.id === "horror").portraitStyle;
+    assert.ok(buildCoverPrompt(input).includes(horrorFaces));
+    const picked = buildCoverPrompt({ ...input, look: { style: "comic panel", picked: true } });
+    assert.ok(picked.includes(". comic panel."), picked);
+    assert.ok(!picked.includes(horrorFaces));
+    assert.doesNotMatch(picked, /digital painting/);
+    assert.match(picked, /No text, no letters/);
+  });
+
   // ---- what the table sends ----
 
   saveGlobalConfig({
@@ -222,6 +282,40 @@ try {
     assert.ok(scenePromptSent.includes("grainy film photograph. A lantern"), scenePromptSent);
     assert.ok(!scenePromptSent.includes(horror.sceneStyle), "the setting's scene look gave way");
     assert.ok((await map()).includes(horror.mapStyle), "changing one look does not change the other");
+  });
+
+  // A portrait is queued fire-and-forget; its prompt reaches the backend
+  // once the job runs.
+  async function paintedFor(fn) {
+    globalThis.__odmFakeHarnessLog = [];
+    fn();
+    for (let waited = 0; waited < 10_000; waited += 25) {
+      const prompts = globalThis.__odmFakeHarnessLog.filter((entry) => entry.kind === "prompt");
+      if (prompts.length) return String(prompts.at(-1).detail);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    throw new Error("no portrait was asked for");
+  }
+
+  await test("the table's typed scene style paints its NPCs' faces too, ahead of the setting's (issue 1237)", async () => {
+    const npc = { id: "npc-1237", gender: "Female", race: "", role: "guard", trait: "a broken nose", personality: "gruff" };
+    const prompt = await paintedFor(() => queueNpcPortrait(getCampaignById(created.id), npc));
+    assert.ok(prompt.includes(`Draw: grainy film photograph, ${horror.portraitStyle}. Character portrait`), prompt);
+    assert.doesNotMatch(prompt, /digital painting|Tabletop RPG/);
+  });
+
+  await test("a hero seated at the table is painted in its look; one made in the library alone keeps the plain prompt", async () => {
+    const hero = {
+      id: "lib-1237",
+      userId: lead.id,
+      name: "Ash",
+      sheet: { race: "human", class: "sorcerer", background: "hermit", gender: "Male", appearance: "a shaved head", backstory: "" },
+    };
+    const seated = await paintedFor(() => queueLibraryPortrait(hero, getCampaignById(created.id)));
+    assert.ok(seated.includes(`Draw: grainy film photograph, ${horror.portraitStyle}. Character portrait`), seated);
+    assert.match(seated, /Male human sorcerer\. hermit background\. a shaved head/);
+    const alone = await paintedFor(() => queueLibraryPortrait({ ...hero, id: "lib-1237b" }));
+    assert.ok(alone.includes("Draw: Character portrait, head and shoulders"), alone);
   });
 
   console.log(`test-art-direction: ${passed} passed`);

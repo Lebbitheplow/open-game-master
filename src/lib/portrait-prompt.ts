@@ -7,8 +7,20 @@
 //
 // Pure, so scripts/test-portrait-prompt.mjs reads the words without a render.
 
-const FRAME = "Tabletop RPG character portrait, head and shoulders, centered, looking at viewer";
+// No "Tabletop RPG" in the frame (issue 1237): it pulled every face toward
+// fantasy, a psyker into a purple-robed wizard at a sci-fi table. The
+// setting's or the table's style says what world the face is from.
+const FRAME = "Character portrait, head and shoulders, centered, looking at viewer";
 const FINISH = "Detailed digital painting, dramatic lighting, plain dark background";
+// A look the table picked (src/lib/art-direction.ts portraitDirection) says
+// how the face is drawn: ink, a photograph, a comic panel. Only the backdrop
+// is still asked for.
+const PICKED_FINISH = "Plain dark background";
+
+// The style leads, as a scene's does (art-direction.ts scenePrompt): image
+// models weigh the first words most, and a CLIP encoder cuts a long prompt
+// off at the end, so the backstory is what goes first, never the look.
+type StyleOptions = { picked?: boolean };
 
 // A character with a sheet: a player's, one in the library, a companion.
 // Every field is words, never an id ("Marsh Folk", not "homebrew:<id>").
@@ -27,17 +39,17 @@ export type CharacterLook = {
 
 // Deterministic, and genre-neutral unless the caller passes the campaign's
 // portrait style: classes span all six genre catalogs.
-export function characterPortraitPrompt(look: CharacterLook, style = ""): string {
+export function characterPortraitPrompt(look: CharacterLook, style = "", { picked = false }: StyleOptions = {}): string {
   const race = look.ancestry && look.race ? `${look.ancestry}-scaled ${look.race}` : look.race;
   const identity = [look.gender, race, look.className].filter(Boolean).join(" ");
   return [
+    style.trim(),
     FRAME,
     identity,
-    style,
     look.background ? `${look.background} background` : "",
     look.appearance,
     look.backstory.slice(0, 200),
-    FINISH,
+    picked ? PICKED_FINISH : FINISH,
   ]
     .filter(Boolean)
     .join(". ");
@@ -63,8 +75,10 @@ export type NpcLook = {
   personality: string;
 };
 
-export function npcPortraitPrompt(npc: NpcLook, style = ""): string {
-  return [FRAME, npcIdentity(npc), style, npc.trait, npc.personality, FINISH].filter(Boolean).join(". ");
+export function npcPortraitPrompt(npc: NpcLook, style = "", { picked = false }: StyleOptions = {}): string {
+  return [style.trim(), FRAME, npcIdentity(npc), npc.trait, npc.personality, picked ? PICKED_FINISH : FINISH]
+    .filter(Boolean)
+    .join(". ");
 }
 
 // An id as words ("hill_dwarf" is "hill dwarf"). A homebrew or workshop id

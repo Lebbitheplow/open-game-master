@@ -733,6 +733,14 @@ export function CharacterSheetDialog({
             </SheetBlock>
           ) : null}
 
+          {/* How they look, as the GM reads it (issue 1238): a human GM at
+              the console and the party see what the AI GM is told. */}
+          {sheet.appearance ? (
+            <SheetBlock className="mt-4" title={t("Appearance")}>
+              <p className="whitespace-pre-wrap font-serif text-sm leading-relaxed text-stone-300">{sheet.appearance}</p>
+            </SheetBlock>
+          ) : null}
+
           {sheet.backstory ? (
             <SheetBlock className="mt-4" title={t("Backstory", { context: "table.sheet.backstory" })}>
               <p className="whitespace-pre-wrap font-serif text-sm leading-relaxed text-stone-300">{sheet.backstory}</p>

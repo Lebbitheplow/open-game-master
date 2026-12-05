@@ -170,6 +170,14 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
         </SheetPanel>
       ) : null}
 
+      {sheet.appearance ? (
+        <SheetPanel title={t("Appearance")}>
+          <p className="whitespace-pre-wrap font-serif text-sm leading-relaxed text-stone-300">
+            {sheet.appearance}
+          </p>
+        </SheetPanel>
+      ) : null}
+
       {sheet.backstory ? (
         <SheetPanel title={t("Backstory", { context: "characters.sheet.backstory" })}>
           <p className="whitespace-pre-wrap font-serif text-sm leading-relaxed text-stone-300">

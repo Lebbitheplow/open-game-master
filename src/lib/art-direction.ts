@@ -5,8 +5,8 @@ import type { ArtStyle, StorySettings } from "@/lib/types";
 // By default the setting decides: the genre's or world pack's mapStyle and
 // sceneStyle (src/lib/genres.ts, src/lib/worlds/preset.ts). A campaign can
 // pick one of a few presets instead, each a matched pair for maps and
-// scenes, or write its own. Portraits, covers and battle maps keep their own
-// looks.
+// scenes, or write its own. Faces and covers follow the pick too
+// (portraitDirection below); battle maps keep their own look.
 
 // The picker's words are the dictionaries' (art.style.*, art.styleNote.*);
 // the surface that shows them passes its translator. The presets stay as
@@ -77,6 +77,42 @@ export function artDirection(settings: ArtSettings, look: SettingLook): { map: s
     return { map: look.mapStyle, scene: look.sceneStyle };
   }
   return ART_STYLE_PRESETS[settings.artStyle] ?? { map: look.mapStyle, scene: look.sceneStyle };
+}
+
+// The words a face is painted in, for this campaign now (issue 1237).
+// Portraits read only the setting's portraitStyle while scenes and maps took
+// the table's pick, so a Custom table with a grimdark sci-fi scene style got
+// plate armour and wizard robes. A look the table picked, preset or typed,
+// now leads its faces too. The setting's portrait words follow it, as they
+// carry the world (chrome augments, worn armor) a preset's medium does not.
+// A Custom setting has no portrait words, so its campaign's theme, the one
+// line that says what its world is, stands in for them. `picked` says the
+// look is the table's, so the prompt drops its own "digital painting" finish
+// rather than argue with ink or a photograph. `typed` says the words hold
+// the table's own (its typed style or its theme), which a table that plays
+// in another language needs rewritten in English with the rest of the job's
+// text; the presets and the settings' words are English already.
+export type PortraitDirection = { style: string; picked: boolean; typed: boolean };
+
+export function portraitDirection(
+  settings: ArtSettings,
+  look: { portraitStyle: string },
+  theme = "",
+): PortraitDirection {
+  const chosen =
+    settings.artStyle === "custom"
+      ? settings.artStyleScene.trim()
+      : settings.artStyle === "setting"
+        ? ""
+        : (ART_STYLE_PRESETS[settings.artStyle]?.scene ?? "");
+  const typed = settings.artStyle === "custom" && Boolean(chosen);
+  const setting = look.portraitStyle.trim();
+  const themed = setting ? "" : theme.trim().slice(0, 160);
+  return {
+    style: [chosen, setting || themed].filter(Boolean).join(", "),
+    picked: Boolean(chosen),
+    typed: typed || Boolean(themed),
+  };
 }
 
 // Words the person typed, which a table that plays in another language
