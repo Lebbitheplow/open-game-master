@@ -90,6 +90,7 @@ import { heldNarrationSeq, narrationShown, takeNarrationSeq, takeNarrationSlot }
 import { getRoll, listRecentRolls, type StoredRoll } from "@/lib/db/rolls";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { forcerOfCall, holdBehindStop, parkForWatch, runWithForetold } from "@/lib/dm/foresight";
+import { carryReactionNote, runReactionAtStop } from "@/lib/dm/reaction-stop";
 import { beforeChoiceOf } from "@/lib/dm/foresight-before";
 import { slayersCounterAtStop } from "@/lib/dm/slayers-counter";
 import { layCloudTurn } from "@/lib/dm/cloud-rune";
@@ -1628,8 +1629,14 @@ async function runHeldCalls(context: TurnContext, turn: DmTurn, watcherId: strin
   const refused = new Set<HeldCall>();
   const ran: HeldCall[] = [];
   let waiting = false;
+  // The reaction picked at a reaction's stop runs before the calls it held
+  // (reaction-stop.ts), and the GM is told of it with the first answer it
+  // reads; one told at an earlier stop rides along until then.
+  const own = runReactionAtStop(campaign, turn, getSheetById(watcherId)?.name ?? "A character", stop);
+  let reactedFirst: Record<string, unknown> | null = own && stop.reactedFirst ? { ...own, earlier: stop.reactedFirst } : (own ?? stop.reactedFirst ?? null);
   for (const [at, toolCall] of stop.calls.entries()) {
     if (at > 0 && parkForWatch(campaign, turn, stop.calls.slice(at))) {
+      carryReactionNote(turn.id, reactedFirst);
       waiting = true;
       break;
     }
@@ -1677,6 +1684,7 @@ async function runHeldCalls(context: TurnContext, turn: DmTurn, watcherId: strin
     // behind that stop.
     if (typeof outcome[WATCH_HELD] === "string") {
       holdBehindStop(outcome[WATCH_HELD] as string, stop.calls.slice(at + 1));
+      carryReactionNote(turn.id, reactedFirst);
       waiting = true;
       break;
     }
@@ -1689,7 +1697,8 @@ async function runHeldCalls(context: TurnContext, turn: DmTurn, watcherId: strin
       ran.push(toolCall);
       waiting = true;
       if (Array.isArray(outcome.attacks)) {
-        turn.conversation.push({ role: "tool", ...(toolCall.id ? { tool_call_id: toolCall.id } : {}), content: JSON.stringify({ attacks: outcome.attacks }) });
+        turn.conversation.push({ role: "tool", ...(toolCall.id ? { tool_call_id: toolCall.id } : {}), content: JSON.stringify({ attacks: outcome.attacks, ...(reactedFirst ? { reactedFirst } : {}) }) });
+        reactedFirst = null;
       }
       continue;
     }
@@ -1700,7 +1709,8 @@ async function runHeldCalls(context: TurnContext, turn: DmTurn, watcherId: strin
     ("error" in outcome ? refused : accepted).add(credited);
     // A save Flash of Genius or Favored by the Gods answered: the line says which.
     const helpKey = stop.power === "chronal_shift" ? "chronalShift" : "savedWith";
-    const told = { ...outcome, ...(portent ? { portent } : {}), ...(chronalShift ? { [helpKey]: chronalShift } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}) };
+    const told = { ...outcome, ...(portent ? { portent } : {}), ...(chronalShift ? { [helpKey]: chronalShift } : {}), ...(happened.length ? { fightEvents: firedEventsNote(happened) } : {}), ...(reactedFirst ? { reactedFirst } : {}) };
+    reactedFirst = null;
     turn.conversation.push({ role: "tool", ...(toolCall.id ? { tool_call_id: toolCall.id } : {}), content: JSON.stringify(told) });
     saveDmTurn(turn);
   }

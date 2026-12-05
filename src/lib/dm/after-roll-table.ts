@@ -647,7 +647,7 @@ export const isSaveHelp = (power: string): power is SaveHelp => (SAVE_HELPS as r
 // (`atStop`), arming nothing on the dice (turn-hold.ts). `words` are the
 // card's where they differ from a roll's ("Let it land" for a hit).
 // {amount} in Cosmic Omen's button: "Weal: add 1d6" or "Woe: take off 1d6".
-export type StopWords = { group?: string; pickGroup?: string; pickPrompt?: string; pickFirst?: string; pass?: string; passing?: string };
+export type StopWords = { group?: string; pickGroup?: string; pickPrompt?: string; pickFirst?: string; pass?: string; passing?: string; deciding?: string };
 export type StopPower = { id: string; feature: string; hint: string; button?: string; title?: string; spentError?: string; atStop?: boolean; before?: boolean; words?: StopWords };
 export const STOP_POWERS = [
   { id: "portent", feature: "Portent", hint: "use a foretold number", before: true, words: { group: "Use a number Portent foretold, or let it roll" } },
@@ -702,6 +702,28 @@ export const STOP_POWERS = [
       pickFirst: "Choose the creature it turns onto first.",
       pass: "Let it land",
       passing: "It lands on its own in ",
+    },
+  },
+  {
+    // Any reaction a player could take before the GM's next call: to a hit of
+    // this GM turn (the Hand's reaction cards) or to a creature's spell about
+    // to be cast (Counterspell). Asked without a Watch button, at the call
+    // itself (reaction-stop.ts). {pick}: the reaction picked.
+    id: "reaction",
+    feature: "Reaction",
+    hint: "take a reaction before the game goes on",
+    button: "Use {pick}",
+    title: "Spend your reaction on {pick} now, before anything else happens.",
+    spentError: "Your reaction is spent.",
+    atStop: true,
+    words: {
+      group: "Take a reaction, or let it stand",
+      pickGroup: "The reaction",
+      pickPrompt: "React with:",
+      pickFirst: "Choose the reaction first.",
+      pass: "No reaction",
+      passing: "It goes on without one in ",
+      deciding: "is deciding whether to react",
     },
   },
 ] as const satisfies readonly StopPower[];

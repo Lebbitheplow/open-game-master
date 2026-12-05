@@ -124,10 +124,15 @@ declare global {
   // foresight.ts openStopFor, registered there: a watch stop's card for one
   // watcher, holding these calls. Its id.
   var __odmOpenStop: ((campaign: Campaign, turnId: string, calls: readonly HeldCallSpecShape[], found: OpenedStop, line: string) => string) | undefined;
+  // reaction-stop.ts reactionStopFor, registered there: the stop before a GM
+  // call that a player's reaction waits on, opened, or null.
+  var __odmReactionStop: ((campaign: Campaign, turn: DmTurn, call: HeldCallSpecShape, answered: boolean) => string | null) | undefined;
 }
 
-// What a stop asks of its watcher (foresight.ts openStopFor).
-export type OpenedStop = { watcher: CharacterSheet; power: WatchPower; choices: WatchChoice[]; hit?: WatchStop["hit"] };
+// What a stop asks of its watcher (foresight.ts openStopFor). `deadline`: the
+// stop's own clock (a reaction's, reaction-stop.ts), null for none; absent,
+// the watch stop's WATCH_SECONDS. `asks`: what a reaction stop asked about.
+export type OpenedStop = { watcher: CharacterSheet; power: WatchPower; choices: WatchChoice[]; hit?: WatchStop["hit"]; deadline?: string | null; asks?: string[] };
 
 type HeldCallSpecShape = { id?: string; name: string; rawArguments: string; tape?: Array<[number, number]> };
 
@@ -310,6 +315,20 @@ export function runHeld<T>(campaign: Campaign, turn: DmTurn, call: HeldCallSpec,
   const answeredTape = globalThis.__odmWatchAnswered?.get(campaign.id);
   const answered = answeredTape !== undefined;
   globalThis.__odmWatchAnswered?.delete(campaign.id);
+  // A player's reaction waits on this GM call before it begins (issue 1247,
+  // reaction-stop.ts): it holds the call whole, as a watch stop before its
+  // first d20 does, and nothing of it has run. Not on a run again after a
+  // roll landed: that call had begun.
+  if (!previous) {
+    const held = { ...(call.toolCallId ? { id: call.toolCallId } : {}), name: call.name, rawArguments: call.rawArguments, ...(answeredTape?.length ? { tape: answeredTape } : {}) };
+    const stop = globalThis.__odmReactionStop?.(campaign, turn, held, answered) ?? null;
+    if (stop) {
+      const waits: ToolResult = { ok: true, parked: true, note: "Waiting on a player's reaction before this happens." };
+      PARKED.add(waits);
+      WATCHED.set(waits, stop);
+      return waits;
+    }
+  }
   const trial: Trial = {
     campaignId: campaign.id,
     turn,

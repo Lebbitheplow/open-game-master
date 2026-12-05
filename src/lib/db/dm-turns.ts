@@ -746,7 +746,9 @@ export type WatchRoll = { tag: RollTag; reverse: "success" | "failure" };
 // (a spell at a creature is the caster's attack or the creature's save,
 // whichever d20 comes first). An area holds one choice per creature in it.
 // `ref`: the creature a Cloud Rune stop's choice turns the attack onto.
-export type WatchChoice = { name: string; rolls: WatchRoll[]; ref?: string };
+// `calls`: what a reaction stop's choice runs (reaction-stop.ts), kept here
+// and never sent to the table.
+export type WatchChoice = { name: string; rolls: WatchRoll[]; ref?: string; calls?: Array<{ name: string; args: Record<string, unknown> }> };
 export type WatchStop = {
   calls: HeldCall[];
   tag: RollTag;
@@ -755,7 +757,15 @@ export type WatchStop = {
   also?: RollTag[];
   line: string;
   face: number | null;
-  deadline: string;
+  // When it goes ahead on its own. Absent on a reaction's stop while its
+  // player is alone at the table (reaction-stop.ts): the game waits for them.
+  deadline?: string;
+  // What a reaction's stop asked its watcher about (a hit, a creature's
+  // casting), so it is not asked again in the same GM turn; and what the
+  // reaction picked at an earlier stop did, still to be told to the GM when
+  // its calls were held again behind this one (turn.ts runHeldCalls).
+  asks?: string[];
+  reactedFirst?: Record<string, unknown>;
   // A resumed turn has begun running the calls: if they are still here after a
   // restart, the process died among them, and they do not run twice.
   taken?: boolean;

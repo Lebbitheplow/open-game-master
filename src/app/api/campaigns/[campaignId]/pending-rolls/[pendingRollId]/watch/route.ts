@@ -24,7 +24,9 @@ export const dynamic = "force-dynamic";
 // reaction, Convergent Future's or Bend Luck's cost, a Chronal Shift).
 function canAnswerNow(campaignId: string, sheet: CharacterSheet, power: WatchPower): boolean {
   if (power === "portent") return false;
-  if (power === "slayers_counter") return canReactNow(campaignId, sheet);
+  // A reaction's stop (reaction-stop.ts): the reaction itself, its own cost
+  // judged by the engine when it runs.
+  if (power === "slayers_counter" || power === "reaction") return canReactNow(campaignId, sheet);
   // Before the roll: the reaction and a use, and Cosmic Omen's omen (before-roll-logic.ts).
   if (power === "cosmic_omen") return canReactNow(campaignId, sheet) && omenLeft(sheet) !== null;
   if (power === "restore_balance") return canReactNow(campaignId, sheet) && balanceLeft(sheet);
@@ -85,7 +87,8 @@ export async function POST(
     return Response.json({ error: t("That roll has already gone ahead.") }, { status: 409 });
   }
   const isWatcher = pending.userId === context.user.id;
-  const due = Date.now() >= new Date(pending.watch.deadline).getTime();
+  // A stop with no clock (a reaction's, its player alone) is never due.
+  const due = Boolean(pending.watch.deadline) && Date.now() >= new Date(pending.watch.deadline!).getTime();
   const data = parsed.data;
   const power = pending.watch.power ?? "portent";
   const feature = WATCH_FEATURES[power];
