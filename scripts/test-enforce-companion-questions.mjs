@@ -48,7 +48,7 @@ try {
   });
 
   await test("Wizard book-only rituals are presented as legal but missing and non-ritual spells are not.", () => {
-    const text = describeSheet(world.sheet(id), "AI companion", false);
+    const text = describeSheet(world.sheet(id), "AI companion");
     assert.match(text, /Ritual options \(no slot\):[^\n]*Detect Magic \(10 minutes as a ritual; normal casting: an action\)/);
     assert.match(text, /Alarm \(11 minutes as a ritual; ritual only until prepared\)/);
     assert.doesNotMatch(text, /Ritual options[^\n]*(Mage Armor|Shield|Identify)/);
@@ -66,7 +66,7 @@ try {
     world.patch(cleric.id, {
       spellcasting: { ...cleric.spellcasting, known: [], prepared: ["Purify Food and Drink", "Bless", "Cure Wounds"], slots: { 1: { max: 2, used: 0 } } },
     });
-    const text = describeSheet(world.sheet(cleric.id), "AI companion", false);
+    const text = describeSheet(world.sheet(cleric.id), "AI companion");
     assert.match(text, /Ritual options \(no slot\): Purify Food and Drink/);
     assert.doesNotMatch(text, /Ritual options[^\n]*(Bless|Detect Magic|Alarm)/);
     const start = now();

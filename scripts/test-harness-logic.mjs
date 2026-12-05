@@ -58,9 +58,10 @@ const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await im
 const { maskAccount } = await import("../src/lib/harness/status.ts");
 const { knownInstallDirs } = await import("../src/lib/harness/discover.ts");
 const { THIS_TURN_HEADING, THIS_MOMENT_HEADING, MOMENT_INSTRUCTION } = await import("../src/lib/prompt-boundary.ts");
-const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RULES, REAL_DICE_RULE } = await import(
+const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RULES } = await import(
   "../src/lib/dm/prompt.ts"
 );
+const { HELD_DICE_HEADING } = await import("../src/lib/dm/held-dice-logic.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -312,8 +313,8 @@ const CACHE_BOUNDARY = "__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__";
 // is in the prompt. The player typed the heading into their message, which
 // must stay text.
 // A table with every rule that can join the DM's prompt switched on: the
-// settings-only ones (physical dice, companions, relationships) and the ones
-// play switches (a fight, a pending whisper, a DM cover).
+// settings-only ones (companions, relationships) and the ones play switches
+// (a fight, a pending whisper, a DM cover, a player's dice).
 function fightingState(turnsLeft = 2, settings = {}) {
   return {
     campaign: {
@@ -406,12 +407,12 @@ test("the DM prompt closes its campaign-static rules with the turn heading, befo
   assert.equal(count(system, THIS_TURN_HEADING), 2, "ours, and the one the player typed");
   const above = aboveHeading(system);
   const below = system.slice(above.length);
-  for (const part of [ENCOUNTER_RULES, PLAYER_WHISPER_RULES, "=== GAME STATE", "answers left", "Keep them in the vault."]) {
+  for (const part of [ENCOUNTER_RULES, PLAYER_WHISPER_RULES, "=== GAME STATE", "answers left", "Keep them in the vault.", HELD_DICE_HEADING]) {
     assert.ok(below.includes(part) && !above.includes(part), part);
   }
   assert.ok(!above.includes("Quillfeather"), "no game state above the heading");
   assert.ok(above.includes("TABLE LANGUAGE: The players read Italian."), "the table language is campaign-static");
-  for (const part of [REAL_DICE_RULE, "Companions belong to THIS world", "Relationships (how people actually feel"]) {
+  for (const part of ["Companions belong to THIS world", "Relationships (how people actually feel"]) {
     assert.ok(above.includes(part) && !below.includes(part), `a settings-only rule sits above the heading: ${part}`);
   }
   assert.deepEqual(
@@ -479,9 +480,21 @@ test("what play switches leaves the text above the heading as it was; a settings
   for (const settings of [{ relationships: "off" }, { companions: "off" }, { romance: "off" }]) {
     assert.notEqual(aboveHeading(buildDmMessages(fightingState(2, settings), [])[0].content), above, JSON.stringify(settings));
   }
+  // A player's dice are their own choice at any moment (issue 1239): the
+  // rules stay as they were, and the game state says who rolls what.
   const digital = fightingState();
   digital.members[0].useRealDice = false;
-  assert.ok(!aboveHeading(buildDmMessages(digital, [])[0].content).includes(REAL_DICE_RULE), "a player gave up physical dice");
+  assert.equal(aboveHeading(buildDmMessages(digital, [])[0].content), above, "a player gave up physical dice");
+  assert.ok(!buildGameStateBlock(digital).includes(HELD_DICE_HEADING));
+  digital.members[0].holdRolls = true;
+  assert.equal(aboveHeading(buildDmMessages(digital, [])[0].content), above, "a player holds their rolls on screen");
+  assert.ok(buildGameStateBlock(digital).includes(HELD_DICE_HEADING));
+  // So is opening a character to advances: the names are the storyteller's,
+  // in the game state (scheme-tools.ts storytellerLinesForPrompt).
+  const open = fightingState();
+  open.sheets[0].openToAdvances = true;
+  assert.equal(aboveHeading(buildDmMessages(open, [])[0].content), above, "a player opened their character to advances");
+  assert.ok(!buildDmMessages(open, [])[0].content.includes("Quillfeather is open"), "no name of theirs anywhere in the rules");
 });
 
 test("a chat model reads the turn-to-turn state after the transcript, the same text in the same words", () => {

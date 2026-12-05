@@ -296,13 +296,13 @@ await test("R09 from bard 5 the GM, the spend's result and the Hand say Bardic I
   const bard = table.addHero({ class: "bard", level: 5, abilities: { cha: 16 }, features: [{ name: "Bardic Inspiration (d8)", classId: "bard" }, { name: "Font of Inspiration", classId: "bard" }] });
   const ally = table.addHero({ class: "fighter", level: 5 });
   assert.ok(table.sheet(bard.id).resources.bardic_inspiration, "the bard holds the counter");
-  assert.match(describeSheet(table.sheet(bard.id), "bard", false, {}), /Bardic Inspiration 3\/3 \(refills on any rest\)/);
+  assert.match(describeSheet(table.sheet(bard.id), "bard", {}), /Bardic Inspiration 3\/3 \(refills on any rest\)/);
   const spent = await table.invoke("use_resource", { characterId: bard.id, resource: "Bardic Inspiration", targetCharacterId: ally.id });
   assert.equal(spent.ok, true, spent.error);
   assert.equal(spent.result?.refills ?? spent.refills, "on any rest");
   // A 4th-level bard still waits for the night.
   const novice = table.addHero({ class: "bard", level: 4, abilities: { cha: 16 }, features: [{ name: "Bardic Inspiration (d6)", classId: "bard" }] });
-  assert.doesNotMatch(describeSheet(table.sheet(novice.id), "novice", false, {}), /Bardic Inspiration 3\/3 \(refills on any rest\)/);
+  assert.doesNotMatch(describeSheet(table.sheet(novice.id), "novice", {}), /Bardic Inspiration 3\/3 \(refills on any rest\)/);
 });
 
 await test("R10 a Potion of Heroism's temporary hit points end with its hour, as its bless does", async () => {
@@ -660,7 +660,7 @@ await test("R15 an attuned Ioun Stone of Mastery orbiting its owner adds 1 to th
   assert.equal(derived.spellSaveDc, 8 + 4 + 3, "the spell save DC");
   assert.equal(derived.spellAttack, 4 + 3, "the spell attack");
   assert.equal(derived.saves.int, 3 + 4, "a proficient save");
-  assert.match(describeSheet(sheet, "wizard", false, {}), /Save DC 15/, "GAME STATE");
+  assert.match(describeSheet(sheet, "wizard", {}), /Save DC 15/, "GAME STATE");
   // Chef: "a number of treats equal to your proficiency bonus"; Bladesong:
   // "a number of times equal to your proficiency bonus".
   assert.equal(sheet.resources.chef_treats?.max, 4, "a counter sized by the proficiency bonus");

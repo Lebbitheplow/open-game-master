@@ -160,7 +160,7 @@ await test("An advantage claimed with its reason but no source is asked where it
 });
 
 await test("GAME STATE names the fields a character's traits read, from the same keys the ask reads, so a call can name them at once; a character with none gets no line.", () => {
-  const cue = (sheet) => describeSheet(world.sheet(sheet.id), "player", false).split("\n").find((line) => line.includes("Their traits read these fields"));
+  const cue = (sheet) => describeSheet(world.sheet(sheet.id), "player").split("\n").find((line) => line.includes("Their traits read these fields"));
   assert.match(cue(ranger) ?? "", /survival checks: about 'tracking', creature \(undead\)/);
   assert.match(cue(ranger) ?? "", /terrain 'forest'/);
   assert.match(cue(elf) ?? "", /saves: against 'charmed'/);

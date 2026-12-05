@@ -254,3 +254,22 @@ export function heldRollUserIds(
   }
   return seats;
 }
+
+// The hands a player rolls with themselves at this table, each with the
+// kinds of roll it covers in ROLL_GROUPS order: physical first, then digital,
+// and nothing for the kinds the server rolls. Empty for a player whose every
+// roll the server throws. What the GM's prompt says about a seat
+// (src/lib/dm/held-dice-logic.ts) is read off this, so a player who rolls
+// initiative on screen and nothing else is described as exactly that.
+export type HeldHand = { hand: Exclude<DiceHand, "server">; groups: RollGroup[] };
+
+export function heldHandsOf(dicePolicy: string, member: DicePreferences | null | undefined): HeldHand[] {
+  const hands: HeldHand[] = [];
+  for (const hand of ["physical", "digital"] as const) {
+    const groups = ROLL_GROUPS.filter((group) => diceHandFor(dicePolicy, member, group) === hand);
+    if (groups.length) {
+      hands.push({ hand, groups });
+    }
+  }
+  return hands;
+}

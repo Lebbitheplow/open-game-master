@@ -102,13 +102,13 @@ await test("The rest says the new numbers to the table and the storyteller, and 
   assert.deepEqual(out.result.portents, [said], JSON.stringify(out));
   const line = listAllMessages(world.campaignId).filter((message) => message.glyph === "rest-long").at(-1);
   assert.ok(line?.content.includes(said), line?.content);
-  const state = describeSheet(world.sheet(who.sheet.id), "player", false);
+  const state = describeSheet(world.sheet(who.sheet.id), "player");
   assert.match(state, new RegExp(`Portent: foretold ${foretoldWords(numbers)}, rolled at their last long rest`));
   assert.match(state, /Only a long rest \(take_rest\) rolls new ones; never invent them/);
   wizard({ resources: { sub_portent: { max: 2, used: 2 } }, foretold: [] });
-  assert.match(describeSheet(world.sheet(who.sheet.id), "player", false), /Portent: no foretold numbers left/);
+  assert.match(describeSheet(world.sheet(who.sheet.id), "player"), /Portent: no foretold numbers left/);
   wizard({ resources: {}, foretold: [] });
-  assert.doesNotMatch(describeSheet(world.sheet(who.sheet.id), "player", false), /Portent:/);
+  assert.doesNotMatch(describeSheet(world.sheet(who.sheet.id), "player"), /Portent:/);
 });
 
 await test("A long rest within 24 hours of the last one keeps the old numbers and says none.", async () => {

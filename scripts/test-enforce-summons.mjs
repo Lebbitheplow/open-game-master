@@ -887,7 +887,7 @@ await test("GAME STATE shows a summoned creature with its attacks, who made it a
   const { world, sheets: [druid] } = await board([DRUID(["Conjure Animals"])], [{ x: 3, y: 4 }]);
   await world.invoke("cast_buff", { characterId: druid.id, spell: "Conjure Animals", level: 3, variant: "wolf" });
   const [wolf] = summonsOf(world, "Conjure Animals");
-  const text = describeSheet(world.sheet(wolf.id), "nobody", false);
+  const text = describeSheet(world.sheet(wolf.id), "nobody");
   assert.match(text, /Summoned Wolf/);
   assert.match(text, /Bite \+4 \(2d4\+2 piercing\)/);
   assert.match(text, /concentration/);
@@ -995,7 +995,7 @@ await test("A standing companion its holder has not made is named in GAME STATE 
     ["Bonded Beast", world.addHero({ class: "packmaster", level: 1, maxHp: 12 })],
   ];
   for (const [name, hero] of holders) {
-    const owed = () => describeSheet(world.sheet(hero.id), "Ori", false).split("\n").filter((line) => line.startsWith(`  ${name}: `));
+    const owed = () => describeSheet(world.sheet(hero.id), "Ori").split("\n").filter((line) => line.startsWith(`  ${name}: `));
     assert.equal(owed().length, 1, `${name} is owed`);
     assert.match(owed()[0], new RegExp(`use_resource "${name}"`));
     const made = await world.invoke("use_resource", { characterId: hero.id, resource: name, reason: "test" });
@@ -1014,11 +1014,11 @@ await test("A standing companion its holder has not made is named in GAME STATE 
       world.patch(hero.id, { features: [...world.sheet(hero.id).features, { name, source: "class" }] });
     }
     assert.ok(authoredSpendFor(world.sheet(hero.id), name), `${classId} holds ${name}`);
-    assert.ok(describeSheet(world.sheet(hero.id), "Ori", false).includes(`  ${name}: `), `${name} is owed`);
+    assert.ok(describeSheet(world.sheet(hero.id), "Ori").includes(`  ${name}: `), `${name} is owed`);
   }
   // A character with no such feature is owed nothing.
   const fighter = world.addHero({ class: "fighter", level: 5, maxHp: 44 });
-  assert.doesNotMatch(describeSheet(world.sheet(fighter.id), "Ori", false), /has none out yet/);
+  assert.doesNotMatch(describeSheet(world.sheet(fighter.id), "Ori"), /has none out yet/);
   world.close();
 });
 

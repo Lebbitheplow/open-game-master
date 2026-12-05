@@ -254,7 +254,7 @@ await test("an insult then amends nets nothing above where it started", async ()
 await test("everyone open lets a second romance start, and nobody minds the flirt", async () => {
   const pip = world.addHero({ name: "Pip", gender: "Female", attraction: { genders: [], note: "", open: true } });
   assert.equal(world.sheet(pip.id).attraction.open, true, "the trait is kept on the sheet");
-  assert.match(describeSheet(world.sheet(pip.id), "pip", false, { romance: true }), /Open to more than one partner/);
+  assert.match(describeSheet(world.sheet(pip.id), "pip", { romance: true }), /Open to more than one partner/);
   await world.invoke("set_npc", { name: "Corin", gender: "Male", drawnTo: ["women"] });
   await world.invoke("set_npc", { name: "Corin", drawnTo: ["women", "open relationships"] });
   assert.deepEqual(npcs.getNpcByName(world.campaignId, "Corin").attraction, { genders: ["Female"], note: "", open: true }, "openness added after the first answer");

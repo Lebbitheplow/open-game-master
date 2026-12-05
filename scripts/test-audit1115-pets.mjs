@@ -64,7 +64,7 @@ await test("P01: a pet that fails a save is held by the condition it lays, for t
   assert.deepEqual(meta.saveEnds, { ability: "wis", dc: 15 }, "a Wisdom save at the end of each of its turns");
   assert.equal(meta.rounds, 10, "for the spell's minute at most");
   // Shown where the GM reads the pet, as a character's condition reads.
-  const petLine = describeSheet(world.sheet(warlock.id), "Kara", false).split("\n").find((line) => line.includes("Pet: Imp")) ?? "";
+  const petLine = describeSheet(world.sheet(warlock.id), "Kara").split("\n").find((line) => line.includes("Pet: Imp")) ?? "";
   assert.match(petLine, /Conditions: paralyzed \(1 min left\)/, petLine);
   // Paralyzed is incapacitated: no attack.
   kit.giveTurn(warlock.id);

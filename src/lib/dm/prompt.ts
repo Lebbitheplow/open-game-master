@@ -1,6 +1,6 @@
 import { dragonAncestorType } from "@/lib/srd/dragon-ancestor";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
-import { advanceRulesLine, openToAdvanceNames } from "@/lib/dm/advance-logic";
+import { ADVANCE_RULE } from "@/lib/dm/advance-logic";
 import { defenseWords, owedBondLines } from "@/lib/dm/pet-build";
 import { STORYTELLER_SECRET } from "@/lib/dm/viewer";
 import { attractionWords, openToMore } from "@/lib/attraction";
@@ -11,7 +11,7 @@ import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, OPENING_SCENE_CUE, type CampaignMember } from "@/lib/campaign-types";
-import { heldRollUserIds } from "@/lib/dice/held-rolls";
+import { heldHandsOf } from "@/lib/dice/held-rolls";
 import { computeSheetDerived, findClass, findSkill, formatModifier, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
 import { attackSummary } from "@/lib/srd/creature-attacks";
@@ -63,6 +63,7 @@ import { commanderOf } from "@/lib/dm/companion-command";
 import { breakDown, describeInstant, isDark, normalizeClock } from "@/lib/dm/calendar";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
+import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
 import { partyStoryOf, partyStoryPromptLines } from "@/lib/dm/party-story";
 import { formationPartyIds } from "@/lib/dm/roster";
 import { getSceneTracker } from "@/lib/db/scene-tracker";
@@ -455,12 +456,6 @@ export type DmGameState = {
   contextTrace?: ContextTrace;
 };
 
-// Players whose rolls the game parks: real dice where the policy allows
-// it, and anyone who holds their own rolls (src/lib/dice/held-rolls.ts).
-function realDiceUserIds(campaign: Campaign, members: CampaignMember[]): Set<string> {
-  return heldRollUserIds(campaign.gameSettings.dicePolicy, members);
-}
-
 // Appended to the system prompt when companions are enabled for the
 // campaign; the party-mode sentence adapts to the resolved mode.
 export function companionRules(campaign: Campaign, mode: "full" | "guests"): string {
@@ -500,11 +495,12 @@ ${setting}
 // Appended to the system prompt when the table has relationship tracking on.
 // Regard is server-tracked exactly like disposition and combat: the meter,
 // the ladder, and consent belong to the tools, never to narration.
-// `openNames`: the player characters whose players opened them to advances
-// from NPCs (issue 501); the one exception to the player leading.
+// With romance, the one exception to the player leading (issue 501): the
+// rule names nobody, so a player opening their character to advances leaves
+// these cached rules as they were (ADVANCE_RULE).
 // `leaving`: who removes a companion who cannot stand the party (issue 503,
 // src/lib/dm/conscience.ts souredLeaving).
-export function relationshipRules(romance: boolean, openNames: readonly string[] = [], leaving: SouredLeaving = "dm"): string {
+export function relationshipRules(romance: boolean, leaving: SouredLeaving = "dm"): string {
   return `Relationships (how people actually feel about each character):
 - Every tracked NPC and AI companion carries a server-owned approval meter toward EACH character, running hostile, disliked, wary, neutral, cordial, friendly, close, devoted. It persists across sessions and appears in GAME STATE. This is separate from an NPC's attitude toward the party as a whole: a guard captain can be friendly to the party and still despise the one who mocked her. Narrate every character's dealings with someone true to that person's standing with THEM.
 - When a player's declared words or actions would land with someone watching, call relationship_beat with their characterId, the subject's name, and the beat, BEFORE narrating the reaction. Earning regard: helped, kept_word, generosity, mercy, courage, honesty, defended, shared_peril, confided, gift. Costing it: broke_word, cruelty, greed, deceit, cowardice, endangered, ignored, insult, betrayal. Do not call it for every passing pleasantry; call it when a real choice was made in front of someone who would care.
@@ -522,7 +518,7 @@ export function relationshipRules(romance: boolean, openNames: readonly string[]
       ? `
 - Romance sits on TOP of that meter and never replaces it. Nobody is courted into liking someone: the server refuses any romantic step until the person genuinely likes that character, and refuses steps the feeling cannot yet carry.
 - A romance changes what it IS only through romance_advance, one rung at a time (interested, courting, together, betrothed, married), and only when the player declares their character taking that step. The server decides whether the other person accepts. A refusal is a real answer: narrate it in their voice and leave things where they were. Never marry, betroth, or partner anyone in narration alone, and never have someone accept a step the tool declined.
-- The player always leads. NPCs and companions may show warmth, notice a character, and welcome an opening, but they never make the first move, never escalate on their own, and never press a character who has not declared interest. If a player shows no interest, they let it go entirely.${openNames.length ? `\n${advanceRulesLine(openNames)}` : ""}
+- The player always leads. NPCs and companions may show warmth, notice a character, and welcome an opening, but they never make the first move, never escalate on their own, and never press a character who has not declared interest. If a player shows no interest, they let it go entirely.${romance ? `\n${ADVANCE_RULE}` : ""}
 - Everyone in a romance is an adult and every step is willingly taken. Intimacy is available only to partners and always FADES TO BLACK: narrate the approach and the morning after, never the act. No explicit sexual content, ever, however the table asks.
 - Romance is not the story's centre of gravity. Keep it to the edges of a scene unless the players make it the scene, and never let a lover's feelings decide what the party does.`
       : ""
@@ -549,15 +545,11 @@ export const PLAYER_WHISPER_RULES = `Private player messages: one or more player
 - If a private message changes nothing for the rest of the table, reply only with send_whisper and add nothing to the shared story; the scene simply continues.
 - Dice cards from request_roll are visible to the whole table. When a roll's very existence would betray the secret, prefer resolving it quietly with your own ruling, or phrase the roll's reason so it reveals nothing.`;
 
-// Appended to the system prompt only when at least one present character's
-// player rolls real dice, so digital-only tables see no prompt change.
 // Said once under the enemies when any of them carries reveal-tools.ts
 // DISGUISE_MARK. The last sentence is for the reskinned genres, which draw
 // most of their bestiary that way: a Gutter Punk is the setting's punk, not a
 // goblin in disguise, and revealing him would only draw the fantasy goblin.
 export const DISGUISE_RULE = `An enemy marked "token hides its stat block's creature" keeps the setting's face until the table has seen what it really is (the doctor turns into the wolf): then set_condition with its enemyId and condition "revealed" draws the creature, and clear_condition puts the face back. A creature the setting only calls by another name is no disguise: leave it.`;
-
-export const REAL_DICE_RULE = `Physical dice at this table: some players roll their own real dice (marked "rolls PHYSICAL dice" in the Party list). When you call request_roll for one of their characters, the game shows that player a roll card and pauses until they enter the number they rolled. The card does the asking: send the call with no narration beside it, and narrate once the result is back. Only marked players enter numbers; everyone else's dice roll automatically, so never ask anyone for a number. A pc_attack for a marked player pauses twice: first they enter their d20 attack roll, and on a hit the game pauses again for their damage dice; the server adjudicates and applies both.`;
 
 // Exported so Ask can answer sheet questions from exactly the same rendering
 // the DM sees, rather than growing a second, drifting description of a
@@ -644,7 +636,6 @@ function conditionWords(condition: string, meta: { rounds?: number; saveEnds?: {
 export function describeSheet(
   sheet: CharacterSheet,
   playedBy: string,
-  realDice: boolean,
   // The table's optional encumbrance rule. On, the speed shown already has
   // the load penalty in it and a carried-weight line is added, so the model
   // never has to work the pounds out itself.
@@ -759,7 +750,7 @@ export function describeSheet(
   // Barkskinned wolf druid was AC 12.
   const ac = acWithEffects(sheet.campaignId, sheet);
   const lines = [
-    `- ${sheet.name} (${sheetSize(sheet)} ${raceWords(sheet)} ${classLabel}) characterId=${sheet.id} played by ${playedBy}${realDice ? " (rolls PHYSICAL dice)" : ""}`,
+    `- ${sheet.name} (${sheetSize(sheet)} ${raceWords(sheet)} ${classLabel}) characterId=${sheet.id} played by ${playedBy}`,
     `  HP ${sheet.currentHp}/${effectiveMaxHp(sheet)}${sheet.tempHp ? ` (+${sheet.tempHp} temp)` : ""}${deathNote} | AC ${ac} | Speed ${slowedSpeed(sheet, speedFor(sheet, { encumbrance: options.encumbrance }))} | Passive Perception ${derived.passivePerception} | Initiative ${formatModifier(derived.initiative)} | Hit Dice ${hitDiceLabel}`,
     `  ${abilities} | Save proficiencies: ${sheet.proficiencies.saves.map((save) => save.toUpperCase()).join(", ") || "none"}`,
     `  Skill proficiencies: ${proficientSkills || "none"}`,
@@ -1031,7 +1022,6 @@ export function buildGameStateBlock(state: DmGameState): string {
     selectedCharacter(sheets, userId, members.find((member) => member.userId === userId)?.activeCharacterId ?? "")?.name ??
     usernamesById.get(userId) ??
     "their player";
-  const physicalDiceUsers = realDiceUserIds(campaign, members);
   // Who people are drawn to rides at a romance table (issue 501). Who is
   // open to advances is a storyteller secret, said in that section. Optional
   // all the way down: test doubles build partial campaigns.
@@ -1058,6 +1048,23 @@ export function buildGameStateBlock(state: DmGameState): string {
     `Campaign: ${campaign.title} | Difficulty: ${campaign.difficulty}${campaign.theme ? ` | Setting: ${campaign.theme}` : ""}`,
   ];
   const moment: string[] = [];
+  // Whose dice wait for their player, and how (held-dice-logic.ts): a
+  // player's own choice, flipped at any moment from the Dice menu, so it
+  // rides here and never in the cached rules (issue 1239). First in the
+  // moment, as the part of it that changes least.
+  const membersById = new Map(members.map((member) => [member.userId, member]));
+  const heldDice = heldDiceBlock(
+    sheets
+      .filter((sheet) => !sheet.isCompanion)
+      .map((sheet) => ({
+        name: sheet.name,
+        player: usernamesById.get(sheet.userId) ?? "unknown",
+        hands: heldHandsOf(campaign.gameSettings.dicePolicy, membersById.get(sheet.userId)),
+      })),
+  );
+  if (heldDice) {
+    moment.push(heldDice);
+  }
   if (campaign.description) {
     sections.push(`Premise: ${campaign.description}`);
   }
@@ -1541,7 +1548,6 @@ export function buildGameStateBlock(state: DmGameState): string {
           sheet.isCompanion
             ? `nobody: AI companion under your control (${sheet.companionKind === "guest" ? "scene-scoped guest ally" : "party member"}; personality: ${sheet.personality || "plain and steady"})${companionCommandNote(state.campaign, sheet, commanderName)}`
             : usernamesById.get(sheet.userId) ?? "unknown",
-          !sheet.isCompanion && physicalDiceUsers.has(sheet.userId),
           // Optional all the way down: test doubles build partial campaigns.
           {
             encumbrance: state.campaign.gameSettings?.variantRules?.encumbrance ?? false,
@@ -2030,35 +2036,19 @@ export const updateLocationTool = {
 // sent and what got cut.
 // What a turn's rules are made of: the DM's rules with this table's settings
 // rules, and the fight's own while one runs.
-type TurnRuleState = Pick<
-  DmGameState,
-  "campaign" | "members" | "sheets" | "relationships" | "ruleContext" | "encounter" | "withholdStorytellerSecrets"
->;
+type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter">;
 
-function turnRuleParts(state: TurnRuleState): {
-  dmSystem: string;
-  fightRules: string;
-  secretRules: string;
-  rulesCarrySecret: boolean;
-} {
-  const physicalDiceUsers = realDiceUserIds(state.campaign, state.members);
-  const anyPhysicalDice = state.sheets.some((sheet) => physicalDiceUsers.has(sheet.userId));
+function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: string } {
+  // The settings-only rules: what the table's owner set, which a player
+  // cannot flip mid-session. Whose dice wait for their player is a player's
+  // own choice and rides in the game state (buildGameStateBlock heldDice).
   const settingsRules: string[] = [];
-  if (anyPhysicalDice) {
-    settingsRules.push(REAL_DICE_RULE);
-  }
   // A compact call carries the companion and relationship rules only when
   // they bear on the table now (a companion at the table, bonds on record,
   // the group opened); more_tools hands them over with their tools otherwise
   // (src/lib/dm/turn.ts handleMoreTools).
   const compactRules = state.ruleContext ?? null;
   const mode = companionMode(state.campaign);
-  // Who is open to advances is a storyteller secret (src/lib/dm/viewer.ts):
-  // the rules name them only in a prompt the storyteller's answer comes
-  // from, and the line is costed with the storyteller's own trace row.
-  const openNames = state.withholdStorytellerSecrets ? [] : openToAdvanceNames(state.campaign, state.sheets);
-  const secretRules = advanceRulesLine(openNames);
-  let rulesCarrySecret = false;
   if (mode !== "off" && (!compactRules || compactRules.groups.has("companions") || state.sheets.some((sheet) => sheet.isCompanion))) {
     settingsRules.push(companionRules(state.campaign, mode));
   }
@@ -2067,16 +2057,15 @@ function turnRuleParts(state: TurnRuleState): {
     (!compactRules || compactRules.groups.has("relationships") || (state.relationships?.length ?? 0) > 0)
   ) {
     settingsRules.push(
-      relationshipRules(state.campaign.gameSettings.romance !== "off", openNames, souredLeaving(state.campaign)),
+      relationshipRules(state.campaign.gameSettings.romance !== "off", souredLeaving(state.campaign)),
       tableConscienceRules(state.campaign, state.sheets),
     );
-    rulesCarrySecret = Boolean(secretRules);
   }
   const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null);
   const fightRules = state.encounter
     ? `${encounterRulesText(tracksAmmunition(state.campaign), state.ruleContext ?? null)}\n${fightNarrationRule(state.campaign.gameSettings?.narrationLength)}`
     : "";
-  return { dmSystem, fightRules, secretRules, rulesCarrySecret };
+  return { dmSystem, fightRules };
 }
 
 function rulesAhead(dmSystem: string, turnAt: number, fightRules: string): string {
@@ -2151,7 +2140,7 @@ export function buildDmMessages(
   });
   const uncovered = cutCoveredHistory(rendered, state.summaryCoveredSeq ?? null);
 
-  const { dmSystem, fightRules, secretRules, rulesCarrySecret } = turnRuleParts(state);
+  const { dmSystem, fightRules } = turnRuleParts(state);
   const whisperRules = state.pendingPlayerWhispers?.length ? PLAYER_WHISPER_RULES : "";
   const gameStateBlock = buildGameStateBlock(state);
   const systemParts = [dmSystem, fightRules, whisperRules, gameStateBlock].filter(Boolean);
@@ -2190,11 +2179,9 @@ export function buildDmMessages(
   // prompt is the messages with them added on.
   const toolTokens = state.toolTokens ?? 0;
   const safetyTokens = estimateTokens(renderSafetyBlock(normalizeSafety(state.campaign.gameSettings.safety)));
-  // The storyteller's secrets, wherever they sit: carved out of the rows
-  // that hold them into one row of their own, tagged so the Context tab
-  // leaves it out, tokens and all, for the lead (context-budget.ts
-  // traceForViewer). Only when the rules carry the line at all.
-  const secretRulesTokens = rulesCarrySecret ? estimateTokens(secretRules) : 0;
+  // The storyteller's secrets: carved out of the game-state row into one
+  // row of their own, tagged so the Context tab leaves it out, tokens and
+  // all, for the lead (context-budget.ts traceForViewer).
   const secretStateTokens = state.storytellerBlock ? estimateTokens(state.storytellerBlock) : 0;
   state.contextTrace = {
     ...(state.arcTrace ? { arc: state.arcTrace } : {}),
@@ -2232,7 +2219,7 @@ export function buildDmMessages(
         const carved = last
           ? [state.skyLine, state.factionsBlock, state.questsBlock, state.shopsBlock, state.pinsBlock].reduce((sum, part) => sum + (part ? estimateTokens(part) : 0), 0) + secretStateTokens
           : index === 0
-            ? safetyTokens + secretRulesTokens
+            ? safetyTokens
             : 0;
         return {
           id: last ? "game-state" : `rules-${index}`,
@@ -2262,12 +2249,12 @@ export function buildDmMessages(
           reason: kind === "shop" ? "only while a shop is open here" : "inside the game state, under its own floor",
           position: systemParts.length + 1 + index,
         })),
-      ...(secretRulesTokens + secretStateTokens
+      ...(secretStateTokens
         ? [
             {
               id: "storyteller",
               kind: "state" as BlockKind,
-              tokens: secretRulesTokens + secretStateTokens,
+              tokens: secretStateTokens,
               included: true,
               reason: "the storyteller's secrets (who is open to advances, an NPC's act, a companion's plan to leave): shown only to whoever runs the story, never to a player or the party lead",
               position: systemParts.length + 6,

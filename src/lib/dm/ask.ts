@@ -250,7 +250,7 @@ async function assembleEvidence(
     if (sheet) {
       const campaign = getCampaignById(campaignId);
       evidence.push(
-        `[sheet] Your character, exactly as the server has them:\n${describeSheet(sheet, "you", false, {
+        `[sheet] Your character, exactly as the server has them:\n${describeSheet(sheet, "you", {
           encumbrance: campaign?.gameSettings.variantRules.encumbrance,
         })}`,
       );

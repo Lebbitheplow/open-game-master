@@ -24,8 +24,8 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 // ---------------------------------------------------------------------------
 
 // Consolidates rules that were (and still are) scattered through DM_SYSTEM,
-// ENCOUNTER_RULES and REAL_DICE_RULE into one labelled contract the rest can
-// point at. Nothing was deleted: the detailed per-tool rules still carry the
+// ENCOUNTER_RULES and the held-dice block (held-dice-logic.ts) into one
+// labelled contract the rest can point at. Nothing was deleted: the detailed per-tool rules still carry the
 // argument-level instructions the model needs, and this block states the
 // principle they all share, in one place, at the top of the prompt where it is
 // hardest to lose. Consolidated here: never state a die result yourself

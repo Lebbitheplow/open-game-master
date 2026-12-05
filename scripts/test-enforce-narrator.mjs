@@ -187,7 +187,7 @@ await test("GAME STATE lists each carried magic item with its worn and attuned s
       { name: "Cloak of Protection", qty: 1 },
     ],
   };
-  const text = describeSheet(ringed, "player", false);
+  const text = describeSheet(ringed, "player");
   const ring = /\[Ring of Protection: ([^\]]*)\]/.exec(text)?.[1] ?? "";
   assert.match(ring, /\+1 AC/);
   assert.match(ring, /\+1 saves/);
