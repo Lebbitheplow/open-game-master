@@ -24,7 +24,7 @@ export function useEmbeddingWarning(languages: readonly TableLanguage[]): Embedd
   const offered = hostOffers(capabilities, "embeddingLanguage");
   // Older hosts have the route but do not accept English. Wait for a
   // positive capability before asking them about an English table.
-  const checksEnglish = capabilities?.features?.embeddingEnglishAvailability === true;
+  const checksEnglish = capabilities !== null && hostOffers(capabilities, "embeddingEnglishAvailability");
   // A string, so a new array with the same languages asks nothing again.
   const asked = JSON.stringify(
     offered ? [...new Set(languages.filter((language) => language !== "english" || checksEnglish))] : [],
