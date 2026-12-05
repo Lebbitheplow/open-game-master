@@ -19,40 +19,52 @@ export default {
     };
     // Viewports share one seeded world: every run leaves the lobby in English.
     await setLanguage("italian");
+    let modelUnavailable = false;
     try {
       await t.open(`/campaigns/${ids.lobbyId}`);
-      const banner = page.locator(`${root}div`, { hasText: WARNING }).filter({ has: page.getByRole("button", { name: "Table language" }) }).last();
+      const banner = page.getByRole("status").filter({ hasText: /reads only English|did not load/ }).locator("visible=true").first();
       // The first ask loads the embedding model, which takes a while on a cold server.
       await eventually(() => banner.isVisible(), { timeoutMs: 120_000, label: "the warning in the lobby" });
       const text = (await banner.innerText()).replace(/\s+/g, " ");
       check(/Italian|did not load/.test(text), `the warning names the language or the failed model (${text})`);
       await banner.scrollIntoViewIfNeeded();
       await t.shot("warned");
-
-      // The button lands on the Language row of the table's settings.
-      await t.tap(banner.getByRole("button", { name: "Table language" }));
-      const row = page.locator(`${root}[data-settings-row="table-language"]`).locator("visible=true").first();
-      await eventually(() => row.evaluate((element) => element.hasAttribute("data-flash")), { timeoutMs: 15_000, label: "the Language row flashed" });
-      // A smooth scroll takes a moment to land.
-      await eventually(
-        () =>
-          row.evaluate((element) => {
-            const box = element.getBoundingClientRect();
-            return box.bottom > 0 && box.top < window.innerHeight;
-          }),
-        { timeoutMs: 10_000, label: "the Language row brought into view" },
-      );
-      const line = page.locator(`${root}p[role="status"]`, { hasText: /reads only English|did not load/ }).locator("visible=true");
-      await eventually(() => line.count(), { timeoutMs: 15_000, label: "the warning line under Language" });
-      await t.shot("language-row");
+      modelUnavailable = /did not load/.test(text);
+      if (modelUnavailable) {
+        check((await page.getByRole("button", { name: "Table language" }).count()) === 0, "changing language cannot fix an unavailable model");
+      } else {
+        // The button lands on the Language row of the table's settings.
+        await t.tap(page.getByRole("button", { name: "Table language" }));
+        const row = page.locator(`${root}[data-settings-row="table-language"]`).locator("visible=true").first();
+        await eventually(() => row.evaluate((element) => element.hasAttribute("data-flash")), { timeoutMs: 15_000, label: "the Language row flashed" });
+        // A smooth scroll takes a moment to land.
+        await eventually(
+          () =>
+            row.evaluate((element) => {
+              const box = element.getBoundingClientRect();
+              return box.bottom > 0 && box.top < window.innerHeight;
+            }),
+          { timeoutMs: 10_000, label: "the Language row brought into view" },
+        );
+        const line = page.locator(`${root}p[role="status"]`, { hasText: /reads only English|did not load/ }).locator("visible=true");
+        await eventually(() => line.count(), { timeoutMs: 15_000, label: "the warning line under Language" });
+        await t.shot("language-row");
+      }
     } finally {
       await setLanguage("english");
     }
 
-    // Back in English: the warning leaves without a reload.
-    await eventually(
-      () => page.locator(`${root}div`, { hasText: WARNING }).filter({ has: page.getByRole("button", { name: "Table language" }) }).count().then((count) => count === 0),
-      { timeoutMs: 30_000, label: "the warning gone once the table plays in English" },
-    );
+    // A language mismatch goes away in English, but a failed model does not.
+    const unavailable = page.getByRole("status").filter({ hasText: /did not load/ }).locator("visible=true").first();
+    if (modelUnavailable) {
+      // Confirm on fresh navigation too, not from stale non-English state.
+      await t.open(`/campaigns/${ids.lobbyId}`);
+      await eventually(() => unavailable.isVisible(), { timeoutMs: 30_000, label: "the unavailable model warning on an English table" });
+    } else {
+      await eventually(
+        () => page.getByText(WARNING).locator("visible=true").count().then((count) => count === 0),
+        { timeoutMs: 30_000, label: "the mismatch warning gone once the table plays in English" },
+      );
+    }
   },
 };

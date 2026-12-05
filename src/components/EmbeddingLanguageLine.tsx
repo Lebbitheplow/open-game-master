@@ -11,8 +11,8 @@ import { useEmbeddingWarning } from "@/lib/use-embedding-warning";
 // and on the admin page when this server's embedding model cannot read the
 // language: said while the language is picked, where it can still be changed,
 // rather than found out in play (issue #919). The admin page asks about every
-// campaign's language at once and names the campaigns concerned. Nothing for
-// English, and nothing until the server knows.
+// campaign's language at once and names the campaigns concerned. Nothing is
+// shown until the server knows.
 export function EmbeddingLanguageLine({
   languages,
   campaigns = [],

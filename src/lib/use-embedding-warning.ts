@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { EmbeddingLanguageCheck, ProbedLanguage } from "@/lib/embedding-language-logic";
+import type { EmbeddingLanguageCheck } from "@/lib/embedding-language-logic";
 import { embeddingWarning, type EmbeddingWarning } from "@/lib/embedding-language-text";
 import { useT } from "@/lib/locale";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { shellHost } from "@/lib/shell-host";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The warning that this server's embedding model cannot read a table's
 // language, for every place that shows it (under Table language, above the
-// composer, in the lobby, on the admin page). null for English, while the
+// composer, in the lobby, on the admin page). null while the
 // server is still finding out (the first time, that includes loading the
 // model) and when the model reads every language asked about: nothing is shown
 // until there is something to say, and it appears without a reload. The server
@@ -19,14 +20,30 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // nothing (SERVER_FEATURES embeddingLanguage in src/lib/capabilities.ts).
 export function useEmbeddingWarning(languages: readonly TableLanguage[]): EmbeddingWarning | null {
   const t = useT();
-  const offered = hostOffers(useCapabilities(), "embeddingLanguage");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "embeddingLanguage");
+  // Older hosts have the route but do not accept English. Wait for a
+  // positive capability before asking them about an English table.
+  const checksEnglish = capabilities !== null && hostOffers(capabilities, "embeddingEnglishAvailability");
   // A string, so a new array with the same languages asks nothing again.
   const asked = JSON.stringify(
-    offered ? languages.filter((language): language is ProbedLanguage => language !== "english") : [],
+    offered ? [...new Set(languages.filter((language) => language !== "english" || checksEnglish))] : [],
   );
   const [known, setKnown] = useState<{ asked: string; checks: EmbeddingLanguageCheck[] } | null>(null);
+  const [localDesktop, setLocalDesktop] = useState(false);
   useEffect(() => {
-    const probed = JSON.parse(asked) as ProbedLanguage[];
+    const host = shellHost();
+    if (asked === "[]" || host?.platform !== "desktop" || !host.reportFacts) return;
+    let live = true;
+    void host.reportFacts().then((facts) => {
+      if (live) setLocalDesktop(facts.localWorld === true);
+    }).catch(() => {
+      if (live) setLocalDesktop(false);
+    });
+    return () => { live = false; };
+  }, [asked]);
+  useEffect(() => {
+    const probed = JSON.parse(asked) as TableLanguage[];
     if (probed.length === 0) {
       return;
     }
@@ -53,5 +70,5 @@ export function useEmbeddingWarning(languages: readonly TableLanguage[]): Embedd
     };
   }, [asked]);
   // Checks for the languages asked before these say nothing about them.
-  return known?.asked === asked ? embeddingWarning(known.checks, t) : null;
+  return known?.asked === asked ? embeddingWarning(known.checks, t, localDesktop) : null;
 }
