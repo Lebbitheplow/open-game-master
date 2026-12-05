@@ -1,5 +1,8 @@
 {
   "messages": {
+    "Ritual completed": "Ritual abgeschlossen",
+    "Ritual not performed": "Ritual nicht gewirkt",
+    "No spell slot spent": "Kein Zauberplatz verbraucht",
     "Unlink it": "Verknüpfung lösen",
     "Made {made} of {total}. One was not made: each can be retried on its own below.": "{made} von {total} erstellt. Eines wurde nicht erstellt: Jedes lässt sich unten einzeln erneut versuchen.",
     ". Nothing is made yet.": ". Noch nichts erstellt.",
@@ -12562,6 +12565,7 @@
     }
   },
   "plurals": {
+    "{count} minute elapsed\u0000{count} minutes elapsed": ["{count} Minute vergangen", "{count} Minuten vergangen"],
     "{count} place\u0000{count} places": [
       "{count} Ort",
       "{count} Orte"
