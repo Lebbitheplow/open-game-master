@@ -21,7 +21,7 @@ import { ExperienceStep } from "@/app/create-campaign/ExperienceStep";
 import { ReviewStep, type EditTarget } from "@/app/create-campaign/ReviewStep";
 import type { GroupId, StepKey } from "@/app/create-campaign/groups";
 import { useCampaignDefaults } from "@/app/create-campaign/useCampaignDefaults";
-import { withCapabilities, type ServerCapabilities } from "@/app/create-campaign/capabilities";
+import { offersCampaignBackendProbe, withCapabilities, type ServerCapabilities } from "@/app/create-campaign/capabilities";
 import { narratorVoiceFor } from "@/lib/tts-voices";
 import { campaignPayload } from "@/app/create-campaign/payload";
 import { useT, useTp } from "@/lib/locale";
@@ -49,11 +49,13 @@ export function CreateCampaignDialog({
   onOpenChange,
   onCreated,
   solo = false,
+  isAdmin = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onCreated: (campaignId: string) => void;
   solo?: boolean;
+  isAdmin?: boolean;
 }) {
   const t = useT();
   const tp = useTp();
@@ -433,6 +435,7 @@ export function CreateCampaignDialog({
           <EssentialsStep
             {...stepProps}
             active={activeKey === "essentials"}
+            showBackendProbe={offersCampaignBackendProbe(isAdmin, capabilities)}
             titleRef={titleRef}
             defaultsBar={<DefaultsBar actions={defaultsActions} />}
             groups={groups}
