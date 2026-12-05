@@ -146,6 +146,20 @@ test("human ownership and selection distinguish siblings from AI companions", ()
   assert.ok(block.includes("never an AI companion of yours"));
   assert.ok(block.includes("in a fight the one whose turn it is"));
   assert.ok(block.includes("AI companion under your control"));
+  // A companion's personality: the persona the sheet block prints, never the
+  // backstory labelled as who they are (issue 1234); a GM-written one keeps
+  // its brief.
+  const bots = [
+    makeSheet({ id: "built", userId: "bot-1", name: "Pell", isCompanion: true, libraryCharacterId: "lib-1", backstory: "Born on the barges.", personality: 'trait "Hums"', persona: { trait: "Hums", ideal: "", bond: "", flaw: "" } }),
+    makeSheet({ id: "older", userId: "bot-2", name: "Wynn", isCompanion: true, libraryCharacterId: "lib-2", backstory: "A shepherd from the moors.", personality: "A shepherd from the moors." }),
+    makeSheet({ id: "gm", userId: "bot-3", name: "Ash", isCompanion: true, backstory: "Quiet and watchful.", personality: "Quiet and watchful." }),
+  ];
+  const companions = buildGameStateBlock({ ...state, sheets: [...state.sheets, ...bots] });
+  const control = (name) => companions.split("\n").find((line) => line.includes(`${name} `) && line.includes("AI companion under your control")) ?? "";
+  assert.doesNotMatch(control("Pell"), /personality:/, control("Pell"));
+  assert.match(companions, /Personality: trait "Hums"/);
+  assert.doesNotMatch(control("Wynn"), /personality: A shepherd/, control("Wynn"));
+  assert.match(control("Ash"), /personality: Quiet and watchful\./, control("Ash"));
   // A player can switch the selected character on any input: the section goes in the turn-to-turn part.
   assert.ok(block.indexOf("Players running several characters") > block.indexOf(THIS_MOMENT_HEADING));
   // A one-each table carries none of it: the window stays as it was.

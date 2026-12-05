@@ -12389,6 +12389,7 @@
       "cine.hidden": "(verborgen)"
     },
     "Medium": {
+      "overworld.size.medium": "Mittel",
       "dm.verdict.medium": "Mittel",
       "art.prose.medium": "Mittel"
     },

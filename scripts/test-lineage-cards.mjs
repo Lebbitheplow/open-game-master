@@ -31,6 +31,8 @@ const {
 } = await import("../src/app/characters/builder/lineage.ts");
 const { SRD_RACES, SRD_CLASSES } = await import("../src/lib/srd/index.ts");
 const { CUSTOM_CLASSES } = await import("../src/lib/classes/index.ts");
+const { translate } = await import("../src/lib/messages-logic.ts");
+await import("../src/lib/i18n/fr-catalog.ts");
 
 const publicDir = path.resolve(import.meta.dirname, "../public");
 const exists = (webPath) => fs.existsSync(path.join(publicDir, webPath));
@@ -145,6 +147,30 @@ test("leaves you to choose", () => {
   ]);
   assert.deepEqual(lineageChoices(SRD_RACES.find((race) => race.id === "half_orc")), []);
   assert.deepEqual(lineageChoices(hillDwarfLike()), ["One set of artisan's tools"]);
+});
+
+// The builder hands its own translator in (LineageCarousel), and with it the
+// lines read the catalogs' one/other pairs. They were dotted ids
+// ("builder.lineage.choices.language_one"), which no catalog keys and
+// translate() shows as written, so every reader saw the id (issue 1232).
+test("read with the builder's translator, in English and in French", () => {
+  const en = Object.assign((key, vars) => translate("en", key, vars), { locale: "en" });
+  const fr = Object.assign((key, vars) => translate("fr", key, vars), { locale: "fr" });
+  const human = SRD_RACES.find((race) => race.id === "human");
+  const halfElf = SRD_RACES.find((race) => race.id === "half_elf");
+  const highElf = SRD_RACES.find((race) => race.id === "high_elf");
+  assert.deepEqual(lineageChoices(halfElf, en), ["2 abilities to raise by 1", "One bonus language", "2 skill proficiencies"]);
+  assert.deepEqual(lineageChoices(hillDwarfLike(), en), ["One set of artisan's tools"]);
+  assert.equal(parseTrait("One extra language", human, en).body, "One more tongue of your choice, asked for on this step.");
+  assert.match(parseTrait("One wizard cantrip", highElf, en).body, /^One wizard cantrip of your choice/);
+  assert.deepEqual(lineageChoices(halfElf, fr), ["2 caractéristiques à augmenter de 1", "Une langue bonus", "2 maîtrises de compétence"]);
+  assert.equal(parseTrait("One extra language", human, fr).body, "Une langue de plus au choix, demandée à cette étape.");
+  for (const race of SRD_RACES) {
+    for (const t of [en, fr]) {
+      const said = [...lineageChoices(race, t), ...traitLines(race).map((line) => parseTrait(line, race, t).body ?? "")];
+      assert.ok(!said.some((line) => /\bbuilder\./.test(line)), `${race.id}: ${said.join(" | ")}`);
+    }
+  }
 });
 
 // ---- the carousel's order ----

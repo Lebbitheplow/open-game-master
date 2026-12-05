@@ -61,6 +61,40 @@ for (const file of ["fr.json", "es.json", "de.json"]) {
   assert.deepEqual(repeated, [], `${file} says each key once within its object`);
 }
 
+// The catalogs are keyed by the English, and translate() shows a key it has
+// no entry for as it is. So a dotted id handed to a translator
+// ("builder.lineage.choices.language_one") is what every reader sees, in
+// every language (issue 1232: the lineage choices, the spell-shortage line,
+// a roll table's coverage, the region map's brushes and sizes, the home
+// badge). A dotted id belongs only in a `context`. Walk the source: no
+// translator is handed one, and no id is built to be handed one.
+{
+  const sources = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) sources.push(full);
+    }
+  };
+  walk(new URL("../src", import.meta.url).pathname);
+  const handed = /\b(?:t|tr|say|translate)\(\s*["'`][a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]/;
+  const built = /(context:\s*)?`([a-z][a-zA-Z]*\.[a-z][a-zA-Z]*\.[a-zA-Z_.]*)\$\{/g;
+  const found = [];
+  for (const file of sources) {
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, index) => {
+      if (/^\s*(\/\/|\*)/.test(line)) return;
+      if (handed.test(line)) found.push(`${file}:${index + 1}`);
+      for (const match of line.matchAll(built)) {
+        // A context is meant to be a dotted id; a storage key is no message.
+        if (!match[1] && !match[2].startsWith("odm.")) found.push(`${file}:${index + 1}`);
+      }
+    });
+  }
+  assert.deepEqual(found, [], "a dotted id is handed to a translator as its key");
+}
+
 // 1. English returns the source string verbatim with interpolation
 assert.equal(translate("en", "Loading…"), "Loading…");
 assert.equal(translate("en", "Level {level}", { level: 5 }), "Level 5");

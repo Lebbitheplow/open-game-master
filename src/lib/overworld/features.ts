@@ -86,9 +86,11 @@ export function normalizeSize(raw: unknown, fallback: OverworldSize): OverworldS
 }
 
 // A size's spoken name, read in the interface's language at render; the
-// `label` field above stays the English source for the protocol prose.
-export function sizeLabelKey(id: OverworldSizeId): string {
-  return `overworld.size.${id}`;
+// `label` field above is its English, which is the catalogs' key (a dotted
+// id here had no entry and showed as it was written, issue 1232).
+export function sizeName(t: T, id: OverworldSizeId): string {
+  const preset = OVERWORLD_SIZES.find((entry) => entry.id === id);
+  return preset ? t(preset.label, { context: `overworld.size.${id}` }) : id;
 }
 
 export function sizeLabel(t: T, size: OverworldSize): string {
@@ -99,7 +101,7 @@ export function sizeLabel(t: T, size: OverworldSize): string {
     return t("{width} by {height}", { width: size.width, height: size.height });
   }
   return t("{label} ({width} by {height})", {
-    label: t(sizeLabelKey(preset.id)),
+    label: sizeName(t, preset.id),
     width: size.width,
     height: size.height,
   });

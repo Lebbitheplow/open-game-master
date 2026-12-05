@@ -8,7 +8,7 @@ import { register } from "node:module";
 register("./lib/register-alias.mjs", import.meta.url);
 
 const {
-  brushLabelKey,
+  brushLabel,
   MAX_BRUSH_RADIUS,
   MAX_STROKES,
   OVERWORLD_BRUSHES,
@@ -18,6 +18,8 @@ const {
 } = await import("../src/lib/overworld/paint.ts");
 const { generateOverworldTerrain, tileAt } = await import("../src/lib/overworld/logic.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
+await import("../src/lib/i18n/fr-catalog.ts");
+await import("../src/lib/i18n/de-catalog.ts");
 
 // English-bound: the painter's refusals are asserted in the source words.
 const t = (key, vars) => translate("en", key, vars);
@@ -39,10 +41,15 @@ const paint = (terrain, strokes, anchors) =>
 
 // ---- the palette ----
 
-test("every brush has a label a person can read", () => {
+test("every brush has a label a person can read, in every language", () => {
   for (const brush of OVERWORLD_BRUSHES) {
-    assert.ok(translate("en", brushLabelKey(brush)).length > 0, `${brush} has no label`);
+    // A dotted id passed this once: translate() shows a key it has no entry
+    // for as it is, and "overworld.brush.water" has length (issue 1232).
+    assert.match(brushLabel(t, brush), /^[A-Z][a-z]+$/, `${brush} reads "${brushLabel(t, brush)}"`);
   }
+  assert.equal(brushLabel(t, "water"), "Water");
+  assert.equal(brushLabel((key, vars) => translate("fr", key, vars), "water"), "Eau");
+  assert.equal(brushLabel((key, vars) => translate("de", key, vars), "mountains"), "Berge");
 });
 
 test("water and mountains are the two nothing can settle on", () => {

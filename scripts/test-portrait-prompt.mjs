@@ -71,6 +71,26 @@ await test("a companion built by hand is painted from its appearance, and a drag
   assert.equal(companionLook(featured, { personality: "Stern." }).ancestry, "gold");
 });
 
+await test("a companion's appearance is painted whole, as a hero's is (issue 1233)", () => {
+  const hero = world.addHero({ class: "wizard", gender: "Male" });
+  const sheet = world.sheet(hero.id);
+  // The builder takes 500 characters and shows no shorter limit; the item
+  // written last used to be cut at 300 and never reached the painter.
+  const appearance = `${"Weathered face, grey beard, deep-set eyes, a travel-stained blue cloak. ".repeat(5)}He leans on a gnarled oak staff.`;
+  assert.ok(appearance.length > 300 && appearance.length <= 500);
+  const look = companionLook(sheet, { personality: "Patient.", appearance });
+  assert.equal(look.appearance, appearance);
+  assert.match(characterPortraitPrompt(look), /gnarled oak staff/);
+  // A built companion's backstory rides as a hero's does, and with no
+  // appearance it no longer stands in for one: the personality only does
+  // when neither was written.
+  const built = companionLook(sheet, { personality: 'trait "patient"', backstory: "A hedge wizard from the fens." });
+  assert.equal(built.appearance, "");
+  assert.equal(built.backstory, "A hedge wizard from the fens.");
+  assert.equal(companionLook(sheet, { personality: "Patient and wry." }).appearance, "Patient and wry.");
+  assert.doesNotMatch(read("src/lib/portrait.ts"), /appearance[^\n]*slice\(0, 300\)/);
+});
+
 await test("an NPC is painted as who they are at a glance: gender, people and role", () => {
   assert.equal(npcIdentity({ gender: "Female", role: "Merchant" }), "Female Merchant");
   // Their people rides with the rest: an elf whose plate is an elf's is

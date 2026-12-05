@@ -3760,13 +3760,6 @@
         "hand-play key normalizer"
       ]
     ],
-    "lib/battlemap/hand-play.ts#whole-single": [
-      [
-        "key",
-        1,
-        "hand-play kind comparison"
-      ]
-    ],
     "app/campaigns/[campaignId]/MarketPanel.tsx#keyed": [
       [
         "key",
@@ -3933,13 +3926,6 @@
         "key",
         1,
         "ready page state comparison"
-      ]
-    ],
-    "app/home/types.ts#whole-single": [
-      [
-        "key",
-        1,
-        "home types comparison"
       ]
     ],
     "lib/roll-labels.ts#whole-single": [

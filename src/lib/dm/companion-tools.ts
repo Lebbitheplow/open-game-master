@@ -640,6 +640,9 @@ export function finalizeNewCompanion(
       personality,
       appearance: input.appearance,
       ancestry: input.racialChoices?.ancestry,
+      // A GM-written companion's backstory is its brief, already the
+      // personality; a built one's is its own.
+      backstory: input.backstory && input.backstory !== personality ? input.backstory : undefined,
     });
   }
 
