@@ -90,7 +90,7 @@ export function PersonalityFields({
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the focus moves in only when the player just picked writing their own and the box is still empty
                 autoFocus={writing[key] && current === ""}
                 placeholder={list[0] ?? ""}
-                aria-label={`${t(PERSONA_LABELS[key])}, in your own words`}
+                aria-label={t("{field}, in your own words", { field: t(PERSONA_LABELS[key]) })}
                 className={cn(ui.input, "reveal mt-2 min-h-10 w-full")}
               />
             ) : null}

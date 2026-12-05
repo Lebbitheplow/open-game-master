@@ -8,6 +8,8 @@ const { spellFilterPickers } = await import("../src/components/sheet/spellFilter
 const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
 installCatalog("de", JSON.parse(await readFile(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8")));
 const de = (key, vars) => translate("de", key, vars);
+assert.equal(de("About {name}", { name: "Magier" }), "Über Magier");
+assert.equal(de("{field}, in your own words", { field: "Ideal" }), "Ideal: in eigenen Worten");
 
 assert.equal(contentName("classes", "Wizard", "de"), "Magier");
 assert.equal(contentName("species", "Gnome (Rock)", "de"), "Felsengnom");

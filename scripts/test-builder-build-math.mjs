@@ -334,7 +334,7 @@ test("the picks show the class and ancestry write-ups their cards' details show"
   assert.match(panel, /Character details/);
   assert.match(panel, /aria-label=\{open \? t\("Hide character details"\) : t\("Show character details"\)\}/, "the details switch reads through the dictionary (i18n pass)");
   assert.match(panel, /\{open \? t\("Hide", \{ context: "builder\.math\.panel\.hideWord" \}\) : t\("Show", \{ context: "builder\.math\.panel\.showWord" \}\)\}/);
-  assert.match(read("../src/app/characters/builder/OptionCardGrid.tsx"), /aria-label=\{`About \$\{option\.name\}`\}/);
+  assert.match(read("../src/app/characters/builder/OptionCardGrid.tsx"), /aria-label=\{t\("About \{name\}", \{ name: option\.name \}\)\}/);
   // Shown only until the full table can be worked out.
   assert.match(panel, /sections\.length \? \([\s\S]*<table[\s\S]*\) : \(\s*<PicksSoFar/);
 });
