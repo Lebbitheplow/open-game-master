@@ -107,7 +107,7 @@ function render(lines: RuleLine[], context: RuleContext | null, only?: (piece: R
 // the spell half only where someone casts: every other table paid about 160
 // tokens a turn for it.
 const COMPANION_DECISIONS: RulePiece[] = [
-  { text: `Outside combat, a question about what a companion can do gets an answer in their own voice, not an action. Explain their real options and wait. A clear go-ahead for the option just discussed lets them act; do not make the players name the tool or decide every detail, and ask if the go-ahead could refer to different actions. Like a fellow adventurer, weigh time, danger and resources.`, needs: ["explore", "companion"] },
+  { text: `Outside combat, a question about what a companion can do gets an answer in their own voice, with their name beside the line, not an action or a check. Explain their real options and wait. A clear go-ahead for the option just discussed lets that companion act, not the player's own character; do not make the players name the tool or decide every detail, and ask if the go-ahead could refer to different actions. Like a fellow adventurer, weigh time, danger and resources.`, needs: ["explore", "companion"] },
   { text: `For a spell, prefer a ritual when the companion can cast it and there is enough safe time (use ritual: true); it saves a slot. Use a faster cast when the situation is urgent and they can pay for it. Do not invent urgency; respect an explicit choice of method.`, needs: ["explore", "companion", "caster"] },
 ];
 

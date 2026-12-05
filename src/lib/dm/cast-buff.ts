@@ -48,7 +48,8 @@ import { castFindFamiliar, isFindFamiliar } from "@/lib/dm/familiar-cast";
 import { castShapeAtEnemy, enemyShapeSpellFor } from "@/lib/dm/enemy-polymorph";
 import { allyRowRefusal, allyRowsOf, layBuffOnRows } from "@/lib/dm/cast-buff-allies";
 import { unwillingResist } from "@/lib/dm/hostile-buffs";
-import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, holdingHint, invalidArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { heldByCompanion } from "@/lib/dm/companion-question";
 import { zoneArgsSchema } from "@/lib/dm/zone-args";
 import { textKey } from "@/lib/language/text-logic";
 import { isNamed, nameChoice } from "@/lib/srd/feature-names";
@@ -147,7 +148,9 @@ export function handleCastBuff(
   // fighter's Darkness) needs none either: cast-rules.ts judges its use.
   const grantedSpell = grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)));
   if (!castsSpells(sheet) && !grantedSpell && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
-    return { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
+    const refusal: ToolError = { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
+    // A companion's offer answered with a yes is theirs to cast (issue 1214).
+    return heldByCompanion(campaign, turn.id, sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)), refusal) ?? refusal;
   }
   // Animate Dead's and Create Undead's command is the spell's bonus action,
   // no casting: asked before the cast guard, which would refuse a 1-minute
