@@ -9668,6 +9668,7 @@
     "Could not reach the server. Your progress is kept; pick the PDF again to carry on.": "No se pudo contactar con el servidor. Tu progreso se conserva; elige el PDF de nuevo para continuar.",
     "Stopped.": "Detenido.",
     "The server would not take that. Try again.": "El servidor no aceptó eso. Vuelve a intentarlo.",
+    "The PDF reader could not be loaded. Check your connection, reload the page and pick the PDF again.": "No se pudo cargar el lector de PDF. Comprueba tu conexión, recarga la página y elige el PDF de nuevo.",
     "The import stopped.": "La importación se detuvo.",
     "Lost touch with the import.": "Se perdió el contacto con la importación.",
     "Add an adventure PDF to this world": "Añadir un PDF de aventura a este mundo",
