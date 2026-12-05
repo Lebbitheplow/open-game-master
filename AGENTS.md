@@ -16,6 +16,14 @@ route, tool errors that say retry or refused, comments that say why), the
 checks to run, and short guides for a new DM tool, route or test suite. The
 sections below cover the areas with rules of their own.
 
+## Claim an issue before you work on it
+
+Before you start work on a GitHub issue or bug report, in this repository or
+the client's, comment on it first to say you are working on it, so nobody
+else starts the same fix. Check its comments and linked pull requests first;
+if someone has already claimed it, ask them before you start. Link the pull
+request once it is open.
+
 ## Token artwork
 
 Before creating or replacing monster, NPC or character artwork, read
