@@ -197,7 +197,7 @@ await test("the hero page is a persistent text page with its own focused heading
   assert.match(ready, /<h1\s[^>]*ref=\{heading\}[^>]*tabIndex=\{-1\}/s, "the heading can take focus");
   assert.match(ready, /heading\.current\?\.focus\(\)/, "and takes it on arrival");
   assert.match(ready, /\{t\("Three things to try on your turn"\)\}/);
-  assert.match(ready, /\{t\("Don[’']t show this again"\)\}/);
+  assert.match(ready, /\{t\("Don't show this again"\)\}/);
   assert.match(ready, /<GameIcon[^>]*\/>\s*\{t\("Bring to a table"\)\}\s*<\/button>/s);
   assert.match(ready, /<Link href="\/characters"[^>]*>\s*\{t\("Done"\)\}\s*<\/Link>/s);
   assert.match(ready, /<UseInCampaignDialog/, "Bring to a table opens the existing join flow");
