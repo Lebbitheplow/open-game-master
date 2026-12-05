@@ -265,3 +265,25 @@ export function inCoordination(campaignId: string, characterId: string): Coordin
   const phase = currentCoordination(campaignId);
   return phase && phase.entries.some((entry) => !entry.companion && entry.characterId === characterId) ? phase : null;
 }
+
+// Characters whose player left the table (issue 997) leave the plan being
+// drafted, so it is not left waiting on them: set aside when no player's
+// character is left in it, resolved when they were the last it waited on.
+export function dropFromCoordination(campaignId: string, characterIds: readonly string[]): void {
+  const phase = currentCoordination(campaignId);
+  const gone = new Set(characterIds);
+  if (!phase || !phase.entries.some((entry) => gone.has(entry.characterId))) {
+    return;
+  }
+  const entries = phase.entries.filter((entry) => !gone.has(entry.characterId));
+  if (!entries.some((entry) => !entry.companion)) {
+    setAside(phase, "cancelled");
+    return;
+  }
+  const saved = saveCoordination({ ...phase, entries, updatedAt: nowIso() });
+  if (humansSettled(saved) && !unconfirmedOrder(saved).length) {
+    resolveCoordination(saved);
+    return;
+  }
+  publish(campaignId, saved);
+}

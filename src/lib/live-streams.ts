@@ -94,6 +94,12 @@ export function closeStreamsForUser(userId: string, exceptTokenHash?: string): n
   );
 }
 
+// The streams one member has open on one table: they left it, or were
+// removed from it (src/lib/dm/leave-table.ts), and keep their other tables.
+export function closeStreamsForMember(userId: string, campaignId: string): number {
+  return closeWhere((stream) => stream.userId === userId && stream.campaignId === campaignId);
+}
+
 export function closeStreamsForCampaign(campaignId: string): number {
   return closeWhere((stream) => stream.campaignId === campaignId);
 }

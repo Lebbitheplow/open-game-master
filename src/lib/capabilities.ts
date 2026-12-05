@@ -463,6 +463,12 @@ export const SERVER_FEATURES = {
   // route with a 404 and never sends the field, so the picker and the
   // "playing as" choice are not drawn there.
   lentCharacters: true,
+  // A player leaving a running table for good, or removed from it (issue
+  // 997, src/lib/leave-table-logic.ts): DELETE /api/campaigns/[id]/members/me
+  // and /members/[userId], and the characters of the departed in the Gone
+  // list. An older host answers the routes with a 404 or a 405, so "Leave
+  // this table" and "Remove from the table" are not drawn there.
+  leaveTable: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

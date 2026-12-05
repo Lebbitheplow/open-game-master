@@ -80,6 +80,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   media_files: "uploads",
   scheduled_sessions: "the calendar of sessions",
   session_rsvps: "the calendar of sessions",
+  table_departures: "who left the table for good: a person's doing, never a turn's",
   player_webhooks: "a player's agent hook-up",
   player_webhook_stops: "a player's agent hook-up",
   player_webhook_deliveries: "a player's agent hook-up",

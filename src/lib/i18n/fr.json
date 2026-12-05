@@ -11603,7 +11603,43 @@
     "Played by": "Joué par",
     "Take {name} back": "Reprendre {name}",
     "Let another player play them": "Laisser un autre joueur le jouer",
-    "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Le joueur de {name} garde son équipement pendant que tu le joues : utilise-le, mais ne le donne pas et ne le lâche pas."
+    "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Le joueur de {name} garde son équipement pendant que tu le joues : utilise-le, mais ne le donne pas et ne le lâche pas.",
+    "Leave this table": "Quitter cette table",
+    "Leave the table": "Quitter la table",
+    "Leave this table?": "Quitter cette table ?",
+    "leave table": "quitter la table",
+    "Remove from the table": "Retirer de la table",
+    "Remove {name} from the table?": "Retirer {name} de la table ?",
+    "Removed from the table": "Retiré de la table",
+    "Their player left the table": "Son joueur a quitté la table",
+    "Leave this table for good; your character stays yours": "Quitter cette table pour de bon ; ton personnage reste à toi",
+    "Remove this player from the table for good; their character goes with them": "Retirer ce joueur de la table pour de bon ; son personnage part avec lui",
+    "Let them rejoin": "Autoriser son retour",
+    "Let them rejoin: {name}": "Autoriser son retour : {name}",
+    "Let {name} use the table's invite code again": "Laisser {name} utiliser de nouveau le code de salon de la table",
+    "Played by {name}": "Joué par {name}",
+    "Change {name}'s numbers or move an item to someone in the party": "Modifier les valeurs de {name} ou passer un objet à quelqu’un du groupe",
+    "The invite code is closed to them": "Le code de salon lui est fermé",
+    "The invite code will not let {name} back in until you allow it, from the Gone list.": "Le code de salon ne laissera pas revenir {name} tant que tu ne l’autorises pas, depuis la liste « Gone ».",
+    "Their character keeps everything it carries. If the party needs something from its pack, you can still move it afterwards: open Adjust on the character in the Gone list.": "Son personnage garde tout ce qu’il porte. Si le groupe a besoin d’un objet de son sac, tu peux encore le déplacer ensuite : ouvre Ajuster sur le personnage dans la liste « Gone ».",
+    "Your character keeps everything it carries. If the party needs something from its pack, hand it to another player before you go.": "Ton personnage garde tout ce qu’il porte. Si le groupe a besoin d’un objet de son sac, donne-le à un autre joueur avant de partir.",
+    "You can come back later with the table's invite code.": "Tu pourras revenir plus tard avec le code de salon de la table.",
+    "You leave this table for good, and the party plays on without you.": "Tu quittes cette table pour de bon, et le groupe continue sans toi.",
+    "{name} leaves this table for good.": "{name} quitte cette table pour de bon.",
+    "That did not go through. Try again.": "Ça n’a pas abouti. Réessaie.",
+    "That player has not left this table.": "Ce joueur n’a pas quitté cette table.",
+    "That player is not at this table.": "Ce joueur n’est pas à cette table.",
+    "Say what changes: mayRejoin, true.": "Précise ce qui change : mayRejoin, true.",
+    "The Game Master's seat has to be handed on before its holder can be removed.": "La place du MJ doit être transmise avant que son occupant puisse être retiré.",
+    "The player who started the table cannot be removed from it.": "Le joueur qui a créé la table ne peut pas en être retiré.",
+    "You are no longer at this table. Your character is kept in your own characters.": "Tu n’es plus à cette table. Ton personnage est conservé parmi tes propres personnages.",
+    "You run this table: hand the Game Master's seat to someone else, or to the AI, before you leave.": "Tu mènes cette table : transmets la place du MJ à quelqu’un d’autre, ou à l’IA, avant de partir.",
+    "You started this table, so you cannot leave it yet: handing a table to someone else is not built yet.": "Tu as créé cette table, tu ne peux donc pas encore la quitter : transmettre une table à quelqu’un d’autre n’est pas encore possible.",
+    "You were removed from that table. Ask whoever runs it to let you back in.": "Tu as été retiré de cette table. Demande à la personne qui la mène de te laisser revenir.",
+    "{name} has left the party. Write them out of the scene at the next natural moment.": "{name} a quitté le groupe. Fais-le sortir de la scène au prochain moment naturel.",
+    "{names} have left the party. Write them out of the scene at the next natural moment.": "{names} ont quitté le groupe. Fais-les sortir de la scène au prochain moment naturel.",
+    "{name} is back with the party. Bring them back into the scene at the next natural moment.": "{name} est de retour dans le groupe. Fais-le revenir dans la scène au prochain moment naturel.",
+    "{names} are back with the party. Bring them back into the scene at the next natural moment.": "{names} sont de retour dans le groupe. Fais-les revenir dans la scène au prochain moment naturel."
   },
   "contexts": {
     "Arcane": {
@@ -13538,6 +13574,14 @@
     "{count} time\u0000{count} times": [
       "{count} fois",
       "{count} fois"
+    ],
+    "You leave this table for good. {heroes} stays yours, as it is now, in your own characters, and the party plays on without it.\u0000You leave this table for good. {heroes} stay yours, as they are now, in your own characters, and the party plays on without them.": [
+      "Tu quittes cette table pour de bon. {heroes} reste à toi, tel quel, parmi tes propres personnages, et le groupe continue sans lui.",
+      "Tu quittes cette table pour de bon. {heroes} restent à toi, tels quels, parmi tes propres personnages, et le groupe continue sans eux."
+    ],
+    "{name} leaves this table for good. {heroes} goes with them, kept as it is now, and the party plays on without it.\u0000{name} leaves this table for good. {heroes} go with them, kept as they are now, and the party plays on without them.": [
+      "{name} quitte cette table pour de bon. {heroes} part avec lui, conservé tel quel, et le groupe continue sans lui.",
+      "{name} quitte cette table pour de bon. {heroes} partent avec lui, conservés tels quels, et le groupe continue sans eux."
     ]
   }
 }

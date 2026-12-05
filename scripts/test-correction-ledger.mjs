@@ -495,7 +495,7 @@ await test("every writer records inside the fix's own transaction", () => {
     "lib/sheet-undo.ts",
     "app/api/campaigns/[campaignId]/sheets/[sheetId]/route.ts",
     "lib/dm/narration-edit.ts",
-    "app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts",
+    "lib/dm/dispute-settle.ts",
     "app/api/campaigns/[campaignId]/dm/enemy-hp/route.ts",
     "app/api/campaigns/[campaignId]/dm/initiative/route.ts",
     "lib/dm/renarrate.ts",

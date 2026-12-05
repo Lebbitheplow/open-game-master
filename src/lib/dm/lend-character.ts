@@ -23,12 +23,12 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The table's line is a stored message, so it is written in the campaign's
 // own language, as the session lines are (src/lib/dm/session-hold.ts).
-function tableT(campaign: Campaign): (key: string, vars?: Record<string, string | number>) => string {
+export function tableT(campaign: Campaign): (key: string, vars?: Record<string, string | number>) => string {
   const locale = localeOfTableLanguage(campaign.gameSettings.tableLanguage ?? "english");
   return (key, vars) => translate(locale, key, vars);
 }
 
-function tableLine(campaign: Campaign, content: string) {
+export function tableLine(campaign: Campaign, content: string) {
   const seq = allocateSeq(campaign.id);
   const message = insertCampaignMessage({ campaignId: campaign.id, seq, authorType: "system", glyph: "system-party", content });
   publishWithSeq(campaign.id, seq, "message_added", { message });

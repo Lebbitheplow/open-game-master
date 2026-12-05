@@ -1,5 +1,6 @@
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { awaySheet } from "@/lib/db/departures";
 import {
   addFlag,
   addMemory,
@@ -111,11 +112,16 @@ function mapRelationship(row: RelationshipRow): Relationship {
 
 // Every relationship in the campaign, ended ones included: a story remembers
 // who fell out with whom. Strongest feeling first, either direction.
+// A character whose player left the table (issue 997) keeps their bonds on
+// the rows, and none is listed while they are away: the GM is not asked to
+// play out a feeling for someone who is not there, and they are all back
+// with the character.
 export function listRelationships(campaignId: string): Relationship[] {
   return (
     getDatabase()
       .prepare(
-        `SELECT * FROM relationships WHERE campaign_id = ?`,
+        `SELECT * FROM relationships WHERE campaign_id = ?
+           AND character_id NOT IN (SELECT s.id FROM character_sheets s WHERE s.campaign_id = relationships.campaign_id AND ${awaySheet("s.")})`,
       )
       .all(campaignId) as RelationshipRow[]
   )

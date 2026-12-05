@@ -133,3 +133,25 @@ export function publicDispute(dispute: RulingDispute) {
     createdAt: dispute.createdAt,
   };
 }
+
+// A player who left the table (issue 997) no longer votes: every open vote
+// stops counting them, so it is not left one ballot short for ever. The
+// votes that changed, as they now stand.
+export function dropVoter(campaignId: string, userId: string): RulingDispute[] {
+  const changed: RulingDispute[] = [];
+  for (const dispute of listOpenDisputes(campaignId)) {
+    if (dispute.status !== "voting" || !dispute.voterIds.includes(userId)) {
+      continue;
+    }
+    const votes = { ...dispute.votes };
+    delete votes[userId];
+    getDatabase()
+      .prepare(`UPDATE ruling_disputes SET votes_json = ?, voters_json = ? WHERE id = ?`)
+      .run(JSON.stringify(votes), JSON.stringify(dispute.voterIds.filter((id) => id !== userId)), dispute.id);
+    const now = getDispute(dispute.id);
+    if (now) {
+      changed.push(now);
+    }
+  }
+  return changed;
+}

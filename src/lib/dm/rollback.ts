@@ -1,3 +1,4 @@
+import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { forgetCampaignItemCasts } from "@/lib/db/item-cast-credits";
 import { allocateSeq, getCampaignById } from "@/lib/db/campaigns";
@@ -262,6 +263,8 @@ function rollbackNow(
        WHERE campaign_id = ? AND chapter_index = ?`,
     ).run(nowIso(), campaignId, targetChapterIndex);
     restoreSnapshot(campaignId, snapshot.payload);
+    // A player who has left the table since stays gone (issue 997).
+    sweepAwayFromRestored(campaignId);
     const owns = db.prepare(`SELECT 1 FROM character_sheets WHERE user_id = ? LIMIT 1`);
     for (const userId of botsBefore) {
       if (!owns.get(userId)) {
