@@ -17,7 +17,7 @@
 // authored line ("extra damage on an attack, temporary hit points on a
 // check, or an ally bonus on a save") is read through it.
 
-import { effectUsed, featureParts, foeTarget, saveSaid } from "@/lib/roll-parts";
+import { effectUsed, featureParts, foeTarget, ownDieParts, saveSaid } from "@/lib/roll-parts";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
@@ -31,7 +31,7 @@ import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { castersWordedDamage, rollCard } from "@/lib/dm/roll-card";
+import { castersWordedDamage, wordedCard } from "@/lib/dm/roll-card";
 
 // `rolled`: what the die showed on the attack roll that spent it (withMoteRoll).
 export type HeldMote = { bardId: string; die: string; sides: number; rolled?: number };
@@ -56,7 +56,7 @@ export function moteOf(sheet: Pick<CharacterSheet, "conditionMeta">, spent: stri
 // when the expression did not keep it apart.
 function dieValue(campaign: Campaign, sheetId: string, outcome: RollResult | null, mote: HeldMote): number {
   const term = outcome?.terms.find((entry) => entry.kind === "dice" && entry.sides === mote.sides);
-  return term && term.kind === "dice" ? term.subtotal : rollCard(campaign, null, sheetId, "custom", "Mote of Potential", `1${mote.die}`, null).total;
+  return term && term.kind === "dice" ? term.subtotal : wordedCard(campaign, null, sheetId, "custom", ownDieParts("Mote of Potential"), `1${mote.die}`, null).total;
 }
 
 // After a saving throw that spent a mote die: its temporary hit points.

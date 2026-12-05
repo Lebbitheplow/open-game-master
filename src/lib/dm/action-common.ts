@@ -117,5 +117,3 @@ export function rollEnemyContest(
   return outcome.total;
 }
 
-// A die the engine rolled inside a tool, as a dice card (src/lib/dm/roll-card.ts).
-export { rollCard } from "@/lib/dm/roll-card";

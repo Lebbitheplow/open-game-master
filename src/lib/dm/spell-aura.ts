@@ -21,7 +21,7 @@ import { lashOut } from "@/lib/dm/confusion";
 import type { CombatSide } from "@/lib/dm/combat-sides-logic";
 import { sideOf } from "@/lib/dm/combatant";
 import { sheetSpellAuthors } from "@/lib/dm/spell-authors";
-import { dmRoll, rollCard, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
+import { sheetAttacker, wordedCard, wordedDmRoll } from "@/lib/dm/roll-card";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getEnemy, listEnemies, patchEnemyConditions, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
@@ -43,7 +43,7 @@ import { healDeathHook } from "@/lib/dm/death";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
-import { castParts, foeTarget, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { castParts, foeTarget, hitterTarget, ownDieParts, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
 import { textKey } from "@/lib/language/text-logic";
 import { withActor } from "@/lib/dm/acting-party";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
@@ -363,8 +363,8 @@ function confusionRoll(campaign: Campaign, encounter: Encounter, who: { kind: "s
   // The creature's own roll: the DM sees an enemy's die, the table a
   // character's; everyone sees what it does.
   const roll = who.kind === "enemy"
-    ? dmRoll(campaign.id, null, "custom", `${who.name}: Confusion`, "1d10").total
-    : rollCard(campaign, null, who.id, "custom", `${who.name}: Confusion`, "1d10", null).total;
+    ? wordedDmRoll(campaign.id, null, "custom", ownDieParts(spellUsed("Confusion"), hitterTarget(who)), "1d10").total
+    : wordedCard(campaign, null, who.id, "custom", ownDieParts(spellUsed("Confusion"), hitterTarget(who)), "1d10", null).total;
   const lost = roll === 1 ? "wandering" : roll <= 6 ? "halted" : null;
   if (lost && !holder.conditions.includes(lost)) {
     // Until the end of this turn (src/lib/dm/turn-end.ts reads the mark).

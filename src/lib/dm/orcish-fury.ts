@@ -19,6 +19,7 @@ import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { ORCISH_FURY } from "@/lib/srd/feat-combat";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 
 export function orcishFurySpend(campaign: Campaign, turnId: string, sheet: CharacterSheet): ToolResult {
   const state = sheet.resources?.[ORCISH_FURY];
@@ -43,7 +44,7 @@ export function orcishFurySpend(campaign: Campaign, turnId: string, sheet: Chara
   }
   // Dice, so a critical hit's doubling takes them too (attack-swing.ts).
   const dice = `${hit.crit ? 2 : 1}d${hit.sides}`;
-  const amount = Math.max(0, Number(rollOwnDice(campaign, sheet, `${sheet.name}: Orcish Fury, one more weapon die`, dice, { turn }).total));
+  const amount = Math.max(0, Number(rollOwnDice(campaign, sheet, dieParts(dieSaid("weapon_die", { from: featureUsed("Orcish Fury") }), sheetTarget(sheet)), dice, { turn }).total));
   const sheets = listSheets(campaign.id).map((stale) => getSheetById(stale.id) ?? stale);
   const sheetsById = new Map(sheets.map((entry) => [entry.id, entry]));
   applyEnemyDamage(campaign, turn, encounter, enemy, amount, sheets, sheetsById, hit.type || undefined, hit.magical ? { magical: true } : undefined);

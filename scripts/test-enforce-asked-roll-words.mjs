@@ -1230,7 +1230,7 @@ await test("a companion who keeps their unease in: the Deception that hides it n
 
 // ---- the mechanism ----
 
-await test("the resolver hands what a roll asked for by name says beside the fields a rule reads back: those fields are unchanged and make no words, what the roll says is the same fields with how it is said, in the sixth version, and a roll with an expression of its own says the words typed for it; a caller that writes a sentence of its own beside the fields is still stored and shown by that sentence", async () => {
+await test("the resolver hands what a roll asked for by name says beside the fields a rule reads back: those fields are unchanged and make no words, what the roll says is the same fields with how it is said, in the sixth version, and a roll with an expression of its own says the words typed for it; the last caller that wrote a sentence of its own beside the fields says its check in fields too", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { level: 9 })]);
   const sheet = world.sheet(aria.id);
   const resolve = (args) => resolveRollExpression(args, sheet, rollExtrasFor(world.campaign(), sheet, args.kind));
@@ -1264,14 +1264,14 @@ await test("the resolver hands what a roll asked for by name says beside the fie
   assert.equal(custom.parts, undefined);
   assert.deepEqual(custom.said, { detail: "the weather" });
 
-  // A caller that has not moved: The Final Chapter, with no save of the
-  // character's to roll again, rolls their last check again through the
+  // No caller writes a sentence of its own beside the resolver's fields any
+  // more. The last was The Final Chapter, which with no save of the
+  // character's to roll again rolls their last check again through the
   // resolver (src/lib/dm/genre-gh-horror-plays.ts, by contest-roll.ts
-  // rollCharacterCheck), and writes its own sentence beside the resolver's
-  // fields. (A shop's haggle, which stood here, says its words in fields
-  // now: scripts/test-enforce-world-roll-words.mjs. So does a feature's
-  // reroll of a save, which stood here before it:
-  // scripts/test-enforce-feature-roll-words.mjs.)
+  // rollCharacterCheck): it says the check as every feature's reroll is said.
+  // (A shop's haggle stood here before it:
+  // scripts/test-enforce-world-roll-words.mjs. So did a feature's reroll of
+  // a save: scripts/test-enforce-feature-roll-words.mjs.)
   const occultist = CUSTOM_CLASS_FEATURES.occultist;
   const { world: study, heroes: [vera] } = await table([{ name: "Vera", class: "occultist", subclass: occultist.subclasses[0].name, level: 18, maxHp: 300, proficiencies: TRAINED, equipment: GEAR }]);
   // The check a GM asks of her: its d20 (a 2 fails DC 15).
@@ -1282,15 +1282,14 @@ await test("the resolver hands what a roll asked for by name says beside the fie
   assert.equal(again.out.ok, true, JSON.stringify(again.out));
   assert.deepEqual(kinds(again.made), ["skill_check"]);
   const [reroll] = again.made;
-  // The feature and "reroll", the sentence of the check rolled again, then
-  // what the resolver says the roll is.
-  assert.equal(reroll.detail, "The Final Chapter reroll: persuasion: persuasion");
-  assert.deepEqual(reroll.parts, { used: bySkill("persuasion") }, "the caller's roll carries more than the fields a rule reads back");
-  assert.equal(makesWords(reroll.parts), false, "a caller's own sentence was replaced by words made from the resolver's fields");
+  // The feature and "reroll", then what the resolver says the roll is.
+  assert.equal(reroll.detail, "The Final Chapter reroll: persuasion");
+  assert.deepEqual(reroll.parts.used, bySkill("persuasion"), "the fields a rule reads back of the check are not the resolver's");
+  assert.equal(makesWords(reroll.parts), true, "the reroll does not say its words in fields");
   assert.equal(reroll.characterId, vera.id);
   assert.equal(reroll.dc, 15);
-  // It is shown by its sentence, as written, in every language.
-  assert.equal(rollCardLabel(fr, reroll, vera.name), "Vera · Test de compétence (The Final Chapter reroll: persuasion: persuasion)");
+  // It is read in the reader's language.
+  assert.equal(rollCardLabel(fr, reroll, vera.name), "Vera · Test de compétence (relance de The Final Chapter : Persuasion)");
 });
 
 // ---- a creature the table has not seen ----

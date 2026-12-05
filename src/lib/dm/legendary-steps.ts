@@ -4,8 +4,8 @@
 // and, for the rest, the call that makes it, in the model's own tool words.
 // legendary-tools.ts handleLegendaryAction is the one caller.
 
-import { dmRoll, wordedDmRoll } from "@/lib/dm/roll-card";
-import { ABILITIES, abilityUsed, checkParts, checkSaid, foeTarget, saidCheckParts, type RollParts } from "@/lib/roll-parts";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
+import { ABILITIES, abilityUsed, actionUsed, checkParts, checkSaid, foeTarget, ownDieParts, type RollParts, saidCheckParts } from "@/lib/roll-parts";
 import { findSkill } from "@/lib/srd";
 import type { Ability } from "@/lib/srd/authored-effects-types";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -81,7 +81,7 @@ export function resolveSelfStep(campaign: Campaign, turn: DmTurn | null, enemy: 
   }
   if (step.kind === "heal") {
     const live = getEnemy(enemy.id) ?? enemy;
-    const rolled = dmRoll(campaign.id, turn, "custom", `${enemy.displayName}: ${option}`, step.dice).total;
+    const rolled = wordedDmRoll(campaign.id, turn, "custom", ownDieParts(actionUsed({ name: option }), foeTarget(enemy)), step.dice).total;
     const healed = Math.min(enemyHpCap(live), live.currentHp + Math.max(0, rolled));
     patchEnemyHp(live.id, healed, "alive");
     return { healed: `${enemy.displayName} regains ${healed - live.currentHp} hit points.` };

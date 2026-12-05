@@ -86,8 +86,8 @@ const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
 const DIE_SOURCE_LATER: ReadonlySet<unknown> = new Set(["hours_of"]);
 // And the ones whose source opens them though they name whose a thing is
 // after it ("Violent Attraction: Aria's hit", "Heroes' Feast: Aria's hit
-// point maximum").
-const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with"]);
+// point maximum", "Slow: Aria casts Fire Bolt ...").
+const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with", "slow_cast"]);
 // One sentence of a roll nobody made opens with what it names (roll-words.ts
 // THROWN_WORDS `cast`: "Burning Hands, 3d6 fire"), so `from` keeps its
 // capital there; the other that names something says it after other words
@@ -377,7 +377,12 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner));
+        // What a roll was made with opens its words, but beside a die: there
+        // it is a second thing the die's sentence names after other words
+        // ("Wild Magic Surge, ..."), so a name replaced at its start is in
+        // lower case.
+        const besideDie = key === "used" && isSaid("die", record.die);
+        out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(besideDie ? midSentence(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner)), inner) : (engineIds(key, inner, walk) ?? walk(inner));
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

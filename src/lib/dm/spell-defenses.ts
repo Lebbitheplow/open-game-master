@@ -16,8 +16,8 @@
 // left ride the condition's name: "mirror image" is three, then
 // "mirror image (2)", "mirror image (1)".
 
-import { saveSaid, sheetTarget } from "@/lib/roll-parts";
-import { rollCard } from "@/lib/dm/roll-card";
+import { dieParts, dieSaid, saveSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { publishPersisted } from "@/lib/events";
@@ -80,7 +80,7 @@ export function mirrorImageDecoy(campaignId: string, targetId: string, attackTot
   }
   const left = Number(/\((\d)\)/.exec(held)?.[1] ?? 3);
   const needed = left >= 3 ? 6 : left === 2 ? 8 : 11;
-  const roll = rollCard({ id: campaignId }, null, target.id, "custom", `Mirror Image (${needed} or higher turns the attack)`, "1d20", null).total;
+  const roll = wordedCard({ id: campaignId }, null, target.id, "custom", dieParts(dieSaid("turns_attack", { from: spellUsed("Mirror Image"), at: needed })), "1d20", null).total;
   if (roll < needed) {
     return null;
   }

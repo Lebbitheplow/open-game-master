@@ -34,7 +34,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { fightMarked, markFight } from "@/lib/dm/turn-marks";
 import { summonRecord } from "@/lib/dm/summon-rules";
 import { removeSummon, spawnSummons, summonsOf } from "@/lib/dm/summon-store";
@@ -47,6 +47,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
 import { LEGEND_OF_THE_PACK, SHARED_FURY } from "@/lib/srd/genre-b-post-apocalyptic-conditions";
 import { findSummonForm, type SummonForm } from "@/lib/srd/summon-forms";
+import { dieParts, dieSaid, featureUsed } from "@/lib/roll-parts";
 
 export type PackCall = "bonded" | "wild" | "fury" | "legend";
 
@@ -165,7 +166,7 @@ function callTheWild(campaign: Campaign, turn: DmTurn | null, sheet: CharacterSh
   }
   // "summon 1d4 local beasts"; The Pack Provides: "Call the Wild summons 2d4 beasts".
   const dice = holdsGenreFeature(sheet, PACKMASTER, "The Pack Provides") ? "2d4" : "1d4";
-  const count = Math.max(1, Number(rollCard(campaign, turn, sheet.id, "custom", `${CALL_THE_WILD}: how many beasts answer (${dice})`, dice, null).total) || 1);
+  const count = Math.max(1, Number(wordedCard(campaign, turn, sheet.id, "custom", dieParts(dieSaid("beasts_answer", { from: featureUsed(CALL_THE_WILD), dice })), dice, null).total) || 1);
   for (const old of summonsOf(campaign.id, sheet.id, CALL_THE_WILD)) {
     removeSummon(campaign, old);
   }

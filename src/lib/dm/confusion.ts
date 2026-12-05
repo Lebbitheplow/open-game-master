@@ -22,10 +22,11 @@ import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { footprintDistance } from "@/lib/battlemap/footprint";
 import { tokenFootprint } from "@/lib/dm/board-reach";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { enemyAttackProfile, opportunityWeapon } from "@/lib/dm/enemy-profile";
 import { sheetEnemyStats } from "@/lib/dm/sheet-foe-stats";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { dieParts, dieSaid, hitterTarget, spellUsed } from "@/lib/roll-parts";
 
 type Holder = { conditions: string[]; conditionMeta: ConditionMetaMap };
 
@@ -80,7 +81,7 @@ export function lashOut(campaign: Campaign, encounter: Encounter, kind: "sheet" 
   }
   // One creature in reach is the only one it can strike; among several, the
   // engine's die picks.
-  const pick = inReach.length > 1 ? dmRoll(campaign.id, null, "custom", `${name}: Confusion picks who it attacks`, `1d${inReach.length}`).total : 1;
+  const pick = inReach.length > 1 ? wordedDmRoll(campaign.id, null, "custom", dieParts(dieSaid("picks_target", { from: spellUsed("Confusion") }), hitterTarget({ kind, id, name })), `1d${inReach.length}`).total : 1;
   const target = inReach[Math.min(inReach.length, Math.max(1, pick)) - 1];
   keepPick(kind, id, { target: target.refId, round: encounter.round });
   return `${name} lashes out at ${target.name}, picked at random among the creatures in its reach: its action this turn is a melee attack on them.`;

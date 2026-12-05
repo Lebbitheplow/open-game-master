@@ -116,7 +116,7 @@ function finalChapter(ctx: SpendContext): Resolution {
   // ability (src/lib/roll-parts.ts).
   const skill = check.kind === "skill_check" ? rollSkill(check) : null;
   const ability = skill ? null : rollAbility(check);
-  const again = rollCharacterCheck(ctx.campaign, who, { ...(skill ? { skill } : ability ? { ability } : {}), ...(check.dc !== null ? { dc: check.dc } : {}) }, `${ctx.spend.name} reroll: ${check.detail}`);
+  const again = rollCharacterCheck(ctx.campaign, who, { ...(skill ? { skill } : ability ? { ability } : {}), ...(check.dc !== null ? { dc: check.dc } : {}) }, checkSaid("rerolled", { from: featureUsed(ctx.spend.name) }));
   return { result: { reroll: `${who.name}'s ${check.detail} is rolled again: ${again.total}${check.dc !== null ? ` vs DC ${check.dc}, ${again.total >= check.dc ? "a success" : "a failure"}` : ""}. The reroll stands.` } };
 }
 

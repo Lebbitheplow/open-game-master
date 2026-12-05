@@ -19,10 +19,10 @@ import { addConditionInstance, incapacitatedBy } from "@/lib/dm/condition-logic"
 import { tilesBetween, wallBetween } from "@/lib/dm/attack-spatial";
 import { hideRefusal } from "@/lib/dm/hide-traits";
 import { contestShift, rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { checkSaid, foeTarget } from "@/lib/roll-parts";
+import { checkSaid, foeTarget, ownDieParts, sheetTarget } from "@/lib/roll-parts";
 import { spendVanish, VANISH } from "@/lib/srd/genre-b-mystery";
 import { nemesisClaim } from "@/lib/dm/genre-b-mystery-dossier";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { grappleSpikeDamage } from "@/lib/dm/battlerager";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
@@ -266,7 +266,7 @@ export function contest(
   const rollContest = (die: { die: string; label: string } | undefined): { text: string; won: boolean } => {
     // About a grapple or a shove, for what is keyed to one (Juggernaut).
     const checked = rollCharacterCheck(campaign, sheet, { skill: "athletics", about: "grapple_shove", ...(nemesisClaim(campaign.id, sheet, enemy) ? { advantage: "advantage" as const } : {}) }, checkSaid(action === "grapple" ? "grapple" : "shove", { of: foeTarget(enemy), named: true }), turn);
-    const extra = die ? rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: ${die.label}`, `1${die.die.replace(/^1/, "")}`, null).total : 0;
+    const extra = die ? wordedCard(campaign, turn, sheet.id, "custom", ownDieParts(die.label, sheetTarget(sheet)), `1${die.die.replace(/^1/, "")}`, null).total : 0;
     const mine = extra ? { ...checked, total: checked.total + extra } : checked;
     if (die) {
       costs.superiorityDie = `${die.label}: +${extra} on the Athletics check (one Superiority Die)`;
