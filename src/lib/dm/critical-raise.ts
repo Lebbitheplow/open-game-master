@@ -9,13 +9,14 @@
 // reactions have since taken off it, come off the critical too. A swing that
 // kept no recipe (an older record, another kind of attacker) is not raised:
 // the caller says so and the damage stands.
+import { actionUsed, dieParts, dieSaid, namedAfter } from "@/lib/roll-parts";
 import { getEnemy } from "@/lib/db/encounters";
 import type { RollResult } from "@/lib/dice";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { blowByType, scaledParts } from "@/lib/dm/enemy-hit";
 import { carryCuts, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 
 const DICE = /^(\d+)d(\d+)$/i;
 const FLAT = /^\d+$/;
@@ -42,7 +43,7 @@ export function raiseToCritical(campaign: { id: string }, turn: DmTurn | null, r
   if (!extras.length) {
     return null;
   }
-  const extra = rollCard(campaign, turn, record.characterId, "damage", `${recipe.attack}: the critical's dice (${label})`, extras.join("").replace(/^\+/, ""), {
+  const extra = wordedCard(campaign, turn, record.characterId, "damage", namedAfter(dieParts(dieSaid("critical_dice", { from: actionUsed({ name: recipe.attack }) })), label), extras.join("").replace(/^\+/, ""), {
     kind: "enemy",
     id: enemy.id,
     name: enemy.displayName,

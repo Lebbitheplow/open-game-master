@@ -22,6 +22,7 @@
 // settleLastHit like every reaction that changes one (reaction-refund.ts).
 // Called from use_resource in src/lib/dm/mutations.ts; must not import it.
 
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 import { BEFORE_ROLL_COUNTERS } from "@/lib/dm/before-roll-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getDmTurn } from "@/lib/db/dm-turns";
@@ -32,7 +33,7 @@ import { computeSheetDerived } from "@/lib/srd";
 import { classLevelFor } from "@/lib/srd/multiclass";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { rollCard } from "@/lib/dm/roll-card";
+import { rollCard, wordedCard } from "@/lib/dm/roll-card";
 import { answerKey, answeredBy, cutBlow, freshLastHit, heaviestRaw, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
 import { settleLastHit } from "@/lib/dm/reaction-refund";
@@ -335,7 +336,7 @@ function huskBurst(campaign: Campaign, input: Input, level: number): Record<stri
   if (!caught.length) {
     return { burst: "No enemy is within 30 feet for the eruption to reach." };
   }
-  const total = Math.max(0, rollCard(campaign, turn, input.sheet.id, "damage", `${input.sheet.name}: Necrotic Husk`, `2d10+${level}`, { kind: "sheet", id: input.sheet.id, name: input.sheet.name }).total);
+  const total = Math.max(0, wordedCard(campaign, turn, input.sheet.id, "damage", dieParts(dieSaid("plain", { from: featureUsed("Necrotic Husk") }), sheetTarget(input.sheet)), `2d10+${level}`, { kind: "sheet", id: input.sheet.id, name: input.sheet.name }).total);
   const lines = caught.map((enemy) => {
     const applied = applyEnemyDamage(campaign, turn, encounter, enemy, total, input.sheets, input.sheetsById, "necrotic", { magical: true });
     return `${enemy.displayName}: ${total} necrotic${(applied as { dead?: boolean }).dead ? ", and it falls" : ""}`;

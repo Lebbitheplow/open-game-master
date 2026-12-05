@@ -11,6 +11,7 @@
 //     takes 10d10 psychic damage. Its return is a turn-end hook
 //     (src/lib/dm/turn-end.ts).
 
+import { featureParts, foeTarget, gearUsed } from "@/lib/roll-parts";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { catalogName } from "@/lib/srd/adventuring-gear";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
@@ -18,8 +19,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { settleEnemyIncapacitation } from "@/lib/dm/enemy-incapacitation";
 import { getActiveEncounter, patchEnemyConditions, type EncounterEnemy } from "@/lib/db/encounters";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { rollAgainst } from "@/lib/roll-labels";
-import { castersDamage } from "@/lib/dm/roll-card";
+import { castersWordedDamage } from "@/lib/dm/roll-card";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { rollExpression } from "@/lib/dice";
@@ -213,7 +213,7 @@ export function poisonOnHit(campaign: Campaign, sheetId: string, enemyId: string
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "damage",
-      detail: rollAgainst(label, enemy.displayName),
+      parts: featureParts(gearUsed(label), foeTarget(enemy)),
       result: outcome,
       attacker: { kind: "sheet", id: sheet.id, name: sheet.name },
       turn,
@@ -346,7 +346,7 @@ export function hurlReturn(campaign: Campaign, enemy: EncounterEnemy, meta: Cond
   const warlock = meta.source ? getSheetById(meta.source) : null;
   // The warlock's roll; the feature's own once their sheet has left the
   // table. Handed no turn: inside a GM call it joins the call's own.
-  const outcome = castersDamage(campaign, null, warlock, rollAgainst("Hurl Through Hell", enemy.displayName), "Hurl Through Hell", enemy.displayName, { dice: "10d10", type: "psychic" });
+  const outcome = castersWordedDamage(campaign, null, warlock, featureParts("Hurl Through Hell", foeTarget(enemy)), "Hurl Through Hell", { dice: "10d10", type: "psychic" });
   damageEnemy(campaign, enemy, outcome.total, "psychic");
   return `${enemy.displayName} returns from the lower planes, reeling from the horror, and takes ${outcome.total} psychic damage (Hurl Through Hell).`;
 }

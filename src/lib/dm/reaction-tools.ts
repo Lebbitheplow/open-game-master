@@ -14,6 +14,8 @@
 //     the map is resolved here as one attack with the reaction.
 // Split from action-tools.ts, which re-exports the handler.
 
+import { wordedCard } from "@/lib/dm/roll-card";
+import { featureParts, foeTarget } from "@/lib/roll-parts";
 import { heldAuthored, authoredReactionNamed, heldReaction } from "@/lib/srd/authored-effects";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { cuttingWordsImmunity } from "@/lib/dm/mt-srd-reach";
@@ -259,14 +261,14 @@ function throwBack(ctx: Ctx, record: LastHit, monkLevel: number): Record<string,
   const derived = computeSheetDerived(sheet);
   const bonus = derived.abilityMods.dex + derived.proficiencyBonus;
   const thrower: RollAttacker = { kind: "sheet", id: sheet.id, name: sheet.name };
-  const hitRoll = rollCard(campaign, ctx.turn, sheet.id, "attack", rollAgainst("Caught missile", enemy.displayName), tranceFloored(sheet, d20Expression(bonus, apart !== null && apart > 4 ? "disadvantage" : "none")), thrower);
+  const hitRoll = wordedCard(campaign, ctx.turn, sheet.id, "attack", featureParts("Caught missile", foeTarget(enemy)), tranceFloored(sheet, d20Expression(bonus, apart !== null && apart > 4 ? "disadvantage" : "none")), thrower);
   const ac = enemyAcWithEffects(campaign.id, enemy);
   const hit = hitRoll.crit !== "nat1" && (hitRoll.crit === "nat20" || hitRoll.total >= ac);
   if (!hit) {
     return { rolled: hitRoll.total, vsAc: ac, hit: false, ki: "1 ki spent" };
   }
   const faces = `1${martialArtsDie(monkLevel)}`;
-  const damage = rollCard(campaign, ctx.turn, sheet.id, "damage", rollAgainst("Caught missile", enemy.displayName), hitRoll.crit === "nat20" ? `${faces}+${faces}+${derived.abilityMods.dex}` : `${faces}+${derived.abilityMods.dex}`, thrower);
+  const damage = wordedCard(campaign, ctx.turn, sheet.id, "damage", featureParts("Caught missile", foeTarget(enemy)), hitRoll.crit === "nat20" ? `${faces}+${faces}+${derived.abilityMods.dex}` : `${faces}+${derived.abilityMods.dex}`, thrower);
   const applied = applyEnemyDamage(campaign, ctx.turn, encounter, enemy, Math.max(0, damage.total), ctx.sheets, ctx.sheetsById, record.type);
   publishEncounter(campaign.id);
   return { rolled: hitRoll.total, vsAc: ac, hit: true, damage: damage.total, ki: "1 ki spent", ...applied };

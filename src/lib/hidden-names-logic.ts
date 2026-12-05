@@ -84,6 +84,9 @@ const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
 // after other words ("hours of Serpent Venom"), and so does any that names
 // whose it is in front of it ("Goblin's ...").
 const DIE_SOURCE_LATER: ReadonlySet<unknown> = new Set(["hours_of"]);
+// And the ones whose source opens them though they name whose a thing is
+// after it ("Violent Attraction: Aria's hit").
+const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on"]);
 // One sentence of a roll nobody made opens with what it names (roll-words.ts
 // THROWN_WORDS `cast`: "Burning Hands, 3d6 fire"), so `from` keeps its
 // capital there; the other that names something says it after other words
@@ -101,7 +104,7 @@ const dieOwn = (field: string, key: string, inner: unknown) => (field === "die" 
 // `unkey`: what leaves a key that names a hidden creature out of `from`
 // (hideNames, below).
 function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown, unkey: (sent: unknown, kept: unknown) => unknown = (sent) => sent): Record<string, unknown> {
-  const opens = field === "thrown" ? THROWN_SOURCE_OPENS.has(save.say) : field === "die" ? !DIE_SOURCE_LATER.has(save.say) && !save.of : field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
+  const opens = field === "thrown" ? THROWN_SOURCE_OPENS.has(save.say) : field === "die" ? !DIE_SOURCE_LATER.has(save.say) && (!save.of || DIE_SOURCE_BEFORE_OWNER.has(save.say)) : field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,

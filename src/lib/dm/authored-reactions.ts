@@ -11,7 +11,8 @@
 // Before this every one of them fell to use_reaction's last branch: the
 // reaction was spent and the effect was "resolved from its own text".
 
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { wordedCard } from "@/lib/dm/roll-card";
+import { featureParts, featureUsed, foeTarget, saveSaid } from "@/lib/roll-parts";
 import { bothBonded, teleportBeside } from "@/lib/dm/protective-bond";
 import { SOUL_TRINKET, gainTrinket } from "@/lib/dm/mt-mr-trinkets";
 import { rollSurge } from "@/lib/dm/mt-fb-wild-surge";
@@ -911,7 +912,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       }
       const formula = resolveFormula(does.amount, held.level, modsOf(holder));
       const expression = wrath ? String(maximumOf(formula)) : formula;
-      let amount = rollCard(ctx.campaign, ctx.turn, holder.id, "damage", rollAgainst(reaction.name, enemy.displayName), expression, { kind: "sheet", id: holder.id, name: holder.name }).total;
+      let amount = wordedCard(ctx.campaign, ctx.turn, holder.id, "damage", featureParts(reaction.name, foeTarget(enemy)), expression, { kind: "sheet", id: holder.id, name: holder.name }).total;
       const out: Record<string, unknown> = { rolled: `${expression}: ${amount}`, ...(does.orType ? { type } : {}), ...(wrath ? { destructiveWrath: WRATH_NOTE } : {}) };
       if (does.save) {
         const dc = saveDc(holder, does.save.dcAbility);

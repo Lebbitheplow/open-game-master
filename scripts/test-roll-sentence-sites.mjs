@@ -126,6 +126,20 @@
 // its kind of harm are values handed in, never words written in the code.
 // One sentence of a die's is what it names and nothing else (DIE_WORDS
 // `plain`), so any sentence at all would fit in a name written there.
+// A feature's damage is said as an attack's is, by what builds one
+// (featureParts, featureOnParts: the feature and whom it strikes), or as a
+// die where its sentence is more than that (dieSaid, with the feature as
+// what it names). Its files are held as every moved family's are, and a
+// file that still holds another roll's sentence stays counted. What its
+// rolls store is held at run time by a suite of its own
+// (scripts/test-enforce-feature-damage-words.mjs). What this cannot see
+// there: a sentence written where a name goes, as words or as a template
+// (`featureParts("the wrath of the gods")`, a feature's or an action's name
+// in a die's `from`, the name namedAfter adds, a note typed after a
+// feature), since a feature is named in the code as often as by a row, a
+// name is put together from two there ("Ember's Infused Strikes"), and all
+// of these read alike; and parts written out by hand where a door takes
+// them. The engine suite holds what such a site would store.
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
@@ -236,7 +250,9 @@ const ITEM_NAMED_IN_CODE = new Set(["lib/dm/sword-wounding.ts"]);
 const NAMED_CHECKS = new Set(["lib/dm/scene-tools.ts"]);
 const namedChecks = [];
 // What a die may name (`dieSaid(id, { from })`): what one of these builds.
-const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed"]);
+// A feature's damage names the feature, or the creature's own action a hit
+// made into a critical rolls again (featureUsed, actionUsed).
+const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed", "featureUsed", "actionUsed"]);
 const diceByHand = [];
 // What a source's roll may name (`thrownSaid(id, dice, { from })`): what one
 // of these builds, from a value handed in.
@@ -585,7 +601,7 @@ for (const where of namedByHand) {
   problems.push(`${where}: namedUsed, trapUsed, gearUsed, diseaseUsed or itemUsed with words written in the code. It holds what a GM or the model named in words of their own, or the name a row gives; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
 }
 for (const where of diceByHand) {
-  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed or effectUsed builds from a row or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
+  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed, effectUsed, featureUsed or actionUsed builds from a row, a name or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
 }
 for (const where of new Set(thrownByHand)) {
   problems.push(`${where}: a roll nobody made said by hand. What a source threw is what thrownSaid builds (src/lib/roll-parts.ts): its sentence one of THROWN_WORDS by its id written at the call (src/lib/roll-words.ts), so the dictionaries can find it; dice written in the code written as dice are, and a kind of harm written there one of the thirteen, joined to nothing; what it names (\`from\`) what trapUsed or spellUsed builds from a value handed in; nothing spread into it. A spell with no caster at the table (castDamage, castersDamage, castersWordedDamage) is named by a value handed in, with its dice and its kind of harm held the same way. Whom it lands on is built from rows (sheetTarget, foeTarget, objectTarget), with no words written in the code, and its parts are made by its door alone (src/lib/dm/roll-card.ts).`);

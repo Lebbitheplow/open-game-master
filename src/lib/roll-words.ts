@@ -200,6 +200,17 @@ export const DICE_WORDS_VERSION = 9;
 // as it did before these moved.
 export const THROWN_WORDS_VERSION = 10;
 
+// The version of the words a die makes where it is said in a way the tenth
+// version did not have: one of the sentences added with a feature's damage
+// (FEATURE_DICE), which may also name whom the damage lands on (`targets`),
+// as no die before them did. A build that knows only the first ten shows such
+// a roll by its stored sentence ("Violent Attraction: Aria's hit on Goblin"),
+// where its own reader would say a die it does not know as what it names and
+// nothing else. A feature's damage that says nothing new ("Quivering Palm vs
+// Goblin", "Aria: Necrotic Husk") is still made in the version that has its
+// words: the first, or the ninth.
+export const FEATURE_DICE_VERSION = 11;
+
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
 // these (wordParts), so a card and its landed roll are worded from the same.
@@ -663,8 +674,38 @@ const WORLD_DICE = {
   treasure_times: "Treasure: gold ({dice} × {at})",
 } as const;
 
-export const DIE_WORDS = { ...WORLD_DICE } as const;
+// The sentences of a feature's damage where it is more than the feature and
+// whom it strikes ("Quivering Palm vs Goblin" needs none of them), which the
+// tenth version of the words did not have. `{source}` is the feature, shown
+// as written, or a creature's own action, said as its attack is; `{thing}`
+// and `{owner}` are the feature and a creature where a sentence says both
+// apart; `{target}` is whom the damage lands on, as a roll's targets are.
+const FEATURE_DICE = {
+  // A feature's damage on one creature, written with the feature in front.
+  onto: "{source}: {target}",
+  // What a feature adds to someone else's hit.
+  hit_harder: "{thing}: {owner}'s hit",
+  hit_harder_on: "{thing}: {owner}'s hit on {target}",
+  // The dice a hit made into a critical rolls again, by the attack; the
+  // feature that made it one follows as a note.
+  critical_dice: "{source}: the critical's dice",
+  // What a feature costs its own holder as it is used, and as it ends.
+  backlash: "{source} backlash",
+  ends: "{source} ends",
+  // A spirit whose turn ends inside a creature or an object.
+  ends_inside: "the turn ends inside {source}",
+  // A Grasping Arrow's brambles, as the creature they hold moves.
+  brambles_moving: "the Grasping Arrow's brambles as it moves",
+} as const;
+
+export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE } as const;
 export type RollDieId = keyof typeof DIE_WORDS;
+
+// Whether a die is said in a way the tenth version of the words did not
+// have, so it is made in the eleventh (src/lib/roll-parts.ts dieParts).
+export function isFeatureDie(die: { say: string }): boolean {
+  return Object.hasOwn(FEATURE_DICE, die.say);
+}
 
 // How a roll nobody at the table made is said (src/lib/roll-sources.ts: a
 // trap's, a fall's, a draught's, the effect of a spell with no caster, the
@@ -780,7 +821,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -966,7 +1007,8 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
-// The words of a die the world rolls: "Aria: hours of Pale Tincture". What it
+// The words of a die that is no save and no check: "Aria: hours of Pale
+// Tincture", "Counter-Intrusion: Goblin". What it
 // names is said as what forces a save is, and a kind of harm by its type
 // where it is one of the engine's thirteen (a note's word, under the notes'
 // context), else as it was written.
@@ -975,7 +1017,10 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string
   // what it names alone.
   const sentence = Object.hasOwn(DIE_WORDS, die.say) ? DIE_WORDS[die.say] : DIE_WORDS.plain;
   const type = die.type ? (isDamageNote(die.type) ? t(DAMAGE_NOTES[die.type], { context: NOTE_CONTEXT }) : die.type) : "";
-  const words = t(sentence, { source: sourceWords(t, die), at: die.at ?? "", dice: die.dice ?? "", type });
+  // Whom a feature's damage lands on, where its sentence names them: a
+  // roll's targets, as an area's creatures are.
+  const target = (parts.targets ?? []).map((one) => targetWords(t, one)).join(", ");
+  const words = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: die.of ? targetWords(t, die.of) : "", target, at: die.at ?? "", dice: die.dice ?? "", type });
   const who = rollerWords(t, die.who);
   return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }

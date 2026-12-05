@@ -13,7 +13,7 @@
 // spends nothing.
 //
 // Must not import mutations.ts.
-import { featureUsed, saveSaid } from "@/lib/roll-parts";
+import { featureParts, featureUsed, saveSaid } from "@/lib/roll-parts";
 import { fitsOneCone } from "@/lib/dm/cone-logic";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -26,7 +26,7 @@ import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { foesOfSheet, resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { swallowCoverBetween } from "@/lib/dm/swallow";
@@ -139,7 +139,7 @@ export function resolveCounterSave(campaign: Campaign, sheet: CharacterSheet, sp
   }
   const turn = aim.turnId ? getDmTurn(aim.turnId) : null;
   // One roll of the dice for every creature caught, as an area spell rolls.
-  const rolled = spec.dice ? rollCard(campaign, turn, sheet.id, "damage", spec.name, spec.dice, sheetAttacker(sheet)).total : 0;
+  const rolled = spec.dice ? wordedCard(campaign, turn, sheet.id, "damage", featureParts(spec.name), spec.dice, sheetAttacker(sheet)).total : 0;
   const lines: string[] = [];
   const saves: Array<{ target: string; save: number; dc: number; saved: boolean }> = [];
   for (const enemy of found) {
@@ -229,7 +229,7 @@ export function resolveCounterHit(
     }
   }
   const turn = aim.turnId ? getDmTurn(aim.turnId) : null;
-  const amount = rollCard(campaign, turn, sheet.id, "damage", spec.name, spec.dice, sheetAttacker(sheet)).total;
+  const amount = wordedCard(campaign, turn, sheet.id, "damage", featureParts(spec.name), spec.dice, sheetAttacker(sheet)).total;
   const live = getActiveEncounter(campaign.id) ?? encounter;
   if (turn) {
     const sheets = listSheets(campaign.id);
