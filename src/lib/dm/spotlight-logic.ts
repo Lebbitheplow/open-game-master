@@ -140,3 +140,35 @@ export function spotlightRehanded(floor: SpotlightFloor, sheet: Seat, before: st
     respondedUserIds: userIds.filter((user) => floor.characterIds.filter((id) => playerOf.get(id) === user).every((id) => answered.includes(id))),
   };
 }
+
+// The spotlight once a player has left the table (issue 997): it stops
+// naming them and their characters, so the table is not left waiting on
+// someone who is gone. `sheets` are the characters still at the table.
+// Null when it named nobody else: the caller lets the spotlight go.
+export function spotlightWithout(floor: SpotlightFloor, userId: string, goneIds: readonly string[], sheets: readonly Seat[]): SpotlightFloor | null {
+  if (!perCharacter(floor)) {
+    if (!floor.userIds.includes(userId)) {
+      return floor;
+    }
+    const userIds = floor.userIds.filter((id) => id !== userId);
+    return userIds.length ? { ...floor, userIds, respondedUserIds: floor.respondedUserIds.filter((id) => id !== userId) } : null;
+  }
+  const gone = new Set(goneIds);
+  if (!floor.characterIds.some((id) => gone.has(id))) {
+    return floor;
+  }
+  const characterIds = floor.characterIds.filter((id) => !gone.has(id));
+  if (!characterIds.length) {
+    return null;
+  }
+  const playerOf = new Map(sheets.map((entry) => [entry.id, seatUser(entry)]));
+  const answered = (floor.respondedCharacterIds ?? []).filter((id) => !gone.has(id));
+  const userIds = [...new Set(characterIds.flatMap((id) => playerOf.get(id) ?? []))];
+  return {
+    ...floor,
+    userIds,
+    characterIds,
+    respondedCharacterIds: answered,
+    respondedUserIds: userIds.filter((user) => characterIds.filter((id) => playerOf.get(id) === user).every((id) => answered.includes(id))),
+  };
+}

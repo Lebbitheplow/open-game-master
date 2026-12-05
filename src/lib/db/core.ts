@@ -1297,6 +1297,22 @@ function ensureSchema(db: SqliteDatabase) {
       PRIMARY KEY (session_id, user_id)
     );
 
+    -- Who left this table for good (issue 997): a player who left by
+    -- themselves (removed_by NULL) or was removed by whoever decides. The
+    -- row is what keeps their characters out of play: the sheets stay, and
+    -- every reader of the party skips them (src/lib/db/departures.ts).
+    -- Not a table the chapter rewind restores, so a rewind cannot undo a
+    -- removal. may_rejoin 0 shuts the invite code to that player until
+    -- whoever decides lets them back.
+    CREATE TABLE IF NOT EXISTS table_departures (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      left_at TEXT NOT NULL,
+      removed_by TEXT,
+      may_rejoin INTEGER NOT NULL DEFAULT 1,
+      PRIMARY KEY (campaign_id, user_id)
+    );
+
     -- The per-user inbox behind the notification bell. campaign_id is a
     -- click-through hint only; the row is the user's, not the campaign's.
     CREATE TABLE IF NOT EXISTS notifications (

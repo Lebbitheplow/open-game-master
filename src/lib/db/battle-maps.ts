@@ -680,6 +680,13 @@ export function removeTokenByRef(mapId: string, refId: string) {
   getDatabase().prepare(`DELETE FROM battle_tokens WHERE map_id = ? AND ref_id = ?`).run(mapId, refId);
 }
 
+// A character's token taken off every board of the table, the scene's as
+// well as the fight's: their player left for good (issue 997). How many went.
+export function removeTokensOfCharacter(campaignId: string, refId: string): number {
+  keepRowsWhere("battle_tokens", "campaign_id = ? AND ref_id = ?", [campaignId, refId]);
+  return getDatabase().prepare(`DELETE FROM battle_tokens WHERE campaign_id = ? AND ref_id = ?`).run(campaignId, refId).changes;
+}
+
 // New round: everyone's movement budget refills.
 export function resetRoundBudgets(mapId: string, round: number) {
   keepRowsWhere("battle_tokens", "map_id = ?", [mapId]);

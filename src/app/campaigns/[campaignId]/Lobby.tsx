@@ -8,7 +8,9 @@ import { ArrowLeft, Play } from "lucide-react";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
-import { transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
+import { decidesRemoval, leaveRefusal } from "@/lib/leave-table-logic";
+import { LeaveTableDialog, type LeaveTarget } from "@/app/campaigns/[campaignId]/LeaveTableDialog";
 import { roomCodeRefused } from "@/lib/shell-host";
 import { useShellShare } from "@/lib/use-shell-share";
 import { ScheduleSection } from "@/components/ScheduleSection";
@@ -86,6 +88,8 @@ export function Lobby({
   const t = useT();
   // The call records and announces a transcript only where it can be written.
   const transcribes = transcribesVoice(useCapabilities());
+  const leavesTable = hostOffers(useCapabilities(), "leaveTable");
+  const [leaving, setLeaving] = useState<LeaveTarget | null>(null);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [buildingCompanion, setBuildingCompanion] = useState(false);
@@ -535,6 +539,26 @@ export function Lobby({
               onAssignSeat={assignSeat}
               canMute={isLead || isOwner}
               onMute={muteMember}
+              meUserId={me.id}
+              // A player's own way out, and the rows whoever decides may
+              // remove. The player who started the table cannot go yet, so
+              // their row offers neither.
+              mayLeave={
+                leavesTable
+                  ? (userId) =>
+                      userId !== campaign.ownerUserId &&
+                      (userId === me.id
+                        ? true
+                        : decidesRemoval(seats, me.id) && !leaveRefusal({ seats, askedBy: me.id, target: userId, targetIsMember: true }))
+                  : undefined
+              }
+              onLeave={(userId) =>
+                setLeaving({
+                  userId,
+                  username: members.find((member) => member.userId === userId)?.username ?? "",
+                  heroes: sheets.filter((sheet) => sheet.userId === userId && !sheet.isCompanion).map((sheet) => sheet.name),
+                })
+              }
               showParty={!isSolo}
               showCompanions={showCompanions}
               partyCompanions={partyCompanions}
@@ -736,6 +760,9 @@ export function Lobby({
         />
       ) : null}
       </Suspense>
+      {leaving ? (
+        <LeaveTableDialog campaignId={campaign.id} seats={seats} meUserId={me.id} target={leaving} onClose={() => setLeaving(null)} />
+      ) : null}
     </Shell>
   );
 }

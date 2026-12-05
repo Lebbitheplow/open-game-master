@@ -20,11 +20,15 @@ export type HeroDoor = {
 // living heroes in play, one waiting on a bench left out as a fight leaves
 // it out. Empty in a lobby, which seats everyone at the table's start
 // whatever level a sheet waiting there was built at.
-function partyInPlay(campaign: Campaign): number[] {
+// `without` leaves one player's own heroes out: a player coming back to the
+// table is measured against the others (src/lib/dm/leave-table.ts).
+export function partyInPlay(campaign: Campaign, without = ""): number[] {
   if (campaign.status === "lobby") {
     return [];
   }
-  return fieldedSheets(campaign, listSheets(campaign.id)).filter(livingHero).map((sheet) => sheet.level);
+  return fieldedSheets(campaign, listSheets(campaign.id))
+    .filter((sheet) => livingHero(sheet) && sheet.userId !== without)
+    .map((sheet) => sheet.level);
 }
 
 // One answer for every door that seats a hero: the builder and the library

@@ -33,6 +33,8 @@ import { CompanionBuilderDialog } from "@/app/campaigns/[campaignId]/CompanionBu
 import { CompanionCommand } from "@/app/campaigns/[campaignId]/CompanionCommand";
 import { canLend, PlayedBy } from "@/app/campaigns/[campaignId]/PlayedBy";
 import { borrowerOf } from "@/lib/lent-character-logic";
+import { decidesRemoval, leaveRefusal } from "@/lib/leave-table-logic";
+import { LeaveTableDialog, type LeaveSeats, type LeaveTarget } from "@/app/campaigns/[campaignId]/LeaveTableDialog";
 import { CompanionPaintButton } from "@/app/campaigns/[campaignId]/CompanionPaintButton";
 import { CompanionKeepButton } from "@/app/campaigns/[campaignId]/CompanionKeepButton";
 import { CompanionBondLine, useRomanceBonds } from "@/app/campaigns/[campaignId]/CompanionBondLine";
@@ -257,6 +259,7 @@ export function PartyPanel({
   embedded = false,
   steersStory = false,
   lendSeats,
+  leaveSeats,
   leadUserId = "",
   canTransferLead = false,
   notes = [],
@@ -323,6 +326,10 @@ export function PartyPanel({
   // for a while (issue 997, PlayedBy), on a host that offers it. Absent:
   // the picker is not drawn.
   lendSeats?: ComponentProps<typeof PlayedBy>["seats"];
+  // The seats that say who may leave this table and who removes a player
+  // from it (issue 997, LeaveTableDialog), on a host that offers it. Absent:
+  // neither is offered and the Gone list shows no controls.
+  leaveSeats?: LeaveSeats;
   leadUserId?: string;
   canTransferLead?: boolean;
   notes?: Note[];
@@ -407,6 +414,17 @@ export function PartyPanel({
       setSwitching("");
     }
   }
+  // Who is being asked about on their way out, and a departed player's
+  // character open in Adjust from the Gone list.
+  const [leaving, setLeaving] = useState<LeaveTarget | null>(null);
+  const [goneSheet, setGoneSheet] = useState<CharacterSheet | null>(null);
+  const [goneEdits, setGoneEdits] = useState(0);
+  const decidesGone = Boolean(leaveSeats && decidesRemoval(leaveSeats, meUserId));
+  const leaveTargetFor = (userId: string): LeaveTarget => ({
+    userId,
+    username: members.find((member) => member.userId === userId)?.username ?? "",
+    heroes: sheets.filter((entry) => entry.userId === userId && !entry.isCompanion).map((entry) => entry.name),
+  });
   const editingSheet = sheets.find((sheet) => sheet.id === editingSheetId);
   const viewingSheet = sheets.find((sheet) => sheet.id === viewingSheetId);
   const croppingSheet = sheets.find((sheet) => sheet.id === croppingSheetId);
@@ -424,7 +442,7 @@ export function PartyPanel({
   // dialog owned by this panel is closed, body pointer-events must be back;
   // a stranded pointer-events:none makes the whole page unclickable.
   const anyDialogOpen = Boolean(
-    editingSheetId || viewingSheetId || croppingSheetId || notesSheetId || buildingCompanion,
+    editingSheetId || viewingSheetId || croppingSheetId || notesSheetId || buildingCompanion || leaving || goneSheet,
   );
   useEffect(() => {
     if (!anyDialogOpen && document.body.style.pointerEvents === "none") {
@@ -620,6 +638,24 @@ export function PartyPanel({
                 onLend={
                   campaignId && lendSeats && !sheet.isCompanion && !borrowerOf(sheet) && canLend(sheet, sheets, members, lendSeats, meUserId)
                     ? () => setLendingSheetId((open) => (open === sheet.id ? "" : sheet.id))
+                    : undefined
+                }
+                onLeave={campaignId && leaveSeats && mine && !sheet.isCompanion && meUserId !== leaveSeats.ownerUserId ? () => setLeaving(leaveTargetFor(meUserId)) : undefined}
+                onRemove={
+                  campaignId &&
+                  leaveSeats &&
+                  decidesGone &&
+                  !mine &&
+                  !sheet.isCompanion &&
+                  // Only where it can be done: not the player who started
+                  // the table, nor the seat that has to be handed on first.
+                  !leaveRefusal({
+                    seats: leaveSeats,
+                    askedBy: meUserId,
+                    target: sheet.userId,
+                    targetIsMember: members.some((member) => member.userId === sheet.userId),
+                  })
+                    ? () => setLeaving(leaveTargetFor(sheet.userId))
                     : undefined
                 }
                 canModerate={!mine && !sheet.isCompanion}
@@ -944,7 +980,16 @@ export function PartyPanel({
 
       {/* Who left the party (issue 503): a departing card dims and files
           under Gone. */}
-      {campaignId ? <PartyGone campaignId={campaignId} departing={departing} refreshKey={goneRefreshKey} worldPack={worldPack} /> : null}
+      {campaignId ? (
+        <PartyGone
+          campaignId={campaignId}
+          departing={departing}
+          refreshKey={goneRefreshKey + goneEdits}
+          worldPack={worldPack}
+          decides={decidesGone}
+          onAdjust={setGoneSheet}
+        />
+      ) : null}
 
       {campaignId && companionsAvailable && steersStory ? (
         <div className="reveal space-y-1.5">
@@ -999,6 +1044,22 @@ export function PartyPanel({
           sheet={editingSheet}
           onClose={() => setEditingSheetId("")}
         />
+      ) : null}
+
+      {goneSheet ? (
+        <LeadEditDialog
+          campaignId={goneSheet.campaignId}
+          sheet={goneSheet}
+          onClose={() => {
+            // The row carries the sheet as it was read: read it again.
+            setGoneSheet(null);
+            setGoneEdits((count) => count + 1);
+          }}
+        />
+      ) : null}
+
+      {leaving && leaveSeats ? (
+        <LeaveTableDialog campaignId={campaignId} seats={leaveSeats} meUserId={meUserId} target={leaving} onClose={() => setLeaving(null)} />
       ) : null}
 
       {viewingSheet ? (

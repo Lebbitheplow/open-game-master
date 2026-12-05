@@ -921,6 +921,15 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           next.members = upsertBy(state.members, member, (entry) => entry.userId);
           return next;
         }
+        // A player left the table or was removed (issue 997), or a removed
+        // one may use the invite code again (mayRejoin): the Gone list reads
+        // itself again either way. Their cards go with sheet_deleted.
+        case "member_left":
+          if (!payload.mayRejoin) {
+            next.members = state.members.filter((member) => member.userId !== payload.userId);
+          }
+          next.relationshipsVersion = state.relationshipsVersion + 1;
+          return next;
         case "member_updated": {
           const member = payload.member as CampaignMember | undefined;
           if (member) {
@@ -1205,6 +1214,7 @@ const PERSISTED_EVENTS = [
   "roll_result",
   "roll_pending",
   "member_joined",
+  "member_left",
   "member_ready",
   "member_updated",
   "sheet_updated",

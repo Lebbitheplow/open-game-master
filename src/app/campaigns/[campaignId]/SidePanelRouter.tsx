@@ -98,6 +98,8 @@ export type SidePanelRouterProps = {
   // The party is coordinating a plan (issue 254).
   coordinating?: boolean;
   leadUserId: string;
+  // The player who started the table, for who may leave it (issue 997).
+  ownerUserId?: string;
   canTransferLead: boolean;
   spotlightUserIds: string[];
   // Who has the campaign open in a live tab (presence ephemeral), for the
@@ -215,6 +217,7 @@ export function SidePanelRouter({
   steersStory,
   isLead,
   leadUserId,
+  ownerUserId = "",
   canTransferLead,
   spotlightUserIds,
   onlineUserIds,
@@ -337,6 +340,17 @@ export function SidePanelRouter({
   const lendSeats = useMemo(
     () => (lendsCharacters ? { dmMode: seatMode, humanDmUserId: seatGm, assistantDmUserId: seatCoGm, leadUserId } : undefined),
     [lendsCharacters, seatMode, seatGm, seatCoGm, leadUserId],
+  );
+  // Who may leave this table and who removes a player from it (issue 997),
+  // on a host that takes it. The player who started the table is among the
+  // seats: they are the one who cannot go yet.
+  const leavesTable = hostOffers(useCapabilities(), "leaveTable");
+  const leaveSeats = useMemo(
+    () =>
+      leavesTable && ownerUserId
+        ? { ownerUserId, dmMode: seatMode, humanDmUserId: seatGm, assistantDmUserId: seatCoGm, leadUserId }
+        : undefined,
+    [leavesTable, ownerUserId, seatMode, seatGm, seatCoGm, leadUserId],
   );
 
   // Theatre inserts (docs/vtt-parity-implementation-plan.md 8.3): the
@@ -483,6 +497,7 @@ export function SidePanelRouter({
                 onlineUserIds={onlineUserIds}
                 steersStory={steersStory}
                 lendSeats={lendSeats}
+                leaveSeats={leaveSeats}
                 leadUserId={leadUserId}
                 canTransferLead={canTransferLead}
                 notes={notes}

@@ -274,3 +274,11 @@ export function nextScheduledSessions(campaignIds: string[], now = Date.now()): 
 export function nextScheduledSession(campaignId: string, now = Date.now()): NextSession | null {
   return nextScheduledSessions([campaignId], now).get(campaignId) ?? null;
 }
+
+// A member who left the table (issue 997) answers for no session of it: a
+// "coming" left behind would count them in for a night they will not see.
+export function forgetRsvps(campaignId: string, userId: string): number {
+  return getDatabase()
+    .prepare(`DELETE FROM session_rsvps WHERE user_id = ? AND session_id IN (SELECT id FROM scheduled_sessions WHERE campaign_id = ?)`)
+    .run(userId, campaignId).changes;
+}

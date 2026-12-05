@@ -1,3 +1,4 @@
+import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { correctionsField } from "@/lib/correction-reasons";
 import { getCampaignById, releaseStaleFightFloor, type Campaign } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
@@ -144,6 +145,14 @@ export function runTurnRevert(
     if (takenBack) {
       // `reverted`: the event log stops offering what the turn kept.
       publishPersisted(campaignId, "turn_changed", { reverted: turnId });
+    }
+    // A turn taken back puts its rows where the turn found them, and a
+    // player may have left the table since (issue 997): their character
+    // would stand in the fight's order again, holding a turn nobody takes.
+    // The same sweep a chapter rewind runs; it writes nothing when nobody
+    // has left.
+    if (takenBack) {
+      sweepAwayFromRestored(campaignId);
     }
     // A sheet whose hit points came back with its row, its death-save track
     // left from another turn, ends the dying it no longer has (issue 968,
