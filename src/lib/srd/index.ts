@@ -48,7 +48,7 @@ export const SRD_SKILLS = skillsJson.skills as SrdSkill[];
 // field); a name the locale does not carry stays English.
 const SKILL_NAMES_DE = new Map(Object.entries({
   acrobatics: "Akrobatik",
-  "animal handling": "Mit Tieren umgehen",
+  animal_handling: "Mit Tieren umgehen",
   arcana: "Arkane Kunde",
   athletics: "Athletik",
   deception: "Täuschen",
@@ -62,7 +62,7 @@ const SKILL_NAMES_DE = new Map(Object.entries({
   performance: "Auftreten",
   persuasion: "Überzeugen",
   religion: "Religion",
-  "sleight of hand": "Fingerfertigkeit",
+  sleight_of_hand: "Fingerfertigkeit",
   stealth: "Heimlichkeit",
   survival: "Überlebenskunst",
 }));
@@ -72,7 +72,7 @@ export function skillLabel(skillId: string, locale: "en" | "fr" | "es" | "de"): 
   if (!skill) {
     return skillId;
   }
-  if (locale === "de") return SKILL_NAMES_DE.get(skill.name.toLowerCase()) ?? skill.name;
+  if (locale === "de") return SKILL_NAMES_DE.get(skill.id) ?? skill.name;
   return locale === "fr" && skill.fr ? skill.fr : skill.name;
 }
 export const SRD_CLASSES = classesJson.classes as SrdClass[];
