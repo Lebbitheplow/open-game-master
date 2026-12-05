@@ -15,6 +15,7 @@ import {
 } from "@/app/campaigns/[campaignId]/useVoicePrefs";
 import {
   MIC_GAIN_MAX,
+  openMic,
   registerOutput,
   releaseOutput,
   supportsOutputSelection,
@@ -160,9 +161,9 @@ function useMicMeter(deviceId: string, gain: number) {
     stopRef.current?.();
     stopRef.current = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: deviceId ? { deviceId: { ideal: deviceId } } : true,
-      });
+      // Opened as dictation and the call open it, so the bar shows the
+      // microphone they would use.
+      const { stream } = await openMic(deviceId);
       const context = new AudioContext();
       const analyser = context.createAnalyser();
       analyser.fftSize = 512;
