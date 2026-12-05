@@ -258,6 +258,59 @@ try {
     assert.equal(world.sheet(id).concentratingOn, "Detect Magic", "the requested ritual was cast");
   });
 
+  await test("A utility ritual sent as a self buff spends time but no slot, even with no slots left.", async () => {
+    const current = world.sheet(id).spellcasting;
+    const spell = "Detect Magic";
+    const selfRitual = () => call("cast_buff", { characterId: id, spell, ritual: true, targetCharacterIds: [id] });
+    world.patch(id, { spellcasting: { ...current, slots: { 1: { max: 2, used: 2 } } }, concentratingOn: null });
+    try {
+      const start = now();
+      const rolls = listRecentRolls(world.campaignId, 100).length;
+      model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan erklärt beide Möglichkeiten und wartet." })]);
+      await model.turn(world, "Hey Rowan, kannst du Detect Magic?", hero.id, hero.userId);
+      assert.equal(now(), start, "a question does not cast a ritual");
+      assert.equal(world.sheet(id).concentratingOn ?? null, null);
+      assert.match(model.requests.flatMap((request) => request.messages).filter((m) => m.role === "tool").map((m) => m.content).join(" "), /asked about capability, not for a cast/);
+      assert.equal(listRecentRolls(world.campaignId, 100).length, rolls);
+
+      model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan wirkt das Ritual und schaut sich im Vorraum um." })]);
+      await model.turn(world, "Ja, Rowan, bitte wirke Detect Magic als Ritual. Hier haben wir genug Zeit.", hero.id, hero.userId);
+      assert.equal(now() - start, 10, "the wrongly routed but legal ritual should resolve through the cast guard");
+      assert.equal(used(), 2, "no slot was spent");
+      assert.equal(world.sheet(id).concentratingOn, spell);
+    } finally {
+      world.patch(id, { spellcasting: current });
+    }
+  });
+
+  await test("A different self ritual uses the same path but an invalid target is never auto-cast.", async () => {
+    const caster = world.sheet(clericId);
+    const spell = "Detect Poison and Disease";
+    world.patch(caster.id, {
+      spellcasting: { ...caster.spellcasting, prepared: [...caster.spellcasting.prepared, spell] },
+      equipment: [...caster.equipment, { name: "Component Pouch", qty: 1 }],
+      concentratingOn: null,
+    });
+    try {
+      const start = now();
+      const castAt = (target) => call("cast_buff", {
+        characterId: caster.id, spell, ritual: true, targetCharacterIds: [target],
+      });
+      model.script([reply({ calls: [castAt(hero.id)] }), reply({ text: "Ash hält inne und korrigiert das Ziel." })]);
+      await model.turn(world, "Ash, bitte wirke Detect Poison and Disease.", hero.id, hero.userId);
+      assert.equal(now(), start, "the wrongly targeted call must not cast");
+      assert.equal(world.sheet(caster.id).concentratingOn ?? null, null);
+
+      model.script([reply({ calls: [castAt(caster.id)] }), reply({ text: "Ash vollendet das Ritual am Proviant." })]);
+      await model.turn(world, "Ash, bitte wirke das Ritual jetzt auf dich selbst.", hero.id, hero.userId);
+      assert.equal(now() - start, 10);
+      assert.equal(world.sheet(caster.id).spellcasting.slots[1].used, caster.spellcasting.slots[1].used);
+      assert.equal(world.sheet(caster.id).concentratingOn, spell);
+    } finally {
+      world.patch(caster.id, { spellcasting: caster.spellcasting, equipment: caster.equipment, concentratingOn: caster.concentratingOn ?? null });
+    }
+  });
+
   await test("With time pressure, a go-ahead permits a faster slot cast.", async () => {
     const before = used();
     const start = now();
