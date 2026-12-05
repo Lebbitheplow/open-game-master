@@ -32,7 +32,8 @@ import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { attackNamed } from "@/lib/dm/enemy-profile";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { recordTrigger } from "@/lib/dm/last-save";
-import { enemyAttacker, rollCard } from "@/lib/dm/roll-card";
+import { enemyAttacker, rollCard, wordedCard } from "@/lib/dm/roll-card";
+import { actionUsed, dieParts, dieSaid, foeTarget, tokenTarget } from "@/lib/roll-parts";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import type { Ability, CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
@@ -383,7 +384,7 @@ export function enemyStrikesEcho(
     return { error: `${enemy.displayName} has no attack on its block to make at ${echo.name}.`, retry: true };
   }
   const ac = 14 + proficiency(knight);
-  const rolled = rollCard(campaign, turn, null, "attack", `${enemy.displayName}: ${attack.name} at ${echo.name} (AC ${ac})`, `1d20${attack.toHit >= 0 ? "+" : ""}${attack.toHit}`, enemyAttacker(enemy));
+  const rolled = wordedCard(campaign, turn, null, "attack", dieParts(dieSaid("at_ac", { from: actionUsed(attack), at: ac }), foeTarget(enemy), [tokenTarget(echo)]), `1d20${attack.toHit >= 0 ? "+" : ""}${attack.toHit}`, enemyAttacker(enemy));
   const natural = rolled.terms.find((term) => term.kind === "dice")?.dice?.[0]?.value ?? 0;
   const hit = natural === 20 || (natural !== 1 && rolled.total >= ac);
   const live = getActiveEncounter(campaign.id) ?? encounter;

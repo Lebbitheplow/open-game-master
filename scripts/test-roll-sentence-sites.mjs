@@ -140,6 +140,12 @@
 // name is put together from two there ("Ember's Infused Strikes"), and all
 // of these read alike; and parts written out by hand where a door takes
 // them. The engine suite holds what such a site would store.
+// An attack a feature turns onto another creature is said as the creature's
+// own attack is, with the feature after it (actionParts, namedAfter); one a
+// feature has rolled again, and a creature's attack at an echo or a body,
+// are a die's sentences (rolledAgainParts, dieSaid), with the attack as what
+// they name. A suite of their own holds what they store
+// (scripts/test-enforce-turned-attack-words.mjs).
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
@@ -252,7 +258,9 @@ const namedChecks = [];
 // What a die may name (`dieSaid(id, { from })`): what one of these builds.
 // A feature's damage names the feature, or the creature's own action a hit
 // made into a critical rolls again (featureUsed, actionUsed).
-const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed", "featureUsed", "actionUsed"]);
+// An attack a feature has rolled again names the attack its hit's record
+// kept (recordedUsed).
+const DIE_NAMES = new Set(["gearUsed", "itemUsed", "diseaseUsed", "effectUsed", "featureUsed", "actionUsed", "recordedUsed"]);
 const diceByHand = [];
 // What a source's roll may name (`thrownSaid(id, dice, { from })`): what one
 // of these builds, from a value handed in.
@@ -410,7 +418,10 @@ function sentencesIn(file, text, key) {
       for (const property of node.arguments[1].properties) {
         const value = ts.isPropertyAssignment(property) ? property.initializer : null;
         const field = named(property);
-        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && DIE_NAMES.has(value.expression.text);
+        // recordedUsed shows a character's or a trap's attack as written, so
+        // what it is handed is a value read from a record, never words
+        // written in the code.
+        const built = value && ts.isCallExpression(value) && ts.isIdentifier(value.expression) && DIE_NAMES.has(value.expression.text) && !(value.expression.text === "recordedUsed" && value.arguments.some(literalWords));
         if ((field === "from" && !built) || ((field === "dice" || field === "type") && value && literalWords(value))) {
           diceByHand.push(`${key}:${source.getLineAndCharacterOfPosition(property.getStart()).line + 1}`);
         }
@@ -601,7 +612,7 @@ for (const where of namedByHand) {
   problems.push(`${where}: namedUsed, trapUsed, gearUsed, diseaseUsed or itemUsed with words written in the code. It holds what a GM or the model named in words of their own, or the name a row gives; the engine's own name for something is one of its own by its id (src/lib/roll-words.ts ROLL_EFFECTS), and a phrase of a save's sentence is the sentence's (SAVE_WORDS), so the dictionaries can find them.`);
 }
 for (const where of diceByHand) {
-  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed, effectUsed, featureUsed or actionUsed builds from a row, a name or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
+  problems.push(`${where}: a die said by hand. What it names (\`from\`) is what gearUsed, itemUsed, diseaseUsed, effectUsed, featureUsed, actionUsed or recordedUsed builds from a row, a name or one of the engine's ids, its dice and its kind of harm are values handed in, and its parts are what dieSaid builds (src/lib/roll-parts.ts): a sentence of the engine's own is one of DIE_WORDS by its id (src/lib/roll-words.ts), so the dictionaries can find it.`);
 }
 for (const where of new Set(thrownByHand)) {
   problems.push(`${where}: a roll nobody made said by hand. What a source threw is what thrownSaid builds (src/lib/roll-parts.ts): its sentence one of THROWN_WORDS by its id written at the call (src/lib/roll-words.ts), so the dictionaries can find it; dice written in the code written as dice are, and a kind of harm written there one of the thirteen, joined to nothing; what it names (\`from\`) what trapUsed or spellUsed builds from a value handed in; nothing spread into it. A spell with no caster at the table (castDamage, castersDamage, castersWordedDamage) is named by a value handed in, with its dice and its kind of harm held the same way. Whom it lands on is built from rows (sheetTarget, foeTarget, objectTarget), with no words written in the code, and its parts are made by its door alone (src/lib/dm/roll-card.ts).`);

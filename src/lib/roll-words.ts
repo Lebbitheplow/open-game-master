@@ -53,7 +53,8 @@
 //                   as a save's are;
 //   any other die   as a sentence of the engine's own too (DIE_WORDS), by its
 //                   id: a duration, what a poison or a disease deals as time
-//                   passes, an item's charges. What it names (a poison, an
+//                   passes, an item's charges, a feature's damage, an
+//                   attack rolled again. What it names (a poison, an
 //                   item, a disease) and the creatures it names are said as
 //                   a save's are, and a kind of harm by its type;
 //   a roll nobody   as a sentence of the engine's own too (THROWN_WORDS), by
@@ -210,6 +211,14 @@ export const THROWN_WORDS_VERSION = 10;
 // Goblin", "Aria: Necrotic Husk") is still made in the version that has its
 // words: the first, or the ninth.
 export const FEATURE_DICE_VERSION = 11;
+
+// The version of the words a die makes where it is one of the sentences
+// added with the attacks a feature turns or rolls again (TURNED_DICE): an
+// attack rolled again, whose target follows its sentence as an attack's
+// does (`aim`), and a creature's attack at something that is no creature.
+// A build that knows only the first eleven shows such a roll by its stored
+// sentence ("Bite again, at disadvantage (Protection) vs Aria").
+export const TURNED_DICE_VERSION = 12;
 
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
@@ -698,13 +707,37 @@ const FEATURE_DICE = {
   brambles_moving: "the Grasping Arrow's brambles as it moves",
 } as const;
 
-export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE } as const;
+// The sentences of an attack a feature turns or has rolled again, and of a
+// creature's attack at something that is no creature (a knight's echo, the
+// body a projected spirit left), which the eleventh version of the words did
+// not have. `{source}` is the attack: a creature's own action, said as its
+// attack is, or a weapon as it was named. `{target}` is what it is made at,
+// and `{at}` the Armor Class it must meet.
+const TURNED_DICE = {
+  // The d20 of an attack rolled again; the feature that had it rolled
+  // follows as a note, and whom it is against after that.
+  again: "{source} again",
+  again_disadvantage: "{source} again, at disadvantage",
+  // A creature's attack at an echo or a body, and what its hit deals.
+  at_ac: "{source} at {target} (AC {at})",
+  at_ac_unconscious: "{source} at {target} (AC {at}, unconscious: advantage)",
+  at: "{source} at {target}",
+  at_critical: "{source} at {target} (critical)",
+} as const;
+
+export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE, ...TURNED_DICE } as const;
 export type RollDieId = keyof typeof DIE_WORDS;
 
 // Whether a die is said in a way the tenth version of the words did not
 // have, so it is made in the eleventh (src/lib/roll-parts.ts dieParts).
 export function isFeatureDie(die: { say: string }): boolean {
   return Object.hasOwn(FEATURE_DICE, die.say);
+}
+
+// Whether it is said in a way the eleventh did not have either, so it is
+// made in the twelfth.
+export function isTurnedDie(die: { say: string }): boolean {
+  return Object.hasOwn(TURNED_DICE, die.say);
 }
 
 // How a roll nobody at the table made is said (src/lib/roll-sources.ts: a
@@ -821,7 +854,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION || parts?.worded === TURNED_DICE_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -1022,7 +1055,11 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string
   const target = (parts.targets ?? []).map((one) => targetWords(t, one)).join(", ");
   const words = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: die.of ? targetWords(t, die.of) : "", target, at: die.at ?? "", dice: die.dice ?? "", type });
   const who = rollerWords(t, die.who);
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+  // A die's sentence names its targets itself. One with `aim` (an attack
+  // rolled again) names them after its sentence and its notes instead,
+  // joined as an attack's target is.
+  const against = parts.aim && target ? `${t(parts.aim, { context: AIM_CONTEXT })} ${target}` : "";
+  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
 }
 
 // The words of a roll its source made: "30 ft, 3d6 bludgeoning on Aria",

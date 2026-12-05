@@ -62,7 +62,7 @@ const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { DISEASES, POISONS } = await import("../src/lib/srd/afflictions.ts");
 const { SAVE_AGAINST } = await import("../src/lib/dm/roll-about.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, isFeatureDie, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, isFeatureDie, isTurnedDie, TURNED_DICE_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -285,7 +285,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: FEATURE_DICE_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: TURNED_DICE_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1314,7 +1314,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1582,7 +1582,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1880,7 +1880,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2318,10 +2318,10 @@ test("a feature's save that says nothing new is still the third version of the w
   assert.equal(isFeatureCheck({ say: "toString" }), false);
   // A build that does not know the seventh version shows the stored sentence.
   const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
-  assert.equal(makesWords({ ...tendrils, worded: FEATURE_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: FEATURE_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  assert.equal(makesWords({ ...tendrils, worded: TURNED_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: TURNED_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
   const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
 });
 
 test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
@@ -2936,12 +2936,12 @@ test("a save the world asks for that says nothing new is still the third version
   assert.equal(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), "Aria: CON save against the cold");
   assert.notEqual(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), worldSite("hazard-tools.ts, the cold, hour by hour")[1]);
   // A build that does not know a version shows the stored sentence.
-  assert.equal(makesWords({ ...cold, worded: FEATURE_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...cold, worded: TURNED_DICE_VERSION + 1 }), false);
   const rested = worldSite("lifestyle.ts, recuperating")[2];
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
   const haggle = worldSite("shop-tools.ts, a haggle by persuasion")[2];
-  assert.equal(makesWords({ ...haggle, worded: FEATURE_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
+  assert.equal(makesWords({ ...haggle, worded: TURNED_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
 });
 
 test("an item is keyed by the content row its carried line is, and put into French by that row where it is carried under the row's own name", () => {
@@ -3856,7 +3856,7 @@ const DICE_SITES = [
 const diceSite = (site) => DICE_SITES.find(([name]) => name === site);
 // The sentences of the world's dice: a feature's damage added its own after
 // them, held with its rows further down.
-const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }));
+const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }) && !isTurnedDie({ say: id }));
 const CUSTOM = "Roll";
 
 test("each die the world rolls stores the sentence its site wrote by hand before, word for word", () => {
@@ -3935,8 +3935,8 @@ test("a die the world rolls is the ninth version of the words, which no earlier 
   // A build that does not know the version shows the roll by its stored
   // sentence, in English, as it showed it before the dice moved.
   const hours = diceSite("affliction-poisons.ts, the hours a poison lasts");
-  assert.equal(makesWords({ ...hours[2], worded: FEATURE_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
+  assert.equal(makesWords({ ...hours[2], worded: TURNED_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what it names alone, and a die that names nothing as nothing.
   assert.equal(rollWords(en, { die: { say: "a_later_one", from: gearUsed("Torpor"), who: ARIA_STRUCK }, worded: DICE_WORDS_VERSION }), "Aria: Torpor");
@@ -4330,10 +4330,10 @@ test("a roll nobody made is the tenth version of the words, which no earlier rea
   // (roll-labels.ts localizeDetail), with its source in front in the
   // reader's language.
   const fall = sourcedSite("hazard-tools.ts, a character's fall");
-  assert.equal(makesWords({ ...fall[2], worded: FEATURE_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...fall[2], worded: TURNED_DICE_VERSION + 1 }), false);
   assert.equal(fall[1], "20 ft, 2d6 bludgeoning on Aria");
-  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
-  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: FEATURE_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
+  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
+  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: TURNED_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what was thrown and on whom.
   assert.equal(rollWords(en, { thrown: { say: "a_later_one", dice: "3d6", type: "fire", at: 4 }, targets: [ARIA_STRUCK], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6 fire on Aria");
@@ -4745,7 +4745,7 @@ test("a feature's damage said as an attack's is the first version of the words, 
   // A build that does not know the eleventh version shows such a roll by its
   // stored sentence, in English, as it showed it before the dice moved.
   const backlash = damageSite("genre-b-spell-hits.ts, Overcharge's backlash");
-  const later = { ...backlash[2], worded: FEATURE_DICE_VERSION + 1 };
+  const later = { ...backlash[2], worded: TURNED_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollCardLabel(fr, { kind: "damage", detail: backlash[1], attacker: null, parts: later }, "Aria"), `Aria · ${translate("fr", DAMAGE)} (${backlash[1]})`);
   // A die of the ninth version said with one of these ids (no site writes
@@ -4868,6 +4868,170 @@ test("a creature kept from the table that a feature's damage names is \"someone 
   const named = sent(dieParts(dieSaid("brambles_moving"), GOBLIN_SAVES), ["Grasping Arrow", "Brambles", "Arrow"], other);
   assert.equal(named.detail, "Goblin: the Grasping Arrow's brambles as it moves");
   assert.equal(sent(dieParts(dieSaid("ends", { from: featureUsed("Full Throttle") })), ["Ends"], other).detail, "Full Throttle ends");
+});
+
+// The attacks a feature turns or rolls again (issue #1064, step 2, the fifth
+// family's sixth part).
+//
+// A creature's missed attack turned onto another creature deals its damage
+// there: the creature's own attack, with the feature after it. An attack's
+// d20 a feature has rolled again, and a creature's attack at something that
+// is no creature (a knight's echo, the body a projected spirit left), are a
+// die's sentences (roll-words.ts DIE_WORDS), the twelfth version. This holds
+// the English word for word, what a French, a Spanish and a German table
+// read, the version of each, and a hidden creature.
+
+const { recordedUsed, rolledAgainParts } = await import("../src/lib/roll-parts.ts");
+const BITE = { name: "Bite" };
+const TIDE = "Stand Against the Tide";
+const ECHO = tokenTarget({ kind: "prop", refId: "echo:aria", name: "Aria's echo" });
+const BODY = tokenTarget({ kind: "prop", refId: "body:aria", name: "Aria's body" });
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, and the parts it hands its door now.
+const TURNED_SITES = [
+  ["srd-reactions.ts, a missed attack turned, its d20", rollAgainst(`${BITE.name} again (${TIDE})`, "Wolf"), rolledAgainParts(dieSaid("again", { from: actionUsed(BITE) }), TIDE, WOLF_OWNS)],
+  ["srd-reactions.ts, a missed attack turned, its damage", rollAgainst(`${BITE.name} (${TIDE})`, "Wolf"), namedAfter(actionParts(BITE, WOLF_OWNS), TIDE)],
+  ["authored-reactions-more.ts, a miss turned onto another creature", rollAgainst(`${BITE.name} (${"Misdirection"})`, "Wolf"), namedAfter(actionParts(BITE, WOLF_OWNS), "Misdirection")],
+  ["ar-ws-charm-miss.ts, a miss turned onto a creature", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Wolf"), namedAfter(actionParts(BITE, hitterTarget({ kind: "enemy", id: WOLF.id, name: "Wolf" })), "Beguiling Defenses")],
+  ["ar-ws-charm-miss.ts, a miss turned onto a character", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Aria"), namedAfter(actionParts(BITE, hitterTarget({ kind: "sheet", id: "aria", name: "Aria" })), "Beguiling Defenses")],
+  ["reaction-tools.ts, Protection has a creature's attack rolled again", rollAgainst(`${"Bite"} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Protection", ARIA_STRUCK)],
+  ["authored-reactions.ts, a feature has a hit rolled again at disadvantage", rollAgainst(`${"Bite"} again, at disadvantage (${"Shadowy Dodge"})`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Shadowy Dodge", ARIA_STRUCK)],
+  ["authored-reactions.ts, a reaction has a hit rolled again", rollAgainst(`${"Bite"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Restore Balance", ARIA_STRUCK)],
+  ["authored-reactions.ts, a character's hit rolled again", rollAgainst(`${"Longsword"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed({ kind: "sheet" }, "Longsword") }), "Restore Balance", ARIA_STRUCK)],
+  ["reaction-tools.ts, a trap's hit rolled again", rollAgainst(`${SCYTHE} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "hazard" }, SCYTHE) }), "Protection", ARIA_STRUCK)],
+  ["mt-fb-echo.ts, a creature's attack at an echo", `${"Goblin"}: ${BITE.name} at ${"Aria's echo"} (AC ${16})`, dieParts(dieSaid("at_ac", { from: actionUsed(BITE), at: 16 }), GOBLIN_SAVES, [ECHO])],
+  ["spirit-projection.ts, a creature's attack at a spirit's body", `${"Goblin"}: ${BITE.name} at ${"Aria's body"} (AC ${14}, unconscious: advantage)`, dieParts(dieSaid("at_ac_unconscious", { from: actionUsed(BITE), at: 14 }), GOBLIN_SAVES, [BODY])],
+  ["spirit-projection.ts, what its hit deals", `${"Goblin"}: ${BITE.name} at ${"Aria's body"}`, dieParts(dieSaid("at", { from: actionUsed(BITE) }), GOBLIN_SAVES, [BODY])],
+  ["spirit-projection.ts, what its critical hit deals", `${"Goblin"}: ${BITE.name} at ${"Aria's body"} (critical)`, dieParts(dieSaid("at_critical", { from: actionUsed(BITE) }), GOBLIN_SAVES, [BODY])],
+];
+const turnedSite = (site) => TURNED_SITES.find(([name]) => name === site);
+
+test("an attack a feature turns or rolls again stores the sentence its site wrote by hand before, word for word", () => {
+  assert.equal(new Set(TURNED_SITES.map(([site]) => site)).size, TURNED_SITES.length);
+  for (const [site, before, parts] of TURNED_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    const kind = /damage|deals/.test(site) || site.includes("turned onto") ? "damage" : "attack";
+    const roll = { kind, detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+});
+
+test("a turned attack's damage is the second version of the words, and an attack rolled again or made at no creature the twelfth", () => {
+  assert.deepEqual([FEATURE_DICE_VERSION, TURNED_DICE_VERSION], [11, 12]);
+  const added = ["again", "again_disadvantage", "at_ac", "at_ac_unconscious", "at", "at_critical"];
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isTurnedDie({ say: id })), added);
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isTurnedDie({ say: id }) && isFeatureDie({ say: id })), []);
+  const said = new Set(TURNED_SITES.map(([, , parts]) => parts.die?.say).filter(Boolean));
+  assert.deepEqual(added.filter((id) => !said.has(id)), []);
+  for (const [site, before, parts] of TURNED_SITES) {
+    assert.equal(makesWords(parts), true, site);
+    assert.equal(parts.worded, parts.die ? TURNED_DICE_VERSION : ACTION_WORDS_VERSION, site);
+    const stored = { detail: before, parts };
+    assert.equal(rollSkill(stored), null, site);
+    assert.equal(rollAbility(stored), null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+  }
+  // A turned attack's damage is the creature's own attack, with the feature
+  // typed after it.
+  assert.deepEqual(namedAfter(actionParts(BITE, WOLF_OWNS), TIDE), { used: { kind: "action", name: "Bite" }, targets: [WOLF_OWNS], aim: "vs", notes: [{ typed: TIDE }], worded: ACTION_WORDS_VERSION });
+  // An attack rolled again: the attack, the feature, and whom it is against,
+  // joined as an attack's target is.
+  assert.deepEqual(rolledAgainParts(dieSaid("again", { from: actionUsed(BITE) }), TIDE, WOLF_OWNS), { die: { say: "again", from: { kind: "action", name: "Bite" } }, targets: [WOLF_OWNS], notes: [{ typed: TIDE }], aim: "vs", worded: TURNED_DICE_VERSION });
+  // The attack a hit's record kept: a creature's is its action, read through
+  // the creature attack names; a character's or a trap's is shown as written.
+  assert.deepEqual(recordedUsed({ kind: "enemy" }, "Bite"), { kind: "action", name: "Bite" });
+  assert.deepEqual(recordedUsed({ kind: "sheet" }, "Longsword"), { kind: "effect", name: "Longsword" });
+  assert.deepEqual(recordedUsed({ kind: "hazard" }, SCYTHE), { kind: "effect", name: SCYTHE });
+  // A record read back with an attacker of no kind known here.
+  assert.deepEqual(recordedUsed({ kind: "toString" }, "Bite"), { kind: "effect", name: "Bite" });
+  // A die with targets and no `aim` (a feature's damage that lands on a
+  // creature its sentence names) says them once, in its sentence.
+  assert.equal(rollSentence({ parts: dieParts(dieSaid("onto", { from: featureUsed("Counter-Intrusion") }), null, [GOBLIN_SAVES]) }), "Counter-Intrusion: Goblin");
+  assert.equal(rollSentence({ parts: dieParts(dieSaid("brambles_moving"), GOBLIN_SAVES, [GOBLIN_SAVES]) }), "Goblin: the Grasping Arrow's brambles as it moves");
+  // A build that does not know the twelfth version shows such a roll by its
+  // stored sentence, as it did before these moved: in English, with the
+  // joining word the reader of sentences has always put into French.
+  const again = turnedSite("reaction-tools.ts, Protection has a creature's attack rolled again");
+  const later = { ...again[2], worded: TURNED_DICE_VERSION + 1 };
+  assert.equal(makesWords(later), false);
+  assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null, parts: later }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
+  assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
+  // The words a seat is sent keep each creature by its name and no id.
+  assert.deepEqual(wordParts(again[2]), { targets: [{ kind: "sheet", name: "Aria" }], aim: "vs", notes: [{ typed: "Protection" }], die: { say: "again_disadvantage", from: { kind: "action", name: "Bite" } }, worded: TURNED_DICE_VERSION });
+});
+
+// What a French, a Spanish and a German table read of each row.
+const TURNED_READ = {
+  "srd-reactions.ts, a missed attack turned, its d20": ["Morsure à nouveau (Stand Against the Tide) c/ Wolf", "Bite otra vez (Stand Against the Tide) contra Wolf", "Bite erneut (Stand Against the Tide) gegen Wolf"],
+  "srd-reactions.ts, a missed attack turned, its damage": ["Morsure (Stand Against the Tide) c/ Wolf", "Bite (Stand Against the Tide) contra Wolf", "Bite (Stand Against the Tide) gegen Wolf"],
+  "authored-reactions-more.ts, a miss turned onto another creature": ["Morsure (Misdirection) c/ Wolf", "Bite (Misdirection) contra Wolf", "Bite (Misdirection) gegen Wolf"],
+  "ar-ws-charm-miss.ts, a miss turned onto a creature": ["Morsure (Beguiling Defenses) c/ Wolf", "Bite (Beguiling Defenses) contra Wolf", "Bite (Beguiling Defenses) gegen Wolf"],
+  "ar-ws-charm-miss.ts, a miss turned onto a character": ["Morsure (Beguiling Defenses) c/ Aria", "Bite (Beguiling Defenses) contra Aria", "Bite (Beguiling Defenses) gegen Aria"],
+  "reaction-tools.ts, Protection has a creature's attack rolled again": ["Morsure à nouveau, avec désavantage (Protection) c/ Aria", "Bite otra vez, con desventaja (Protection) contra Aria", "Bite erneut, mit Nachteil (Protection) gegen Aria"],
+  "authored-reactions.ts, a feature has a hit rolled again at disadvantage": ["Morsure à nouveau, avec désavantage (Shadowy Dodge) c/ Aria", "Bite otra vez, con desventaja (Shadowy Dodge) contra Aria", "Bite erneut, mit Nachteil (Shadowy Dodge) gegen Aria"],
+  "authored-reactions.ts, a reaction has a hit rolled again": ["Morsure à nouveau (Restore Balance) c/ Aria", "Bite otra vez (Restore Balance) contra Aria", "Bite erneut (Restore Balance) gegen Aria"],
+  "authored-reactions.ts, a character's hit rolled again": ["Longsword à nouveau (Restore Balance) c/ Aria", "Longsword otra vez (Restore Balance) contra Aria", "Longsword erneut (Restore Balance) gegen Aria"],
+  "reaction-tools.ts, a trap's hit rolled again": ["Scything Blade à nouveau, avec désavantage (Protection) c/ Aria", "Scything Blade otra vez, con desventaja (Protection) contra Aria", "Scything Blade erneut, mit Nachteil (Protection) gegen Aria"],
+  "mt-fb-echo.ts, a creature's attack at an echo": ["Goblin : Morsure sur Aria's echo (CA 16)", "Goblin: Bite contra Aria's echo (CA 16)", "Goblin: Bite auf Aria's echo (RK 16)"],
+  "spirit-projection.ts, a creature's attack at a spirit's body": ["Goblin : Morsure sur Aria's body (CA 14, inconscient : avantage)", "Goblin: Bite contra Aria's body (CA 14, inconsciente: ventaja)", "Goblin: Bite auf Aria's body (RK 14, bewusstlos: Vorteil)"],
+  "spirit-projection.ts, what its hit deals": ["Goblin : Morsure sur Aria's body", "Goblin: Bite contra Aria's body", "Goblin: Bite auf Aria's body"],
+  "spirit-projection.ts, what its critical hit deals": ["Goblin : Morsure sur Aria's body (critique)", "Goblin: Bite contra Aria's body (crítico)", "Goblin: Bite auf Aria's body (kritisch)"],
+};
+
+test("a French, a Spanish and a German table read a turned or rolled-again attack in their language, each row of them", () => {
+  assert.deepEqual(Object.keys(TURNED_READ).sort(), TURNED_SITES.map(([site]) => site).sort());
+  for (const [site, , parts] of TURNED_SITES) {
+    const [french, spanish, german] = TURNED_READ[site];
+    assert.equal(rollWords(fr, parts), french, site);
+    assert.equal(rollWords(es, parts), spanish, site);
+    assert.equal(rollWords(de, parts), german, site);
+  }
+});
+
+test("every sentence added with the attacks a feature turns has its line in French, in Spanish and in German", () => {
+  const catalogs = Object.fromEntries(["fr", "es", "de"].map((locale) => [locale, JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8")).messages]));
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  const words = Object.entries(DIE_WORDS).filter(([id]) => isTurnedDie({ say: id })).map(([, sentence]) => sentence);
+  assert.equal(new Set(words).size, 6);
+  for (const english of words) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.notEqual(line, english, `${english}, in ${locale}`);
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+});
+
+test("a creature kept from the table that a turned or rolled-again attack names is \"someone unseen\" to a seat not owed it", () => {
+  const hidden = new Set(["bandit-1"]);
+  const bandit = { id: "bandit-1", displayName: "Bandit" };
+  const sent = (parts, names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind: "attack", detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit/i.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // Whom a turned attack lands on, and whom an attack rolled again is against.
+  assert.equal(clean(sent(namedAfter(actionParts(BITE, foeTarget(bandit)), TIDE))).detail, "Bite (Stand Against the Tide) vs someone unseen");
+  const again = clean(sent(rolledAgainParts(dieSaid("again", { from: actionUsed(BITE) }), TIDE, foeTarget(bandit))));
+  assert.equal(again.detail, "Bite again (Stand Against the Tide) vs someone unseen");
+  assert.deepEqual(again.parts.targets, [{ kind: "unseen" }]);
+  assert.equal(rollWords(fr, again.parts), "Morsure à nouveau (Stand Against the Tide) c/ quelqu’un hors de vue");
+  // The creature whose attack it is, in front of its sentence.
+  const echo = clean(sent(dieParts(dieSaid("at_ac", { from: actionUsed(BITE), at: 16 }), foeTarget(bandit), [ECHO])));
+  assert.equal(echo.detail, "Someone unseen: Bite at Aria's echo (AC 16)");
+  assert.equal(rollWords(fr, echo.parts), "Quelqu’un hors de vue : Morsure sur Aria's echo (CA 16)");
+  // An echo or a body named for a hidden creature is read as any text is, and
+  // so are an attack's and a feature's names.
+  assert.equal(clean(sent(dieParts(dieSaid("at", { from: actionUsed(BITE) }), GOBLIN_SAVES, [tokenTarget({ kind: "prop", refId: "body:x", name: "Bandit's body" })]))).detail, "Goblin: Bite at someone unseen's body");
+  assert.equal(clean(sent(rolledAgainParts(dieSaid("again", { from: actionUsed({ name: "Bandit Slash" }) }), "Bandit's Bane", ARIA_STRUCK))).detail, "Someone unseen Slash again (someone unseen's Bane) vs Aria");
+  // The engine's own words stay whatever a creature is called.
+  const other = new Set(["s-1"]);
+  assert.equal(sent(rolledAgainParts(dieSaid("again_disadvantage", { from: actionUsed(BITE) }), "Protection", ARIA_STRUCK), ["Again", "Disadvantage"], other).detail, "Bite again, at disadvantage (Protection) vs Aria");
+  assert.equal(sent(dieParts(dieSaid("at_ac_unconscious", { from: actionUsed(BITE), at: 14 }), GOBLIN_SAVES, [BODY]), ["Unconscious", "Advantage", "AC"], other).detail, "Goblin: Bite at Aria's body (AC 14, unconscious: advantage)");
 });
 
 console.log(`\n${passed} roll words tests passed`);

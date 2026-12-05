@@ -32,8 +32,8 @@ import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { noHit, type Ctx } from "@/lib/dm/reaction-tools";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { enemyAttacker, rollCard } from "@/lib/dm/roll-card";
-import { rollAgainst } from "@/lib/roll-labels";
+import { enemyAttacker, wordedCard } from "@/lib/dm/roll-card";
+import { actionParts, foeTarget, namedAfter } from "@/lib/roll-parts";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { textKey } from "@/lib/language/text-logic";
@@ -186,7 +186,7 @@ function redirectMiss(ctx: Ctx, name: string, rangeFt: number): ToolResult {
     return { error: `The server has no damage on record for ${record.attacker.name}'s ${record.attack}. Nothing was spent.`, refused: "rules" };
   }
   // The attacker's own blow, turned (Stand Against the Tide reads the same).
-  const rolled = Math.max(0, rollCard(campaign, ctx.turn, null, "damage", rollAgainst(`${attack.name} (${name})`, target.displayName), attack.damage, enemyAttacker(attacker)).total);
+  const rolled = Math.max(0, wordedCard(campaign, ctx.turn, null, "damage", namedAfter(actionParts(attack, foeTarget(target)), name), attack.damage, enemyAttacker(attacker)).total);
   const type = attack.type ?? record.type;
   // Still the attacker's blow: a creature whose weapon attacks are magical,
   // or a block that prints the blow as magical, strikes the other with magic.
