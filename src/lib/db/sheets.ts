@@ -100,6 +100,7 @@ type SheetRow = {
   backstory: string | null;
   hopes?: string | null;
   persona_json?: string | null;
+  appearance?: string | null;
   is_companion: number | null;
   companion_kind: string | null;
   commanded_by?: string | null;
@@ -203,6 +204,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
     notes: row.notes,
     backstory: row.backstory ?? "",
     ...personaOf(row.persona_json),
+    appearance: row.appearance ?? "",
     hopes: row.hopes ?? "",
     isCompanion: row.is_companion === 1,
     companionKind:
@@ -253,7 +255,7 @@ const SHEET_COLUMNS = `
   classes_json, hit_dice_pools_json,
   proficiencies_json, equipment_json, gold, copper, feats_json, features_json,
   spellcasting_json, conditions_json, condition_meta_json, resources_json, wild_shape_json, pets_json, summon_json, foretold_json, omen, watching_encounter_id, exhaustion, death_saves_json, concentrating_on, concentration_rounds,
-  portrait_json, notes, backstory, hopes, persona_json, is_companion, companion_kind, commanded_by, personality, hand_layout_json, feat_choices_json,
+  portrait_json, notes, backstory, hopes, persona_json, appearance, is_companion, companion_kind, commanded_by, personality, hand_layout_json, feat_choices_json,
   attraction_json, open_to_advances, open_to_pacts, former_sheet_ids_json, created_at, updated_at
 `;
 
@@ -580,9 +582,9 @@ export function createSheet(
         level, xp, abilities_json, max_hp, current_hp, temp_hp, ac, ac_override, speed,
         hit_dice_json, classes_json, hit_dice_pools_json, proficiencies_json, equipment_json, gold, copper, feats_json,
         features_json, resources_json, spellcasting_json, conditions_json, portrait_json,
-        notes, backstory, hopes, persona_json, feat_choices_json, attraction_json, created_at, updated_at
+        notes, backstory, hopes, persona_json, appearance, feat_choices_json, attraction_json, created_at, updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
   ).run(
     id,
@@ -631,6 +633,9 @@ export function createSheet(
     input.backstory ?? "",
     input.hopes ?? "",
     personaJson(input.persona),
+    // How they look comes to the table with them (issue 1238). Older
+    // library sheet_json blobs and companion drafts predate the field.
+    (input.appearance ?? "").trim().slice(0, 500),
     featChoicesJson(input.featChoices),
     // Older library sheet_json blobs and companion drafts predate the field.
     attractionJson(input.attraction),

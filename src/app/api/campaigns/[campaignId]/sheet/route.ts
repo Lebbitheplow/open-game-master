@@ -280,7 +280,7 @@ export async function POST(
   admitted.settle();
   // The finished render lands on this campaign clone too (portrait.ts
   // mirrors to sheets whose portrait is still empty).
-  queueLibraryPortrait(libraryCharacter);
+  queueLibraryPortrait(libraryCharacter, context.campaign);
   seatAddedSheet(context.campaign, targetUserId, sheet.id);
   publishPersisted(campaignId, "sheet_updated", { sheet });
   announceMidGameJoin(context, sheet, door.fallen?.name);
@@ -370,7 +370,7 @@ export async function PUT(
       return Response.json({ error: result.error }, { status: 400 });
     }
     recordPregenSeat(campaignId, character, context.user.id, result.id);
-    queueLibraryPortrait(character);
+    queueLibraryPortrait(character, context.campaign);
     publishReplacement(context, existing, result);
     return Response.json({ sheet: result });
   }
@@ -438,7 +438,7 @@ export async function PUT(
       recordPregenSeat(campaignId, character, context.user.id, sheet.id);
       // A portrait cleared to be redrawn is drawn from the edited sheet.
       if (!edit.data.sheet.portrait) {
-        queueLibraryPortrait({ ...character, sheet: edit.data.sheet });
+        queueLibraryPortrait({ ...character, sheet: edit.data.sheet }, context.campaign);
       }
       publishReplacement(context, replaced, sheet);
       return Response.json({ sheet });
@@ -471,7 +471,7 @@ export async function PUT(
       return Response.json({ error: result.error }, { status: 400 });
     }
     recordPregenSeat(campaignId, updated, context.user.id, result.id);
-    queueLibraryPortrait(updated);
+    queueLibraryPortrait(updated, context.campaign);
     publishReplacement(context, replaced, result);
     return Response.json({ sheet: result });
   }
@@ -512,7 +512,7 @@ export async function PUT(
     libraryCharacter.id,
   );
   replaced.settle();
-  queueLibraryPortrait(libraryCharacter);
+  queueLibraryPortrait(libraryCharacter, context.campaign);
   publishReplacement(context, existing, sheet);
   return Response.json({ sheet });
 }

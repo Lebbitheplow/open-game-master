@@ -27,6 +27,7 @@ import { getHomebrew, tableAuthors } from "@/lib/db/homebrew";
 import { getNpcById } from "@/lib/db/npcs";
 import { npcRoleLabel } from "@/lib/placeholders";
 import { npcIdentity } from "@/lib/portrait-prompt";
+import { portraitDirection } from "@/lib/art-direction";
 import { raceWords } from "@/lib/npc-race";
 import { describeHomebrew } from "@/lib/homebrew/gear";
 
@@ -156,12 +157,11 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   const opened = openPaintJob(campaign.id, ref, account.id, previous);
   if (opened.already) return opened;
   const type = typeFor(doc, entity.shelf, entity.entry.typeId);
-  // The genre's portrait style is for faces; anything else only takes the
-  // genre's name, or a relic comes out as a cloaked figure.
-  const style =
-    entity.shelf === "npc"
-      ? presetFor({ genre: campaign.gameSettings.genre, worldPack: campaign.gameSettings.worldPack }).portraitStyle
-      : `${campaign.gameSettings.genre.replace(/_/g, " ")} setting`;
+  // A face is painted in the table's look for faces, as a portrait is
+  // (issue 1237, src/lib/art-direction.ts portraitDirection); anything else
+  // only takes the genre's name, or a relic comes out as a cloaked figure.
+  const face = entity.shelf === "npc" ? portraitDirection(campaign.settings, presetFor(campaign.gameSettings), campaign.theme) : null;
+  const style = face ? face.style : `${campaign.gameSettings.genre.replace(/_/g, " ")} setting`;
   // A face starts from who they are at a glance, which the Cast keeps beside
   // the words (issue 569: a woman painted as a man because only the tagline
   // and the article were read).
@@ -173,8 +173,10 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
     // Cancelled while it waited: nothing to paint.
     if (!startPaintJob(id)) return;
     try {
-      const english = await toEnglishForImage(campaign, { type: type.name, about });
-      const prompt = paintPrompt(entity.shelf, english.type, english.about, style);
+      // A face's look may hold the table's own words (its typed style, its
+      // theme), which need English too; the rest is English already.
+      const english = await toEnglishForImage(campaign, { type: type.name, about, look: face?.typed ? style : "" });
+      const prompt = paintPrompt(entity.shelf, english.type, english.about, face?.typed ? english.look : style);
       const image = await generateStoryImage(configuredDefaultStorySettings(), { prompt, mode: "fast", aspect: entity.shelf === "location" ? "landscape" : "square" });
       finishPaintJob(id, copyIntoUploads(image.url).url);
     } catch (error) {

@@ -148,7 +148,22 @@ await test("a drafted hero keeps the gender the GM gave them, and none when it n
 await test("every painter reads the shared prompt and the fields it needs", () => {
   const portrait = read("src/lib/portrait.ts");
   assert.doesNotMatch(portrait, /gender: ""/, "no painter blanks the gender");
-  assert.match(portrait, /characterPortraitPrompt\(libraryLook\(character\)\)/);
+  assert.match(portrait, /const look = libraryLook\(character\);/);
+  assert.match(portrait, /campaign \? await tablePortraitPrompt\(look, campaign\) : characterPortraitPrompt\(look\)/);
+  // Every face at a table is painted in its look (issue 1237): companions,
+  // NPCs, and a hero made or seated there.
+  assert.equal(portrait.match(/faceDirection\(campaign\)/g)?.length, 3, "companion, NPC and seated hero");
+  assert.doesNotMatch(portrait, /presetFor\(campaign\.gameSettings\)\.portraitStyle/);
+  for (const route of [
+    "src/app/api/campaigns/[campaignId]/sheet/route.ts",
+    "src/app/api/campaigns/[campaignId]/sheet/offered/route.ts",
+    "src/app/api/campaigns/[campaignId]/sheet/pregen/route.ts",
+  ]) {
+    const calls = read(route).match(/queueLibraryPortrait\([^\n]*\);/g) ?? [];
+    assert.ok(calls.length, route);
+    for (const call of calls) assert.match(call, /, context\.campaign\);$/, `${route}: ${call}`);
+  }
+  assert.match(read("src/lib/dm/world-ai.ts"), /entity\.shelf === "npc" \? portraitDirection\(campaign\.settings, presetFor\(campaign\.gameSettings\), campaign\.theme\) : null/);
   assert.match(portrait, /npcPortraitPrompt\(\{ gender: npc\.gender, race: raceWords\(npc\.race\), role,/);
   const tools = read("src/lib/dm/companion-tools.ts");
   assert.match(tools, /queueCompanionPortrait\(campaign, sheet, \{\n\s+personality,\n\s+appearance: input\.appearance,\n\s+ancestry: input\.racialChoices\?\.ancestry,/);

@@ -968,6 +968,13 @@ export function describeSheet(
   if (identity.length) {
     lines.push(`  ${identity.join(" | ")}`);
   }
+  if (sheet.appearance) {
+    // How they look, as the builder's Appearance field says it and their
+    // portrait shows it (issue 1238): it fed only the portrait, so the GM
+    // described a scar, the hair or a missing eye against the face the
+    // players were looking at.
+    lines.push(`  Appearance: ${options.compact ? cutForRoom(sheet.appearance, COMPACT_TEXT_CHARS.appearance) : sheet.appearance}`);
+  }
   if (sheet.backstory) {
     // Whole: the builder promises the DM weaves it in, and a god, a rival or
     // a lost sibling sits as often in its last lines as its first (issue
@@ -992,7 +999,7 @@ export function describeSheet(
 
 // What a compact call keeps of the text the table wrote for the DM, and
 // what each notes list carries whole before its notes keep only their start.
-const COMPACT_TEXT_CHARS = { backstory: 400, persona: 300, hopes: 200, note: 300 } as const;
+const COMPACT_TEXT_CHARS = { appearance: 200, backstory: 400, persona: 300, hopes: 200, note: 300 } as const;
 const NOTES_SHARE_CHARS = 4_000;
 
 // The start of a text cut at a word, saying it was cut, so the model never

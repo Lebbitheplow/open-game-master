@@ -6,6 +6,7 @@ import { enqueueMediaJob } from "@/lib/media-queue";
 import { toEnglishForImage } from "@/lib/image-english";
 import { copyIntoUploads, whenImagesAvailable } from "@/lib/portrait";
 import { presetFor } from "@/lib/worlds/preset";
+import { portraitDirection, type PortraitDirection } from "@/lib/art-direction";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 
 // One-shot cover render for a campaign, the same shape as a character
@@ -35,22 +36,29 @@ export type CoverPromptInput = {
   theme: string;
   genre: string;
   worldPack?: string;
+  // The table's look for faces (src/lib/art-direction.ts portraitDirection),
+  // in English: what the cover is painted in instead of the setting's
+  // portrait words. Absent: the setting's, as before.
+  look?: Pick<PortraitDirection, "style" | "picked">;
 };
 
 // Deterministic prompt from the campaign's own words. The title is given as
 // a subject cue rather than as text to paint: image models that are handed a
 // title tend to letter it across the picture, and a cover with a garbled
-// banner is worse than one with none. The world's portrait style is what
-// makes the render match the companions and NPCs painted for the same table.
+// banner is worse than one with none. The table's look for faces is what
+// makes the render match the companions and NPCs painted for the same table
+// (issue 1237: a look the table picked paints its cover too).
 export function buildCoverPrompt(input: CoverPromptInput): string {
   const preset = presetFor({ genre: input.genre, worldPack: input.worldPack });
   const parts = [
     "Tabletop RPG campaign cover art, wide establishing scene, cinematic composition",
     input.title.trim() ? `Evoking a campaign called "${input.title.trim()}"` : "",
-    preset.portraitStyle,
+    input.look ? input.look.style : preset.portraitStyle,
     input.theme.trim(),
     input.description.trim().slice(0, 300),
-    "Detailed digital painting, dramatic lighting, no text, no letters, no title, no border",
+    input.look?.picked
+      ? "No text, no letters, no title, no border"
+      : "Detailed digital painting, dramatic lighting, no text, no letters, no title, no border",
   ];
   return parts.filter(Boolean).join(". ");
 }
@@ -69,13 +77,19 @@ export function queueCampaignCover(
     return enqueueMediaJob(`cover ${campaign.id}`, async () => {
       map.set(campaign.id, "generating");
       try {
+        // The theme already rides on its own, so it is not the look's too.
+        const look = portraitDirection(campaign.settings, presetFor(campaign.gameSettings));
         const words = await toEnglishForImage(campaign, {
           title: campaign.title,
           description: campaign.description,
           theme: campaign.theme,
+          look: look.typed ? look.style : "",
         });
         const prompt = buildCoverPrompt({
-          ...words,
+          title: words.title,
+          description: words.description,
+          theme: words.theme,
+          look: { style: look.typed ? words.look : look.style, picked: look.picked },
           genre: campaign.gameSettings.genre,
           worldPack: campaign.gameSettings.worldPack,
         });
