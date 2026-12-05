@@ -9,12 +9,12 @@ export interface TourStep {
   id: string;
   title: string;
   body: string;
-  // The French step, shown by GuidedTour when the reader's locale is fr and
-  // present, the English line otherwise. Our own translations, not WotC
-  // text; the English fields stay the source of truth and the tour
-  // fingerprint (scripts/test-tours.mjs) hashes only these English fields.
+  // Optional translated copy. The English fields stay the source of truth;
+  // the tour fingerprint only hashes English copy, anchors and actions.
   titleFr?: string;
   bodyFr?: string;
+  titleDe?: string;
+  bodyDe?: string;
   // data-tour values to point at, best first. An empty list is a centred
   // card with no spotlight (a welcome or a closing word).
   anchors: string[];
@@ -27,6 +27,12 @@ export interface TourStep {
   // the moment the tour starts. A lazy step whose target never appears
   // shows as a centred card.
   lazy?: boolean;
+}
+
+export function tourCopy(step: TourStep, locale: string): Pick<TourStep, "title" | "body"> {
+  if (locale === "fr") return { title: step.titleFr || step.title, body: step.bodyFr || step.body };
+  if (locale === "de") return { title: step.titleDe || step.title, body: step.bodyDe || step.body };
+  return { title: step.title, body: step.body };
 }
 
 export interface ResolvedStep {
