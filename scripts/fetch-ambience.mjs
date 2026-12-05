@@ -78,8 +78,9 @@ import { acceptLicense, admit, durationOk, redistributable } from "./lib/ambienc
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { AMBIENCE_CUES } = await import("../src/lib/ambience/catalog.ts");
-const { AUDIO_EXTENSIONS, libraryRoot, nextTrackFile, parseTrackFile, readLock, rebuildManifest, writeLock } =
+const { AUDIO_EXTENSIONS, fileLoopPoints, libraryRoot, nextTrackFile, parseTrackFile, readLock, rebuildManifest, writeLock } =
   await import("../src/lib/ambience/library.ts");
+const { opusLoopTags } = await import("../src/lib/ambience/loop-points-logic.ts");
 const { installPack, packAssetUrl } = await import("../src/lib/ambience/pack.ts");
 
 const ROOT = process.cwd();
@@ -651,6 +652,11 @@ function probe(file) {
 // table would hear under narration), any video track an archive left in
 // the file is dropped, and a bed past four minutes is cut there with a fade
 // and credited as an excerpt. Nothing happens without ffmpeg.
+//
+// The re-encode drops every tag but a loop's: a hand-supplied track whose
+// LOOPSTART and LOOPLENGTH mark the part to repeat (issue 1262) keeps them,
+// counted again at Opus's 48 kHz. A bed cut short loses its loop, since the
+// cut and its fade moved the end the loop was written for.
 const BED_MAX_SECONDS = 240;
 const OPUS_KBPS = 64;
 
@@ -664,9 +670,13 @@ function normalise(file, layer) {
   }
   const target = `${file.replace(/\.[a-z0-9]+$/i, "")}.opus`;
   const temp = `${target}.tmp.opus`;
+  const loop = trim ? null : fileLoopPoints(file);
   const args = ["-loglevel", "error", "-y", "-i", file, "-vn", "-map_metadata", "-1"];
   if (trim) {
     args.push("-t", String(BED_MAX_SECONDS), "-af", `afade=t=out:st=${BED_MAX_SECONDS - 3}:d=3`);
+  }
+  for (const [key, value] of Object.entries(loop ? opusLoopTags(loop) : {})) {
+    args.push("-metadata", `${key}=${value}`);
   }
   args.push("-codec:a", "libopus", "-b:a", `${OPUS_KBPS}k`, "-application", "audio", temp);
   try {

@@ -22,20 +22,25 @@ export type AudioPrefField =
   // for a listener who wants the tavern but not the lute.
   | "ambienceBedLevel"
   | "ambienceMusicLevel"
+  // The music stays on the song that is playing until the scene changes it
+  // or the listener presses Next (issue 1262).
+  | "ambienceMusicRepeat"
   | "chimeMuted";
 
 // The localStorage keys and change events predate the account sync and are
 // shared with the hooks (which import them from here), so an account value
 // arriving after mount reaches already-rendered controls through the same
-// path a local toggle does.
-export const AUDIO_PREF_FIELDS: Record<AudioPrefField, { key: string; event: string }> = {
-  narrationMuted: { key: "odm_tts_muted", event: "odm-tts-prefs" },
+// path a local toggle does. `flag` marks the on/off fields; the rest are
+// levels from 0 to 1.
+export const AUDIO_PREF_FIELDS: Record<AudioPrefField, { key: string; event: string; flag?: true }> = {
+  narrationMuted: { key: "odm_tts_muted", event: "odm-tts-prefs", flag: true },
   narrationVolume: { key: "odm_tts_volume", event: "odm-tts-prefs" },
-  ambienceMuted: { key: "odm_ambience_muted", event: "odm-ambience-prefs" },
+  ambienceMuted: { key: "odm_ambience_muted", event: "odm-ambience-prefs", flag: true },
   ambienceVolume: { key: "odm_ambience_volume", event: "odm-ambience-prefs" },
   ambienceBedLevel: { key: "odm_ambience_bed_level", event: "odm-ambience-prefs" },
   ambienceMusicLevel: { key: "odm_ambience_music_level", event: "odm-ambience-prefs" },
-  chimeMuted: { key: "odm_chat_chime_muted", event: "odm-chime-prefs" },
+  ambienceMusicRepeat: { key: "odm_ambience_music_repeat", event: "odm-ambience-prefs", flag: true },
+  chimeMuted: { key: "odm_chat_chime_muted", event: "odm-chime-prefs", flag: true },
 };
 
 const FLUSH_DELAY_MS = 1000;
@@ -124,7 +129,7 @@ export function hydrateAudioPrefs() {
         // The column is free-form JSON, so shape-check here even though the
         // PATCH route validates writes.
         const valid =
-          field.endsWith("Muted")
+          AUDIO_PREF_FIELDS[field].flag
             ? typeof value === "boolean"
             : typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
         if (!valid || locallyWritten.has(field)) {

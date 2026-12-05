@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2, Music, VolumeX } from "lucide-react";
+import { Check, Loader2, Music, Repeat1, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useAmbienceInstall } from "@/app/admin/useAmbienceInstall";
 import type { AmbienceAudio } from "@/app/campaigns/[campaignId]/useAmbienceAudio";
@@ -75,6 +75,10 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
   const noFile = Boolean(cue) && !takes.length;
   const level = layer === "bed" ? ambience.bedLevel : ambience.musicLevel;
   const setLevel = layer === "bed" ? ambience.setBedLevel : ambience.setMusicLevel;
+  // Repeat only matters where there is another take to move on to: a cue
+  // with one take loops it already (issue 1262).
+  const canRepeat = layer === "music" && takes.length > 1;
+  const repeating = canRepeat && ambience.musicRepeat;
   return (
     <div className="sound-layer" data-playing={snapshot.playing ? "" : undefined}>
       <div className="flex items-center gap-3">
@@ -99,12 +103,27 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
             {noFile
               ? t("No audio for this cue on this server")
               : take
-                ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}`
+                ? `${take.title}${takes.length > 1 ? ` · ${t("take {n} of {total}", { n: snapshot.take, total: takes.length })}` : ""}${repeating ? ` · ${t("on repeat")}` : ""}`
                 : cue
                   ? cue.blurb
                   : t("Nothing is playing here.")}
           </div>
         </div>
+        {canRepeat ? (
+          <Tooltip content={t("Keep playing this song until the music changes. Next picks another, which then repeats.")}>
+            <button
+              type="button"
+              onClick={() => ambience.setMusicRepeat(!ambience.musicRepeat)}
+              aria-pressed={ambience.musicRepeat}
+              data-on={ambience.musicRepeat ? "" : undefined}
+              className={cn(ui.btnSmall, ambience.musicRepeat && "border-amber-500/70 bg-amber-400/10 text-amber-100")}
+            >
+              <Repeat1 className="size-4" aria-hidden="true" />
+              {/* The icon alone on a phone, where the word squeezed the song's name off the row. */}
+              <span className="sr-only sm:not-sr-only">{t("Repeat")}</span>
+            </button>
+          </Tooltip>
+        ) : null}
         {takes.length > 1 ? (
           <button type="button" onClick={() => ambience.skip(layer)} className={ui.btnSmall} aria-label={t("Next {layer} take", { layer: t(LAYER_LABEL[layer]).toLowerCase() })}>
             {t("Next")}
