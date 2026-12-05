@@ -599,7 +599,11 @@ export function castSpell(
   if (input.ritual && !completing) {
     const ritual = ritualProblem(sheet, spell, facts);
     if (ritual) {
-      return ritual;
+      // Only a named, rules-refused cast is a receipt. A capability question
+      // is gated before this, as are speculative/dry-run calls.
+      return !input.dryRun && !input.storing && via === "slot" && facts && "refused" in ritual && ritual.refused === "rules"
+        ? { ...ritual, ritualOutcome: { kind: "ritual-refused", casterId: sheet.id, caster: sheet.name, spell: facts.name } }
+        : ritual;
     }
   }
   // Every other tool resolves a spell's effect at once; a casting held across
@@ -966,8 +970,9 @@ export function castSpell(
     // Ten minutes longer than the spell's own casting time, unless Awakened
     // Spellbook's use of the day sped it.
     const minutes = (swift ? 0 : 10) + (typeof facts?.castingTime === "number" ? facts.castingTime : 0);
-    if (minutes > 0) {
-      advanceClock(campaign.id, minutes, "minutes");
+    const moved = minutes > 0 ? advanceClock(campaign.id, minutes, "minutes") : { minutes: 0 };
+    if (via === "slot" && !input.storing && !inFight && !("error" in moved)) {
+      result.ritualOutcome = { kind: "ritual-completed", casterId: sheet.id, caster: sheet.name, spell: name, minutes: moved.minutes };
     }
     result.note = swift
       ? `${name} cast as a ritual: no slot spent. ${spendSwiftRitual(campaign, sheet.id)}${minutes > 0 ? ` ${minutes} minutes of casting; the clock moved on.` : ""}`

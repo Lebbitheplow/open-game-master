@@ -1,3 +1,4 @@
+import { readRitualOutcomes, type RitualOutcome } from "@/lib/dm/ritual-outcome";
 import { normalizeSpeaker, normalizeSpokenLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
@@ -52,6 +53,7 @@ export type CampaignMessage = {
   // Who speaks each quoted line of a DM message, stored by its writer
   // (src/lib/dm/speech.ts). Empty where nobody speaks or before it existed.
   speech: SpokenLine[];
+  ritualOutcomes?: RitualOutcome[];
   // The shop a "<shop> is open" system line announces; the chat draws it
   // with a Browse wares button that opens the Market on that shop.
   shopId?: string;
@@ -86,6 +88,7 @@ type MessageRow = {
   speech_json?: string | null;
   shop_id?: string | null;
   roll_ids_json?: string | null;
+  ritual_outcomes_json?: string | null;
   created_at: string;
 };
 
@@ -96,6 +99,7 @@ function rollIdsOf(json: string | null | undefined): { rollIds?: string[] } {
 }
 
 function mapMessage(row: MessageRow): CampaignMessage {
+  const outcomes = row.author_type === "dm" ? readRitualOutcomes(parseJson<unknown>(row.ritual_outcomes_json ?? "null", null)) : [];
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -119,6 +123,7 @@ function mapMessage(row: MessageRow): CampaignMessage {
     speech: normalizeSpokenLines(parseJson<unknown>(row.speech_json ?? "null", null)),
     shopId: row.shop_id ?? undefined,
     ...rollIdsOf(row.roll_ids_json),
+    ...(outcomes.length ? { ritualOutcomes: outcomes } : {}),
     createdAt: row.created_at,
   };
 }
@@ -139,7 +144,7 @@ export function insertCampaignMessage(
     // DM message who speaks its quoted lines (src/lib/dm/speech.ts).
   } & (
     | { authorType: "player"; glyph?: never; speech?: never }
-    | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[] }
+    | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[]; ritualOutcomes?: readonly RitualOutcome[] }
     | { authorType: "system"; glyph: SystemGlyph; speech?: never; shopId?: string; rollIds?: readonly string[] }
   ),
 ): CampaignMessage {
@@ -149,9 +154,9 @@ export function insertCampaignMessage(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, created_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -171,6 +176,7 @@ export function insertCampaignMessage(
       input.speech?.length ? JSON.stringify(input.speech) : null,
       (input.authorType === "system" && input.shopId) || null,
       input.authorType === "system" && input.rollIds?.length ? JSON.stringify(input.rollIds) : null,
+      input.authorType === "dm" && input.ritualOutcomes?.length ? JSON.stringify(input.ritualOutcomes) : null,
       nowIso(),
     );
   touchCampaign(input.campaignId);
