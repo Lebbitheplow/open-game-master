@@ -1,5 +1,40 @@
 {
   "messages": {
+    "Monthly": "Monatlich",
+    "Yearly": "Jährlich",
+    "Once": "Einmalig",
+    "The turning year": "Das Jahr im Wandel",
+    "Twelve months": "Zwölf Monate",
+    "Just count the days": "Nur die Tage zählen",
+    "Day {day}, year {year}{suffix} ({time})": "Tag {day}, Jahr {year}{suffix} ({time} Uhr)",
+    "{month} {day}, year {year}{suffix} ({time})": "{day}. {month}, Jahr {year}{suffix} ({time} Uhr)",
+    "{weekday}, {date}": "{weekday}, {date}",
+    "the day of {name}": "am Tag von {name}",
+    "under a full {name}": "unter dem Vollmond {name}",
+    "under a new {name}": "bei Neumond ({name})",
+    "Now: {date}": "Jetzt: {date}",
+    "Year suffix": "Zusatz zur Jahreszahl",
+    "Month {number} name": "Name von Monat {number}",
+    "Days in {name}": "Tage in {name}",
+    "Month {number}": "Monat {number}",
+    "Add month": "Monat hinzufügen",
+    "Weekdays, comma separated": "Wochentage, durch Kommas getrennt",
+    "Moon name": "Name des Mondes",
+    "Add moon": "Mond hinzufügen",
+    "Festival month": "Monat des Festes",
+    "Festival day": "Tag des Festes",
+    "Festival name": "Name des Festes",
+    "Remove festival": "Fest entfernen",
+    "Add festival": "Fest hinzufügen",
+    "Save calendar": "Kalender speichern",
+    "Remove event {title}": "Ereignis „{title}“ entfernen",
+    "Nothing on the calendar yet.": "Noch keine Ereignisse im Kalender.",
+    "Event month": "Monat des Ereignisses",
+    "Event day": "Tag des Ereignisses",
+    "Repeats": "Wiederholung",
+    "Who sees it": "Sichtbar für",
+    "What the table learns": "Was die Gruppe erfährt",
+    "What the table learns when it comes round": "Was die Gruppe erfährt, wenn das Ereignis eintritt",
     "Unlink it": "Verknüpfung lösen",
     "Made {made} of {total}. One was not made: each can be retried on its own below.": "{made} von {total} erstellt. Eines wurde nicht erstellt: Jedes lässt sich unten einzeln erneut versuchen.",
     ". Nothing is made yet.": ". Noch nichts erstellt.",
@@ -11606,6 +11641,45 @@
     "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Der Spieler von {name} behält die Ausrüstung, während du den Charakter spielst: Benutze sie, aber verschenke sie nicht und lass sie nicht fallen."
   },
   "contexts": {
+    "autumn": {
+      "calendar.season": "Herbst"
+    },
+    "summer": {
+      "calendar.season": "Sommer"
+    },
+    "spring": {
+      "calendar.season": "Frühling"
+    },
+    "winter": {
+      "calendar.season": "Winter"
+    },
+    "night": {
+      "calendar.dayPart": "Nacht"
+    },
+    "evening": {
+      "calendar.dayPart": "Abend"
+    },
+    "afternoon": {
+      "calendar.dayPart": "Nachmittag"
+    },
+    "midday": {
+      "calendar.dayPart": "Mittag"
+    },
+    "morning": {
+      "calendar.dayPart": "Morgen"
+    },
+    "before dawn": {
+      "calendar.dayPart": "vor Sonnenaufgang"
+    },
+    "deep night": {
+      "calendar.dayPart": "tiefe Nacht"
+    },
+    "Moon": {
+      "calendar.newMoonName": "Mond"
+    },
+    "Party": {
+      "calendar.visibility": "Gruppe"
+    },
     "Arcane": {
       "appearance.theme.arcane": "Arkan"
     },
