@@ -72,14 +72,14 @@ await test("a question with its scene in it is asked, kept whole, and handed bac
 });
 
 await test("a question over the limit hears the limit and its own length, and nothing is stored", async () => {
-  const before = listAsksForUser(world.campaignId, world.owner.id).length;
+  const before = listAsksForUser(world.campaignId, world.owner.id, false).length;
   const sent = model.requests.length;
   const long = "x".repeat(QUESTION_MAX_CHARS + 1);
   const refused = await post(world, world.owner, "campaigns/[campaignId]/ask", { question: long });
   assert.equal(refused.status, 400);
   assert.match(refused.json.error, /Questions can be up to 2,000 characters; this one has 2,001\./);
   assert.equal(refused.json.maxChars, QUESTION_MAX_CHARS);
-  assert.equal(listAsksForUser(world.campaignId, world.owner.id).length, before);
+  assert.equal(listAsksForUser(world.campaignId, world.owner.id, false).length, before);
   assert.equal(model.requests.length, sent, "the model was asked anyway");
   const empty = await post(world, world.owner, "campaigns/[campaignId]/ask", { question: "   " });
   assert.equal(empty.status, 400);

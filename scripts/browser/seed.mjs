@@ -571,6 +571,56 @@ const nameTables = {};
   }
 }
 
+// A table per viewport for the Plan scope of Ask (issue 1227): an AI narrates
+// it and the lead steers it, so the lead holds the story's secrets and plays
+// Kara beside the player's Brann. The arc has a played beat, the beat in
+// play and two still ahead, for a proposal to reword, to skip and to be
+// refused on.
+const planTables = {};
+{
+  const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Plan Table (${viewport})`,
+      description: "A mining town being bled dry.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if (seated.error) {
+      throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Kara Venn", class: "fighter", level: 3 }));
+    sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Brann Holt", class: "rogue", level: 3 }));
+    campaigns.setStoryArc(
+      table.id,
+      normalizeStoryArc({
+        premise: "A mining town is being bled dry by its own baron.",
+        antagonist: "Baron Oswin",
+        acts: 2,
+        beats: [
+          { text: "The party arrives in Brackwater.", status: "done", act: 1 },
+          { text: "The party hears of the missing miners.", status: "active", act: 1 },
+          { text: "The party finds the foreman's ledger in the mine.", status: "pending", act: 1 },
+          { text: "The baron's men come for the ledger.", status: "pending", act: 2 },
+        ],
+      }),
+    );
+    messages.insertCampaignMessage({
+      campaignId: table.id,
+      seq: campaigns.allocateSeq(table.id),
+      authorType: "dm",
+      content: "The road into Brackwater is quiet, and the company store is the only lit window.",
+      speech: [],
+    });
+    planTables[viewport] = table.id;
+  }
+}
+
 // A table per viewport for a romance the table hears of (issue 640): the
 // lead runs it as its GM, the player's Kael is courting the companion Sir
 // Hollis, who adores him, so every step asked of him is a certain yes.
@@ -5261,6 +5311,7 @@ const ids = {
   knownTables,
   romanceTables,
   nameTables,
+  planTables,
   pacts: pactTables,
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
@@ -5345,6 +5396,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(knownTables).map(([viewport, id]) => [id, `Known Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(romanceTables).map(([viewport, table]) => [table.id, `Romance Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(nameTables).map(([key, id]) => [id, key.endsWith("Gm") ? `Names GM Table (${key.slice(0, -2)})` : `Names Table (${key})`])),
+    ...Object.fromEntries(Object.entries(planTables).map(([viewport, id]) => [id, `Plan Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),

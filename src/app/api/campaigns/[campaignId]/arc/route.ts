@@ -11,6 +11,8 @@ import {
   type EditResult,
 } from "@/lib/dm/arc-edit-logic";
 import { refuseBetweenSessions } from "@/lib/dm/session-hold";
+import { beatChanged } from "@/lib/dm/ask-plan-logic";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,18 +57,25 @@ export async function POST(
 // who disliked a single beat lost the antagonist, the cast, the events, and
 // every act sketch along with it. One edit at a time, so a rejected operation
 // says exactly which one it was and why.
+//
+// `was` on a reword or a skip is the beat's words as the sender last read
+// them. Beats are named by number and numbers shift when one is added, so an
+// edit decided on earlier (a proposal approved from Ask, issue 1227) says
+// which beat it meant, and is refused when that number names other words now.
+const was = z.string().max(4_000).optional();
 const editSchema = z.discriminatedUnion("op", [
   z.object({
     op: z.literal("rename"),
     beat: z.number().int().positive(),
     text: z.string().trim().min(1).max(MAX_BEAT_TEXT),
+    was,
   }),
   z.object({
     op: z.literal("move"),
     beat: z.number().int().positive(),
     direction: z.enum(["up", "down"]),
   }),
-  z.object({ op: z.literal("skip"), beat: z.number().int().positive() }),
+  z.object({ op: z.literal("skip"), beat: z.number().int().positive(), was }),
   z.object({ op: z.literal("setNow"), beat: z.number().int().positive() }),
   z.object({
     op: z.literal("waypoint"),
@@ -118,6 +127,12 @@ export async function PATCH(
   await enqueueDmJob(campaignId, async () => {
     const current = getCampaignById(campaignId)?.storyArc;
     if (!current) {
+      return;
+    }
+    // A beat that is not there at all is left to applyBeatEdit's own words.
+    const meant = parsed.data.op === "rename" || parsed.data.op === "skip" ? parsed.data : null;
+    if (meant && meant.was !== undefined && current.beats[meant.beat - 1] && beatChanged(current, meant.beat, meant.was)) {
+      result = { error: requestT(request)("That beat has changed since this was proposed. Ask again to get a fresh proposal.") };
       return;
     }
     const edited = applyBeatEdit(current, parsed.data as BeatEdit);

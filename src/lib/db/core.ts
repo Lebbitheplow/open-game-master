@@ -1097,6 +1097,12 @@ function ensureSchema(db: SqliteDatabase) {
     -- member. Like dm_whispers, content never rides the shared SSE stream:
     -- sends publish a contentless ask_activity event and each client fetches
     -- the rows it is allowed to see.
+    --
+    -- scope 'plan' (issue 1227) is the planning talk of the seat that keeps
+    -- the story's secrets: always private, listed to nobody else, and its
+    -- answer's proposals wait in proposals_json for that seat's approval.
+    -- Databases created before it shed the narrower CHECK in
+    -- rebuildAskScopes.
     CREATE TABLE IF NOT EXISTS campaign_asks (
       id TEXT PRIMARY KEY,
       campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
@@ -1104,10 +1110,11 @@ function ensureSchema(db: SqliteDatabase) {
       character_id TEXT,
       visibility TEXT NOT NULL DEFAULT 'private'
         CHECK (visibility IN ('private','table')),
-      scope TEXT NOT NULL CHECK (scope IN ('story','rules','sheet')),
+      scope TEXT NOT NULL CHECK (scope IN ('story','rules','sheet','plan')),
       question TEXT NOT NULL,
       answer TEXT NOT NULL DEFAULT '',
       citations_json TEXT NOT NULL DEFAULT '[]',
+      proposals_json TEXT NOT NULL DEFAULT '[]',
       status TEXT NOT NULL DEFAULT 'answered'
         CHECK (status IN ('answered','failed')),
       created_at TEXT NOT NULL
@@ -2632,6 +2639,11 @@ function ensureSchema(db: SqliteDatabase) {
   // traps, poisons and diseases, src/lib/homebrew/hazard-data.ts).
   rebuildHomebrewKinds(db);
 
+  // The fourth: campaign_asks.scope's CHECK gains 'plan' (issue 1227), and
+  // the row gains the proposals a planning answer made.
+  rebuildAskScopes(db);
+  addColumns("campaign_asks", [["proposals_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+
   // Reverse catch-up: library uploads used to skip campaign clones, so
   // sheets copied before their photo existed still have none. Fill-only.
   const sheetPortraitMarker = db
@@ -3273,6 +3285,43 @@ function rebuildHomebrewKinds(db: SqliteDatabase) {
       DROP TABLE homebrew_entries;
       ALTER TABLE homebrew_entries_rebuilt RENAME TO homebrew_entries;
     `);
+  } finally {
+    db.pragma("foreign_keys = ON");
+  }
+}
+
+// Widens campaign_asks.scope to take 'plan'. As rebuildHomebrewKinds: the
+// new table is the stored DDL with the list widened, detected from that DDL,
+// so it runs once. In one transaction, so a run cut short leaves the old
+// table whole and repeats on the next start. The table's index
+// goes with the dropped table, so it is made again here. Nothing points at
+// campaign_asks, so no cascade is suppressed while foreign keys are off.
+function rebuildAskScopes(db: SqliteDatabase) {
+  const ddl = db
+    .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'campaign_asks'`)
+    .get() as { sql: string } | undefined;
+  if (!ddl || ddl.sql.includes("'plan'")) {
+    return;
+  }
+  const widened = ddl.sql
+    .replace(/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?"?campaign_asks"?/i, "CREATE TABLE campaign_asks_rebuilt")
+    .replace("('story','rules','sheet')", "('story','rules','sheet','plan')");
+  if (!widened.includes("'plan'")) {
+    return;
+  }
+  db.pragma("foreign_keys = OFF");
+  try {
+    db.transaction(() => {
+      db.exec(`
+        DROP TABLE IF EXISTS campaign_asks_rebuilt;
+        ${widened};
+        INSERT INTO campaign_asks_rebuilt SELECT * FROM campaign_asks;
+        DROP TABLE campaign_asks;
+        ALTER TABLE campaign_asks_rebuilt RENAME TO campaign_asks;
+        CREATE INDEX IF NOT EXISTS idx_campaign_asks
+          ON campaign_asks(campaign_id, created_at);
+      `);
+    })();
   } finally {
     db.pragma("foreign_keys = ON");
   }

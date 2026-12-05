@@ -74,9 +74,11 @@ function asString(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-// Parses the model's JSON reply. Tolerates code fences and surrounding
-// prose, because a small utility model will sometimes wrap its JSON.
-export function parseAskJson(raw: string, asked: AskScope | "auto"): AskResult | null {
+// The object in the model's reply, or null. Tolerates code fences and
+// surrounding prose, because a small utility model will sometimes wrap its
+// JSON. The planning call reads its extra field from the same object
+// (ask-proposals-logic.ts), so both scopes forgive the same wrappers.
+export function readAskRecord(raw: string): Record<string, unknown> | null {
   const text = (raw ?? "").trim();
   if (!text) {
     return null;
@@ -96,10 +98,18 @@ export function parseAskJson(raw: string, asked: AskScope | "auto"): AskResult |
   } catch {
     return null;
   }
-  if (!parsed || typeof parsed !== "object") {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     return null;
   }
-  const record = parsed as Record<string, unknown>;
+  return parsed as Record<string, unknown>;
+}
+
+// Parses the model's JSON reply into an answer and its citations.
+export function parseAskJson(raw: string, asked: AskScope | "auto"): AskResult | null {
+  const record = readAskRecord(raw);
+  if (!record) {
+    return null;
+  }
   const answer = asString(record.answer, 4_000);
   if (!answer) {
     return null;
