@@ -59,11 +59,13 @@ export function hide(
   costs: Record<string, unknown>,
 ): ToolResult {
   // Out of a fight there is no one's passive Perception to compare with and
-  // no turn to spend; the Stealth check and whoever is watching are the
-  // table's (request_roll, check_notice).
+  // no turn to spend: the hider's Stealth against whoever watches is one
+  // request_roll with againstMonster. This once sent the model on to
+  // check_notice "for the watchers", which tests the party's own passive
+  // scores and decides nothing about the hider (issue 1226).
   if (!encounter) {
     return {
-      error: `There is no fight, so ${sheet.name} hides with a Stealth check against whoever is watching: call request_roll kind=skill_check skill=stealth, and check_notice for the watchers. Nothing was spent.`,
+      error: `There is no fight, so ${sheet.name} hides with a Stealth check against whoever is watching: call request_roll kind=skill_check skill=stealth with againstMonster naming the watchers' stat block and no dc, and the server rolls their Perception. check_notice is not for this: it tests what the party notices. Nothing was spent.`,
       retry: true,
     };
   }

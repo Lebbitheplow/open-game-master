@@ -13,6 +13,7 @@
 // mutates mechanical state; a detection at most costs one corrective model call.
 
 import type { NarrationClaim } from "./claims-logic.ts";
+import type { MadeRoll } from "./rolls.ts";
 import { THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
 import { textKey, WORD_CHAR } from "../language/text-logic.ts";
 import { splitParts } from "./action-parts-logic.ts";
@@ -912,6 +913,30 @@ export function unpaidCast(claims: readonly NarrationClaim[], outcomes: Resolved
     }
   }
   return null;
+}
+
+// The first deed the reply settles for a party character whom no check of
+// this turn rolled: the hero's sneak back into the searched camp, let
+// through with no Stealth roll (issue 1226). Any check the turn made for
+// that character counts as the one that decided it, whatever its skill, so
+// a reply that tells a roll's result is never sent back for it.
+export function uncheckedAttempt(
+  claims: readonly NarrationClaim[],
+  made: readonly Pick<MadeRoll, "characterId" | "kind">[],
+): Extract<NarrationClaim, { kind: "settled" }> | null {
+  for (const claim of claims) {
+    if (claim.kind === "settled" && !made.some((roll) => roll.characterId === claim.character && roll.kind !== "initiative")) {
+      return claim;
+    }
+  }
+  return null;
+}
+
+// The way out when the deed truly could not fail is to tell it again as it
+// was: a GM may let the certain happen with no roll.
+export function uncheckedAttemptPrompt(attempt: Extract<NarrationClaim, { kind: "settled" }>): string {
+  const watched = attempt.skill === "stealth" ? " with againstMonster naming who watches and no dc (the server rolls their Perception)" : " with a difficulty";
+  return `[System] Your narration tells ${attempt.name}'s attempt with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If it could go either way (someone could see or hear them, a fall, a lock or a foe could stop them), call request_roll for ${attempt.name}: characterId ${attempt.character}, kind skill_check, skill ${attempt.skill} (or the skill the try truly takes)${watched}, then narrate what the check decides. check_notice does not decide it: that tests what the party notices. If nothing could have stopped it, tell the moment again as it was.`;
 }
 
 export function unrolledBlowPrompt(clause: string): string {

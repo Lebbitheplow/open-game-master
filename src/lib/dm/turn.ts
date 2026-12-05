@@ -137,6 +137,8 @@ import {
   unrolledEnemyBlowPrompt,
   unrolledFigure,
   unrolledDamagePrompt,
+  uncheckedAttempt,
+  uncheckedAttemptPrompt,
 } from "@/lib/dm/engine-boundary";
 import { withoutAsides, type PartRead } from "@/lib/dm/claims-logic";
 import {
@@ -2256,6 +2258,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And for an attack resolved in prose alone during a fight: a hit or a
   // miss on an enemy no tool touched this turn (unrolledBlow).
   let attackNudged = false;
+  // And out of a fight for a deed the prose settled with no check: a sneak
+  // past watchers or a climb let through or failed with no die (issue 1226).
+  let attemptNudged = false;
   // What each kept reply was read for, by its persisted text, so the guard
   // at the end of the turn reads only what no read covered.
   const partReads = new Map<string, PartRead>();
@@ -2590,6 +2595,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           encounterNudged,
           damageNudged,
           registering: registeringNames(structuredCalls),
+          // A deed is read for only while a correction can still roll it:
+          // the next call rolls and the one after narrates. The last call is
+          // sent with no tools, so a roll asked of it is never made.
+          attempts: !attemptNudged && turn.callIndex < MAX_MODEL_CALLS - 1,
         })
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
@@ -3108,6 +3117,29 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         // enemy_attack, which the hand-off end_turn made lets through
         // (enemy-turn-order.ts), not the player's attack (issue 931).
         turn.conversation.push({ role: "user", content: blow.onParty ? unrolledEnemyBlowPrompt(blow.quote) : unrolledBlowPrompt(blow.quote) });
+        saveDmTurn(turn);
+        continue;
+      }
+      // Out of a fight, a deed the prose let succeed or fail with no check of
+      // its character this turn was decided by nobody: the hero's sneak back
+      // into the searched camp went through on two check_notice calls and no
+      // Stealth roll (issue 1226). Held back and sent once to the dice, or to
+      // be told again as it was when nothing could have stopped it.
+      const attempt =
+        !finalCall && !attemptNudged && !inEncounter && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
+          ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets))
+          : null;
+      if (attempt) {
+        attemptNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: uncheckedAttemptPrompt(attempt) });
         saveDmTurn(turn);
         continue;
       }
