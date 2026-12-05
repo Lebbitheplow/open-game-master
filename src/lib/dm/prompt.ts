@@ -617,6 +617,20 @@ function racialSpellsLine(sheet: CharacterSheet): string {
   return parts.length ? `Species spells (no slot, spell tools spend them): ${parts.join("; ")}` : "";
 }
 
+// The personality GAME STATE names on a companion's control line. A
+// companion built as a character has a persona, which its sheet block prints
+// as its Personality; one kept in a library and made before issue 1234 (or
+// built with no persona) holds a copy of its backstory in the personality
+// column, which the block prints as its Backstory. Either way the line would
+// only repeat it, the backstory labelled as who the companion is. A
+// companion the GM wrote has no library entry and keeps its brief here.
+function companionPersonalityNote(sheet: CharacterSheet): string {
+  if (personaLine(sheet.persona) || (sheet.libraryCharacterId && sheet.backstory && sheet.personality === sheet.backstory)) {
+    return "";
+  }
+  return `; personality: ${sheet.personality || "plain and steady"}`;
+}
+
 // What GAME STATE adds of a companion a player commands in fights
 // (src/lib/dm/companion-command.ts): whose orders its turns follow, named as
 // the story knows them. The account name went into the GM's narration ("she
@@ -1539,7 +1553,7 @@ export function buildGameStateBlock(state: DmGameState): string {
         const base = describeSheet(
           sheet,
           sheet.isCompanion
-            ? `nobody: AI companion under your control (${sheet.companionKind === "guest" ? "scene-scoped guest ally" : "party member"}; personality: ${sheet.personality || "plain and steady"})${companionCommandNote(state.campaign, sheet, commanderName)}`
+            ? `nobody: AI companion under your control (${sheet.companionKind === "guest" ? "scene-scoped guest ally" : "party member"}${companionPersonalityNote(sheet)})${companionCommandNote(state.campaign, sheet, commanderName)}`
             : usernamesById.get(sheet.userId) ?? "unknown",
           !sheet.isCompanion && physicalDiceUsers.has(sheet.userId),
           // Optional all the way down: test doubles build partial campaigns.

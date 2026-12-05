@@ -152,9 +152,11 @@ export function statusLabel(
   if (campaign.status === "active" && campaign.glance?.session?.between) {
     return t("between sessions");
   }
-  const key = `home.badge.${campaign.status}`;
-  const word = t(key);
-  return word === key ? campaign.status : word;
+  // The status word as the catalogs key it, the English itself: a dotted
+  // id ("home.badge.active") had no entry anywhere, so every reader got the
+  // raw status, in English (issue 1232).
+  const words: Record<string, string> = { lobby: t("lobby"), active: t("active"), ended: t("ended") };
+  return words[campaign.status] ?? campaign.status;
 }
 
 // When the table meets next, in the reader's own time: "Next session Fri,

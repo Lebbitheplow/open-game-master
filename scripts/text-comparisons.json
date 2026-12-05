@@ -31,6 +31,7 @@
     "lib/srd/workshop-uses.ts#toUpperCase": [["display",2,"a workshop counter's shown name from its id's words, and a condition's initial in its card sentence"]],
     "lib/srd/workshop-uses.ts#str-list": [["key",6,"the uses a workshop feature may name: recharges, actions, effect kinds, damage types, conditions and saves (engine vocabulary)"]],
     "lib/srd/workshop-uses.ts#str-eq": [["key",2,"the rest letter of ODM's own workshop counter id (engine vocabulary)"]],
+    "app/home/types.ts#str-key": [["key",1,"a campaign's status (lobby, active, ended) to the word its badge says"]],
     "lib/srd/workshop-uses.ts#str-key": [["key",1,"the letter each effect kind takes in ODM's own workshop counter id (engine vocabulary)"]],
     "lib/db/table-uses.ts#str-case": [["key",5,"a workshop entry's kind, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for its features' standing effects, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for whose its features are, the homebrew schema's own enum"]],
     "lib/hidden-names-logic.ts#str-list": [["key",1,"the kinds of what a roll was made with whose key is one of a closed list of the engine's own ids (an ability, a skill, what nobody named): the engine's vocabulary"],["key",1,"the ids of the check sentences that open with what they name, among the ids of the engine's own sentences: never words a person wrote"],["key",1,"the thirteen damage types (src/lib/dm/damage-logic.ts DAMAGE_TYPES), which a die's kind of harm is left as it is where it is one of: the engine's vocabulary"]],
@@ -1114,7 +1115,7 @@
     "lib/battlemap/hand-play.ts#re-word": [["english-source",3,"the action line the hand itself writes (\"I attack X with ...\"), read back by the hand"]],
     "lib/battlemap/hand-play.ts#str-eq": [["english-source",8,"the engine's own weapon name (\"Unarmed strike\"), \"Escape: \" prefix, \"@\" readied marker, spell resource label and SRD feature names"]],
     "lib/battlemap/hand-play.ts#str-includes": [["english-source",2,"reference: SRD weapon properties (fixed vocabulary of the SRD rows and the workshop's property picker)"]],
-    "lib/battlemap/hand-play.ts#str-key": [["key",1,"bonus attack ids"]],
+    "lib/battlemap/hand-play.ts#str-key": [["key",1,"bonus attack ids"],["key",1,"a save ability's engine code to the abbreviation the catalogs key"]],
     "lib/battlemap/hand-react.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix and reaction amounts"]],
     "lib/battlemap/hand-react.ts#str-eq": [["display",1,"the prompt's own word for the character in their own hand"],["key",1,"a trigger record's kind (engine vocabulary)"],["key",1,"the spirit a Spirit Totem condition names (engine vocabulary)"]],
     "lib/battlemap/hand-react.ts#toLowerCase": [["key",1,"answered reaction names, condition label"]],
@@ -3633,7 +3634,7 @@
       [
         "key",
         1,
-        "bestiary stat save abbreviation message key lookup"
+        "a save ability's code, lowered to look up its abbreviation"
       ]
     ],
     "app/create-campaign/titles.ts#toUpperCase": [

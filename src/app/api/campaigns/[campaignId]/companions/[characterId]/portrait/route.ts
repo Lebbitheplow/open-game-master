@@ -51,6 +51,7 @@ export async function POST(
     personality: cleared.personality,
     appearance: kept?.sheet.appearance,
     ancestry: kept?.sheet.racialChoices?.ancestry,
+    backstory: kept?.sheet.backstory,
   });
   return Response.json({ ok: true, status: "queued" }, { status: 202 });
 }

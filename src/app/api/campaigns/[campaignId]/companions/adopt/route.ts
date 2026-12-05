@@ -20,6 +20,7 @@ import { defaultCommander } from "@/lib/dm/companion-command";
 import { sheetForViewer } from "@/lib/dm/sheet-view";
 import { createCompanionUser } from "@/lib/db/users";
 import { lastingCompanionProblem } from "@/lib/dm/companion-tools";
+import { companionPersonality } from "@/lib/backgrounds/persona-logic";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 
 export const runtime = "nodejs";
@@ -92,7 +93,9 @@ export async function POST(
   const bot = createCompanionUser(sheet.name);
   // Like every party companion, it follows the one player of a table the AI
   // runs in fights (src/lib/dm/companion-command.ts).
-  const handed = adoptSheetAsCompanion(sheet.id, bot.id, sheet.personality || sheet.backstory || "");
+  // A hero has a persona of its own (issue 1234: its backstory is not who
+  // it is).
+  const handed = adoptSheetAsCompanion(sheet.id, bot.id, sheet.personality || companionPersonality(sheet));
   const adopted = handed ? setCompanionCommander(handed.id, defaultCommander(campaign, "party")) ?? handed : null;
   if (!adopted) {
     return Response.json({ error: "Could not hand the character to the GM." }, { status: 500 });

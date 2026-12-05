@@ -269,4 +269,44 @@ await test("an older host, with no keep route, offers no Save to my characters a
   assert.match(read("src/app/campaigns/[campaignId]/CompanionBuilderDialog.tsx"), /const keepsCompanions = hostOffers\(useCapabilities\(\), "keepCompanion"\);[\s\S]*\{keepsCompanions \? ` \$\{t\("They are kept in your characters too, so another campaign can bring them along\."\)\}`/);
 });
 
+// A builder companion's personality is the persona its player chose, not a
+// copy of its backstory (issue 1234): the column used to be handed the
+// backstory whole, so the planner and GAME STATE read the opening of a life
+// story as who the companion is, and the person behind the sheet was seeded
+// from it.
+await test("a companion built at the table is who its persona says, and its backstory stays its backstory", async () => {
+  const { table } = await freshTable();
+  const backstory = "Born on the river barges, Pell learned to swim before he could walk and to lie before he could swim.";
+  const persona = { trait: "Hums when he is nervous", ideal: "Freedom", bond: "", flaw: "Cannot keep a secret" };
+  const made = await call(CREATE, "POST", table.owner, { sheet: built("Pell", { backstory, persona }) }, {}, table);
+  assert.equal(made.status, 201, JSON.stringify(made.json));
+  const pell = seated("Pell", table);
+  assert.equal(pell.personality, 'trait "Hums when he is nervous"; ideal "Freedom"; flaw "Cannot keep a secret"');
+  assert.equal(pell.backstory, backstory);
+  const { getNpcByName } = await import("../src/lib/db/npcs.ts");
+  assert.doesNotMatch(getNpcByName(table.campaignId, "Pell")?.trait ?? "", /river barges/, "the person behind the sheet is not seeded from the backstory");
+  const { partyCompositionContext } = await import("../src/lib/dm/arc.ts");
+  const planned = partyCompositionContext(table.campaignId);
+  assert.match(planned, /Pell is an AI party companion \(personality: trait "Hums when he is nervous"/);
+  assert.doesNotMatch(planned, /river barges/);
+
+  // With no persona, the backstory stands in, and the planner is told it is one.
+  const plain = await call(CREATE, "POST", table.owner, { sheet: built("Wynn", { backstory: "A shepherd from the high moors." }) }, {}, table);
+  assert.equal(plain.status, 201, JSON.stringify(plain.json));
+  assert.equal(seated("Wynn", table).personality, "A shepherd from the high moors.");
+  assert.match(partyCompositionContext(table.campaignId), /Wynn is an AI party companion \(backstory: A shepherd from the high moors\.\)/);
+});
+
+await test("every door that seats a character as a companion reads its persona", () => {
+  for (const file of [
+    "src/app/api/campaigns/[campaignId]/companions/create/route.ts",
+    "src/app/api/campaigns/[campaignId]/companions/adopt/route.ts",
+    "src/lib/workshop/test-fight.ts",
+  ]) {
+    const source = read(file);
+    assert.match(source, /companionPersonality\(/, file);
+    assert.doesNotMatch(source, /"party", input\.backstory|personality: admitted\.sheet\.backstory|sheet\.personality \|\| sheet\.backstory/, file);
+  }
+});
+
 finish();

@@ -17,6 +17,7 @@ import { createSheetSchema } from "@/lib/schemas/sheet";
 import { publishWithSeq } from "@/lib/events";
 import { classWords, raceWords } from "@/lib/sheet-words";
 import { isPlaytest } from "@/lib/workshop/kind";
+import { companionPersonality } from "@/lib/backgrounds/persona-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -152,7 +153,7 @@ export async function POST(
   const kept = test ? null : (from ?? createCharacter(context.user.id, level, input, "companion"));
   admitted.settle();
 
-  const { sheet } = finalizeNewCompanion(campaign, level, input, "party", input.backstory ?? "", kept?.id ?? null);
+  const { sheet } = finalizeNewCompanion(campaign, level, input, "party", companionPersonality(input), kept?.id ?? null);
 
   // Active session: a table note so the DM writes them into the scene next
   // turn. In the lobby the opening narration already reads every party sheet.

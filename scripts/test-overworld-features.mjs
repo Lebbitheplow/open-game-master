@@ -17,9 +17,10 @@ const {
   normalizeSize,
   pathLength,
   sizeLabel,
-  sizeLabelKey,
+  sizeName,
 } = await import("../src/lib/overworld/features.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
+await import("../src/lib/i18n/fr-catalog.ts");
 
 // English-bound: the size names are asserted in the source words.
 const t = (key, vars) => translate("en", key, vars);
@@ -42,9 +43,14 @@ test("a size is clamped to the limits and falls back when nonsense", () => {
   // Every preset is inside the limits and has a readable name.
   for (const preset of OVERWORLD_SIZES) {
     assert.deepEqual(normalizeSize(preset, fallback), { width: preset.width, height: preset.height });
-    assert.ok(sizeLabel(t, preset).startsWith(translate("en", sizeLabelKey(preset.id))));
+    // Its English name, never the dotted id the size used to be read by,
+    // which no catalog has and translate() showed as it is (issue 1232).
+    assert.equal(sizeName(t, preset.id), preset.label);
+    assert.equal(sizeLabel(t, preset), `${preset.label} (${preset.width} by ${preset.height})`);
   }
   assert.equal(sizeLabel(t, { width: 50, height: 40 }), "50 by 40");
+  const fr = (key, vars) => translate("fr", key, vars);
+  assert.deepEqual(OVERWORLD_SIZES.map((preset) => sizeName(fr, preset.id)), ["Petite", "Moyenne", "Grande", "Immense"]);
 });
 
 test("a path keeps its in-bounds points, drops repeats, and needs two to exist", () => {

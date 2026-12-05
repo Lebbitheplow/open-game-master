@@ -13,7 +13,7 @@ import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import type { RollTable } from "@/lib/db/roll-tables";
 import { nameSearch } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
-import { translate } from "@/lib/messages-logic";
+import { pluralOf, translate } from "@/lib/messages-logic";
 
 // The workshop's view of the DM's tables: one full-width row per table with
 // the die it rolls, how many rows it has and whether every face of that die
@@ -46,12 +46,15 @@ export function coverageLabel(coverage: TableCoverage, t?: (key: string, vars?: 
   if (!coverage.gaps && !coverage.overlaps) {
     return say("covers 1 to {die}", { die: coverage.die });
   }
+  // A count reads as its catalog pair; a dotted id here was shown to every
+  // reader as it was written (issue 1232).
+  const plural = pluralOf(t);
   const parts: string[] = [];
   if (coverage.gaps) {
-    parts.push(say("workshop.tables.rows.gaps", { count: coverage.gaps }));
+    parts.push(plural("{count} gap", "{count} gaps", { count: coverage.gaps }));
   }
   if (coverage.overlaps) {
-    parts.push(say("workshop.tables.rows.overlaps", { count: coverage.overlaps }));
+    parts.push(plural("{count} overlap", "{count} overlaps", { count: coverage.overlaps }));
   }
   return parts.join(", ");
 }

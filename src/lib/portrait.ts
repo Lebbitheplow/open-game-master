@@ -74,13 +74,20 @@ export type CompanionPortraitSource = {
   personality: string;
   appearance?: string;
   ancestry?: string;
+  // A built companion's own backstory, painted as a hero's is. None for a
+  // companion the GM wrote: its brief is its personality, painted below.
+  backstory?: string;
 };
 
 // A companion as a face: the same fields a player's character is painted
-// from (issue 569: the gender used to be left out). Its appearance stands
-// in the appearance's place, or its personality when it has none.
+// from (issue 569: the gender used to be left out). Its appearance is
+// painted whole, as a hero's is: the builder takes 500 characters and shows
+// no shorter limit, and a cut at 300 lost what was written last, a staff or
+// a scar, with nothing to say so (issue 1233). With neither an appearance
+// nor a backstory, its personality stands in.
 export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSource): CharacterLook {
-  const appearance = source.appearance?.trim() ? source.appearance.trim().slice(0, 300) : source.personality.slice(0, 160);
+  const backstory = source.backstory?.trim() ?? "";
+  const appearance = source.appearance?.trim() || (backstory ? "" : source.personality.slice(0, 160));
   return {
     gender: sheet.gender ?? "",
     race: sheet.raceLabel ?? idWords(sheet.race),
@@ -88,7 +95,7 @@ export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSo
     className: workshopClassName(sheet.class) ?? idWords(sheet.class),
     background: sheet.backgroundLabel ?? idWords(sheet.background),
     appearance,
-    backstory: "",
+    backstory,
   };
 }
 
@@ -148,8 +155,8 @@ export function queueCompanionPortrait(
     return enqueueMediaJob(`portrait ${sheet.id}`, async () => {
     map.set(sheet.id, "generating");
     try {
-      const { appearance } = await toEnglishForImage(campaign, { appearance: look.appearance });
-      const prompt = characterPortraitPrompt({ ...look, appearance }, presetFor(campaign.gameSettings).portraitStyle);
+      const { appearance, backstory } = await toEnglishForImage(campaign, { appearance: look.appearance, backstory: look.backstory });
+      const prompt = characterPortraitPrompt({ ...look, appearance, backstory }, presetFor(campaign.gameSettings).portraitStyle);
       const settings = configuredDefaultStorySettings();
       const image = await generateStoryImage(settings, {
         prompt,
