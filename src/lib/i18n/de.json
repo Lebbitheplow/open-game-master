@@ -20,6 +20,8 @@
     "Connect": "Verbinden",
     "Try again": "Erneut versuchen",
     "Could not reach the server. Check your connection and try again.": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "Live connection interrupted": "Live-Verbindung unterbrochen",
+    "The table may be out of date until the connection returns.": "Bis die Verbindung wieder steht, können die Angaben am Tisch veraltet sein.",
     "Your session has ended. Sign in, then try again.": "Deine Sitzung ist abgelaufen. Melde dich an und versuche es dann erneut.",
     "Character not found or you do not have access to it.": "Charakter nicht gefunden, oder du hast keinen Zugriff darauf.",
     "The server could not load this character. Try again.": "Der Server konnte diesen Charakter nicht laden. Versuche es erneut.",
