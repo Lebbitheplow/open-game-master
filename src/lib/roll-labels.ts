@@ -15,6 +15,7 @@ import type { HazardKind, StoredRoll } from "@/lib/db/rolls";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollParts } from "@/lib/roll-parts";
+import { storedSkillLabel } from "@/lib/srd/skill-labels";
 import { cardLine, makesWords, rollWords, type CardLine, type RollTranslator as T } from "@/lib/roll-words";
 
 type Worded = Pick<StoredRoll, "kind" | "detail" | "attacker" | "parts">;
@@ -46,22 +47,26 @@ function localizeDetail(detail: string, locale: "en" | "fr" | "es" | "de"): stri
 // the words are read alone, in the reader's language
 // (src/lib/roll-words.ts): a site whose family has moved wrote no sentence.
 // Any other roll, and one stored before its parts, is shown by the sentence
-// its site wrote, with the little of it the reader above can put into
-// French.
-function rollDetailWords(t: T, said: Pick<StoredRoll, "detail"> & { parts?: RollParts | null }, tidy: (words: string) => string = (words) => words.trim()): string {
-  return makesWords(said.parts) ? tidy(rollWords(t, said.parts)) : localizeDetail(tidy(said.detail ?? ""), t.locale ?? "en");
+// its site wrote, except for a known, bare skill label or the existing
+// French lookup for weapon and spell names.
+function rollDetailWords(t: T, said: Pick<StoredRoll, "detail" | "kind"> & { parts?: RollParts | null }, tidy: (words: string) => string = (words) => words.trim()): string {
+  if (makesWords(said.parts)) return tidy(rollWords(t, said.parts));
+  const detail = tidy(said.detail ?? "");
+  if (t.locale === "de" && said.kind === "skill_check") {
+    return storedSkillLabel(detail, t.locale);
+  }
+  return localizeDetail(detail, t.locale ?? "en");
 }
 
 // A roll card waiting on its player's dice, as its two faces read it.
 type Waiting = { kind: string; detail: string; reason: string; parts?: RollParts | null; carry?: { line?: CardLine } | null };
 
 // The card's words: from its parts where they make them, as its roll will
-// read once it lands. A card whose site still writes its sentence shows it
-// exactly as written, as it always has: the reader above is for stored
-// rolls, and a waiting card of a family that has not moved is not its to
-// change.
+// read once it lands. A German waiting card without worded parts can
+// still show a recognized bare skill; custom sentences stay as written.
 export function pendingWords(t: T, pending: Waiting): string {
-  return makesWords(pending.parts) ? rollWords(t, pending.parts) : pending.detail;
+  if (makesWords(pending.parts)) return rollWords(t, pending.parts);
+  return t.locale === "de" && pending.kind === "skill_check" ? storedSkillLabel(pending.detail, t.locale) : pending.detail;
 }
 
 // What the card says besides: its reason. Where the parts make the words,
@@ -79,6 +84,12 @@ export function pendingReason(t: T, pending: Waiting, titled: boolean): string {
     if (pending.reason === pending.detail) {
       return titled ? "" : rollWords(t, pending.parts);
     }
+  }
+  // In an older card, translate the copied title but not a reason the
+  // player or narrator provided independently.
+  if (pending.reason === pending.detail) {
+    const words = pendingWords(t, pending);
+    if (words !== pending.detail) return titled ? "" : words;
   }
   return pending.reason;
 }

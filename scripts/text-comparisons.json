@@ -25,6 +25,7 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/characters/alignment-labels.ts#str-key": [["key",1,"A fixed alignment code selects a display label; unknown custom codes remain unchanged."]],
     "app/campaigns/[campaignId]/CalendarSection.tsx#str-list": [["key",1,"fixed repeat values for the calendar event API, not the translated labels"]],
     "lib/db/departures.ts#str-list": [["key",1,"the campaign_members column names a returning seat does not take back from the departure row (SEAT_STARTS_AFRESH): schema identifiers"]],
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
@@ -2764,18 +2765,7 @@
       ]
     ],
     "lib/srd/index.ts#str-eq": [["key",2,"creature sizes"],["key",2,"a lineage's size pick: its variant group label and the size it names"]],
-    "lib/srd/index.ts#toLowerCase": [
-      [
-        "key",
-        6,
-        "race id from a race name; class id"
-      ],
-      [
-        "key",
-        3,
-        "race ids from a race name, and the size ODM's own \"Size (Small)\" pick names"
-      ]
-    ],
+    "lib/srd/index.ts#toLowerCase": [["key",5,"race id from a race name; class id"],["key",3,"race ids from a race name, and the size ODM's own \"Size (Small)\" pick names"]],
     "lib/srd/index.ts#toUpperCase": [["display",4,"ability abbreviation shown"]],
     "lib/srd/item-check-riders.ts#str-eq": [["key",2,"an ability id and a check's about value (roll-about.ts CHECK_ABOUT): a Dexterity check about a lock (engine vocabulary)"]],
     "lib/srd/item-check-riders.ts#str-list": [["english-source",1,"reference: SRD magic item names"]],

@@ -17,7 +17,8 @@ import { useLocale, useT } from "@/lib/locale";
 import { wearingIsExplicit } from "@/lib/srd/armor";
 import { isTack, onMount } from "@/lib/srd/tack";
 import { oneOfKind, wornButIdle } from "@/lib/srd/wear-slots";
-import { magicItemBonus, rowName, srdNameWithBonus } from "@/lib/srd/item-row";
+import { rowName, srdNameWithBonus } from "@/lib/srd/item-row";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 import { backgroundFeatureName, classFeatureName, contentName, speciesTraitName } from "@/lib/content/names";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { cardArtwork } from "@/lib/battlemap/card-art";
@@ -387,11 +388,7 @@ export function EquipmentChips({
         return {
           id: item.name,
           grab: grab?.(index) ?? false,
-          name: (() => {
-            const shown = contentName("items", rowName(item), locale);
-            const bonus = magicItemBonus(item.name);
-            return `${bonus ? `${shown} +${bonus}` : shown}${item.qty > 1 ? ` x${item.qty}` : ""}`;
-          })(),
+          name: `${carriedItemLabel(item, locale)}${item.qty > 1 ? ` x${item.qty}` : ""}`,
           icon: cardArtwork({ kind: "item" as const, key: item.name, family: "item-gear" }),
           lead: { icon: inventoryItemIcon(item), label: ITEM_CATEGORY_LABEL[category], tone: category, style: itemToneStyle(category, "chip") },
           note:
