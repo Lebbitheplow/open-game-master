@@ -11745,7 +11745,6 @@
     "{name} is ready": "{name} ist bereit",
     "Level {level} {ancestry} {calling}": "{ancestry} · {calling} · Stufe {level}",
     "The portrait is still painting. It will appear here when it is done.": "Das Porträt wird gerade erstellt und erscheint hier, sobald es fertig ist.",
-    "The portrait couldn’t be painted. You can paint or upload one from the sheet.": "Das Porträt konnte nicht erstellt werden. Auf dem Charakterbogen kannst du ein neues erstellen oder hochladen.",
     "Three things to try on your turn": "Drei Dinge, die du in deinem Zug ausprobieren kannst",
     "Your sheet lists everything you can do once you sit down at a table.": "Auf deinem Charakterbogen steht, was du am Spieltisch tun kannst.",
     "Don't show this again": "Nicht mehr anzeigen",
@@ -11792,7 +11791,8 @@
     "Moon": "Mond",
     "Month": "Monat",
     "month {number}": "Monat {number}",
-    "Remove {title}": "{title} entfernen"
+    "Remove {title}": "{title} entfernen",
+    "The portrait couldn't be painted. You can paint or upload one from the sheet.": "Das Porträt konnte nicht erstellt werden. Auf dem Charakterbogen kannst du ein neues erstellen oder hochladen."
   },
   "contexts": {
     "autumn": {

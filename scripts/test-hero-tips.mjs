@@ -206,6 +206,18 @@ await test("the hero page is a persistent text page with its own focused heading
   assert.match(ready, /<CharacterPortrait/, "the placeholder shows while the portrait paints");
 });
 
+// Only English counts a slot's level as an ordinal. Spanish read "espacio
+// de nivel 1st" while the level was written out for French alone.
+await test("a slot's level is a plain number in every language but English", async () => {
+  const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
+  for (const [locale, said] of [["fr", "emplacement de niveau 1"], ["es", "espacio de nivel 1"], ["de", "Platz der 1. Stufe"]]) {
+    installCatalog(locale, JSON.parse(read(`src/lib/i18n/${locale}.json`)));
+    const tips = threeThingsToTry(freshPlaySheet(wizard), FACTS, (english, vars) => translate(locale, english, vars), locale);
+    assert.ok(tips[0].note.includes(said), `${locale}: ${tips[0].note}`);
+    assert.doesNotMatch(tips[0].note, /1st/, locale);
+  }
+});
+
 await test("localized skill names use canonical IDs and keep the fallback", () => {
   assert.equal(skillLabel("animal_handling", "de"), "Mit Tieren umgehen");
   assert.equal(skillLabel("sleight_of_hand", "de"), "Fingerfertigkeit");

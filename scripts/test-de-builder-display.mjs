@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { register } from "node:module";
 register("./lib/register-routes.mjs", import.meta.url);
 
 const { contentName } = await import("../src/lib/content/names.ts");
 const { spellFilterPickers } = await import("../src/components/sheet/spellFilters.ts");
-const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
-installCatalog("de", JSON.parse(await readFile(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8")));
+const { translate } = await import("../src/lib/i18n/translate.ts");
+// The German names are installed with the German catalog, as the French
+// tables are with the French one: until then a German reader sees English.
+assert.equal(contentName("classes", "Wizard", "de"), "Wizard");
+await import("../src/lib/i18n/de-catalog.ts");
 const de = (key, vars) => translate("de", key, vars);
 assert.equal(de("About {name}", { name: "Magier" }), "Über Magier");
 assert.equal(de("{field}, in your own words", { field: "Ideal" }), "Ideal: in eigenen Worten");
@@ -18,6 +20,8 @@ assert.equal(contentName("items", "Spellbook", "de"), "Zauberbuch");
 assert.equal(contentName("spells", { name: "Shield", source: "homebrew" }, "de"), "Shield");
 assert.equal(contentName("classes", "Artificer", "de"), "Artificer");
 assert.equal(contentName("classes", "Wizard", "en"), "Wizard");
+// A language with no names table reads the English row.
+assert.equal(contentName("classes", "Wizard", "es"), "Wizard");
 const choices = { schools: ["evocation", "abjuration"], castingTimes: ["action", "reaction"], anyConcentration: true, anyRitual: true };
 const english = spellFilterPickers(choices);
 const german = spellFilterPickers(choices, de);

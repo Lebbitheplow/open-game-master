@@ -229,7 +229,7 @@ export default function HeroReadyPage({ params }: { params: Promise<{ characterI
             {portraitPending ? (
               <p className="mt-2 text-xs text-stone-400">{t("The portrait is still painting. It will appear here when it is done.")}</p>
             ) : !portraitUrl && character.portraitStatus === "failed" ? (
-              <p className="mt-2 text-xs text-stone-500">{t("The portrait couldn’t be painted. You can paint or upload one from the sheet.")}</p>
+              <p className="mt-2 text-xs text-stone-500">{t("The portrait couldn't be painted. You can paint or upload one from the sheet.")}</p>
             ) : null}
           </div>
         </div>

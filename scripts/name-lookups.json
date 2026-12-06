@@ -3560,6 +3560,11 @@
         "key",
         10,
         "official SRD table lookups into FR_NAMES_BY_TABLE using normalized keys"
+      ],
+      [
+        "key",
+        1,
+        "another language's installed names table (German's core names) by the same normalized keys"
       ]
     ],
     "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"]],

@@ -1,9 +1,12 @@
-// Display names for common German core options. A missing entry falls
-// through to the source name; pack and homebrew identities are not keys here.
-import type { FrNamesTable } from "./names";
-
-export const DE_CORE_NAMES: Partial<Record<FrNamesTable, ReadonlyMap<string, string>>> = {
-  classes: new Map(Object.entries({
+// German names for the core options a first character meets (the twelve
+// classes, the common peoples, a first wizard's spells and gear), by the key
+// contentName tries for each table (names.ts). A German speaker's own
+// choice of which names to carry: an entry it does not have reads as its
+// English row, and pack and homebrew rows are never looked up here. It is
+// installed with the German catalog (src/lib/i18n/de-catalog.ts and
+// catalog-loader.ts), so no other language's pages carry it.
+export const DE_NAMES_BY_TABLE: Record<string, Record<string, string>> = {
+  classes: {
     "barbarian": "Barbar",
     "bard": "Barde",
     "cleric": "Kleriker",
@@ -15,9 +18,11 @@ export const DE_CORE_NAMES: Partial<Record<FrNamesTable, ReadonlyMap<string, str
     "rogue": "Schurke",
     "sorcerer": "Zauberer",
     "warlock": "Hexenmeister",
-    "wizard": "Magier"
-  })),
-  species: new Map(Object.entries({
+    "wizard": "Magier",
+  },
+  // A subrace is keyed both ways round: a row's slug says "elf-high", its
+  // name "High Elf".
+  species: {
     "dragonborn": "Drachenblütiger",
     "half-elf": "Halbelf",
     "half-orc": "Halbork",
@@ -33,12 +38,12 @@ export const DE_CORE_NAMES: Partial<Record<FrNamesTable, ReadonlyMap<string, str
     "halfling-lightfoot": "Leichtfuß-Halbling",
     "lightfoot-halfling": "Leichtfuß-Halbling",
     "gnome-rock": "Felsengnom",
-    "rock-gnome": "Felsengnom"
-  })),
-  backgrounds: new Map(Object.entries({
-    "acolyte": "Akolyth"
-  })),
-  spells: new Map(Object.entries({
+    "rock-gnome": "Felsengnom",
+  },
+  backgrounds: {
+    "acolyte": "Akolyth",
+  },
+  spells: {
     "detect-magic": "Magie entdecken",
     "magic-missile": "Magisches Geschoss",
     "shield": "Schild",
@@ -48,15 +53,15 @@ export const DE_CORE_NAMES: Partial<Record<FrNamesTable, ReadonlyMap<string, str
     "alarm": "Alarm",
     "ray-of-frost": "Kältestrahl",
     "light": "Licht",
-    "mage-hand": "Magierhand"
-  })),
-  gear: new Map(Object.entries({
+    "mage-hand": "Magierhand",
+  },
+  gear: {
     "spellbook": "Zauberbuch",
     "holy symbol": "Heiliges Symbol",
     "vestments": "Priestergewand",
     "clothes common": "Einfache Kleidung",
     "5 sticks of incense": "5 Räucherstäbchen",
     "component pouch": "Materialkomponentenbeutel",
-    "backpack": "Rucksack"
-  })),
+    "backpack": "Rucksack",
+  },
 };
