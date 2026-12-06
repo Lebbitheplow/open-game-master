@@ -53,6 +53,8 @@ import { confirmsSwap } from "@/lib/dm/concentration-confirm-logic";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { isSecretActionBody, secretActionResponse } from "@/lib/dm/secret-action-request";
+import { answerReactionStopWithCard } from "@/lib/dm/reaction-stop";
+import { answerWatch } from "@/lib/dm/foresight-release";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -499,6 +501,13 @@ export async function POST(
         { status: 409 },
       );
     }
+  }
+  // A reaction card played while the GM's call waits on this very
+  // character's reaction (issue 1247, reaction-stop.ts) answers that stop:
+  // the held call goes on with the reaction first. Posted as words, it
+  // reached the GM only after the call it was meant to come before.
+  if (intent?.card === "reaction" && !typedReaction && answerReactionStopWithCard(campaignId, sheet.id, intent, (id, chosen) => answerWatch(id, null, { chosen, shift: true }))) {
+    return Response.json({ resolved: true });
   }
   // A character in the plan the party is coordinating puts its move there,
   // not straight to the DM (issue 254): the plan resolves as one beat, and a
