@@ -6,6 +6,7 @@
 // through the route its hand control uses (the arc's PATCH, the facts' POST,
 // the director's POST), which refuses it exactly as it refuses a hand edit.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { fakeModel, held, reply } from "./lib/enforce-narrator.mjs";
@@ -21,6 +22,7 @@ const { getDirectorArm } = await import("../src/lib/db/director-arms.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { approvalRequest } = await import("../src/lib/dm/ask-plan-logic.ts");
 const { runAsk } = await import("../src/lib/dm/ask.ts");
+const frCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8"));
 
 const ARC = {
   version: 3,
@@ -457,6 +459,12 @@ await test("a proposal the hand edit would refuse is refused on approval in the 
   assert.equal(JSON.stringify(t.arc()), before, "a refused proposal changed the arc");
   // A refused proposal stays open, to be declined or asked again.
   assert.deepEqual(t.states(asked.id), ["open", "open", "open"], "a refused edit marked its proposal");
+  // The refusal is said in the asker's language, on the card and in the
+  // Chapters tab alike (the arc route's words were English only).
+  const french = await t.approve(t.lead, asked, 0, { "x-odm-locale": "fr" });
+  assert.equal(french.status, 409);
+  assert.equal(french.json.error, frCatalog.messages["That beat already played. Its text is part of the record now."]);
+  assert.notEqual(french.json.error, refusals[0]);
   // The beat cap holds for a proposal as for a hand edit.
   const full = structuredClone(ARC);
   full.beats = Array.from({ length: 40 }, (_, index) => ({ text: `Beat ${index + 1}.`, status: index ? "pending" : "active", act: 1 }));

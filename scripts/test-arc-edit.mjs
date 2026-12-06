@@ -1,6 +1,7 @@
 // The lead's beat editor. The load-bearing property is that settled beats are
 // untouchable: they are a record of what happened at the table, not a plan.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import {
   MAX_BEAT_TEXT,
   MAX_TOTAL_BEATS,
@@ -231,6 +232,24 @@ check("every edit leaves the rest of the arc alone", () => {
 check("updatedAt moves on a successful edit", () => {
   const next = ok(applyBeatEdit(SAMPLE, { op: "rename", beat: 3, text: "x" }));
   assert.notEqual(next.updatedAt, SAMPLE.updatedAt);
+});
+
+// The arc route says a refusal in the asker's language (the Chapters tab and
+// a planning proposal's card show it as it comes), so each one applyBeatEdit
+// can make has to be in every catalog, under the words it returns. A refusal
+// reworded here, or a new beat limit, would otherwise read English again
+// without a word.
+check("every refusal is carried by the French, Spanish and German catalogs", () => {
+  const source = fs.readFileSync(new URL("../src/lib/dm/arc-edit-logic.ts", import.meta.url), "utf8");
+  const refusals = [...source.matchAll(/error: (["`])(.+?)\1 \}/g)].map((match) => match[2].replace("${MAX_TOTAL_BEATS}", String(MAX_TOTAL_BEATS)));
+  assert.ok(refusals.length >= 12, `found only ${refusals.length} refusals in the source`);
+  assert.ok(refusals.includes(`The arc is already at its ${MAX_TOTAL_BEATS}-beat limit.`));
+  for (const locale of ["fr", "es", "de"]) {
+    const { messages } = JSON.parse(fs.readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8"));
+    for (const refusal of new Set(refusals)) {
+      assert.ok(messages[refusal] && messages[refusal] !== refusal, `${locale}.json has no words for "${refusal}"`);
+    }
+  }
 });
 
 console.log(`arc-edit: ${passed} tests passed`);

@@ -117,9 +117,12 @@ export async function PATCH(
   if (!campaign) {
     return Response.json({ error: "Campaign not found." }, { status: 404 });
   }
+  // applyBeatEdit is pure and says no in English; the Chapters tab and a
+  // proposal's card show the refusal as it comes, so it is put in the
+  // asker's language here.
   const t = requestT(request);
   if (!campaign.storyArc) {
-    return Response.json({ error: "This campaign has no arc yet." }, { status: 409 });
+    return Response.json({ error: t("This campaign has no arc yet.") }, { status: 409 });
   }
 
   const raw = await request.json().catch(() => ({}));
@@ -132,7 +135,7 @@ export async function PATCH(
   // the turn's complete_beat and this both read-modify-write the whole blob.
   // The arc is re-read inside the job rather than reused from above, because
   // a turn may have advanced [NOW] while this request sat in the queue.
-  let result = { error: "This campaign has no arc yet." } as EditResult;
+  let result = { error: t("This campaign has no arc yet.") } as EditResult;
   let status = 409;
   await enqueueDmJob(campaignId, async () => {
     const current = getCampaignById(campaignId)?.storyArc;
@@ -156,7 +159,7 @@ export async function PATCH(
     }
     const edited = applyBeatEdit(current, parsed.data as BeatEdit);
     if (isEditError(edited)) {
-      result = edited;
+      result = { error: t(edited.error) };
       return;
     }
     result = edited;
