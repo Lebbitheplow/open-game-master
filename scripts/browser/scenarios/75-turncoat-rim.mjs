@@ -128,7 +128,11 @@ export default {
     const still = await pulseOf(earth).evaluate((node) => ({
       name: getComputedStyle(node).animationName,
       opacity: getComputedStyle(node).opacity,
-      moving: node.getAnimations().length,
+      // Keyframe animations only. Reduced motion gives every element a
+      // 0.01 ms transition (globals.css), so a colour settling on the ring
+      // is a transition still pending on a slow runner: it moves nothing,
+      // and counting it failed this check now and then.
+      moving: node.getAnimations().filter((animation) => animation instanceof CSSAnimation).length,
     }));
     check(still.name === "none" && still.opacity === "0" && still.moving === 0, `no ring moves under reduced motion (${JSON.stringify(still)})`);
     await untilStill(page);
