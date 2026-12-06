@@ -41,7 +41,6 @@ export type CampaignMessage = {
   speaker?: Speaker;
   // The card a player's action was played from, when it came from the Hand.
   intent?: MessageIntent;
-  speechOnly?: true;
   // Why that card did not happen: no call of the turn carried it out, so it
   // went back to its player's hand (issue 570). Absent when it happened.
   cardReturned?: string;
@@ -83,7 +82,6 @@ type MessageRow = {
   dm_turn_id: string | null;
   speaker_json: string | null;
   intent_json?: string | null;
-  speech_only?: number;
   card_returned?: string | null;
   card_resolved_at?: string | null;
   glyph?: string | null;
@@ -119,7 +117,6 @@ function mapMessage(row: MessageRow): CampaignMessage {
     dmTurnId: row.dm_turn_id ?? undefined,
     speaker: normalizeSpeaker(parseJson<unknown>(row.speaker_json ?? "null", null)) ?? undefined,
     intent: parseMessageIntent(parseJson<unknown>(row.intent_json ?? "null", null)) ?? undefined,
-    ...(row.speech_only === 1 ? { speechOnly: true as const } : {}),
     ...(row.card_returned ? { cardReturned: row.card_returned } : {}),
     ...(row.card_resolved_at ? { cardResolvedAt: row.card_resolved_at } : {}),
     glyph: isSystemGlyph(row.glyph) ? row.glyph : undefined,
@@ -143,7 +140,6 @@ export function insertCampaignMessage(
     dmTurnId?: string;
     speaker?: Speaker | null;
     intent?: MessageIntent | null;
-    speechOnly?: boolean;
     // A system line always carries its icon (src/lib/system-glyphs.ts), and a
     // DM message who speaks its quoted lines (src/lib/dm/speech.ts).
   } & (
@@ -158,9 +154,9 @@ export function insertCampaignMessage(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, speech_only, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, created_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -176,7 +172,6 @@ export function insertCampaignMessage(
       input.dmTurnId ?? null,
       input.speaker && input.speaker.kind !== "narrator" ? JSON.stringify(input.speaker) : null,
       input.intent ? JSON.stringify(input.intent) : null,
-      input.authorType === "player" && input.speechOnly ? 1 : 0,
       input.glyph ?? null,
       input.speech?.length ? JSON.stringify(input.speech) : null,
       (input.authorType === "system" && input.shopId) || null,

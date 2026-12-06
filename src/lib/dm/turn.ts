@@ -3695,7 +3695,7 @@ async function resolveModelCall(
   const { name, rawArguments } = routed;
   // At a table in another language, the words of the character this call
   // names are read once before the gates below run (src/lib/dm/player-word.ts).
-  await prepareWordFor(campaign, turn, rawArguments);
+  await prepareWordFor(campaign, turn, rawArguments, name);
   // The model's damage, healing and binding conditions are the server's to
   // roll (src/lib/dm/ai-gate.ts). The encounter and mutation calls and
   // request_roll below run their handlers directly, so they are held to it

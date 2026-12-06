@@ -19,7 +19,6 @@ import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { askedThisTurn, guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
 import { exchangeWords } from "@/lib/dm/story-moves";
-import { speechOnlyWords } from "@/lib/dm/player-word";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
 // The DB/model rim of the engine-boundary guard. The ruling lives in
@@ -71,7 +70,6 @@ async function readNarration(
 ): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; handedOn: string | null; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
-  if (speechOnlyWords(campaign.id, turn).length) kinds.push("say_deed");
   const waiting = turnOverFor(campaign.id, turn);
   const asked: ClaimKind[] = waiting ? [...kinds, "turn_over"] : kinds;
   const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
@@ -127,14 +125,10 @@ async function readNarration(
   }
   const keptTurn = handedOn !== null && (answerAwaited || owed.swings > 0 || owed.bonusSwing !== null);
   return {
-    contradictions: [
-      ...ruleClaims(claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed" && claim.kind !== "say_deed"), outcomes),
-      ...claims.flatMap((claim): Contradiction[] => claim.kind === "say_deed" ? [{
-        kind: "say_deed",
-        clause: claim.quote,
-        detail: "The players chose Say mode, not a physical action or spell. Answer with dialogue or options and do not supply a player character's words or choices",
-      }] : []),
-    ],
+    contradictions: ruleClaims(
+      claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
+      outcomes,
+    ),
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
     handedOn: keptTurn ? null : handedOn,
     // What told the table a turn was over that stays open: cut from the
@@ -199,8 +193,7 @@ type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 // attacker was out of reach, and kept it when asked to fix it). Cut only when
 // enough of the story is left to read; otherwise the original stands, as
 // before.
-function cutContradictions(campaign: Campaign, turn: DmTurn, contradictions: readonly Contradiction[], summary: string): void {
-  const spokenOnly = contradictions.some((entry) => entry.kind === "say_deed");
+function cutContradictions(turn: DmTurn, contradictions: readonly Contradiction[], summary: string): void {
   const quotes = contradictions.map((entry) => entry.clause).filter(Boolean);
   if (!quotes.length) {
     return;
@@ -208,20 +201,11 @@ function cutContradictions(campaign: Campaign, turn: DmTurn, contradictions: rea
   const before = turn.narrationParts.join("\n\n").trim();
   const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
   const after = parts.join("\n\n");
-  if (!spokenOnly && (after === before || after.length < Math.min(120, Math.floor(before.length / 3)))) {
+  if (after === before || after.length < Math.min(120, Math.floor(before.length / 3))) {
     return;
   }
   turn.narrationParts.length = 0;
-  if (spokenOnly && (!after || after === before)) {
-    const fallback = {
-      german: "Das war eine Frage an die Gruppe. Es wurde keine Handlung ausgeführt.",
-      french: "C’était une question au groupe. Aucune action n’a été effectuée.",
-      spanish: "Era una pregunta al grupo. No se realizó ninguna acción.",
-    } as Record<string, string>;
-    turn.narrationParts.push(fallback[campaign.gameSettings.tableLanguage ?? "english"] ?? "That was a question for the group. No action was taken.");
-  } else {
-    turn.narrationParts.push(...parts);
-  }
+  turn.narrationParts.push(...parts);
   console.warn(`[engine-boundary] turn ${turn.id}: cut the sentences the correction left contradicting (${summary})`);
 }
 
@@ -319,7 +303,7 @@ export async function enforceEngineBoundary(
   turn.callIndex += 1;
   if (error) {
     console.warn(`[engine-boundary] turn ${turn.id}: correction call failed (${summary})`);
-    cutContradictions(campaign, turn, contradictions, summary);
+    cutContradictions(turn, contradictions, summary);
     return kept("call_failed");
   }
 
@@ -333,7 +317,7 @@ export async function enforceEngineBoundary(
     console.warn(
       `[engine-boundary] turn ${turn.id}: correction came back too short to use (${summary})`,
     );
-    cutContradictions(campaign, turn, contradictions, summary);
+    cutContradictions(turn, contradictions, summary);
     return kept("kept_short");
   }
   // A rewrite is only an improvement if it actually removes contradictions. A
@@ -341,11 +325,11 @@ export async function enforceEngineBoundary(
   // which at least the table already saw streaming.
   const { contradictions: remaining, lines: respoken, handedOn: rehanded, keptQuotes: rekept } = await readNarration(campaign, turn, sheets, [corrected], new Map());
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
-  if (remaining.some((entry) => entry.kind === "say_deed") || remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
+  if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
     console.warn(
       `[engine-boundary] turn ${turn.id}: correction did not resolve the contradiction (${summary})`,
     );
-    cutContradictions(campaign, turn, contradictions, summary);
+    cutContradictions(turn, contradictions, summary);
     return kept("kept_unresolved");
   }
   // finalize() renders the turn's dice cards between the last narration part

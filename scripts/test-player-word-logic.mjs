@@ -9,7 +9,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { englishHold, englishActs, englishDeclines, onlyAsks, onlyAsksOrListens, onlyAsked, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
+const { englishHold, englishActs, englishDeclines, onlyAsks, onlyAsksOrListens, onlyAsked, onlySpoke, spokenDeedRefusal, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
 const { parseWordReading } = await import("../src/lib/dm/player-word-read.ts");
 
 const FIGHT = "2026-11-08T12:00:00.000Z";
@@ -315,6 +315,25 @@ assert.equal(spanish([line("Me quedo quieta, no ataco más.")], { acts: false, h
 // An end in their own words still ends it, whether or not the reader also
 // called it an act.
 assert.equal(spanish([line("No vuelvo a atacar, termino mi turno.")], { acts: false, holds: false, declines: true, ends: true }).declares, true);
+
+// PR 1264: the lines the word reader is asked about before a deed's check.
+// A line that is all speech, in any language's marks, is one; a deed typed
+// beside the words, a Hand card, or English's own first person is not, and
+// neither is a question that asks for the check by name.
+const spoke = (content, english = false, card = null) => onlySpoke([{ content, card }], english, "athletics");
+assert.equal(spoke('"habt ihr ne idee wie wir da hoch kommen ich hab nen seil aber ..."'), true);
+assert.equal(spoke("„Wie kommen wir da hoch?“"), true);
+assert.equal(spoke("«On monte comment ?»"), true);
+assert.equal(spoke("Ich klettere am Seil hinauf."), false, "a typed deed");
+assert.equal(spoke('Liriel verlässt den Stein. "Dann sag es uns."'), false, "a deed beside the line");
+assert.equal(spoke('"Wir klettern."', false, "action"), false, "a Hand card");
+assert.equal(spoke('"I climb up the rope."', true), false, "English's first person is the deed");
+assert.equal(spoke('"anyone got an idea how we get up there"', true), true);
+assert.equal(spoke('"Can I roll Athletics to climb it?"', true), false, "a check asked for by name");
+assert.equal(onlySpoke([], false), false);
+assert.equal(onlySpoke([{ content: '"Und jetzt?"', card: null }, { content: "Ich klettere hinauf.", card: null }], false), false, "one player's deed is the table's choice");
+assert.match(spokenDeedRefusal(["Arin"]), /^Arin's player only spoke in character/);
+assert.match(spokenDeedRefusal(["Arin", "Borin"]), /^Arin and Borin's players only spoke in character/);
 
 assert.deepEqual(parseWordReading('{"acts":false,"holds":true}'), { acts: false, holds: true, declines: false, ends: false });
 assert.deepEqual(parseWordReading('Sure: {"acts": true, "holds": false} done'), { acts: true, holds: false, declines: false, ends: false });

@@ -377,6 +377,26 @@ export function askedDeedRefusal(names: readonly string[]): string {
   return `${who}'s ${names.length > 1 ? "players" : "player"} only asked a question or listened, and a check answers something a character tries, which a question is not, so nothing was rolled. Answer the question from what the characters see and know (what is there, the ways it could be done, how hard each looks), then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then tries it, that attempt is the roll.`;
 }
 
+// Whether every line only speaks or only asks: no Hand card and nothing
+// done beside the words. The Say box sends its line as speech (speech.ts
+// spokenLine), and a line typed whole between quotation marks is the same.
+// What such words declare is not read here in any language but English's
+// first person (onlySpeaks): the word reader says it (player-word-read.ts),
+// and this only finds the lines that are its to read. PR 1264: a question
+// said with no question mark, as dictation writes one ("habt ihr ne idee wie
+// wir da hoch kommen ich hab nen seil aber ..."), read as no question, and
+// the one who asked climbed.
+export function onlySpoke(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, skill?: string): boolean {
+  return lines.length > 0 && lines.every((line) => !line.card && (onlySpeaks(line.content, english) || onlyAsksOrListens(line.content, english)) && !asksForCheck(line.content, skill));
+}
+
+// The refusal of a deed's check (a climb, a sneak) for characters whose
+// players only spoke in character, in words that declare nothing done.
+export function spokenDeedRefusal(names: readonly string[]): string {
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "The character");
+  return `${who}'s ${names.length > 1 ? "players" : "player"} only spoke in character, and the words say nothing their character does, so nothing was rolled. A check answers something a character tries. Answer what was said, in the voices of those spoken to and from what the characters see and know, then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then says their character does it, that attempt is the roll.`;
+}
+
 export function readPlayerWord(
   said: readonly WordLine[],
   options: {

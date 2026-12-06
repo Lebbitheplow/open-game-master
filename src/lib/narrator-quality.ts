@@ -35,7 +35,7 @@ export type GuardOutcome = (typeof GUARD_OUTCOMES)[number];
 
 // The contradiction kinds a guard found (src/lib/dm/engine-boundary.ts
 // Contradiction), and "line" for a safety line crossed.
-export type GuardKind = "hit" | "miss" | "death" | "number" | "spell" | "line" | "card" | "say_deed";
+export type GuardKind = "hit" | "miss" | "death" | "number" | "spell" | "line" | "card";
 
 export type GuardReport = { outcome: GuardOutcome; kinds: GuardKind[] };
 

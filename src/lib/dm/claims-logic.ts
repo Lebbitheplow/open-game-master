@@ -17,7 +17,7 @@ import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
 
-export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled", "say_deed"] as const;
+export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
 
 // The skills a deed the narration settles is read for (the settled kind):
 // the body's own checks, which someone or something could stop. A word with
@@ -60,8 +60,7 @@ export type NarrationClaim =
   | BondClaim
   // A party character's risky deed the narration settles now, by id, name
   // and the skill that decides it (issue 1226).
-  | { kind: "settled"; character: string; name: string; skill: (typeof ATTEMPT_SKILLS)[number]; quote: string }
-  | { kind: "say_deed"; quote: string };
+  | { kind: "settled"; character: string; name: string; skill: (typeof ATTEMPT_SKILLS)[number]; quote: string };
 
 // Which claims a piece of narration could contradict or trigger, from
 // engine state alone. A kind the turn gives no ground truth for is never
@@ -163,7 +162,6 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
 const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // Narrow on purpose: a claim here sends the narrator back to the dice, so
   // the ordinary and the unsettled are listed as no claim.
-  say_deed: `{"kind":"say_deed","quote":Q}: the narration states that a party member has carried out a new voluntary physical action or spell, or invents new words or a decision for a player character. Examples: the hero throws or ties their rope, climbs, goes first, says words that were not in the player's Say line. Include the closest exact words. Never for a proposal, a question, a mere possible outcome, an established event remembered, involuntary danger, or an NPC answering a question.`,
   settled: `{"kind":"settled","actor":PARTY_REF,"skill":"stealth"|"athletics"|"acrobatics"|"sleight_of_hand","quote":Q}: unlike a bare attempt, the narration says how it ends: something a party character tries that could go either way is done or has failed, now. Getting past, around or away from someone who could see or hear them, or hiding from them (stealth); climbing, jumping, swimming, breaking or forcing something (athletics); balancing or tumbling (acrobatics); picking a lock or a pocket, palming something, disarming a trap (sleight_of_hand). "you", in any language, counts as that character. The ending is often told through the watchers or the place, not the try: "none of them turn to see you move", "ohne dass sie dich bemerken", "you reach the tents unseen", "you pull yourself over the top". Also when the narration tells the try as made and says its ending is still undecided ("your attempt to stay unseen has not yet resolved"): that ending is owed to a roll too. quote is those words. Never for: walking, talking, looking, waiting or anything else nothing could stop; a scene that stops before the try is made ("you creep toward the tent. What do you do?"); what anyone outside the party does.`,
   hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature. target is the creature struck, never the attacker.',
   miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" is a miss on Mira, not on the bandit.',
@@ -308,8 +306,8 @@ export function quoteAsks(text: string, quote: string): boolean {
 // A deed settled with no check (the settled kind, issue 1226) is listed the
 // same way, only on a read that asks it, so every other read keeps the
 // instructions it was measured with.
-export function readerSystem(skillIds: readonly string[], speakers: boolean, alongside = false, bonds: "romance" | "kindness" | null = null, attempts = false, sayDeeds = false): string {
-  const kinds = CLAIM_KINDS.filter((kind) => (speakers || kind !== "speaker") && (bonds !== null || kind !== "bond") && (attempts || kind !== "settled") && (sayDeeds || kind !== "say_deed"));
+export function readerSystem(skillIds: readonly string[], speakers: boolean, alongside = false, bonds: "romance" | "kindness" | null = null, attempts = false): string {
+  const kinds = CLAIM_KINDS.filter((kind) => (speakers || kind !== "speaker") && (bonds !== null || kind !== "bond") && (attempts || kind !== "settled"));
   const line = (kind: ClaimKind) => (kind === "bond" ? bondKindLine(bonds === "romance") : KIND_LINES[kind]);
   return `You read one passage of a tabletop RPG game master's narration and list what it states as happening now, as claims. You do not judge whether a claim is true: the game engine does that. The narration may be in any language; spell names in claims are the English SRD names (the narration may use its own language's name).
 
@@ -411,7 +409,6 @@ const claimSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("aside"), quote: quoteField }),
   z.object({ kind: z.literal("turn_over"), quote: quoteField }),
-  z.object({ kind: z.literal("say_deed"), quote: quoteField }),
   // A ref for a listed person, or a name for someone the table does not list
   // yet (issue 1027).
   z
@@ -594,10 +591,6 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         break;
       }
       // A party character's, in words that only ask settle nothing.
-      case "say_deed": {
-        if (!quoteAsks(context.text, claim.quote)) kept.push(claim);
-        break;
-      }
       case "settled": {
         const actor = context.party.has(claim.actor) ? claim.actor : soleHeroAddressed(claim.actor, context.party);
         const name = actor ? context.party.get(actor) : undefined;
