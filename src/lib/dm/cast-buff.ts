@@ -631,6 +631,8 @@ export function handleCastBuff(
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
     ...(cast.metamagic ? { metamagic: cast.metamagic } : {}),
+    // The receipt of a ritual the table reads under the passage (ritual-outcome.ts).
+    ...(cast.ritualOutcome ? { ritualOutcome: cast.ritualOutcome } : {}),
     ...(summary ? { effect: summary } : {}),
     ...(resolvedMech.mech.note ? { spellNote: resolvedMech.mech.note } : {}),
     ...(resolvedMech.concentration ? { concentration: `${sheet.name} is concentrating on ${resolvedMech.name}.` } : {}),

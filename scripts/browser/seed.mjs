@@ -258,6 +258,33 @@ messages.insertCampaignMessage({
   content: "The ford is quiet. Across the water a lantern swings on the ferryman's hut, and the rope bridge creaks in the wind.",
 });
 
+// A table whose newest passage carries the receipts of two rituals, one the
+// server finished and one the rules refused (PR 1254,
+// src/lib/dm/ritual-outcome.ts): scenario 159 reads the cards by night and
+// by day, on the desk and on a phone.
+const receipts = campaigns.createCampaign(world.owner.id, {
+  title: "Chalk Circle",
+  description: "A sealed vault, and time enough for a ritual.",
+  theme: "high-fantasy",
+  maxPlayers: 6,
+  startingLevel: 5,
+  difficulty: "normal",
+  gameSettings: { ttsEnabled: false },
+});
+campaigns.setCampaignStatus(receipts.id, "active");
+const scribe = sheets.createSheet(receipts.id, world.owner.id, 5, heroInput({ name: "Rowan Ashby", class: "wizard", level: 5 }));
+messages.insertCampaignMessage({
+  campaignId: receipts.id,
+  seq: campaigns.allocateSeq(receipts.id),
+  authorType: "dm",
+  speech: [],
+  content: "Rowan draws the last chalk line, and the dust of the vault begins to glow where old magic lies.",
+  ritualOutcomes: [
+    { kind: "ritual-completed", casterId: scribe.id, caster: scribe.name, spell: "Detect Magic", minutes: 10 },
+    { kind: "ritual-refused", casterId: scribe.id, caster: scribe.name, spell: "Mage Armor" },
+  ],
+});
+
 // A table one person plays with an AI storyteller and a party companion who
 // takes their orders in fights (src/lib/dm/companion-command.ts): the "In
 // fights" picker on the companion's Party card.
@@ -5325,6 +5352,7 @@ const ids = {
   offerId: offer.id,
   offerSummary: offer.summary,
   quietId: quiet.id,
+  receiptsId: receipts.id,
   marketTableId: marketTable.id,
   marketShop: MARKET_SHOP,
   marketHeroId: marketHero.id,

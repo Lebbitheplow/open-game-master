@@ -9,7 +9,9 @@ export type RitualOutcome = { casterId: string; caster: string; spell: string } 
 
 type ToolReply = { name: string; result: Record<string, unknown> | null };
 const MAX_OUTCOMES = 24;
-const CAST_TOOLS = new Set(["use_spell_slot", "cast_buff"]);
+// The tools a ritual is cast through: the plain cast, the one that lays an
+// effect or calls a creature, and summon_pet, which is Find Familiar cast.
+const CAST_TOOLS = new Set(["use_spell_slot", "cast_buff", "summon_pet"]);
 
 function receipt(value: unknown): RitualOutcome | null {
   if (!value || typeof value !== "object") return null;

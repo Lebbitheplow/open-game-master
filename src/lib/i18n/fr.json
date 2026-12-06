@@ -11701,7 +11701,10 @@
     "{name} has left the party. Write them out of the scene at the next natural moment.": "{name} a quitté le groupe. Fais-le sortir de la scène au prochain moment naturel.",
     "{names} have left the party. Write them out of the scene at the next natural moment.": "{names} ont quitté le groupe. Fais-les sortir de la scène au prochain moment naturel.",
     "{name} is back with the party. Bring them back into the scene at the next natural moment.": "{name} est de retour dans le groupe. Fais-le revenir dans la scène au prochain moment naturel.",
-    "{names} are back with the party. Bring them back into the scene at the next natural moment.": "{names} sont de retour dans le groupe. Fais-les revenir dans la scène au prochain moment naturel."
+    "{names} are back with the party. Bring them back into the scene at the next natural moment.": "{names} sont de retour dans le groupe. Fais-les revenir dans la scène au prochain moment naturel.",
+    "Ritual completed": "Rituel accompli",
+    "Ritual not performed": "Rituel non accompli",
+    "No spell slot spent": "Aucun emplacement de sort dépensé"
   },
   "contexts": {
     "Arcane": {
@@ -13644,6 +13647,10 @@
     "{name} leaves this table for good. {heroes} goes with them, kept as it is now, and the party plays on without it.\u0000{name} leaves this table for good. {heroes} go with them, kept as they are now, and the party plays on without them.": [
       "{name} quitte cette table pour de bon. {heroes} part avec lui, conservé tel quel, et le groupe continue sans lui.",
       "{name} quitte cette table pour de bon. {heroes} partent avec lui, conservés tels quels, et le groupe continue sans eux."
+    ],
+    "{count} minute elapsed\u0000{count} minutes elapsed": [
+      "{count} minute écoulée",
+      "{count} minutes écoulées"
     ]
   }
 }

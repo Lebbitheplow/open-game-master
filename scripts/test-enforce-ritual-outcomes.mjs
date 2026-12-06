@@ -81,6 +81,48 @@ try {
     assert.equal(message().ritualOutcomes[0].minutes, 11);
   });
 
+  // A ritual cast_buff lays or calls (Water Breathing, a familiar) is one the
+  // server finished too; the cast guard's receipt rides its result.
+  await test("A ritual that calls a familiar through cast_buff is a receipt with its whole time", async () => {
+    const now = world.sheet(id);
+    world.patch(id, { gold: 50, spellcasting: { ...now.spellcasting, spellbook: [...now.spellcasting.spellbook, "Find Familiar"] } });
+    const start = clock();
+    model.script([
+      reply({ calls: [call("cast_buff", { characterId: id, spell: "Find Familiar", ritual: true, variant: "owl" })] }),
+      reply({ text: "Rowan verbrennt die Kräuter in der Messingschale. Nach einer guten Stunde landet eine Eule auf seinem Arm." }),
+    ]);
+    await model.turn(world, "Rowan, bitte wirke Find Familiar als Ritual und ruf eine Eule.", hero.id, hero.userId);
+    assert.equal(clock() - start, 70);
+    assert.equal(used(), 0);
+    assert.deepEqual(message().ritualOutcomes, [{ kind: "ritual-completed", casterId: id, caster: "Rowan", spell: "Find Familiar", minutes: 70 }]);
+  });
+
+  // "Revert this turn" keeps the transcript and takes the clock back: a card
+  // still saying the ritual was finished would be the server saying what it
+  // has undone.
+  await test("A turn taken back loses its receipt with its minutes, and keeps its passage", async () => {
+    const start = clock();
+    model.script([
+      reply({ calls: [cast("Detect Magic")] }),
+      reply({ text: "Rowan zieht den Kreidekreis ein zweites Mal nach und wartet, bis das Leuchten kommt." }),
+    ]);
+    await model.turn(world, "Rowan, bitte wirke Detect Magic noch einmal als Ritual.", hero.id, hero.userId);
+    const told = message();
+    assert.equal(told.ritualOutcomes?.length, 1);
+    assert.equal(clock() - start, 10);
+    const revert = await world.route("campaigns/[campaignId]/audit/revert-turn");
+    world.signIn(world.owner);
+    const response = await revert.POST(
+      new Request("http://test/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ turnId: told.dmTurnId, confirm: true }) }),
+      { params: Promise.resolve({ campaignId: world.campaignId }) },
+    );
+    assert.equal(response.status, 200, JSON.stringify(await response.clone().json().catch(() => ({}))));
+    assert.equal(clock(), start, "the ritual's minutes came back");
+    const after = getCampaignMessage(told.id);
+    assert.equal(after.content, told.content, "what was said stays said");
+    assert.equal(after.ritualOutcomes, undefined, "the receipt outlived the turn it was for");
+  });
+
   await test("Rejects fake, private, incomplete and malformed receipts; retry then success is not a failure", () => {
     const common = { casterId: id, caster: "Rowan", spell: "Detect Magic" };
     const refusal = { name: "use_spell_slot", result: { error: "Cannot cast", refused: "rules", ritualOutcome: { kind: "ritual-refused", ...common } } };

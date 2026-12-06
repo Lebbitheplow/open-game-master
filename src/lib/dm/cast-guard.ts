@@ -971,7 +971,10 @@ export function castSpell(
     // Spellbook's use of the day sped it.
     const minutes = (swift ? 0 : 10) + (typeof facts?.castingTime === "number" ? facts.castingTime : 0);
     const moved = minutes > 0 ? advanceClock(campaign.id, minutes, "minutes") : { minutes: 0 };
-    if (via === "slot" && !input.storing && !inFight && !("error" in moved)) {
+    // A ritual whose effect cast_buff lays (Water Breathing, a familiar, an
+    // unseen servant) is as much a ritual done as one use_spell_slot casts:
+    // the tool that lays the effect hands this on with its own result.
+    if ((via === "slot" || via === "buff") && !input.storing && !inFight && !("error" in moved)) {
       result.ritualOutcome = { kind: "ritual-completed", casterId: sheet.id, caster: sheet.name, spell: name, minutes: moved.minutes };
     }
     result.note = swift

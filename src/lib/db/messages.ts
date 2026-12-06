@@ -353,6 +353,22 @@ export function clearMessageDmTurn(messageId: string, dmTurnId: string): Campaig
   return result.changes > 0 ? getCampaignMessage(messageId) : null;
 }
 
+// A turn taken back keeps its passage (what was said was said), but not the
+// receipts under it (src/lib/dm/ritual-outcome.ts): a card that says the
+// server finished a ritual would stand beside a clock that no longer shows
+// its ten minutes. The passages changed; the caller publishes message_updated.
+export function clearRitualOutcomesOfTurn(campaignId: string, dmTurnId: string): CampaignMessage[] {
+  const db = getDatabase();
+  const held = db
+    .prepare(`SELECT id FROM campaign_messages WHERE campaign_id = ? AND dm_turn_id = ? AND author_type = 'dm' AND ritual_outcomes_json IS NOT NULL`)
+    .all(campaignId, dmTurnId) as Array<{ id: string }>;
+  const clear = db.prepare(`UPDATE campaign_messages SET ritual_outcomes_json = NULL WHERE id = ?`);
+  return held.flatMap(({ id }) => {
+    clear.run(id);
+    return getCampaignMessage(id) ?? [];
+  });
+}
+
 // The halted notice pointing at a turn, if it is still offering a retry.
 // The notice alone: a lair action the turn posted carries the same link, and
 // sits after the notice when the notice took the narration's earlier slot

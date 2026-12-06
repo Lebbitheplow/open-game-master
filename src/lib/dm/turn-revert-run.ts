@@ -4,6 +4,7 @@ import { getCampaignById, releaseStaleFightFloor, type Campaign } from "@/lib/db
 import { getDatabase } from "@/lib/db/core";
 import { previewTurnClockRewind, rewindTurnClock } from "@/lib/db/clock";
 import { getDmTurn, markDmTurnReverted } from "@/lib/db/dm-turns";
+import { clearRitualOutcomesOfTurn } from "@/lib/db/messages";
 import { listAuditForTurn } from "@/lib/db/sheet-audit";
 import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { regainedSettle } from "@/lib/dm/vitals-logic";
@@ -140,6 +141,10 @@ export function runTurnRevert(
       if (fresh) {
         publishSceneState(campaignId, currentScene(fresh));
       }
+    }
+    // The receipts of rituals the turn finished are no longer true (PR 1254).
+    for (const message of clearRitualOutcomesOfTurn(campaignId, turnId)) {
+      publishPersisted(campaignId, "message_updated", { message });
     }
     // After the sheets too: the fight's events, the test dice, the cards.
     const takenBack = changes.length || rows ? takeBackTurnChanges(campaign, turnId, changes) : 0;
