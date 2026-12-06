@@ -1294,6 +1294,7 @@ export function SessionView({
     coordinating: Boolean(state.coordination),
     isLead,
     leadUserId: campaign.leadUserId,
+    ownerUserId: campaign.ownerUserId,
     canTransferLead: isLead || campaign.ownerUserId === me.id,
     // The same pair the PATCH route lets end it: the owner, or the DM proper.
     canEndCampaign:

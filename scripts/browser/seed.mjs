@@ -1019,6 +1019,68 @@ const lentTables = {};
   }
 }
 
+// Leaving a table for good (scenario leave-table, issue 997). Two tables per
+// viewport. At the first the lead runs an AI table of three and removes
+// Dunmore's player, who signs in to find the door shut and then opened
+// again. The second belongs to the player, with the lead seated as a guest:
+// the only place the scenario's own user can leave from, since the player
+// who started a table cannot go yet.
+const LEAVE_TITLE = "The Parting Road";
+const LEAVE_GUEST_TITLE = "Somebody Else's Hearth";
+const leaveTables = {};
+{
+  const goer = world.addUser("goer");
+  setUserPassword(goer.id, await hashPassword(PASSWORD), false);
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${LEAVE_TITLE} (${viewport})`,
+      description: "Three on the road, and one of them is not coming back.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, midGameJoinOpen: true },
+    });
+    const guestTable = campaigns.createCampaign(player.id, {
+      title: `${LEAVE_GUEST_TITLE} (${viewport})`,
+      description: "The player's own table, with the lead as a guest.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, midGameJoinOpen: true },
+    });
+    for (const [seat, users] of [[table, [player, goer]], [guestTable, [world.owner]]]) {
+      for (const user of users) {
+        const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(seat.id).inviteCode);
+        if (seated.error) {
+          throw new Error(`${user.username} could not join ${seat.title}: ${seated.error}`);
+        }
+      }
+      campaigns.setCampaignStatus(seat.id, "active");
+    }
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilse Marrow", class: "cleric", level: 3 }));
+    sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    const dunmore = sheets.createSheet(table.id, goer.id, 3, heroInput({ name: "Dunmore", class: "fighter", level: 3 }));
+    sheets.createSheet(guestTable.id, player.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    const wren = sheets.createSheet(guestTable.id, world.owner.id, 3, heroInput({ name: "Wren Alder", class: "ranger", level: 3 }));
+    for (const [seat, content] of [
+      [table, "The road forks at a milestone worn smooth. Three packs lean against it, and the rain has not decided yet."],
+      [guestTable, "A fire, a kettle, and a host who keeps the good chair for visitors."],
+    ]) {
+      messages.insertCampaignMessage({ campaignId: seat.id, seq: campaigns.allocateSeq(seat.id), authorType: "dm", speech: [], content });
+    }
+    leaveTables[viewport] = {
+      id: table.id,
+      code: campaigns.getCampaignById(table.id).inviteCode,
+      dunmore: dunmore.id,
+      goer: goer.username,
+      goerId: goer.id,
+      guest: { id: guestTable.id, code: campaigns.getCampaignById(guestTable.id).inviteCode, wren: wren.id },
+    };
+  }
+}
+
 for (const user of [world.owner, player, ...tourAccounts]) {
   setUserPassword(user.id, await hashPassword(PASSWORD), false);
 }
@@ -5185,6 +5247,7 @@ const ids = {
   fallenTables,
   storySoFarTableId: storySoFarTable.id,
   lentTables,
+  leaveTables,
   clockTables,
   auditFields,
   audit1116,
@@ -5342,6 +5405,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(leaveTables).flatMap(([viewport, table]) => [[table.id, `${LEAVE_TITLE} (${viewport})`], [table.guest.id, `${LEAVE_GUEST_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
     ...audit1116Titles,

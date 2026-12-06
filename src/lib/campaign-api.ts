@@ -3,6 +3,7 @@ import { capsFor as capsForCampaign, getCampaignForUser, type Campaign } from "@
 import { storytellerSees, type ViewerCaps } from "@/lib/dm/viewer";
 import { hiddenFromSeat } from "@/lib/table-delivery";
 import type { User } from "@/lib/db/users";
+import { getDeparture } from "@/lib/db/departures";
 import { isMemberMuted } from "@/lib/db/moderation";
 import { fillUsageScope, openUsageScope } from "@/lib/usage/scope";
 import { translate } from "@/lib/messages-logic";
@@ -41,6 +42,15 @@ export async function requireMember(
   }
   const campaign = getCampaignForUser(campaignId, user.id);
   if (!campaign) {
+    // A player who left the table, or was removed from it (issue 997), is
+    // told so plainly: "not found" read as the table being gone, or as a
+    // broken link. The status stays the one every other stranger gets.
+    if (getDeparture(campaignId, user.id)) {
+      return Response.json(
+        { error: t("You are no longer at this table. Your character is kept in your own characters."), left: true },
+        { status: 404 },
+      );
+    }
     return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
   // Everything this request goes on to ask of a model, a painter or a

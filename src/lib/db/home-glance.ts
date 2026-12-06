@@ -1,4 +1,5 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { awaySheet } from "@/lib/db/departures";
 import { getOpenChapter } from "@/lib/db/chapters";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { actTitle, currentAct } from "@/lib/dm/arc-logic";
@@ -70,7 +71,7 @@ export function partyFacesByCampaign(campaignIds: string[], genreById: Map<strin
   const rows = getDatabase()
     .prepare(
       `SELECT campaign_id, name, race, class, gender, portrait_json FROM character_sheets
-       WHERE campaign_id IN (${marks}) AND (is_companion IS NULL OR is_companion = 0)
+       WHERE campaign_id IN (${marks}) AND (is_companion IS NULL OR is_companion = 0) AND NOT ${awaySheet()}
        ORDER BY created_at ASC`,
     )
     .all(...campaignIds) as FaceRow[];

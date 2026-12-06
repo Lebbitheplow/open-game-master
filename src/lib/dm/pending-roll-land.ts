@@ -398,3 +398,29 @@ function withdrawUnrolled(campaign: Campaign, pending: PendingRoll) {
     enqueueDmJob(campaign.id, () => closeStaleDmTurn(campaign.id, pending.turnId), { kind: "turn" });
   }
 }
+
+// Every card still out for these characters goes, with nothing rolled: their
+// player left the table (issue 997, src/lib/dm/leave-table.ts), so nobody is
+// there to throw it, and a turn parked on it would wait for ever. `note` is
+// what the GM reads in place of the roll. The turn it was parked on closes
+// once nothing else holds it, as a lost swing's does.
+export function withdrawRollsOf(campaign: Campaign, characterIds: readonly string[], note: string): number {
+  const gone = new Set(characterIds);
+  let withdrawn = 0;
+  for (const pending of listOpenPendingRolls(campaign.id)) {
+    if (!pending.characterId || !gone.has(pending.characterId)) {
+      continue;
+    }
+    const taken = withdrawPendingRoll(pending.id);
+    if (!taken) {
+      continue;
+    }
+    withdrawn += 1;
+    setPendingCombatNote(pending.id, note);
+    publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(taken) });
+    if (!listPendingForTurn(pending.turnId).some((entry) => entry.status === "pending") && !resumeHumanTurn(pending.turnId)) {
+      enqueueDmJob(campaign.id, () => closeStaleDmTurn(campaign.id, pending.turnId), { kind: "turn" });
+    }
+  }
+  return withdrawn;
+}

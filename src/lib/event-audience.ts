@@ -168,6 +168,9 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   director_armed: TABLE,
   // Members and seats.
   member_joined: TABLE,
+  // A player left the table or was removed (issue 997): every seat's list
+  // of members and its Gone list follow. It names the account and nothing else.
+  member_left: TABLE,
   member_ready: TABLE,
   member_updated: TABLE,
   // Scene furniture: what the DM chose to show everyone.
