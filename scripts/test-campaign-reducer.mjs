@@ -26,6 +26,23 @@ const loaded = campaignReducer(INITIAL_CAMPAIGN_STATE, {
   payload: { lastSeq: 10, dmStatus: "idle" },
 });
 
+test("stream interruption warns the table without clearing or duplicating pending rolls", () => {
+  const pendingRolls = [{ id: "held-roll" }];
+  const before = campaignReducer(loaded, { type: "snapshot", payload: { lastSeq: 10, pendingRolls } });
+  assert.equal(before.streamInterrupted, false);
+  const interrupted = campaignReducer(before, { type: "streamInterrupted", interrupted: true });
+  assert.equal(interrupted.streamInterrupted, true);
+  assert.equal(interrupted.pendingRolls, pendingRolls);
+  assert.equal(interrupted.lastSeq, 10);
+  assert.equal(campaignReducer(interrupted, { type: "streamInterrupted", interrupted: true }), interrupted);
+  const probe = campaignReducer(interrupted, { type: "snapshot", payload: { lastSeq: 11, pendingRolls } });
+  assert.equal(probe.streamInterrupted, true, "a snapshot probe is not a reopened live stream");
+  const restored = campaignReducer(probe, { type: "streamInterrupted", interrupted: false });
+  assert.equal(restored.streamInterrupted, false);
+  assert.equal(restored.pendingRolls, pendingRolls);
+  assert.equal(restored.lastSeq, 11);
+});
+
 test("E1: a rolls refetch replaces the visible list", () => {
   const rolls = [{ id: "r1" }, { id: "r2" }];
   const next = campaignReducer(loaded, { type: "rolls", rolls });

@@ -198,6 +198,7 @@ export type CampaignLocation = {
 };
 
 export type CampaignState = {
+  streamInterrupted: boolean;
   loading: boolean;
   error: string;
   // Which address answered the snapshot. The apps draw these screens over
@@ -401,6 +402,7 @@ export type CampaignState = {
 };
 
 const initialState: CampaignState = {
+  streamInterrupted: false,
   loading: true,
   error: "",
   answeredBy: "",
@@ -486,6 +488,7 @@ const initialState: CampaignState = {
 };
 
 type Action =
+  | { type: "streamInterrupted"; interrupted: boolean }
   | { type: "snapshot"; payload: Partial<CampaignState> & { lastSeq: number } }
   | { type: "notes"; notes: Note[] }
   | { type: "sideThreads"; sideThreads: SideThread[] }
@@ -550,6 +553,8 @@ function summaryAfter(
 // page only ever reaches it through useCampaignStream.
 export function campaignReducer(state: CampaignState, action: Action): CampaignState {
   switch (action.type) {
+    case "streamInterrupted":
+      return state.streamInterrupted === action.interrupted ? state : { ...state, streamInterrupted: action.interrupted };
     case "snapshot":
       return { ...state, ...action.payload, loading: false, error: "" };
     case "notes":
@@ -1683,6 +1688,7 @@ export function useCampaignStream(campaignId: string) {
     let dropped = false;
     // A fresh table never inherits the last one's half-streamed draft.
     resetLiveStores();
+    dispatch({ type: "streamInterrupted", interrupted: false });
 
     // Everything the stream cannot express or replay: the snapshot, the
     // per-seat pulls, and the fogged map. Used after a rewind and after a
@@ -1704,6 +1710,7 @@ export function useCampaignStream(campaignId: string) {
     // is still on its way back.
     const probeStream = () => {
       if (!cancelled) {
+        dispatch({ type: "streamInterrupted", interrupted: true });
         void loadSnapshot(true);
       }
     };
@@ -1719,10 +1726,16 @@ export function useCampaignStream(campaignId: string) {
       dropped = true;
       openStream(lastSeqRef.current);
     };
-    const watchdog = createStreamWatchdog(reopen);
+    const watchdog = createStreamWatchdog(() => {
+      if (!cancelled) {
+        dispatch({ type: "streamInterrupted", interrupted: true });
+        reopen();
+      }
+    });
 
     const openStream = (fromSeq: number) => {
-      source = new EventSource(`/api/campaigns/${campaignId}/events?lastSeq=${fromSeq}`);
+      const openedSource = new EventSource(`/api/campaigns/${campaignId}/events?lastSeq=${fromSeq}`);
+      source = openedSource;
       source.addEventListener("ping", () => watchdog.pinged());
       // Both the browser's EventSource and the apps' fetch-backed one
       // (client src/renderer/game/runtime.ts) dispatch open and error.
@@ -1730,6 +1743,7 @@ export function useCampaignStream(campaignId: string) {
       // resync that may follow it does not reload it a second time.
       let resyncedOnOpen = false;
       source.addEventListener("open", () => {
+        if (cancelled || source !== openedSource) return;
         watchdog.heard();
         if (probe !== null) {
           clearTimeout(probe);
@@ -1737,6 +1751,7 @@ export function useCampaignStream(campaignId: string) {
         }
         if (dropped) {
           dropped = false;
+          dispatch({ type: "streamInterrupted", interrupted: false });
           resyncedOnOpen = true;
           resync();
         }
@@ -1752,6 +1767,7 @@ export function useCampaignStream(campaignId: string) {
         resync();
       });
       source.addEventListener("error", () => {
+        if (cancelled || source !== openedSource) return;
         dropped = true;
         // CLOSED means the browser gave up for good (a 401, 403 or 404, or
         // a reply that was not an event stream) and will not retry. The
