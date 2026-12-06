@@ -216,6 +216,16 @@ export default {
       const alert = refusedCard.getByRole("alert");
       await eventually(() => alert.count(), { timeoutMs: 20_000, label: "the refusal" });
       check(((await alert.textContent()) ?? "").includes("That beat already played. Its text is part of the record now."), `the refusal's own words: ${await alert.textContent()}`);
+      // The words are in view: they land under the buttons of the last card,
+      // which sat at the foot of the thread's list, one line out of sight.
+      const inView = () =>
+        alert.evaluate((element) => {
+          const list = element.closest(".overflow-y-auto");
+          const words = element.getBoundingClientRect();
+          const frame = list.getBoundingClientRect();
+          return words.height > 0 && words.top >= frame.top - 1 && words.bottom <= frame.bottom + 1;
+        });
+      await eventually(inView, { timeoutMs: 5_000, label: "the refusal scrolled into view" });
       check((await arc()).beats[0].text === "The party arrives in Brackwater.", "the played beat is as it was");
       await untilStill(page);
       await t.shot("refused");

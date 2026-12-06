@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, Loader2, Send, Users } from "lucide-react";
-import { memo, useCallback, useId, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { cn } from "@/lib/cn";
 import { EmptyState } from "@/components/EmptyState";
@@ -134,6 +134,15 @@ function ProposalCard({
   const [busy, setBusy] = useState<"" | "approve" | "decline">("");
   const [error, setError] = useState("");
   const title = proposalTitle(proposal, t);
+  // A refusal is written under the buttons, and the newest card sits at the
+  // foot of the thread's scrolling list: the words landed just below its
+  // edge, so Approve seemed to do nothing. They are brought into view.
+  const refusal = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) {
+      refusal.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [error]);
 
   const settle = async (state: "approved" | "declined") => {
     if (busy) {
@@ -210,7 +219,11 @@ function ProposalCard({
           {proposal.state === "approved" ? approvedNote(proposal, t) : t("Declined. Nothing was changed.")}
         </p>
       )}
-      {error && proposal.state === "open" ? <PanelError className="mt-1.5">{error}</PanelError> : null}
+      {error && proposal.state === "open" ? (
+        <div ref={refusal} className="mt-1.5">
+          <PanelError>{error}</PanelError>
+        </div>
+      ) : null}
     </li>
   );
 }
