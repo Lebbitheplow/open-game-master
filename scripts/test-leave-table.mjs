@@ -421,5 +421,115 @@ await test("a plan and a vote stop waiting on them", async () => {
   await settleQueue(world.campaignId);
 });
 
+// ---- found in review (integration 2026-12-05) ----
+
+await test("a spell they held ends when they leave", async () => {
+  const { world, kara, sam } = await table();
+  world.patch(kara.id, { concentratingOn: "Bless" });
+  await leave(world, sam);
+  assert.equal(world.sheet(kara.id).concentratingOn ?? null, null, "nobody at the table holds it any more");
+});
+
+await test("the seat is as they left it when they come back: the mute, the character fielded, the dice", async () => {
+  const { world, sam } = await table();
+  const { isMemberMuted, setMemberMuted } = await import("../src/lib/db/moderation.ts");
+  const second = world.addHero({ name: "Second", user: sam });
+  getDatabase().prepare(`UPDATE campaign_members SET active_character_id = ? WHERE campaign_id = ? AND user_id = ?`).run(second.id, world.campaignId, sam.id);
+  setMemberMuted(world.campaignId, sam.id, true);
+  campaigns.setMemberRealDice(world.campaignId, sam.id, true);
+  await leave(world, sam);
+  assert.equal(join(world, sam.id).returned, true);
+  assert.equal(isMemberMuted(world.campaignId, sam.id), true, "leaving and rejoining lifts no mute");
+  assert.equal(sheets.getSheetForUser(world.campaignId, sam.id).id, second.id, "the character they fielded is the one back in play");
+  const seat = campaigns.listMembers(world.campaignId).find((member) => member.userId === sam.id);
+  assert.equal(seat.useRealDice, true);
+  assert.equal(seat.ready, false, "a fresh seat readies up again");
+  // A row kept by a build before the seat was: nothing to put back, no harm.
+  await leave(world, sam);
+  getDatabase().prepare(`UPDATE table_departures SET seat_json = NULL WHERE campaign_id = ?`).run(world.campaignId);
+  assert.equal(join(world, sam.id).returned, true);
+  assert.equal(isMemberMuted(world.campaignId, sam.id), false);
+});
+
+await test("a removed player is out of the call", async () => {
+  const { world, lead, sam, tom } = await table();
+  const mesh = await import("../src/lib/voice/mesh.ts");
+  mesh.meshJoin(world.campaignId, sam.id, "sam");
+  mesh.meshJoin(world.campaignId, tom.id, "tom");
+  await remove(world, lead, sam.id);
+  assert.equal(mesh.meshJoined(world.campaignId, sam.id), false, "they hear no more of the table");
+  assert.equal(mesh.meshJoined(world.campaignId, tom.id), true);
+  // The server-relayed call is left the same way, on the same line.
+  const source = fs.readFileSync(new URL("../src/lib/dm/leave-table.ts", import.meta.url), "utf8");
+  assert.match(source, /leaveRoom\(campaign\.id, userId\)/);
+});
+
+await test("a floor a rewind restores does not wait on them", async () => {
+  const { floorWithoutDeparted } = await import("../src/lib/dm/departed-floor.ts");
+  // A spotlight on them alone gives way; one that named another waits on the other.
+  const { world, kara, bren, sam, tom } = await table();
+  const alone = spotlight.spotlightOn([world.sheet(kara.id)], "Kara?", false);
+  const both = spotlight.spotlightOn([world.sheet(kara.id), world.sheet(bren.id)], "Both?", false);
+  assert.equal(floorWithoutDeparted(world.campaignId), null, "nobody has left: the floor is left alone");
+  await leave(world, sam);
+  campaigns.setFloor(world.campaignId, alone);
+  assert.equal(floorWithoutDeparted(world.campaignId).mode, "open");
+  campaigns.setFloor(world.campaignId, { mode: "hold", next: both });
+  const held = floorWithoutDeparted(world.campaignId);
+  assert.equal(held.mode, "hold", "a hold stays a hold");
+  assert.deepEqual(held.next.userIds, [tom.id]);
+  assert.equal(floorWithoutDeparted(world.campaignId), null, "and it is settled once");
+  await settleQueue(world.campaignId);
+  // A fight restored on their turn: the floor follows the pointer the sweep moved.
+  const fought = await table();
+  const kit = await combatKit(fought.world);
+  await kit.fight(1, { heroFaces: { [fought.kara.id]: 19, [fought.bren.id]: 12, [fought.ilse.id]: 8 }, enemyFace: 1 });
+  const before = fought.world.encounter();
+  const hers = campaigns.getFloor(fought.world.campaignId);
+  await leave(fought.world, fought.sam);
+  getDatabase()
+    .prepare(`UPDATE encounters SET order_json = ?, turn_index = ? WHERE id = ?`)
+    .run(JSON.stringify(before.order), before.order.findIndex((entry) => entry.characterId === fought.kara.id), before.id);
+  campaigns.setFloor(fought.world.campaignId, hers);
+  departures.sweepAwayFromRestored(fought.world.campaignId);
+  const floor = floorWithoutDeparted(fought.world.campaignId);
+  assert.equal(floor.mode, "initiative");
+  assert.deepEqual(floor.userIds, [fought.tom.id], "the turn is the next in line's on the floor too");
+  for (const file of ["../src/lib/dm/rollback.ts", "../src/lib/dm/turn-revert-run.ts"]) {
+    const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.match(source, /floorWithoutDeparted\(campaignId\)/, `${file} settles the floor it restored`);
+  }
+  await settleQueue(fought.world.campaignId);
+});
+
+await test("the table's line and the removed player's notice are in the table's language", async () => {
+  const { world, lead, sam } = await table();
+  getDatabase().prepare(`UPDATE campaigns SET game_settings_json = json_set(game_settings_json, '$.tableLanguage', 'french') WHERE id = ?`).run(world.campaignId);
+  await remove(world, lead, sam.id);
+  assert.match(lastLines(world).at(-1), /^Kara a quitté le groupe\./);
+  const { listNotifications } = await import("../src/lib/db/notifications.ts");
+  assert.match(listNotifications(sam.id)[0].body, /: Tu n’es plus à cette table\./);
+});
+
+await test("a clean-up that fails part way leaves the table as it was", async () => {
+  const { world, kara, sam } = await table();
+  campaigns.setFloor(world.campaignId, spotlight.spotlightOn([world.sheet(kara.id)], "Kara?", false));
+  // A stored floor nothing can read: the step after the seat is given up throws.
+  const { leaveTable } = await import("../src/lib/dm/leave-table.ts");
+  getDatabase().exec(`CREATE TEMP TRIGGER leave_fails BEFORE UPDATE OF floor_json ON main.campaigns BEGIN SELECT RAISE(ABORT, 'the floor would not save'); END`);
+  try {
+    assert.throws(() => leaveTable(world.campaign(), sam.id, null), /the floor would not save/);
+  } finally {
+    getDatabase().exec(`DROP TRIGGER leave_fails`);
+  }
+  assert.equal(campaigns.isCampaignMember(world.campaignId, sam.id), true, "she is still seated");
+  assert.equal(departures.getDeparture(world.campaignId, sam.id), null);
+  assert.deepEqual(partyNames(world), ["Ilse", "Bren", "Kara"]);
+  // And asked again, it goes through whole.
+  assert.equal((await leave(world, sam)).status, 200);
+  assert.equal(campaigns.getFloor(world.campaignId).mode, "open");
+  await settleQueue(world.campaignId);
+});
+
 model.close();
 finish();

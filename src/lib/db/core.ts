@@ -1310,13 +1310,18 @@ function ensureSchema(db: SqliteDatabase) {
     -- every reader of the party skips them (src/lib/db/departures.ts).
     -- Not a table the chapter rewind restores, so a rewind cannot undo a
     -- removal. may_rejoin 0 shuts the invite code to that player until
-    -- whoever decides lets them back.
+    -- whoever decides lets them back. seat_json is the seat as they left it
+    -- (a mute, the character they fielded, their dice), put back when the
+    -- invite code seats them again: a leaver may always come back, so a
+    -- seat started afresh would lift the lead's mute for anyone who left
+    -- and rejoined.
     CREATE TABLE IF NOT EXISTS table_departures (
       campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       left_at TEXT NOT NULL,
       removed_by TEXT,
       may_rejoin INTEGER NOT NULL DEFAULT 1,
+      seat_json TEXT,
       PRIMARY KEY (campaign_id, user_id)
     );
 
@@ -1400,6 +1405,9 @@ function ensureSchema(db: SqliteDatabase) {
       }
     }
   };
+
+  // A database that made the table before the seat was kept with it.
+  addColumns("table_departures", [["seat_json", `TEXT`]]);
 
   addColumns("campaign_members", [
     // Party-lead mute: the member stays at the table and can read, but the

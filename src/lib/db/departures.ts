@@ -74,20 +74,53 @@ export function getDeparture(campaignId: string, userId: string): Departure | nu
   return row ? mapRow(row) : null;
 }
 
+// What a seat does not carry over a departure: who it is, and what a fresh
+// seat sets for itself (a returning player readies up again in a lobby).
+const SEAT_STARTS_AFRESH: ReadonlySet<string> = new Set(["campaign_id", "user_id", "role", "ready", "joined_at"]);
+
+// The seat as its player left it, put back on the fresh one the invite code
+// just made: the lead's mute, the character they fielded where a player has
+// several, their dice. Without it a muted player lifted the mute by leaving
+// and coming back with the code, which a leaver may always do, and a player
+// with a bench came back fielding a different character. Only columns the
+// seats still have are written, so a row kept by an older build is safe.
+export function restoreSeat(campaignId: string, userId: string): void {
+  const db = getDatabase();
+  const row = db.prepare(`SELECT seat_json FROM table_departures WHERE campaign_id = ? AND user_id = ?`).get(campaignId, userId) as
+    | { seat_json: string | null }
+    | undefined;
+  const kept = parseJson<Record<string, string | number | null>>(row?.seat_json ?? "{}", {});
+  const columns = new Set((db.prepare(`PRAGMA table_info(campaign_members)`).all() as Array<{ name: string }>).map((column) => column.name));
+  const names = Object.keys(kept).filter((column) => columns.has(column) && !SEAT_STARTS_AFRESH.has(column));
+  if (!names.length) {
+    return;
+  }
+  db.prepare(`UPDATE campaign_members SET ${names.map((column) => `"${column}" = ?`).join(", ")} WHERE campaign_id = ? AND user_id = ?`).run(
+    ...names.map((column) => kept[column]),
+    campaignId,
+    userId,
+  );
+}
+
 // Ends the membership and files the departure, in one transaction: a seat
 // gone with no row would leave the player's characters in the party with
 // nobody to play them. False when they were not a member.
 export function recordDeparture(campaignId: string, userId: string, removedBy: string | null): boolean {
   const db = getDatabase();
   return db.transaction(() => {
+    const seat = db.prepare(`SELECT * FROM campaign_members WHERE campaign_id = ? AND user_id = ?`).get(campaignId, userId) as
+      | Record<string, unknown>
+      | undefined;
     const gone = db.prepare(`DELETE FROM campaign_members WHERE campaign_id = ? AND user_id = ?`).run(campaignId, userId);
     if (!gone.changes) {
       return false;
     }
+    const kept = Object.fromEntries(Object.entries(seat ?? {}).filter(([column]) => !SEAT_STARTS_AFRESH.has(column)));
     db.prepare(
-      `INSERT INTO table_departures (campaign_id, user_id, left_at, removed_by, may_rejoin) VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT (campaign_id, user_id) DO UPDATE SET left_at = excluded.left_at, removed_by = excluded.removed_by, may_rejoin = excluded.may_rejoin`,
-    ).run(campaignId, userId, nowIso(), removedBy, removedBy ? 0 : 1);
+      `INSERT INTO table_departures (campaign_id, user_id, left_at, removed_by, may_rejoin, seat_json) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT (campaign_id, user_id) DO UPDATE SET left_at = excluded.left_at, removed_by = excluded.removed_by,
+         may_rejoin = excluded.may_rejoin, seat_json = excluded.seat_json`,
+    ).run(campaignId, userId, nowIso(), removedBy, removedBy ? 0 : 1, JSON.stringify(kept));
     db.prepare(`UPDATE campaigns SET updated_at = ? WHERE id = ?`).run(nowIso(), campaignId);
     return true;
   })();

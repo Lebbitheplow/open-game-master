@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
-import { clearDeparture, getDeparture } from "@/lib/db/departures";
+import { clearDeparture, getDeparture, restoreSeat } from "@/lib/db/departures";
 import { diceFlagsOf, readDiceChoices, type DiceChoices } from "@/lib/dice/held-rolls";
 import { normalizeSettings, scrubStorySettings } from "@/lib/db/settings";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
@@ -689,6 +689,8 @@ export function joinByInviteCode(
       `INSERT INTO campaign_members (campaign_id, user_id, role, ready, joined_at) VALUES (?, ?, 'player', 0, ?)`,
     ).run(row.id, userId, nowIso());
     if (departure) {
+      // The seat as they left it, the lead's mute with it.
+      restoreSeat(row.id, userId);
       clearDeparture(row.id, userId);
     }
   })();

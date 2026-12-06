@@ -33,6 +33,7 @@ import {
   type Floor,
 } from "@/lib/db/campaigns";
 import { insertCharacterEvent } from "@/lib/db/character-events";
+import { getDatabase } from "@/lib/db/core";
 import { syncProgressToLibrary } from "@/lib/db/characters";
 import { recordDeparture } from "@/lib/db/departures";
 import { dropVoter, publicDispute } from "@/lib/db/disputes";
@@ -43,6 +44,7 @@ import { notifyUsers } from "@/lib/db/notifications";
 import { forgetRsvps } from "@/lib/db/scheduling";
 import { getSheetById, listSheets, listSheetsForUser, patchSheet, setCompanionCommander, setSheetBorrower } from "@/lib/db/sheets";
 import { ADVANCE_TOOL } from "@/lib/dm/advance-logic";
+import { breakConcentration } from "@/lib/dm/concentration";
 import { dropFromCoordination } from "@/lib/dm/coordination";
 import { tallyVotes } from "@/lib/dm/dispute-logic";
 import { settleRuling } from "@/lib/dm/dispute-settle";
@@ -63,6 +65,9 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { LEFT_TABLE_HOW, returnExperience, seatsGivenUp } from "@/lib/leave-table-logic";
 import { closeStreamsForMember } from "@/lib/live-streams";
 import { levelForXp } from "@/lib/srd";
+import { applyAudibility } from "@/lib/voice/apply";
+import { meshLeave } from "@/lib/voice/mesh";
+import { leaveRoom, publishRoster } from "@/lib/voice/peers";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 function names(sheets: readonly CharacterSheet[]): string {
@@ -161,6 +166,37 @@ export type LeaveResult = { heroes: CharacterSheet[] };
 // Takes `userId` off the table: by themselves (removedBy null) or removed.
 // The caller has asked leaveRefusal. Null when they were not a member.
 export function leaveTable(campaign: Campaign, userId: string, removedBy: string | null): LeaveResult | null {
+  // One transaction: a step that fails part way leaves the table as it was,
+  // to be asked again, rather than a player gone from the seats with their
+  // character still in an order being rolled, or a spotlight, a plan or a
+  // vote still waiting on them.
+  const left = getDatabase().transaction(() => settleDeparture(campaign, userId, removedBy))();
+  if (!left) {
+    return null;
+  }
+  // They read nothing more of this table from a page already open.
+  closeStreamsForMember(userId, campaign.id);
+  // Nor hear any more of it: a call they were on went on reaching them, the
+  // voice routes being shut to them from here, their own hang-up included.
+  if (leaveRoom(campaign.id, userId)) {
+    void applyAudibility(campaign.id);
+    publishRoster(campaign.id);
+  }
+  meshLeave(campaign.id, userId);
+
+  // A table that waits for everyone no longer waits for them; a fight whose
+  // turn passed on, or a spotlight let go with answers, wakes the GM as the
+  // lead's own skip would.
+  const fresh = getCampaignById(campaign.id) ?? campaign;
+  if (fresh.status === "active" && narratorIsAi(fresh.gameSettings.dmMode) && (settleTableWait(campaign.id) || left.wake)) {
+    requestDmTurn(campaign.id);
+  }
+  return { heroes: left.heroes };
+}
+
+// Everything leaving writes. `wake`: a fight's turn passed on, or a spotlight
+// was let go with answers for the GM to read.
+function settleDeparture(campaign: Campaign, userId: string, removedBy: string | null): { heroes: CharacterSheet[]; wake: boolean } | null {
   const seats = campaignSeats(campaign);
   const heroes = listSheetsForUser(campaign.id, userId).filter((sheet) => !sheet.isCompanion);
   const goneIds = heroes.map((hero) => hero.id);
@@ -181,6 +217,10 @@ export function leaveTable(campaign: Campaign, userId: string, removedBy: string
     if (hero.playedBy) {
       setSheetBorrower(hero.id, null);
     }
+    // A spell they held ends with them: its blessing, its hold or its zone
+    // would otherwise stay on the others with no caster at the table, and
+    // the character would come back still holding it.
+    breakConcentration(campaign, null, hero.id, "their player left the table");
     // What they earned goes home to their player's own copy.
     if (hero.libraryCharacterId) {
       syncProgressToLibrary(hero.id);
@@ -276,20 +316,12 @@ export function leaveTable(campaign: Campaign, userId: string, removedBy: string
     notifyUsers([userId], {
       campaignId: campaign.id,
       kind: "removed_from_table",
-      body: `${campaign.title}: you are no longer at this table. Your character is kept in your own characters.`,
+      // In the table's language, as its other lines are: no account keeps a
+      // language of its own for a stored notice to be written in.
+      body: `${campaign.title}: ${t("You are no longer at this table. Your character is kept in your own characters.")}`,
     });
   }
-  // They read nothing more of this table from a page already open.
-  closeStreamsForMember(userId, campaign.id);
-
-  // A table that waits for everyone no longer waits for them; a fight whose
-  // turn passed on, or a spotlight let go with answers, wakes the GM as the
-  // lead's own skip would.
-  const fresh = getCampaignById(campaign.id) ?? campaign;
-  if (fresh.status === "active" && narratorIsAi(fresh.gameSettings.dmMode) && (settleTableWait(campaign.id) || wake)) {
-    requestDmTurn(campaign.id);
-  }
-  return { heroes };
+  return { heroes, wake };
 }
 
 // The player is back at the table (the invite code seated them again and

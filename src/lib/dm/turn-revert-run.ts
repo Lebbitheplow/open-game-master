@@ -11,6 +11,7 @@ import { liveTurnChanges } from "@/lib/db/turn-changes";
 import { forgetTurnItemCasts } from "@/lib/db/item-cast-credits";
 import { REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
 import { describeInstant } from "@/lib/dm/calendar";
+import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { forgetTurnAnswers, forgetTurnHits } from "@/lib/dm/last-hit";
 import { turnStillPlaying } from "@/lib/dm/queue";
 import { publishSceneState } from "@/lib/dm/scene-state";
@@ -153,6 +154,11 @@ export function runTurnRevert(
     // has left.
     if (takenBack) {
       sweepAwayFromRestored(campaignId);
+      // Nor does the floor the turn found wait on them.
+      const without = floorWithoutDeparted(campaignId);
+      if (without) {
+        publishPersisted(campaignId, "floor_changed", { floor: without });
+      }
     }
     // A sheet whose hit points came back with its row, its death-save track
     // left from another turn, ends the dying it no longer has (issue 968,

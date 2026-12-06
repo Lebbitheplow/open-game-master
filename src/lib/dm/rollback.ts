@@ -13,6 +13,7 @@ import {
 } from "@/lib/db/snapshots";
 import { rollbackWarnings, type RollbackScope } from "@/lib/dm/rollback-logic";
 import { resetChapterMemory } from "@/lib/dm/chapter-close";
+import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { lineAwaitsGm } from "@/lib/dm/ooc-question";
 import { enqueueDmJobFirst, stopDmJob } from "@/lib/dm/queue";
@@ -265,6 +266,8 @@ function rollbackNow(
     restoreSnapshot(campaignId, snapshot.payload);
     // A player who has left the table since stays gone (issue 997).
     sweepAwayFromRestored(campaignId);
+    // Nor does the restored floor wait on them.
+    floorWithoutDeparted(campaignId);
     const owns = db.prepare(`SELECT 1 FROM character_sheets WHERE user_id = ? LIMIT 1`);
     for (const userId of botsBefore) {
       if (!owns.get(userId)) {
