@@ -10,6 +10,7 @@ import { mentionSegments } from "@/lib/worldforge/text";
 import { accountOf, olderText } from "@/lib/worldforge/account";
 import { absoluteYear, fieldLines, formatLifespan, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
 import { folderPath } from "@/lib/worldforge/tree";
+import { entryLinks } from "@/lib/worldforge/web";
 import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi, WorldState } from "./useWorld";
 import { ImportKept } from "./ImportKept";
@@ -87,8 +88,7 @@ export function EntityPage({
   const type = typeOf(doc, entity);
   const byRef = useMemo(() => new Map(entities.map((entry) => [entry.ref, entry])), [entities]);
   const named = useMemo(() => entities.map((entry) => ({ ref: entry.ref, name: entry.name, aliases: entry.aliases })), [entities]);
-  const outgoing = doc.links.filter((link) => link.from === entity.ref && byRef.has(link.to));
-  const incoming = doc.links.filter((link) => link.to === entity.ref && byRef.has(link.from));
+  const { rows: linkRows, told } = useMemo(() => entryLinks(entity.ref, doc.links, (ref) => byRef.has(ref)), [byRef, doc.links, entity.ref]);
   const events = sortEvents(doc.events.filter((event) => event.refs.includes(entity.ref)), doc.calendars);
   const secrets = doc.secrets.filter((secret) => secret.subject === entity.ref || secret.knownBy.includes(entity.ref));
   const span = lifespan(type, entity.entry, doc.calendars);
@@ -164,24 +164,26 @@ export function EntityPage({
     </span>
   );
 
-  const grouped = (links: WorldLink[], reverse: boolean) => {
+  // This entry's link words, each with its own links and the mirrored ones
+  // added from the other end (src/lib/worldforge/web.ts entryLinks). Those
+  // are edited from the end that holds them, so their chips have no pencil.
+  const ownRows = linkRows.map(({ label, links }) => (
+    <div key={label} className="flex flex-wrap items-center gap-1.5">
+      <span className="w-28 shrink-0 text-xs text-stone-500">{label}</span>
+      {links.map(({ link, other, theirs }) => chip(link, byRef.get(other)!, theirs))}
+    </div>
+  ));
+  // The other ends' links with no mirror read as sentences ending on this
+  // entry: "Mira Fenn, mentor of Ivo Brannock".
+  const toldRows = () => {
     const groups = new Map<string, WorldLink[]>();
-    for (const link of links) groups.set(link.label, [...(groups.get(link.label) ?? []), link]);
-    // Theirs read as sentences ending on this entry: "Mira Fenn, rival of
-    // Ivo Brannock".
-    return [...groups.entries()].map(([label, group]) =>
-      reverse ? (
-        <div key={label} className="flex flex-wrap items-center gap-1.5">
-          {group.map((link) => chip(link, byRef.get(link.from)!, true))}
-          <span className="text-xs text-stone-500">{label} {entity.name}</span>
-        </div>
-      ) : (
-        <div key={label} className="flex flex-wrap items-center gap-1.5">
-          <span className="w-28 shrink-0 text-xs text-stone-500">{label}</span>
-          {group.map((link) => chip(link, byRef.get(link.to)!, false))}
-        </div>
-      ),
-    );
+    for (const link of told) groups.set(link.label, [...(groups.get(link.label) ?? []), link]);
+    return [...groups.entries()].map(([label, group]) => (
+      <div key={label} className="flex flex-wrap items-center gap-1.5">
+        {group.map((link) => chip(link, byRef.get(link.from)!, true))}
+        <span className="text-xs text-stone-500">{label} {entity.name}</span>
+      </div>
+    ));
   };
 
   return (
@@ -310,10 +312,8 @@ export function EntityPage({
             onSave={(link) => saveLinks([...doc.links.filter((entry) => entry.id !== link.id), link])}
           />
         ) : null}
-        {outgoing.length ? grouped(outgoing, false) : linking === null ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}
-        {incoming.filter((link) => !link.oneway).length ? (
-          <div className="mt-1 flex flex-col gap-1.5 border-t border-stone-800/80 pt-2">{grouped(incoming.filter((link) => !link.oneway), true)}</div>
-        ) : null}
+        {linkRows.length ? ownRows : linking === null && !told.length ? <p className="text-xs text-stone-500">{t("No links yet.")}</p> : null}
+        {told.length ? <div className={cn("flex flex-col gap-1.5", linkRows.length && "mt-1 border-t border-stone-800/80 pt-2")}>{toldRows()}</div> : null}
       </section>
       <PlayFields campaignId={campaignId} entity={entity} onChanged={api.refresh} />
 

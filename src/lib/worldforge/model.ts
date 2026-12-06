@@ -17,6 +17,8 @@
 // old document, a WorldForge export) comes out the right shape and within
 // its caps, never as an exception.
 
+import { textKey } from "../language/text-logic.ts";
+
 export const SHELVES = ["npc", "location", "faction", "lore"] as const;
 export type Shelf = (typeof SHELVES)[number];
 
@@ -29,6 +31,19 @@ export const SHELF_LABELS: Record<Shelf, string> = {
 
 export const LORE_CATEGORIES = ["geography", "factions", "history", "magic", "culture", "religion", "other"] as const;
 export type LoreCategory = (typeof LORE_CATEGORIES)[number];
+// A category's words on screen, the ones the World Lore and Lore panel use
+// and the dictionaries hold. The ids themselves went through t() and three
+// of them (geography, factions, history) have no entry, so they showed in
+// English in every other language.
+export const LORE_CATEGORY_LABELS: Record<LoreCategory, string> = {
+  geography: "Geography",
+  factions: "Factions",
+  history: "History",
+  magic: "Magic",
+  culture: "Culture",
+  religion: "Religion",
+  other: "Other",
+};
 
 export const FIELD_KINDS = ["text", "number", "select", "year"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
@@ -239,7 +254,9 @@ export const KEPT_KEYS = ["name", "tagline", "text", "article", "aliases", "tags
 export type Origin = { from: string; at: Record<string, string>; kept?: Record<string, KeptValue> };
 
 export type WorldDoc = {
-  version: 1;
+  // 2 once the world has had the plain lore category types offered
+  // (withCategoryTypes); a document kept before them reads as 1.
+  version: 1 | 2;
   types: WorldType[];
   entries: Record<string, Entry>;
   links: WorldLink[];
@@ -290,12 +307,45 @@ export const LINK_LABELS = [
   "superior of", "reports to", "liege of", "vassal of",
 ] as const;
 
+// How a link reads from its other end, for the words that have a mirror:
+// Irene "parent of" Ashley is Ashley "child of" Irene. An entry's page lists
+// such a link with its own (issue 1267), where it read as a sentence about
+// the entry under them, away from the links the entry has.
+export const LINK_MIRRORS: Readonly<Record<string, string>> = {
+  "parent of": "child of",
+  "child of": "parent of",
+  "spouse of": "spouse of",
+  "sibling of": "sibling of",
+  "superior of": "reports to",
+  "reports to": "superior of",
+  "liege of": "vassal of",
+  "vassal of": "liege of",
+  "allied with": "allied with",
+  "enemy of": "enemy of",
+  "friend of": "friend of",
+  "rival of": "rival of",
+};
+
 export const TYPE_COLORS = ["#c44444", "#3d9e9e", "#c9a84c", "#a090e0", "#d08a3c", "#5d9b8a", "#b8608a", "#7a6e54", "#8a9bb8", "#7da868"];
 
 const ALIGNMENTS = ["lawful good", "neutral good", "chaotic good", "lawful neutral", "neutral", "chaotic neutral", "lawful evil", "neutral evil", "chaotic evil"];
 
-// The types a new world starts with: WorldForge's five, plus the two a
-// fantasy table reaches for first.
+// A plain lore type for each lore category no default type files under
+// without fields of its own, named as the World Lore and Lore panel name
+// the category (issue 1267). Lore written there (and the DM's) carries a
+// category and no type, and read as Other in the wiki whatever its
+// category was. Artifact and Deity file under magic and religion, but a
+// lore entry about how magic works is no artifact (audit WF-08).
+const CATEGORY_TYPES: WorldType[] = [
+  { id: "t_geography", name: "Geography", color: "#7da868", shelf: "lore", loreCategory: "geography", fields: [] },
+  { id: "t_lore_factions", name: "Factions", color: "#b8608a", shelf: "lore", loreCategory: "factions", fields: [] },
+  { id: "t_history", name: "History", color: "#8a9bb8", shelf: "lore", loreCategory: "history", fields: [] },
+  { id: "t_magic", name: "Magic", color: "#7f8fd8", shelf: "lore", loreCategory: "magic", fields: [] },
+  { id: "t_religion", name: "Religion", color: "#c27c6a", shelf: "lore", loreCategory: "religion", fields: [] },
+];
+
+// The types a new world starts with: WorldForge's five, the two a fantasy
+// table reaches for first, and a plain one for each lore category.
 export function defaultTypes(): WorldType[] {
   const field = (id: string, name: string, kind: FieldKind, extra: Partial<FieldDef> = {}): FieldDef => ({
     id, name, kind, options: [], authorOnly: false, role: "", ...extra,
@@ -307,12 +357,30 @@ export function defaultTypes(): WorldType[] {
     { id: "t_artifact", name: "Artifact", color: "#a090e0", shelf: "lore", loreCategory: "magic", fields: [field("f_maker", "Made by", "text")] },
     { id: "t_deity", name: "Deity", color: "#d08a3c", shelf: "lore", loreCategory: "religion", fields: [field("f_domains", "Domains", "text"), field("f_alignment", "Alignment", "select", { options: ALIGNMENTS })] },
     { id: "t_culture", name: "Culture", color: "#5d9b8a", shelf: "lore", loreCategory: "culture", fields: [] },
+    ...CATEGORY_TYPES.map((type) => ({ ...type, fields: [] })),
     { id: "t_other", name: "Other", color: "#7a6e54", shelf: "lore", loreCategory: "other", fields: [] },
   ];
 }
 
+// A world kept before the plain category types (document version 1) gets
+// them once, before its Other, unless it already has a plain type for that
+// category or a type of that name. Version 2 marks it done, so a type the
+// author removes afterwards stays removed.
+function withCategoryTypes(types: WorldType[]): WorldType[] {
+  const named = new Set(types.map((type) => textKey(type.name)));
+  const missing = CATEGORY_TYPES.filter(
+    (plain) =>
+      !types.some((type) => type.id === plain.id) &&
+      !named.has(textKey(plain.name)) &&
+      !types.some((type) => type.shelf === "lore" && type.loreCategory === plain.loreCategory && !type.fields.length),
+  ).map((type) => ({ ...type, fields: [] }));
+  if (!missing.length || types.length + missing.length > LIMITS.types) return types;
+  const at = types.findIndex((type) => type.shelf === "lore" && type.loreCategory === "other");
+  return at < 0 ? [...types, ...missing] : [...types.slice(0, at), ...missing, ...types.slice(at)];
+}
+
 export function emptyDoc(): WorldDoc {
-  return { version: 1, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
+  return { version: 2, types: defaultTypes(), entries: {}, links: [], folders: [], calendars: [], events: [], secrets: [], stubs: [], maps: [], pins: [] };
 }
 
 // ---- refs ----
@@ -642,6 +710,7 @@ export function readDoc(value: unknown): WorldDoc {
     }
   }
   if (raw.origins !== undefined) doc.origins = readOrigins(raw.origins);
+  if (raw.types !== undefined && raw.version !== 2) doc.types = withCategoryTypes(doc.types);
   return doc;
 }
 
@@ -650,10 +719,23 @@ export function readDoc(value: unknown): WorldDoc {
 // tool and never typed in WorldForge) used to read as the first of them,
 // Artifact, which says an item exists where none does (audit WF-08). It
 // reads as the shelf's "other" type, when the world still has one.
-export function typeFor(doc: Pick<WorldDoc, "types">, shelf: Shelf, typeId: string): WorldType {
+//
+// A lore entry's `category` is its row's, the one the DM files it under and
+// the World Lore and Lore panel set (issue 1267). An entry with no type of
+// its own reads as the world's plain type for that category, one with no
+// fields: never Artifact or Deity, which say a thing or a god exists (WF-08);
+// with no plain type it reads as Other. So does one whose type files under
+// another category: the row changed after the type was given (the Lore
+// panel), or the entry was only ever filed under the plainest type when an
+// edit in the wiki saved it.
+export function typeFor(doc: Pick<WorldDoc, "types">, shelf: Shelf, typeId: string, category?: LoreCategory): WorldType {
   const plainest = (types: WorldType[]) =>
     types.find((type) => type.shelf === shelf && (shelf !== "lore" || type.loreCategory === "other")) ?? types.find((type) => type.shelf === shelf);
-  return doc.types.find((type) => type.id === typeId && type.shelf === shelf) ?? plainest(doc.types) ?? plainest(defaultTypes())!;
+  const own = doc.types.find((type) => type.id === typeId && type.shelf === shelf);
+  if (shelf === "lore" && category && own?.loreCategory !== category) {
+    return doc.types.find((type) => type.shelf === "lore" && type.loreCategory === category && !type.fields.length) ?? plainest(doc.types) ?? plainest(defaultTypes())!;
+  }
+  return own ?? plainest(doc.types) ?? plainest(defaultTypes())!;
 }
 
 // Every ref in the document rewritten through `map`; a ref that maps to

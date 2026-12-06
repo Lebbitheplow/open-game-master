@@ -7,7 +7,7 @@ import { ui } from "@/lib/ui";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
-import { SHELF_LABELS, newId } from "@/lib/worldforge/model";
+import { LORE_CATEGORY_LABELS, SHELF_LABELS, newId } from "@/lib/worldforge/model";
 import { folderAndBelow, folderTree, removeFolder } from "@/lib/worldforge/tree";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityPage } from "./EntityPage";
@@ -149,7 +149,7 @@ export function WikiView({
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-stone-500">{t("Lands in {shelf}{category}.", { shelf: t(SHELF_LABELS[chosenType.shelf]), category: chosenType.shelf === "lore" ? ` (${chosenType.loreCategory})` : "" })}</p>
+            <p className="text-[11px] text-stone-500">{t("Lands in {shelf}{category}.", { shelf: t(SHELF_LABELS[chosenType.shelf]), category: chosenType.shelf === "lore" ? ` (${t(LORE_CATEGORY_LABELS[chosenType.loreCategory])})` : "" })}</p>
             {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just pressed New entry */}
             <input className={cn(ui.input, "text-sm")} placeholder={t("A {type}'s name", { type: typeName(t, chosenType).toLowerCase() })} aria-label={t("Name")} maxLength={80} value={newName} onChange={(event) => setNewName(event.target.value)} autoFocus />
             {api.error ? <PanelError>{api.error}</PanelError> : null}

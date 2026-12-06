@@ -3033,7 +3033,7 @@
     "lib/worldforge/model.ts#[a-z]": [["key",2,"link label, ids, upload paths"]],
     "lib/worldforge/model.ts#re-word": [["key",3,"binding refs and upload paths (formats)"]],
     "lib/worldforge/model.ts#str-eq": [["key",8,"shelves, categories, field kinds, canon states, binding kinds, link labels, map roles, party visibility, import slices and how a kept value landed (fixed choice)"]],
-    "lib/worldforge/model.ts#str-key": [["key",1,"shelves, categories, field kinds, canon states, binding kinds, link labels, alignments and limits (fixed choice)"]],
+    "lib/worldforge/model.ts#str-key": [["key",2,"shelves, categories and their on-screen words, field kinds, canon states, binding kinds, link labels, alignments and limits (fixed choice)"]],
     "lib/worldforge/model.ts#str-list": [["key",12,"shelves, categories, field kinds, canon states, binding kinds, link labels, alignments, limits and the entry values a reimport records (fixed choice)"]],
     "lib/worldforge/model.ts#toLowerCase": [["key",1,"link label, ids, upload paths"]],
     "lib/worldforge/ops.ts#re-affix": [["key",1,"slice ids made singular for a label"]],
