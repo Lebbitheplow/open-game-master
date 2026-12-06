@@ -106,6 +106,8 @@ export async function fakeModel({ slots = 0 } = {}) {
   const slotState = { files: new Set(), restarted: false, cached: 20_000 };
   let served = 0;
   const requests = [];
+  let factVerdict = "";
+  const factReviewRequests = [];
   let readerScript = [];
   const readerRequests = [];
   let itemScript = [];
@@ -231,6 +233,12 @@ export async function fakeModel({ slots = 0 } = {}) {
         return;
       }
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+      if (body.messages?.[0]?.content?.startsWith("Choose whether a party-visible record answers a tabletop question")) {
+        factReviewRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: typeof factVerdict === "function" ? factVerdict() : factVerdict } }] }));
+        return;
+      }
       // The read for things and money changing hands (item-claims.ts) is
       // answered apart from the claims reader's: nothing moved, unless the
       // test says what with model.items([...]).
@@ -315,6 +323,8 @@ export async function fakeModel({ slots = 0 } = {}) {
 
   return {
     requests,
+    factReviewRequests,
+    factReview: (verdict) => { factVerdict = verdict; factReviewRequests.length = 0; },
     readerRequests,
     // What the read for hand-offs answers, one list of item claims per read
     // (none once they run out), and the reads it was sent.
