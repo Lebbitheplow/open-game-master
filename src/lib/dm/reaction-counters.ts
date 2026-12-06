@@ -22,7 +22,7 @@
 // settleLastHit like every reaction that changes one (reaction-refund.ts).
 // Called from use_resource in src/lib/dm/mutations.ts; must not import it.
 
-import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
+import { dieParts, dieSaid, featureUsed, ownDieParts, sheetTarget } from "@/lib/roll-parts";
 import { BEFORE_ROLL_COUNTERS } from "@/lib/dm/before-roll-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getDmTurn } from "@/lib/db/dm-turns";
@@ -33,7 +33,7 @@ import { computeSheetDerived } from "@/lib/srd";
 import { classLevelFor } from "@/lib/srd/multiclass";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { rollCard, wordedCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { answerKey, answeredBy, cutBlow, freshLastHit, heaviestRaw, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
 import { settleLastHit } from "@/lib/dm/reaction-refund";
@@ -173,7 +173,7 @@ export function planCounterReaction(input: Input): Plan | ToolError | null {
         apply: () => {
           const con = computeSheetDerived(sheet).abilityMods.con;
           const expression = `1d12${con >= 0 ? "+" : ""}${con}`;
-          const rolled = Math.max(0, rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: Stone's Endurance`, expression, null).total);
+          const rolled = Math.max(0, wordedCard(campaign, turn, sheet.id, "custom", ownDieParts("Stone's Endurance", sheetTarget(sheet)), expression, null).total);
           const settled = settle(input, record, lessDamage(record.swings, rolled), "stone's endurance");
           return { rolled: `${expression}: ${rolled}`, applied: `The damage is reduced by ${rolled}: ${settled.given} hit points come back. HP ${settled.hp}.`, ...(settled.notes.length ? { notes: settled.notes } : {}) };
         },
@@ -206,7 +206,7 @@ export function planCounterReaction(input: Input): Plan | ToolError | null {
       return {
         apply: () => {
           const settled = settle(input, record, record.swings.map((swing) => ({ ...swing, raw: 0 })), "one with the word");
-          const levels = rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: One with the Word`, "3d6", null).total;
+          const levels = wordedCard(campaign, turn, sheet.id, "custom", ownDieParts("One with the Word", sheetTarget(sheet)), "3d6", null).total;
           const now = getSheetById(sheet.id) ?? sheet;
           const cleared = removeConditions(now.conditions, now.conditionMeta, [MANIFEST_MIND]);
           patchSheet(sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
@@ -249,7 +249,7 @@ export function planCounterReaction(input: Input): Plan | ToolError | null {
       }
       return {
         apply: () => {
-          const die = rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: Warding Maneuver`, "1d8", null).total;
+          const die = wordedCard(campaign, turn, sheet.id, "custom", ownDieParts("Warding Maneuver", sheetTarget(sheet)), "1d8", null).total;
           const swing = record.swings[index];
           const missed = swing.natural !== 20 && swing.total < swing.vsAc + die;
           const corrected = record.swings.map((entry, at) =>
@@ -273,7 +273,7 @@ export function planCounterReaction(input: Input): Plan | ToolError | null {
           const now = getSheetById(sheet.id) ?? sheet;
           const woke = patchSheet(sheet.id, { currentHp: 1, deathSaves: null, ...wake(now) });
           const tired = woke ? exhaustionPatch(woke, (woke.exhaustion ?? 0) + 1) : null;
-          const rests = rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: Necrotic Husk recharge (long rests)`, "1d4", null).total;
+          const rests = wordedCard(campaign, turn, sheet.id, "custom", dieParts(dieSaid("recharge_rests", { from: featureUsed("Necrotic Husk") }), sheetTarget(sheet)), "1d4", null).total;
           const after = getSheetById(sheet.id) ?? sheet;
           const marker = `${HUSK_RECOVERING} (${rests})`;
           patchSheet(sheet.id, {

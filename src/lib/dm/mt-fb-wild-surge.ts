@@ -14,7 +14,7 @@
 // (4, 5) are authored effects gated on the condition; 6 is a ward laid on the
 // barbarian and the allies within 10 feet as it begins; 7 an aura on the
 // board that costs their enemies double (zones-mt-fb.ts).
-import { effectUsed, saveSaid } from "@/lib/roll-parts";
+import { dieParts, dieSaid, effectUsed, featureUsed, namedAfter, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -27,7 +27,7 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import { rollEnemySave } from "@/lib/dm/forced-save";
-import { rollCard, sheetAttacker } from "@/lib/dm/roll-card";
+import { sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -48,7 +48,12 @@ type Args = { targetEnemyId?: string; targetEnemyIds?: string[] };
 type Scene = { campaign: Campaign; turn: DmTurn | null; sheet: CharacterSheet; args: Args };
 type Lines = Record<string, unknown>;
 
-const d = (scene: Scene, label: string, dice: string) => Number(rollCard(scene.campaign, scene.turn, scene.sheet.id, "custom", `${scene.sheet.name}: ${label}`, dice, sheetAttacker(scene.sheet)).total);
+// A die of the surge's: the table's own ("plain"), with the feature that has
+// it rolled a second time after it, or what one of its entries throws.
+const d = (scene: Scene, say: "plain" | "shadowy_tendrils" | "surge_temporary_hp" | "spirits_burst" | "bolt_of_light", dice: string, by?: string) => {
+  const parts = dieParts(dieSaid(say, { from: featureUsed(FEATURE) }), sheetTarget(scene.sheet));
+  return Number(wordedCard(scene.campaign, scene.turn, scene.sheet.id, "custom", by ? namedAfter(parts, by) : parts, dice, sheetAttacker(scene.sheet)).total);
+};
 
 function saveDc(sheet: CharacterSheet): number {
   const derived = computeSheetDerived(sheet);
@@ -155,9 +160,9 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
     case 1: {
       const chosen = new Set(scene.args.targetEnemyIds ?? []);
       const foes = foesWithin(scene, sheet.id, 30).filter((enemy) => !chosen.size || chosen.has(enemy.id));
-      const damage = foes.length ? d(scene, "Wild Surge, shadowy tendrils", "1d12") : 0;
+      const damage = foes.length ? d(scene, "shadowy_tendrils", "1d12") : 0;
       const lines = foes.map((enemy) => (saves(scene, enemy, "con", "tendrils") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "necrotic")));
-      const temp = d(scene, "Wild Surge, temporary hit points", "1d12");
+      const temp = d(scene, "surge_temporary_hp", "1d12");
       const now = getSheetById(sheet.id) ?? sheet;
       if (temp > now.tempHp) {
         patchSheetAudited(campaign.id, sheet.id, { tempHp: temp }, { kind: "grant_temp_hp", reason: "Wild Surge: shadowy tendrils", delta: { tempHp: temp } });
@@ -179,7 +184,7 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
         return { surge: "3: the spirit finds no creature within 30 feet to appear beside. On later turns of this rage a bonus action calls it again (use_resource Wild Surge Spirit)." };
       }
       const caught = foesWithin(scene, target.id, 5);
-      const damage = d(scene, "Wild Surge, the spirit's burst", "1d6");
+      const damage = d(scene, "spirits_burst", "1d6");
       const lines = caught.map((enemy) => (saves(scene, enemy, "dex", "spirits_burst") ? `${enemy.displayName} saves (DC ${dc}).` : hurt(scene, enemy, damage, "force")));
       publishEncounter(campaign.id);
       return { surge: `3: a spirit appears beside ${target.displayName} and bursts, 1d6 force (${damage}) to each creature within 5 feet of it that fails a Dexterity save (DC ${dc}). On later turns of this rage a bonus action calls it again (use_resource Wild Surge Spirit).`, burst: lines };
@@ -208,7 +213,7 @@ function applySurge(scene: Scene, n: number, first: boolean): Lines {
       if (!target) {
         return { surge: "8: the bolt of light finds no creature within 30 feet. On later turns of this rage a bonus action looses it again (use_resource Wild Surge Bolt)." };
       }
-      const damage = d(scene, "Wild Surge, bolt of light", "1d6");
+      const damage = d(scene, "bolt_of_light", "1d6");
       const struck = hurt(scene, target, damage, "radiant");
       const fresh = getEnemy(target.id);
       let blinded = `${target.displayName} saves against the blindness (DC ${dc}).`;
@@ -236,11 +241,11 @@ export function rollSurge(scene: Scene): Lines | null {
     return null;
   }
   const live = { ...scene, sheet };
-  const first = d(live, "Wild Surge", "1d8");
+  const first = d(live, "plain", "1d8");
   if (!holdsFeature(sheet, "Controlled Surge")) {
     return applySurge(live, first, true);
   }
-  const second = d(live, "Wild Surge (Controlled Surge)", "1d8");
+  const second = d(live, "plain", "1d8", "Controlled Surge");
   endSurgeTraces(scene.campaign, sheet.id);
   const waiting = [SURGE_PENDING, ...(first === second ? [] : [first, second].map((number) => `${SURGE_ROLL} (${number})`))];
   writeConditions(live, (conditions, meta) => {

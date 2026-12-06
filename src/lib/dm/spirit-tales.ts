@@ -14,12 +14,13 @@
 // (authored-spend-effects.ts) plays the tale held on the creature named and
 // lets it go.
 
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { SPIRIT_TALE, SPIRIT_TALES, dieAt } from "@/lib/srd/spirit-tales-table";
+import { ownDieParts, sheetTarget } from "@/lib/roll-parts";
 
 // The table lives with the Hand's reading of it (src/lib/srd/spirit-tales-table.ts).
 export { SPIRIT_TALES, heldTale } from "@/lib/srd/spirit-tales-table";
@@ -27,7 +28,7 @@ export { SPIRIT_TALES, heldTale } from "@/lib/srd/spirit-tales-table";
 // The Bardic Inspiration die rolled on the table.
 export function drawTale(ctx: SpendContext): number {
   const die = dieAt(ctx.held.level);
-  return Math.max(1, Math.min(SPIRIT_TALES.length, Number(rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", `${ctx.sheet.name}: Tales from Beyond`, `1${die}`, null).total)));
+  return Math.max(1, Math.min(SPIRIT_TALES.length, Number(wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", ownDieParts("Tales from Beyond", sheetTarget(ctx.sheet)), `1${die}`, null).total)));
 }
 
 // use_resource "Tales from Beyond": the die rolled, the tale kept (the one

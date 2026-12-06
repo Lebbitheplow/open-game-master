@@ -27,10 +27,11 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, turnKey } from "@/lib/db/encounters";
 import { rollExpression, type DiceTerm, type RollResult } from "@/lib/dice";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { fightMarked, markFight } from "@/lib/dm/turn-marks";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { holdsFeature } from "@/lib/srd/feature-names";
+import { besideParts, dieParts, dieSaid, featureUsed, spellUsed } from "@/lib/roll-parts";
 
 export const SPELL_BOMBARDMENT = "Spell Bombardment";
 
@@ -93,7 +94,7 @@ export function spellBombardment(input: {
   const expression = `1d${die.sides}`;
   // The die's own card is the feature's, not a second damage roll of the
   // spell: the spell's card keeps the dice its Hand card shows.
-  const extra = (input.card === false ? rollExpression(expression) : rollCard(campaign, input.turn, sheet.id, "custom", `${SPELL_BOMBARDMENT} (${input.spell})`, expression, null)).total;
+  const extra = (input.card === false ? rollExpression(expression) : wordedCard(campaign, input.turn, sheet.id, "custom", besideParts(dieParts(dieSaid("beside", { from: featureUsed(SPELL_BOMBARDMENT) })), spellUsed(input.spell)), expression, null)).total;
   return {
     outcome: withExplodedDie(outcome, die.term, die.sides, extra),
     extra,

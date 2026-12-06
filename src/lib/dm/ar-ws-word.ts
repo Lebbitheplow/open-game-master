@@ -23,12 +23,13 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { spellFactsFor } from "@/lib/content";
 import { breakConcentration } from "@/lib/dm/concentration";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { downConditions } from "@/lib/dm/vitals-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { bookEntries, spellsToVanish, vanishFromBook } from "@/lib/srd/ar-ws-spellbook";
 import { checklistSpell } from "@/lib/srd/spell-lists";
+import { dieParts, dieSaid, featureUsed, sheetTarget } from "@/lib/roll-parts";
 
 // Pays the 3d6 just rolled (`total`) from the wizard's book. `named`: the
 // spells the wizard would lose first, as the call's variant lists them
@@ -48,7 +49,7 @@ export function payTheWord(campaign: Campaign, turn: DmTurn | null, wizard: Char
       ...(dropped ? { concentration: dropped } : {}),
     };
   }
-  const rests = rollCard(campaign, turn, sheet.id, "custom", `${sheet.name}: One with the Word, long rests the spells stay gone`, "1d6", null).total;
+  const rests = wordedCard(campaign, turn, sheet.id, "custom", dieParts(dieSaid("spells_stay_gone", { from: featureUsed("One with the Word") }), sheetTarget(sheet)), "1d6", null).total;
   patchSheet(sheet.id, { spellcasting: vanishFromBook(sheet.spellcasting, taken, rests) });
   const levels = taken.reduce((sum, entry) => sum + entry.level, 0);
   return {
