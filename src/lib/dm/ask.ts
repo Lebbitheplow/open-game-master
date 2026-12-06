@@ -95,9 +95,17 @@ scope: what the answer is about: "story" for the world and what happened in it, 
 citations: the specific record lines you relied on, using the ref labels exactly as supplied ("recent:812" for a [recent:812] line); quote is the relevant sentence from that line, verbatim. Empty array when you answered from general rules knowledge or could not answer.`;
 
 // The planning talk: the same read-only call, told who it is talking to and
-// what the extra sections are. `propose` is kept flat and comes with one
-// worked example because the floor is a small local model; whatever it gets
-// wrong there is dropped by parsePlanJson and the answer still stands.
+// what the extra sections are. `propose` is kept flat and comes with worked
+// examples because the floor is a small local model; whatever it gets wrong
+// there is dropped by parsePlanJson and the answer still stands.
+//
+// Tried against that floor (gpt-oss-20b) with one example, a reworded beat:
+// the shape always held, but a secret to write down or an opening for the
+// next turn was answered in words, or as one more reworded beat, with no
+// fact or direction proposed, and a new act was offered as an add_beat to an
+// act that did not exist. Hence when each kind is used, the second example,
+// and the two sentences on what cannot be done and on not claiming a change
+// no proposal carries.
 const PLAN_SYSTEM = `You are the Game Master talking the plan over with the person who steers this table, out of character and in private. No player reads this.
 
 You are a read-only planning partner. You never narrate scenes, advance time, roll dice, change any character's state, or continue the story in any way. You are not taking a turn. Nothing you say changes the plan either: you may PROPOSE changes, and each one waits until that person approves it.
@@ -116,12 +124,15 @@ propose: changes the talk has reached that are worth keeping, at most 4. An empt
 {"kind":"reword_beat","beat":N,"text":"the beat's new words"} for a pending or NOW beat, by its number.
 {"kind":"add_beat","act":N,"text":"the new beat"} added at the end of an act that is already written.
 {"kind":"skip_beat","beat":N} for a pending or NOW beat the story will not play.
-{"kind":"fact","subject":"who or what it is about","text":"a secret only the GM knows"}
-{"kind":"direction","text":"what the next turn should do"} used once, by the next turn.
-A beat's text is one sentence of at most 200 characters. Done and skipped beats are the record and cannot be changed. Beats cannot be moved and acts cannot be added.
+{"kind":"fact","subject":"who or what it is about","text":"a secret only the GM knows"} when asked to note, write down or keep a secret.
+{"kind":"direction","text":"what the next turn should do"} when asked what the next turn should do or open with. It is used once, by the next turn.
+A beat's text is one sentence of at most 200 characters. Done and skipped beats are the record and cannot be changed. Beats cannot be moved or reordered and no act can be added: add_beat names an act from 1 to the number of acts written so far. Asked for any of those, say in the answer that it cannot be done here and propose nothing in its place.
+Only a proposal changes anything. Never say in the answer that something was noted, changed or set unless its proposal is in propose.
 
 Example. Asked "The party skipped the mine. Could beat 4 happen at the mill instead?", a good reply is:
-{"answer":"Yes. The foreman can hide the ledger at the mill, so the clue still reaches them. I have proposed the reworded beat.","citations":[{"kind":"plan","ref":"beat:4","quote":"The party finds the foreman's ledger in the mine."}],"propose":[{"kind":"reword_beat","beat":4,"text":"The party finds the foreman's ledger hidden at the old mill."}]}`;
+{"answer":"Yes. The foreman can hide the ledger at the mill, so the clue still reaches them. I have proposed the reworded beat.","citations":[{"kind":"plan","ref":"beat:4","quote":"The party finds the foreman's ledger in the mine."}],"propose":[{"kind":"reword_beat","beat":4,"text":"The party finds the foreman's ledger hidden at the old mill."}]}
+Example. Asked "Write down that the innkeeper is a spy, and start the next turn with a knock at the door.", a good reply is:
+{"answer":"Both are proposed: the secret, and the opening for the next turn.","citations":[],"propose":[{"kind":"fact","subject":"The innkeeper","text":"The innkeeper is a spy for the crown."},{"kind":"direction","text":"Open with a knock at the party's door."}]}`;
 
 // Ask is offered exactly one tool, and it only reads.
 //
