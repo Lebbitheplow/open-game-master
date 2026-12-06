@@ -622,12 +622,15 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   .dice-tray-die:hover img { translate: none; rotate: none; scale: none; }
 }
 
-/* ---- Sound panel (SoundPanel.tsx) ---- */
+/* ---- Sound panel (SoundPanel.tsx) ----
+   The rows and tiles sit on the theme's darkest stone, not a fixed night
+   colour: a fixed one turned them grey under the day theme, with the take
+   line and the level captions too faint to read. */
 .sound-layer {
   border: 1px solid rgba(120, 113, 108, 0.35);
   border-radius: 0.75rem;
   padding: 0.65rem 0.8rem;
-  background: rgba(12, 10, 24, 0.55);
+  background: color-mix(in srgb, var(--color-stone-950) 55%, transparent);
   transition: border-color var(--dur-quick) var(--ease-snap), box-shadow var(--dur-quick) var(--ease-snap);
 }
 .sound-layer[data-playing] {
@@ -642,7 +645,7 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   width: 3rem;
   height: 3rem;
   border-radius: 0.6rem;
-  background: rgba(4, 2, 12, 0.5);
+  background: color-mix(in srgb, var(--color-stone-950) 50%, transparent);
 }
 .sound-layer[data-playing] .sound-layer-art { animation: sound-breathe 3.2s ease-in-out infinite; }
 @keyframes sound-breathe {
@@ -678,7 +681,7 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   border: 1px solid rgba(120, 113, 108, 0.35);
   border-radius: 0.6rem;
   padding: 0.5rem 0.25rem 0.4rem;
-  background: rgba(12, 10, 24, 0.55);
+  background: color-mix(in srgb, var(--color-stone-950) 55%, transparent);
   color: var(--color-stone-300);
   transition: border-color var(--dur-quick) var(--ease-snap), background-color var(--dur-quick) var(--ease-snap), box-shadow var(--dur-quick) var(--ease-snap);
 }

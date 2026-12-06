@@ -17,9 +17,16 @@ export async function GET() {
     return unauthorized();
   }
   const tracks = installedTracks();
-  const byCue: Record<string, Array<{ url: string; title: string }>> = {};
+  // A take's loop points ride along only when its file declares them, so an
+  // older client reads the same shape it always did.
+  const byCue: Record<string, Array<{ url: string; title: string; loopStart?: number; loopEnd?: number }>> = {};
   for (const track of tracks) {
-    (byCue[track.cueId] ??= []).push({ url: track.url, title: track.title });
+    (byCue[track.cueId] ??= []).push({
+      url: track.url,
+      title: track.title,
+      ...(track.loop ? { loopStart: track.loop.start } : {}),
+      ...(track.loop?.end !== undefined ? { loopEnd: track.loop.end } : {}),
+    });
   }
   return Response.json({
     tracks: byCue,
