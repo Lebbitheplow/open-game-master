@@ -7,9 +7,10 @@
 // knows is written, a direction is armed for the next turn. A proposal the
 // server refuses (a played beat) shows the refusal's words and stays open.
 // Nothing changes before the click. A beat is skipped and a beat is added
-// from their cards too. The chip is not there at a table a person runs, and
-// the server refuses the scope for a player. Legible night and day,
-// finger-sized on a phone, reachable by keyboard, clean under axe.
+// from their cards too. The chip is not there at a table a person runs, alone
+// or with the AI's help (an assisted table), and the server refuses the scope
+// for a player. Legible night and day, finger-sized on a phone, reachable by
+// keyboard, clean under axe.
 import http from "node:http";
 import { request } from "playwright-core";
 import { axeViolations, check, eventually, freePort, untilStill } from "../lib.mjs";
@@ -276,6 +277,29 @@ export default {
       }
       const humanChips = (await humanDock.getByRole("group", { name: "About" }).getByRole("button").allTextContents()).map((text) => text.trim());
       check(humanChips.join("|") === "Auto|Story|Rules|My sheet", `no Plan chip at a table a person runs (${humanChips.join("|")})`);
+
+      // Nor at an assisted table, which a person runs with the AI's help: the
+      // lead takes the GM seat of the planning table, keeps the secrets, and
+      // is offered no Plan chip and none of the planning talk held before.
+      const assisted = await api.patch(`${campaign}/settings`, { data: { dmMode: "assisted" } });
+      check(assisted.ok(), `making the table an assisted one answered ${assisted.status()}`);
+      const refusedThere = await api.post(`${campaign}/ask`, { data: { question: "Where is the arc going?", scope: "plan" } });
+      check(refusedThere.status() === 403 && /A person runs this one/.test((await refusedThere.json()).error ?? ""), `a planning ask at an assisted table answered ${refusedThere.status()}`);
+      await t.open(`/campaigns/${tableId}`);
+      await eventually(() => page.locator(`${root}.cine-stage`).count(), { timeoutMs: 30_000, label: "the assisted table" });
+      const assistedTab = page.locator(`${root}nav.cine-bottombar`).getByRole("button", { name: /^table$/i }).locator("visible=true").first();
+      if (await assistedTab.count()) {
+        await t.tap(assistedTab);
+      }
+      const assistedDock = page.locator(`${root}[data-ask-dock]`).locator("visible=true").first();
+      await eventually(() => assistedDock.count(), { timeoutMs: 20_000, label: "the Ask strip at an assisted table" });
+      if ((await assistedDock.locator('[data-tour="ask-dm"]').getAttribute("aria-expanded")) !== "true") {
+        await t.tap(assistedDock.locator('[data-tour="ask-dm"]'));
+      }
+      await eventually(async () => (await assistedDock.getByRole("group", { name: "About" }).getByRole("button").count()) >= 4, { label: "the scope chips at an assisted table" });
+      const assistedChips = (await assistedDock.getByRole("group", { name: "About" }).getByRole("button").allTextContents()).map((text) => text.trim());
+      check(assistedChips.join("|") === "Auto|Story|Rules|My sheet", `no Plan chip at an assisted table (${assistedChips.join("|")})`);
+      check((await assistedDock.locator("li[data-proposal]").count()) === 0, "the planning talk is not shown at an assisted table");
     } finally {
       await playerApi.dispose();
       await new Promise((resolve) => model.close(resolve));

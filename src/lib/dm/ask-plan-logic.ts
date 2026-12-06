@@ -13,7 +13,7 @@
 
 import type { BeatEdit } from "./arc-edit-logic.ts";
 import { renderPlanForCourseCheck, type StoryArc } from "./arc-logic.ts";
-import { narratorIsAi, type DmMode, type ViewerCaps } from "./viewer.ts";
+import type { DmMode, ViewerCaps } from "./viewer.ts";
 import type { AskScope } from "./ask-logic.ts";
 
 // Not one of ASK_SCOPES on purpose: those are the scopes an "auto" answer may
@@ -23,16 +23,30 @@ import type { AskScope } from "./ask-logic.ts";
 export const PLAN_SCOPE = "plan" as const;
 export type StoredAskScope = AskScope | typeof PLAN_SCOPE;
 
+// The tables that have an AI GM to plan with: the AI narrates every turn,
+// with nobody in a GM seat ("ai") or with a person steering beside it
+// ("steered"). The ruling on issue 1227 is "at a table an AI narrates" and
+// "not at a human-run table". An assisted table is run by a person too: they
+// narrate and hand the AI parts of the job ("I run the game, with AI help"),
+// no arc is planned there unless they ask for one, and a direction "for the
+// next turn" would wait for a turn the AI may not take for hours. So it is
+// left out with the table a person runs alone, which narratorIsAi (true for
+// "assisted") would have let in.
+const PLANNING_MODES: readonly DmMode[] = ["ai", "steered"];
+
+export function tablePlans(dmMode: DmMode): boolean {
+  return PLANNING_MODES.includes(dmMode);
+}
+
 // Who may plan: the seat that already reads the secret arc, at a table an AI
-// narrates. A table a person runs has no AI GM to plan with, so the scope
-// does not exist there (Lebbi's ruling on issue 1227).
+// narrates (Lebbi's ruling on issue 1227).
 export function mayPlan(caps: Pick<ViewerCaps, "secretStory">, dmMode: DmMode): boolean {
-  return caps.secretStory === true && narratorIsAi(dmMode);
+  return caps.secretStory === true && tablePlans(dmMode);
 }
 
 // What the server says to a seat that asks for the scope and may not have it.
 export function planRefusal(caps: Pick<ViewerCaps, "secretStory">, dmMode: DmMode): string | null {
-  if (!narratorIsAi(dmMode)) {
+  if (!tablePlans(dmMode)) {
     return "Planning with the GM is for tables an AI narrates. A person runs this one.";
   }
   if (!caps.secretStory) {

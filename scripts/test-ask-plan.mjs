@@ -62,7 +62,10 @@ const SAMPLE = arc([
 test("the seat that keeps the story's secrets may plan at a table an AI narrates, and nobody else", () => {
   assert.equal(mayPlan(capsForRole("lead", "ai"), "ai"), true, "the lead who steers an AI table");
   assert.equal(mayPlan(capsForRole("dm", "steered"), "steered"), true, "the steering GM");
-  assert.equal(mayPlan(capsForRole("dm", "assisted"), "assisted"), true, "a GM the AI narrates for");
+  // An assisted table is run by a person, with the AI's help: the ruling is
+  // "a table an AI narrates" and "not at a human-run table".
+  assert.equal(mayPlan(capsForRole("dm", "assisted"), "assisted"), false, "a GM who runs the game with AI help");
+  assert.equal(mayPlan(capsForRole("lead", "assisted"), "assisted"), false);
   assert.equal(mayPlan(capsForRole("player", "ai"), "ai"), false, "a player");
   assert.equal(mayPlan(capsForRole("player", "steered"), "steered"), false, "a player at a steered table");
   assert.equal(mayPlan(capsForRole("lead", "steered"), "steered"), false, "the lead is a player once a person steers");
@@ -76,6 +79,8 @@ test("the refusal says which kind of no it is", () => {
   assert.match(planRefusal(capsForRole("dm", "human"), "human"), /A person runs this one/);
   // The table's kind is said first: it is true for every seat there.
   assert.match(planRefusal(capsForRole("player", "human"), "human"), /A person runs this one/);
+  assert.match(planRefusal(capsForRole("dm", "assisted"), "assisted"), /A person runs this one/);
+  assert.equal(planRefusal(capsForRole("dm", "steered"), "steered"), null);
 });
 
 test("an answer cannot file itself as a planning ask", () => {

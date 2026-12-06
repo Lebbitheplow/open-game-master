@@ -126,6 +126,29 @@ await test("a table a person runs is refused for every seat, the GM's included",
   t.model.close();
 });
 
+await test("an assisted table, which a person runs with the AI's help, is refused too, and lists no planning ask", async () => {
+  const t = await table({ dmMode: "assisted" });
+  assert.equal(campaigns.capsFor(t.world.campaign(), t.lead.id).role, "dm", "the owner should hold the GM seat here");
+  assert.equal(campaigns.capsFor(t.world.campaign(), t.lead.id).secretStory, true);
+  t.model.script([answer("This must never be asked for.")]);
+  for (const user of [t.lead, t.player]) {
+    const refused = await t.ask(user, { question: "Where is the arc going?", scope: "plan" });
+    assert.equal(refused.status, 403);
+    assert.match(refused.json.error, /A person runs this one/);
+  }
+  assert.equal(t.model.requests.length, 0, "the model was called at a table a person runs");
+  assert.equal(t.rows().length, 0);
+  const direct = await runAsk({ campaignId: t.world.campaignId, userId: t.lead.id, question: "Where is the arc going?", scope: "plan" });
+  assert.match(direct.error, /A person runs this one/);
+  // A planning ask made while the AI narrated is not listed once a person
+  // runs the table with its help.
+  getDatabase()
+    .prepare(`INSERT INTO campaign_asks (id, campaign_id, user_id, visibility, scope, question, answer, created_at) VALUES ('old-plan', ?, ?, 'private', 'plan', 'q', 'a', '2026-01-01T00:00:00.000Z')`)
+    .run(t.world.campaignId, t.lead.id);
+  assert.deepEqual(await t.list(t.lead), []);
+  t.model.close();
+});
+
 await test("the seat that keeps the secrets is answered with the plan in front of the model, out of character", async () => {
   const t = await table();
   t.model.script([answer("The arc is heading for the harvest fair.")]);
