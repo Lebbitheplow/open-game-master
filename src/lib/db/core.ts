@@ -1769,6 +1769,7 @@ function ensureSchema(db: SqliteDatabase) {
     // the prompt shows it to the model and the turn can check it was
     // resolved. Null on typed actions and on messages written before it.
     ["intent_json", `TEXT`],
+    ["speech_only", `INTEGER NOT NULL DEFAULT 0`],
     // Why the card on this player message did not happen, when no call of
     // the turn that answered it carried it out (issue 570): the card went
     // back to its player, and the line says so. Null when it happened, on
