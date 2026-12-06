@@ -3,7 +3,7 @@
 // sub-arcs into quests; a human DM adds their own and ticks objectives by
 // hand. Pure normalisation and the prompt block; storage is db/quests.ts.
 
-import { textKey } from "../language/text-logic.ts";
+import { containsPhrase, textKey } from "../language/text-logic.ts";
 
 export const QUEST_STATUSES = ["active", "done", "failed", "hidden"] as const;
 export type QuestStatus = (typeof QUEST_STATUSES)[number];
@@ -131,13 +131,12 @@ export function renderSettledQuestsForPrompt(quests: Quest[], playerText: string
     if (group) group.push(quest);
     else groups.set(key, [quest]);
   }
-  const input = ` ${textKey(playerText)} `;
   const candidates = [...groups].flatMap(([key, group]) => {
     const settled = group.filter((quest) => quest.status === "done" || quest.status === "failed");
     if (!settled.length) return [];
-    const updatedAt = settled.reduce((latest, quest) => quest.updatedAt > latest ? quest.updatedAt : latest, "");
-    return [{ group, named: input.includes(` ${key} `), updatedAt }];
-  }).sort((a, b) => Number(b.named) - Number(a.named) || b.updatedAt.localeCompare(a.updatedAt));
+    const updatedMs = settled.reduce((latest, quest) => Math.max(latest, Date.parse(quest.updatedAt) || 0), 0);
+    return [{ group, named: containsPhrase(playerText, key), updatedMs }];
+  }).sort((a, b) => Number(b.named) - Number(a.named) || b.updatedMs - a.updatedMs);
 
   const heading = "Quest book status (authoritative over earlier narration and NPC dialogue; omission is not evidence that a quest is open):";
   let used = heading.length;
