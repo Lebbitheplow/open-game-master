@@ -64,4 +64,26 @@ export const DE_NAMES_BY_TABLE: Record<string, Record<string, string>> = {
     "component pouch": "Materialkomponentenbeutel",
     "backpack": "Rucksack",
   },
+  // The eighteen skills by their id, as the German print names them
+  // (skillLabel in src/lib/srd/index.ts reads this table).
+  skills: {
+    "acrobatics": "Akrobatik",
+    "animal_handling": "Mit Tieren umgehen",
+    "arcana": "Arkane Kunde",
+    "athletics": "Athletik",
+    "deception": "Täuschen",
+    "history": "Geschichte",
+    "insight": "Motiv erkennen",
+    "intimidation": "Einschüchtern",
+    "investigation": "Nachforschungen",
+    "medicine": "Heilkunde",
+    "nature": "Naturkunde",
+    "perception": "Wahrnehmung",
+    "performance": "Auftreten",
+    "persuasion": "Überzeugen",
+    "religion": "Religion",
+    "sleight_of_hand": "Fingerfertigkeit",
+    "stealth": "Heimlichkeit",
+    "survival": "Überlebenskunst",
+  },
 };

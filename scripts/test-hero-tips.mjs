@@ -218,7 +218,10 @@ await test("a slot's level is a plain number in every language but English", asy
   }
 });
 
-await test("localized skill names use canonical IDs and keep the fallback", () => {
+await test("localized skill names use canonical IDs and keep the fallback", async () => {
+  // German's skill names arrive with the German catalog; before it they read English.
+  assert.equal(skillLabel("animal_handling", "de"), "Animal Handling");
+  await import("../src/lib/i18n/de-catalog.ts");
   assert.equal(skillLabel("animal_handling", "de"), "Mit Tieren umgehen");
   assert.equal(skillLabel("sleight_of_hand", "de"), "Fingerfertigkeit");
   assert.equal(skillLabel("animal_handling", "en"), "Animal Handling");

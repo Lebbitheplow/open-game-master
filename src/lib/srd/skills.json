@@ -5,127 +5,109 @@
       "id": "acrobatics",
       "name": "Acrobatics",
       "ability": "dex",
-      "fr": "Acrobaties",
-      "de": "Akrobatik"
+      "fr": "Acrobaties"
     },
     {
       "id": "animal_handling",
       "name": "Animal Handling",
       "ability": "wis",
-      "fr": "Dressage",
-      "de": "Mit Tieren umgehen"
+      "fr": "Dressage"
     },
     {
       "id": "arcana",
       "name": "Arcana",
       "ability": "int",
-      "fr": "Arcanes",
-      "de": "Arkane Kunde"
+      "fr": "Arcanes"
     },
     {
       "id": "athletics",
       "name": "Athletics",
       "ability": "str",
-      "fr": "Athlétisme",
-      "de": "Athletik"
+      "fr": "Athlétisme"
     },
     {
       "id": "deception",
       "name": "Deception",
       "ability": "cha",
-      "fr": "Tromperie",
-      "de": "Täuschen"
+      "fr": "Tromperie"
     },
     {
       "id": "history",
       "name": "History",
       "ability": "int",
-      "fr": "Histoire",
-      "de": "Geschichte"
+      "fr": "Histoire"
     },
     {
       "id": "insight",
       "name": "Insight",
       "ability": "wis",
-      "fr": "Perspicacité",
-      "de": "Motiv erkennen"
+      "fr": "Perspicacité"
     },
     {
       "id": "intimidation",
       "name": "Intimidation",
       "ability": "cha",
-      "fr": "Intimidation",
-      "de": "Einschüchtern"
+      "fr": "Intimidation"
     },
     {
       "id": "investigation",
       "name": "Investigation",
       "ability": "int",
-      "fr": "Investigation",
-      "de": "Nachforschungen"
+      "fr": "Investigation"
     },
     {
       "id": "medicine",
       "name": "Medicine",
       "ability": "wis",
-      "fr": "Médecine",
-      "de": "Heilkunde"
+      "fr": "Médecine"
     },
     {
       "id": "nature",
       "name": "Nature",
       "ability": "int",
-      "fr": "Nature",
-      "de": "Naturkunde"
+      "fr": "Nature"
     },
     {
       "id": "perception",
       "name": "Perception",
       "ability": "wis",
-      "fr": "Perception",
-      "de": "Wahrnehmung"
+      "fr": "Perception"
     },
     {
       "id": "performance",
       "name": "Performance",
       "ability": "cha",
-      "fr": "Représentation",
-      "de": "Auftreten"
+      "fr": "Représentation"
     },
     {
       "id": "persuasion",
       "name": "Persuasion",
       "ability": "cha",
-      "fr": "Persuasion",
-      "de": "Überzeugen"
+      "fr": "Persuasion"
     },
     {
       "id": "religion",
       "name": "Religion",
       "ability": "int",
-      "fr": "Religion",
-      "de": "Religion"
+      "fr": "Religion"
     },
     {
       "id": "sleight_of_hand",
       "name": "Sleight of Hand",
       "ability": "dex",
-      "fr": "Escamotage",
-      "de": "Fingerfertigkeit"
+      "fr": "Escamotage"
     },
     {
       "id": "stealth",
       "name": "Stealth",
       "ability": "dex",
-      "fr": "Discrétion",
-      "de": "Heimlichkeit"
+      "fr": "Discrétion"
     },
     {
       "id": "survival",
       "name": "Survival",
       "ability": "wis",
-      "fr": "Survie",
-      "de": "Überlebenskunst"
+      "fr": "Survie"
     }
   ]
 }
