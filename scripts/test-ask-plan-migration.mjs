@@ -57,6 +57,13 @@ try {
     CREATE INDEX idx_campaign_asks ON campaign_asks(campaign_id, created_at);
   `);
   insert(db, "old-ask", campaign.id, "rules");
+  // A row with every column filled, to be read back whole after the rebuild.
+  db.prepare(
+    `INSERT INTO campaign_asks (id, campaign_id, user_id, character_id, visibility, scope, question, answer, citations_json, status, created_at)
+     VALUES ('full-ask', ?, 'u2', 'sheet-1', 'table', 'story', 'Who is "the foreman"?', 'Nobody''s said.', '[{"kind":"fact","ref":"f1","quote":"q"}]', 'failed', '2026-02-02T00:00:00.000Z')`,
+  ).run(campaign.id);
+  const full = (handle) => handle.prepare(`SELECT id, campaign_id, user_id, character_id, visibility, scope, question, answer, citations_json, status, created_at FROM campaign_asks WHERE id = 'full-ask'`).get();
+  const fullBefore = full(db);
   assert.throws(() => insert(db, "refused", campaign.id, "plan"), /CHECK/i, "the old table should refuse the scope");
 
   // The next boot.
@@ -68,6 +75,12 @@ try {
   assert.equal(kept.scope, "rules");
   assert.equal(kept.question, "q");
   assert.equal(kept.proposals_json, "[]", "the row has no proposals column");
+  assert.deepEqual(full(db), fullBefore, "a row changed in the rebuild");
+  // The rebuild runs with foreign keys off: they are on again after it, and
+  // the table's own key still holds (an ask of no campaign is refused).
+  assert.equal(Object.values(db.prepare(`PRAGMA foreign_keys`).get())[0], 1, "foreign keys were left off");
+  assert.deepEqual(db.prepare(`PRAGMA foreign_key_check(campaign_asks)`).all(), []);
+  assert.throws(() => insert(db, "orphan", "no-such-campaign", "plan"), /FOREIGN KEY/i);
   insert(db, "plan-ask", campaign.id, "plan");
   assert.throws(() => insert(db, "other", campaign.id, "secret"), /CHECK/i, "the scope is still checked");
   assert.equal(db.prepare(`SELECT 1 FROM sqlite_master WHERE name = 'campaign_asks_rebuilt'`).get(), undefined);
@@ -77,7 +90,10 @@ try {
   closeDatabaseForRestore();
   db = getDatabase();
   assert.equal(ddl(db), before);
-  assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM campaign_asks`).get().n, 2);
+  assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM campaign_asks`).get().n, 3);
+  // A campaign deleted afterwards still takes its asks with it.
+  db.prepare(`DELETE FROM campaigns WHERE id = ?`).run(campaign.id);
+  assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM campaign_asks`).get().n, 0, "the rebuilt table lost its cascade");
   closeDatabaseForRestore();
   console.log("test-ask-plan-migration: passed");
 } finally {
