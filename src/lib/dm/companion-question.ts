@@ -1,12 +1,18 @@
+import { spellFactsFor } from "@/lib/content";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { textKey } from "@/lib/language/text-logic";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { subclassExtrasForTable } from "@/lib/db/subclass-extras";
-import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { ritualProblem, spellHeldProblem } from "@/lib/dm/cast-rules";
 import { claimedBy } from "@/lib/dm/narration-slot";
 import { isNarration } from "@/lib/dm/ooc-question";
-import { companionCastIsOnlyAQuestion } from "@/lib/dm/companion-question-logic";
+import { companionCastIsOnlyAQuestion, mentionsSpellInQuestion, namedCapabilityQuestion } from "@/lib/dm/companion-question-logic";
+import type { CampaignMessage } from "@/lib/db/messages";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
@@ -126,4 +132,33 @@ export function companionCheckRefusal(campaign: Campaign, turnId: string, sheet:
     error: `The party only asked ${sheet.name} what they can cast, and a check answers no such question, so nothing was rolled. ${answerInTheirVoice(sheet.name)} Nothing was cast either: do not narrate what the spell would reveal.`,
     retry: true,
   };
+}
+
+// The model sees many sheets at once. Put the addressed companion's own
+// verified spell options next to the question; another sheet is not proof.
+export function companionCapabilityCue(campaign: Campaign, sheets: readonly CharacterSheet[], history: readonly CampaignMessage[]): string {
+  const words = history.slice(history.findLastIndex(isNarration) + 1).filter((line) =>
+    line.authorType === "player" && !line.content.startsWith("(ooc)"),
+  );
+  const language = campaign.gameSettings.tableLanguage ?? "english";
+  const addressed = namedCapabilityQuestion(words, sheets, language === "english");
+  if (!addressed) return "";
+  const { target, question } = addressed;
+  if (!target.isCompanion || target.summon || target.deathSaves?.dead) return "";
+  const locale = localeOfTableLanguage(language);
+  const names = new Map(sheets.flatMap(sheetSpells).map((name) => [textKey(name), name]));
+  const matches = [...names.values()].filter((name) => mentionsSpellInQuestion(question, name) || mentionsSpellInQuestion(question, contentName("spells", name, locale)));
+  const [spell] = matches;
+  if (!spell || matches.length !== 1) return "";
+  const facts = spellFactsFor(spell, spellAuthorsFor(campaign));
+  if (!facts) return "";
+  const extras = subclassExtrasForTable(campaign.id, target.userId);
+  const standard = !spellHeldProblem(target, spell, facts, { extras });
+  const ritual = !ritualProblem(target, spell, facts) && !spellHeldProblem(target, spell, facts, { extras, ritual: true });
+  const voice = `Answer as ${target.name} in their own voice; do not cast or roll.`;
+  if (!standard && !ritual) {
+    return `[Companion capability] ${target.name} cannot cast ${facts.name} themselves, either normally or as a ritual. Answer no; do not say they can prepare or cast it here. This is about their personal spellcasting, not whether they know of the spell or could use a magic item. ${voice}`;
+  }
+  const option = standard ? (ritual ? "standard or ritual" : "standard only") : "ritual only";
+  return `[Companion capability] ${target.name} and ${facts.name}: ${option}. This describes their own sheet and spells, not magic items or current slot or material availability. ${voice}`;
 }

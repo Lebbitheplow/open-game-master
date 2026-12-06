@@ -1,4 +1,4 @@
-import { namesPattern } from "@/lib/language/text-logic";
+import { containsPhrase, namesPattern } from "@/lib/language/text-logic";
 import { onlyAsks } from "./player-word-logic";
 
 // Deliberately narrow: a conversation about a spell is not a request to
@@ -48,6 +48,14 @@ function bareQuestion(line: string, who: RegExp | null): string {
   return rest;
 }
 
+function questionClauses(line: string): string[] {
+  return line.split(/(?<=[?？؟])\s*/u).filter(Boolean);
+}
+
+function explicitSpellRequest(line: string): boolean {
+  return EXPLICIT_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && AIMED.test(line));
+}
+
 // A spell named as one: "Do you know Cure Wounds?", "Kennst du Identify?"
 // asks about a spell with no word for magic in it. Only a name written with
 // its capital counts, so "Can you light the way?" and "Can you shield me?"
@@ -72,6 +80,42 @@ export function companionCastIsOnlyAQuestion(lines: readonly Line[], name: strin
   // directed at the companion in the scene without repeating the name.
   const who = name.trim() ? namesPattern(callNames(name), "iu") : null;
   const questions = spoken.map((line) => bareQuestion(line, who));
-  return !questions.some((line) => EXPLICIT_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && AIMED.test(line))) &&
-    questions.some((line) => CAPABILITY.test(line) && (MAGIC.test(line) || namesSpell(line, spells)));
+  if (questions.some(explicitSpellRequest)) return false;
+  const asksAboutMagic = (line: string) => CAPABILITY.test(line) && (MAGIC.test(line) || namesSpell(line, spells));
+  if (questions.some(asksAboutMagic)) return true;
+  const addressed = namedCapabilityQuestion(lines, [{ name }], english);
+  return Boolean(addressed && asksAboutMagic(addressed.question));
+}
+
+// A name has to be at the start, not merely mentioned. Strip the same
+// greetings as the cast guard before checking the address.
+function isAddressedTo(line: string, name: string): boolean {
+  const front = line.replace(OPENER, "");
+  return Boolean(name.trim() && bareQuestion(front, namesPattern(callNames(name), "iu")) !== front);
+}
+
+// Add facts only for one clearly addressed question. Unlike the tool
+// refusal, this cannot assume an unnamed "you" refers to a given caster.
+export function namedCapabilityQuestion<T extends { name: string }>(
+  lines: readonly Line[],
+  participants: readonly T[],
+  english: boolean,
+): { target: T; question: string } | null {
+  const [line] = lines;
+  if (!line || lines.length !== 1 || line.intent?.card) return null;
+  const spoken = line.content.replace(OUTER_QUOTES, "").trim();
+  if (!onlyAsks(spoken, english)) return null;
+  const [target, other] = participants.filter(({ name }) => isAddressedTo(spoken, name));
+  if (!target || other) return null;
+  const clauses = questionClauses(bareQuestion(spoken, namesPattern(callNames(target.name), "iu")));
+  if (clauses.slice(1).some((part) => participants.some(({ name }) => isAddressedTo(part, name)))) return null;
+  const [question, another] = clauses.filter((part) => CAPABILITY.test(part));
+  if (!question || another || clauses.some((part) => explicitSpellRequest(part) || !/[?？؟]$/u.test(part))) return null;
+  return { target, question };
+}
+
+// Lower-case ordinary words can coincide with a spell such as Light. Only
+// use them when the question's wording also makes it about magic.
+export function mentionsSpellInQuestion(question: string, name: string): boolean {
+  return MAGIC.test(question) ? containsPhrase(question, name) : namesSpell(question, [name]);
 }
