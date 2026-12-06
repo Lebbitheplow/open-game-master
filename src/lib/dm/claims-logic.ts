@@ -358,12 +358,15 @@ export type ReaderRefs = {
 // readTurnEndInWords), under their own heading. A read that asks a bond
 // carries the players' words this exchange ahead of the narration (words):
 // the flirt or the ask is usually theirs, and the answer the narration's.
+export type RitualReadingHint = { casterId: string; spell: string };
+
 export function renderReaderInput(
   kinds: readonly ClaimKind[],
   refs: ReaderRefs,
   text: string,
   heading: "Narration" | "Player's words" = "Narration",
   words = "",
+  ritual?: RitualReadingHint,
 ): string {
   const creatures = refs.creatures.map((entry) => `"${entry.ref}" for ${entry.display}`).join(", ") || "(none)";
   const party = refs.party.map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)";
@@ -377,7 +380,10 @@ export function renderReaderInput(
   const bond = kinds.includes("bond");
   const people = bond ? `\nPeople refs: ${(refs.people ?? []).map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)"}` : "";
   const said = bond && words.trim() ? `Player's words:\n<<<\n${words}\n>>>\n\n` : "";
-  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
+  const ritualHint = ritual && kinds.includes("cast")
+    ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
+    : "";
+  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${ritualHint}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
 }
 
 // The reply, read once at the boundary: a claim that is not shaped as its

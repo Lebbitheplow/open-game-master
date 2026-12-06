@@ -14,7 +14,7 @@ import {
   type Contradiction,
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
-import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead } from "@/lib/dm/claims-logic";
+import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { askedThisTurn, guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
@@ -67,6 +67,7 @@ async function readNarration(
   sheets: readonly CharacterSheet[],
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
+  ritual?: RitualReadingHint,
 ): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; handedOn: string | null; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
@@ -95,6 +96,7 @@ async function readNarration(
       failedRead = true;
     },
     words: exchangeWords(campaign.id, sheets, turn.createdAt),
+    ritual,
   });
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
@@ -164,7 +166,7 @@ function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
 // What the server did with a spell the prose cast for nothing (castSlotless):
 // cast it, rolling something the narration must now follow or not, or
 // refused it with the rules' reason.
-export type SlotlessCast = { rolled: boolean } | { refused: string };
+export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: string };
 
 // What the guard leaves the turn: who speaks the narration's lines, and the
 // player's character whose turn the narration that stands hands on.
@@ -227,6 +229,7 @@ export async function enforceEngineBoundary(
   // src/lib/dm/turn.ts castSlotless): what the engine answered, or null to
   // write it out of the story as before.
   castSlotless?: (cast: NonNullable<Contradiction["cast"]>) => Promise<SlotlessCast | null>,
+  ritual?: RitualReadingHint,
 ): Promise<GuardedNarration> {
   if (!turn.narrationParts.join("\n\n").trim()) {
     return { spoken: [], handedOn: null, deeds: [], guard: { outcome: "none", kinds: [] } };
@@ -235,7 +238,7 @@ export async function enforceEngineBoundary(
   // (docs/vtt-parity-implementation-plan.md 9.1), whether or not the
   // outcome check is on: safety is not a setting.
   const lines = campaign.gameSettings.safety?.lines ?? [];
-  const read = await readNarration(campaign, turn, sheets, turn.narrationParts, partReads);
+  const read = await readNarration(campaign, turn, sheets, turn.narrationParts, partReads, ritual);
   const { lines: spoken, handedOn, deeds, bonds, unread } = read;
   cutHandOff(turn, read.keptQuotes);
   // What the table will read, and what a rewrite is asked to mend.
@@ -260,6 +263,8 @@ export async function enforceEngineBoundary(
     const { caster, spell } = entry.cast;
     if ("refused" in cast) {
       contradictions.push({ kind: "spell", clause: entry.clause, detail: `${caster} could not cast ${spell}: ${cast.refused.replace(/\.$/, "")}. The narration must tell that instead of the spell taking effect` });
+    } else if (cast.ritual) {
+      contradictions.push({ kind: "spell", clause: entry.clause, detail: `${caster}'s ${spell} ritual has now been resolved by the server, as requested. Tell the recorded result from the last tool result above. Do not invent a finding, target, or effect the tool did not confirm` });
     } else if (cast.rolled) {
       contradictions.push({ kind: "spell", clause: entry.clause, detail: `${caster}'s ${spell} has now been cast by the server, as their player asked: its result is the last tool result above. Narrate what that result decided (whether it struck, the save, how bad the harm) in words, not what you wrote` });
     }

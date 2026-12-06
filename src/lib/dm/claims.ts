@@ -41,6 +41,7 @@ import {
   type NarrationClaim,
   type PartRead,
   type ReaderGate,
+  type RitualReadingHint,
 } from "@/lib/dm/claims-logic";
 
 // The claims reader's rim: one utility-model call that reads a passage of
@@ -354,6 +355,7 @@ export async function readClaims(
     // The players' words this exchange, read for a bond beside the
     // narration (issue 641, src/lib/dm/story-moves.ts exchangeWords).
     words?: readonly ExchangeWords[];
+    ritual?: RitualReadingHint;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -415,6 +417,7 @@ export async function readClaims(
         input.text,
         input.heading,
         bonds?.words ?? "",
+        input.ritual,
       ),
     },
   ];
@@ -516,7 +519,7 @@ export async function readReply(
   text: string,
   // attempts: the turn can still send the narrator back to roll a deed its
   // prose settled with no check (turn.ts, issue 1226).
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean },
+  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean; ritual?: RitualReadingHint },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
@@ -537,6 +540,7 @@ export async function readReply(
     outcomes,
     sheets,
     registering: state.registering,
+    ritual: state.ritual,
     onUnread: () => {
       unread = true;
     },

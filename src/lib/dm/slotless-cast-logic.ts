@@ -26,6 +26,32 @@ export function castDeclared(spell: string, lines: readonly PlayerLine[]): boole
   return lines.some((line) => (line.intent?.spell ? textKey(line.intent.spell) === textKey(spell) : false) || containsPhrase(line.content, spell));
 }
 
+// Only a single, addressed imperative gives the guard enough information
+// to recover an AI companion ritual. Questions, conditional requests, a
+// quoted command reported to someone else, and multiple orders stay with
+// the GM. Allow a short assurance about the time before the command.
+const RITUAL_ORDER = [
+  /^(?:please )?cast (.+?) (?:now )?as (?:a )?ritual(?: now)?(?: please)?$/,
+  /^(?:bitte )?wirke (.+?) (?:jetzt )?als ritual(?: jetzt)?(?: bitte)?$/,
+  /^(?:s il te plaît )?lance (.+?) (?:maintenant )?en rituel(?: maintenant)?$/,
+  /^(?:por favor )?lanza (.+?) (?:ahora )?como ritual(?: ahora)?$/,
+];
+const TIME_ASSURANCE = /^(?:(?:here )?we have (?:enough|plenty of) time|(?:hier )?wir haben genug zeit|nous avons assez de temps|tenemos tiempo suficiente)$/;
+const QUOTED = /^["'“”‘’„‚«»‹›]+|["'“”‘’„‚«»‹›]+$/gu;
+
+export function companionRitualRequest(line: string, caster: string, spellNames: readonly string[]): boolean {
+  const spoken = line.trim().replace(QUOTED, "").trim();
+  if (/[?？\r\n]/u.test(spoken)) return false;
+  const addressed = /^([^,:.!]+)[,:]\s*(.+)$/u.exec(spoken);
+  if (!addressed || !textKey(caster) || textKey(addressed[1]) !== textKey(caster)) return false;
+  const clauses = addressed[2].split(/[.!]/u).map(textKey).filter(Boolean);
+  if (clauses.length !== 1 && !(clauses.length === 2 && TIME_ASSURANCE.test(clauses[0]))) return false;
+  return RITUAL_ORDER.some((form) => {
+    const order = form.exec(clauses[clauses.length - 1]);
+    return order && spellNames.some((name) => order[1] === textKey(name));
+  });
+}
+
 // Whether a card the player played this turn carries the spell: the card
 // is then the turn's to settle (it goes back if nothing carried it out).
 export function castCarded(spell: string, lines: readonly PlayerLine[]): boolean {
