@@ -632,7 +632,10 @@ function publishSheet(campaign: Campaign, sheetId: string) {
 export function castBarred(
   campaign: Campaign,
   turnId: string,
-  cast: { characterId: string; spell: string; level?: number; via: string; units?: number },
+  // `ritual` as the cast itself will be asked: a ritual needs no slot and a
+  // wizard reads it from the book, so a preflight without it refused a legal
+  // Find Familiar for a spent slot or an unprepared spell.
+  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean },
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
 ): ToolError | null {

@@ -161,26 +161,33 @@ export function handleCastBuff(
     return commandUndead(campaign, sheet, commanding, findSpellByName(args.spell, spellAuthorsFor(campaign))?.name ?? args.spell);
   }
   const authors = spellAuthorsFor(campaign);
-  const utilityFacts = spellFactsFor(args.spell, authors);
+  const spellFacts = spellFactsFor(args.spell, authors);
   const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
-  // A local narrator may use cast_buff for a self-targeted utility ritual.
-  // With no separate effect to apply, use the normal utility-spell path.
-  // It owns consent, legality, time and concentration; the buff preflight
-  // would incorrectly reject a ritual when the caster has no slots left.
+  // Asked as a ritual only of a spell that has the tag: a stray `ritual` on
+  // Mage Armor stays the slot cast it always was.
+  const asRitual = args.ritual === true && spellFacts?.ritual === true;
+  // A local narrator sends a utility spell (Detect Magic, Identify, Disguise
+  // Self) here as a buff on the caster (PR 1245). The server holds no effect
+  // of it to lay, so the call is the plain cast use_spell_slot makes, and it
+  // is made there: the one guard asks the consent, the list, the ritual
+  // rules, the time and concentration, and a refusal comes back as its own.
+  // Told to send it again, a small model narrated the spell with nothing cast.
+  // A self-range spell aimed at somebody else is a mistake in the call, and
+  // stays one.
+  const aimedPastSelf = spellFacts?.range.kind === "self" && (args.targetCharacterIds ?? []).some((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id !== sheet.id);
   if (
-    args.ritual === true && utilityFacts?.ritual && utilityFacts.range.kind === "self" &&
-    !resolvedMech && !utilityFacts.castThrough && !summonSpellFor(utilityFacts.runsAs ?? utilityFacts.name) &&
-    !isFindFamiliar(utilityFacts.runsAs ?? utilityFacts.name) &&
+    spellFacts && !resolvedMech && !spellFacts.castThrough && !summonSpellFor(spellFacts.runsAs ?? spellFacts.name) &&
+    !isFindFamiliar(spellFacts.runsAs ?? spellFacts.name) &&
     args.targetEnemyId === undefined && args.variant === undefined && args.endSpell === undefined &&
     args.count === undefined && args.mix === undefined && args.kind === undefined &&
-    Object.keys(placementArgs(args)).length === 0 &&
-    (args.targetCharacterIds ?? []).every((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id === sheet.id)
+    !aimedPastSelf
   ) {
+    // `ritual` goes as it was sent: the guard says so of a spell without the tag.
     return applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({
-      characterId: sheet.id, spell: utilityFacts.name, level: args.level, ritual: true, reason: args.reason,
+      characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
     }), sheets, sheetsById).result;
   }
-  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff" }, sheets, sheetsById);
+  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff", ...(asRitual ? { ritual: true } : {}) }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
@@ -207,10 +214,12 @@ export function handleCastBuff(
     );
   }
   if (!resolvedMech) {
+    // Past the guard above the caster holds it: a spell of this name the
+    // server has no facts of is a table's own, cast with use_spell_slot.
     return {
-      error: utilityFacts
-        ? `${utilityFacts.name} has no effect handled by cast_buff. Nothing was cast or spent. For a utility spell, use use_spell_slot${args.ritual ? " with ritual: true" : ""} and narrate the cast only if that succeeds.`
-        : `No spell called "${args.spell}" is known. Nothing was cast or spent.`,
+      error: spellFacts
+        ? `${spellFacts.name} has no effect cast_buff applies${aimedPastSelf ? `, and its range is self: ${sheet.name} casts it on themselves only` : ""}. Nothing was cast or spent. Cast it with use_spell_slot${asRitual ? " (ritual: true)" : ""} and narrate it only once that succeeds.`
+        : `The server does not know "${args.spell}", so it cannot apply its effect. Nothing was cast or spent. Cast it with use_spell_slot and narrate it only once that succeeds; a human GM can set a story condition from the console.`,
       retry: true,
     };
   }
@@ -434,6 +443,9 @@ export function handleCastBuff(
       spell: args.spell,
       ...(args.level ? { level: args.level } : {}),
       via: "buff",
+      // Water Breathing or Water Walk asked as a ritual: ten minutes longer
+      // and no slot (SRD 5.1). The flag was dropped here and a slot paid.
+      ...(asRitual ? { ritual: true } : {}),
       ...(granted?.freeLimit && !withinFreeLimit(granted.freeLimit, sheet.id, targetSheets, targetRows.length, polymorphForm, condition) ? { freeFits: false } : {}),
       reason: (args.reason ?? "").slice(0, 200),
       ...placementArgs(args),
