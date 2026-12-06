@@ -253,21 +253,28 @@ await test("a reaction spell must be held and costs its slot", async () => {
 // expend a spell slot." So in a fight such a spell is begun with the turn's
 // action and held across the caster's turns, and its slot waits for it to
 // take effect (src/lib/dm/long-casting-logic.ts; test-enforce-srd-spells.mjs
-// SPL-10 walks the rounds). It was refused outright before. A tool that
-// resolves the effect at once sends it to use_spell_slot, spending nothing.
+// SPL-10 walks the rounds). It was refused outright before.
 await test("a spell with a casting time of a minute or more is begun in a fight with the action, and its slot waits", async () => {
   const { world, sheets: [hero] } = await table([wizard(5, { spellcasting: { prepared: ["Identify"] }, equipment: [{ name: "Pearl", qty: 1, worth: 100 }] })]);
   const before = castingState(world.sheet(hero.id));
+  // A caster's own utility spell sent to cast_buff runs where use_spell_slot
+  // runs it (issue 1245), so in a fight it is begun the same way: nothing
+  // resolves at once.
   const elsewhere = await world.invoke("cast_buff", { characterId: hero.id, spell: "Identify", level: 1 });
-  assert.equal(elsewhere.ok, false, "Identify was resolved at once by cast_buff in a fight");
-  assert.match(String(elsewhere.error), /begun with use_spell_slot/);
-  assert.equal(castingState(world.sheet(hero.id)), before, "the redirect spent something");
-  const out = await world.invoke("use_spell_slot", { characterId: hero.id, level: 1, spell: "Identify" });
+  assert.equal(elsewhere.ok, true, elsewhere.error);
+  const begun = world.sheet(hero.id);
+  assert.deepEqual(begun.spellcasting.slots, JSON.parse(before).slots, "the slot was spent as the casting began through cast_buff");
+  assert.equal(begun.concentratingOn, "casting Identify", "cast_buff resolved Identify at once in a fight");
+  assert.equal(world.encounter().turnBudget?.actionUsed, true, "beginning the casting through cast_buff took no action");
+
+  const { world: second, sheets: [other] } = await table([wizard(5, { spellcasting: { prepared: ["Identify"] }, equipment: [{ name: "Pearl", qty: 1, worth: 100 }] })]);
+  const slots = JSON.parse(castingState(second.sheet(other.id))).slots;
+  const out = await second.invoke("use_spell_slot", { characterId: other.id, level: 1, spell: "Identify" });
   assert.equal(out.ok, true, out.error);
-  const sheet = world.sheet(hero.id);
-  assert.deepEqual(sheet.spellcasting.slots, JSON.parse(before).slots, "the slot was spent as the casting began");
+  const sheet = second.sheet(other.id);
+  assert.deepEqual(sheet.spellcasting.slots, slots, "the slot was spent as the casting began");
   assert.equal(sheet.concentratingOn, "casting Identify");
-  assert.equal(world.encounter().turnBudget?.actionUsed, true, "beginning the casting took no action");
+  assert.equal(second.encounter().turnBudget?.actionUsed, true, "beginning the casting took no action");
 });
 
 // ---- components ----
