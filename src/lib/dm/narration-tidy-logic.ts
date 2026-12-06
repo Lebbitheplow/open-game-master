@@ -203,19 +203,30 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
 // Read as the table would read it: a reply that tells something new in a
 // paragraph of its own and pastes an old one under it keeps the new one, and
 // only the paste is cut (withoutEarlierPassages, issues 1104 and 1109). What
-// is left once the paste is gone is a repeat when most of it is old too, or
-// when nothing is left.
+// is left once the paste is gone is a repeat when most of it is old too, when
+// nothing is left, or when the paste was most of the reply (issue 1265).
 export function repeatsNarration(text: string, previous: string): boolean {
-  const told = longSentences(previous);
+  return repeatsPassages(text, [previous]);
+}
+
+// The same reading against several passages at once, as withoutEarlierPassages
+// cuts: a paragraph pasted from any of them goes before the rest is judged.
+// A paste is also a repeat when it is most of the reply (pasteIsMostOf): the
+// line or two left under it is no telling of the turn.
+function repeatsPassages(text: string, passages: readonly string[]): boolean {
+  const told = passages.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length || longSentences(text).length < 2) {
     return false;
   }
-  const old = (sentence: readonly string[]) => told.some((before) => sameSentence(sentence, before));
-  const left = text
-    .split(/\n{2,}/)
-    .map(longSentences)
-    .filter((sentences) => !pastedFrom(sentences, told))
-    .flat();
+  const paragraphs = text.split(/\n{2,}/);
+  const pasted = paragraphs.filter((paragraph) => pastedFromAny(paragraph, told));
+  if (pasteIsMostOf(pasted, paragraphs)) {
+    return true;
+  }
+  const old = (sentence: readonly string[]) => told.some((passage) => passage.some((before) => sameSentence(sentence, before)));
+  const left = paragraphs
+    .filter((paragraph) => !pasted.includes(paragraph))
+    .flatMap(longSentences);
   return !left.length || left.filter(old).length / left.length >= 0.6;
 }
 
@@ -311,8 +322,15 @@ export function speechVarietyNote(line: string): string {
 // the newest: after two rolls Qwen3.6-35B wrote, word for word, the passage
 // from four replies back (the loot of a body searched long before), and the
 // table read the story jumping backwards (issue 942).
+//
+// The passages are also read together, as the paragraph cut reads them
+// (withoutEarlierPassages): a reply that pasted one paragraph from the newest
+// passage and another from the one before was no repeat of either alone, and
+// the cut then took both (issue 1265). Qwen3.6-35B searched an inn for a
+// counter-phrase, the table watched a whole reply stream, and read only the
+// inscription it found and "The Mark of Ash." once the paste was gone.
 export function repeatsEarlierNarration(text: string, earlier: readonly string[]): boolean {
-  return earlier.some((previous) => repeatsNarration(text, previous));
+  return earlier.some((previous) => repeatsNarration(text, previous)) || repeatsPassages(text, earlier);
 }
 
 // How many of the GM's newest passages a reply is held against.
@@ -369,19 +387,40 @@ function pastedFrom(sentences: readonly (readonly string[])[], passage: readonly
   return sentences.length >= 2 && sentences.filter((sentence) => passage.some((before) => sameSentence(sentence, before))).length / sentences.length >= 0.75;
 }
 
+function pastedFromAny(paragraph: string, told: readonly (readonly (readonly string[])[])[]): boolean {
+  const sentences = longSentences(paragraph);
+  return told.some((passage) => pastedFrom(sentences, passage));
+}
+
+// Whether the pasted paragraphs hold four in five of the words: what is left
+// once they are cut is a line or two, not the turn told (issue 1265). A new
+// sentence over one pasted paragraph (issues 1104, 1109 and 1191) is well
+// under that, and the cut keeps it.
+const MOSTLY_PASTED = 0.8;
+
+function pasteIsMostOf(pasted: readonly string[], paragraphs: readonly string[]): boolean {
+  const count = (texts: readonly string[]) => texts.reduce((sum, text) => sum + (textKey(text).match(WORD)?.length ?? 0), 0);
+  const all = count(paragraphs);
+  return all > 0 && count(pasted) / all >= MOSTLY_PASTED;
+}
+
 export function withoutEarlierPassages(parts: readonly string[], earlier: readonly string[]): string[] {
   const told = earlier.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length) {
     return [...parts];
   }
-  const kept = parts
+  const paragraphs = parts.map((part) => part.split(/\n{2,}/));
+  const pasted = paragraphs.flat().filter((paragraph) => pastedFromAny(paragraph, told));
+  // A turn that is mostly paste was a repeat, which the checks above send
+  // back while they can. One that reaches the table anyway reaches it as the
+  // table watched it stream, not cut down to the line or two that was new.
+  if (pasteIsMostOf(pasted, paragraphs.flat())) {
+    return [...parts];
+  }
+  const kept = paragraphs
     .map((part) =>
       part
-        .split(/\n{2,}/)
-        .filter((paragraph) => {
-          const sentences = longSentences(paragraph);
-          return !told.some((passage) => pastedFrom(sentences, passage));
-        })
+        .filter((paragraph) => !pasted.includes(paragraph))
         .join("\n\n")
         .trim(),
     )
