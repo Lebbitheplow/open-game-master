@@ -29,6 +29,24 @@ export function roomCodeRefused(status: ShellShareStatus | null, code: string): 
   return status.refusedCodes.includes(code.trim().toUpperCase());
 }
 
+// How far an invite to this table reaches right now. On the app's own world
+// the room code, the link and the QR lead somewhere only while the world is
+// shared: "anywhere" with the tunnel up; "wifi" when the world answers on
+// the local network alone (the link and the QR work in the same room, a
+// typed code does not: the table registry hears only of a world that is
+// online); "nowhere" while it is on this device alone. "server" is the
+// rest: a server someone runs, whose address is its own, a remote table's
+// pages and a plain browser. The lobby showed a code at "nowhere" and the
+// Microsoft Store's reviewers read it to a second player, who was told no
+// table answers to it.
+export type InviteReach = "server" | "anywhere" | "wifi" | "nowhere";
+
+export function inviteReach(status: ShellShareStatus | null): InviteReach {
+  if (!status?.supported) return "server";
+  if (status.state === "running") return "anywhere";
+  return status.lanUrl ? "wifi" : "nowhere";
+}
+
 export interface ShellShare {
   status(): Promise<ShellShareStatus>;
   // Resolves with a snapshot: the desktop app answers once the tunnel is

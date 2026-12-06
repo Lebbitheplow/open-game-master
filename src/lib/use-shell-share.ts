@@ -60,5 +60,10 @@ export function useShellShare(autoStart: boolean) {
     void share.start().catch(() => undefined);
   }, [autoStart, share, status]);
 
-  return { supported: !!status?.supported, status, start, stop };
+  // pending: inside an app that has not said yet whether this is its own
+  // world. An invite waits on that answer instead of showing a code the
+  // answer may take back a moment later.
+  return { supported: !!status?.supported, pending: !!share && !status, status, start, stop };
 }
+
+export type ShellShareState = ReturnType<typeof useShellShare>;
