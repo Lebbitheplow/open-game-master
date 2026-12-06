@@ -15,7 +15,7 @@ import { insertCharacterEvent } from "@/lib/db/character-events";
 import { noteDeathMoment } from "@/lib/dm/revival";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { deathSaveParts } from "@/lib/roll-parts";
+import { deathSaveParts, dieParts, dieSaid, sheetTarget } from "@/lib/roll-parts";
 import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import type { CharacterSheet, DeathSaves, FullPatchSheetInput } from "@/lib/schemas/sheet";
@@ -324,7 +324,7 @@ export function rollStableTimer(campaign: Campaign, sheet: CharacterSheet, where
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "custom",
-    detail: `hours until ${sheet.name} regains 1 hit point (1d4)`,
+    parts: dieParts(dieSaid("regains_hp", { of: sheetTarget(sheet) })),
     result: outcome,
     ...(where.onLine ? { home: "line" as const } : { turnId: where.turnId ?? null }),
     // Thrown here, on the server's dice.

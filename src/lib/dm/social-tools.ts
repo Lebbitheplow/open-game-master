@@ -1,5 +1,5 @@
 import { recordRoll } from "@/lib/dm/roll-record";
-import { checkParts, checkSaid, npcTarget, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
+import { checkParts, checkSaid, dieParts, dieSaid, npcTarget, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
 import { reactionBias } from "@/lib/dm/safety-logic";
 import { reputationDcOffset } from "@/lib/dm/faction-logic";
@@ -363,7 +363,7 @@ export function handleNpcReaction(
     characterId: null,
     requestedBy: "dm",
     kind: "custom",
-    detail: `Reaction roll for ${args.name}`,
+    parts: dieParts(dieSaid("reaction_roll", { of: npcTarget({ name: args.name }) })),
     result: outcome,
     turn,
     // Thrown here, on the server's dice.

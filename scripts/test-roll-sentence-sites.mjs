@@ -164,6 +164,15 @@
 // `detail` of another kind and stay under the counted reading. A suite of
 // their own holds what they store
 // (scripts/test-enforce-own-die-words.mjs).
+// The GM's own dice (a table of the GM's own, a level's hit die, the hit
+// dice of a short rest, a stabilized creature's hours, whether someone of
+// the story agrees, a stranger's reaction, healing the GM's dice roll) are a
+// die's sentence too, or what a feature's damage is where the GM named the
+// healing in words. What a short rest's dice say after themselves (a die's
+// `plus`) is a list of the engine's own ids, which this does not read. Four
+// of its files hold a `reason` of another kind (a tool's argument, why a
+// sheet changed) and stay under the counted reading. A suite of their own
+// holds what they store (scripts/test-enforce-gm-dice-words.mjs).
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
