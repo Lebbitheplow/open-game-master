@@ -22,7 +22,7 @@ register("./lib/register-routes.mjs", import.meta.url);
 
 const { TABLE_LANGUAGES } = await import("../src/lib/schemas/game-settings-options.ts");
 const { PROBE_ENGLISH, PROBE_SENTENCES } = await import("../src/lib/language/probe-sentences.ts");
-const { PROBE_MATCHES_NEEDED, readsBesideEnglish, seesEmbeddingWarning } = await import(
+const { PROBE_MATCHES_NEEDED, readsBesideEnglish, seesEmbeddingWarning, verdictOnHost } = await import(
   "../src/lib/embedding-language-logic.ts"
 );
 const { embeddingWarning } = await import("../src/lib/embedding-language-text.ts");
@@ -277,6 +277,54 @@ await test("keyword fallback includes English and shows different guidance only 
   assert.match(language.body, /playing in German/);
   assert.match(language.body, /Admin > Settings > Language/);
   assert.doesNotMatch(language.body, /\.env|npm/);
+});
+
+await test("the Android app's world, built without the embedding runtime, warns nobody in any language", async () => {
+  // What a phone's payload answers: the import itself fails, for good.
+  const absent = () => {
+    globalThis.__odmEmbedderPromise = undefined;
+    globalThis.__odmEmbedderFailure = {
+      at: Date.now(),
+      failures: 1,
+      permanent: true,
+      error: Object.assign(new Error("Cannot find module '@huggingface/transformers'"), { code: "ERR_MODULE_NOT_FOUND" }),
+    };
+  };
+  const logged = console.error;
+  console.error = () => {};
+  try {
+    for (const language of ["english", "french"]) {
+      forgetVerdicts();
+      absent();
+      assert.equal(await embeddingVerdict(language, "android"), "left_out", language);
+      assert.equal(embeddingWarning([{ language, verdict: "left_out" }]), null, language);
+      assert.equal(embeddingWarning([{ language, verdict: "left_out" }], undefined, true), null, language);
+      // The same failure anywhere else is a fault somebody can fix.
+      forgetVerdicts();
+      absent();
+      assert.equal(await embeddingVerdict(language, "linux"), "unavailable", language);
+    }
+  } finally {
+    console.error = logged;
+    forgetVerdicts();
+  }
+  assert.equal(verdictOnHost("english_only", "android"), "english_only");
+  assert.equal(verdictOnHost("reads", "android"), "reads");
+});
+
+await test("a model still loading or downloading says nothing yet, then answers", async () => {
+  forgetVerdicts();
+  globalThis.__odmEmbedderFailure = undefined;
+  let loaded;
+  globalThis.__odmEmbedderPromise = new Promise((resolve) => {
+    loaded = () => resolve((texts) => Promise.resolve({ tolist: () => texts.map(() => Array.from(oneHot(0))) }));
+  });
+  const asked = embeddingVerdict("english", "linux");
+  const early = await Promise.race([asked, new Promise((resolve) => setTimeout(() => resolve("still asking"), 150))]);
+  assert.equal(early, "still asking", "no verdict, so no warning, while the model loads");
+  loaded();
+  assert.equal(await asked, "reads");
+  forgetVerdicts();
 });
 
 console.log(`\n${passed} embedding-language tests passed`);

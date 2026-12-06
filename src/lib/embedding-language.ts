@@ -7,7 +7,8 @@
 // so it never runs ahead of a turn's search.
 
 import { embed } from "@/lib/embeddings";
-import { readsBesideEnglish, type EmbeddingLanguageVerdict } from "@/lib/embedding-language-logic";
+import { readsBesideEnglish, verdictOnHost, type EmbeddingLanguageVerdict } from "@/lib/embedding-language-logic";
+import { hostPlatform } from "@/lib/host-platform";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import { PROBE_ENGLISH, PROBE_SENTENCES } from "@/lib/language/probe-sentences";
 
@@ -37,13 +38,15 @@ async function probe(language: TableLanguage): Promise<EmbeddingLanguageVerdict>
     : "english_only";
 }
 
-export function embeddingVerdict(language: TableLanguage): Promise<EmbeddingLanguageVerdict> {
+// `platform`: the host's, a parameter so a test can ask as the phone does.
+export function embeddingVerdict(language: TableLanguage, platform: string = hostPlatform()): Promise<EmbeddingLanguageVerdict> {
   const verdicts = (globalThis.__odmEmbeddingVerdicts ??= new Map());
   const known = verdicts.get(language);
   if (known) {
     return known;
   }
-  const asked = probe(language).then((verdict) => {
+  const asked = probe(language).then((found) => {
+    const verdict = verdictOnHost(found, platform);
     // A model that did not load may load on the next attempt (embeddings.ts
     // retries with a backoff), so only a verdict on a running model is kept.
     if (verdict === "unavailable") {
