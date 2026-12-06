@@ -1,4 +1,4 @@
-import type { Veracity, WorldLink, XY } from "./model.ts";
+import { LINK_MIRRORS, type Veracity, type WorldLink, type XY } from "./model.ts";
 import { startWebLayout } from "./force-layout.ts";
 
 // The world's web, after WorldForge's veracity, kinship and hierarchy
@@ -21,6 +21,33 @@ const MOST_PUBLIC: Record<Veracity, number> = { hidden: 0, believed: 1, known: 2
 const morePublic = (a: Veracity, b: Veracity) => (MOST_PUBLIC[b] > MOST_PUBLIC[a] ? b : a);
 
 export type Edge = { from: string; to: string; veracity: Veracity };
+
+// ---- an entry's links ----
+
+export type LinkRow = { label: string; links: Array<{ link: WorldLink; other: string; theirs: boolean }> };
+
+// What an entry's page lists under its own link words: its own links, and
+// the ones added from the other end whose words have a mirror, read from
+// this end (issue 1267). Ashley's page put "Irene, parent of Ashley" under
+// a rule below her links, away from "child of Uther", and asked the reader
+// to turn it round. `told` keeps the other ends' links with no mirror,
+// which still read as sentences ending on this entry. A one-way link from
+// another entry is how that one sees it, so it is left off, as before. A
+// link written from both ends shows once, as this entry's own.
+export function entryLinks(ref: string, links: WorldLink[], has: (ref: string) => boolean): { rows: LinkRow[]; told: WorldLink[] } {
+  const rows = new Map<string, LinkRow["links"]>();
+  const add = (label: string, item: LinkRow["links"][number]) => rows.set(label, [...(rows.get(label) ?? []), item]);
+  const own = links.filter((link) => link.from === ref && has(link.to));
+  for (const link of own) add(link.label, { link, other: link.to, theirs: false });
+  const told: WorldLink[] = [];
+  for (const link of links) {
+    if (link.to !== ref || link.oneway || !has(link.from)) continue;
+    const mirror = LINK_MIRRORS[link.label];
+    if (!mirror) told.push(link);
+    else if (!own.some((mine) => mine.to === link.from && mine.label === mirror)) add(mirror, { link, other: link.from, theirs: true });
+  }
+  return { rows: [...rows].map(([label, items]) => ({ label, links: items })), told };
+}
 
 // ---- family ----
 
