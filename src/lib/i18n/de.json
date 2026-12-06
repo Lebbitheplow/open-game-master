@@ -11771,7 +11771,10 @@
     "Illusion": "Illusion",
     "Necromancy": "Nekromantie",
     "Transmutation": "Verwandlung",
-    "Slots": "Zauberplätze"
+    "Slots": "Zauberplätze",
+    "Ritual completed": "Ritual abgeschlossen",
+    "Ritual not performed": "Ritual nicht gewirkt",
+    "No spell slot spent": "Kein Zauberplatz verbraucht"
   },
   "contexts": {
     "autumn": {
@@ -13752,6 +13755,10 @@
     "{name} leaves this table for good. {heroes} goes with them, kept as it is now, and the party plays on without it.\u0000{name} leaves this table for good. {heroes} go with them, kept as they are now, and the party plays on without them.": [
       "{name} verlässt diesen Tisch endgültig. {heroes} geht mit, bleibt so erhalten, wie er jetzt ist, und die Gruppe spielt ohne ihn weiter.",
       "{name} verlässt diesen Tisch endgültig. {heroes} gehen mit, bleiben so erhalten, wie sie jetzt sind, und die Gruppe spielt ohne sie weiter."
+    ],
+    "{count} minute elapsed\u0000{count} minutes elapsed": [
+      "{count} Minute vergangen",
+      "{count} Minuten vergangen"
     ]
   }
 }

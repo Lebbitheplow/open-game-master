@@ -1,3 +1,4 @@
+import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { carryDroppedItems } from "@/lib/db/dropped-items";
@@ -4866,6 +4867,15 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   }
   clearParting(campaignId);
 
+  const ritualOutcomes = sharedRitualOutcomes(
+    turnCalls(turn.conversation, []),
+    new Set(context.sheets.map((sheet) => sheet.id)),
+    {
+      publicInput: playerLinesSinceDm(campaignId).length > 0,
+      playerWhispers: turn.playerWhisperIds.length > 0,
+      splitParty: elsewhereBySheet(campaignId, context.sheets).size > 0,
+    },
+  );
   const imageEnabled =
     context.campaign.settings.imageGenerationEnabled && context.campaign.settings.autoImages;
   const seq = claimed ?? allocateSeq(campaignId);
@@ -4892,6 +4902,7 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     // turn's tools.
     dmTurnId: turn.id,
     speech: modelTextLines(context.campaign, content, spoken),
+    ritualOutcomes,
   });
   publishWithSeq(campaignId, claimed === null ? seq : allocateSeq(campaignId), "message_added", { message });
   setDmStatus(campaignId, "idle");

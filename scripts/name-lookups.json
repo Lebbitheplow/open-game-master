@@ -1729,6 +1729,7 @@
     "lib/dm/cast-buff.ts#keyed": [["key",4,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/cast-buff.ts#partial": [["parse",1,"an error's CR text"]],
     "lib/dm/cast-buff.ts#whole": [["identity",1,"a variant by whole name or its choice"],["identity",1,"conditions by whole name (ODM's lowercase keys)"]],
+    "lib/dm/ritual-outcome.ts#partial": [["key",1,"allowlisted cast tool names by exact protocol key"],["key",2,"published ritual receipts deduplicated by caster ID and the whole normalized spell label; no spell record is selected"]],
     "lib/dm/cast-guard.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/cast-guard.ts#whole": [["identity",1,"a cantrip by whole name"]],
     "lib/dm/cast-guard.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
