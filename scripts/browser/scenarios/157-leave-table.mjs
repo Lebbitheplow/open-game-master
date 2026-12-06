@@ -103,7 +103,11 @@ export default {
       const confirm = dialog.locator("[data-leave-confirm]");
       const cancel = dialog.getByRole("button", { name: "Cancel", exact: true });
       if (viewport === "phone") {
-        const heights = await Promise.all([confirm, cancel].map((button) => button.evaluate((node) => node.getBoundingClientRect().height)));
+        // Read once they have settled: they are still growing into place as
+        // they open, and a slow runner read them at 39.99 px.
+        const sizes = () => Promise.all([confirm, cancel].map((button) => button.evaluate((node) => node.getBoundingClientRect().height)));
+        await eventually(async () => (await sizes()).every((height) => height >= 40), { label: "the question's buttons settled at their size" }).catch(() => undefined);
+        const heights = await sizes();
         check(heights.every((height) => height >= 40), `the question's buttons are at least 40px tall on a phone: ${heights.join(", ")}`);
         const right = await dialog.evaluate((element) => element.getBoundingClientRect().right);
         check(right <= (await page.evaluate(() => window.innerWidth)), "the question fits a phone");
@@ -142,7 +146,11 @@ export default {
       const rejoin = row.getByRole("button", { name: `Let them rejoin: ${table.goer}` });
       check((await adjust.count()) === 1 && (await rejoin.count()) === 1, "the row carries Adjust and Let them rejoin");
       if (viewport === "phone") {
-        const heights = await Promise.all([adjust, rejoin].map((button) => button.evaluate((node) => node.getBoundingClientRect().height)));
+        // Read once they have settled: they are still growing into place as
+        // they open, and a slow runner read them at 39.99 px.
+        const sizes = () => Promise.all([adjust, rejoin].map((button) => button.evaluate((node) => node.getBoundingClientRect().height)));
+        await eventually(async () => (await sizes()).every((height) => height >= 40), { label: "the row's buttons settled at their size" }).catch(() => undefined);
+        const heights = await sizes();
         check(heights.every((height) => height >= 40), `the row's buttons are at least 40px tall on a phone: ${heights.join(", ")}`);
         const right = await row.evaluate((element) => element.getBoundingClientRect().right);
         check(right <= (await page.evaluate(() => window.innerWidth)), "the row fits a phone");

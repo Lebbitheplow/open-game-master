@@ -127,12 +127,11 @@ export default {
         // Leave first, so the wizard opens afresh and asks the server again.
         await t.open("/admin");
         const asked = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/capabilities", { timeout: 30_000 }).catch(() => null);
-        if (t.app) {
-          await t.open("/?new=1");
-        } else {
-          await t.open("/");
-          await t.tap(page.locator('[data-tour="tile-new-campaign"]').locator("visible=true").first());
-        }
+        // The shell's own tile in the app, the page's on the website.
+        await t.open("/");
+        const tile = page.locator(`${root}[data-tour="tile-new-campaign"], [data-tour="tile-new-campaign"]`).locator("visible=true").first();
+        await eventually(() => tile.count(), { timeoutMs: 30_000, label: "the New campaign tile" });
+        await t.tap(tile);
         await eventually(() => wizard.getByText("Who runs this table?").isVisible(), { timeoutMs: 30_000, label: "the campaign wizard's first step" });
         await asked;
       };
