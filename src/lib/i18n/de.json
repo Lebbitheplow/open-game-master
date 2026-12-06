@@ -1,8 +1,5 @@
 {
   "messages": {
-    "Monthly": "Monatlich",
-    "Yearly": "Jährlich",
-    "Once": "Einmalig",
     "The turning year": "Das Jahr im Wandel",
     "Twelve months": "Zwölf Monate",
     "Just count the days": "Nur die Tage zählen",
@@ -17,17 +14,13 @@
     "Month {number} name": "Name von Monat {number}",
     "Days in {name}": "Tage in {name}",
     "Month {number}": "Monat {number}",
-    "Add month": "Monat hinzufügen",
     "Weekdays, comma separated": "Wochentage, durch Kommas getrennt",
     "Moon name": "Name des Mondes",
-    "Add moon": "Mond hinzufügen",
     "Festival month": "Monat des Festes",
     "Festival day": "Tag des Festes",
     "Festival name": "Name des Festes",
     "Remove festival": "Fest entfernen",
-    "Add festival": "Fest hinzufügen",
     "Save calendar": "Kalender speichern",
-    "Remove event {title}": "Ereignis „{title}“ entfernen",
     "Nothing on the calendar yet.": "Noch keine Ereignisse im Kalender.",
     "Event month": "Monat des Ereignisses",
     "Event day": "Tag des Ereignisses",
@@ -11791,7 +11784,15 @@
     "Slots": "Zauberplätze",
     "Ritual completed": "Ritual abgeschlossen",
     "Ritual not performed": "Ritual nicht gewirkt",
-    "No spell slot spent": "Kein Zauberplatz verbraucht"
+    "No spell slot spent": "Kein Zauberplatz verbraucht",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "once": "Einmalig",
+    "party": "Gruppe",
+    "Moon": "Mond",
+    "Month": "Monat",
+    "month {number}": "Monat {number}",
+    "Remove {title}": "{title} entfernen"
   },
   "contexts": {
     "autumn": {
@@ -11826,12 +11827,6 @@
     },
     "deep night": {
       "calendar.dayPart": "tiefe Nacht"
-    },
-    "Moon": {
-      "calendar.newMoonName": "Mond"
-    },
-    "Party": {
-      "calendar.visibility": "Gruppe"
     },
     "Arcane": {
       "appearance.theme.arcane": "Arkan"
@@ -12786,6 +12781,18 @@
     },
     "Culture": {
       "world.type": "Kultur"
+    },
+    "Month": {
+      "calendar.add": "Monat hinzufügen"
+    },
+    "Moons": {
+      "calendar.add": "Mond hinzufügen"
+    },
+    "Festival": {
+      "calendar.add": "Fest hinzufügen"
+    },
+    "Remove {title}": {
+      "calendar.event": "Ereignis „{title}“ entfernen"
     }
   },
   "plurals": {

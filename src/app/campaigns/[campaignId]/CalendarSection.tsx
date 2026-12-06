@@ -10,8 +10,8 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
 import { KitButton, LoadFailed, panelField, PanelLoading } from "./PanelKit";
-import { breakDown, dayPart, festivalsOn, formatClock, moonsAt, seasonOf, type CalendarDefinition, type CampaignClock } from "@/lib/dm/calendar";
-import type { TranslateVars } from "@/lib/i18n/translate";
+import type { CalendarDefinition, CampaignClock } from "@/lib/dm/calendar";
+import { clockWords, dateWords } from "@/lib/dm/calendar-words";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
@@ -21,57 +21,17 @@ import { useT } from "@/lib/locale";
 // year's festivals, picked from a preset and then edited by hand; below
 // them, the events the clock will bring round.
 
+// The presets are the server's own three (CALENDAR_PRESETS), so a preset's
+// name is a catalog key like any other label the app wrote.
 type Preset = { id: string; name: string };
 type EventView = { id: string; title: string; body: string; atInstant: number; visibility: "party" | "dm"; repeat: "none" | "yearly" | "monthly"; fired: boolean };
 type EventDraft = { title: string; body: string; month: number; day: number; hour: number; visibility: "party" | "dm"; repeat: "none" | "yearly" | "monthly" };
 
 const field = cn(panelField, "w-auto");
-type T = (english: string, vars?: TranslateVars) => string;
-
-function repeatLabel(t: T, repeat: EventDraft["repeat"]) {
-  switch (repeat) {
-    case "monthly": return t("Monthly");
-    case "yearly": return t("Yearly");
-    case "none": return t("Once");
-  }
-}
-
-function presetLabel(t: T, preset: Preset) {
-  switch (preset.id) {
-    case "seasons": return t("The turning year");
-    case "generic": return t("Twelve months");
-    case "daycount": return t("Just count the days");
-    default: return preset.name;
-  }
-}
-
-// Translate the date around the world's unchanged names, not the names themselves.
-function calendarDate(t: T, calendar: CalendarDefinition, instant: number) {
-  const date = breakDown(calendar, instant);
-  const vars = {
-    day: date.day, month: date.monthName, year: date.year, time: formatClock(date),
-    suffix: calendar.yearSuffix ? ` ${calendar.yearSuffix}` : "",
-  };
-  const formatted = calendar.months.length === 1
-    ? t("Day {day}, year {year}{suffix} ({time})", vars)
-    : t("{month} {day}, year {year}{suffix} ({time})", vars);
-  return date.weekday ? t("{weekday}, {date}", { weekday: date.weekday, date: formatted }) : formatted;
-}
-
-function clockLabel(t: T, { calendar, instant }: CampaignClock) {
-  const date = breakDown(calendar, instant);
-  const parts = [calendarDate(t, calendar, instant),
-    t(dayPart(date.hour), { context: "calendar.dayPart" }),
-    t(seasonOf(calendar, date.month), { context: "calendar.season" })];
-  for (const festival of festivalsOn(calendar, instant)) {
-    parts.push(t("the day of {name}", { name: festival.name }));
-  }
-  for (const { moon, phase } of moonsAt(calendar, instant)) {
-    if (phase === "full") parts.push(t("under a full {name}", { name: moon.name }));
-    if (phase === "new") parts.push(t("under a new {name}", { name: moon.name }));
-  }
-  return parts.join(", ");
-}
+// The event API's repeat values, each with the word the picker and an
+// event's chip say for it. The value is what is sent and stored; the word is
+// only read through the catalog.
+const REPEAT_WORDS: Record<EventDraft["repeat"], string> = { none: "once", monthly: "monthly", yearly: "yearly" };
 
 function blankEvent(): EventDraft {
   return { title: "", body: "", month: 1, day: 1, hour: 8, visibility: "party", repeat: "none" };
@@ -176,21 +136,21 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
   const moons = draft.moons ?? [];
   const festivals = draft.festivals ?? [];
   const update = (patch: Partial<CalendarDefinition>) => setDraft({ ...draft, ...patch });
-  const repeatOptions = (["none", "monthly", "yearly"] as const).map((value) => ({ value, label: repeatLabel(t, value) }));
-  const visibilityOptions: Array<{ value: EventDraft["visibility"]; label: string }> = [{ value: "party", label: t("Party", { context: "calendar.visibility" }) }, { value: "dm", label: t("GM only") }];
+  const repeatOptions = (["none", "monthly", "yearly"] as const).map((value) => ({ value, label: t(REPEAT_WORDS[value]) }));
+  const visibilityOptions: Array<{ value: EventDraft["visibility"]; label: string }> = [{ value: "party", label: t("party") }, { value: "dm", label: t("GM only") }];
   const monthOptions = draft.months.map((month, at) => ({ value: String(at + 1), label: month.name }));
 
   return (
     <div className="panel space-y-3 rounded-lg p-3">
       <SectionHead title={t("Calendar")} glyph="daypart-day" />
       <p className="flex items-center gap-1.5 text-xs text-stone-400">
-        <GameIcon icon={{ kind: "glyph", key: "daypart-dawn" }} size="size-5" /> {t("Now: {date}", { date: clockLabel(t, clock) })}
+        <GameIcon icon={{ kind: "glyph", key: "daypart-dawn" }} size="size-5" /> {t("Now: {date}", { date: clockWords(t, clock) })}
       </p>
       <div data-pill-group="" role="group" aria-label={t("Start from")} className="flex flex-wrap items-center gap-1">
         <span className="eyebrow mr-1 text-[10px] text-amber-400/80">{t("Start from")}</span>
         {presets.map((preset) => (
           <button key={preset.id} type="button" disabled={saving} aria-busy={saving} data-on={clock.calendar.id === preset.id ? "" : undefined} aria-pressed={clock.calendar.id === preset.id} onClick={() => void applyPreset(preset.id)} className="pk-pill pk-tap motion-press">
-            {presetLabel(t, preset)}
+            {t(preset.name)}
           </button>
         ))}
       </div>
@@ -209,7 +169,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
         {draft.months.map((month, index) => (
           <div key={index} className="group flex items-center gap-1.5">
             <input value={month.name} aria-label={t("Month {number} name", { number: index + 1 })} onChange={(event) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, name: event.target.value } : entry)) })} maxLength={40} className={cn(field, "min-w-0 flex-1")} />
-            <NumberStepper size="sm" min={1} max={400} value={month.days} label={t("Days in {name}", { name: month.name || t("Month {number}", { number: index + 1 }) })} onChange={(days) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, days: days || 1 } : entry)) })} />
+            <NumberStepper size="sm" min={1} max={400} value={month.days} label={t("Days in {name}", { name: month.name || t("month {number}", { number: index + 1 }) })} onChange={(days) => update({ months: draft.months.map((entry, at) => (at === index ? { ...entry, days: days || 1 } : entry)) })} />
             <KitButton tone="iconDanger" always aria-label={t("Remove month")} disabled={draft.months.length <= 1} onClick={() => update({ months: draft.months.filter((_, at) => at !== index) })} className="disabled:opacity-30">
               <Trash2 className="size-3.5" />
             </KitButton>
@@ -217,7 +177,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
         ))}
         {draft.months.length < 24 ? (
           <KitButton onClick={() => update({ months: [...draft.months, { name: t("Month {number}", { number: draft.months.length + 1 }), days: 30 }] })}>
-            <Plus className="size-3.5" /> {t("Add month")}
+            <Plus className="size-3.5" /> {t("Month", { context: "calendar.add" })}
           </KitButton>
         ) : null}
       </div>
@@ -242,8 +202,8 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
           </div>
         ))}
         {moons.length < 6 ? (
-          <KitButton onClick={() => update({ moons: [...moons, { name: t("Moon", { context: "calendar.newMoonName" }), cycleDays: 28, offset: 0 }] })}>
-            <Plus className="size-3.5" /> {t("Add moon")}
+          <KitButton onClick={() => update({ moons: [...moons, { name: t("Moon"), cycleDays: 28, offset: 0 }] })}>
+            <Plus className="size-3.5" /> {t("Moons", { context: "calendar.add" })}
           </KitButton>
         ) : null}
       </div>
@@ -261,7 +221,7 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
         ))}
         {festivals.length < 40 ? (
           <KitButton onClick={() => update({ festivals: [...festivals, { month: 1, day: 1, name: "" }] })}>
-            <Plus className="size-3.5" /> {t("Add festival")}
+            <Plus className="size-3.5" /> {t("Festival", { context: "calendar.add" })}
           </KitButton>
         ) : null}
       </div>
@@ -278,11 +238,11 @@ export function CalendarSection({ campaignId }: { campaignId: string }) {
                 <GameIcon icon={{ kind: "glyph", key: event.fired ? "quest-done" : "quest-active" }} size="size-5" className="mt-0.5 shrink-0" />
                 <span className="min-w-0 flex-1 leading-5">
                   <span className={cn("font-medium", event.fired ? "text-stone-500 line-through" : "text-stone-200")}>{event.title}</span>
-                  <span className="text-stone-500"> {calendarDate(t, clock.calendar, event.atInstant)}</span>
-                  {event.repeat !== "none" ? <span className="pk-chip ml-1 px-1.5">{repeatLabel(t, event.repeat)}</span> : null}
+                  <span className="text-stone-500"> {dateWords(t, clock.calendar, event.atInstant)}</span>
+                  {event.repeat !== "none" ? <span className="pk-chip ml-1 px-1.5">{t(REPEAT_WORDS[event.repeat])}</span> : null}
                   {event.visibility === "dm" ? <span className="pk-chip ml-1 border-violet-500/40 px-1.5 text-violet-300">{t("GM only")}</span> : null}
                 </span>
-                <KitButton tone="iconDanger" always aria-label={t("Remove event {title}", { title: event.title })} onClick={() => void removeEvent(event.id)}>
+                <KitButton tone="iconDanger" always aria-label={t("Remove {title}", { title: event.title, context: "calendar.event" })} onClick={() => void removeEvent(event.id)}>
                   <Trash2 className="size-3.5" />
                 </KitButton>
               </li>

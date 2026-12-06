@@ -26,7 +26,6 @@
   },
   "sites": {
     "app/campaigns/[campaignId]/CalendarSection.tsx#str-list": [["key",1,"fixed repeat values for the calendar event API, not the translated labels"]],
-    "app/campaigns/[campaignId]/CalendarSection.tsx#str-case": [["key",3,"stable server calendar preset IDs select an interface label; never user-created names"]],
     "lib/db/departures.ts#str-list": [["key",1,"the campaign_members column names a returning seat does not take back from the departure row (SEAT_STARTS_AFRESH): schema identifiers"]],
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],

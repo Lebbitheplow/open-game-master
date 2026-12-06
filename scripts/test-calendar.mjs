@@ -19,6 +19,7 @@ const {
   describeInstant,
   festivalsOn,
   formatClock,
+  formatDate,
   moonPhase,
   moonsAt,
   normalizeCalendarDefinition,
@@ -261,6 +262,40 @@ test("a hand-written calendar keeps its moons and festivals through normalisatio
   const clamped = normalizeCalendarDefinition({ name: "X", months: [{ name: "One", days: 10 }], moons: [{ name: "M", cycleDays: 1 }], festivals: [{ month: 9, day: 3, name: "" }, { month: 1, day: 2, name: "Kept" }] });
   assert.equal(clamped.moons[0].cycleDays, 2);
   assert.deepEqual(clamped.festivals, [{ month: 1, day: 2, name: "Kept" }]);
+});
+
+// The Calendar panel says the date through the reader's catalog
+// (calendar-words.ts) where it used to print the server's own line. In
+// English the two must not differ by a character, on every kind of calendar:
+// months, one long month, a weekday, a year suffix, a festival, a moon.
+const { clockWords, dateWords } = await import("../src/lib/dm/calendar-words.ts");
+const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
+const { readFileSync } = await import("node:fs");
+test("the panel's date and clock line read as the server's in English, and in the reader's language otherwise", () => {
+  const say = (locale) => (english, vars) => translate(locale, english, vars);
+  const suffixed = { ...MOONED, yearSuffix: "AR", weekdays: ["Sunday", "Moonday"] };
+  const instants = [0, 7 * 60 + 5, 14 * MINUTES_PER_DAY, 45 * MINUTES_PER_DAY + 20 * 60, 400 * MINUTES_PER_DAY + 13 * 60 + 30];
+  for (const calendar of [GENERIC_CALENDAR, SEASONS_CALENDAR, DAYCOUNT_CALENDAR, MOONED, suffixed]) {
+    for (const base of instants) {
+      for (const instant of [base, toInstant(MOONED, { month: 3, day: 15, hour: 20 })]) {
+        assert.equal(dateWords(say("en"), calendar, instant), formatDate(calendar, instant), `${calendar.name} at ${instant}`);
+        assert.equal(clockWords(say("en"), { calendar, instant }), describeInstant(calendar, instant), `${calendar.name} at ${instant}`);
+      }
+    }
+  }
+  for (const locale of ["de", "fr", "es"]) {
+    installCatalog(locale, JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8")));
+  }
+  const fair = toInstant(suffixed, { month: 3, day: 15, hour: 20 });
+  const month = suffixed.months[2].name;
+  // The words around the date are the reader's; the world's names are not touched.
+  assert.equal(dateWords(say("de"), suffixed, fair), `${breakDown(suffixed, fair).weekday}, 15. ${month}, Jahr ${breakDown(suffixed, fair).year} AR (20:00 Uhr)`);
+  assert.match(clockWords(say("de"), { calendar: suffixed, instant: fair }), /Abend, .*am Tag von the Harvest Fair/);
+  assert.match(clockWords(say("fr"), { calendar: suffixed, instant: fair }), new RegExp(`15 ${month}, an .*soir, .*le jour de the Harvest Fair`));
+  assert.match(clockWords(say("es"), { calendar: suffixed, instant: fair }), new RegExp(`15 de ${month}, año .*el día de the Harvest Fair`));
+  assert.match(clockWords(say("de"), { calendar: MOONED, instant: 14 * MINUTES_PER_DAY }), /unter dem Vollmond Reaper's Moon/);
+  // The server's lines themselves are still English whatever is installed.
+  assert.match(describeInstant(suffixed, fair), /, year \d+ AR \(20:00\), evening, /);
 });
 
 console.log(`calendar: ${passed} tests passed`);
