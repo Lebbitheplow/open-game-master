@@ -777,7 +777,7 @@
     "app/characters/builder/steps/SpellsGearStep.tsx#first": [["key",1,"the first casting class's tab, by position"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["identity",3,"spells on the class's list and the picks from any class, by textKey on both sides"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#partial": [["identity",4,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
-    "app/characters/builder/steps/SpellsGearStep.tsx#whole-single": [["identity",1,"the cantrip a third caster's Spellcasting names (Mage Hand), by whole name"]],
+    "app/characters/builder/steps/SpellsGearStep.tsx#whole-single": [["identity",1,"the cantrip a third caster's Spellcasting names (Mage Hand), by whole name"],["key",1,"whether the table pack display label is unchanged from the stored spell name, allowing the content locale fallback; this comparison does not select a rules record"]],
     "app/characters/builder/steps/SpellsGearStep.tsx#whole": [["identity",11,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/submit.ts#first": [["key",6,"the first blocking problem of a builder step"]],
     "app/characters/builder/submit.ts#partial": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],

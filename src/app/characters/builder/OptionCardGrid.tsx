@@ -352,7 +352,7 @@ export function OptionCardGrid({
                       onClick={() => onDetails(option.id)}
                       // "About", since "Character details" is the panel
                       // beside the steps; the face stays a bare "?".
-                      aria-label={`About ${option.name}`}
+                      aria-label={t("About {name}", { name: option.name })}
                       tabIndex={roving.tabIndex(option.id)}
                       className="creator-help"
                     >

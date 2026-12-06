@@ -343,7 +343,7 @@ export function SpellBook({
         // use (OptionCardGrid.tsx), each named by what it shows, and a
         // checkbox whose whole label is a finger-sized target on a phone.
         <div role="group" aria-label={t("Filter spells")} data-spell-filters="" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-stone-400">
-          {spellFilterPickers(options).map((picker) => {
+          {spellFilterPickers(options, t).map((picker) => {
             const value = live[picker.key] || ANY_SPELL_FILTER;
             return (
               // Two to a line on a phone, side by side on a wider screen.

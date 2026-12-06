@@ -234,6 +234,7 @@ export function SpellsSection({
   pack: WorldPack | null;
 }) {
   const t = useT();
+  const locale = useLocale();
   const tp = useTp();
   const { spells, setSpells, cantrips, setCantrips, bookPrepared, setBookPrepared } = state;
   const {
@@ -594,6 +595,10 @@ export function SpellsSection({
     .filter((name, index, all) => all.findIndex((other) => textKey(other) === textKey(name)) === index)
     // A pick from another class's list sits in its own group below.
     .filter((name) => !anyChosenKeys.has(textKey(name)));
+  const spellLabel = (name: string, source?: string) => {
+    const display = displayName(pack, "spells", name);
+    return display === name ? contentName("spells", { name, source }, locale) : display;
+  };
   const tiles: SpellTile[] = names.flatMap((name): SpellTile[] => {
     const row = poolByName.get(textKey(name)) ?? lookups.get(textKey(name));
     const level = row?.level ?? spellLevelOf(name) ?? (has(cantrips, name) ? 0 : null);
@@ -621,7 +626,7 @@ export function SpellsSection({
         state: tileState,
         suggested: suggested.has(textKey(name)) && !(level === 0 && isRacial(name)) && !isFeat(name),
         blocked: blockedFor(name, level, tileState, swappable),
-        label: displayName(pack, "spells", name),
+        label: spellLabel(name, row?.source),
         data: row?.data,
         slug: row?.slug,
         homebrew: row?.source === "homebrew",
@@ -661,7 +666,7 @@ export function SpellsSection({
         picks: anyBuild.chosen,
         elsewhere: () => null,
         refusal: anyRefusal,
-      }).map((tile) => ({ ...tile, label: displayName(pack, "spells", tile.name) }))
+      }).map((tile) => ({ ...tile, label: spellLabel(tile.name, tile.homebrew ? "homebrew" : undefined) }))
     : [];
   function toggleAnyPick(tile: SpellTile) {
     setAnyNote("");
@@ -912,7 +917,7 @@ function SpellDeskHeader({
           {numbers.dc ? (
             <div className="flex gap-1">
               <dt className="text-stone-400">
-                <GameTerm id="spell_save_dc">Spell save DC</GameTerm>
+                <GameTerm id="spell_save_dc">{t("Spell save DC")}</GameTerm>
               </dt>
               <dd className="font-mono text-amber-100">{numbers.dc}</dd>
             </div>
@@ -926,7 +931,7 @@ function SpellDeskHeader({
           {numbers.slots.length ? (
             <div className="flex gap-1">
               <dt className="text-stone-400">
-                <GameTerm id="spell_slot">Slots</GameTerm>
+                <GameTerm id="spell_slot">{t("Slots")}</GameTerm>
               </dt>
               <dd className="text-amber-100">
                 {numbers.slots.map((slot) => `${slot.label} ${slot.max}`).join(", ")}

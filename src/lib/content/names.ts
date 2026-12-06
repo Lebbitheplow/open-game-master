@@ -14,6 +14,7 @@ import { textKey } from "@/lib/language/text-logic";
 type Locale = "en" | "fr" | "es" | "de";
 import { srdRaceId } from "@/lib/srd/race-id";
 import { frTables } from "@/lib/i18n/fr-tables";
+import { DE_CORE_NAMES } from "./names-de";
 
 // The tables the maps carry, as the helper's callers name them.
 export type FrNamesTable =
@@ -151,13 +152,13 @@ export function contentName(
   locale: Locale,
 ): string {
   const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if (locale !== "fr" || !row.name || (row.source && row.source !== "open5e")) {
+  if ((locale !== "fr" && locale !== "de") || !row.name || (row.source && row.source !== "open5e")) {
     return row.name;
   }
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
   for (const each of tables) {
     for (const key of keysFor(each, row)) {
-      const hit = lookup(each, key);
+      const hit = locale === "de" ? DE_CORE_NAMES[each]?.get(key) : lookup(each, key);
       if (hit) {
         return hit;
       }
