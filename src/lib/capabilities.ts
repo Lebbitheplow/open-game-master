@@ -463,6 +463,11 @@ export const SERVER_FEATURES = {
   // route with a 404 and never sends the field, so the picker and the
   // "playing as" choice are not drawn there.
   lentCharacters: true,
+  // The "Plan" scope of Ask the GM (issue 1227): the ask route's `plan`
+  // scope and its proposals, and the facts route's `secret`. An older host
+  // refuses the scope and would store an approved secret as a fact the
+  // party reads, so the chip stays hidden there.
+  askPlan: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

@@ -57,6 +57,10 @@ const createSchema = z.object({
   fact: z.string().trim().min(1).max(300),
   // Transcript anchor when the fact was pinned from a chat message.
   sourceSeq: z.number().int().min(0).optional(),
+  // A fact only the GM knows (knownBy "dm"): what a planning ask proposes
+  // (issue 1227). The same gate as every hand-written fact, and a fact a
+  // player may read is still the default.
+  secret: z.boolean().default(false),
 });
 
 // Lead-authored manual fact, pinned by default: writing one down by hand is
@@ -79,10 +83,11 @@ export async function POST(
   if (!parsed.success) {
     return Response.json({ error: "Invalid fact." }, { status: 400 });
   }
-  const { sourceSeq, ...data } = parsed.data;
+  const { sourceSeq, secret, ...data } = parsed.data;
   const fact = insertFact({
     campaignId,
     ...data,
+    ...(secret ? { knownBy: "dm" as const } : {}),
     pinned: true,
     source: "manual",
     sourceSeq: sourceSeq ?? null,

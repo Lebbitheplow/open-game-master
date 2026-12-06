@@ -9,7 +9,8 @@ import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { KitButton, LoadFailed, PanelError, panelField, PanelLoading, RowMenu } from "./PanelKit";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { useArcChanged } from "./arc-changed";
 import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
 import { ui } from "@/lib/ui";
@@ -290,6 +291,8 @@ function ArcCard({ campaignId }: { campaignId: string }) {
     dmOutline: string;
   } | null>(null);
   const [reloadArc, setReloadArc] = useState(0);
+  // A beat approved from a planning ask shows here without a reopen.
+  useArcChanged(useCallback(() => setReloadArc((value) => value + 1), []));
   const currentArc = storyPanelArcForCampaign(loadedArc, campaignId);
   const arc = currentArc?.arc ?? null;
   const outline = currentArc?.dmOutline ?? "";
