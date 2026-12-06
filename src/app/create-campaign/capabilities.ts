@@ -12,10 +12,17 @@ export type ServerCapabilities = {
   language?: TableLanguage;
 };
 
-// Only admins can call BackendProbe. Older hosts that do not advertise
-// this story configuration, and agents that use a different test, stay out.
+// Whether the first step offers Admin's Test backend. Only while the server
+// says its storyteller is not answering, where the test says why and, once
+// the admin has brought it back, clears the warning without leaving the
+// wizard: a creator that showed it on a healthy server gave every admin a
+// control to read past on every campaign (AGENTS.md, "Settings, options and
+// toggles": nothing in the creator that is not decided there, and a control
+// only where it can matter). Only admins can call BackendProbe. Older hosts
+// that do not advertise this story configuration, and agents that use a
+// different test, stay out.
 export function offersCampaignBackendProbe(isAdmin: boolean, data: ServerCapabilities | null): boolean {
-  return isAdmin && data?.story.backendProbe === true;
+  return isAdmin && data?.story.backendProbe === true && !data.story.reachable;
 }
 
 // What the server cannot do right now, laid over a draft: a missing or

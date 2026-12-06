@@ -89,15 +89,16 @@ await test("the server's limits keep what the person wanted, and change nothing 
   assert.deepEqual(capable.wanted, {});
 });
 
-await test("the first step offers the existing backend probe to admins on hosts that advertise it", () => {
+await test("the first step offers the existing backend probe to admins only while the storyteller is not answering", () => {
   const withStory = (story) => ({ story, images: { configured: true }, tts: { configured: false } });
-  for (const reachable of [true, false]) {
-    const advertised = withStory({ configured: true, reachable, backendProbe: true });
-    assert.equal(offersCampaignBackendProbe(true, advertised), true);
-    assert.equal(offersCampaignBackendProbe(false, advertised), false);
-  }
-  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: true, backendProbe: false })), false, "agents do not use the HTTP probe");
-  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: true })), false, "old hosts have not advertised the probe here");
+  const down = withStory({ configured: true, reachable: false, backendProbe: true });
+  assert.equal(offersCampaignBackendProbe(true, down), true);
+  assert.equal(offersCampaignBackendProbe(false, down), false, "only an admin may run the test");
+  const healthy = withStory({ configured: true, reachable: true, backendProbe: true });
+  assert.equal(offersCampaignBackendProbe(true, healthy), false, "a healthy server adds nothing to the creator");
+  assert.equal(offersCampaignBackendProbe(false, healthy), false);
+  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: false, backendProbe: false })), false, "agents do not use the HTTP probe");
+  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: false })), false, "old hosts have not advertised the probe here");
   assert.equal(offersCampaignBackendProbe(true, null), false);
   const identity = read("IdentityFields.tsx");
   assert.match(identity, /<BackendProbe which="story" baseUrl="" model="" onResult=\{setStoryProbePassed\} \/>/);
