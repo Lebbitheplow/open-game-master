@@ -1,3 +1,6 @@
+import { dialogueAnswer, dialogueFallback, directQuestion, type DirectQuestion } from "@/lib/dm/direct-npc-question";
+import { readWords } from "@/lib/dm/player-word-read";
+import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -102,7 +105,7 @@ import { canAct } from "@/lib/dm/can-act";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
-import { createStreamingArtifactFilter, extractReplyText, extractStoryText } from "@/lib/story-prompt";
+import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { fulfillAutoImage } from "@/lib/dm/images";
@@ -509,6 +512,7 @@ type TurnContext = {
   campaign: Campaign;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
+  directQuestion?: DirectQuestion | null;
   realDiceUserIds: Set<string>;
 };
 
@@ -955,6 +959,20 @@ async function openTurn(
   // the DM sees them on the very turn the party asks after them rather than
   // one turn late.
   restoreMentionedNpcs(campaignId, history.slice(-4).map((entry) => entry.content).join("\n"));
+  if (campaign.gameSettings.narrationGuard && !oocOnly && !pendingWhispers.length && !getActiveEncounter(campaignId)) {
+    const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
+    const cast = [
+      ...npcs.filter((npc) => !npc.companionSheetId).map((npc) => ({...npc,kind:"npc" as const})),
+      ...context.sheets.map((sheet) => ({
+        id: sheet.id,
+        name: sheet.name,
+        kind: "pc" as const,
+        human: !sheet.isCompanion,
+        aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
+      })),
+    ];
+    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage);
+  }
   // A player answering someone who just spoke to them
   // (src/lib/dm/conversation-logic.ts): the reply is that person's answer,
   // and nothing cuts in. The world's sparks stay in the tick state until
@@ -1730,7 +1748,15 @@ async function advance(context: TurnContext, turn: DmTurn) {
     // The turn's own work, down to the pointer moved after the narration,
     // is the turn's in its audit rows whether or not a queue job runs it;
     // what it leaves running afterwards (a picture, a voice) is not (#622).
-    await runInTurnScope(turn.id, () => runAdvance(context, turn));
+    await runInTurnScope(turn.id, async () => {
+      const question = context.directQuestion;
+      if (question && !getActiveEncounter(context.campaign.id) && !turn.playerWhisperIds.length && !turn.rollIds.length &&
+          (!question.prefix || (await readWords(context.campaign, question.prefix).catch(() => null))?.acts === false)) {
+        await runDialogueQuestion(context, turn, question);
+      } else {
+        await runAdvance(context, turn);
+      }
+    });
   } catch (error) {
     // A stop (the lead's button, a rewind, the watchdog) halts the turn in
     // its own words. One the queue already gave up on had its notice
@@ -1752,6 +1778,24 @@ async function advance(context: TurnContext, turn: DmTurn) {
     // is done, parked for dice or failed. A no-op for every other provider.
     releaseHarnessConversation(turn.conversation);
   }
+}
+
+// A question to a known NPC is a conversation, not an engine action.
+async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question: DirectQuestion) {
+  const { campaign } = context;
+  const language = campaign.gameSettings.tableLanguage;
+  const reply = await requestDmMessage(campaign.settings, [...turn.conversation, {
+    role: "user", content: `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`,
+  }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
+  noteTurnCall(turn, "turn", [], reply);
+  assertJobLive();
+  turn.callIndex += 1;
+  const raw = typeof reply.message?.content === "string" ? reply.message.content : "";
+  const answer = !reply.error ? dialogueAnswer(stripReasoningArtifacts(raw), question.speaker, language === "english") : null;
+  const text = answer && !lineViolations(answer, campaign.gameSettings.safety?.lines ?? [], language).length ? answer : dialogueFallback(language);
+  const speaker = { id:question.speaker.id, kind:question.speaker.kind, name:question.speaker.name };
+  turn.narrationParts = [`${speaker.name}: “${text}”`];
+  finalize(context,turn,"",[{ line:text, speaker }]);
 }
 
 // The trimmed set leaves the sheet's tools out, but for the merged tools
