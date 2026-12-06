@@ -72,7 +72,7 @@ import { getAmbience } from "@/lib/db/ambience";
 import { describeAmbience } from "@/lib/ambience/logic";
 import { listEffects } from "@/lib/db/active-effects";
 import { listQuests } from "@/lib/db/quests";
-import { renderQuestsForPrompt } from "@/lib/dm/quest-logic";
+import { renderQuestsForPrompt, renderSettledQuestsForPrompt } from "@/lib/dm/quest-logic";
 import { describeEffect } from "@/lib/dm/effects-logic";
 import { getMounts } from "@/lib/db/mounts";
 import { describeMount, independentMount } from "@/lib/srd/mounts";
@@ -1033,7 +1033,7 @@ export function fitNoteBodies<T extends { body: string }>(notes: T[], compact: b
   });
 }
 
-export function buildGameStateBlock(state: DmGameState): string {
+export function buildGameStateBlock(state: DmGameState, playerText = ""): string {
   const { campaign, members, sheets, recentRolls, storySummary } = state;
   const usernamesById = new Map(members.map((member) => [member.userId, member.username]));
   // A commanding player's character at this table: the seat's, else their
@@ -1408,9 +1408,10 @@ export function buildGameStateBlock(state: DmGameState): string {
     // listed like the GM's own.
     quests.filter((quest) => quest.source === "dm" || !quest.sourceRef || quest.objectives.some((objective) => objective.done)),
   );
-  if (questBlock) {
-    state.questsBlock = questBlock;
-    sections.push(questBlock);
+  const settledQuests = renderSettledQuestsForPrompt(quests, playerText);
+  state.questsBlock = [questBlock, settledQuests].filter(Boolean).join("\n\n");
+  if (state.questsBlock) {
+    sections.push(state.questsBlock);
   } else if (!quests.length && campaign.questLog.length && !campaign.storyArc) {
     // The one-line log on the campaign row, for a campaign from before the
     // quest log. Once there is a quest log it is the record: the row's copy
@@ -2167,7 +2168,8 @@ export function buildDmMessages(
 
   const { dmSystem, fightRules } = turnRuleParts(state);
   const whisperRules = state.pendingPlayerWhispers?.length ? PLAYER_WHISPER_RULES : "";
-  const gameStateBlock = buildGameStateBlock(state);
+  const playerText = history.findLast((message) => message.authorType === "player")?.content;
+  const gameStateBlock = buildGameStateBlock(state, playerText);
   const systemParts = [dmSystem, fightRules, whisperRules, gameStateBlock].filter(Boolean);
 
   // The transcript takes its share of the window plus what the rules, the

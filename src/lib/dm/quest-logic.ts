@@ -119,6 +119,48 @@ export function renderQuestsForPrompt(quests: Quest[], budget = 1_200): string {
   return lines.length ? `Quests (the party's log; a ticked objective is done):\n${lines.join("\n")}` : "";
 }
 
+// The open list is not the whole log. A settled quest named in the current
+// turn (or one of the most recently updated settled quests) can settle a
+// contradiction with stale dialogue. Keep this brief and omit private rows.
+export function renderSettledQuestsForPrompt(quests: Quest[], playerText: string, budget = 600): string {
+  const groups = new Map<string, Quest[]>();
+  for (const quest of questsVisibleTo(quests, false)) {
+    const key = textKey(quest.title);
+    if (!key) continue;
+    const group = groups.get(key);
+    if (group) group.push(quest);
+    else groups.set(key, [quest]);
+  }
+  const input = ` ${textKey(playerText)} `;
+  const candidates = [...groups].flatMap(([key, group]) => {
+    const settled = group.filter((quest) => quest.status === "done" || quest.status === "failed");
+    if (!settled.length) return [];
+    const updatedAt = settled.reduce((latest, quest) => quest.updatedAt > latest ? quest.updatedAt : latest, "");
+    return [{ group, named: input.includes(` ${key} `), updatedAt }];
+  }).sort((a, b) => Number(b.named) - Number(a.named) || b.updatedAt.localeCompare(a.updatedAt));
+
+  const heading = "Quest book status (authoritative over earlier narration and NPC dialogue; omission is not evidence that a quest is open):";
+  let used = heading.length;
+  let recent = 0;
+  const lines: string[] = [];
+  for (const { group, named } of candidates) {
+    if (lines.length === 5) break;
+    if (!named && recent >= 3) continue;
+    const title = group[0].title.replace(/\s+/gu, " ").trim();
+    const counts = (["active", "done", "failed"] as const)
+      .map((status) => ({ status: status === "active" ? "open" : status === "done" ? "completed" : "failed", count: group.filter((q) => q.status === status).length }))
+      .filter(({ count }) => count > 0);
+    const line = group.length === 1
+      ? `- ${title}: ${counts[0].status}`
+      : `- ${title}: ${group.length} distinct quests (${counts.map(({ status, count }) => `${count} ${status}`).join(", ")}); clarify which quest before giving a single status.`;
+    if (used + line.length + 1 > budget) continue;
+    lines.push(line);
+    used += line.length + 1;
+    if (!named) recent += 1;
+  }
+  return lines.length ? [heading, ...lines].join("\n") : "";
+}
+
 // What a player's quest log holds: party quests, never the DM's own.
 export function questsVisibleTo(quests: Quest[], steersStory: boolean): Quest[] {
   return steersStory ? quests : quests.filter((quest) => quest.visibility === "party" && quest.status !== "hidden");
