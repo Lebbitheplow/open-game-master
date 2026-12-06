@@ -56,3 +56,61 @@ export function createStreamWatchdog(
     },
   };
 }
+
+// How long a stream the watchdog reopened may take to open before the table
+// is told its live connection is interrupted. A laptop or a phone waking is
+// the commonest dead stream, and its reopen lands in a moment: told at once,
+// the notice flashed above the table, and pushed it down, on every wake.
+export const STREAM_NOTICE_MS = 3_000;
+
+export type StreamNotice = {
+  // The stream was reopened and may be back in a moment: told only if it is
+  // not.
+  suspect(): void;
+  // The stream has stayed down long enough for the snapshot probe: told now.
+  confirm(): void;
+  // The stream opened again.
+  restored(): void;
+  // The table is leaving: nothing more is told.
+  cancel(): void;
+};
+
+type NoticeTimers = { set(run: () => void, ms: number): unknown; clear(timer: unknown): void };
+
+const PAGE_TIMERS: NoticeTimers = {
+  set: (run, ms) => setTimeout(run, ms),
+  clear: (timer) => clearTimeout(timer as ReturnType<typeof setTimeout>),
+};
+
+export function createStreamNotice(
+  tell: (interrupted: boolean) => void,
+  delayMs: number = STREAM_NOTICE_MS,
+  timers: NoticeTimers = PAGE_TIMERS,
+): StreamNotice {
+  let waiting: unknown = null;
+  const stopWaiting = () => {
+    if (waiting !== null) {
+      timers.clear(waiting);
+      waiting = null;
+    }
+  };
+  return {
+    suspect() {
+      if (waiting === null) {
+        waiting = timers.set(() => {
+          waiting = null;
+          tell(true);
+        }, delayMs);
+      }
+    },
+    confirm() {
+      stopWaiting();
+      tell(true);
+    },
+    restored() {
+      stopWaiting();
+      tell(false);
+    },
+    cancel: stopWaiting,
+  };
+}

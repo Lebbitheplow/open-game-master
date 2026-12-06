@@ -39,6 +39,7 @@ import { navigateTo } from "@/lib/navigation";
 import { SceneBackdrop } from "@/app/campaigns/[campaignId]/CinematicParts";
 import { ArrivalBanner } from "@/app/campaigns/[campaignId]/ArrivalBanner";
 import { EmbeddingLanguageNotice } from "@/app/campaigns/[campaignId]/EmbeddingLanguageBanner";
+import { StreamInterruptedNotice } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { revealSettingsRow } from "@/app/campaigns/[campaignId]/reveal-settings-row";
 import { seesEmbeddingWarning } from "@/lib/embedding-language-logic";
 import { StorySetupNotice } from "@/components/StorySetupNotice";
@@ -497,6 +498,9 @@ export function Lobby({
         </div>
       )}
       <TableThemeControl campaignId={campaign.id} canSet={steersStory} />
+      {/* The lobby goes stale as the table does: a seat taken, a ready mark
+          and the adventure opening all arrive on the live stream. */}
+      <StreamInterruptedNotice interrupted={state.streamInterrupted} className="mb-4" />
 
       <div className="theme-lobby-shell lobby-layout flex flex-col lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8">
         <ThemeOrnaments surface="lobby" />

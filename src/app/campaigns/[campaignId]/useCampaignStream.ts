@@ -8,7 +8,7 @@ import { isHaltedTurnNotice, type CampaignMember, type SessionUser } from "@/lib
 import type { CoordinationPhase } from "@/lib/dm/coordination-logic";
 import type { TableWaitView } from "@/lib/dm/table-wait-logic";
 import { coalesceRefresh } from "@/app/campaigns/[campaignId]/coalesce";
-import { createStreamWatchdog } from "@/app/campaigns/[campaignId]/streamWatchdog";
+import { createStreamNotice, createStreamWatchdog } from "@/app/campaigns/[campaignId]/streamWatchdog";
 import {
   appendDmDraft,
   clearDmDraft,
@@ -1689,6 +1689,10 @@ export function useCampaignStream(campaignId: string) {
     // A fresh table never inherits the last one's half-streamed draft.
     resetLiveStores();
     dispatch({ type: "streamInterrupted", interrupted: false });
+    // The notice that the live connection is interrupted (SessionBanner's
+    // StreamInterruptedNotice): told once the stream has stayed down, never
+    // for a reconnect that lands in a moment (streamWatchdog.ts).
+    const notice = createStreamNotice((interrupted) => dispatch({ type: "streamInterrupted", interrupted }));
 
     // Everything the stream cannot express or replay: the snapshot, the
     // per-seat pulls, and the fogged map. Used after a rewind and after a
@@ -1710,7 +1714,7 @@ export function useCampaignStream(campaignId: string) {
     // is still on its way back.
     const probeStream = () => {
       if (!cancelled) {
-        dispatch({ type: "streamInterrupted", interrupted: true });
+        notice.confirm();
         void loadSnapshot(true);
       }
     };
@@ -1728,8 +1732,8 @@ export function useCampaignStream(campaignId: string) {
     };
     const watchdog = createStreamWatchdog(() => {
       if (!cancelled) {
-        dispatch({ type: "streamInterrupted", interrupted: true });
         reopen();
+        notice.suspect();
       }
     });
 
@@ -1751,7 +1755,7 @@ export function useCampaignStream(campaignId: string) {
         }
         if (dropped) {
           dropped = false;
-          dispatch({ type: "streamInterrupted", interrupted: false });
+          notice.restored();
           resyncedOnOpen = true;
           resync();
         }
@@ -1901,6 +1905,7 @@ export function useCampaignStream(campaignId: string) {
 
     return () => {
       cancelled = true;
+      notice.cancel();
       if (probe !== null) {
         clearTimeout(probe);
       }

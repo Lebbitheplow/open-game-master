@@ -80,7 +80,7 @@ import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from
 import { AddonBoardView } from "@/app/campaigns/[campaignId]/AddonBoardView";
 import { SessionHeader } from "@/app/campaigns/[campaignId]/SessionHeader";
 import { PrepLayer } from "@/app/campaigns/[campaignId]/CampaignPrep";
-import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
+import { SessionBanner, StreamInterruptedNotice, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { TestFightBanner } from "@/app/campaigns/[campaignId]/TestFightBanner";
 import { workshopHref } from "@/lib/workshop/links";
 import { aiRunsFoes as aiRunsFoesAt } from "@/lib/workshop/test-seats-logic";
@@ -1404,15 +1404,7 @@ export function SessionView({
         exit={headerExit}
         ribbon={headerRibbon}
       />
-      <div role="status" className="relative shrink-0">
-        {state.streamInterrupted ? (
-          <div className="px-3 py-1">
-            <SessionBanner glyph="tab-campaigns" tone="quiet" title={t("Live connection interrupted")}>
-              {t("The table may be out of date until the connection returns.")}
-            </SessionBanner>
-          </div>
-        ) : null}
-      </div>
+      <StreamInterruptedNotice interrupted={state.streamInterrupted} className="px-3 py-1" />
 
       {/* The table itself. While prep is open it stays laid out under it,
           inert, so nothing in it is torn down or loses its place. */}
