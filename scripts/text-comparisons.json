@@ -25,6 +25,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/campaigns/[campaignId]/CalendarSection.tsx#str-list": [["key",1,"fixed repeat values for the calendar event API, not the translated labels"]],
+    "app/campaigns/[campaignId]/CalendarSection.tsx#str-case": [["key",3,"stable server calendar preset IDs select an interface label; never user-created names"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/tts-segments.ts#re-word": [["key",1,"the [roll:...] marker a narration carries for its dice: markup the server writes, never words a person types"]],
     "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
