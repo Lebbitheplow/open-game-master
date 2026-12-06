@@ -160,11 +160,30 @@ export function handleCastBuff(
   if (commanding && commandsUndead(commanding, args.variant)) {
     return commandUndead(campaign, sheet, commanding, findSpellByName(args.spell, spellAuthorsFor(campaign))?.name ?? args.spell);
   }
+  const authors = spellAuthorsFor(campaign);
+  const utilityFacts = spellFactsFor(args.spell, authors);
+  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  // A local narrator may use cast_buff for a self-targeted utility ritual.
+  // With no separate effect to apply, use the normal utility-spell path.
+  // It owns consent, legality, time and concentration; the buff preflight
+  // would incorrectly reject a ritual when the caster has no slots left.
+  if (
+    args.ritual === true && utilityFacts?.ritual && utilityFacts.range.kind === "self" &&
+    !resolvedMech && !utilityFacts.castThrough && !summonSpellFor(utilityFacts.runsAs ?? utilityFacts.name) &&
+    !isFindFamiliar(utilityFacts.runsAs ?? utilityFacts.name) &&
+    args.targetEnemyId === undefined && args.variant === undefined && args.endSpell === undefined &&
+    args.count === undefined && args.mix === undefined && args.kind === undefined &&
+    Object.keys(placementArgs(args)).length === 0 &&
+    (args.targetCharacterIds ?? []).every((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id === sheet.id)
+  ) {
+    return applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({
+      characterId: sheet.id, spell: utilityFacts.name, level: args.level, ritual: true, reason: args.reason,
+    }), sheets, sheetsById).result;
+  }
   const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff" }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
-  const authors = spellAuthorsFor(campaign);
   // The published spell a table's workshop copy runs as, for every rule
   // keyed by a spell's name: a renamed Conjure Animals still calls its
   // beasts, a renamed Polymorph still turns its target. The copy is cast
@@ -187,10 +206,11 @@ export function handleCastBuff(
       applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
-  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
   if (!resolvedMech) {
     return {
-      error: `The server does not know "${args.spell}", so it cannot apply its effect. Spend the slot with use_spell_slot and narrate it; a human GM can set a story condition from the console.`,
+      error: utilityFacts
+        ? `${utilityFacts.name} has no effect handled by cast_buff. Nothing was cast or spent. For a utility spell, use use_spell_slot${args.ritual ? " with ritual: true" : ""} and narrate the cast only if that succeeds.`
+        : `No spell called "${args.spell}" is known. Nothing was cast or spent.`,
       retry: true,
     };
   }
