@@ -5,7 +5,6 @@ import { diceFlagsOf, readDiceChoices, type DiceChoices } from "@/lib/dice/held-
 import { normalizeSettings, scrubStorySettings } from "@/lib/db/settings";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import { normalizeGameSettings, type GameSettings, type TableLanguage } from "@/lib/schemas/game-settings";
-import type { ProbedLanguage } from "@/lib/embedding-language-logic";
 import { normalizeCampaignKind, type CampaignKind } from "@/lib/workshop/kind";
 import type {
   CampaignCover,
@@ -482,10 +481,10 @@ export function listCampaignsForUser(userId: string): CampaignSummary[] {
   });
 }
 
-// Every campaign still in play whose table language is not English, for the
-// admin page's warning when the embedding model cannot read it
+// Every campaign still in play, for the admin page's warning when the
+// embedding model is unavailable or cannot read the table language
 // (src/lib/embedding-language.ts). An ended campaign recalls nothing more.
-export type CampaignLanguage = { id: string; title: string; language: ProbedLanguage };
+export type CampaignLanguage = { id: string; title: string; language: TableLanguage };
 
 export function listCampaignLanguages(): CampaignLanguage[] {
   const rows = getDatabase()
@@ -495,9 +494,9 @@ export function listCampaignLanguages(): CampaignLanguage[] {
        ORDER BY title`,
     )
     .all() as { id: string; title: string; game_settings_json: string }[];
-  return rows.flatMap((row) => {
+  return rows.map((row) => {
     const language = normalizeGameSettings(parseJson(row.game_settings_json, {})).tableLanguage;
-    return language === "english" ? [] : [{ id: row.id, title: row.title, language }];
+    return { id: row.id, title: row.title, language };
   });
 }
 

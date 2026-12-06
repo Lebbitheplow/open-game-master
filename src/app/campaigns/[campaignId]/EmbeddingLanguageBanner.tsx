@@ -11,7 +11,7 @@ import { useEmbeddingWarning } from "@/lib/use-embedding-warning";
 // weeks that way, and the GM seemed to forget what the players described).
 // Only for those who can fix it (seesEmbeddingWarning). Like the
 // AudioWaitingBanner there is nothing to dismiss: it stays until the fix, a
-// multilingual model on the server or the table back in English, which the
+// multilingual model on the server or, for a language mismatch, the table back in English, which the
 // campaign's live settings carry to useEmbeddingWarning. `onChangeLanguage`
 // is the way to the Table language setting, for whoever may change it.
 export function EmbeddingLanguageBanner({
@@ -27,7 +27,7 @@ export function EmbeddingLanguageBanner({
       glyph="system-lore"
       title={warning.title}
       actions={
-        onChangeLanguage ? (
+        onChangeLanguage && warning.kind === "english_only" ? (
           <button type="button" className={bannerButtonClass(true)} onClick={onChangeLanguage}>
             {t("Table language")}
           </button>

@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 // Whether this server's embedding model reads a table language, for the
 // warnings under Table language, above the composer, in the lobby and on the
 // admin page (src/lib/embedding-language.ts). It names a language, never a
-// campaign, so it says nothing about anyone's table. English is never asked:
-// the warning is for tables playing in another language.
-const querySchema = z.object({ language: z.enum(TABLE_LANGUAGES).exclude(["english"]) });
+// campaign, so it says nothing about anyone's table. For English it checks
+// availability only.
+const querySchema = z.object({ language: z.enum(TABLE_LANGUAGES) });
 
 export async function GET(request: Request) {
   const user = await currentUser();
