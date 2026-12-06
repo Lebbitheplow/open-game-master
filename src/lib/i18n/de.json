@@ -12264,14 +12264,16 @@
       "lorecheck.title": "Hintergrundprüfung"
     },
     "Arrange the table": {
-      "help.panel.layout.span2": "Tisch anordnen"
+      "help.panel.layout.span2": "Tisch anordnen",
+      "tour": "Den Spieltisch anordnen"
     },
     "Lead": {
       "admin.usage.th.lead": "Anführer"
     },
     "Waiting on you": {
       "friends.requests.ribbon": "Wartet auf dich",
-      "dm.console.queueTitle": "Wartet auf dich"
+      "dm.console.queueTitle": "Wartet auf dich",
+      "tour": "Was auf deine Entscheidung wartet"
     },
     "Roll dice": {
       "table.tray.title": "Würfeln"
@@ -12794,6 +12796,114 @@
     },
     "Remove {title}": {
       "calendar.event": "Ereignis „{title}“ entfernen"
+    },
+    "You run the table": {
+      "tour": "Du leitest den Spieltisch"
+    },
+    "You narrate in your own words; the app keeps the sheets, the dice, the maps and the record straight underneath you. This tour shows your console. Replay it any time from Help.": {
+      "tour": "Du erzählst in deinen eigenen Worten. Die App verwaltet Charakterbögen, Würfel, Karten und den Spielverlauf. Dieser Rundgang zeigt dir die Werkzeuge der Spielleitung. Du kannst ihn jederzeit über „Hilfe“ wiederholen."
+    },
+    "Narrate and OOC": {
+      "tour": "Erzählen und OOC"
+    },
+    "Narrate writes into the story as the Game Master. OOC is table talk. Player actions arrive as intents for you to answer. Type @ to pick a name: your whole cast is offered, and anyone the table has not met yet is marked.": {
+      "tour": "Mit „Erzählen“ schreibst du als Spielleitung direkt in die Geschichte. „OOC“ ist für Absprachen außerhalb der Rolle. Spieleraktionen kommen als Vorschläge bei dir an. Tippe @, um einen Namen auszuwählen: Du siehst alle Figuren, auch die, denen die Gruppe noch nicht begegnet ist. Diese sind eigens markiert."
+    },
+    "Your console": {
+      "tour": "Deine Spielleitungskonsole"
+    },
+    "Only the GM seats have this tab. It holds the floor, the story beats, the hand-over switches when an assistant is on, the queue of intents waiting on you, and every tool underneath.": {
+      "tour": "Nur die Spielleitung sieht diesen Reiter. Hier legst du fest, wer handeln darf, hältst den Verlauf fest und siehst, welche Spieleraktionen noch auf eine Entscheidung warten. Hier findest du auch deine Werkzeuge und kannst Aufgaben an eine Assistenz übergeben, falls eine eingerichtet ist."
+    },
+    "Who may act": {
+      "tour": "Wer handeln darf"
+    },
+    "Open the floor to everyone or hold it while you set a scene. During a fight the initiative order holds it for you.": {
+      "tour": "Gib die Runde für alle frei oder halte sie an, während du eine Szene vorbereitest. Im Kampf regelt die Initiative, wer an der Reihe ist."
+    },
+    "Write down what happened": {
+      "tour": "Wichtige Ereignisse festhalten"
+    },
+    "Because you narrate out loud, jot a line or two here every so often. Beats are what chapter summaries, recaps and the exported story are built from. Draft it for me writes one from the recent play.": {
+      "tour": "Wenn du mündlich erzählst, halte hier ab und zu in ein oder zwei Sätzen fest, was passiert ist. Daraus entstehen Kapitelzusammenfassungen, Rückblicke und der Export der Geschichte. Du kannst auch einen Entwurf aus den letzten Spielzügen erstellen lassen."
+    },
+    "Hand it over": {
+      "tour": "Aufgaben übergeben"
+    },
+    "Let the assistant take the monsters' turn, or cover the table for a counted stretch of answers while you step away.": {
+      "tour": "Lass die Assistenz den Zug der Monster übernehmen. Wenn du kurz weg musst, kannst du ihr den Spieltisch auch für eine festgelegte Zahl von Antworten überlassen."
+    },
+    "Player actions that need a ruling gather here. What should I press? suggests the tool and fills it in.": {
+      "tour": "Hier sammeln sich Spieleraktionen, für die deine Entscheidung nötig ist. „Was sollte ich drücken?“ schlägt dir das passende Werkzeug vor und füllt es aus."
+    },
+    "Your tools": {
+      "tour": "Deine Werkzeuge"
+    },
+    "Assist for stat blocks, DCs and odds. Combat, Party, World, Social, Story and Table for every ruling the engine can apply. Maps, Cast, Bestiary, Storyboard and Tables for prep.": {
+      "tour": "Unter „Assistenz“ findest du Spielwerte, Schwierigkeitsgrade und Erfolgschancen. Kampf, Gruppe, Welt, Soziales, Geschichte und Spieltisch bieten dir die Werkzeuge für Entscheidungen im Spiel. Karten, Besetzung, Bestiarium, Storyboard und Tabellen helfen bei der Vorbereitung."
+    },
+    "The world, at the table": {
+      "tour": "Die Welt am Spieltisch"
+    },
+    "Whoever runs the story has this tab: the campaign's own copy of its WorldForge world, so a change here stays at this table. Reveal to the party turns a secret into lore the players read, and the GM can put it on every screen as a handout. An Atlas map reaches the players' Map tab only once you show it to the party.": {
+      "tour": "Wer die Geschichte leitet, sieht hier die Kopie der WorldForge-Welt für diese Kampagne. Änderungen gelten nur an diesem Tisch. Mit „Der Gruppe offenbaren“ machst du ein Geheimnis zu sichtbarem Hintergrundwissen. Als Handout kannst du es allen zeigen. Eine Atlaskarte erscheint im Kartenreiter der Spieler erst, wenn du sie der Gruppe zeigst."
+    },
+    "The party at a glance": {
+      "tour": "Die Gruppe auf einen Blick"
+    },
+    "Every hero's face, hit points and class, down the left of the table, the one whose turn it is glowing. Select a card to open the party.": {
+      "tour": "Links siehst du die Porträts, Trefferpunkte und Klassen der Gruppe. Die Figur, die gerade dran ist, leuchtet auf. Klicke auf eine Karte, um die Gruppenansicht zu öffnen."
+    },
+    "Whose turn it is": {
+      "tour": "Wer an der Reihe ist"
+    },
+    "During a fight the turn order runs along the top bar, with whoever is acting lit in gold. Select a face to open the party.": {
+      "tour": "Im Kampf steht die Zugreihenfolge oben. Wer gerade handelt, ist golden hervorgehoben. Klicke auf ein Porträt, um die Gruppe und die vollständige Reihenfolge zu sehen."
+    },
+    "The party": {
+      "tour": "Die Gruppe"
+    },
+    "Sheets, hit points and conditions for everyone, and during combat the initiative order you can reorder.": {
+      "tour": "Hier findest du Charakterbögen, Trefferpunkte und Zustände aller Figuren. Im Kampf kannst du auch die Initiativreihenfolge ändern."
+    },
+    "Maps and the board": {
+      "tour": "Karten und Spielbrett"
+    },
+    "The scene map and the overworld. While a fight with a map is running, the battle board takes the middle of a wide screen with the chronicle beside it, or its own tab on a phone. Enlarge spreads the board across the whole screen with the chronicle and a box to keep narrating on its left, and the turn order down its right.": {
+      "tour": "Hier findest du die Szenen- und Weltkarte. Bei einem Kampf mit Karte steht das Spielbrett auf breiten Bildschirmen in der Mitte, mit dem Spielverlauf daneben. Auf dem Handy hat es einen eigenen Reiter. Mit „Vergrößern“ füllt das Brett den Bildschirm. Links bleiben der Verlauf und das Erzählfeld, rechts die Zugreihenfolge."
+    },
+    "Board or story": {
+      "tour": "Spielbrett oder Geschichte"
+    },
+    "While a fight with a map is on, this switch picks what fills the middle of the table: the board with the chronicle beside it, or the story as usual with the board in its tab. This browser remembers your choice.": {
+      "tour": "Im Kampf mit Karte bestimmst du hier, was in der Mitte steht: das Brett mit dem Spielverlauf daneben oder wie gewohnt die Geschichte mit dem Brett im eigenen Reiter. Der Browser merkt sich deine Wahl."
+    },
+    "On a wide screen this menu lets you move and resize the panels: drag the lines between them, give a tab such as Party, Story or Notes a pane of its own so several show at once, float one over the table or maximize it. Lock keeps it as it is, Reset brings back this arrangement. Only this browser keeps it; nothing changes for anyone else.": {
+      "tour": "Auf breiten Bildschirmen kannst du die Bereiche verschieben und vergrößern. Zieh an den Trennlinien oder gib Reitern wie „Gruppe“, „Geschichte“ oder „Notizen“ eigene Bereiche, um mehrere gleichzeitig zu sehen. Einen Bereich kannst du auch über den Tisch legen oder maximieren. Sperren behält die Anordnung bei. „Zurücksetzen“ stellt die ursprüngliche Anordnung wieder her. Deine Einstellung gilt nur in diesem Browser."
+    },
+    "Whispers": {
+      "tour": "Flüstern"
+    },
+    "Private lines to and from each player: a secret only one of them learns, or a question they did not want to ask aloud.": {
+      "tour": "Schreibe einzelnen Spielern privat. So erfährt nur die betreffende Person ein Geheimnis oder kann eine Frage stellen, die nicht alle hören sollen."
+    },
+    "The table's settings": {
+      "tour": "Einstellungen des Spieltischs"
+    },
+    "Settings holds everything this table can switch, in the campaign creator's named groups, beside the campaign's details and the Story AI. A change applies to everyone the moment you make it; the search finds a setting by its name.": {
+      "tour": "Hier stehen die Einstellungen aus der Kampagnenerstellung, die Kampagnendetails und die Erzähler-KI. Änderungen gelten sofort für alle am Spieltisch. Mit der Suche findest du Einstellungen nach ihrem Namen."
+    },
+    "Every other tab": {
+      "tour": "Weitere Reiter"
+    },
+    "On a phone the bar keeps your console and the tabs you use most. More lists the rest, the map, notes and settings among them, and lights up when one of them is waiting on you.": {
+      "tour": "Auf dem Handy bleiben deine Konsole und die wichtigsten Reiter sichtbar. Unter „Mehr“ findest du die übrigen, etwa Karte, Notizen und Einstellungen. „Mehr“ leuchtet auf, wenn dort etwas auf dich wartet."
+    },
+    "Help and the way home": {
+      "tour": "Hilfe und zurück zur Startseite"
+    },
+    "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
+      "tour": "Unter „Hilfe“ findest du Erklärungen zu den Bedienelementen und kannst diesen Rundgang wiederholen. Auf dem Handy liegt die Hilfe im Spieltischmenü neben Erzählung, Ton und Regelbuch. Im Kontomenü findest du deine Einstellungen und kannst dich abmelden oder in der App zur Startseite zurückkehren."
     }
   },
   "plurals": {

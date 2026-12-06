@@ -2952,7 +2952,7 @@
     "lib/theme-arrival/arrivals.ts#str-key": [["key",1,"arrival ids, read by the id each theme names (fixed choice)"]],
     "lib/theme-arrival/run.ts#str-eq": [["key",1,"the CSS transform none sentinel in a computed style"]],
     "lib/theme-mode.ts#str-eq": [["key",4,"stored theme values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
-    "lib/tours/logic.ts#str-eq": [["key",2,"Fixed interface locale IDs select French and German tour copy; never match displayed or player-written text"]],
+    "lib/tours/logic.ts#str-eq": [["key",1,"the fixed interface locale id that selects the French tour fields; never displayed or player-written text"]],
     "lib/tours/account-logic.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/registry.ts#str-key": [["key",2,"tour ids, for the version and the edition each tour is at"]],
     "lib/tours/table.ts#str-list": [["key",8,"tour anchor ids"]],

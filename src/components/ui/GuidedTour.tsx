@@ -177,7 +177,7 @@ export function GuidedTour({
   }, [current, step, onClose]);
 
   if (!current) return null;
-  const copy = tourCopy(current.step, locale);
+  const copy = tourCopy(current.step, locale, t);
 
   return (
     <>
