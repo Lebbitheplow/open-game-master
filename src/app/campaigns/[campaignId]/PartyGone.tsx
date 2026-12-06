@@ -141,7 +141,7 @@ export function PartyGone({
       ))}
       {rows.length ? (
         <section className="party-gone mt-4 space-y-2" aria-labelledby={`party-gone-${campaignId}`} data-party-gone="">
-          <SectionHead title={<span id={`party-gone-${campaignId}`}>Gone</span>} glyph="tab-party" level="h3" aside={rows.length} />
+          <SectionHead title={<span id={`party-gone-${campaignId}`}>{t("Gone")}</span>} glyph="tab-party" level="h3" aside={rows.length} />
           <ul className="space-y-1.5">
             {rows.map((entry) => (
               <li

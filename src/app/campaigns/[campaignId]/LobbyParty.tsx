@@ -39,7 +39,9 @@ function SeatAction({
       <button
         type="button"
         onClick={onClick}
-        className="motion-press inline-flex items-center gap-1 rounded-full border border-stone-700/70 px-2.5 py-1 text-[11px] text-stone-400 hover:border-amber-500/40 hover:bg-stone-900 hover:text-amber-100"
+        // A finger-sized target at phone width, as the kit's own controls are
+        // (min-h-10); the compact chip from the small breakpoint up.
+        className="motion-press inline-flex min-h-10 items-center gap-1 rounded-full border border-stone-700/70 px-3 py-1 text-[11px] text-stone-400 hover:border-amber-500/40 hover:bg-stone-900 hover:text-amber-100 sm:min-h-0 sm:px-2.5"
       >
         {children}
       </button>
