@@ -365,3 +365,24 @@ export function asSentence(text: string): string {
   const clause = text.trim();
   return /[.!?…]["”’)]?$/u.test(clause) ? clause : `${clause}.`;
 }
+
+// Lexical hints for spoken questions. Unsupported languages fall back to the
+// normal turn flow; these hints do not resolve a name or authorize an action.
+const DEED_REQUEST = /(?:^|\s)(?:please|bitte|por favor|s['’]il (?:te|vous) pla[iî]t)(?=$|[,?!\s])/iu;
+const HYPOTHETICAL = /^(?:(?:what|how) (?:would|might|could)(?![\p{L}\p{M}\p{N}_])|(?:was|wie) (?:würde|könnte)(?![\p{L}\p{M}\p{N}_]))|(?:^|[,;]\s*)(?:if|wenn|falls|si)\s+/iu;
+const ROLL_REQUEST = /(?:^|\s)(?:roll|würfel\p{L}*|würfeln|jette|lance|tira)\s+(?:the dice|for|auf|sur|por|d20|einen?\s+wurf)/iu;
+const INFORMATION: Record<string, RegExp> = {
+  english: /^(?:(?:what|which|when|where|why|who|whose|how|is|are|was|were|did|does|has|have)(?![\p{L}\p{M}\p{N}_]))/iu,
+  german: /^(?:(?:(?:an|auf|bei|in|mit|von|vor|zu)\s+)?(?:was|wer|wen|wem|wessen|wie|wo|woher|wohin|warum|wann|welch[\p{L}]*|ist|sind|war|waren|hat|hast|haben)(?![\p{L}\p{M}\p{N}_]))/iu,
+  french: /^(?:(?:qui|que|quoi|quand|comment|pourquoi|quel[\p{L}]*|où|est-ce|est|sont|a-t|as-tu)(?![\p{L}]))/iu,
+  spanish: /^(?:¿\s*)?(?:(?:qu[ée]|qui[ée]n(?:es)?|cu[áa]l(?:es)?|cu[áa]ndo|d[óo]nde|c[óo]mo|por qu[ée]|hay|es|son|ha)(?![\p{L}]))/iu,
+};
+
+export function directQuestionTextRules(language: string) {
+  const pattern = Object.hasOwn(INFORMATION, language) ? INFORMATION[language] : undefined;
+  if (!pattern) return null;
+  return {
+    requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question),
+    isInformationQuestion: (content: string) => pattern.test(content) && !HYPOTHETICAL.test(content),
+  };
+}

@@ -209,7 +209,8 @@ const CALL = /\b(?:requestUtilityMessage|requestDmMessage|arcModelCall)\(/g;
 const CLASSIFIED = {
   // The DM turn and everything that replays its conversation: the system
   // prompt is buildDmSystem's, which carries the directive.
-  "src/lib/dm/turn.ts": { prose: 4, machine: 0 },
+  // Direct NPC dialogue is prose in the inherited table-language context.
+  "src/lib/dm/turn.ts": { prose: 5, machine: 0 },
   // The body-state read of a narration (src/lib/dm/npc-state-guard.ts): a
   // JSON list of who the prose holds, frees or downs, read by the server.
   "src/lib/dm/npc-state-guard.ts": { prose: 0, machine: 1 },

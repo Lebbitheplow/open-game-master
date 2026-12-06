@@ -27,9 +27,13 @@
   "sites": {
     "app/campaigns/[campaignId]/CalendarSection.tsx#str-list": [["key",1,"fixed repeat values for the calendar event API, not the translated labels"]],
     "lib/db/departures.ts#str-list": [["key",1,"the campaign_members column names a returning seat does not take back from the departure row (SEAT_STARTS_AFRESH): schema identifiers"]],
+    "lib/dm/direct-npc-question.ts#re-word": [["key",1,"strip the optional json code fence from the model response format"]],
+    "lib/dm/direct-npc-question.ts#str-key": [["key",1,"fixed locale codes select a display-only fallback"]],
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/embedding-language-logic.ts#str-eq": [["key",1,"the host platform id (android), as node:os names it: a protocol token"]],
+    "lib/language/text-logic.ts#re-word": [["human",7,"recognize question phrases and exclude action requests or hypotheticals in the four supported languages"]],
+    "lib/language/text-logic.ts#str-key": [["key",1,"choose lexical hints by a fixed table-language identifier"]],
     "lib/tts-segments.ts#re-word": [["key",1,"the [roll:...] marker a narration carries for its dice: markup the server writes, never words a person types"]],
     "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
     "lib/srd/workshop-uses.ts#toLowerCase": [["key",1,"a dice expression as stored (\"1d8+2\"), the engine's own format"]],

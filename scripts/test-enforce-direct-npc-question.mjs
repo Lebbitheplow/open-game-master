@@ -8,6 +8,11 @@ const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { getLatestDmTurnId, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
 const { subscribe } = await import("../src/lib/events.ts");
+const { directQuestionTextRules } = await import("../src/lib/language/text-logic.ts");
+const germanQuestions = directQuestionTextRules("german");
+assert.equal(germanQuestions.isInformationQuestion("ist das Buch magisch?"), true);
+assert.equal(germanQuestions.isInformationQuestion("isté das Buch magisch?"), false);
+assert.equal(directQuestionTextRules("constructor"), null);
 
 const model = await fakeModel();
 const bad = "Arin greift nach dem Buch. Maren sagt: „Ich spürte Magie nur am Buch.“";
