@@ -124,15 +124,17 @@ export async function GET(
   return Response.json({ asks: listAsksForUser(campaignId, context.user.id, plans) });
 }
 
-// Marks one proposal of the asker's own planning ask approved or declined,
-// so the panel does not offer it again after a reload. This changes nothing
-// in the story: approving a proposal is the panel sending the request a hand
-// edit sends (the arc's PATCH, the facts' POST, the director's POST), and
-// only then this.
+// Declines one proposal of the asker's own planning ask, so the panel does
+// not offer it again after a reload. This changes nothing in the story.
+// Approving is not done here: it is the request a hand edit sends (the arc's
+// PATCH, the facts' POST, the director's POST), which marks the proposal
+// approved in the same step as the change (src/lib/dm/ask-approval.ts). A
+// mark sent apart from its change could be lost between the two, and the
+// change then made twice.
 const markSchema = z.object({
   askId: z.string().min(1).max(80),
   proposal: z.number().int().min(0).max(31),
-  state: z.enum(["approved", "declined"]),
+  state: z.literal("declined"),
 });
 
 export async function PATCH(

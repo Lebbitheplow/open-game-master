@@ -65,26 +65,28 @@ async function table(gameSettings = {}) {
   world.say("dm", "The road into Brackwater is quiet, and the company store is the only lit window.");
   const model = await fakeModel();
   model.pointAt(world);
-  const send = async (method, name, user, body) => {
+  const send = async (method, name, user, body, headers = {}) => {
     world.signIn(user);
     const mod = await world.route(name);
     const response = await mod[method](
-      new Request("http://test/", { method, headers: { "content-type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) }),
+      new Request("http://test/", { method, headers: { "content-type": "application/json", ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) }),
       { params: Promise.resolve({ campaignId: world.campaignId }) },
     );
     return { status: response.status, json: await response.json() };
   };
   const ask = (user, body) => send("POST", "campaigns/[campaignId]/ask", user, body);
   // Approve as the panel does: the request ask-plan-logic.ts names for the
-  // proposal, sent to the route its hand control uses.
-  const approve = (user, proposal) => {
-    const { route, method, body } = approvalRequest(proposal);
-    return send(method, `campaigns/[campaignId]/${route}`, user, body);
+  // proposal, sent to the route its hand control uses, naming the proposal
+  // it settles.
+  const approve = (user, ask, index, headers) => {
+    const { route, method, body } = approvalRequest(ask.proposals[index], { askId: ask.id, proposal: index });
+    return send(method, `campaigns/[campaignId]/${route}`, user, body, headers);
   };
+  const states = (askId) => asks.getAskById(askId).proposals.map((proposal) => proposal.state);
   const list = async (user) => (await send("GET", "campaigns/[campaignId]/ask", user)).json.asks;
   const rows = () => getDatabase().prepare(`SELECT * FROM campaign_asks WHERE campaign_id = ? ORDER BY created_at, id`).all(world.campaignId);
   const arc = () => campaigns.getCampaignById(world.campaignId).storyArc;
-  return { world, lead, player, model, send, ask, approve, list, rows, arc };
+  return { world, lead, player, model, send, ask, approve, states, list, rows, arc };
 }
 
 const answer = (text, propose) => reply({ text: JSON.stringify({ answer: text, citations: [], ...(propose === undefined ? {} : { propose }) }) });
@@ -280,7 +282,7 @@ await test("a broken propose is a plain answer, and the malformed entries of a m
   t.model.close();
 });
 
-await test("each kind of proposal, sent as the panel sends it, lands through the route its hand control uses, and is marked so", async () => {
+await test("each kind of proposal, sent as the panel sends it, lands through the route its hand control uses, and is marked approved by that route", async () => {
   const t = await table();
   t.model.script([
     answer("Proposed.", [
@@ -292,25 +294,26 @@ await test("each kind of proposal, sent as the panel sends it, lands through the
     answer("And this one.", [{ kind: "skip_beat", beat: 5 }]),
   ]);
   const first = (await t.ask(t.lead, { question: "Rework the middle.", scope: "plan" })).json.ask;
-  const [reword, add, fact, direction] = first.proposals;
   const mark = (user, askId, proposal, state) => t.send("PATCH", "campaigns/[campaignId]/ask", user, { askId, proposal, state });
 
   // A beat reworded and a beat added: the arc's PATCH, as the Chapters tab sends it.
-  assert.equal((await t.approve(t.lead, reword)).status, 200);
+  assert.equal((await t.approve(t.lead, first, 0)).status, 200);
   assert.equal(t.arc().beats[2].text, "The party finds the foreman's ledger hidden at the old mill.");
-  assert.equal((await t.approve(t.lead, add)).status, 200);
+  assert.deepEqual(t.states(first.id), ["approved", "open", "open", "open"], "the edit did not mark its proposal");
+  assert.equal((await t.approve(t.lead, first, 1)).status, 200);
   assert.deepEqual(t.arc().beats.map((beat) => beat.act), [1, 1, 1, 1, 2], "the new beat is not at the end of its act");
   assert.equal(t.arc().beats[3].text, "The foreman asks for safe passage.");
 
   // A beat skipped (it is beat 5 now that one was added before it).
   const second = (await t.ask(t.lead, { question: "Drop the last one.", scope: "plan" })).json.ask;
   assert.equal(second.proposals[0].was, "The baron's men come for the ledger.");
-  assert.equal((await t.approve(t.lead, second.proposals[0])).status, 200);
+  assert.equal((await t.approve(t.lead, second, 0)).status, 200);
   assert.equal(t.arc().beats[4].status, "skipped");
   assert.equal(t.arc().acts, 2, "skipping changed the acts");
+  assert.deepEqual(t.states(second.id), ["approved"]);
 
   // A fact only the GM knows: the facts' POST, with its `secret`.
-  const made = await t.approve(t.lead, fact);
+  const made = await t.approve(t.lead, first, 2);
   assert.equal(made.status, 200, JSON.stringify(made.json));
   assert.equal(made.json.fact.knownBy, "dm");
   {
@@ -326,28 +329,88 @@ await test("each kind of proposal, sent as the panel sends it, lands through the
   assert.equal((await t.send("POST", "campaigns/[campaignId]/facts", t.player, { category: "world", subject: "x", fact: "y", secret: true })).status, 403);
 
   // A direction for the next turn: the director's POST, as the composer's private direction sends it.
-  const armed = await t.approve(t.lead, direction);
+  const armed = await t.approve(t.lead, first, 3);
   assert.equal(armed.status, 200);
   assert.equal(getDirectorArm(t.world.campaignId).absoluteCommand, "Open with the ambush at the bridge.");
+  assert.deepEqual((await t.list(t.lead)).find((ask) => ask.id === first.id).proposals.map((proposal) => proposal.state), ["approved", "approved", "approved", "approved"]);
 
-  // Marked approved, once; the mark itself changes nothing in the story.
+  // The ask route's own mark only declines, and changes nothing in the story.
+  t.model.script([answer("One more.", [{ kind: "skip_beat", beat: 2 }, { kind: "direction", text: "Close on the storm." }])]);
+  const third = (await t.ask(t.lead, { question: "And these?", scope: "plan" })).json.ask;
   const arcBefore = JSON.stringify(t.arc());
-  const marked = await mark(t.lead, first.id, 0, "approved");
-  assert.equal(marked.status, 200);
-  assert.deepEqual(marked.json.ask.proposals.map((proposal) => proposal.state), ["approved", "open", "open", "open"]);
+  assert.equal((await mark(t.lead, third.id, 0, "approved")).status, 400, "a proposal was marked approved without its change");
+  const declined = await mark(t.lead, third.id, 0, "declined");
+  assert.equal(declined.status, 200);
+  assert.deepEqual(declined.json.ask.proposals.map((proposal) => proposal.state), ["declined", "open"]);
   assert.equal(JSON.stringify(t.arc()), arcBefore);
-  assert.equal((await mark(t.lead, first.id, 0, "declined")).status, 409, "a settled proposal was settled again");
-  assert.equal((await mark(t.lead, first.id, 3, "declined")).json.ask.proposals[3].state, "declined");
-  assert.deepEqual((await t.list(t.lead)).find((ask) => ask.id === first.id).proposals.map((proposal) => proposal.state), ["approved", "open", "open", "declined"]);
+  assert.equal((await mark(t.lead, third.id, 0, "declined")).status, 409, "a settled proposal was settled again");
+  assert.equal((await mark(t.lead, first.id, 0, "declined")).status, 409, "an approved proposal was declined");
   // Nobody else marks it, and nothing that is not there is marked.
-  assert.equal((await mark(t.player, first.id, 1, "approved")).status, 403);
-  assert.equal((await mark(t.lead, first.id, 9, "approved")).status, 404);
-  assert.equal((await mark(t.lead, "no-such-ask", 0, "approved")).status, 404);
-  assert.equal((await mark(t.lead, first.id, 1, "open")).status, 400);
+  assert.equal((await mark(t.player, third.id, 1, "declined")).status, 403);
+  assert.equal((await mark(t.lead, third.id, 9, "declined")).status, 404);
+  assert.equal((await mark(t.lead, "no-such-ask", 0, "declined")).status, 404);
+  assert.equal((await mark(t.lead, third.id, 1, "open")).status, 400);
   t.model.close();
 });
 
-await test("another GM seat's planning ask is not theirs to mark", async () => {
+await test("a proposal makes its change once: approved again, as after a reload that lost the answer, it is refused and nothing is added twice", async () => {
+  const t = await table();
+  t.model.script([
+    answer("Proposed.", [
+      { kind: "add_beat", act: 1, text: "The foreman asks for safe passage." },
+      { kind: "fact", subject: "The well", text: "The well is poisoned." },
+      { kind: "direction", text: "Open with the ambush at the bridge." },
+      { kind: "skip_beat", beat: 4 },
+    ]),
+  ]);
+  const asked = (await t.ask(t.lead, { question: "Rework the middle.", scope: "plan" })).json.ask;
+  const beats = () => t.arc().beats.length;
+  const wells = () => facts.listActiveFacts(t.world.campaignId).filter((fact) => fact.fact === "The well is poisoned.").length;
+
+  // The page sent the add, went away before the answer, and came back. The
+  // card it reads is settled, and a request from a stale card is refused.
+  assert.equal((await t.approve(t.lead, asked, 0)).status, 200);
+  assert.equal(beats(), ARC.beats.length + 1);
+  assert.equal((await t.list(t.lead))[0].proposals[0].state, "approved", "a reload reads the card as open again");
+  const again = await t.approve(t.lead, asked, 0);
+  assert.equal(again.status, 409);
+  assert.equal(again.json.error, "That proposal is already settled.");
+  assert.equal(beats(), ARC.beats.length + 1, "the beat was added twice");
+
+  assert.equal((await t.approve(t.lead, asked, 1)).status, 200);
+  assert.equal((await t.approve(t.lead, asked, 1)).status, 409);
+  assert.equal(wells(), 1, "the fact was written twice");
+
+  assert.equal((await t.approve(t.lead, asked, 2)).status, 200);
+  // The armed direction is spent or replaced; a stale card does not arm it again.
+  await t.send("DELETE", "campaigns/[campaignId]/director", t.lead);
+  assert.equal((await t.approve(t.lead, asked, 2)).status, 409);
+  assert.equal(getDirectorArm(t.world.campaignId), null, "a settled direction was armed again");
+
+  // A declined proposal is not approved afterwards.
+  assert.equal((await t.send("PATCH", "campaigns/[campaignId]/ask", t.lead, { askId: asked.id, proposal: 3, state: "declined" })).status, 200);
+  const before = JSON.stringify(t.arc());
+  assert.equal((await t.approve(t.lead, asked, 3)).status, 409);
+  assert.equal(JSON.stringify(t.arc()), before, "a declined proposal changed the arc");
+  assert.deepEqual(t.states(asked.id), ["approved", "approved", "approved", "declined"]);
+
+  // A request settles only a proposal of the kind its route makes: an arc
+  // edit does not mark a fact's card, nor a fact a beat's.
+  t.model.script([answer("Two more.", [{ kind: "fact", subject: "The mill", text: "The mill is watched." }, { kind: "add_beat", act: 2, text: "The mill burns." }])]);
+  const next = (await t.ask(t.lead, { question: "And the mill?", scope: "plan" })).json.ask;
+  const crossed = await t.send("PATCH", "campaigns/[campaignId]/arc", t.lead, { op: "add", act: 2, text: "The mill burns.", approves: { askId: next.id, proposal: 0 } });
+  assert.equal(crossed.status, 404);
+  assert.equal((await t.send("POST", "campaigns/[campaignId]/facts", t.lead, { category: "world", subject: "x", fact: "y", secret: true, approves: { askId: next.id, proposal: 1 } })).status, 404);
+  assert.equal((await t.send("POST", "campaigns/[campaignId]/director", t.lead, { oneShot: null, absoluteCommand: "z", approves: { askId: "no-such-ask", proposal: 0 } })).status, 404);
+  assert.deepEqual(t.states(next.id), ["open", "open"]);
+  assert.equal(beats(), ARC.beats.length + 1);
+  // A hand edit names no proposal and is held to none of this.
+  assert.equal((await t.send("PATCH", "campaigns/[campaignId]/arc", t.lead, { op: "add", act: 2, text: "Added by hand." })).status, 200);
+  assert.equal((await t.send("PATCH", "campaigns/[campaignId]/arc", t.lead, { op: "add", act: 2, text: "Added by hand." })).status, 200);
+  t.model.close();
+});
+
+await test("another GM seat's planning ask is not theirs to settle", async () => {
   const t = await table({ dmMode: "steered" });
   const co = t.world.addUser("co-gm");
   t.world.addHero({ user: co, name: "Temp" });
@@ -356,8 +419,15 @@ await test("another GM seat's planning ask is not theirs to mark", async () => {
   t.model.script([answer("Proposed.", [{ kind: "skip_beat", beat: 4 }])]);
   const asked = (await t.ask(t.lead, { question: "Drop the last one?", scope: "plan" })).json.ask;
   assert.deepEqual(await t.list(co), [], "a co-GM was listed the GM's planning ask");
-  const marked = await t.send("PATCH", "campaigns/[campaignId]/ask", co, { askId: asked.id, proposal: 0, state: "approved" });
+  const marked = await t.send("PATCH", "campaigns/[campaignId]/ask", co, { askId: asked.id, proposal: 0, state: "declined" });
   assert.equal(marked.status, 404);
+  // Nor by the edit that would approve it: the co-GM may skip the beat by
+  // hand, but not in the name of the GM's proposal.
+  const before = JSON.stringify(t.arc());
+  const approved = await t.approve(co, asked, 0);
+  assert.equal(approved.status, 404);
+  assert.equal(approved.json.error, "Proposal not found.");
+  assert.equal(JSON.stringify(t.arc()), before);
   assert.equal(asks.getAskById(asked.id).proposals[0].state, "open");
   t.model.close();
 });
@@ -371,11 +441,11 @@ await test("a proposal the hand edit would refuse is refused on approval in the 
       { kind: "add_beat", act: 3, text: "A beat for an act nobody wrote." },
     ]),
   ]);
-  const { proposals } = (await t.ask(t.lead, { question: "Undo the arrival.", scope: "plan" })).json.ask;
+  const asked = (await t.ask(t.lead, { question: "Undo the arrival.", scope: "plan" })).json.ask;
   const before = JSON.stringify(t.arc());
   const refusals = [];
-  for (const proposal of proposals) {
-    const refused = await t.approve(t.lead, proposal);
+  for (const index of asked.proposals.keys()) {
+    const refused = await t.approve(t.lead, asked, index);
     assert.equal(refused.status, 409);
     refusals.push(refused.json.error);
   }
@@ -385,6 +455,8 @@ await test("a proposal the hand edit would refuse is refused on approval in the 
     "That act does not exist yet.",
   ]);
   assert.equal(JSON.stringify(t.arc()), before, "a refused proposal changed the arc");
+  // A refused proposal stays open, to be declined or asked again.
+  assert.deepEqual(t.states(asked.id), ["open", "open", "open"], "a refused edit marked its proposal");
   // The beat cap holds for a proposal as for a hand edit.
   const full = structuredClone(ARC);
   full.beats = Array.from({ length: 40 }, (_, index) => ({ text: `Beat ${index + 1}.`, status: index ? "pending" : "active", act: 1 }));
@@ -421,9 +493,8 @@ await test("a beat proposal does not land on another beat: the arc refuses an ed
       { kind: "skip_beat", beat: 5 },
     ]),
   ]);
-  const { proposals } = (await t.ask(t.lead, { question: "Rework the middle.", scope: "plan" })).json.ask;
-  assert.deepEqual(proposals.map((proposal) => proposal.kind), ["reword_beat", "skip_beat", "add_beat"], "a beat that was not shown was proposed");
-  const [reword, skip, add] = proposals;
+  const asked = (await t.ask(t.lead, { question: "Rework the middle.", scope: "plan" })).json.ask;
+  assert.deepEqual(asked.proposals.map((proposal) => proposal.kind), ["reword_beat", "skip_beat", "add_beat"], "a beat that was not shown was proposed");
 
   // A beat goes in ahead of them, as a turn or a co-GM's hand may do between
   // the answer and the click: every later beat's number moves up by one.
@@ -431,14 +502,15 @@ await test("a beat proposal does not land on another beat: the arc refuses an ed
   shifted.beats.splice(1, 0, { text: "A stranger arrives.", status: "pending", act: 1 });
   campaigns.setStoryArc(t.world.campaignId, shifted);
   const before = JSON.stringify(t.arc());
-  for (const proposal of [reword, skip]) {
-    const refused = await t.approve(t.lead, proposal);
-    assert.equal(refused.status, 409, proposal.kind);
+  for (const index of [0, 1]) {
+    const refused = await t.approve(t.lead, asked, index);
+    assert.equal(refused.status, 409, asked.proposals[index].kind);
     assert.equal(refused.json.error, "That beat has changed since this was proposed. Ask again to get a fresh proposal.");
   }
   assert.equal(JSON.stringify(t.arc()), before, "a stale proposal changed the arc");
   // Adding a beat names an act, not a beat, so it still lands.
-  assert.equal((await t.approve(t.lead, add)).status, 200);
+  assert.equal((await t.approve(t.lead, asked, 2)).status, 200);
+  assert.deepEqual(t.states(asked.id), ["open", "open", "approved"]);
 
   // A hand edit sends no `was` and is held to nothing new; one that does
   // name the words it means is let through while they still read so.
@@ -470,7 +542,7 @@ await test("the words kept with a proposal are the shown beat's, though the arc 
   slow.release();
   const asked = (await pending).json.ask;
   assert.equal(asked.proposals[0].was, shown, "the words were read from an arc the model never saw");
-  const refused = await t.approve(t.lead, asked.proposals[0]);
+  const refused = await t.approve(t.lead, asked, 0);
   assert.equal(refused.status, 409);
   assert.match(refused.json.error, /has changed since this was proposed/);
   t.model.close();

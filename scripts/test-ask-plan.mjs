@@ -13,6 +13,7 @@ import {
   mayPlan,
   planRefusal,
   approvalRequest,
+  APPROVAL_KINDS,
   beatChanged,
   renderArcForPlan,
 } from "../src/lib/dm/ask-plan-logic.ts";
@@ -261,19 +262,27 @@ test("approving sends what the hand control sends, and a beat edit says which wo
       SAMPLE,
     ),
   ];
-  assert.deepEqual(approvalRequest(reword), {
+  // Each request names the proposal it settles, so the route that makes the
+  // change marks the card in the same step and never makes it twice.
+  const approves = { askId: "ask-1", proposal: 2 };
+  assert.deepEqual(approvalRequest(reword, approves), {
     route: "arc",
     method: "PATCH",
-    body: { op: "rename", beat: 3, text: "The ledger is at the mill.", was: SAMPLE.beats[2].text },
+    body: { op: "rename", beat: 3, text: "The ledger is at the mill.", was: SAMPLE.beats[2].text, approves },
   });
-  assert.deepEqual(approvalRequest(skip), { route: "arc", method: "PATCH", body: { op: "skip", beat: 4, was: SAMPLE.beats[3].text } });
-  assert.deepEqual(approvalRequest(add), { route: "arc", method: "PATCH", body: { op: "add", act: 1, text: "A new beat." } });
-  assert.deepEqual(approvalRequest(fact), {
+  assert.deepEqual(approvalRequest(skip, approves), { route: "arc", method: "PATCH", body: { op: "skip", beat: 4, was: SAMPLE.beats[3].text, approves } });
+  assert.deepEqual(approvalRequest(add, approves), { route: "arc", method: "PATCH", body: { op: "add", act: 1, text: "A new beat.", approves } });
+  assert.deepEqual(approvalRequest(fact, approves), {
     route: "facts",
     method: "POST",
-    body: { category: "world", subject: "The well", fact: "The well is poisoned.", secret: true },
+    body: { category: "world", subject: "The well", fact: "The well is poisoned.", secret: true, approves },
   });
-  assert.deepEqual(approvalRequest(direction), { route: "director", method: "POST", body: { oneShot: null, absoluteCommand: "Open at the bridge." } });
+  assert.deepEqual(approvalRequest(direction, approves), { route: "director", method: "POST", body: { oneShot: null, absoluteCommand: "Open at the bridge.", approves } });
+  // Every kind has the one route it is approved through.
+  for (const proposal of [reword, skip, add, fact, direction]) {
+    assert.ok(APPROVAL_KINDS[approvalRequest(proposal, approves).route].includes(proposal.kind), proposal.kind);
+  }
+  assert.equal(Object.values(APPROVAL_KINDS).flat().length, 5);
 });
 
 // ---- stored proposals ----

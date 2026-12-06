@@ -6,9 +6,10 @@
 // hand control sends: a beat is reworded in the arc, a fact only the GM
 // knows is written, a direction is armed for the next turn. A proposal the
 // server refuses (a played beat) shows the refusal's words and stays open.
-// Nothing changes before the click. The chip is not there at a table a
-// person runs, and the server refuses the scope for a player. Legible night
-// and day, finger-sized on a phone, reachable by keyboard, clean under axe.
+// Nothing changes before the click. A beat is skipped and a beat is added
+// from their cards too. The chip is not there at a table a person runs, and
+// the server refuses the scope for a player. Legible night and day,
+// finger-sized on a phone, reachable by keyboard, clean under axe.
 import http from "node:http";
 import { request } from "playwright-core";
 import { axeViolations, check, eventually, freePort, untilStill } from "../lib.mjs";
@@ -16,6 +17,7 @@ import { axeViolations, check, eventually, freePort, untilStill } from "../lib.m
 const REWORDED = "The party finds the foreman's ledger hidden at the old mill.";
 const FACT = "Baron Oswin is the patron who hired the party.";
 const DIRECTION = "Open with the baron's rider waiting at the bridge.";
+const ADDED = "The miners' families riot in the square.";
 
 // The stand-in GM: a planning answer with proposals, by what was asked.
 function planningModel(port) {
@@ -32,7 +34,9 @@ function planningModel(port) {
       const question = sent.slice(sent.lastIndexOf("QUESTION:"));
       const reply = /arrival/.test(question)
         ? { answer: "The arrival already happened at the table, but here is the change you asked for.", citations: [], propose: [{ kind: "reword_beat", beat: 1, text: "The party never reached Brackwater." }] }
-        : {
+        : /riot/.test(question)
+          ? { answer: "The baron's men can stay home. I have proposed skipping that beat and adding the riot.", citations: [], propose: [{ kind: "skip_beat", beat: 4 }, { kind: "add_beat", act: 2, text: ADDED }] }
+          : {
             answer: "The mill works: the foreman can hide the ledger there, so the clue still reaches them. I have proposed the beat, the secret and an opening.",
             citations: [{ kind: "plan", ref: "beat:3", quote: "The party finds the foreman's ledger in the mine." }],
             propose: [
@@ -41,7 +45,7 @@ function planningModel(port) {
               { kind: "direction", text: DIRECTION },
               { kind: "move_beat", beat: 3, direction: "up" },
             ],
-          };
+            };
       const content = JSON.stringify(reply);
       if (body.stream) {
         res.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -183,6 +187,26 @@ export default {
       const armed = await (await api.get(`${campaign}/director`)).json();
       check(armed.armed === true && armed.absoluteCommand === DIRECTION, `the direction is armed (${JSON.stringify(armed)})`);
 
+      // A beat skipped and a beat added, from their cards: the same route.
+      await box.fill("Drop the baron's men and have the families riot instead.");
+      await t.tap(dock.getByRole("button", { name: "Ask", exact: true }));
+      const skipCard = dock.locator("li[data-proposal]").filter({ hasText: "Skip beat 4" }).first();
+      const addCard = dock.locator("li[data-proposal]").filter({ hasText: "Add a beat to act 2" }).first();
+      await eventually(async () => (await skipCard.count()) === 1 && (await addCard.count()) === 1, { timeoutMs: 30_000, label: "the skip and the add proposals" });
+      check(((await skipCard.textContent()) ?? "").includes("The baron's men come for the ledger."), "the skip shows the beat it would skip");
+      check(((await addCard.textContent()) ?? "").includes(ADDED), "the add shows the new beat");
+      await skipCard.scrollIntoViewIfNeeded();
+      await untilStill(page);
+      await t.shot("skip-and-add");
+      await t.tap(skipCard.getByRole("button", { name: "Approve: Skip beat 4" }));
+      await eventually(async () => (await skipCard.getAttribute("data-state")) === "approved", { timeoutMs: 20_000, label: "the skip marked approved" });
+      check((await arc()).beats[3].status === "skipped", "the beat is skipped in the arc");
+      await t.tap(addCard.getByRole("button", { name: "Approve: Add a beat to act 2" }));
+      await eventually(async () => (await addCard.getAttribute("data-state")) === "approved", { timeoutMs: 20_000, label: "the add marked approved" });
+      const added = (await arc()).beats.filter((beat) => beat.text === ADDED);
+      check(added.length === 1 && added[0].act === 2 && added[0].status === "pending", `the beat is added once, to act 2 (${JSON.stringify(added)})`);
+      check((await arc()).acts === 2, "no act was added");
+
       // A proposal the hand edit would refuse says so in the server's words.
       await box.fill("Undo the arrival for me.");
       await t.tap(dock.getByRole("button", { name: "Ask", exact: true }));
@@ -210,9 +234,16 @@ export default {
       if ((await again.locator('[data-tour="ask-dm"]').getAttribute("aria-expanded")) !== "true") {
         await t.tap(again.locator('[data-tour="ask-dm"]'));
       }
-      await eventually(async () => (await again.locator("li[data-proposal]").count()) === 4, { timeoutMs: 20_000, label: "the proposals after a reload" });
+      await eventually(async () => (await again.locator("li[data-proposal]").count()) === 6, { timeoutMs: 20_000, label: "the proposals after a reload" });
       const states = await again.locator("li[data-proposal]").evaluateAll((items) => items.map((item) => item.dataset.state));
-      check(states.join("|") === "approved|approved|approved|declined", `each proposal as it was left (${states.join("|")})`);
+      check(states.join("|") === "approved|approved|approved|approved|approved|declined", `each proposal as it was left (${states.join("|")})`);
+      // A card left open in another tab cannot make its change again: the
+      // request names the proposal it settles, and a settled one is refused.
+      const asks = (await (await api.get(`${campaign}/ask`)).json()).asks;
+      const riot = asks.find((ask) => ask.proposals.some((proposal) => proposal.kind === "add_beat"));
+      const twice = await api.patch(`${campaign}/arc`, { data: { op: "add", act: 2, text: ADDED, approves: { askId: riot.id, proposal: 1 } } });
+      check(twice.status() === 409, `approving the added beat a second time answered ${twice.status()}`);
+      check((await arc()).beats.filter((beat) => beat.text === ADDED).length === 1, "the beat was not added twice");
 
       // No other seat: the server refuses a player, and lists them nothing.
       const refused = await playerApi.post(`${campaign}/ask`, { data: { question: "Where is the arc going?", scope: "plan" } });

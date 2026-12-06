@@ -11,6 +11,7 @@ import {
 import { listSheets } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { FACT_CATEGORIES } from "@/lib/dm/fact-logic";
+import { approvalHold, approvesSchema, markApproved } from "@/lib/dm/ask-approval";
 import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
@@ -61,6 +62,9 @@ const createSchema = z.object({
   // (issue 1227). The same gate as every hand-written fact, and a fact a
   // player may read is still the default.
   secret: z.boolean().default(false),
+  // The planning proposal this fact settles, marked approved as the fact is
+  // written (src/lib/dm/ask-approval.ts), so one proposal writes one fact.
+  approves: approvesSchema.optional(),
 });
 
 // Lead-authored manual fact, pinned by default: writing one down by hand is
@@ -83,7 +87,11 @@ export async function POST(
   if (!parsed.success) {
     return Response.json({ error: "Invalid fact." }, { status: 400 });
   }
-  const { sourceSeq, secret, ...data } = parsed.data;
+  const { sourceSeq, secret, approves, ...data } = parsed.data;
+  const hold = approves ? approvalHold(campaignId, context.user.id, approves, "facts") : null;
+  if (hold) {
+    return Response.json({ error: t(hold.error) }, { status: hold.status });
+  }
   const fact = insertFact({
     campaignId,
     ...data,
@@ -92,6 +100,9 @@ export async function POST(
     source: "manual",
     sourceSeq: sourceSeq ?? null,
   });
+  if (approves) {
+    markApproved(approves);
+  }
   publishEphemeral(campaignId, "facts_updated", {});
   return Response.json({ fact });
 }

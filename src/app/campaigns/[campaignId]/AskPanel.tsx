@@ -98,10 +98,13 @@ function approvedNote(proposal: PlanProposal, t: Translate): string {
 }
 
 // Sends an approved proposal through the route its hand control uses
-// (ask-plan-logic.ts approvalRequest). The server's own words come back on a
-// refusal: a beat that already played, or one that reads differently now.
-async function applyProposal(campaignId: string, proposal: PlanProposal, t: Translate): Promise<string | null> {
-  const { route, method, body } = approvalRequest(proposal);
+// (ask-plan-logic.ts approvalRequest), naming the proposal it settles: the
+// server makes the change and marks the card in one step, so a reload or a
+// second press never makes the change twice. The server's own words come
+// back on a refusal: a beat that already played, or one that reads
+// differently now.
+async function applyProposal(campaignId: string, askId: string, index: number, proposal: PlanProposal, t: Translate): Promise<string | null> {
+  const { route, method, body } = approvalRequest(proposal, { askId, proposal: index });
   const response = await fetch(`/api/campaigns/${campaignId}/${route}`, {
     method,
     headers: { "Content-Type": "application/json" },
@@ -130,10 +133,6 @@ function ProposalCard({
   const t = useT();
   const [busy, setBusy] = useState<"" | "approve" | "decline">("");
   const [error, setError] = useState("");
-  // The change is made and only the card's mark is owed. Approve is two
-  // requests (the change, then the mark); when the second fails, pressing
-  // Approve again must not add the beat or the fact a second time.
-  const [made, setMade] = useState(false);
   const title = proposalTitle(proposal, t);
 
   const settle = async (state: "approved" | "declined") => {
@@ -143,29 +142,30 @@ function ProposalCard({
     setBusy(state === "approved" ? "approve" : "decline");
     setError("");
     try {
-      let changed = made;
-      if (state === "approved" && !changed) {
-        const refusal = await applyProposal(campaignId, proposal, t);
+      if (state === "approved") {
+        const refusal = await applyProposal(campaignId, askId, index, proposal, t);
         if (refusal) {
           setError(refusal);
+          // A card settled in another tab, or by a request whose answer was
+          // lost, reads as settled once the thread is read again.
+          await onSettled();
           return;
         }
-        changed = true;
-        setMade(true);
         if (beatEditOf(proposal)) {
           announceArcChanged();
         }
-      }
-      const owed = t("The change was made, but this card could not be marked. Press Approve again: nothing is changed twice.");
-      const marked = await fetch(`/api/campaigns/${campaignId}/ask`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ askId, proposal: index, state: changed ? "approved" : state }),
-      }).catch(() => null);
-      if (!marked?.ok) {
-        const data = marked ? ((await marked.json().catch(() => ({}))) as { error?: string }) : {};
-        setError(changed ? owed : data.error || t("Could not reach the server.", { context: "table.ask.unreachable" }));
-        return;
+      } else {
+        const declined = await fetch(`/api/campaigns/${campaignId}/ask`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ askId, proposal: index, state }),
+        });
+        if (!declined.ok) {
+          const data = (await declined.json().catch(() => ({}))) as { error?: string };
+          setError(data.error || t("Could not reach the server.", { context: "table.ask.unreachable" }));
+          await onSettled();
+          return;
+        }
       }
       await onSettled();
     } catch {
@@ -200,7 +200,7 @@ function ProposalCard({
             {busy === "approve" ? null : <Check className="size-3.5" aria-hidden="true" />}
             {t("Approve")}
           </KitButton>
-          <KitButton tone="small" busy={busy === "decline"} disabled={busy !== "" || made} aria-label={t("Decline: {change}", { change: title })} onClick={() => void settle("declined")}>
+          <KitButton tone="small" busy={busy === "decline"} disabled={busy !== ""} aria-label={t("Decline: {change}", { change: title })} onClick={() => void settle("declined")}>
             {t("Decline")}
           </KitButton>
           <span className="text-[11px] italic text-stone-500">{t("Nothing changes until you approve.")}</span>
@@ -210,7 +210,7 @@ function ProposalCard({
           {proposal.state === "approved" ? approvedNote(proposal, t) : t("Declined. Nothing was changed.")}
         </p>
       )}
-      {error ? <PanelError className="mt-1.5">{error}</PanelError> : null}
+      {error && proposal.state === "open" ? <PanelError className="mt-1.5">{error}</PanelError> : null}
     </li>
   );
 }

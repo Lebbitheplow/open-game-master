@@ -100,25 +100,41 @@ export function beatChanged(arc: Pick<StoryArc, "beats"> | null, beat: number, w
 // The request that approving a proposal sends: the one its hand control
 // sends. Here, and not in the panel, so the route suite sends exactly what
 // the panel does.
+//
+// `approves` names the proposal the request settles, and the route that
+// makes the change marks it approved in the same step (ask-approval.ts).
+// Approve used to be two requests, the change and then the mark. An arc edit
+// waits on the storyteller's queue, so a page closed or reloaded while it
+// waited made the change and never sent the mark: the card read open again,
+// and a second Approve added the beat or the fact twice.
+export type ProposalRef = { askId: string; proposal: number };
 export type ApprovalRequest = { route: "arc" | "facts" | "director"; method: "PATCH" | "POST"; body: Record<string, unknown> };
 
-export function approvalRequest(proposal: PlanProposal): ApprovalRequest {
+export function approvalRequest(proposal: PlanProposal, approves: ProposalRef): ApprovalRequest {
   if (proposal.kind === "fact") {
     // Filed under the world and kept from the players: a planning fact is a
     // secret until the GM says otherwise in Story, Facts.
-    return { route: "facts", method: "POST", body: { category: "world", subject: proposal.subject, fact: proposal.text, secret: true } };
+    return { route: "facts", method: "POST", body: { category: "world", subject: proposal.subject, fact: proposal.text, secret: true, approves } };
   }
   if (proposal.kind === "direction") {
     // The composer's private direction for the next turn.
-    return { route: "director", method: "POST", body: { oneShot: null, absoluteCommand: proposal.text } };
+    return { route: "director", method: "POST", body: { oneShot: null, absoluteCommand: proposal.text, approves } };
   }
   const edit = beatEditOf(proposal) as BeatEdit;
   return {
     route: "arc",
     method: "PATCH",
-    body: proposal.kind === "add_beat" ? { ...edit } : { ...edit, was: proposal.was },
+    body: proposal.kind === "add_beat" ? { ...edit, approves } : { ...edit, was: proposal.was, approves },
   };
 }
+
+// The route each kind of proposal is approved through, for the routes
+// themselves: an arc edit settles no fact's card.
+export const APPROVAL_KINDS: Record<ApprovalRequest["route"], readonly PlanProposal["kind"][]> = {
+  arc: ["reword_beat", "skip_beat", "add_beat"],
+  facts: ["fact"],
+  director: ["direction"],
+};
 
 const SETTLED_CLIP = 90;
 
