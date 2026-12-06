@@ -4095,7 +4095,11 @@ let plaintextWarned = false;
 // refuses to open it rather than run its schema sync over tables it does not
 // understand; going back across a bump takes the backup made before it.
 // Servers before revision 1 never read the field.
-export const SCHEMA_REVISION = 1;
+// Revision 2 (0.44.0): campaign_asks is rebuilt to take the "plan" scope. A
+// server before it would read a planning ask as an ordinary one and carry
+// its answer, which holds the story's secrets, into the follow-up thread of
+// an ask the table may be shown.
+export const SCHEMA_REVISION = 2;
 
 function schemaRevisionOf(db: SqliteDatabase): number {
   const rows = db.pragma("user_version") as Array<{ user_version?: unknown }>;
