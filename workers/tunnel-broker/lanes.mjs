@@ -1,8 +1,9 @@
 // Prints who has been calling the broker: per UTC day, the requests each
 // signing key made and the ones that came unsigned (src/broker.js keeps the
-// tally, src/signature.js explains the keys). It is how to tell when
-// UNSIGNED in wrangler.toml can become "refuse" without cutting off people
-// still on a release from before signing.
+// tally, src/signature.js explains the keys). With UNSIGNED in wrangler.toml
+// set to "refuse", the unsigned count is who is being turned away: people
+// still on a release from before signing, and builds that are not the
+// project's.
 //
 // Run: OGM_BROKER_KEY=<id>.<secret> node lanes.mjs [broker address]
 // The key must be one that signs anything (no @route), as the apps' is.

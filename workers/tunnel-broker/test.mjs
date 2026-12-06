@@ -1,6 +1,7 @@
 // Broker checks under plain Node: helper shapes, the create flow against a
 // mocked Cloudflare API, and teardown auth. Run: node test.mjs
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { parseCode, parsePort } from "./src/broker.js";
 import { gate } from "./src/gate.js";
@@ -1304,6 +1305,18 @@ await test("a broker with no keys serves everyone, whatever UNSIGNED says", asyn
   const e = keyedEnv({ UNSIGNED: "refuse", CLIENT_KEYS: undefined });
   assert.equal(refusesUnsigned(e), false);
   assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 200);
+});
+
+await test("the broker as deployed keeps the account for signed builds", async () => {
+  // wrangler.toml is what `wrangler deploy` ships, so the variable there is
+  // the one that decides it; a slip back to "allow" reopens the account to
+  // every fork that never changed the address.
+  const toml = readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8");
+  const value = /^UNSIGNED\s*=\s*"([^"]*)"/m.exec(toml)?.[1];
+  const e = keyedEnv({ UNSIGNED: value });
+  assert.equal(refusesUnsigned(e), true);
+  assert.equal((await worker.fetch(request("POST", "/session", { body: { port: 3210 } }), e)).status, 403);
+  assert.equal((await worker.fetch(await signed(APPS_KEY, "POST", "/session", { body: { port: 3210 } }), e)).status, 200);
 });
 
 await test("the tally says how many calls each key made and how many were unsigned", async () => {

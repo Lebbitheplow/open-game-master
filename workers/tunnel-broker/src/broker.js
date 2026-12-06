@@ -525,9 +525,10 @@ async function checkTurnUsage(env) {
 // ---------- who is calling ----------
 //
 // How many requests each signing key made in a UTC day, and how many came
-// with no signature at all. The day UNSIGNED can be set to "refuse" without
-// cutting off people still on an older release is read from these numbers
-// (GET /lanes, lanes.mjs), not guessed.
+// with no signature at all. It was how the day to set UNSIGNED to "refuse"
+// was chosen, and it now says who is still being turned away: people on a
+// release from before signing, and builds that are not the project's
+// (GET /lanes, lanes.mjs).
 //
 // Counted in memory and written at most once every five minutes, the first
 // request after a quiet spell included, so the tally costs a few hundred of
