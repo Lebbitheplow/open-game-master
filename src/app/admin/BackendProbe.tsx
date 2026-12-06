@@ -66,12 +66,14 @@ export function BackendProbe({
   model,
   apiKey = "",
   provider,
+  onResult,
 }: {
   which: "story" | "utility";
   baseUrl: string;
   model: string;
   apiKey?: string;
   provider?: "local" | "custom";
+  onResult?: (ok: boolean) => void;
 }) {
   const t = useT();
   const [testing, setTesting] = useState(false);
@@ -87,11 +89,11 @@ export function BackendProbe({
         body: JSON.stringify({ which, baseUrl, model, apiKey, ...(provider ? { provider } : {}) }),
       });
       const data = await response.json().catch(() => null);
-      setResult(
-        data ?? { ok: false, error: t("The probe request failed without an answer.") },
-      );
+      setResult(data ?? { ok: false, error: t("The probe request failed without an answer.") });
+      onResult?.(response.ok && data?.ok === true);
     } catch {
       setResult({ ok: false, error: t("Could not reach this server.") });
+      onResult?.(false);
     } finally {
       setTesting(false);
     }
