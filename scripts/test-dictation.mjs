@@ -414,5 +414,62 @@ test("a long take goes up in parts, cut at a pause", () => {
   passed += 1;
 }
 
+// Issue 1258: the microphone picked in the device settings is asked for as
+// `exact`, because Chrome keeps its own default over an `ideal` id, and a
+// picked device that is gone opens the default instead of failing.
+{
+  const { openMic } = await import("../src/lib/audio-devices.ts");
+  const missing = (name) => Object.assign(new Error(name), { name });
+  const rig = (fail) => {
+    const asked = [];
+    const capture = async (constraints) => {
+      asked.push(constraints);
+      if (fail && asked.length === 1) throw fail;
+      return { id: `stream-${asked.length}` };
+    };
+    return { asked, capture };
+  };
+  const processing = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+
+  let { asked, capture } = rig(null);
+  let opened = await openMic("headset", processing, capture);
+  assert.deepEqual(asked, [{ audio: { ...processing, deviceId: { exact: "headset" } } }], "the picked mic is required, not preferred");
+  assert.equal(opened.picked, true);
+
+  for (const name of ["OverconstrainedError", "NotFoundError"]) {
+    ({ asked, capture } = rig(missing(name)));
+    opened = await openMic("unplugged", processing, capture);
+    assert.deepEqual(asked.at(-1), { audio: processing }, `${name}: the default opens with no device asked for`);
+    assert.equal(opened.picked, false, `${name}: the caller hears the default opened`);
+    assert.equal(opened.stream.id, "stream-2");
+  }
+
+  // A denied permission is not a missing device: no second prompt, the
+  // caller says why.
+  ({ asked, capture } = rig(missing("NotAllowedError")));
+  await assert.rejects(openMic("headset", processing, capture), { name: "NotAllowedError" });
+  assert.equal(asked.length, 1, "a refusal was retried");
+
+  // No saved choice asks for the default; the meter passes no processing.
+  ({ asked, capture } = rig(null));
+  opened = await openMic("", {}, capture);
+  assert.deepEqual(asked, [{ audio: true }]);
+  assert.equal(opened.picked, false);
+
+  // Every capture of a picked mic goes through openMic or asks for `exact`.
+  const sources = [];
+  const walk = (folder) => {
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      const full = path.join(folder, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.tsx?$/.test(entry.name)) sources.push(full);
+    }
+  };
+  walk(path.resolve(import.meta.dirname, "../src"));
+  const preferred = sources.filter((file) => /deviceId:\s*\{\s*ideal/.test(readFileSync(file, "utf8")));
+  assert.deepEqual(preferred, [], "a device id asked for as ideal loses to the browser's default");
+  passed += 1;
+}
+
 removeTempDir(dir);
 console.log(`dictation: ${passed} checks passed`);

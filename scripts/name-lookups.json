@@ -1130,6 +1130,7 @@
     "lib/attraction.ts#whole": [["identity",2,"a tool's drawnTo word to its choice (women, men, nonbinary people, open relationships) by whole name through textKey"]],
     "lib/audio-devices.ts#first": [["key",2,"a stream's audio track"]],
     "lib/audio-devices.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
+    "lib/audio-devices.ts#keyed": [["key",1,"the names getUserMedia gives a missing device (OverconstrainedError, NotFoundError): browser error names, never a name a person wrote"]],
     "lib/audio-prefs.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/auth.ts#partial": [["key",2,"headers and the stored hash format"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/backend-fetch.ts#partial": [["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"hostnames and transport error codes"]],

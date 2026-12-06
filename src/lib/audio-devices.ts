@@ -89,11 +89,73 @@ export function releaseOutput(element: HTMLMediaElement) {
   outputs.delete(element);
 }
 
+// Sound synthesized in Web Audio (the chat chime) plays through its
+// context's own output, which no media element setting reaches. Chromium
+// can route a context too; elsewhere it plays through the system default,
+// as an element does there.
+type RoutableContext = AudioContext & { setSinkId?: (id: string) => Promise<void> };
+
+const contexts = new Set<RoutableContext>();
+
+function routeContext(context: RoutableContext, id: string) {
+  if (typeof context.setSinkId !== "function") {
+    return;
+  }
+  context.setSinkId(id).catch(() => {});
+}
+
+export function registerOutputContext<T extends AudioContext>(context: T): T {
+  contexts.add(context);
+  const id = readOutputId();
+  if (id) {
+    routeContext(context, id);
+  }
+  return context;
+}
+
 export function writeOutputId(id: string) {
   writePref(OUTPUT_KEY, id);
   for (const element of outputs) {
     route(element, id);
   }
+  for (const context of contexts) {
+    routeContext(context, id);
+  }
+}
+
+// ---------- opening the microphone ----------
+
+// What getUserMedia says when the device asked for by id is not there:
+// unplugged since it was picked, or an id this browser no longer knows.
+// Anything else (a denied permission, a device another program holds) is
+// the caller's to report.
+const MISSING_DEVICE = new Set(["OverconstrainedError", "NotFoundError"]);
+
+type Capture = (constraints: MediaStreamConstraints) => Promise<MediaStream>;
+
+// The microphone the player picked, asked for as `exact` (issue 1258). An
+// `ideal` device id is only a preference, and Chrome keeps its own default
+// over it, so a player whose browser default was a silent virtual mic
+// dictated silence whichever headset they picked. A picked device that is
+// gone opens the default instead of failing; `picked` says which one
+// opened. With no saved id the default is asked for directly.
+export async function openMic(
+  deviceId: string,
+  audio: MediaTrackConstraints = {},
+  capture: Capture = (constraints) => navigator.mediaDevices.getUserMedia(constraints),
+): Promise<{ stream: MediaStream; picked: boolean }> {
+  if (deviceId) {
+    try {
+      const stream = await capture({ audio: { ...audio, deviceId: { exact: deviceId } } });
+      return { stream, picked: true };
+    } catch (cause) {
+      if (!MISSING_DEVICE.has((cause as { name?: unknown } | null)?.name as string)) {
+        throw cause;
+      }
+    }
+  }
+  const stream = await capture({ audio: Object.keys(audio).length ? audio : true });
+  return { stream, picked: false };
 }
 
 // ---------- microphone level ----------

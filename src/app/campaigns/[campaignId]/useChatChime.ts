@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { registerOutputContext } from "@/lib/audio-devices";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref } from "@/lib/audio-prefs";
 
 // Chimes when the private-chat unread total (player side chats plus DM
@@ -35,7 +36,9 @@ let chimeContext: AudioContext | null = null;
 function playChime() {
   try {
     if (!chimeContext) {
-      chimeContext = new AudioContext();
+      // Through the output picked in the device settings, like the rest of
+      // the table's sound.
+      chimeContext = registerOutputContext(new AudioContext());
     }
     const ctx = chimeContext;
     if (ctx.state === "suspended") {
