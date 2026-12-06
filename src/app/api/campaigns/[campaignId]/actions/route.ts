@@ -634,6 +634,7 @@ export async function POST(
     // that reads the card later gives it back once the fight has moved past
     // it (issue 931, direct-card-logic.ts cardStillDue).
     intent: intent ? { ...intent, declared: cardMoment(campaignId) } : intent,
+    speechOnly: kind === "say",
   });
   publishWithSeq(campaignId, seq, "message_added", { message });
 
