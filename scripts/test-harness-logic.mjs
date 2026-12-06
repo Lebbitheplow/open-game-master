@@ -48,6 +48,7 @@ const {
   opencodeVariant,
   opencodeVersion,
   opencodeDefaultModel,
+  listOpencodeModels,
   adminOpencodeConfig,
   staleOdmSessions,
   readOpencodeEvent,
@@ -1196,6 +1197,29 @@ test("discovery looks where the installers put programs, not only on PATH", () =
   // Codex's own Windows installer (install.ps1) puts the binary here.
   const win = knownInstallDirs("C:\\Users\\dm", "win32");
   assert.ok(win.some((entry) => entry.endsWith("Programs\\OpenAI\\Codex\\bin")), "Codex's Windows install dir");
+});
+
+async function testAsync(name, fn) {
+  await fn();
+  passed += 1;
+  console.log(`ok: ${name}`);
+}
+
+await testAsync("opencode's models are read once its providers have loaded, which it lists one after another", async () => {
+  // opencode 2.4.5 lists none at first, then one provider, then the rest
+  // with its own service's.
+  const commandCode = { id: "glm-5.3-flash", providerID: "commandcode", variants: [], limit: { context: 200000 } };
+  const answers = [[], [commandCode], [commandCode, ...OPENCODE_MODELS]];
+  const asked = [];
+  const api = async (method, route) => {
+    asked.push(`${method} ${route}`);
+    return { data: answers.shift() ?? [] };
+  };
+  assert.deepEqual(await listOpencodeModels(api), [commandCode, ...OPENCODE_MODELS], "a signed-in opencode is not read as signed out");
+  assert.deepEqual(asked, ["GET /api/model", "GET /api/model", "GET /api/model"]);
+  // One whose own provider never shows is taken as it last stood.
+  assert.deepEqual(await listOpencodeModels(async () => ({ data: [commandCode] }), 400), [commandCode]);
+  assert.deepEqual(await listOpencodeModels(async () => ({ data: [] }), 400), []);
 });
 
 removeTempDir(dir);
