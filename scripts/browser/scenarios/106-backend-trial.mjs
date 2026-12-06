@@ -158,6 +158,11 @@ export default {
         await eventually(() => wizard.getByRole("alert").locator("visible=true").count(), { timeoutMs: 60_000, label: "the test says the storyteller did not answer" });
         check(requests === 1, "the button used the existing backend probe once");
         check(await offline.isVisible(), "a failed test leaves the warning up");
+        // The probe route answers 502 for a storyteller it could not reach:
+        // the refusal this step asked for, not a fault behind the scenes.
+        const refused = t.fails.indexOf("status 502 /api/admin/backend-probe");
+        check(refused >= 0, "the failed test answered as a backend that is down does");
+        t.fails.splice(refused, 1);
         await t.shot("campaign-preflight-down");
 
         // The admin brings the storyteller back and tests again in place.
