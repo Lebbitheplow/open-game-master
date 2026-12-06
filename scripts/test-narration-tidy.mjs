@@ -9,6 +9,7 @@ import {
   createOrphanCloserFilter,
   repeatedClosing,
   repeatedSpeech,
+  repeatsEarlierNarration,
   repeatsNarration,
   speechVarietyNote,
   tableNarrationParts,
@@ -315,6 +316,37 @@ check("a reply that is an earlier passage with a word or two changed is a repeat
   assert.deepEqual(withoutEarlierPassages([pasted], [book]), ["Bran knotet das Seil an den Haken und lässt sich langsam in den dunklen Schacht hinab."]);
   const other = "Das Seil ist alt, aber fest geknotet. Jemand hat es an einen Haken über dem Brunnenschacht gebunden.";
   assert.equal(repeatsNarration(other, book), false);
+});
+
+// Issue 1265: Qwen3.6-35B searched an inn for a counter-phrase. The table
+// watched a whole reply stream, then read only the inscription it found and
+// "The Mark of Ash.": the rest was paragraphs of two earlier passages, which
+// the repeat check, reading one passage at a time, never called a repeat.
+check("a reply that is mostly paste, from one passage or from several, is a repeat and is never cut down to its new line (issue 1265)", () => {
+  const study =
+    "They are old, older than the inn, older than the village. The script is High Elvish, a language of warding and binding, and its roots are familiar to you.\n\nYou recognize the syntax of the binding, but the specific invocation is foreign to you. The magic is tuned to something that rejects your very nature.\n\nWhat do you do?";
+  const ward =
+    "The ward hums, pushing back against the darkness inside you. You can feel the weight of it, the promise of safety for anyone else who crosses this threshold.\n\nYou stand in the rain, the scimitar heavy on your back, the bandages soaked through. The door waits, and the last of the Seven is somewhere in these ruins.";
+  const reply = [
+    "They are old, older than the inn, older than the village. The script is High Elvish, a language of warding and binding, and its roots are familiar to you.",
+    "The ward hums, pushing back against the darkness inside you. You can feel the weight of it, the promise of safety for anyone else who crosses this threshold.",
+    '*"By the Seal of the Seven, this place is hallowed."*',
+    "The Mark of Ash.",
+    "You stand in the rain, the scimitar heavy on your back, the bandages soaked through. The door waits, and the last of the Seven is somewhere in these ruins.",
+  ].join("\n\n");
+  assert.equal(repeatsNarration(reply, study), false, "against the study alone, the ward's paragraphs are new");
+  assert.equal(repeatsNarration(reply, ward), false, "against the ward alone, the study's paragraph is new");
+  assert.equal(repeatsEarlierNarration(reply, [ward, study]), true, "read together, as the cut reads them, it is all paste");
+  assert.deepEqual(withoutEarlierPassages([reply], [ward, study]), [reply], "the table reads what streamed, not two lines");
+  // From one passage too: four in five of the words pasted.
+  const onePassage = `${study.split("\n\n").slice(0, 2).join("\n\n")}\n\nThe Mark of Ash.`;
+  assert.equal(repeatsNarration(onePassage, study), true);
+  // A new paragraph of its own over the paste is not one: only the paste goes.
+  const told = `You run your fingers along the lintel and find a second line of runes, scorched and half hidden under the soot.\n\n${reply}`;
+  assert.equal(repeatsEarlierNarration(told, [ward, study]), false);
+  assert.deepEqual(withoutEarlierPassages([told], [ward, study]), [
+    'You run your fingers along the lintel and find a second line of runes, scorched and half hidden under the soot.\n\n*"By the Seal of the Seven, this place is hallowed."*\n\nThe Mark of Ash.',
+  ]);
 });
 
 check("a closing question in German or French quotation marks is read as one, so the same closing line is noticed at those tables too", () => {
