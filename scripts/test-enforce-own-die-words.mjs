@@ -675,7 +675,7 @@ await test("Sleep (aoe_damage): the pool is \"Sleep: hit points it can affect\",
     turn: out.turnId,
     french: "Sommeil : points de vie affectés",
     spanish: "Sleep: puntos de golpe afectados",
-    german: "Sleep: betroffene Trefferpunkte",
+    german: "Schlaf: betroffene Trefferpunkte",
   });
   assert.equal(pool.expression, "5d8");
 });
@@ -725,7 +725,7 @@ await test("Slow on a caster (use_spell_slot by a slowed wizard): the d20 is \"S
     turn: turns[0],
     french: "Lenteur : Merle lance Armure du mage (11 ou plus : le sort attend son prochain tour)",
     spanish: "Slow: Merle lanza Mage Armor (11 o más: el conjuro espera a su próximo turno)",
-    german: "Slow: Merle wirkt Mage Armor (11 oder mehr: der Zauber wartet bis zum nächsten Zug)",
+    german: "Slow: Merle wirkt Magierrüstung (11 oder mehr: der Zauber wartet bis zum nächsten Zug)",
   });
 });
 
