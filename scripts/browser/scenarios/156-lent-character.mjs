@@ -56,7 +56,12 @@ export default {
     check(/Pick another player to play Dunmore while their own player is away\./.test((await picker.textContent()) ?? ""), "the hint says what the picker is for");
     // A finger-sized target on a phone, the kit's own size.
     if (viewport === "phone") {
-      const heights = await pills.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+      // Measured once the choices have settled: they arrive one after the
+      // other, growing into place, and a slow runner read them part grown
+      // (41, 28 and 24 px).
+      const measured = () => pills.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+      await eventually(async () => (await measured()).every((height) => height >= 40), { label: "the choices settled at their size" }).catch(() => undefined);
+      const heights = await measured();
       check(heights.every((height) => height >= 40), `each choice is at least 40px tall on a phone: ${heights.join(", ")}`);
       const box = await picker.evaluate((element) => element.getBoundingClientRect().right);
       check(box <= (await page.evaluate(() => window.innerWidth)), "the picker fits a phone");

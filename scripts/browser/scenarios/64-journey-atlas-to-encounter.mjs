@@ -143,7 +143,11 @@ export default {
       await page.keyboard.press("Enter");
       const surface = page.locator(`${root}[data-testid="atlas-surface"]`).locator("visible=true").first();
       await eventually(() => surface.locator("img").count(), { timeoutMs: 20_000, label: "the new map with its picture" });
-      const atlas = (await readDoc(shopId)).maps.find((entry) => entry.name === mapName);
+      // The Atlas draws the new map before its save has landed, so the
+      // server's copy is read until it holds it: on a slow runner the first
+      // read came back without the map.
+      let atlas;
+      await eventually(async () => Boolean((atlas = (await readDoc(shopId)).maps.find((entry) => entry.name === mapName))?.image), { timeoutMs: 20_000, label: "the new map saved with its picture" });
       check(atlas && /^\/(api\/)?uploads?\//.test(atlas.image), `the map holds the uploaded picture: ${atlas?.image}`);
       check((await storedSrc(surface.locator("img"))) === atlas.image, "the Atlas draws that picture");
 
