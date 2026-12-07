@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
@@ -122,14 +123,14 @@ function insideTry(lines, index) {
 }
 
 await test("no file in src/ reads or writes storage outside a try, except through the guarded helper", () => {
-  const src = new URL("../src/", import.meta.url).pathname;
+  const src = fileURLToPath(new URL("../src/", import.meta.url));
   const bare = [];
   let uses = 0;
   for (const entry of fs.readdirSync(src, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !/\.tsx?$/.test(entry.name)) continue;
     const file = path.join(entry.parentPath, entry.name);
     const relative = path.relative(src, file).split(path.sep).join("/");
-    const lines = fs.readFileSync(file, "utf8").split("\n");
+    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
     lines.forEach((line, index) => {
       // A comment may name storage; code may not, outside a try.
       if (/^\s*(?:\/\/|\*|\/\*|\{\/\*)/.test(line) || !/\b(?:local|session)Storage\b/.test(line)) return;
