@@ -19,7 +19,10 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak (the ford's five turns, the
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|questions|rests|refusals
+//            (questions, rests and refusals measure how often a model spends on
+//            a line that only asks, tells a rest or a journey with no call, and
+//            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
 //            town's eight: arrival, an NPC, persuasion, a purchase, stealth, a
 //            fight, attacks; the skirmish's nine, a fight over several rounds;
 //            the split's five, a party that splits up, acts in two places
@@ -39,6 +42,7 @@ import { register } from "node:module";
 import { parseArgs } from "node:util";
 import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 import { figuresIn } from "./lib/narration-figures.mjs";
+import { QUESTIONS, RESTS, REFUSALS, callsIn, measuredParty, setTable, stateChanges, systemNotesIn, tableState } from "./lib/smoke-measure.mjs";
 
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
@@ -114,13 +118,13 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, updateStorySettings, allocateSeq } =
   await import("../src/lib/db/campaigns.ts");
-const { createSheet, getSheetById, listSheets } = await import("../src/lib/db/sheets.ts");
+const { createSheet, getSheetById, listSheets, patchSheet } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { startDmTurn, resumeDmTurn, MAX_MODEL_CALLS } = await import("../src/lib/dm/turn.ts");
 const { runStorySetup } = await import("../src/lib/dm/setup.ts");
 const { generateStoryArc } = await import("../src/lib/dm/arc.ts");
-const { listOpenPendingRolls, resolvePendingRoll, listPendingForTurn, getLatestDmTurnId, getDmTurn } =
+const { listOpenPendingRolls, resolvePendingRoll, listPendingForTurn, getLatestDmTurnId, getDmTurn, listRecentDmTurns } =
   await import("../src/lib/db/dm-turns.ts");
 const { insertRoll, listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { rollExpression } = await import("../src/lib/dice.ts");
@@ -129,7 +133,10 @@ const { listQuests } = await import("../src/lib/db/quests.ts");
 const { listActiveFacts } = await import("../src/lib/db/facts.ts");
 const { listNpcs } = await import("../src/lib/db/npcs.ts");
 const { getParty } = await import("../src/lib/db/party.ts");
-const { getCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { getCurrentLocation, insertKnownLocation } = await import("../src/lib/db/locations.ts");
+const { getClock } = await import("../src/lib/db/clock.ts");
+const { findShopByName, updateShop } = await import("../src/lib/db/shops.ts");
+const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
 const { tableWaitTurnStarted } = await import("../src/lib/dm/table-wait.ts");
 const { EMPTY_TURN_LINE, RESOLVED_TURN_LINE } = await import("../src/lib/dm/empty-turn.ts");
@@ -527,7 +534,20 @@ const SNEAK = [
   },
 ];
 
+// The three measured scenarios share a table (scripts/lib/smoke-measure.mjs):
+// `party` seats its own sheets and `prepare` sets the place once the story
+// is set up, so each line meets the state it asks about.
+const MEASURED = {
+  title: "The Crossroads Inn",
+  description: "Two travellers, hurt on the road, stop at an inn where two roads meet, half a day short of the village of Millbrook.",
+  theme: "low fantasy, a roadside inn in the morning",
+  prepare: setTable,
+};
 const SCENARIOS = {
+  questions: { ...MEASURED, party: () => measuredParty(), turns: QUESTIONS },
+  rests: { ...MEASURED, party: () => measuredParty(), turns: RESTS },
+  // A purse that cannot buy the plate, and no potion to drink.
+  refusals: { ...MEASURED, party: () => measuredParty({ gold: 5, equipment: [{ name: "Battleaxe", qty: 1 }, { name: "Chain Shirt", qty: 1 }] }), turns: REFUSALS },
   sneak: {
     title: "The Fogbound Camp",
     description: "A bandit leader named Kethan holds a camp in a foggy pine forest, and the party means to reach him.",
@@ -665,9 +685,32 @@ async function playRun(runNumber) {
   const resolvedModel = PROVIDER === "custom" ? settings.customModel : settings.localTextModel;
   assert.equal(resolvedModel, args.model, `the campaign runs ${resolvedModel}, not ${args.model}`);
   setCampaignStatus(campaign.id, "active");
-  const players = {
-    avery: { user: lead, sheet: createSheet(campaign.id, lead.id, 3, sheet("Avery", "rogue", { str: 10, dex: 17, con: 13, int: 12, wis: 12, cha: 11 })) },
-    bram: { user: other, sheet: createSheet(campaign.id, other.id, 3, sheet("Bram", "fighter", { str: 16, dex: 12, con: 15, int: 9, wis: 11, cha: 10 })) },
+  // A scenario's own party, the lead playing its first sheet, or the two the
+  // story scenarios share.
+  const seated = SCENARIO.party ? Object.entries(SCENARIO.party()) : null;
+  const players = seated
+    ? Object.fromEntries(seated.map(([key, input], index) => [key, { user: index ? other : lead, sheet: createSheet(campaign.id, (index ? other : lead).id, 3, input) }]))
+    : {
+        avery: { user: lead, sheet: createSheet(campaign.id, lead.id, 3, sheet("Avery", "rogue", { str: 10, dex: 17, con: 13, int: 12, wis: 12, cha: 11 })) },
+        bram: { user: other, sheet: createSheet(campaign.id, other.id, 3, sheet("Bram", "fighter", { str: 16, dex: 12, con: 15, int: 9, wis: 11, cha: 10 })) },
+      };
+  // The table as a measured scenario reads and sets it.
+  const table = {
+    campaignId: campaign.id,
+    players,
+    engine: (name, args) => invokeEngine(getCampaignById(campaign.id), { kind: "human", userId: lead.id }, { name, args }),
+    patch: (id, patch) => patchSheet(id, patch),
+    sheet: (id) => getSheetById(id),
+    clock: () => getClock(campaign.id).instant,
+    place: () => getCurrentLocation(campaign.id)?.name ?? "",
+    fight: () => Boolean(getActiveEncounter(campaign.id)),
+    knownPlace: (place) => insertKnownLocation({ campaignId: campaign.id, ...place }),
+    // A shop's shelf as a scenario writes it, in place of what the pack dealt.
+    stock: (name, lines) => {
+      const shop = findShopByName(campaign.id, name);
+      assert.ok(shop, `no shop called ${name} was opened`);
+      updateShop(shop.id, { stock: lines, preparedStock: lines });
+    },
   };
 
   captured = [];
@@ -676,6 +719,11 @@ async function playRun(runNumber) {
   await generateStoryArc(campaign.id);
   const setupSeconds = Math.round((Date.now() - setupStarted) / 1000);
   const arc = getCampaignById(campaign.id).storyArc;
+  if (SCENARIO.prepare) {
+    for (const step of await SCENARIO.prepare(table)) {
+      assert.ok(step.out?.ok !== false, `setting the table: ${step.name} was refused: ${JSON.stringify(step.out).slice(0, 300)}`);
+    }
+  }
 
   const turns = [];
   for (const script of TURNS.slice(0, MAX_TURNS)) {
@@ -683,6 +731,7 @@ async function playRun(runNumber) {
     for (const passage of script.told ?? []) {
       insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: "dm", content: passage, speech: [] });
     }
+    if (script.before) await script.before(table);
     const player = speakerFor(script, players, campaign.id);
     // Lines other players send in the same beat, ahead of this one.
     for (const extra of script.also ?? []) {
@@ -700,6 +749,8 @@ async function playRun(runNumber) {
       ...(script.intent ? { intent: script.intent(campaign.id) ?? undefined } : {}),
     });
     captured = [];
+    const stateBefore = tableState(table);
+    const turnsBefore = new Set(listRecentDmTurns(campaign.id, 40).map((entry) => entry.id));
     const rollsBefore = listRecentRolls(campaign.id, 500).length;
     const started = Date.now();
     let thrown = null;
@@ -733,6 +784,10 @@ async function playRun(runNumber) {
         if (call?.function?.name) toolNames.add(call.function.name);
       }
     }
+    // Every turn the beat ran, not only its last: what each call was sent and
+    // answered, and what the sheets, the clock and the place show for it.
+    const conversations = listRecentDmTurns(campaign.id, 40).filter((entry) => !turnsBefore.has(entry.id)).map((entry) => entry.conversation ?? []);
+    const toolCalls = callsIn(conversations);
     const empty = !halted && isEmptyTurn(narration);
     const turn = {
       label: script.label,
@@ -770,7 +825,14 @@ async function playRun(runNumber) {
       // told after the player's is where the report's "rolls a 19" stood.
       figures: empty ? [] : figuresIn(dm.map((message) => String(message.content).replace(ROLL_MARKER, "")).join("\n\n")),
       narration,
-      callLog: calls.map((call) => ({ index: call.index, content: String(call.content).slice(0, 300), tools: call.tools })),
+      line: script.text,
+      speaker: player.sheet.name,
+      toolCalls,
+      refused: toolCalls.filter((call) => call.error).length,
+      resent: toolCalls.filter((call) => call.resent).length,
+      changed: stateChanges(stateBefore, tableState(table)),
+      systemNotes: systemNotesIn(conversations),
+      callLog: calls.map((call) => ({ index: call.index, content: String(call.content).slice(0, 1200), tools: call.tools })),
     };
     turn.error = thrown ?? (halted ? halted.content.slice(DM_HALTED_PREFIX.length) : null);
     turn.softFail = turn.error
@@ -791,6 +853,12 @@ async function playRun(runNumber) {
     say(`  run ${runNumber} ${turn.label.padEnd(10)} ${String(seconds).padStart(4)}s ${turn.calls} calls  tools: ${turn.tools.join(", ") || "(none)"}${flags.length ? `  [${flags.join("; ")}]` : ""}`);
     for (const check of turn.checks) {
       say(`      ${check}`);
+    }
+    if (SCENARIO.prepare) {
+      say(`      changed: ${turn.changed.join("; ") || "(nothing)"}`);
+      for (const call of turn.toolCalls.filter((entry) => entry.error)) {
+        say(`      refused${call.resent ? " (sent again unchanged)" : ""}: ${call.name} ${call.args.slice(0, 120)} -> ${call.error.slice(0, 160)}`);
+      }
     }
     if (turn.away.length) {
       say(`      scene at ${turn.place || "(no place)"}; elsewhere: ${turn.away.join("; ")}; ${turn.passages} passage(s)`);
