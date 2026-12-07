@@ -14,7 +14,7 @@ import { READER_PROMPT_START } from "./lib/claims-reader.mjs";
 const { test, finish } = suite("test-claims");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 
-const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
+const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
   "../src/lib/dm/claims-logic.ts"
 );
 const { askedThisTurn, leveledSpellNames, readClaims, ruledFor } = await import("../src/lib/dm/claims.ts");
@@ -118,6 +118,23 @@ await test("English words that name the end only to keep the turn or ask about i
   for (const said of ["I Dash.", "I attack the goblin.", "Then I end my turn.", "Don't end it yet.\n\nOkay, I end my turn."]) {
     assert.equal(englishKeepsTurn(said), false, said);
   }
+});
+
+// Audit 2026-12-06, C11: the name stood between two \b, which is no edge
+// beside a letter outside ASCII, so "It's Émile's turn" handed Émile's turn
+// on; and "goes first" was not "go first".
+await test("Words that tell the acting character the turn is theirs hand nothing on whatever letters the name opens or ends on, and \"goes first\" is read as \"go first\" is (issues 1099 and 1101).", () => {
+  for (const name of ["Jason", "Zoë", "Émile", "Åsa", "Örjan", "Íñigo", "Björn", "Ibáñez", "O'Brien", "Ægir"]) {
+    for (const quote of [`It's ${name}'s turn now.`, `${name} is up.`, `${name}, you're up.`, `${name} goes first.`, `${name} acts first.`, `${name}’s turn. What do you do?`]) {
+      assert.equal(englishOwnTurn(quote, name), true, quote);
+    }
+    for (const quote of [`That ends ${name}'s turn.`, `${name}'s turn is done.`, "It is now Bram's turn.", "The goblins act next.", `${name}son goes first.`, `Mc${name} is up.`]) {
+      assert.equal(englishOwnTurn(quote, name), false, quote);
+    }
+  }
+  assert.equal(englishOwnTurn("You go first.", "Émile"), true);
+  assert.equal(englishOwnTurn("It’s O’Brien’s turn now.", "O'Brien"), true, "the name set with the other apostrophe");
+  assert.equal(englishOwnTurn("It is your turn.", ""), true, "with no name to read");
 });
 
 await test("A turn handed on in a question ends nothing, at a table in any language; a statement beside a question still hands it on (issue 761).", () => {

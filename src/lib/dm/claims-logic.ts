@@ -11,11 +11,12 @@ import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import type { Speaker } from "./speech.ts";
 import { QUOTE, quotedText, speakerMatchers } from "./speech-prose.ts";
-import { textKey, words } from "../language/text-logic.ts";
+import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
+import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
 
@@ -258,10 +259,23 @@ export function englishKeepsTurn(text: string): boolean {
 // turn coming to them. Words in another language stay the reader's.
 const OWN_TURN_ENDS = /\b(?:end(?:s|ed|ing)?|over|done|finish(?:ed|es)?|pass(?:es|ed)?|spent|up next)\b/i;
 
+// The name is read at a word's edge by Unicode, in either form and with
+// either apostrophe (text-logic.ts namesPattern): between two \b, which take
+// "É", "Å" or "ñ" for a gap, "It's Émile's turn" was no such line and handed
+// Émile's turn on. "Goes first" and "acts first" are "go first" and "act
+// first" said of the character by name (audit 2026-12-06, C11).
+const EDGE = { before: `(?<![${WORD_CHAR}])`, after: `(?![${WORD_CHAR}])` };
+
 export function englishOwnTurn(quote: string, name: string): boolean {
-  const who = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const named = who ? `|${who}(?:['’]s)?` : "";
-  const own = new RegExp(`\\b(?:your${who ? `|${who}['’]s` : ""})\\s+(?:\\w+\\s+)?turn\\b|\\b(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up\\b|\\b(?:you${named})\\s+(?:go|act)\\s+first\\b`, "i");
+  const who = name.trim() ? namesPattern([name.trim()], "u").source : "";
+  const own = new RegExp(
+    [
+      `${EDGE.before}(?:your${who ? `|${who}['’]s` : ""})\\s+(?:[${WORD_CHAR}]+\\s+)?turn${EDGE.after}`,
+      `${EDGE.before}(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up${EDGE.after}`,
+      `${EDGE.before}(?:you${who ? `|${who}(?:['’]s)?` : ""})\\s+(?:go(?:es)?|acts?)\\s+first${EDGE.after}`,
+    ].join("|"),
+    "iu",
+  );
   const clauses = quote.split(/[.!?;\n]+/).filter((clause) => own.test(clause));
   return clauses.length > 0 && clauses.every((clause) => !OWN_TURN_ENDS.test(clause));
 }
@@ -641,46 +655,17 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // cutting «Tienila tu.» or “Keep it.” no longer leaves a lone » or ” on the
 // page, and cutting the sentence after a quote no longer takes its closing
 // mark with it. A cut sentence that opens or closes a speech whose other
-// sentences stay leaves its mark behind for them.
+// sentences stay leaves its mark behind for them (quote-logic.ts
+// speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
 const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:"|[ \t\u00a0\u202f]?[”»])?/g;
-
-// +1 when the sentence opens a speech it does not close, -1 when it closes
-// one an earlier sentence opened, 0 otherwise. A straight quote cannot say
-// which it is, so an odd one at the sentence's end closes and any other opens.
-function speechBalance(sentence: string): number {
-  const curly = count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
-  if (curly) {
-    return Math.sign(curly);
-  }
-  if (count(sentence, /"/g) % 2) {
-    return /"\s*$/.test(sentence) ? -1 : 1;
-  }
-  return 0;
-}
-
-// What a cut sentence leaves of the speech marks it held: the opening mark
-// (with the sentence's leading space and a French no-break space after it)
-// or the closing one (with the no-break space before it).
-function speechMarkLeft(sentence: string): { open?: string; close?: string } {
-  const balance = speechBalance(sentence);
-  if (balance > 0) {
-    const mark = /([«“"])([\u00a0\u202f]?)/.exec(sentence);
-    return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
-  }
-  if (balance < 0) {
-    const mark = /([\u00a0\u202f]?)([»”"])[^»”"]*$/.exec(sentence);
-    return mark ? { close: `${mark[1]}${mark[2]}` } : {};
-  }
-  return {};
-}
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {
     return text;
   }
   // Where each cut sentence starts, where it ends, and the speech mark it
-  // leaves for the sentences of its speech that stay.
-  const removals = new Map<number, { end: number; open?: string; close?: string }>();
+  // leaves for the sentences of its speech that stay (quote-logic.ts).
+  const removals = new Map<number, SentenceCut>();
   const sentences = [...text.matchAll(CUT_SENTENCE)];
   const cut = (quote: string) => {
     const sentence = sentences.find((match) => squash(match[0]).includes(quote));
@@ -711,38 +696,7 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
       }
     }
   }
-  let cleaned = "";
-  let cursor = 0;
-  // Where a kept opening mark starts in `cleaned`, while nothing but space
-  // has followed it: a closing mark left next to it means the whole speech
-  // went, and both marks go.
-  let openAt = -1;
-  for (const [start, removal] of [...removals].sort((a, b) => a[0] - b[0])) {
-    let kept = text.slice(cursor, start);
-    if (openAt >= 0) {
-      kept = kept.replace(/^[ \t]+/, "");
-    }
-    cleaned += kept;
-    if (kept.trim()) {
-      openAt = -1;
-    }
-    if (removal.close !== undefined) {
-      if (openAt >= 0) {
-        cleaned = cleaned.slice(0, openAt);
-        openAt = -1;
-      } else {
-        cleaned += removal.close;
-      }
-    }
-    if (removal.open !== undefined) {
-      openAt = cleaned.length;
-      cleaned += removal.open;
-    }
-    cursor = removal.end;
-  }
-  const rest = text.slice(cursor);
-  cleaned += openAt >= 0 ? rest.replace(/^[ \t]+/, "") : rest;
-  return cleaned
+  return withoutCutSentences(text, removals)
     .replace(/(^|\s)\*\*(\s|$)/g, "$1$2")
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")

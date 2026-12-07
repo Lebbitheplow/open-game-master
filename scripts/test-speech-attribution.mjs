@@ -259,6 +259,37 @@ test("each language's quote pairs and comma tags find the speaker", () => {
   assert.deepEqual(other("Pike segna « sulla mappa. «Basta!» dice Marla.", cast), ["Marla: Basta!"], "a lone guillemet opens nothing");
 });
 
+// Audit 2026-12-06, C5: a German line opened on „ and closed with the
+// keyboard's straight quote was no speech anywhere: the two straight quotes
+// paired around the prose between them.
+test("a German line opened on „ and closed with a straight quote is a line, and a straight quote inside a properly closed one stays inside", () => {
+  const table = [cast[0], { kind: "npc", id: "n3", name: "Björn" }];
+  // Read as the same passage closed on “ is, line for line.
+  for (const text of [
+    'Marla nickt. „Gut", sagt sie. Björn lacht laut. „Dann los."',
+    '„Wer seid ihr?", fragt Marla. Björn tritt vor. „Freunde."',
+    'Marla flüstert: „Leise." Björn nickt.',
+    '„Wir reiten im Morgengrauen", sagt Marla.\n\n„Und die Pferde?", fragt Björn.',
+  ]) {
+    const typeset = text.replaceAll('"', "“");
+    assert.deepEqual(speech.attributeSpeech(text, table, { englishPronouns: false }).map((segment) => segment.text.replaceAll('"', "“")), speech.attributeSpeech(typeset, table, { englishPronouns: false }).map((segment) => segment.text), text);
+    assert.deepEqual(other(text, table), other(typeset, table), text);
+  }
+  assert.deepEqual(other('„Wer seid ihr?", fragt Marla. Björn tritt vor. „Freunde."', table), ["Marla: Wer seid ihr", "Björn: Freunde."]);
+  assert.deepEqual(other('„Wir reiten im Morgengrauen", sagt Marla.\n\n„Und die Pferde?", fragt Björn.', table), ["Marla: Wir reiten i", "Björn: Und die Pfer"]);
+  assert.deepEqual(other('„Gut", sagt Marla. "Na dann", sagt Björn.', table), ["Marla: Gut", "Björn: Na dann"], "beside a line in straight quotes");
+  assert.deepEqual(other('„Er sagte "niemals" und ging“, sagt Marla.', table), ['Marla: Er sagte "ni'], "a quotation inside a line closed on “ is the line's own");
+  assert.equal(speech.hasQuotedLine('Der Wirt nickt. „Gut."'), true);
+  assert.equal(speech.hasQuotedLine("Der Wirt nickt. „Gut."), false, "a line nobody closed");
+});
+
+// Audit 2026-12-06, C8.
+test("a speaker whose name the prose writes with another apostrophe or hyphen gets their line", () => {
+  for (const [stored, written] of [["O'Brien", "O’Brien"], ["O’Brien", "O'Brien"], ["Vel'koz the Seer", "Vel’koz"], ["Jean-Luc", "Jean‑Luc"]]) {
+    assert.deepEqual(other(`“Hold the gate,” says ${written}.`, [{ kind: "npc", id: "n9", name: stored }]), [`${stored}: Hold the gat`], `${stored} written ${written}`);
+  }
+});
+
 test("the subject before a line, the action after it and a colon lead-in, in any language", () => {
   assert.deepEqual(other("Marla alza lo sguardo. «Sei tornato.»", cast), ["Marla: Sei tornato."]);
   assert.deepEqual(other("«Non stanotte.» Marla aggrotta la fronte.", cast), ["Marla: Non stanotte"]);

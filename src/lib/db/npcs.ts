@@ -274,6 +274,15 @@ export function nearestNpcName(campaignId: string, name: string): string | null 
   return found?.match.needsConfirmation ? found.npc.name : null;
 }
 
+// The known NPC whose name is the one sent but for its accents or
+// apostrophes ("Emile" for the tracked "Émile": entity-logic.ts "folded").
+// set_npc and npc_reaction name them to the model before they register a
+// second person under that spelling.
+export function accentTwinName(campaignId: string, name: string): string | null {
+  const found = matchRoster(campaignId, name.trim());
+  return found?.match.tier === "folded" ? found.npc.name : null;
+}
+
 // Near-misses across the roster (one name inside another, or a typo away),
 // for the party lead to confirm or dismiss. Never applied automatically.
 export function suggestNpcMerges(

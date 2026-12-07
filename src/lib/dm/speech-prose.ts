@@ -12,19 +12,11 @@
 import type { Speaker } from "@/lib/dm/speech";
 import type { GenderMark } from "@/lib/gender";
 import { namesPattern, splitWords, textKey, words } from "@/lib/language/text-logic";
+import { QUOTE, QUOTE_OPEN, quotedText } from "@/lib/dm/quote-logic";
 
-// A quoted line, in any pair prose uses: “…”, "…", «…», „…“, »…«. Only a
-// matched pair is a line, so an apostrophe or a lone guillemet opens
-// nothing; never across a line break, so one unclosed quote cannot swallow
-// the paragraph after it.
-export const QUOTE = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„([^„“”\n]{2,600})[“”]|»([^»«\n]{2,600})«/g;
-export const QUOTE_OPEN = /[“"«„»]/;
-
-// The words inside a QUOTE match, without its marks or the spaces French
-// sets inside them (« Tenez »).
-export function quotedText(match: RegExpMatchArray): string {
-  return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
-}
+// A quoted line and the words inside it: quote-logic.ts, the one definition
+// of the pairs prose uses, for every module that reads a line through here.
+export { QUOTE, QUOTE_OPEN, quotedText };
 
 export function wordCount(text: string): number {
   return text.trim() ? text.trim().split(/\s+/).length : 0;
