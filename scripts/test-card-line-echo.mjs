@@ -82,6 +82,7 @@ const { unpaidCastPrompt } = await import("../src/lib/dm/slotless-cast-logic.ts"
 const { REPEATED_NARRATION_PROMPT, closingVarietyNote } = await import("../src/lib/dm/narration-tidy-logic.ts");
 const { RENARRATE_DIRECTIVE } = await import("../src/lib/dm/renarrate-logic.ts");
 const { buildPinnedMemoriesBlock } = await import("../src/lib/dm/pin-logic.ts");
+const { undoneLine } = await import("../src/lib/dm/refused-calls-logic.ts");
 
 // The draft as the table holds it: every piece the filter lets through, as
 // the reply arrives `size` characters at a time.
@@ -135,6 +136,7 @@ const SERVER_LINES = [
   intentCorrection(swing, HERO, "Kara"),
   unpaidCastPrompt({ caster: "Kara", casterId: HERO, spell: "Fire Bolt", quote: "flame leaps" }, "cast_at_enemy"),
   "[engine] pc_attack answered: the blow lands for 7.",
+  undoneLine([{ name: "use_resource", args: { characterId: HERO }, result: { error: "Kara has 0/1 Second Wind left.", refused: "rules" } }], [{ id: HERO, name: "Kara" }]),
 ];
 
 await test("Every other line of the server's a model copies back is cut as the card line is, with the ids it holds.", () => {

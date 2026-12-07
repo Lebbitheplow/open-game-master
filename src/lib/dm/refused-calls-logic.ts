@@ -46,3 +46,60 @@ export function sameCallAnswer(first: ToolError, there: { party: readonly Named[
   const who = "retry" in refusal ? `${list("The party", there.party)}${list("Enemies standing", there.enemies)}` : "";
   return { ...refusal, error: `${refusal.error} This is the same call as before and it gets the same answer: change the call, or narrate without it.${who}` };
 }
+
+type AnsweredCall = { name: string; args: Record<string, unknown>; result: Record<string, unknown> | null };
+
+// Whom a call acts for, to tell one character's refused call from another's.
+const SUBJECT_KEYS = ["characterId", "casterId", "healerId", "enemyId"] as const;
+const subjectOf = (args: Record<string, unknown>) => {
+  for (const key of SUBJECT_KEYS) {
+    if (typeof args[key] === "string" && args[key]) {
+      return args[key];
+    }
+  }
+  return "";
+};
+
+// The opening of the line below. tool-text.ts SYSTEM_OPENINGS holds the same
+// words, so a reply that copies the line back has it cut
+// (scripts/test-card-line-echo.mjs holds the two together).
+const UNDONE_OPENING = "Not done this turn";
+const UNDONE_MOST = 3;
+
+// What the turn's last call is told before it narrates with no tools: each
+// tool whose latest answer for a character was an error, with the reason.
+// The call before it read only the tool's error, and gpt-oss-20b told the
+// refused thing as done ("feels the pain ebb as his second wind carries him",
+// with no hit point gained: audit 2026-12-06, A3). Null when every refused
+// call was made good by a later one, which is nearly every turn, so the line
+// costs tokens only where something was left undone. A call that ran and was
+// then sent again and refused (a feature used, then asked for twice) did
+// happen, and is not listed.
+export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named[]): string | null {
+  const latest = new Map<string, { name: string; who: string; error: string | null }>();
+  const ran = new Set<string>();
+  for (const call of calls) {
+    if (!call.result) {
+      continue;
+    }
+    const who = subjectOf(call.args);
+    const error = typeof call.result.error === "string" ? call.result.error : null;
+    const key = callKey(call.name, JSON.stringify(call.args));
+    if (!error) {
+      ran.add(key);
+    }
+    latest.set(`${call.name} ${who}`, { name: call.name, who, error: error !== null && ran.has(key) ? null : error });
+  }
+  const undone = [...latest.values()].filter((entry) => entry.error !== null).slice(-UNDONE_MOST);
+  if (!undone.length) {
+    return null;
+  }
+  const told = undone.map((entry) => {
+    const name = known.find((record) => record.id === entry.who)?.name;
+    // The reason is the refusal's first sentence: the rest tells the model
+    // how to mend a call it can no longer make.
+    const reason = (/^.*?[.!?](?=\s|$)/.exec(entry.error ?? "")?.[0] ?? entry.error ?? "").slice(0, 200).replace(/[.!?]$/, "");
+    return `${entry.name}${name ? ` for ${name}` : ""} (${reason})`;
+  });
+  return `[System] ${UNDONE_OPENING} (the call was refused): ${told.join("; ")}. Do not narrate ${undone.length > 1 ? "any of these" : "it"} as done or as having any effect: narrate what did happen, and what stopped this if the table should know.`;
+}

@@ -114,6 +114,8 @@ export function withoutCardLines(text: string): string {
 const SYSTEM_OPENINGS = [
   "Direct instruction from the party lead",
   "Narrate this moment again",
+  // refused-calls-logic.ts undoneLine.
+  "Not done this turn",
   "That reply ",
   "The Game Master ran this stretch",
   "The newest table talk asks you",

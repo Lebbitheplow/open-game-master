@@ -8,7 +8,10 @@
 //     told it is the same call, and a mistake in the call is answered with
 //     who there is to name, by name and id;
 //   - a call that changed, or the same call after another call changed the
-//     game, runs.
+//     game, runs;
+//   - the turn's last call, which narrates with no tools, is told first what
+//     was refused and never made good, so it does not tell it as done. A turn
+//     that left nothing undone is sent no such line.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -17,7 +20,7 @@ import { TRAINED } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-refused-again");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
-const { callKey, sameCallAnswer } = await import("../src/lib/dm/refused-calls-logic.ts");
+const { callKey, sameCallAnswer, undoneLine } = await import("../src/lib/dm/refused-calls-logic.ts");
 
 const bram = world.addHero({
   name: "Bram",
@@ -63,6 +66,27 @@ await test("The answer to a call sent again keeps the first answer and its kind;
   assert.equal(listed.error.split("en-1").length, 2, listed.error);
 });
 
+await test("What the last call is told: each tool whose latest answer for a character was an error, by name and reason, and nothing once a later call made it good.", () => {
+  const known = [{ id: "pc-1", name: "Bram" }, { id: "pc-2", name: "Mira" }];
+  const refused = { error: "Bram has 0/1 Second Wind left; they cannot spend 1. The feature is not available; narrate accordingly.", refused: "rules" };
+  const wind = { name: "use_resource", args: { characterId: "pc-1", resource: "second_wind" } };
+  const line = undoneLine([{ ...wind, result: refused }], known);
+  assert.match(line, /^\[System\] Not done this turn/);
+  assert.ok(line.includes("use_resource for Bram (Bram has 0/1 Second Wind left; they cannot spend 1)"), line);
+  assert.ok(!line.includes("narrate accordingly"), `the rest of the refusal was carried along: ${line}`);
+  assert.equal(line.split("\n").length, 1, "the line is one line, so a copy of it is cut whole");
+  // Made good by a later call of the same tool for the same character.
+  const shove = (targetEnemyId) => ({ name: "take_action", args: { characterId: "pc-1", action: "shove", targetEnemyId } });
+  assert.equal(undoneLine([{ ...shove("goblin"), result: { error: "Unknown targetEnemyId.", retry: true } }, { ...shove("en-1"), result: { success: true } }], known), null);
+  // Another character's call of the same tool does not make it good.
+  const other = undoneLine([{ ...wind, result: refused }, { name: "use_resource", args: { characterId: "pc-2", resource: "channel_divinity" }, result: { ok: true } }], known);
+  assert.ok(other?.includes("use_resource for Bram"), String(other));
+  // Used, then asked for a second time and refused: it did happen.
+  assert.equal(undoneLine([{ ...wind, result: { healed: 9 } }, { ...wind, result: refused }], known), null);
+  // Nothing refused, and a call still waiting on dice: no line.
+  assert.equal(undoneLine([{ ...wind, result: { healed: 9 } }, { name: "request_roll", args: { characterId: "pc-1" }, result: null }], known), null);
+});
+
 // ---- the turn loop ----
 
 await test("Second Wind with no use left, sent three times: the second and third copies are answered as the same call, with the first refusal.", async () => {
@@ -80,6 +104,14 @@ await test("Second Wind with no use left, sent three times: the second and third
     assert.match(again.error, SAME);
   }
   assert.equal(second.error, third.error);
+  // The last call narrates with no tools: it is told what was not done.
+  const last = model.requests.at(-1);
+  assert.equal(last.tool_choice, "none");
+  const told = last.messages.at(-1);
+  assert.equal(told.role, "user", `the last call was sent nothing after the refusal: ${JSON.stringify(told).slice(0, 200)}`);
+  assert.match(told.content, /^\[System\] Not done this turn/);
+  assert.ok(told.content.includes("use_resource for Bram") && told.content.includes("0/1 Second Wind"), told.content);
+  assert.equal(last.messages.filter((message) => typeof message.content === "string" && message.content.startsWith("[System] Not done this turn")).length, 1);
 });
 
 await test("A purchase the purse cannot cover, sent again once the purse can: it runs, since another call changed the game in between.", async () => {
@@ -96,6 +128,10 @@ await test("A purchase the purse cannot cover, sent again once the purse can: it
   assert.equal(typeof first.error, "string", `the first purchase was not refused: ${JSON.stringify(first)}`);
   assert.equal(again.error, undefined, `the purchase did not run once the purse could cover it: ${JSON.stringify(again)}`);
   assert.ok(world.sheet(bram.id).equipment.some((line) => /shield/i.test(line.name)), "no shield on the sheet");
+  // The refused purchase was made good: the last call is told of nothing undone.
+  const last = model.requests.at(-1);
+  assert.equal(last.tool_choice, "none");
+  assert.ok(!last.messages.some((message) => typeof message.content === "string" && message.content.includes("Not done this turn")), "a purchase made good was told as not done");
 });
 
 await test("A shove that names no enemy of the fight, sent again unchanged: the copy is told it is the same call and who stands in the fight; the call corrected runs.", async () => {

@@ -160,7 +160,7 @@ import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { callKey, sameCallAnswer } from "@/lib/dm/refused-calls-logic";
+import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
@@ -2409,6 +2409,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const callTask = resolvesCard ? "card" : toolsClosed ? "turn_without_tools" : "turn";
     if (toolsClosed) {
       console.warn(`[dm-turn] call ${turn.callIndex}: no compact tool set leaves the reply room in this window; this call narrates without tools.`);
+    }
+    // The call that narrates with no tools is told first what the turn was
+    // refused and never made good, so it does not tell it as done
+    // (refused-calls-logic.ts undoneLine): once, and only on such a turn.
+    if (finalCall && !resolvesCard) {
+      const undone = undoneLine(turnCalls(turn.conversation, []), [...sheets, ...(encounterNow ? listEnemies(encounterNow.id).map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [])]);
+      if (undone && !turn.conversation.some((message) => message.role === "user" && message.content === undone)) {
+        turn.conversation.push({ role: "user", content: undone });
+      }
     }
     // Fresh reasoning-artifact filter per model call; each call is its own
     // stream. Withheld trailing text is flushed after the call completes.
