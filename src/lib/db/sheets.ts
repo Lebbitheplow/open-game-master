@@ -834,6 +834,14 @@ export function listSheets(campaignId: string): CharacterSheet[] {
   return rows.map(mapSheet);
 }
 
+// Each character's name by its id, one whose player has left included: who
+// a line of the transcript was written as, for the helper calls that read a
+// transcript (src/lib/dm/scene-logic.ts transcriptLine).
+export function sheetNamesById(campaignId: string): Map<string, string> {
+  const rows = getDatabase().prepare(`SELECT id, name FROM character_sheets WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; name: string }>;
+  return new Map(rows.map((row) => [row.id, row.name]));
+}
+
 // The characters kept for players who left the table: the Gone list, the
 // clean-up as a player goes, and what a rewind sweeps out of a restored
 // fight.

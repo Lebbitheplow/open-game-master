@@ -291,6 +291,7 @@ import {
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
+import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -4801,8 +4802,11 @@ export function handleLocationCall(
       !layoutDescription?.trim();
     // Somewhere unwritten, with the world simulation on, gets its people
     // before the model narrates it (docs/vtt-parity-implementation-plan.md
-    // 12.1). Anywhere already peopled is left as it was.
-    if (movedToNewLocation && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
+    // 12.1). Anywhere already peopled is left as it was, and so is a place
+    // whose kind holds no settlement: a dungeon, a forest, the open sea
+    // (src/lib/overworld/settlement.ts UNSETTLED_SCENES). The kind is the
+    // one this call sends, else the one the place already has.
+    if (movedToNewLocation && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && sceneHoldsSettlement(scene ?? location.ambience?.bed) && !placeIsWritten(campaign, location)) {
       const outcome = populateSettlement(campaign, location, {});
       if (!("error" in outcome)) {
         peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;

@@ -14,7 +14,7 @@ import { groupInitiatives, resolveEnemyRequests, type ResolvedEnemyRequest } fro
 import { arrivalsFor } from "@/lib/dm/foe-return";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
-import { allyField, stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
+import { allyField, foeStateAfterFight, stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
 import { MAX_COMBATANTS } from "@/lib/dm/party-budget";
 
 // Every tracked NPC following the party, on the board on its side. NPCs the
@@ -111,4 +111,22 @@ export function settlePartyNpcs(encounter: Encounter, enemies: readonly Encounte
     }
   }
   return changed;
+}
+
+// And a tracked NPC the fight killed on the other side is dead in their
+// record too (audit 2026-12-06, E8): the roster then says so for as long as
+// they are listed, where it went on calling them hostile and at their old
+// place. Nothing is returned for the GM: the killing blow's own result said
+// they were slain.
+export function settleFoeNpcs(encounter: Encounter, enemies: readonly EncounterEnemy[]): void {
+  for (const row of enemies) {
+    const npc = row.npcId && encounter.sides[row.id] !== "party" ? getNpcById(row.npcId) : null;
+    if (!npc) {
+      continue;
+    }
+    const next = foeStateAfterFight(npc.state, row);
+    if (next.condition !== npc.state.condition) {
+      setNpcState(npc.id, next);
+    }
+  }
 }
