@@ -466,6 +466,9 @@ export function markWatchAnswered(campaignId: string, tape: Array<[number, numbe
 }
 
 function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: Trial, park: HeldPark & { tapeAt: number }): ToolResult {
+  // A card keeps 200 characters of a sentence it is parked with; one whose
+  // fields make its words keeps the sentence they make, whole.
+  const said = { detail: park.detail.slice(0, 200), parts: park.parts };
   const held: HeldRollCall = {
     name: call.name,
     rawArguments: call.rawArguments,
@@ -483,7 +486,7 @@ function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: T
     characterId: park.sheet.id,
     kind: park.kind,
     // What the door said of the roll (src/lib/roll-words.ts saidOfCard).
-    ...saidOfCard(park),
+    ...saidOfCard(said),
     expression: park.expression,
     advantage: park.advantage,
     dc: park.dc,

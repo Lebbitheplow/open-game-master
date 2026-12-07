@@ -68,8 +68,10 @@
 // kept, or its sentence where it kept none that make words (a card dealt by
 // a release older than fields; a card that asks a question). The helper is
 // spread into what the door is handed, so nothing here reads a `detail`
-// there. Who may call it is listed (SAID_OF_CARD): a new caller would be a
-// new way round this guard.
+// there. Who may call it is listed (SAID_OF_CARD), and it is handed a name
+// and nothing written in place: a new caller would be a new way round this
+// guard. What that cannot see: the helper reached through an object
+// (`words["saidOfCard"]`), and what the name it is handed holds.
 //
 // In a moved file the scan is wider, since nothing there has a sentence to
 // write: any `detail` written into any object (so one spread into a door's
@@ -667,8 +669,14 @@ function saidOfCardIn(file, text) {
   let count = 0;
   const visit = (node) => {
     // Any use but its declaration and its import: a call, or the name
-    // handed on under another.
-    if (ts.isIdentifier(node) && node.text === "saidOfCard" && !ts.isFunctionDeclaration(node.parent) && !ts.isImportSpecifier(node.parent)) {
+    // handed on under another. An import under another name is a use, and
+    // so is a call handed anything but a name (an object written in place
+    // could say anything), which counts twice and so matches no listing.
+    const use = ts.isIdentifier(node) && node.text === "saidOfCard" && !ts.isFunctionDeclaration(node.parent);
+    if (use && (ts.isImportSpecifier(node.parent) ? node.parent.propertyName === node : true)) {
+      count += 1;
+    }
+    if (use && ts.isCallExpression(node.parent) && node.parent.expression === node && !(node.parent.arguments.length === 1 && ts.isIdentifier(node.parent.arguments[0]))) {
       count += 1;
     }
     ts.forEachChild(node, visit);

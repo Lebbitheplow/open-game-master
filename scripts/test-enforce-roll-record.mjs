@@ -1950,9 +1950,17 @@ await test("a roll card keeps what its roll is while it waits and hands it to th
     assert.deepEqual(card.parts, askedParts("skill_check", checkParts({ skill: "athletics" })), "the card does not keep what its roll is");
     const fromFields = landed(card);
     assert.deepEqual(fromFields.parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
-    // These fields say what a rule reads back and make no words, so the
-    // card's sentence is the roll's, with whose dice they were said in it.
-    assert.equal(fromFields.detail, `${card.detail} (physical)`, "a card whose fields make no words lost its sentence as it landed");
+    // These fields make the roll's words, so its sentence is built again
+    // from them as it lands: the card's, with whose dice they were.
+    assert.equal(fromFields.detail, `${card.detail} (physical)`, "a card that kept its fields landed a roll with another sentence than they make");
+    // A card whose fields say what a rule reads back and make no words, as
+    // a release between the two dealt them: its sentence is the roll's, and
+    // its fields stand beside it.
+    const between = await deal();
+    getDatabase().prepare("UPDATE pending_rolls SET parts_json = ? WHERE id = ?").run(JSON.stringify(checkParts({ skill: "athletics" })), between.id);
+    const beside = landed(listOpenPendingRolls(table.campaignId).find((pending) => pending.id === between.id));
+    assert.deepEqual(beside.parts, { ...checkParts({ skill: "athletics" }), physical: true }, "a card whose fields make no words lost them as it landed");
+    assert.equal(beside.detail, `${between.detail} (physical)`, "a card whose fields make no words lost its sentence as it landed");
     // A card dealt before cards kept their parts, landing now.
     const old = await deal();
     getDatabase().prepare("UPDATE pending_rolls SET parts_json = NULL WHERE id = ?").run(old.id);
