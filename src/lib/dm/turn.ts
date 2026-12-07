@@ -1,3 +1,4 @@
+import { withoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -4866,6 +4867,27 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     handleLocationCall(context.campaign, "move_party", JSON.stringify(owedMove), false, true);
   }
   clearParting(campaignId);
+
+  // Persist the arrival only once the map agrees. Check after both a normal
+  // move_party and the established parting settlement; neither is replaced
+  // by a guess about prose. A concurrent player's next move is not this turn.
+  const travelInput = playerLinesSinceDm(campaignId)
+    .findLast((line) => claimed === null || line.seq < claimed);
+  if (travelInput) {
+    const checkedArrival = withoutUnconfirmedArrival(
+      content,
+      travelInput.content,
+      getCurrentLocation(campaignId)?.name ?? null,
+      campaignLanguage(campaignId),
+    );
+    if (checkedArrival !== content) {
+      // The discarded continuation may have followed real roll cards. Keep
+      // those cards, but do not leak speech read from discarded paragraphs.
+      const missingCards = turn.rollIds.map((id) => `[roll:${id}]`).filter((card) => !checkedArrival.includes(card));
+      content = [checkedArrival, ...missingCards].join("\n\n");
+      spoken = spoken.filter(({ line }) => checkedArrival.includes(line));
+    }
+  }
 
   const ritualOutcomes = sharedRitualOutcomes(
     turnCalls(turn.conversation, []),

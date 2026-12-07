@@ -2385,7 +2385,7 @@
     "lib/jobs.ts#str-eq": [["key",1,"campaign status"]],
     "lib/language/language.ts#.normalize(": [["human",1,"the language helper"]],
     "lib/language/language.ts#toLowerCase": [["human",2,"the language helper"]],
-    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"]],
+    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"],["human",1,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
     "lib/language/text-logic.ts#Intl.Collator": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#RegExp i": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#[a-z]": [["human",1,"the shared helpers themselves"]],
@@ -4098,6 +4098,10 @@
         1,
         "placeholder variable interpolation in passthrough fallback in paperdoll-logic.ts"
       ]
-    ]
+    ],
+    "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#\\b": [["human",20,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#re-word": [["human",9,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#str-eq": [["key",3,"Bilingual explicit arrival checked against the committed map; no record resolved"]]
   }
 }
