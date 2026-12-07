@@ -3,6 +3,7 @@ import { checkParts, checkSaid, saidCheckParts, sheetTarget } from "@/lib/roll-p
 import { dungeonDelverNotices, hasDungeonDelver } from "@/lib/srd/feat-combat";
 import { CHECK_KEY_PROPERTIES, CHECK_SENSES, named, NONE } from "@/lib/dm/roll-about";
 import { CHECK_KEY_FIELDS } from "@/lib/dm/roll-args";
+import { normalizeSkill } from "@/lib/dm/arg-coerce";
 import { askedFields, unnamedTraitFields } from "@/lib/dm/roll-feature-riders";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -206,7 +207,9 @@ function resolveTargets(
 
 const groupCheckSchema = z.object({
   ...CHECK_KEY_FIELDS,
-  skill: z.string().optional(),
+  // "Wisdom (Perception)" is Perception, as request_roll reads it
+  // (arg-coerce.ts normalizeSkill): sent so, the group failed on totals of 0.
+  skill: z.preprocess(normalizeSkill, z.string().optional()),
   ability: z.enum(["str", "dex", "con", "int", "wis", "cha"]).optional(),
   characterIds: z.array(z.string()).optional(),
   difficulty: z.unknown().optional(),

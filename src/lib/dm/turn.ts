@@ -99,6 +99,7 @@ import { runWithShift } from "@/lib/dm/chronal-shift";
 import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
@@ -2124,18 +2125,18 @@ export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, l
 // Each tool's published fields, by name, for the argument door: what a
 // field's kind is does not change from table to table, so it is read from
 // the first catalogue that offers the tool and kept.
-const toolFieldsByName = new Map<string, Record<string, DoorField>>();
-function toolFields(campaign: Campaign, name: string): Record<string, DoorField> {
+const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
+function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
     const offered = [...(dmTurnToolCatalogue(campaign, true, false) as ToolDefLike[]), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
     for (const tool of offered) {
-      const properties = (tool.function.parameters as { properties?: Record<string, DoorField> } | undefined)?.properties;
+      const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {
-        toolFieldsByName.set(tool.function.name, properties);
+        toolFieldsByName.set(tool.function.name, { properties, required: required ?? [] });
       }
     }
   }
-  return toolFieldsByName.get(name) ?? {};
+  return toolFieldsByName.get(name) ?? { properties: {}, required: [] };
 }
 
 // The arguments of one GM tool call as every gate and handler reads them:
@@ -2150,10 +2151,16 @@ export function modelCallArguments(
   rawArguments: string,
   sheets: readonly CharacterSheet[],
 ): { rawArguments: string } | { refusal: ToolResult } {
+  // Whose own turn it is, for a call that left its required characterId out:
+  // nobody's of the party while the enemies before them still act
+  // (held-turn.ts ownTurnOf).
+  const fight = getActiveEncounter(campaign.id);
+  const actor = fight ? sheets.find((sheet) => ownTurnOf(fight, sheet.id)) : undefined;
   return doorArgs(rawArguments, {
-    properties: toolFields(campaign, name),
+    ...toolFields(campaign, name),
     sheets,
     alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args),
+    whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
   });
 }
 
