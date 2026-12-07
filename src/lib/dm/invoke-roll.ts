@@ -74,6 +74,7 @@ import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { rollPetCheck } from "@/lib/dm/pet-check-roll";
+import { rollAbility, rollSkill } from "@/lib/roll-parts";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -370,6 +371,9 @@ export function handleRequestRoll(
   if ("error" in resolved) {
     return toolError(resolved);
   }
+  // What the rules that answer this roll read of it before it is on record:
+  // its fields where it has them, as a stored roll is read.
+  const flight = { detail: resolved.detail, parts: "parts" in resolved ? (resolved.parts ?? null) : null };
   if ("autoFail" in resolved) {
     // Failed for the dark the roller stands in, with no light named for what
     // they look at: the model may know that place is lit.
@@ -475,7 +479,7 @@ export function handleRequestRoll(
     if (sheet && typeof args.dc === "number" && canWaitOnRoll(args.kind)) {
       outcome = takeFate(campaignId, purpose, sheet.name, outcome, args.dc)?.outcome ?? outcome;
       // Saving Face, Lucky Footwork, Inspired Ingenuity or Bountiful Luck (lineage-watch.ts).
-      outcome = takeLineage(campaignId, purpose, sheet.name, outcome, { dc: args.dc }, resolved.detail)?.outcome ?? outcome;
+      outcome = takeLineage(campaignId, purpose, sheet.name, outcome, { dc: args.dc }, args.kind === "saving_throw" ? rollAbility(flight) : null)?.outcome ?? outcome;
     }
     // The server threw it: the dice wait on the player when something they
     // hold could change the result, or a wizard beside them could make them
@@ -483,8 +487,8 @@ export function handleRequestRoll(
     const options = canWait && sheet && fresh
       // A luck point spent before the throw (luck: true) was this roll's one.
       ? [
-          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: reactionFreeFor(campaignId, fresh.id), check: { skill: args.kind === "skill_check" ? resolved.detail : null, tool: args.tool } }),
-          ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, detail: resolved.detail }),
+          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: reactionFreeFor(campaignId, fresh.id), check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } }),
+          ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, save: args.kind === "saving_throw" ? rollAbility(flight) : null }),
         ]
       : [];
     if (sheet && options.length) {

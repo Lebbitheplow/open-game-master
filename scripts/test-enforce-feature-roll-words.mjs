@@ -107,7 +107,6 @@ const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
 const { optionsForPending } = await import("../src/lib/dm/after-roll.ts");
 const { skipCurrentTurn } = await import("../src/lib/dm/encounter-tools.ts");
-const { saveAbilityIn } = await import("../src/lib/dm/lineage-after-roll-logic.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
@@ -1744,8 +1743,8 @@ await test("Lucky Footwork's reader and a feature's save that waits on its card 
   assert.deepEqual([card.kind, card.parkedFor, card.characterId, card.dc], ["saving_throw", "after_roll", aria.id, 15]);
   assert.equal(card.detail, "Aria: DEX save, Indomitable reroll");
   assert.deepEqual(card.parts, { used: byAbility("dex"), save: { say: "rerolled", from: feature("Indomitable"), who: asSheet(aria) }, worded: FEATURE_WORDS_VERSION });
-  // The reader reads the card's sentence, never its fields.
-  assert.equal(saveAbilityIn(card.detail), "dex");
+  // The rule reads the save's ability from the card's fields.
+  assert.equal(rollAbility(card), "dex");
   assert.ok(card.thrown.options.some((option) => option.id === "lucky_footwork"), "the card as thrown does not offer Lucky Footwork");
   assert.ok(optionsForPending(card, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), "the card read again does not offer Lucky Footwork");
 

@@ -54,6 +54,8 @@ import { propheticChoicesFor, spendPropheticState } from "@/lib/dm/mt-fb-runes";
 import { bountifulLuckChoicesFor, spendBountifulLuck } from "@/lib/dm/bountiful-luck";
 import { lineageChoicesFor, spendLineageAfterRoll } from "@/lib/dm/lineage-after-roll";
 import { isLineageAfterRoll } from "@/lib/dm/lineage-after-roll-logic";
+import type { Ability } from "@/lib/srd/authored-effects-types";
+import { rollAbility, rollSkill } from "@/lib/roll-parts";
 
 // Whether this character's rolls can wait on their player. A companion rolls
 // for the party, and a die whose mote bursts at the throw is left as it was. A
@@ -111,8 +113,8 @@ export function optionsForPending(
     return [...own, ...allies];
   }
   const upFront: AfterRollId[] = luckRodeThrow(pending.expression, pending.advantage) ? ["lucky"] : [];
-  const own = done.kept ? [] : afterRollOptions(sheet, { kind: pending.kind, outcome, dc: pending.dc, spent: [...spent, ...upFront], reactionFree, check: { skill: pending.kind === "skill_check" ? pending.detail : null, tool: pending.carry?.tool } });
-  const allies = allyChoicesFor(pending.campaignId, sheet, { kind: pending.kind, outcome, dc: pending.dc, spent, detail: pending.detail }, done);
+  const own = done.kept ? [] : afterRollOptions(sheet, { kind: pending.kind, outcome, dc: pending.dc, spent: [...spent, ...upFront], reactionFree, check: { skill: pending.kind === "skill_check" ? rollSkill(pending) : null, tool: pending.carry?.tool } });
+  const allies = allyChoicesFor(pending.campaignId, sheet, { kind: pending.kind, outcome, dc: pending.dc, spent, save: pending.kind === "saving_throw" ? rollAbility(pending) : null }, done);
   return [...own, ...allies];
 }
 
@@ -128,11 +130,11 @@ export function optionsForPending(
 // (bountiful-luck.ts), and the roller's own lineage choices, which count the
 // allies in sight (lineage-after-roll.ts: Saving Face, Lucky Footwork). A
 // helper on the bench (one character fielded per player) answers nobody.
-// `detail`: the roll's record, which names a save's ability.
+// `save`: the ability a save is made with (src/lib/roll-parts.ts rollAbility).
 export function allyChoicesFor(
   campaignId: string,
   sheet: CharacterSheet,
-  roll: { kind: string; outcome: RollResult; dc: number | null; spent?: readonly AfterRollId[]; detail?: string | null } | { kind: "attack"; outcome: RollResult; ac: number; critRange: number; weapon?: boolean },
+  roll: { kind: string; outcome: RollResult; dc: number | null; spent?: readonly AfterRollId[]; save?: Ability | null } | { kind: "attack"; outcome: RollResult; ac: number; critRange: number; weapon?: boolean },
   done: Pick<ThrownRoll, "shiftedBy" | "declined" | "kept"> = {},
 ): AfterRollOption[] {
   const shifts = shiftCanHelp(roll) ? allyShifters(campaignId, sheet, roll.kind, done) : [];

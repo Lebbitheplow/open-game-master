@@ -67,7 +67,7 @@ await test("Inspired Ingenuity makes a low d20 on a check a 10", async () => {
     t.world.clearDice();
     return out;
   };
-  const offered = (face, dc) => allyChoicesFor(t.world.campaignId, t.sheet(who), { kind: "skill_check", outcome: thrown(face), dc, detail: "athletics" }).filter((option) => option.id === "inspired_ingenuity").length;
+  const offered = (face, dc) => allyChoicesFor(t.world.campaignId, t.sheet(who), { kind: "skill_check", outcome: thrown(face), dc }).filter((option) => option.id === "inspired_ingenuity").length;
   const seen = [offered(6, 12), offered(6, 14), offered(12, 16)];
   const paid = spendAfterRoll(getCampaignById(t.world.campaignId), t.sheet(who), "inspired_ingenuity", thrown(6));
   same(

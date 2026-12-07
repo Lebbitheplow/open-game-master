@@ -399,9 +399,8 @@ export function rollCharacterSave(
 ): ForcedSave {
   const sheet = getSheetById(stale.id) ?? stale;
   // The save is made into its parts once what a rule reads back of it is
-  // known (below); its English sentence is what the rules here read.
+  // known (below). The rules here read what its site said in fields.
   const wordedSave = (base: RollParts) => forcedSaveParts(base, said, said.named ? sheetTarget(sheet) : null);
-  const detail = rollSentence({ parts: wordedSave(saveParts(ability)) });
   // Slayer's Counter's attack hit at the stop before this save
   // (slayers-counter-mark.ts): it succeeds with no roll.
   if (from && takeCounteredSave(sheet.id, from.id)) {
@@ -414,7 +413,7 @@ export function rollCharacterSave(
   const diehard = diehardSaveAdvantage(sheet, resists?.against);
   // Land's Stride: advantage against Entangle and its kind (mt-srd-druid.ts).
   // Nemesis Study: a save the detective's nemesis forces (genre-b-mystery-dossier.ts).
-  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? landsStrideClaim(sheet, detail);
+  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? landsStrideClaim(sheet, said.from);
   const waits = heldDieWaits(sheet, dc);
   const resolved = resolveRollExpression(
     {

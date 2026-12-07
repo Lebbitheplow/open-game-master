@@ -41,7 +41,8 @@ import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts, WordedParts } from "@/lib/roll-parts";
+import { rollAbility, rollSkill, type RollParts, type WordedParts } from "@/lib/roll-parts";
+import type { Ability } from "@/lib/srd/authored-effects-types";
 import { rollSentence, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -114,10 +115,21 @@ function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, o
   }
   const dc = typeof roll.dc === "number" ? roll.dc : null;
   return [
-    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? roll.detail : null } }),
-    ...allyChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc, detail: roll.detail }),
+    // A check's skill and a save's ability are read from the roll's fields,
+    // as a stored roll's are (src/lib/roll-parts.ts): its sentence names
+    // more than them ("Aria: Stealth check to improvise").
+    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null } }),
+    ...allyChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc, save: savedWith(roll) }),
   ];
 }
+
+// A roll at the door as a rule reads one: its sentence, and its fields or
+// none (src/lib/roll-parts.ts rollSkill, rollAbility).
+const inFlight = (roll: SaidRoll) => ({ detail: roll.detail, parts: roll.parts ?? null });
+
+// The ability a save is made with, for the choices that answer one ability
+// alone (Lucky Footwork, a Dexterity save).
+const savedWith = (roll: SaidRoll): Ability | null => (roll.kind === "saving_throw" ? rollAbility(inFlight(roll)) : null);
 
 // Whether this character's initiative would wait on the after-the-roll card,
 // whatever its d20 shows: with no DC to reach, a luck point or a held die is
@@ -224,7 +236,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   }
   const settle = (outcome: RollResult) =>
     roll.settle ? roll.settle(outcome) : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome;
-  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), roll.detail));
+  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
 }
 
 // The other dice of a character's own that a call rolls: the healing or the
@@ -292,7 +304,7 @@ const ROLLED_AGAIN: Partial<Record<RollTag["kind"], string>> = { save: "save", c
 // Shift rolls a save or check with a DC again and the new roll stands, and
 // Flash of Genius or Favored by the Gods adds to one that fails. A roll
 // nobody armed anything for comes back as it was.
-function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, dc: number | null | undefined, landed: RollResult, again: () => RollResult, detail?: string): RollResult {
+function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, dc: number | null | undefined, landed: RollResult, again: () => RollResult, save?: Ability | null): RollResult {
   const words = tag ? ROLLED_AGAIN[tag.kind] : undefined;
   if (!tag || !words || typeof dc !== "number") {
     return landed;
@@ -307,6 +319,6 @@ function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, 
   outcome = takeFate(campaignId, tag, who, outcome, dc)?.outcome ?? outcome;
   // Saving Face, Lucky Footwork, Inspired Ingenuity or Bountiful Luck set on
   // it at the stop (lineage-watch.ts).
-  outcome = takeLineage(campaignId, tag, who, outcome, { dc }, detail)?.outcome ?? outcome;
+  outcome = takeLineage(campaignId, tag, who, outcome, { dc }, save)?.outcome ?? outcome;
   return takeSaveHelp(campaignId, tag, who, outcome, dc)?.outcome ?? outcome;
 }

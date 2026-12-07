@@ -578,6 +578,17 @@ const sneakDice = (level) => Math.ceil(level / 2);
     await ask({ kind: "skill_check", skill: "athletics" }, 9);
     assert.deepEqual(card.offered(), [], "Athletics, which the rogue is not proficient in, is not offered it");
     await card.keepAll(adept);
+    // The same check thrown by a tool where it stands, not asked for by
+    // name: its card says "Stealth check to improvise", and the rule reads
+    // the skill from the roll's fields, not from those words.
+    await stage(adept);
+    world.clearDice();
+    world.dice(5);
+    const improvised = await world.invoke("take_action", { characterId: adept.id, action: "improvise", skill: "stealth", difficulty: "moderate", reason: "slipping behind the crates" });
+    world.clearDice();
+    assert.ok(improvised.ok || card.open().length, improvised.error);
+    assert.deepEqual(card.offered(), ["psi_knack"], "a failed Stealth check a tool threw is a check with a skill the rogue is proficient in");
+    await card.keepAll(adept);
   });
 
   // Rend Mind: a Sneak Attack with a psychic blade, a Wisdom save or stunned

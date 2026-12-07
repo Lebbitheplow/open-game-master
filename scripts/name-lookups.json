@@ -3545,8 +3545,6 @@
     "lib/backgrounds/persona-logic.ts#fallback": [["key",1,"a bundled background's lists by its id, else those of the background its variant varies (by id), else the pack row's own"]],
     "lib/dm/battlerager.ts#whole": [["identity",1,"an authored feature row by its whole name (textKey on both sides)"]],
     "lib/dm/bountiful-luck.ts#fallback": [["key",1,"the one die an extra d20 throw holds, not a record"]],
-    "lib/dm/lineage-after-roll-logic.ts#keyed": [["key",2,"an ability's word or code to its id"]],
-    "lib/dm/lineage-after-roll-logic.ts#partial": [["pattern",1,"ODM's own save record (\"DEX save against Fireball\") read for its ability: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/lineage-after-roll-logic.ts#whole": [["key",1,"the conditions that set the speed to 0, before a bracket note (engine vocabulary)"]],
     "lib/srd/genre-gb-device.ts#partial": [["key",2,"ODM's own \"Fabricated Device: <spell> (DC n, +n)\" item name, as deviceName writes it"]],
     "lib/srd/genre-gb-device.ts#number": [["key",2,"digits a regex already captured: the device's DC and attack bonus"]],

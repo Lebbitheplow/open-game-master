@@ -209,6 +209,10 @@ export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof AC
 export type RollSaid<Parts = RollParts | null> = { detail: string; parts?: Parts } | { detail?: undefined; parts: WordedParts };
 
 // A stored roll, as its readers here take it.
+// A roll not yet on record has the same two, and is read the same way: a
+// waiting card as it is, a door's roll as it is thrown with its fields or
+// none (src/lib/dm/after-roll.ts, src/lib/dm/character-roll.ts,
+// src/lib/dm/invoke-roll.ts), so a rule asks one reader whichever it holds.
 type Recorded = Pick<StoredRoll, "parts" | "detail">;
 
 export const ABILITIES: readonly Ability[] = ["str", "dex", "con", "int", "wis", "cha"];

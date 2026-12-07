@@ -552,4 +552,23 @@ test("every file that reads a stored roll's sentence is listed, read by read, wi
   }
 });
 
+// ---- A waiting card's sentence is tested nowhere ----
+// A card that waits on a player keeps a sentence and fields as a stored roll
+// does (src/lib/db/dm-turns.ts). The rules that answer a roll before it is
+// on record (after-roll.ts, character-roll.ts, invoke-roll.ts) ask the
+// roll-parts readers, handing them the card whole, so nothing compares or
+// searches a card's `detail` itself. Out of this scan's sight, as above: a
+// card handed whole to a function whose own type names a `detail`.
+const cardSentences = rollSentenceSites(program, root, "/lib/db/dm-turns.ts");
+
+test("no code tests a waiting card's sentence for words", () => {
+  const tests = [...cardSentences].filter(([key]) => key.endsWith("#tested"));
+  assert.deepEqual(
+    tests.map(([key, count]) => `${key.split("#")[0]} (${count})`),
+    [],
+    "a waiting card's detail is a sentence for people. What a rule reads of a roll that waits is a field of its parts: hand the card to the readers in src/lib/roll-parts.ts (rollSkill, rollAbility)",
+  );
+  assert.ok([...cardSentences].some(([key]) => key.endsWith("#read")), "no read of a waiting card's sentence was found at all; this scan has lost sight of it");
+});
+
 console.log(`\n${passed} text comparison tests passed`);
