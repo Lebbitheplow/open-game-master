@@ -127,6 +127,42 @@ check("a reply printed twice in one part keeps one copy, and short lines may rep
   assert.deepEqual(withoutRepeatedSentences([`${paragraph} "Run!" "Run!"\n\n${paragraph}`]), [`${paragraph} "Run!" "Run!"`]);
 });
 
+// Audit 2026-12-06, C13: the cut took the mark that opened a speech with the
+// sentence it cut, so the rest of the line was no speech to the page or the
+// voices, and it cut a song's refrain as a sentence said twice.
+check("a sentence said again inside a speech goes and the speech keeps its marks; a verse set in emphasis keeps its refrain", () => {
+  const first = 'Mira points at the map. "The bridge is out, so we go around the marsh."';
+  const cut = (second) => withoutRepeatedSentences([first, second])[1];
+  assert.equal(
+    cut('Pike spits. "Around? That is two days." Mira does not look up. "The bridge is out, so we go around the marsh. Pack light." Pike mutters, "Fine."'),
+    'Pike spits. "Around? That is two days." Mira does not look up. "Pack light." Pike mutters, "Fine."',
+    "the speech it opened",
+  );
+  assert.equal(cut('Mira does not look up. "Pack light. The bridge is out, so we go around the marsh." Pike mutters, "Fine."'), 'Mira does not look up. "Pack light." Pike mutters, "Fine."', "the speech it closed");
+  assert.equal(cut('Mira does not look up. "The bridge is out, so we go around the marsh." Pike mutters, "Fine."'), 'Mira does not look up. Pike mutters, "Fine."', "a whole speech goes with both marks");
+  assert.equal(
+    withoutRepeatedSentences(["“The bridge is out, so we go around the marsh,” says Mira.", "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods."])[1],
+    "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods.",
+    "a sentence the first part told with its tag is another sentence",
+  );
+  assert.equal(
+    withoutRepeatedSentences(["“The bridge is out, so we go around the marsh.”", "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods."])[1],
+    "Mira does not look up. “Pack light.” Pike nods.",
+  );
+  const song = [
+    "The bard strikes a chord and sings:",
+    "*Down the river the lanterns go, carried where the cold winds blow,*",
+    "*and none who follow them come home, however far they roam.*",
+    "",
+    "*My father went with the autumn rain, my brother when the spring came again,*",
+    "*Down the river the lanterns go, carried where the cold winds blow,*",
+    "*and none who follow them come home, however far they roam.*",
+  ].join("\n");
+  assert.deepEqual(withoutRepeatedSentences([song]), [song]);
+  const verse = "*Down the river the lanterns go, carried where the cold winds blow,\nand none who follow them come home, however far they roam.*";
+  assert.deepEqual(withoutRepeatedSentences([`${verse}\n\nThe room joins in.\n\n${verse}`]), [`${verse}\n\nThe room joins in.\n\n${verse}`], "a verse set in emphasis as one block");
+});
+
 check("a part left with nothing is dropped", () => {
   const line = "Mist curls over the ford, cold and grey in the morning light.";
   assert.deepEqual(withoutRepeatedSentences([line, line]), [line]);

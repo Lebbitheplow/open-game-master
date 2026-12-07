@@ -6,7 +6,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
-import { setPiece } from "./quote-logic.ts";
+import { emphasisSpans, setPiece, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -30,23 +30,29 @@ function tidyBlankLines(text: string): string {
 // Each sentence once, in the order the turn first said it: a later call
 // repeating an earlier call's prose (Qwen3.6-35B at Q2 printed a paragraph
 // twice), or one reply repeating itself. A part left with nothing is dropped.
+// A sentence cut out of a speech leaves the speech its marks, as every other
+// cut does (quote-logic.ts withoutCutSentences), and a line or a paragraph
+// set in emphasis is a verse or a letter, whose refrain is meant: nothing in
+// it is counted or cut (audit 2026-12-06, C13).
 export function withoutRepeatedSentences(parts: readonly string[]): string[] {
   const seen = new Set<string>();
   const kept: string[] = [];
   for (const part of parts) {
-    let out = "";
-    for (const piece of part.match(SENTENCE) ?? [part]) {
-      const key = textKey(piece);
-      if (key.length >= MIN_REPEAT_CHARS) {
-        if (seen.has(key)) {
-          out += /\s*$/.exec(piece)?.[0] ?? "";
-          continue;
-        }
+    const verse = emphasisSpans(part);
+    const cuts = new Map<number, SentenceCut>();
+    for (const piece of part.matchAll(SENTENCE)) {
+      const key = textKey(piece[0]);
+      if (key.length < MIN_REPEAT_CHARS || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
+        continue;
+      }
+      if (seen.has(key)) {
+        // The space after the sentence stays, as the break between paragraphs.
+        cuts.set(piece.index, { end: piece.index + piece[0].trimEnd().length, ...speechMarkLeft(piece[0]) });
+      } else {
         seen.add(key);
       }
-      out += piece;
     }
-    const tidy = tidyBlankLines(out);
+    const tidy = tidyBlankLines(withoutCutSentences(part, cuts));
     if (tidy) {
       kept.push(tidy);
     }
