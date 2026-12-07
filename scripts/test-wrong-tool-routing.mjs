@@ -262,4 +262,27 @@ await test("an SRD condition named in French, German or Spanish is the condition
   world.close();
 });
 
+// ---- B7: initiative rolled into no fight ----
+
+await test("the GM's initiative roll with no fight running is sent to start_encounter, which rolls it once", async () => {
+  const { world, asks } = await table();
+  const brom = world.addHero({ name: "Brom", class: "rogue", level: 3, maxHp: 30, abilities: { dex: 16 } });
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const rolls = () => listRecentRolls(world.campaignId, 500).length;
+  const before = rolls();
+  sentTo(await asks(brom, "I draw my shortsword and go for him!", "request_roll", { characterId: brom.id, kind: "initiative", reason: "initiative" }), "start_encounter", /Nothing was rolled/);
+  assert.equal(rolls(), before, "no initiative thrown into nothing");
+  // A person at the console rolls what they rule, as they do an attack.
+  world.dice(12);
+  const byHand = await world.invoke("request_roll", { characterId: brom.id, kind: "initiative", reason: "initiative" });
+  assert.equal(byHand.ok, true, JSON.stringify(byHand));
+  world.clearDice();
+  // Once the fight is open the model's initiative roll is the fight's own business again.
+  await world.beginFight([{ monster: "bandit", count: 1 }], { heroFaces: { [brom.id]: 15 } });
+  const again = await asks(brom, "I go for him!", "request_roll", { characterId: brom.id, kind: "initiative", reason: "initiative" });
+  assert.equal(kindOf(again), "rules", JSON.stringify(answer(again)));
+  assert.match(String(answer(again).error), /already has initiative/);
+  world.close();
+});
+
 finish();

@@ -246,6 +246,18 @@ export function handleRequestRoll(
       refused: "rules",
     };
   }
+  // Nor is there an order to roll for: start_encounter rolls every side's
+  // initiative as the fight opens. The AI's initiative roll with no fight
+  // running threw a d20 into nothing, and the start_encounter that followed
+  // rolled it again (audit of 2026-12-06, B7). Asked of `aiAsked`, so a GM
+  // program at the AI door is told as the turn loop's model is; a person at
+  // the console rolls what they rule.
+  if (args.kind === "initiative" && sheet && aiAsked && !getActiveEncounter(campaignId)) {
+    return {
+      error: "No fight is running, so there is no initiative to roll. Call start_encounter with the enemies: it rolls initiative for every creature as the fight opens. Nothing was rolled.",
+      retry: true,
+    };
+  }
   // The same holds for the damage: a party character's damage on an enemy
   // with no attack roll behind it would skip the hit, the action and the
   // turn. Damage aimed at an enemy from nobody's sheet (an NPC ally the
