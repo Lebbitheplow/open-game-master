@@ -3047,6 +3047,39 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         npcStateCalls.length > 0) &&
         !turn.narrationParts.length);
 
+    // Two send-backs decided in one place, for a reply told with no call
+    // (below) and for the prose a reply kept beside calls that send the turn
+    // to a follow-up (after those calls ran): the checks sat only in the
+    // first, so "You slip past the dozing guard unseen and lift the jade
+    // idol" beside grant_item was read as a settled sneak and nothing acted
+    // on it (audit 2026-12-06 A2).
+    const keptProse = () => Boolean(narration) && turn.narrationParts[turn.narrationParts.length - 1] === narration;
+    // Out of a fight, a deed the prose let succeed or fail with no check of
+    // its character this turn (issue 1226).
+    const deedUnrolled = () =>
+      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets)) : null;
+    // A check a player asked for by name that nothing this turn rolled
+    // (issue 1219). A turn that rolled any die or called a check's tool
+    // answered it, with the dice or the engine's refusal; a character the AI
+    // plays asks nothing of it.
+    const checksUnrolled = () =>
+      !finalCall && !askedCheckNudged && keptProse()
+        ? checksAskedUnrolled(
+            sheets
+              .filter((sheet) => !aiPlaysSheet(campaign, sheet))
+              .map((sheet) => ({
+                characterId: sheet.id,
+                name: sheet.name,
+                lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
+              })),
+            [
+              ...turn.conversation.flatMap((message) => (Array.isArray(message.tool_calls) ? (message.tool_calls as Array<{ function?: { name?: string } }>).map((call) => call.function?.name ?? "") : [])),
+              ...toolCalls.map((toolCall) => toolCall.name),
+            ],
+            turn.rollIds.length,
+          )
+        : [];
+
     if (!needsFollowUp) {
       saveDmTurn(turn);
       // A roll written as text ("[roll:...]") with no call beside it was a
@@ -3187,10 +3220,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // into the searched camp went through on two check_notice calls and no
       // Stealth roll (issue 1226). Held back and sent once to the dice, or to
       // be told again as it was when nothing could have stopped it.
-      const attempt =
-        !finalCall && !attemptNudged && !inEncounter && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets))
-          : null;
+      const attempt = deedUnrolled();
       if (attempt) {
         attemptNudged = true;
         holdBack();
@@ -3236,26 +3266,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // "my wolf's Perception") that nothing this turn rolled has not been
       // made: the reply told what the wolf noticed and moved the party on,
       // with no dice (issue 1219). Held back, and the model is sent once to
-      // roll it and narrate from the result. A turn that rolled any die or
-      // called a check's tool answered it, with the dice or the engine's
-      // refusal; a character the AI plays asks nothing of it.
-      const checksOwed =
-        !finalCall && !askedCheckNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? checksAskedUnrolled(
-              sheets
-                .filter((sheet) => !aiPlaysSheet(campaign, sheet))
-                .map((sheet) => ({
-                  characterId: sheet.id,
-                  name: sheet.name,
-                  lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
-                })),
-              [
-                ...turn.conversation.flatMap((message) => (Array.isArray(message.tool_calls) ? (message.tool_calls as Array<{ function?: { name?: string } }>).map((call) => call.function?.name ?? "") : [])),
-                ...toolCalls.map((toolCall) => toolCall.name),
-              ],
-              turn.rollIds.length,
-            )
-          : [];
+      // roll it and narrate from the result.
+      const checksOwed = checksUnrolled();
       if (checksOwed.length) {
         askedCheckNudged = true;
         holdBack();
@@ -3563,6 +3575,24 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       saveDmTurn(turn);
       setDmStatus(campaignId, "awaiting_rolls");
       return;
+    }
+
+    // The prose this reply kept beside its calls is held to the same two
+    // checks (audit 2026-12-06 A2). It is held back, and the send to the dice
+    // goes after the tool results, into the follow-up those calls make
+    // anyway: no model call is added. The asked check is sent only while
+    // the call it rides still has tools to roll it with; the deed was read
+    // for only then (readReply attempts).
+    const deedOwed = getActiveEncounter(campaignId) ? null : deedUnrolled();
+    const asksOwed = deedOwed || turn.callIndex >= MAX_MODEL_CALLS - 1 ? [] : checksUnrolled();
+    if (deedOwed || asksOwed.length) {
+      if (deedOwed) {
+        attemptNudged = true;
+      } else {
+        askedCheckNudged = true;
+      }
+      withdraw();
+      turn.conversation.push({ role: "user", content: deedOwed ? uncheckedAttemptPrompt(deedOwed) : askedCheckPrompt(asksOwed) });
     }
 
     saveDmTurn(turn);

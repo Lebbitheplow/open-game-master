@@ -73,6 +73,25 @@ await test("The report's reply: the check told beside move_party is held back th
   assert.equal(rolled() - before, 1);
 });
 
+// Audit 2026-12-06, finding A2: beside a call that sends the turn to a
+// follow-up, the check told with no roll was never looked for.
+await test("A check told beside a call that needs a follow-up (a thing handed over) is held back too, and the send to the dice rides that follow-up: no call is added.", async () => {
+  const told = "Nothing moves in the culvert, and you pocket the brass token from its ledge.";
+  const token = call("grant_item", { characterId: wren.id, items: [{ item: "Brass token", tags: [] }], reason: "from the ledge" });
+  model.script([reply({ text: told, calls: [token] }), reply({ calls: [perception()] }), reply({ text: "You hold your breath. Far up the culvert, something drags across the grating." })]);
+  model.claims([]);
+  const before = rolled();
+  world.dice(13);
+  const dm = await model.turn(world, "I take the token. Can I make a Perception check on the culvert first?", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 3, "the send-back cost a model call of its own");
+  assert.equal(lastUser(1), askedCheckPrompt([{ characterId: wren.id, name: "Wren", quote: "I take the token. Can I make a Perception check on the culvert first?" }]));
+  assert.equal(model.results(model.requests[1]).at(-1)?.id, token.id, "the grant's result was not sent before the correction");
+  assert.equal(rolled() - before, 1, "the check was not rolled");
+  assert.ok(dm?.content.includes("drags across the grating"), `the telling after the dice is missing: ${dm?.content}`);
+  assert.ok(!dm?.content.includes("Nothing moves in the culvert"), `the telling with no dice reached the table: ${dm?.content}`);
+});
+
 // ---- what stays as it was ----
 
 await test("A turn that rolled the check is not sent back.", async () => {
