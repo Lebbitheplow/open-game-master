@@ -210,7 +210,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
 import { handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
-import { callsAfterRoll } from "@/lib/dm/roll-order-logic";
+import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -3415,6 +3415,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         return { name: merged.name, args: argsObject(merged.rawArguments) };
       }),
     );
+    // The first call of this reply that waits on a player's own dice out of
+    // a fight (audit 2026-12-06 E4): XP and a quest written as done stood on
+    // screen while the die was still in the player's hand. What a roll's
+    // result can turn down (roll-order-logic.ts) waits behind it, as behind
+    // a check sent before it; a fight's open cards keep their own handling.
+    let waitsOnDice: string | null = null;
     let ranCalls = toolCalls.length;
     for (const [at, toolCall] of toolCalls.entries()) {
       // Someone watching for Portent may answer this roll before it is made:
@@ -3440,6 +3446,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         (cardKey ? castStopped.get(cardKey) : null) ??
         handOffsHeld.get(at) ??
         ranAbove(toolCall, inputInFight, false) ??
+        (waitsOnDice && waitsForRoll(offeredAs(toolCall.name)) ? heldForRoll(offeredAs(toolCall.name), waitsOnDice) : null) ??
         (offersTool(catalogue, toolCall.name)
           ? await answerModelCall(context, turn, toolCall)
           : { error: `The engine has no action called "${toolCall.name}".`, retry: true });
@@ -3475,6 +3482,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       if (outcome[PARKED]) {
         parkedAny = true;
+        if (!getActiveEncounter(campaignId)) {
+          waitsOnDice ??= offeredAs(toolCall.name);
+        }
         // The parts of a pc_attack that needed no roll are answered now;
         // each roll takes its part's place when the turn resumes.
         if (Array.isArray(outcome.attacks)) {

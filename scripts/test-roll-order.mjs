@@ -12,13 +12,17 @@
 //     changed ... before that result was known" and does not run
 //     (src/lib/dm/roll-order-logic.ts), as a thing or coin is since issue 1165;
 //   - sent before the roll it runs: the party arrives, then looks around;
-//   - sent again after the result, it runs.
+//   - sent again after the result, it runs;
+//   - once any call of a reply waits on a player's own dice out of a fight,
+//     the calls of that kind after it wait too (E4): XP and a quest written as
+//     done stood on screen while the die was still in the player's hand.
 // Pure checks of the rule, then whole DM turns against the scripted fake
 // model (scripts/lib/enforce-narrator.mjs).
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { call as callRoute } from "./lib/enforce-campaign.mjs";
+import { call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-roll-order");
 const logic = await import("../src/lib/dm/roll-order-logic.ts");
@@ -138,4 +142,72 @@ await test("Sent before the roll, an arrival runs: the party arrives, then liste
 
 model.close();
 world.close();
+
+// ---- a call that waits on a player's own dice (finding E4) ----
+
+{
+  const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
+  const { listOpenPendingRolls, getLatestDmTurnId, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const table = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: false, dicePolicy: "real_allowed" } });
+  const kara = table.addHero({ name: "Kara", class: "fighter", level: 1, abilities: { str: 16 } });
+  const userId = table.sheet(kara.id).userId;
+  setMemberRealDice(table.campaignId, userId, true);
+  const dm = await fakeModel();
+  dm.pointAt(table);
+  const submit = await table.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const where = () => getCurrentLocation(table.campaignId)?.name ?? null;
+  const land = async (face) => {
+    const [pending] = listOpenPendingRolls(table.campaignId);
+    assert.ok(pending, "no roll waits on Kara's dice");
+    table.signIn({ id: userId });
+    const answered = await callRoute(submit, "POST", { dice: [face] }, { campaignId: table.campaignId, pendingRollId: pending.id });
+    assert.equal(answered.status, 200, JSON.stringify(answered.json));
+    await settleQueue(table.campaignId);
+  };
+  dm.script([reply({ text: "The party stands on the ledge.", calls: [call("move_party", { name: "The Ledge", visionClear: true })] }), reply({ text: "The chasm yawns below." })]);
+  dm.claims([]);
+  await dm.turn(table, "We arrive.", kara.id, userId);
+
+  await test("The audit's reply on a player's own dice: with the d20 still in her hand the party has not crossed and no XP is awarded.", async () => {
+    const sent = [
+      call("request_roll", { kind: "skill_check", skill: "athletics", characterId: kara.id, dc: 15, reason: "leaping the chasm" }),
+      call("award_xp", { characterIds: [kara.id], amount: 50, reason: "crossing the chasm" }),
+      call("move_party", { name: "Far Side", visionClear: true }),
+    ];
+    dm.script([reply({ text: "Kara leaps the chasm.", calls: sent }), reply({ text: "Kara's boots skid on the lip and she drops back to the ledge." })]);
+    dm.claims([]);
+    await dm.turn(table, "I jump the chasm.", kara.id, userId);
+    assert.equal(getDmTurn(getLatestDmTurnId(table.campaignId)).status, "awaiting_rolls");
+    assert.equal(where(), "The Ledge", "the party crossed before the dice landed");
+    assert.equal(table.sheet(kara.id).xp, 0, "XP was awarded before the dice landed");
+    await land(2);
+    assert.equal(where(), "The Ledge");
+    assert.equal(table.sheet(kara.id).xp, 0);
+  });
+
+  await test("A trap's save that waits on a player's own dice holds the award and the quest sent after it, which no check by name decides.", async () => {
+    const sent = [
+      call("apply_hazard", { type: "trap", characterIds: [kara.id], saveAbility: "dex", saveDc: 12, damage: "2d6", damageType: "piercing", reason: "a dart trap on the ledge" }),
+      call("award_xp", { characterIds: [kara.id], amount: 50, reason: "passing the trap" }),
+      call("set_quest", { title: "Cross the chasm", objectives: ["Reach the far side"], status: "done" }),
+    ];
+    dm.script([reply({ calls: sent }), reply({ text: "A dart snaps out of the rock and scores Kara's shoulder." })]);
+    dm.claims([]);
+    await dm.turn(table, "I edge along the ledge.", kara.id, userId);
+    assert.equal(getDmTurn(getLatestDmTurnId(table.campaignId)).status, "awaiting_rolls", "the save did not wait on Kara's dice");
+    assert.equal(table.sheet(kara.id).xp, 0, "XP was awarded with the save still in her hand");
+    assert.equal(listQuests(table.campaignId).find((entry) => entry.title === "Cross the chasm") ?? null, null, "the quest was written as done with the save still in her hand");
+    await land(3);
+    const told = new Map(dm.results(dm.requests.at(-1)).map((entry) => [entry.id, entry.result]));
+    for (const held of sent.slice(1)) {
+      assert.match(String(told.get(held.id)?.error ?? ""), /^Nothing changed: \w+ was sent in the same reply as apply_hazard/, `${held.name}: ${JSON.stringify(told.get(held.id)).slice(0, 200)}`);
+      assert.equal(told.get(held.id)?.retry, true);
+    }
+    assert.equal(table.sheet(kara.id).xp, 0);
+  });
+
+  dm.close();
+  table.close();
+}
+
 await finish();
