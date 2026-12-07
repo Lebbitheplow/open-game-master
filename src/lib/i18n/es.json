@@ -730,7 +730,7 @@
     "Downed go deaf": "Los caídos se quedan sordos",
     "At 0 hit points a character stops hearing the table": "A 0 puntos de golpe un personaje deja de oír la mesa",
     "The server has its own switch for live audio too; if the owner keeps it off, these settings wait until it is on. Transcription is turned on from the lobby's Game settings, where everyone at the table is told it is on.": "El servidor también tiene su propio interruptor para el audio en directo; si el propietario lo mantiene desactivado, estos ajustes esperan hasta que se active. La transcripción se activa desde los ajustes de juego de la sala, donde se avisa a todos en la mesa de que está activada.",
-    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.": "Una personalidad de GM también establece la voz del narrador, salvo en una mesa en otro idioma para el que Kokoro tiene voces propias{tail}. Las líneas y los velos se separan con comas.",
+    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas: up to {count} of each, each up to {length} characters.": "Una personalidad de GM también establece la voz del narrador, salvo en una mesa en otro idioma para el que Kokoro tiene voces propias{tail}. Las líneas y los velos se separan con comas: hasta {count} de cada tipo, cada uno de {length} caracteres como máximo.",
     ", kept for when narration is on": ", se conserva para cuando la narración esté activada",
     " and the narrator's voice": " y la voz del narrador",
     "Bring in prep": "Incorporar preparación",
