@@ -161,6 +161,17 @@ await test("ODM's rule: a loss larger than the purse empties it, reports the sho
   assert.equal(lost.ok, true);
   assert.equal(copperOf(hero.id), 0);
   assert.ok(lost.result.short);
+  // The result says so in words the GM tells from (audit of 2026-12-06, A7):
+  // "ok" with a purse of 0 was told as the toll paid in full.
+  assert.match(lost.result.note, /purse held only 30 gp 4 sp: /, lost.result.note);
+  assert.match(lost.result.note, new RegExp(`${lost.result.short} of it was not paid`), lost.result.note);
+  assert.match(lost.result.note, /coming up short/);
+  // A loss the purse covers carries no such note.
+  purse(hero.id, 30, 0);
+  const paid = await act("modify_gold", { delta: -5 });
+  assert.equal(paid.result.note, undefined);
+  assert.equal(copperOf(hero.id), 2500);
+  purse(hero.id, 0, 0);
   const again = await act("modify_gold", { delta: -1, coins: "1 cp" });
   assert.equal(copperOf(hero.id), 0);
   assert.ok(again.ok === false || again.result.short);

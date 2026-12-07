@@ -1190,7 +1190,16 @@ function dmMutation(
           ok: true,
           gold: change.purse.gold,
           purse: formatPurse(change.purse),
-          ...(change.short ? { short: formatPrice(change.short) } : {}),
+          // A loss the purse could not cover is floored, and said in words:
+          // "ok" beside a purse of 0 was told as the toll paid in full (audit
+          // of 2026-12-06, A7). Whether to refuse it instead is a ruling not
+          // made yet; nothing is refused here.
+          ...(change.short
+            ? {
+                short: formatPrice(change.short),
+                note: `${sheet.name}'s purse held only ${formatPrice(purseCopper({ gold: sheet.gold, copper: sheet.copper }))}: ${formatPrice(change.short)} of it was not paid. Tell it as coming up short, never as paid in full.`,
+              }
+            : {}),
         },
       };
     }
