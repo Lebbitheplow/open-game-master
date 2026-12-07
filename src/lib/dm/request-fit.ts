@@ -309,8 +309,13 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
   // message that can be shortened without losing non-text parts. A tool
   // result stays a candidate: utility work carries no dice, and an Ask's
   // archive search result is often the bulk of its second call (ask.ts).
+  // One message a pass, until the request fits or nothing more shrinks. It
+  // stopped after four passes, so a request of eight long passages was
+  // refused with half of them whole (audit 2026-12-06, D12). A message is
+  // clipped to its floor in one pass and can give a little more only as its
+  // gap marker shortens, so three passes a message bound the loop.
   if (!options.history && options.protectFrom === undefined) {
-    for (let pass = 0; pass < 4 && cost() > room(); pass += 1) {
+    for (let pass = 0; pass < messages.length * 3 && cost() > room(); pass += 1) {
       const candidates: { index: number; tokens: number }[] = [];
       for (let index = 0; index < messages.length; index += 1) {
         const message = messages[index];

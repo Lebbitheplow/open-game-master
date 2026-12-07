@@ -142,6 +142,28 @@ check("utility work with one big input is clipped at its middle", () => {
   assert.ok(fit.promptTokens + 512 <= 4_096);
 });
 
+// It gave up after four clips, one message a clip: an Ask with eight long
+// passages was refused though every one of them still had text to give
+// (audit 2026-12-06, D12: 265 of 500 such requests).
+check("utility work is clipped message after message until it fits, however many it takes", () => {
+  const messages = [
+    { role: "system", content: words(150) },
+    ...Array.from({ length: 8 }, (_, index) => ({ role: index % 2 ? "assistant" : "user", content: `M${index} ${words(1_500)} END${index}` })),
+  ];
+  // What the request costs with every long message at its 400-character floor.
+  const floor = requestTokens(messages.map((message) => (message.role === "system" ? message : { ...message, content: "x".repeat(400) })));
+  const fit = fitRequest(messages, { windowTokens: floor + 1_200, minOutputTokens: 512, maxOutputTokens: 4_096 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.ok(fit.clipped >= 8, `every message gave some of its middle (${fit.clipped} clips)`);
+  fit.messages.slice(1).forEach((message, index) => {
+    assert.ok(message.content.startsWith(`M${index} `) && message.content.endsWith(` END${index}`), "both ends of each are kept");
+    assert.ok(message.content.length >= 400, "none is cut under its floor");
+  });
+  assert.equal(fit.messages[0], messages[0], "the system prompt is untouched");
+  const tight = fitRequest(messages, { windowTokens: floor + 100, minOutputTokens: 512, maxOutputTokens: 4_096 });
+  assert.equal(tight.ok, false, "a request that cannot fit with every message at its floor is still refused");
+});
+
 check("calibration scales the estimate up when a backend counts more", () => {
   const messages = [{ role: "system", content: words(2_000) }, { role: "user", content: "x" }];
   const plain = fitRequest(messages, { windowTokens: 3_000, minOutputTokens: 512, maxOutputTokens: 1_024 });
