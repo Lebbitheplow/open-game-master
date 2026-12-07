@@ -1111,7 +1111,10 @@ test("every program a shell script installs has a command Windows can run too", 
       assert.doesNotMatch(adapter.installHintWindows, /\|\s*(ba)?sh\b/, `${adapter.label}'s Windows command`);
     }
   }
-  assert.equal(ADAPTERS.grok.installHintWindows, "npm install -g @xai-official/grok");
+  // npm 12 skips a package's install scripts unless they are allowed by name,
+  // and these two put their program in place from one.
+  assert.equal(ADAPTERS.grok.installHintWindows, "npm install -g --allow-scripts=@xai-official/grok @xai-official/grok");
+  assert.equal(ADAPTERS.opencode.installHintWindows, "npm install -g --allow-scripts=@opencode/cli @opencode/cli");
 });
 
 test("a missing program's card says a desktop app's copy does not count, and an installed one how to get newer models", () => {
