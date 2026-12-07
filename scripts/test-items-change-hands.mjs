@@ -165,6 +165,26 @@ await test("The engine carries out only what the player's own words declared: a 
   assert.equal(logic.engineItemCall(paid, { ...input, said: "I pay the ferryman 5 gold.", purse: 300 }), null, "more than the purse holds");
 });
 
+await test("Words that name a carried thing only to ask about it, or to keep it, declare nothing (audit 2026-12-06, B2).", () => {
+  const input = { said: "", language: "english", others: [{ id: "b", name: "Bram" }], receiverId: null, purse: 1200 };
+  const potion = claim({ change: "uses", item: "Potion of Healing" });
+  const dagger = claim({ item: "Dagger" });
+  // A question, as typed and as the Say box sends it, at any table.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "What does this healing potion do?" }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: '"Tamsin, would you want my dagger?"' }), null);
+  assert.equal(logic.engineItemCall(claim({}), { ...input, said: "Does she want one of my rations?" }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, language: "german", said: "„Tamsin, willst du meinen Dagger?“" }), null);
+  // Turned down, in English.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I don't want to drink my healing potion yet." }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: "I won't give her my dagger. I keep walking." }), null);
+  // Declared: the words still settle it, and so does the reader's reading of a question.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I drink my healing potion." })?.name, "use_item");
+  assert.equal(logic.engineItemCall(claim({}), { ...input, said: "I hand her a ration." })?.name, "remove_item");
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: "Do you want it?\nI hand her my dagger." })?.name, "remove_item", "a later line gives it");
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I can't wait any longer, so I drink my healing potion." })?.name, "use_item");
+  assert.equal(logic.engineItemCall({ ...dagger, said: true }, { ...input, said: "Want my dagger? Here." })?.name, "remove_item", "the reader read them giving it");
+});
+
 await test("The narrator is told what moved, which tool makes each real, and that it may answer nothing changed hands.", () => {
   const prompt = logic.unrecordedItemsPrompt([claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" }), claim({ change: "loses", qty: 2 })]);
   assert.match(prompt, /Jason gains soot-stained ledger \("presses a ledger into your hands"\)/);
@@ -312,6 +332,17 @@ await test("Coin a player counts out and the story takes is paid from the purse;
   await model.turn(world, "I ask her where Kethan went.", jason.id, jason.userId);
   assert.equal(pack("Rations (1 day)"), 10, "nothing the player did not give");
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)));
+});
+
+await test("A thing a player only asked about stays in the pack: the narrator is sent back for it, and the engine uses nothing up (audit 2026-12-06, B2).", async () => {
+  fresh();
+  const offered = `Mira takes the ration from your open hand and tucks it away beneath her furs.${LONG}`;
+  const claimed = { ...given("Mira takes the ration from your open hand"), said: false };
+  model.script([reply({ text: offered }), reply({ text: `Mira looks at the ration and shakes her head.${LONG}` })]);
+  model.items([[claimed], []]);
+  await model.turn(world, '"Mira, would you want one of my rations?"', jason.id, jason.userId);
+  assert.equal(pack("Rations (1 day)"), 10, "a ration left the pack on a question");
+  assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)), "the narrator was not asked whether it changed hands");
 });
 
 await test("With the table's outcome check off nothing is read, and nothing moves.", async () => {

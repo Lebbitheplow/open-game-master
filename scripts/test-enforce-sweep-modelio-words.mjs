@@ -65,19 +65,16 @@ const FORMS = {
 // form at all, so every verb fails it the same way; a verb that starts
 // holding moves its row out of the gap by failing the suite. A turned-down
 // action ("I won't attack the goblin.") holds for every verb since #888's
-// review (DECLINED in player-word-logic.ts), so it is a test now.
+// review (DECLINED in player-word-logic.ts), so it is a test now, and so is
+// a quoted question with its tag ('"Should we attack the goblin?" I ask
+// Brann.') since a question declares only when it asks leave for the action
+// (asksToAct, audit 2026-12-06 B10).
 const KNOWN_FORMS = {
   "to-another": {
     rule: "The AI spends a character's turn only on what their player asked for that character. An order to another character ('Brann, attack the goblin!') declares nothing the speaker's own character does.",
     where: "src/lib/dm/player-word-logic.ts readPlayerWord (the reader is handed foes and spells as names, never the party's)",
     severity: "low",
     note: "No ruling written. The reader cannot tell whom a line addresses: it has no list of the other characters' names.",
-  },
-  "quoted-ask": {
-    rule: "src/lib/dm/player-word-logic.ts header: 'a line that only asks a question declares nothing'.",
-    where: "src/lib/dm/player-word-logic.ts onlyAsks (a sentence must END in a question mark: a quoted question followed by its tag does not)",
-    severity: "low",
-    note: "In flight: PR #887 reads a quoted question with its tag as a question, in the fight-turn rule too.",
   },
 };
 
