@@ -136,5 +136,119 @@ await test("What asks for dice, in each language the server plays in, and what d
   }
 });
 
+// ---- a dice word is no request by itself (audit 2026-12-06, B1) ----
+// "Vorwurf" holds "wurf", "prueba de eso" is proof, "jet d'eau" a fountain,
+// and "Do I have to roll for that?" asks the GM about the rules. Each read as
+// a check asked for, and the server then ordered a roll nobody wanted.
+
+const EVERYDAY = [
+  "Das ist ein schwerer Vorwurf, Tamsin.",
+  "„Das ist ein schwerer Vorwurf, Tamsin.“",
+  "Ist das ein Vorwurf?",
+  "Das Dorf liegt nur einen Steinwurf entfernt.",
+  "Ich zeige ihm meinen Entwurf der Karte.",
+  "Das war eine echte Mutprobe.",
+  "Ich nehme eine Probe von dem Schleim.",
+  "Ich lege den Mantel als Überwurf um.",
+  "Macht ihr hier eine Kostprobe?",
+  "Was war das für ein Wurf?",
+  "Ich spiele mit dem Wirt eine Runde Würfel.",
+  "On est à un jet de pierre du village.",
+  "Il y a un jet d'eau sur la place ?",
+  "C'est un test de loyauté, c'est ça ?",
+  "¿Tienes alguna prueba de eso, Tamsin?",
+  "No hay pruebas de que fuera él.",
+  "Voy a tirar la antorcha al pozo.",
+  "Quiero tirar la puerta abajo.",
+  "His history checks out, right?",
+  "Medicine saves lives, friend.",
+];
+const RULES_QUESTIONS = [
+  "Do I have to roll for that?",
+  "Do I have to roll for that, or can I just walk up the stairs?",
+  "Do I need to roll to climb that?",
+  "What would I need to roll to climb that?",
+  "What would I roll for climbing that?",
+  "Would that be an Athletics check or Acrobatics?",
+  "How hard is the Athletics check?",
+  "Muss ich dafür würfeln?",
+  "Muss ich dafür würfeln, wenn ich da hochklettern will?",
+  "Was müsste ich würfeln, um da hochzukommen?",
+  "Wäre das eine Athletikprobe?",
+  "Wie schwer wäre eine Athletikprobe?",
+  "Est-ce que je dois faire un jet de Force pour ça ?",
+  "Faut-il faire un jet de Discrétion ?",
+  "Dois-je faire un jet de Discrétion ?",
+  "¿Tengo que hacer una tirada para eso?",
+  "¿Tengo que tirar los dados?",
+  "¿Hay que hacer una tirada de Sigilo?",
+];
+
+await test("A dice word inside an everyday word, or beside one, asks for no dice.", () => {
+  for (const line of EVERYDAY) {
+    assert.equal(asksForDice(line), false, line);
+  }
+});
+
+await test("A question about the rules (must I roll, what would I roll, would that be a check) asks for no dice, and a request after it still does.", () => {
+  for (const line of RULES_QUESTIONS) {
+    assert.equal(asksForDice(line), false, line);
+  }
+  assert.equal(asksForDice("Do I have to roll for that? If so, I roll Athletics."), true);
+  assert.equal(asksForDice("Muss ich dafür würfeln? Dann würfle ich auf Athletik."), true);
+});
+
+await test("A dice word in a request, and a check named as one, still ask for dice in each language.", () => {
+  for (const line of [
+    "Roll for a perception check.",
+    "Let me roll for it.",
+    "May I roll for it?",
+    "Can we all make Stealth checks?",
+    "Stealth roll, please.",
+    "I make a saving throw.",
+    "Kann ich auf Heimlichkeit würfeln?",
+    "Ich würfle auf Athletik.",
+    "Ich möchte würfeln.",
+    "Darf ich einen Athletik-Wurf machen?",
+    "Kann ich eine Probe auf Athletik ablegen?",
+    "Heimlichkeitswurf.",
+    "Athletikprobe!",
+    "Ich mache einen Rettungswurf.",
+    "Puis-je faire un jet de Force ?",
+    "Jet de Discrétion.",
+    "Un jet d'Athlétisme pour grimper.",
+    "Je lance les dés.",
+    "Tirada de Sigilo.",
+    "¿Hago una prueba de Atletismo?",
+    "¿Puedo tirar para trepar?",
+    "Tiro los dados.",
+    "Quiero tirar Atletismo.",
+  ]) {
+    assert.equal(asksForDice(line), true, line);
+  }
+});
+
+await test("checksAskedUnrolled owes nothing for an everyday word or a rules question, and still owes the check a player asked for.", () => {
+  for (const line of [...EVERYDAY, ...RULES_QUESTIONS]) {
+    assert.deepEqual(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: [line] }], [], 0), [], line);
+  }
+  assert.equal(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: ["Ist das ein Vorwurf?", "Kann ich auf Heimlichkeit würfeln?"] }], [], 0)[0]?.quote, "Kann ich auf Heimlichkeit würfeln?");
+});
+
+for (const line of ["„Das ist ein schwerer Vorwurf, Tamsin.“", "¿Tienes alguna prueba de eso, Tamsin?", "Do I have to roll for that, or can I just walk up the stairs?", "Muss ich dafür würfeln, wenn ich da hochklettern will?"]) {
+  await test(`A reply to a line that asks for no check is not held back, and no roll is ordered: ${line}`, async () => {
+    const told = "Tamsin holds your eye a moment, then looks away.";
+    model.script([reply({ text: told }), reply({ calls: [perception()] }), reply({ text: "The dice fall." })]);
+    model.claims([]);
+    const before = rolled();
+    world.dice(15);
+    const dm = await model.turn(world, line, wren.id, wren.userId);
+    world.clearDice();
+    assert.equal(model.served(), 1, "the model was sent back to roll a check nobody asked for");
+    assert.equal(rolled() - before, 0, "a roll was made");
+    assert.ok(dm?.content.includes(told), `the reply did not reach the table: ${dm?.content}`);
+  });
+}
+
 model.close();
 await finish();

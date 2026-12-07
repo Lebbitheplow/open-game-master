@@ -341,6 +341,31 @@ await test("A question that names another check asks for that one only: a Percep
   assert.equal(refusal(await skill("athletics")), DEED("Kara"));
 });
 
+// Audit 2026-12-06 (B1): a question about the rules asks the GM what it
+// takes, and an everyday word that holds a dice word asks for nothing. Each
+// read as a request for the roll, and the climb nobody chose was rolled.
+for (const line of [
+  "Do I have to roll for that?",
+  "What would I roll for climbing that?",
+  "Would that be an Athletics check?",
+  "How hard is the Athletics check?",
+  "Muss ich dafür würfeln, wenn ich da hochklettern will?",
+  "Was müsste ich würfeln um da hochzukommen?",
+  "Wie schwer wäre eine Athletikprobe?",
+  "¿Tengo que tirar los dados?",
+  "Ist das ein Vorwurf?",
+  "Macht ihr hier eine Kostprobe?",
+  "C'est quoi ce test de courage ?",
+  "Tu as un jet d'eau ici ?",
+]) {
+  await test(`A question about the rules, or an everyday word, asks for no check, and the climb is still refused: ${line}`, async () => {
+    scene([line]);
+    const before = rolls();
+    assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+    assert.equal(rolls(), before, "a refusal rolled dice");
+  });
+}
+
 // ---- a line in a language's own quotation marks is speech ----
 
 await test("The narrator reads a line in „…“ or «…» as speech, never as an attempt.", async () => {
