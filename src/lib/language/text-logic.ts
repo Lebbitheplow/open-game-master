@@ -365,3 +365,28 @@ export function asSentence(text: string): string {
   const clause = text.trim();
   return /[.!?…]["”’)]?$/u.test(clause) ? clause : `${clause}.`;
 }
+
+// A narrowly phrased lookup, not a keyword trigger. A story action that
+// happens to mention the quest log stays on the normal turn path.
+const QUEST_LOG_ALL = /^(?:(?:was steht (?:in (?:unserem|dem)|im) (?:questlog|quest-log|questtagebuch)|(?:zeig(?:e)? mir|öffne) (?:bitte )?das (?:questlog|quest-log|questtagebuch))|(?:what(?:'s| is) in (?:the|our) quest log|show me (?:the|our) quest log))\s*[?？]?$/iu;
+const QUEST_LOG_OPEN = /^(?:(?:was ist (?:noch (?:in (?:unserem|dem)|im)|(?:in (?:unserem|dem)|im)) (?:questlog|quest-log|questtagebuch)(?: noch)? offen|was ist (?:im|in unserem) (?:questlog|quest-log|questtagebuch) noch zu tun)|(?:what(?:'s| is) (?:still )?open in (?:the|our) quest log|what(?:'s| is) left in (?:the|our) quest log))\s*[?？]?$/iu;
+// In OOC a polite status question may mention what the players believe
+// already happened. Treat that preamble as a question, never as evidence
+// to tick a box or as something to send to a narrator.
+const OOC_QUEST_LOG_CONTEXT = /^kannst du mir zeigen,\s*was (?:nach [^.;!?？\r\n]{1,140} )?noch (?:im|in unserem) (?:questlog|quest-log|questtagebuch) offen ist\s*[?？]?$/iu;
+const QUEST_LOG_ADDRESS = /^@[gd]m(?=[\s,:])[, :\t]+/iu;
+
+export function questLogReadScope(text: string, outOfCharacter: boolean): "all" | "open" | null {
+  const clean = unquoted(text.trim()).replace(QUEST_LOG_ADDRESS, "").trim();
+  if (/[\r\n]/u.test(clean)) return null;
+  if (QUEST_LOG_ALL.test(clean)) return "all";
+  if (QUEST_LOG_OPEN.test(clean) || (outOfCharacter && OOC_QUEST_LOG_CONTEXT.test(clean))) return "open";
+  return null;
+}
+
+// Allow an unrelated in-world action before a distinct, read-only request.
+export function separateQuestLogTail(text: string): { action: string; scope: "all" } | null {
+  const match = /^([\s\S]*[.!?])\s+(?:danach prüfe ich im (?:questlog|quest-log|questtagebuch),\s*welchen teil des auftrags wir bereits erledigt haben|then I (?:check|look at) (?:the|our) quest log to see what we(?: have|['’]ve) completed)[.!?]?$/iu.exec(text.trim());
+  const action = match?.[1]?.trim();
+  return action ? { action, scope: "all" } : null;
+}

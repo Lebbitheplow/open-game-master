@@ -1,3 +1,6 @@
+import { questLogReadback } from "@/lib/dm/quest-logic";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { saidAloud } from "@/lib/dm/ooc-question";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -197,7 +200,7 @@ import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
-import { textKey } from "@/lib/language/text-logic";
+import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
 import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
 import { intentLinesForPrompt } from "@/lib/dm/departure";
@@ -4867,6 +4870,11 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   }
   clearParting(campaignId);
 
+  const lastPlayerInput = playerLinesSinceDm(campaignId).findLast((line) => claimed === null || line.seq < claimed);
+  const questRead = lastPlayerInput && !lastPlayerInput.intent && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
+    ? separateQuestLogTail(lastPlayerInput.content)
+    : null;
+
   const ritualOutcomes = sharedRitualOutcomes(
     turnCalls(turn.conversation, []),
     new Set(context.sheets.map((sheet) => sheet.id)),
@@ -4905,6 +4913,13 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     ritualOutcomes,
   });
   publishWithSeq(campaignId, claimed === null ? seq : allocateSeq(campaignId), "message_added", { message });
+  if (questRead) {
+    const reportSeq = allocateSeq(campaignId);
+    const locale = localeOfTableLanguage(campaignLanguage(campaignId));
+    const report = insertCampaignMessage({ campaignId, seq: reportSeq, authorType: "system", glyph: "system-party",
+      content: oocAnswer(questLogReadback(listQuests(campaignId), questRead.scope, locale === "de" ? "de" : "en")) });
+    publishWithSeq(campaignId, reportSeq, "message_added", { message: report });
+  }
   setDmStatus(campaignId, "idle");
   // Whoever spoke to the party in it has met them (issue 580).
   if (meetSpeakers(context.campaign, message.speech ?? [])) {
