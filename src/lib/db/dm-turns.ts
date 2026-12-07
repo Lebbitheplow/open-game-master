@@ -458,13 +458,21 @@ export function getLatestAiTurnId(campaignId: string): string | null {
   return newestAiTurn(campaignId)?.id ?? null;
 }
 
+// Whether the campaign's newest AI turn is still in play, and when it began:
+// a line posted after that was in no turn's prompt
+// (src/lib/dm/restart-recovery.ts).
+export function getLatestAiTurnState(campaignId: string): { inFlight: boolean; createdAt: string } | null {
+  const row = newestAiTurn(campaignId);
+  return row ? { inFlight: row.status === "running" || row.status === "awaiting_rolls", createdAt: row.created_at } : null;
+}
+
 function newestAiTurn(campaignId: string) {
   return getDatabase()
     .prepare(
-      `SELECT id, status, json_extract(conversation_json, '$[0].role') AS first_role FROM dm_turns
+      `SELECT id, status, created_at, json_extract(conversation_json, '$[0].role') AS first_role FROM dm_turns
         WHERE campaign_id = ? AND actor = 'ai' ORDER BY created_at DESC, rowid DESC LIMIT 1`,
     )
-    .get(campaignId) as { id: string; status: DmTurnStatus; first_role: string | null } | undefined;
+    .get(campaignId) as { id: string; status: DmTurnStatus; created_at: string; first_role: string | null } | undefined;
 }
 
 // The AI turns a process was running when it stopped. After a restart no

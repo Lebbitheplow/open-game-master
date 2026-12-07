@@ -32,7 +32,8 @@ const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { getDmStatus, setDmStatus } = await import("../src/lib/dm/status.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 const { currentTableWait } = await import("../src/lib/dm/table-wait.ts");
-const { dmQueueDepth, pauseDmQueue } = await import("../src/lib/dm/queue.ts");
+const { dmQueueDepth, pauseDmQueue, resumeDmQueue } = await import("../src/lib/dm/queue.ts");
+const { pauseTable, tableBreakOn } = await import("../src/lib/dm/table-break.ts");
 const { agentTurnFor } = await import("../src/lib/dm/agent-turn.ts");
 const { DM_HALTED_PREFIX } = await import("../src/lib/campaign-types.ts");
 const { requestDmTurn } = await import("../src/lib/dm/loop.ts");
@@ -617,6 +618,111 @@ await test("At a table that waits for everyone, the line posted before the resta
   await settleQueue(world.campaignId);
   bookThenRope(world, model);
   leaves.forEach((leave) => leave());
+  model.close();
+  world.close();
+});
+
+// Audit 2026-12-06, E7. A line whose turn had no row yet when the server
+// stopped: still waiting in the queue behind other work (a chapter closing,
+// the arc being planned), or in its own opening reads. The queue and the
+// "turn requested" mark are memory, and restart recovery read only the turns
+// table, so nothing was halted, no notice offered Retry, the status read idle
+// and nothing asked for the turn again until somebody posted a second time.
+const CHAPEL_TOLD = "The chapel is quiet. Dust hangs in the light from the one high window.";
+
+// A table with one narration behind it and the rope's answer scripted next.
+async function chapelTable(gameSettings = {}) {
+  const world = await openWorld({ gameSettings: { ttsEnabled: false, waitForTable: false, ...gameSettings } });
+  const bran = world.addHero({ name: "Bran", class: "wizard", level: 3, maxHp: 20 });
+  const model = await fakeModel();
+  model.pointAt(world);
+  model.claims([]);
+  model.script([reply({ text: CHAPEL_TOLD }), reply({ text: ROPE_TOLD })]);
+  await model.turn(world, "I look around the chapel.", bran.id, bran.userId);
+  const actions = await world.route("campaigns/[campaignId]/actions");
+  const askAboutRope = async () => {
+    world.signIn({ id: bran.userId });
+    const posted = await callRoute(actions, "POST", { content: ROPE, characterId: bran.id }, { campaignId: world.campaignId });
+    assert.ok(posted.status === 200 || posted.status === 202, `${posted.status} ${JSON.stringify(posted.json)}`);
+  };
+  return { world, bran, model, askAboutRope };
+}
+
+// The chapel told, and the rope answered once under its line.
+function ropeAnswered(world, model) {
+  const told = gmLines(world);
+  assert.equal(told.length, 2, `expected the chapel and the rope's answer, the GM spoke ${told.length} time(s)`);
+  assert.ok(told[1].content.includes(ROPE_TOLD), told[1].content);
+  const rope = listRecentMessages(world.campaignId, 60).find((message) => message.authorType === "player" && message.content === ROPE);
+  assert.ok(rope.seq < told[1].seq, "the answer does not stand under the rope line");
+  assert.equal(model.served(), 2, `the model was asked ${model.served()} times`);
+  assert.equal(getDmStatus(world.campaignId), "idle");
+}
+
+await test("A line whose turn was still waiting in the queue at a restart is answered at boot, once; with the queue let go and no restart it is answered as before.", async () => {
+  // No restart: the turn waits behind the other job and runs after it.
+  const live = await chapelTable();
+  pauseDmQueue(live.world.campaignId, "held by another job");
+  await live.askAboutRope();
+  assert.equal(dmQueueDepth(live.world.campaignId), 1, "the line queued no turn");
+  resumeDmQueue(live.world.campaignId, "held by another job");
+  await settleQueue(live.world.campaignId);
+  ropeAnswered(live.world, live.model);
+  live.model.close();
+  live.world.close();
+
+  const { world, model, askAboutRope } = await chapelTable();
+  pauseDmQueue(world.campaignId, "held by another job");
+  await askAboutRope();
+  assert.equal(dmQueueDepth(world.campaignId), 1, "the line queued no turn");
+  assert.equal(getDmStatus(world.campaignId), "thinking");
+  // The process goes with the queue: the turn the line asked for never ran.
+  await restart();
+  await settleQueue(world.campaignId);
+  ropeAnswered(world, model);
+  // Answered, the table owes nothing: another restart asks for no turn.
+  await restart();
+  await settleQueue(world.campaignId);
+  assert.equal(model.served(), 2, "a restart with nothing waiting on the GM asked for a turn");
+  assert.equal(gmLines(world).length, 2);
+  model.close();
+  world.close();
+});
+
+await test("At a table that waits for everyone a restart keeps the wait: the line is not answered at boot while another player has yet to answer, and a wait already past its deadline fires.", async () => {
+  const { world, bran, model, askAboutRope } = await chapelTable({ waitForTable: true });
+  const karaUser = world.addUser("kara");
+  world.addHero({ user: karaUser, name: "Kara", class: "fighter", level: 3 });
+  const leaves = [subscribe(world.campaignId, () => {}, bran.userId), subscribe(world.campaignId, () => {}, karaUser.id)];
+  await askAboutRope();
+  await settleQueue(world.campaignId);
+  assert.equal(model.served(), 1, "the table did not hold the line for Kara");
+  await restart();
+  await settleQueue(world.campaignId);
+  assert.equal(model.served(), 1, "the boot answered a line the table's wait was holding");
+  assert.deepEqual(currentTableWait(world.campaignId)?.waitingOn.map((seat) => seat.name), ["Kara"], "the table does not read as waiting on Kara");
+  // The wait's time runs out while the server is down: the narration and the
+  // line are twenty minutes old, and both heroes sat down before them.
+  const ago = (minutes) => new Date(Date.now() - minutes * 60_000).toISOString();
+  getDatabase().prepare(`UPDATE campaign_messages SET created_at = ? WHERE campaign_id = ?`).run(ago(20), world.campaignId);
+  getDatabase().prepare(`UPDATE character_sheets SET created_at = ? WHERE campaign_id = ?`).run(ago(30), world.campaignId);
+  await restart();
+  await settleQueue(world.campaignId);
+  ropeAnswered(world, model);
+  leaves.forEach((leave) => leave());
+  model.close();
+  world.close();
+});
+
+await test("A table on a break when the server restarts is left on its break: the boot asks the GM for nothing.", async () => {
+  const { world, model, askAboutRope } = await chapelTable();
+  pauseDmQueue(world.campaignId, "held by another job");
+  await askAboutRope();
+  pauseTable(world.campaignId, { id: world.owner.id, username: "lead" });
+  await restart();
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  assert.ok(tableBreakOn(world.campaignId), "the restart ended the break");
+  assert.equal(model.served(), 1, "the GM answered during the break");
   model.close();
   world.close();
 });

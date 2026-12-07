@@ -1,8 +1,9 @@
-import { getCampaignById } from "@/lib/db/campaigns";
+import { getCampaignById, listActiveCampaignIds } from "@/lib/db/campaigns";
 import { isHeldMove, runHeldMove } from "@/lib/dm/turn-hold";
 import {
   getDmTurn,
   getLatestAiTurnId,
+  getLatestAiTurnState,
   listOrphanedParkedTurns,
   listPendingForTurn,
   listRunningAiTurns,
@@ -13,19 +14,23 @@ import {
   type DmTurn,
 } from "@/lib/db/dm-turns";
 import { failPendingLocationMaps } from "@/lib/db/locations";
+import { listRecentMessages } from "@/lib/db/messages";
 import { isAgentTurn } from "@/lib/dm/agent-turn";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { rearmWatchRelease } from "@/lib/dm/foresight-release";
-import { oweTurnAfterRestart } from "@/lib/dm/loop";
+import { oweTurnAfterRestart, requestDmTurn } from "@/lib/dm/loop";
 import { restoreNarrationSlot } from "@/lib/dm/narration-slot";
-import { enqueueDmJob } from "@/lib/dm/queue";
+import { lineAwaitsGm } from "@/lib/dm/ooc-question";
+import { dmQueueDepth, enqueueDmJob } from "@/lib/dm/queue";
 import { REACTION_POWER } from "@/lib/dm/reaction-stop";
 import { restoreXCardPauses } from "@/lib/dm/safety";
-import { restoreTableBreaks } from "@/lib/dm/table-break";
-import { restoreSessionHolds } from "@/lib/dm/session-hold";
+import { restoreTableBreaks, tableBreakOn } from "@/lib/dm/table-break";
+import { waitsForTable } from "@/lib/dm/table-wait";
+import { restoreSessionHolds, sessionHoldOn } from "@/lib/dm/session-hold";
 import { rearmAfterRollKeeps } from "@/lib/dm/after-roll-timer";
 import { rearmOpportunityAsks } from "@/lib/dm/opportunity-ask-timer";
 import { haltDmTurn, resumeDmTurn } from "@/lib/dm/turn";
+import { runsAiTurns } from "@/lib/workshop/kind";
 
 // What a restart leaves wrong in the DM's state, put right once when a
 // server process starts (src/instrumentation.ts), before it answers its
@@ -67,6 +72,8 @@ export type RestartRecovery = {
   closed: number;
   // Map renders the last process had queued or running, now failed.
   maps: number;
+  // Tables whose newest line had lost the turn it asked for, asked again.
+  asked: number;
 };
 
 export function recoverDmAfterRestart(): RestartRecovery | null {
@@ -112,7 +119,10 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
   // The map queue was in memory too: a place still waiting on a render
   // would chart forever under the narration that introduced it.
   const maps = failPendingLocationMaps(RESTART_MAP_FAILED);
-  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps };
+  // Last, so a table with a turn halted, resumed or still parked above is
+  // read as it now stands.
+  const asked = askForLostTurns();
+  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps, asked };
   const done = [
     xCards ? `${xCards} raised X-card(s) raised again` : "",
     breaks ? `${breaks} table break(s) paused again` : "",
@@ -121,6 +131,7 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
     resumed ? `${resumed} parked turn(s) resumed with the rolls already in` : "",
     closed ? `${closed} parked turn(s) the story has moved past closed` : "",
     maps ? `${maps} interrupted map render(s) marked failed` : "",
+    asked ? `${asked} table(s) with a line still waiting on the GM asked for its turn again` : "",
   ].filter(Boolean);
   if (done.length) {
     console.log(`[dm] after the restart: ${done.join("; ")}`);
@@ -223,4 +234,53 @@ function restoreWaitingNarrations() {
       restoreNarration(turn);
     }
   }
+}
+
+// A line whose turn had no row yet when the process stopped: still in the
+// queue behind other work (a chapter closing, the arc being planned), or in
+// its own opening reads. The queue and the "turn requested" mark were memory,
+// and everything above reads the turns table, so nothing was halted, no
+// notice offered Retry, the status read idle and the line was answered only
+// if somebody posted again (audit 2026-12-06, E7). The turn is asked for
+// again, through the door the post itself used (src/lib/dm/loop.ts), whose
+// own guards still hold: a table a person runs, a workshop, a turn already
+// asked for. Behind a raised X-card it waits at the gate, as any turn does.
+//
+// Only a table that is playing and owes the line an answer now:
+//   - not on a break or between sessions, where nobody is being answered;
+//   - not one that waits for everyone: its own rule holds the line until the
+//     table has answered or its time is up, and a wait already past its
+//     deadline fires as the server starts (table-wait.ts rearmTableWaits);
+//   - not while the floor is held for the lead or a spotlight still waits on
+//     someone it names: the release asks for the turn;
+//   - not with a turn in flight: one resumed above or still parked on dice
+//     answers for itself (restoreNarration), and an agent program's goes on.
+// And only a line no turn has read: one posted before the newest AI turn
+// began was in that turn's prompt, and a turn that then failed has its
+// notice and Retry, while one that answered in private owes nothing more.
+function lostItsTurn(campaignId: string): boolean {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || !runsAiTurns(campaign) || tableBreakOn(campaignId) || sessionHoldOn(campaignId) || waitsForTable(campaign)) {
+    return false;
+  }
+  if (campaign.floor.mode === "hold" || campaign.floor.mode === "spotlight" || dmQueueDepth(campaignId) > 0) {
+    return false;
+  }
+  const newest = getLatestAiTurnState(campaignId);
+  if (newest?.inFlight) {
+    return false;
+  }
+  const lines = listRecentMessages(campaignId, 20);
+  const line = lines.findLast((entry) => entry.authorType !== "system");
+  return lineAwaitsGm(lines) && Boolean(line) && (!newest || line!.createdAt > newest.createdAt);
+}
+
+function askForLostTurns(): number {
+  let asked = 0;
+  for (const campaignId of listActiveCampaignIds()) {
+    if (lostItsTurn(campaignId) && requestDmTurn(campaignId)) {
+      asked += 1;
+    }
+  }
+  return asked;
 }
