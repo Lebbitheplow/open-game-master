@@ -145,6 +145,10 @@ export type UpstreamResult = {
   // The backend has no function calling and this reply came from the same
   // call sent again without tools (sampling-logic.ts toolsUnsupportedByServer).
   toolsDropped?: true;
+  // With a 413 the backend itself answered (contextOverflowWindow): the
+  // window its refusal named, and its own count of the request when it gave
+  // one (llama-server's n_prompt_tokens). Null for what it did not say.
+  overflow?: { window: number | null; promptTokens: number | null };
 };
 
 export type UpstreamUsage = TokenUsage & {
@@ -492,14 +496,18 @@ export function forgetContextWindows(): void {
 // What a backend's refusal says of its window, when the request was too big
 // for it: llama-server names n_ctx, vLLM and OpenAI the maximum context
 // length. Null when the refusal was about something else; 0 when it was
-// about the window but named no size. LM Studio ("loaded with context length
+// about the window but named no size. llama-server words two refusals with
+// no size in them: "Context size has been exceeded." when a decode runs out
+// of room, and before its build of 2025-05-21 "Input prompt is too big
+// compared to KV size"; both read as a bare "Backend request failed (500)".
+// LM Studio ("loaded with context length
 // of only N"), Gemini ("exceeds the maximum number of tokens allowed (N)"),
 // xAI ("maximum prompt length is N") and text-generation-inference ("must be
 // <= N") word it their own way; each was a bare "Backend request failed"
 // and the window it names was never learned (gap sweep 2026-11-09).
 export function contextOverflowWindow(text: string): number | null {
   if (
-    !/exceed(?:s|ed)? the available context|context[_ ]length[_ ]exceeded|maximum context length|context window|exceed_context_size|too many tokens|prompt is too long|context the overflows|loaded with context length of only|exceeds the maximum number of tokens allowed|maximum prompt length is|`inputs` tokens \+ `max_new_tokens` must be/i.test(
+    !/exceed(?:s|ed)? the available context|context[_ ]length[_ ]exceeded|maximum context length|context window|exceed_context_size|context size has been exceeded|prompt is too big compared to kv size|too many tokens|prompt is too long|context the overflows|loaded with context length of only|exceeds the maximum number of tokens allowed|maximum prompt length is|`inputs` tokens \+ `max_new_tokens` must be/i.test(
       text,
     )
   ) {
@@ -1420,7 +1428,9 @@ async function requestCustomMessageNow(
     const overflow = contextOverflowWindow(text);
     if (overflow !== null) {
       learnContextWindow(trimmedBase, model, overflow || null);
+      const counted = /"n_prompt_tokens"\s*:\s*(\d+)/.exec(text);
       return {
+        overflow: { window: overflow || null, promptTokens: counted ? Number.parseInt(counted[1], 10) : null },
         error: Response.json(
           {
             error: `The request was larger than the model's context window${overflow ? ` (${overflow.toLocaleString("en-US")} tokens, as the backend reports)` : ""}.`,

@@ -15,7 +15,7 @@ import {
   toolDefinitionTokens,
   REQUEST_FRAMING_TOKENS,
 } from "../src/lib/dm/request-fit.ts";
-import { calibrationFor, noteReportedInput, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
+import { calibrationFor, noteRefusedInput, noteReportedInput, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, FIRST_PAUSE_MS, MAX_PAUSE_MS } from "../src/lib/dm/utility-breaker-logic.ts";
 
 let passed = 0;
@@ -168,6 +168,21 @@ check("the learned ratio rises with reports, is capped, ignores cached reports, 
   assert.equal(calibrationFor("o"), before, "a backend that counts only part of the prompt never lowers it");
   for (let i = 0; i < 40; i += 1) noteReportedInput("p", 1_000, 800);
   assert.equal(calibrationFor("p"), 1, "a tokenizer that does better than four characters leaves the estimate alone");
+  resetCalibration();
+});
+
+check("a refusal for size teaches the ratio at once from the server's count, or a step at a time without one", () => {
+  resetCalibration();
+  assert.equal(noteRefusedInput("r", 10_000, 12_500), 1.25, "the server's own count of the request is the ratio");
+  assert.equal(noteRefusedInput("r", 10_000, 11_000), 1.25, "a refusal never lowers it");
+  assert.equal(noteRefusedInput("r", 10_000, 50_000), MAX_CALIBRATION, "capped as the reports are");
+  resetCalibration();
+  const once = noteRefusedInput("s", 10_000, null);
+  assert.ok(once > 1.1 && once < 1.2, `a refusal with no count raises it a step (${once})`);
+  const twice = noteRefusedInput("s", 10_000, null);
+  assert.ok(twice > once, "and the next one another");
+  for (let i = 0; i < 10; i += 1) noteRefusedInput("s", 10_000, null);
+  assert.equal(calibrationFor("s"), MAX_CALIBRATION);
   resetCalibration();
 });
 
