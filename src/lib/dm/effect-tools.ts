@@ -25,7 +25,7 @@ import {
   type FieldOutcome,
 } from "@/lib/dm/effects-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 
@@ -188,6 +188,19 @@ function resolveTarget(
   return null;
 }
 
+// The refusal of a target resolveTarget found nobody for, with who there is:
+// the enemies standing for an enemyId, the party otherwise. "needs a
+// characterId or an enemyId from GAME STATE" named nobody (audit 2026-12-06,
+// A4).
+function unknownTarget(campaign: Campaign, args: { characterId?: string; enemyId?: string }, sheets: CharacterSheet[]): ToolError {
+  const encounter = getActiveEncounter(campaign.id);
+  if (args.enemyId && !args.characterId && encounter) {
+    const standing = listEnemies(encounter.id).filter((enemy) => enemy.status === "alive");
+    return unknownRef("enemyId", args.enemyId, standing.map((enemy) => ({ id: enemy.id, name: enemy.displayName })));
+  }
+  return unknownRef("characterId", args.characterId, sheets, encounter ? "An enemy of the fight takes enemyId instead." : "");
+}
+
 // The target as a line the whole table reads may name it: an enemy the DM
 // keeps off the board is "someone unseen" there, as on the tracker
 // (src/lib/db/encounter-view.ts).
@@ -225,7 +238,7 @@ export function handleSetEffect(
   }
   const target = resolveTarget(campaign, args, sheets, sheetsById);
   if (!target) {
-    return { error: "set_effect needs a characterId or an enemyId from GAME STATE.", retry: true };
+    return unknownTarget(campaign, args, sheets);
   }
   const checked = checkEffect({
     name: args.name,
@@ -301,7 +314,7 @@ export function handleClearEffect(
   }
   const target = resolveTarget(campaign, args, sheets, sheetsById);
   if (!target) {
-    return { error: "clear_effect needs a characterId or an enemyId from GAME STATE.", retry: true };
+    return unknownTarget(campaign, args, sheets);
   }
   // Read before they go: lifting an effect the party never knew about is
   // not news to them, and the line naming it used to tell them anyway.

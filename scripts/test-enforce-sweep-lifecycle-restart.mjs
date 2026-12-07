@@ -117,6 +117,7 @@ const REGISTRY = {
   "ar-ws-after-call.ts:waiting": { kind: PLUMBING, what: "one call's scratch: what a held call left for its own end, landed or dropped inside that call's transaction, never across calls" },
   "turn.ts:toolsSentByTurn": { kind: PLUMBING, what: "the tools a running turn was sent" },
   "turn.ts:toolFieldsByName": { kind: PLUMBING, what: "a cache of each tool's parameter shapes for the argument door, built again from the tool catalogue when empty" },
+  "turn.ts:refusedCalls": { kind: PLUMBING, what: "the calls one run of a turn answered with an error, so the same call sent again is not run again: after a restart the copy runs once more and is refused as before" },
 };
 
 const found = scan();

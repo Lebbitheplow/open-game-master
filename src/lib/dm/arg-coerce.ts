@@ -6,6 +6,7 @@
 // every table language. Pure, for the test suite.
 
 import { textKey } from "../language/text-logic.ts";
+import { unknownRef, type ToolError } from "./tool-errors.ts";
 
 const ABILITY_NAMES: Record<string, string> = {
   str: "strength",
@@ -30,6 +31,19 @@ export function normalizeAbility(value: unknown): unknown {
     }
   }
   return value;
+}
+
+// "Wisdom (Perception)", as the SRD writes a skill check and so as a model
+// sends one, is the skill in the brackets: request_roll answered it with
+// 'Unknown skill "Wisdom (Perception)"' (audit 2026-12-06, A4). Only where
+// the word before the brackets is an ability, so any other text reaches the
+// handler as it came.
+export function normalizeSkill(value: unknown): unknown {
+  if (typeof value !== "string") {
+    return value;
+  }
+  const written = /^\s*([A-Za-z.]+)\s*\(([^()]+)\)\s*$/.exec(value);
+  return written && String(normalizeAbility(written[1])) in ABILITY_NAMES ? written[2].trim() : value;
 }
 
 // The strings "true" and "false" a model sometimes sends for a boolean
@@ -87,6 +101,11 @@ export function strictBooleanArgs(rawArguments: string): string {
 //     handler takes (cast_buff's Bless on an ogre the party dominates) is
 //     asked of `alsoNames`, which the caller builds from the lookup that
 //     handler reads, so the door and the handler cannot disagree on it.
+//   a characterId the tool requires and the call left out is refused with
+//     who there is, and in a fight whose turn it is (`whoseTurn`): each
+//     handler's schema answered "(characterId: missing)", which named
+//     nobody, and end_turn {} and pc_attack were sent back unchanged (audit
+//     2026-12-06, A4; issue 1226 was the same loop on request_roll).
 export type DoorField = { type?: unknown; enum?: unknown; items?: { type?: unknown } };
 export type DoorRecord = { id: string; name: string };
 export type DoorAlsoNames = (key: string, ref: string, args: Readonly<Record<string, unknown>>) => boolean;
@@ -98,8 +117,14 @@ export const LIST_REF = /^(?:characterIds|[a-z]+CharacterIds)$/;
 
 export function doorArgs(
   rawArguments: string,
-  { properties = {}, sheets = [], alsoNames }: { properties?: Record<string, DoorField>; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames },
-): { rawArguments: string } | { refusal: { error: string; retry: true } } {
+  {
+    properties = {},
+    required = [],
+    sheets = [],
+    alsoNames,
+    whoseTurn = "",
+  }: { properties?: Record<string, DoorField>; required?: readonly string[]; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames; whoseTurn?: string },
+): { rawArguments: string } | { refusal: ToolError } {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawArguments || "{}");
@@ -136,6 +161,9 @@ export function doorArgs(
     }
     out[key] = value;
   }
+  if (sheets.length && required.includes("characterId") && out.characterId === undefined) {
+    return { refusal: unknownRef("characterId", undefined, sheets, whoseTurn) };
+  }
   // The lists after every single ref is read, so `alsoNames` sees the actor's
   // id however the call named them.
   for (const [key, value] of Object.entries(out)) {
@@ -170,9 +198,26 @@ export function doorArgs(
 // tick_objective found neither), and lines or commas where it is of
 // characters (send_whisper's comma-joined ids). Anything else is a list of
 // one.
+// A text that is a JSON list is that list: a local model's server sometimes
+// hands a nested list over encoded twice, and cut at its commas a quest got
+// one objective holding the raw JSON, and a list of ids was refused for
+// 'Unknown characterIds "["pc-avery""' (audit 2026-12-06, D2). Its entries
+// are then read as any list's are. Brackets that hold no JSON are a text
+// like any other.
 function listOf(key: string, value: unknown, field: DoorField): unknown[] {
   if (typeof value !== "string") {
     return [value];
+  }
+  const text = value.trim();
+  if (text.startsWith("[") && text.endsWith("]")) {
+    try {
+      const encoded: unknown = JSON.parse(text);
+      if (Array.isArray(encoded)) {
+        return encoded;
+      }
+    } catch {
+      // Not JSON: read below as the text it is.
+    }
   }
   const ids = LIST_REF.test(key);
   if (!ids && field.items?.type !== "string") {

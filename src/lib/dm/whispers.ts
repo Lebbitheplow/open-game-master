@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { insertWhisper, type WhisperRecipient } from "@/lib/db/dm-whispers";
 import { publishEphemeral } from "@/lib/events";
-import { resolveSheetRef } from "@/lib/dm/rolls";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { WHISPER_MAX_CHARS } from "@/lib/dm/whisper-limits";
@@ -74,7 +74,9 @@ export function handleSendWhisper(
     }
   }
   if (!resolved.size) {
-    return { error: "No valid characterIds; use exact characterIds from GAME STATE.", retry: true };
+    // With the party, by name and id (audit 2026-12-06, A4): "from GAME
+    // STATE" named nobody to send it to.
+    return unknownSheetRef("characterIds", refs.join(", "), sheets);
   }
   const recipients: WhisperRecipient[] = [...resolved.values()].map((sheet) => ({
     userId: sheet.userId,

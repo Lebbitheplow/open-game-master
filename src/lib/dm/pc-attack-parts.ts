@@ -38,7 +38,7 @@ import {
 } from "@/lib/dm/action-parts-logic";
 import { instancesOf } from "@/lib/dm/condition-logic";
 import { applyDmMutation } from "@/lib/dm/mutations";
-import { handlePcAttack, PC_ATTACK_PARKED, PC_ATTACK_WAITS, pcAttackArgsSchema } from "@/lib/dm/pc-attack";
+import { handlePcAttack, PC_ATTACK_PARKED, PC_ATTACK_WAITS, pcAttackArgsSchema, targetLeftOut } from "@/lib/dm/pc-attack";
 import { gatePcAttack } from "@/lib/dm/pc-attack-gate";
 import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { getFoe } from "@/lib/dm/sheet-foe";
@@ -348,7 +348,7 @@ function refusedBeforeBuying(campaign: Campaign, sheet: CharacterSheet, args: Re
   }
   const parsed = pcAttackArgsSchema.safeParse(args);
   if (!parsed.success) {
-    return invalidArguments("Invalid arguments: pc_attack needs characterId and targetEnemyId.", parsed.error, args);
+    return targetLeftOut(campaign.id, encounter, args) ?? invalidArguments("Invalid arguments: pc_attack needs characterId and targetEnemyId.", parsed.error, args);
   }
   const gate = gatePcAttack({ campaign, encounter, sheet, args: parsed.data });
   return "refused" in gate ? gate.refused : null;

@@ -3,7 +3,7 @@
 // three and resolves the roll itself.
 
 import { z } from "zod";
-import { normalizeAbility } from "@/lib/dm/arg-coerce";
+import { normalizeAbility, normalizeSkill } from "@/lib/dm/arg-coerce";
 import { dcForDifficulty, normalizeDifficulty } from "@/lib/srd/dc";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_ABOUT, CHECK_LIGHTS, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
@@ -39,7 +39,7 @@ export const rollArgsSchema = z.object({
     "initiative",
     "custom",
   ]),
-  skill: z.string().optional(),
+  skill: z.preprocess(normalizeSkill, z.string().optional()),
   ability: z.preprocess(
     normalizeAbility,
     z.enum(["str", "dex", "con", "int", "wis", "cha"]).optional(),
