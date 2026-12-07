@@ -2303,6 +2303,7 @@
     "lib/dm/roll-feature-riders.ts#partial": [["key",2,"ODM's own derived-part labels"],["identity",1,"the Peerless Skill condition by its whole name and die (anchored)"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/roll-gates.ts#fallback": [["key",1,"skill ids"]],
     "lib/dm/roll-gates.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
+    "lib/dm/roll-order-logic.ts#keyed": [["key",1,"a tool's name in the engine's own list of the calls a roll's result can turn down (audit 2026-12-06 E3)"]],
     "lib/dm/roll-table-logic.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/roll-table-logic.ts#partial": [["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a table's lines"]],
     "lib/dm/roll-table-logic.ts#whole": [["identity",1,"a table by whole name"]],

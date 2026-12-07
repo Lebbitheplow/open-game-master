@@ -2093,6 +2093,7 @@
     "lib/dm/roll-gates.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/roll-gates.ts#toLowerCase": [["key",1,"skill id"]],
     "lib/dm/roll-gates.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
+    "lib/dm/roll-order-logic.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/roll-riders.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/roll-riders.ts#toLowerCase": [["key",2,"class id"]],
     "lib/dm/roll-table-logic.ts#re-affix": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

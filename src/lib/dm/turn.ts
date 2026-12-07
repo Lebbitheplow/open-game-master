@@ -159,7 +159,7 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
-import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
@@ -210,6 +210,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
 import { handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
+import { callsAfterRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -328,7 +329,7 @@ import { socialTools, SOCIAL_TOOL_NAMES, handleSetNpc, npcRosterForPrompt } from
 import { handleNpcState, npcStateTools, NPC_STATE_TOOL_NAMES } from "@/lib/dm/npc-state-tools";
 import { readStateGuard } from "@/lib/dm/npc-state-guard";
 import { stateGuardPrompt } from "@/lib/dm/npc-state-guard-logic";
-import { listNpcs } from "@/lib/db/npcs";
+import { listNpcs, getNpcByName } from "@/lib/db/npcs";
 import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import {
@@ -2742,6 +2743,23 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const accepted = new Set<(typeof toolCalls)[number]>();
     // The calls the engine ran and turned down, which tick no waypoint.
     const refused = new Set<(typeof toolCalls)[number]>();
+    // A call sent after the roll that decides it waits for the result, as a
+    // thing or coin does (audit 2026-12-06 E3, roll-order-logic.ts): a failed
+    // Stealth roll left the party in the vault it was sneaking into, the
+    // quest done and the XP awarded. Held here, ahead of the bookkeeping
+    // below, which ran such a call before the roll whatever their order; a
+    // held call ticks no waypoint. Read under the names the engine reads.
+    const heldAfterRoll = new Map<object, ToolError>();
+    for (const [at, error] of callsAfterRoll(
+      toolCalls.map((toolCall) => {
+        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+        return { name: merged.name, args: argsObject(merged.rawArguments) };
+      }),
+      (name) => Boolean(getNpcByName(campaignId, name)),
+    )) {
+      heldAfterRoll.set(toolCalls[at], error);
+      refused.add(toolCalls[at]);
+    }
     // Location bookkeeping is synchronous and cheap; maps render async on
     // the media queue when vision allows.
     const locationResults = new Map<string, Record<string, unknown>>();
@@ -2753,6 +2771,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       imageProducerReady(campaign.settings) &&
       (await imagesAvailable(campaign.settings));
     for (const locationCall of locationCalls) {
+      if (heldAfterRoll.has(locationCall)) {
+        continue;
+      }
       const result = handleLocationCall(campaign, locationCall.name, locationCall.rawArguments, picturesAvailable);
       if (result.movedToNewLocation) {
         delete result.movedToNewLocation;
@@ -2817,6 +2838,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     const eventResults = new Map<string, Record<string, unknown>>();
     for (const eventCall of eventCalls) {
+      if (heldAfterRoll.has(eventCall)) {
+        continue;
+      }
       eventResults.set(
         eventCall.id ?? "record_event",
         handleRecordEvent(campaign, eventCall.rawArguments, sheets, sheetsById),
@@ -2827,6 +2851,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // dropped for want of a follow-up call.
     const setNpcResults = new Map<string, Record<string, unknown>>();
     for (const npcCall of setNpcCalls) {
+      if (heldAfterRoll.has(npcCall)) {
+        continue;
+      }
       const result = handleSetNpc(campaign, npcCall.rawArguments);
       setNpcResults.set(npcCall.id ?? "set_npc", result);
       if (!("error" in result)) {
@@ -2837,6 +2864,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     const npcStateResults = new Map<string, Record<string, unknown>>();
     for (const stateCall of npcStateCalls) {
+      if (heldAfterRoll.has(stateCall)) {
+        continue;
+      }
       const result = handleNpcState(campaign, stateCall.rawArguments);
       npcStateResults.set(stateCall.id ?? "npc_state", result);
       if (!("error" in result)) {
@@ -2853,6 +2883,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     await tickWaypointsFromCalls(campaignId, toolCalls, { enemyNames: foesBefore, accepted, refused });
     const beatResults = new Map<string, Record<string, unknown>>();
     for (const beatCall of beatCalls) {
+      if (heldAfterRoll.has(beatCall)) {
+        continue;
+      }
       const outcome = handleCompleteBeat(campaignId, beatCall.rawArguments, beatCompleted);
       beatCompleted = beatCompleted || outcome.completed;
       beatGated = beatGated || (outcome.completed && outcome.gated);
@@ -2909,6 +2942,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       inFight: boolean,
       narrateNow: boolean,
     ): ToolResult | null => {
+      // A call held for the roll before it did not run, here or below.
+      const waits = heldAfterRoll.get(toolCall);
+      if (waits) {
+        return waits;
+      }
       switch (toolCall.name) {
         case "request_player_input":
           return playerInputResult(spotlightSet, inFight, narrateNow);
