@@ -179,6 +179,40 @@ try {
     }
   });
 
+  // Audit 2026-12-06 (B4): a plain request was held as a capability question
+  // unless it said please, now, or aimed the spell.
+  await test("A request in a table's plain words is a request: mal, kurz, uns, for us, go ahead and, so we can see, damit, nous, pour qu', para que.", async () => {
+    const { companionCastIsOnlyAQuestion } = await import("../src/lib/dm/companion-question-logic.ts");
+    const asks = (content, english = false) => companionCastIsOnlyAQuestion([{ content }], "Rowan Ashby", english, ["Detect Magic", "Light"]);
+    for (const request of [
+      "Rowan, can you cast Light so we can see?", "Rowan, can you cast Light so that we can see?", "Rowan, can you cast Detect Magic for us?", "Can you cast Light for me?",
+      "Rowan, can you go ahead and cast Detect Magic?",
+      "Rowan, kannst du mal Magie entdecken wirken?", "Rowan, kannst du kurz Magie entdecken wirken?", "Kannst du eben Licht zaubern?", "Kannst du schnell Licht zaubern?",
+      "Rowan, kannst du uns Licht zaubern?", "Kannst du mir Licht zaubern?", "Kannst du uns mal Licht zaubern?", "Könntest du mal Magie entdecken?", "Könnt ihr uns Licht zaubern?",
+      "Kannst du Licht zaubern, damit wir etwas sehen?",
+      "Rowan, peux-tu nous lancer Lumière ?", "Peux-tu me lancer Lumière ?", "Rowan, est-ce que tu peux lancer Lumière pour qu'on y voie ?", "Tu peux lancer Lumière pour que je voie ?",
+      "Rowan, ¿puedes lanzar Luz para que veamos?",
+    ]) {
+      assert.equal(asks(request), false, request);
+      assert.equal(asks(request, true), false, `${request} (english table)`);
+    }
+    // The forms that only ask stay questions.
+    for (const question of [
+      "Rowan, can you cast Detect Magic?", "Rowan, kannst du Magie entdecken wirken?", "Hallo Rowan, sag mal, kannst du Magie entdecken?",
+      "Rowan, peux-tu lancer Détection de la magie ?", "Rowan, ¿puedes lanzar Detectar magia?", "Könnt ihr Magie entdecken wirken?", "Can you cast spells at all?",
+    ]) {
+      assert.equal(asks(question), true, question);
+    }
+  });
+
+  await test("A plain request casts: \"Rowan, kannst du mal Magie entdecken wirken?\"", async () => {
+    const before = used();
+    model.script([reply({ calls: [cast()] }), reply({ text: "Rowan nickt und wirkt den Zauber; in der Truhe glimmt etwas." })]);
+    await model.turn(world, "Rowan, kannst du mal Magie entdecken wirken?", hero.id, hero.userId);
+    assert.equal(used(), before + 1, "the request was held as a capability question");
+    world.patch(id, { spellcasting: { ...world.sheet(id).spellcasting, slots: { 1: { max: 2, used: before } } }, concentratingOn: null });
+  });
+
   for (const [question, ritual] of [
     ["„Rowan, kannst du Magie entdecken wirken?“", false],
     ["«Can you cast Detect Magic as a ritual?»", true],

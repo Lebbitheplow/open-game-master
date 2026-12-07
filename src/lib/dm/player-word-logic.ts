@@ -223,17 +223,74 @@ const CALLED = /^(?:\p{Lu}[\p{L}'-]*|then|please|friend)$/u;
 
 type SentenceKind = "question" | "tag" | "listen" | "settle" | null;
 
-// What each sentence of a line is. Every script reads a question mark; an
-// English table also reads who asks, an indirect question, and, when
-// `hearing`, words that only listen and the settling in around them.
+// A deed said with a tag question: "I climb the wall, ok?", "Wir klettern
+// einfach hoch, oder?", "Je grimpe au mur, d'accord ?", "Trepo el muro,
+// ¿vale?". The tag asks the table to nod, and the deed before it is the
+// player's own. Read as a question for its mark, it was refused as only
+// asked (audit 2026-12-06, B4). Only a clause in the speaker's own first
+// person counts, in the tag's language: "The door is locked, right?", "Das
+// ist der Hauptmann, oder?" and "Es el capitán, ¿no?" still ask, and so does
+// what asks leave ("I can climb that, right?", "Kann ich da hoch, oder?",
+// "Je peux grimper, non ?"): a GM says what it takes first.
+const TAG_END = String.raw`\s*[?？؟]["'”’“»)\]]*$`;
+const OWN_WORD = String.raw`(?![\p{L}\p{M}\p{N}_'’])`;
+const TAGGED_DEEDS: readonly { tag: RegExp; own: RegExp }[] = [
+  {
+    tag: new RegExp(String.raw`,\s*(?:ok|okay|alright|all\s+right|right|shall\s+we|is\s+that\s+ok(?:ay)?|does\s+that\s+work|no)${TAG_END}`, "iu"),
+    own: new RegExp(String.raw`^(?:(?:then|so|ok|okay|and|well|alright|right)[,\s]+)?(?:(?:i|we)(?:['’]ll|['’]m|['’]re|['’]d)?\s+(?!(?:can|could|may|might|should|would|wonder|ask)${OWN_WORD})\p{L}|let['’]s\s)`, "iu"),
+  },
+  {
+    tag: new RegExp(String.raw`,\s*(?:oder|ok|okay|ja|ne|gell|geht\s+das)${TAG_END}`, "iu"),
+    // The subject first, or after an adverb and the verb ("Dann schleiche
+    // ich"); the verb first asks ("Klettern wir hoch, oder?").
+    own: new RegExp(
+      String.raw`^(?:(?:ich|wir)\s+(?!(?:kann|können|könnte|könnten|darf|dürfen|frage|fragen)${OWN_WORD})\p{L}|(?:dann|also|jetzt|danach|gut|ok|okay)[,\s]+(?:(?:ich|wir)\s+(?!(?:kann|können|könnte|könnten|darf|dürfen)${OWN_WORD})\p{L}|(?!(?:kann|können|könnte|könnten|darf|dürfen)${OWN_WORD})\p{L}+\s+(?:ich|wir)${OWN_WORD}))`,
+      "iu",
+    ),
+  },
+  {
+    tag: new RegExp(String.raw`,\s*(?:d['’]accord|non|ça\s+marche)${TAG_END}`, "iu"),
+    own: new RegExp(String.raw`^(?:(?:alors|donc|bon|et)[,\s]+)?(?:je\s+|j['’]|on\s+|nous\s+)(?!(?:peux|peut|pouvons|pourrais|pourrait|me\s+demande)${OWN_WORD})\p{L}`, "iu"),
+  },
+  {
+    // Spanish drops the subject: the verb's own ending says who ("Trepo",
+    // "Me escabullo", "Trepamos"). "no" counts only behind its "¿": bare, it
+    // is the English tag above.
+    tag: new RegExp(String.raw`,\s*(?:¿\s*(?:vale|no|verdad)|vale|verdad)${TAG_END}`, "iu"),
+    own: new RegExp(
+      String.raw`^(?:(?:entonces|pues|bueno)[,\s]+)?(?:(?:yo|nosotros)\s+)?(?:(?:me|nos|lo|la|le|se)\s+)?(?!(?:eso|esto|ello|todo|algo|como|cuando|solo|pero|uno|otro|no|lo|yo|puedo|podemos)${OWN_WORD})\p{L}+(?:o|oy|[aei]mos)${OWN_WORD}`,
+      "iu",
+    ),
+  },
+];
+
+// The deed a sentence states before its tag question, or null when it has
+// no such tag or what stands before it is not the speaker's own doing.
+function taggedDeed(part: string): string | null {
+  for (const { tag, own } of TAGGED_DEEDS) {
+    const found = tag.exec(part);
+    const head = found ? part.slice(0, found.index).replace(/^["'“„«‘¿\s]+/, "") : "";
+    if (head && own.test(head)) {
+      return head;
+    }
+  }
+  return null;
+}
+
+// What each sentence of a line is. Every script reads a question mark (but
+// for a deed said with a tag question, taggedDeed); an English table also
+// reads who asks, an indirect question, and, when `hearing`, words that only
+// listen and the settling in around them.
 function sentenceKinds(text: string, english: boolean, hearing: boolean): SentenceKind[] {
   const parts = text
     .split(/(?<=[.!?。！？؟\n])\s*/)
     .map((part) => part.trim())
     .filter((part) => /[\p{L}\p{N}]/u.test(part));
-  return parts.map((part): SentenceKind => {
+  const kindOf = (part: string): SentenceKind => {
     if (/[?？؟]["'”’)\]]*$/.test(part)) {
-      return "question";
+      // A deed with a tag question is read as the deed alone.
+      const deed = taggedDeed(part);
+      return deed === null ? "question" : kindOf(deed);
     }
     // The quote mark a question closed with opens the tag's part.
     const bare = part.replace(/^["'”’“‘)\]\s]+/, "");
@@ -270,7 +327,8 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
       return HEARING.test(plain) ? "listen" : "settle";
     }
     return null;
-  });
+  };
+  return parts.map(kindOf);
 }
 
 // A line that only asks: every sentence of it ends in a question mark, in

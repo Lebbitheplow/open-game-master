@@ -28,6 +28,24 @@ const CAPABILITY = new RegExp(`^¿?\\s*(?:${INVERTED}|${STATED})(?!${WORD})`, "i
 const UNMARKED = new RegExp(`^(?:${INVERTED})(?!${WORD})`, "iu");
 const MAGIC = /(?<![\p{L}\p{M}\p{N}_])(?:cast|spell|spells|magic|ritual|wirk\p{L}*|\p{L}*zauber\p{L}*|magie|lancer|sorts?|sortilèges?|rituel|lanzar|conjuros?|hechizos?|magia)(?![\p{L}\p{M}\p{N}_])/iu;
 const EXPLICIT_REQUEST = /(?:^(?:(?:can|could)\s+you\s+please|(?:kannst|könntest)\s+du\s+bitte)\s+|,\s*(?:please|bitte)\s*[?？]$|(?<![\p{L}])(?:s['’]il\s+(?:te|vous)\s+pla[iî]t|por\s+favor)(?![\p{L}]))/iu;
+// A request in a table's plain words (audit 2026-12-06, B4): "Kannst du mal
+// Magie entdecken wirken?", "Kannst du uns Licht zaubern?", "Peux-tu nous
+// lancer Lumière ?" ask for it by the word right behind the opener, and
+// beside a casting verb so do "for us", "go ahead and", and a reason for the
+// cast ("so we can see", "damit wir etwas sehen", "pour qu'on y voie", "para
+// que veamos"). Knowing only please, now and an aim, the reader held 12 of
+// 16 such requests as questions about what the companion can do.
+const PLAIN_REQUEST = new RegExp(
+  [
+    String.raw`^(?:(?:kannst|könntest)\s+du|(?:könnt|könntet)\s+ihr|(?:können|könnten)\s+sie)\s+(?:(?:uns|mir)\s+)?(?:uns|mir|bitte|mal|kurz|eben|schnell)(?!${WORD})`,
+    String.raw`^(?:(?:peux|pourrais)-tu|(?:pouvez|pourriez)-vous)\s+(?:nous\s|me\s|m['’])`,
+  ].join("|"),
+  "iu",
+);
+const WANTED = new RegExp(
+  String.raw`(?<!${WORD})(?:for\s+(?:us|me)|go\s+ahead\s+and|so\s+(?:that\s+)?(?:we|i)|damit\s+(?:wir|ich|man)|pour\s+qu(?:e|['’])|para\s+que)(?!${WORD})`,
+  "iu",
+);
 // At a table a question that aims the spell or asks for it now is a request:
 // "Can you cast Cure Wounds on him?", "Can you cast Detect Magic on the
 // chest?" (rulings follow normal table practice). A target counts only beside
@@ -121,6 +139,6 @@ export function companionCastIsOnlyAQuestion(lines: readonly Line[], name: strin
     return false;
   }
   const capability = (at: number) => CAPABILITY.test(questions[at]) || Boolean(about && (about.inverted.test(opened(spoken[at])) || about.stated.test(opened(spoken[at]))));
-  return !questions.some((line) => EXPLICIT_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && AIMED.test(line))) &&
+  return !questions.some((line) => EXPLICIT_REQUEST.test(line) || PLAIN_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && (AIMED.test(line) || WANTED.test(line)))) &&
     questions.some((line, at) => capability(at) && (MAGIC.test(line) || namesSpell(line, spells)));
 }

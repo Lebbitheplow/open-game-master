@@ -366,6 +366,63 @@ for (const line of [
   });
 }
 
+// Audit 2026-12-06 (B4): a deed said with a tag ("..., ok?", "..., oder?")
+// ends in a question mark and was held to be only a question, so the climb
+// the player declared was refused. The tag asks the table to nod; the deed
+// before it is the player's own.
+const { onlyAsks } = await import("../src/lib/dm/player-word-logic.ts");
+const TAGGED = [
+  ["I climb the wall, ok?", "athletics"],
+  ["I'll sneak past them, alright?", "stealth"],
+  ["Let's climb it, shall we?", "athletics"],
+  ["Then I climb up, right?", "athletics"],
+  ["Ich klettere hoch, geht das?", "athletics"],
+  ["Wir klettern einfach hoch, oder?", "athletics"],
+  ["Dann schleiche ich mich vorbei, okay?", "stealth"],
+  ["Ich versuche das Schloss zu knacken, ja?", "sleight_of_hand"],
+  ["Je grimpe au mur, d'accord ?", "athletics"],
+  ["Je me faufile derrière eux, ça marche ?", "stealth"],
+  ["On grimpe, d'accord ?", "athletics"],
+  ["Trepo el muro, ¿vale?", "athletics"],
+  ["Me escabullo detrás de ellos, ¿no?", "stealth"],
+  ["Trepamos, ¿vale?", "athletics"],
+];
+for (const [line, name] of TAGGED) {
+  await test(`A deed said with a tag question is the player's deed, and its check rolls: ${line}`, async () => {
+    assert.equal(onlyAsks(line, true), false, "read as only a question at an English table");
+    assert.equal(onlyAsks(line, false), false, "read as only a question at another table");
+    scene([line]);
+    await rollsFor(() => skill(name), name);
+  });
+}
+
+for (const line of [
+  "Can I climb up?",
+  "Can I climb up, ok?",
+  "I can climb that, right?",
+  "Shall we climb?",
+  "If it's safe, I go in?",
+  "The door is locked, right?",
+  "You know this road, right?",
+  "Two guards, right?",
+  "On the left is the stair, right?",
+  "Kann ich da hochklettern, oder?",
+  "Klettern wir hoch, oder?",
+  "Das ist der Hauptmann, oder?",
+  "Dann kann ich da hoch, oder?",
+  "C'est le capitaine, non ?",
+  "Je peux grimper, non ?",
+  "Es el capitán, ¿no?",
+  "Eso es todo, ¿verdad?",
+]) {
+  await test(`A question that ends in a tag, with no deed of the player's own before it, is still a question: ${line}`, async () => {
+    assert.equal(onlyAsks(line, true), true, "an English table");
+    assert.equal(onlyAsks(line, false), true, "another table");
+    scene([line]);
+    assert.equal(refusal(await skill("athletics")), DEED("Kara"));
+  });
+}
+
 // ---- a line in a language's own quotation marks is speech ----
 
 await test("The narrator reads a line in „…“ or «…» as speech, never as an attempt.", async () => {

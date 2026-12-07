@@ -52,6 +52,7 @@ await test("Words that name a spell only to ask about it, or to turn it down, as
   assert.equal(logic.castDeclared("Fire Bolt", says("I can't reach him, so I cast Fire Bolt."), true), true, "a not about something else");
   assert.equal(logic.castDeclared("Bless", says("I don't wait: I cast Bless on Kara."), true), true);
   assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, not on Rook."), true), true);
+  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, ok?"), true), true, "a cast said with a tag question");
   assert.equal(logic.castDeclared("Bless", [{ content: "What does Bless do?" }, { content: "Bless on Kara." }], true), true, "a later line asks for it");
   assert.equal(logic.castDeclared("Magie entdecken", says("Ich wirke Magie entdecken."), false), true);
   // A card is an ask whatever the line beside it says.
