@@ -138,7 +138,7 @@ await test("A check's tool answered with a mistake in the call (retry) rolled no
 await test("The audit's turn: request_roll refused as a mistake, then the check told in prose, is sent back once and rolled.", async () => {
   const told = "Wren studies the alley for a long moment. Nothing stirs among the crates, and no one watches from the windows above.";
   model.script([
-    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "Wisdom (Perception)", characterId: wren.id, difficulty: "moderate", reason: "the alley" })] }),
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "eyesight", characterId: wren.id, difficulty: "moderate", reason: "the alley" })] }),
     reply({ text: told }),
     reply({ calls: [perception()] }),
     reply({ text: "A shutter eases closed two floors up as Wren looks its way." }),
