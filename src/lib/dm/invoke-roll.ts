@@ -62,6 +62,7 @@ import {
   rollDcFor,
   type RollArgs,
 } from "@/lib/dm/rolls";
+import { saveNamingSkill } from "@/lib/dm/roll-args";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -131,7 +132,8 @@ export function handleRequestRoll(
     // it, and named no field (#875, gap sweep 2026-11-09).
     return invalidArguments(needs, parsed.error, raw);
   }
-  let args: RollArgs = parsed.data;
+  // The AI's save that names a skill is that skill's check (roll-args.ts).
+  let args: RollArgs = aiAsked ? saveNamingSkill(parsed.data) : parsed.data;
   // A hit die is spent, not rolled as a check: a request_roll for one rolled
   // a d20 and healed nobody, and the narration healed the player anyway
   // (#932). Asked before anything is rolled.

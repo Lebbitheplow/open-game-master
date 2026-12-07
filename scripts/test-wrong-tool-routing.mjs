@@ -323,4 +323,33 @@ await test("in a fight the GM's Stealth check on the character's own turn is sen
   world.close();
 });
 
+// ---- B12: a skill check sent under kind saving_throw ----
+
+await test("the GM's saving_throw that names a skill is rolled as that skill's check, and a save that names none is a save", async () => {
+  const { world, asks } = await table();
+  const kara = world.addHero({ name: "Kara", class: "wizard", level: 3, maxHp: 18, abilities: { int: 16, dex: 14 } });
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const { rollAbility, rollSkill } = await import("../src/lib/roll-parts.ts");
+  const last = () => listRecentRolls(world.campaignId, 500).at(-1);
+  const roll = async (door, args) => {
+    world.dice(12);
+    const out = door === "ai" ? await asks(kara, "I try to recall what I know about the sigil.", "request_roll", { characterId: kara.id, ...args }) : await world.invoke("request_roll", { characterId: kara.id, ...args });
+    world.clearDice();
+    assert.equal(door === "ai" ? kindOf(out) : out.ok ? "ok" : "refused", "ok", JSON.stringify(out));
+    return last();
+  };
+  const check = await roll("ai", { kind: "saving_throw", skill: "arcana", ability: "int", dc: 13, reason: "Arcana check on the sigil" });
+  assert.equal(check.kind, "skill_check", "the skill named is the check rolled");
+  assert.ok(rollSkill(check, ["arcana"]), JSON.stringify(check));
+  const bracketed = await roll("ai", { kind: "saving_throw", skill: "Intelligence (Arcana)", dc: 13, reason: "the sigil" });
+  assert.ok(bracketed.kind === "skill_check" && rollSkill(bracketed, ["arcana"]), JSON.stringify(bracketed));
+  // A save that names no skill is the save it says, whatever its reason's words.
+  const save = await roll("ai", { kind: "saving_throw", ability: "dex", dc: 13, reason: "an Acrobatics-style dodge of the dart trap" });
+  assert.ok(save.kind === "saving_throw" && rollAbility(save, ["dex"]), JSON.stringify(save));
+  // A person at the console chose the kind on the form: it stands, whatever the skill box still holds.
+  const byHand = await roll("console", { kind: "saving_throw", skill: "arcana", ability: "int", dc: 13, reason: "a ward" });
+  assert.equal(byHand.kind, "saving_throw");
+  world.close();
+});
+
 finish();
