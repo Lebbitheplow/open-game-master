@@ -166,6 +166,21 @@ check("a player's line label at the head of a reply or a paragraph goes and the 
   assert.deepEqual(tableNarrationParts(["[Avery] You grip your shortsword."], [], "english"), ["[Avery] You grip your shortsword."], "as before for a caller that names nobody");
 });
 
+// Audit 2026-12-06, C2: the label of table talk at the head of a move's reply.
+check("the table-talk label at the head of a turn's reply or of a paragraph goes and the words under it stay; a word that only starts like it stays", () => {
+  const story = "Bran backs up three steps, runs and leaps.";
+  assert.deepEqual(tableNarrationParts([`(ooc) Yes: a running jump clears ten feet.\n\n${story}`], [], "english"), [`Yes: a running jump clears ten feet.\n\n${story}`]);
+  assert.deepEqual(tableNarrationParts([`${story}\n\n(OOC) The gap is ten feet.`], [], "english"), [`${story}\n\nThe gap is ten feet.`]);
+  assert.deepEqual(tableNarrationParts([`OOC: The gap is ten feet.\n\n${story}`], [], "english"), [`The gap is ten feet.\n\n${story}`]);
+  assert.deepEqual(tableNarrationParts(["(ooc)", story], [], "english"), [story], "a part of nothing but the label is dropped");
+  for (const kept of ["Ooch, that's a long way down.", "The note reads (ooc) in the margin.", "Oocyte-pale, the moon rises."]) {
+    assert.deepEqual(tableNarrationParts([kept], [], "english"), [kept]);
+  }
+  // The transcript's past passages are not read through this cut: a real
+  // answer to @GM keeps its label in the prompt (prompt.ts dmText).
+  assert.equal(withoutLineLabels("(ooc) Yes, about ten feet.", ["Bran"]), "(ooc) Yes, about ten feet.");
+});
+
 check("a sentence naming a DM tool is the model thinking aloud and goes; tool names that are words stay", () => {
   const leaked =
     'Bram presses forward through the mud. The correct next step is to call move_token for Bram to move somewhere. So we interpret: he intends to close in. The goblin snarls.';

@@ -5,6 +5,7 @@
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.
 
 import { textKey } from "../language/text-logic.ts";
+import { withoutOocLabels } from "./ooc-question.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -167,7 +168,7 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(part, party)), names, language)))),
+    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(part), party)), names, language)))),
   );
 }
 

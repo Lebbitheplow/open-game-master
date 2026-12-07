@@ -1932,7 +1932,7 @@
     "lib/dm/object-damage.ts#str-eq": [["key",1,"a damage type, the engine's own English name (a net is cut only by slashing)"]],
     "lib/dm/object-damage.ts#toLowerCase": [["key",1,"damage type"]],
     "lib/dm/ooc-question.ts#re-affix": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/ooc-question.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/ooc-question.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"the (ooc) marker ODM writes on table talk, and the OOC: a model writes for it, at the head of a line of a turn's own narration (withoutOocLabels): the server's own label, the same at every table"]],
     "lib/dm/ooc-question.ts#str-eq": [["key",7,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/open-roll-logic.ts#str-eq": [["key",6,"a roll kind the engine fixes, ids and the turn key a card was parked on"]],
     "lib/dm/opportunity-strike.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
