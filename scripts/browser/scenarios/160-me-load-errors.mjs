@@ -24,7 +24,8 @@ const scenario = {
         if (t.fails[index] === "status 502 /api/auth/me") t.fails.splice(index, 1);
       }
     };
-    const alert = page.locator(`${root}[role="alert"]`).locator("visible=true");
+    // This page's own line: the admin panel has alerts of its own once it draws.
+    const alert = page.locator(`${root}[role="alert"]`).filter({ hasText: /did not answer as it should/ }).locator("visible=true");
     const again = page.locator(`${root}button`).filter({ hasText: /^Try again$/ }).locator("visible=true");
     try {
       for (const [path, wrong, right] of [
@@ -34,7 +35,6 @@ const scenario = {
         failing = true;
         await t.open(path);
         await eventually(() => alert.count(), { timeoutMs: 30_000, label: `${path} saying the server did not answer` });
-        check(/did not answer as it should/.test(await alert.first().innerText()), `${path} explains the failed answer`);
         const body = await page.locator(root || "body").first().innerText();
         check(!wrong.test(body), `${path} does not claim the viewer is signed out or no admin`);
         failing = false;
