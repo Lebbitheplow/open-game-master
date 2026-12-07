@@ -4,14 +4,20 @@ import {
   getDmTurn,
   getLatestAiTurnId,
   listOrphanedParkedTurns,
+  listPendingForTurn,
   listRunningAiTurns,
+  listWaitingParkedTurns,
   saveDmTurn,
   listOpenWatchStops,
   resolvePendingWatch,
+  type DmTurn,
 } from "@/lib/db/dm-turns";
 import { failPendingLocationMaps } from "@/lib/db/locations";
 import { isAgentTurn } from "@/lib/dm/agent-turn";
+import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { rearmWatchRelease } from "@/lib/dm/foresight-release";
+import { oweTurnAfterRestart } from "@/lib/dm/loop";
+import { restoreNarrationSlot } from "@/lib/dm/narration-slot";
 import { enqueueDmJob } from "@/lib/dm/queue";
 import { REACTION_POWER } from "@/lib/dm/reaction-stop";
 import { restoreXCardPauses } from "@/lib/dm/safety";
@@ -97,6 +103,7 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
     }
   }
   const { resumed, closed } = resumeOrphanedParkedTurns();
+  restoreWaitingNarrations();
   // A roll waiting on its player's choice keeps waiting, on a timer again; its
   // turn resumes when it lands, so it is armed after the parked turns above.
   rearmAfterRollKeeps();
@@ -178,6 +185,7 @@ function resumeOrphanedParkedTurns(): { resumed: number; closed: number } {
       continue;
     }
     if (turn.conversation.length && getLatestAiTurnId(orphan.campaignId) === orphan.id) {
+      restoreNarration(turn);
       enqueueDmJob(orphan.campaignId, () => resumeDmTurn(orphan.campaignId, orphan.id), { kind: "turn" });
       resumed += 1;
       continue;
@@ -187,4 +195,32 @@ function resumeOrphanedParkedTurns(): { resumed: number; closed: number } {
     closed += 1;
   }
   return { resumed, closed };
+}
+
+// The place a parked turn's narration holds in the transcript was in memory
+// (src/lib/dm/narration-slot.ts), and so was the turn owed to a line posted
+// while it waited (src/lib/dm/loop.ts). A turn still parked gets both back
+// from its row: a line posted before the restart, or after it, then stands
+// under that narration and is answered by the turn after it, as with no
+// restart. Only the storyteller's turn, and only while its narration is
+// still to come: a turn the enemy-turn backstop parked has told its own
+// (src/lib/dm/backstop-calls.ts), and nothing would fill a place held for it.
+function restoreNarration(turn: DmTurn) {
+  if (turn.conversation[0]?.role !== "system" || backstopTurn(listPendingForTurn(turn.id))) {
+    return;
+  }
+  if (restoreNarrationSlot(turn.campaignId, turn.id)) {
+    oweTurnAfterRestart(turn.campaignId);
+  }
+}
+
+// The turns still waiting on a card or a stop. One the story has moved past
+// (a newer AI turn answered since) holds no place: its card is stale.
+function restoreWaitingNarrations() {
+  for (const parked of listWaitingParkedTurns()) {
+    const turn = getLatestAiTurnId(parked.campaignId) === parked.id ? getDmTurn(parked.id) : null;
+    if (turn) {
+      restoreNarration(turn);
+    }
+  }
 }
