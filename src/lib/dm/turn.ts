@@ -187,7 +187,7 @@ import {
   warmNextTurn,
 } from "@/lib/dm/turn-warmup";
 import { directContextFor } from "@/lib/dm/direct-context";
-import { askedCheckPrompt, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
+import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
 import { castCarded, castDeclared, castRolled, castToolHint, namedCreature, slotlessCastCall, storedCastHint, unpaidCastPrompt, type CastCreature } from "@/lib/dm/slotless-cast-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import type { SlotlessCast } from "@/lib/dm/narration-guard";
@@ -213,6 +213,7 @@ import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
 import { handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
+import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -331,7 +332,7 @@ import { socialTools, SOCIAL_TOOL_NAMES, handleSetNpc, npcRosterForPrompt } from
 import { handleNpcState, npcStateTools, NPC_STATE_TOOL_NAMES } from "@/lib/dm/npc-state-tools";
 import { readStateGuard } from "@/lib/dm/npc-state-guard";
 import { stateGuardPrompt } from "@/lib/dm/npc-state-guard-logic";
-import { listNpcs } from "@/lib/db/npcs";
+import { listNpcs, getNpcByName } from "@/lib/db/npcs";
 import { worldForPrompt } from "@/lib/dm/world-prompt";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import {
@@ -507,6 +508,21 @@ function rollingBeatCall(toolCall: { name: string; rawArguments?: string }): boo
 const UNSEEN_CHECKS = new Set(["group_check", "check_notice", "social_check", "npc_reaction"]);
 const UNSEEN_CHECK_NOTE =
   "The table has seen nothing you wrote beside this check: narrate the moment and what the result decides together.";
+// Calls whose result the prose beside them could not know, and often guessed
+// (audit 2026-12-06 A1): plate armor "buckled on" beside a purchase refused
+// for 5 gp against 1,500, "wake at dawn fully restored" beside a second long
+// rest inside a day, which restores nobody; a journey's result may hold an
+// encounter, a stretch of time what found the party in it. Their prose is
+// kept until the call has run and then held back (runAdvance), not dropped
+// as the text beside a roll is: each already sends the turn to a follow-up
+// call, which tells it from the result, and a model that writes nothing
+// after a rest or a wait leaves the held prose as the turn's story.
+const TOLD_FROM_RESULT = new Set(["purchase", "take_rest", "travel", "pass_time"]);
+// What the result of a call says when the prose beside it was held back, for
+// one of those calls or for a call the engine carried out and answered with
+// an error.
+const UNSEEN_REPLY_NOTE =
+  "The table has seen nothing you wrote beside this call: tell the moment again, from what this result says really happened.";
 
 type TurnContext = {
   campaign: Campaign;
@@ -2642,7 +2658,44 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : [],
       asksRoll ? rollsRecorded(recentRollsShown(campaignId), sheets) : [],
     );
-    const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls];
+    // Whether a call with tools follows this reply: the turn's last call is
+    // sent with none, so an order to call one that goes into it cannot be
+    // obeyed and spends the call (audit 2026-12-06 A6).
+    const toolsLeft = turn.callIndex < MAX_MODEL_CALLS - 1;
+    // The checks the players asked for by name that nothing this turn has
+    // rolled (issue 1219), counting the calls this reply sends that have not
+    // run yet (`sent`). A check's call the engine sent back as a mistake
+    // answers no ask (asked-check-logic.ts).
+    const askedUnrolled = (sent: readonly string[]) =>
+      checksAskedUnrolled(
+        sheets
+          .filter((sheet) => !aiPlaysSheet(campaign, sheet))
+          .map((sheet) => ({
+            characterId: sheet.id,
+            name: sheet.name,
+            lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
+          })),
+        [...turnCalls(turn.conversation, []), ...sent.map((name) => ({ name, result: null }))],
+        turn.rollIds.length,
+      );
+    // On the last reply whose calls still run, a check asked for that is
+    // still unrolled can no longer be sent back to the model: the order would
+    // reach the call that has no tools. The server rolls it itself, as it
+    // rolls a check asked in prose (rollAsksFromClaims), where the player's
+    // line names the one skill; the text beside it is withheld as beside
+    // any roll, and the last call narrates from the dice. A model already
+    // sent back for it has ruled, and a character with a pet may have asked
+    // for the pet's check, which only the model can tell apart.
+    const askedRolls: ParsedToolCall[] =
+      !finalCall && !toolsLeft && !askedCheckNudged && !structuredCalls.some((sent) => sent.name === MORE_TOOLS)
+        ? askedCheckRolls(askedUnrolled([...structuredCalls, ...proseRolls.calls].map((sent) => sent.name)))
+            .filter((roll) => !sheetsById.get(roll.characterId)?.pets?.length)
+            .map((roll, at) => ({ id: `asked-roll-${at}`, name: "request_roll", rawArguments: JSON.stringify({ kind: "skill_check", ...roll }) }))
+        : [];
+    if (askedRolls.length) {
+      askedCheckNudged = true;
+    }
+    const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls, ...askedRolls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
       ? [
@@ -2769,6 +2822,23 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const accepted = new Set<(typeof toolCalls)[number]>();
     // The calls the engine ran and turned down, which tick no waypoint.
     const refused = new Set<(typeof toolCalls)[number]>();
+    // A call sent after the roll that decides it waits for the result, as a
+    // thing or coin does (audit 2026-12-06 E3, roll-order-logic.ts): a failed
+    // Stealth roll left the party in the vault it was sneaking into, the
+    // quest done and the XP awarded. Held here, ahead of the bookkeeping
+    // below, which ran such a call before the roll whatever their order; a
+    // held call ticks no waypoint. Read under the names the engine reads.
+    const heldAfterRoll = new Map<object, ToolError>();
+    for (const [at, error] of callsAfterRoll(
+      toolCalls.map((toolCall) => {
+        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+        return { name: merged.name, args: argsObject(merged.rawArguments) };
+      }),
+      (name) => Boolean(getNpcByName(campaignId, name)),
+    )) {
+      heldAfterRoll.set(toolCalls[at], error);
+      refused.add(toolCalls[at]);
+    }
     // Location bookkeeping is synchronous and cheap; maps render async on
     // the media queue when vision allows.
     const locationResults = new Map<string, Record<string, unknown>>();
@@ -2780,6 +2850,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       imageProducerReady(campaign.settings) &&
       (await imagesAvailable(campaign.settings));
     for (const locationCall of locationCalls) {
+      if (heldAfterRoll.has(locationCall)) {
+        continue;
+      }
       const result = handleLocationCall(campaign, locationCall.name, locationCall.rawArguments, picturesAvailable);
       if (result.movedToNewLocation) {
         delete result.movedToNewLocation;
@@ -2844,6 +2917,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     const eventResults = new Map<string, Record<string, unknown>>();
     for (const eventCall of eventCalls) {
+      if (heldAfterRoll.has(eventCall)) {
+        continue;
+      }
       eventResults.set(
         eventCall.id ?? "record_event",
         handleRecordEvent(campaign, eventCall.rawArguments, sheets, sheetsById),
@@ -2854,6 +2930,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // dropped for want of a follow-up call.
     const setNpcResults = new Map<string, Record<string, unknown>>();
     for (const npcCall of setNpcCalls) {
+      if (heldAfterRoll.has(npcCall)) {
+        continue;
+      }
       const result = handleSetNpc(campaign, npcCall.rawArguments);
       setNpcResults.set(npcCall.id ?? "set_npc", result);
       if (!("error" in result)) {
@@ -2864,6 +2943,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     const npcStateResults = new Map<string, Record<string, unknown>>();
     for (const stateCall of npcStateCalls) {
+      if (heldAfterRoll.has(stateCall)) {
+        continue;
+      }
       const result = handleNpcState(campaign, stateCall.rawArguments);
       npcStateResults.set(stateCall.id ?? "npc_state", result);
       if (!("error" in result)) {
@@ -2880,6 +2962,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     await tickWaypointsFromCalls(campaignId, toolCalls, { enemyNames: foesBefore, accepted, refused });
     const beatResults = new Map<string, Record<string, unknown>>();
     for (const beatCall of beatCalls) {
+      if (heldAfterRoll.has(beatCall)) {
+        continue;
+      }
       const outcome = handleCompleteBeat(campaignId, beatCall.rawArguments, beatCompleted);
       beatCompleted = beatCompleted || outcome.completed;
       beatGated = beatGated || (outcome.completed && outcome.gated);
@@ -2936,6 +3021,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       inFight: boolean,
       narrateNow: boolean,
     ): ToolResult | null => {
+      // A call held for the roll before it did not run, here or below.
+      const waits = heldAfterRoll.get(toolCall);
+      if (waits) {
+        return waits;
+      }
       switch (toolCall.name) {
         case "request_player_input":
           return playerInputResult(spotlightSet, inFight, narrateNow);
@@ -3022,6 +3112,24 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         npcStateCalls.length > 0) &&
         !turn.narrationParts.length);
 
+    // Two send-backs decided in one place, for a reply told with no call
+    // (below) and for the prose a reply kept beside calls that send the turn
+    // to a follow-up (after those calls ran): the checks sat only in the
+    // first, so "You slip past the dozing guard unseen and lift the jade
+    // idol" beside grant_item was read as a settled sneak and nothing acted
+    // on it (audit 2026-12-06 A2).
+    const keptProse = () => Boolean(narration) && turn.narrationParts[turn.narrationParts.length - 1] === narration;
+    // Out of a fight, a deed the prose let succeed or fail with no check of
+    // its character this turn (issue 1226).
+    const deedUnrolled = () =>
+      !finalCall && !attemptNudged && !inEncounter && read && keptProse() ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets)) : null;
+    // A check a player asked for by name that nothing this turn rolled
+    // (issue 1219). A turn that rolled any die or called a check's tool
+    // answered it, with the dice or the engine's refusal; a character the AI
+    // plays asks nothing of it. Sent back only while a call is left to roll
+    // it in.
+    const checksUnrolled = (sent: readonly string[]) => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(sent) : []);
+
     if (!needsFollowUp) {
       saveDmTurn(turn);
       // A roll written as text ("[roll:...]") with no call beside it was a
@@ -3079,7 +3187,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // stayed open (issue 941). The markers were cut from the narration;
       // the reply is held back and the model sent once to make the calls and
       // narrate the moment.
-      if (!finalCall && !arcNudged && !toolCalls.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration && ARC_MARKER.test(prose)) {
+      if (!finalCall && toolsLeft && !arcNudged && !toolCalls.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration && ARC_MARKER.test(prose)) {
         arcNudged = true;
         holdBack();
         turn.conversation.push({ role: "assistant", content: visibleText || "", ...carried });
@@ -3092,6 +3200,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // start_encounter for real; the follow-up narrates from tool results.
       if (
         !finalCall &&
+        toolsLeft &&
         !encounterNudged &&
         !inEncounter &&
         narration &&
@@ -3116,7 +3225,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // keeps its hit points while the table reads "Hit! 8 damage." (issue
       // 91). Hold it back and send the model to the tool that resolves it.
       const unrolled =
-        !finalCall && !damageNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
+        !finalCall && toolsLeft && !damageNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unrolledFigure(claims, turn.conversation, campaign.gameSettings.tableLanguage, earlierFigures(liveStateFor(campaignId)))
           : null;
       if (unrolled) {
@@ -3137,7 +3246,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // no dice, no hit points. Held back the same way, once a turn, and
       // the model is sent to the tool for the attack the player declared.
       const blow =
-        !finalCall && !attackNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
+        !finalCall && toolsLeft && !attackNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unrolledBlowAt(claims, read.outcomes)
           : null;
       if (blow) {
@@ -3162,10 +3271,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // into the searched camp went through on two check_notice calls and no
       // Stealth roll (issue 1226). Held back and sent once to the dice, or to
       // be told again as it was when nothing could have stopped it.
-      const attempt =
-        !finalCall && !attemptNudged && !inEncounter && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? uncheckedAttempt(claims, rollsMade(turn.conversation, sheets))
-          : null;
+      const attempt = deedUnrolled();
       if (attempt) {
         attemptNudged = true;
         holdBack();
@@ -3186,7 +3292,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // slotless-cast-logic.ts). One the player never asked for is the
       // guard's to write out of the story.
       const unpaid =
-        !finalCall && !castNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
+        !finalCall && toolsLeft && !castNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unpaidCast(claims, read.outcomes)
           : null;
       const owed = unpaid && castDeclared(unpaid.spell, linesOf(context, turn, unpaid.casterId), campaign.gameSettings.tableLanguage === "english") ? unpaid : null;
@@ -3211,26 +3317,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // "my wolf's Perception") that nothing this turn rolled has not been
       // made: the reply told what the wolf noticed and moved the party on,
       // with no dice (issue 1219). Held back, and the model is sent once to
-      // roll it and narrate from the result. A turn that rolled any die or
-      // called a check's tool answered it, with the dice or the engine's
-      // refusal; a character the AI plays asks nothing of it.
-      const checksOwed =
-        !finalCall && !askedCheckNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? checksAskedUnrolled(
-              sheets
-                .filter((sheet) => !aiPlaysSheet(campaign, sheet))
-                .map((sheet) => ({
-                  characterId: sheet.id,
-                  name: sheet.name,
-                  lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
-                })),
-              [
-                ...turn.conversation.flatMap((message) => (Array.isArray(message.tool_calls) ? (message.tool_calls as Array<{ function?: { name?: string } }>).map((call) => call.function?.name ?? "") : [])),
-                ...toolCalls.map((toolCall) => toolCall.name),
-              ],
-              turn.rollIds.length,
-            )
-          : [];
+      // roll it and narrate from the result.
+      const checksOwed = checksUnrolled(toolCalls.map((toolCall) => toolCall.name));
       if (checksOwed.length) {
         askedCheckNudged = true;
         holdBack();
@@ -3253,7 +3341,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // the rest the prose is held back and the model is sent once to its
       // tools, or to say that nothing changed hands.
       const itemsOwed =
-        !finalCall && !itemNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
+        !finalCall && toolsLeft && !itemNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? openItems(campaign, {
               turn,
               sheets,
@@ -3282,7 +3370,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // held back and the model is sent once to the tool the card names;
       // the follow-up narrates from its result (src/lib/dm/intent-logic.ts).
       // The first unanswered card is chased; the correction is one call.
-      const card = finalCall || intentNudged ? null : cards.find((played) => !intentAnswered(played, turnCalls(turn.conversation, toolCalls)));
+      const card = finalCall || !toolsLeft || intentNudged ? null : cards.find((played) => !intentAnswered(played, turnCalls(turn.conversation, toolCalls)));
       if (card) {
         intentNudged = true;
         if (narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
@@ -3311,9 +3399,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         !finalCall && !stateNudged && turn.narrationParts.length > 0
           ? await readStateGuard(campaign, turn, sheets.map((sheet) => sheet.name), turn.narrationParts.join("\n\n"), turnCalls(turn.conversation, toolCalls))
           : null;
-      if (stateRead && (stateRead.clashes.length || stateRead.unrecorded.length)) {
+      // With no tools left, only a clash is sent: its retelling needs none,
+      // and the npc_state calls a change asks for could not be made.
+      const stateOwed = stateRead && !toolsLeft ? { ...stateRead, unrecorded: [] } : stateRead;
+      if (stateOwed && (stateOwed.clashes.length || stateOwed.unrecorded.length)) {
         stateNudged = true;
-        if (stateRead.clashes.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
+        if (stateOwed.clashes.length && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration) {
           holdBack();
         }
         turn.conversation.push({
@@ -3323,7 +3414,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           ...(toolCalls.length ? { tool_calls: echoedToolCalls } : {}),
         });
         answerRanAbove(fightOwnsFloor(campaignId), false);
-        turn.conversation.push({ role: "user", content: stateGuardPrompt(stateRead) });
+        turn.conversation.push({ role: "user", content: stateGuardPrompt(stateOwed) });
         saveDmTurn(turn);
         continue;
       }
@@ -3370,7 +3461,21 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Text beside a roll or an attack is withheld now, before the dice: a
     // request_roll or pc_attack can park for a player's physical roll and
     // leave the draft up for long, so the roll card stands alone meanwhile.
+    // What this reply streamed is kept beside it: prose a call's result takes
+    // back below (withdraw) leaves the draft the same way.
+    const streamed = { text: shown, from: shownFrom };
     settleDraft();
+    // This reply's prose, kept above, is held back after all, and the draft
+    // is sent what stands without it. Whether it did so says a result must
+    // tell the model the table saw none of it.
+    const withdraw = (): boolean => {
+      if (!narration || turn.narrationParts[turn.narrationParts.length - 1] !== narration) {
+        return false;
+      }
+      holdBack();
+      resetDraftIfWithheld(campaignId, turn, streamed.text, streamed.from);
+      return true;
+    };
 
     setDmStatus(campaignId, "rolling");
 
@@ -3404,6 +3509,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         return { name: merged.name, args: argsObject(merged.rawArguments) };
       }),
     );
+    // The first call of this reply that waits on a player's own dice out of
+    // a fight (audit 2026-12-06 E4): XP and a quest written as done stood on
+    // screen while the die was still in the player's hand. What a roll's
+    // result can turn down (roll-order-logic.ts) waits behind it, as behind
+    // a check sent before it; a fight's open cards keep their own handling.
+    let waitsOnDice: string | null = null;
     let ranCalls = toolCalls.length;
     for (const [at, toolCall] of toolCalls.entries()) {
       // Someone watching for Portent may answer this roll before it is made:
@@ -3425,10 +3536,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       const holder = turnHolder(campaignId);
       const cardKey = directCardKey(toolCall.id);
+      // What a look-up, an ask or a piece of bookkeeping already answered
+      // above; null for a call the engine carries out here.
+      const above = ranAbove(toolCall, inputInFight, false);
       const outcome: ToolResult =
         (cardKey ? castStopped.get(cardKey) : null) ??
         handOffsHeld.get(at) ??
-        ranAbove(toolCall, inputInFight, false) ??
+        above ??
+        (waitsOnDice && waitsForRoll(offeredAs(toolCall.name)) ? heldForRoll(offeredAs(toolCall.name), waitsOnDice) : null) ??
         (offersTool(catalogue, toolCall.name)
           ? await answerModelCall(context, turn, toolCall)
           : { error: `The engine has no action called "${toolCall.name}".`, retry: true });
@@ -3464,6 +3579,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       if (outcome[PARKED]) {
         parkedAny = true;
+        if (!getActiveEncounter(campaignId)) {
+          waitsOnDice ??= offeredAs(toolCall.name);
+        }
         // The parts of a pc_attack that needed no roll are answered now;
         // each roll takes its part's place when the turn resumes.
         if (Array.isArray(outcome.attacks)) {
@@ -3483,7 +3601,21 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         refused.add(toolCall);
       }
-      const told = narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome) ? { ...outcome, table: UNSEEN_CHECK_NOTE } : outcome;
+      // Prose beside a call that was refused, or whose result it could not
+      // know, was already the table's story (audit 2026-12-06 A1): held back
+      // as the text beside a roll is, with the result saying so, and told
+      // again by the follow-up this reply's calls send the turn to anyway.
+      // Only for a call the engine was asked to carry out here: a look into
+      // the story that finds nothing, or bookkeeping answered above, takes no
+      // prose back, as it never did when it ended the turn (issue 68's
+      // passage beside recall_story stays on screen through the turn's tail).
+      const unseen = ((above === null && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
+      const told =
+        narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome)
+          ? { ...outcome, table: UNSEEN_CHECK_NOTE }
+          : unseen
+            ? { ...outcome, table: UNSEEN_REPLY_NOTE }
+            : outcome;
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),
@@ -3504,6 +3636,25 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       saveDmTurn(turn);
       setDmStatus(campaignId, "awaiting_rolls");
       return;
+    }
+
+    // The prose this reply kept beside its calls is held to the same two
+    // checks (audit 2026-12-06 A2). It is held back, and the send to the dice
+    // goes after the tool results, into the follow-up those calls make
+    // anyway: no model call is added. Each is sent only while the call it
+    // rides still has tools to roll it with (checksUnrolled; the deed was
+    // read for only then, readReply attempts).
+    const deedOwed = getActiveEncounter(campaignId) ? null : deedUnrolled();
+    // This reply's calls are in the conversation by now, each with its answer.
+    const asksOwed = deedOwed ? [] : checksUnrolled([]);
+    if (deedOwed || asksOwed.length) {
+      if (deedOwed) {
+        attemptNudged = true;
+      } else {
+        askedCheckNudged = true;
+      }
+      withdraw();
+      turn.conversation.push({ role: "user", content: deedOwed ? uncheckedAttemptPrompt(deedOwed) : askedCheckPrompt(asksOwed) });
     }
 
     saveDmTurn(turn);

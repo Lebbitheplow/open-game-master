@@ -199,7 +199,7 @@ export function unrecordedItems(claims: readonly ItemClaim[], calls: readonly It
 // social roll, and a relationship beat that rolls (a gift, a flirt) or a
 // romance step the server answers. An attack, damage or a rest is not one:
 // a thrown dagger leaves the hand whatever the die says.
-function decidesHandOff(call: Pick<ItemCall, "name" | "args">): boolean {
+export function decidesHandOff(call: Pick<ItemCall, "name" | "args">): boolean {
   switch (call.name) {
     case "request_roll":
     case "group_check":

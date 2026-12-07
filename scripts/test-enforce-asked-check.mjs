@@ -22,7 +22,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { test, finish } = suite("test-enforce-asked-check");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
-const { asksForDice, askedCheckPrompt, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
+const { asksForDice, askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
 
 const wren = world.addHero({ name: "Wren", class: "ranger", level: 3, abilities: { wis: 14, dex: 14 } });
 
@@ -73,6 +73,25 @@ await test("The report's reply: the check told beside move_party is held back th
   assert.equal(rolled() - before, 1);
 });
 
+// Audit 2026-12-06, finding A2: beside a call that sends the turn to a
+// follow-up, the check told with no roll was never looked for.
+await test("A check told beside a call that needs a follow-up (a thing handed over) is held back too, and the send to the dice rides that follow-up: no call is added.", async () => {
+  const told = "Nothing moves in the culvert, and you pocket the brass token from its ledge.";
+  const token = call("grant_item", { characterId: wren.id, items: [{ item: "Brass token", tags: [] }], reason: "from the ledge" });
+  model.script([reply({ text: told, calls: [token] }), reply({ calls: [perception()] }), reply({ text: "You hold your breath. Far up the culvert, something drags across the grating." })]);
+  model.claims([]);
+  const before = rolled();
+  world.dice(13);
+  const dm = await model.turn(world, "I take the token. Can I make a Perception check on the culvert first?", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.served(), 3, "the send-back cost a model call of its own");
+  assert.equal(lastUser(1), askedCheckPrompt([{ characterId: wren.id, name: "Wren", quote: "I take the token. Can I make a Perception check on the culvert first?" }]));
+  assert.equal(model.results(model.requests[1]).at(-1)?.id, token.id, "the grant's result was not sent before the correction");
+  assert.equal(rolled() - before, 1, "the check was not rolled");
+  assert.ok(dm?.content.includes("drags across the grating"), `the telling after the dice is missing: ${dm?.content}`);
+  assert.ok(!dm?.content.includes("Nothing moves in the culvert"), `the telling with no dice reached the table: ${dm?.content}`);
+});
+
 // ---- what stays as it was ----
 
 await test("A turn that rolled the check is not sent back.", async () => {
@@ -91,13 +110,58 @@ await test("A line that asks for no check is not sent back: the GM rules whether
   assert.equal(model.served(), 1);
 });
 
-await test("A check's tool the turn called answers the ask, even refused, and so does any die the turn rolled.", () => {
-  const asked = [{ characterId: "c1", name: "Wren", lines: ["Can I make a Stealth check?"] }];
-  assert.equal(checksAskedUnrolled(asked, [], 0).length, 1);
+const ASKED = [{ characterId: "c1", name: "Wren", lines: ["Can I make a Stealth check?"] }];
+const moved = { name: "move_party", result: { ok: true } };
+
+await test("A check's tool the turn called answers the ask when the engine ran it or ruled against it, and so does any die the turn rolled.", () => {
+  assert.equal(checksAskedUnrolled(ASKED, [], 0).length, 1);
   for (const tool of ["request_roll", "group_check", "check_notice", "social_check", "take_action"]) {
-    assert.deepEqual(checksAskedUnrolled(asked, ["move_party", tool], 0), [], tool);
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { ok: true, total: 14 } }], 0), [], tool);
+    // The game said no (a question that asks for no deed, a sheet that cannot act): a ruling the GM narrates.
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: { error: "Wren cannot act.", refused: "rules" } }], 0), [], `${tool} refused`);
+    // Sent in the reply being read, and not answered yet.
+    assert.deepEqual(checksAskedUnrolled(ASKED, [moved, { name: tool, result: null }], 0), [], `${tool} pending`);
   }
-  assert.deepEqual(checksAskedUnrolled(asked, ["move_party"], 1), []);
+  assert.deepEqual(checksAskedUnrolled(ASKED, [moved], 1), []);
+});
+
+// Audit 2026-12-06, finding A10: a request_roll sent with a skill the engine
+// could not read came back as a mistake to send again, the model told the
+// check in prose instead, and the mistaken call counted as the check made.
+await test("A check's tool answered with a mistake in the call (retry) rolled nothing and ruled nothing: the ask is still open.", () => {
+  const mistaken = { name: "request_roll", result: { error: "Unknown skill.", retry: true } };
+  assert.equal(checksAskedUnrolled(ASKED, [moved, mistaken], 0).length, 1);
+  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken, { name: "request_roll", result: { total: 12 } }], 0), [], "sent again and rolled");
+  assert.deepEqual(checksAskedUnrolled(ASKED, [mistaken], 1), [], "a die the turn rolled still answers");
+});
+
+await test("The audit's turn: request_roll refused as a mistake, then the check told in prose, is sent back once and rolled.", async () => {
+  const told = "Wren studies the alley for a long moment. Nothing stirs among the crates, and no one watches from the windows above.";
+  model.script([
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "Wisdom (Perception)", characterId: wren.id, difficulty: "moderate", reason: "the alley" })] }),
+    reply({ text: told }),
+    reply({ calls: [perception()] }),
+    reply({ text: "A shutter eases closed two floors up as Wren looks its way." }),
+  ]);
+  model.claims([]);
+  const before = rolled();
+  world.dice(16);
+  const dm = await model.turn(world, "Can I make a Perception check on the alley before we go in?", wren.id, wren.userId);
+  world.clearDice();
+  assert.equal(model.results(model.requests[1]).at(-1)?.result.retry, true, "the first request_roll was not answered as a mistake");
+  assert.equal(lastUser(2), askedCheckPrompt([{ characterId: wren.id, name: "Wren", quote: "Can I make a Perception check on the alley before we go in?" }]), "the telling with no dice was not sent back");
+  assert.equal(rolled() - before, 1, "the check was not rolled");
+  assert.ok(dm?.content.includes("shutter eases closed"), `the telling after the dice is missing: ${dm?.content}`);
+  assert.ok(!dm?.content.includes("Nothing stirs among the crates"), `the telling with no dice reached the table: ${dm?.content}`);
+});
+
+await test("With no call left for the model to roll it in, the server rolls an asked check itself only where the line names exactly one skill (audit 2026-12-06 A6).", () => {
+  const ask = (quote) => ({ characterId: "c1", name: "Wren", quote });
+  assert.deepEqual(askedCheckRolls([ask("Can I make a Perception check on the alley?")]), [{ characterId: "c1", skill: "perception" }]);
+  assert.deepEqual(askedCheckRolls([ask("Je peux faire un jet de Discrétion ?")]), [{ characterId: "c1", skill: "stealth" }]);
+  assert.deepEqual(askedCheckRolls([ask("Can I roll for it?")]), [], "no skill named: the GM's to read");
+  assert.deepEqual(askedCheckRolls([ask("Can I make a Dex save?")]), []);
+  assert.deepEqual(askedCheckRolls([ask("Stealth or Acrobatics check, whichever fits?")]), [], "two skills named");
 });
 
 // ---- what asks for dice ----
