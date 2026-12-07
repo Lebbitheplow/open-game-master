@@ -8,7 +8,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { listNpcs } from "@/lib/db/npcs";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { partyFollowers, npcStateWords } from "@/lib/dm/npc-state-logic";
 import {
   parseStateReading,
@@ -18,7 +18,6 @@ import {
   type GuardPerson,
   type StateReading,
 } from "@/lib/dm/npc-state-guard-logic";
-import { arcTextTimeoutMs } from "@/lib/model-client";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 
 export type StateReader = (messages: { role: "system" | "user"; content: string }[]) => Promise<string | null>;
@@ -28,13 +27,8 @@ const PARTY_MOVES = new Set(["move_party", "travel"]);
 const utilityReader =
   (campaign: Campaign, turn: DmTurn): StateReader =>
   async (messages) => {
-    const { message, error } = await requestUtilityMessage(campaign.settings, messages, {
-      meta: { task: "npc_state_guard", turnId: turn.id },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
-    });
-    return error ? null : stripReasoningArtifacts(String(message?.content ?? ""));
+    const reply = await askReader(campaign.settings, messages, { task: "npc_state_guard", turnId: turn.id });
+    return reply === null ? null : stripReasoningArtifacts(reply);
   };
 
 // What the narration does against the record, or null when nothing was asked

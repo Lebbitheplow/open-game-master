@@ -7,7 +7,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
 import {
   ITEM_NOTE,
@@ -24,7 +24,6 @@ import { checkItemMoves, itemRequest, type ItemClaim } from "@/lib/dm/item-read-
 import { exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { publishEphemeral } from "@/lib/events";
-import { arcTextTimeoutMs } from "@/lib/model-client";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { SRD_SKILLS } from "@/lib/srd";
 import { purseCopper } from "@/lib/srd/currency";
@@ -140,25 +139,21 @@ export async function readItemMoves(
     .digest("hex");
   const known = readings().get(key);
   let reply = known && Date.now() - known.at < READING_TTL_MS ? known.reply : null;
-  if (reply === null) {
-    const { message, error } = await requestUtilityMessage(campaign.settings, messages, {
-      meta: { task: "item_moves" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
+  const check = (text: string) =>
+    checkItemMoves(stripReasoningArtifacts(text), {
+      text: input.text,
+      party: new Map(party.map((member) => [member.ref, member.name])),
+      carried,
+      language: campaign.gameSettings.tableLanguage,
     });
-    if (error) {
+  if (reply === null) {
+    reply = await askReader(campaign.settings, messages, { task: "item_moves" }, (text) => check(text) !== null);
+    if (reply === null) {
       console.error(`[items] ${input.label}: the reader call failed; the passage counts as moving nothing`);
       return [];
     }
-    reply = String(message?.content ?? "");
   }
-  const claims = checkItemMoves(stripReasoningArtifacts(reply), {
-    text: input.text,
-    party: new Map(party.map((member) => [member.ref, member.name])),
-    carried,
-    language: campaign.gameSettings.tableLanguage,
-  });
+  const claims = check(reply);
   if (!claims) {
     console.error(`[items] ${input.label}: the reader's reply was unreadable; the passage counts as moving nothing`);
     return [];

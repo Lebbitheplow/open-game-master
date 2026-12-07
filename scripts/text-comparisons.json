@@ -2071,6 +2071,7 @@
     "lib/dm/relationship-logic.ts#str-key": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/relationship-logic.ts#str-list": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/relationship-tools.ts#str-list": [["key",7,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/reader-call-logic.ts#str-eq": [["key",1,"the backend's finish_reason (protocol)"]],
     "lib/dm/request-fit.ts#str-eq": [["key",2,"message part types (protocol)"]],
     "lib/dm/resource-tool-defs.ts#str-list": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/resource-tools.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

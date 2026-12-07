@@ -10,8 +10,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { arcTextTimeoutMs } from "@/lib/model-client";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { SRD_SKILLS } from "@/lib/srd";
 import spellManifest from "@/lib/srd/manifest/spells.json";
@@ -441,18 +440,12 @@ export async function readClaims(
     .digest("hex");
   let reply = rememberedReading(key);
   if (reply === null) {
-    const { message, error } = await requestUtilityMessage(campaign.settings, reading, {
-      meta: { task: "claims" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
-    });
-    if (error) {
+    reply = await askReader(campaign.settings, reading, { task: "claims" }, (text) => parseReaderReply(stripReasoningArtifacts(text)) !== null);
+    if (reply === null) {
       console.error(`[claims] ${input.label}: the reader call failed; the passage counts as claiming nothing`);
       input.onUnread?.();
       return [];
     }
-    reply = String(message?.content ?? "");
   }
   const raw = parseReaderReply(stripReasoningArtifacts(reply));
   // Only a reading that parsed is kept: an unreadable one is worth asking again.

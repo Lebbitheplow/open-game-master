@@ -155,9 +155,15 @@ export function storyRouteKey(settings: StorySettings): string {
 
 // The utility model's own route, or null when the table has none and its
 // utility work runs on the story route.
+// Whether a table's utility calls go to an agent program: one named for
+// them, or the storyteller's when the table names no utility model.
+export function utilityOnAgentProgram(settings: StorySettings): boolean {
+  return settings.utilityProvider === "harness" || (settings.textProvider === "harness" && !(settings.utilityModel ?? "").trim());
+}
+
 async function utilityRoute(settings: StorySettings): Promise<Route | null> {
   const model = (settings.utilityModel ?? "").trim();
-  if (settings.utilityProvider === "harness" || (settings.textProvider === "harness" && !model)) {
+  if (utilityOnAgentProgram(settings)) {
     const config = harnessConfig();
     return {
       provider: "harness",
