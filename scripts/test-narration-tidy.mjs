@@ -144,6 +144,24 @@ check("a reply that is mostly the last turn's narration is a repeat; one shared 
   assert.equal(repeatsNarration(last, ""), false);
 });
 
+// Audit 2026-12-06, C7: a terse narrator's loop was never a repeat, since the
+// check counted only sentences of thirty characters and wanted two of them.
+check("a reply that is an earlier passage, or a whole paragraph of one, word for word is a repeat however short its sentences; a short call or a part of a paragraph is not", () => {
+  const terse = "You swing your sword. The goblin dodges. It hisses at you. What do you do?";
+  assert.equal(repeatsEarlierNarration(terse, [terse]), true);
+  assert.equal(repeatsNarration(terse, terse), true);
+  assert.equal(repeatsEarlierNarration(terse, ["The cave mouth yawns.", `[roll:0b7a52a2-6c0f-4a53-9d0e-6a8e3a7a1c11]\n\n${terse}`, "Bram lights a torch."]), true, "under the dice cards of its turn");
+  assert.equal(repeatsEarlierNarration(terse, [`The cave mouth yawns ahead of you.\n\n${terse}`]), true, "one paragraph of a longer passage");
+  assert.equal(repeatsEarlierNarration("Der Gang ist dunkel... und still. Wasser tropft... irgendwo. Was tut ihr?", ["Der Gang ist dunkel... und still. Wasser tropft... irgendwo. Was tut ihr?"]), true);
+  const one = "The corridor stretches ahead into darkness, damp and silent, and somewhere water drips onto stone.";
+  assert.equal(repeatsEarlierNarration(one, [one]), true, "one long sentence");
+  assert.equal(repeatsEarlierNarration(`${one} What do you do?`, [`${one} What do you do?`]), true);
+  assert.equal(repeatsEarlierNarration("What do you do?", ["What do you do?"]), false, "a closing question alone");
+  assert.equal(repeatsEarlierNarration('"Run! Run for the gate!"', ['"Run! Run for the gate!"']), false, "a call of a few words may be made again");
+  assert.equal(repeatsEarlierNarration("The goblin dodges. It hisses at you. What do you do?", [terse]), false, "part of a paragraph is a callback");
+  assert.equal(repeatsEarlierNarration("You swing your sword. The goblin ducks. It spits at you. What do you do?", [terse]), false, "told in other words");
+});
+
 // gpt-oss-20b, a live play of 2026-11-24: the label the transcript gives a
 // player's line, at the head of the storyteller's own reply.
 check("a player's line label at the head of a reply or a paragraph goes and the narration under it stays; the story's own brackets stay", () => {

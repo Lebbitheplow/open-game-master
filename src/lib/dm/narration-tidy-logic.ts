@@ -216,6 +216,9 @@ export function repeatsNarration(text: string, previous: string): boolean {
 // A paste is also a repeat when it is most of the reply (pasteIsMostOf): the
 // line or two left under it is no telling of the turn.
 function repeatsPassages(text: string, passages: readonly string[]): boolean {
+  if (toldWhole(text, passages)) {
+    return true;
+  }
   const told = passages.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length || longSentences(text).length < 2) {
     return false;
@@ -230,6 +233,26 @@ function repeatsPassages(text: string, passages: readonly string[]): boolean {
     .filter((paragraph) => !pasted.includes(paragraph))
     .flatMap(longSentences);
   return !left.length || left.filter(old).length / left.length >= 0.6;
+}
+
+// A reply that is an earlier passage, or a whole paragraph of one, word for
+// word: a terse narrator's loop ("You swing your sword. The goblin dodges. It
+// hisses at you. What do you do?", eight replies running) holds no sentence
+// long enough for the reading above, and was never a repeat (audit
+// 2026-12-06, C7). Eight words at least, so a call or a closing question said
+// again stays the model's to say. A stored passage opens on its turn's dice
+// cards, which are no part of what it told.
+const MIN_WHOLE_WORDS = 8;
+
+function toldWhole(text: string, passages: readonly string[]): boolean {
+  const key = textKey(text);
+  if ((key.match(WORD)?.length ?? 0) < MIN_WHOLE_WORDS) {
+    return false;
+  }
+  return passages.some((passage) => {
+    const told = withoutRollMarkers(passage);
+    return textKey(told) === key || told.split(/\n{2,}/).some((paragraph) => textKey(paragraph) === key);
+  });
 }
 
 // The marks that close a quotation or an aside in the table's languages: a

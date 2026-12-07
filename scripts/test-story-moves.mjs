@@ -196,7 +196,9 @@ await test("Help the player declared is recorded once a turn, and repeating it c
   const deltas = [];
   for (let round = 0; round < 3; round += 1) {
     const before = bond("Old Pike").approval;
-    model.script([reply({ text: "You and Old Pike haul the dripping nets up the shingle together, and he grunts his thanks." })]);
+    // Each round is told in its own words: the same passage word for word is
+    // a repeat, and is sent back (narration-tidy-logic.ts repeatsEarlierNarration).
+    model.script([reply({ text: `You and Old Pike haul the dripping nets up the shingle together, and he grunts his thanks${["", " again", " a third time"][round]}.` })]);
     model.claims([[{ kind: "bond", move: "help", by: bram.id, to: ref("Old Pike"), quote: "You and Old Pike haul the dripping nets up the shingle together" }]]);
     await model.turn(world, "I help Old Pike haul his nets up the shingle.", bram.id);
     deltas.push(bond("Old Pike").approval - before);
