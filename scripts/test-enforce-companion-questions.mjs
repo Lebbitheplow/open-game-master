@@ -143,9 +143,49 @@ try {
     ], "Rowan", true), false);
   });
 
+  // Audit 2026-12-06 (B3): the commonest ways to ask were not read as asking,
+  // and the cast went through: French in statement order, German Sie and ihr,
+  // a conditional, the companion named as the subject, a leading "¿", a
+  // compound of "zauber", and a question typed with no mark.
+  await test("A capability question is one in the forms a table asks it: statement order, Sie and ihr, the companion as subject, a leading ¿, and no question mark.", async () => {
+    const { companionCastIsOnlyAQuestion } = await import("../src/lib/dm/companion-question-logic.ts");
+    const asks = (content, english = false) => companionCastIsOnlyAQuestion([{ content }], "Rowan Ashby", english, ["Detect Magic", "Identify"]);
+    for (const question of [
+      "Rowan, tu peux lancer Détection de la magie ?", "Tu sais lancer Détection de la magie ?", "Rowan, tu connais des sorts de détection ?",
+      "Rowan, tu as un sort pour détecter la magie ?", "Vous pouvez lancer Détection de la magie ?", "Rowan, saurais-tu lancer Détection de la magie ?",
+      "Est-ce que Rowan peut lancer Détection de la magie ?",
+      "Können Sie Magie entdecken wirken, Rowan?", "Könnt ihr Magie entdecken wirken?", "Kennt ihr Heilzauber?",
+      "Rowan, beherrschst du eigentlich Erkenntniszauber?", "Rowan, beherrschst du Heilzauber?", "Kann Rowan eigentlich Magie entdecken?",
+      "Rowan, ¿sabrías lanzar Detectar magia?", "¿Rowan, puedes lanzar Detectar magia?", "¿Rowan puede lanzar Detectar magia?", "¿Oye Rowan, puedes lanzar Detectar magia?",
+      "Rowan, ¿te sabes Detectar magia?", "Rowan, ¿serías capaz de lanzar Detectar magia?",
+      "Rowan, would you be able to cast Detect Magic?", "Have you got Detect Magic, Rowan?", "Can Rowan cast Detect Magic?", "Does Rowan know Identify?",
+      "Rowan, can you cast Detect Magic", "Rowan, könntest du Magie entdecken wirken", "Can Rowan cast Detect Magic",
+    ]) {
+      assert.equal(asks(question), true, question);
+      assert.equal(asks(question, true), true, `${question} (english table)`);
+    }
+    for (const [other, why] of [
+      ["Can Pip cast Detect Magic?", "another companion is asked about"],
+      ["Rowan can cast Detect Magic.", "a statement"],
+      ["Tu peux lancer Détection de la magie.", "a go-ahead in statement order, with no mark"],
+      ["Puedes lanzar Detectar magia.", "a go-ahead, with no mark"],
+      ["Rowan, can you cast Detect Magic. Do it.", "a second sentence that tells them to"],
+      ["Would you cast Detect Magic?", "a polite request"],
+      ["Can Rowan cast Cure Wounds on him?", "aimed at someone"],
+      ["Könnt ihr die Tür öffnen?", "no magic asked about"],
+      ["Kann Rowan die Tür öffnen?", "no magic asked about"],
+    ]) {
+      assert.equal(asks(other), false, `${other}: ${why}`);
+    }
+  });
+
   for (const [question, ritual] of [
     ["„Rowan, kannst du Magie entdecken wirken?“", false],
     ["«Can you cast Detect Magic as a ritual?»", true],
+    ["Kann Rowan eigentlich Magie entdecken?", false],
+    ["Rowan, könntest du Magie entdecken wirken", false],
+    ["Rowan, tu peux lancer Détection de la magie ?", false],
+    ["¿Rowan, puedes lanzar Detectar magia?", false],
   ]) {
     await test(`A capability question does not cast (${question})`, async () => {
       const before = world.sheet(id);
