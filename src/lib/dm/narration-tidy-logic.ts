@@ -6,7 +6,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
-import { emphasisSpans, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { emphasisSpans, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -314,17 +314,14 @@ export function closingVarietyNote(line: string): string {
   return `[Variety] Your last replies all ended on the same line ("${line}"). End this one another way: on what someone says or does, a sound, or the choice in front of the party, without that line.`;
 }
 
-// A line said aloud in a passage: the words inside a pair of quotation marks
-// of any table language. The pattern is speech-prose.ts QUOTE's, written out
-// here so this module still loads in plain Node.
-const SPOKEN = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„([^„“”\n]{2,600})[“”]|»([^»«\n]{2,600})«/g;
-
 // A line shorter than this may well be said again: "Run!", a name called.
 const MIN_SPOKEN_WORDS = 4;
 
+// The lines said aloud in a passage, each as its words: what stands inside a
+// pair of quotation marks of any table language (quote-logic.ts QUOTE).
 function spokenLines(text: string): string[][] {
-  return [...text.matchAll(SPOKEN)]
-    .map((match) => textKey(match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").match(WORD) ?? [])
+  return [...text.matchAll(QUOTE)]
+    .map((match) => textKey(quotedText(match)).match(WORD) ?? [])
     .filter((said) => said.length >= MIN_SPOKEN_WORDS);
 }
 
@@ -341,8 +338,8 @@ export function repeatedSpeech(narrations: readonly string[], lookback = 3): str
   }
   const earlier = recent.slice(0, -1).flatMap(spokenLines);
   const newest = recent[recent.length - 1];
-  for (const match of newest.matchAll(SPOKEN)) {
-    const line = (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+  for (const match of newest.matchAll(QUOTE)) {
+    const line = quotedText(match);
     const said = textKey(line).match(WORD) ?? [];
     if (said.length >= MIN_SPOKEN_WORDS && earlier.some((before) => sameSentence(said, before, 0.7))) {
       return line;

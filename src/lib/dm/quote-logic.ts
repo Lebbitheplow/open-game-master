@@ -4,6 +4,30 @@
 // Dependency-free, so the modules a test imports in plain Node (speech-prose,
 // narration-tidy-logic, claims-logic) can all read it.
 
+// A quoted line, in any pair prose uses: “…”, "…", «…», „…“, »…«. Only a
+// matched pair is a line, so an apostrophe or a lone guillemet opens
+// nothing; never across a line break, so one unclosed quote cannot swallow
+// the paragraph after it.
+//
+// A German line opened on „ closes on “ or ”, or on the keyboard's straight
+// quote, as a model often writes it („Gut", sagt sie.): closed only on the
+// first two, such a line was no speech anywhere, and the two straight quotes
+// of a passage paired around the prose between them (audit 2026-12-06, C5).
+// A straight quote inside a line that does close on “ or ” further along is
+// still the line's own („Er sagte "niemals" und ging“).
+//
+// The one definition every reader of a spoken line shares (speech-prose.ts
+// and all that import it, narration-tidy-logic.ts): the second kept a copy
+// "written out" for itself, which is how two lists drift apart.
+export const QUOTE = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„((?:[^„“”"\n]|"(?=[^„“”\n]*[“”])){2,600})[“”"]|»([^»«\n]{2,600})«/g;
+export const QUOTE_OPEN = /[“"«„»]/;
+
+// The words inside a QUOTE match, without its marks or the spaces French
+// sets inside them (« Tenez »).
+export function quotedText(match: RegExpMatchArray): string {
+  return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+}
+
 // The marks the narration voices never read: markdown's emphasis, headings,
 // block quotes and code.
 export const UNSPOKEN_MARKS = /[*_#>`]/g;

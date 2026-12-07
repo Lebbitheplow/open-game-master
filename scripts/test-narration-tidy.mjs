@@ -502,6 +502,11 @@ check("a line said aloud again in the newest passages is found, nearly word for 
   assert.equal(repeatedSpeech([first, "Der Jäger zeigt auf den Boden. „Seht ihr die Spuren dort? Jemand war vor uns hier.“"]), null);
   assert.equal(repeatedSpeech(['"Run!" the guard shouts.', '"Run!" she shouts again.']), null, "a short call may be said again");
   assert.equal(repeatedSpeech([second]), null, "said once");
+  // Closed with the keyboard's straight quote, as a model often writes it (audit 2026-12-06, C5).
+  assert.equal(
+    repeatedSpeech(['Der Priester flüstert: „Die alten Götter warnen mich vor diesem Ort."', 'Die Wache nickt. „Die alten Götter warnen mich vor diesem Ort."']),
+    "Die alten Götter warnen mich vor diesem Ort.",
+  );
   assert.equal(repeatedSpeech([first, "The wind howls.", "Nothing moves.", second]), null, "only the newest passages count");
   assert.match(speechVarietyNote("Hier liegt eine Falle."), /^\[Variety\] "Hier liegt eine Falle\." has now been said more than once/);
 });
