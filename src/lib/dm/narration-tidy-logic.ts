@@ -6,6 +6,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
+import { setPiece } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -411,7 +412,11 @@ export function withoutEarlierPassages(parts: readonly string[], earlier: readon
     return [...parts];
   }
   const paragraphs = parts.map((part) => part.split(/\n{2,}/));
-  const pasted = paragraphs.flat().filter((paragraph) => pastedFromAny(paragraph, told));
+  // A letter, an inscription or a verse the table hears again is not cut: it
+  // is the words asked for, and without it the table read only the line that
+  // introduced it (audit 2026-12-06, C3; issue 1204 leaves a line said again
+  // standing for the same reason).
+  const pasted = paragraphs.flat().filter((paragraph) => !setPiece(paragraph) && pastedFromAny(paragraph, told));
   // A turn that is mostly paste was a repeat, which the checks above send
   // back while they can. One that reaches the table anyway reaches it as the
   // table watched it stream, not cut down to the line or two that was new.

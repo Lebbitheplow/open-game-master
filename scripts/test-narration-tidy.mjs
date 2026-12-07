@@ -364,6 +364,32 @@ check("a reply that is mostly paste, from one passage or from several, is a repe
   ]);
 });
 
+// Audit 2026-12-06, C3: the table asked to hear a letter again, and read only
+// the line that introduced it. The letter is three in four of the reply's
+// words, under the share issue 1265's guard keeps a reply whole at.
+check("a letter, an inscription or a verse read out again stays in the reply: a paragraph that is one quotation or one block of emphasis is no paste", () => {
+  const letter =
+    '"To whoever finds this: the vault under the chapel opens only at the ninth bell. Bring the silver key and leave the iron one behind. Do not trust the sexton, for he sold us to the Ash Court."';
+  const rain = "Rain drums on the chapel roof while you read. The sexton shuffles past the door with his lantern and does not look in.";
+  const earlier = [`Tucked in the dead courier's glove is a folded letter, its seal already broken.\n\n${letter}\n\n${rain}`, "Bram pockets the letter. Outside, the ninth hour is still a long way off."];
+  const again = `Bram unfolds the letter and reads it aloud for the others.\n\n${letter}`;
+  assert.equal(repeatsEarlierNarration(again, earlier), false);
+  assert.deepEqual(withoutEarlierPassages([again], earlier), [again]);
+  for (const [open, close] of [["„", "“"], ["« ", " »"], ["»", "«"], ["“", "”"], ['*"', '"*'], ["*", "*"], ["_", "_"]]) {
+    const set = `${open}${letter.slice(1, -1)}${close}`;
+    const read = `Bram unfolds the letter and reads it aloud for the others.\n\n${set}`;
+    assert.deepEqual(withoutEarlierPassages([read], [earlier[0].replace(letter, set)]), [read], set.slice(0, 12));
+  }
+  const verse = "*Down the river the lanterns go, carried where the cold winds blow,*\n*and none who follow them come home, however far they roam.*";
+  const sung = `The bard takes up the refrain once more, and this time the whole room sings.\n\n${verse}`;
+  assert.deepEqual(withoutEarlierPassages([sung], [`The bard strikes a chord.\n\n${verse}`]), [sung]);
+  // The story's own paragraph pasted beside it still goes, as before.
+  assert.deepEqual(withoutEarlierPassages([`${again}\n\n${rain}`], earlier), [again]);
+  // A paragraph that only opens on a quotation is prose, and is cut as before.
+  const told = '"The vault under the chapel opens only at the ninth bell," the courier had written in a cramped hand. He had sealed it twice over with black wax and a thumbprint.';
+  assert.deepEqual(withoutEarlierPassages([`Bram reads the letter over once more by the light of the lantern.\n\n${told}`], [told]), ["Bram reads the letter over once more by the light of the lantern."]);
+});
+
 check("a closing question in German or French quotation marks is read as one, so the same closing line is noticed at those tables too", () => {
   assert.equal(closingQuestion("Der Wirt lehnt sich vor. „Was wollt ihr hier?“"), "„Was wollt ihr hier?“");
   assert.equal(closingQuestion("Le garde se penche. « Que voulez-vous ? »"), "« Que voulez-vous ? »");
