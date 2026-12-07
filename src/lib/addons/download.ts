@@ -57,11 +57,18 @@ export async function downloadToFile(
     if (!response.ok || !response.body) return { ok: false, error: `The host answered ${response.status}.` };
     const hash = createHash("sha256");
     const out = createWriteStream(target);
+    // A write stream with no "error" listener takes the process down when the disk
+    // fails (full, read-only, target is a directory); keep the error to report it.
+    let writeError: Error | null = null;
+    out.on("error", (error) => {
+      writeError = error;
+    });
     const reader = response.body.getReader();
     let received = 0;
     try {
       for (;;) {
         const { done, value } = await reader.read();
+        if (writeError) throw writeError;
         if (done) break;
         armQuiet();
         received += value.byteLength;
@@ -70,12 +77,19 @@ export async function downloadToFile(
           return { ok: false, error: `The file is larger than the ${options.bytes} bytes it was declared at.` };
         }
         hash.update(value);
-        if (!out.write(value)) await new Promise<void>((resolve) => out.once("drain", () => resolve()));
+        if (!out.write(value)) {
+          await new Promise<void>((resolve) => {
+            out.once("drain", () => resolve());
+            out.once("error", () => resolve());
+          });
+        }
+        if (writeError) throw writeError;
         options.onProgress?.(received, options.bytes);
       }
     } finally {
       await new Promise<void>((resolve) => out.end(() => resolve()));
     }
+    if (writeError) throw writeError;
     const sha256 = hash.digest("hex");
     if (received !== options.bytes) return { ok: false, error: `The file was ${received} bytes; it was declared at ${options.bytes}.` };
     if (sha256 !== options.sha256) return { ok: false, error: "The file's checksum does not match the one declared for it." };
