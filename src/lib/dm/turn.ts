@@ -123,6 +123,7 @@ import {
   madeRollsLine,
   rollAsksFromClaims,
   rollsMade,
+  rollsRecorded,
   salvageTextualToolCalls,
   salvageXmlToolCalls,
   unknownSheetRef,
@@ -2630,8 +2631,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
     // Not a roll the turn already made (issue 1193): the reply that tells its
-    // result is read as asking it again.
-    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets, rollsMade(turn.conversation, sheets));
+    // result is read as asking it again. A roll made inside any other tool
+    // is read from the rolls the turn recorded (rolls.ts rollsRecorded).
+    const asksRoll = claims.some((claim) => claim.kind === "roll_ask");
+    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets, asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : []);
     const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
@@ -3616,6 +3619,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // simulation is on, and roll beside the world tick, not inside it.
     tickAdvances(context.campaign, bumpAiTurns(campaignId), turn.narrationParts.join("\n\n"));
   }
+}
+
+// Every roll the turn has recorded so far: those its own calls made, and
+// those written straight to its stored row with no call holding the turn
+// (src/lib/dm/roll-record.ts).
+function turnRolls(turn: DmTurn): StoredRoll[] {
+  const ids = new Set([...turn.rollIds, ...(getDmTurn(turn.id)?.rollIds ?? [])]);
+  return [...ids].map((id) => getRoll(id)).filter((roll): roll is StoredRoll => roll !== null);
 }
 
 // Marks a call that parked for a player's physical dice: its tool result
