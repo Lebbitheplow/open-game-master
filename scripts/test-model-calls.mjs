@@ -6,7 +6,8 @@
 // - one that cannot fit a known window is refused before anything is sent,
 //   and one sized against a window the endpoint never reported still goes;
 // - a backend that refuses a request as too big and names its window teaches
-//   it, and the call is fitted to it once more;
+//   it, and the call is fitted to it once more; one that names the window
+//   the request was already fitted to teaches the token estimate instead;
 // - each attempt leaves a model_calls row with its task, and the ledger keeps
 //   cached and reasoning tokens apart;
 // - a failing utility model falls back to the story model, then is skipped
@@ -31,7 +32,10 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 // ---- fake backends -------------------------------------------------------------
 const seen = { chat: [], ollama: [] };
-// Per model: "ok", "fail" (500), or a window it refuses past ("n_ctx:4096").
+// Per model: "ok", "fail" (500), a window it refuses past ("n_ctx:4096"), or
+// a tokenizer that counts more than the app's estimate against its window
+// ("counts:1.25:16384", llama-server's refusal with its own count;
+// "counts:1.25:16384:unsized", a refusal that names the window alone).
 const behaviour = new Map();
 const unparsedOnce = new Set();
 function sse(res, deltas, usage, finish = "stop", extra = {}) {
@@ -92,6 +96,20 @@ const server = http.createServer((req, res) => {
         if (size + (body.max_tokens ?? 0) > nCtx) {
           res.writeHead(400, { "Content-Type": "application/json" }).end(
             JSON.stringify({ error: { code: 400, message: "the request exceeds the available context size, try increasing it", type: "exceed_context_size_error", n_prompt_tokens: size, n_ctx: nCtx } }),
+          );
+          return;
+        }
+      }
+      if (mode.startsWith("counts:")) {
+        const [, ratio, nCtx, unsized] = mode.split(":");
+        const counted = Math.ceil(requestTokens(body.messages, body.tools) * Number(ratio));
+        if (counted >= Number(nCtx)) {
+          res.writeHead(400, { "Content-Type": "application/json" }).end(
+            JSON.stringify(
+              unsized
+                ? { error: { message: `This model's maximum context length is ${nCtx} tokens.`, type: "invalid_request_error" } }
+                : { error: { code: 400, message: `request (${counted} tokens) exceeds the available context size (${nCtx} tokens), try increasing it`, type: "exceed_context_size_error", n_prompt_tokens: counted, n_ctx: Number(nCtx) } },
+            ),
           );
           return;
         }
@@ -159,7 +177,8 @@ const { listTurnModelCalls, summarizeModelCalls } = await import("../src/lib/usa
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { learnContextWindow, forgetContextWindows, contextOverflowWindow, storyContextTokens, probeCustomContextWindow } = await import("../src/lib/model-client.ts");
 const { asInteractive } = await import("../src/lib/dm/inference-gate.ts");
-const { resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
+const { calibrationFor, resetCalibration } = await import("../src/lib/dm/token-calibration.ts");
+const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
 
 const words = (tokens) => "word ".repeat(Math.ceil((tokens * 4) / 5)).trim();
 const settings = (over = {}) => ({
@@ -368,6 +387,76 @@ const lastCalls = (n) =>
   assert.equal(contextOverflowWindow("rate limited"), null);
   assert.equal(contextOverflowWindow("context_length_exceeded"), 0);
   console.log("ok: a backend's overflow refusal teaches its window and the call is fitted to it");
+}
+
+// ---- 4b. a refusal that names the window the request was already fitted to ----------
+// The window is right and the estimate is not: the server counts a quarter
+// more tokens than characters / 4 (a table that plays in German, JSON heavy
+// with ids). The turn failed, and every Retry failed the same way, since the
+// estimate only learned from calls that were answered (audit 2026-12-06, D3).
+{
+  process.env.OPENAI_COMPAT_CONTEXT = "16384";
+  const history = Array.from({ length: 50 }, (_, index) => ({ role: index % 2 ? "assistant" : "user", content: `Line ${index}: ${words(300)}` }));
+  const messages = [{ role: "system", content: words(3_000) }, ...history, { role: "user", content: "I open the door." }];
+  const options = { meta: { task: "turn" }, fit: { history: { start: 1, end: messages.length }, protectFrom: messages.length } };
+  const key = (model) => `custom|${base}/v1|${model}`;
+
+  resetCalibration();
+  behaviour.set("dense", "counts:1.25:16384");
+  seen.chat.length = 0;
+  const result = await requestDmMessage(settings({ customModel: "dense" }), messages, options);
+  assert.ok(!result.error, "the second try was fitted by the server's own count");
+  assert.equal(seen.chat.length, 2, "one refusal, one refit");
+  assert.ok(seen.chat[1].messages.length < seen.chat[0].messages.length, "the refit dropped more of the older lines");
+  assert.equal(seen.chat[1].messages.at(-1).content, "I open the door.", "the newest line stayed");
+  assert.ok(Math.abs(calibrationFor(key("dense")) - 1.25) < 0.01, `the estimate learned the server's ratio at once (${calibrationFor(key("dense"))})`);
+  const rows = lastCalls(2);
+  assert.equal(rows[0].outcome, "capacity");
+  assert.match(rows[1].fallback, /the backend's own count/);
+  seen.chat.length = 0;
+  assert.ok(!(await requestDmMessage(settings({ customModel: "dense" }), messages, options)).error);
+  assert.equal(seen.chat.length, 1, "the next call is fitted right the first time");
+
+  // A refusal with no count of its own raises the estimate a step at a time:
+  // one refit per call, and each Retry starts from what the last one learned.
+  resetCalibration();
+  behaviour.set("dense-unsized", "counts:1.25:16384:unsized");
+  seen.chat.length = 0;
+  const first = await requestDmMessage(settings({ customModel: "dense-unsized" }), messages, options);
+  assert.equal(first.error?.status, 413, "one step was not enough for this tokenizer");
+  assert.equal(seen.chat.length, 2, "refitted once, not for ever");
+  const learned = calibrationFor(key("dense-unsized"));
+  assert.ok(learned > 1.3 && learned <= 1.6, `both refusals raised the estimate (${learned})`);
+  seen.chat.length = 0;
+  const retry = await requestDmMessage(settings({ customModel: "dense-unsized" }), messages, options);
+  assert.ok(!retry.error, "the player's Retry goes through");
+  assert.equal(seen.chat.length, 1);
+
+  // llama-server's two refusals that name no size, read as "too big" too.
+  assert.equal(contextOverflowWindow('{"error":{"code":500,"message":"Context size has been exceeded.","type":"server_error"}}'), 0);
+  assert.equal(contextOverflowWindow('{"error":{"code":500,"message":"Input prompt is too big compared to KV size. Please try increasing KV size.","type":"server_error"}}'), 0);
+  assert.equal(contextOverflowWindow('{"error":{"code":400,"message":"input (70123 tokens) is larger than the max context size (65536 tokens). skipping","type":"exceed_context_size_error","n_prompt_tokens":70123,"n_ctx":65536}}'), 65_536);
+  assert.equal(contextOverflowWindow('{"error":{"code":503,"message":"Loading model","type":"unavailable_error"}}'), null);
+  console.log("ok: a refusal that names the window already fitted to teaches the token estimate, and the call is fitted once more");
+}
+
+// ---- 4c. the lines a turn's earlier calls left out ride on its later calls -----------
+{
+  process.env.OPENAI_COMPAT_CONTEXT = "65536";
+  resetCalibration();
+  const history = Array.from({ length: 10 }, (_, index) => ({ role: index % 2 ? "assistant" : "user", content: `Line ${index}: ${words(200)}` }));
+  const messages = [{ role: "system", content: words(1_000) }, ...history, { role: "user", content: "=== THIS TURN ===" }];
+  seen.chat.length = 0;
+  const result = await requestDmMessage(settings(), messages, {
+    meta: { task: "turn" },
+    onDelta: () => {},
+    fit: { history: { start: 1, end: 11 }, protectFrom: 12, dropped: 4, headroomTokens: 4_000 },
+  });
+  assert.ok(!result.error);
+  assert.equal(seen.chat[0].messages.length, messages.length - 4, "the request would fit whole, and the turn's cut still holds");
+  assert.match(seen.chat[0].messages[1].content, /^Line 4:/);
+  assert.equal(result.sizing.dropped, 4, "and is what the call's trace carries to the next");
+  console.log("ok: a turn's later call leaves out the lines its earlier calls left out");
 }
 
 // ---- 5. a failing utility model falls back, then is skipped -------------------------
