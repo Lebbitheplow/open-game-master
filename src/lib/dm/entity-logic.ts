@@ -117,9 +117,10 @@ export function matchEntity(name: string, known: string[]): EntityMatch | null {
   // searchKey): "Emile" for "Émile", "Senora Ibanez" for "Señora Ibáñez", as a
   // player on an English keyboard types it and a model copies it. It was no
   // match at all, so the name registered a second person (audit 2026-12-06,
-  // C6). Two names this folds together may still be two people, so it is
-  // confirmed like the tiers below, and read ahead of them: nearer than one
-  // name inside another or a typo.
+  // C6). It is marked for confirmation like the tiers below, for a caller
+  // that cannot tell, and read ahead of them: nearer than one name inside
+  // another or a typo. The NPC roster takes it as the same person
+  // (db/npcs.ts sameNpc).
   const folded = searchKey(name);
   for (const candidate of prepared) {
     if (folded && searchKey(candidate.original) === folded) {

@@ -381,15 +381,6 @@ export function nearestNpcHint(nearest: string | null): string {
   return nearest ? ` If you mean "${nearest}", use that name. Someone new?` : "";
 }
 
-// What set_npc and npc_reaction answer for a name that is a tracked NPC's but
-// for its accents (db/npcs.ts accentTwinName), with the same either/or: the
-// attitude a model set for "Emile" landed on a second person beside "Émile"
-// (audit 2026-12-06, C6). Someone else is registered by a name that differs
-// by more, which nothing confuses with the first.
-export function accentTwinError(sent: string, known: string): string {
-  return `"${sent}" differs from the tracked NPC "${known}" only by an accent or an apostrophe, and nothing was registered.${nearestNpcHint(known)} Give them a name that differs by more than that.`;
-}
-
 // ---- pressure ----
 
 export function tickPressure(pressure: NpcPressure, mentioned: boolean): NpcPressure {

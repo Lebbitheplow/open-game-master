@@ -2474,7 +2474,7 @@
     "lib/overworld/places.ts#toLowerCase": [["key",2,"move_party's direction and distance, folded to the enums' own values (fixed choice)"]],
     "lib/overworld/settlement.ts#re-word": [["key",2,"genre ids"]],
     "lib/overworld/settlement.ts#str-eq": [["key",3,"NPC role ids"]],
-    "lib/overworld/settlement.ts#str-key": [["key",5,"genre and role ids"]],
+    "lib/overworld/settlement.ts#str-key": [["key",5,"genre and role ids"],["key",1,"VILLAGE_TERRAIN: a scene id of the wild looked up for the settlement tool's terrain it names (villageTerrainOf)"]],
     "lib/overworld/settlement.ts#str-list": [["key",3,"settlement sizes, terrains and attitudes (fixed choice)"],["key",1,"the scene ids of the kinds of place that hold no settlement (ambience bed ids, engine vocabulary)"],["english-source",34,"the settlement generator's own English names, roles and traits (engine-written content, not a reader)"]],
     "lib/page-isolation.ts#str-list": [["key",2,"HTTP header names and values (protocol)"]],
     "lib/painted-maps.ts#str-eq": [["key",1,"stored setting value"]],

@@ -9,7 +9,6 @@ import { getSheetById } from "@/lib/db/sheets";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
-  accentTwinName,
   getNpcByName,
   listCastNpcs,
   nearestNpcName,
@@ -23,7 +22,7 @@ import { companionNpcFor } from "@/lib/db/companion-npcs";
 import { meetNpc } from "@/lib/dm/party-bonds";
 import { attractionFromTold, attractionWords, openToMore, TOLD_ATTRACTION } from "@/lib/attraction";
 import { owedAfter } from "@/lib/dm/amends-logic";
-import { accentTwinError, agencyFragment, derivePersonality, driftPersonality, nearestNpcHint } from "@/lib/dm/npc-logic";
+import { agencyFragment, derivePersonality, driftPersonality, nearestNpcHint } from "@/lib/dm/npc-logic";
 import { ensureRelationship, patchRelationship } from "@/lib/db/relationships";
 import {
   applyApproval,
@@ -261,10 +260,6 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
   // gender is optional so an update need not restate it, which leaves a
   // registration free to forget it: the result then asks, never refuses.
   const before = getNpcByName(campaign.id, args.name);
-  const twin = before ? null : accentTwinName(campaign.id, args.name);
-  if (twin) {
-    return { error: accentTwinError(args.name, twin), retry: true };
-  }
   const untold = !args.gender && !before;
   // A race the SRD list does not have is left unrecorded and said so, never
   // refused: registering the NPC matters more than their face.
@@ -341,10 +336,6 @@ export function handleNpcReaction(
   // attitude is still the default is rolled. A known name is answered with
   // how they feel, not refused, since the model asked how to play them.
   const known = getNpcByName(campaign.id, args.name);
-  const twin = known ? null : accentTwinName(campaign.id, args.name);
-  if (twin) {
-    return { error: accentTwinError(args.name, twin), retry: true };
-  }
   if (known && (known.metAt || known.attitude !== "indifferent")) {
     const met = meetNpc(
       campaign,

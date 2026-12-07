@@ -171,27 +171,30 @@ test("a tool that finds no NPC by a name names the near match, from its own camp
 
 // Audit 2026-12-06, C6: a model on an English keyboard's spelling sent "Emile"
 // for the tracked "Émile", and set_npc and npc_reaction registered a second
-// person, on whom the change of attitude then landed.
-test("a name that is a tracked NPC's but for its accents registers nobody new: the tool names the known one, and a name that differs by more is someone else", () => {
+// person, on whom the change of attitude then landed. The ruling of
+// 2026-12-07: a name that differs only by its accents or apostrophes is the
+// same person, as it is at any table, so the call lands on the one NPC with
+// no second ask, and the answer carries the name as recorded.
+test("a name that is a tracked NPC's but for its accents is that NPC: the call lands on them under their own name, and a name that differs by more is someone else", () => {
   const table = newCampaign("spanish");
   upsertNpc({ campaignId: table.id, name: "Señora Ibáñez", attitude: "friendly" });
   upsertNpc({ campaignId: table.id, name: "Émile", attitude: "hostile" });
-  assert.equal(nearestNpcName(table.id, "Senora Ibanez"), "Señora Ibáñez");
-  const twin = (sent, known) =>
-    `"${sent}" differs from the tracked NPC "${known}" only by an accent or an apostrophe, and nothing was registered. If you mean "${known}", use that name. Someone new? Give them a name that differs by more than that.`;
-  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", gender: "Female" }));
-  assert.deepEqual(reaction, { error: twin("Senora Ibanez", "Señora Ibáñez"), retry: true });
+  assert.equal(nearestNpcName(table.id, "Senora Ibanez"), null, "an accent's difference needs no asking");
   const set = handleSetNpc(table, JSON.stringify({ name: "Emile", attitude: "friendly" }));
-  assert.deepEqual(set, { error: twin("Emile", "Émile"), retry: true });
-  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`), ["Émile (hostile)", "Señora Ibáñez (friendly)"]);
-  // Sent again by the name it was told, the change lands on the one person.
-  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Émile", attitude: "friendly" })).npc, "Émile");
+  assert.equal(set.error, undefined, String(set.error));
+  assert.equal(set.npc, "Émile");
+  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", gender: "Female" }));
+  assert.equal(reaction.error, undefined, String(reaction.error));
+  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Señora Ibáñez (friendly)", "Émile (friendly)"]);
   assert.equal(handleSetNpc(table, JSON.stringify({ name: "ÉMILE" })).npc, "Émile", "case alone is still the same name");
   assert.equal(handleSetNpc(table, JSON.stringify({ name: "Emile the baker", gender: "Male" })).npc, "Emile the baker", "someone else, told apart by more than an accent");
   assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Emile the baker (indifferent)", "Señora Ibáñez (friendly)", "Émile (friendly)"]);
-  const sheet = { id: "kara", name: "Kara" };
-  const social = handleSocialCheck(table, {}, JSON.stringify({ characterId: "kara", npc: "Senora Ibanez", approach: "persuade" }), [sheet], new Map([[sheet.id, sheet]]));
-  assert.equal(social.error, 'No tracked NPC named "Senora Ibanez". If you mean "Señora Ibáñez", use that name. Someone new? Register them with set_npc or npc_reaction first.');
+  // A tool that only looks a name up finds them the same way.
+  assert.equal(getNpcByName(table.id, "Senora Ibanez")?.name, "Señora Ibáñez");
+  assert.equal(getNpcByName(table.id, "O Brien"), null);
+  // A typo is still asked about, never taken.
+  assert.ok(nearestNpcName(table.id, "Emile the bakr"), "a near miss names nobody to confirm");
+  assert.equal(getNpcByName(table.id, "Emile the bakr"), null);
 });
 
 console.log(`\n${passed} name folding tests passed`);

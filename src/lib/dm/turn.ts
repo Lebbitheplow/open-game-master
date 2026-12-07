@@ -291,7 +291,7 @@ import {
 import { placeArrival } from "@/lib/db/overworld-arrival";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
-import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
+import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -4806,12 +4806,20 @@ export function handleLocationCall(
     // whose kind holds no settlement: a dungeon, a forest, the open sea
     // (src/lib/overworld/settlement.ts UNSETTLED_SCENES). The kind is the
     // one this call sends, else the one the place already has.
-    if (movedToNewLocation && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && sceneHoldsSettlement(scene ?? location.ambience?.bed) && !placeIsWritten(campaign, location)) {
-      const outcome = populateSettlement(campaign, location, {});
-      if (!("error" in outcome)) {
-        peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
+    const kind = scene ?? location.ambience?.bed;
+    if (movedToNewLocation && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
+      if (sceneHoldsSettlement(kind)) {
+        const outcome = populateSettlement(campaign, location, {});
+        if (!("error" in outcome)) {
+          peopled = `The server peopled ${location.name}: ${outcome.npcs} people and ${outcome.shops} shops, now in GAME STATE; generate_settlement is not needed.`;
+        }
+        location = getCurrentLocation(campaign.id) ?? location;
+      } else {
+        // A coast or a riverbank is wild until someone says a village stands
+        // on it: the one call that peoples it is named, with its terrain.
+        const terrain = villageTerrainOf(kind);
+        peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
       }
-      location = getCurrentLocation(campaign.id) ?? location;
     }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.

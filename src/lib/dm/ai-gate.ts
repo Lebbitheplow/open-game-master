@@ -17,6 +17,7 @@
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 
+import { coinMove, formatPrice, purseCopper } from "@/lib/srd/currency";
 import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { payOnTurn, type DmTurn } from "@/lib/db/dm-turns";
@@ -179,6 +180,11 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       return claimSource(args, rawArguments);
     case "use_spell_slot":
       return slotCast(ctx, args, rawArguments);
+    // Coin a purse does not hold is not paid (coinShort below).
+    case "modify_gold": {
+      const short = coinShort(ctx, args);
+      return short ? { result: short } : { args: rawArguments };
+    }
     // A question about a thing or a feature uses neither up
     // (player-word.ts spendUnasked).
     case "use_item":
@@ -208,6 +214,30 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
   const authors = spellAuthorsFor(ctx.campaign);
   const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
   return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+}
+
+// A spend the purse cannot cover is refused, with nothing taken: nobody at a
+// table pays 50 gp out of 5, and the purchase tool and the server's own
+// hand-off already refuse it (purchase-math.ts, item-claims-logic.ts). The
+// AI's modify_gold used to empty the purse and answer ok, and the toll was
+// told as paid (audit of 2026-12-06, A7). Coin that is TAKEN, not paid (a
+// cutpurse, a seizure, a fine collected by force), takes what is there: the
+// refusal says to send that amount. A person at the console keeps the floor
+// (mutations.ts), since they see the purse as they type.
+function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const sheet = resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById);
+  const move = coinMove(args.delta, args.coins);
+  if (!sheet || "problem" in move || move.copper >= 0) {
+    return null;
+  }
+  const held = purseCopper({ gold: sheet.gold, copper: sheet.copper });
+  if (-move.copper <= held) {
+    return null;
+  }
+  return {
+    error: `${sheet.name} has ${formatPrice(held)} and cannot pay ${formatPrice(-move.copper)}. Nothing changed. Tell it as coming up short: the price is not met. Only if the coin is taken from them, not paid (a theft, a seizure), send the ${formatPrice(held)} they have.`,
+    refused: "rules",
+  };
 }
 
 // A spell another tool rolls or applies, sent to use_spell_slot out of a

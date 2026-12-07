@@ -69,6 +69,26 @@ export const UNSETTLED_SCENES: readonly string[] = [
   "camp",
 ];
 
+// The wild kinds where a village or a town may still stand, with the terrain
+// the settlement generator knows each by: a fishing village on the coast, a
+// mill town on the river. The server peoples none of them by itself (most
+// coasts are only a coast), and tells the GM the one call that does when
+// people live there (src/lib/dm/turn.ts). Underground, among the dead, at
+// sea or at the party's own fire nobody keeps a shop, so those say nothing.
+const VILLAGE_TERRAIN: Readonly<Record<string, SettlementTerrain>> = {
+  coast: "coast",
+  river: "river",
+  forest: "forest",
+  plains: "plains",
+  mountain: "mountains",
+  swamp: "swamp",
+  desert: "desert",
+};
+
+export function villageTerrainOf(scene: string | null | undefined): SettlementTerrain | null {
+  return (scene && VILLAGE_TERRAIN[scene]) || null;
+}
+
 // Whether a place of this kind may be peopled as a settlement. A place with
 // no kind may: nothing says it is not one.
 export function sceneHoldsSettlement(scene: string | null | undefined): boolean {

@@ -1192,8 +1192,9 @@ function dmMutation(
           purse: formatPurse(change.purse),
           // A loss the purse could not cover is floored, and said in words:
           // "ok" beside a purse of 0 was told as the toll paid in full (audit
-          // of 2026-12-06, A7). Whether to refuse it instead is a ruling not
-          // made yet; nothing is refused here.
+          // of 2026-12-06, A7). This is what a person at the console gets;
+          // the AI's spend past the purse is refused before it reaches here
+          // (ai-gate.ts coinShort).
           ...(change.short
             ? {
                 short: formatPrice(change.short),

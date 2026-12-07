@@ -201,6 +201,21 @@ await test("A new place of a wild or underground kind is not peopled as a town; 
   assert.ok(road.ok, road.error);
   assert.deepEqual([people("The Old Forest Road"), shops("The Old Forest Road")], [0, 0], "a forest was peopled as a settlement");
 
+  assert.match(road.result.note, /Nobody lives at The Old Forest Road.*generate_settlement \(terrain "forest"\)/, road.result.note);
+
+  // A coast is wild until someone says a village stands on it (the ruling of
+  // 2026-12-07 on audit finding E9): nobody is placed, and the result names
+  // the one call that peoples it, which then does.
+  const cove = await world.invoke("move_party", { name: "Saltmarsh Cove", scene: "coast" });
+  assert.ok(cove.ok, cove.error);
+  assert.deepEqual([people("Saltmarsh Cove"), shops("Saltmarsh Cove")], [0, 0], "a coast was peopled as a settlement");
+  assert.match(cove.result.note, /Nobody lives at Saltmarsh Cove.*If a village or a town stands here, call generate_settlement \(terrain "coast"\)/, cove.result.note);
+  const harbour = await world.invoke("generate_settlement", { size: "village", terrain: "coast" });
+  assert.ok(harbour.ok, harbour.error);
+  assert.ok(people("Saltmarsh Cove") > 0 && shops("Saltmarsh Cove") > 0, "the settlement tool did not people the cove");
+  // Underground nobody keeps a shop: nothing is said of the tool there.
+  assert.doesNotMatch(warren.result.note, /generate_settlement/);
+
   const village = await world.invoke("move_party", { name: "Millbrook", scene: "town" });
   assert.ok(village.ok, village.error);
   assert.ok(people("Millbrook") > 0 && shops("Millbrook") > 0, "a village was left empty");
@@ -230,6 +245,16 @@ await test("Every kind that rules a settlement out is one of the game's kinds of
   );
   for (const none of [null, undefined, ""]) {
     assert.equal(sceneHoldsSettlement(none), true, "a place with no kind keeps what it had");
+  }
+  // The wild kinds a village may stand in are wild ones, each with a terrain
+  // the settlement tool takes.
+  const { villageTerrainOf, SETTLEMENT_TERRAINS } = await import("../src/lib/overworld/settlement.ts");
+  for (const id of kinds) {
+    const terrain = villageTerrainOf(id);
+    if (terrain) {
+      assert.ok(UNSETTLED_SCENES.includes(id), `${id} is peopled already and needs no pointer`);
+      assert.ok(SETTLEMENT_TERRAINS.includes(terrain), `${terrain} is no terrain of the settlement tool`);
+    }
   }
 });
 
