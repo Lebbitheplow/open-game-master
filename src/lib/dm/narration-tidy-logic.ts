@@ -4,7 +4,7 @@
 //
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.
 
-import { textKey } from "../language/text-logic.ts";
+import { namesPattern, textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
 import { emphasisSpans, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
@@ -193,8 +193,10 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
   if (!names.length || !text.includes("[")) {
     return text;
   }
-  const named = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const out = text.replace(new RegExp(`^[ \\t]*\\[[ \\t]*(?:${named})[ \\t]*(?:\\|[^\\]\\n]{0,24})?\\][ \\t]*`, "gmu"), "");
+  // The name as the label writes it, whichever apostrophe or hyphen it was
+  // copied with (text-logic.ts namesPattern).
+  const named = namesPattern(names, "u").source;
+  const out = text.replace(new RegExp(`^[ \\t]*\\[[ \\t]*${named}[ \\t]*(?:\\|[^\\]\\n]{0,24})?\\][ \\t]*`, "gmu"), "");
   return out === text ? text : tidyBlankLines(out);
 }
 

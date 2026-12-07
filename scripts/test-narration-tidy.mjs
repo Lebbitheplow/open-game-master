@@ -242,6 +242,10 @@ check("a player's line label at the head of a reply or a paragraph goes and the 
     assert.equal(withoutLineLabels(kept, party), kept);
   }
   assert.equal(withoutLineLabels("[Avery] You wait.", []), "[Avery] You wait.", "a table with nobody named cuts nothing");
+  // The label copied with another apostrophe or hyphen than the sheet's (audit 2026-12-06, C8).
+  assert.equal(withoutLineLabels("[O’Brien | attempt] I open the door.", ["O'Brien"]), "I open the door.");
+  assert.equal(withoutLineLabels("[Jean‑Luc] You wait.", ["Jean-Luc"]), "You wait.");
+  assert.equal(withoutLineLabels("[O’Briens] is nobody at this table.", ["O'Brien"]), "[O’Briens] is nobody at this table.");
   // The turn's tidy cuts it with the rest, in or out of a fight.
   assert.deepEqual(tableNarrationParts(["[Avery] You grip your shortsword.", "[Bram | turn]\n\nThe wind shifts."], [], "english", party), ["You grip your shortsword.", "The wind shifts."]);
   assert.deepEqual(tableNarrationParts(["[Avery] You grip your shortsword."], [], "english"), ["[Avery] You grip your shortsword."], "as before for a caller that names nobody");

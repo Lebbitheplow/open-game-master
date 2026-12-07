@@ -283,6 +283,13 @@ test("a German line opened on „ and closed with a straight quote is a line, an
   assert.equal(speech.hasQuotedLine("Der Wirt nickt. „Gut."), false, "a line nobody closed");
 });
 
+// Audit 2026-12-06, C8.
+test("a speaker whose name the prose writes with another apostrophe or hyphen gets their line", () => {
+  for (const [stored, written] of [["O'Brien", "O’Brien"], ["O’Brien", "O'Brien"], ["Vel'koz the Seer", "Vel’koz"], ["Jean-Luc", "Jean‑Luc"]]) {
+    assert.deepEqual(other(`“Hold the gate,” says ${written}.`, [{ kind: "npc", id: "n9", name: stored }]), [`${stored}: Hold the gat`], `${stored} written ${written}`);
+  }
+});
+
 test("the subject before a line, the action after it and a colon lead-in, in any language", () => {
   assert.deepEqual(other("Marla alza lo sguardo. «Sei tornato.»", cast), ["Marla: Sei tornato."]);
   assert.deepEqual(other("«Non stanotte.» Marla aggrotta la fronte.", cast), ["Marla: Non stanotte"]);

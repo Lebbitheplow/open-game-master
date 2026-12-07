@@ -161,6 +161,26 @@ test("a names pattern finds any name whole, in either Unicode form, offsets into
   assert.deepEqual(found, [decomposed("Élodie Marsh")]);
 });
 
+// Audit 2026-12-06, C8: a sheet says O'Brien and the prose writes O’Brien, as
+// every model that sets typographic marks does.
+test("a names pattern finds a name written with another apostrophe or hyphen than it is stored with", () => {
+  const found = (name, text) => [...text.matchAll(namesPattern([name], "giu"))].map((match) => match[0]);
+  for (const [stored, written] of [
+    ["O'Brien", "O’Brien"],
+    ["O’Brien", "O'Brien"],
+    ["O'Brien", "O‘Brien"],
+    ["O'Brien", "Oʼbrien"],
+    ["D´Artagnan", "D'Artagnan"],
+    ["Jean-Luc", "Jean‑Luc"],
+    ["Jean-Luc", "Jean–Luc"],
+    ["Jean‐Luc", "Jean-Luc"],
+  ]) {
+    assert.deepEqual(found(stored, `Then ${written} draws a blade.`), [written], `${stored} in ${written}`);
+  }
+  assert.deepEqual(found("O'Brien", "Then OBrien and O Brien and O'Briens draw."), [], "the mark is still there, and the name still whole");
+  assert.deepEqual(found("Jean-Luc", "Jean Luc and Jean-Lucas."), []);
+});
+
 test("commonWords reads words as words() does, so a hyphenated lower-case name is common", () => {
   const common = commonWords(["they crossed the saint-rémi bridge", "Олег спит"]);
   assert.ok(common.has(textKey("Saint-Rémi")));
