@@ -159,7 +159,8 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
-import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { callKey, sameCallAnswer } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
@@ -3625,16 +3626,47 @@ async function answerModelCall(
   turn: DmTurn,
   toolCall: { id?: string; name: string; rawArguments: string; casting?: OneCasting },
 ): Promise<ToolResult> {
+  // The same call sent again after an error, with nothing done in between,
+  // is not run again (refusedCalls below).
+  const key = callKey(toolCall.name, toolCall.rawArguments);
+  const said = refusedCalls.get(turn)?.get(key);
+  if (said) {
+    const fight = getActiveEncounter(context.campaign.id);
+    return sameCallAnswer(said, {
+      party: context.sheets,
+      enemies: fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [],
+    });
+  }
+  let result: ToolResult;
   try {
-    return await resolveModelCall(context, turn, toolCall);
+    result = await resolveModelCall(context, turn, toolCall);
   } catch (error) {
     if (error instanceof DmJobStopped) {
       throw error;
     }
     console.error(`[dm-turn] ${toolCall.name} threw:`, error);
-    return { error: `${toolCall.name} could not read these arguments, so nothing came of it. Check each field against the tool's description (one value where it asks one, a list where it asks a list) and send it again.`, retry: true };
+    result = { error: `${toolCall.name} could not read these arguments, so nothing came of it. Check each field against the tool's description (one value where it asks one, a list where it asks a list) and send it again.`, retry: true };
   }
+  if (typeof result.error === "string") {
+    refusedCalls.set(turn, (refusedCalls.get(turn) ?? new Map<string, ToolError>()).set(key, result));
+  } else {
+    // A call that ran may have changed what an earlier one was refused for
+    // (the purse filled, the turn passed on): every call is run afresh.
+    refusedCalls.delete(turn);
+  }
+  return result;
 }
+
+// The calls this run of a turn answered with an error since a call last ran,
+// by tool and arguments (refused-calls-logic.ts callKey). gpt-oss-20b sent a
+// refused call back unchanged until the turn's calls ran out (audit
+// 2026-12-06, A3: Second Wind with no use left, three times, then told as
+// done): each copy ran again and read the same words. A copy now gets the
+// first answer and is told it is the same call. Kept beside the turn in
+// memory, not read from its conversation: an answer the server wrote there
+// itself (a restart's "send it again only if it did not happen") must run
+// when it is sent again, and dice that land start the turn's run anew.
+const refusedCalls = new WeakMap<DmTurn, Map<string, ToolError>>();
 
 async function resolveModelCall(
   context: TurnContext,
