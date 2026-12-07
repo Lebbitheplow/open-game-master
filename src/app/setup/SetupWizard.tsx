@@ -18,6 +18,7 @@ import { YourAgentStep, type MadeConnection } from "@/app/setup/YourAgentStep";
 import { normalizeBaseUrl, storySourceForUrl } from "@/lib/setup/discovery-logic";
 import { fillsStep, suggestNarration, suggestPictures } from "@/lib/setup/suggest";
 import { useT } from "@/lib/locale";
+import { readWrite } from "@/lib/load-state";
 import {
   PAINTING_AGENTS,
   dictationPatch,
@@ -275,12 +276,22 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
 
   async function finish() {
     setSaving(true);
-    await fetch("/api/admin/setup", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ state: "finished" }),
-    }).catch(() => null);
+    const outcome = await readWrite(
+      t,
+      fetch("/api/admin/setup", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: "finished" }),
+      }),
+      t("The setup was not marked as finished."),
+    );
     setSaving(false);
+    // Left unsaved, the server sends its admin back here at the next visit
+    // (audit F8): the wizard stays and says so, and Finish can be pressed again.
+    if (outcome.error !== null) {
+      setSaveError(outcome.error);
+      return;
+    }
     navigateTo("/?new=1");
   }
 

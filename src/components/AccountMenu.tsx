@@ -16,6 +16,8 @@ import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
+import { readWrite } from "@/lib/load-state";
+import { appNotice } from "@/components/ui/ConfirmDialog";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
 
 // window.odmShell is set once before any page script runs and never changes.
@@ -117,7 +119,14 @@ export function AccountMenu({
   const t = useT();
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    // A server that did not log the session out still holds it (audit F8):
+    // going on to the signed-out screen told a player on a shared computer
+    // they had left when the next visitor would find them signed in.
+    const outcome = await readWrite(t, fetch("/api/auth/logout", { method: "POST" }), t("You were not logged out."));
+    if (outcome.error !== null) {
+      await appNotice(outcome.error);
+      return;
+    }
     // The next account's tables and library are its own.
     forgetBrowserTableFeats();
     forgetBrowserSpecies();

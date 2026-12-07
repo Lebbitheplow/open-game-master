@@ -4,6 +4,7 @@ import { Check, CircleHelp, Plus, X } from "lucide-react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { readWrite } from "@/lib/load-state";
 import { localeTag } from "@/lib/messages-logic";
 import { cn } from "@/lib/cn";
 import { UserAvatar, ui } from "@/lib/ui";
@@ -140,6 +141,8 @@ export function ScheduleSection({
   const [duration, setDuration] = useState(180);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
+  // What an answer or a calling-off was refused with, drawn above the list.
+  const [listError, setListError] = useState("");
   const [busy, setBusy] = useState(false);
   // The session being rescheduled, with its own form state so moving one
   // never disturbs the plan form above.
@@ -239,12 +242,19 @@ export function ScheduleSection({
     }
   }
 
+  // A refused or failed answer is said by the sessions it was about (audit
+  // F8): dropped, the buttons looked pressed and nothing was stored.
   async function rsvp(sessionId: string, response: RsvpResponse) {
-    await fetch(`/api/campaigns/${campaignId}/schedule/${sessionId}/rsvp`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ response }),
-    }).catch(() => undefined);
+    const outcome = await readWrite(
+      t,
+      fetch(`/api/campaigns/${campaignId}/schedule/${sessionId}/rsvp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ response }),
+      }),
+      t("Your answer was not saved."),
+    );
+    setListError(outcome.error ?? "");
     await load();
   }
 
@@ -252,9 +262,8 @@ export function ScheduleSection({
     if (!await appConfirm(t("Call this session off? Everyone gets told."))) {
       return;
     }
-    await fetch(`/api/campaigns/${campaignId}/schedule/${sessionId}`, {
-      method: "DELETE",
-    }).catch(() => undefined);
+    const outcome = await readWrite(t, fetch(`/api/campaigns/${campaignId}/schedule/${sessionId}`, { method: "DELETE" }), t("The session was not called off."));
+    setListError(outcome.error ?? "");
     await load();
   }
 
@@ -349,6 +358,8 @@ export function ScheduleSection({
           hint={t("Plan a session and everyone at the table is asked whether they can make it.")}
         />
       ) : (
+        <>
+        {listError ? <p role="alert" className="motion-shake mb-2 text-sm text-red-400">{listError}</p> : null}
         <ul className="stagger space-y-2.5">
           {sessions.map((session, index) => {
             const mine = session.rsvps.find((entry) => entry.userId === meUserId)?.response;
@@ -482,6 +493,7 @@ export function ScheduleSection({
             );
           })}
         </ul>
+        </>
       )}
     </section>
   );

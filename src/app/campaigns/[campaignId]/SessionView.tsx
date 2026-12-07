@@ -3,6 +3,7 @@
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
 import { borrowedCharacters, gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
 import { useTableThemeControl, useThemePrefs } from "@/lib/theme-mode";
+import { readWrite } from "@/lib/load-state";
 import { EquipmentArtProvider } from "@/components/ui/EquipmentArtProvider";
 import { ThemeOrnaments } from "@/components/ThemeOrnaments";
 
@@ -815,9 +816,16 @@ export function SessionView({
   const relationshipsEnabled = campaign?.gameSettings?.relationships !== "off";
 
   const campaignId = campaign?.id;
+  // A raise that did not reach the table must not look like one that did
+  // (audit F8): the player believes the story has stopped. It says so in the
+  // composer's error line, by the button.
   const raiseXCard = useCallback(() => {
-    void fetch(`/api/campaigns/${campaignId}/safety/x-card`, { method: "POST" });
-  }, [campaignId]);
+    void readWrite(t, fetch(`/api/campaigns/${campaignId}/safety/x-card`, { method: "POST" }), t("The X-card was not raised.")).then((outcome) => {
+      if (outcome.error !== null) {
+        setError(outcome.error);
+      }
+    });
+  }, [campaignId, t]);
 
   // End the session, or start the next (issue 586), for whoever steers the
   // story or the party lead, at a campaign in play on a host that has it.
