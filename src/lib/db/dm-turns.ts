@@ -820,7 +820,8 @@ export function resolvePendingWatch(id: string, face: number | null, answer: { c
   return result.changes > 0 ? getPendingRoll(id) : null;
 }
 
-// Every stop still open, whatever the table: a restart lets them go.
+// Every stop still open, whatever the table: a restart lets them go, a
+// reaction's aside (src/lib/dm/restart-recovery.ts).
 export function listOpenWatchStops(): PendingRoll[] {
   ensureParkColumn();
   const rows = getDatabase().prepare(`SELECT * FROM pending_rolls WHERE status = 'pending' AND parked_for = 'watch'`).all() as PendingRow[];

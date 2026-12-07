@@ -11,7 +11,9 @@ import {
 } from "@/lib/db/dm-turns";
 import { failPendingLocationMaps } from "@/lib/db/locations";
 import { isAgentTurn } from "@/lib/dm/agent-turn";
+import { rearmWatchRelease } from "@/lib/dm/foresight-release";
 import { enqueueDmJob } from "@/lib/dm/queue";
+import { REACTION_POWER } from "@/lib/dm/reaction-stop";
 import { restoreXCardPauses } from "@/lib/dm/safety";
 import { restoreTableBreaks } from "@/lib/dm/table-break";
 import { restoreSessionHolds } from "@/lib/dm/session-hold";
@@ -73,7 +75,20 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
   const halted = haltInterruptedTurns();
   // A stop before a roll has outlived its moment, and its timer did not
   // survive: the roll goes ahead when its turn resumes just below.
+  //
+  // Not a reaction's stop (reaction-stop.ts). It asks a player whether to
+  // answer a hit that has already landed, and alone at the table they are
+  // waited on with no clock: let go here, the held swing was rolled at boot
+  // and the Shield on the card they still saw was refused as already gone
+  // ahead. So it stays open, its turn stays parked on it, and the pick runs
+  // the reaction and then the held calls as it would have. One on a clock
+  // gets the time it had left, as a roll waiting on its player's choice does
+  // (after-roll-timer.ts rearmAfterRollKeeps).
   for (const stop of listOpenWatchStops()) {
+    if (stop.watch?.power === REACTION_POWER) {
+      rearmWatchRelease(stop);
+      continue;
+    }
     resolvePendingWatch(stop.id, null);
     // A held pointer move is no GM turn's to resume: it runs now, with
     // nothing chosen (turn-hold.ts).

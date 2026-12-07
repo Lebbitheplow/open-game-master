@@ -30,7 +30,8 @@
 // (runReactionAtStop: turn.ts runHeldCalls, backstop-resume.ts), or lets it
 // stand. The clock runs only while another player is at the table, as the
 // opportunity attack's ask's does (after-roll-timer.ts): alone, the game waits
-// for them, and the time running out lets the hit stand.
+// for them, and the time running out lets the hit stand. A restart keeps the
+// stop open, with the time its clock had left (restart-recovery.ts).
 //
 // Not asked: a seat no stop reaches (an agent's, a companion's, a player away
 // or on the bench: chronal-shift.ts stopReaches), a character who cannot react
