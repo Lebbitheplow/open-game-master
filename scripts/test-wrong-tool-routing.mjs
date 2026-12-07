@@ -70,9 +70,13 @@ await test("out of a fight a spell another tool rolls or applies is sent there f
   sentTo(await asks(sefa, "I cast Shield of Faith on Brom.", "use_spell_slot", { characterId: sefa.id, spell: "Shield of Faith" }), "cast_buff");
   assert.equal(used(), 1);
   assert.equal(world.sheet(sefa.id).concentratingOn ?? null, null, "no concentration on a buff that landed on nobody");
-  sentTo(await asks(sefa, "I cast Guiding Bolt at the bandit.", "use_spell_slot", { characterId: sefa.id, spell: "Guiding Bolt" }), "pc_attack", /spell="Guiding Bolt"/);
-  sentTo(await asks(sefa, "I cast Hold Person on the bandit.", "use_spell_slot", { characterId: sefa.id, spell: "Hold Person" }), "cast_at_enemy");
-  assert.equal(used(), 1);
+  // An attack or a save spell out of a fight is still the slot's to spend:
+  // its own tools need a fight, and a charm on an innkeeper starts none.
+  const bolt = await asks(sefa, "I cast Guiding Bolt at the rope.", "use_spell_slot", { characterId: sefa.id, spell: "Guiding Bolt" });
+  assert.equal(kindOf(bolt), "ok", JSON.stringify(answer(bolt)));
+  const hold = await asks(sefa, "I cast Hold Person on the innkeeper.", "use_spell_slot", { characterId: sefa.id, spell: "Hold Person" });
+  assert.equal(kindOf(hold), "ok", JSON.stringify(answer(hold)));
+  assert.equal(used(), 3);
 
   // A cast the character cannot make keeps the guard's own no, which says why.
   const cannot = await asks(brom, "I cast Cure Wounds on myself.", "use_spell_slot", { characterId: brom.id, spell: "Cure Wounds" });
@@ -80,11 +84,11 @@ await test("out of a fight a spell another tool rolls or applies is sent there f
   // A utility spell is use_spell_slot's own, as before.
   const detect = await asks(sefa, "I cast Detect Magic.", "use_spell_slot", { characterId: sefa.id, spell: "Detect Magic" });
   assert.equal(kindOf(detect), "ok", JSON.stringify(answer(detect)));
-  assert.equal(used(), 2);
+  assert.equal(used(), 4);
   // A person at the console keeps the free hand: the slot alone is theirs to spend.
   const byHand = await world.invoke("use_spell_slot", { characterId: sefa.id, spell: "Cure Wounds" });
   assert.equal(byHand.ok, true, JSON.stringify(byHand));
-  assert.equal(used(), 3);
+  assert.equal(used(), 5);
   world.close();
 });
 

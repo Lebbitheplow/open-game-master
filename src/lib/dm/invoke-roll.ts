@@ -39,8 +39,8 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
 import { rollExpression } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
-import { actingCombatantId } from "@/lib/dm/can-act";
 import { fightActionRefusal } from "@/lib/dm/fight-check-logic";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -246,7 +246,7 @@ export function handleRequestRoll(
     const action = fightActionRefusal(
       { kind: args.kind, skillId: findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
       sheet.name,
-      actingCombatantId(getActiveEncounter(campaignId)) === sheet.id,
+      ownTurnOf(getActiveEncounter(campaignId), sheet.id),
     );
     if (action) {
       return action;

@@ -41,15 +41,18 @@ export function castRedirect(
 // (audit of 2026-12-06, B8): Cure Wounds through it answered ok and healed
 // nobody, and the heal sent after it spent a second slot. A buff the server
 // holds no effect of stays, since cast_buff itself sends it here; so do a
-// utility spell and a summoning, which the cast guard answers.
+// utility spell and a summoning, which the cast guard answers, and an attack
+// or a save spell (below).
 export function slotRedirect(resolved: ResolvedSpellMech | null): ToolError | null {
   if (!resolved) {
     return null;
   }
   const { mech } = resolved;
-  const elsewhere =
-    mech.resolution === "heal" || mech.resolution === "attack" || mech.resolution === "save" ||
-    (mech.resolution === "buff" && Boolean(mech.buff || mech.cures || mech.dispel));
+  // An attack or a save spell stays: its own tools aim at an enemy in a
+  // fight, and out of one the slot spent here is the whole of what the
+  // server does for Charm Person on an innkeeper or Fire Bolt at a rope.
+  // Sending those on would leave them no door but starting a fight.
+  const elsewhere = mech.resolution === "heal" || (mech.resolution === "buff" && Boolean(mech.buff || mech.cures || mech.dispel));
   const redirect = elsewhere ? castRedirect(resolved, "slot") : null;
   return redirect ? { error: `${redirect.error} Nothing was spent.`, retry: true } : null;
 }
