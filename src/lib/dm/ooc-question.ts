@@ -120,5 +120,20 @@ export function isOocAnswer(content: string): boolean {
   return content.startsWith(OOC_PREFIX);
 }
 
+// The same label at the head of a line of a turn's own narration. The model
+// reads "(ooc)" on every line of table talk and on its own stored answers,
+// and opens a move's reply on it when table talk stood beside the move
+// (audit 2026-12-06, C2). A passage stored that way is an answer to every
+// reader above: no speaker cards, Reroll and Continue on the passage before
+// it, a recap without it. The label goes and its words stay, as a party
+// character's line label does (narration-tidy-logic.ts withoutLineLabels).
+// Never applied to the answer answerOutOfCharacter stores, nor to the past
+// passages the prompt reads back, which keep theirs.
+const OOC_LINE_LABEL = /^[ \t]*(?:\(ooc\)[ \t]*(?:ooc[ \t]*[:\-][ \t]*)?|ooc[ \t]*[:\-][ \t]+)/gim;
+
+export function withoutOocLabels(text: string): string {
+  return text.replace(OOC_LINE_LABEL, "");
+}
+
 export const OOC_ANSWER_INSTRUCTION =
   "[System] The newest table talk asks you, the GM, a question out of character. Answer it out of character, as a person running the table would: a ruling, a judgment call, what the characters can tell, how a rule applies here. Be brief, two or three sentences. Keep to what the players may know; never reveal a secret, a hidden motive or what lies ahead, and say so plainly if the answer is something their characters would have to find out. Do not narrate, move the story, pass time or resolve any action, and do not ask for rolls: if the answer depends on a roll, say which roll the player could ask for when they act.";

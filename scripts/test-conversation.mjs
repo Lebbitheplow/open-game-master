@@ -44,6 +44,13 @@ test("a question put to an NPC who just spoke is a conversation with them", () =
   assert.deepEqual(read(history), { with: "Elder Osric", answering: ["Mira Vale"] });
 });
 
+// Audit 2026-12-06, C5: a German line closed with a straight quote was no
+// quoted line of the reply, so nobody had spoken and nothing was held.
+test("a line an NPC said in „…\" closed with a straight quote holds the conversation too", () => {
+  const history = [dm('„Wer seid ihr?", fragt Elder Osric.', [["Wer seid ihr?", osric]]), player("„Freunde. Und du?“")];
+  assert.deepEqual(read(history), { with: "Elder Osric", answering: ["Mira Vale"] });
+});
+
 test("words said to an AI companion who just spoke are a conversation with them", () => {
   const history = [
     dm('Bram Holt leans on the shelf. "Rough news?"', [["Rough news?", bram]]),

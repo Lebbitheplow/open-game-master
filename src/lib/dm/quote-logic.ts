@@ -1,0 +1,155 @@
+// The marks prose sets words apart with, read the same way wherever the
+// narration is tidied: a quotation, and a block of emphasis.
+//
+// Dependency-free, so the modules a test imports in plain Node (speech-prose,
+// narration-tidy-logic, claims-logic) can all read it.
+
+// A quoted line, in any pair prose uses: “…”, "…", «…», „…“, »…«. Only a
+// matched pair is a line, so an apostrophe or a lone guillemet opens
+// nothing; never across a line break, so one unclosed quote cannot swallow
+// the paragraph after it.
+//
+// A German line opened on „ closes on “ or ”, or on the keyboard's straight
+// quote, as a model often writes it („Gut", sagt sie.): closed only on the
+// first two, such a line was no speech anywhere, and the two straight quotes
+// of a passage paired around the prose between them (audit 2026-12-06, C5).
+// A straight quote inside a line that does close on “ or ” further along is
+// still the line's own („Er sagte "niemals" und ging“).
+//
+// The one definition every reader of a spoken line shares (speech-prose.ts
+// and all that import it, narration-tidy-logic.ts): the second kept a copy
+// "written out" for itself, which is how two lists drift apart.
+export const QUOTE = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„((?:[^„“”"\n]|"(?=[^„“”\n]*[“”])){2,600})[“”"]|»([^»«\n]{2,600})«/g;
+export const QUOTE_OPEN = /[“"«„»]/;
+
+// The words inside a QUOTE match, without its marks or the spaces French
+// sets inside them (« Tenez »).
+export function quotedText(match: RegExpMatchArray): string {
+  return (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+}
+
+// The marks the narration voices never read: markdown's emphasis, headings,
+// block quotes and code.
+export const UNSPOKEN_MARKS = /[*_#>`]/g;
+
+// A paragraph inside one pair of quotation marks of any table language, with
+// no other speech mark between them, set in emphasis or not: a letter read
+// out, an inscription.
+const ONE_QUOTATION = /^\s*[*_]{0,3}[“"«„»][^“”"«»„]+[”"»“«][*_]{0,3}\s*$/u;
+
+// A line, or a whole paragraph, inside one pair of emphasis marks with none
+// between them: a verse set in italics line by line, a note in a hand of its
+// own. A bullet's "* " opens no emphasis.
+const EMPHASIS_LINE = /^[ \t]*([*_]{1,3})[^*_\s](?:[^*_\n]*[^*_\s])?\1[ \t]*$/;
+const EMPHASIS_PARAGRAPH = /^\s*([*_]{1,3})[^*_\s](?:[^*_]*[^*_\s])?\1\s*$/;
+
+// Whether every line of a paragraph is set in emphasis, or the paragraph as
+// a whole is.
+export function emphasisBlock(paragraph: string): boolean {
+  const lines = paragraph.split("\n").filter((line) => line.trim());
+  return lines.length > 0 && (EMPHASIS_PARAGRAPH.test(paragraph) || lines.every((line) => EMPHASIS_LINE.test(line)));
+}
+
+// Where a text is set in emphasis, as [start, end) offsets: each paragraph
+// that is as a whole, and each line that is on its own.
+export function emphasisSpans(text: string): [number, number][] {
+  const spans: [number, number][] = [];
+  for (const paragraph of text.matchAll(/[^\n]+(?:\n[^\n]+)*/g)) {
+    if (EMPHASIS_PARAGRAPH.test(paragraph[0])) {
+      spans.push([paragraph.index, paragraph.index + paragraph[0].length]);
+      continue;
+    }
+    for (const line of paragraph[0].matchAll(/[^\n]+/g)) {
+      if (EMPHASIS_LINE.test(line[0])) {
+        spans.push([paragraph.index + line.index, paragraph.index + line.index + line[0].length]);
+      }
+    }
+  }
+  return spans;
+}
+
+const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+
+// +1 when the sentence opens a speech it does not close, -1 when it closes
+// one an earlier sentence opened, 0 otherwise. A straight quote cannot say
+// which it is, so an odd one at the sentence's end closes and any other opens.
+function speechBalance(sentence: string): number {
+  const curly = count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
+  if (curly) {
+    return Math.sign(curly);
+  }
+  if (count(sentence, /"/g) % 2) {
+    return /"\s*$/.test(sentence) ? -1 : 1;
+  }
+  return 0;
+}
+
+// What a cut sentence leaves of the speech marks it held: the opening mark
+// (with the sentence's leading space and a French no-break space after it)
+// or the closing one (with the no-break space before it).
+export function speechMarkLeft(sentence: string): { open?: string; close?: string } {
+  const balance = speechBalance(sentence);
+  if (balance > 0) {
+    const mark = /([«“"])([\u00a0\u202f]?)/.exec(sentence);
+    return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
+  }
+  if (balance < 0) {
+    const mark = /([\u00a0\u202f]?)([»”"])[^»”"]*$/.exec(sentence);
+    return mark ? { close: `${mark[1]}${mark[2]}` } : {};
+  }
+  return {};
+}
+
+// A sentence to cut: where it ends, and the speech mark it leaves behind.
+export type SentenceCut = { end: number; open?: string; close?: string };
+
+// The text without the sentences cut from it, each keyed by where it starts.
+// A line of speech keeps its marks whole (fork PR 1019, 2026-11-17): a cut
+// sentence that opens or closes a speech whose other sentences stay leaves
+// its mark behind for them, and a speech cut whole leaves none. One cut for
+// every reader that takes sentences out of the story (claims-logic.ts
+// withoutSentences, narration-tidy-logic.ts withoutRepeatedSentences): the
+// second had none of this, and a sentence said twice took the mark that
+// opened its speech with it (audit 2026-12-06, C13).
+export function withoutCutSentences(text: string, cuts: ReadonlyMap<number, SentenceCut>): string {
+  let cleaned = "";
+  let cursor = 0;
+  // Where a kept opening mark starts in `cleaned`, while nothing but space
+  // has followed it: a closing mark left next to it means the whole speech
+  // went, and both marks go.
+  let openAt = -1;
+  for (const [start, cut] of [...cuts].sort((a, b) => a[0] - b[0])) {
+    let kept = text.slice(cursor, start);
+    if (openAt >= 0) {
+      kept = kept.replace(/^[ \t]+/, "");
+    }
+    cleaned += kept;
+    if (kept.trim()) {
+      openAt = -1;
+    }
+    if (cut.close !== undefined) {
+      if (openAt >= 0) {
+        cleaned = cleaned.slice(0, openAt);
+        openAt = -1;
+      } else {
+        // The mark closes the sentence before it, with no space between.
+        cleaned = cleaned.replace(/[ \t]+$/, "") + cut.close;
+      }
+    }
+    if (cut.open !== undefined) {
+      openAt = cleaned.length;
+      cleaned += cut.open;
+    }
+    cursor = cut.end;
+  }
+  const rest = text.slice(cursor);
+  return cleaned + (openAt >= 0 ? rest.replace(/^[ \t]+/, "") : rest);
+}
+
+// A paragraph that is wholly words the story quotes: one quotation, or one
+// block of emphasis. Read out again it is the same words on purpose (a
+// letter the table asked to hear twice, a song's refrain), never a paragraph
+// of the telling pasted from an earlier passage.
+export function setPiece(paragraph: string): boolean {
+  return ONE_QUOTATION.test(paragraph) || emphasisBlock(paragraph);
+}

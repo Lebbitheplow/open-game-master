@@ -218,10 +218,22 @@ export function containsPhrase(text: string, phrase: string): boolean {
 // written, either Unicode form, longest name first so "Marla Venn" is never
 // read as "Marla" with a word left over. The match's offsets are offsets
 // into that text, which a view or a reader slices.
+//
+// An apostrophe or a hyphen in a name is found as any of the marks it is
+// written with: a sheet says "O'Brien" and a model sets "O’Brien", a
+// "Jean-Luc" comes back with a no-break hyphen or an en dash. textKey reads
+// them all as one gap, and a pattern over text as written found none but the
+// stored one: no speaker for the line, and a hidden creature's name left on
+// the table (audit 2026-12-06, C8).
 export function namesPattern(names: Iterable<string>, flags: string): RegExp {
   const spellings = [...new Set([...names].flatMap((name) => [name.normalize("NFC"), name.normalize("NFD")]))]
     .sort((a, b) => b.length - a.length)
-    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    .map((name) =>
+      name
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/['’‘ʼ´]/g, "['’‘ʼ´]")
+        .replace(/[-‐‑–]/g, "[-‐‑–]"),
+    );
   return new RegExp(`(?<![${WORD_CHAR}])(?:${spellings.join("|")})(?![${WORD_CHAR}])`, flags);
 }
 

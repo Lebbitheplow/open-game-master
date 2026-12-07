@@ -32,6 +32,16 @@ test("a tracker entry for the creature is marked hidden with its name", () => {
   assert.deepEqual(out.order, [{ name: "Someone unseen", hidden: true }, { name: "Goblin", hidden: false }]);
 });
 
+// Audit 2026-12-06, C8: the prose set the name's apostrophe or hyphen as
+// another mark than the creature's row holds, and the table read the name.
+test("a hidden name written with another apostrophe or hyphen is still nobody the table sees", () => {
+  for (const [stored, written] of [["Kra'thuk", "Kra’thuk"], ["Kra’thuk", "Kra'thuk"], ["Jean-Luc", "Jean‑Luc"], ["Jean-Luc", "Jean–Luc"]]) {
+    assert.equal(hideNames({ content: `${written} looses an arrow from the dark.` }, [stored]).content, "Someone unseen looses an arrow from the dark.", `${stored} written ${written}`);
+  }
+  const decomposed = "Zoë".normalize("NFD");
+  assert.equal(hideNames({ content: `An arrow from ${decomposed} hisses past.` }, ["Zoë"]).content, "An arrow from someone unseen hisses past.", "either Unicode form");
+});
+
 test("only whole names: Banditry is no bandit", () => {
   assert.equal(hideNames({ content: "Talk of banditry on the road." }, ["Bandit"]).content, "Talk of banditry on the road.");
 });

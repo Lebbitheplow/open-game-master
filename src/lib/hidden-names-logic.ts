@@ -11,7 +11,7 @@
 // Pure, for the test suite.
 
 import type { HazardKind, RollAttacker, RollKind } from "@/lib/db/rolls";
-import { textKey } from "@/lib/language/text-logic";
+import { namesPattern, textKey } from "@/lib/language/text-logic";
 import type { RollRow, RollTarget, RollUsed } from "@/lib/roll-parts";
 
 export const UNSEEN_NAME = "someone unseen";
@@ -277,7 +277,9 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     // is its alone, and its id still is.
     return hideTargets(payload, ids, reword, since);
   }
-  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  // Whole words, in either Unicode form and with whichever apostrophe or
+  // hyphen the prose set the name with (text-logic.ts namesPattern).
+  const pattern = namesPattern(names, "giu");
   let changed = false;
   // Whom a roll is against (src/lib/roll-parts.ts RollTarget). A creature
   // kept from the table is no name and no id there: the roll's words say

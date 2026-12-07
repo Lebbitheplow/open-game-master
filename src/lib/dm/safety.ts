@@ -1,6 +1,7 @@
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
 import { getLatestDmMessage, updateMessageContent } from "@/lib/db/messages";
+import { WITHDRAWN_TEXT } from "@/lib/dm/tool-text";
 import { dmQueuePausedFor, pauseDmQueue, resumeDmQueue } from "@/lib/dm/queue";
 import { runRenarrate } from "@/lib/dm/renarrate";
 import { publishPersisted } from "@/lib/events";
@@ -10,7 +11,9 @@ import { publishPersisted } from "@/lib/events";
 // story chooses how to go on. The events never say who raised it.
 
 export const X_CARD_REASON = "x-card";
-export const WITHDRAWN_TEXT = "[The table stepped back from this passage.]";
+// The passage a rewind leaves: tool-text.ts, which also cuts a copy of it a
+// model writes into a reply.
+export { WITHDRAWN_TEXT };
 
 export function raiseXCard(campaignId: string): { at: number } {
   pauseDmQueue(campaignId, X_CARD_REASON);
