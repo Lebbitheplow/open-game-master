@@ -70,11 +70,13 @@ export const AI_CLEAR_REFUSAL = (who: string, condition: string): ToolError => (
 // dice alone: a request_roll is the roll of the character it names (issue
 // 915, prompt.ts requestRollTool), so a trap's damage "rolled first" with the
 // id of the character it lands on is stored and shown as that character's
-// own roll.
+// own roll. The healing example is no item's dice: "2d4+2" is a Potion of
+// Healing's, and read as leave to roll the potion through heal (audit of
+// 2026-12-06, B6).
 export const AI_NUMBER_REFUSAL = (what: "damage" | "healing"): ToolError => ({
   error:
     what === "damage"
       ? "Damage is rolled by the server, never written: an attack is enemy_attack or pc_attack, a spell its cast tool, a trap or a fall apply_hazard. For other harm send dice (\"2d6\") instead of amount and the server rolls them."
-      : "Healing is rolled by the server, never written: a spell goes through heal with spell, a potion through use_item, hit dice through take_rest. For other healing send dice (\"2d4+2\") instead of amount and the server rolls them.",
+      : "Healing is rolled by the server, never written: a spell goes through heal with spell, a potion through use_item, hit dice through take_rest. For other healing send dice (\"1d6\") instead of amount and the server rolls them.",
   retry: true,
 });

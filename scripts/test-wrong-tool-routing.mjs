@@ -105,4 +105,104 @@ await test("in a fight the slot spent with use_spell_slot still opens the castin
   world.close();
 });
 
+// ---- B6: healing that is an item's, a feature's or a spell's, sent as heal's dice ----
+
+// A party that holds each kind of healing: a cleric's spell, a fighter's
+// Second Wind and potions, a paladin's Lay on Hands, a wizard's scroll.
+async function healers() {
+  const made = await table();
+  const { world } = made;
+  const sefa = world.addHero({ name: "Sefa", ...CLERIC });
+  const kara = world.addHero({
+    name: "Kara", class: "wizard", level: 3, maxHp: 18, abilities: { int: 16 },
+    equipment: [{ name: "Dagger", qty: 1 }, { name: "Spell Scroll (Identify)", qty: 1, tags: ["scroll"], spell: "Identify" }],
+    spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } }, known: [], prepared: ["Magic Missile", "Mage Armor"], spellbook: ["Magic Missile", "Mage Armor"], cantrips: ["Fire Bolt"] },
+  });
+  const brom = world.addHero({ name: "Brom", class: "fighter", level: 3, maxHp: 30, abilities: { str: 16, con: 14 }, equipment: [{ name: "Longsword", qty: 1 }, { name: "Potion of Healing", qty: 2 }] });
+  const pel = world.addHero({
+    name: "Pel", class: "paladin", level: 3, maxHp: 28, abilities: { str: 16, cha: 14 }, equipment: [{ name: "Longsword", qty: 1 }],
+    spellcasting: { ability: "cha", slots: { 1: { max: 3, used: 0 } }, known: [], prepared: ["Bless", "Cure Wounds"], cantrips: [] },
+  });
+  world.patch(brom.id, { currentHp: 8 });
+  world.patch(kara.id, { currentHp: 6 });
+  const state = () => ({
+    brom: world.sheet(brom.id).currentHp,
+    kara: world.sheet(kara.id).currentHp,
+    potions: world.sheet(brom.id).equipment.find((item) => item.name === "Potion of Healing")?.qty ?? 0,
+    secondWind: world.sheet(brom.id).resources.second_wind?.used,
+    layOnHands: world.sheet(pel.id).resources.lay_on_hands?.used,
+    slots: world.sheet(sefa.id).spellcasting.slots[1].used + world.sheet(pel.id).spellcasting.slots[1].used,
+  });
+  return { ...made, sefa, kara, brom, pel, state };
+}
+
+await test("heal with dice for a carried potion is sent to use_item, and the potion is what heals", async () => {
+  const { world, asks, brom, kara, state } = await healers();
+  const before = state();
+  sentTo(await asks(brom, "I drink a healing potion.", "heal", { characterId: brom.id, dice: "2d4+2", reason: "Potion of Healing" }), "use_item", /item "Potion of Healing"/);
+  sentTo(await asks(brom, "I drink a healing potion.", "heal", { characterId: brom.id, spell: "Potion of Healing" }), "use_item", /item "Potion of Healing"/);
+  // Poured into someone else: the one who carries it uses it, on them.
+  sentTo(await asks(brom, "I pour my potion into Kara's mouth.", "heal", { characterId: kara.id, dice: "2d4+2", reason: "Brom's Potion of Healing" }), "use_item", new RegExp(`characterId "${brom.id}".*targetCharacterId "${kara.id}"`));
+  assert.deepEqual(state(), before, "nobody is healed and no potion is gone");
+  world.dice(3, 4);
+  const drunk = await asks(brom, "I drink a healing potion.", "use_item", { characterId: brom.id, item: "Potion of Healing" });
+  assert.equal(kindOf(drunk), "ok", JSON.stringify(answer(drunk)));
+  assert.equal(state().potions, 1);
+  assert.ok(state().brom > before.brom);
+  world.close();
+});
+
+await test("heal with dice for a feature's healing is sent to use_resource with the feature's id", async () => {
+  const { world, asks, brom, kara, pel, state } = await healers();
+  const before = state();
+  sentTo(await asks(brom, "I use Second Wind.", "heal", { characterId: brom.id, dice: "1d10+3", reason: "Second Wind" }), "use_resource", /resource "second_wind"/);
+  sentTo(await asks(brom, "I use Second Wind.", "heal", { characterId: brom.id, casterId: brom.id, spell: "Second Wind" }), "use_resource", /resource "second_wind"/);
+  sentTo(await asks(pel, "I lay hands on Kara for 5.", "heal", { characterId: kara.id, healerId: pel.id, amount: 5, reason: "Lay on Hands" }), "use_resource", new RegExp(`characterId "${pel.id}", resource "lay_on_hands", targetCharacterId "${kara.id}", amount 5`));
+  sentTo(await asks(pel, "I lay hands on Kara for 5.", "heal", { characterId: kara.id, casterId: pel.id, spell: "Lay on Hands" }), "use_resource", /resource "lay_on_hands"/);
+  assert.deepEqual(state(), before, "nobody is healed and no use is spent");
+  world.close();
+});
+
+await test("heal with dice for a spell a party caster holds is sent back to heal with spell and casterId", async () => {
+  const { world, asks, sefa, brom, state } = await healers();
+  const before = state();
+  sentTo(await asks(sefa, "I cast Cure Wounds on Brom.", "heal", { characterId: brom.id, dice: "1d8+3", reason: "Cure Wounds from Sefa" }), "heal", new RegExp(`spell "Cure Wounds" and casterId "${sefa.id}"`));
+  assert.deepEqual(state(), before, "no free Cure Wounds");
+  world.close();
+});
+
+await test("dice with a reason that names nothing on a sheet are still the GM's own ruling, and a bare amount is asked for dice that are no potion's", async () => {
+  const { world, asks, brom, state } = await healers();
+  const before = state();
+  world.dice(4);
+  const spring = await asks(brom, "I drink from the spring.", "heal", { characterId: brom.id, dice: "1d6", reason: "the healing spring" });
+  assert.equal(kindOf(spring), "ok", JSON.stringify(answer(spring)));
+  assert.equal(state().brom, before.brom + 4);
+  const bare = await asks(brom, "I drink from the spring.", "heal", { characterId: brom.id, amount: 5, reason: "the healing spring" });
+  assert.equal(kindOf(bare), "retry");
+  assert.match(String(answer(bare).error), /send dice/);
+  assert.doesNotMatch(String(answer(bare).error), /2d4\+2/, "the example is not a Potion of Healing's own dice");
+  world.close();
+});
+
+await test("a feature or a carried scroll sent to a cast tool is named with the tool that takes it", async () => {
+  const { world, asks, sefa, kara, brom, pel, state } = await healers();
+  const before = state();
+  for (const tool of ["cast_buff", "use_spell_slot"]) {
+    sentTo(await asks(pel, "I lay hands on Kara.", tool, { characterId: pel.id, spell: "Lay on Hands" }), "use_resource", /resource "lay_on_hands"/);
+    sentTo(await asks(brom, "I use Second Wind.", tool, { characterId: brom.id, spell: "Second Wind" }), "use_resource", /resource "second_wind"/);
+    sentTo(await asks(sefa, "I use Channel Divinity.", tool, { characterId: sefa.id, spell: "Channel Divinity" }), "use_resource", /resource "channel_divinity"/);
+    sentTo(await asks(sefa, "I use Channel Divinity: Turn Undead.", tool, { characterId: sefa.id, spell: "Turn Undead" }), "use_resource", /resource "channel_divinity" and variant "Turn Undead"/);
+    sentTo(await asks(kara, "I read my scroll of Identify on the ring.", tool, { characterId: kara.id, spell: "Identify" }), "use_item", /item "Spell Scroll \(Identify\)"/);
+  }
+  assert.deepEqual(state(), before);
+  // A spell the rules know that is on no sheet line keeps the rules' own no.
+  const lacks = await asks(kara, "I cast Lightning Bolt.", "use_spell_slot", { characterId: kara.id, spell: "Lightning Bolt" });
+  assert.equal(kindOf(lacks), "rules", JSON.stringify(answer(lacks)));
+  const noSpell = await asks(brom, "I cast Bless.", "cast_buff", { characterId: brom.id, spell: "Bless" });
+  assert.equal(kindOf(noSpell), "rules", JSON.stringify(answer(noSpell)));
+  assert.match(String(answer(noSpell).error), /cannot cast spells/);
+  world.close();
+});
+
 finish();

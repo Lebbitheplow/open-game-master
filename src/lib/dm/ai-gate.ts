@@ -31,6 +31,7 @@ import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { resolveSheetRef } from "@/lib/dm/rolls";
+import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { rollAgainst } from "@/lib/roll-labels";
 import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
@@ -124,7 +125,10 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       if (spell && spellFactsFor(spell)) {
         return { args: rawArguments };
       }
-      return number(ctx, args, "healing", String(args.characterId ?? ""));
+      // Healing that is a potion's, a feature's or a held spell's is spent
+      // where that is spent, before any dice are rolled for it here.
+      const elsewhere = healNamedElsewhere(ctx, args);
+      return elsewhere ? { result: elsewhere } : number(ctx, args, "healing", String(args.characterId ?? ""));
     }
     case "damage_enemy":
       // A fall is rolled by the server already.
@@ -167,6 +171,24 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     default:
       return { args: rawArguments };
   }
+}
+
+// What a heal's words name among the party's own (sheet-name-logic.ts): a
+// carried healing item, a healing feature, a healing spell one of them holds.
+// The dice sent with it healed for free: the potion stayed in the pack, the
+// Second Wind unspent, the slot unspent (audit of 2026-12-06, B6). The words
+// are the reason and a `spell` that is no spell the server knows.
+function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const target = ctx.sheetsById.get(String(args.characterId ?? ""));
+  const said = [args.spell, args.reason].flatMap((value) => (typeof value === "string" && value.trim() ? [value.trim()] : []));
+  if (!target || !said.length || args.petName) {
+    return null;
+  }
+  const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
+  const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
+  const authors = spellAuthorsFor(ctx.campaign);
+  const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
+  return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
 }
 
 // A spell another tool rolls or applies, sent to use_spell_slot out of a
