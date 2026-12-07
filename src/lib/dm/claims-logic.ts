@@ -11,7 +11,7 @@ import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import type { Speaker } from "./speech.ts";
 import { QUOTE, quotedText, speakerMatchers } from "./speech-prose.ts";
-import { textKey, words } from "../language/text-logic.ts";
+import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
@@ -259,10 +259,23 @@ export function englishKeepsTurn(text: string): boolean {
 // turn coming to them. Words in another language stay the reader's.
 const OWN_TURN_ENDS = /\b(?:end(?:s|ed|ing)?|over|done|finish(?:ed|es)?|pass(?:es|ed)?|spent|up next)\b/i;
 
+// The name is read at a word's edge by Unicode, in either form and with
+// either apostrophe (text-logic.ts namesPattern): between two \b, which take
+// "É", "Å" or "ñ" for a gap, "It's Émile's turn" was no such line and handed
+// Émile's turn on. "Goes first" and "acts first" are "go first" and "act
+// first" said of the character by name (audit 2026-12-06, C11).
+const EDGE = { before: `(?<![${WORD_CHAR}])`, after: `(?![${WORD_CHAR}])` };
+
 export function englishOwnTurn(quote: string, name: string): boolean {
-  const who = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const named = who ? `|${who}(?:['’]s)?` : "";
-  const own = new RegExp(`\\b(?:your${who ? `|${who}['’]s` : ""})\\s+(?:\\w+\\s+)?turn\\b|\\b(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up\\b|\\b(?:you${named})\\s+(?:go|act)\\s+first\\b`, "i");
+  const who = name.trim() ? namesPattern([name.trim()], "u").source : "";
+  const own = new RegExp(
+    [
+      `${EDGE.before}(?:your${who ? `|${who}['’]s` : ""})\\s+(?:[${WORD_CHAR}]+\\s+)?turn${EDGE.after}`,
+      `${EDGE.before}(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up${EDGE.after}`,
+      `${EDGE.before}(?:you${who ? `|${who}(?:['’]s)?` : ""})\\s+(?:go(?:es)?|acts?)\\s+first${EDGE.after}`,
+    ].join("|"),
+    "iu",
+  );
   const clauses = quote.split(/[.!?;\n]+/).filter((clause) => own.test(clause));
   return clauses.length > 0 && clauses.every((clause) => !OWN_TURN_ENDS.test(clause));
 }
