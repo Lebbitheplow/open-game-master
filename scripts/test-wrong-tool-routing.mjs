@@ -7,7 +7,7 @@
 // the console keeps the free hand the cases say they keep.
 //   CONTENT_DB_PATH=... node scripts/test-wrong-tool-routing.mjs
 import assert from "node:assert/strict";
-import { openWorld } from "./lib/enforce-world.mjs";
+import { hasPack, openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { aiEngine } from "./lib/enforce-narrator.mjs";
 
@@ -234,9 +234,17 @@ await test("a healing spell sent by its official French name is cast, and one by
 
   world.dice(5);
   const soins = await asks(sefa, "Je lance Soins sur Brom.", "heal", { characterId: brom.id, casterId: sefa.id, spell: "Soins", level: 1 });
-  assert.equal(kindOf(soins), "ok", JSON.stringify(answer(soins)));
-  assert.equal(used(), 1, "Soins is Cure Wounds: its slot is spent");
-  assert.ok(world.sheet(brom.id).currentHp > 8);
+  if (hasPack) {
+    assert.equal(kindOf(soins), "ok", JSON.stringify(answer(soins)));
+    assert.equal(used(), 1, "Soins is Cure Wounds: its slot is spent");
+    assert.ok(world.sheet(brom.id).currentHp > 8);
+  } else {
+    // The French names are the content pack's: without it the name is one
+    // nobody holds, and is refused with the caster's list, nothing spent.
+    assert.equal(kindOf(soins), "retry", JSON.stringify(answer(soins)));
+    assert.match(answer(soins).error, /No spell called "Soins" is known\. Sefa knows or has prepared/);
+    assert.equal(used(), 0);
+  }
   world.close();
 });
 
