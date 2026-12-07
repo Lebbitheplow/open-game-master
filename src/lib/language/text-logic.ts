@@ -378,10 +378,26 @@ const INFORMATION: Record<string, RegExp> = {
   spanish: /^(?:¿\s*)?(?:(?:qu[ée]|qui[ée]n(?:es)?|cu[áa]l(?:es)?|cu[áa]ndo|d[óo]nde|c[óo]mo|por qu[ée]|hay|es|son|ha)(?![\p{L}]))/iu,
 };
 
+// Explicit requests for the whole party's opinion. A bare "can you" could
+// be an instruction; these openings ask for advice even without a question mark.
+const PARTY_OPINION: Record<string, RegExp> = {
+  english: /^(?:what (?:do (?:you (?:all|both|guys)|we) think|are our options|should we do)|what(?:'s| is) everyone's advice|any ideas)(?=$|[\s,?:])/iu,
+  german: /^(?:was (?:meint ihr|denkt ihr|ratet ihr|haltet ihr davon|ist eure meinung|würdet ihr tun|für möglichkeiten haben wir|sollen wir tun)|wie seht ihr das|welche möglichkeiten haben wir|habt ihr (?:eine idee|ideen))(?=$|[\s,?:])/iu,
+};
+
+// Asked of one named companion, these first-person questions request
+// advice. A second-person modal ("should you", "sollst du") is not covered.
+const NAMED_ADVICE: Record<string, RegExp> = {
+  english: /^(?:should (?:i|we)|what do you (?:think|suggest|recommend))(?=$|[\s,?:])/iu,
+  german: /^(?:soll ich|sollen wir|sollte ich|sollten wir|was (?:meinst|denkst|rätst|empfiehlst|hältst) du|wie siehst du das)(?=$|[\s,?:])/iu,
+};
+
 export function directQuestionTextRules(language: string) {
   const pattern = Object.hasOwn(INFORMATION, language) ? INFORMATION[language] : undefined;
   if (!pattern) return null;
   return {
+    isPartyOpinion: (question: string) => Object.hasOwn(PARTY_OPINION, language) && PARTY_OPINION[language].test(question),
+    isNamedAdvice: (question: string) => Object.hasOwn(NAMED_ADVICE, language) && NAMED_ADVICE[language].test(question),
     requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question),
     isInformationQuestion: (content: string) => pattern.test(content) && !HYPOTHETICAL.test(content),
   };

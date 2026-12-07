@@ -1,5 +1,6 @@
-import { dialogueAnswer, dialogueFallback, directQuestion, type DirectQuestion } from "@/lib/dm/direct-npc-question";
+import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
+import { fightingParty } from "@/lib/dm/party-budget";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
@@ -161,7 +162,7 @@ import { modelTextLines } from "@/lib/dm/speech-lines";
 import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
-import type { SpokenLine } from "@/lib/dm/speech";
+import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
@@ -971,7 +972,12 @@ async function openTurn(
         aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
       })),
     ];
-    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage);
+    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage, () => {
+      const elsewhere = elsewhereBySheet(campaignId, context.sheets);
+      return fightingParty(campaign, context.sheets)
+        .filter((sheet) => sheet.isCompanion && sheet.companionKind === "party" && !sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id))
+        .map((sheet): Speaker => ({ id: sheet.id, kind: "pc", name: sheet.name }));
+    });
   }
   // A player answering someone who just spoke to them
   // (src/lib/dm/conversation-logic.ts): the reply is that person's answer,
@@ -1784,18 +1790,58 @@ async function advance(context: TurnContext, turn: DmTurn) {
 async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question: DirectQuestion) {
   const { campaign } = context;
   const language = campaign.gameSettings.tableLanguage;
-  const reply = await requestDmMessage(campaign.settings, [...turn.conversation, {
-    role: "user", content: `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`,
+  const party = question.party ?? (question.advice ? [question.speaker] : undefined);
+  // Advice has no scene to narrate. The historical prompt may contain a
+  // stale or conflicting recap, so the advice-only call sees just the ask
+  // and its actual responders, not unverified history.
+  const lastOpinions = new Map<string, string>();
+  if (party && party.length > 1) {
+    for (const message of listRecentMessages(campaign.id, 12).reverse()) {
+      // Only a speech-only answer in the dialogue path's own shape. Full
+      // narration and recaps can contain stale or unsupported claims.
+      if (message.authorType !== "dm" || !message.speech.length
+        || message.content !== message.speech.map(({ speaker, line }) => `${speaker.name}: “${line}”`).join("\n\n")) continue;
+      for (const { speaker, line } of message.speech) {
+        if (!lastOpinions.has(speaker.id)) lastOpinions.set(speaker.id, line.slice(0, 140));
+      }
+    }
+  }
+  const advisers = party?.map(({ id, name }) => {
+    const sheet = context.sheetsById.get(id);
+    const voice = sheet?.isCompanion
+      ? ([sheet.persona?.trait, sheet.persona?.ideal, sheet.persona?.flaw].filter(Boolean).join("; ") || sheet.personality).slice(0, 220)
+      : "";
+    const previousReply = lastOpinions.get(id);
+    return { name, ...(voice ? { voice } : {}), ...(previousReply ? { previousReply } : {}) };
+  });
+  const singleAdvice = party?.length === 1;
+  const prompt = singleAdvice
+    ? `Speak as ${JSON.stringify(advisers?.[0])}, in ${language}. Answer this particular question in the first person in one brief spoken sentence. Offer a suggestion, not an action; use no invented facts. Do not name yourself or narrate. Output a JSON array with exactly one string. Question: ${JSON.stringify(question.question)}`
+    : party
+    ? `Answer the player's request for advice in ${language}, using only these companions' own spoken opinions, in this order: ${JSON.stringify(advisers)}. Use each voice as a personality cue, never as evidence about this scene. The companions can weigh different priorities and disagree. A previousReply is only there to avoid repeating an earlier line, not as evidence. When the player gives alternatives, choose or compare them before adding a reason. Give a new, specific reason rather than repeating the same priority. If the question presumes clues but gives none, say you do not know which and suggest one way to find out. Every line is advice in terms of what the party could or should do, not an announcement of what the speaker starts doing. One short line per companion, speaking directly in the first person, as in a conversation. Do not write names or report what a companion might say. Suggestions or possibilities only. Use only what the player's line says, do not claim new facts or what already happened, and admit uncertainty. If a clue, object, or risk was not specified, suggest how to check instead of claiming it exists or what it means. Do not speak for any other character or the Game Master. Do not perform or narrate any action, check, spell, or movement. Return only a JSON array of strings. The question: ${JSON.stringify(question.question)}`
+    : `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`;
+  const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
+    role: "user", content: prompt,
   }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
   noteTurnCall(turn, "turn", [], reply);
   assertJobLive();
   turn.callIndex += 1;
-  const raw = typeof reply.message?.content === "string" ? reply.message.content : "";
-  const answer = !reply.error ? dialogueAnswer(stripReasoningArtifacts(raw), question.speaker, language === "english") : null;
-  const text = answer && !lineViolations(answer, campaign.gameSettings.safety?.lines ?? [], language).length ? answer : dialogueFallback(language);
-  const speaker = { id:question.speaker.id, kind:question.speaker.kind, name:question.speaker.name };
-  turn.narrationParts = [`${speaker.name}: “${text}”`];
-  finalize(context,turn,"",[{ line:text, speaker }]);
+  const raw = typeof reply.message?.content === "string" && !reply.error ? stripReasoningArtifacts(reply.message.content) : "";
+  const speakers = party ?? [question.speaker];
+  const answers = party ? partyDialogueAnswers(raw, party.length) : [dialogueAnswer(raw, question.speaker, language === "english")];
+  const spoken = speakers.flatMap(({ id, name, kind }, index): SpokenLine[] => {
+    const line = answers[index];
+    return line && !lineViolations(line, campaign.gameSettings.safety?.lines ?? [], language).length
+      ? [{ line, speaker: { id, name, kind } }]
+      : [];
+  });
+  // Reply once rather than making every companion repeat a fallback line.
+  if (!spoken.length) {
+    const { id, name, kind } = question.speaker;
+    spoken.push({ line: dialogueFallback(language), speaker: { id, name, kind } });
+  }
+  turn.narrationParts = spoken.map(({ speaker, line }) => `${speaker.name}: “${line}”`);
+  finalize(context, turn, "", spoken);
 }
 
 // The trimmed set leaves the sheet's tools out, but for the merged tools
