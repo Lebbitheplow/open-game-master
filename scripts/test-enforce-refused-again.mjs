@@ -115,7 +115,7 @@ await test("Second Wind with no use left, sent three times: the second and third
 });
 
 await test("A purchase the purse cannot cover, sent again once the purse can: it runs, since another call changed the game in between.", async () => {
-  const buy = () => call("purchase", { characterId: bram.id, action: "buy", items: [{ item: "Shield" }], reason: "bought at the forge" });
+  const buy = () => call("purchase", { characterId: bram.id, action: "buy", items: [{ item: "Shield", price: 10 }], reason: "bought at the forge" });
   model.script([
     reply({ calls: [buy()] }),
     reply({ calls: [call("modify_gold", { characterId: bram.id, delta: 50, reason: "the reeve pays what he owes" })] }),
