@@ -235,9 +235,12 @@ await test("checksAskedUnrolled owes nothing for an everyday word or a rules que
   assert.equal(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: ["Ist das ein Vorwurf?", "Kann ich auf Heimlichkeit würfeln?"] }], [], 0)[0]?.quote, "Kann ich auf Heimlichkeit würfeln?");
 });
 
+let told_at = 0;
 for (const line of ["„Das ist ein schwerer Vorwurf, Tamsin.“", "¿Tienes alguna prueba de eso, Tamsin?", "Do I have to roll for that, or can I just walk up the stairs?", "Muss ich dafür würfeln, wenn ich da hochklettern will?"]) {
   await test(`A reply to a line that asks for no check is not held back, and no roll is ordered: ${line}`, async () => {
-    const told = "Tamsin holds your eye a moment, then looks away.";
+    // Each turn is told in its own words: the same short reply given again
+    // is sent back as a repeat (narration-tidy-logic.ts toldWhole).
+    const told = `Tamsin holds your eye a moment, then looks away from the ${["ledger", "lantern", "stair", "wall"][told_at++ % 4]}.`;
     model.script([reply({ text: told }), reply({ calls: [perception()] }), reply({ text: "The dice fall." })]);
     model.claims([]);
     const before = rolled();
