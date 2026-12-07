@@ -479,6 +479,21 @@ check("a closing question in German or French quotation marks is read as one, so
   assert.equal(repeatedClosing(["Die Tür knarrt. „Was tut Bran?“", "Der Wind heult. „Was tut Bran?“"]), "„Was tut Bran?“");
 });
 
+// Audit 2026-12-06, C10: a model that sets its closing question in bold ends
+// every reply on it, and the note that names the repeated line never fired.
+check("a closing question set in emphasis, or with a mark or a rule after it, is read as the question it is", () => {
+  for (const close of ["**What do you do?**", "*What do you do?*", "_What do you do?_", "> What do you do?", "What do you do? 🎲", "What do you do?\n\n---", "***What do you do?***"]) {
+    assert.equal(closingQuestion(`The door creaks open.\n\n${close}`), "What do you do?", close);
+    assert.equal(repeatedClosing([`The door creaks open.\n\n${close}`, `Rain hammers the roof.\n\n${close}`]), "What do you do?", close);
+  }
+  assert.equal(closingQuestion("Die Tür knarrt.\n\n**Was tut ihr?**"), "Was tut ihr?");
+  assert.equal(closingQuestion("La puerta cruje.\n\n*¿Qué hacéis?*"), "¿Qué hacéis?");
+  assert.equal(closingQuestion("Der Wirt lehnt sich vor. *„Was wollt ihr hier?“*"), "„Was wollt ihr hier?“");
+  assert.equal(repeatedClosing(["The door creaks open. What do you do?", "Rain hammers the roof.\n\n**What do you do?**"]), "What do you do?", "plain in one reply and bold in the next");
+  assert.equal(closingQuestion("The door creaks open.\n\n**It stands ajar.**"), null);
+  assert.equal(closingQuestion("What do you do? The torch gutters. 🎲"), null);
+});
+
 // Issue 1190: one NPC, then a second, came back to the same warning.
 check("a line said aloud again in the newest passages is found, nearly word for word; a short call or a new line is not", () => {
   const first = "Die alte Seherin hebt die Hand. „Die alten Götter warnen mich. Hier liegt... eine Falle.“";

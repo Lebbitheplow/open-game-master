@@ -6,7 +6,7 @@
 
 import { textKey } from "../language/text-logic.ts";
 import { withoutOocLabels } from "./ooc-question.ts";
-import { emphasisSpans, setPiece, speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { emphasisSpans, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
@@ -266,14 +266,23 @@ function toldWhole(text: string, passages: readonly string[]): boolean {
 const CLOSERS = "\"'”’“»«›‹)\\]」』";
 const CLOSERS_ONLY = new RegExp(`^[${CLOSERS}\\s]+$`, "u");
 const ENDS_ON_QUESTION = new RegExp(`[?？¿؟][\\s${CLOSERS}]*$`, "u");
+// What stands after a reply's last words and is none of them: a die's emoji,
+// a rule across the page, the space around them.
+const AFTER_LAST_WORDS = new RegExp(`[^\\p{L}\\p{N}.!?…？¿؟${CLOSERS}]+$`, "u");
 
 // The question a narration ends on: its last sentence, when that asks one.
 // A closing mark SENTENCE leaves on its own ("“" after „Was wollt ihr?",
 // " »" after « Que voulez-vous ?) is the end of the sentence before it, so a
 // German or French table's closing question is read as one too.
+//
+// Read as the voices read it: a question set in emphasis ("**What do you
+// do?**"), in a block quote, or with a mark after it is still the question
+// the reply ends on. Each closed a reply of its own and none was one, so the
+// note that names the repeated line never fired (audit 2026-12-06, C10).
 export function closingQuestion(text: string): string | null {
+  const spoken = text.replace(UNSPOKEN_MARKS, "").replace(AFTER_LAST_WORDS, "");
   // Untrimmed, so the space a French closer stands after stays with it.
-  const pieces = (text.trim().match(SENTENCE) ?? []).filter((piece) => piece.trim());
+  const pieces = (spoken.trim().match(SENTENCE) ?? []).filter((piece) => piece.trim());
   while (pieces.length > 1 && CLOSERS_ONLY.test(pieces[pieces.length - 1])) {
     const closer = pieces.pop() ?? "";
     pieces[pieces.length - 1] += closer;

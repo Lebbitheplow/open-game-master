@@ -4,6 +4,10 @@
 // Dependency-free, so the modules a test imports in plain Node (speech-prose,
 // narration-tidy-logic, claims-logic) can all read it.
 
+// The marks the narration voices never read: markdown's emphasis, headings,
+// block quotes and code.
+export const UNSPOKEN_MARKS = /[*_#>`]/g;
+
 // A paragraph inside one pair of quotation marks of any table language, with
 // no other speech mark between them, set in emphasis or not: a letter read
 // out, an inscription.
