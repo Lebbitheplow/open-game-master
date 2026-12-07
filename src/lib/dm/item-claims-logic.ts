@@ -30,6 +30,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
+import { declaringWords } from "./player-word-logic.ts";
 import { beatSpec } from "./relationship-logic.ts";
 import type { ToolError } from "./tool-errors.ts";
 
@@ -312,8 +313,10 @@ export function engineItemCall(
     return null;
   }
   // Declared: the reader read their player saying so (in any language), or
-  // their words name the line outright.
-  if (!claim.carried || !(claim.said || wordsName(said, claim.item, input.language))) {
+  // their words name the line outright, in a line that does more than ask
+  // about it and not to keep it (player-word-logic.ts declaringWords: "What
+  // does this healing potion do?" drinks nothing).
+  if (!claim.carried || !(claim.said || wordsName(declaringWords(said.split("\n"), input.language === "english"), claim.item, input.language))) {
     return null;
   }
   const qty = claim.qty && claim.qty > 1 ? { qty: claim.qty } : {};

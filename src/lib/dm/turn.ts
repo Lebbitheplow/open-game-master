@@ -3162,7 +3162,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         !finalCall && !castNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unpaidCast(claims, read.outcomes)
           : null;
-      const owed = unpaid && castDeclared(unpaid.spell, linesOf(context, turn, unpaid.casterId)) ? unpaid : null;
+      const owed = unpaid && castDeclared(unpaid.spell, linesOf(context, turn, unpaid.casterId), campaign.gameSettings.tableLanguage === "english") ? unpaid : null;
       if (owed) {
         castNudged = true;
         holdBack();
@@ -3972,7 +3972,7 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
     const key = `${cast.casterId}:${textKey(cast.spell)}`;
     const sheet = context.sheetsById.get(cast.casterId);
     const lines = linesOf(context, turn, cast.casterId);
-    if (done.has(key) || !sheet || !castDeclared(cast.spell, lines) || castCarded(cast.spell, lines)) {
+    if (done.has(key) || !sheet || !castDeclared(cast.spell, lines, context.campaign.gameSettings.tableLanguage === "english") || castCarded(cast.spell, lines)) {
       return null;
     }
     // Held in a ring they carry, the server cannot tell the ring from their

@@ -167,7 +167,12 @@ for (const text of [
 ]) {
   assert.equal(onlyAsksOrListens(text), false, text);
 }
-assert.equal(onlyAsksOrListens("Continúa.", false), false, "another language reads only the question mark");
+// Another language reads the question mark and a short list of words that
+// hear someone out (audit 2026-12-06, B9: "Continúa." read as no listening,
+// and the Persuasion roll went through).
+assert.equal(onlyAsksOrListens("Continúa.", false), true, "another language hears someone out by its own short list");
+assert.equal(onlyAsksOrListens("Sigo adelante.", false), false, "another language reads nothing else as listening");
+assert.equal(onlyAsksOrListens("I listen to her story.", false), false, "the English words are read at an English table only");
 assert.match(askedSwayRefusal("Kara"), /^Kara's player only asked a question or listened, .*nothing was rolled\. Answer in character/);
 
 // ---- the reading ----
@@ -194,6 +199,32 @@ assert.deepEqual([asked.declares, asked.why], [false, "asked"]);
 assert.match(unaskedRefusal("Kara", asked), /only asked a question/);
 // Unless it names the action it wants.
 assert.equal(word([line("Can I attack the goblin?")]).declares, true);
+for (const text of ["Can I attack it?", "Could I shove him off the ledge?", "May I use my bonus action for Second Wind?", "Can I move to the door and attack the goblin?", "So can I attack it?", "Let me attack it, yes?", "I'd like to attack the goblin, can I?", "I want to shove him, is that allowed?"]) {
+  assert.equal(word([line(text)]).declares, true, text);
+}
+// A question that weighs, or asks how the rules work, declares nothing though
+// it names an action (audit 2026-12-06, B10: "Should I attack the goblin or
+// go for the wolf?" walked the token, "Does Second Wind use my bonus action?"
+// spent it, and "Do I still have my move this turn?" let end_turn end the
+// turn).
+for (const text of [
+  "Should I attack the goblin or go for the wolf?",
+  "What happens if I attack the goblin, does the wolf get a free hit on me?",
+  "Does Second Wind use my bonus action?",
+  "How much would Second Wind heal?",
+  "Do I still have my move this turn?",
+  "Would I hit him more easily if I shove him first?",
+  "Would Fire Bolt reach him?",
+  "Should I use Fire Bolt or save it?",
+  "What would it cost to cast that?",
+  "Is anyone hurt? Should I heal?",
+  "Can I attack the goblin or the wolf?",
+  "What happens if I attack, can I still move?",
+  "How far can I move this turn?",
+]) {
+  const read = word([line(text)]);
+  assert.deepEqual([read.declares, read.why], [false, "asked"], text);
+}
 // A pure hold in the fight declares nothing but may end the turn.
 const still = word([line("I hold still.")]);
 assert.deepEqual([still.declares, still.holds, still.why], [false, true, "held"]);
