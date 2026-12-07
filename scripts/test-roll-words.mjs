@@ -2062,7 +2062,7 @@ const viaFeatureSave = (ability, words) => `${"Aria"}: ${ability.toUpperCase()} 
 // resolver says the save resists rides beside its words.
 const featureSave = (ability, said, resists) => forcedSaveParts({ ...saveParts(ability), ...(resists ? { resists } : {}) }, said, ARIA_STRUCK);
 // The contest's site named each skill by its id with a capital, and its
-// creature's side went through the plain card (roll-card.ts rollCard), which
+// creature's side went through the plain card (roll-card.ts rollCard, since removed), which
 // kept 120 characters.
 const skillLabel = (skill) => `${skill[0].toUpperCase()}${skill.slice(1)}`;
 const viaCard = (words) => words.slice(0, 120);
@@ -3817,7 +3817,7 @@ const REGENERATION = "Ring of Regeneration";
 const ACID = "acid";
 // The door of a public die kept 200 characters of its sentence
 // (between-io.ts publicDie), and so did the GM's own (roll-card.ts dmRoll);
-// a card's kept 120 (roll-card.ts rollCard).
+// a card's kept 120 (roll-card.ts rollCard). Both doors are since removed.
 const kept120 = (words) => words.slice(0, 120);
 // The SRD's diseases whose onset is rolled: one that shows in a day rolls none.
 const ONSET_ROLLED = Object.values(DISEASES).filter((disease) => disease.onset.dice !== "1");
@@ -4181,7 +4181,7 @@ const GOBLIN_NAMED = nameTarget("enemy", "Goblin");
 // stored before, built here as the site built it, the parts its door makes
 // now, its source, the kind of roll, and the sheet it is filed under where
 // it lands on a character. A card's door kept 120 characters of the old
-// sentence (roll-card.ts rollCard); a site that threw its own dice stored it
+// sentence (roll-card.ts rollCard, since removed); a site that threw its own dice stored it
 // whole (sourceDamageThrown).
 const SOURCED_SITES = [
   ["ai-gate.ts, the GM's dice for harm on a character", kept120(thrownOnBefore({ dice: "2d6+3", type: "fire" || undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "2d6+3", { type: "fire" }), [ARIA_STRUCK]), harmSource("", "a gout of flame", UNNAMED_HARM), "damage", "Aria"],
@@ -4210,9 +4210,9 @@ const SOURCED_SITES = [
   ["roll-card.ts castDamage, a spell a trap throws at a character", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: "Burning Hands" }, ["Aria"])), thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed("Burning Hands") }), [ARIA_STRUCK]), castSource(GLYPH, "Burning Hands", true), "damage", "Aria"],
   ["roll-card.ts castDamage, a spell that is the source itself", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "3d6", { type: "fire" }), [ARIA_STRUCK]), effectSource("Burning Hands"), "damage", "Aria"],
   ["roll-card.ts castDamage, a hazard that names no spell, at a pet", kept120(thrownOnBefore({ dice: "2d6", type: undefined, note: undefined }, ["Rex"])), thrownParts(thrownSaid("plain", "2d6", { type: undefined }), [REX]), namedSource("a gout of flame"), "damage", undefined],
-  ["roll-card.ts castersRoll, a feature's damage once its caster has left", kept120(thrownOnBefore({ dice: "10d10", type: "psychic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [GOBLIN_NAMED]), effectSource("Hurl Through Hell"), "damage", undefined],
-  ["roll-card.ts castersRoll, a spell's later damage with no caster", kept120(thrownOnBefore({ dice: "1d8", type: "necrotic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d8", { type: "necrotic" }), [GOBLIN_SAVES]), effectSource("Bestow Curse"), "damage", undefined],
-  ["roll-card.ts castersRoll, Acid Arrow's second burn with no caster", kept120(thrownOnBefore({ note: "second burn", dice: "2d4", type: "acid" }, ["Goblin"])), thrownParts(thrownSaid("second_burn", "2d4", { type: "acid" }), [GOBLIN_SAVES]), effectSource("Acid Arrow"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, a feature's damage once its caster has left", kept120(thrownOnBefore({ dice: "10d10", type: "psychic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [GOBLIN_NAMED]), effectSource("Hurl Through Hell"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, a spell's later damage with no caster", kept120(thrownOnBefore({ dice: "1d8", type: "necrotic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d8", { type: "necrotic" }), [GOBLIN_SAVES]), effectSource("Bestow Curse"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, Acid Arrow's second burn with no caster", kept120(thrownOnBefore({ note: "second burn", dice: "2d4", type: "acid" }, ["Goblin"])), thrownParts(thrownSaid("second_burn", "2d4", { type: "acid" }), [GOBLIN_SAVES]), effectSource("Acid Arrow"), "damage", undefined],
 ];
 const sourcedSite = (site) => SOURCED_SITES.find(([name]) => name === site);
 // A roll's kind as a card says it, and its source as it stands in front: the
@@ -4378,9 +4378,9 @@ const SOURCED_READ = {
   "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],
-  "roll-card.ts castersRoll, a feature's damage once its caster has left": ["10d10 psychique sur Goblin", "10d10 psíquico sobre Goblin"],
-  "roll-card.ts castersRoll, a spell's later damage with no caster": ["1d8 nécrotique sur Goblin", "1d8 necrótico sobre Goblin"],
-  "roll-card.ts castersRoll, Acid Arrow's second burn with no caster": ["seconde brûlure, 2d4 acide sur Goblin", "segunda quemadura, 2d4 ácido sobre Goblin"],
+  "roll-card.ts castersWordedDamage, a feature's damage once its caster has left": ["10d10 psychique sur Goblin", "10d10 psíquico sobre Goblin"],
+  "roll-card.ts castersWordedDamage, a spell's later damage with no caster": ["1d8 nécrotique sur Goblin", "1d8 necrótico sobre Goblin"],
+  "roll-card.ts castersWordedDamage, Acid Arrow's second burn with no caster": ["seconde brûlure, 2d4 acide sur Goblin", "segunda quemadura, 2d4 ácido sobre Goblin"],
 };
 
 test("a French and a Spanish table read the rolls nobody made in their language, each row of them, with the source in front as it was named and a kind of harm of the engine's by its word", () => {

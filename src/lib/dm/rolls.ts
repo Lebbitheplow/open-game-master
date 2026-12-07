@@ -573,9 +573,9 @@ function resolveUnfloored(
       // their sheet): the same fields with how the roll is said beside them,
       // which make its words in the reader's language (issue #1064), or the
       // words a GM typed for a roll that has an expression of its own. A
-      // caller that writes a sentence of its own hands the door that sentence
-      // and `parts`, never this: `parts` alone make no words, so its roll is
-      // still shown by its sentence.
+      // caller that says its roll in fields of its own (a death save with
+      // what rode it, initiative as a fight opens) hands the door those,
+      // never this: the door takes no sentence.
       said: RollSaid<RollParts>;
       conditionNotes?: string[];
       // Condition name the caller must clear: an inspiration die was folded

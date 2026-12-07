@@ -235,10 +235,12 @@ const CHECK_FIELDS = ["checkSaid", "namedCheck"];
 // The dice of a character's own that heal or shield take what one of these
 // builds (src/lib/roll-parts.ts).
 const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts", "ownDieParts"];
-// `passedOn`: the file where the door's own helper hands on, by its name,
-// what it was handed itself (rollOwnDice to rollOwnDiceStored, rollHealing
-// to rollOwnDice). The type checker holds that to fields: these doors take
-// no sentence, so a name there is no sentence held in a variable.
+// `passedOn`: the file where the door's own helper hands on what it was
+// handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
+// rollOwnDice). Only a parameter of the function the call stands in is let
+// through there: the type checker holds a parameter to fields, since these
+// doors take no sentence, and whoever calls the helper is read at its own
+// call. A name the function made itself is counted, there as anywhere.
 const BY_SAID = {
   // A character's save takes what saveSaid builds, or the same with its
   // roller named (namedSave), which a creature's door hands on to it.
@@ -412,26 +414,48 @@ function handedElsewhere(node) {
 function handsSentence(node, key) {
   const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
   const said = door ? node.arguments[door.at] : null;
-  if (said && door.passedOn === key && ts.isIdentifier(said)) {
+  if (said && door.passedOn === key && handedIn(said)) {
     return false;
   }
   const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
-  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm));
+  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm, key));
 }
+// Whether a name is a parameter of a function the node stands in: what the
+// function was handed, which its own callers are read for, and nothing it
+// wrote itself.
+function handedIn(node) {
+  if (!ts.isIdentifier(node)) {
+    return false;
+  }
+  for (let at = node.parent; at; at = at.parent) {
+    if (ts.isFunctionLike(at) && at.parameters.some((parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === node.text)) {
+      return true;
+    }
+  }
+  return false;
+}
+// Where a creature's forced save hands a character's door the save its own
+// caller said (`record.save`, a field its options type holds to saveSaid's
+// fields): the one file where the builder that names a save's roller may be
+// handed a field of what the function was handed.
+const RECORD_SAVE = "lib/dm/forced-save.ts";
 // The builder that names a check's roller (namedCheck) is handed what
-// another builder made, by its name or as that builder's call: an object
-// written by hand there could say anything.
-// The one that names a save's roller (namedSave) is held the same way: a
-// save's fields by a name (`said`, `record.save`), or saveSaid's own call,
-// in either arm of a choice.
-function builtInFields(call) {
+// another builder made: that builder's call, or a parameter of the function
+// it stands in, which the function's own callers are read for. An object
+// written by hand there, or a name the function made itself, could say
+// anything.
+// The one that names a save's roller (namedSave) is held the same way, in
+// either arm of a choice, and in a creature's forced save alone it may take
+// `record.save` (RECORD_SAVE).
+function builtInFields(call, key) {
   const builder = { namedCheck: "checkSaid", namedSave: "saveSaid" }[call.expression.text];
   if (!builder) {
     return true;
   }
   const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
   const inner = call.arguments[0];
-  return Boolean(inner) && arms(inner).every((arm) => ts.isIdentifier(arm) || (ts.isPropertyAccessExpression(arm) && ts.isIdentifier(arm.expression)) || (ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && arm.expression.text === builder));
+  const recordSave = (arm) => builder === "saveSaid" && key === RECORD_SAVE && ts.isPropertyAccessExpression(arm) && arm.name.text === "save" && ts.isIdentifier(arm.expression) && arm.expression.text === "record";
+  return Boolean(inner) && arms(inner).every((arm) => handedIn(arm) || recordSave(arm) || (ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && arm.expression.text === builder));
 }
 // Words written in the code: a literal, a template, or a choice between
 // such (`cold ? "the cold" : "the heat"`), in brackets or not.

@@ -199,8 +199,8 @@ export type RollParts = {
   worded?: number;
 };
 
-// Parts that make a roll's words: what a moved family's builders return,
-// and what a site may hand the door in place of a sentence.
+// Parts that make a roll's words: what the builders return, and what a
+// site hands a door, which takes no sentence.
 export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION | typeof GM_DICE_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the

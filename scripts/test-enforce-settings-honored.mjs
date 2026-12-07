@@ -171,7 +171,7 @@ await test("rolled: a 1 on the die still gains at least 1 + CON", async () => {
 
 // Found 2026-10-08 and fixed the same day: the die was rolled with the plain
 // dice and nothing reached the rolls table (sheet/route.ts now rolls it
-// through rollCard).
+// through wordedCard).
 await test("rolled: the hit die is a dice card on the record, named for the level it bought", async () => {
   const { world, sheet, patch } = await tableWith("rolled");
   const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
