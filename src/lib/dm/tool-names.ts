@@ -14,4 +14,6 @@ export const DM_TOOL_NAME_PATTERN =
 
 // The keys of a call's arguments that carry ids. No story writes one, so a
 // reply holding one beside a value is the model's bookkeeping.
-export const ID_KEYS = ["characterId", "characterIds", "enemyId", "enemyIds", "targetEnemyId", "targetEnemyIds", "targetCharacterIds", "toCharacterId", "casterCharacterId", "healerId"];
+// GAME STATE prints two more beside a name: the open hit a reaction answers
+// ("hitId=...") and an enemy caster ("casterEnemyId=...").
+export const ID_KEYS = ["characterId", "characterIds", "enemyId", "enemyIds", "targetEnemyId", "targetEnemyIds", "targetCharacterIds", "toCharacterId", "casterCharacterId", "casterEnemyId", "healerId", "hitId"];
