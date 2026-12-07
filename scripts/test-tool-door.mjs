@@ -68,6 +68,21 @@ test("a text where a list of texts is asked is its lines, and where a list of ch
   assert.deepEqual(door({ items: "Rope\nTorch" }), { items: ["Rope\nTorch"] }, "a list of things not texts is a list of one");
 });
 
+// Audit 2026-12-06, D2: a local model's server sometimes hands a nested list
+// over encoded twice. Split on commas, a quest got one objective holding the
+// raw JSON, and an id list was refused for 'Unknown characterIds "["a1""'.
+test("a list sent as a JSON-encoded text is that list, its entries read as any list's are; a text that only looks like one is read as before", () => {
+  assert.deepEqual(door({ objectives: '["Ask at the mill","Find the ledger"]' }), { objectives: ["Ask at the mill", "Find the ledger"] });
+  assert.deepEqual(door({ characterIds: '["a1","b2"]' }), { characterIds: ["a1", "b2"] });
+  assert.deepEqual(door({ characterIds: ' ["Mira", "brann"] ' }), { characterIds: ["a1", "b2"] });
+  assert.deepEqual(door({ items: '[{"item":"Rope","qty":null,"magical":"false"},{"item":"Torch"}]' }), { items: [{ item: "Rope", magical: false }, { item: "Torch" }] });
+  assert.match(door({ characterIds: '["a1","Zed"]' }).error, /Unknown characterIds "Zed"/);
+  // Brackets that hold no JSON list are a text like any other.
+  assert.deepEqual(door({ objectives: "[sic] Ask at the mill" }), { objectives: ["[sic] Ask at the mill"] });
+  assert.deepEqual(door({ objectives: "[Ask at the mill]" }), { objectives: ["[Ask at the mill]"] });
+  assert.deepEqual(door({ objectives: '{"a":1}' }), { objectives: ['{"a":1}'] });
+});
+
 test("a character named by name reaches their id, so the AI's gate and the handler read the same sheet", () => {
   assert.deepEqual(door({ characterId: "mira" }), { characterId: "a1" });
   assert.deepEqual(door({ characterId: "a1" }), { characterId: "a1" });

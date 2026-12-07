@@ -198,9 +198,26 @@ export function doorArgs(
 // tick_objective found neither), and lines or commas where it is of
 // characters (send_whisper's comma-joined ids). Anything else is a list of
 // one.
+// A text that is a JSON list is that list: a local model's server sometimes
+// hands a nested list over encoded twice, and cut at its commas a quest got
+// one objective holding the raw JSON, and a list of ids was refused for
+// 'Unknown characterIds "["pc-avery""' (audit 2026-12-06, D2). Its entries
+// are then read as any list's are. Brackets that hold no JSON are a text
+// like any other.
 function listOf(key: string, value: unknown, field: DoorField): unknown[] {
   if (typeof value !== "string") {
     return [value];
+  }
+  const text = value.trim();
+  if (text.startsWith("[") && text.endsWith("]")) {
+    try {
+      const encoded: unknown = JSON.parse(text);
+      if (Array.isArray(encoded)) {
+        return encoded;
+      }
+    } catch {
+      // Not JSON: read below as the text it is.
+    }
   }
   const ids = LIST_REF.test(key);
   if (!ids && field.items?.type !== "string") {
