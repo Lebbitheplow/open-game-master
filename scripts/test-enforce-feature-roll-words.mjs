@@ -1727,7 +1727,7 @@ await test("legendary_resist after a legendary creature fails a feature's save (
   assert.equal((await world.invoke("legendary_resist", { enemyId: goblin.id })).ok, false);
 });
 
-await test("Lucky Footwork's reader and a feature's save that waits on its card (request_roll fails a Dexterity save; use_resource Indomitable falls 3 short): the reroll waits on a card whose sentence is the one the site wrote before, the reader still finds \"DEX\" in it and offers the d4, and the roll that lands from the card is the same save", async () => {
+await test("Lucky Footwork's reader and a feature's save that waits on its card (request_roll fails a Dexterity save; use_resource Indomitable falls 3 short): the reroll waits on a card whose sentence is the one the site wrote before, the reader finds the save's ability in the card's fields and offers the d4, and the roll that lands from the card is the same save", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { level: 9, race: "rabbitfolk" })]);
   // The suite's sheet takes no trait from its race: the trait is set on it.
   world.patch(aria.id, { features: [...world.sheet(aria.id).features.filter((entry) => entry.name !== "Lucky Footwork"), { name: "Lucky Footwork", source: "race" }] });
@@ -1747,6 +1747,12 @@ await test("Lucky Footwork's reader and a feature's save that waits on its card 
   assert.equal(rollAbility(card), "dex");
   assert.ok(card.thrown.options.some((option) => option.id === "lucky_footwork"), "the card as thrown does not offer Lucky Footwork");
   assert.ok(optionsForPending(card, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), "the card read again does not offer Lucky Footwork");
+  // The same card as a release older than a door's fields dealt it, still
+  // waiting across an upgrade: a sentence, and fields that are empty or
+  // none. It is read by its words.
+  for (const parts of [{}, null]) {
+    assert.ok(optionsForPending({ ...card, parts }, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), `a card with ${parts ? "empty" : "no"} fields does not offer Lucky Footwork by its sentence`);
+  }
 
   // The player takes it: the d4 (a 3) carries the save.
   const route = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll");

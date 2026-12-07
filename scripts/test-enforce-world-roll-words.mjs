@@ -1236,7 +1236,7 @@ await test("a failed save of the world's rolled again by a feature (afflict Serp
   });
 });
 
-await test("Lucky Footwork's reader and a disease's Dexterity save that waits on its card (afflict with a workshop disease caught on a Dexterity save, 3 short): the save waits on a card whose sentence is the one the site wrote before, the reader still finds \"DEX\" in it and offers the d4, and the roll that lands from the card is the same save", async () => {
+await test("Lucky Footwork's reader and a disease's Dexterity save that waits on its card (afflict with a workshop disease caught on a Dexterity save, 3 short): the save waits on a card whose sentence is the one the site wrote before, the reader finds the save's ability in the card's fields and offers the d4, and the roll that lands from the card is the same save", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { race: "rabbitfolk" })]);
   // The suite's sheet takes no trait from its race: the trait is set on it.
   world.patch(aria.id, { features: [...world.sheet(aria.id).features.filter((entry) => entry.name !== "Lucky Footwork"), { name: "Lucky Footwork", source: "race" }] });

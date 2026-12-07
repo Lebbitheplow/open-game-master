@@ -55,7 +55,7 @@ import { bountifulLuckChoicesFor, spendBountifulLuck } from "@/lib/dm/bountiful-
 import { lineageChoicesFor, spendLineageAfterRoll } from "@/lib/dm/lineage-after-roll";
 import { isLineageAfterRoll } from "@/lib/dm/lineage-after-roll-logic";
 import type { Ability } from "@/lib/srd/authored-effects-types";
-import { rollAbility, rollSkill } from "@/lib/roll-parts";
+import { rollAbility, rollSkill, type RollParts } from "@/lib/roll-parts";
 
 // Whether this character's rolls can wait on their player. A companion rolls
 // for the party, and a die whose mote bursts at the throw is left as it was. A
@@ -113,9 +113,18 @@ export function optionsForPending(
     return [...own, ...allies];
   }
   const upFront: AfterRollId[] = luckRodeThrow(pending.expression, pending.advantage) ? ["lucky"] : [];
-  const own = done.kept ? [] : afterRollOptions(sheet, { kind: pending.kind, outcome, dc: pending.dc, spent: [...spent, ...upFront], reactionFree, check: { skill: pending.kind === "skill_check" ? rollSkill(pending) : null, tool: pending.carry?.tool } });
-  const allies = allyChoicesFor(pending.campaignId, sheet, { kind: pending.kind, outcome, dc: pending.dc, spent, save: pending.kind === "saving_throw" ? rollAbility(pending) : null }, done);
+  const own = done.kept ? [] : afterRollOptions(sheet, { kind: pending.kind, outcome, dc: pending.dc, spent: [...spent, ...upFront], reactionFree, check: { skill: pending.kind === "skill_check" ? rollSkill(asRead(pending)) : null, tool: pending.carry?.tool } });
+  const allies = allyChoicesFor(pending.campaignId, sheet, { kind: pending.kind, outcome, dc: pending.dc, spent, save: pending.kind === "saving_throw" ? rollAbility(asRead(pending)) : null }, done);
   return [...own, ...allies];
+}
+
+// A card as a rule reads it (src/lib/roll-parts.ts rollSkill, rollAbility):
+// by its fields, or by its sentence where it kept none. A card dealt with a
+// sentence alone is stored with empty fields, not with none, and a release
+// older than a door's fields dealt its saves that way: read as it stands,
+// such a card still waiting across an upgrade would name no ability.
+function asRead(pending: PendingRoll): { detail: string; parts: RollParts | null } {
+  return { detail: pending.detail, parts: pending.parts && Object.keys(pending.parts).length ? pending.parts : null };
 }
 
 // Who could answer a roll from their own screen, for a player whose rolls wait
