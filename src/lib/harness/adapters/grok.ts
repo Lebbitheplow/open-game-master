@@ -217,6 +217,8 @@ export const grokAdapter: HarnessAdapter = {
   label: "Grok Build",
   binaryNames: ["grok"],
   installHint: "curl -fsSL https://x.ai/cli/install.sh | bash",
+  // xAI's npm package: the curl piped to bash is no use in PowerShell.
+  installHintWindows: "npm install -g @xai-official/grok",
   signInHint: "grok login",
   lockdown: "contained",
   paints: true,

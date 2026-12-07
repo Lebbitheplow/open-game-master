@@ -55,7 +55,8 @@ const {
 } = await import("../src/lib/harness/adapters/opencode.ts");
 const { grokAdapter, grokArgs, grokAgentProfile, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
 const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await import("../src/lib/harness/images.ts");
-const { maskAccount } = await import("../src/lib/harness/status.ts");
+const { maskAccount, ADAPTERS } = await import("../src/lib/harness/status.ts");
+const { desktopAppNote, newerModelsNote } = await import("../src/app/admin/agent-install-notes.ts");
 const { knownInstallDirs } = await import("../src/lib/harness/discover.ts");
 const { THIS_TURN_HEADING, THIS_MOMENT_HEADING, MOMENT_INSTRUCTION } = await import("../src/lib/prompt-boundary.ts");
 const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RULES } = await import(
@@ -1196,6 +1197,22 @@ test("discovery looks where the installers put programs, not only on PATH", () =
   // Codex's own Windows installer (install.ps1) puts the binary here.
   const win = knownInstallDirs("C:\\Users\\dm", "win32");
   assert.ok(win.some((entry) => entry.endsWith("Programs\\OpenAI\\Codex\\bin")), "Codex's Windows install dir");
+});
+
+test("every program a shell script installs has a command Windows can run too", () => {
+  for (const adapter of Object.values(ADAPTERS)) {
+    if (/\|\s*(ba)?sh\b/.test(adapter.installHint)) {
+      assert.ok(adapter.installHintWindows, `${adapter.label} installs with a shell script and has no Windows command`);
+      assert.doesNotMatch(adapter.installHintWindows, /\|\s*(ba)?sh\b/, `${adapter.label}'s Windows command`);
+    }
+  }
+  assert.equal(ADAPTERS.grok.installHintWindows, "npm install -g @xai-official/grok");
+});
+
+test("a missing program's card says a desktop app's copy does not count, and an installed one how to get newer models", () => {
+  const echo = (key, vars = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
+  assert.match(desktopAppNote(echo, "Codex"), /^Have Codex in a desktop app\? .*command-line program/);
+  assert.match(newerModelsNote(echo, "Codex"), /newer Codex: run its install command again/);
 });
 
 removeTempDir(dir);

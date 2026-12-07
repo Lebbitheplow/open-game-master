@@ -12,6 +12,7 @@ import { Field, SelectField } from "@/app/admin/AdminSettingsFields";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
 import { blanks } from "@/app/admin/model-blanks";
+import { desktopAppNote, newerModelsNote } from "@/app/admin/agent-install-notes";
 import type { AdminConfigDraftPatch } from "@/app/admin/merge-config-draft";
 import { HarnessTestPanel } from "@/app/admin/HarnessTestPanel";
 import { SpeedField } from "@/app/admin/SpeedField";
@@ -364,13 +365,18 @@ export function AdminHarnessSection({
             ) : null}
             {chosen.message ? <p className="text-xs text-amber-300/90">{chosen.message}</p> : null}
             {chosen.availability === "ok" && !chosen.installed ? (
-              <Field label={t("Install it on this machine, then check again")}>
-                <CopyLine text={chosen.installHint ?? ""} label="install command" />
-              </Field>
+              <>
+                <Field label={t("Install it on this machine, then check again")} hint={desktopAppNote(t, chosen.label)}>
+                  <CopyLine text={chosen.installHint ?? ""} label={t("install command")} />
+                </Field>
+                <Field label={t("Then sign it in on this machine")}>
+                  <CopyLine text={chosen.signInHint ?? ""} label={t("sign-in command")} />
+                </Field>
+              </>
             ) : null}
             {chosen.installed && chosen.auth.state === "signed-out" ? (
               <Field label={t("Sign it in on this machine, then check again")}>
-                <CopyLine text={chosen.signInHint ?? ""} label="sign-in command" />
+                <CopyLine text={chosen.signInHint ?? ""} label={t("sign-in command")} />
               </Field>
             ) : null}
             {chosen.installed ? (
@@ -466,6 +472,11 @@ export function AdminHarnessSection({
                 />
               </Field>
             </div>
+            {chosen.installed && models.length > 0 && chosen.installHint ? (
+              <Field label={t("Update {name}", { name: chosen.label })} hint={newerModelsNote(t, chosen.label)}>
+                <CopyLine text={chosen.installHint} label={t("install command")} />
+              </Field>
+            ) : null}
             {chosen.nativeImages !== "no" ? (
               <label className="flex items-center gap-3 text-sm text-stone-300">
                 <Switch
