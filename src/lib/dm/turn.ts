@@ -99,6 +99,7 @@ import { runWithShift } from "@/lib/dm/chronal-shift";
 import { adoptTurnAudit } from "@/lib/db/sheet-audit";
 import { describeConditionDuration, incapacitatedBy } from "@/lib/dm/condition-logic";
 import { canAct } from "@/lib/dm/can-act";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
@@ -122,6 +123,7 @@ import {
   madeRollsLine,
   rollAsksFromClaims,
   rollsMade,
+  rollsRecorded,
   salvageTextualToolCalls,
   salvageXmlToolCalls,
   unknownSheetRef,
@@ -159,7 +161,8 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { SpokenLine } from "@/lib/dm/speech";
-import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
+import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
 import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
@@ -1085,7 +1088,7 @@ async function openTurn(
       foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
-      recentRolls: listRecentRolls(campaignId, 8).filter((roll) => roll.visibility !== "secret").slice(-5),
+      recentRolls: recentRollsShown(campaignId),
       storySummary: summary,
       // The newest message the summaries cover, by the compaction watermark's
       // own offset semantics. A watermark past the transcript (a hand-edited
@@ -2123,18 +2126,18 @@ export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, l
 // Each tool's published fields, by name, for the argument door: what a
 // field's kind is does not change from table to table, so it is read from
 // the first catalogue that offers the tool and kept.
-const toolFieldsByName = new Map<string, Record<string, DoorField>>();
-function toolFields(campaign: Campaign, name: string): Record<string, DoorField> {
+const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
+function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
     const offered = [...(dmTurnToolCatalogue(campaign, true, false) as ToolDefLike[]), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
     for (const tool of offered) {
-      const properties = (tool.function.parameters as { properties?: Record<string, DoorField> } | undefined)?.properties;
+      const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {
-        toolFieldsByName.set(tool.function.name, properties);
+        toolFieldsByName.set(tool.function.name, { properties, required: required ?? [] });
       }
     }
   }
-  return toolFieldsByName.get(name) ?? {};
+  return toolFieldsByName.get(name) ?? { properties: {}, required: [] };
 }
 
 // The arguments of one GM tool call as every gate and handler reads them:
@@ -2149,10 +2152,16 @@ export function modelCallArguments(
   rawArguments: string,
   sheets: readonly CharacterSheet[],
 ): { rawArguments: string } | { refusal: ToolResult } {
+  // Whose own turn it is, for a call that left its required characterId out:
+  // nobody's of the party while the enemies before them still act
+  // (held-turn.ts ownTurnOf).
+  const fight = getActiveEncounter(campaign.id);
+  const actor = fight ? sheets.find((sheet) => ownTurnOf(fight, sheet.id)) : undefined;
   return doorArgs(rawArguments, {
-    properties: toolFields(campaign, name),
+    ...toolFields(campaign, name),
     sheets,
     alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args),
+    whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
   });
 }
 
@@ -2409,6 +2418,15 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (toolsClosed) {
       console.warn(`[dm-turn] call ${turn.callIndex}: no compact tool set leaves the reply room in this window; this call narrates without tools.`);
     }
+    // The call that narrates with no tools is told first what the turn was
+    // refused and never made good, so it does not tell it as done
+    // (refused-calls-logic.ts undoneLine): once, and only on such a turn.
+    if (finalCall && !resolvesCard) {
+      const undone = undoneLine(turnCalls(turn.conversation, []), [...sheets, ...(encounterNow ? listEnemies(encounterNow.id).map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [])]);
+      if (undone && !turn.conversation.some((message) => message.role === "user" && message.content === undone)) {
+        turn.conversation.push({ role: "user", content: undone });
+      }
+    }
     // Fresh reasoning-artifact filter per model call; each call is its own
     // stream. Withheld trailing text is flushed after the call completes.
     const filter = createStreamingArtifactFilter();
@@ -2613,8 +2631,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
     // Not a roll the turn already made (issue 1193): the reply that tells its
-    // result is read as asking it again.
-    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets, rollsMade(turn.conversation, sheets));
+    // result is read as asking it again. A roll made inside any other tool
+    // is read from the rolls the turn recorded (rolls.ts rollsRecorded).
+    const asksRoll = claims.some((claim) => claim.kind === "roll_ask");
+    // And not a recent roll's result told again (rolls.ts rollAsksFromClaims).
+    const proseRolls = rollAsksFromClaims(
+      salvage.text,
+      claims,
+      sheets,
+      asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : [],
+      asksRoll ? rollsRecorded(recentRollsShown(campaignId), sheets) : [],
+    );
     const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
@@ -3601,6 +3628,20 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   }
 }
 
+// The rolls the prompt lists as recent (prompt.ts RECENT_ROLLS_HEADING), and
+// so the ones a reply may tell again.
+function recentRollsShown(campaignId: string): StoredRoll[] {
+  return listRecentRolls(campaignId, 8).filter((roll) => roll.visibility !== "secret").slice(-5);
+}
+
+// Every roll the turn has recorded so far: those its own calls made, and
+// those written straight to its stored row with no call holding the turn
+// (src/lib/dm/roll-record.ts).
+function turnRolls(turn: DmTurn): StoredRoll[] {
+  const ids = new Set([...turn.rollIds, ...(getDmTurn(turn.id)?.rollIds ?? [])]);
+  return [...ids].map((id) => getRoll(id)).filter((roll): roll is StoredRoll => roll !== null);
+}
+
 // Marks a call that parked for a player's physical dice: its tool result
 // arrives when the turn resumes, so none is written now.
 const PARKED = "__turnParked";
@@ -3625,16 +3666,47 @@ async function answerModelCall(
   turn: DmTurn,
   toolCall: { id?: string; name: string; rawArguments: string; casting?: OneCasting },
 ): Promise<ToolResult> {
+  // The same call sent again after an error, with nothing done in between,
+  // is not run again (refusedCalls below).
+  const key = callKey(toolCall.name, toolCall.rawArguments);
+  const said = refusedCalls.get(turn)?.get(key);
+  if (said) {
+    const fight = getActiveEncounter(context.campaign.id);
+    return sameCallAnswer(said, {
+      party: context.sheets,
+      enemies: fight ? listEnemies(fight.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName })) : [],
+    });
+  }
+  let result: ToolResult;
   try {
-    return await resolveModelCall(context, turn, toolCall);
+    result = await resolveModelCall(context, turn, toolCall);
   } catch (error) {
     if (error instanceof DmJobStopped) {
       throw error;
     }
     console.error(`[dm-turn] ${toolCall.name} threw:`, error);
-    return { error: `${toolCall.name} could not read these arguments, so nothing came of it. Check each field against the tool's description (one value where it asks one, a list where it asks a list) and send it again.`, retry: true };
+    result = { error: `${toolCall.name} could not read these arguments, so nothing came of it. Check each field against the tool's description (one value where it asks one, a list where it asks a list) and send it again.`, retry: true };
   }
+  if (typeof result.error === "string") {
+    refusedCalls.set(turn, (refusedCalls.get(turn) ?? new Map<string, ToolError>()).set(key, result));
+  } else {
+    // A call that ran may have changed what an earlier one was refused for
+    // (the purse filled, the turn passed on): every call is run afresh.
+    refusedCalls.delete(turn);
+  }
+  return result;
 }
+
+// The calls this run of a turn answered with an error since a call last ran,
+// by tool and arguments (refused-calls-logic.ts callKey). gpt-oss-20b sent a
+// refused call back unchanged until the turn's calls ran out (audit
+// 2026-12-06, A3: Second Wind with no use left, three times, then told as
+// done): each copy ran again and read the same words. A copy now gets the
+// first answer and is told it is the same call. Kept beside the turn in
+// memory, not read from its conversation: an answer the server wrote there
+// itself (a restart's "send it again only if it did not happen") must run
+// when it is sent again, and dice that land start the turn's run anew.
+const refusedCalls = new WeakMap<DmTurn, Map<string, ToolError>>();
 
 async function resolveModelCall(
   context: TurnContext,

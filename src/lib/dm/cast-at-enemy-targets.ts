@@ -11,6 +11,8 @@
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { getActiveEncounter } from "@/lib/db/encounters";
+import { unknownCombatantRef } from "@/lib/dm/combatant";
 import { spellMechanicsFor } from "@/lib/content";
 import { MAX_PARTS, partsResult, spreadDarts } from "@/lib/dm/action-parts-logic";
 import { handleReaperCast } from "@/lib/dm/authored-reaper";
@@ -53,6 +55,14 @@ export function handleCastAtEnemyTargets(
   // always was.
   if (!isRecord(raw) || !("targets" in raw)) {
     return handleReaperCast(campaign, turn, rawArguments, sheets, sheetsById) ?? handleCastAtEnemy(campaign, turn, rawArguments, sheets, sheetsById);
+  }
+  // An empty list, or an entry that names no creature, is answered with the
+  // foes standing: the schema's "(targets: Too small...)" named nobody (audit
+  // 2026-12-06, A4).
+  const encounter = getActiveEncounter(campaign.id);
+  const aimless = Array.isArray(raw.targets) && (!raw.targets.length || raw.targets.some((entry) => !isRecord(entry) || typeof entry.targetEnemyId !== "string" || !entry.targetEnemyId.trim()));
+  if (encounter && aimless) {
+    return unknownCombatantRef(campaign.id, encounter, "targetEnemyId", undefined, "Send one entry in targets for each creature the spell reaches.");
   }
   const parsed = targetsSchema.safeParse(raw);
   if (!parsed.success) {
