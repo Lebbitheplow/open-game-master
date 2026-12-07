@@ -23,6 +23,7 @@ const { answeredSpotlight, spotlightOn, spotlightWaiting } = await import("../sr
 const { createConnectionGrant } = await import("../src/lib/agents/grants.ts");
 const { createPlayerWebhook, playerWebhookState } = await import("../src/lib/agents/webhooks.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
+const { setSheetBorrower } = await import("../src/lib/db/sheets.ts");
 
 async function call(world, user, name, body) {
   const route = await world.route(name);
@@ -249,6 +250,61 @@ await test("the spotlight's own logic: per player away from All active, per hero
   assert.deepEqual(lead.respondedCharacterIds, ["k", "b"], "a direction is its player's, for each of their heroes named");
   assert.deepEqual(lead.respondedUserIds, ["bee"]);
   assert.equal(spotlightWaiting(answeredSpotlight(lead, "ann", "a", owner)), false);
+});
+
+// Audit F5: a hero somebody stands in for (issue 997) is answered for by
+// that person, and the wait counted its OWNER. Posts are the poster's, so
+// with the owner's tab still open the table waited on them for the whole
+// clock after everyone had acted, the lent hero included; and under All
+// active with the owner away the lent hero was no seat at all, so the turn
+// fired before its stand-in had moved it.
+async function lentTable(multiCharacter) {
+  const world = await openWorld({ gameSettings: { multiCharacter, waitForTable: true, waitForTableSeconds: 120 } });
+  await model(world);
+  world.addHero({ name: "Arden" });
+  const brin = world.addHero({ name: "Brin" });
+  const cole = world.addHero({ name: "Cole" });
+  const bee = { id: brin.userId };
+  assert.equal(setSheetBorrower(cole.id, bee.id)?.playedBy, bee.id);
+  return { world, brin, cole, bee, owner: { id: cole.userId } };
+}
+
+await test("a lent hero's seat is whoever plays them: the table does not wait on the owner once everyone has acted", async () => {
+  const { world, brin, cole, bee, owner } = await lentTable("off");
+  // Cole's player still has a tab open, and plays nobody.
+  const leaves = [world.owner.id, bee.id, owner.id].map((userId) => subscribe(world.campaignId, () => {}, userId));
+  try {
+    insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "dm", content: "The corridor forks ahead." });
+    assert.deepEqual(currentTableWait(world.campaignId).waitingOn.map((seat) => seat.userId).sort(), [world.owner.id, bee.id].sort(), "the owner of a lent hero is not waited on");
+    const before = dmLines(world);
+    assert.equal((await act(world, world.owner, undefined, "Arden lights a torch.")).status, 202);
+    assert.equal((await act(world, bee, brin.id, "Brin listens at the door.")).status, 202);
+    assert.equal((await act(world, bee, cole.id, "Cole keeps watch behind.")).status, 202);
+    await settleQueue(world.campaignId);
+    assert.equal(dmLines(world), before + 1, "the GM still waited on the absent owner");
+  } finally {
+    leaves.forEach((leave) => leave());
+  }
+});
+
+await test("under All active a lent hero is its stand-in's seat, owed its own answer with the owner away", async () => {
+  const { world, brin, cole, bee } = await lentTable("all_active");
+  // Cole's player is away: only Arden's and Brin's are at the table.
+  const leaves = [world.owner.id, bee.id].map((userId) => subscribe(world.campaignId, () => {}, userId));
+  try {
+    insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "dm", content: "The corridor forks ahead." });
+    const before = dmLines(world);
+    await act(world, world.owner, undefined, "Arden lights a torch.");
+    await act(world, bee, brin.id, "Brin listens at the door.");
+    await settleQueue(world.campaignId);
+    assert.equal(dmLines(world), before, "the GM answered before the lent hero acted");
+    assert.deepEqual(currentTableWait(world.campaignId).waitingOn, [{ userId: bee.id, name: "Cole", characterId: cole.id }]);
+    await act(world, bee, cole.id, "Cole keeps watch behind.");
+    await settleQueue(world.campaignId);
+    assert.equal(dmLines(world), before + 1);
+  } finally {
+    leaves.forEach((leave) => leave());
+  }
 });
 
 await test("the pure decision: seats by character, people by person", () => {
