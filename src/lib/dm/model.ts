@@ -12,6 +12,7 @@ import {
   type ChatRequestOptions,
   type UpstreamResult,
   probeCustomContextWindow,
+  resolveCustomModel,
   endpointUnreachable,
 } from "@/lib/model-client";
 import { requestHarnessMessage } from "@/lib/harness/bridge";
@@ -27,6 +28,7 @@ import { slotForOtherCall } from "@/lib/dm/prompt-snapshot";
 import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
 import { currentModelTask } from "@/lib/usage/task-scope";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, type BreakerState } from "@/lib/dm/utility-breaker-logic";
+import { endpointKind } from "@/lib/dm/sampling-logic";
 import { STORY_WINDOW_NEEDS } from "@/lib/story-window";
 import { extractReplyText } from "@/lib/story-prompt";
 import type { StorySettings } from "@/lib/types";
@@ -383,8 +385,14 @@ async function attempt(
   // restart) otherwise go out before the template's reasoning knob is
   // known, without the effort the later calls carry, and on a local
   // narrator that is a different prompt start and a whole prompt read again.
-  if (route.provider === "custom") {
-    await probeCustomContextWindow(route.baseUrl, route.apiKey, route.model);
+  // Asked under the name the server runs the model by, which is where the
+  // call reads the knob: a table that names no model had it filed under the
+  // blank name and never got the effort (resolveCustomModel).
+  // Only a server on this machine or the LAN has a /props to ask.
+  let served = route.model;
+  if (route.provider === "custom" && endpointKind(route.baseUrl) === "local") {
+    served = (await resolveCustomModel(route.baseUrl, route.model, route.apiKey)).id || route.model;
+    await probeCustomContextWindow(route.baseUrl, route.apiKey, served);
   }
   // A narrator that keeps prompt snapshots gives its tables' turns a slot of
   // their own (src/lib/dm/prompt-snapshot.ts). A call that names none goes
@@ -394,7 +402,7 @@ async function attempt(
   const slot =
     route.provider !== "custom" || options.slot !== undefined
       ? options.slot
-      : slotForOtherCall({ baseUrl: route.baseUrl, model: route.model, apiKey: route.apiKey }, messages[0]?.content, options.tools);
+      : slotForOtherCall({ baseUrl: route.baseUrl, model: served, apiKey: route.apiKey }, messages[0]?.content, options.tools);
   const call = () =>
     send(route, sent, {
       ...transport,
