@@ -13,6 +13,7 @@ import {
   ITEM_NOTE,
   ITEM_NOTES_PER_EXCHANGE,
   engineItemCall,
+  isProvision,
   itemNote,
   itemNoteSubject,
   unrecordedItems,
@@ -212,7 +213,14 @@ export function openItems(
   if (!input.claims.length) {
     return open;
   }
-  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])]);
+  // What a rest or the road ate is read off the carried line, which says
+  // what it is where its name is the table's own.
+  const eaten = (claim: ItemClaim) => {
+    const pack = getSheetById(claim.character)?.equipment ?? [];
+    const line = pack[lineNamed(pack, claim.item)];
+    return Boolean(line) && isProvision(line);
+  };
+  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])], eaten);
   if (!unrecorded.length) {
     return open;
   }

@@ -114,6 +114,30 @@ await test("A claim is recorded by a call of the turn that moved that thing that
   assert.equal(logic.unrecordedItems([given, claim({ quote: "the ration is hers" })], []).length, 1);
 });
 
+// Audit of 2026-12-06, A8: a turn that called take_rest, travel, pass_time or
+// downtime counted every hand-off as recorded, so a letter given, a ring
+// gained and a potion drunk in the same telling were never asked about.
+await test("A rest, the road, hours passing and downtime answer only food or drink used; downtime also answers what it finished.", () => {
+  const letter = claim({ item: "Sealed letter", said: true, quote: "The captain takes the sealed letter" });
+  const ring = claim({ change: "gains", item: "silver signet ring", carried: undefined, quote: "presses a silver signet ring into your palm" });
+  const potion = claim({ change: "uses", item: "Potion of Healing", said: true, quote: "Jason drains the potion" });
+  const coin = claim({ item: "5 gp", copper: 500, carried: undefined, said: true, quote: "counts five gold into her hand" });
+  const ration = claim({ change: "uses", quote: "Jason eats by the fire" });
+  const water = claim({ change: "uses", item: "Waterskin", quote: "Jason drinks deep" });
+  const told = [letter, ring, potion, coin, ration, water];
+  for (const name of ["take_rest", "travel", "pass_time"]) {
+    assert.deepEqual(logic.unrecordedItems(told, [ok(name, {})]), [letter, ring, potion, coin], name);
+  }
+  assert.deepEqual(logic.unrecordedItems(told, [ok("downtime", {})]), [letter, potion, coin], "downtime hands over what it finished");
+  // A ration given away at a rest is a hand-off, not the night's meal.
+  assert.deepEqual(logic.unrecordedItems([claim({})], [ok("take_rest", {})]), [claim({})]);
+  // The sheet's own line says what is food, where its name does not: a caller with the sheets says so.
+  const stew = claim({ change: "uses", item: "Ragoût de voyage" });
+  assert.deepEqual(logic.unrecordedItems([stew], [ok("take_rest", {})]), [stew]);
+  assert.deepEqual(logic.unrecordedItems([stew], [ok("take_rest", {})], () => true), []);
+  assert.deepEqual(logic.unrecordedItems(told, [{ name: "travel", args: {}, result: { error: "x", retry: true } }]), told, "a refused call eats nothing");
+});
+
 await test("A gain is recorded by a grant under any name, one grant a gain, and money by coin moved the same way.", () => {
   const ledger = claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" });
   const key = claim({ change: "gains", item: "iron key", carried: undefined, quote: "and an iron key" });
