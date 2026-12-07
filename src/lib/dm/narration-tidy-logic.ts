@@ -483,7 +483,9 @@ export const REPEATED_NARRATION_PROMPT =
 // An English bold heading for a turn, a round or the fight itself, read only
 // at an English table: "**Bram's Turn**", "**Round 1:**", "**Combat
 // begins.**", "**End of Avery's Turn.**".
-const ENGLISH_COMBAT_HEADING = /\*\*[^*\n]{0,40}?\b(?:turn|round|combat|initiative)\b[^*\n]{0,30}?\*\*[ \t]*[.:!]?/gi;
+// A bold line that ends on a question is the story's ("**Björn, it's your
+// turn. What do you do?**"), and stays.
+const ENGLISH_COMBAT_HEADING = /\*\*[^*\n]{0,40}?\b(?:turn|round|combat|initiative)\b[^*\n]{0,30}?(?<![?？][ \t]*)\*\*[ \t]*[.:!]?/gi;
 // An item number alone on its line: what cutting a sentence that quoted a
 // board square leaves of "1. Shadow 1 (moves to (7,13))" (dm/claims-logic.ts
 // metaQuotes, at every table). It counts as an item of the order it sat in.
@@ -491,9 +493,35 @@ const LONE_NUMBER = /^[ \t]*\d{1,2}\.[ \t]*\n/gm;
 const BARE_ITEM = /^\d{1,2}\.[ \t]*(?=\n)/;
 // What is left of a recited order once its names went: "1. 2. **Avery** **Bram**".
 const NUMBERS_LEFT = /(?:^|(?<=\s))\d{1,2}\.(?:\s+\d{1,2}\.)+(?:\s+\*\*[^*\n]{1,40}\*\*)*/g;
-// A bulleted line in a fight is a summary of it, not the story: "* **Masked
-// Thug 1 attacks Bram.**".
+// A bulleted line in a fight that opens on a combatant's name and goes on to
+// its numbers or a bold summary is a tally of the fight, not the story: "*
+// **Masked Thug 1 attacks Bram.**", "- Goblin 1: 7/7 HP", "* **Avery** (14)".
 const BULLET_LINE = /^[ \t]*[*•-][ \t]+(.+)$/gm;
+const BOLD_WHOLE = /^(\*\*|__).*\1[.:!]?$/;
+const TALLY_OPENING = /^[ \t]*[:(\-–—]/;
+// A person called by name ("- Mira, derrière toi !"), a line that quotes
+// someone or one that asks a question is the story.
+const CALLED_BY_NAME = /^[ \t]*,[ \t]*\D/;
+const QUOTED_OR_ASKED = /[“”"«»„]|[?？][\s'’*_)]*$/;
+
+// Whether a bulleted line's body is the fight's bookkeeping. Any bulleted
+// line that held a combatant's name went before (audit 2026-12-06, C9): a
+// French line of dialogue set off by a dash ("- Tu vas payer pour ça, Björn
+// !"), and the choices a GM offered that named one ("- pull Mira clear of the
+// oil").
+function tallyLine(body: string, names: readonly string[]): boolean {
+  const opened = body.replace(/^(?:\*\*|__)[ \t]*/, "");
+  const name = names.find((candidate) => textKey(opened.slice(0, candidate.length)) === textKey(candidate) && !/^[\p{L}\p{N}]/u.test(opened.slice(candidate.length)));
+  if (!name) {
+    return false;
+  }
+  const rest = opened.slice(name.length).replace(/^(?:\*\*|__)/, "");
+  if (CALLED_BY_NAME.test(rest) || QUOTED_OR_ASKED.test(rest)) {
+    return false;
+  }
+  // A number of its own, past the ones the fight's names carry ("Goblin 1").
+  return BOLD_WHOLE.test(body.trim()) || TALLY_OPENING.test(rest) || /\d/.test(names.reduce((text, known) => text.replaceAll(known, ""), rest));
+}
 const ITEM_NUMBER = /^\d{1,2}\.[ \t]*(?:\*\*)?[ \t]*/;
 const ITEM_TAIL = /^(?:\*\*)?(?:[ \t]*\([^)\n]{1,12}\))?(?:\*\*)?/;
 
@@ -570,8 +598,7 @@ export function withoutCombatBookkeeping(text: string, names: readonly string[],
   if (!known.length) {
     return text;
   }
-  const keys = known.map((name) => textKey(name));
-  const unbulleted = text.replace(BULLET_LINE, (line, body: string) => (keys.some((key) => ` ${textKey(body)} `.includes(` ${key} `)) ? "" : line));
+  const unbulleted = text.replace(BULLET_LINE, (line, body: string) => (tallyLine(body, known) ? "" : line));
   // The order goes by its names before the English headings do: a bold
   // "**Avery (your turn)**" item is a heading's shape and, cut first, would
   // break the run it sits in.

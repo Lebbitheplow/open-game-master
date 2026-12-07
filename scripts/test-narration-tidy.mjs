@@ -65,6 +65,33 @@ check("a round heading and a bulleted summary of the round go", () => {
   );
 });
 
+// Audit 2026-12-06, C9: every bulleted line holding a combatant's name went,
+// and so did a French line of dialogue set off by a dash, the choices a GM
+// offered, and the bold line that asked a player what they do.
+check("a bulleted line goes only as the fight's bookkeeping: dialogue set off by a dash, the choices offered and a bold question stay", () => {
+  const names = ["Björn", "Mira", "Goblin 1", "Goblin Chief"];
+  const french = "Le chef gobelin recule d'un pas.\n- Tu vas payer pour ça, Björn ! hurle-t-il.\n- Mira, derrière toi ! crie le garde.\nIl lève sa hache.";
+  assert.equal(withoutCombatBookkeeping(french, names, "french"), french);
+  const spanish = "El jefe goblin retrocede.\n- ¡Pagarás por esto, Björn! -grita.\nLevanta el hacha.";
+  assert.equal(withoutCombatBookkeeping(spanish, names, "spanish"), spanish);
+  const choices = "The chief backs toward the brazier. You could:\n- rush the Goblin Chief before he reaches it\n- pull Mira clear of the oil\n- hold the stair";
+  assert.equal(withoutCombatBookkeeping(choices, names, "english"), choices);
+  const asked = "The chief's axe bites the doorframe an inch from your ear.\n\n**Björn, it's your turn. What do you do?**";
+  assert.equal(withoutCombatBookkeeping(asked, names, "english"), asked);
+  for (const kept of ["- Mira could flank Goblin 1 from the stair", '- Mira: "Behind you!"', "- **Björn**, what do you do?", "* Mirabelle (14) is nobody in this fight"]) {
+    const text = `The chief snarls.\n${kept}\nHe lifts his axe.`;
+    assert.equal(withoutCombatBookkeeping(text, names, "english"), text, kept);
+  }
+  // What the cut is for still goes: a combatant's name, then its numbers or a
+  // bold summary of what it did.
+  for (const line of ["* **Goblin 1 attacks Mira.**", "- Goblin 1: 7/7 HP", "* **Björn** (14)", "• Mira hits Goblin 1 for 5 damage.", "- Goblin Chief - HP 21, AC 15", "- **Mira:** 12 of 20 hit points"]) {
+    for (const language of ["english", "french"]) {
+      assert.equal(withoutCombatBookkeeping(`The chief snarls.\n${line}\nHe lifts his axe.`, names, language), "The chief snarls.\n\nHe lifts his axe.", line);
+    }
+  }
+  assert.equal(withoutCombatBookkeeping("**Björn's Turn**\nThe chief snarls.", names, "english"), "The chief snarls.", "a turn heading still goes");
+});
+
 check("a numbered list of anything but the fight's own names stays", () => {
   const text = "You could: 1. Run for the door 2. Fight them here.";
   assert.equal(withoutCombatBookkeeping(text, FIGHT, "english"), text);
