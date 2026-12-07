@@ -299,6 +299,12 @@ export function rollAsksFromClaims(
   claims: readonly NarrationClaim[],
   sheets: readonly CharacterSheet[],
   made: readonly MadeRoll[] = [],
+  // Rolls of earlier turns the prompt still lists as recent: words that hold
+  // one's total tell it again and ask nothing (audit 2026-12-06, E2: last
+  // turn's Insight 5, told as "With a 5 on her Insight check", rolled
+  // Insight again). Held to the told total alone, never to being the same
+  // roll, so a fresh attempt asked in words still rolls.
+  recent: readonly MadeRoll[] = [],
 ): { text: string; calls: ParsedToolCall[] } {
   const asks = claims.filter((claim) => claim.kind === "roll_ask");
   if (!text || !asks.length) {
@@ -324,7 +330,11 @@ export function rollAsksFromClaims(
     let any = false;
     for (const characterId of targets) {
       const roll: MadeRoll = { characterId, kind: CHECK_KIND[ask.check], skill: ask.skill ?? null, ability: ask.ability ?? null, total: null };
-      if (asked.has(`${characterId}\n${quote}`) || rolled.some((earlier) => sameRoll(earlier, roll) || toldTotal(ask, earlier, characterId))) {
+      if (
+        asked.has(`${characterId}\n${quote}`) ||
+        rolled.some((earlier) => sameRoll(earlier, roll) || toldTotal(ask, earlier, characterId)) ||
+        recent.some((earlier) => toldTotal(ask, earlier, characterId))
+      ) {
         continue;
       }
       asked.add(`${characterId}\n${quote}`);

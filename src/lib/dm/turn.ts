@@ -1088,7 +1088,7 @@ async function openTurn(
       foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
-      recentRolls: listRecentRolls(campaignId, 8).filter((roll) => roll.visibility !== "secret").slice(-5),
+      recentRolls: recentRollsShown(campaignId),
       storySummary: summary,
       // The newest message the summaries cover, by the compaction watermark's
       // own offset semantics. A watermark past the transcript (a hand-edited
@@ -2634,7 +2634,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // result is read as asking it again. A roll made inside any other tool
     // is read from the rolls the turn recorded (rolls.ts rollsRecorded).
     const asksRoll = claims.some((claim) => claim.kind === "roll_ask");
-    const proseRolls = rollAsksFromClaims(salvage.text, claims, sheets, asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : []);
+    // And not a recent roll's result told again (rolls.ts rollAsksFromClaims).
+    const proseRolls = rollAsksFromClaims(
+      salvage.text,
+      claims,
+      sheets,
+      asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : [],
+      asksRoll ? rollsRecorded(recentRollsShown(campaignId), sheets) : [],
+    );
     const salvagedCalls = [...xmlSalvage.calls, ...writtenSalvage.calls, ...jsonSalvage.calls, ...salvage.calls, ...proseRolls.calls];
     const visibleText = proseRolls.text;
     const echoedToolCalls = salvagedCalls.length
@@ -3619,6 +3626,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // simulation is on, and roll beside the world tick, not inside it.
     tickAdvances(context.campaign, bumpAiTurns(campaignId), turn.narrationParts.join("\n\n"));
   }
+}
+
+// The rolls the prompt lists as recent (prompt.ts RECENT_ROLLS_HEADING), and
+// so the ones a reply may tell again.
+function recentRollsShown(campaignId: string): StoredRoll[] {
+  return listRecentRolls(campaignId, 8).filter((roll) => roll.visibility !== "secret").slice(-5);
 }
 
 // Every roll the turn has recorded so far: those its own calls made, and
