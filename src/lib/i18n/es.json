@@ -4784,6 +4784,7 @@
     "{name}'s portrait is ready": "El retrato de {name} está listo",
     "Character not found.": "Personaje no encontrado.",
     "Could not reach the server. Check your connection and try again.": "No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.",
+    "The server did not answer as it should. It may be restarting. Try again in a moment.": "El servidor no respondió como debía. Puede que se esté reiniciando. Vuelve a intentarlo en un momento.",
     "Live connection interrupted": "Conexión en directo interrumpida",
     "The table may be out of date until the connection returns.": "Puede que la mesa no esté al día hasta que vuelva la conexión.",
     "Your session has ended. Sign in, then try again.": "Tu sesión terminó. Inicia sesión y vuelve a intentarlo.",

@@ -48,6 +48,7 @@
     "Connect": "Verbinden",
     "Try again": "Erneut versuchen",
     "Could not reach the server. Check your connection and try again.": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "The server did not answer as it should. It may be restarting. Try again in a moment.": "Der Server hat nicht wie erwartet geantwortet. Vielleicht startet er gerade neu. Versuche es gleich noch einmal.",
     "Live connection interrupted": "Live-Verbindung unterbrochen",
     "The table may be out of date until the connection returns.": "Bis die Verbindung wieder steht, können die Angaben am Tisch veraltet sein.",
     "Your session has ended. Sign in, then try again.": "Deine Sitzung ist abgelaufen. Melde dich an und versuche es dann erneut.",

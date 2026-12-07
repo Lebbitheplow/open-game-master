@@ -21,6 +21,8 @@ import { ConnectedAgentsSection } from "@/app/settings/ConnectedAgentsSection";
 import { ChangePasswordForm } from "@/app/ChangePasswordForm";
 import { currentPathname, currentQuery, replaceAddress } from "@/lib/navigation";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
+import { MeLoadProblem } from "@/components/MeLoadProblem";
+import { useMe } from "@/lib/use-me";
 
 // window.odmShell is set once before any page script runs and never changes.
 const subscribeNever = () => () => {};
@@ -75,8 +77,7 @@ export default function SettingsPage() {
   const t = useT();
   const tp = useTp();
   const locale = useLocale();
-  const [me, setMe] = useState<Me | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { me, loading, error: meError, setMe, retry: retryMe } = useMe<Me>();
   const shell = useSyncExternalStore<ShellHost | null>(subscribeNever, shellHost, () => null);
   const [cropping, setCropping] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -112,10 +113,6 @@ export default function SettingsPage() {
   });
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => setMe(data?.user ?? null))
-      .finally(() => setLoading(false));
     fetch("/api/auth/providers")
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
@@ -219,6 +216,15 @@ export default function SettingsPage() {
           ? t("Your account and everything it owned have been deleted. ")
           : t("Your account is scheduled for deletion on {date}. You have been signed out everywhere. To keep it, sign in again before then and choose \"Keep my account\". ", { date: dueDate(scheduled.dueAt, locale) })}
         <SignedOutDoor shell={shell}>{t("Back to the front door")}</SignedOutDoor>
+      </PageNotice>
+    );
+  }
+
+  // Not "Log in to manage your account": nothing said the session ended.
+  if (meError) {
+    return (
+      <PageNotice width="narrow" user={null}>
+        <MeLoadProblem error={meError} onRetry={retryMe} />
       </PageNotice>
     );
   }
