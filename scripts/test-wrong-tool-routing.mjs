@@ -285,4 +285,42 @@ await test("the GM's initiative roll with no fight running is sent to start_enco
   world.close();
 });
 
+// ---- B11: Hide and Grapple sent as a bare check in a fight ----
+
+await test("in a fight the GM's Stealth check on the character's own turn is sent to take_action hide, and an Athletics contest against an enemy to grapple or shove; every other check still rolls", async () => {
+  const { world, asks } = await table();
+  const brom = world.addHero({ name: "Brom", class: "fighter", level: 3, maxHp: 30, abilities: { str: 16, dex: 14 } });
+  const sefa = world.addHero({ name: "Sefa", ...CLERIC });
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const rolls = () => listRecentRolls(world.campaignId, 500).length;
+  const rolled = async (who, line, args, label) => {
+    const before = rolls();
+    world.dice(15, 15);
+    const out = await asks(who, line, "request_roll", { characterId: who.id, kind: "skill_check", ...args });
+    assert.equal(kindOf(out), "ok", `${label}: ${JSON.stringify(answer(out))}`);
+    assert.ok(rolls() > before, `${label}: nothing was rolled`);
+  };
+  // A sneak before the fight is a check like any other.
+  await rolled(brom, "I creep toward the camp.", { skill: "stealth", dc: 12, reason: "creeping toward the camp" }, "a sneak before the fight");
+
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [brom.id]: 20, [sefa.id]: 10 } });
+  const [goblin] = world.enemies();
+  const before = rolls();
+  sentTo(await asks(brom, "I duck behind the cart and hide.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "stealth", dc: 12, reason: "hiding behind the cart" }), "take_action", /action "hide"/);
+  sentTo(await asks(brom, "I grab the goblin and hold it.", "request_roll", { characterId: brom.id, kind: "skill_check", skill: "athletics", againstEnemyId: goblin.id, reason: "grapple the goblin" }), "take_action", /action "grapple" or "shove".*targetEnemyId/);
+  assert.equal(rolls(), before, "neither bare check was rolled");
+  assert.deepEqual(world.sheet(brom.id).conditions, []);
+
+  // What is not one of those actions still rolls: a climb during the fight,
+  // a Stealth contest against one enemy, a check off the character's turn,
+  // and anything a person rolls at the console.
+  await rolled(brom, "I climb the palisade.", { skill: "athletics", dc: 12, reason: "climbing the palisade" }, "a climb during the fight");
+  await rolled(brom, "I slip past the goblin.", { skill: "stealth", againstEnemyId: goblin.id, reason: "slipping past" }, "a Stealth contest against one enemy");
+  await rolled(sefa, "I keep low behind the wall.", { skill: "stealth", dc: 12, reason: "keeping low" }, "a Stealth check off the character's turn");
+  world.dice(15);
+  const byHand = await world.invoke("request_roll", { characterId: brom.id, kind: "skill_check", skill: "stealth", dc: 12, reason: "hiding behind the cart" });
+  assert.equal(byHand.ok, true, JSON.stringify(byHand));
+  world.close();
+});
+
 finish();

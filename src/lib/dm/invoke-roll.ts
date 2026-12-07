@@ -39,6 +39,8 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
 import { rollExpression } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
+import { actingCombatantId } from "@/lib/dm/can-act";
+import { fightActionRefusal } from "@/lib/dm/fight-check-logic";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -234,6 +236,19 @@ export function handleRequestRoll(
         : "Use Player attacks for a swing in combat: it rolls to hit from their sheet, compares it to the enemy's AC and applies the damage.",
       retry: true,
     };
+  }
+  // Nor is a Hide or a Grapple a bare check there (fight-check-logic.ts):
+  // the AI's own call on the character's turn is sent to take_action. A
+  // person at the console rolls what they rule.
+  if (aiAsked && sheet) {
+    const action = fightActionRefusal(
+      { kind: args.kind, skillId: findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
+      sheet.name,
+      actingCombatantId(getActiveEncounter(campaignId)) === sheet.id,
+    );
+    if (action) {
+      return action;
+    }
   }
   // Out of a fight there is no one on the board to swing at: the AI's attack
   // roll with no fight running rolled a bare d20 that hit nobody, and
