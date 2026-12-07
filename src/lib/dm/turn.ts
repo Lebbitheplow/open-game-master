@@ -505,6 +505,20 @@ function rollingBeatCall(toolCall: { name: string; rawArguments?: string }): boo
 const UNSEEN_CHECKS = new Set(["group_check", "check_notice", "social_check", "npc_reaction"]);
 const UNSEEN_CHECK_NOTE =
   "The table has seen nothing you wrote beside this check: narrate the moment and what the result decides together.";
+// Calls whose result the prose beside them could not know, and often guessed
+// (audit 2026-12-06 A1): plate armor "buckled on" beside a purchase refused
+// for 5 gp against 1,500, "wake at dawn fully restored" beside a second long
+// rest inside a day, which restores nobody; a journey's result may hold an
+// encounter, a stretch of time what found the party in it. Their prose is
+// kept until the call has run and then held back (runAdvance), not dropped
+// as the text beside a roll is: each already sends the turn to a follow-up
+// call, which tells it from the result, and a model that writes nothing
+// after a rest or a wait leaves the held prose as the turn's story.
+const TOLD_FROM_RESULT = new Set(["purchase", "take_rest", "travel", "pass_time"]);
+// What the result of a call says when the prose beside it was held back, for
+// one of those calls or for any call the engine answered with an error.
+const UNSEEN_REPLY_NOTE =
+  "The table has seen nothing you wrote beside this call: tell the moment again, from what this result says really happened.";
 
 type TurnContext = {
   campaign: Campaign;
@@ -3381,7 +3395,21 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Text beside a roll or an attack is withheld now, before the dice: a
     // request_roll or pc_attack can park for a player's physical roll and
     // leave the draft up for long, so the roll card stands alone meanwhile.
+    // What this reply streamed is kept beside it: prose a call's result takes
+    // back below (withdraw) leaves the draft the same way.
+    const streamed = { text: shown, from: shownFrom };
     settleDraft();
+    // This reply's prose, kept above, is held back after all, and the draft
+    // is sent what stands without it. Whether it did so says a result must
+    // tell the model the table saw none of it.
+    const withdraw = (): boolean => {
+      if (!narration || turn.narrationParts[turn.narrationParts.length - 1] !== narration) {
+        return false;
+      }
+      holdBack();
+      resetDraftIfWithheld(campaignId, turn, streamed.text, streamed.from);
+      return true;
+    };
 
     setDmStatus(campaignId, "rolling");
 
@@ -3504,7 +3532,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       } else {
         refused.add(toolCall);
       }
-      const told = narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome) ? { ...outcome, table: UNSEEN_CHECK_NOTE } : outcome;
+      // Prose beside a call that was refused, or whose result it could not
+      // know, was already the table's story (audit 2026-12-06 A1): held back
+      // as the text beside a roll is, with the result saying so, and told
+      // again by the follow-up this reply's calls send the turn to anyway.
+      const unseen = ("error" in outcome || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
+      const told =
+        narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome)
+          ? { ...outcome, table: UNSEEN_CHECK_NOTE }
+          : unseen
+            ? { ...outcome, table: UNSEEN_REPLY_NOTE }
+            : outcome;
       turn.conversation.push({
         role: "tool",
         ...(toolCall.id ? { tool_call_id: toolCall.id } : {}),
