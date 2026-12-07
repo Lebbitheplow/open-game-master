@@ -15,13 +15,13 @@ import {
 import { getDatabase } from "@/lib/db/core";
 import { countMessages, listMessagesPage } from "@/lib/db/messages";
 import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
-import { listSheets } from "@/lib/db/sheets";
+import { listSheets, sheetNamesById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { normalizeCandidate, type FactCandidate } from "@/lib/dm/fact-logic";
 import { CONSOLIDATION_INSTRUCTIONS, consolidationRetirements } from "@/lib/dm/fact-consolidation-logic";
 import { factsOnFileFor } from "@/lib/dm/fact-consolidation";
-import type { ChunkableMessage } from "@/lib/dm/scene-logic";
+import { transcriptLine, type ChunkableMessage } from "@/lib/dm/scene-logic";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { utilityContextTokens } from "@/lib/model-client";
@@ -185,7 +185,9 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
   const existing = stripMilestoneBlock(summary);
   const window = await utilityContextTokens(campaign.settings);
   const budget = transcriptBudgetTokens(window, estimateTokens(COMPACTION_SYSTEM) + estimateTokens(existing) + 450, SUMMARY_REPLY_TOKENS);
-  const line = (message: (typeof page)[number]) => `${message.authorType === "dm" ? "GM" : "Player"}: ${message.content}`;
+  // Each line under who wrote it, a table note as one (scene-logic.ts).
+  const names = sheetNamesById(campaignId);
+  const line = (message: (typeof page)[number]) => transcriptLine(message, names);
   const batch: typeof page = [];
   let spent = 0;
   for (const message of page) {

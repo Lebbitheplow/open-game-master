@@ -2133,7 +2133,7 @@
     "lib/dm/save-effect.ts#str-list": [["key",2,"damage types and condition names (engine vocabulary)"],["table-language",1,"meaning reader: whose turn a duration names (its, their, the creature's, the target's)"]],
     "lib/dm/save-effect.ts#str-startsWith": [["table-language",1,"meaning reader: the save clause of a monster's trait, action or attack line (pack rows, and the lines a workshop author writes) parsed for its DC, dice and the condition a failure lays, and for how long"]],
     "lib/dm/save-effect.ts#toLowerCase": [["table-language",8,"meaning reader: the save clause of a monster's trait, action or attack line (pack rows, and the lines a workshop author writes) parsed for its DC, dice and the condition a failure lays, and for how long"],["english-source",1,"the kinds a shared 24-hour immunity names in a pack block's line (\"of all mummies (but not mummy lords)\")"]],
-    "lib/dm/scene-logic.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/scene-logic.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/scene-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/scheme-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/scene-tools.ts#toLowerCase": [["key",1,"skill id"]],

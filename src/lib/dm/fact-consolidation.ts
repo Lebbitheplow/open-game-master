@@ -1,5 +1,6 @@
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { listActiveFacts, listActiveFactVectors } from "@/lib/db/facts";
+import { sheetNamesById } from "@/lib/db/sheets";
 import { bufferToVector, cosine, embed } from "@/lib/embeddings";
 import { embedPendingFacts } from "@/lib/dm/memory-index";
 import { computeIdf, fuseRanked, lexicalScore } from "@/lib/dm/fusion-logic";
@@ -21,7 +22,7 @@ export async function factsOnFileFor(
   if (!facts.length) {
     return { text: "", shown: [] };
   }
-  const pieces = chunkScenes(messages).map((scene) => scene.text);
+  const pieces = chunkScenes(messages, sheetNamesById(campaignId)).map((scene) => scene.text);
   const similarity = new Map<string, number>();
   if (pieces.length) {
     try {
