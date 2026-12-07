@@ -21,7 +21,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign } = await import("../src/lib/db/campaigns.ts");
 const { getLocationByName, listLocations, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
 const { getNpcByName, listNpcs, nearestNpcName, upsertNpc } = await import("../src/lib/db/npcs.ts");
-const { handleSocialCheck } = await import("../src/lib/dm/social-tools.ts");
+const { handleNpcReaction, handleSetNpc, handleSocialCheck } = await import("../src/lib/dm/social-tools.ts");
 const { handleRelationshipBeat } = await import("../src/lib/dm/relationship-tools.ts");
 const { beatSpec, RELATIONSHIP_BEAT_NAMES } = await import("../src/lib/dm/relationship-logic.ts");
 const { findFactionByName, insertFaction, listFactions } = await import("../src/lib/db/factions.ts");
@@ -167,6 +167,31 @@ test("a tool that finds no NPC by a name names the near match, from its own camp
   // Nothing near: the error is as it was.
   const none = handleSocialCheck(french, {}, JSON.stringify({ characterId: "kara", npc: "Bruno", approach: "persuade" }), sheets, byId);
   assert.equal(none.error, 'No tracked NPC named "Bruno". Register them with set_npc or npc_reaction first.');
+});
+
+// Audit 2026-12-06, C6: a model on an English keyboard's spelling sent "Emile"
+// for the tracked "Émile", and set_npc and npc_reaction registered a second
+// person, on whom the change of attitude then landed.
+test("a name that is a tracked NPC's but for its accents registers nobody new: the tool names the known one, and a name that differs by more is someone else", () => {
+  const table = newCampaign("spanish");
+  upsertNpc({ campaignId: table.id, name: "Señora Ibáñez", attitude: "friendly" });
+  upsertNpc({ campaignId: table.id, name: "Émile", attitude: "hostile" });
+  assert.equal(nearestNpcName(table.id, "Senora Ibanez"), "Señora Ibáñez");
+  const twin = (sent, known) =>
+    `"${sent}" differs from the tracked NPC "${known}" only by an accent or an apostrophe, and nothing was registered. If you mean "${known}", use that name. Someone new? Give them a name that differs by more than that.`;
+  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", gender: "Female" }));
+  assert.deepEqual(reaction, { error: twin("Senora Ibanez", "Señora Ibáñez"), retry: true });
+  const set = handleSetNpc(table, JSON.stringify({ name: "Emile", attitude: "friendly" }));
+  assert.deepEqual(set, { error: twin("Emile", "Émile"), retry: true });
+  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`), ["Émile (hostile)", "Señora Ibáñez (friendly)"]);
+  // Sent again by the name it was told, the change lands on the one person.
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Émile", attitude: "friendly" })).npc, "Émile");
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "ÉMILE" })).npc, "Émile", "case alone is still the same name");
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Emile the baker", gender: "Male" })).npc, "Emile the baker", "someone else, told apart by more than an accent");
+  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Emile the baker (indifferent)", "Señora Ibáñez (friendly)", "Émile (friendly)"]);
+  const sheet = { id: "kara", name: "Kara" };
+  const social = handleSocialCheck(table, {}, JSON.stringify({ characterId: "kara", npc: "Senora Ibanez", approach: "persuade" }), [sheet], new Map([[sheet.id, sheet]]));
+  assert.equal(social.error, 'No tracked NPC named "Senora Ibanez". If you mean "Señora Ibáñez", use that name. Someone new? Register them with set_npc or npc_reaction first.');
 });
 
 console.log(`\n${passed} name folding tests passed`);
