@@ -213,7 +213,7 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
     12,
   ).join("\n");
 
-  const { message } = await trackUtilityCall(campaign.id, "compaction", () =>
+  const { message, finishReason } = await trackUtilityCall(campaign.id, "compaction", () =>
     requestUtilityMessage(
       campaign.settings,
       [
@@ -239,7 +239,12 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
   );
 
   const updated = extractStoryText(message?.content);
-  if (!updated) {
+  // A summary cut at its reply cap is no summary: it stops mid-sentence,
+  // with the end of the one before it and the newest passages not yet in
+  // it. Kept, it replaced the whole one and moved the mark past lines
+  // nothing then covered (audit 2026-12-06, D4). Left as an empty reply is:
+  // the summary and the mark stay, and the fold is tried again later.
+  if (!updated || finishReason === "length") {
     return false;
   }
   {

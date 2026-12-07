@@ -1628,6 +1628,7 @@
     "lib/dm/combatant-targets.ts#re-word": [["key",2,"tool parameter names (target..., second...Id, against...Id)"]],
     "lib/dm/combatant.ts#str-eq": [["key",4,"token kinds and combat sides (engine vocabulary)"]],
     "lib/dm/compaction.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/compaction.ts#str-eq": [["key",1,"the backend's finish_reason (protocol)"]],
     "lib/dm/companion-revenge.ts#str-eq": [["key",1,"a bestiary entry's stored creature type"]],
     "lib/dm/companion-revenge.ts#toLowerCase": [["display",1,"a sentence's first letter"]],
     "lib/dm/companion-statblock.ts#toLowerCase": [["key",1,"class ids (a sheet's class list, for the support handicap)"]],
