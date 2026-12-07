@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { readStored } from "@/lib/safe-storage";
 import type { AmbienceState } from "@/lib/ambience/logic";
 import type { LoopPoints } from "@/lib/ambience/loop-points-logic";
 import { AmbiencePlayer, type AmbienceLayerName, type PlayerSnapshot } from "@/lib/ambience/player";
@@ -30,12 +31,12 @@ function subscribePrefs(callback: () => void) {
 }
 
 function readFlag(field: AudioPrefField) {
-  const stored = window.localStorage.getItem(AUDIO_PREF_FIELDS[field].key);
+  const stored = readStored(AUDIO_PREF_FIELDS[field].key);
   return stored === null ? false : stored === "1";
 }
 
 function readLevel(field: AudioPrefField, fallback: number) {
-  const stored = window.localStorage.getItem(AUDIO_PREF_FIELDS[field].key);
+  const stored = readStored(AUDIO_PREF_FIELDS[field].key);
   if (stored === null) {
     return fallback;
   }

@@ -15,6 +15,7 @@
     "lib/dm/ask-proposals-logic.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/sample-clip-logic.ts#partial": [["key",2,"the data: URL scheme and its base64 parameter (RFC 2397), fixed tokens"]],
     "lib/dm/safety-logic.ts#partial": [["parse",1,"the comma-separated lines or veils typed into a safety box, cut into its entries; no record named"]],
+    "lib/safe-storage.ts#keyed": [["key",1,"a preference kept for the visit by ODM's own storage key (odm.locale, odm:dice3d), as the caller holds it"]],
     "app/campaigns/[campaignId]/settings-save-logic.ts#keyed": [["key",11,"a table setting, or a member of a settings group, by the schema's own field name as the press and the stored copy both hold it"]],
     "lib/battlemap/hand-weapon-spell.ts#whole": [["identity",1,"the weapon's own attack card by the id it is dealt under"]],
     "lib/srd/workshop-uses.ts#partial": [["key",7,"ODM's own workshop counter id (wu_<letters>__<tag>), tested by its prefix and cut at its separators into the uses it was made from"],["key",1,"a stored uses block's value against its closed list (recharge, action, effect, damage type, condition, save)"],["parse",1,"a background's feature held as \"Feature (Background)\", its bracket cut off to find the feature by its whole name"]],

@@ -1,6 +1,7 @@
 "use client";
 
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
+import { readStored, writeStored } from "@/lib/safe-storage";
 import { borrowedCharacters, gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
 import { useTableThemeControl, useThemePrefs } from "@/lib/theme-mode";
 import { readWrite } from "@/lib/load-state";
@@ -196,7 +197,7 @@ let dice3dCache: boolean | null = null;
 
 function readDice3d(): boolean {
   if (dice3dCache === null) {
-    dice3dCache = window.localStorage.getItem("odm:dice3d") !== "off";
+    dice3dCache = readStored("odm:dice3d") !== "off";
   }
   return dice3dCache;
 }
@@ -346,7 +347,7 @@ export function SessionView({
   // land, or in its turn when it is not thrown (issue 843).
   const [stagedRoll, setStagedRoll] = useState<OverlayRoll | null>(null);
   const toggleDice3d = useCallback(() => {
-    window.localStorage.setItem("odm:dice3d", dice3d ? "off" : "on");
+    writeStored("odm:dice3d", dice3d ? "off" : "on");
     window.dispatchEvent(new Event(DICE3D_EVENT));
   }, [dice3d]);
   const [diceLookOpen, setDiceLookOpen] = useState(false);
@@ -503,7 +504,7 @@ export function SessionView({
   const [addonStageView, setAddonStageView] = useState<"board" | "story">("board");
   const restoreNativeView = useCallback(() => chooseBoardView(""), [chooseBoardView]);
   const [stageView, setStageView] = useState<"board" | "story">(() =>
-    typeof window !== "undefined" && window.localStorage.getItem("odm:stage-view") === "story" ? "story" : "board",
+    readStored("odm:stage-view") === "story" ? "story" : "board",
   );
   const toggleStage = useCallback(() => {
     if (sessionLayout) {
@@ -512,7 +513,7 @@ export function SessionView({
     }
     setStageView((current) => {
       const next = current === "board" ? "story" : "board";
-      window.localStorage.setItem("odm:stage-view", next);
+      writeStored("odm:stage-view", next);
       return next;
     });
   }, [sessionLayout]);
