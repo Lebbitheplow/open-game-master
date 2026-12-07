@@ -27,7 +27,13 @@ import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
 import { lentGearHeld } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
-import { spellFactsFor } from "@/lib/content";
+import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { slotRedirect } from "@/lib/dm/cast-redirect";
+import { castSpell } from "@/lib/dm/cast-guard";
+import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { resolveSheetRef } from "@/lib/dm/rolls";
+import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { rollAgainst } from "@/lib/roll-labels";
 import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
@@ -120,6 +126,19 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       if (spell && spellFactsFor(spell)) {
         return { args: rawArguments };
       }
+      // Healing that is a potion's, a feature's or a held spell's is spent
+      // where that is spent, before any dice are rolled for it here.
+      const elsewhere = healNamedElsewhere(ctx, args);
+      if (elsewhere) {
+        return { result: elsewhere };
+      }
+      // A spell name nobody knows and no list of the caster's holds is the
+      // handler's to refuse, with that list (heal-spell.ts): no dice are
+      // thrown for it first.
+      const caster = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.characterId) ?? ""));
+      if (spell && caster && spellHeldProblem(caster, spell, null)) {
+        return { args: rawArguments };
+      }
       return number(ctx, args, "healing", String(args.characterId ?? ""));
     }
     case "damage_enemy":
@@ -158,9 +177,55 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "enemy_attack":
     case "request_roll":
       return claimSource(args, rawArguments);
+    case "use_spell_slot":
+      return slotCast(ctx, args, rawArguments);
     default:
       return { args: rawArguments };
   }
+}
+
+// What a heal's words name among the party's own (sheet-name-logic.ts): a
+// carried healing item, a healing feature, a healing spell one of them holds.
+// The dice sent with it healed for free: the potion stayed in the pack, the
+// Second Wind unspent, the slot unspent (audit of 2026-12-06, B6). The words
+// are the reason and a `spell` that is no spell the server knows.
+function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const target = ctx.sheetsById.get(String(args.characterId ?? ""));
+  const said = [args.spell, args.reason].flatMap((value) => (typeof value === "string" && value.trim() ? [value.trim()] : []));
+  if (!target || !said.length || args.petName) {
+    return null;
+  }
+  const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
+  const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
+  const authors = spellAuthorsFor(ctx.campaign);
+  const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
+  return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+}
+
+// A spell another tool rolls or applies, sent to use_spell_slot out of a
+// fight (cast-redirect.ts slotRedirect). In a fight the slot spent here opens
+// the casting on the caster's turn and the spell's own tool finishes it at no
+// further cost (cast-guard.ts sharesLeft), so that two-step is left as it is;
+// out of one no turn holds the casting open, and the second call paid again.
+// A spell cast into a ring is stored, not resolved. Only a cast that would
+// have been paid is sent on: one the caster cannot make (no such spell held,
+// no slot left) keeps the guard's own refusal, which says why.
+function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments: string): GateOutcome {
+  const spell = typeof args.spell === "string" ? args.spell.trim() : "";
+  const storing = typeof args.storeIn === "string" && Boolean(args.storeIn.trim());
+  const encounter = getActiveEncounter(ctx.campaign.id);
+  const fighting = Boolean(encounter && encounter.status === "active" && (encounter.kind ?? "fight") === "fight");
+  if (!spell || storing || fighting) {
+    return { args: rawArguments };
+  }
+  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }));
+  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById) : null;
+  if (!redirect || !sheet) {
+    return { args: rawArguments };
+  }
+  const level = Number(args.level);
+  const paid = castSpell(ctx.campaign, ctx.turn.id, sheet, { spell, ...(level >= 1 ? { level } : {}), ...(args.ritual === true ? { ritual: true } : {}), dryRun: true }, { record: () => {}, publish: () => {} });
+  return typeof paid.error === "string" ? { args: rawArguments } : { result: redirect };
 }
 
 // What a granted or revealed item is, when its name alone does not tell the

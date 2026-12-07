@@ -4,6 +4,8 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
 import { getSheetById } from "@/lib/db/sheets";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
@@ -13,10 +15,13 @@ import {
   ITEM_NOTE,
   ITEM_NOTES_PER_EXCHANGE,
   engineItemCall,
+  isProvision,
+  isUsedUp,
   itemNote,
   itemNoteSubject,
   unrecordedItems,
   wordsName,
+  wordsNameHead,
   type EngineItemCall,
   type ItemCall,
 } from "@/lib/dm/item-claims-logic";
@@ -77,9 +82,24 @@ export function itemsReadable(campaign: Campaign, sheets: readonly CharacterShee
     return true;
   }
   const language = campaign.gameSettings.tableLanguage;
+  const locale = localeOfTableLanguage(language);
+  // A potion, a scroll or food is named by its kind alone ("I drink my
+  // potion"), and at a French table by the catalog's own name for the line
+  // ("ma potion de guérison" for a Potion of Healing): item-claims-logic.ts
+  // wordsNameHead. Anything else carried needs its whole name, as before.
+  const named = (text: string, line: CharacterSheet["equipment"][number]) => {
+    if (wordsName(text, line.name, language)) {
+      return true;
+    }
+    if (!isUsedUp(line)) {
+      return false;
+    }
+    const local = locale === "en" ? line.name : contentName("items", line.srdName ?? line.name, locale);
+    return wordsNameHead(text, line.name, language) || (local !== line.name && (wordsName(text, local, language) || wordsNameHead(text, local, language)));
+  };
   return words.some((entry) => {
     const sheet = party.find((member) => member.id === entry.characterId);
-    return Boolean(sheet?.equipment.some((line) => gearKindOf(line) === "carried" && wordsName(entry.text, line.name, language)));
+    return Boolean(sheet?.equipment.some((line) => gearKindOf(line) === "carried" && named(entry.text, line)));
   });
 }
 
@@ -212,7 +232,14 @@ export function openItems(
   if (!input.claims.length) {
     return open;
   }
-  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])]);
+  // What a rest or the road ate is read off the carried line, which says
+  // what it is where its name is the table's own.
+  const eaten = (claim: ItemClaim) => {
+    const pack = getSheetById(claim.character)?.equipment ?? [];
+    const line = pack[lineNamed(pack, claim.item)];
+    return Boolean(line) && isProvision(line);
+  };
+  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])], eaten);
   if (!unrecorded.length) {
     return open;
   }

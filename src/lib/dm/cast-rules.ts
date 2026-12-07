@@ -36,6 +36,7 @@ import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
 import { pactRitualOf } from "@/lib/srd/class-spell-grants";
 import { grantedCastFor, grantUses, type GrantedCast } from "@/lib/srd/granted-casts";
 import type { RacialCantripChoices } from "@/lib/srd/racial-cantrips";
+import { castElsewhere } from "@/lib/dm/sheet-name-logic";
 
 export type CastRefusal = ToolError;
 
@@ -115,7 +116,7 @@ export function spellHeldProblem(
     const grant = options.ritual && !granted?.ritualOnly ? null : granted;
     return grant
       ? grantUseProblem(sheet, grant, facts?.name ?? spell)
-      : { error: `${sheet.name} has no Spellcasting feature and cannot cast spells.`, refused: "rules" };
+      : (castElsewhere(sheet, spell, facts?.name ?? null) ?? { error: `${sheet.name} has no Spellcasting feature and cannot cast spells.`, refused: "rules" });
   }
   const views = casterViewsOf(sheet);
   // A ritual is cast through the class (or book) that holds it, and only a
@@ -147,6 +148,9 @@ export function spellHeldProblem(
   return (
     notReadyReason(casting, facts?.name ?? spell) ??
     notReadyReason(casting, spell) ??
+    // A feature sent as a spell (Lay on Hands), or a spell they carry a
+    // scroll of: the tool that takes it (sheet-name-logic.ts).
+    castElsewhere(sheet, spell, facts?.name ?? null) ??
     (facts
       ? {
           error: `${sheet.name} cannot cast "${spell}": it is not among the spells they know or have prepared (${ready.join(", ") || "none"}).`,

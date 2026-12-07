@@ -39,6 +39,7 @@ import { neutralizeOnePoison, neutralizesPoison } from "@/lib/dm/poison-neutrali
 import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
 import { castShares } from "@/lib/srd/spell-mechanics";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { castElsewhere } from "@/lib/dm/sheet-name-logic";
 import { castCure } from "@/lib/dm/cure-spell";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { handleDispelMagic } from "@/lib/dm/dispel";
@@ -149,6 +150,11 @@ export function handleCastBuff(
   // fighter's Darkness) needs none either: cast-rules.ts judges its use.
   const grantedSpell = grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)));
   if (!castsSpells(sheet) && !grantedSpell && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
+    // Second Wind sent here is the fighter's own feature (sheet-name-logic.ts).
+    const elsewhere = castElsewhere(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign))?.name ?? null);
+    if (elsewhere) {
+      return elsewhere;
+    }
     const refusal: ToolError = { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
     // A companion's offer answered with a yes is theirs to cast (issue 1214).
     return heldByCompanion(campaign, turn.id, sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)), refusal) ?? refusal;

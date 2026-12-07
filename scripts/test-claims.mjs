@@ -249,8 +249,36 @@ await test("In a fight a hit on one of the party is kept under their creature ke
   const fight = { ...context(text, ALL), partyKeys: new Map([[mira.id, "mira"], ["mira", "mira"]]) };
   assert.deepEqual(checkClaims([{ kind: "hit", target: mira.id, quote: "The guard's blade bites into you" }], fight), [{ kind: "hit", target: "mira", quote: "The guard's blade bites into you" }]);
   assert.deepEqual(checkClaims([{ kind: "miss", target: "mira", quote: "The guard's blade bites into you" }], fight), [{ kind: "miss", target: "mira", quote: "The guard's blade bites into you" }]);
-  assert.deepEqual(checkClaims([{ kind: "downed", target: mira.id, quote: "Mira staggers" }], fight), [], "a drop is still a creature's alone");
+  // A drop or a death told of one of the party is kept the same way (audit of
+  // 2026-12-06, A12; this line held it to be a creature's alone, and the claim
+  // on a hero was thrown away unruled).
+  for (const kind of ["downed", "dies"]) {
+    assert.deepEqual(checkClaims([{ kind, target: mira.id, quote: "Mira staggers" }], fight), [{ kind, target: "mira", quote: "Mira staggers" }]);
+    assert.deepEqual(checkClaims([{ kind, target: "mira", quote: "Mira staggers" }], fight), [{ kind, target: "mira", quote: "Mira staggers" }]);
+    assert.deepEqual(checkClaims([{ kind, target: mira.id, quote: "Mira staggers" }], context(text, ALL)), [], "no fight, no party targets");
+  }
   assert.deepEqual(checkClaims([{ kind: "hit", target: mira.id, quote: "The guard's blade bites into you" }], context(text, ALL)), [], "no fight, no party targets");
+});
+
+await test("A party character told as down or dead in a fight is ruled against the sheet's hit points: up at 30 of 30 is a contradiction, at 0 or unconscious is not.", async () => {
+  const { ruleClaims } = await import("../src/lib/dm/engine-boundary.ts");
+  const quote = "she crumples to the moss, unconscious";
+  const ruled = (member, kind = "downed") =>
+    ruleClaims([{ kind, target: "mira", quote }], guardOutcomes([], { enemies: [{ id: "g1", name: "Goblin", hp: 7, maxHp: 7, status: "active" }], party: [{ id: mira.id, name: "Mira", ...member }] }, "english"));
+  assert.deepEqual(ruled({ hp: 30 }), [{ kind: "death", detail: "Mira is still up at 30 HP, but the narration drops them", clause: quote }]);
+  assert.deepEqual(ruled({ hp: 30 }, "dies"), [{ kind: "death", detail: "Mira is alive at 30 HP, but the narration kills them", clause: quote }]);
+  assert.deepEqual(ruled({ hp: 0 }), [], "down means 0 hit points");
+  assert.deepEqual(ruled({ hp: 12, out: true }), [], "put to sleep, she is out with hit points left");
+  assert.deepEqual(ruled({}), [], "no hit points known, nothing to rule against");
+  // The live state carries them: the sheet as it stands, in a running fight.
+  const { liveStateFor } = await import("../src/lib/dm/claims.ts");
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  const hero = table.addHero({ name: "Mira", class: "wizard", level: 5, maxHp: 30 });
+  await table.beginFight([{ monster: "goblin", count: 1 }]);
+  assert.deepEqual(liveStateFor(table.campaignId).party, [{ id: hero.id, name: "Mira", hp: 30, out: false }]);
+  table.patch(hero.id, { currentHp: 0 });
+  assert.equal(liveStateFor(table.campaignId).party[0].hp, 0);
+  table.close();
 });
 
 await test("Every narration read is told who \"you\" is, with bonds asked or not.", () => {

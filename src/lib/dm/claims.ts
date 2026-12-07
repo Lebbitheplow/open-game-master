@@ -7,6 +7,7 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
 import { getSheetById } from "@/lib/db/sheets";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -93,7 +94,17 @@ export function liveStateFor(campaignId: string): LiveState | null {
     ...(struck?.length ? { struck } : {}),
     // The party's fighters, so a blow the prose lands on one of them is
     // checked like a blow on an enemy (engine-boundary.ts unrolledBlowOn).
-    party: encounter.order.flatMap((entry) => (entry.kind === "pc" && entry.characterId ? [{ id: entry.characterId, name: entry.name }] : [])),
+    // With their hit points, so a drop the prose alone tells of one of them
+    // is ruled as an enemy's is (ruleClaims). A wild shape's hit points are
+    // the form's, not the sheet's: none are given for it.
+    party: encounter.order.flatMap((entry) => {
+      if (entry.kind !== "pc" || !entry.characterId) {
+        return [];
+      }
+      const sheet = getSheetById(entry.characterId);
+      const vitals = sheet && !sheet.wildShape ? { hp: sheet.currentHp, out: sheet.conditions.some((condition) => isConditionNamed(condition, "unconscious")) } : {};
+      return [{ id: entry.characterId, name: entry.name, ...vitals }];
+    }),
   };
 }
 
