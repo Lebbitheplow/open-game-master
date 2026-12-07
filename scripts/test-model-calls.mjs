@@ -440,6 +440,25 @@ const lastCalls = (n) =>
   console.log("ok: a refusal that names the window already fitted to teaches the token estimate, and the call is fitted once more");
 }
 
+// ---- 4c. the lines a turn's earlier calls left out ride on its later calls -----------
+{
+  process.env.OPENAI_COMPAT_CONTEXT = "65536";
+  resetCalibration();
+  const history = Array.from({ length: 10 }, (_, index) => ({ role: index % 2 ? "assistant" : "user", content: `Line ${index}: ${words(200)}` }));
+  const messages = [{ role: "system", content: words(1_000) }, ...history, { role: "user", content: "=== THIS TURN ===" }];
+  seen.chat.length = 0;
+  const result = await requestDmMessage(settings(), messages, {
+    meta: { task: "turn" },
+    onDelta: () => {},
+    fit: { history: { start: 1, end: 11 }, protectFrom: 12, dropped: 4, headroomTokens: 4_000 },
+  });
+  assert.ok(!result.error);
+  assert.equal(seen.chat[0].messages.length, messages.length - 4, "the request would fit whole, and the turn's cut still holds");
+  assert.match(seen.chat[0].messages[1].content, /^Line 4:/);
+  assert.equal(result.sizing.dropped, 4, "and is what the call's trace carries to the next");
+  console.log("ok: a turn's later call leaves out the lines its earlier calls left out");
+}
+
 // ---- 5. a failing utility model falls back, then is skipped -------------------------
 {
   process.env.OPENAI_COMPAT_CONTEXT = "32768";

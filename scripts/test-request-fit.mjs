@@ -327,4 +327,88 @@ check("utility fitting still clips a long tool result, as an Ask's archive searc
   assert.ok(fit.messages[3].content.endsWith("READ-ONLY DATA END"));
 });
 
+// One turn near its window (audit 2026-12-06, D7). Each call is fitted again
+// from the whole conversation, which has grown by the turn's own calls and
+// results; dropping only what each call needed moved the transcript's first
+// kept line on every call, and the server read everything after it again.
+const turnNearWindow = () => {
+  const line = (index) => ({ role: index % 2 ? "assistant" : "user", content: `LINE${index} ${words(340)}` });
+  const conversation = [{ role: "system", content: words(30_000) }, { role: "user", content: words(13_000) }, ...Array.from({ length: 52 }, (_, index) => line(index))];
+  const shape = { history: { start: 2, end: conversation.length }, protectFrom: conversation.length };
+  const grow = (call) => {
+    conversation.push({ role: "assistant", content: "", tool_calls: [{ id: `t${call}`, type: "function", function: { name: "pc_attack", arguments: JSON.stringify({ characterId: "pc", targetEnemyId: "e1" }) } }] });
+    conversation.push({ role: "tool", tool_call_id: `t${call}`, content: JSON.stringify({ ok: true, total: 17, text: words(600) }) });
+  };
+  return { conversation, shape, grow, firstKept: (fit) => String(fit.messages[2].content).split(" ")[0] };
+};
+const WINDOW = { windowTokens: 65_536, minOutputTokens: 4_096, maxOutputTokens: Number.MAX_SAFE_INTEGER };
+
+check("a turn's calls keep the transcript's first line once one of them has dropped history", () => {
+  const { conversation, shape, grow, firstKept } = turnNearWindow();
+  const fits = [];
+  let dropped = 0;
+  for (let call = 0; call < 4; call += 1) {
+    const fit = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: dropped, dropHeadroomTokens: 4_000 });
+    assert.equal(fit.ok, true, fit.reason);
+    dropped = Math.max(dropped, fit.dropped);
+    fits.push(fit);
+    grow(call);
+  }
+  assert.equal(fits[0].dropped, 0, "the turn opens whole");
+  assert.ok(fits[1].dropped > 0, "its second call has to drop");
+  assert.deepEqual(fits.slice(2).map((fit) => fit.dropped), [fits[1].dropped, fits[1].dropped], "and the later calls drop no more");
+  assert.deepEqual(fits.slice(1).map(firstKept), Array(3).fill(firstKept(fits[1])), "so the transcript starts on the same line for the rest of the turn");
+  const room = WINDOW.windowTokens - WINDOW.minOutputTokens;
+  assert.ok(fits[1].promptTokens <= room - 4_000, "the first drop went down to the lower mark");
+  assert.ok(fits[1].promptTokens > room - 4_000 - 500, "and no further than a line past it");
+  // Without the carried cut and the mark, every call cut somewhere else.
+  const before = turnNearWindow();
+  const cuts = [];
+  for (let call = 0; call < 4; call += 1) {
+    cuts.push(before.firstKept(fitRequest(before.conversation, { ...WINDOW, ...before.shape })));
+    before.grow(call);
+  }
+  assert.equal(new Set(cuts).size, 4, "the case this guards: four calls, four first lines");
+});
+
+check("lines an earlier call left out stay out even when the request would now fit with them", () => {
+  const { conversation, shape, firstKept } = turnNearWindow();
+  const whole = fitRequest(conversation, { ...WINDOW, ...shape });
+  assert.equal(whole.dropped, 0);
+  const carried = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: 6, dropHeadroomTokens: 4_000 });
+  assert.equal(carried.ok, true);
+  assert.equal(carried.dropped, 6, "the estimate fell between two calls; the cut does not move back");
+  assert.equal(firstKept(carried), "LINE6");
+  assert.equal(carried.messages.length, conversation.length - 6);
+});
+
+check("a later call that cannot fit behind the carried cut drops more, down to the mark again", () => {
+  const { conversation, shape, grow } = turnNearWindow();
+  for (let call = 0; call < 12; call += 1) grow(call);
+  const fit = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: 3, dropHeadroomTokens: 4_000 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.ok(fit.dropped > 3);
+  assert.ok(fit.promptTokens <= WINDOW.windowTokens - WINDOW.minOutputTokens - 4_000);
+  assert.equal(fit.messages.at(-1).tool_call_id, "t11", "the turn's own work is all there");
+});
+
+check("the lower mark is room to spare, never a reason to refuse or to drop the newest line", () => {
+  const messages = [
+    { role: "system", content: words(2_000) },
+    { role: "user", content: `OLD ${words(400)}` },
+    { role: "assistant", content: `MID ${words(400)}` },
+    { role: "user", content: `NEW ${words(400)}` },
+  ];
+  // Fits only with the oldest line out; the mark would have every line out.
+  const fit = fitRequest(messages, { windowTokens: 3_600, minOutputTokens: 512, maxOutputTokens: 4_096, history: { start: 1, end: 4 }, protectFrom: 4, dropHeadroomTokens: 4_000 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.dropped, 2, "down to the newest line and no further");
+  assert.match(fit.messages.at(-1).content, /^NEW /, "which is whole");
+  assert.equal(fit.clipped, 0);
+  // A carried cut larger than the transcript still leaves its newest line.
+  const over = fitRequest(messages, { windowTokens: 8_000, minOutputTokens: 512, maxOutputTokens: 4_096, history: { start: 1, end: 4 }, protectFrom: 4, alreadyDropped: 9 });
+  assert.equal(over.dropped, 2);
+  assert.match(over.messages.at(-1).content, /^NEW /);
+});
+
 console.log(`request-fit: ${passed} tests passed`);

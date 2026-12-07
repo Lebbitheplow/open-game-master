@@ -50,8 +50,9 @@ export type DmCallOptions = ChatRequestOptions & {
   // The least room the reply must keep; the call is refused under it.
   minOutputTokens?: number;
   // How the request may be fitted (src/lib/dm/request-fit.ts FitOptions):
-  // the transcript lines inside it, and where the call's own work begins.
-  fit?: { history?: { start: number; end: number }; protectFrom?: number };
+  // the transcript lines inside it, where the call's own work begins, the
+  // lines the turn's earlier calls left out, and the room a new drop leaves.
+  fit?: { history?: { start: number; end: number }; protectFrom?: number; dropped?: number; headroomTokens?: number };
   // Upkeep that waits while a table's turn is calling the same backend.
   background?: boolean;
 };
@@ -301,6 +302,8 @@ async function attempt(
       maxOutputTokens: options.maxOutputTokens ?? Number.MAX_SAFE_INTEGER,
       history: options.fit?.history,
       protectFrom: options.fit?.protectFrom,
+      alreadyDropped: options.fit?.dropped,
+      dropHeadroomTokens: options.fit?.headroomTokens,
       calibration,
     });
     if (!fit.ok && route.windowAssumed) {
@@ -501,6 +504,8 @@ export function fitsStoryWindow(settings: StorySettings, messages: ChatMessage[]
     maxOutputTokens: options.maxOutputTokens ?? Number.MAX_SAFE_INTEGER,
     history: options.fit?.history,
     protectFrom: options.fit?.protectFrom,
+    alreadyDropped: options.fit?.dropped,
+    dropHeadroomTokens: options.fit?.headroomTokens,
     calibration: calibrationFor(route.key),
   }).ok;
 }
