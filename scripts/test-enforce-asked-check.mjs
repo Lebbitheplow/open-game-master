@@ -22,7 +22,7 @@ import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 const { test, finish } = suite("test-enforce-asked-check");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
-const { asksForDice, askedCheckPrompt, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
+const { asksForDice, askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } = await import("../src/lib/dm/asked-check-logic.ts");
 
 const wren = world.addHero({ name: "Wren", class: "ranger", level: 3, abilities: { wis: 14, dex: 14 } });
 
@@ -117,6 +117,15 @@ await test("A check's tool the turn called answers the ask, even refused, and so
     assert.deepEqual(checksAskedUnrolled(asked, ["move_party", tool], 0), [], tool);
   }
   assert.deepEqual(checksAskedUnrolled(asked, ["move_party"], 1), []);
+});
+
+await test("With no call left for the model to roll it in, the server rolls an asked check itself only where the line names exactly one skill (audit 2026-12-06 A6).", () => {
+  const ask = (quote) => ({ characterId: "c1", name: "Wren", quote });
+  assert.deepEqual(askedCheckRolls([ask("Can I make a Perception check on the alley?")]), [{ characterId: "c1", skill: "perception" }]);
+  assert.deepEqual(askedCheckRolls([ask("Je peux faire un jet de Discrétion ?")]), [{ characterId: "c1", skill: "stealth" }]);
+  assert.deepEqual(askedCheckRolls([ask("Can I roll for it?")]), [], "no skill named: the GM's to read");
+  assert.deepEqual(askedCheckRolls([ask("Can I make a Dex save?")]), []);
+  assert.deepEqual(askedCheckRolls([ask("Stealth or Acrobatics check, whichever fits?")]), [], "two skills named");
 });
 
 // ---- what asks for dice ----

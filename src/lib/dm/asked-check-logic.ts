@@ -122,6 +122,18 @@ export function checksAskedUnrolled(
   });
 }
 
+// The rolls the server makes itself for checks asked and still unrolled, when
+// no call with tools is left for the model to make them in (audit 2026-12-06
+// A6): one for each ask whose line names exactly one skill. An ask that names
+// none ("Can I roll for it?") or several is the GM's to read, and rolls
+// nothing here.
+export function askedCheckRolls(asked: readonly AskedCheck[]): { characterId: string; skill: string }[] {
+  return asked.flatMap((entry) => {
+    const named = [...skillsNamed(entry.quote)];
+    return named.length === 1 ? [{ characterId: entry.characterId, skill: named[0] }] : [];
+  });
+}
+
 // Sent once a turn when the reply told a check a player asked for with no
 // roll. It leaves the ruling to the model: a check whose outcome is certain
 // is narrated, as a table's GM would say so.
