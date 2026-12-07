@@ -24,7 +24,7 @@
 // the calls and the texts out. src/lib/dm/item-claims.ts is its database
 // half.
 
-import { stems } from "../language/language.ts";
+import { stemmerWords, stems, stopWordsFor } from "../language/language.ts";
 import { containsPhrase, textKey, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove } from "../srd/currency.ts";
@@ -285,6 +285,32 @@ export function wordsName(said: string, line: string, language: TableLanguage): 
   const wanted = stems(baseName(line), language);
   const theirs = new Set(stems(said, language));
   return wanted.length > 0 && wanted.every((stem) => theirs.has(stem));
+}
+
+// What is used up by drinking, reading or eating it, by what the item is
+// (src/lib/srd/item-tags.ts): the things a player names by their kind alone.
+const USED_UP_TAGS = ["potion", "healing_potion", "scroll", "food"] as const;
+
+export function isUsedUp(item: TaggedItem): boolean {
+  return USED_UP_TAGS.some((tag) => hasItemTag(item, tag));
+}
+
+// Whether a player's words hold the head word of the line's name, by stem:
+// "my potion" and "a health potion" for a Potion of Healing, "the scroll" for
+// a Spell Scroll. The head is the word before the name's first joining word
+// ("of", "de": the table language's stop list), else its last word. Asked
+// only of what is used up (isUsedUp), to open the read in a fight
+// (item-claims.ts itemsReadable): wordsName wanted every word of the name, so
+// "I drink my potion" was never read and the potion told as drunk stayed in
+// the pack (audit of 2026-12-06, A9). What the engine may then carry out by
+// itself is still held to the whole name or the reader's own reading
+// (engineItemCall).
+export function wordsNameHead(said: string, line: string, language: TableLanguage): boolean {
+  const stop = stopWordsFor(language);
+  const name = stemmerWords(baseName(line));
+  const joint = name.findIndex((word, at) => at > 0 && stop.has(word));
+  const [head] = stems(name[joint > 0 ? joint - 1 : name.length - 1] ?? "", language);
+  return head !== undefined && stems(said, language).includes(head);
 }
 
 // The call that carries out a claim the engine may settle itself, or null

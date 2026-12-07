@@ -409,6 +409,54 @@ await test("In a fight the exchange is read only when a player's own words name 
   await kit.endFight();
 });
 
+// Audit of 2026-12-06, A9: in a fight the read ran only when the player's
+// words held every stem of the line's name, so "I drink my potion" beside a
+// Potion of Healing was never read, and the potion told as drunk stayed in
+// the pack.
+await test("In a fight a potion, a scroll or food is read on the head word of its name alone, and in the table's own name for it; a weapon or a rope still needs its whole name.", async () => {
+  for (const said of ["I drink my potion.", "I quaff the potion and keep fighting.", "I drink a health potion.", "I drink my healing potion."]) {
+    assert.equal(logic.wordsNameHead(said, "Potion of Healing", "english"), true, said);
+  }
+  assert.equal(logic.wordsNameHead("I read the scroll at the ogre.", "Spell Scroll (Identify)", "english"), true);
+  assert.equal(logic.wordsNameHead("I cast a spell at the ogre.", "Spell Scroll (Identify)", "english"), false, "the kind is the head word, not the word before it");
+  assert.equal(logic.wordsNameHead("I wolf down a ration.", "Rations (1 day)", "english"), true);
+  assert.equal(logic.wordsNameHead("Je bois ma potion.", "Potion de guérison", "french"), true);
+  assert.equal(logic.wordsNameHead("I heal myself.", "Potion of Healing", "english"), false);
+  assert.equal(logic.isUsedUp({ name: "Potion of Healing" }) && logic.isUsedUp({ name: "Spell Scroll" }) && logic.isUsedUp({ name: "Rations (1 day)" }), true);
+  assert.equal(logic.isUsedUp({ name: "Rope, hempen (50 feet)" }) || logic.isUsedUp({ name: "Longsword" }), false);
+
+  fresh();
+  await import("../src/lib/i18n/fr-catalog.ts");
+  const { itemsReadable } = await import("../src/lib/dm/item-claims.ts");
+  world.patch(jason.id, { currentHp: 12, equipment: [...world.sheet(jason.id).equipment, { name: "Potion of Healing", qty: 2 }, { name: "Rope, hempen (50 feet)", qty: 1 }] });
+  const kit = await combatKit(world);
+  await kit.fight(1);
+  const [goblin] = world.enemies();
+  kit.setEnemy(goblin.id, { maxHp: 200, currentHp: 200 });
+  kit.place(jason.id, 2, 2);
+  kit.place(goblin.id, 6, 2);
+  kit.giveTurn(jason.id);
+  const opens = (text, tableLanguage = "english") => {
+    const campaign = world.campaign();
+    return itemsReadable({ ...campaign, gameSettings: { ...campaign.gameSettings, tableLanguage } }, [world.sheet(jason.id)], [{ characterId: jason.id, name: "Jason", text }]);
+  };
+  assert.equal(opens("I grab the rope and hold on."), false, "a rope is no consumable: its whole name, as before");
+  assert.equal(opens("I swing my sword at it."), false);
+  assert.equal(opens("I drink my potion."), true);
+  assert.equal(opens("Je bois ma potion de guérison.", "french"), true, "the catalog's own name for the line");
+  assert.equal(opens("Je bois ma potion.", "french"), true);
+  assert.equal(opens("J'attaque le gobelin.", "french"), false);
+  // The whole turn: read, and drunk through use_item.
+  const drunk = { kind: "item", who: jason.id, change: "uses", item: "Potion of Healing", said: true, quote: "tips the red draught back" };
+  model.script([reply({ text: `Jason thumbs the stopper loose and tips the red draught back, and the cut along his ribs knits shut as the goblin circles.${LONG}` })]);
+  model.items([[drunk], [drunk]]);
+  await model.turn(world, "I drink my potion.", jason.id, jason.userId);
+  assert.ok(model.itemRequests.length >= 1, "the exchange was read");
+  assert.equal(pack("Potion of Healing"), 1, "one potion drunk");
+  assert.ok(world.sheet(jason.id).currentHp > 12, `healed (${world.sheet(jason.id).currentHp})`);
+  await kit.endFight();
+});
+
 await test("A connected agent program's narration is read the same way and told what it moved, never done for it.", async () => {
   fresh();
   const { readAgentNarration } = await import("../src/lib/dm/agent-turn.ts");
