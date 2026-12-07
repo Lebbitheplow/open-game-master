@@ -24,7 +24,7 @@ import {
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
 import { hasQuotedLine, type Speaker } from "@/lib/dm/speech";
-import { textKey } from "@/lib/language/text-logic";
+import { soundsLikeCombatResult, textKey } from "@/lib/language/text-logic";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { bondRefs, exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -542,6 +542,20 @@ export async function readReply(
     },
     ...(kinds.includes("bond") ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
   });
+  // The wide read can miss an otherwise explicit hit in a busy exchange.
+  // Give the same reader a narrow second pass only for possible combat
+  // claimed hits with no recorded success and no hit/miss in the first pass.
+  if (state.inEncounter && kinds.includes("hit") && ![...outcomes.attacks.values()].some((attack) => attack.anyHit)
+      && !claims.some((claim) => claim.kind === "hit" || claim.kind === "miss")) {
+    const sentences = text.split(/(?<=[.!?])\s+/u);
+    const index = sentences.findIndex((sentence) => soundsLikeCombatResult(sentence, campaign.gameSettings.tableLanguage));
+    if (index >= 0) {
+      // Keep the preceding sentence so references like "it" still have a target.
+      const passage = sentences.slice(Math.max(0, index - 1), index + 1).join(" ");
+      const blow = await readClaims(campaign, { label: `turn ${turn.id}`, text: passage, kinds: ["hit", "miss"], outcomes, sheets });
+      claims.push(...blow);
+    }
+  }
   return { kinds, claims, outcomes, ...(unread ? { unread: true } : {}) };
 }
 

@@ -4098,6 +4098,9 @@
         1,
         "placeholder variable interpolation in passthrough fallback in paperdoll-logic.ts"
       ]
-    ]
+    ],
+    "lib/language/text-logic.ts#str-eq": [["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#re-word": [["human",6,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#str-split-list": [["human",2,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]]
   }
 }

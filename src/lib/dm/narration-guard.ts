@@ -1,3 +1,4 @@
+import { withLanguage } from "@/lib/dm/table-language-logic";
 import { noteTurnCall, turnCallOptions } from "@/lib/dm/turn-fit";
 import { buildLinePrompt } from "@/lib/dm/safety-logic";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
@@ -287,9 +288,12 @@ export async function enforceEngineBoundary(
       { role: "assistant", content: narration },
       {
         role: "user",
-        content: [contradictions.length ? buildCorrectionPrompt(contradictions) : "", crossed.length ? buildLinePrompt(crossed) : ""]
-          .filter(Boolean)
-          .join("\n\n"),
+        content: withLanguage(
+          [contradictions.length ? buildCorrectionPrompt(contradictions) : "", crossed.length ? buildLinePrompt(crossed) : ""]
+            .filter(Boolean)
+            .join("\n\n"),
+          campaign.gameSettings.tableLanguage,
+        ),
       },
     ],
     // toolChoice "none": this call exists to rewrite prose, and a tool call
