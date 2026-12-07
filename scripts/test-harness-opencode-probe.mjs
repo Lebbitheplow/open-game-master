@@ -78,7 +78,7 @@ await test("opencode 1.x is installed but unsupported, with its version and the 
     "plain `opencode upgrade` keeps 1.19 on 1.x",
   );
   assert.deepEqual(logged(), ["version"], "nothing but --version ran");
-  assert.equal(opencodeAdapter.installHintWindows, "npm install -g @opencode/cli", "npm's opencode-ai is 1.x");
+  assert.equal(opencodeAdapter.installHintWindows, "npm install -g --allow-scripts=@opencode/cli @opencode/cli", "npm's opencode-ai is 1.x");
   assert.deepEqual(opencodeAdapter.binaryNames, ["opencode2", "opencode"], "opencode2 is 2.x wherever it is");
 });
 
