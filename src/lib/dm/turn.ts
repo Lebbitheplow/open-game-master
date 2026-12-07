@@ -2635,7 +2635,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // obeyed and spends the call (audit 2026-12-06 A6).
     const toolsLeft = turn.callIndex < MAX_MODEL_CALLS - 1;
     // The checks the players asked for by name that nothing this turn has
-    // rolled (issue 1219), counting the calls this reply sends.
+    // rolled (issue 1219), counting the calls this reply sends that have not
+    // run yet (`sent`). A check's call the engine sent back as a mistake
+    // answers no ask (asked-check-logic.ts).
     const askedUnrolled = (sent: readonly string[]) =>
       checksAskedUnrolled(
         sheets
@@ -2645,10 +2647,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
             name: sheet.name,
             lines: linesOf(context, turn, sheet.id).filter((line) => !line.intent?.card).map((line) => line.content),
           })),
-        [
-          ...turn.conversation.flatMap((message) => (Array.isArray(message.tool_calls) ? (message.tool_calls as Array<{ function?: { name?: string } }>).map((call) => call.function?.name ?? "") : [])),
-          ...sent,
-        ],
+        [...turnCalls(turn.conversation, []), ...sent.map((name) => ({ name, result: null }))],
         turn.rollIds.length,
       );
     // On the last reply whose calls still run, a check asked for that is
@@ -3101,7 +3100,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // answered it, with the dice or the engine's refusal; a character the AI
     // plays asks nothing of it. Sent back only while a call is left to roll
     // it in.
-    const checksUnrolled = () => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(toolCalls.map((toolCall) => toolCall.name)) : []);
+    const checksUnrolled = (sent: readonly string[]) => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(sent) : []);
 
     if (!needsFollowUp) {
       saveDmTurn(turn);
@@ -3291,7 +3290,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // made: the reply told what the wolf noticed and moved the party on,
       // with no dice (issue 1219). Held back, and the model is sent once to
       // roll it and narrate from the result.
-      const checksOwed = checksUnrolled();
+      const checksOwed = checksUnrolled(toolCalls.map((toolCall) => toolCall.name));
       if (checksOwed.length) {
         askedCheckNudged = true;
         holdBack();
@@ -3611,7 +3610,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // rides still has tools to roll it with (checksUnrolled; the deed was
     // read for only then, readReply attempts).
     const deedOwed = getActiveEncounter(campaignId) ? null : deedUnrolled();
-    const asksOwed = deedOwed ? [] : checksUnrolled();
+    // This reply's calls are in the conversation by now, each with its answer.
+    const asksOwed = deedOwed ? [] : checksUnrolled([]);
     if (deedOwed || asksOwed.length) {
       if (deedOwed) {
         attemptNudged = true;

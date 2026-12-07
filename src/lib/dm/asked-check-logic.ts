@@ -100,20 +100,27 @@ export function asksForCheck(text: string, skill?: string): boolean {
 }
 
 // The tools whose call rolls or settles a check: once the turn made one, the
-// model answered the ask, with the dice or with the engine's refusal.
+// model answered the ask, with the dice or with the engine's ruling against
+// it (`refused`: a question that asks for no deed, a character who cannot
+// act). A call the engine sent back as a mistake (`retry`: a skill it could
+// not read) rolled nothing and ruled nothing: the model told the check in
+// prose after one, and the mistaken call counted as the check made (audit
+// 2026-12-06 A10).
 export const CHECK_TOOLS: ReadonlySet<string> = new Set(["request_roll", "group_check", "check_notice", "social_check", "scene_check", "take_action", "npc_reaction"]);
 
 export type AskedCheck = { characterId: string; name: string; quote: string };
 
 // The checks the players asked for that nothing this turn rolled: none when
-// the turn rolled any die or called a check's tool. `asked`: each player's
-// character with their own lines since the GM last spoke.
+// the turn rolled any die, or called a check's tool that the engine ran or
+// ruled against. `asked`: each player's character with their own lines since
+// the GM last spoke. `calls`: the turn's calls with the engine's answers,
+// null for a call of the reply being read, which has not run yet.
 export function checksAskedUnrolled(
   asked: readonly { characterId: string; name: string; lines: readonly string[] }[],
-  calledTools: readonly string[],
+  calls: readonly { name: string; result: Record<string, unknown> | null }[],
   rolled: number,
 ): AskedCheck[] {
-  if (rolled > 0 || calledTools.some((name) => CHECK_TOOLS.has(name))) {
+  if (rolled > 0 || calls.some((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true)) {
     return [];
   }
   return asked.flatMap((entry) => {
