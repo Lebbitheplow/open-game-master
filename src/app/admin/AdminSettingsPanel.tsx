@@ -4,6 +4,7 @@ import { Check, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { shellHost } from "@/lib/shell-host";
+import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
 import { PageSkeleton } from "@/components/PageSkeleton";
@@ -278,6 +279,9 @@ export function AdminSettingsPanel() {
         setError(data?.error || t("Could not save. Try again."));
         return;
       }
+      // The speech backend may be another one now: the voice pickers ask
+      // for its voices again instead of offering the old backend's.
+      forgetTtsVoices();
       setConfig(data.config);
       setSavedConfig(data.config);
       setEmbedding(data.embedding ?? null);

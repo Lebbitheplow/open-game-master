@@ -4,6 +4,7 @@ import { Loader2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Wizard, type WizardStep } from "@/components/ui/Wizard";
 import { GoldTitle } from "@/components/ui/GoldTitle";
+import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { navigateTo } from "@/lib/navigation";
 import type { EnvDefaults, MaskedConfig } from "@/app/admin/AdminSettingsFields";
 import { draftFromConfig, draftStoryIsOpenAi, draftWithScan, picturesBlocker as picturesStepBlocker, type Draft } from "@/app/setup/draft";
@@ -151,6 +152,8 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
       return false;
     }
     if (data?.config) setConfig(data.config as MaskedConfig);
+    // A step may have changed the speech backend, whose voices the pickers hold.
+    forgetTtsVoices();
     return true;
   }
 

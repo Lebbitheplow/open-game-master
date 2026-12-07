@@ -4,50 +4,23 @@ import { useEffect, useState } from "react";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { NARRATOR_DEFAULTS, TTS_VOICES, voicesFirstIn } from "@/lib/tts-voices";
+import { NARRATOR_DEFAULTS, voicesFirstIn } from "@/lib/tts-voices";
+import { SHIPPED_VOICES, heldTtsVoices, loadTtsVoices, type VoiceList } from "@/lib/tts-voice-list";
 import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "@/lib/schemas/game-settings-options";
 
 // The narrator voice pickers (campaign settings, the campaign creator, the
 // cast editor) offer what this server's speech backend really has, asked of
-// it once per page (issue 89), and always let a voice be typed: many speech
-// servers take blends ("af_heart(30)+af_bella(70)") and described voices that
-// no list could hold. Until the server answers, and on a server older than
-// the endpoint, the list is the shipped Kokoro one, as it always was.
-
-type Voice = { id: string; label: string };
-type VoiceList = { voices: Voice[]; provider: string; defaultVoice: string };
-
-const SHIPPED: VoiceList = {
-  voices: TTS_VOICES.map((voice) => ({ id: voice.id, label: voice.label })),
-  provider: "kokoro",
-  defaultVoice: "af_heart",
-};
-
-let cached: VoiceList | null = null;
-let inflight: Promise<VoiceList> | null = null;
-
-function loadVoices(): Promise<VoiceList> {
-  if (cached) {
-    return Promise.resolve(cached);
-  }
-  inflight ??= fetch("/api/tts/voices", { cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data: Partial<VoiceList> | null) => {
-      cached = data && Array.isArray(data.voices) ? { ...SHIPPED, ...data, voices: data.voices } : SHIPPED;
-      return cached;
-    })
-    .catch(() => SHIPPED)
-    .finally(() => {
-      inflight = null;
-    });
-  return inflight;
-}
+// it once per page and host (src/lib/tts-voice-list.ts), and always let a
+// voice be typed: many speech servers take blends
+// ("af_heart(30)+af_bella(70)") and described voices that no list could
+// hold. Until the server answers, and on a server older than the endpoint,
+// the list is the shipped Kokoro one, as it always was.
 
 export function useTtsVoices(): VoiceList {
-  const [list, setList] = useState<VoiceList>(cached ?? SHIPPED);
+  const [list, setList] = useState<VoiceList>(() => heldTtsVoices() ?? SHIPPED_VOICES);
   useEffect(() => {
     let live = true;
-    void loadVoices().then((next) => {
+    void loadTtsVoices().then((next) => {
       if (live) {
         setList(next);
       }
