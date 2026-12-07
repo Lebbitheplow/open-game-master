@@ -180,5 +180,58 @@ await test("Rain left playing under a clear sky is let go at the next place, and
   assert.ok(unset.ok, unset.error);
 });
 
+// Audit 2026-12-06, E9. With the world simulation on, a new place sent with
+// no layout got its people before the model narrated it, whatever the place
+// was: a goblin warren sent as a dungeon was given six townsfolk and two
+// shops, who then led the roster as "here". The place's kind now decides.
+await test("A new place of a wild or underground kind is not peopled as a town; a village is, and so is a place with no kind, as before.", async () => {
+  const { listNpcs } = await import("../src/lib/db/npcs.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const people = (place) => listNpcs(world.campaignId).filter((npc) => npc.location === place).length;
+  const shops = (place) => getDatabase().prepare("SELECT COUNT(*) AS n FROM shops WHERE campaign_id = ? AND location_name = ?").get(world.campaignId, place).n;
+  assert.equal(world.campaign().gameSettings.worldSimulation, true, "the world simulation is not on by default");
+
+  const warren = await world.invoke("move_party", { name: "Goblin Warren", scene: "dungeon" });
+  assert.ok(warren.ok, warren.error);
+  assert.equal(getCurrentLocation(world.campaignId)?.ambience?.bed, "dungeon");
+  assert.deepEqual([people("Goblin Warren"), shops("Goblin Warren")], [0, 0], "a dungeon was peopled as a settlement");
+  assert.doesNotMatch(JSON.stringify(warren.result), /peopled/);
+
+  const road = await world.invoke("move_party", { name: "The Old Forest Road", scene: "forest" });
+  assert.ok(road.ok, road.error);
+  assert.deepEqual([people("The Old Forest Road"), shops("The Old Forest Road")], [0, 0], "a forest was peopled as a settlement");
+
+  const village = await world.invoke("move_party", { name: "Millbrook", scene: "town" });
+  assert.ok(village.ok, village.error);
+  assert.ok(people("Millbrook") > 0 && shops("Millbrook") > 0, "a village was left empty");
+  assert.match(JSON.stringify(village.result), /peopled Millbrook/);
+
+  const bare = await world.invoke("move_party", { name: "Harrow's Rest" });
+  assert.ok(bare.ok, bare.error);
+  assert.ok(people("Harrow's Rest") > 0, "a place with no kind is no longer peopled");
+
+  // A kind off the list is no kind: the place is peopled as one without.
+  const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const odd = handleLocationCall(getCampaignById(world.campaignId), "move_party", JSON.stringify({ name: "Stonebridge", scene: "village" }), false);
+  assert.equal(odd.error, undefined, String(odd.error));
+  assert.ok(people("Stonebridge") > 0, "a place whose kind was off the list is no longer peopled");
+});
+
+await test("Every kind that rules a settlement out is one of the game's kinds of place, and the kinds a settlement may have are the rest.", async () => {
+  const { sceneIds } = await import("../src/lib/ambience/catalog.ts");
+  const { UNSETTLED_SCENES, sceneHoldsSettlement } = await import("../src/lib/overworld/settlement.ts");
+  const kinds = sceneIds();
+  assert.deepEqual(UNSETTLED_SCENES.filter((id) => !kinds.includes(id)), [], "a kind listed as wild or underground is no longer a kind of place");
+  assert.deepEqual(
+    kinds.filter((id) => sceneHoldsSettlement(id)).sort(),
+    ["arcane", "city", "crowd", "forge", "keep", "library", "market", "tavern", "temple", "town"],
+    "a new kind of place has to be put on one side: wild or underground (UNSETTLED_SCENES), or somewhere a settlement may stand",
+  );
+  for (const none of [null, undefined, ""]) {
+    assert.equal(sceneHoldsSettlement(none), true, "a place with no kind keeps what it had");
+  }
+});
+
 world.close();
 finish();
