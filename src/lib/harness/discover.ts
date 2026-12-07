@@ -6,7 +6,7 @@
 // folders the installers actually use.
 
 import { spawn } from "node:child_process";
-import { accessSync, constants, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { accessSync, closeSync, constants, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { hostPlatform, onWindows } from "../host-platform.ts";
@@ -214,25 +214,76 @@ export function hostAvailability(deviceWorldOnPhone = false): HarnessAvailabilit
   return "ok";
 }
 
-// A .cmd shim on Windows cannot be started without a shell, and a shell would
-// re-parse every argument. npm's shims name the real script on their last
-// line; running that script with node skips the shell entirely.
+// What an npm .cmd shim runs: a script for node, or a program of its own.
+// Pure apart from the two file checks it is handed, and written with Windows
+// paths wherever it runs, so scripts/test-harness-logic.mjs can feed it real
+// shims on the Linux CI too.
+export function npmShimTarget(
+  text: string,
+  shimDir: string,
+  files: { exists: (file: string) => boolean; firstLine: (file: string) => string },
+): { script: string } | { exe: string } | null {
+  const inDir = (relative: string) => path.win32.resolve(shimDir, relative.replace(/^\\/, ""));
+  const js = /"%(?:~dp0|dp0%)\\?([^"%]+\.(?:js|cjs|mjs))"/i.exec(text) ?? /"([^"]+\.(?:js|cjs|mjs))"/i.exec(text);
+  if (js) {
+    const script = inDir(js[1]);
+    if (files.exists(script)) {
+      return { script };
+    }
+  }
+  // A node script without an extension: Grok Build's npm package points its
+  // shim at bin\grok, which starts "#!/usr/bin/env node". Read for the
+  // shebang, because the same shim also names "%dp0%\node.exe" and others
+  // name programs of their own.
+  for (const named of text.matchAll(/"%(?:~dp0|dp0%)\\?([^"%]+)"/gi)) {
+    if (path.win32.extname(named[1])) {
+      continue;
+    }
+    const script = inDir(named[1]);
+    if (files.exists(script) && /^#!.*\bnode\b/.test(files.firstLine(script))) {
+      return { script };
+    }
+  }
+  // A program of its own, never the node.exe an npm shim looks for beside
+  // itself: that would run node with the program's arguments.
+  for (const named of text.matchAll(/"%(?:~dp0|dp0%)\\?([^"%]+\.exe)"/gi)) {
+    const exe = inDir(named[1]);
+    if (!/^node\.exe$/i.test(path.win32.basename(exe)) && files.exists(exe)) {
+      return { exe };
+    }
+  }
+  return null;
+}
+
+function firstLineOf(file: string): string {
+  const fd = openSync(file, "r");
+  try {
+    const head = Buffer.alloc(200);
+    const read = readSync(fd, head, 0, head.length, 0);
+    return head.subarray(0, read).toString("utf8").split(/\r?\n/)[0];
+  } finally {
+    closeSync(fd);
+  }
+}
+
+// A .cmd shim on Windows cannot be started without a shell (Node refuses with
+// EINVAL), and a shell would re-parse every argument. npm's shims name the
+// real script on their last line; running that script with node skips the
+// shell entirely.
 export function resolveWindowsShim(binary: string): { command: string; prefix: string[] } {
   if (!onWindows() || !/\.(cmd|bat)$/i.test(binary)) {
     return { command: binary, prefix: [] };
   }
   try {
-    const text = readFileSync(binary, "utf8");
-    const match = /"%(?:~dp0|dp0%)\\?([^"%]+\.(?:js|cjs|mjs))"/i.exec(text) ?? /"([^"]+\.(?:js|cjs|mjs))"/i.exec(text);
-    if (match) {
-      const script = path.resolve(path.dirname(binary), match[1].replace(/^\\/, ""));
-      if (existsSync(script)) {
-        return { command: process.execPath, prefix: [script] };
-      }
+    const target = npmShimTarget(readFileSync(binary, "utf8"), path.dirname(binary), {
+      exists: (file) => existsSync(file) && statSync(file).isFile(),
+      firstLine: firstLineOf,
+    });
+    if (target && "script" in target) {
+      return { command: process.execPath, prefix: [target.script] };
     }
-    const exe = /"%(?:~dp0|dp0%)\\?([^"%]+\.exe)"/i.exec(text);
-    if (exe) {
-      return { command: path.resolve(path.dirname(binary), exe[1].replace(/^\\/, "")), prefix: [] };
+    if (target) {
+      return { command: target.exe, prefix: [] };
     }
   } catch {
     // Fall through to the shim itself.

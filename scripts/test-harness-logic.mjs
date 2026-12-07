@@ -53,10 +53,10 @@ const {
   readOpencodeEvent,
   OPENCODE_BUILT_IN_ACTIONS,
 } = await import("../src/lib/harness/adapters/opencode.ts");
-const { grokAdapter, grokArgs, grokAgentProfile, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
+const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
 const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await import("../src/lib/harness/images.ts");
 const { maskAccount } = await import("../src/lib/harness/status.ts");
-const { knownInstallDirs } = await import("../src/lib/harness/discover.ts");
+const { knownInstallDirs, npmShimTarget } = await import("../src/lib/harness/discover.ts");
 const { THIS_TURN_HEADING, THIS_MOMENT_HEADING, MOMENT_INSTRUCTION } = await import("../src/lib/prompt-boundary.ts");
 const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RULES } = await import(
   "../src/lib/dm/prompt.ts"
@@ -1160,6 +1160,9 @@ test("Grok Build runs in dontAsk with an agent profile naming only ODM's tools",
   assert.ok(profile.includes('tools: ["odm__*"]'));
   assert.ok(profile.includes("SYS"));
   assert.ok(grokAgentProfile("S", true).includes('"image_gen"'));
+  // The version, not the build hash that follows it.
+  assert.equal(grokVersion("grok 1.0.60 (01a8e1c591c0)\n"), "1.0.60");
+  assert.equal(grokVersion("0.2.106"), "0.2.106");
   assert.equal(GROK_ENV.GROK_CLAUDE_MCPS_ENABLED, "0");
   assert.equal(GROK_ENV.GROK_CURSOR_MCPS_ENABLED, "0");
 });
@@ -1196,6 +1199,56 @@ test("discovery looks where the installers put programs, not only on PATH", () =
   // Codex's own Windows installer (install.ps1) puts the binary here.
   const win = knownInstallDirs("C:\\Users\\dm", "win32");
   assert.ok(win.some((entry) => entry.endsWith("Programs\\OpenAI\\Codex\\bin")), "Codex's Windows install dir");
+});
+
+// npm's cmd-shim, as it is written for a package bin; only the target differs.
+function npmShim(target) {
+  return [
+    "@ECHO off",
+    "GOTO start",
+    ":find_dp0",
+    "SET dp0=%~dp0",
+    "EXIT /b",
+    ":start",
+    "SETLOCAL",
+    "CALL :find_dp0",
+    "",
+    'IF EXIST "%dp0%\\node.exe" (',
+    '  SET "_prog=%dp0%\\node.exe"',
+    ") ELSE (",
+    '  SET "_prog=node"',
+    ")",
+    "",
+    `endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & set PATHEXT=%PATHEXT:;.JS;=;% & "%_prog%"  "%dp0%\\${target}" %*`,
+  ].join("\r\n");
+}
+
+test("an npm shim runs its script with node, with or without an extension (Grok Build read as not installed)", () => {
+  const npmDir = "C:\\Users\\dm\\AppData\\Roaming\\npm";
+  const files = (heads) => ({
+    exists: (file) => file in heads,
+    firstLine: (file) => heads[file] ?? "",
+  });
+  const codexJs = `${npmDir}\\node_modules\\@openai\\codex\\bin\\codex.js`;
+  assert.deepEqual(
+    npmShimTarget(npmShim("node_modules\\@openai\\codex\\bin\\codex.js"), npmDir, files({ [codexJs]: "#!/usr/bin/env node" })),
+    { script: codexJs },
+  );
+  const grok = `${npmDir}\\node_modules\\@xai-official\\grok\\bin\\grok`;
+  const grokShim = npmShim("node_modules\\@xai-official\\grok\\bin\\grok");
+  assert.deepEqual(npmShimTarget(grokShim, npmDir, files({ [grok]: "#!/usr/bin/env node" })), { script: grok });
+  // node.exe beside the shim is the interpreter, never the target.
+  assert.deepEqual(
+    npmShimTarget(grokShim, npmDir, files({ [`${npmDir}\\node.exe`]: "MZ", [grok]: "#!/usr/bin/env node" })),
+    { script: grok },
+  );
+  // An extensionless target that is not a node script is not run with node.
+  assert.equal(npmShimTarget(grokShim, npmDir, files({ [grok]: "#!/bin/sh" })), null);
+  assert.equal(npmShimTarget(grokShim, npmDir, files({})), null);
+  // A shim for a program of its own still runs that program.
+  const exe = `${npmDir}\\node_modules\\tool\\bin\\tool.exe`;
+  assert.deepEqual(npmShimTarget(npmShim("node_modules\\tool\\bin\\tool.exe"), npmDir, files({ [exe]: "MZ" })), { exe });
+  assert.equal(npmShimTarget(npmShim("node_modules\\tool\\bin\\tool.exe"), npmDir, files({ [`${npmDir}\\node.exe`]: "MZ" })), null);
 });
 
 removeTempDir(dir);
