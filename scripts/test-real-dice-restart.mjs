@@ -714,6 +714,24 @@ await test("At a table that waits for everyone a restart keeps the wait: the lin
   world.close();
 });
 
+await test("A line left more than a day ago is not answered at boot: the table is nobody's just now, and the next post asks for the turn as before.", async () => {
+  const { world, model, askAboutRope } = await chapelTable();
+  pauseDmQueue(world.campaignId, "held by another job");
+  await askAboutRope();
+  const ago = (hours) => new Date(Date.now() - hours * 3_600_000).toISOString();
+  getDatabase().prepare(`UPDATE dm_turns SET created_at = ? WHERE campaign_id = ?`).run(ago(27), world.campaignId);
+  getDatabase().prepare(`UPDATE campaign_messages SET created_at = ? WHERE campaign_id = ? AND content = ?`).run(ago(26), world.campaignId, ROPE);
+  await restart();
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  await settleQueue(world.campaignId);
+  assert.equal(model.served(), 1, "the boot spent a turn on a line a day old");
+  await askAboutRope();
+  await settleQueue(world.campaignId);
+  assert.ok(model.served() > 1, "the next post did not wake the GM");
+  model.close();
+  world.close();
+});
+
 await test("A table on a break when the server restarts is left on its break: the boot asks the GM for nothing.", async () => {
   const { world, model, askAboutRope } = await chapelTable();
   pauseDmQueue(world.campaignId, "held by another job");
