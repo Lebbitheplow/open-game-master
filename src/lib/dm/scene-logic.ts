@@ -11,7 +11,35 @@ export type ChunkableMessage = {
   seq: number;
   authorType: string;
   content: string;
+  // The character a player wrote the line as.
+  characterId?: string | null;
 };
+
+// Who wrote a line, for a helper call that reads a transcript: the rolling
+// summary and its fact extraction (compaction.ts), a chapter's close
+// (chapter-close.ts), the recap (recap.ts) and the scenes kept for recall
+// (below). Every line that was not the GM's used to read "Player:", the
+// server's own table notes among them, so at a table of two a summary could
+// not say who pocketed the amulet or who swore the oath, and the summary is
+// what is left once those lines leave the window (audit 2026-12-06, E10).
+// `names` is each character's name by its id (src/lib/db/sheets.ts
+// sheetNamesById); a line with no character on record stays "Player". The
+// words are the ones Ask reads its transcript under (ask.ts transcriptLines).
+type SpokenLine = { authorType: string; characterId?: string | null };
+
+export function transcriptSpeaker(message: SpokenLine, names?: ReadonlyMap<string, string>): string {
+  if (message.authorType === "dm") {
+    return "GM";
+  }
+  if (message.authorType === "system") {
+    return "Table note";
+  }
+  return (message.characterId && names?.get(message.characterId)) || "Player";
+}
+
+export function transcriptLine(message: SpokenLine & { content: string }, names?: ReadonlyMap<string, string>): string {
+  return `${transcriptSpeaker(message, names)}: ${message.content}`;
+}
 
 export type SceneChunk = {
   seqStart: number;
@@ -25,12 +53,7 @@ const TARGET_MAX = 1200;
 // rather than becoming a fragment with no context.
 const MIN_FRAGMENT = 200;
 
-function lineFor(message: ChunkableMessage): string {
-  const speaker = message.authorType === "dm" ? "GM" : "Player";
-  return `${speaker}: ${message.content}`;
-}
-
-export function chunkScenes(messages: ChunkableMessage[]): SceneChunk[] {
+export function chunkScenes(messages: ChunkableMessage[], names?: ReadonlyMap<string, string>): SceneChunk[] {
   const chunks: SceneChunk[] = [];
   let lines: string[] = [];
   let length = 0;
@@ -62,7 +85,7 @@ export function chunkScenes(messages: ChunkableMessage[]): SceneChunk[] {
       }
       continue;
     }
-    const line = lineFor(message);
+    const line = transcriptLine(message, names);
     // A single oversized message becomes its own chunk, split hard.
     if (line.length > TARGET_MAX) {
       flush();

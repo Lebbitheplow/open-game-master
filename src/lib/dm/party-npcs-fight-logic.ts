@@ -48,3 +48,13 @@ export function stateAfterFight(state: NpcState, row: { status: string; currentH
   }
   return state;
 }
+
+// What the fight left a tracked NPC who fought against the party as, for
+// their record: dead when it killed them, and otherwise as they were. A foe
+// knocked out for capture, one who fled and one who yielded are alive, and
+// what becomes of them is the story's to say (npc_state). Without this the
+// record of an NPC the party killed stayed "up", and the roster listed them
+// alive once the day the last fight's own line lasts was over.
+export function foeStateAfterFight(state: NpcState, row: { status: string }): NpcState {
+  return row.status === "dead" ? { ...state, condition: "dead" } : state;
+}

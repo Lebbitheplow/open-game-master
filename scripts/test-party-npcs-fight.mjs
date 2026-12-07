@@ -149,4 +149,53 @@ await test("some of the party go on: who travels with it stays behind, is not at
   assert.equal(getNpcByName(world.campaignId, "Teren").location, "Strada", "the whole party moving takes him along again");
 });
 
+// Audit 2026-12-06, E8. The fight's end wrote an NPC's record only for the
+// rows on the party's side, so a tracked NPC the party killed as a foe stayed
+// "hostile, at The Chapel" on the roster: the line that names who fell lasts
+// one day of world time (foe-return.ts lastFightBlock), and after it nothing
+// told the GM she was dead.
+await test("a foe's record takes only a death from the fight: one knocked out, fled or still standing is as the record had them", () => {
+  const up = { ...DEFAULT_NPC_STATE };
+  assert.equal(logic.foeStateAfterFight(up, { status: "dead" }).condition, "dead");
+  assert.equal(logic.foeStateAfterFight(up, { status: "fled" }), up);
+  assert.equal(logic.foeStateAfterFight(up, { status: "alive" }), up);
+  const held = { ...DEFAULT_NPC_STATE, custody: "captive", heldBy: "Brakk", restraint: "bound" };
+  assert.deepEqual(logic.foeStateAfterFight(held, { status: "dead" }), { ...held, condition: "dead" }, "the rest of the record stands");
+});
+
+await test("a tracked NPC killed in a fight as a foe is dead in their record, and the roster still says so days later; one who fled or was knocked out is not", async () => {
+  const { npcRosterForPrompt } = await import("../src/lib/dm/social-tools.ts");
+  for (const name of ["Sister Anne", "Brother Osric", "Warden Hale"]) {
+    upsertNpc({ campaignId: world.campaignId, name, attitude: "hostile", location: "The Chapel" });
+  }
+  const fight = await world.beginFight([
+    { monster: "cultist", name: "Sister Anne" },
+    { monster: "cultist", name: "Brother Osric" },
+    { monster: "cultist", name: "Warden Hale" },
+  ]);
+  const rows = encounters.listEnemies(fight.id);
+  const row = (name) => rows.find((entry) => entry.displayName === name);
+  for (const name of ["Sister Anne", "Brother Osric", "Warden Hale"]) {
+    assert.equal(row(name)?.npcId, getNpcByName(world.campaignId, name).id, `${name}'s row is not linked to their record`);
+    assert.notEqual(fight.sides?.[row(name).id], "party", `${name} stands with the party`);
+  }
+  encounters.patchEnemyHp(row("Sister Anne").id, 0, "dead");
+  encounters.patchEnemyHp(row("Brother Osric").id, row("Brother Osric").currentHp, "fled");
+  // Knocked out for capture: at 0 hit points and alive (knockout.ts).
+  encounters.patchEnemyHp(row("Warden Hale").id, 0, "alive");
+  encounters.patchEnemyConditions(row("Warden Hale").id, ["unconscious"], { unconscious: { source: "knocked out" } });
+  const ended = await world.invoke("end_encounter", { outcome: "victory" });
+  assert.ok(ended.ok, JSON.stringify(ended));
+  assert.equal(getNpcByName(world.campaignId, "Sister Anne").state.condition, "dead", "killed as a foe, alive on her record");
+  assert.equal(getNpcByName(world.campaignId, "Brother Osric").state.condition, "up", "a foe who fled is dead on the record");
+  assert.equal(getNpcByName(world.campaignId, "Warden Hale").state.condition, "up", "a foe knocked out for capture is dead on the record");
+  assert.doesNotMatch(JSON.stringify(ended.result.alliesFallen ?? ""), /Sister Anne/, "a foe is not told as an ally fallen");
+  // Two days on the last fight's own line is gone: the roster is what says it.
+  assert.ok((await world.invoke("pass_time", { amount: 2, unit: "days", reason: "the road north" })).ok);
+  const listed = npcRosterForPrompt(world.campaignId).find((npc) => npc.name === "Sister Anne");
+  assert.ok(listed, "the dead NPC is gone from the roster, which reads as never having been tracked");
+  assert.match(listed.state, /\bdead\b/, `her roster line: ${JSON.stringify(listed)}`);
+  assert.doesNotMatch(npcRosterForPrompt(world.campaignId).find((npc) => npc.name === "Brother Osric").state, /dead/);
+});
+
 finish();

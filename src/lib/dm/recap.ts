@@ -12,6 +12,8 @@ import { insertCampaignMessage, listMessagesInSeqRange, listRecentMessages, type
 import { campaignSeats } from "@/lib/db/campaigns";
 import { insertWhisper } from "@/lib/db/dm-whispers";
 import { listActiveFacts } from "@/lib/db/facts";
+import { sheetNamesById } from "@/lib/db/sheets";
+import { transcriptSpeaker } from "@/lib/dm/scene-logic";
 import { listQuests } from "@/lib/db/quests";
 import { recapMaterial, renderRecapMaterial, sessionTranscript } from "@/lib/dm/recap-logic";
 import { stripToolText } from "@/lib/dm/tool-text";
@@ -39,10 +41,12 @@ export type RecapSession = { number: number; fromSeq: number; toSeq: number };
 // The story's own lines: table talk and the table's notes ("Session 2
 // ends.") say nothing about where the party stands, and after a chatty
 // week between sessions they were all the recap had to read.
-function storyLines(messages: CampaignMessage[]) {
+function storyLines(campaignId: string, messages: CampaignMessage[]) {
+  // Each line under the character it was written as (scene-logic.ts).
+  const names = sheetNamesById(campaignId);
   return messages
     .filter((message) => message.authorType !== "system" && !message.content.startsWith("(ooc)"))
-    .map((message) => ({ speaker: message.authorType === "dm" ? "GM" : "Player", text: message.content }));
+    .map((message) => ({ speaker: transcriptSpeaker(message, names), text: message.content }));
 }
 
 export async function runResumeRecap(campaignId: string, session?: RecapSession) {
@@ -61,13 +65,13 @@ export async function runResumeRecap(campaignId: string, session?: RecapSession)
     .filter((chapter) => chapter.status === "closed")
     .at(-1);
   const location = getCurrentLocation(campaignId);
-  const played = session ? storyLines(listMessagesInSeqRange(campaignId, session.fromSeq, session.toSeq)) : [];
+  const played = session ? storyLines(campaignId, listMessagesInSeqRange(campaignId, session.fromSeq, session.toSeq)) : [];
   // A session with no story in it (ended right after it began) is recapped
   // from the latest lines, as a long silence is.
   const lastSession = played.length ? sessionTranscript(played) : "";
   const recent = lastSession
     ? ""
-    : storyLines(listRecentMessages(campaignId, 60))
+    : storyLines(campaignId, listRecentMessages(campaignId, 60))
         .slice(-12)
         .map((line) => `${line.speaker}: ${line.text}`)
         .join("\n")
