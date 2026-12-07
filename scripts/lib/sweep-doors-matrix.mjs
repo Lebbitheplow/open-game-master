@@ -32,7 +32,7 @@ export async function runMatrix({ api, db, rows, states, doors, stageFor, actorO
     const actorId = actorOf(row, stage.t);
     await state?.apply(stage.t, actorId, row);
     await row.trigger?.(stage.t);
-    return door.prepare ? door.prepare(stage.t, actorId) : null;
+    return door.prepare ? door.prepare(stage.t, actorId, row) : null;
   }
 
   for (const row of rows) {

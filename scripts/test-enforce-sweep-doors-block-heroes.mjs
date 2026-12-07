@@ -106,7 +106,7 @@ const callers = [
   { id: "console", prepare: (t, actorId) => t.world.say("player", "I do it now.", t.world.sheet(actorId)), call: (t, name, args) => t.doors.console(name, args) },
   {
     id: "ai",
-    prepare: (t, actorId) => t.world.say("player", "I do it now.", t.world.sheet(actorId)),
+    prepare: (t, actorId, row) => t.world.say("player", row.tool === "end_turn" ? "I end my turn." : "I do it now.", t.world.sheet(actorId)),
     call: (t, name, args) => t.doors.ai(name, args),
   },
 ];

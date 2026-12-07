@@ -1164,7 +1164,7 @@ await test("A reaction to the goblins before Mira, answered after the AI's reply
   await passOrder(table, [g1, g2], []);
   const turn = createDmTurn(world.campaignId, [], "ai");
   const ai = { kind: "ai", turnId: turn.id };
-  world.say("player", "Poppy is done.", world.sheet(poppy.id));
+  world.say("player", "I end my turn.", world.sheet(poppy.id));
   const ended = await invokeEngine(world.campaign(), ai, { name: "end_turn", args: { characterId: poppy.id } });
   assert.equal(ended.ok, true, ended.error);
   // 10 + 4 hits for 3 + 2; 16 + 4 = 20 hits even the shielded 17, for 4 + 2.

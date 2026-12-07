@@ -1,3 +1,4 @@
+import { germanTurnDecision } from "@/lib/dm/player-word-logic";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
@@ -214,6 +215,10 @@ export async function readTurnEndInWords(
     return false;
   }
   const english = campaign.gameSettings.tableLanguage === "english";
+  if (campaign.gameSettings.tableLanguage === "german") {
+    const decision = germanTurnDecision(text);
+    if (decision !== null) return decision;
+  }
   if (english) {
     if (englishEndsTurn(text)) {
       return true;

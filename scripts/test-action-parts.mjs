@@ -154,7 +154,7 @@ for (const scenario of FULLEST) {
   await test(`Fits the turn: ${scenario.label}, one call per reply, every part resolved and the turn ended`, async () => {
     scenario.setup?.();
     const enemies = await stage(scenario.whose, scenario.count);
-    const ran = await agentTurn(scenario.whose, scenario.line, [scenario.declare(enemies), ["end_turn", { characterId: scenario.whose.id }]]);
+    const ran = await agentTurn(scenario.whose, scenario.line + " I end my turn.", [scenario.declare(enemies), ["end_turn", { characterId: scenario.whose.id }]]);
     const [attack, ended] = ran;
     assert.ok(Array.isArray(attack.result.attacks), `the call answered ${JSON.stringify(attack.result).slice(0, 300)}`);
     assert.equal(attack.result.attacks.length, scenario.parts);
@@ -170,7 +170,7 @@ await test("Fits the turn: Volley against every creature within 10 feet of a poi
   withFeature(archer, "Multiattack: Volley");
   const enemies = await stage(archer, 3);
   kit.place(archer.id, 5, 14);
-  const ran = await agentTurn(archer, "Lio looses a Volley into the pack.", [
+  const ran = await agentTurn(archer, "Lio looses a Volley into the pack. I end my turn.", [
     ["pc_attack", { characterId: archer.id, attacks: enemies.map((foe) => part(foe, { weapon: "Longbow", feature: "Volley" })) }],
     ["end_turn", { characterId: archer.id }],
   ]);
@@ -181,7 +181,7 @@ await test("Fits the turn: Volley against every creature within 10 feet of a poi
 
 await test("Fits the turn: Magic Missile from a 9th-level slot, eleven darts over three creatures, one call and one slot", async () => {
   const enemies = await stage(wizard, 3);
-  const ran = await agentTurn(wizard, "Iris splits eleven darts across the three.", [
+  const ran = await agentTurn(wizard, "Iris splits eleven darts across the three. I end my turn.", [
     ["cast_at_enemy", { characterId: wizard.id, spell: "Magic Missile", level: 9, targets: [{ targetEnemyId: enemies[0].id, darts: 4 }, { targetEnemyId: enemies[1].id, darts: 4 }, { targetEnemyId: enemies[2].id, darts: 3 }] }],
     ["end_turn", { characterId: wizard.id }],
   ]);
@@ -572,7 +572,7 @@ await test("Physical dice: the parts park one at a time, in order, and the resum
   const parts = [part(enemies[0]), part(enemies[0]), part(enemies[0], { feature: "Flurry of Blows" }), part(enemies[0], { feature: "Flurry of Blows" })];
   const attack = call("pc_attack", { characterId: monk.id, attacks: parts });
   model.script([reply({ calls: [attack] }), reply({ calls: [call("end_turn", { characterId: monk.id })] }), reply({ text: "Fists and staff." })]);
-  await model.turn(world, "Kara strikes twice, then Flurry.", monk.id, monk.userId);
+  await model.turn(world, "Kara strikes twice, then Flurry. I end my turn.", monk.id, monk.userId);
   const turnId = getLatestDmTurnId(world.campaignId);
   const submit = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
   world.signIn({ id: monk.userId });
@@ -771,7 +771,7 @@ await test("Fits the turn: Mass Healing Word over six allies, one heal call and 
   });
   const slot = () => world.sheet(cleric.id).spellcasting.slots[3].used;
   const before = slot();
-  const ran = await agentTurn(cleric, "Odo calls out a Mass Healing Word over the whole party.", [
+  const ran = await agentTurn(cleric, "Odo calls out a Mass Healing Word over the whole party. I end my turn.", [
     ["heal", { casterId: cleric.id, spell: "Mass Healing Word", targets: allies.map((hero) => ({ characterId: hero.id })) }],
     ["end_turn", { characterId: cleric.id }],
   ]);

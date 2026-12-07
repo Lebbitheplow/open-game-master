@@ -119,6 +119,7 @@ import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
 import { characterCallUnasked, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
+import { germanTurnDecision } from "@/lib/dm/player-word-logic";
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
 import {
   applyExtraEncounterCall,
@@ -1280,6 +1281,11 @@ function markResolvedFromArgs(
 }
 
 const endTurnArgsSchema = z.object({ characterId: z.string() });
+function playerExplicitlyEndsTurn(campaign: Campaign, sheetId: string): boolean {
+  const language = campaign.gameSettings.tableLanguage;
+  const words = wordsThisTurn(campaign.id, sheetId);
+  return language === "english" ? englishEndsTurn(words) : language === "german" && germanTurnDecision(words) === true;
+}
 
 function handleEndTurn(
   campaign: Campaign,
@@ -1354,7 +1360,7 @@ function handleEndTurn(
       };
     }
     const owed = turnStillOwes(campaign.id, sheet.id);
-    const endsInWords = campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, sheet.id));
+    const endsInWords = playerExplicitlyEndsTurn(campaign, sheet.id);
     if (!endsInWords && (owed.swings > 0 || owed.bonusSwing)) {
       const left = owed.swings;
       const what = left > 0 ? `${left === 1 ? "1 attack" : `${left} attacks`} of this turn's Attack action to make` : `${owed.bonusSwing} to make, earned with this turn's Attack action`;
@@ -1476,7 +1482,7 @@ function endTurnAfterAttack(
   if (characterId && result[PC_ATTACK_PARKED]) {
     const sheet = sheetsById.get(characterId);
     if (turn.actor === "ai" && sheet && !aiPlaysSheet(campaign, sheet) &&
-      !(campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, characterId)))) {
+      !(playerExplicitlyEndsTurn(campaign, characterId))) {
       return result;
     }
     for (const open of listPendingForTurn(turn.id)) {
@@ -1509,7 +1515,7 @@ function endTurnAfterAttack(
   // open, and end_turn ends it if they give the swings up.
   const owed = turn.actor === "ai" ? turnStillOwes(campaign.id, characterId) : { swings: 0, bonusSwing: null };
   const left = owed.swings;
-  const endsInWords = campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, characterId));
+  const endsInWords = playerExplicitlyEndsTurn(campaign, characterId);
   if (left > 0 && !endsInWords) {
     return {
       ...result,
