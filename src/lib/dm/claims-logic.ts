@@ -554,8 +554,15 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         break;
       case "dies":
       case "downed":
+        // One of the party dropped in the telling is filed under their
+        // creature key, as a blow on them is: the claim was thrown away, so
+        // "Mira crumples, unconscious" stood with Mira at 30 of 30 hit
+        // points (audit of 2026-12-06, A12; engine-boundary.ts ruleClaims
+        // rules it against the sheet).
         if (context.creatureRefs.has(claim.target)) {
           kept.push(claim);
+        } else if (context.partyKeys?.has(claim.target)) {
+          kept.push({ ...claim, target: context.partyKeys.get(claim.target) as string });
         }
         break;
       case "amount":
