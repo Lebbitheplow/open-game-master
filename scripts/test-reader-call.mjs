@@ -234,4 +234,3 @@ async function turn(model, line, replies) {
 
 world.close();
 console.log(`${passed} checks passed`);
-process.exit(0);

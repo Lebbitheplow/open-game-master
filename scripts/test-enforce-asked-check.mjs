@@ -138,7 +138,7 @@ await test("A check's tool answered with a mistake in the call (retry) rolled no
 await test("The audit's turn: request_roll refused as a mistake, then the check told in prose, is sent back once and rolled.", async () => {
   const told = "Wren studies the alley for a long moment. Nothing stirs among the crates, and no one watches from the windows above.";
   model.script([
-    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "Wisdom (Perception)", characterId: wren.id, difficulty: "moderate", reason: "the alley" })] }),
+    reply({ calls: [call("request_roll", { kind: "skill_check", skill: "eyesight", characterId: wren.id, difficulty: "moderate", reason: "the alley" })] }),
     reply({ text: told }),
     reply({ calls: [perception()] }),
     reply({ text: "A shutter eases closed two floors up as Wren looks its way." }),
@@ -299,9 +299,12 @@ await test("checksAskedUnrolled owes nothing for an everyday word or a rules que
   assert.equal(checksAskedUnrolled([{ characterId: "c1", name: "Wren", lines: ["Ist das ein Vorwurf?", "Kann ich auf Heimlichkeit würfeln?"] }], [], 0)[0]?.quote, "Kann ich auf Heimlichkeit würfeln?");
 });
 
+let told_at = 0;
 for (const line of ["„Das ist ein schwerer Vorwurf, Tamsin.“", "¿Tienes alguna prueba de eso, Tamsin?", "Do I have to roll for that, or can I just walk up the stairs?", "Muss ich dafür würfeln, wenn ich da hochklettern will?"]) {
   await test(`A reply to a line that asks for no check is not held back, and no roll is ordered: ${line}`, async () => {
-    const told = "Tamsin holds your eye a moment, then looks away.";
+    // Each turn is told in its own words: the same short reply given again
+    // is sent back as a repeat (narration-tidy-logic.ts toldWhole).
+    const told = `Tamsin holds your eye a moment, then looks away from the ${["ledger", "lantern", "stair", "wall"][told_at++ % 4]}.`;
     model.script([reply({ text: told }), reply({ calls: [perception()] }), reply({ text: "The dice fall." })]);
     model.claims([]);
     const before = rolled();

@@ -139,4 +139,3 @@ for (const [label, settings] of [
 }
 
 console.log(`${passed} checks passed`);
-process.exit(0);
