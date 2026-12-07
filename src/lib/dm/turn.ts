@@ -312,7 +312,7 @@ import {
   ENCOUNTER_TOOL_NAMES,
   encounterTools,
   ensureInitiativeProgress,
-  resolveTurnFromNarration,
+  resolveTurnFromPlayerWords,
 } from "@/lib/dm/encounter-tools";
 import { handleRequestRoll } from "@/lib/dm/invoke-roll";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
@@ -3560,22 +3560,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
     ];
     await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
-    // The narration told the table a player's turn is over ("It is now
-    // Bram's turn") and no call ended it: it ends after the narration, as
-    // the table was told, and the enemies it passes act then
-    // (encounter-tools.ts advanceAfterTurn).
-    if (guarded.handedOn) {
-      console.warn(`[dm-turn] turn ${turn.id}: the narration handed the turn on without end_turn; it ends after the narration.`);
-      resolveTurnFromNarration(turn, guarded.handedOn);
-    } else {
-      // The player's own words ended it ("...then I end my turn") and the
-      // DM ruled on what they did, but nothing ended it: it ends now too.
-      const waiting = turnOverFor(campaignId, turn);
-      const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-      if (waiting && walker && ruledFor(turn.conversation, walker) && (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
-        console.warn(`[dm-turn] turn ${turn.id}: the player ended the turn in words and nothing ended it; it ends after the narration.`);
-        resolveTurnFromNarration(turn, waiting);
-      }
+    // The player's own words ended it ("...then I end my turn") and the
+    // DM ruled on what they did, but nothing ended it: it ends now. An
+    // announcement written by the narrator cannot take the player's turn.
+    const waiting = turnOverFor(campaignId, turn);
+    const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
+    if (waiting && walker && ruledFor(turn.conversation, walker) && (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+      console.warn(`[dm-turn] turn ${turn.id}: the player ended the turn in words and nothing ended it; it ends after the narration.`);
+      resolveTurnFromPlayerWords(turn, waiting);
     }
   }
   // A turn the queue gave up on writes nothing if it ever wakes: its notice
