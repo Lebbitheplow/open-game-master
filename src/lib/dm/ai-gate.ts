@@ -30,6 +30,7 @@ import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
+import { spellHeldProblem } from "@/lib/dm/cast-rules";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
@@ -128,7 +129,17 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       // Healing that is a potion's, a feature's or a held spell's is spent
       // where that is spent, before any dice are rolled for it here.
       const elsewhere = healNamedElsewhere(ctx, args);
-      return elsewhere ? { result: elsewhere } : number(ctx, args, "healing", String(args.characterId ?? ""));
+      if (elsewhere) {
+        return { result: elsewhere };
+      }
+      // A spell name nobody knows and no list of the caster's holds is the
+      // handler's to refuse, with that list (heal-spell.ts): no dice are
+      // thrown for it first.
+      const caster = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.characterId) ?? ""));
+      if (spell && caster && spellHeldProblem(caster, spell, null)) {
+        return { args: rawArguments };
+      }
+      return number(ctx, args, "healing", String(args.characterId ?? ""));
     }
     case "damage_enemy":
       // A fall is rolled by the server already.

@@ -205,4 +205,35 @@ await test("a feature or a carried scroll sent to a cast tool is named with the 
   world.close();
 });
 
+// ---- C1: a healing spell sent by the name the table's language gives it ----
+
+await test("a healing spell sent by its official French name is cast, and one by a name no catalog holds is refused with the caster's list, dice or no dice", async () => {
+  const { world, asks } = await table();
+  const sefa = world.addHero({ name: "Sefa", ...CLERIC });
+  const brom = world.addHero({ name: "Brom", class: "rogue", level: 3, maxHp: 30 });
+  world.patch(brom.id, { currentHp: 8 });
+  const used = () => world.sheet(sefa.id).spellcasting.slots[1].used;
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const rolls = () => listRecentRolls(world.campaignId, 500).length;
+
+  for (const spell of ["Curar heridas", "Wunden heilen"]) {
+    const before = rolls();
+    for (const extra of [{}, { amount: 9 }, { dice: "1d8+4" }]) {
+      const out = await asks(sefa, "I heal Brom.", "heal", { characterId: brom.id, casterId: sefa.id, spell, level: 1, ...extra });
+      assert.equal(kindOf(out), "retry", JSON.stringify(answer(out)));
+      assert.match(String(answer(out).error), new RegExp(`No spell called "${spell}" is known\\. Sefa knows or has prepared .*Cure Wounds`), String(answer(out).error));
+    }
+    assert.equal(world.sheet(brom.id).currentHp, 8, "no healing without the spell");
+    assert.equal(used(), 0);
+    assert.equal(rolls(), before, "and no dice thrown for it");
+  }
+
+  world.dice(5);
+  const soins = await asks(sefa, "Je lance Soins sur Brom.", "heal", { characterId: brom.id, casterId: sefa.id, spell: "Soins", level: 1 });
+  assert.equal(kindOf(soins), "ok", JSON.stringify(answer(soins)));
+  assert.equal(used(), 1, "Soins is Cure Wounds: its slot is spent");
+  assert.ok(world.sheet(brom.id).currentHp > 8);
+  world.close();
+});
+
 finish();

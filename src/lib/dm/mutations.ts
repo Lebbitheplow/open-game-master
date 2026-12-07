@@ -985,7 +985,8 @@ function dmMutation(
         // Everything a healing spell asks is asked before the slot is spent
         // (src/lib/dm/heal-spell.ts): its healing can be derived, the target
         // is in reach, the dead are reached only by a revival spell inside
-        // its window. A name nobody published heals by the amount sent.
+        // its window. A name nobody published, written on the caster's own
+        // list by hand, heals by the amount sent; any other is refused.
         const outcome = castHealingSpell(
           campaign,
           turnId,
