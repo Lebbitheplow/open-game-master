@@ -53,7 +53,7 @@
     "lib/dm/genre-a-cyberpunk-spends.ts#str-list": [["key",1,"the Charisma skills, by their ids"]],
     "lib/dm/npc-state-guard-logic.ts#str-list": [["table-language",1,"Italian and English words for a body's change in the narrator's prose, only deciding whether a utility read of the narration is worth its call: a miss is caught on the next turn's read of a named person"]],
     "lib/dm/party-npcs-fight-logic.ts#str-list": [["key",1,"an NPC's custody, restraint and condition values (engine vocabulary)"]],
-    "lib/dm/party-npcs-fight-logic.ts#str-eq": [["key",2,"an NPC's custody, restraint and condition values and an enemy row's status (engine vocabulary)"]],
+    "lib/dm/party-npcs-fight-logic.ts#str-eq": [["key",3,"an NPC's custody, restraint and condition values and an enemy row's status (engine vocabulary)"]],
     "lib/dm/npc-state-logic.ts#str-list": [["key",3,"an NPC's custody, restraint and condition values (engine vocabulary)"]],
     "components/ui/LobbyIcon.tsx#str-key": [["key",1,"fixed heading-glyph keys select decorative fittings"]],
     "lib/appearance-themes.ts#str-list": [["key",1,"registered icon keys define the checked picker and lobby symbol vocabulary, not player-written text"]],
