@@ -506,7 +506,8 @@ const NUMBERS_LEFT = /(?:^|(?<=\s))\d{1,2}\.(?:\s+\d{1,2}\.)+(?:\s+\*\*[^*\n]{1,
 // **Masked Thug 1 attacks Bram.**", "- Goblin 1: 7/7 HP", "* **Avery** (14)".
 const BULLET_LINE = /^[ \t]*[*•-][ \t]+(.+)$/gm;
 const BOLD_WHOLE = /^(\*\*|__).*\1[.:!]?$/;
-const TALLY_OPENING = /^[ \t]*[:(\-–—]/;
+// A colon, an opening bracket, or a hyphen or dash of either length.
+const TALLY_OPENING = /^[ \t]*[:(\-\u2013\u2014]/;
 // A person called by name ("- Mira, derrière toi !"), a line that quotes
 // someone or one that asks a question is the story.
 const CALLED_BY_NAME = /^[ \t]*,[ \t]*\D/;
