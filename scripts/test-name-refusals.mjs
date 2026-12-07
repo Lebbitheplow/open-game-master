@@ -125,13 +125,24 @@ await test("set_condition and set_enemy_condition: a condition is its whole name
       refused(await world.invoke("set_condition", { characterId: cleric.id, condition }), "sourceEnemyId");
       refused(await world.invoke("set_enemy_condition", { enemyId: enemy.id, condition }), "sourceEnemyId");
     }
-    for (const condition of ["spaventato", "effrayé", "asustado", "verängstigt"]) {
+    for (const condition of ["spaventato", "scared stiff"]) {
       const out = await world.invoke("set_condition", { characterId: cleric.id, condition });
       accepted(out);
       assert.match(out.result.note, /is kept as a story condition: no rule the server knows applies to it\.$/, condition);
       // The description lists the SRD names; listed again here they drew a second call for the SRD condition.
       assert.doesNotMatch(out.result.note, /frightened/, condition);
       accepted(await world.invoke("clear_condition", { characterId: cleric.id, condition }));
+    }
+    // The whole word a French, Spanish or German table's own sheets print for
+    // an SRD condition is that condition (audit of 2026-12-06, C4): these three
+    // stood in the list above, kept as story conditions no rule applied to.
+    for (const condition of ["effrayé", "asustado", "verängstigt", "Effrayé (dragon)"]) {
+      const out = await world.invoke("set_condition", { characterId: cleric.id, condition });
+      accepted(out);
+      assert.equal(out.result.note, undefined, `${condition}: ${JSON.stringify(out.result)}`);
+      assert.deepEqual(world.sheet(cleric.id).conditions.filter((entry) => entry === "frightened"), ["frightened"], condition);
+      accepted(await world.invoke("clear_condition", { characterId: cleric.id, condition }));
+      assert.equal(world.sheet(cleric.id).conditions.includes("frightened"), false, condition);
     }
     accepted(await world.invoke("set_enemy_condition", { enemyId: enemy.id, condition: "Prone (from the shove)" }));
     accepted(await world.invoke("set_condition", { characterId: cleric.id, condition: "PRONE" }));

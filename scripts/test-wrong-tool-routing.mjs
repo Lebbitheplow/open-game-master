@@ -236,4 +236,30 @@ await test("a healing spell sent by its official French name is cast, and one by
   world.close();
 });
 
+// ---- C4: an SRD condition sent by the word on the player's own sheet ----
+
+await test("an SRD condition named in French, German or Spanish is the condition, held to its save, and no story condition", async () => {
+  const { world, asks } = await table();
+  const brom = world.addHero({ name: "Brom", class: "fighter", level: 3, maxHp: 30 });
+  const { canonicalCondition } = await import("../src/lib/dm/set-condition.ts");
+  for (const [word, id] of [["vergiftet", "poisoned"], ["empoisonné", "poisoned"], ["envenenado", "poisoned"], ["Betäubt", "stunned"], ["à terre", "prone"], ["Asustado (dragón)", "frightened"]]) {
+    assert.equal(canonicalCondition(word), id, word);
+  }
+  assert.equal(canonicalCondition("poisoned"), "poisoned");
+  assert.equal(canonicalCondition("mud-caked"), "mud-caked", "a story condition stays as written");
+  // German's word for blinded only begins the English name, and a clipped English name is a story condition to send again whole.
+  assert.equal(canonicalCondition("blind"), "blind");
+  for (const word of ["poisoned", "vergiftet", "empoisonné", "envenenado"]) {
+    const bare = await asks(brom, "The dart hits me.", "set_condition", { characterId: brom.id, condition: word, rounds: 3, reason: "the dart" });
+    assert.equal(kindOf(bare), "retry", `${word}: ${JSON.stringify(answer(bare))}`);
+    assert.match(String(answer(bare).error), /saveAbility and saveDc/, word);
+    assert.deepEqual(world.sheet(brom.id).conditions, [], `${word} is not laid without its save`);
+  }
+  world.dice(2);
+  const failed = await asks(brom, "The dart hits me.", "set_condition", { characterId: brom.id, condition: "vergiftet", saveAbility: "con", saveDc: 15, rounds: 3, reason: "the dart" });
+  assert.equal(kindOf(failed), "ok", JSON.stringify(answer(failed)));
+  assert.deepEqual(world.sheet(brom.id).conditions, ["poisoned"], "the failed save lays the SRD condition, with its rules");
+  world.close();
+});
+
 finish();
