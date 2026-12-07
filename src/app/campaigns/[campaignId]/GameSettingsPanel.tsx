@@ -12,6 +12,7 @@ import { useTtsVoices, voiceLabel } from "@/components/VoicePicker";
 import { CharacterVoices } from "@/app/campaigns/[campaignId]/CharacterVoices";
 import { DetailGroup } from "@/app/create-campaign/fields";
 import type { GameSettings } from "@/lib/schemas/game-settings";
+import { createSaveQueue, type SaveAnswer } from "@/app/campaigns/[campaignId]/settings-save-logic";
 import { rerollChoiceOf } from "@/lib/srd/ability-rerolls";
 import { useServerRerollBelow } from "@/app/characters/builder/useTableRules";
 import { transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
@@ -132,6 +133,7 @@ export function GameSettingsPanel({
   // Every control here renders the server's settings, so a refused PATCH
   // changes nothing on screen; without this line it changes nothing silently.
   const [error, setError] = useState("");
+  const [saves] = useState(() => createSaveQueue<GameSettings>());
   const [packs, setPacks] = useState<WorldPackSummary[]>([]);
   const [find, setFind] = useState("");
   const groups = useOpenGroups(campaignId);
@@ -211,25 +213,41 @@ export function GameSettingsPanel({
     return () => window.clearTimeout(timer);
   }, [saveState]);
 
-  async function patch(update: Partial<GameSettings>) {
-    setSaveState("saving");
-    setError("");
+  // The copy on screen is the newest there is again once the stream brings
+  // one with no save under way (settings-save-logic.ts).
+  useEffect(() => {
+    saves.screenChanged();
+  }, [saves, settings]);
+
+  async function send(edit: Record<string, unknown>): Promise<SaveAnswer<GameSettings>> {
     try {
       const response = await fetch(`/api/campaigns/${campaignId}/settings`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(update),
+        body: JSON.stringify(edit),
       });
+      const data = (await response.json().catch(() => ({}))) as { error?: string; gameSettings?: GameSettings };
       if (!response.ok) {
-        const data = (await response.json().catch(() => ({}))) as { error?: string };
         setError(data.error ?? t("That change was not saved."));
-        setSaveState("error");
-        return;
+        return { ok: false, settings: null };
       }
-      setSaveState("saved");
+      return { ok: true, settings: data.gameSettings ?? null };
     } catch {
       setError(t("Could not reach the server.", { context: "table.errors.unreachable" }));
-      setSaveState("error");
+      return { ok: false, settings: null };
+    }
+  }
+
+  // A control builds its change from the settings on screen. Two presses in
+  // one group before the first answer is drawn would each send that group
+  // whole and the second would undo the first (audit F2), so the saves queue
+  // and each sends only what its press changed.
+  async function patch(update: Partial<GameSettings>) {
+    setSaveState("saving");
+    setError("");
+    const outcome = await saves.push(settings, update, send);
+    if (outcome.drained) {
+      setSaveState(outcome.failed ? "error" : "saved");
     }
   }
 

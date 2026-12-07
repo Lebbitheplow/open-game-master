@@ -6,6 +6,7 @@
 // cast guard allowed the spell, healing fields offered for a buff that the
 // heal tool refuses, and a condition that could not be cleared by its name.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { register } from "node:module";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -19,6 +20,7 @@ const { effectiveSpellPreview } = await import("../src/lib/workshop/spell-previe
 const { SpellMechFields } = await import("../src/app/workshop/homebrew/SpellMechFields.tsx");
 const { namedOrNone } = await import("../src/app/workshop/homebrew/MechGroup.tsx");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
+const { forgetSpellPools, handSpellCache, handSummonCache, lookupCache, poolCache, rememberHandSpell } = await import("../src/components/sheet/spell-pool-cache.ts");
 const { checkSpellMech } = await import("../src/lib/homebrew/spell-mech-schema.ts");
 
 let passed = 0;
@@ -187,6 +189,30 @@ test("The editor offers an area's shape only once the spell fills an area.", () 
   const save = { resolution: "save", save: "dex", areaFeet: 15 };
   assert.match(editor({ level: 1, mech: { ...save, area: true } }), /Area shape/);
   assert.doesNotMatch(editor({ level: 1, mech: { ...save, area: undefined, targets: { count: 2 } } }), /Area shape/);
+});
+
+// Audit F11: a workshop spell edited mid-session kept its old Hand card. The
+// Hand kept what it looked up (and "not found") in maps of its own for the
+// page's life, and the workshop's save cleared only the spell pickers' maps.
+test("a workshop spell saved mid-session is looked up again for its Hand card", () => {
+  const fact = { level: 1, school: "evocation", castingTime: "1 action", range: "60 feet", desc: "", higherLevel: "", concentration: false };
+  rememberHandSpell("table-1|ember lash", fact);
+  assert.equal(handSpellCache.get("table-1|ember lash"), fact);
+  // A miss is asked again: the spell may be written a minute later, or the
+  // request may simply have been refused.
+  rememberHandSpell("table-1|not written yet", null);
+  assert.equal(handSpellCache.has("table-1|not written yet"), false, "a miss was remembered for the page's life");
+  handSummonCache.set("hero-1|ember lash", null);
+  poolCache.set("wizard|1", []);
+  lookupCache.set("table-1|ember lash", null);
+  forgetSpellPools();
+  assert.deepEqual([handSpellCache.size, handSummonCache.size, poolCache.size, lookupCache.size], [0, 0, 0, 0], "the workshop's save clears the Hand's maps with the pickers'");
+
+  const hand = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/HandSpells.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(hand, /new Map<string, (?:SpellFact|SummonCatalogue)/, "the Hand keeps spell maps of its own, which no save clears");
+  assert.match(hand, /rememberHandSpell\(/);
+  const panel = fs.readFileSync(new URL("../src/app/workshop/homebrew/HomebrewPanel.tsx", import.meta.url), "utf8");
+  assert.match(panel, /draft\.kind === "spell" \|\| draft\.kind === "class"\) forgetSpellPools\(\)/);
 });
 
 console.log(`test-homebrew-spell-cards: ${passed} passed`);

@@ -2,7 +2,7 @@
 
 import { SafetyToneFields } from "@/components/SafetyToneFields";
 import type { StepProps } from "@/app/create-campaign/draft";
-import { normalizeGm, normalizeSafety } from "@/lib/dm/safety-logic";
+import { LINE_LENGTH_MAX, LINE_MAX, normalizeGm, normalizeSafety } from "@/lib/dm/safety-logic";
 import { useT } from "@/lib/locale";
 
 // The safety and tone block (docs/vtt-parity-implementation-plan.md section
@@ -23,8 +23,9 @@ export function SafetyFields({ draft, patch, gates }: StepProps) {
         tableLanguage={draft.tableLanguage}
       />
       <p className="text-xs text-stone-500">
-        {t("A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.", {
+        {t("A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas: up to {count} of each, each up to {length} characters.", {
           tail: gates.ttsAvailable && draft.ttsEnabled ? "" : t(", kept for when narration is on"),
+          count: LINE_MAX, length: LINE_LENGTH_MAX,
         })}
       </p>
     </div>

@@ -91,6 +91,7 @@ import { AddonBoardView, postTo, useAnchor } from "@/app/campaigns/[campaignId]/
 import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from "@/app/campaigns/[campaignId]/AddonViewSwitch";
 import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu, type BoardHud, type BoardControl, type BoardPanel, type BoardControlId, type BoardLook, type CameraControl, type ViewCameraState } from "@/lib/addons/board-bridge";
 import { healthLabel } from "@/lib/battlemap/health-words";
+import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
 
 // The tactical battle map tab.
@@ -1342,7 +1343,7 @@ export function BattleMapPanel({
       case "measure-shape": setShape(value as TemplateShape); setMeasure(null); setMeasureOrigin(null); break;
       case "measure-size": setSizeFeet(Number(value)); setMeasure(null); setMeasureOrigin(null); break;
       case "measure-clear": setMeasure(null); setMeasureOrigin(null); break;
-      case "measure-copy": void navigator.clipboard?.writeText((liveMeasure?.caught ?? []).map(entry => entry.enemyId).filter(Boolean).join(", ")); break;
+      case "measure-copy": void copyText((liveMeasure?.caught ?? []).map(entry => entry.enemyId).filter(Boolean).join(", ")); break;
       case "draw-kind": setDrawKind(value as DrawingKind); break;
       case "draw-tone": setDrawTone(value as DrawingTone); break;
       case "draw-ttl": setDrawTtl(current => !current); break;

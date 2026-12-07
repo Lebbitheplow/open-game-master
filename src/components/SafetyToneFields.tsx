@@ -10,6 +10,7 @@ import {
   STRICTNESS,
   TONES,
   TONE_MAX,
+  safetyListFromText,
   type Boundaries,
   type GmSettings,
   type SafetySettings,
@@ -55,7 +56,7 @@ function ListField({ label, hint, value, onChange }: { label: string; hint: stri
       <input
         value={text}
         onChange={(event) => setText(event.target.value)}
-        onBlur={() => onChange(text.split(",").map((entry) => entry.trim()).filter(Boolean).slice(0, 12))}
+        onBlur={() => onChange(safetyListFromText(text))}
         placeholder={hint}
         className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-xs text-stone-200 outline-none focus:border-amber-600"
       />

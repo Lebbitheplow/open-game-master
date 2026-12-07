@@ -9,14 +9,14 @@ import { ttsBackend } from "@/lib/tts-backend";
 import { narratorVoiceFor } from "@/lib/tts-voices";
 import { capabilitiesSnapshot, narrationAvailable, NO_STORYTELLER_MESSAGE, storytellerConfigured } from "@/lib/capabilities";
 import { narratorIsAi } from "@/lib/dm/viewer";
-import { CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
+import { CAMPAIGN_DESCRIPTION_MAX, CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const createCampaignSchema = z.object({
   title: z.string().trim().min(1).max(80),
-  description: z.string().trim().max(500).default(""),
+  description: z.string().trim().max(CAMPAIGN_DESCRIPTION_MAX).default(""),
   theme: z.string().trim().max(120).default(""),
   maxPlayers: z.number().int().min(1).max(8).default(5),
   startingLevel: z.number().int().min(1).max(20).default(1),

@@ -1,7 +1,7 @@
 import { currentScene } from "@/lib/dm/sky";
 import { z } from "zod";
 import { capsFor, isErrorResponse, isLead, requireMember } from "@/lib/campaign-api";
-import { ADVENTURE_BEGINS_NOTE, CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
+import { ADVENTURE_BEGINS_NOTE, CAMPAIGN_DESCRIPTION_MAX, CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
 import { deleteCampaignWithFiles } from "@/lib/campaign-deletion";
 import { requestT } from "@/lib/request-locale";
 import {
@@ -264,7 +264,7 @@ export async function GET(
 const patchSchema = z.object({
   status: z.enum(["active", "ended"]).optional(),
   title: z.string().trim().min(1).max(80).optional(),
-  description: z.string().trim().max(500).optional(),
+  description: z.string().trim().max(CAMPAIGN_DESCRIPTION_MAX).optional(),
   theme: z.string().trim().max(120).optional(),
   maxPlayers: z.number().int().min(1).max(8).optional(),
   startingLevel: z.number().int().min(1).max(20).optional(),

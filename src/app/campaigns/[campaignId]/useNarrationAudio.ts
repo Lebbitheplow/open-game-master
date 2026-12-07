@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { readStored } from "@/lib/safe-storage";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref } from "@/lib/audio-prefs";
 
@@ -35,12 +36,12 @@ function subscribePrefs(callback: () => void) {
 }
 
 function readMuted() {
-  const stored = window.localStorage.getItem(MUTED_KEY);
+  const stored = readStored(MUTED_KEY);
   return stored === null ? false : stored === "1";
 }
 
 export function readVolume() {
-  const stored = window.localStorage.getItem(VOLUME_KEY);
+  const stored = readStored(VOLUME_KEY);
   if (stored === null) {
     return 0.8;
   }
