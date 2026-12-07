@@ -441,6 +441,35 @@ const SPEECH_TAG =
 // declared it.
 const SPOKEN_ACT = new RegExp(`\\b(?:i|i['’]ll|i will|i['’]m going to|i am going to)\\s+(?:(?:also|then|now|just|quickly)\\s+)?(?:${ACT_VERBS})\\b`, "i");
 
+// Leave asked for one's own deed: "Can I drink it?", "Darf ich die Rolle
+// lesen?", "Je peux la boire ?", "¿Puedo usarlo?". At a table that is the
+// player doing it once the GM says yes, so it is no bare question about a
+// thing. "Should I ...?" weighs and is left out.
+const ASKS_LEAVE_TO_USE = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:can|could|may|might)\s+(?:i|we)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:kann|darf|könnte|dürfte)\s+ich(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:können|dürfen|könnten|dürften)\s+wir(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:puis-je|je\s+peux|on\s+peut|pourrais-je|je\s+pourrais)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:puedo|podemos|podr[ií]a)(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// Whether what the players wrote only asks about something, so that using
+// it up is no answer (a potion drunk for "What does this potion do?", Second
+// Wind spent for "Does it come back on a short rest?": 3 of 6 such turns on
+// gpt-oss-20b, audit of 2026-12-06, B5). A line that asks leave to do it is
+// the player's own choice and spends as before.
+export function onlyAskedAbout(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
+  return onlyAsked(lines, english) && !lines.some((line) => ASKS_LEAVE_TO_USE.test(line.content));
+}
+
+// The answer to a spend sent for a question.
+export function askedSpendRefusal(name: string): string {
+  return `${name}'s player only asked a question, and nothing in it has ${name} use, drink or spend anything, so nothing was used. Answer the question from what ${name} knows (what it does, what it costs, when it comes back), then stop and let the player choose. Do not narrate ${name} using it.`;
+}
+
 // A line that is only the character's speech: everything in it stands between
 // quotation marks, in any language, or at an English table the rest only says
 // who speaks. The Say box sends its line this way (speech.ts spokenLine).

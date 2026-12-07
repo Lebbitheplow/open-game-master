@@ -101,5 +101,5 @@ export function undoneLine(calls: readonly AnsweredCall[], known: readonly Named
     const reason = (/^.*?[.!?](?=\s|$)/.exec(entry.error ?? "")?.[0] ?? entry.error ?? "").slice(0, 200).replace(/[.!?]$/, "");
     return `${entry.name}${name ? ` for ${name}` : ""} (${reason})`;
   });
-  return `[System] ${UNDONE_OPENING} (the call was refused): ${told.join("; ")}. Do not narrate ${undone.length > 1 ? "any of these" : "it"} as done or as having any effect: narrate what did happen, and what stopped this if the table should know.`;
+  return `[System] ${UNDONE_OPENING} (the call was refused): ${told.join("; ")}. Do not narrate ${undone.length > 1 ? "any of these" : "it"} as done or as having any effect: narrate what did happen, and what stopped this if the table should know, in the story's own words. Say nothing of calls, refusals or the game's bookkeeping.`;
 }

@@ -25,7 +25,7 @@ import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
-import { lentGearHeld } from "@/lib/dm/player-word";
+import { lentGearHeld, spendUnasked } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
@@ -179,6 +179,14 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       return claimSource(args, rawArguments);
     case "use_spell_slot":
       return slotCast(ctx, args, rawArguments);
+    // A question about a thing or a feature uses neither up
+    // (player-word.ts spendUnasked).
+    case "use_item":
+    case "use_resource": {
+      const sheet = ctx.sheetsById.get(String(args.characterId ?? ""));
+      const asked = sheet ? spendUnasked(ctx.campaign.id, ctx.turn, sheet) : null;
+      return asked ? { result: asked } : { args: rawArguments };
+    }
     default:
       return { args: rawArguments };
   }
