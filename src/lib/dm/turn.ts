@@ -516,7 +516,8 @@ const UNSEEN_CHECK_NOTE =
 // after a rest or a wait leaves the held prose as the turn's story.
 const TOLD_FROM_RESULT = new Set(["purchase", "take_rest", "travel", "pass_time"]);
 // What the result of a call says when the prose beside it was held back, for
-// one of those calls or for any call the engine answered with an error.
+// one of those calls or for a call the engine carried out and answered with
+// an error.
 const UNSEEN_REPLY_NOTE =
   "The table has seen nothing you wrote beside this call: tell the moment again, from what this result says really happened.";
 
@@ -3508,10 +3509,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       const holder = turnHolder(campaignId);
       const cardKey = directCardKey(toolCall.id);
+      // What a look-up, an ask or a piece of bookkeeping already answered
+      // above; null for a call the engine carries out here.
+      const above = ranAbove(toolCall, inputInFight, false);
       const outcome: ToolResult =
         (cardKey ? castStopped.get(cardKey) : null) ??
         handOffsHeld.get(at) ??
-        ranAbove(toolCall, inputInFight, false) ??
+        above ??
         (waitsOnDice && waitsForRoll(offeredAs(toolCall.name)) ? heldForRoll(offeredAs(toolCall.name), waitsOnDice) : null) ??
         (offersTool(catalogue, toolCall.name)
           ? await answerModelCall(context, turn, toolCall)
@@ -3574,7 +3578,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // know, was already the table's story (audit 2026-12-06 A1): held back
       // as the text beside a roll is, with the result saying so, and told
       // again by the follow-up this reply's calls send the turn to anyway.
-      const unseen = ("error" in outcome || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
+      // Only for a call the engine was asked to carry out here: a look into
+      // the story that finds nothing, or bookkeeping answered above, takes no
+      // prose back, as it never did when it ended the turn (issue 68's
+      // passage beside recall_story stays on screen through the turn's tail).
+      const unseen = ((above === null && "error" in outcome) || TOLD_FROM_RESULT.has(offeredAs(toolCall.name))) && withdraw();
       const told =
         narration && (UNSEEN_CHECKS.has(toolCall.name) || rollingBeatCall(toolCall)) && !("error" in outcome)
           ? { ...outcome, table: UNSEEN_CHECK_NOTE }

@@ -6,11 +6,13 @@
 // purchase refused for 5 gp against 1,500, "wake at dawn fully restored"
 // beside a second long rest inside a day, which restores nobody. The text
 // beside a roll has waited for the dice since issue #531; this text did not.
-//   - beside a call the engine answers with an error, and beside a purchase, a
-//     rest, a journey or a stretch of time (whose result the prose could not
-//     know), the reply's prose is held back, the draft is emptied of it, and
-//     the result says the table saw none of it, so the telling that follows is
-//     the one the table reads;
+//   - beside a call the engine was asked to carry out and answered with an
+//     error, and beside a purchase, a rest, a journey or a stretch of time
+//     (whose result the prose could not know), the reply's prose is held back,
+//     the draft is emptied of it, and the result says the table saw none of
+//     it, so the telling that follows is the one the table reads;
+//   - a look-up or a piece of bookkeeping that fails (recall_story with no
+//     chapter to recall) takes nothing back: the prose did not hang on it;
 //   - that telling is the call the turn makes anyway: no model call is added;
 //   - when nothing is told after it, the held prose is the turn's story.
 // Whole DM turns against the scripted fake model (scripts/lib/enforce-narrator.mjs).
@@ -109,7 +111,7 @@ await test("Beside a stretch of time the prose waits for what the hours brought;
   assert.ok(kept?.content.includes("puddles spread"), `nothing was told after it, and the held prose did not stand: ${kept?.content}`);
 });
 
-await test("Beside any call the engine answers with an error the prose is held back; beside a call that simply ran it stands.", async () => {
+await test("Beside a call the engine refuses to carry out the prose is held back; beside a call that simply ran it stands.", async () => {
   const found = "Under the false bottom of the chest lies a silver key, and Bram pockets it.";
   // Sent with no item at all: a mistake in the call.
   const broken = call("grant_item", { characterId: bram.id, reason: "from the chest" });
@@ -132,6 +134,19 @@ await test("Beside any call the engine answers with an error the prose is held b
   const stands = await model.turn(world, "I thank the chandler.", bram.id, bram.userId);
   assert.equal(answer(model.requests[1], candle)?.table, undefined, "a call that ran was told the table saw nothing");
   assert.ok(stands?.content.includes("stub of candle") && stands.content.includes("ledgers"), `the table read: ${stands?.content}`);
+});
+
+await test("A look into the story that finds nothing takes no prose back: what the reply told did not hang on it (issue 68's passage beside recall_story).", async () => {
+  const told = "The chandler's shutters are closed for the night, and a single lamp burns in the loft above.";
+  const look = call("recall_story", { query: "the chandler" });
+  model.script([reply({ text: told, calls: [look] }), reply({ text: "A cat watches Bram from the sill." })]);
+  model.claims([]);
+  model.items([]);
+  const dm = await model.turn(world, "I walk past the chandlery again.", bram.id, bram.userId);
+  const answered = answer(model.requests[1], look);
+  assert.ok(typeof answered?.error === "string", `the first chapter has nothing to recall, so the look should find nothing: ${JSON.stringify(answered)}`);
+  assert.equal(answered.table, undefined, "a failed look was told the table saw nothing");
+  assert.ok(dm?.content.includes("single lamp burns") && dm.content.includes("cat watches"), `the table read: ${dm?.content}`);
 });
 
 model.close();
