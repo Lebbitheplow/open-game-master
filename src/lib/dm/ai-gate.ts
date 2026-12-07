@@ -27,7 +27,11 @@ import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
 import { lentGearHeld } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
-import { spellFactsFor } from "@/lib/content";
+import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { slotRedirect } from "@/lib/dm/cast-redirect";
+import { castSpell } from "@/lib/dm/cast-guard";
+import { resolveSheetRef } from "@/lib/dm/rolls";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { rollAgainst } from "@/lib/roll-labels";
 import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
@@ -158,9 +162,37 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "enemy_attack":
     case "request_roll":
       return claimSource(args, rawArguments);
+    case "use_spell_slot":
+      return slotCast(ctx, args, rawArguments);
     default:
       return { args: rawArguments };
   }
+}
+
+// A spell another tool rolls or applies, sent to use_spell_slot out of a
+// fight (cast-redirect.ts slotRedirect). In a fight the slot spent here opens
+// the casting on the caster's turn and the spell's own tool finishes it at no
+// further cost (cast-guard.ts sharesLeft), so that two-step is left as it is;
+// out of one no turn holds the casting open, and the second call paid again.
+// A spell cast into a ring is stored, not resolved. Only a cast that would
+// have been paid is sent on: one the caster cannot make (no such spell held,
+// no slot left) keeps the guard's own refusal, which says why.
+function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments: string): GateOutcome {
+  const spell = typeof args.spell === "string" ? args.spell.trim() : "";
+  const storing = typeof args.storeIn === "string" && Boolean(args.storeIn.trim());
+  const encounter = getActiveEncounter(ctx.campaign.id);
+  const fighting = Boolean(encounter && encounter.status === "active" && (encounter.kind ?? "fight") === "fight");
+  if (!spell || storing || fighting) {
+    return { args: rawArguments };
+  }
+  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }));
+  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById) : null;
+  if (!redirect || !sheet) {
+    return { args: rawArguments };
+  }
+  const level = Number(args.level);
+  const paid = castSpell(ctx.campaign, ctx.turn.id, sheet, { spell, ...(level >= 1 ? { level } : {}), ...(args.ritual === true ? { ritual: true } : {}), dryRun: true }, { record: () => {}, publish: () => {} });
+  return typeof paid.error === "string" ? { args: rawArguments } : { result: redirect };
 }
 
 // What a granted or revealed item is, when its name alone does not tell the
