@@ -163,10 +163,28 @@ function actsBesideDeclined(text: string, names: readonly string[]): boolean {
   );
 }
 
+// How a question asks for an action of the speaker's own: leave ("Can I",
+// "Could I", "May I", "Let me") or a wish ("I'd like to", "I want to").
+const ASKS_LEAVE = /\b(?:(?:can|could|may|might)\s+(?:i|we)|let\s+(?:me|us)|(?:i|we)(?:['’]d|\s+would)\s+(?:like|love)\s+to|(?:i|we)\s+want\s+to)\b/i;
+// A question that weighs or asks how the rules work, by its first word: "What
+// happens if I attack?", "Should I ...?", "Would ...?", "Do I still have my
+// move?", "Does Second Wind use my bonus action?", "How much ...?".
+const WEIGHS = /^["'“‘\s]*(?:what|how|why|when|where|which|who|should|shall|would|will|do|does|did|is|are|am|was|were|have|has)\b/i;
+
 // Whether an English question asks for something the character does ("Can
-// I attack it?"), not about what someone else does.
+// I attack it?"), not about what someone else does. Audit 2026-12-06 (B10):
+// any question that held a fight verb declared the turn, so "Should I attack
+// the goblin or go for the wolf?" walked the token, "Does Second Wind use my
+// bonus action?" spent it and "Do I still have my move this turn?" let
+// end_turn end the turn. A question declares only when one sentence of it
+// asks leave for the action, or wishes it, with the action after those
+// words; one that weighs, asks how the rules work, or offers a choice ("...
+// or the wolf?") is answered, and the player then says what they do.
 function asksToAct(text: string): boolean {
-  return englishActs(text.replace(OTHERS_ACT, " "), []);
+  return text.split(/(?<=[.!?\n])\s*/).some((sentence) => {
+    const leave = ASKS_LEAVE.exec(sentence);
+    return leave !== null && !WEIGHS.test(sentence) && !/\bor\b/i.test(sentence) && englishActs(sentence.slice(leave.index + leave[0].length).replace(OTHERS_ACT, " "), []);
+  });
 }
 
 // Whether English words turn an action down ("I won't attack again").
@@ -543,9 +561,10 @@ export function readPlayerWord(
     const acts = englishActs(all, options.names);
     const holdQuote = englishHold(all);
     const holds = holdQuote !== null;
-    // A question counts only when it asks for the action by its verb ("Can
-    // I attack it?"): naming the goblin in "Is the goblin still there?" asks
-    // nothing of the turn.
+    // A question counts only when it asks leave for the action by its verb
+    // ("Can I attack it?"): naming the goblin in "Is the goblin still
+    // there?" asks nothing of the turn, and neither does weighing an attack
+    // ("Should I attack the goblin or go for the wolf?").
     const saidDuring = during.some((line) => !asking(line) || asksToAct(line.content));
     const saidBefore = before.length > 0 && englishActs(before.map((line) => line.content).join("\n"), options.names);
     if (holds && !acts) {
