@@ -13,6 +13,7 @@
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { DirectCall, MessageIntent } from "@/lib/dm/intent-logic";
+import { declaringWords } from "@/lib/dm/player-word-logic";
 
 // A line the caster's player posted this turn, with the card it came on.
 export type PlayerLine = { content: string; intent?: MessageIntent | null };
@@ -21,9 +22,13 @@ export type PlayerLine = { content: string; intent?: MessageIntent | null };
 export type CastCreature = { id: string; name: string; kind: "enemy" | "ally" | "self" };
 
 // Whether the caster's player asked for the spell this turn: a card with
-// it, or their own words naming it.
-export function castDeclared(spell: string, lines: readonly PlayerLine[]): boolean {
-  return lines.some((line) => (line.intent?.spell ? textKey(line.intent.spell) === textKey(spell) : false) || containsPhrase(line.content, spell));
+// it, or their own words naming it in a line that does more than ask about
+// it, and not to turn it down (player-word-logic.ts declaringWords: "Would
+// Detect Magic show anything in here?" and "I don't want to waste Detect
+// Magic here" ask for no cast). `english`: whether the table plays in
+// English, as the other readers of a player's words take it.
+export function castDeclared(spell: string, lines: readonly PlayerLine[], english = true): boolean {
+  return lines.some((line) => (line.intent?.spell ? textKey(line.intent.spell) === textKey(spell) : false) || containsPhrase(declaringWords([line.content], english), spell));
 }
 
 // Whether a card the player played this turn carries the spell: the card

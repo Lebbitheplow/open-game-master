@@ -292,6 +292,29 @@ export function onlyAsksOrListens(text: string, english = true): boolean {
   return kinds.some((entry) => entry === "question" || entry === "listen") && kinds.every((entry) => entry !== null);
 }
 
+// A "not" and what it turns down, to the end of its clause or to the next
+// subject or joining word: the "don't want to waste Detect Magic here" of "I
+// don't want to waste Detect Magic here. I just look around.", and only the
+// "can't reach him" of "I can't reach him, so I cast Fire Bolt". DECLINED
+// reads a fight verb turned down; this reads a name, whatever the verb.
+const TURNED_DOWN =
+  /\b(?:don['’]?t|do not|doesn['’]?t|does not|didn['’]?t|won['’]?t|will not|wouldn['’]?t|would not|can['’]?t|cannot|not|never|no|without|instead of|rather than)\b(?:\s+(?!(?:i|you|he|she|it|we|they|when|whenever|if|unless|until|because|let|lets|that|and|but|then|so|instead|while)\b)[\p{L}\p{N}'’-]+)*/giu;
+
+// What of a player's lines can declare a thing by naming it: the lines that
+// do more than ask or listen, in any language, and at an English table
+// without what a "not" turns down. Audit 2026-12-06 (B2): the words naming a
+// spell or a carried thing counted as asking for it, so "Would Detect Magic
+// show anything in here?" and "I don't want to waste Detect Magic here" had
+// the server cast it once the narrator told it cast, "What does this healing
+// potion do?" drank the potion, and a Say line offering a dagger gave it
+// away.
+export function declaringWords(lines: readonly string[], english: boolean): string {
+  return lines
+    .filter((line) => !onlyAsksOrListens(line, english))
+    .map((line) => (english ? line.replace(TURNED_DOWN, " ") : line))
+    .join("\n");
+}
+
 // Whether every one of the character's lines only asks or listens: no Hand
 // card, and nothing said beside it. A roll to sway someone is the answer to
 // an attempt, and a question or an ear is none (SRD 5.1, Ability Checks:
