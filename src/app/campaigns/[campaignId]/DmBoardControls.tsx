@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Hand, MapPin, Pencil, Ruler } from "lucide-react";
+import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { Slider } from "@/components/ui/Slider";
 import { ADHOC_LABEL_KEYS, ADHOC_NAME_MAX } from "@/lib/dm/board-logic";
@@ -193,7 +194,7 @@ export function MeasureControls({
         {enemyIds ? (
           <button
             type="button"
-            onClick={() => void navigator.clipboard?.writeText(enemyIds)}
+            onClick={() => void copyText(enemyIds)}
             title={enemyIds}
             className="rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-400 hover:text-stone-200"
           >

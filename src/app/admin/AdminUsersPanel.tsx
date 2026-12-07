@@ -3,6 +3,7 @@
 import { Check, Copy, KeyRound, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { UserAvatar, ui } from "@/lib/ui";
+import { copyText } from "@/lib/clipboard";
 import { KebabMenu } from "@/components/KebabMenu";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -173,8 +174,9 @@ export function AdminUsersPanel({ meId }: { meId: string }) {
               type="button"
               className={ui.btnSmall}
               onClick={() => {
-                navigator.clipboard.writeText(tempPassword.password);
-                setCopied(true);
+                // The password is shown once: a tick over an empty
+                // clipboard would lose it when the admin dismisses this.
+                void copyText(tempPassword.password).then(setCopied);
               }}
             >
               {copied ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />} {copied ? t("Copied") : t("Copy")}
