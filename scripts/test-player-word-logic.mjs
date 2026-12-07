@@ -167,7 +167,12 @@ for (const text of [
 ]) {
   assert.equal(onlyAsksOrListens(text), false, text);
 }
-assert.equal(onlyAsksOrListens("Continúa.", false), false, "another language reads only the question mark");
+// Another language reads the question mark and a short list of words that
+// hear someone out (audit 2026-12-06, B9: "Continúa." read as no listening,
+// and the Persuasion roll went through).
+assert.equal(onlyAsksOrListens("Continúa.", false), true, "another language hears someone out by its own short list");
+assert.equal(onlyAsksOrListens("Sigo adelante.", false), false, "another language reads nothing else as listening");
+assert.equal(onlyAsksOrListens("I listen to her story.", false), false, "the English words are read at an English table only");
 assert.match(askedSwayRefusal("Kara"), /^Kara's player only asked a question or listened, .*nothing was rolled\. Answer in character/);
 
 // ---- the reading ----

@@ -221,6 +221,30 @@ const HEARS = new RegExp(`^(?:${SETTLE}\\s*[,:]?\\s+)?${HEAR_OUT}(?<called>(?:\\
 // second order ("Go on, confess"), which is more than listening.
 const CALLED = /^(?:\p{Lu}[\p{L}'-]*|then|please|friend)$/u;
 
+// Hearing someone out at a German, French or Spanish table: a short list of
+// what a player writes for it, with the settling in and the "I say" a line
+// may open with, and the one spoken to named after it. Audit 2026-12-06
+// (B9): read in English only, "Ich höre ihr zu.", "Je l'écoute." and "La
+// escucho." let the Persuasion roll through that "I listen to her" refuses.
+// The whole sentence must be this: "Ich höre ein Geräusch", "Continue tout
+// droit" and "Sigue al guardia" do something, and "Hör zu!" tells someone
+// else to listen.
+const HEARD_END = String.raw`(?:\s*,\s*(?:\p{Lu}[\p{L}'’-]*|bitte|s['’]il\s+(?:te|vous)\s+pla[iî]t|por\s+favor))?[\s,.!…]*$`;
+const HEARS_ELSEWHERE = new RegExp(
+  [
+    // German: "Ich höre (ihr) (aufmerksam) (zu)", "Ich bin ganz Ohr", "Ich
+    // möchte nur zuhören", "Erzähl weiter", "Sprich weiter".
+    String.raw`^(?:ich\s+(?:setze\s+mich(?:\s+hin)?|lehne\s+mich\s+zurück|nicke)\s+und\s+(?:sage\s*[:,]?\s*)?|ich\s+sage\s*[:,]?\s*)?(?:(?:ich\s+)?(?:bin\s+ganz\s+ohr|(?:will|möchte)\s+(?:(?:dir|ihm|ihr|ihnen|euch)\s+)?(?:(?:nur|einfach)\s+)?zuhören)|(?:(?<=\sund\s)|ich\s+)höre(?:\s+(?:dir|ihm|ihr|ihnen|euch))?(?:\s+(?:aufmerksam|genau|gut|still|einfach|nur))?(?:\s+zu)?|ganz\s+ohr|(?:erzähle?|sprich|rede)\s+(?:ruhig\s+)?weiter)${HEARD_END}`,
+    // French: "Je t'écoute", "Je l'écoute", "Je vous écoute", "J'écoute",
+    // "Je suis tout ouïe", "Continue", "Continuez".
+    String.raw`^(?:je\s+(?:m['’]assieds|m['’]installe|hoche\s+la\s+tête)\s+et\s+(?:je\s+dis\s*[:,]?\s*)?|je\s+dis\s*[:,]?\s*)?(?:je\s+(?:[tl]['’]|(?:vous|les|la|le)\s+)écoute|j['’]écoute|je\s+suis\s+toute?\s+ouïe|continue[zs]?)${HEARD_END}`,
+    // Spanish: "Te escucho", "La escucho", "Lo escucho", "Escucho", "Soy todo
+    // oídos", "Sigue", "Continúa".
+    String.raw`^(?:me\s+siento\s+y\s+(?:digo\s*[:,]?\s*)?|digo\s*[:,]?\s*)?(?:(?:(?:te|la|lo|le|los|las|les)\s+)?escucho|(?:soy\s+)?todo\s+oídos|sigue|siga|continúa|continúe)${HEARD_END}`,
+  ].join("|"),
+  "iu",
+);
+
 type SentenceKind = "question" | "tag" | "listen" | "settle" | null;
 
 // A deed said with a tag question: "I climb the wall, ok?", "Wir klettern
@@ -295,7 +319,8 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
     // The quote mark a question closed with opens the tag's part.
     const bare = part.replace(/^["'”’“‘)\]\s]+/, "");
     if (!english) {
-      return null;
+      // Speech marks are only where the words were said, as below.
+      return hearing && HEARS_ELSEWHERE.test(part.replace(/["“”„«»‹›]/g, " ").replace(/\s+/g, " ").trim()) ? "listen" : null;
     }
     if (ASK_INDIRECT.test(bare)) {
       return "question";

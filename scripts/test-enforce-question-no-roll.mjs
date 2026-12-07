@@ -128,6 +128,55 @@ await test('Hearing someone out sways no one (issue #896): \'I sit and say, "I\'
   resolved(out);
 });
 
+// Audit 2026-12-06 (B9): hearing someone out was read in English only, so at
+// a German, French or Spanish table the same words let the Persuasion roll
+// through.
+const { onlyAsks: asksOnly, onlyAsksOrListens } = await import("../src/lib/dm/player-word-logic.ts");
+const { updateGameSettings: setGame } = await import("../src/lib/db/campaigns.ts");
+const HEARD = {
+  german: ["Ich setze mich und sage: „Ich bin ganz Ohr.“", "Ich höre ihr zu.", "Erzähl weiter.", "„Ich höre.“", "Ich höre aufmerksam zu.", "Ich bin ganz Ohr.", "Sprich weiter, Tamsin.", "Ich setze mich und höre ihr zu.", "Ich möchte nur zuhören."],
+  french: ["Je m'assieds et je dis : « Je t'écoute. »", "Je l'écoute.", "Continue.", "Je vous écoute.", "« Je t'écoute. »", "Continuez, Tamsin.", "Je m'assieds et je l'écoute."],
+  spanish: ["Me siento y digo: «Soy todo oídos.»", "La escucho.", "Sigue.", "Te escucho.", "Lo escucho.", "Continúa, Tamsin.", "Soy todo oídos."],
+};
+for (const [language, lines] of Object.entries(HEARD)) {
+  await test(`Hearing someone out sways no one at a ${language} table either: social_check and Persuasion are refused, rolling nothing.`, async () => {
+    setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: language });
+    try {
+      for (const line of lines) {
+        assert.equal(onlyAsksOrListens(line, false), true, line);
+        assert.equal(asksOnly(line, false), false, `${line}: the fight reader still waits for a declared turn`);
+        scene([line]);
+        const before = rolls();
+        assert.equal(refusal(await persuade("Tamsin")), REFUSAL("Kara"), line);
+        assert.equal(refusal(await skill("persuasion")), REFUSAL("Kara"), line);
+        assert.equal(rolls(), before, "a refusal rolled dice");
+      }
+    } finally {
+      setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+    }
+  });
+}
+
+await test("Words that do more than hear someone out still sway, and hearing a sound is no listening to someone, at a German, French or Spanish table.", async () => {
+  for (const line of [
+    "Ich höre ein Geräusch hinter der Tür.", "Ich höre an der Tür.", "Hör zu!", "Hör mir zu, Tamsin.", "Ich höre ihr zu. Dann drücke ich den Preis.", "Erzähl weiter, oder wir gehen.",
+    "J'écoute à la porte.", "Continue tout droit.", "Écoute-moi bien.", "Je l'écoute, puis je marchande.",
+    "Escucho en la puerta.", "Sigue al guardia.", "Escúchame.", "La escucho y luego regateo.",
+  ]) {
+    assert.equal(onlyAsksOrListens(line, false), false, line);
+  }
+  setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
+  try {
+    scene(["Ich höre ihr zu. Dann drücke ich den Preis, sonst gehen wir."]);
+    world.dice(14);
+    const out = await persuade("Tamsin");
+    world.clearDice();
+    resolved(out);
+  } finally {
+    setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
+
 // ---- what stays as it was ----
 
 await test("A player who said nothing is not this: the scene may force a check.", async () => {
