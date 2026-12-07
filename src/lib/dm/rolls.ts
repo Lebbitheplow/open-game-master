@@ -41,7 +41,7 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { askedParts, checkParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
+import { askedParts, checkParts, deathSaveParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
 import type { StoredRoll } from "@/lib/db/rolls";
 import { authoredCheckFloor } from "@/lib/srd/authored-effects-more";
 import { authoredCheckSwap } from "@/lib/srd/authored-effects";
@@ -927,9 +927,9 @@ function resolveUnfloored(
     return {
       expression: `${luckyBase}${bonusDie}`,
       detail: "death",
-      // A death save's one caller says it in fields of its own, with what
-      // rode it (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
-      said: { detail: "death" },
+      // In fields, as its one caller says it, which adds what rode it
+      // (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
+      said: { parts: deathSaveParts([]) },
       ...(deathNotes.length ? { conditionNotes: deathNotes } : {}),
       ...inspirationFields,
     };

@@ -786,7 +786,7 @@ const CAST_SITES = [
   ["the same on a pet (pet-zones.ts)", rollAgainst("Spike Growth", "Rex"), castParts(zoneUsed({ spell: "Spike Growth" }, {}), REX), WORDS_VERSION],
   ["a zone that gear laid, which is no spell (zone-triggers.ts)", rollAgainst("Caltrops", "Goblin"), castParts(zoneUsed({ spell: "Caltrops" }, { mundane: true }), foeTarget(GOBLIN)), WORDS_VERSION],
   ["Fire Shield burning who struck its bearer (spell-retort.ts)", rollAgainst("Fire Shield", "Goblin"), castParts("Fire Shield", foeTarget(GOBLIN)), WORDS_VERSION],
-  ["Bestow Curse's extra damage (spell-retort.ts, through castersDamage)", rollAgainst("Bestow Curse", "Goblin"), castParts("Bestow Curse", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["Bestow Curse's extra damage (spell-retort.ts, through castersWordedDamage)", rollAgainst("Bestow Curse", "Goblin"), castParts("Bestow Curse", foeTarget(GOBLIN)), WORDS_VERSION],
   ["Acid Arrow's second burn (spell-turn-end.ts)", rollAgainst("Acid Arrow (second burn)", "Goblin"), castParts("Acid Arrow", foeTarget(GOBLIN), "second_burn"), CAST_WORDS_VERSION],
   ["what a spell deals at the end of its target's turn (spell-turn-end.ts)", rollAgainst("Phantasmal Killer", "Goblin"), castParts("Phantasmal Killer", foeTarget(GOBLIN)), WORDS_VERSION],
   ...RAY_COLORS.map((color) => [`a Prismatic Spray's ${color} ray (prismatic.ts)`, rollAgainst(`Prismatic Spray (${color})`, "Aria"), castParts("Prismatic Spray", ARIA_STRUCK, color), CAST_WORDS_VERSION]),

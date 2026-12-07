@@ -48,6 +48,20 @@
 //     (thrownOn, attackOn), which are gone and may not come back under
 //     those names.
 //
+// The doors themselves take fields alone since their last callers moved: a
+// character's check, save and own dice, a creature's forced save, and the
+// door a character's d20 is thrown through (rollCharacterCheck,
+// rollCharacterSave, rollOwnDice, rollOwnDiceStored, the `record` of
+// rollEnemySave, rollCharacterD20, rollCharacterDice). The type checker
+// refuses a sentence there, as it does at secretRoll and characterSave. The
+// three that took nothing but a sentence are gone (rollCard, dmRoll,
+// castersDamage) and may not come back under those names. What is read here
+// of the others stays: the type would take an object written by hand where
+// this holds a call to the builder. One of them handing on what it was
+// handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
+// rollOwnDice) is no sentence held in a variable, and is not counted in the
+// file that does it (BY_SAID `passedOn`).
+//
 // In a moved file the scan is wider, since nothing there has a sentence to
 // write: any `detail` written into any object (so one spread into a door's
 // argument, held in a variable first, or handed to a door by another name
@@ -221,8 +235,14 @@ const CHECK_FIELDS = ["checkSaid", "namedCheck"];
 // The dice of a character's own that heal or shield take what one of these
 // builds (src/lib/roll-parts.ts).
 const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts", "ownDieParts"];
+// `passedOn`: the file where the door's own helper hands on, by its name,
+// what it was handed itself (rollOwnDice to rollOwnDiceStored, rollHealing
+// to rollOwnDice). The type checker holds that to fields: these doors take
+// no sentence, so a name there is no sentence held in a variable.
 const BY_SAID = {
-  rollCharacterSave: { at: 5, fields: ["saveSaid"] },
+  // A character's save takes what saveSaid builds, or the same with its
+  // roller named (namedSave), which a creature's door hands on to it.
+  rollCharacterSave: { at: 5, fields: ["saveSaid", "namedSave"] },
   // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
   rollFeatureSave: { at: 4, fields: ["saveSaid"] },
   // A potion's save, and the check an item's spell waits on
@@ -236,8 +256,8 @@ const BY_SAID = {
   // A character's own dice for healing or temporary hit points
   // (src/lib/dm/character-roll.ts), and the helper a pool's and a potion's go
   // through (src/lib/dm/resource-tools.ts).
-  rollOwnDice: { at: 2, fields: OWN_DICE_FIELDS },
-  rollOwnDiceStored: { at: 2, fields: OWN_DICE_FIELDS },
+  rollOwnDice: { at: 2, fields: OWN_DICE_FIELDS, passedOn: "lib/dm/resource-tools.ts" },
+  rollOwnDiceStored: { at: 2, fields: OWN_DICE_FIELDS, passedOn: "lib/dm/character-roll.ts" },
   rollHealing: { at: 2, fields: OWN_DICE_FIELDS },
   publishRoll: { at: 2, fields: ["dieSaid"] },
   // The damage of a roll nobody at the table made: a trap's, a fall's, a
@@ -389,21 +409,29 @@ function handedElsewhere(node) {
 // Whether a call hands such a door a sentence where it could hand fields.
 // A choice between two ways of saying it in fields is fields: each arm is
 // held to the builder.
-function handsSentence(node) {
+function handsSentence(node, key) {
   const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
   const said = door ? node.arguments[door.at] : null;
+  if (said && door.passedOn === key && ts.isIdentifier(said)) {
+    return false;
+  }
   const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
   return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm));
 }
 // The builder that names a check's roller (namedCheck) is handed what
 // another builder made, by its name or as that builder's call: an object
 // written by hand there could say anything.
+// The one that names a save's roller (namedSave) is held the same way: a
+// save's fields by a name (`said`, `record.save`), or saveSaid's own call,
+// in either arm of a choice.
 function builtInFields(call) {
-  if (call.expression.text !== "namedCheck") {
+  const builder = { namedCheck: "checkSaid", namedSave: "saveSaid" }[call.expression.text];
+  if (!builder) {
     return true;
   }
+  const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
   const inner = call.arguments[0];
-  return Boolean(inner) && (ts.isIdentifier(inner) || (ts.isCallExpression(inner) && ts.isIdentifier(inner.expression) && inner.expression.text === "checkSaid"));
+  return Boolean(inner) && arms(inner).every((arm) => ts.isIdentifier(arm) || (ts.isPropertyAccessExpression(arm) && ts.isIdentifier(arm.expression)) || (ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && arm.expression.text === builder));
 }
 // Words written in the code: a literal, a template, or a choice between
 // such (`cold ? "the cold" : "the heat"`), in brackets or not.
@@ -564,7 +592,7 @@ function sentencesIn(file, text, key) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text in BY_PLACE && node.arguments.length > BY_PLACE[node.expression.text]) {
         count += 1;
       }
-      if (ts.isCallExpression(node) && handsSentence(node)) {
+      if (ts.isCallExpression(node) && handsSentence(node, key)) {
         count += 1;
       }
       ts.forEachChild(node, visit);
@@ -578,7 +606,7 @@ function sentencesIn(file, text, key) {
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
         count += 1;
       }
-      if (handsSentence(node)) {
+      if (handsSentence(node, key)) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {

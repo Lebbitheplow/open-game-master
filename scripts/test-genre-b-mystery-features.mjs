@@ -534,10 +534,11 @@ await run("Nemesis Study: checks opposing the nemesis and saves it forces are ro
   const hero = rig.holder(feature("detective", "Nemesis Study", 15));
   const { near, far } = await rig.fight(hero);
   rig.must(await world.invoke("use_resource", { characterId: hero.id, resource: "Nemesis Study", targetEnemyId: near.id, reason: "test" }), "use_resource Nemesis Study");
+  const { saveSaid } = await import("../src/lib/roll-parts.ts");
   const forced = (enemy) => {
     clearDice();
     diceLog();
-    rollCharacterSave(campaign(), null, world.sheet(hero.id), "con", 10, "test save", undefined, kit.enemy(enemy.id));
+    rollCharacterSave(campaign(), null, world.sheet(hero.id), "con", 10, saveSaid("plain"), undefined, kit.enemy(enemy.id));
     return diceLog().filter((die) => die.sides === 20).length;
   };
   assert.equal(forced(near), 2, "a save the nemesis forced threw one d20");

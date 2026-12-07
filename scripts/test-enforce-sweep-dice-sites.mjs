@@ -417,9 +417,7 @@ const UNTAGGED_HERO_SITES = new Set([]);
 const UNTAGGED_OTHER_SITES = new Set([
   "lib/dm/roll-gates.ts#rollContest",
   "lib/dm/action-common.ts#rollEnemyContest",
-  "lib/dm/roll-card.ts#rollCard",
   "lib/dm/roll-card.ts#wordedCard",
-  "lib/dm/roll-card.ts#dmRoll",
   "lib/dm/roll-card.ts#wordedDmRoll",
   "lib/dm/social-tools.ts#handleNpcReaction",
 ]);
@@ -1083,7 +1081,7 @@ const SITES = {
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",
   "lib/dm/prismatic.ts#rollRays": "D",
-  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#wordedDmRoll": "F the same for a creature's check that says its words in fields", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#wordedCard": "D the same helper for a roll that says its words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
+  "lib/dm/roll-card.ts#wordedDmRoll": "F the GM's dice and a creature's check, which say their words in fields", "lib/dm/roll-card.ts#wordedCard": "D a helper for damage, healing and creature dice, which say their words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
   "lib/dm/roll-gates.ts#rollContest": "F",
   "lib/dm/slow-cast.ts#slowHoldsCast": "H the d20 a slowed caster rolls",
   "lib/dm/social-tools.ts#handleNpcReaction": "F",

@@ -41,11 +41,11 @@ import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts, RollSaid, WordedParts } from "@/lib/roll-parts";
+import type { RollParts, WordedParts } from "@/lib/roll-parts";
 import { rollSentence, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
-export type CharacterRoll = RollSaid<RollParts> & {
+export type CharacterRoll = { parts: WordedParts } & {
   // As the roll is stored: a death save is a saving throw.
   // Damage is theirs to roll on physical dice too ("You roll your attacks
   // and their damage"), and never waits on a choice. Nor do the other dice
@@ -57,13 +57,12 @@ export type CharacterRoll = RollSaid<RollParts> & {
   tag?: RollTag;
   // The whole roll, as a player would roll it at the table.
   expression: string;
-  // What the card and the roll's record say it is: `detail`, from a site
-  // that writes its own sentence, or `parts` that make the words
-  // (src/lib/roll-words.ts), from which the card's sentence is built.
-  // `parts` is also what the roll says of itself as fields
-  // (src/lib/roll-parts.ts), the same the site hands the door: a card this
-  // roll parks keeps them, for a landing that records the roll from the
-  // card.
+  // What the card and the roll's record say it is: `parts` that make the
+  // words (src/lib/roll-words.ts), from which the card's sentence is built.
+  // This door takes no sentence. They are also what the roll says of itself
+  // as fields (src/lib/roll-parts.ts), the same the site hands the door: a
+  // card this roll parks keeps them, for a landing that records the roll
+  // from the card.
   dc?: number | null;
   // An attack roll: what it must reach, for the after-the-roll card.
   attack?: { ac: number; critRange?: number; melee?: boolean };
@@ -99,8 +98,8 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
   return reason === "real_dice" || reason === "held" ? reason : null;
 }
 
-// A roll with its sentence in hand, whoever wrote it.
-type SaidRoll = Omit<CharacterRoll, "detail" | "parts"> & { detail: string; parts?: RollParts };
+// A roll with the English sentence its parts make in hand.
+type SaidRoll = Omit<CharacterRoll, "parts"> & { detail: string; parts?: RollParts };
 
 function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, outcome: RollResult): AfterRollOption[] {
   const reactionFree = reactionFreeFor(campaign.id, sheet.id);
@@ -233,7 +232,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 // Thrown through the door above, so a seat on physical dice rolls them;
 // stored under the one who rolls them, whoever they are for; sent to the
 // table; and added to the turn's cards, so the chronicle shows the roll. A
-// site that throws such dice calls this rather than rollCard (roll-card.ts),
+// site that throws such dice calls this rather than wordedCard (roll-card.ts),
 // which throws them where it stands.
 //
 // Dice the player rolled at the table are recorded as theirs, "(physical)" as
@@ -246,9 +245,9 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 export function rollOwnDice(
   campaign: Campaign,
   roller: CharacterSheet,
-  // The sentence the dice's site wrote, or parts that make their words
-  // (src/lib/roll-parts.ts healingParts, tempHpParts, dicedParts, dieParts).
-  said: string | WordedParts,
+  // Parts that make the dice's words (src/lib/roll-parts.ts healingParts,
+  // tempHpParts, dicedParts, dieParts): this door takes no sentence.
+  said: WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): RollResult {
@@ -264,11 +263,11 @@ type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | n
 export function rollOwnDiceStored(
   campaign: Campaign,
   roller: CharacterSheet,
-  said: string | WordedParts,
+  said: WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): { outcome: RollResult; roll: StoredRoll | null } {
-  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }), ...(options.mayWait === false ? { mayWait: false } : {}) });
+  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, parts: said, ...(options.mayWait === false ? { mayWait: false } : {}) });
   if (!options.flatCard && !outcome.terms.some((term) => term.kind === "dice")) {
     return { outcome, roll: null };
   }
@@ -279,7 +278,7 @@ export function rollOwnDiceStored(
     characterId: roller.id,
     requestedBy: "dm",
     kind: "custom",
-    ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }),
+    parts: said,
     result: outcome,
     turn: options.turn ?? null,
     landing,

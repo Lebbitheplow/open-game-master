@@ -639,6 +639,12 @@ export function abilityUsed(ability: Ability): RollUsed {
   return { kind: "ability", key: ability, name: ABILITY_NAMES[ability] ?? ability };
 }
 
+// The same save with its roller named in front: a character fighting the
+// party, whose save a creature's door hands on to the character's.
+export function namedSave(said: SaveSaid): SaveSaid {
+  return { ...said, named: true };
+}
+
 // The same check with its roller named in front: a character fighting the
 // party, whose check a creature's door hands on to the character's.
 export function namedCheck(said: CheckSaid): CheckSaid {

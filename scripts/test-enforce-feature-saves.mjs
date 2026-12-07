@@ -270,7 +270,8 @@ await test("F:M20: A contest check (hide, grapple, shove) is rolled through the 
   const { rollCharacterCheck } = await import("../src/lib/dm/contest-roll.ts");
   world.clearDice();
   world.dice(2);
-  const rolled = rollCharacterCheck(world.campaign(), world.sheet(expert.id), { skill: "stealth" }, "hide");
+  const { checkSaid } = await import("../src/lib/roll-parts.ts");
+  const rolled = rollCharacterCheck(world.campaign(), world.sheet(expert.id), { skill: "stealth" }, checkSaid("hide"));
   world.clearDice();
   assert.equal(rolled.total, 10 + 3 + proficiencyBonus(11));
   assert.equal(kit.lastRolls(1)[0].total, rolled.total, "the contest roll is stored");
