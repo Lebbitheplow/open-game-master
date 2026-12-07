@@ -140,6 +140,12 @@ export default {
       await stillOnCall("once the adventure starts");
 
       // ---- the builder over a table in play (the join gate's doors) ----
+      // Audit F7: the line being typed is still in the box afterwards. The
+      // builder draws in the table's place, and the table took it with it.
+      const box = visible(".session-well textarea");
+      await eventually(async () => (await box.count()) && (await box.isEnabled()), { timeoutMs: 30_000, label: "the table's composer, open" });
+      const typed = "I check the door for tr";
+      await box.fill(typed);
       await push(`/campaigns/${tableId}?view=character`);
       await eventually(() => chooser.count(), { timeoutMs: 30_000, label: "the hero chooser over the table" });
       check(await visible('[data-tour="header-voice"]').count(), "the builder over the table shows the voice button");
@@ -147,6 +153,9 @@ export default {
       await t.tap(named(/Back to the table/));
       await eventually(async () => (await header.count()) && !(await chooser.count()), { timeoutMs: 30_000, label: "the table again" });
       await stillOnCall("back at the table");
+      await eventually(() => box.count(), { timeoutMs: 30_000, label: "the composer again" });
+      check((await box.inputValue()) === typed, `the unsent line is still in the box after the builder ("${await box.inputValue()}")`);
+      await box.fill("");
       await t.shot("table");
     } finally {
       await player.request.post(voice("/mesh/leave"), { data: {} }).catch(() => {});

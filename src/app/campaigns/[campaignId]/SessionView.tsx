@@ -2,6 +2,7 @@
 
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
 import { readStored, writeStored } from "@/lib/safe-storage";
+import { heldDraft, holdDraft } from "@/app/campaigns/[campaignId]/composer-draft";
 import { borrowedCharacters, gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
 import { useTableThemeControl, useThemePrefs } from "@/lib/theme-mode";
 import { readWrite } from "@/lib/load-state";
@@ -291,7 +292,14 @@ export function SessionView({
   const turnChime = useTurnChime();
   const { campaign, me, sheets, messages, pendingRolls, auditLog, levelUps, locations, dmStatus, caps } =
     state;
-  const [input, setInput] = useState("");
+  // The unsent line survives the builder opened over the table, which draws
+  // in the table's place and unmounts it (composer-draft.ts).
+  const [input, setInput] = useState(() => heldDraft(campaign?.id ?? "", me?.id ?? ""));
+  const draftCampaignId = campaign?.id ?? "";
+  const draftUserId = me?.id ?? "";
+  useEffect(() => {
+    holdDraft(draftCampaignId, draftUserId, input);
+  }, [draftCampaignId, draftUserId, input]);
   const [kind, setKind] = useState<InputKind>("do");
   // The DM has no character, so "do" would be a mode they can never use.
   const [seenDmSeat, setSeenDmSeat] = useState(false);
