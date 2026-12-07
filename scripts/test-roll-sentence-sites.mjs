@@ -62,6 +62,15 @@
 // rollOwnDice) is no sentence held in a variable, and is not counted in the
 // file that does it (BY_SAID `passedOn`).
 //
+// A sentence a roll already has goes back to a door through one helper
+// (src/lib/roll-words.ts saidOfCard): a waiting card as it is parked, and
+// the roll a landed card becomes, which hand the door the fields the card
+// kept, or its sentence where it kept none that make words (a card dealt by
+// a release older than fields; a card that asks a question). The helper is
+// spread into what the door is handed, so nothing here reads a `detail`
+// there. Who may call it is listed (SAID_OF_CARD): a new caller would be a
+// new way round this guard.
+//
 // In a moved file the scan is wider, since nothing there has a sentence to
 // write: any `detail` written into any object (so one spread into a door's
 // argument, held in a variable first, or handed to a door by another name
@@ -647,12 +656,39 @@ function sentencesIn(file, text, key) {
   return count;
 }
 
+// The calls of saidOfCard, by file: a card parked and a card landed inside a
+// held call, and a card landed outside one.
+const SAID_OF_CARD = { "lib/dm/held-call.ts": 2, "lib/dm/pending-roll-land.ts": 1 };
+function saidOfCardIn(file, text) {
+  if (!text.includes("saidOfCard")) {
+    return 0;
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  let count = 0;
+  const visit = (node) => {
+    // Any use but its declaration and its import: a call, or the name
+    // handed on under another.
+    if (ts.isIdentifier(node) && node.text === "saidOfCard" && !ts.isFunctionDeclaration(node.parent) && !ts.isImportSpecifier(node.parent)) {
+      count += 1;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return count;
+}
+
 const found = {};
+const again = {};
 for (const file of walk(root)) {
   const key = path.relative(root, file).split(path.sep).join("/");
-  const count = sentencesIn(file, fs.readFileSync(file, "utf8"), key);
+  const text = fs.readFileSync(file, "utf8");
+  const count = sentencesIn(file, text, key);
   if (count) {
     found[key] = count;
+  }
+  const uses = saidOfCardIn(file, text);
+  if (uses) {
+    again[key] = uses;
   }
 }
 
@@ -662,6 +698,11 @@ if (process.argv.includes("--counts")) {
 }
 
 const problems = [];
+for (const file of new Set([...Object.keys(again), ...Object.keys(SAID_OF_CARD)])) {
+  if ((again[file] ?? 0) !== (SAID_OF_CARD[file] ?? 0)) {
+    problems.push(`${file}: uses saidOfCard ${again[file] ?? 0} time(s), the guard lists ${SAID_OF_CARD[file] ?? 0}. It hands a door the sentence a waiting card kept, and is for a card as it is parked and as it lands; a new roll says what it is in fields (src/lib/roll-parts.ts).`);
+  }
+}
 const moved = Object.entries(ledger.moved).flatMap(([family, files]) => files.map((file) => [file, family]));
 for (const [file, family] of moved) {
   if (!fs.existsSync(path.join(root, file))) {

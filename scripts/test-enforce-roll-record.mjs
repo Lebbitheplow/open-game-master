@@ -1589,7 +1589,10 @@ await test("dice a player entered for a held call that is refused once they land
     const [roll] = made;
     assert.equal(landed?.id, roll.id);
     assert.deepEqual(rollHomes(roll.id).turns, [turn.id], `${what}: the dice are not on the call's turn, once`);
-    assert.match(roll.detail, /\(physical\)$/);
+    // A card with a sentence and no fields (one dealt by a release older
+    // than fields) keeps it through the park and the landing.
+    assert.equal(pending.detail, "a die to wait on", `${what}: the card did not keep the sentence it was parked with`);
+    assert.equal(roll.detail, "a die to wait on (physical)", `${what}: the roll did not keep its card's sentence`);
     assert.deepEqual(toldOf(table, seq, roll.id), [["physical", pending.id]], `${what}: not sent once, as the player's dice, with the card they answer`);
     if (line) {
       onOneLine(made, "the dice of the refused call", table);
@@ -1945,12 +1948,19 @@ await test("a roll card keeps what its roll is while it waits and hands it to th
     // A check asked for by name says its words in fields beside what a rule
     // reads back of it (roll-parts.ts askedParts).
     assert.deepEqual(card.parts, askedParts("skill_check", checkParts({ skill: "athletics" })), "the card does not keep what its roll is");
-    assert.deepEqual(landed(card).parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
+    const fromFields = landed(card);
+    assert.deepEqual(fromFields.parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
+    // These fields say what a rule reads back and make no words, so the
+    // card's sentence is the roll's, with whose dice they were said in it.
+    assert.equal(fromFields.detail, `${card.detail} (physical)`, "a card whose fields make no words lost its sentence as it landed");
     // A card dealt before cards kept their parts, landing now.
     const old = await deal();
     getDatabase().prepare("UPDATE pending_rolls SET parts_json = NULL WHERE id = ?").run(old.id);
     const roll = landed(listOpenPendingRolls(table.campaignId).find((pending) => pending.id === old.id));
     assert.equal(roll.parts, null, "a roll from a card with no parts was stored as one that has them, so no rule can find its skill");
+    // The sentence the card kept is the roll's, word for word, with whose
+    // dice they were said in words, as a row with no fields says it.
+    assert.equal(roll.detail, `${old.detail} (physical)`, "a card dealt before cards kept their fields lost its sentence as it landed");
     assert.equal(rollSkill(roll, ["athletics"]), "athletics");
     assert.ok(rollPhysical(roll));
   } finally {

@@ -54,7 +54,7 @@ export function opportunityAnswer(
   return parkHeldCall({
     sheet: { id: sheet.id, userId: sheet.userId, name: sheet.name },
     kind: "custom",
-    detail: askDetail(ask, sheet.name),
+    detail: askDetail(ask, sheet.name).slice(0, 200),
     // A screen that knows nothing of the card draws it as a roll, and its
     // answer is a Strike (the pending-rolls route).
     expression: "1d20",

@@ -90,7 +90,7 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
-import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
+import type { RollCheck, RollDie, RollNote, RollParts, RollSaid, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
 import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
@@ -1293,6 +1293,25 @@ export function rollSentence(said: { detail?: string; parts?: RollParts | null }
     throw new Error("A roll is handed the sentence its site wrote (`detail`) or parts that make its words (src/lib/roll-parts.ts): this one has neither.");
   }
   return said.detail;
+}
+
+// What a roll already said, handed to a door again: a waiting card as it is
+// parked with what the door said of it, and the roll a landed card becomes.
+// Its parts where they make words, from which the door builds the sentence
+// anew; else the sentence it kept, with whatever fields stand beside it. A
+// card dealt by a release older than fields, still waiting across an
+// upgrade, has a sentence alone, and so has a card that asks a question and
+// is no roll (src/lib/dm/opportunity-ask.ts). This is the one place a kept
+// sentence goes back to a door (scripts/test-roll-sentence-sites.mjs).
+// Fields the card has none of are handed on as none (`null`, not left out):
+// the door then stores a roll with none, read by its words, where one left
+// to it would be given fields of the door's own.
+export function saidOfCard<Parts extends RollParts | null>(said: { detail: string; parts?: Parts }): RollSaid<Parts> {
+  const kept: Parts | undefined = said.parts;
+  if (makesWords(kept)) {
+    return { parts: kept };
+  }
+  return said.parts === undefined ? { detail: said.detail } : { detail: said.detail, parts: said.parts };
 }
 
 // What a player does with their dice before they enter them, each step by
