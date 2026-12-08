@@ -143,6 +143,7 @@
   --material-metal-finish: linear-gradient(135deg, #f4f4f4, #8e8e8e 44%, #dcdcdc 52%, #5e5e5e);
   --material-metal-ink: #111111;
   --material-fitting-radius: 3px;
+  --material-fitting-wide-radius: 3px;
   --material-control-radius: 3px;
   --material-panel-radius: 2px;
   --material-bubble-radius: 3px;
