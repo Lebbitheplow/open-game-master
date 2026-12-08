@@ -1,17 +1,18 @@
 name: Badge stats
 
-# Counts the server's and the apps' release downloads and the Docker pulls
-# under both image names, and keeps them as shields.io endpoint badges on the
-# `badges` branch for the README (scripts/badge-stats.mjs says why shields
-# cannot count them itself). Runs every six hours, when a release is
-# published, when this file lands on main (which creates the branch), and by
-# hand.
+# Counts the server's and the apps' release downloads, the Docker pulls under
+# both image names, the latest release and the stars, and draws every README
+# badge as an SVG on the `badges` branch, which the README shows straight from
+# raw.githubusercontent.com (scripts/badge-stats.mjs says why shields.io draws
+# none of them any more). Runs every six hours, when a release is published or
+# promoted to stable, when this file or the script lands on main (which
+# creates the branch), and by hand.
 
 on:
   schedule:
     - cron: "17 */6 * * *"
   release:
-    types: [published]
+    types: [published, released]
   push:
     branches: [main]
     paths: [.github/workflows/badge-stats.yml, scripts/badge-stats.mjs]
@@ -44,9 +45,14 @@ jobs:
             git -C badges-branch rm -rfq .
           fi
 
-      - name: Count
+      # shields' own renderer and logos, in a folder of their own so the
+      # server's dependencies are not installed for a badge.
+      - name: Install the badge renderer
+        run: npm install --prefix "$RUNNER_TEMP/badge-tools" --no-audit --no-fund badge-maker@6.0.0 simple-icons@16.40.0
+      - name: Count and draw
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BADGE_TOOLS: ${{ runner.temp }}/badge-tools/node_modules
         run: node scripts/badge-stats.mjs badges-branch
 
       - name: Publish
