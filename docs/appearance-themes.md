@@ -64,7 +64,7 @@ Next must see each CSS import when building the app.
 
    The pickers and schema now include it. Existing symbols are `sparkles`, `leaf`,
    `church`, `flame`, `shield`, `waves`, `anvil`, `eye`, `snowflake`, `chain`,
-   `flower`, `cog`, `circuit`, `wrench`, `lamp` and `ghost`. To introduce another symbol, add its key to `APPEARANCE_ICONS`
+   `flower`, `cog`, `circuit`, `wrench`, `lamp`, `ghost` and `bone`. To introduce another symbol, add its key to `APPEARANCE_ICONS`
    and its component to the single map in `ThemeIcon.tsx`. Type checking catches
    a missing mapping.
 
@@ -320,7 +320,7 @@ over the old in that theme's own way. There is no setting for it.
 | `spell` | Arcane | A rune circle opens where the reader pressed and widens |
 | `wash` | Ancient Woodland, Twilight Court | Soft blooms of the accent that run together |
 | `pour` | Gothic, Haunted Manor | Ink runs down from the top edge in drips |
-| `burn` | Hearth & Haven, Deep Forge, Inferno | The old page burns away from the press, with an ember edge |
+| `burn` | Hearth & Haven, Deep Forge, Inferno, Ossuary | The old page burns away from the press, with an ember edge |
 | `page` | High Kingdoms | The old page turns over from the bottom corner |
 | `tide` | Sunken Tide | A wave rolls up the screen |
 | `ink` | Unquiet Depths | Drops of ink land, spread and run together |

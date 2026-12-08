@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "ghost"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "ghost", "bone"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -233,6 +233,27 @@ export const APPEARANCE_THEMES = [
     artDay: {
       texture: "/assets/themes/manor/faded-rose-wallpaper-v1.webp",
       backdrop: "/assets/themes/manor/grey-morning-hall-v1.webp",
+    },
+  },
+  {
+    id: "ossuary", name: "Ossuary", description: "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.", icon: "bone", suits: ["horror"],
+    // The rail is a rope twisted from torn-off arms, one length of two arms
+    // turned into all four sides, and each corner is a screaming skull held
+    // by the rope's last hand, as painted, so all four stay the right way
+    // up. The corner block ends at 20.9% of the side, where the rope repeats.
+    frameSlice: 20.9,
+    // The rope serves both modes; the skulls are the frame's own corners, so
+    // the theme has no corner piece. Night is
+    // the crypt by tallow candles, on a black pall.
+    art: {
+      texture: "/assets/themes/ossuary/black-pall-v1.webp",
+      frame: "/assets/themes/ossuary/skull-and-arm-rope-frame-v1.webp",
+      backdrop: "/assets/themes/ossuary/candlelit-ossuary-v1.webp",
+    },
+    // Day is the same crypt by grey daylight: undyed linen, the candles out.
+    artDay: {
+      texture: "/assets/themes/ossuary/undyed-linen-v1.webp",
+      backdrop: "/assets/themes/ossuary/ossuary-by-daylight-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];

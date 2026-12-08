@@ -1,0 +1,182 @@
+/* ossuary: both brightness palettes, then its materials. See docs/appearance-themes.md.
+   The necromancer's crypt. Black cloth is the page and every surface that is
+   read; bone is the fittings; the painted rail is a rope of torn-off arms in
+   dusky grey, oozing green-black, with a screaming skull at each corner
+   whose eyes burn the wisp's green; the accent ramp is tallow
+   (hue about 42, greyed: a candle's wax, not its flame), so it sits well
+   under the app's warning amber in chroma and never reads as a caution.
+   The sickly green is one small light, --ossuary-wisp: the focus ring, the
+   send key's edge and the keys that act. It is a pale yellow-green (hue
+   about 95) by night and grey verdigris by day, both far greyer than the
+   app's emerald (hue about 155), which keeps success, healing and poison
+   their own colour. Gothic, which also suits horror, is blue slate with
+   silver and garnet; Unquiet Depths is green-black from edge to edge at
+   night. Here nothing is green but the wisp.
+   Day is the same crypt by grey daylight: undyed linen, chalk-white bone,
+   the candles out, the green gone to verdigris. */
+[data-appearance="ossuary"][data-theme="dark"] {
+  --background: #0c0b0d;
+  --foreground: #ece6d8;
+  --color-stone-950: #141214;
+  --color-stone-900: #1c191c;
+  --color-stone-800: #2a2629;
+  --color-stone-700: #423c3d;
+  --color-stone-600: #736a66;
+  --color-stone-500: #b5ab9d;
+  --color-stone-400: #c8bfb0;
+  --color-stone-300: #d9d2c4;
+  --color-stone-200: #e7e1d5;
+  --color-stone-100: #f1ede3;
+  --color-stone-50: #f9f6ee;
+  --color-amber-950: #231c0d;
+  --color-amber-900: #352b15;
+  --color-amber-800: #4d3f20;
+  --color-amber-700: #6b5930;
+  --color-amber-600: #8e7947;
+  --color-amber-500: #b39c63;
+  --color-amber-400: #cbb680;
+  --color-amber-300: #dccb9d;
+  --color-amber-200: #e9dcba;
+  --color-amber-100: #f3ecd6;
+  --color-amber-50: #faf6ea;
+  --material-inset: #0f0e10;
+  --material-paper: #181618;
+  --material-metal: #e9dcba;
+  --material-edge: #8e7947;
+  /* Black cloth laid close to opaque over the weave, so the grain shows only
+     as a tooth under the text. */
+  --material-panel-wash: linear-gradient(#1c191cf2, #141214f5);
+  --material-control-wash: linear-gradient(#322d2fc7, #1c191cdb);
+  /* The page: black cloth, with one low pool of candlelight from the top.
+     It lies behind the panels, never on a reading surface. */
+  --material-body-wash: radial-gradient(ellipse 80% 50% at 50% 0%, #d9a2452b, transparent 70%), linear-gradient(#0c0b0d8c, #070608c4);
+  --material-rail-wash: linear-gradient(#1c191c66, #0c0b0d8c);
+  --material-send-edge: #bfe39a;
+  /* Tallow light at the top of a scene, the dark of the vault below. */
+  --material-scrim: linear-gradient(#2e200b8c, #0c0b0d52 45%, #0c0b0dcc);
+  /* Keys that act are moss in the green light, under bone-white labels. */
+  --material-primary-wash: linear-gradient(#4a5a34f0, #2c3820f5);
+  --material-send-wash: linear-gradient(#4a5a34, #2c3820);
+  --ossuary-wisp: #bfe39a;
+}
+[data-appearance="ossuary"][data-theme="light"] {
+  --background: #d9d3c5;
+  --foreground: #1f1b18;
+  --color-stone-950: #f5f2ea;
+  --color-stone-900: #e9e4d8;
+  --color-stone-800: #d8d2c3;
+  --color-stone-700: #b6ae9d;
+  --color-stone-600: #7b7366;
+  --color-stone-500: #524b42;
+  --color-stone-400: #463f37;
+  --color-stone-300: #38322c;
+  --color-stone-200: #2a2521;
+  --color-stone-100: #1e1a17;
+  --color-stone-50: #13100e;
+  --color-amber-950: #f5efdc;
+  --color-amber-900: #e9dfc2;
+  --color-amber-800: #d6c79d;
+  --color-amber-700: #b3a06c;
+  --color-amber-600: #836f3e;
+  --color-amber-500: #68572d;
+  --color-amber-400: #564823;
+  --color-amber-300: #45391b;
+  --color-amber-200: #362c14;
+  --color-amber-100: #28200e;
+  --color-amber-50: #1b1609;
+  --material-inset: #f7f4ec;
+  --material-paper: #ebe6da;
+  --material-metal: #45391b;
+  --material-edge: #836f3e;
+  /* Chalk-white sheets on the linen: the panels are nearly opaque, the page
+     between them lets the weave through. */
+  --material-panel-wash: linear-gradient(#f3efe5e6, #e4dfd1ea);
+  --material-control-wash: linear-gradient(#ece7dbdb, #cfc8b7e6);
+  --material-body-wash: linear-gradient(#d9d3c5b8, #cbc4b4c2);
+  --material-rail-wash: linear-gradient(#2a252166, #2a252166);
+  --material-send-edge: #2f6a5c;
+  --material-scrim: linear-gradient(#e6e1d599, #e6e1d540 45%, #d9d3c5bb);
+  /* By day the keys that act are verdigris, the green a bronze candlestick
+     goes: greyer and bluer than the app's emerald. */
+  --material-primary-wash: linear-gradient(#3f6f63f0, #284a41f5);
+  --material-send-wash: linear-gradient(#3f6f63, #284a41);
+  --ossuary-wisp: #2f6a5c;
+}
+
+/* Materials that hold in both brightness modes: fittings of polished bone,
+   rounded like a knuckle, and what is chosen lit by tallow. */
+[data-appearance="ossuary"] {
+  /* The night palette again, in either brightness: what a painting carries
+     (the title screen's top fold) stays night in the day theme too.
+     scripts/test-appearance.mjs holds it equal to the dark block. */
+  --theme-night-background: #0c0b0d;
+  --theme-night-foreground: #ece6d8;
+  --theme-night-stone-950: #141214;
+  --theme-night-stone-900: #1c191c;
+  --theme-night-stone-800: #2a2629;
+  --theme-night-stone-700: #423c3d;
+  --theme-night-stone-600: #736a66;
+  --theme-night-stone-500: #b5ab9d;
+  --theme-night-stone-400: #c8bfb0;
+  --theme-night-stone-300: #d9d2c4;
+  --theme-night-stone-200: #e7e1d5;
+  --theme-night-stone-100: #f1ede3;
+  --theme-night-stone-50: #f9f6ee;
+  --theme-night-amber-950: #231c0d;
+  --theme-night-amber-900: #352b15;
+  --theme-night-amber-800: #4d3f20;
+  --theme-night-amber-700: #6b5930;
+  --theme-night-amber-600: #8e7947;
+  --theme-night-amber-500: #b39c63;
+  --theme-night-amber-400: #cbb680;
+  --theme-night-amber-300: #dccb9d;
+  --theme-night-amber-200: #e9dcba;
+  --theme-night-amber-100: #f3ecd6;
+  --theme-night-amber-50: #faf6ea;
+  --material-metal-finish: linear-gradient(135deg, #f6f0de, #b9ad92 46%, #e6dcc2 52%, #8c8068);
+  --material-metal-ink: #1c1814;
+  /* What is chosen is tallow in shadow, so it is never one more green key. */
+  --material-chosen-wash: linear-gradient(#6b5930, #4d3f20);
+  --material-vital-fill: linear-gradient(90deg, #6f8a4a, #c4dd9e);
+  --material-fitting-radius: 999px;
+  --material-control-radius: 7px;
+  --material-panel-radius: 5px;
+  --material-bubble-radius: 7px;
+  --material-tab-radius: 7px 7px 0 0;
+  --material-chip-radius: 7px;
+  --material-sigil-radius: 5px;
+  --appearance-corner: 0.3rem;
+  /* The rope lies in the outer 22px of the table's edge. 38px keeps the
+     table's text clear of it, and the enlarged map's heading clear of the
+     whole painted block, skulls and torn ends included. */
+  --theme-table-frame-width: 38px;
+}
+/* The rope is the outer half of its rail: the inner half is clear but for
+   the torn ends that hang into it, and a corner's skull fills the whole
+   block. So the painting is drawn wider than the room the layout keeps for
+   it, and the rope itself is nearly as wide as another theme's rail. */
+[data-appearance="ossuary"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 44px; }
+[data-appearance="ossuary"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 50px; }
+@media (max-width: 1023px) {
+  [data-appearance="ossuary"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 20px; }
+}
+@media (max-width: 540px) {
+  [data-appearance="ossuary"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 22px; }
+}
+/* Bone corner brackets where a flat panel keeps the app's own. Each bracket
+   thickens its own two sides, so neither closes into a box. */
+html[data-appearance="ossuary"] .ornate::before,
+html[data-appearance="ossuary"] .ornate::after { width: 14px; height: 14px; }
+html[data-appearance="ossuary"] .ornate::before { border-width: 2px 0 0 2px; }
+html[data-appearance="ossuary"] .ornate::after { border-width: 0 2px 2px 0; }
+/* Grey arms on black cloth: a soft shadow seats the rope on the page, and by
+   night a breath of candle warmth lifts it off the dark. */
+[data-appearance="ossuary"][data-theme="dark"] .theme-ornaments::before {
+  filter: drop-shadow(0 0 4px #e0b0603d) drop-shadow(0 2px 3px #000b);
+}
+[data-appearance="ossuary"][data-theme="light"] .theme-ornaments::before {
+  filter: drop-shadow(0 1px 2px #2a252180);
+}
+/* Focus is the wisp: the one green light in a bone and black room, so it is
+   never taken for one more bone edge. */
+html[data-appearance="ossuary"] :focus-visible { outline-color: var(--ossuary-wisp) !important; }

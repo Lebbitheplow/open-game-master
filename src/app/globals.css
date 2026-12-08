@@ -43,6 +43,7 @@
 @import "./styles/themes/wasteland.css";
 @import "./styles/themes/gaslight.css";
 @import "./styles/themes/manor.css";
+@import "./styles/themes/ossuary.css";
 
 /*
   Arcane night theme. The neutral ramp (stone-*) is redefined as deep

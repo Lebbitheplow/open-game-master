@@ -10747,6 +10747,7 @@
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Tubos de jaula antivuelco, huellas de neumático y cadenas: la carretera del desierto de día, las hogueras del convoy de noche.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Nogal oscuro, latón pulido y paño verde a la luz de gas.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Madera oscura cubierta de ojos inyectados en sangre, rostros que gritan tras una tela negra clavada y papel pintado de rosas desvaídas.",
+    "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Paño negro, velas de sebo y una soga de brazos muertos que aferran calaveras que gritan, con un fuego verde enfermizo en los ojos.",
     "Rolls {expression}": "Tira {expression}",
     "{duration} passes:": "{duration} pasa:",
     "{duration} passes.": "{duration} pasa.",
@@ -11876,6 +11877,9 @@
     },
     "Haunted Manor": {
       "appearance.theme.manor": "Mansión encantada"
+    },
+    "Ossuary": {
+      "appearance.theme.ossuary": "Osario"
     },
     "Light": {
       "appearance.brightness.light": "Claro"
