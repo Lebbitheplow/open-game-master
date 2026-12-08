@@ -121,20 +121,34 @@ async function fetchOne(reader: RepoReader, file: RepoFile, target: string, sign
   const blob = createHash("sha1").update(`blob ${file.size}\0`);
   const content = createHash("sha256");
   const out = createWriteStream(destination);
+  // As in download.ts: a write stream with no "error" listener takes the
+  // process down when the disk fails, and a drain wait on it never settles.
+  let writeError: Error | null = null;
+  out.on("error", (error) => {
+    writeError = error;
+  });
   let received = 0;
   let head = "";
   try {
     for await (const chunk of await reader.open(file.path, signal)) {
+      if (writeError) throw writeError;
       received += chunk.byteLength;
       if (received > file.size) throw new Error(`${file.path} is larger than the commit says.`);
       if (head.length < LFS_POINTER.length) head += Buffer.from(chunk).toString("latin1", 0, LFS_POINTER.length);
       blob.update(chunk);
       content.update(chunk);
-      if (!out.write(chunk)) await new Promise<void>((resolve) => out.once("drain", () => resolve()));
+      if (!out.write(chunk)) {
+        await new Promise<void>((resolve) => {
+          out.once("drain", () => resolve());
+          out.once("error", () => resolve());
+        });
+      }
+      if (writeError) throw writeError;
     }
   } finally {
     await new Promise<void>((resolve) => out.end(() => resolve()));
   }
+  if (writeError) throw writeError;
   if (received !== file.size || blob.digest("hex") !== file.sha) throw new Error(`${file.path} does not match the commit.`);
   if (file.size < 1024 && head.startsWith(LFS_POINTER)) {
     throw new Error(`${file.path} is kept in Git LFS. Put large files in a release or another host and fetch them in the addon's setup.`);

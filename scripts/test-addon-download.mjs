@@ -11,6 +11,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 const { downloadToFile } = await import("../src/lib/addons/download.ts");
+const { fetchRepoFolder } = await import("../src/lib/addons/repo-fetch.ts");
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "odm-addon-download-"));
 const realFetch = globalThis.fetch;
@@ -39,6 +40,24 @@ try {
     const result = await downloadToFile("https://example.test/file.bin", target, { bytes: bytes.length, sha256 });
     assert.deepEqual(result, { ok: true, sha256, bytes: bytes.length });
     assert.equal(fs.readFileSync(target).length, bytes.length);
+  });
+
+  // The same loop fetches an addon's folder from its repository file by file
+  // (repo-fetch.ts fetchOne), and had the same missing listener.
+  await test("a repository file that cannot be written is reported as a failure", async () => {
+    const target = path.join(dir, "repo");
+    fs.mkdirSync(path.join(target, "addon.json"), { recursive: true });
+    const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    const reader = {
+      label: "a test repository",
+      list: async () => [{ path: "addon.json", size: bytes.length, sha, executable: false }],
+      open: async () => (async function* () {
+        for (let at = 0; at < bytes.length; at += 16 * 1024) yield bytes.subarray(at, at + 16 * 1024);
+      })(),
+    };
+    const result = await fetchRepoFolder(reader, target);
+    assert.equal(result.ok, false);
+    assert.match(result.error, /EISDIR/);
   });
 } finally {
   globalThis.fetch = realFetch;
