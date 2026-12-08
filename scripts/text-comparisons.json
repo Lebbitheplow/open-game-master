@@ -601,13 +601,8 @@
     "app/characters/builder/classAbilities.ts#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/classAbilities.ts#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/characters/builder/classAbilities.ts#toLowerCase": [["key",1,"class id"]],
-    "app/characters/builder/derivedReasons.ts#str-eq": [
-      [
-        "key",
-        7,
-        "UI: ids, fixed choices, DOM and keyboard names, stored values"
-      ]
-    ],
+    "app/characters/builder/derivedReasons.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/characters/builder/derivedReasons.ts#str-list": [["key",1,"the six ability codes an armor class part is written with (armor.ts), engine vocabulary looked up whole in the catalogs"]],
     "app/characters/builder/door.ts#str-eq": [["key",2,"UI: ids, fixed choices, stored values"]],
     "app/characters/builder/door.ts#str-key": [["key",1,"UI: ids, fixed choices, stored values"]],
     "app/characters/builder/heroNames.ts#str-key": [["key",1,"race family ids"]],
@@ -4088,13 +4083,6 @@
         "key",
         1,
         "placeholder variable interpolation in passthrough fallback in embedding-language-text.ts"
-      ]
-    ],
-    "app/characters/builder/derivedReasons.ts#str-key": [
-      [
-        "key",
-        1,
-        "display-only ability abbreviation lookup in localizeAcPart in derivedReasons.ts"
       ]
     ],
     "components/sheet/paperdoll-logic.ts#\\w": [

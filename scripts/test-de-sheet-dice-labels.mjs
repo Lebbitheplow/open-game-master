@@ -96,6 +96,14 @@ assert.equal(contentName("backgrounds", "Guild Artisan", "de"), "Gildenhandwerke
 assert.equal(alignmentLabel(de, "NG"), "Neutral gut");
 assert.equal(alignmentLabel(de, "Custom alignment"), "Custom alignment");
 assert.equal(alignmentLabel(fr, "NG"), "Neutre bon");
+
+// The sheet's armor class line names the worn armor as its gear row does,
+// and the ability codes as the reader's language writes them.
+const { localizeAcParts } = await import("../src/app/characters/builder/derivedReasons.ts");
+assert.deepEqual(localizeAcParts(["Chain Mail 16", "Shield +2", "DEX -1"], de, "de"), ["Kettenpanzer 16", "Schild +2", "GE -1"]);
+assert.deepEqual(localizeAcParts(["Chain Mail +1 17", "STR +2", "WIS +1", "DEX +2"], fr, "fr"), ["Cotte de mailles +1 17", "FOR +2", "SAG +1", "DEX +2"]);
+assert.deepEqual(localizeAcParts(["Chain Mail 16", "WIS +1"], es, "es"), ["Chain Mail 16", "SAB +1"]);
+assert.deepEqual(localizeAcParts(["Named Mail 16", "DEX +2"], en, "en"), ["Named Mail 16", "DEX +2"]);
 assert.equal(alignmentLabel(es, "NG"), "Neutral bueno");
 assert.deepEqual(equipment[0], { name: "Handaxe", qty: 1 }, "rendering must not mutate inventory");
 

@@ -3997,6 +3997,7 @@
         "display-only tool grant category matching in ClassChoices.tsx"
       ]
     ],
+    "app/characters/builder/derivedReasons.ts#keyed": [["key",1,"whether an armor class part names one of the six ability codes armor.ts writes (a closed list), never a record's name"]],
     "app/characters/builder/derivedReasons.ts#partial": [
       [
         "pattern",
