@@ -51,6 +51,20 @@ assert.equal(pendingReason(de, { ...old, reason: "Athletics to haul the rope" },
 assert.equal(rollChronicleLead(de, { ...old, detail: "Aria asked for Athletics to climb" }, "Aria"), "Aria asked for Athletics to climb");
 assert.equal(rollChronicleLead(de, { ...old, kind: "custom" }, "Aria"), "Athletics");
 
+// French has skill names too, and an older card read them in English while
+// German read its own. Spanish has no skill names yet and reads the English,
+// as its sheet does; English keeps the card's own words.
+await import("../src/lib/i18n/fr-catalog.ts");
+await import("../src/lib/i18n/es-catalog.ts");
+const fr = tr("fr");
+const es = tr("es");
+assert.equal(pendingWords(fr, old), "Athlétisme");
+assert.equal(pendingReason(fr, old, false), "Athlétisme");
+assert.equal(rollChronicleLead(fr, old, "Aria"), "Athlétisme");
+assert.equal(rollChronicleLead(fr, { ...old, kind: "attack", detail: "Longsword vs Goblin" }, "Aria"), "Épée longue c/ Goblin", "a French row that is no bare skill still reads its weapon in French");
+assert.equal(pendingWords(es, old), "Athletics");
+assert.equal(pendingWords(en, { ...old, detail: "athletics" }), "athletics");
+
 const contest = saidCheckParts(
   checkParts({ skill: "athletics" }),
   checkSaid("against_skill", { from: skillUsed("acrobatics") }),
@@ -81,6 +95,8 @@ assert.equal(carriedItemLabel(equipment[0], "en"), "Handaxe");
 assert.equal(contentName("backgrounds", "Guild Artisan", "de"), "Gildenhandwerker");
 assert.equal(alignmentLabel(de, "NG"), "Neutral gut");
 assert.equal(alignmentLabel(de, "Custom alignment"), "Custom alignment");
+assert.equal(alignmentLabel(fr, "NG"), "Neutre bon");
+assert.equal(alignmentLabel(es, "NG"), "Neutral bueno");
 assert.deepEqual(equipment[0], { name: "Handaxe", qty: 1 }, "rendering must not mutate inventory");
 
 console.log("German sheet and dice labels: 18 skills, dice surfaces and legacy reasons, catalog equipment, and custom labels passed.");

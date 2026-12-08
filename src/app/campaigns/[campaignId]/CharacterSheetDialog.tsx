@@ -328,7 +328,9 @@ export function CharacterSheetDialog({
                           : ""
                       }`}
                   {backgroundShown ? ` · ${backgroundShown}` : ""}
-                  {sheet.alignment ? ` · ${locale === "de" ? alignmentLabel(t, sheet.alignment) : sheet.alignment}` : ""}
+                  {/* English keeps the code a player picked ("NG"); the
+                      other catalogs spell it out in their language. */}
+                  {sheet.alignment ? ` · ${locale === "en" ? sheet.alignment : alignmentLabel(t, sheet.alignment)}` : ""}
                 </p>
               </div>
             </div>

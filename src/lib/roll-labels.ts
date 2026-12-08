@@ -52,21 +52,30 @@ function localizeDetail(detail: string, locale: "en" | "fr" | "es" | "de"): stri
 function rollDetailWords(t: T, said: Pick<StoredRoll, "detail" | "kind"> & { parts?: RollParts | null }, tidy: (words: string) => string = (words) => words.trim()): string {
   if (makesWords(said.parts)) return tidy(rollWords(t, said.parts));
   const detail = tidy(said.detail ?? "");
-  if (t.locale === "de" && said.kind === "skill_check") {
-    return storedSkillLabel(detail, t.locale);
-  }
-  return localizeDetail(detail, t.locale ?? "en");
+  // An older check stored only its skill's English name ("Athletics"). Every
+  // language that has skill names reads it by that name, as its sheet does:
+  // a French row read "Athletics" while German read "Athletik". Anything
+  // more than the bare name goes on to the reader above.
+  const skill = said.kind === "skill_check" ? bareSkillWords(t, detail) : detail;
+  return skill !== detail ? skill : localizeDetail(detail, t.locale ?? "en");
+}
+
+// A bare skill name in the reader's language, or the words unchanged. English
+// keeps the card's own words as written.
+function bareSkillWords(t: T, words: string): string {
+  return t.locale && t.locale !== "en" ? storedSkillLabel(words, t.locale) : words;
 }
 
 // A roll card waiting on its player's dice, as its two faces read it.
 type Waiting = { kind: string; detail: string; reason: string; parts?: RollParts | null; carry?: { line?: CardLine } | null };
 
 // The card's words: from its parts where they make them, as its roll will
-// read once it lands. A German waiting card without worded parts can
-// still show a recognized bare skill; custom sentences stay as written.
+// read once it lands. A waiting card without worded parts can still show a
+// recognized bare skill in the reader's language; custom sentences stay as
+// written.
 export function pendingWords(t: T, pending: Waiting): string {
   if (makesWords(pending.parts)) return rollWords(t, pending.parts);
-  return t.locale === "de" && pending.kind === "skill_check" ? storedSkillLabel(pending.detail, t.locale) : pending.detail;
+  return pending.kind === "skill_check" ? bareSkillWords(t, pending.detail) : pending.detail;
 }
 
 // What the card says besides: its reason. Where the parts make the words,
