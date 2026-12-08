@@ -1,4 +1,4 @@
-import { namesPattern } from "@/lib/language/text-logic";
+import { containsPhrase, namesPattern } from "@/lib/language/text-logic";
 import { onlyAsks } from "./player-word-logic";
 
 // Deliberately narrow: a conversation about a spell is not a request to
@@ -108,6 +108,17 @@ function unmarked(line: string): boolean {
   return !/[?？؟]/u.test(line) && !/[.!…;]\s*\S/u.test(line);
 }
 
+function questionClauses(line: string): string[] {
+  return line.split(/(?<=[?？؟])\s*/u).filter(Boolean);
+}
+
+// A question that asks for the spell rather than about it: please, now, the
+// table's plain words for a request, or a casting verb with an aim or a
+// reason.
+function explicitSpellRequest(line: string): boolean {
+  return EXPLICIT_REQUEST.test(line) || PLAIN_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && (AIMED.test(line) || WANTED.test(line)));
+}
+
 // A spell named as one: "Do you know Cure Wounds?", "Kennst du Identify?"
 // asks about a spell with no word for magic in it. Only a name written with
 // its capital counts, so "Can you light the way?" and "Can you shield me?"
@@ -139,6 +150,42 @@ export function companionCastIsOnlyAQuestion(lines: readonly Line[], name: strin
     return false;
   }
   const capability = (at: number) => CAPABILITY.test(questions[at]) || Boolean(about && (about.inverted.test(opened(spoken[at])) || about.stated.test(opened(spoken[at]))));
-  return !questions.some((line) => EXPLICIT_REQUEST.test(line) || PLAIN_REQUEST.test(line) || NOW.test(line) || (CASTS.test(line) && (AIMED.test(line) || WANTED.test(line)))) &&
-    questions.some((line, at) => capability(at) && (MAGIC.test(line) || namesSpell(line, spells)));
+  if (questions.some(explicitSpellRequest)) return false;
+  const aboutMagic = (line: string) => MAGIC.test(line) || namesSpell(line, spells);
+  if (questions.some((line, at) => capability(at) && aboutMagic(line))) return true;
+  const addressed = namedCapabilityQuestion(lines, [{ name }], english);
+  return Boolean(addressed && CAPABILITY.test(addressed.question) && aboutMagic(addressed.question));
+}
+
+// A name has to be at the start, not merely mentioned. Strip the same
+// greetings as the cast guard before checking the address.
+function isAddressedTo(line: string, name: string): boolean {
+  const front = line.replace(OPENER, "");
+  return Boolean(name.trim() && bareQuestion(front, namesPattern(callNames(name), "iu")) !== front);
+}
+
+// Add facts only for one clearly addressed question. Unlike the tool
+// refusal, this cannot assume an unnamed "you" refers to a given caster.
+export function namedCapabilityQuestion<T extends { name: string }>(
+  lines: readonly Line[],
+  participants: readonly T[],
+  english: boolean,
+): { target: T; question: string } | null {
+  const [line] = lines;
+  if (!line || lines.length !== 1 || line.intent?.card) return null;
+  const spoken = line.content.replace(OUTER_QUOTES, "").trim();
+  if (!onlyAsks(spoken, english)) return null;
+  const [target, other] = participants.filter(({ name }) => isAddressedTo(spoken, name));
+  if (!target || other) return null;
+  const clauses = questionClauses(bareQuestion(spoken, namesPattern(callNames(target.name), "iu")));
+  if (clauses.slice(1).some((part) => participants.some(({ name }) => isAddressedTo(part, name)))) return null;
+  const [question, another] = clauses.filter((part) => CAPABILITY.test(part));
+  if (!question || another || clauses.some((part) => explicitSpellRequest(part) || !/[?？؟]$/u.test(part))) return null;
+  return { target, question };
+}
+
+// Lower-case ordinary words can coincide with a spell such as Light. Only
+// use them when the question's wording also makes it about magic.
+export function mentionsSpellInQuestion(question: string, name: string): boolean {
+  return MAGIC.test(question) ? containsPhrase(question, name) : namesSpell(question, [name]);
 }

@@ -50,6 +50,7 @@ import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
 import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
+import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { MOMENT_INSTRUCTION, splitAtMoment, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
@@ -2180,8 +2181,9 @@ export function buildDmMessages(
   // gives way. The newest line is always kept, cut to fit when it alone is
   // over. Whatever this estimate misses, the whole request is fitted again
   // before every call (src/lib/dm/request-fit.ts).
+  const capability = state.encounter ? "" : companionCapabilityCue(state.campaign, state.sheets, history);
   const fixedTokens =
-    estimateTokens(systemParts.join("\n\n")) + estimateTokens(state.directorBlock ?? "");
+    estimateTokens(systemParts.join("\n\n")) + estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
   const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
   const fitted = fitHistory(uncovered.kept, historyAllowance);
   const keptText = new Map(fitted.kept.map((entry) => [entry.id, entry.text]));
@@ -2226,6 +2228,7 @@ export function buildDmMessages(
       estimateTokens(systemParts.join("\n\n")) +
       fitted.tokens +
       estimateTokens(gapNote) +
+      estimateTokens(capability) +
       estimateTokens(state.directorBlock ?? "") +
       toolTokens,
     blocks: [
@@ -2380,9 +2383,9 @@ export function buildDmMessages(
     // The state, then the instruction to take the turn, so the newest player
     // line is still what the model resolves (src/lib/prompt-boundary.ts).
     ...(moment
-      ? [{ role: "user" as const, content: [moment, variety, MOMENT_INSTRUCTION].filter(Boolean).join("\n\n") }]
-      : variety
-        ? [{ role: "user" as const, content: variety }]
+      ? [{ role: "user" as const, content: [moment, variety, capability, MOMENT_INSTRUCTION].filter(Boolean).join("\n\n") }]
+      : variety || capability
+        ? [{ role: "user" as const, content: [variety, capability].filter(Boolean).join("\n\n") }]
         : []),
     // Last, after the newest player line, so the model reads it closest to
     // the point of generation. Omitted entirely when nothing is armed.
