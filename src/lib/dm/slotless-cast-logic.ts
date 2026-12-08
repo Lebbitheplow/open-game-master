@@ -34,12 +34,15 @@ export function castDeclared(spell: string, lines: readonly PlayerLine[], englis
 // Only a single, addressed imperative gives the guard enough information
 // to recover an AI companion ritual. Questions, conditional requests, a
 // quoted command reported to someone else, and multiple orders stay with
-// the GM. Allow a short assurance about the time before the command.
+// the GM. Allow a short assurance about the time before the command. Each
+// language takes its everyday imperatives: "wirk" and "zaubere" beside
+// "wirke", the "vous" of a French table ("lancez", "comme rituel"), and
+// Spanish "lance" and "como un ritual", which read as no order before.
 const RITUAL_ORDER = [
   /^(?:please )?cast (.+?) (?:now )?as (?:a )?ritual(?: now)?(?: please)?$/,
-  /^(?:bitte )?wirke (.+?) (?:jetzt )?als ritual(?: jetzt)?(?: bitte)?$/,
-  /^(?:s il te plaît )?lance (.+?) (?:maintenant )?en rituel(?: maintenant)?$/,
-  /^(?:por favor )?lanza (.+?) (?:ahora )?como ritual(?: ahora)?$/,
+  /^(?:bitte )?(?:wirke?|zaubere?) (.+?) (?:jetzt )?als ritual(?: jetzt)?(?: bitte)?$/,
+  /^(?:s il (?:te|vous) plaît )?lancez? (.+?) (?:maintenant )?(?:en|comme) rituel(?: maintenant)?(?: s il (?:te|vous) plaît)?$/,
+  /^(?:por favor )?lan[cz][ae] (.+?) (?:ahora )?como (?:un )?ritual(?: ahora)?(?: por favor)?$/,
 ];
 const TIME_ASSURANCE = /^(?:(?:here )?we have (?:enough|plenty of) time|(?:hier )?wir haben genug zeit|nous avons assez de temps|tenemos tiempo suficiente)$/;
 const QUOTED = /^["'“”‘’„‚«»‹›]+|["'“”‘’„‚«»‹›]+$/gu;

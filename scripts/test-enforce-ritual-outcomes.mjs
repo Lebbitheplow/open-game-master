@@ -36,6 +36,10 @@ try {
       "Rowan, please cast Detect Magic as a ritual.",
       "Rowan, lance Détection de la magie en rituel.",
       "Rowan, lanza Detectar magia como ritual.",
+      "Rowan, wirk Magie entdecken als Ritual.",
+      "Rowan, zaubere Magie entdecken als Ritual.",
+      "Rowan, lancez Détection de la magie comme rituel, s'il vous plaît.",
+      "Rowan, por favor lance Detectar magia como un ritual.",
     ]) assert.equal(companionRitualRequest(order, "Rowan", names), true, order);
     for (const other of [
       "Rowan, kannst du Magie entdecken als Ritual wirken?",
