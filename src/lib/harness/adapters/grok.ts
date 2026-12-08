@@ -55,6 +55,12 @@ export function parseGrokModels(output: string): HarnessModel[] {
   return models;
 }
 
+// `grok --version` prints "grok 1.0.60 (01a8e1c591c0)": the version is the
+// first word that reads as one, not the last word, which is the build.
+export function grokVersion(output: string): string | undefined {
+  return /\d+\.\d+[\w.+-]*/.exec(output)?.[0] ?? (output.trim().split(/\s+/).pop() || undefined);
+}
+
 function textOf(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
@@ -237,7 +243,7 @@ export const grokAdapter: HarnessAdapter = {
     const models = parseGrokModels(listed.stdout);
     return {
       installed,
-      version: version.stdout.trim().split(/\s+/).pop(),
+      version: grokVersion(version.stdout),
       auth: signedOut
         ? { state: "signed-out" }
         : { state: models.length || /logged in/i.test(text) ? "ready" : "unknown", kind: env.XAI_API_KEY ? "api-key" : "subscription" },
