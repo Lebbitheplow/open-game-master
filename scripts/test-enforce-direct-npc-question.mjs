@@ -18,6 +18,16 @@ const germanQuestions = directQuestionTextRules("german");
 assert.equal(germanQuestions.isInformationQuestion("ist das Buch magisch?"), true);
 assert.equal(germanQuestions.isInformationQuestion("isté das Buch magisch?"), false);
 assert.equal(directQuestionTextRules("constructor"), null);
+// French opens a favour like a question ("est-ce que tu peux ...?"), and
+// French and Spanish tables ask for advice in their own words.
+const frenchQuestions = directQuestionTextRules("french");
+const spanishQuestions = directQuestionTextRules("spanish");
+assert.equal(frenchQuestions.requestsAction("Maren, est-ce que tu peux soigner Arin ?"), true);
+assert.equal(frenchQuestions.requestsAction("Maren, est-ce que la porte est fermée ?"), false);
+assert.equal(frenchQuestions.isPartyOpinion("Qu'en pensez-vous, on laisse les objets ?"), true);
+assert.equal(frenchQuestions.isNamedAdvice("devrions-nous d'abord demander à Elsa ?"), true);
+assert.equal(spanishQuestions.isPartyOpinion("¿Qué opináis, dejamos las cosas?"), true);
+assert.equal(spanishQuestions.isNamedAdvice("¿deberíamos preguntar a Elsa primero?"), true);
 
 const model = await fakeModel();
 const bad = "Arin greift nach dem Buch. Maren sagt: „Ich spürte Magie nur am Buch.“";
@@ -108,7 +118,43 @@ async function groupOpinion(input, language, { malformed = false } = {}) {
   } finally { world.close(); }
 }
 
+// A question to an NPC keeps the GM's own turn and its tools (a shop to open
+// for "what do you sell?", a quest to set), and so does a French request to
+// a companion, which opens like a question.
+async function keepsTurn(input, { language = "english", npc = false } = {}) {
+  const world = await openWorld({ gameSettings: { tableLanguage: language, ttsEnabled: false } });
+  try {
+    const hero = world.addHero({ name: "Arin", level: 1 });
+    const result = npc
+      ? await world.invoke("set_npc", { name: "Hilda", gender: "Female", description: "A trader at the market." })
+      : await world.invoke("add_companion", { name: "Maren", class: "cleric", race: "human", level: 1, kind: "party", gender: "Female", personality: "Careful." });
+    assert.ok(result.ok, result.error);
+    world.say("dm", "The market is busy.");
+    model.pointAt(world);
+    model.words([]);
+    const narration = "A bell rings across the square.";
+    model.script([reply({ text: narration })]);
+    world.signIn(world.owner);
+    const response = await call(await world.route("campaigns/[campaignId]/actions"), "POST", { content: input, characterId: hero.id, kind: "say" }, { campaignId: world.campaignId });
+    assert.equal(response.status, 202);
+    await settleQueue(world.campaignId);
+    const turn = getDmTurn(getLatestDmTurnId(world.campaignId));
+    assert.equal(turn.status, "done");
+    assert.ok(model.requests[0]?.tools?.length, `the GM's own turn, with its tools: ${input}`);
+    const dm = listRecentMessages(world.campaignId).findLast((m) => m.authorType === "dm" && m.dmTurnId === turn.id);
+    assert.ok(dm?.content.includes(narration), dm?.content);
+  } finally { world.close(); }
+}
+
 try {
+  await keepsTurn("Hilda, what do you have for sale?", { npc: true });
+  await keepsTurn("Maren, est-ce que tu peux soigner Arin ?", { language: "french" });
+  console.log("An NPC question and a French request keep the GM's turn and tools");
+  await groupOpinion("Qu'en pensez-vous, on laisse les objets ou on les prend ?", "french");
+  await groupOpinion("¿Qué opináis, dejamos las cosas o las cogemos?", "spanish");
+  await exercise({input:"Maren, devrions-nous d'abord demander à Elsa ?",language:"french",advice:true});
+  await exercise({input:"Maren, ¿deberíamos preguntar a Elsa primero?",language:"spanish",advice:true});
+  console.log("French and Spanish advice asks for speech, not an action");
   await groupOpinion('"was meint ihr sollen wir die gegenstände liegenlassen oder was für möglichkeiten haben wir"', "german");
   await groupOpinion("What do you all think: leave the things or take them?", "english");
   await groupOpinion("Was denkt ihr?", "german", { malformed: true });

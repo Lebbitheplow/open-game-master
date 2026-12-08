@@ -1001,22 +1001,25 @@ async function openTurn(
         witnessIds: npcs.filter((npc) => npc.companionSheetId === sheet.id).map((npc) => npc.id),
       })),
     ], listActiveFacts(campaignId), campaign.gameSettings.tableLanguage);
-    const cast = [
-      ...npcs.filter((npc) => !npc.companionSheetId).map((npc) => ({...npc,kind:"npc" as const})),
-      ...context.sheets.map((sheet) => ({
+    // Only a companion here with the party is answered without the GM's
+    // tools. A question to an NPC keeps the whole turn: "what do you sell?"
+    // opens a shop and "what do you need from us?" sets a quest, which a
+    // reply with no tools cannot do, and an NPC (or a companion) who is not
+    // in the scene would have answered as if they stood beside the party.
+    const elsewhere = elsewhereBySheet(campaignId, context.sheets);
+    const cast = context.sheets
+      .filter((sheet) => !sheet.isCompanion || (!sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id)))
+      .map((sheet) => ({
         id: sheet.id,
         name: sheet.name,
         kind: "pc" as const,
         human: !sheet.isCompanion,
         aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
-      })),
-    ];
-    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage, () => {
-      const elsewhere = elsewhereBySheet(campaignId, context.sheets);
-      return fightingParty(campaign, context.sheets)
+      }));
+    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage, () =>
+      fightingParty(campaign, context.sheets)
         .filter((sheet) => sheet.isCompanion && sheet.companionKind === "party" && !sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id))
-        .map((sheet): Speaker => ({ id: sheet.id, kind: "pc", name: sheet.name }));
-    });
+        .map((sheet): Speaker => ({ id: sheet.id, kind: "pc", name: sheet.name })));
   }
 
   // A player answering someone who just spoke to them

@@ -383,6 +383,10 @@ export function asSentence(text: string): string {
 const DEED_REQUEST = /(?:^|\s)(?:please|bitte|por favor|s['’]il (?:te|vous) pla[iî]t)(?=$|[,?!\s])/iu;
 const HYPOTHETICAL = /^(?:(?:what|how) (?:would|might|could)(?![\p{L}\p{M}\p{N}_])|(?:was|wie) (?:würde|könnte)(?![\p{L}\p{M}\p{N}_]))|(?:^|[,;]\s*)(?:if|wenn|falls|si)\s+/iu;
 const ROLL_REQUEST = /(?:^|\s)(?:roll|würfel\p{L}*|würfeln|jette|lance|tira)\s+(?:the dice|for|auf|sur|por|d20|einen?\s+wurf)/iu;
+// French asks a favour with "est-ce que tu peux ...", which opens like the
+// information questions below: "Mira, est-ce que tu peux soigner Arin ?" is
+// a request for the heal, as "Mira, can you heal Arin?" is in English.
+const MODAL_REQUEST = /(?:^|[\s,:])est-ce qu(?:e\s+|['’])(?:tu|vous)\s+(?:peux|pouvez|pourrais|pourriez|veux|voulez|voudrais|voudriez)(?![\p{L}])/iu;
 const INFORMATION: Record<string, RegExp> = {
   english: /^(?:(?:what|which|when|where|why|who|whose|how|is|are|was|were|did|does|has|have)(?![\p{L}\p{M}\p{N}_]))/iu,
   german: /^(?:(?:(?:an|auf|bei|in|mit|von|vor|zu)\s+)?(?:was|wer|wen|wem|wessen|wie|wo|woher|wohin|warum|wann|welch[\p{L}]*|ist|sind|war|waren|hat|hast|haben)(?![\p{L}\p{M}\p{N}_]))/iu,
@@ -395,6 +399,8 @@ const INFORMATION: Record<string, RegExp> = {
 const PARTY_OPINION: Record<string, RegExp> = {
   english: /^(?:what (?:do (?:you (?:all|both|guys)|we) think|are our options|should we do)|what(?:'s| is) everyone's advice|any ideas)(?=$|[\s,?:])/iu,
   german: /^(?:was (?:meint ihr|denkt ihr|ratet ihr|haltet ihr davon|ist eure meinung|würdet ihr tun|für möglichkeiten haben wir|sollen wir tun)|wie seht ihr das|welche möglichkeiten haben wir|habt ihr (?:eine idee|ideen))(?=$|[\s,?:])/iu,
+  french: /^(?:qu['’]en pensez-vous|que pensez-vous|vous en pensez quoi|qu['’]est-ce que vous en pensez|que (?:devrions-nous|devons-nous|doit-on|devrait-on) faire|qu['’]est-ce qu['’]on fait|quelles sont nos options|(?:vous avez|avez-vous) (?:une idée|des idées))(?=$|[\s,?:])/iu,
+  spanish: /^(?:¿\s*)?(?:qué (?:pensáis|opináis|piensan|opinan|hacemos|deberíamos hacer|opciones tenemos)|alguna idea|tenéis (?:alguna idea|ideas))(?=$|[\s,?:])/iu,
 };
 
 // Asked of one named companion, these first-person questions request
@@ -402,6 +408,8 @@ const PARTY_OPINION: Record<string, RegExp> = {
 const NAMED_ADVICE: Record<string, RegExp> = {
   english: /^(?:should (?:i|we)|what do you (?:think|suggest|recommend))(?=$|[\s,?:])/iu,
   german: /^(?:soll ich|sollen wir|sollte ich|sollten wir|was (?:meinst|denkst|rätst|empfiehlst|hältst) du|wie siehst du das)(?=$|[\s,?:])/iu,
+  french: /^(?:dois-je|devrais-je|devons-nous|devrions-nous|(?:qu['’]en|que) penses-tu|tu en penses quoi|qu['’]est-ce que tu en penses|que me (?:conseilles|recommandes|suggères)-tu)(?=$|[\s,?:])/iu,
+  spanish: /^(?:¿\s*)?(?:debo|debería|deberíamos|debemos|qué (?:piensas|opinas|me recomiendas|sugieres|harías))(?=$|[\s,?:])/iu,
 };
 
 export function directQuestionTextRules(language: string) {
@@ -410,7 +418,7 @@ export function directQuestionTextRules(language: string) {
   return {
     isPartyOpinion: (question: string) => Object.hasOwn(PARTY_OPINION, language) && PARTY_OPINION[language].test(question),
     isNamedAdvice: (question: string) => Object.hasOwn(NAMED_ADVICE, language) && NAMED_ADVICE[language].test(question),
-    requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question),
+    requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question) || MODAL_REQUEST.test(question),
     isInformationQuestion: (content: string) => pattern.test(content) && !HYPOTHETICAL.test(content),
   };
 }
