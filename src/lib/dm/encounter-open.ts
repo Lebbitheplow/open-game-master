@@ -115,7 +115,7 @@ export function decideAmbush(
     // Filed as the ambush's own (`purpose`), so a call run again does not
     // take it for the GM's earlier ask (stealthThisTurn below), and said in
     // fields: "stealth, lying in wait", in the reader's language.
-    const parts = { ...saidCheckParts(resolved.parts ?? checkParts({ skill: "stealth" }), checkSaid("lie_in_wait"), null), purpose: "surprise" as const };
+    const parts = saidCheckParts({ ...(resolved.parts ?? checkParts({ skill: "stealth" })), purpose: "surprise" }, checkSaid("lie_in_wait"), null);
     // The player's own Stealth (src/lib/dm/character-roll.ts): a seat on
     // physical dice rolls it before the surprise is decided, as it then
     // rolls its initiative.

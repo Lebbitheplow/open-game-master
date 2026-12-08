@@ -202,15 +202,22 @@ export type RollParts = {
 // Parts that make a roll's words: what the builders return, and what a
 // site hands a door, which takes no sentence.
 // Only the builders in this module make them: the type carries a mark no
-// object written elsewhere has, so the type checker refuses fields put
-// together by hand at a door ({ used, worded: 1 }), which could say anything.
+// object written elsewhere has, so the type checker refuses an object
+// written at a door ({ used, worded: 1 }) and a builder's fields spread
+// into a new one with others over them ({ ...featureParts("Rage"), used }),
+// either of which could say anything. The mark is a class's private member
+// because a spread drops one. It does not stop a field set on a builder's
+// return afterwards, nor a sentence handed a builder where a name goes;
+// scripts/test-roll-sentence-sites.mjs reads the sites for those.
 // A stored roll's fields read back are told by makesWords
 // (src/lib/roll-words.ts), which looks at their version.
-declare const builtHere: unique symbol;
+declare class BuiltHere {
+  private readonly builtHere: true;
+}
 type Worded = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION | typeof GM_DICE_VERSION };
-export type WordedParts = Worded & { readonly [builtHere]: true };
-// The mark, put on by the builders below and by nothing else. It is a type
-// alone: nothing is added to what is stored.
+export type WordedParts = Worded & BuiltHere;
+// The mark, put on by the builders below, which each end in this. It is a
+// type alone: nothing is added to what is stored. Not exported.
 const built = (parts: Worded): WordedParts => parts as WordedParts;
 
 // What a roll says of itself as it is recorded or dealt as a card: the
@@ -554,7 +561,7 @@ export function ownDieParts(feature: string | RollUsed, who: NamedTarget | null 
 // roll was made with. No rule reads it back: such a die is never a save's or
 // a check's kind of roll, which is how a rule finds the one it reads.
 export function besideParts(parts: WordedParts, used: RollUsed): WordedParts {
-  return { ...parts, used };
+  return built({ ...parts, used });
 }
 
 // An area's save rolled for a knight's echo, with the knight's bonus: "Aria's
@@ -618,7 +625,7 @@ export function recordedUsed(by: { kind: "enemy" | "sheet" | "hazard" }, attack:
 // the attack is against, joined as an attack's target is ("Bite again, at
 // disadvantage (Protection) vs Aria").
 export function rolledAgainParts(said: RollDie, feature: string, target: RollTarget): WordedParts {
-  return { ...namedAfter(dieParts(said, null, [target]), feature), aim: "vs" };
+  return built({ ...namedAfter(dieParts(said, null, [target]), feature), aim: "vs" });
 }
 
 // What a site says a source threw (a trap's damage, a fall's, a draught's),
@@ -732,7 +739,7 @@ export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
   const notes: RollNote[] = [...(parts.notes ?? []), { engine: note }];
   // A note added with a feature's saves makes the roll the seventh version,
   // as it does where a builder is handed it.
-  return { ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) };
+  return built({ ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) });
 }
 
 // The same roll with a name after it in brackets, shown as written: the
@@ -741,7 +748,7 @@ export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
 // (Longsword)"). The name is a value handed in, never words of the code's:
 // the engine's own words after a roll are a note by its id (noted).
 export function namedAfter(parts: WordedParts, name: string): WordedParts {
-  return { ...parts, notes: [...(parts.notes ?? []), { typed: name }] };
+  return built({ ...parts, notes: [...(parts.notes ?? []), { typed: name }] });
 }
 
 // Whoever made a hit, as a creature a sentence names: a creature of the

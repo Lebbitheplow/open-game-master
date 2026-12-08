@@ -1,4 +1,5 @@
-// Which files still write a roll's sentence by hand (issue #1064, step 2).
+// Which files write a roll's sentence by hand: none (issue #1064, steps 2
+// and 3).
 //
 // A roll's `detail` was a sentence each site wrote, in English, and a table
 // in another language read it half translated. A family of sites that has
@@ -56,9 +57,10 @@
 // refuses a sentence there, as it does at secretRoll and characterSave. The
 // three that took nothing but a sentence are gone (rollCard, dmRoll,
 // castersDamage) and may not come back under those names. What is read here
-// of the others stays beside the type, which now refuses fields written by
-// hand at a door (WordedParts carries a mark only the builders put on;
-// MARKED below holds the ways round it). One of them handing on what it was
+// of the others stays beside the type, which refuses an object written at a
+// door and a builder's fields spread into a new one (WordedParts carries a
+// mark the builders put on; MARKED below says what it does not stop). One
+// of them handing on what it was
 // handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
 // rollOwnDice) is no sentence held in a variable, and is not counted in the
 // file that does it (BY_SAID `passedOn`).
@@ -126,9 +128,7 @@
 // name, and the callers of a helper that takes words from them: such a
 // helper is counted once, where it hands the words on. In any
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
-// name. And in a file the ledger still counts: a moved roll put back to a
-// sentence while one of the file's counted sentences moves, which leaves
-// the count as it was. A roll asked for by name is seen where its door is
+// name. A roll asked for by name is seen where its door is
 // handed the resolver's sentence again as a `detail` written into the call
 // (src/lib/dm/invoke-roll.ts spreads what the resolver says,
 // `...resolved.said`, and writes no `detail` to a door, so one written there
@@ -737,12 +737,19 @@ function saidOfCardIn(file, text) {
 
 // Fields that make a roll's words carry a mark only the builders put on
 // (WordedParts, src/lib/roll-parts.ts `built`), so the type checker refuses
-// an object written by hand where a door takes them. Two things give the
-// mark besides a builder, and each is listed by file:
+// an object written where a door takes them, and a builder's fields spread
+// into a new object with others over them. Two things give the mark besides
+// a builder, and each is listed by file:
 //   told  a use of makesWords, which tells fields read back from a stored
 //         row or a waiting card by their version. It is for a reader; a site
 //         that ran its own object through it would hand a door anything.
 //   cast  a type assertion that names WordedParts. The one is `built`.
+// What neither the mark nor this list stops, and the reading of the sites
+// above is there for: a field set on a builder's return afterwards (or
+// through Object.assign), a sentence handed a builder where a name or a
+// base goes, an assertion through `any` or `unknown` that does not name
+// the type, makesWords reached by a string key, and `built` exported, which
+// a diff of roll-parts.ts shows.
 const MARKED = {
   "lib/db/dm-turns.ts": { told: 1 },
   "lib/dm/roll-record.ts": { told: 1 },
@@ -771,8 +778,9 @@ function markedIn(file, text) {
   return Object.keys(counts).length ? counts : null;
 }
 // The mark itself, asked of the type checker: a door takes what a builder
-// returns and refuses the same fields without the mark, which is every
-// object a site could write. Fails if the mark is taken off the type.
+// returns, and refuses the same fields without the mark and a builder's
+// return spread into a new object. Fails if the mark is taken off the type,
+// or is made a property a spread carries along.
 function markHolds() {
   const file = path.join(root, "lib", "roll-mark-proof.ts").split(path.sep).join("/");
   const lines = [
@@ -781,6 +789,7 @@ function markHolds() {
     `declare const byHand: RollParts & Pick<WordedParts, "worded">;`,
     `door(featureParts("Rage"));`,
     `door(byHand);`,
+    `door({ ...featureParts("Rage") });`,
   ];
   const config = ts.parseJsonConfigFileContent(ts.readConfigFile(path.join(root, "..", "tsconfig.json"), ts.sys.readFile).config, ts.sys, path.join(root, ".."));
   const options = { ...config.options, noEmit: true, incremental: false };
@@ -833,8 +842,8 @@ for (const file of new Set([...Object.keys(marked), ...Object.keys(MARKED)])) {
   }
 }
 const proof = markHolds();
-if (JSON.stringify(proof) !== JSON.stringify(["line 5: TS2345"])) {
-  problems.push(`the builders' mark: the type checker should take a builder's fields at a door and refuse the same fields written by hand (one error, line 5: TS2345), and it says ${JSON.stringify(proof)}. WordedParts (src/lib/roll-parts.ts) has lost its mark, or the proof no longer fits its builders.`);
+if (JSON.stringify(proof) !== JSON.stringify(["line 5: TS2345", "line 6: TS2345"])) {
+  problems.push(`the builders' mark: the type checker should take a builder's fields at a door and refuse the same fields written by hand and a builder's fields spread into a new object (lines 5 and 6: TS2345), and it says ${JSON.stringify(proof)}. WordedParts (src/lib/roll-parts.ts) has lost its mark, or the proof no longer fits its builders.`);
 }
 for (const file of new Set([...Object.keys(again), ...Object.keys(SAID_OF_CARD)])) {
   if ((again[file] ?? 0) !== (SAID_OF_CARD[file] ?? 0)) {
@@ -860,7 +869,7 @@ for (const [file, count] of Object.entries(found)) {
   }
   const listed = ledger.sites[file];
   if (listed === undefined) {
-    problems.push(`${file}: hands a roll's door a sentence written by hand (${count}), and is not on the ledger. A new roll says what it is in fields (src/lib/roll-parts.ts); if its family has not moved yet, list the file in scripts/roll-parts-sites.json with its count and raise the total, so the diff says so.`);
+    problems.push(`${file}: hands a roll's door a sentence written by hand (${count}), and is not on the ledger. A new roll says what it is in fields (src/lib/roll-parts.ts): every family has moved, and the ledger stays at zero.`);
   } else if (count > listed) {
     problems.push(`${file}: writes a roll's sentence by hand ${count} time(s), the ledger says ${listed}. The new one hands the door parts, or the diff raises the ledger and says why.`);
   } else if (count < listed) {
