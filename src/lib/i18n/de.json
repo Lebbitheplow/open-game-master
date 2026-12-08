@@ -10774,6 +10774,7 @@
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Schwarzes Glas, magentafarbene und cyanfarbene Leuchtröhrenschilder und gebürsteter Stahl.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Überrollkäfig-Rohre, Reifenprofil und Kette: die Wüstenstraße bei Tag, die Feuer des Konvois bei Nacht.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Dunkles Nussbaumholz, polierte Messingteile und grünes Tuch bei Gaslicht.",
+    "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Dunkles Holz voller blutunterlaufener Augen, Gesichter, die durch angenageltes schwarzes Tuch schreien, und verblichene Rosentapete.",
     "Rolls {expression}": "Würfelt {expression}",
     "{duration} passes:": "{duration} vergehen:",
     "{duration} passes.": "{duration} vergeht.",
@@ -11905,6 +11906,9 @@
     },
     "Gaslight": {
       "appearance.theme.gaslight": "Gaslicht"
+    },
+    "Haunted Manor": {
+      "appearance.theme.manor": "Spukhaus"
     },
     "Light": {
       "appearance.brightness.light": "Hell"

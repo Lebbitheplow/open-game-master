@@ -42,6 +42,7 @@ export const THEME_ARRIVALS: Record<AppearanceTheme, ArrivalId> = {
   neon: "glitch",
   wasteland: "brush",
   gaslight: "drop",
+  manor: "pour",
 };
 
 // What the incoming page's snapshot is given for this frame.

@@ -10746,6 +10746,7 @@
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Verre noir, enseignes au néon magenta et cyan, et acier brossé.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Arceau d’acier, pneus crantés et chaînes : la route du désert le jour, les feux du convoi la nuit.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Noyer sombre, laiton poli et feutre vert à la lueur du gaz.",
+    "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Boiseries sombres couvertes d'yeux injectés de sang, visages qui hurlent sous un drap noir cloué, et papier peint aux roses fanées.",
     "Rolls {expression}": "Jet de {expression}",
     "{duration} passes:": "{duration} s’écoule :",
     "{duration} passes.": "{duration} s’écoule.",
@@ -11869,6 +11870,9 @@
     },
     "Gaslight": {
       "appearance.theme.gaslight": "Bec de gaz"
+    },
+    "Haunted Manor": {
+      "appearance.theme.manor": "Manoir hanté"
     },
     "Light": {
       "appearance.brightness.light": "Clair"

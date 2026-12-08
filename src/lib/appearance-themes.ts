@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "ghost"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -211,6 +211,28 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/gaslight/green-baize-v1.webp",
       corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
       backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+    },
+  },
+  {
+    id: "manor", name: "Haunted Manor", description: "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.", icon: "ghost", suits: ["horror"],
+    // The rail is house timber with eyes opening in it, each rail stitched
+    // from two painted lengths so no eye comes round again for about twelve
+    // rail widths. Each corner is a block of nailed black cloth with a face
+    // screaming through it, as painted, so all four stay the right way up:
+    // the theme has no corner piece. The corner of each block that reaches into
+    // the page is cut away in a curve, flush with the rails. The block ends at
+    // 9.53% of the side.
+    frameSlice: 9.53,
+    art: {
+      texture: "/assets/themes/manor/night-wallpaper-v1.webp",
+      frame: "/assets/themes/manor/watching-timber-frame-v1.webp",
+      backdrop: "/assets/themes/manor/moonlit-hall-v1.webp",
+    },
+    // The same hall on a grey morning: the wallpaper's own faded cream and
+    // rose, the candle out. The timber and the eyes do not change.
+    artDay: {
+      texture: "/assets/themes/manor/faded-rose-wallpaper-v1.webp",
+      backdrop: "/assets/themes/manor/grey-morning-hall-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
