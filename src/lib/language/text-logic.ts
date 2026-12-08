@@ -377,3 +377,40 @@ export function asSentence(text: string): string {
   const clause = text.trim();
   return /[.!?…]["”’)]?$/u.test(clause) ? clause : `${clause}.`;
 }
+
+// Lexical hints for spoken questions. Unsupported languages fall back to the
+// normal turn flow; these hints do not resolve a name or authorize an action.
+const DEED_REQUEST = /(?:^|\s)(?:please|bitte|por favor|s['’]il (?:te|vous) pla[iî]t)(?=$|[,?!\s])/iu;
+const HYPOTHETICAL = /^(?:(?:what|how) (?:would|might|could)(?![\p{L}\p{M}\p{N}_])|(?:was|wie) (?:würde|könnte)(?![\p{L}\p{M}\p{N}_]))|(?:^|[,;]\s*)(?:if|wenn|falls|si)\s+/iu;
+const ROLL_REQUEST = /(?:^|\s)(?:roll|würfel\p{L}*|würfeln|jette|lance|tira)\s+(?:the dice|for|auf|sur|por|d20|einen?\s+wurf)/iu;
+const INFORMATION: Record<string, RegExp> = {
+  english: /^(?:(?:what|which|when|where|why|who|whose|how|is|are|was|were|did|does|has|have)(?![\p{L}\p{M}\p{N}_]))/iu,
+  german: /^(?:(?:(?:an|auf|bei|in|mit|von|vor|zu)\s+)?(?:was|wer|wen|wem|wessen|wie|wo|woher|wohin|warum|wann|welch[\p{L}]*|ist|sind|war|waren|hat|hast|haben)(?![\p{L}\p{M}\p{N}_]))/iu,
+  french: /^(?:(?:qui|que|quoi|quand|comment|pourquoi|quel[\p{L}]*|où|est-ce|est|sont|a-t|as-tu)(?![\p{L}]))/iu,
+  spanish: /^(?:¿\s*)?(?:(?:qu[ée]|qui[ée]n(?:es)?|cu[áa]l(?:es)?|cu[áa]ndo|d[óo]nde|c[óo]mo|por qu[ée]|hay|es|son|ha)(?![\p{L}]))/iu,
+};
+
+// Explicit requests for the whole party's opinion. A bare "can you" could
+// be an instruction; these openings ask for advice even without a question mark.
+const PARTY_OPINION: Record<string, RegExp> = {
+  english: /^(?:what (?:do (?:you (?:all|both|guys)|we) think|are our options|should we do)|what(?:'s| is) everyone's advice|any ideas)(?=$|[\s,?:])/iu,
+  german: /^(?:was (?:meint ihr|denkt ihr|ratet ihr|haltet ihr davon|ist eure meinung|würdet ihr tun|für möglichkeiten haben wir|sollen wir tun)|wie seht ihr das|welche möglichkeiten haben wir|habt ihr (?:eine idee|ideen))(?=$|[\s,?:])/iu,
+};
+
+// Asked of one named companion, these first-person questions request
+// advice. A second-person modal ("should you", "sollst du") is not covered.
+const NAMED_ADVICE: Record<string, RegExp> = {
+  english: /^(?:should (?:i|we)|what do you (?:think|suggest|recommend))(?=$|[\s,?:])/iu,
+  german: /^(?:soll ich|sollen wir|sollte ich|sollten wir|was (?:meinst|denkst|rätst|empfiehlst|hältst) du|wie siehst du das)(?=$|[\s,?:])/iu,
+};
+
+export function directQuestionTextRules(language: string) {
+  const pattern = Object.hasOwn(INFORMATION, language) ? INFORMATION[language] : undefined;
+  if (!pattern) return null;
+  return {
+    isPartyOpinion: (question: string) => Object.hasOwn(PARTY_OPINION, language) && PARTY_OPINION[language].test(question),
+    isNamedAdvice: (question: string) => Object.hasOwn(NAMED_ADVICE, language) && NAMED_ADVICE[language].test(question),
+    requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question),
+    isInformationQuestion: (content: string) => pattern.test(content) && !HYPOTHETICAL.test(content),
+  };
+}

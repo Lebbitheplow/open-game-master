@@ -1,3 +1,8 @@
+import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
+import { readWords } from "@/lib/dm/player-word-read";
+import { fightingParty } from "@/lib/dm/party-budget";
+import { lineViolations } from "@/lib/dm/safety-lines-logic";
+import { factReviewMessages, matchFactQuestion, reviewedFactReply, type FactQuestion } from "@/lib/dm/fact-reply-review";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -104,14 +109,14 @@ import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
-import { createStreamingArtifactFilter, extractReplyText, extractStoryText } from "@/lib/story-prompt";
+import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { fulfillAutoImage } from "@/lib/dm/images";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
 import { enqueueNarrationAudio } from "@/lib/tts";
-import { fitsStoryWindow, requestDmMessage, type DmCallResult } from "@/lib/dm/model";
+import { fitsStoryWindow, requestDmMessage, requestUtilityMessage, type DmCallResult } from "@/lib/dm/model";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
 import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
@@ -161,7 +166,7 @@ import { modelTextLines } from "@/lib/dm/speech-lines";
 import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
-import type { SpokenLine } from "@/lib/dm/speech";
+import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
@@ -246,7 +251,7 @@ import {
 } from "@/lib/db/dm-whispers";
 import { listChapters } from "@/lib/db/chapters";
 import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
-import { listActiveFacts } from "@/lib/db/facts";
+import { getFactById, listActiveFacts } from "@/lib/db/facts";
 import { consumePendingSparks, storyMarkFor, tickWorldState } from "@/lib/dm/world-tick";
 import { storyMoved } from "@/lib/dm/world-tick-logic";
 import { conversationInFlight } from "@/lib/dm/conversation-logic";
@@ -530,6 +535,8 @@ type TurnContext = {
   campaign: Campaign;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
+  factQuestion?: FactQuestion | null;
+  directQuestion?: DirectQuestion | null;
   realDiceUserIds: Set<string>;
 };
 
@@ -976,6 +983,36 @@ async function openTurn(
   // the DM sees them on the very turn the party asks after them rather than
   // one turn late.
   restoreMentionedNpcs(campaignId, history.slice(-4).map((entry) => entry.content).join("\n"));
+  if (campaign.gameSettings.narrationGuard && !oocOnly && !pendingWhispers.length && !getActiveEncounter(campaignId)) {
+    const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
+    context.factQuestion = matchFactQuestion(history, [
+      ...npcs.filter((npc) => !npc.companionSheetId),
+      ...context.sheets.map((sheet) => ({
+        id: sheet.id,
+        name: sheet.name,
+        human: !sheet.isCompanion,
+        aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
+        witnessIds: npcs.filter((npc) => npc.companionSheetId === sheet.id).map((npc) => npc.id),
+      })),
+    ], listActiveFacts(campaignId), campaign.gameSettings.tableLanguage);
+    const cast = [
+      ...npcs.filter((npc) => !npc.companionSheetId).map((npc) => ({...npc,kind:"npc" as const})),
+      ...context.sheets.map((sheet) => ({
+        id: sheet.id,
+        name: sheet.name,
+        kind: "pc" as const,
+        human: !sheet.isCompanion,
+        aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
+      })),
+    ];
+    context.directQuestion = directQuestion(history, cast, campaign.gameSettings.tableLanguage, () => {
+      const elsewhere = elsewhereBySheet(campaignId, context.sheets);
+      return fightingParty(campaign, context.sheets)
+        .filter((sheet) => sheet.isCompanion && sheet.companionKind === "party" && !sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id))
+        .map((sheet): Speaker => ({ id: sheet.id, kind: "pc", name: sheet.name }));
+    });
+  }
+
   // A player answering someone who just spoke to them
   // (src/lib/dm/conversation-logic.ts): the reply is that person's answer,
   // and nothing cuts in. The world's sparks stay in the tick state until
@@ -1751,7 +1788,15 @@ async function advance(context: TurnContext, turn: DmTurn) {
     // The turn's own work, down to the pointer moved after the narration,
     // is the turn's in its audit rows whether or not a queue job runs it;
     // what it leaves running afterwards (a picture, a voice) is not (#622).
-    await runInTurnScope(turn.id, () => runAdvance(context, turn));
+    await runInTurnScope(turn.id, async () => {
+      const question = context.directQuestion;
+      if (question && !getActiveEncounter(context.campaign.id) && !turn.playerWhisperIds.length && !turn.rollIds.length &&
+          (!question.prefix || (await readWords(context.campaign, question.prefix).catch(() => null))?.acts === false)) {
+        await runDialogueQuestion(context, turn, question);
+      } else {
+        await runAdvance(context, turn);
+      }
+    });
   } catch (error) {
     // A stop (the lead's button, a rewind, the watchdog) halts the turn in
     // its own words. One the queue already gave up on had its notice
@@ -1773,6 +1818,64 @@ async function advance(context: TurnContext, turn: DmTurn) {
     // is done, parked for dice or failed. A no-op for every other provider.
     releaseHarnessConversation(turn.conversation);
   }
+}
+
+// A question to a known NPC is a conversation, not an engine action.
+async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question: DirectQuestion) {
+  const { campaign } = context;
+  const language = campaign.gameSettings.tableLanguage;
+  const party = question.party ?? (question.advice ? [question.speaker] : undefined);
+  // Advice has no scene to narrate. The historical prompt may contain a
+  // stale or conflicting recap, so the advice-only call sees just the ask
+  // and its actual responders, not unverified history.
+  const lastOpinions = new Map<string, string>();
+  if (party && party.length > 1) {
+    for (const message of listRecentMessages(campaign.id, 12).reverse()) {
+      // Only a speech-only answer in the dialogue path's own shape. Full
+      // narration and recaps can contain stale or unsupported claims.
+      if (message.authorType !== "dm" || !message.speech.length
+        || message.content !== message.speech.map(({ speaker, line }) => `${speaker.name}: “${line}”`).join("\n\n")) continue;
+      for (const { speaker, line } of message.speech) {
+        if (!lastOpinions.has(speaker.id)) lastOpinions.set(speaker.id, line.slice(0, 140));
+      }
+    }
+  }
+  const advisers = party?.map(({ id, name }) => {
+    const sheet = context.sheetsById.get(id);
+    const voice = sheet?.isCompanion
+      ? ([sheet.persona?.trait, sheet.persona?.ideal, sheet.persona?.flaw].filter(Boolean).join("; ") || sheet.personality).slice(0, 220)
+      : "";
+    const previousReply = lastOpinions.get(id);
+    return { name, ...(voice ? { voice } : {}), ...(previousReply ? { previousReply } : {}) };
+  });
+  const singleAdvice = party?.length === 1;
+  const prompt = singleAdvice
+    ? `Speak as ${JSON.stringify(advisers?.[0])}, in ${language}. Answer this particular question in the first person in one brief spoken sentence. Offer a suggestion, not an action; use no invented facts. Do not name yourself or narrate. Output a JSON array with exactly one string. Question: ${JSON.stringify(question.question)}`
+    : party
+    ? `Answer the player's request for advice in ${language}, using only these companions' own spoken opinions, in this order: ${JSON.stringify(advisers)}. Use each voice as a personality cue, never as evidence about this scene. The companions can weigh different priorities and disagree. A previousReply is only there to avoid repeating an earlier line, not as evidence. When the player gives alternatives, choose or compare them before adding a reason. Give a new, specific reason rather than repeating the same priority. If the question presumes clues but gives none, say you do not know which and suggest one way to find out. Every line is advice in terms of what the party could or should do, not an announcement of what the speaker starts doing. One short line per companion, speaking directly in the first person, as in a conversation. Do not write names or report what a companion might say. Suggestions or possibilities only. Use only what the player's line says, do not claim new facts or what already happened, and admit uncertainty. If a clue, object, or risk was not specified, suggest how to check instead of claiming it exists or what it means. Do not speak for any other character or the Game Master. Do not perform or narrate any action, check, spell, or movement. Return only a JSON array of strings. The question: ${JSON.stringify(question.question)}`
+    : `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`;
+  const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
+    role: "user", content: prompt,
+  }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
+  noteTurnCall(turn, "turn", [], reply);
+  assertJobLive();
+  turn.callIndex += 1;
+  const raw = typeof reply.message?.content === "string" && !reply.error ? stripReasoningArtifacts(reply.message.content) : "";
+  const speakers = party ?? [question.speaker];
+  const answers = party ? partyDialogueAnswers(raw, party.length) : [dialogueAnswer(raw, question.speaker, language === "english")];
+  const spoken = speakers.flatMap(({ id, name, kind }, index): SpokenLine[] => {
+    const line = answers[index];
+    return line && !lineViolations(line, campaign.gameSettings.safety?.lines ?? [], language).length
+      ? [{ line, speaker: { id, name, kind } }]
+      : [];
+  });
+  // Reply once rather than making every companion repeat a fallback line.
+  if (!spoken.length) {
+    const { id, name, kind } = question.speaker;
+    spoken.push({ line: dialogueFallback(language), speaker: { id, name, kind } });
+  }
+  turn.narrationParts = spoken.map(({ speaker, line }) => `${speaker.name}: “${line}”`);
+  finalize(context, turn, "", spoken);
 }
 
 // The trimmed set leaves the sheet's tools out, but for the merged tools
@@ -2450,6 +2553,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const filter = createStreamingArtifactFilter();
     const closers = createOrphanCloserFilter();
     const batcher = createDeltaBatcher((text) => {
+      if (context.factQuestion) return; // Hold factual replies until reviewed.
       shown += text;
       narrationShown(campaignId, turn.id);
       publishEphemeral(campaignId, "dm_delta", { text });
@@ -3719,43 +3823,69 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the encounter as it now stands, and spend the one call held in
     // reserve for it (outside MAX_MODEL_CALLS) on a rewrite when they
     // disagree. Its reads also say who speaks the narration's lines.
-    const guarded = await enforceEngineBoundary(campaign, turn, sheets, partReads, proseOnlyTools(turn.id), unresolved.map(returnedCardNote), castSlotlessFor(context, turn), ritualReadingHint(context, turn));
-    spoken = guarded.spoken;
-    // What the guard did goes with the turn to its narrator quality row
-    // (issue #460), written when finalize() saves it as done.
-    turn.guard = guarded.guard;
-    // A deed the narration showed that no relationship_beat recorded is
-    // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
-    noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
-    // A romantic move or a kindness the story showed and no call recorded:
-    // the engine records a declared one, or the GM reads a note next turn
-    // (issue 641, src/lib/dm/story-moves-settle.ts).
-    settleStoryMoves(campaign, { turn, sheets, claims: [...guarded.deeds, ...(guarded.bonds ?? [])], record: true });
-    // A thing or money the narration that stands moved and no call recorded
-    // (issue 1097, src/lib/dm/item-claims.ts): what a player's own words
-    // declared is carried out now, through the turn's own rails, and the rest
-    // is a note the GM reads next turn.
-    const unreadParts = turn.narrationParts.filter((part) => !partItems.has(part));
-    const itemClaims = [
-      ...(await Promise.all(turn.narrationParts.flatMap((part) => partItems.get(part) ?? []))).flat(),
-      ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
-    ];
-    await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
-    // The narration told the table a player's turn is over ("It is now
-    // Bram's turn") and no call ended it: it ends after the narration, as
-    // the table was told, and the enemies it passes act then
-    // (encounter-tools.ts advanceAfterTurn).
-    if (guarded.handedOn) {
-      console.warn(`[dm-turn] turn ${turn.id}: the narration handed the turn on without end_turn; it ends after the narration.`);
-      resolveTurnFromNarration(turn, guarded.handedOn);
-    } else {
-      // The player's own words ended it ("...then I end my turn") and the
-      // DM ruled on what they did, but nothing ended it: it ends now too.
-      const waiting = turnOverFor(campaignId, turn);
-      const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-      if (waiting && walker && ruledFor(turn.conversation, walker) && (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
-        console.warn(`[dm-turn] turn ${turn.id}: the player ended the turn in words and nothing ended it; it ends after the narration.`);
-        resolveTurnFromNarration(turn, waiting);
+    let factFallback = false;
+    const factQuestion = context.factQuestion;
+    const draft = turn.narrationParts.join("\n\n").trim();
+    if (factQuestion && draft && !callsMade.length && !turn.rollIds.length && !getActiveEncounter(campaignId)) {
+      const reading = await requestUtilityMessage(campaign.settings, factReviewMessages(factQuestion), {
+        meta: { task: "fact_reply_review", turnId: turn.id },
+        thinking: false,
+        temperature: 0,
+        timeoutMs: 12000,
+      }).catch(() => null);
+      assertJobLive();
+      const raw = reading?.error || typeof reading?.message?.content !== "string" ? "" : reading.message.content;
+      const stillPublic = factQuestion.facts.every((fact) => {
+        const current = getFactById(fact.id);
+        return current?.status === "active" && current.knownBy === "party" && current.fact === fact.fact;
+      });
+      const language = campaign.gameSettings.tableLanguage;
+      const replacement = reviewedFactReply(stillPublic ? raw : "", factQuestion, language);
+      factFallback = replacement !== null;
+      if (replacement !== null) {
+        const crossed = lineViolations(replacement, campaign.gameSettings.safety?.lines ?? [], language);
+        turn.narrationParts = [crossed.length ? reviewedFactReply("", factQuestion, language) ?? "" : replacement];
+      }
+    }
+    if (!factFallback) {
+      const guarded = await enforceEngineBoundary(campaign, turn, sheets, partReads, proseOnlyTools(turn.id), unresolved.map(returnedCardNote), castSlotlessFor(context, turn), ritualReadingHint(context, turn));
+      spoken = guarded.spoken;
+      // What the guard did goes with the turn to its narrator quality row
+      // (issue #460), written when finalize() saves it as done.
+      turn.guard = guarded.guard;
+      // A deed the narration showed that no relationship_beat recorded is
+      // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
+      noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
+      // A romantic move or a kindness the story showed and no call recorded:
+      // the engine records a declared one, or the GM reads a note next turn
+      // (issue 641, src/lib/dm/story-moves-settle.ts).
+      settleStoryMoves(campaign, { turn, sheets, claims: [...guarded.deeds, ...(guarded.bonds ?? [])], record: true });
+      // A thing or money the narration that stands moved and no call recorded
+      // (issue 1097, src/lib/dm/item-claims.ts): what a player's own words
+      // declared is carried out now, through the turn's own rails, and the rest
+      // is a note the GM reads next turn.
+      const unreadParts = turn.narrationParts.filter((part) => !partItems.has(part));
+      const itemClaims = [
+        ...(await Promise.all(turn.narrationParts.flatMap((part) => partItems.get(part) ?? []))).flat(),
+        ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
+      ];
+      await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
+      // The narration told the table a player's turn is over ("It is now
+      // Bram's turn") and no call ended it: it ends after the narration, as
+      // the table was told, and the enemies it passes act then
+      // (encounter-tools.ts advanceAfterTurn).
+      if (guarded.handedOn) {
+        console.warn(`[dm-turn] turn ${turn.id}: the narration handed the turn on without end_turn; it ends after the narration.`);
+        resolveTurnFromNarration(turn, guarded.handedOn);
+      } else {
+        // The player's own words ended it ("...then I end my turn") and the
+        // DM ruled on what they did, but nothing ended it: it ends now too.
+        const waiting = turnOverFor(campaignId, turn);
+        const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
+        if (waiting && walker && ruledFor(turn.conversation, walker) && (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+          console.warn(`[dm-turn] turn ${turn.id}: the player ended the turn in words and nothing ended it; it ends after the narration.`);
+          resolveTurnFromNarration(turn, waiting);
+        }
       }
     }
   }
@@ -4493,6 +4623,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
   let shown = "";
   const shownFrom = turn.narrationParts.length;
   const batcher = createDeltaBatcher((text) => {
+    if (context.factQuestion) return;
     shown += text;
     narrationShown(campaignId, turn.id);
     publishEphemeral(campaignId, "dm_delta", { text });
