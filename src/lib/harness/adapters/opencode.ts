@@ -548,14 +548,32 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Polls until `check` gives a value or the directory's config had time to
 // load.
-async function waitFor<T>(check: () => Promise<T | null>): Promise<T | null> {
-  for (const until = Date.now() + LOAD_TIMEOUT_MS; Date.now() < until; await sleep(150)) {
+async function waitFor<T>(check: () => Promise<T | null>, timeoutMs = LOAD_TIMEOUT_MS): Promise<T | null> {
+  for (const until = Date.now() + timeoutMs; Date.now() < until; await sleep(150)) {
     const value = await check();
     if (value !== null) {
       return value;
     }
   }
   return null;
+}
+
+type OpencodeModelApi = (method: "GET", route: "/api/model") => Promise<{ data: OpencodeModelInfo[] }>;
+
+// Every model the server lists, once it has them all. opencode 2.4 starts
+// loading its providers at the first request and lists them as they come:
+// none at first, which read as no sign-in, then one provider, then the rest
+// (2.4.5: none, CommandCode's 90, then its own and Ollama's, 150 ms apart).
+// Its own service's provider is listed once loading is done, signed in or
+// not. One that never lists it (turned off in the admin's config) is taken
+// as it last stood when the wait is over.
+export async function listOpencodeModels(api: OpencodeModelApi, timeoutMs = LOAD_TIMEOUT_MS): Promise<OpencodeModelInfo[]> {
+  let last: OpencodeModelInfo[] = [];
+  const loaded = await waitFor(async () => {
+    last = (await api("GET", "/api/model")).data;
+    return last.some((model) => model.providerID === "opencode") ? last : null;
+  }, timeoutMs);
+  return loaded ?? last;
 }
 
 // opencode 1.19 reaches 2.x with `upgrade --major`; plain `upgrade` keeps it
@@ -784,7 +802,7 @@ export async function startOpencode(options: HarnessStartOptions, config: unknow
 
     // Every opencode model is named "provider/model"; anything else is no
     // choice at all, and runs on the default.
-    const models = (await api<{ data: OpencodeModelInfo[] }>("GET", "/api/model")).data;
+    const models = await listOpencodeModels(api);
     let wanted = options.model.includes("/") ? options.model : "";
     if (!wanted) {
       const programDefault = await api<{ data: OpencodeModelInfo | null } | null>("GET", "/api/model/default", undefined, null);
@@ -886,7 +904,7 @@ export const opencodeAdapter: HarnessAdapter = {
         onExit: () => undefined,
       });
       try {
-        const listed = (await server.api<{ data: OpencodeModelInfo[] }>("GET", "/api/model")).data;
+        const listed = await listOpencodeModels(server.api);
         models = opencodeModels(listed);
         // The model a run on the program's default gets: its efforts are what
         // a blank model offers.
