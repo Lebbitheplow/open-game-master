@@ -4,6 +4,8 @@ import { call } from "./lib/enforce-campaign.mjs";
 import { fakeModel,reply,settleQueue,call as tool } from "./lib/enforce-narrator.mjs";
 const {listRecentMessages}=await import("../src/lib/db/messages.ts");
 const {listOpenItemProposals}=await import("../src/lib/db/item-proposals.ts");
+// The waiting line is the table's, from the catalog (tableT).
+await import("../src/lib/i18n/de-catalog.ts");
 const model=await fakeModel();
 const w=await openWorld({gameSettings:{tableLanguage:"german",ttsEnabled:false,inventoryApprovals:true}});
 try{

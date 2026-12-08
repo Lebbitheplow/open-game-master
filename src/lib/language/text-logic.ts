@@ -542,11 +542,17 @@ export function trimUnconfirmedArrival(
   return text;
 }
 
-// Cheap hint for a focused fact read in combat, not a finding of a hit.
+// Cheap hint for a focused fact read in combat, not a finding of a hit. A
+// French or Spanish narrator writes the same unrecorded hit as any other.
+const COMBAT_RESULT: Record<string, RegExp> = {
+  german: /(?<![\p{L}])(?:trifft|traf|getroffen)(?![\p{L}])/iu,
+  english: /(?<![\p{L}])(?:hits?|strikes? home|finds? (?:its|the) mark)(?![\p{L}])/iu,
+  french: /(?<![\p{L}])(?:touche|touchent|touché|atteint|atteignent|frappe|frappent|transperce|entaille)(?![\p{L}])/iu,
+  spanish: /(?<![\p{L}])(?:golpea|golpean|alcanza|alcanzan|impacta|impactan|acierta|aciertan|atraviesa|hiere)(?![\p{L}])/iu,
+};
+
 export function soundsLikeCombatResult(text: string, language: string): boolean {
-  if (language === "german") return /(?<![\p{L}])(?:trifft|traf|getroffen)(?![\p{L}])/iu.test(text);
-  if (language === "english") return /(?<![\p{L}])(?:hits?|strikes? home|finds? (?:its|the) mark)(?![\p{L}])/iu.test(text);
-  return false;
+  return Object.hasOwn(COMBAT_RESULT, language) && COMBAT_RESULT[language].test(text);
 }
 
 // Only an explicit refusal of a voluntary handoff. This does not resolve a
@@ -560,18 +566,35 @@ export function refusesVoluntaryItemHandoff(words: string, reason: string, langu
     return /(?:^|[.!?;]\s*)I (?:do not|don['’]t|will not|won['’]t) (?:hand|give|deliver) [^.!?;]+(?=$|[.!?;])/iu.test(words.trim())
       && /(?<![\p{L}])(?:hands? over|gives?|delivers?|handoff|handover)(?![\p{L}])/iu.test(reason);
   }
+  // "Je ne donne rien", "Je ne lui remets pas la dague"; "No entrego nada",
+  // "No le doy la daga": the same refusal at a French or Spanish table.
+  if (language === "french") {
+    return /(?:^|[.!?;]\s*)je ne (?:\p{L}+ )?(?:donne|remets|cède|confie|livre)(?![\p{L}])[^.!?;]{0,80}(?:pas|rien|aucun\p{L}*)(?![\p{L}])[^.!?;]*(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:donne|donner|remet|remettre|remise|cède|céder|livre|livrer)(?![\p{L}])/iu.test(reason);
+  }
+  if (language === "spanish") {
+    return /(?:^|[.!?;]\s*)(?:yo )?no (?:\p{L}+ )?(?:doy|entrego|cedo|paso)(?![\p{L}])[^.!?;]*(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:da|dar|entrega|entregar|cede|ceder|pasa|pasar)(?![\p{L}])/iu.test(reason);
+  }
   return false;
 }
 
-// A conservative fallback gate for sustained English prose on a German
-// table. Do not flag English names, a few English words, or short replies.
+// A conservative fallback gate for sustained English prose at a German,
+// French or Spanish table. Do not flag English names, a few English words,
+// or short replies. Another table language has no list and is never flagged.
 const EN_NARRATION_SIGNALS = new Set("the you your they their she her he his with through from and toward have has looks says asks starts under into before after when about".split(" "));
-const DE_NARRATION_SIGNALS = new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" "));
+const TABLE_NARRATION_SIGNALS: Record<string, Set<string>> = {
+  german: new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" ")),
+  french: new Set("le la les un une des du et ou vous tu il elle ils elles est sont avec dans sur pour pas dit demande pendant ont mais".split(" ")),
+  spanish: new Set("el la los las un una unos unas y o vosotros tú él ella ellos ellas es son con en sobre para no dice pregunta mientras han pero".split(" ")),
+};
 
-export function mostlyEnglishNarration(text: string): boolean {
+export function mostlyEnglishNarration(text: string, language: string): boolean {
+  const own = Object.hasOwn(TABLE_NARRATION_SIGNALS, language) ? TABLE_NARRATION_SIGNALS[language] : null;
+  if (!own) return false;
   const tokens = words(text).map((token) => textKey(token));
   if (tokens.length < 24) return false;
   const en = tokens.filter((token) => EN_NARRATION_SIGNALS.has(token)).length;
-  const de = tokens.filter((token) => DE_NARRATION_SIGNALS.has(token)).length;
-  return en >= 8 && en >= de * 4 + 2 && en >= tokens.length * 0.1;
+  const table = tokens.filter((token) => own.has(token)).length;
+  return en >= 8 && en >= table * 4 + 2 && en >= tokens.length * 0.1;
 }
