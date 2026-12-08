@@ -297,6 +297,18 @@ export function SessionView({
   const [input, setInput] = useState(() => heldDraft(campaign?.id ?? "", me?.id ?? ""));
   const draftCampaignId = campaign?.id ?? "";
   const draftUserId = me?.id ?? "";
+  // In the apps the account arrives after the table's first render, so the
+  // box first reads no seat at all; once the seat is known an empty box takes
+  // the line held for it, before the effect below would hold the empty box
+  // in its place and lose it.
+  const draftSeat = `${draftCampaignId}\n${draftUserId}`;
+  const [readSeat, setReadSeat] = useState(draftSeat);
+  if (readSeat !== draftSeat) {
+    setReadSeat(draftSeat);
+    if (!input) {
+      setInput(heldDraft(draftCampaignId, draftUserId));
+    }
+  }
   useEffect(() => {
     holdDraft(draftCampaignId, draftUserId, input);
   }, [draftCampaignId, draftUserId, input]);
