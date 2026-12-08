@@ -4,6 +4,7 @@ import { getRollTable, listRollTables, markDrawn } from "@/lib/db/roll-tables";
 import { ROLL_VISIBILITIES } from "@/lib/db/rolls";
 import { rollExpression } from "@/lib/dice";
 import { recordRoll } from "@/lib/dm/roll-record";
+import { namedUsed, ownDieParts } from "@/lib/roll-parts";
 import {
   describeRollChain,
   dieForTable,
@@ -76,7 +77,8 @@ export async function POST(
     campaignId,
     requestedBy: "dm",
     kind: "custom",
-    detail: table.name,
+    // The table by the name its GM gave it, shown as written.
+    parts: ownDieParts(namedUsed(table.name)),
     result: outcome,
     visibility,
     // Thrown here, on the server's dice.

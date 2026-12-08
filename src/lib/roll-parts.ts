@@ -29,7 +29,7 @@ import type { StoredRoll } from "@/lib/db/rolls";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { rollAgainst } from "@/lib/roll-labels";
-import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, DICE_WORDS_VERSION, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, HEALING_DICE_VERSION, OWN_DICE_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureDie, isFeatureSave, isHealingDie, isOwnDie, isTurnedDie, isLaterCheck, isLaterNote, isLaterSave, isWorldCheck, isWorldSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, saysWorldWords, THROWN_WORDS_VERSION, TURNED_DICE_VERSION, WORDS_VERSION, WORLD_WORDS_VERSION, type RollCheckId, type RollDieId, type RollEffectId, type RollNoteId, type RollSaveId, type RollThrownId } from "@/lib/roll-words";
+import { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS_VERSION, DICE_WORDS_VERSION, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, GM_DICE_VERSION, HEALING_DICE_VERSION, OWN_DICE_VERSION, isAskedSave, isDamageNote, isFeatureCheck, isFeatureDie, isFeatureSave, isGmDie, isHealingDie, isOwnDie, isTurnedDie, isLaterCheck, isLaterNote, isLaterSave, isWorldCheck, isWorldSave, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, SAVE_WORDS_VERSION, saysFeatureWords, saysGmWords, saysWorldWords, THROWN_WORDS_VERSION, TURNED_DICE_VERSION, WORDS_VERSION, WORLD_WORDS_VERSION, type RollCheckId, type RollDieId, type RollEffectId, type RollNoteId, type RollPlusId, type RollSaveId, type RollThrownId } from "@/lib/roll-words";
 import { findSkill, SRD_SKILLS } from "@/lib/srd";
 import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import type { Ability } from "@/lib/srd/authored-effects-types";
@@ -141,9 +141,16 @@ export type RollCheck = { say: RollCheckId; from?: RollUsed; of?: RollTarget; wh
 // alone is the source itself: the one a swallowed creature is inside). `at`
 // is a number the sentence counts ("30 minutes", the times a hoard's dice
 // are multiplied), `dice` the dice a sentence says, and `type` a kind of
-// harm, one of the engine's thirteen or the word a stat block wrote. No rule
-// reads anything back of such a roll.
-export type RollDie = { say: RollDieId; from?: RollUsed; of?: RollTarget; who?: RollTarget; at?: number; dice?: string; type?: string };
+// harm, one of the engine's thirteen or the word a stat block wrote. `plus`
+// is more dice the sentence says after itself, in the order they are said
+// (RollPlus). No rule reads anything back of such a roll.
+export type RollDie = { say: RollDieId; from?: RollUsed; of?: RollTarget; who?: RollTarget; at?: number; dice?: string; type?: string; plus?: RollPlus[] };
+
+// More dice a die's sentence says after itself (roll-words.ts PLUS_DICE:
+// "... + Song of Rest 1d6"): which, by the id of one of the engine's
+// sentences, the die it adds and the number it counts. It names no creature
+// and nothing a person wrote.
+export type RollPlus = { say: RollPlusId; dice?: string; at?: number };
 
 // The words of a roll nobody at the table made (roll-words.ts THROWN_WORDS):
 // a trap's, a fall's, a poisoned draught's, the effect of a spell with no
@@ -194,7 +201,7 @@ export type RollParts = {
 
 // Parts that make a roll's words: what a moved family's builders return,
 // and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION };
+export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION | typeof GM_DICE_VERSION };
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -262,12 +269,13 @@ export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly 
 // words they make: the lowest whose reader says all of them. A note added
 // with the casts makes the third; a creature's action under its own name the
 // second; anything else the first. One that names something added with a
-// feature's saves (roll-words.ts saysFeatureWords) makes the seventh, and
+// feature's saves (roll-words.ts saysFeatureWords) makes the seventh,
 // one that names something added with the saves the world asks for
-// (saysWorldWords) the eighth.
+// (saysWorldWords) the eighth, and one that names something added with the
+// GM's own dice (saysGmWords) the fifteenth.
 function wordedParts(used: RollUsed, targets: readonly RollTarget[], aim: "vs" | "on", notes: readonly RollNote[]): WordedParts {
   const bare = used.kind === "action" && !used.key;
-  const worded = saysWorldWords(used) ? WORLD_WORDS_VERSION : saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
+  const worded = saysGmWords(used) ? GM_DICE_VERSION : saysWorldWords(used) ? WORLD_WORDS_VERSION : saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
   return { used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded };
 }
 
@@ -495,10 +503,12 @@ export function initiativeParts(who: NamedTarget | null = null, count?: number |
 // feature's damage featureUsed or actionUsed, for an attack rolled again
 // recordedUsed, and for a spell's healing spellUsed), `of` a creature the
 // sentence names, `at`, `dice` and `type` what its sentence counts and
-// says (RollDie).
-export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: NamedTarget | null; at?: number; dice?: string; type?: string | null } = {}): RollDie {
+// says (RollDie), and `plus` the dice it says after itself, none where a
+// condition does not hold.
+export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: NamedTarget | null; at?: number; dice?: string; type?: string | null; plus?: readonly (RollPlus | null | undefined | false)[] } = {}): RollDie {
   const type = more.type?.trim();
-  return { say, ...(more.from ? { from: more.from } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.at === "number" ? { at: more.at } : {}), ...(more.dice ? { dice: more.dice } : {}), ...(type ? { type } : {}) };
+  const plus = (more.plus ?? []).filter((one): one is RollPlus => Boolean(one));
+  return { say, ...(more.from ? { from: more.from } : {}), ...(more.of ? { of: more.of } : {}), ...(typeof more.at === "number" ? { at: more.at } : {}), ...(more.dice ? { dice: more.dice } : {}), ...(type ? { type } : {}), ...(plus.length ? { plus } : {}) };
 }
 
 // The parts of such a die: `who` its roller, where the sentence names them
@@ -508,9 +518,10 @@ export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: Nam
 // with a feature's damage (roll-words.ts isFeatureDie), or the twelfth for
 // one added with the attacks a feature turns (isTurnedDie), or the
 // thirteenth for one added with a feature's healing (isHealingDie), or the
-// fourteenth for one added with a feature's own die (isOwnDie).
+// fourteenth for one added with a feature's own die (isOwnDie), or the
+// fifteenth for one added with the GM's own dice (isGmDie).
 export function dieParts(said: RollDie, who: NamedTarget | null = null, targets: readonly RollTarget[] = []): WordedParts {
-  return { die: { ...said, ...(who ? { who } : {}) }, ...(targets.length ? { targets: [...targets] } : {}), worded: isOwnDie(said) ? OWN_DICE_VERSION : isHealingDie(said) ? HEALING_DICE_VERSION : isTurnedDie(said) ? TURNED_DICE_VERSION : isFeatureDie(said) ? FEATURE_DICE_VERSION : DICE_WORDS_VERSION };
+  return { die: { ...said, ...(who ? { who } : {}) }, ...(targets.length ? { targets: [...targets] } : {}), worded: isGmDie(said) ? GM_DICE_VERSION : isOwnDie(said) ? OWN_DICE_VERSION : isHealingDie(said) ? HEALING_DICE_VERSION : isTurnedDie(said) ? TURNED_DICE_VERSION : isFeatureDie(said) ? FEATURE_DICE_VERSION : DICE_WORDS_VERSION };
 }
 
 // A feature's own die, said by the feature alone: "Aria: Parry", "Mote of
