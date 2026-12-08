@@ -4,19 +4,24 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
 import { getSheetById } from "@/lib/db/sheets";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { readerSystem } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { gearKindOf } from "@/lib/dm/gear-hands";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { normalizeSubject } from "@/lib/dm/fact-logic";
 import {
   ITEM_NOTE,
   ITEM_NOTES_PER_EXCHANGE,
   engineItemCall,
+  isProvision,
+  isUsedUp,
   itemNote,
   itemNoteSubject,
   unrecordedItems,
   wordsName,
+  wordsNameHead,
   type EngineItemCall,
   type ItemCall,
 } from "@/lib/dm/item-claims-logic";
@@ -24,7 +29,6 @@ import { checkItemMoves, itemRequest, type ItemClaim } from "@/lib/dm/item-read-
 import { exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { publishEphemeral } from "@/lib/events";
-import { arcTextTimeoutMs } from "@/lib/model-client";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { SRD_SKILLS } from "@/lib/srd";
 import { purseCopper } from "@/lib/srd/currency";
@@ -78,9 +82,24 @@ export function itemsReadable(campaign: Campaign, sheets: readonly CharacterShee
     return true;
   }
   const language = campaign.gameSettings.tableLanguage;
+  const locale = localeOfTableLanguage(language);
+  // A potion, a scroll or food is named by its kind alone ("I drink my
+  // potion"), and at a French table by the catalog's own name for the line
+  // ("ma potion de guérison" for a Potion of Healing): item-claims-logic.ts
+  // wordsNameHead. Anything else carried needs its whole name, as before.
+  const named = (text: string, line: CharacterSheet["equipment"][number]) => {
+    if (wordsName(text, line.name, language)) {
+      return true;
+    }
+    if (!isUsedUp(line)) {
+      return false;
+    }
+    const local = locale === "en" ? line.name : contentName("items", line.srdName ?? line.name, locale);
+    return wordsNameHead(text, line.name, language) || (local !== line.name && (wordsName(text, local, language) || wordsNameHead(text, local, language)));
+  };
   return words.some((entry) => {
     const sheet = party.find((member) => member.id === entry.characterId);
-    return Boolean(sheet?.equipment.some((line) => gearKindOf(line) === "carried" && wordsName(entry.text, line.name, language)));
+    return Boolean(sheet?.equipment.some((line) => gearKindOf(line) === "carried" && named(entry.text, line)));
   });
 }
 
@@ -140,25 +159,21 @@ export async function readItemMoves(
     .digest("hex");
   const known = readings().get(key);
   let reply = known && Date.now() - known.at < READING_TTL_MS ? known.reply : null;
-  if (reply === null) {
-    const { message, error } = await requestUtilityMessage(campaign.settings, messages, {
-      meta: { task: "item_moves" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
+  const check = (text: string) =>
+    checkItemMoves(stripReasoningArtifacts(text), {
+      text: input.text,
+      party: new Map(party.map((member) => [member.ref, member.name])),
+      carried,
+      language: campaign.gameSettings.tableLanguage,
     });
-    if (error) {
+  if (reply === null) {
+    reply = await askReader(campaign.settings, messages, { task: "item_moves" }, (text) => check(text) !== null);
+    if (reply === null) {
       console.error(`[items] ${input.label}: the reader call failed; the passage counts as moving nothing`);
       return [];
     }
-    reply = String(message?.content ?? "");
   }
-  const claims = checkItemMoves(stripReasoningArtifacts(reply), {
-    text: input.text,
-    party: new Map(party.map((member) => [member.ref, member.name])),
-    carried,
-    language: campaign.gameSettings.tableLanguage,
-  });
+  const claims = check(reply);
   if (!claims) {
     console.error(`[items] ${input.label}: the reader's reply was unreadable; the passage counts as moving nothing`);
     return [];
@@ -217,7 +232,14 @@ export function openItems(
   if (!input.claims.length) {
     return open;
   }
-  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])]);
+  // What a rest or the road ate is read off the carried line, which says
+  // what it is where its name is the table's own.
+  const eaten = (claim: ItemClaim) => {
+    const pack = getSheetById(claim.character)?.equipment ?? [];
+    const line = pack[lineNamed(pack, claim.item)];
+    return Boolean(line) && isProvision(line);
+  };
+  const unrecorded = unrecordedItems(input.claims, [...callsOf(input.turn?.conversation ?? []), ...(input.pending ?? [])], eaten);
   if (!unrecorded.length) {
     return open;
   }

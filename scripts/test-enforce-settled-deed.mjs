@@ -42,6 +42,7 @@ const lastSent = (index) => model.requests[index]?.messages.at(-1)?.content ?? "
 // earlier turn's narration is sent back for that alone (narration-tidy-logic.ts).
 const SCENES = {
   report: ["none of them turn to see you move", (quote) => `The fog swallows your footsteps as you slip back into the camp's shadow, and ${quote}. One tent near the fire is still lit.`],
+  idol: ["you slip past the dozing guard unseen", (quote) => `Keeping below the brazier's light, ${quote} and lift the jade idol from its plinth.`],
   again: ["the sentries never glance your way", (quote) => `Snow muffles every step between the tents, and ${quote}.`],
   rolled: ["you reach the cook fire unseen", (quote) => `Keeping to the woodsmoke, ${quote}, its embers ticking under a black kettle.`],
   reported: ["no torch swings toward you", (quote) => `Crouched behind the stacked firewood, you wait out the patrol, and ${quote}. Voices murmur inside a canvas tent.`],
@@ -61,6 +62,24 @@ await test("A sneak the narration lets through with no roll is held back and sen
   assert.match(lastSent(1), /againstMonster/);
   assert.ok(rolled() - before >= 1, "no Stealth roll was made");
   assert.equal(model.served(), 3);
+  assert.ok(dm?.content.includes(after), `the telling after the dice did not reach the table: ${dm?.content}`);
+  assert.ok(!dm?.content.includes(quote), `the sneak settled with no roll reached the table: ${dm?.content}`);
+});
+
+// Audit 2026-12-06, finding A2: the send-back ran only for a reply told with
+// no call, so a sneak settled beside grant_item was read and never acted on.
+await test("A sneak settled beside a call that needs a follow-up (the idol lifted with grant_item) is held back too, and the send to the dice rides the call that follows the grant: none is added.", async () => {
+  const { quote, text } = scene("idol");
+  const grant = call("grant_item", { characterId: ash.id, items: [{ item: "Jade idol", tags: [] }], reason: "lifted from the plinth" });
+  const after = "Your Stealth roll holds: the idol is cold in your hand, and the guard's breathing never changes.";
+  model.script([reply({ text, calls: [grant] }), reply({ calls: [stealth()] }), reply({ text: after })]);
+  model.claims([[settled(quote)]]);
+  const before = rolled();
+  const dm = await model.turn(world, "I sneak past the guard and take the idol.", ash.id, ash.userId);
+  assert.equal(model.results(model.requests[1]).at(-1)?.id, grant.id, "the grant's result was not sent before the correction");
+  assert.equal(lastSent(1), uncheckedAttemptPrompt({ kind: "settled", character: ash.id, name: "Ashley", skill: "stealth", quote }), `the model was not sent to the dice beside the grant's result: ${lastSent(1)}`);
+  assert.ok(rolled() - before >= 1, "no Stealth roll was made");
+  assert.equal(model.served(), 3, "the send-back cost a model call of its own");
   assert.ok(dm?.content.includes(after), `the telling after the dice did not reach the table: ${dm?.content}`);
   assert.ok(!dm?.content.includes(quote), `the sneak settled with no roll reached the table: ${dm?.content}`);
 });

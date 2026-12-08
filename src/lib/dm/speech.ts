@@ -22,6 +22,7 @@
 
 import { genderMark, type Gender, type GenderMark } from "@/lib/gender";
 import { commonWords, textKey, words } from "@/lib/language/text-logic";
+import { UNSPOKEN_MARKS } from "@/lib/dm/quote-logic";
 import {
   aboutSubject,
   genderOf,
@@ -391,9 +392,9 @@ export function hasQuotedLine(text: string): boolean {
   return [...text.matchAll(QUOTE)].length > 0;
 }
 
-// The marks the narration voices never read: markdown's emphasis, headings,
-// block quotes and code (src/lib/tts-segments.ts speechText).
-export const UNSPOKEN_MARKS = /[*_#>`]/g;
+// The marks the narration voices never read (quote-logic.ts), for the voices'
+// own module (src/lib/tts-segments.ts speechText).
+export { UNSPOKEN_MARKS };
 
 // A line as the voices hear it: without those marks, its spaces single and
 // plain. French sets a no-break space before "?" and "!".

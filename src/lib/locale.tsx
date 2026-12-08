@@ -5,6 +5,7 @@ import { loadCatalog } from "./i18n/catalog-loader";
 import { LOCALE_COOKIE, localeOfTag } from "./i18n/locale";
 import { catalogInstalled, isLocale } from "./i18n/translate";
 import { localeTag, translate, translatePlural, type Locale, type MessageKey, type MessageVars } from "./messages-logic";
+import { readStored, writeStored } from "@/lib/safe-storage";
 
 // The interface's language, beside the theme and the scale (theme-mode.ts).
 // It lives in localStorage and a cookie (odm_locale) as the reader's own
@@ -86,7 +87,7 @@ export function readLocaleChoice(): LocaleChoice {
   if (typeof window === "undefined") {
     return "auto";
   }
-  const stored = window.localStorage.getItem(LOCALE_KEY);
+  const stored = readStored(LOCALE_KEY);
   return isLocale(stored) ? stored : "auto";
 }
 
@@ -124,10 +125,10 @@ export function resolveLocale(choice: LocaleChoice): Locale {
 
 export function writeLocaleChoice(choice: LocaleChoice) {
   if (choice === "auto") {
-    window.localStorage.removeItem(LOCALE_KEY);
+    writeStored(LOCALE_KEY, null);
     document.cookie = `${LOCALE_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
   } else {
-    window.localStorage.setItem(LOCALE_KEY, choice);
+    writeStored(LOCALE_KEY, choice);
     document.cookie = `${LOCALE_COOKIE}=${choice}; path=/; max-age=31536000; SameSite=Lax`;
   }
   applyLocale();

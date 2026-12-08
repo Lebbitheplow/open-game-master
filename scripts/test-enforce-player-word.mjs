@@ -181,6 +181,44 @@ await test("Another player's line is not this player's word.", async () => {
   assert.equal(out.error, REFUSAL("Kara"));
 });
 
+// Audit 2026-12-06 (B10): a question that named an action declared the turn,
+// so the model's call for it ran: the token walked, the bonus action was
+// spent, the turn ended.
+const ASKED = (name) =>
+  `${name} has not acted: their player only asked a question this turn. Answer it, then wait for them to say what ${name} does. Nothing was spent. Don't narrate an attempt; wait for them to say what ${name} does, or narrate the moment and stop.`;
+
+for (const [line, tool, args] of [
+  ["Should I attack the goblin or go for the wolf?", "pc_attack", (enemy) => ({ characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword", approach: true })],
+  ["What happens if I attack the goblin, does the wolf get a free hit on me?", "pc_attack", (enemy) => ({ characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword" })],
+  ["Does Second Wind use my bonus action?", "use_resource", () => ({ characterId: kara.id, resource: "Second Wind" })],
+  ["How much would Second Wind heal?", "use_resource", () => ({ characterId: kara.id, resource: "Second Wind" })],
+  ["Do I still have my move this turn?", "end_turn", () => ({ characterId: kara.id })],
+  ["Would I hit him more easily if I shove him first?", "take_action", (enemy) => ({ characterId: kara.id, action: "shove", targetEnemyId: enemy.id })],
+]) {
+  await test(`A question that only weighs an action declares no turn: ${tool} is refused after "${line}", spending nothing, and the turn stays Kara's.`, async () => {
+    const enemy = await stage(kara);
+    world.patch(kara.id, { currentHp: 20 });
+    world.say("player", line, kara);
+    assert.equal(characterAwaitingPlayer(world.campaignId)?.id, kara.id, "GAME STATE waits on Kara's player");
+    const before = spendable();
+    const out = await ai.invoke(tool, args(enemy));
+    assert.equal(out.ok, false, `${tool} ran on a question`);
+    assert.equal(out.error, ASKED("Kara"));
+    assert.equal(spendable(), before, "something was spent");
+    assert.equal(kit.current().characterId, kara.id);
+    world.patch(kara.id, { currentHp: 60 });
+  });
+}
+
+await test("A question that asks leave for the action still declares it: \"Can I attack the goblin?\" lets the attack through.", async () => {
+  const enemy = await stage(kara);
+  world.say("player", "Can I attack the goblin?", kara);
+  world.dice(15, 4);
+  const out = await ai.invoke("pc_attack", { characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+});
+
 // ---- words that only turn an action down ----
 
 // The 0.34.1 play-test (issue 761): after an attack, "I won't attack again"

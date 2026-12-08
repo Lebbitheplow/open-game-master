@@ -73,3 +73,16 @@ export function releaseWatchWhenDue(pendingId: string) {
   }
   answerWatch(pendingId, null);
 }
+
+// A stop's clock lived in the last process. A stop kept open across a restart
+// (a reaction's, restart-recovery.ts) gets it again for the time it had left,
+// and one already past its deadline goes ahead as soon as timers run. A stop
+// with no clock keeps waiting on its player.
+export function rearmWatchRelease(pending: PendingRoll) {
+  const deadline = pending.watch?.deadline;
+  if (!deadline) {
+    return;
+  }
+  const timer = setTimeout(() => releaseWatchWhenDue(pending.id), Math.max(0, new Date(deadline).getTime() - Date.now()));
+  timer.unref?.();
+}

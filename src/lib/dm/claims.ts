@@ -7,11 +7,11 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
 import { getSheetById } from "@/lib/db/sheets";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { arcTextTimeoutMs } from "@/lib/model-client";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { SRD_SKILLS } from "@/lib/srd";
 import spellManifest from "@/lib/srd/manifest/spells.json";
@@ -94,7 +94,17 @@ export function liveStateFor(campaignId: string): LiveState | null {
     ...(struck?.length ? { struck } : {}),
     // The party's fighters, so a blow the prose lands on one of them is
     // checked like a blow on an enemy (engine-boundary.ts unrolledBlowOn).
-    party: encounter.order.flatMap((entry) => (entry.kind === "pc" && entry.characterId ? [{ id: entry.characterId, name: entry.name }] : [])),
+    // With their hit points, so a drop the prose alone tells of one of them
+    // is ruled as an enemy's is (ruleClaims). A wild shape's hit points are
+    // the form's, not the sheet's: none are given for it.
+    party: encounter.order.flatMap((entry) => {
+      if (entry.kind !== "pc" || !entry.characterId) {
+        return [];
+      }
+      const sheet = getSheetById(entry.characterId);
+      const vitals = sheet && !sheet.wildShape ? { hp: sheet.currentHp, out: sheet.conditions.some((condition) => isConditionNamed(condition, "unconscious")) } : {};
+      return [{ id: entry.characterId, name: entry.name, ...vitals }];
+    }),
   };
 }
 
@@ -441,18 +451,12 @@ export async function readClaims(
     .digest("hex");
   let reply = rememberedReading(key);
   if (reply === null) {
-    const { message, error } = await requestUtilityMessage(campaign.settings, reading, {
-      meta: { task: "claims" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
-    });
-    if (error) {
+    reply = await askReader(campaign.settings, reading, { task: "claims" }, (text) => parseReaderReply(stripReasoningArtifacts(text)) !== null);
+    if (reply === null) {
       console.error(`[claims] ${input.label}: the reader call failed; the passage counts as claiming nothing`);
       input.onUnread?.();
       return [];
     }
-    reply = String(message?.content ?? "");
   }
   const raw = parseReaderReply(stripReasoningArtifacts(reply));
   // Only a reading that parsed is kept: an unreadable one is worth asking again.

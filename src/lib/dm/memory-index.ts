@@ -5,6 +5,7 @@ import {
   setChapterEmbedding,
 } from "@/lib/db/chapters";
 import { listMessagesInSeqRange } from "@/lib/db/messages";
+import { sheetNamesById } from "@/lib/db/sheets";
 import {
   chapterHasChunks,
   insertSceneChunks,
@@ -133,7 +134,7 @@ export async function indexChapter(campaignId: string, chapterId: string): Promi
     }
     if (!chapterHasChunks(chapterId)) {
       const messages = listMessagesInSeqRange(campaignId, chapter.seqStart, chapter.seqEnd);
-      const scenes = chunkScenes(messages);
+      const scenes = chunkScenes(messages, sheetNamesById(campaignId));
       if (scenes.length) {
         const vectors = await embed(scenes.map((scene) => scene.text), { background: true });
         const signals = gatherSceneSignals(

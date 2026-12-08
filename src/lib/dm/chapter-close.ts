@@ -73,7 +73,8 @@ import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { isStageEnabled } from "@/lib/dm/stages";
 import { setDmStatus } from "@/lib/dm/status";
-import { listSheets } from "@/lib/db/sheets";
+import { listSheets, sheetNamesById } from "@/lib/db/sheets";
+import { transcriptLine } from "@/lib/dm/scene-logic";
 import { chapterDeedInstructions } from "@/lib/dm/deed-claims";
 import { milestoneXp } from "@/lib/srd/encounter-math";
 import { XP_THRESHOLDS } from "@/lib/srd";
@@ -183,9 +184,11 @@ function chapterPlay(campaignId: string, chapter: Chapter, seqEnd: number, fromS
   const messages = listMessagesInSeqRange(campaignId, chapter.seqStart, seqEnd).filter(
     (message) => message.authorType !== "system",
   );
+  // Each line under the character it was written as (scene-logic.ts).
+  const names = sheetNamesById(campaignId);
   const lines = messages
     .filter((message) => message.seq >= fromSeq)
-    .map((message) => `${message.authorType === "dm" ? "GM" : "Player"}: ${message.content}`);
+    .map((message) => transcriptLine(message, names));
   const openedAt = messages[0]?.createdAt ?? "";
   const spoken = openedAt ? renderTranscript(listTranscriptSince(campaignId, openedAt, 400), 12_000) : "";
   if (spoken) {

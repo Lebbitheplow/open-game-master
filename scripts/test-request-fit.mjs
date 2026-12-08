@@ -15,7 +15,7 @@ import {
   toolDefinitionTokens,
   REQUEST_FRAMING_TOKENS,
 } from "../src/lib/dm/request-fit.ts";
-import { calibrationFor, noteReportedInput, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
+import { calibrationFor, noteRefusedInput, noteReportedInput, resetCalibration, MAX_CALIBRATION } from "../src/lib/dm/token-calibration.ts";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, FIRST_PAUSE_MS, MAX_PAUSE_MS } from "../src/lib/dm/utility-breaker-logic.ts";
 
 let passed = 0;
@@ -142,6 +142,28 @@ check("utility work with one big input is clipped at its middle", () => {
   assert.ok(fit.promptTokens + 512 <= 4_096);
 });
 
+// It gave up after four clips, one message a clip: an Ask with eight long
+// passages was refused though every one of them still had text to give
+// (audit 2026-12-06, D12: 265 of 500 such requests).
+check("utility work is clipped message after message until it fits, however many it takes", () => {
+  const messages = [
+    { role: "system", content: words(150) },
+    ...Array.from({ length: 8 }, (_, index) => ({ role: index % 2 ? "assistant" : "user", content: `M${index} ${words(1_500)} END${index}` })),
+  ];
+  // What the request costs with every long message at its 400-character floor.
+  const floor = requestTokens(messages.map((message) => (message.role === "system" ? message : { ...message, content: "x".repeat(400) })));
+  const fit = fitRequest(messages, { windowTokens: floor + 1_200, minOutputTokens: 512, maxOutputTokens: 4_096 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.ok(fit.clipped >= 8, `every message gave some of its middle (${fit.clipped} clips)`);
+  fit.messages.slice(1).forEach((message, index) => {
+    assert.ok(message.content.startsWith(`M${index} `) && message.content.endsWith(` END${index}`), "both ends of each are kept");
+    assert.ok(message.content.length >= 400, "none is cut under its floor");
+  });
+  assert.equal(fit.messages[0], messages[0], "the system prompt is untouched");
+  const tight = fitRequest(messages, { windowTokens: floor + 100, minOutputTokens: 512, maxOutputTokens: 4_096 });
+  assert.equal(tight.ok, false, "a request that cannot fit with every message at its floor is still refused");
+});
+
 check("calibration scales the estimate up when a backend counts more", () => {
   const messages = [{ role: "system", content: words(2_000) }, { role: "user", content: "x" }];
   const plain = fitRequest(messages, { windowTokens: 3_000, minOutputTokens: 512, maxOutputTokens: 1_024 });
@@ -168,6 +190,21 @@ check("the learned ratio rises with reports, is capped, ignores cached reports, 
   assert.equal(calibrationFor("o"), before, "a backend that counts only part of the prompt never lowers it");
   for (let i = 0; i < 40; i += 1) noteReportedInput("p", 1_000, 800);
   assert.equal(calibrationFor("p"), 1, "a tokenizer that does better than four characters leaves the estimate alone");
+  resetCalibration();
+});
+
+check("a refusal for size teaches the ratio at once from the server's count, or a step at a time without one", () => {
+  resetCalibration();
+  assert.equal(noteRefusedInput("r", 10_000, 12_500), 1.25, "the server's own count of the request is the ratio");
+  assert.equal(noteRefusedInput("r", 10_000, 11_000), 1.25, "a refusal never lowers it");
+  assert.equal(noteRefusedInput("r", 10_000, 50_000), MAX_CALIBRATION, "capped as the reports are");
+  resetCalibration();
+  const once = noteRefusedInput("s", 10_000, null);
+  assert.ok(once > 1.1 && once < 1.2, `a refusal with no count raises it a step (${once})`);
+  const twice = noteRefusedInput("s", 10_000, null);
+  assert.ok(twice > once, "and the next one another");
+  for (let i = 0; i < 10; i += 1) noteRefusedInput("s", 10_000, null);
+  assert.equal(calibrationFor("s"), MAX_CALIBRATION);
   resetCalibration();
 });
 
@@ -310,6 +347,90 @@ check("utility fitting still clips a long tool result, as an Ask's archive searc
   assert.equal(fit.messages[3].tool_call_id, "s");
   assert.ok(fit.messages[3].content.length < archive.length);
   assert.ok(fit.messages[3].content.endsWith("READ-ONLY DATA END"));
+});
+
+// One turn near its window (audit 2026-12-06, D7). Each call is fitted again
+// from the whole conversation, which has grown by the turn's own calls and
+// results; dropping only what each call needed moved the transcript's first
+// kept line on every call, and the server read everything after it again.
+const turnNearWindow = () => {
+  const line = (index) => ({ role: index % 2 ? "assistant" : "user", content: `LINE${index} ${words(340)}` });
+  const conversation = [{ role: "system", content: words(30_000) }, { role: "user", content: words(13_000) }, ...Array.from({ length: 52 }, (_, index) => line(index))];
+  const shape = { history: { start: 2, end: conversation.length }, protectFrom: conversation.length };
+  const grow = (call) => {
+    conversation.push({ role: "assistant", content: "", tool_calls: [{ id: `t${call}`, type: "function", function: { name: "pc_attack", arguments: JSON.stringify({ characterId: "pc", targetEnemyId: "e1" }) } }] });
+    conversation.push({ role: "tool", tool_call_id: `t${call}`, content: JSON.stringify({ ok: true, total: 17, text: words(600) }) });
+  };
+  return { conversation, shape, grow, firstKept: (fit) => String(fit.messages[2].content).split(" ")[0] };
+};
+const WINDOW = { windowTokens: 65_536, minOutputTokens: 4_096, maxOutputTokens: Number.MAX_SAFE_INTEGER };
+
+check("a turn's calls keep the transcript's first line once one of them has dropped history", () => {
+  const { conversation, shape, grow, firstKept } = turnNearWindow();
+  const fits = [];
+  let dropped = 0;
+  for (let call = 0; call < 4; call += 1) {
+    const fit = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: dropped, dropHeadroomTokens: 4_000 });
+    assert.equal(fit.ok, true, fit.reason);
+    dropped = Math.max(dropped, fit.dropped);
+    fits.push(fit);
+    grow(call);
+  }
+  assert.equal(fits[0].dropped, 0, "the turn opens whole");
+  assert.ok(fits[1].dropped > 0, "its second call has to drop");
+  assert.deepEqual(fits.slice(2).map((fit) => fit.dropped), [fits[1].dropped, fits[1].dropped], "and the later calls drop no more");
+  assert.deepEqual(fits.slice(1).map(firstKept), Array(3).fill(firstKept(fits[1])), "so the transcript starts on the same line for the rest of the turn");
+  const room = WINDOW.windowTokens - WINDOW.minOutputTokens;
+  assert.ok(fits[1].promptTokens <= room - 4_000, "the first drop went down to the lower mark");
+  assert.ok(fits[1].promptTokens > room - 4_000 - 500, "and no further than a line past it");
+  // Without the carried cut and the mark, every call cut somewhere else.
+  const before = turnNearWindow();
+  const cuts = [];
+  for (let call = 0; call < 4; call += 1) {
+    cuts.push(before.firstKept(fitRequest(before.conversation, { ...WINDOW, ...before.shape })));
+    before.grow(call);
+  }
+  assert.equal(new Set(cuts).size, 4, "the case this guards: four calls, four first lines");
+});
+
+check("lines an earlier call left out stay out even when the request would now fit with them", () => {
+  const { conversation, shape, firstKept } = turnNearWindow();
+  const whole = fitRequest(conversation, { ...WINDOW, ...shape });
+  assert.equal(whole.dropped, 0);
+  const carried = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: 6, dropHeadroomTokens: 4_000 });
+  assert.equal(carried.ok, true);
+  assert.equal(carried.dropped, 6, "the estimate fell between two calls; the cut does not move back");
+  assert.equal(firstKept(carried), "LINE6");
+  assert.equal(carried.messages.length, conversation.length - 6);
+});
+
+check("a later call that cannot fit behind the carried cut drops more, down to the mark again", () => {
+  const { conversation, shape, grow } = turnNearWindow();
+  for (let call = 0; call < 12; call += 1) grow(call);
+  const fit = fitRequest(conversation, { ...WINDOW, ...shape, alreadyDropped: 3, dropHeadroomTokens: 4_000 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.ok(fit.dropped > 3);
+  assert.ok(fit.promptTokens <= WINDOW.windowTokens - WINDOW.minOutputTokens - 4_000);
+  assert.equal(fit.messages.at(-1).tool_call_id, "t11", "the turn's own work is all there");
+});
+
+check("the lower mark is room to spare, never a reason to refuse or to drop the newest line", () => {
+  const messages = [
+    { role: "system", content: words(2_000) },
+    { role: "user", content: `OLD ${words(400)}` },
+    { role: "assistant", content: `MID ${words(400)}` },
+    { role: "user", content: `NEW ${words(400)}` },
+  ];
+  // Fits only with the oldest line out; the mark would have every line out.
+  const fit = fitRequest(messages, { windowTokens: 3_600, minOutputTokens: 512, maxOutputTokens: 4_096, history: { start: 1, end: 4 }, protectFrom: 4, dropHeadroomTokens: 4_000 });
+  assert.equal(fit.ok, true, fit.reason);
+  assert.equal(fit.dropped, 2, "down to the newest line and no further");
+  assert.match(fit.messages.at(-1).content, /^NEW /, "which is whole");
+  assert.equal(fit.clipped, 0);
+  // A carried cut larger than the transcript still leaves its newest line.
+  const over = fitRequest(messages, { windowTokens: 8_000, minOutputTokens: 512, maxOutputTokens: 4_096, history: { start: 1, end: 4 }, protectFrom: 4, alreadyDropped: 9 });
+  assert.equal(over.dropped, 2);
+  assert.match(over.messages.at(-1).content, /^NEW /);
 });
 
 console.log(`request-fit: ${passed} tests passed`);

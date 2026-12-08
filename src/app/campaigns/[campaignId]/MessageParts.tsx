@@ -8,6 +8,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { PortraitMedallion } from "@/components/sheet/SheetParts";
 import { useFaceChain } from "@/app/campaigns/[campaignId]/useFaceChain";
 import { useFaceSize } from "@/app/campaigns/[campaignId]/useFaceSize";
+import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { contentName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
@@ -48,7 +49,7 @@ export function copyAction(t: T, message: CampaignMessage): MessageAction {
     glyph: "ui-duplicate",
     icon: <Copy className="size-3.5" />,
     onSelect: () => {
-      void navigator.clipboard?.writeText(message.content).catch(() => {});
+      void copyText(message.content);
     },
   };
 }

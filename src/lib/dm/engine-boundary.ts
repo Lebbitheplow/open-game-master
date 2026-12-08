@@ -112,7 +112,11 @@ export type EarlierSwing = { target: string; hit: boolean; damage?: number };
 // blow the prose lands on one of them with no enemy call behind it is no
 // blow (issue 931: the guard's round-1 hit on the hero was told again as new
 // when its real swing, rolled after, missed).
-export type LiveParty = { id: string; name: string };
+// `hp`: their hit points as the sheet stands, and `out` when a condition has
+// them unconscious with hit points left (a Sleep spell): what a drop or a
+// death told of them is ruled against (ruleClaims). Left out for a character
+// whose hit points are not the sheet's own (a wild shape's).
+export type LiveParty = { id: string; name: string; hp?: number; out?: boolean };
 export type LiveState = { enemies: readonly LiveEnemy[]; struck?: readonly EarlierSwing[]; party?: readonly LiveParty[] };
 
 export type ResolvedOutcomes = {
@@ -144,7 +148,7 @@ export type ResolvedOutcomes = {
   touched?: Set<string>;
   // The party's fighters in a running fight, by the key a creature is given
   // (normalizeCreatureName), with their sheet id and name (LiveState.party).
-  party?: Map<string, { id: string; display: string }>;
+  party?: Map<string, { id: string; display: string; hp?: number; out?: boolean }>;
 };
 
 function parseJsonObject(raw: unknown): Record<string, unknown> | null {
@@ -534,11 +538,11 @@ export function resolveOutcomes(
   }
 
   const touched = new Set([...creatures.keys(), ...attacks.keys(), ...targeted]);
-  const party = new Map<string, { id: string; display: string }>();
+  const party = new Map<string, { id: string; display: string; hp?: number; out?: boolean }>();
   for (const member of live?.party ?? []) {
     const key = normalizeCreatureName(member.name, language);
     if (key.length >= 3 && !party.has(key)) {
-      party.set(key, { id: member.id, display: member.name });
+      party.set(key, { id: member.id, display: member.name, ...(member.hp === undefined ? {} : { hp: member.hp }), ...(member.out ? { out: true } : {}) });
     }
   }
 
@@ -702,6 +706,20 @@ export function ruleClaims(claims: readonly NarrationClaim[], outcomes: Resolved
       case "dies":
       case "downed": {
         const creature = outcomes.creatures.get(claim.target);
+        // One of the party (claims-logic.ts checkClaims files them under
+        // their key): down means 0 hit points on the sheet, or a condition
+        // that has them unconscious.
+        const member = creature ? undefined : outcomes.party?.get(claim.target);
+        if (member?.hp !== undefined && member.hp > 0 && !member.out) {
+          add({
+            kind: "death",
+            detail:
+              claim.kind === "dies"
+                ? `${member.display} is alive at ${member.hp} HP, but the narration kills them`
+                : `${member.display} is still up at ${member.hp} HP, but the narration drops them`,
+            clause: claim.quote,
+          });
+        }
         if (!creature || creature.ambiguous || creature.dead || creature.downed) {
           break;
         }

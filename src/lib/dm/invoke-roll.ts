@@ -39,6 +39,8 @@ import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
 import { rollExpression } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
+import { fightActionRefusal } from "@/lib/dm/fight-check-logic";
+import { ownTurnOf } from "@/lib/dm/held-turn";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -60,6 +62,7 @@ import {
   rollDcFor,
   type RollArgs,
 } from "@/lib/dm/rolls";
+import { saveNamingSkill } from "@/lib/dm/roll-args";
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -129,7 +132,8 @@ export function handleRequestRoll(
     // it, and named no field (#875, gap sweep 2026-11-09).
     return invalidArguments(needs, parsed.error, raw);
   }
-  let args: RollArgs = parsed.data;
+  // The AI's save that names a skill is that skill's check (roll-args.ts).
+  let args: RollArgs = aiAsked ? saveNamingSkill(parsed.data) : parsed.data;
   // A hit die is spent, not rolled as a check: a request_roll for one rolled
   // a d20 and healed nobody, and the narration healed the player anyway
   // (#932). Asked before anything is rolled.
@@ -235,6 +239,19 @@ export function handleRequestRoll(
       retry: true,
     };
   }
+  // Nor is a Hide or a Grapple a bare check there (fight-check-logic.ts):
+  // the AI's own call on the character's turn is sent to take_action. A
+  // person at the console rolls what they rule.
+  if (aiAsked && sheet) {
+    const action = fightActionRefusal(
+      { kind: args.kind, skillId: findSkill(textKey(args.skill ?? "").replace(/[\s-]+/g, "_"))?.id ?? null, againstEnemyId: args.againstEnemyId, againstMonster: args.againstMonster },
+      sheet.name,
+      ownTurnOf(getActiveEncounter(campaignId), sheet.id),
+    );
+    if (action) {
+      return action;
+    }
+  }
   // Out of a fight there is no one on the board to swing at: the AI's attack
   // roll with no fight running rolled a bare d20 that hit nobody, and
   // gpt-oss-20b and Qwen3.6-35B, each rolling one after the last goblin fell,
@@ -244,6 +261,18 @@ export function handleRequestRoll(
     return {
       error: "No fight is running, so there is nobody to attack: every enemy of the last fight is down or gone. If the character attacks someone who stands, start the fight with start_encounter and resolve the swing with pc_attack; otherwise narrate what they do instead.",
       refused: "rules",
+    };
+  }
+  // Nor is there an order to roll for: start_encounter rolls every side's
+  // initiative as the fight opens. The AI's initiative roll with no fight
+  // running threw a d20 into nothing, and the start_encounter that followed
+  // rolled it again (audit of 2026-12-06, B7). Asked of `aiAsked`, so a GM
+  // program at the AI door is told as the turn loop's model is; a person at
+  // the console rolls what they rule.
+  if (args.kind === "initiative" && sheet && aiAsked && !getActiveEncounter(campaignId)) {
+    return {
+      error: "No fight is running, so there is no initiative to roll. Call start_encounter with the enemies: it rolls initiative for every creature as the fight opens. Nothing was rolled.",
+      retry: true,
     };
   }
   // The same holds for the damage: a party character's damage on an enemy

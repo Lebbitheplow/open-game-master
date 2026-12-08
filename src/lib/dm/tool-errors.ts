@@ -108,18 +108,22 @@ export function badArguments(needs: string, error: unknown, rawArguments?: strin
 // model resends one of them or asks the player, and the server never takes
 // the nearest one in its place.
 export function noneNamed(subject: string, name: string, options: readonly string[]): ToolError {
+  return { error: `${subject} "${name}". ${listedChoices(options)}`, retry: true };
+}
+
+function listedChoices(options: readonly string[]): string {
   const listed = [...new Set(options)];
-  return {
-    error: `${subject} "${name}". ${listed.length ? `Use one of: ${listed.join(", ")}.` : "There is none to use."}`,
-    retry: true,
-  };
+  return listed.length ? `Use one of: ${listed.join(", ")}.` : "There is none to use.";
 }
 
 // An id that is no enemy of the fight or no character of the party, refused
 // with the ones there are by name and id: a bare "use one from GAME STATE"
-// sent the model back to search for it, or to give the attack up.
+// sent the model back to search for it, or to give the attack up. One left
+// out is said to be missing, with the same list: "(targetEnemyId: missing)"
+// named nobody to aim at (audit 2026-12-06, A4).
 export function unknownRef(field: string, ref: string | undefined, records: readonly { id: string; name: string }[], tail = ""): ToolError {
-  const refused = noneNamed(`Unknown ${field}`, ref ?? "", records.map((record) => `${record.name} (${record.id})`));
+  const listed = records.map((record) => `${record.name} (${record.id})`);
+  const refused: ToolError = ref?.trim() ? noneNamed(`Unknown ${field}`, ref, listed) : { error: `${field} is missing. ${listedChoices(listed)}`, retry: true };
   return tail ? { ...refused, error: `${refused.error} ${tail}` } : refused;
 }
 

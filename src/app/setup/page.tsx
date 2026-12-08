@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageLoading, PageNotice } from "@/components/PageShell";
+import { MeLoadProblem } from "@/components/MeLoadProblem";
+import { loadMe, type MeLoadFailure } from "@/lib/load-me";
 import { useT } from "@/lib/locale";
 import type { EnvDefaults, MaskedConfig } from "@/app/admin/AdminSettingsFields";
 import { SetupWizard, type SetupInfo } from "@/app/setup/SetupWizard";
@@ -15,6 +17,8 @@ type Me = { id: string; username: string; isAdmin: boolean; avatar?: { url: stri
 export default function SetupPage() {
   const t = useT();
   const [me, setMe] = useState<Me | null>(null);
+  const [meError, setMeError] = useState<MeLoadFailure | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [config, setConfig] = useState<MaskedConfig | null>(null);
   const [env, setEnv] = useState<EnvDefaults | null>(null);
   const [info, setInfo] = useState<SetupInfo | null>(null);
@@ -23,11 +27,10 @@ export default function SetupPage() {
   useEffect(() => {
     let live = true;
     (async () => {
-      const user = await fetch("/api/auth/me")
-        .then((response) => (response.ok ? response.json() : null))
-        .then((data) => (data?.user ?? null) as Me | null)
-        .catch(() => null);
+      const answer = await loadMe<Me>();
       if (!live) return;
+      const user = "error" in answer ? null : answer.user;
+      setMeError("error" in answer ? answer.error : null);
       setMe(user);
       if (user?.isAdmin) {
         const [settings, setup] = await Promise.all([
@@ -44,10 +47,25 @@ export default function SetupPage() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [attempt]);
 
   if (loading) {
     return <PageLoading />;
+  }
+
+  // Not "Only the server's admins": nothing said this account is not one.
+  if (meError) {
+    return (
+      <PageNotice user={null}>
+        <MeLoadProblem
+          error={meError}
+          onRetry={() => {
+            setLoading(true);
+            setAttempt((count) => count + 1);
+          }}
+        />
+      </PageNotice>
+    );
   }
 
   if (!me?.isAdmin) {

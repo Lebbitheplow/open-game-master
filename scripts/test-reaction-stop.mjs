@@ -28,7 +28,7 @@ const world = await openWorld({ campaign: { maxPlayers: 8 }, gameSettings: { tts
 const model = await fakeModel();
 model.pointAt(world);
 const kit = await combatKit(world);
-const { listOpenPendingRolls, publicPendingRoll, getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
+const { listOpenPendingRolls, publicPendingRoll, getDmTurn, getLatestDmTurnId, setPendingWatch } = await import("../src/lib/db/dm-turns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
@@ -37,6 +37,8 @@ const { subscribe } = await import("../src/lib/events.ts");
 const watch = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/watch");
 const actions = await world.route("campaigns/[campaignId]/actions");
 const { openHits } = await import("../src/lib/dm/last-hit.ts");
+const { getDmStatus } = await import("../src/lib/dm/status.ts");
+const { register } = await import("../src/instrumentation.ts");
 
 const miraUser = world.addUser("mira");
 const brannUser = world.addUser("brann");
@@ -234,6 +236,89 @@ await test("The stop keeps a clock only while another player is at the table.", 
   assert.ok(publicPendingRoll(stops()[0]).watch.deadline, "the table waits with no clock while another player is there");
   await answer(stops()[0], { pass: true });
   world.clearDice();
+});
+
+// A restart while the stop is open (audit 2026-12-06, E5). The desktop app
+// hosts the world on the player's own machine and restarts often. Restart
+// recovery answered every open watch stop with nothing chosen, as it does a
+// Portent stop whose 20 seconds are long gone, so a player alone at the table,
+// waited on with no clock, came back to a second swing already rolled and a
+// Shield card that answered "That roll has already gone ahead."
+//
+// The restart is the in-process one of test-real-dice-restart.mjs: the
+// database handle and the GM's maps on globalThis go, and the boot a new
+// process runs (src/instrumentation.ts) follows.
+process.env.NEXT_RUNTIME = "nodejs";
+const IN_MEMORY = ["__odmDmQueues", "__odmDmDepths", "__odmDmDropped", "__odmDmPauses", "__odmDmStatus", "__odmTurnRequested", "__odmTurnOwedAfterDice", "__odmTableWait", "__odmNarrationSlots", "__odmCompaction", "__odmDmRecovered"];
+async function restart() {
+  getDatabase().close();
+  globalThis.__localRoleplayDb = undefined;
+  for (const key of IN_MEMORY) globalThis[key] = undefined;
+  getDatabase().prepare("SELECT 1").get();
+  await register();
+  await settleQueue(world.campaignId);
+}
+
+await test("A reaction stop with no clock is still open after a restart: nothing is rolled at boot, and the Shield picked afterwards turns the hit before the held swing.", async () => {
+  await stage();
+  world.dice(10, 3);
+  const turnId = await bothSwing();
+  const [stop] = stops();
+  assert.ok(stop);
+  assert.equal(publicPendingRoll(stop).watch.deadline, undefined, "a player alone at the table was put on a clock");
+  const served = model.served();
+  // The second goblin's dice, for whenever it swings: 11 + 4 misses AC 17.
+  world.dice(11, 4);
+  await restart();
+  assert.deepEqual(stops().map((open) => open.id), [stop.id], "the restart answered the stop for a player it was waiting on");
+  assert.equal(attacksSince().length, 1, "the second goblin swung at boot, before Mira's player answered the first hit");
+  assert.equal(hp(mira), 35);
+  assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
+  assert.equal(getDmStatus(world.campaignId), "awaiting_rolls", "the table does not read as waiting on Mira's player");
+  assert.equal(model.served(), served, "the boot called the model");
+  // The card she still sees answers as it would have without the restart.
+  const index = publicPendingRoll(stop).watch.choices.findIndex((choice) => choice.name === "Shield");
+  assert.equal((await answer(stop, { shift: true, choice: index })).status, 200);
+  world.clearDice();
+  assert.equal(reacted(mira), true, "Shield never spent the reaction");
+  assert.equal(hp(mira), 40, "Shield did not turn the first hit");
+  assert.equal(attacksSince().length, 2, "the second goblin never swung after the answer");
+  assert.equal(getDmTurn(turnId).status, "done", "the turn never went on");
+  assert.ok(toolAnswers().some((told) => /Shield/.test(JSON.stringify(told.reactedFirst ?? ""))), `the model was never told of the reaction: ${JSON.stringify(toolAnswers())}`);
+  // With nothing left open, a restart runs nothing again.
+  const told = model.served();
+  await restart();
+  assert.equal(attacksSince().length, 2, "a restart with the stop answered rolled another swing");
+  assert.equal(model.served(), told, "a restart with the stop answered called the model");
+  assert.equal(getDmTurn(turnId).status, "done");
+  assert.equal(getDmStatus(world.campaignId), "idle");
+});
+
+await test("A reaction stop on a clock keeps the time it had left across a restart, and the hit stands once that runs out.", async () => {
+  await stage({ present: [miraUser, brannUser] });
+  world.dice(10, 3);
+  const turnId = await bothSwing();
+  const [stop] = stops();
+  const deadline = publicPendingRoll(stop).watch.deadline;
+  assert.ok(deadline, "the table waits with no clock while another player is there");
+  // The second goblin's dice: 2 + 4 misses AC 12.
+  world.dice(2, 1);
+  await restart();
+  assert.deepEqual(stops().map((open) => open.id), [stop.id], "the restart answered a stop that still had time on its clock");
+  assert.equal(publicPendingRoll(stops()[0]).watch.deadline, deadline, "the restart gave the stop a different clock");
+  assert.equal(attacksSince().length, 1, "the second goblin swung at boot");
+  // A little over a second is left when the server goes down again: the
+  // clock armed at boot is what lets the hit stand.
+  setPendingWatch(stop.id, { ...stops()[0].watch, deadline: new Date(Date.now() + 1200).toISOString() });
+  await restart();
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  await settleQueue(world.campaignId);
+  world.clearDice();
+  assert.equal(stops().length, 0, "the stop's time ran out and nothing let it go");
+  assert.equal(reacted(mira), false, "the clock running out took the reaction");
+  assert.equal(attacksSince().length, 2, "the held swing never ran");
+  assert.equal(hp(mira), 35);
+  assert.equal(getDmTurn(turnId).status, "done");
 });
 
 model.close();

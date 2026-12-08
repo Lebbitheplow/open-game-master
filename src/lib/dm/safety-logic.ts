@@ -21,12 +21,25 @@ export const LINE_MAX = 12;
 export const LINE_LENGTH_MAX = 60;
 export const TONE_MAX = 3;
 
+// One list of lines or veils, as the schema takes it: each entry trimmed
+// and cut at LINE_LENGTH_MAX, no repeats, at most LINE_MAX of them.
+function safetyList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? [...new Set(value.filter((entry): entry is string => typeof entry === "string").map((entry) => entry.trim().slice(0, LINE_LENGTH_MAX)).filter(Boolean))].slice(0, LINE_MAX)
+    : [];
+}
+
+// The list a lines or veils box holds, from its comma-separated text. Capped
+// here as the schema caps it (audit F3): the box kept a 64-character line
+// and a 13th entry, the schema refused the whole save, and the error named
+// no field.
+export function safetyListFromText(text: string): string[] {
+  return safetyList(text.split(","));
+}
+
 export function normalizeSafety(raw: unknown): SafetySettings {
   const record = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const list = (value: unknown) =>
-    Array.isArray(value)
-      ? [...new Set(value.filter((entry): entry is string => typeof entry === "string").map((entry) => entry.trim().slice(0, LINE_LENGTH_MAX)).filter(Boolean))].slice(0, LINE_MAX)
-      : [];
+  const list = safetyList;
   return {
     xCard: record.xCard !== false,
     lines: list(record.lines),

@@ -1,4 +1,5 @@
 import { generateStoryImage } from "@/lib/image-generate";
+import { CAMPAIGN_DESCRIPTION_MAX } from "@/lib/campaign-types";
 import type { Campaign } from "@/lib/db/campaigns";
 import { setCampaignCover } from "@/lib/db/campaigns";
 import { publishPersisted } from "@/lib/events";
@@ -55,7 +56,9 @@ export function buildCoverPrompt(input: CoverPromptInput): string {
     input.title.trim() ? `Evoking a campaign called "${input.title.trim()}"` : "",
     input.look ? input.look.style : preset.portraitStyle,
     input.theme.trim(),
-    input.description.trim().slice(0, 300),
+    // The whole premise, up to what the routes take. Still cut, because the
+    // words handed over may be an English rewrite that ran longer.
+    input.description.trim().slice(0, CAMPAIGN_DESCRIPTION_MAX),
     input.look?.picked
       ? "No text, no letters, no title, no border"
       : "Detailed digital painting, dramatic lighting, no text, no letters, no title, no border",

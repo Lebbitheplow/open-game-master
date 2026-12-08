@@ -88,6 +88,18 @@ test("a name whose first word is a common word is never merged on its own", () =
   }
 });
 
+// Audit 2026-12-06, C6: "Emile" sent for "Émile" was nobody the roster knew,
+// not even a near miss, so a second NPC was registered beside the first.
+test("a name that is a known one but for its accents or apostrophes is a match to confirm, ahead of a name inside another or a typo", () => {
+  for (const [sent, known] of [["Senora Ibanez", "Señora Ibáñez"], ["Bjorn", "Björn"], ["Zoe", "Zoë"], ["Emile", "Émile"], ["Señora Ibañez", "Señora Ibáñez"], ["OBrien", "O'Brien"]]) {
+    assert.deepEqual(matchEntity(sent, [known]), { name: known, tier: "folded", needsConfirmation: true }, sent);
+    assert.deepEqual(matchEntity(known, [sent]), { name: sent, tier: "folded", needsConfirmation: true }, known);
+  }
+  assert.equal(matchEntity("émile", ["Emile", "Émile"]).tier, "exact", "the name as stored still wins");
+  assert.deepEqual(matchEntity("Emile", ["Emile Zola", "Émile"]), { name: "Émile", tier: "folded", needsConfirmation: true });
+  assert.equal(matchEntity("Emil", ["Émile"]), null, "another name");
+});
+
 test("fuzzy tier catches a typo but always asks first", () => {
   const match = matchEntity("Marlla Venn", ["Marla Venn"]);
   assert.equal(match.name, "Marla Venn");

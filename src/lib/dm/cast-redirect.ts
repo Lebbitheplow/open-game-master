@@ -10,7 +10,8 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 // spell actually resolves. Null = this tool is the right one.
 export function castRedirect(
   resolved: ResolvedSpellMech | null,
-  expected: "save" | "buff" | "attack",
+  // "slot" is use_spell_slot, which resolves no spell's effect (slotRedirect).
+  expected: "save" | "buff" | "attack" | "slot",
 ): ToolError | null {
   if (!resolved || resolved.mech.resolution === expected) {
     return null;
@@ -33,4 +34,25 @@ export function castRedirect(
     case "utility":
       return { error: `${name} has no attack, save, damage, or buff to resolve; spend the slot with use_spell_slot and narrate its effect.`, retry: true };
   }
+}
+
+// use_spell_slot spends the slot and resolves nothing. Out of a fight a spell
+// another tool rolls or applies is sent to that tool before anything is spent
+// (audit of 2026-12-06, B8): Cure Wounds through it answered ok and healed
+// nobody, and the heal sent after it spent a second slot. A buff the server
+// holds no effect of stays, since cast_buff itself sends it here; so do a
+// utility spell and a summoning, which the cast guard answers, and an attack
+// or a save spell (below).
+export function slotRedirect(resolved: ResolvedSpellMech | null): ToolError | null {
+  if (!resolved) {
+    return null;
+  }
+  const { mech } = resolved;
+  // An attack or a save spell stays: its own tools aim at an enemy in a
+  // fight, and out of one the slot spent here is the whole of what the
+  // server does for Charm Person on an innkeeper or Fire Bolt at a rope.
+  // Sending those on would leave them no door but starting a fight.
+  const elsewhere = mech.resolution === "heal" || (mech.resolution === "buff" && Boolean(mech.buff || mech.cures || mech.dispel));
+  const redirect = elsewhere ? castRedirect(resolved, "slot") : null;
+  return redirect ? { error: `${redirect.error} Nothing was spent.`, retry: true } : null;
 }

@@ -155,12 +155,50 @@ await test("spending in copper borrows from the gold above it and leaves the rem
   wellFormed();
 });
 
-await test("ODM's rule: a loss larger than the purse empties it, reports the shortfall, and never goes below nothing", async () => {
+// The ruling of 2026-12-07 on audit finding A7: nobody at a table pays 50 gp
+// out of 5. The AI's spend past the purse is refused with nothing taken, as
+// purchase refuses it; coin that is taken, not paid, is sent as what is there.
+await test("The GM's spend a purse cannot cover is refused and takes nothing; what the purse holds can be paid or taken, and coin is still gained", async () => {
+  const { aiEngine } = await import("./lib/enforce-narrator.mjs");
+  const ai = await aiEngine(world);
+  const pay = (args) => ai.invoke("modify_gold", { characterId: hero.id, reason: "the bridge toll", ...args });
+  purse(hero.id, 5, 0);
+  const toll = await pay({ delta: -50 });
+  assert.equal(toll.ok, false, JSON.stringify(toll));
+  assert.equal(toll.refused, "rules", JSON.stringify(toll));
+  assert.match(toll.error, /has 5 gp and cannot pay 50 gp\. Nothing changed\./);
+  assert.match(toll.error, /send the 5 gp they have/);
+  assert.equal(copperOf(hero.id), 500, "the purse was emptied for a toll it could not pay");
+  const coins = await pay({ delta: -1, coins: "-6 gp" });
+  assert.equal(coins.refused, "rules", JSON.stringify(coins));
+  assert.equal(copperOf(hero.id), 500);
+  // What is there can be paid, or taken to the last coin.
+  assert.equal((await pay({ delta: -3 })).ok, true);
+  assert.equal(copperOf(hero.id), 200);
+  assert.equal((await pay({ delta: -2, reason: "the cutpurse takes it all" })).ok, true);
+  assert.equal(copperOf(hero.id), 0);
+  assert.equal((await pay({ delta: 10, reason: "the reward" })).ok, true);
+  assert.equal(copperOf(hero.id), 1000);
+  wellFormed();
+});
+
+await test("ODM's rule at the console: a loss larger than the purse empties it, reports the shortfall, and never goes below nothing", async () => {
   purse(hero.id, 30, 40);
   const lost = await act("modify_gold", { delta: -100 });
   assert.equal(lost.ok, true);
   assert.equal(copperOf(hero.id), 0);
   assert.ok(lost.result.short);
+  // The result says so in words the GM tells from (audit of 2026-12-06, A7):
+  // "ok" with a purse of 0 was told as the toll paid in full.
+  assert.match(lost.result.note, /purse held only 30 gp 4 sp: /, lost.result.note);
+  assert.match(lost.result.note, new RegExp(`${lost.result.short} of it was not paid`), lost.result.note);
+  assert.match(lost.result.note, /coming up short/);
+  // A loss the purse covers carries no such note.
+  purse(hero.id, 30, 0);
+  const paid = await act("modify_gold", { delta: -5 });
+  assert.equal(paid.result.note, undefined);
+  assert.equal(copperOf(hero.id), 2500);
+  purse(hero.id, 0, 0);
   const again = await act("modify_gold", { delta: -1, coins: "1 cp" });
   assert.equal(copperOf(hero.id), 0);
   assert.ok(again.ok === false || again.result.short);

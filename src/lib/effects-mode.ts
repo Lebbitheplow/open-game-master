@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { readStored, writeStored } from "@/lib/safe-storage";
 
 // Whether this device plays the decorative half of the board: particle
 // bursts, auras breathing, the sky's rain, the slow drift on scene art. The
@@ -57,24 +58,20 @@ export function readEffectsMode(): EffectsMode {
     return "full";
   }
   if (modeCache === null) {
-    const stored = window.localStorage.getItem(KEY);
+    const stored = readStored(KEY);
     modeCache = stored === "full" || stored === "low" ? stored : autoMode();
   }
   return modeCache;
 }
 
 export function writeEffectsMode(mode: EffectsMode | "auto") {
-  if (mode === "auto") {
-    window.localStorage.removeItem(KEY);
-  } else {
-    window.localStorage.setItem(KEY, mode);
-  }
+  writeStored(KEY, mode === "auto" ? null : mode);
   modeCache = null;
   window.dispatchEvent(new Event(EVENT));
 }
 
 export function isEffectsAuto(): boolean {
-  return typeof window !== "undefined" && window.localStorage.getItem(KEY) === null;
+  return typeof window !== "undefined" && readStored(KEY) === null;
 }
 
 function subscribe(listener: () => void) {
@@ -118,13 +115,13 @@ export function readTurnChime(): boolean {
     return true;
   }
   if (chimeCache === null) {
-    chimeCache = window.localStorage.getItem(CHIME_KEY) !== "off";
+    chimeCache = readStored(CHIME_KEY) !== "off";
   }
   return chimeCache;
 }
 
 export function writeTurnChime(on: boolean) {
-  window.localStorage.setItem(CHIME_KEY, on ? "on" : "off");
+  writeStored(CHIME_KEY, on ? "on" : "off");
   chimeCache = null;
   window.dispatchEvent(new Event(CHIME_EVENT));
 }

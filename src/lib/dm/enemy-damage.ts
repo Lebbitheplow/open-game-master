@@ -68,7 +68,7 @@ import { finishCastingsAtFightEnd } from "@/lib/dm/long-casting";
 import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/swallow";
 import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
-import { partyNpcRows, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
+import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -316,6 +316,8 @@ export function afterTheFight(
   const fought = listEnemies(encounter.id);
   const allies = new Set(partyNpcRows(encounter, fought).map((row) => row.id));
   const npcsHurt = settlePartyNpcs(encounter, fought);
+  // A tracked NPC killed on the other side is dead in their record as well.
+  settleFoeNpcs(encounter, fought);
   const foesMourned = closeFallenFoes(campaign, enemies.filter((enemy) => !allies.has(enemy.id)));
   if (foesMourned.length) {
     publishEphemeral(campaign.id, "relationships_updated", {});

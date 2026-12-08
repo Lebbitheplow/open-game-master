@@ -27,11 +27,11 @@ import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { grappleSpikeDamage } from "@/lib/dm/battlerager";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
-import { hostileTo } from "@/lib/dm/combatant";
+import { hostileTo, unknownCombatantRef } from "@/lib/dm/combatant";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { HELP_FOR_A_CHECK, HELPED } from "@/lib/dm/help-logic";
 import { landTheFlightless, pushTokenAway } from "@/lib/dm/map-tools";
-import { resolveSheetRef } from "@/lib/dm/rolls";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCover } from "@/lib/dm/swallow";
@@ -132,16 +132,16 @@ export function help(
     ? resolveSheetRef(args.targetCharacterId, sheets, sheetsById)
     : null;
   if (!target || target.id === sheet.id) {
-    return {
-      error: "Help goes to another character: pass their targetCharacterId.",
-      retry: true,
-    };
+    // With who there is to help, as every refusal below names who it can
+    // (audit 2026-12-06, A4: "from GAME STATE" named nobody).
+    const others = sheets.filter((entry) => entry.id !== sheet.id);
+    return unknownSheetRef("targetCharacterId", target ? undefined : args.targetCharacterId, others, "Help goes to another character.");
   }
   // Help on an attack is against one creature within 5 feet of the helper
   // (SRD 5.1); the ally's first attack against it has advantage.
   const foe = args.targetEnemyId && encounter ? resolveTargetFoe(campaign.id, encounter, args.targetEnemyId) : null;
   if (args.targetEnemyId && (!foe || foe.status !== "alive")) {
-    return { error: "Help on an attack needs a living targetEnemyId from GAME STATE.", retry: true };
+    return unknownCombatantRef(campaign.id, encounter, "targetEnemyId", args.targetEnemyId);
   }
   // Swallowed (swallow.ts): the help is aimed at the creature it distracts,
   // or at the ally whose check it helps.
@@ -211,8 +211,9 @@ export function contest(
   // Any combatant (src/lib/dm/combatant.ts): an enemy, or a character
   // fighting on the other side, who resists as the character it is.
   const enemy = args.targetEnemyId ? resolveTargetFoe(campaign.id, encounter, args.targetEnemyId) : null;
+  // pc_attack given the same word lists the foes standing; so does this.
   if (!enemy || enemy.status !== "alive") {
-    return { error: `${action} needs a living targetEnemyId from GAME STATE.`, retry: true };
+    return unknownCombatantRef(campaign.id, encounter, "targetEnemyId", args.targetEnemyId);
   }
   // Swallowed (swallow.ts): from inside, hands reach only the swallower, and
   // nothing outside reaches in.

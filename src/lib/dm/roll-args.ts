@@ -3,12 +3,14 @@
 // three and resolves the roll itself.
 
 import { z } from "zod";
-import { normalizeAbility } from "@/lib/dm/arg-coerce";
+import { normalizeAbility, normalizeSkill } from "@/lib/dm/arg-coerce";
 import { dcForDifficulty, normalizeDifficulty } from "@/lib/srd/dc";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_ABOUT, CHECK_LIGHTS, CHECK_SENSES, NATURAL_TERRAINS, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { fittedText } from "@/lib/dm/fitted-text";
+import { textKey } from "@/lib/language/text-logic";
+import { findSkill } from "@/lib/srd";
 
 // A check: what it is about, for the features keyed to it (Favored Enemy,
 // Stonecunning, Stone Camouflage, Actor, Dungeon Delver...): the
@@ -39,7 +41,7 @@ export const rollArgsSchema = z.object({
     "initiative",
     "custom",
   ]),
-  skill: z.string().optional(),
+  skill: z.preprocess(normalizeSkill, z.string().optional()),
   ability: z.preprocess(
     normalizeAbility,
     z.enum(["str", "dex", "con", "int", "wis", "cha"]).optional(),
@@ -112,6 +114,18 @@ export const rollArgsSchema = z.object({
 // against illusions), named by the engines that know the spell
 // (roll-about.ts saveAgainst), never asked of a call.
 export type RollArgs = z.infer<typeof rollArgsSchema> & { school?: string };
+
+// A saving throw has no skill: it is an ability's (SRD 5.1, Saving Throws).
+// A call of kind saving_throw that names a real skill is that skill's check
+// sent under the wrong kind. It rolled the save and dropped the skill, so an
+// "Arcana check on the sigil" was an Intelligence save (audit of 2026-12-06,
+// B12). Read from the skill field alone, never from the reason's words. For
+// an AI GM's own call (invoke-roll.ts): a person at the console picked the
+// kind on the form, whatever its skill box still holds.
+export function saveNamingSkill(args: RollArgs): RollArgs {
+  const skill = args.kind === "saving_throw" && args.skill ? findSkill(textKey(args.skill).replace(/[\s-]+/g, "_")) : null;
+  return skill ? { ...args, kind: "skill_check" } : args;
+}
 
 // The DC of a request_roll at this table. A named difficulty moves with the
 // table's strictness (two points a step, docs/rules-coverage.md), as it does

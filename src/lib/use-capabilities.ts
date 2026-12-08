@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { localeOfServerLanguage } from "@/lib/i18n/locale";
 import { setServerLocale } from "@/lib/locale";
+import { pageOrigin } from "@/lib/navigation";
 
 // What this server can do, as the UI sees it. One fetch per page load is
 // shared by every panel that asks (the campaign creator, the character
@@ -33,7 +34,11 @@ export type ClientCapabilities = {
 };
 
 let cached: ClientCapabilities | null = null;
-let inflight: Promise<ClientCapabilities | null> | null = null;
+// The host that gave the answer. The apps draw these screens against
+// whichever host they entered, on one page: for 30 seconds after entering
+// host B every panel was shown what host A can do (audit F6).
+let cachedHost = "";
+let inflight: { host: string; request: Promise<ClientCapabilities | null> } | null = null;
 const listeners = new Set<(value: ClientCapabilities | null) => void>();
 
 // Probe results are cached server-side for 30 seconds; asking again sooner
@@ -41,18 +46,29 @@ const listeners = new Set<(value: ClientCapabilities | null) => void>();
 const REFRESH_MS = 30_000;
 let fetchedAt = 0;
 
+// This host's last answer, or null: another host's answer is none here.
+function held(): ClientCapabilities | null {
+  return cachedHost === pageOrigin() ? cached : null;
+}
+
 function load(force = false): Promise<ClientCapabilities | null> {
-  if (!force && cached && Date.now() - fetchedAt < REFRESH_MS) {
+  const host = pageOrigin();
+  if (!force && held() && Date.now() - fetchedAt < REFRESH_MS) {
     return Promise.resolve(cached);
   }
-  if (inflight) {
-    return inflight;
+  if (inflight?.host === host) {
+    return inflight.request;
   }
-  inflight = fetch("/api/capabilities", { cache: "no-store" })
+  const request: Promise<ClientCapabilities | null> = fetch("/api/capabilities", { cache: "no-store" })
     .then((response) => (response.ok ? response.json() : null))
     .then((data: ClientCapabilities | null) => {
+      // An answer that lands after the app moved on is the old host's.
+      if (pageOrigin() !== host) {
+        return held();
+      }
       if (data && typeof data === "object" && data.story && data.images) {
         cached = data;
+        cachedHost = host;
         fetchedAt = Date.now();
         // The host's language is the menus' default for a reader who chose
         // none: the apps have no root layout to hand it over (locale.tsx).
@@ -61,17 +77,26 @@ function load(force = false): Promise<ClientCapabilities | null> {
           listener(cached);
         }
       }
-      return cached;
+      return held();
     })
-    .catch(() => cached)
+    .catch(() => held())
     .finally(() => {
-      inflight = null;
+      if (inflight?.request === request) {
+        inflight = null;
+      }
     });
-  return inflight;
+  inflight = { host, request };
+  return request;
+}
+
+// What this host can do, asked at most once in 30 seconds: for code that
+// reads the answer once instead of drawing it.
+export function loadCapabilities(): Promise<ClientCapabilities | null> {
+  return load();
 }
 
 export function useCapabilities(): ClientCapabilities | null {
-  const [value, setValue] = useState<ClientCapabilities | null>(cached);
+  const [value, setValue] = useState<ClientCapabilities | null>(held);
   useEffect(() => {
     listeners.add(setValue);
     void load();

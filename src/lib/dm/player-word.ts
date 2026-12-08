@@ -28,7 +28,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedDeedRefusal, askedSwayRefusal, deedCheck, heldRefusal, onlyAsked, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 
@@ -171,6 +171,29 @@ export function swayUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   const lines = ownWordsSinceDm(campaignId, sheet.id).map((line) => ({ content: line.content, card: line.intent?.card ?? null }));
   const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
   return onlyAsked(lines, english, skill) ? { error: askedSwayRefusal(full.name), retry: true } : null;
+}
+
+// A question spends nothing (audit of 2026-12-06, B5): out of a fight, the
+// AI's use of an item or a feature for a player's character is refused while
+// every line any player wrote since the GM last spoke only asks or listens,
+// that character's player wrote one, and none asks leave to do it. In a fight
+// the character's own turn is held to its words by characterCallUnasked.
+export function spendUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | null, sheet: Pick<CharacterSheet, "id" | "name">): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  const full = getSheetById(sheet.id);
+  const encounter = getActiveEncounter(campaignId);
+  if (!campaign || !full || aiPlaysSheet(campaign, full) || leadDirected(campaignId) || (encounter && encounter.kind !== "scene")) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  if (!lines.some((line) => line.characterId === sheet.id)) {
+    return null;
+  }
+  return onlyAskedAbout(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english) ? { error: askedSpendRefusal(full.name), retry: true } : null;
 }
 
 // The refusal of a deed's check (a climb, a leap, a sneak: player-word-logic.ts

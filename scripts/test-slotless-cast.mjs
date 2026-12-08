@@ -34,6 +34,31 @@ await test("A spell counts as asked for when the player's words or card name it,
   assert.equal(logic.namedCreature([{ content: "I cast Bless on Kara and Rook." }], [kara, rook]), null, "two named: the server does not guess which");
 });
 
+await test("Words that name a spell only to ask about it, or to turn it down, ask for no cast (audit 2026-12-06, B2).", () => {
+  const says = (content) => [{ content }];
+  // A question, at any table.
+  assert.equal(logic.castDeclared("Detect Magic", says("Would Detect Magic show anything in here, or is that a waste of a slot?"), true), false);
+  assert.equal(logic.castDeclared("Detect Magic", says("What does Detect Magic do?"), true), false);
+  assert.equal(logic.castDeclared("Magie entdecken", says("Würde Magie entdecken hier etwas zeigen?"), false), false);
+  assert.equal(logic.castDeclared("Détection de la magie", says("« Détection de la magie montrerait quelque chose ici ? »"), false), false);
+  assert.equal(logic.castDeclared("Detectar magia", says("¿Detectar magia mostraría algo aquí?"), false), false);
+  // Turned down, in English.
+  assert.equal(logic.castDeclared("Detect Magic", says("I don't want to waste Detect Magic here. I just look around."), true), false);
+  assert.equal(logic.castDeclared("Fireball", says("No Fireball this time, they are too close."), true), false);
+  assert.equal(logic.castDeclared("Bless", says("I won't cast Bless yet."), true), false);
+  // Asked for: the words still declare it.
+  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara."), true), true);
+  assert.equal(logic.castDeclared("Bless", says("Would Bless help her? I cast it on Kara."), true), true, "a question and then the cast");
+  assert.equal(logic.castDeclared("Fire Bolt", says("I can't reach him, so I cast Fire Bolt."), true), true, "a not about something else");
+  assert.equal(logic.castDeclared("Bless", says("I don't wait: I cast Bless on Kara."), true), true);
+  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, not on Rook."), true), true);
+  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, ok?"), true), true, "a cast said with a tag question");
+  assert.equal(logic.castDeclared("Bless", [{ content: "What does Bless do?" }, { content: "Bless on Kara." }], true), true, "a later line asks for it");
+  assert.equal(logic.castDeclared("Magie entdecken", says("Ich wirke Magie entdecken."), false), true);
+  // A card is an ask whatever the line beside it says.
+  assert.equal(logic.castDeclared("Hold Person", [{ content: "Will this work?", intent: { card: "spell", spell: "Hold Person" } }], true), true);
+});
+
 await test("The call casts what the words fix: a utility spell spends its slot, a buff on its caster casts, a spell at a creature needs that creature, an area is the model's.", () => {
   const goblin = { id: "g1", name: "Goblin", kind: "enemy" };
   assert.deepEqual(logic.slotlessCastCall({ resolution: "utility" }, "s1", "Detect Magic", null, false), { name: "use_spell_slot", args: { characterId: "s1", spell: "Detect Magic" } });
@@ -114,6 +139,27 @@ await test("A spell the player never asked for is still written out of the story
   assert.ok(!asked().some((text) => /no tool cast it this turn/.test(text)), "no call back to a tool");
   assert.ok(asked().some((text) => /no spell slot or resource was spent/.test(text)), "the guard wrote it out");
 });
+
+for (const [line, why] of [
+  ["Would Bless help Kara here, or is that a waste of a slot?", "only asked about"],
+  ["I don't want to waste Bless here. I just keep watch.", "turned down"],
+]) {
+  await test(`A spell the player ${why} is written out of the story, never cast for them (audit 2026-12-06, B2): ${line}`, async () => {
+    fresh();
+    // The casts above left Bless up; this one starts with nothing running.
+    world.patch(sefa.id, { concentratingOn: null });
+    world.patch(kara.id, { conditions: [], conditionMeta: {} });
+    const n = why === "turned down" ? 8 : 6;
+    // The narrator keeps casting it when asked again, as a model set on it does.
+    model.script([reply({ text: prose(n) }), reply({ text: prose(n + 1) }), reply({ text: "Sefa keeps her place by the ford." + LONG })]);
+    model.claims([[castClaim], [castClaim], [castClaim], [castClaim]]);
+    await model.turn(world, line, sefa.id, sefa.userId);
+    assert.equal(slots(), 0, "the slot was spent on a spell nobody asked for");
+    assert.equal(world.sheet(sefa.id).concentratingOn ?? null, null, "concentration was set");
+    assert.ok(!asked().some((text) => /no tool cast it this turn/.test(text)), "the model was sent to cast it");
+    assert.ok(asked().some((text) => /no spell slot or resource was spent/.test(text)), "the guard did not write it out");
+  });
+}
 
 await test("A save spell still unpaid at the end is cast at the creature the player named, and the rewrite tells the save the dice rolled.", async () => {
   fresh();

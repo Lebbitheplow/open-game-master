@@ -1,4 +1,5 @@
 import type { CampaignDraft, WizardGates } from "@/app/create-campaign/draft";
+import { normalizeSafety } from "@/lib/dm/safety-logic";
 
 // What leaves for POST /api/campaigns: every setting the creator collects,
 // normalized the way the server expects (AI-only settings off when a person
@@ -83,7 +84,9 @@ export function campaignPayload(draft: CampaignDraft, { solo, aiNarrates }: Pick
       midGameJoinOpen,
       holdSubmissions,
       narrationGuard: aiNarrates && narrationGuard,
-      safety,
+      // As the creator draws it (SafetyFields): a draft can hold a line the
+      // schema would refuse whole (audit F3).
+      safety: normalizeSafety(safety),
       gm,
       relationships,
       // Romance rides on the bond meter, so it cannot be on without it.

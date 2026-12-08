@@ -6,7 +6,11 @@
 // silence (docs/agent-context-efficiency-audit-2026-10-17.md F01, F04).
 //
 // The order, least loss first:
-// 1. drop the oldest history lines (a summary or recall_story covers them);
+// 1. drop the oldest history lines (a summary or recall_story covers them).
+//    Lines an earlier call of the same turn dropped are dropped again first,
+//    and a call that has to drop more drops down to a lower mark, so the
+//    transcript starts on one line for the whole turn (alreadyDropped,
+//    dropHeadroomTokens);
 // 2. clip the newest history line at its middle, keeping both ends, so a
 //    long move keeps the question it ends on;
 // 3. shrink the long fields of tool results older than the latest call (the
@@ -102,6 +106,15 @@ export type FitOptions = {
   // Above 1 when the backend has reported more tokens than the estimate
   // counted (src/lib/dm/token-calibration.ts); the estimate is scaled by it.
   calibration?: number;
+  // The transcript lines an earlier call of the same turn left out: left out
+  // again whatever the request now costs. A turn's calls each grow the
+  // conversation, and a cut that moved by a line on each one had the server
+  // read the whole kept transcript again every call (audit 2026-12-06, D7).
+  alreadyDropped?: number;
+  // The room a call that has to drop more leaves under the reply's reserve,
+  // so the turn's later calls fit behind the same cut. Room to spare, never
+  // a requirement: no call is refused or clipped for it.
+  dropHeadroomTokens?: number;
 };
 
 export type FitReport = {
@@ -212,6 +225,31 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
     return { ok: true, messages, outputTokens: Math.min(maxOutput, window - promptTokens), promptTokens, dropped, clipped };
   };
 
+  let end = options.history ? Math.min(options.history.end, options.protectFrom ?? messages.length, messages.length) : 0;
+  const start = options.history ? Math.max(1, options.history.start) : 0;
+  // Drops the oldest transcript line, as a whole exchange unit: an
+  // assistant's tool calls go with their results, so no call is ever left
+  // unanswered. False when nothing more may go: the newest line stays.
+  const dropOldest = (): boolean => {
+    if (end - start <= 1) return false;
+    let unit = 1;
+    if (messages[start]?.role === "system" || messages[start]?.role === "tool") return false;
+    if (messages[start]?.tool_calls) {
+      while (start + unit < messages.length && messages[start + unit]?.role === "tool") unit += 1;
+    }
+    if (end - start - unit < 1) return false;
+    messages.splice(start, unit);
+    end -= unit;
+    dropped += unit;
+    return true;
+  };
+  // What an earlier call of the turn left out stays out, before anything is
+  // measured: the same units from the same end, so the same first line.
+  const carried = options.history ? Math.max(0, Math.floor(options.alreadyDropped ?? 0)) : 0;
+  while (dropped < carried && dropOldest()) {
+    // Each pass drops one unit.
+  }
+
   const early = done();
   if (early) {
     return early;
@@ -219,20 +257,14 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
 
   // 1. The oldest transcript lines, keeping the newest.
   if (options.history) {
-    let end = Math.min(options.history.end, options.protectFrom ?? messages.length, messages.length);
-    const start = Math.max(1, options.history.start);
-    while (end - start > 1 && cost() > room()) {
-      // Drop a whole exchange unit: an assistant's tool calls go with their
-      // results, so no call is ever left unanswered.
-      let unit = 1;
-      if (messages[start]?.role === "system" || messages[start]?.role === "tool") break;
-      if (messages[start]?.tool_calls) {
-        while (start + unit < messages.length && messages[start + unit]?.role === "tool") unit += 1;
-      }
-      if (end - start - unit < 1) break;
-      messages.splice(start, unit);
-      end -= unit;
-      dropped += unit;
+    const before = dropped;
+    while (cost() > room() && dropOldest()) {
+      // Each pass drops one unit.
+    }
+    // A cut that had to move moves once, far enough for the calls after it.
+    const mark = room() - Math.max(0, Math.floor(options.dropHeadroomTokens ?? 0));
+    while (dropped > before && cost() > mark && dropOldest()) {
+      // Each pass drops one unit.
     }
     const fitted = done();
     if (fitted) return fitted;
@@ -277,8 +309,13 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
   // message that can be shortened without losing non-text parts. A tool
   // result stays a candidate: utility work carries no dice, and an Ask's
   // archive search result is often the bulk of its second call (ask.ts).
+  // One message a pass, until the request fits or nothing more shrinks. It
+  // stopped after four passes, so a request of eight long passages was
+  // refused with half of them whole (audit 2026-12-06, D12). A message is
+  // clipped to its floor in one pass and can give a little more only as its
+  // gap marker shortens, so three passes a message bound the loop.
   if (!options.history && options.protectFrom === undefined) {
-    for (let pass = 0; pass < 4 && cost() > room(); pass += 1) {
+    for (let pass = 0; pass < messages.length * 3 && cost() > room(); pass += 1) {
       const candidates: { index: number; tokens: number }[] = [];
       for (let index = 0; index < messages.length; index += 1) {
         const message = messages[index];

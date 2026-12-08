@@ -400,6 +400,10 @@ const REFUSED_OK = {
   "relationship_beat.compliment": "a courtship beat before any courtship",
   "relationship_beat.grand_gesture": "a courtship beat before any courtship",
   "relationship_beat.intimacy": "a courtship beat before any courtship",
+  // The AI's initiative roll with no fight running rolled into nothing, and
+  // start_encounter then rolled it again (audit of 2026-12-06, B7): it is
+  // sent to start_encounter. The console's rows still roll and park it.
+  ...Object.fromEntries(optionsOf("request_roll", "visibility").map((visibility) => [`request_roll.initiative.${visibility}@ai`, "no fight is running: start_encounter rolls initiative as the fight opens"])),
 };
 
 // ---- the run ----
@@ -874,7 +878,7 @@ async function run(entry, door, seed) {
   }
   // The verdict is read before the seat answers: the dice it enters now are
   // its own, and the call runs on with them.
-  const record = recordProblems(mark, seq, await enterParked(), /^(apply_hazard|cast_at_player\.hazard|concentration\.damage)/.test(entry.id), door === "ai" && entry.tool === "request_roll", WORDED_ROWS[entry.id] ?? null, SOURCED_ROWS.has(entry.id));
+  const record = recordProblems(mark, seq, await enterParked(), /^(apply_hazard|cast_at_player\.hazard|concentration\.damage)/.test(entry.id), door === "ai" && entry.tool === "request_roll", REFUSED_OK[`${entry.id}@${door}`] ? null : (WORDED_ROWS[entry.id] ?? null), SOURCED_ROWS.has(entry.id));
   spy.take();
   return { verdict, where: where.filter((id) => !RULED_SITES[id]), out, parked, dice, record };
 }

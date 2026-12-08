@@ -114,6 +114,8 @@ export function withoutCardLines(text: string): string {
 const SYSTEM_OPENINGS = [
   "Direct instruction from the party lead",
   "Narrate this moment again",
+  // refused-calls-logic.ts undoneLine.
+  "Not done this turn",
   "That reply ",
   "The Game Master ran this stretch",
   "The newest table talk asks you",
@@ -124,6 +126,11 @@ const SYSTEM_OPENINGS = [
   "Your narration ",
   // intent-logic.ts intentCorrection, INTENT_CORRECTION_MARK.
   "[^\\n]*?, and nothing resolved it",
+  // asked-check-logic.ts askedCheckPrompt, which opens on the players' names:
+  // the one line of the server's this list did not hold, so a copy of it
+  // reached the table whole (audit 2026-12-06, C14). Every "[System]" line in
+  // src/ is held to this list by scripts/test-server-line-openings.mjs.
+  "[^\\n]*? asked for a check, and nothing this turn rolled it",
 ];
 const SERVER_TAGS = [
   "Table note\\]",
@@ -170,13 +177,37 @@ export function withoutServerLines(text: string): string {
   return text.replace(CARD_LINE, "").replace(SERVER_LINE, "").replace(GM_LABEL, "");
 }
 
+// The passage an X-card rewind leaves where the table stepped back from one
+// (src/lib/dm/safety.ts). The model reads it as a reply of its own and can
+// write it again; written by the model it is no part of a turn (audit
+// 2026-12-06, C14), so it goes from a turn's parts
+// (narration-tidy-logic.ts tableNarrationParts) and from the draft. It is not
+// one of the tags above: the stored message is shown through stripToolText
+// (MessageContent.tsx), and the table must still read that it stepped back.
+export const WITHDRAWN_TEXT = "[The table stepped back from this passage.]";
+const WITHDRAWN_SOURCE = `${WITHDRAWN_TEXT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[ \\t]*`;
+const WITHDRAWN_LINE = new RegExp(`^[ \\t]*${WITHDRAWN_SOURCE}(?:\\n|$)`, "gm");
+
+export function withoutWithdrawnPassage(text: string): string {
+  return text.replace(WITHDRAWN_LINE, "");
+}
+
 // The ids those lines carry ("characterId=2efa...", "(enemyId=2105..., 2)"),
 // cut wherever they sit: a model that copies a line in other words, or in the
 // table's language ("[Carta giocata per characterId=..."), keeps its ids, and
 // no story writes one. Cut only once a call written as a bracket has been
 // read (salvageTextualToolCalls), which needs them.
+//
+// GAME STATE prints them in square brackets ("Goblin 2 [enemyId=...]", "Mira
+// [characterId=..., yours to react for]") and a seat's sheets by their bare
+// id ("Mira [3f2b...]"): cut by the key alone, the first left "Goblin 2 []
+// lunges at Mira." on the table, and the second was not cut at all (audit
+// 2026-12-06, C14). A bracket of nothing but an id is no story's either; the
+// server's own "[roll:<id>]" marker opens on its word and stays.
 const ID_KEY = `(?:${ID_KEYS.join("|")})`;
-const ID_ARGUMENT_SOURCE = `[ \\t]*\\((?:[^()\\n]*?[\\s,])?${ID_KEY}=[^()\\n]*\\)|[ \\t]*\\b(?:for )?${ID_KEY}=[^\\s,;:)\\]]+`;
+const BARE_ID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+const ID_BRACKET_SOURCE = `[ \\t]*\\[(?:[^\\[\\]\\n]*?[\\s,])?${ID_KEY}=[^\\[\\]\\n]*\\]|[ \\t]*\\[${BARE_ID}\\]`;
+const ID_ARGUMENT_SOURCE = `[ \\t]*\\((?:[^()\\n]*?[\\s,])?${ID_KEY}=[^()\\n]*\\)|${ID_BRACKET_SOURCE}|[ \\t]*\\b(?:for )?${ID_KEY}=[^\\s,;:)\\]]+`;
 
 export function withoutIdArguments(text: string): string {
   return text.replace(new RegExp(ID_ARGUMENT_SOURCE, "g"), "");
@@ -195,7 +226,9 @@ export const SERVER_TEXT_STREAM_SOURCE = [
   `\\[(?:${SERVER_TAGS})[^\\n]*(?=\\n)`,
   GM_LABEL.source,
   `[ \\t]*\\((?:[^()\\n]*?[\\s,])?${ID_KEY}=[^()\\n]*\\)`,
+  ID_BRACKET_SOURCE,
   `[ \\t]*\\b(?:for )?${ID_KEY}=[^\\s,;:)\\]]+(?=[\\s,;:)\\]])`,
+  WITHDRAWN_SOURCE,
 ].join("|");
 const PARTIAL_SERVER_TEXT = [
   /\[[^\]\n]{0,80}$/,
