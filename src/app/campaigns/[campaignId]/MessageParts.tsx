@@ -1,5 +1,6 @@
 "use client";
 
+import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { Copy, EyeOff, Flag, Scale, Undo2, VenetianMask } from "lucide-react";
 import { useId } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -8,6 +9,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { PortraitMedallion } from "@/components/sheet/SheetParts";
 import { useFaceChain } from "@/app/campaigns/[campaignId]/useFaceChain";
 import { useFaceSize } from "@/app/campaigns/[campaignId]/useFaceSize";
+import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { contentName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
@@ -48,7 +50,7 @@ export function copyAction(t: T, message: CampaignMessage): MessageAction {
     glyph: "ui-duplicate",
     icon: <Copy className="size-3.5" />,
     onSelect: () => {
-      void navigator.clipboard?.writeText(message.content).catch(() => {});
+      void copyText(message.content);
     },
   };
 }
@@ -577,7 +579,7 @@ export function SystemMessage({ content, glyph }: { content: string; glyph?: Sys
   return (
     <p className="session-sysline">
       <GameIcon icon={{ kind: "glyph", key: join ? "system-party" : (glyph ?? "cue-bell") }} size="size-6" />
-      <span className="min-w-0">{text}</span>
+      <span className={isOocAnswer(content) ? "min-w-0 whitespace-pre-wrap" : "min-w-0"}>{text}</span>
     </p>
   );
 }

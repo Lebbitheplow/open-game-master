@@ -16,6 +16,7 @@ import { getLatestDmMessage } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { fieldedSheets } from "@/lib/dm/roster";
 import { heroFell } from "@/lib/characters/fallen-logic";
+import { playerIdOf } from "@/lib/lent-character-logic";
 import { coverInEffect } from "@/lib/dm/delegation";
 import { getDmStatus } from "@/lib/dm/status";
 import { hasHumanDm } from "@/lib/dm/viewer";
@@ -87,7 +88,11 @@ function playerSeats(campaign: Campaign): PlayerSeat[] {
   const toSeat = (sheet: (typeof sheets)[number], characterId?: string): PlayerSeat => {
     const joinedAt = Date.parse(sheet.createdAt);
     return {
-      userId: sheet.userId,
+      // Whoever plays the hero now (audit F5): a stand-in posts and passes as
+      // themselves, so a seat kept under the hero's own player was never
+      // answered while that player's tab was open, and was no seat at all
+      // while they were away.
+      userId: playerIdOf(sheet),
       name: sheet.name,
       ...(characterId ? { characterId } : {}),
       fell: heroFell(sheet),
@@ -103,9 +108,10 @@ function playerSeats(campaign: Campaign): PlayerSeat[] {
   const ordered = [...sheets.filter((sheet) => fielded.has(sheet.id)), ...sheets.filter((sheet) => !fielded.has(sheet.id))];
   const seats = new Map<string, PlayerSeat>();
   for (const sheet of ordered) {
-    const held = seats.get(sheet.userId);
+    const player = playerIdOf(sheet);
+    const held = seats.get(player);
     if (!held || (held.fell && !heroFell(sheet))) {
-      seats.set(sheet.userId, toSeat(sheet));
+      seats.set(player, toSeat(sheet));
     }
   }
   return [...seats.values()];

@@ -10,41 +10,25 @@
 //     player was asking for;
 //   - nothing in the turn noticed a check the player named that no tool
 //     rolled (turn.ts sends the model back once, askedCheckPrompt).
-// So a line asks for a check when it asks for dice outright ("roll for it",
-// "a Perception check", "jet de Discrétion", "tirada de Sigilo",
+// So a line asks for a check when it asks for dice outright ("Can I roll for
+// it?", "a Perception check", "jet de Discrétion", "tirada de Sigilo",
 // "Wahrnehmungswurf"), or, for the gate, when it names the very skill the
 // call would roll.
+//
+// Audit 2026-12-06 (B1): the first reader took any dice word for the ask, in
+// any sentence. "Das ist ein schwerer Vorwurf" holds "wurf", "¿Tienes alguna
+// prueba de eso?" asks for proof, "un jet d'eau" is a fountain, "His history
+// checks out" names no check, and "Do I have to roll for that?" asks the GM
+// about the rules: each was read as a check asked for, and the server ordered
+// the roll. So a dice word now counts only in a sentence that asks to roll
+// (ASKS_TO), a check counts by itself only when named as one (NAMED_CHECK),
+// and a sentence that asks what the rules need (RULES_QUESTION) asks for
+// nothing.
 
 import skillsJson from "@/lib/srd/skills.json";
 import { textKey } from "@/lib/language/text-logic";
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-// The English names a check goes by: every skill, and every ability.
-const CHECK_NAMES = [...skillsJson.skills.map((skill) => skill.name), "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]
-  .map(escape)
-  .join("|");
-
-// Words that ask for dice, in each language the server plays in. English:
-// "roll" with what is rolled or why after it ("roll for it", "roll to climb",
-// "roll Stealth", "roll a d20"; "I roll under the table" and "I roll to the
-// side" ask for nothing), a check, save or roll named with its skill or
-// ability ("a Perception check", "a Dex save"), "a skill check", "a saving
-// throw". French "jet de", "test de"; Spanish "tirada", "tirar" (not "tirar
-// de", to pull), "prueba de"; German "würfeln", "Wurf", "eine Probe", and a
-// compound that ends in either ("Heimlichkeitswurf", "Athletikprobe"); an
-// English "probe" alone asks for nothing.
-const ROLL_ASK = new RegExp(
-  [
-    String.raw`(?<!\p{L})roll(?:s|ing)?\s+(?:for(?!\s+cover(?!\p{L}))|to\s+(?!(?:the|a|an|my|his|her|their|its|one|safety|cover)(?!\p{L}))\p{L}|dice|the\s+dice|initiative|a?\s*d\d+|(?:a|an|my|his|her|their|its)\s+(?:${CHECK_NAMES}|check|save|die)(?!\p{L})|(?:${CHECK_NAMES})(?!\p{L}))`,
-    String.raw`(?<!\p{L})(?:${CHECK_NAMES}|str|dex|con|int|wis|cha|skill|ability)(?:\s*\((?:${CHECK_NAMES})\))?\s+(?:checks?|saves?|saving\s+throws?|rolls?)(?!\p{L})`,
-    String.raw`(?<!\p{L})saving\s+throws?(?!\p{L})`,
-    String.raw`(?<!\p{L})(?:jets?|tests?)\s+d(?:e|['’])`,
-    String.raw`(?<!\p{L})(?:tiradas?|tirar(?!\s+(?:de|del)(?!\p{L}))|pruebas?\s+de)(?!\p{L})`,
-    String.raw`(?<!\p{L})(?:würfel\p{L}*|wurf|(?:eine|die|der)\s+probe)(?!\p{L})|\p{L}{3,}(?:wurf|probe)(?!\p{L})`,
-  ].join("|"),
-  "iu",
-);
 
 // Each skill by the names a table writes it, beside the SRD's English and the
 // official French SRD's (skills.json): the Spanish and German books' own. A
@@ -71,6 +55,117 @@ const SKILL_NAMES: Record<string, readonly string[]> = {
   survival: ["supervivencia", "überlebenskunst", "überleben"],
 };
 
+// The abilities, in English, German, French and Spanish.
+const ABILITY_NAMES = [
+  ...["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"],
+  ...["Stärke", "Geschicklichkeit", "Konstitution", "Intelligenz", "Weisheit"],
+  ...["Force", "Dextérité", "Sagesse", "Charisme"],
+  ...["Fuerza", "Destreza", "Constitución", "Inteligencia", "Sabiduría", "Carisma"],
+];
+
+// The English names a check goes by: every skill, and every ability.
+const CHECK_NAMES = [...skillsJson.skills.map((skill) => skill.name), "Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"]
+  .map(escape)
+  .join("|");
+
+// Every name a check goes by, in any of the four languages, longest first.
+const ANY_NAME = [...new Set([...skillsJson.skills.flatMap((skill) => [skill.name, skill.fr, ...(SKILL_NAMES[skill.id] ?? [])]), ...ABILITY_NAMES].map((name) => textKey(name)))]
+  .sort((a, b) => b.length - a.length)
+  .map(escape)
+  .join("|");
+
+// A check named as one, which asks for it wherever it stands: "a Perception
+// check", "a Dex save", "a skill check", "a saving throw"; French "jet de
+// Discrétion", "test de Force"; Spanish "tirada de Sigilo", "prueba de
+// Atletismo", "tirar Percepción"; German "Athletikprobe", "Athletik-Wurf",
+// "Rettungswurf". The word after "jet de", "test de" or "prueba de" must be a
+// skill, an ability or the dice ("jet de pierre", "prueba de eso" name none),
+// and a German compound must open with one ("Vorwurf", "Mutprobe",
+// "Steinwurf" do not). The verb forms "checks", "saves" and "rolls" name no
+// check here: "His history checks out", "Medicine saves lives".
+const NAMED_CHECK = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:${CHECK_NAMES}|str|dex|con|int|wis|cha|skill|ability)(?:\s*\((?:${CHECK_NAMES})\))?\s+(?:check|save|saving\s+throw|roll)(?!\p{L})`,
+    String.raw`(?<!\p{L})saving\s+throws?(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:jets?|tests?)\s+d(?:e\s+|['’]\s*)(?:${ANY_NAME}|sauvegarde|compétence|caractéristique|dés)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:tiradas?|pruebas?)\s+de\s+(?:${ANY_NAME}|salvación|habilidad|característica|dados)(?!\p{L})`,
+    String.raw`(?<!\p{L})tir(?:ar|o|amos)\s+(?:${ANY_NAME})(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:${ANY_NAME})s?[-\s]?(?:rettungs)?(?:wurf|würfe|proben?|check)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:rettungs|fertigkeits|attributs|würfel)(?:wurf|würfe|proben?)(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// A dice word, which asks for dice only in a sentence that asks to roll.
+// English: "roll" with what is rolled or why after it ("roll for it", "roll
+// to climb", "roll Stealth", "roll a d20"; "I roll under the table" and "I
+// roll to the side" ask for nothing), and checks, saves or rolls in the
+// plural ("Can we all make Stealth checks?"). German "würfeln", "Wurf", "eine
+// Probe"; French "un jet" (not "jet de", which needs its skill) and "les
+// dés"; Spanish "tirada", "los dados", and "tirar" alone or with "para"
+// ("tirar para trepar"; "tirar de la cuerda" pulls, "tirar la antorcha"
+// throws). An English "probe" alone asks for nothing.
+const DICE_WORD = new RegExp(
+  [
+    String.raw`(?<!\p{L})roll(?:s|ing)?\s+(?:for(?!\s+cover(?!\p{L}))|to\s+(?!(?:the|a|an|my|his|her|their|its|one|safety|cover)(?!\p{L}))\p{L}|dice|the\s+dice|initiative|a?\s*d\d+|(?:a|an|my|his|her|their|its)\s+(?:${CHECK_NAMES}|check|save|die)(?!\p{L})|(?:${CHECK_NAMES})(?!\p{L}))`,
+    String.raw`(?<!\p{L})(?:${CHECK_NAMES}|str|dex|con|int|wis|cha|skill|ability)(?:\s*\((?:${CHECK_NAMES})\))?\s+(?:checks|saves|rolls)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:würfel\p{L}*|würfle|wurf|(?:eine|die|der)\s+probe)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:jets?(?!\s+d(?:e(?!\p{L})|['’]))|dés)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:tiradas?|dados|tir(?:ar|o|amos)(?=\s+para(?!\p{L})|\s*(?:[?.!,]|$)))(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// What makes a sentence ask to roll: leave to ("Can I", "May I", "Let me"),
+// a wish ("I'd like to", "I want to"), or the player rolling ("I roll",
+// "Wren rolls", "Roll for it"); "kann ich", "darf ich", "ich möchte", "ich
+// würfle", "dann würfle ich"; "je peux", "puis-je", "je lance"; "puedo",
+// "quiero", "tiro".
+const ASKS_TO = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:can|could|may|might)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:let\s+(?:me|us)|let['’]s)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:i|we)(?:(?:['’]d|\s+would)\s+(?:like|love)\s+to|\s+(?:want|wish|try|attempt)\s+to|['’]ll|\s+will)(?!\p{L})`,
+    String.raw`(?<!\p{L})i['’]m\s+(?:going\s+to|gonna)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:(?:i|we)\s+(?:\p{L}+ly\s+)?roll|(?:i['’]m|i\s+am|we['’]re|we\s+are)\s+rolling|\p{L}+\s+rolls)(?!\p{L})`,
+    String.raw`(?:^|[,;:]\s*)["“„«‘']?(?:please\s+)?roll(?:ing)?(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:kann|darf|könnte|dürfte|möchte|will|können|dürfen|könnten|dürften|möchten|wollen)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:ich\s+würf(?:le|el)|würf(?:le|el)\s+ich|wir\s+würfeln|würfeln\s+wir|lass\s+mich)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:je\s+peux|puis-je|on\s+peut|peut-on|je\s+pourrais|pourrais-je|je\s+voudrais|j['’]aimerais|je\s+veux|je\s+lance|je\s+fais|je\s+tente)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:puedo|podemos|podr[ií]a|quiero|queremos|quisiera|me\s+gustar[ií]a|tiro|tiramos|hago|intento)(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// A sentence that asks what the rules need, or what a check would be, asks
+// the GM and requests nothing: "Do I have to roll for that?", "What would I
+// need to roll?", "Would that be an Athletics check?", "How hard is the
+// check?"; "Muss ich dafür würfeln?", "Was müsste ich würfeln?", "Wäre das
+// eine Athletikprobe?"; "Faut-il faire un jet ?", "Est-ce que je dois ...?";
+// "¿Tengo que tirar?", "¿Hay que hacer una tirada?". The GM says what it
+// takes, and the player then chooses.
+const RULES_QUESTION = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:do|would|will)\s+(?:i|we)\s+(?:have|need)\s+to(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:what|which)\s+(?:would|do|should|must|will)\s+(?:i|we)(?!\p{L})`,
+    String.raw`(?<!\p{L})would\s+(?:that|it|this)\s+be(?!\p{L})`,
+    String.raw`(?<!\p{L})how\s+(?:hard|difficult)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:muss\s+(?:ich|man)|müssen\s+wir|was\s+(?:müsste|muss|würde)\s+ich|wäre\s+(?:das|es)|wie\s+(?:schwer|schwierig))(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:faut-il|dois-je|est-ce\s+qu(?:e\s+je\s+dois|['’]il\s+faut))(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:tengo|tenemos|hay)\s+que(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// The sentences of a line that may ask for something: all but its questions
+// about the rules.
+function requestSentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?。！？؟\n])\s*/)
+    .map((part) => part.trim())
+    .filter((part) => part && !RULES_QUESTION.test(part));
+}
+
 const SKILL_PATTERNS = skillsJson.skills.map((skill) => ({
   id: skill.id,
   pattern: new RegExp(`(?<!\\p{L})(?:${[skill.name, skill.fr, ...(SKILL_NAMES[skill.id] ?? [])].map((name) => escape(textKey(name))).join("|")})`, "u"),
@@ -82,43 +177,65 @@ function skillsNamed(text: string): Set<string> {
   return new Set(SKILL_PATTERNS.filter((entry) => entry.pattern.test(said)).map((entry) => entry.id));
 }
 
-// Whether a line asks for dice outright.
+// Whether a line asks for dice outright: a sentence of it names a check as
+// one, or asks to roll with a dice word in it.
 export function asksForDice(text: string): boolean {
-  return ROLL_ASK.test(text);
+  return requestSentences(text).some((sentence) => NAMED_CHECK.test(sentence) || (ASKS_TO.test(sentence) && DICE_WORD.test(sentence)));
 }
 
 // Whether a line asks for the check a call would roll: it names that check's
 // skill ("Can I use Acrobatics to cross?", "Kann ich auf Heimlichkeit
 // würfeln?"), or asks for dice and names no other skill ("Could I roll to
 // climb it?"). At a table that is a request, and the GM lets the player roll
-// it. A question about a Perception check asks for no Athletics, and "How do
-// we get up there?" names no check and stays a question.
+// it. A question about a Perception check asks for no Athletics, "How do we
+// get up there?" names no check and stays a question, and so does a question
+// about the rules ("Would that be an Athletics check?").
 export function asksForCheck(text: string, skill?: string): boolean {
-  const named = skillsNamed(text);
+  const asking = requestSentences(text).join("\n");
+  const named = skillsNamed(asking);
   const id = textKey(skill ?? "").replace(/ /g, "_");
-  return (id !== "" && named.has(id)) || (named.size === 0 && asksForDice(text));
+  return (id !== "" && named.has(id)) || (named.size === 0 && asksForDice(asking));
 }
 
 // The tools whose call rolls or settles a check: once the turn made one, the
-// model answered the ask, with the dice or with the engine's refusal.
+// model answered the ask, with the dice or with the engine's ruling against
+// it (`refused`: a question that asks for no deed, a character who cannot
+// act). A call the engine sent back as a mistake (`retry`: a skill it could
+// not read) rolled nothing and ruled nothing: the model told the check in
+// prose after one, and the mistaken call counted as the check made (audit
+// 2026-12-06 A10).
 export const CHECK_TOOLS: ReadonlySet<string> = new Set(["request_roll", "group_check", "check_notice", "social_check", "scene_check", "take_action", "npc_reaction"]);
 
 export type AskedCheck = { characterId: string; name: string; quote: string };
 
 // The checks the players asked for that nothing this turn rolled: none when
-// the turn rolled any die or called a check's tool. `asked`: each player's
-// character with their own lines since the GM last spoke.
+// the turn rolled any die, or called a check's tool that the engine ran or
+// ruled against. `asked`: each player's character with their own lines since
+// the GM last spoke. `calls`: the turn's calls with the engine's answers,
+// null for a call of the reply being read, which has not run yet.
 export function checksAskedUnrolled(
   asked: readonly { characterId: string; name: string; lines: readonly string[] }[],
-  calledTools: readonly string[],
+  calls: readonly { name: string; result: Record<string, unknown> | null }[],
   rolled: number,
 ): AskedCheck[] {
-  if (rolled > 0 || calledTools.some((name) => CHECK_TOOLS.has(name))) {
+  if (rolled > 0 || calls.some((call) => CHECK_TOOLS.has(call.name) && call.result?.retry !== true)) {
     return [];
   }
   return asked.flatMap((entry) => {
     const line = entry.lines.find(asksForDice);
     return line ? [{ characterId: entry.characterId, name: entry.name, quote: line.trim().slice(0, 160) }] : [];
+  });
+}
+
+// The rolls the server makes itself for checks asked and still unrolled, when
+// no call with tools is left for the model to make them in (audit 2026-12-06
+// A6): one for each ask whose line names exactly one skill. An ask that names
+// none ("Can I roll for it?") or several is the GM's to read, and rolls
+// nothing here.
+export function askedCheckRolls(asked: readonly AskedCheck[]): { characterId: string; skill: string }[] {
+  return asked.flatMap((entry) => {
+    const named = [...skillsNamed(entry.quote)];
+    return named.length === 1 ? [{ characterId: entry.characterId, skill: named[0] }] : [];
   });
 }
 

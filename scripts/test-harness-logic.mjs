@@ -48,20 +48,23 @@ const {
   opencodeVariant,
   opencodeVersion,
   opencodeDefaultModel,
+  listOpencodeModels,
   adminOpencodeConfig,
   staleOdmSessions,
   readOpencodeEvent,
   OPENCODE_BUILT_IN_ACTIONS,
 } = await import("../src/lib/harness/adapters/opencode.ts");
-const { grokAdapter, grokArgs, grokAgentProfile, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
+const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
 const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await import("../src/lib/harness/images.ts");
 const { maskAccount } = await import("../src/lib/harness/status.ts");
-const { knownInstallDirs } = await import("../src/lib/harness/discover.ts");
+const { knownInstallDirs, npmShimTarget } = await import("../src/lib/harness/discover.ts");
 const { THIS_TURN_HEADING, THIS_MOMENT_HEADING, MOMENT_INSTRUCTION } = await import("../src/lib/prompt-boundary.ts");
 const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RULES } = await import(
   "../src/lib/dm/prompt.ts"
 );
 const { HELD_DICE_HEADING } = await import("../src/lib/dm/held-dice-logic.ts");
+const { ADAPTERS } = await import("../src/lib/harness/status.ts");
+const { desktopAppNote, newerModelsNote } = await import("../src/app/admin/agent-install-notes.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -1102,6 +1105,25 @@ test("opencode below 2 is installed but unsupported", () => {
   assert.equal(opencodeVersion("nonsense"), null);
 });
 
+test("every program a shell script installs has a command Windows can run too", () => {
+  for (const adapter of Object.values(ADAPTERS)) {
+    if (/\|\s*(ba)?sh\b/.test(adapter.installHint)) {
+      assert.ok(adapter.installHintWindows, `${adapter.label} installs with a shell script and has no Windows command`);
+      assert.doesNotMatch(adapter.installHintWindows, /\|\s*(ba)?sh\b/, `${adapter.label}'s Windows command`);
+    }
+  }
+  // npm 12 skips a package's install scripts unless they are allowed by name,
+  // and these two put their program in place from one.
+  assert.equal(ADAPTERS.grok.installHintWindows, "npm install -g --allow-scripts=@xai-official/grok @xai-official/grok");
+  assert.equal(ADAPTERS.opencode.installHintWindows, "npm install -g --allow-scripts=@opencode/cli @opencode/cli");
+});
+
+test("a missing program's card says a desktop app's copy does not count, and an installed one how to get newer models", () => {
+  const echo = (key, vars = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
+  assert.match(desktopAppNote(echo, "Codex"), /^Have Codex in a desktop app\? .*command-line program/);
+  assert.match(newerModelsNote(echo, "Codex"), /newer Codex: run its install command again/);
+});
+
 test("the sweep deletes only sessions a killed ODM run left behind", () => {
   // Folders as this platform spells them: on Windows "/tmp" resolves to a
   // drive ("D:\\tmp"), and the sweep compares resolved folders.
@@ -1160,6 +1182,9 @@ test("Grok Build runs in dontAsk with an agent profile naming only ODM's tools",
   assert.ok(profile.includes('tools: ["odm__*"]'));
   assert.ok(profile.includes("SYS"));
   assert.ok(grokAgentProfile("S", true).includes('"image_gen"'));
+  // The version, not the build hash that follows it.
+  assert.equal(grokVersion("grok 1.0.60 (01a8e1c591c0)\n"), "1.0.60");
+  assert.equal(grokVersion("0.2.106"), "0.2.106");
   assert.equal(GROK_ENV.GROK_CLAUDE_MCPS_ENABLED, "0");
   assert.equal(GROK_ENV.GROK_CURSOR_MCPS_ENABLED, "0");
 });
@@ -1196,6 +1221,79 @@ test("discovery looks where the installers put programs, not only on PATH", () =
   // Codex's own Windows installer (install.ps1) puts the binary here.
   const win = knownInstallDirs("C:\\Users\\dm", "win32");
   assert.ok(win.some((entry) => entry.endsWith("Programs\\OpenAI\\Codex\\bin")), "Codex's Windows install dir");
+});
+
+async function testAsync(name, fn) {
+  await fn();
+  passed += 1;
+  console.log(`ok: ${name}`);
+}
+
+await testAsync("opencode's models are read once its providers have loaded, which it lists one after another", async () => {
+  // opencode 2.4.5 lists none at first, then one provider, then the rest
+  // with its own service's.
+  const commandCode = { id: "glm-5.3-flash", providerID: "commandcode", variants: [], limit: { context: 200000 } };
+  const answers = [[], [commandCode], [commandCode, ...OPENCODE_MODELS]];
+  const asked = [];
+  const api = async (method, route) => {
+    asked.push(`${method} ${route}`);
+    return { data: answers.shift() ?? [] };
+  };
+  assert.deepEqual(await listOpencodeModels(api), [commandCode, ...OPENCODE_MODELS], "a signed-in opencode is not read as signed out");
+  assert.deepEqual(asked, ["GET /api/model", "GET /api/model", "GET /api/model"]);
+  // One whose own provider never shows is taken as it last stood.
+  assert.deepEqual(await listOpencodeModels(async () => ({ data: [commandCode] }), 400), [commandCode]);
+  assert.deepEqual(await listOpencodeModels(async () => ({ data: [] }), 400), []);
+});
+
+// npm's cmd-shim, as it is written for a package bin; only the target differs.
+function npmShim(target) {
+  return [
+    "@ECHO off",
+    "GOTO start",
+    ":find_dp0",
+    "SET dp0=%~dp0",
+    "EXIT /b",
+    ":start",
+    "SETLOCAL",
+    "CALL :find_dp0",
+    "",
+    'IF EXIST "%dp0%\\node.exe" (',
+    '  SET "_prog=%dp0%\\node.exe"',
+    ") ELSE (",
+    '  SET "_prog=node"',
+    ")",
+    "",
+    `endLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & set PATHEXT=%PATHEXT:;.JS;=;% & "%_prog%"  "%dp0%\\${target}" %*`,
+  ].join("\r\n");
+}
+
+test("an npm shim runs its script with node, with or without an extension (Grok Build read as not installed)", () => {
+  const npmDir = "C:\\Users\\dm\\AppData\\Roaming\\npm";
+  const files = (heads) => ({
+    exists: (file) => file in heads,
+    firstLine: (file) => heads[file] ?? "",
+  });
+  const codexJs = `${npmDir}\\node_modules\\@openai\\codex\\bin\\codex.js`;
+  assert.deepEqual(
+    npmShimTarget(npmShim("node_modules\\@openai\\codex\\bin\\codex.js"), npmDir, files({ [codexJs]: "#!/usr/bin/env node" })),
+    { script: codexJs },
+  );
+  const grok = `${npmDir}\\node_modules\\@xai-official\\grok\\bin\\grok`;
+  const grokShim = npmShim("node_modules\\@xai-official\\grok\\bin\\grok");
+  assert.deepEqual(npmShimTarget(grokShim, npmDir, files({ [grok]: "#!/usr/bin/env node" })), { script: grok });
+  // node.exe beside the shim is the interpreter, never the target.
+  assert.deepEqual(
+    npmShimTarget(grokShim, npmDir, files({ [`${npmDir}\\node.exe`]: "MZ", [grok]: "#!/usr/bin/env node" })),
+    { script: grok },
+  );
+  // An extensionless target that is not a node script is not run with node.
+  assert.equal(npmShimTarget(grokShim, npmDir, files({ [grok]: "#!/bin/sh" })), null);
+  assert.equal(npmShimTarget(grokShim, npmDir, files({})), null);
+  // A shim for a program of its own still runs that program.
+  const exe = `${npmDir}\\node_modules\\tool\\bin\\tool.exe`;
+  assert.deepEqual(npmShimTarget(npmShim("node_modules\\tool\\bin\\tool.exe"), npmDir, files({ [exe]: "MZ" })), { exe });
+  assert.equal(npmShimTarget(npmShim("node_modules\\tool\\bin\\tool.exe"), npmDir, files({ [`${npmDir}\\node.exe`]: "MZ" })), null);
 });
 
 removeTempDir(dir);

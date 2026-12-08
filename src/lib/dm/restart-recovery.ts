@@ -1,23 +1,36 @@
-import { getCampaignById } from "@/lib/db/campaigns";
+import { getCampaignById, listActiveCampaignIds } from "@/lib/db/campaigns";
 import { isHeldMove, runHeldMove } from "@/lib/dm/turn-hold";
 import {
   getDmTurn,
   getLatestAiTurnId,
+  getLatestAiTurnState,
   listOrphanedParkedTurns,
+  listPendingForTurn,
   listRunningAiTurns,
+  listWaitingParkedTurns,
   saveDmTurn,
   listOpenWatchStops,
   resolvePendingWatch,
+  type DmTurn,
 } from "@/lib/db/dm-turns";
 import { failPendingLocationMaps } from "@/lib/db/locations";
+import { listRecentMessages } from "@/lib/db/messages";
 import { isAgentTurn } from "@/lib/dm/agent-turn";
-import { enqueueDmJob } from "@/lib/dm/queue";
+import { backstopTurn } from "@/lib/dm/backstop-calls";
+import { rearmWatchRelease } from "@/lib/dm/foresight-release";
+import { oweTurnAfterRestart, requestDmTurn } from "@/lib/dm/loop";
+import { restoreNarrationSlot } from "@/lib/dm/narration-slot";
+import { lineAwaitsGm } from "@/lib/dm/ooc-question";
+import { dmQueueDepth, enqueueDmJob } from "@/lib/dm/queue";
+import { REACTION_POWER } from "@/lib/dm/reaction-stop";
 import { restoreXCardPauses } from "@/lib/dm/safety";
-import { restoreTableBreaks } from "@/lib/dm/table-break";
-import { restoreSessionHolds } from "@/lib/dm/session-hold";
+import { restoreTableBreaks, tableBreakOn } from "@/lib/dm/table-break";
+import { waitsForTable } from "@/lib/dm/table-wait";
+import { restoreSessionHolds, sessionHoldOn } from "@/lib/dm/session-hold";
 import { rearmAfterRollKeeps } from "@/lib/dm/after-roll-timer";
 import { rearmOpportunityAsks } from "@/lib/dm/opportunity-ask-timer";
 import { haltDmTurn, resumeDmTurn } from "@/lib/dm/turn";
+import { runsAiTurns } from "@/lib/workshop/kind";
 
 // What a restart leaves wrong in the DM's state, put right once when a
 // server process starts (src/instrumentation.ts), before it answers its
@@ -59,6 +72,8 @@ export type RestartRecovery = {
   closed: number;
   // Map renders the last process had queued or running, now failed.
   maps: number;
+  // Tables whose newest line had lost the turn it asked for, asked again.
+  asked: number;
 };
 
 export function recoverDmAfterRestart(): RestartRecovery | null {
@@ -73,7 +88,20 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
   const halted = haltInterruptedTurns();
   // A stop before a roll has outlived its moment, and its timer did not
   // survive: the roll goes ahead when its turn resumes just below.
+  //
+  // Not a reaction's stop (reaction-stop.ts). It asks a player whether to
+  // answer a hit that has already landed, and alone at the table they are
+  // waited on with no clock: let go here, the held swing was rolled at boot
+  // and the Shield on the card they still saw was refused as already gone
+  // ahead. So it stays open, its turn stays parked on it, and the pick runs
+  // the reaction and then the held calls as it would have. One on a clock
+  // gets the time it had left, as a roll waiting on its player's choice does
+  // (after-roll-timer.ts rearmAfterRollKeeps).
   for (const stop of listOpenWatchStops()) {
+    if (stop.watch?.power === REACTION_POWER) {
+      rearmWatchRelease(stop);
+      continue;
+    }
     resolvePendingWatch(stop.id, null);
     // A held pointer move is no GM turn's to resume: it runs now, with
     // nothing chosen (turn-hold.ts).
@@ -82,6 +110,7 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
     }
   }
   const { resumed, closed } = resumeOrphanedParkedTurns();
+  restoreWaitingNarrations();
   // A roll waiting on its player's choice keeps waiting, on a timer again; its
   // turn resumes when it lands, so it is armed after the parked turns above.
   rearmAfterRollKeeps();
@@ -90,7 +119,10 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
   // The map queue was in memory too: a place still waiting on a render
   // would chart forever under the narration that introduced it.
   const maps = failPendingLocationMaps(RESTART_MAP_FAILED);
-  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps };
+  // Last, so a table with a turn halted, resumed or still parked above is
+  // read as it now stands.
+  const asked = askForLostTurns();
+  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps, asked };
   const done = [
     xCards ? `${xCards} raised X-card(s) raised again` : "",
     breaks ? `${breaks} table break(s) paused again` : "",
@@ -99,6 +131,7 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
     resumed ? `${resumed} parked turn(s) resumed with the rolls already in` : "",
     closed ? `${closed} parked turn(s) the story has moved past closed` : "",
     maps ? `${maps} interrupted map render(s) marked failed` : "",
+    asked ? `${asked} table(s) with a line still waiting on the GM asked for its turn again` : "",
   ].filter(Boolean);
   if (done.length) {
     console.log(`[dm] after the restart: ${done.join("; ")}`);
@@ -163,6 +196,7 @@ function resumeOrphanedParkedTurns(): { resumed: number; closed: number } {
       continue;
     }
     if (turn.conversation.length && getLatestAiTurnId(orphan.campaignId) === orphan.id) {
+      restoreNarration(turn);
       enqueueDmJob(orphan.campaignId, () => resumeDmTurn(orphan.campaignId, orphan.id), { kind: "turn" });
       resumed += 1;
       continue;
@@ -172,4 +206,92 @@ function resumeOrphanedParkedTurns(): { resumed: number; closed: number } {
     closed += 1;
   }
   return { resumed, closed };
+}
+
+// The place a parked turn's narration holds in the transcript was in memory
+// (src/lib/dm/narration-slot.ts), and so was the turn owed to a line posted
+// while it waited (src/lib/dm/loop.ts). A turn still parked gets both back
+// from its row: a line posted before the restart, or after it, then stands
+// under that narration and is answered by the turn after it, as with no
+// restart. Only the storyteller's turn, and only while its narration is
+// still to come: a turn the enemy-turn backstop parked has told its own
+// (src/lib/dm/backstop-calls.ts), and nothing would fill a place held for it.
+function restoreNarration(turn: DmTurn) {
+  if (turn.conversation[0]?.role !== "system" || backstopTurn(listPendingForTurn(turn.id))) {
+    return;
+  }
+  if (restoreNarrationSlot(turn.campaignId, turn.id)) {
+    oweTurnAfterRestart(turn.campaignId);
+  }
+}
+
+// The turns still waiting on a card or a stop. One the story has moved past
+// (a newer AI turn answered since) holds no place: its card is stale.
+function restoreWaitingNarrations() {
+  for (const parked of listWaitingParkedTurns()) {
+    const turn = getLatestAiTurnId(parked.campaignId) === parked.id ? getDmTurn(parked.id) : null;
+    if (turn) {
+      restoreNarration(turn);
+    }
+  }
+}
+
+// A line whose turn had no row yet when the process stopped: still in the
+// queue behind other work (a chapter closing, the arc being planned), or in
+// its own opening reads. The queue and the "turn requested" mark were memory,
+// and everything above reads the turns table, so nothing was halted, no
+// notice offered Retry, the status read idle and the line was answered only
+// if somebody posted again (audit 2026-12-06, E7). The turn is asked for
+// again, through the door the post itself used (src/lib/dm/loop.ts), whose
+// own guards still hold: a table a person runs, a workshop, a turn already
+// asked for. Behind a raised X-card it waits at the gate, as any turn does.
+//
+// Only a table that is playing and owes the line an answer now:
+//   - not on a break or between sessions, where nobody is being answered;
+//   - not one that waits for everyone: its own rule holds the line until the
+//     table has answered or its time is up, and a wait already past its
+//     deadline fires as the server starts (table-wait.ts rearmTableWaits);
+//   - not while the floor is held for the lead or a spotlight still waits on
+//     someone it names: the release asks for the turn;
+//   - not with a turn in flight: one resumed above or still parked on dice
+//     answers for itself (restoreNarration), and an agent program's goes on.
+// And only a line no turn has read: one posted before the newest AI turn
+// began was in that turn's prompt, and a turn that then failed has its
+// notice and Retry, while one that answered in private owes nothing more.
+// How old a line may be and still be answered at boot. The turn is asked for
+// so a line sent just before the process went is not left under an idle GM;
+// a day covers an app closed overnight. A line older than that belongs to a
+// table nobody is sitting at: on a server of many campaigns the first boot
+// would otherwise spend a model turn on each one left that way, and the
+// player's next post asks for the turn as it always has.
+const LOST_TURN_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+function lostItsTurn(campaignId: string): boolean {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || !runsAiTurns(campaign) || tableBreakOn(campaignId) || sessionHoldOn(campaignId) || waitsForTable(campaign)) {
+    return false;
+  }
+  if (campaign.floor.mode === "hold" || campaign.floor.mode === "spotlight" || dmQueueDepth(campaignId) > 0) {
+    return false;
+  }
+  const newest = getLatestAiTurnState(campaignId);
+  if (newest?.inFlight) {
+    return false;
+  }
+  const lines = listRecentMessages(campaignId, 20);
+  const line = lines.findLast((entry) => entry.authorType !== "system");
+  if (!line || Date.now() - Date.parse(line.createdAt) > LOST_TURN_MAX_AGE_MS) {
+    return false;
+  }
+  return lineAwaitsGm(lines) && (!newest || line.createdAt > newest.createdAt);
+}
+
+function askForLostTurns(): number {
+  let asked = 0;
+  for (const campaignId of listActiveCampaignIds()) {
+    if (lostItsTurn(campaignId) && requestDmTurn(campaignId)) {
+      asked += 1;
+    }
+  }
+  return asked;
 }

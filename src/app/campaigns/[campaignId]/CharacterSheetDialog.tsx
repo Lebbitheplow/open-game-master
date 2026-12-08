@@ -55,7 +55,7 @@ import { DollDragGhost, useDollDrag } from "@/components/sheet/SheetDollDrag";
 import { dollDropPlace, dollLiftPlace } from "@/components/sheet/paperdoll-logic";
 import { findNamed } from "@/lib/language/text-logic";
 import { inventoryItemIcon } from "@/lib/inventory-art-logic";
-import { rowName } from "@/lib/srd/item-row";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { LoadBreakdown } from "@/components/sheet/LoadBreakdown";
 import { ResourceRow, SlotRow, STEP_BUTTON } from "@/components/sheet/SheetCounters";
@@ -64,6 +64,7 @@ import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { StoryHopes } from "@/app/campaigns/[campaignId]/StoryHopes";
 import { SheetPersonality } from "@/app/campaigns/[campaignId]/SheetPersonality";
 import { classWordsAfterLevel, isSplit } from "@/lib/characters/class-words";
+import { alignmentLabel } from "@/lib/characters/alignment-labels";
 import { contentName, subclassName } from "@/lib/content/names";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { useLocale } from "@/lib/locale";
@@ -327,7 +328,9 @@ export function CharacterSheetDialog({
                           : ""
                       }`}
                   {backgroundShown ? ` · ${backgroundShown}` : ""}
-                  {sheet.alignment ? ` · ${sheet.alignment}` : ""}
+                  {/* English keeps the code a player picked ("NG"); the
+                      other catalogs spell it out in their language. */}
+                  {sheet.alignment ? ` · ${locale === "en" ? sheet.alignment : alignmentLabel(t, sheet.alignment)}` : ""}
                 </p>
               </div>
             </div>
@@ -650,7 +653,7 @@ export function CharacterSheetDialog({
                   y={dollDrag.drag.y}
                   over={dollDrag.drag.over}
                   icon={inventoryItemIcon(carried)}
-                  label={contentName("items", { slug: carried.slug, name: rowName(carried) }, locale)}
+                  label={carriedItemLabel(carried, locale)}
                 />
               ) : null}
               {(mine || corrects) && wearable.length ? (

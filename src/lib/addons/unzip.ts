@@ -149,8 +149,13 @@ export async function unzipFile(zipPath: string, target: string, signal?: AbortS
       const source = entry.compressed > 0 ? createReadStream(zipPath, { start: dataStart, end: dataStart + entry.compressed - 1, signal }) : null;
       const out = createWriteStream(destination);
       if (!source) {
-        out.end();
-        await new Promise<void>((resolve) => out.on("close", () => resolve()));
+        // An empty file is opened and closed with no pipeline to catch a
+        // failed open, so its error is listened for here.
+        await new Promise<void>((resolve, reject) => {
+          out.once("error", reject);
+          out.once("close", () => resolve());
+          out.end();
+        });
       } else if (entry.method === 8) {
         await pipeline(source, createInflateRaw(), limit(entry.size, entry.name), out);
       } else {

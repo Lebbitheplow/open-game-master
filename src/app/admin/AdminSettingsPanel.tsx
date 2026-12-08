@@ -4,9 +4,12 @@ import { Check, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { shellHost } from "@/lib/shell-host";
+import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
 import { PageSkeleton } from "@/components/PageSkeleton";
+import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
+import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { Select } from "@/components/ui/Select";
@@ -73,6 +76,18 @@ function jumpTo(id: string) {
 // Global server settings. Each string setting overrides its env var; a blank
 // field falls back to the env value shown as the placeholder/hint.
 
+// What GET /api/admin/settings answers, as far as this panel reads it.
+type SettingsAnswer = {
+  config: MaskedConfig;
+  envDefaults: EnvDefaults;
+  voiceAnnounceUnroutable?: boolean;
+  deviceWorld?: boolean;
+  embedding?: EmbeddingStatus | null;
+  speedStatus?: Partial<Record<SpeedChannel, SpeedNote>>;
+  toolCallHealth?: ToolCallHealth | null;
+  tableLanguageCampaigns?: CampaignLanguage[];
+};
+
 export function AdminSettingsPanel() {
   const t = useT();
   const tp = useTp();
@@ -113,23 +128,28 @@ export function AdminSettingsPanel() {
   // can, so the PC keeps the local-AI fields.
   const phoneWorld = deviceWorld && shellHost()?.platform === "android";
 
+  // A read that fails is said, with a way to ask again (audit F9): with no
+  // catch and no error state the panel drew its skeleton for good.
+  const { loadError, settle } = useLoadStatus();
+  const [reloads, setReloads] = useState(0);
+
   useEffect(() => {
-    fetch("/api/admin/settings")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (data) {
-          setConfig(data.config);
-          setSavedConfig(data.config);
-          setEnv(data.envDefaults);
-          setVoiceUnroutable(Boolean(data.voiceAnnounceUnroutable));
-          setDeviceWorld(Boolean(data.deviceWorld));
-          setEmbedding(data.embedding ?? null);
-          setSpeedNotes(data.speedStatus ?? {});
-          setToolHealth(data.toolCallHealth ?? null);
-          setLanguageCampaigns(data.tableLanguageCampaigns ?? []);
-        }
-      });
-  }, []);
+    void readLoad<SettingsAnswer>(t, fetch("/api/admin/settings"), t("Server settings")).then((outcome) => {
+      settle(outcome);
+      const data = outcome.payload;
+      if (data) {
+        setConfig(data.config);
+        setSavedConfig(data.config);
+        setEnv(data.envDefaults);
+        setVoiceUnroutable(Boolean(data.voiceAnnounceUnroutable));
+        setDeviceWorld(Boolean(data.deviceWorld));
+        setEmbedding(data.embedding ?? null);
+        setSpeedNotes(data.speedStatus ?? {});
+        setToolHealth(data.toolCallHealth ?? null);
+        setLanguageCampaigns(data.tableLanguageCampaigns ?? []);
+      }
+    });
+  }, [reloads, settle, t]);
 
   // A link from elsewhere can name one section (Settings > Connected agents
   // sends an admin to ?section=admin-player-agents): it is brought into view
@@ -168,7 +188,7 @@ export function AdminSettingsPanel() {
   }, [dirty]);
 
   if (!config || !env) {
-    return <PageSkeleton kind="flat" className="px-0 py-2" />;
+    return loadError ? <LoadFailed error={loadError} onRetry={() => setReloads((count) => count + 1)} /> : <PageSkeleton kind="flat" className="px-0 py-2" />;
   }
   // The utility model runs on Ollama when that is picked, here or by the
   // environment, or when it is left to follow a storyteller on Ollama;
@@ -278,6 +298,9 @@ export function AdminSettingsPanel() {
         setError(data?.error || t("Could not save. Try again."));
         return;
       }
+      // The speech backend may be another one now: the voice pickers ask
+      // for its voices again instead of offering the old backend's.
+      forgetTtsVoices();
       setConfig(data.config);
       setSavedConfig(data.config);
       setEmbedding(data.embedding ?? null);

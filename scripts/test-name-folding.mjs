@@ -21,7 +21,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign } = await import("../src/lib/db/campaigns.ts");
 const { getLocationByName, listLocations, upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
 const { getNpcByName, listNpcs, nearestNpcName, upsertNpc } = await import("../src/lib/db/npcs.ts");
-const { handleSocialCheck } = await import("../src/lib/dm/social-tools.ts");
+const { handleNpcReaction, handleSetNpc, handleSocialCheck } = await import("../src/lib/dm/social-tools.ts");
 const { handleRelationshipBeat } = await import("../src/lib/dm/relationship-tools.ts");
 const { beatSpec, RELATIONSHIP_BEAT_NAMES } = await import("../src/lib/dm/relationship-logic.ts");
 const { findFactionByName, insertFaction, listFactions } = await import("../src/lib/db/factions.ts");
@@ -167,6 +167,34 @@ test("a tool that finds no NPC by a name names the near match, from its own camp
   // Nothing near: the error is as it was.
   const none = handleSocialCheck(french, {}, JSON.stringify({ characterId: "kara", npc: "Bruno", approach: "persuade" }), sheets, byId);
   assert.equal(none.error, 'No tracked NPC named "Bruno". Register them with set_npc or npc_reaction first.');
+});
+
+// Audit 2026-12-06, C6: a model on an English keyboard's spelling sent "Emile"
+// for the tracked "Émile", and set_npc and npc_reaction registered a second
+// person, on whom the change of attitude then landed. The ruling of
+// 2026-12-07: a name that differs only by its accents or apostrophes is the
+// same person, as it is at any table, so the call lands on the one NPC with
+// no second ask, and the answer carries the name as recorded.
+test("a name that is a tracked NPC's but for its accents is that NPC: the call lands on them under their own name, and a name that differs by more is someone else", () => {
+  const table = newCampaign("spanish");
+  upsertNpc({ campaignId: table.id, name: "Señora Ibáñez", attitude: "friendly" });
+  upsertNpc({ campaignId: table.id, name: "Émile", attitude: "hostile" });
+  assert.equal(nearestNpcName(table.id, "Senora Ibanez"), null, "an accent's difference needs no asking");
+  const set = handleSetNpc(table, JSON.stringify({ name: "Emile", attitude: "friendly" }));
+  assert.equal(set.error, undefined, String(set.error));
+  assert.equal(set.npc, "Émile");
+  const reaction = handleNpcReaction(table, {}, JSON.stringify({ name: "Senora Ibanez", gender: "Female" }));
+  assert.equal(reaction.error, undefined, String(reaction.error));
+  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Señora Ibáñez (friendly)", "Émile (friendly)"]);
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "ÉMILE" })).npc, "Émile", "case alone is still the same name");
+  assert.equal(handleSetNpc(table, JSON.stringify({ name: "Emile the baker", gender: "Male" })).npc, "Emile the baker", "someone else, told apart by more than an accent");
+  assert.deepEqual(listNpcs(table.id).map((npc) => `${npc.name} (${npc.attitude})`).sort(), ["Emile the baker (indifferent)", "Señora Ibáñez (friendly)", "Émile (friendly)"]);
+  // A tool that only looks a name up finds them the same way.
+  assert.equal(getNpcByName(table.id, "Senora Ibanez")?.name, "Señora Ibáñez");
+  assert.equal(getNpcByName(table.id, "O Brien"), null);
+  // A typo is still asked about, never taken.
+  assert.ok(nearestNpcName(table.id, "Emile the bakr"), "a near miss names nobody to confirm");
+  assert.equal(getNpcByName(table.id, "Emile the bakr"), null);
 });
 
 console.log(`\n${passed} name folding tests passed`);

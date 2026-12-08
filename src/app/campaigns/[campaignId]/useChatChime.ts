@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { readStored } from "@/lib/safe-storage";
 import { registerOutputContext } from "@/lib/audio-devices";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref } from "@/lib/audio-prefs";
 
@@ -19,7 +20,7 @@ function subscribePrefs(callback: () => void) {
 }
 
 function readMuted() {
-  return window.localStorage.getItem(MUTED_KEY) === "1";
+  return readStored(MUTED_KEY) === "1";
 }
 
 export function setChimeMuted(muted: boolean) {

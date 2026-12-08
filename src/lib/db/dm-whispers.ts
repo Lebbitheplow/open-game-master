@@ -261,7 +261,9 @@ export function markWhispersRead(campaignId: string, userId: string) {
 }
 
 // Recent sends for the DM prompt so the model remembers what it already
-// whispered (it authored them; players' reads are irrelevant here).
+// whispered (it authored them; players' reads are irrelevant here). One name
+// per character: a lent hero's whisper has two readers, the one playing them
+// and their own player (src/lib/dm/whispers.ts), and is one whisper.
 export function listRecentWhispersForPrompt(
   campaignId: string,
   limit = 10,
@@ -271,9 +273,11 @@ export function listRecentWhispersForPrompt(
       `
         SELECT w.group_id, w.content, MIN(w.created_at) AS created_at,
           GROUP_CONCAT(COALESCE(s.name, 'unknown'), ', ') AS names
-        FROM dm_whispers w
+        FROM (
+          SELECT DISTINCT group_id, character_id, content, created_at
+          FROM dm_whispers WHERE campaign_id = ? AND direction = 'to_player'
+        ) w
         LEFT JOIN character_sheets s ON s.id = w.character_id
-        WHERE w.campaign_id = ? AND w.direction = 'to_player'
         GROUP BY w.group_id
         ORDER BY created_at DESC LIMIT ?
       `,

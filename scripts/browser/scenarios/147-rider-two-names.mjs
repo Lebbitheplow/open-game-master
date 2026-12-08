@@ -113,7 +113,8 @@ const scenario = {
       for (const name of [aim.riderName, aim.mountName]) {
         const chip = which.getByRole("button", { name: new RegExp(`^${escape(name)}`) });
         const box = await chip.boundingBox();
-        check((box?.height ?? 0) >= 40 && (await chip.locator("img").count()) === 1, `${name}'s chip has a face and a finger's height (${JSON.stringify(box)})`);
+        // To the nearest pixel: the app's screens lay it out at 39.99998.
+        check(Math.round(box?.height ?? 0) >= 40 && (await chip.locator("img").count()) === 1, `${name}'s chip has a face and a finger's height (${JSON.stringify(box)})`);
       }
       await setTheme("dark");
       await t.shot("tap-night");

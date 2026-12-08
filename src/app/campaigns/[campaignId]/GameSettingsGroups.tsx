@@ -17,6 +17,7 @@ import { NarrationNote } from "@/app/campaigns/[campaignId]/NarrationNote";
 import { CharacterVoices } from "@/app/campaigns/[campaignId]/CharacterVoices";
 import { VoicePreviewButton } from "@/components/VoicePreviewButton";
 import { SafetyToneFields } from "@/components/SafetyToneFields";
+import { normalizeSafety } from "@/lib/dm/safety-logic";
 import type { GameSettings } from "@/lib/schemas/game-settings";
 import { APPEARANCE_THEMES, themeName } from "@/lib/appearance-themes";
 import { ThemeButton } from "@/components/ThemePanelHost";
@@ -365,7 +366,7 @@ export function SafetyGroup({ settings, patch }: Base) {
       safety={settings.safety}
       gm={settings.gm}
       ttsVoice={settings.ttsVoice}
-      onSafety={(safety) => patch({ safety })}
+      onSafety={(safety) => patch({ safety: normalizeSafety(safety) })}
       onGm={(gm) => patch({ gm })}
       onVoice={(ttsVoice) => patch({ ttsVoice })}
       tableLanguage={settings.tableLanguage}

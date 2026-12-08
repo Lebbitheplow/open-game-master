@@ -62,7 +62,7 @@ const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { DISEASES, POISONS } = await import("../src/lib/srd/afflictions.ts");
 const { SAVE_AGAINST } = await import("../src/lib/dm/roll-about.ts");
 const { textKey } = await import("../src/lib/language/text-logic.ts");
-const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, HEALING_DICE_VERSION, OWN_DICE_VERSION, isFeatureDie, isHealingDie, isOwnDie, isTurnedDie, TURNED_DICE_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
+const { ACTION_WORDS_VERSION, ASKED_WORDS_VERSION, CAST_WORDS_VERSION, CHECK_WORDS, CHECK_WORDS_VERSION, cardLine, cardReason, DICE_WORDS_VERSION, DIE_WORDS, FEATURE_DICE_VERSION, FEATURE_WORDS_VERSION, GM_DICE_VERSION, HEALING_DICE_VERSION, OWN_DICE_VERSION, isFeatureDie, isGmDie, isHealingDie, isOwnDie, isTurnedDie, TURNED_DICE_VERSION, isAskedSave, isFeatureCheck, isFeatureSave, isLaterCheck, isLaterSave, isWorldCheck, isWorldSave, makesWords, PHYSICAL, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, rollWords, SAVE_WORDS, SAVE_WORDS_VERSION, saysWorldWords, seatSentences, THROWN_WORDS, THROWN_WORDS_VERSION, wordParts, WORDS_VERSION, WORLD_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -285,7 +285,7 @@ test("a roll whose site still writes its sentence, one stored before its parts, 
   // A newer server's row, whose fields may mean something this build does
   // not know: its English sentence is always stored, and is what is shown.
   assert.equal(WORDS_VERSION, 1);
-  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: OWN_DICE_VERSION + 1 } };
+  const later = { kind: "attack", detail: "Longsword vs Goblin, from above", attacker: ARIA, parts: { ...attackParts(longsword, foeTarget(GOBLIN)), worded: GM_DICE_VERSION + 1 } };
   assert.equal(makesWords(later.parts), false);
   assert.equal(rollCardLabel(en, later, "Aria"), "Aria · Attack roll (Longsword vs Goblin, from above)");
   // The mark of step 2's first build, before it was a number, is no version.
@@ -1314,7 +1314,7 @@ test("a save is the fourth version of the words only where it is said in a way t
   assert.equal(isLaterSave({ say: "toString", from: spellUsed("Fireball") }), false, "an id that is no sentence of the engine's is none of the later ones");
   // A build that does not know a version shows the stored sentence.
   const end = characterSave("wis", saveSaid("end", conditionUsed("frightened")));
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "WIS save to end frightened", attacker: null, parts: { ...end, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (WIS save to end frightened)`);
 });
 
 test("a condition a save ends or keeps off is one of the engine's own by its id, and any other name is shown as written", () => {
@@ -1582,7 +1582,7 @@ test("every check a tool rolls is the fifth version of the words, which no earli
   }
   // A build that does not know a version shows the stored sentence.
   const hide = characterCheck({ skill: "stealth" }, checkSaid("hide", { named: true }));
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: Stealth to hide: stealth", attacker: null, parts: { ...hide, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: Stealth to hide: stealth)`);
   // A sentence this build does not know (a newer server's row) is said as
   // the check's name, with what the fields say around it.
   assert.equal(rollWords(en, { ...hide, check: { ...hide.check, say: "vault" } }), "Aria: Stealth: stealth");
@@ -1880,7 +1880,7 @@ test("a roll asked for by name is the sixth version of the words, and a check th
   assert.equal(saidCheckParts({}, checkSaid("escape_grapple"), GOBLIN_SAVES).worded, CHECK_WORDS_VERSION);
   // A build that does not know the sixth version shows the stored sentence.
   const group = ASKED_SITES.find(([site]) => site === "check-tools.ts, a group check by a skill")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: group stealth check", attacker: null, parts: { ...group, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: group stealth check)`);
 });
 
 test("a French table reads the rolls asked for by name in French: a skill by the name a French sheet shows, an ability by its letters", () => {
@@ -2318,10 +2318,10 @@ test("a feature's save that says nothing new is still the third version of the w
   assert.equal(isFeatureCheck({ say: "toString" }), false);
   // A build that does not know the seventh version shows the stored sentence.
   const tendrils = featureSite("mt-fb-wild-surge.ts, shadowy tendrils")[2];
-  assert.equal(makesWords({ ...tendrils, worded: OWN_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: OWN_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
+  assert.equal(makesWords({ ...tendrils, worded: GM_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Goblin: CON save against the tendrils", attacker: null, parts: { ...tendrils, worded: GM_DICE_VERSION + 1 } }, undefined), `${translate("fr", "Saving throw")} (Goblin: CON save against the tendrils)`);
   const grapnel = featureSite("genre-gb-aeronaut.ts, Grapnel Ace")[2];
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Grapnel Ace: athletics", attacker: null, parts: { ...grapnel, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Grapnel Ace: athletics)`);
 });
 
 test("a French table reads a feature's saves and checks in French, with the feature's name as it was written", () => {
@@ -2936,12 +2936,12 @@ test("a save the world asks for that says nothing new is still the third version
   assert.equal(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), "Aria: CON save against the cold");
   assert.notEqual(rollWords(en, { ...cold, save: { ...cold.save, say: "a_later_way" } }), worldSite("hazard-tools.ts, the cold, hour by hour")[1]);
   // A build that does not know a version shows the stored sentence.
-  assert.equal(makesWords({ ...cold, worded: OWN_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...cold, worded: GM_DICE_VERSION + 1 }), false);
   const rested = worldSite("lifestyle.ts, recuperating")[2];
-  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
+  assert.equal(rollCardLabel(fr, { kind: "saving_throw", detail: "Aria: CON save after recuperating", attacker: null, parts: { ...rested, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Saving throw")} (Aria: CON save after recuperating)`);
   const haggle = worldSite("shop-tools.ts, a haggle by persuasion")[2];
-  assert.equal(makesWords({ ...haggle, worded: OWN_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
+  assert.equal(makesWords({ ...haggle, worded: GM_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "skill_check", detail: "Aria: haggling at The Gilded Anvil (Persuasion)", attacker: null, parts: { ...haggle, worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", "Skill check")} (Aria: haggling at The Gilded Anvil (Persuasion))`);
 });
 
 test("an item is keyed by the content row its carried line is, and put into French by that row where it is carried under the row's own name", () => {
@@ -3856,7 +3856,7 @@ const DICE_SITES = [
 const diceSite = (site) => DICE_SITES.find(([name]) => name === site);
 // The sentences of the world's dice: a feature's damage added its own after
 // them, held with its rows further down.
-const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }) && !isTurnedDie({ say: id }) && !isHealingDie({ say: id }) && !isOwnDie({ say: id }));
+const WORLD_DIE_IDS = Object.keys(DIE_WORDS).filter((id) => !isFeatureDie({ say: id }) && !isTurnedDie({ say: id }) && !isHealingDie({ say: id }) && !isOwnDie({ say: id }) && !isGmDie({ say: id }));
 const CUSTOM = "Roll";
 
 test("each die the world rolls stores the sentence its site wrote by hand before, word for word", () => {
@@ -3935,8 +3935,8 @@ test("a die the world rolls is the ninth version of the words, which no earlier 
   // A build that does not know the version shows the roll by its stored
   // sentence, in English, as it showed it before the dice moved.
   const hours = diceSite("affliction-poisons.ts, the hours a poison lasts");
-  assert.equal(makesWords({ ...hours[2], worded: OWN_DICE_VERSION + 1 }), false);
-  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: OWN_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
+  assert.equal(makesWords({ ...hours[2], worded: GM_DICE_VERSION + 1 }), false);
+  assert.equal(rollCardLabel(fr, { kind: "custom", detail: hours[1], attacker: null, parts: { ...hours[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `Aria · ${translate("fr", CUSTOM)} (${hours[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what it names alone, and a die that names nothing as nothing.
   assert.equal(rollWords(en, { die: { say: "a_later_one", from: gearUsed("Torpor"), who: ARIA_STRUCK }, worded: DICE_WORDS_VERSION }), "Aria: Torpor");
@@ -4330,10 +4330,10 @@ test("a roll nobody made is the tenth version of the words, which no earlier rea
   // (roll-labels.ts localizeDetail), with its source in front in the
   // reader's language.
   const fall = sourcedSite("hazard-tools.ts, a character's fall");
-  assert.equal(makesWords({ ...fall[2], worded: OWN_DICE_VERSION + 1 }), false);
+  assert.equal(makesWords({ ...fall[2], worded: GM_DICE_VERSION + 1 }), false);
   assert.equal(fall[1], "20 ft, 2d6 bludgeoning on Aria");
-  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: OWN_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
-  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: OWN_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
+  assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
+  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what was thrown and on whom.
   assert.equal(rollWords(en, { thrown: { say: "a_later_one", dice: "3d6", type: "fire", at: 4 }, targets: [ARIA_STRUCK], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6 fire on Aria");
@@ -4745,7 +4745,7 @@ test("a feature's damage said as an attack's is the first version of the words, 
   // A build that does not know the eleventh version shows such a roll by its
   // stored sentence, in English, as it showed it before the dice moved.
   const backlash = damageSite("genre-b-spell-hits.ts, Overcharge's backlash");
-  const later = { ...backlash[2], worded: OWN_DICE_VERSION + 1 };
+  const later = { ...backlash[2], worded: GM_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollCardLabel(fr, { kind: "damage", detail: backlash[1], attacker: null, parts: later }, "Aria"), `Aria · ${translate("fr", DAMAGE)} (${backlash[1]})`);
   // A die of the ninth version said with one of these ids (no site writes
@@ -4954,7 +4954,7 @@ test("a turned attack's damage is the second version of the words, and an attack
   // stored sentence, as it did before these moved: in English, with the
   // joining word the reader of sentences has always put into French.
   const again = turnedSite("reaction-tools.ts, Protection has a creature's attack rolled again");
-  const later = { ...again[2], worded: OWN_DICE_VERSION + 1 };
+  const later = { ...again[2], worded: GM_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null, parts: later }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
   assert.equal(rollChronicleLead(fr, { kind: "attack", detail: again[1], attacker: null }, undefined), "Bite again, at disadvantage (Protection) c/ Aria");
@@ -5147,11 +5147,11 @@ test("a healing die is the thirteenth version of the words, and one that says no
   // A build that does not know the thirteenth version shows such a roll by
   // its stored sentence, as it did before these moved.
   const cure = healingSite("heal-spell.ts, a healing spell's dice");
-  const later = { ...cure[2], worded: OWN_DICE_VERSION + 1 };
+  const later = { ...cure[2], worded: GM_DICE_VERSION + 1 };
   assert.equal(makesWords(later), false);
   assert.equal(rollChronicleLead(fr, { kind: "custom", detail: cure[1], attacker: null, parts: later }, undefined), rollChronicleLead(fr, { kind: "custom", detail: cure[1], attacker: null }, undefined));
   const light = healingSite("authored-spend-effects.ts, a feature's healing on an ally");
-  assert.equal(rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null, parts: { ...light[2], worded: OWN_DICE_VERSION + 1 } }, undefined), rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null }, undefined));
+  assert.equal(rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null, parts: { ...light[2], worded: GM_DICE_VERSION + 1 } }, undefined), rollChronicleLead(fr, { kind: "custom", detail: light[1], attacker: null }, undefined));
   // The words a seat is sent keep each creature by its name and no id.
   assert.deepEqual(wordParts(cure[2]), { targets: [{ kind: "sheet", name: "Borin" }], die: { say: "dice_after_on", from: { kind: "spell", key: "cure wounds", name: CURE }, dice: "1d8+3" }, worded: HEALING_DICE_VERSION });
 });
@@ -5182,8 +5182,8 @@ const HEALING_READ = {
   "heal-spell.ts, a healing spell's dice": ["Soins sur Borin (1d8+3)","Cure Wounds sobre Borin (1d8+3)","Cure Wounds auf Borin (1d8+3)"],
   "heal-spell.ts, a healing spell on its caster": ["Soins sur Aria (1d8-1)","Cure Wounds sobre Aria (1d8-1)","Cure Wounds auf Aria (1d8-1)"],
   "ar-ws-empowered-healing.ts, a record that kept no spell": ["Empowered Healing : soins sur Borin (2d8)","Empowered Healing: curación sobre Borin (2d8)","Empowered Healing: Heilung auf Borin (2d8)"],
-  "resource-tools.ts, a potion drunk": ["Potion de guérison (2d4+2)","Potion of Healing (2d4+2)","Potion of Healing (2d4+2)"],
-  "resource-tools.ts, a potion poured for another": ["Potion de guérison sur Borin (2d4+2)","Potion of Healing sobre Borin (2d4+2)","Potion of Healing auf Borin (2d4+2)"],
+  "resource-tools.ts, a potion drunk": ["Potion de guérison (2d4+2)","Potion of Healing (2d4+2)","Heiltrank (2d4+2)"],
+  "resource-tools.ts, a potion poured for another": ["Potion de guérison sur Borin (2d4+2)","Potion of Healing sobre Borin (2d4+2)","Heiltrank auf Borin (2d4+2)"],
   "resource-tools.ts, a pool that heals its holder": ["Second Wind (1d10+4)","Second Wind (1d10+4)","Second Wind (1d10+4)"],
   "resource-tools.ts, a pool that heals another": ["Healing Hands sur Borin (2d4)","Healing Hands sobre Borin (2d4)","Healing Hands auf Borin (2d4)"],
   "resource-tools.ts, a pool's temporary hit points": ["Fighting Spirit (PV temporaires) (5)","Fighting Spirit (PG temporales) (5)","Fighting Spirit (temporäre TP) (5)"],
@@ -5391,7 +5391,7 @@ test("a feature's own die is the fourteenth version of the words, and one that s
   // its stored sentence, as it did before these moved.
   for (const site of ["ar-ws-wild-surge.ts, the d20 that decides a surge", "slow-cast.ts, Slow's d20 for a cast", "enemy-hit.ts, a score a creature drains from a character"]) {
     const [, before, parts] = ownSite(site);
-    const later = { ...parts, worded: OWN_DICE_VERSION + 1 };
+    const later = { ...parts, worded: GM_DICE_VERSION + 1 };
     assert.equal(makesWords(later), false, site);
     assert.equal(rollChronicleLead(fr, { kind: "custom", detail: before, attacker: null, parts: later }, undefined), rollChronicleLead(fr, { kind: "custom", detail: before, attacker: null }, undefined), site);
   }
@@ -5563,6 +5563,222 @@ test("a creature kept from the table that owns what a die names takes a capital 
   const echo = { ...echoSaveParts(sheetTarget(ARIA_ROLLS), "dex", spellUsed("Fireball")) };
   echo.die = { ...echo.die, of: unseenTarget() };
   assert.equal(rollSentence({ parts: echo }), "Someone unseen's echo: DEX save against Fireball");
+});
+
+// ---- The GM's own dice (issue #1064, step 2, family five) ----
+//
+// The dice the table's own rules roll with no feature behind them: a table
+// of the GM's own, the hit die of a level gained, the hit dice of a short
+// rest, the hours a stabilized creature waits, whether someone of the story
+// agrees, a stranger's reaction, and healing the GM's dice roll. A table by
+// its name is the ninth version's "plain", healing the GM named is the first
+// version's "X vs Y", and the rest are a die's sentences of their own
+// (roll-words.ts GM_DICE), the fifteenth version: one of them says more dice
+// after itself (a die's `plus`), and healing nobody named is the engine's
+// own "Healing". This holds the English word for word, what a French, a
+// Spanish and a German table read, the version of each, and a hidden
+// creature.
+
+// What a short rest's dice say after themselves, as hit-dice.ts hands them.
+const restPlus = (song, chef, vessel) => [song ? { say: "song_of_rest", dice: song } : null, chef ? { say: "chef", dice: chef } : null, vessel ? { say: "sanctuary_vessel", at: vessel } : null];
+const shortRest = (count, song = null, chef = null, vessel = null) => dieParts(dieSaid(count === 1 ? "short_rest_die" : "short_rest_dice", { at: count, plus: restPlus(song, chef, vessel) }));
+// The sentence hit-dice.ts wrote by hand before, built as it built it.
+const shortRestBefore = (count, song = null, chef = null, vessel = null) => `short rest: ${count} hit ${count === 1 ? "die" : "dice"}${song ? ` + Song of Rest ${song}` : ""}${chef ? ` + Chef ${chef}` : ""}${vessel ? ` + Sanctuary Vessel ${vessel} a die` : ""}`;
+// The gate's healing, as ai-gate.ts says it: the model's words for it, cut
+// at sixty characters, or the engine's own name where it gave none.
+const gateHealing = (reason, onto) => featureParts(reason ? namedUsed(reason.slice(0, 60)) : effectUsed("healing"), onto);
+const gateHealingBefore = (reason, whom) => `${reason.slice(0, 60) || "Healing"} vs ${whom}`;
+
+// Each site with the sentence it wrote by hand before, built here as the
+// site built it, and the parts it hands its door now.
+const GM_SITES = [
+  ["roll-tables route, a table of the GM's own", "Wandering Monsters", ownDieParts(namedUsed("Wandering Monsters"))],
+  ["sheet route, the hit die of a level gained", `level ${3}: hit die d${10}`, dieParts(dieSaid("level_hit_die", { at: 3, dice: `d${10}` }))],
+  ["ai-gate.ts, healing the GM named", gateHealingBefore("a healing draught", "Aria"), gateHealing("a healing draught", sheetTarget(ARIA_ROLLS))],
+  ["ai-gate.ts, healing nobody named", gateHealingBefore("", "Aria"), gateHealing("", sheetTarget(ARIA_ROLLS))],
+  ["ai-gate.ts, healing on a pet", gateHealingBefore("", "Rex"), gateHealing("", keptTarget("pet", { name: "Rex" }))],
+  ["ai-gate.ts, healing on nobody the call names", gateHealingBefore("", "the target"), gateHealing("", unnamedTarget())],
+  ["death.ts, the hours a stabilized creature waits", `hours until ${"Aria"} regains 1 hit point (1d4)`, dieParts(dieSaid("regains_hp", { of: sheetTarget(ARIA_ROLLS) }))],
+  ["hit-dice.ts, one hit die", shortRestBefore(1), shortRest(1)],
+  ["hit-dice.ts, several hit dice", shortRestBefore(3), shortRest(3)],
+  ["hit-dice.ts, with a bard's song", shortRestBefore(2, "d6"), shortRest(2, "d6")],
+  ["hit-dice.ts, with a chef's meal", shortRestBefore(1, null, "d8"), shortRest(1, null, "d8")],
+  ["hit-dice.ts, inside a genie's vessel", shortRestBefore(2, null, null, 3), shortRest(2, null, null, 3)],
+  ["hit-dice.ts, with all three", shortRestBefore(4, "d8", "d8", 4), shortRest(4, "d8", "d8", 4)],
+  ["relationship-tools.ts, whether someone of the story agrees", `${"Mira"}: whether they agree`, dieParts(dieSaid("whether_agree"), npcTarget(MIRA))],
+  ["social-tools.ts, a stranger's reaction", `Reaction roll for ${"Mira"}`, dieParts(dieSaid("reaction_roll", { of: npcTarget(MIRA) }))],
+];
+const gmSite = (site) => GM_SITES.find(([name]) => name === site);
+
+test("the GM's own dice store the sentence their site wrote by hand before, word for word", () => {
+  assert.equal(new Set(GM_SITES.map(([site]) => site)).size, GM_SITES.length);
+  for (const [site, before, parts] of GM_SITES) {
+    assert.equal(rollSentence({ parts }), before, site);
+    const roll = { kind: "custom", detail: rollSentence({ parts }), attacker: null, parts };
+    assert.equal(rollChronicleLead(en, roll, undefined), before, site);
+  }
+  // The one difference: healing on a creature the GM keeps off the board.
+  // Its site wrote the name the table may read, which opens with a capital
+  // ("Someone unseen"), after other words; the target is the engine's own
+  // now, in lower case there, as a damage roll's has always been.
+  assert.equal(gateHealingBefore("", "Someone unseen"), "Healing vs Someone unseen");
+  assert.equal(rollSentence({ parts: gateHealing("", unseenTarget()) }), "Healing vs someone unseen");
+  assert.equal(rollWords(fr, gateHealing("", unseenTarget())), "Soin c/ quelqu’un hors de vue");
+  assert.equal(rollWords(es, gateHealing("", unseenTarget())), "Curación contra alguien fuera de la vista");
+  assert.equal(rollWords(de, gateHealing("", unseenTarget())), "Heilung gegen jemand Ungesehenes");
+  // The sentences, written out once: a card that fell back on a builder's
+  // own mistake would agree with itself above.
+  assert.equal(rollSentence({ parts: gmSite("hit-dice.ts, with all three")[2] }), "short rest: 4 hit dice + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 a die");
+  assert.equal(rollSentence({ parts: gmSite("ai-gate.ts, healing nobody named")[2] }), "Healing vs Aria");
+  // The model's words for healing are cut at sixty characters, as before.
+  const long = "a".repeat(70);
+  assert.equal(rollSentence({ parts: gateHealing(long, sheetTarget(ARIA_ROLLS)) }), `${"a".repeat(60)} vs Aria`);
+  // Dice the player rolled at the table are marked after the words.
+  assert.equal(rollSentence({ parts: { ...gmSite("hit-dice.ts, with a bard's song")[2], physical: true } }), `short rest: 2 hit dice + Song of Rest d6 ${PHYSICAL}`);
+});
+
+const GM_IDS = ["level_hit_die", "short_rest_die", "short_rest_dice", "regains_hp", "whether_agree", "reaction_roll"];
+
+test("the GM's own dice are the fifteenth version of the words, and one that says nothing new the version that has its words", () => {
+  assert.deepEqual([OWN_DICE_VERSION, GM_DICE_VERSION], [14, 15]);
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isGmDie({ say: id })), GM_IDS);
+  assert.deepEqual(Object.keys(DIE_WORDS).filter((id) => isGmDie({ say: id }) && (isFeatureDie({ say: id }) || isTurnedDie({ say: id }) || isHealingDie({ say: id }) || isOwnDie({ say: id }))), []);
+  const said = new Set(GM_SITES.flatMap(([, , parts]) => (parts.die ? [parts.die.say] : [])));
+  assert.deepEqual(GM_IDS.filter((id) => !said.has(id)), []);
+  // A table by its name is a die said plain, which the ninth version has;
+  // healing the GM named is a thing and whom it is for, which the first has.
+  const EARLIER = { "roll-tables route, a table of the GM's own": DICE_WORDS_VERSION, "ai-gate.ts, healing the GM named": WORDS_VERSION };
+  for (const [site, before, parts] of GM_SITES) {
+    assert.equal(makesWords(parts), true, site);
+    assert.equal(parts.worded, EARLIER[site] ?? GM_DICE_VERSION, site);
+    const stored = { detail: before, parts };
+    assert.equal(rollSkill(stored), null, site);
+    assert.equal(rollAbility(stored), null, site);
+    assert.equal(rollKeepsConcentration(stored), false, site);
+    assert.equal(rollDecidesSurprise(stored), false, site);
+  }
+  // The builders' own output, whole.
+  assert.deepEqual(shortRest(1), { die: { say: "short_rest_die", at: 1 }, worded: GM_DICE_VERSION });
+  assert.deepEqual(shortRest(4, "d8", null, 4), { die: { say: "short_rest_dice", at: 4, plus: [{ say: "song_of_rest", dice: "d8" }, { say: "sanctuary_vessel", at: 4 }] }, worded: GM_DICE_VERSION });
+  assert.deepEqual(gateHealing("", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", key: "healing", name: "Healing" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "vs", worded: GM_DICE_VERSION });
+  assert.deepEqual(gateHealing("a healing draught", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", name: "a healing draught" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "vs", worded: WORDS_VERSION });
+  assert.deepEqual(gmSite("death.ts, the hours a stabilized creature waits")[2], { die: { say: "regains_hp", of: { kind: "sheet", id: "aria", name: "Aria" } }, worded: GM_DICE_VERSION });
+  assert.deepEqual(gmSite("relationship-tools.ts, whether someone of the story agrees")[2], { die: { say: "whether_agree", who: { kind: "npc", name: "Mira" } }, worded: GM_DICE_VERSION });
+  // More dice after any die's sentence make the fifteenth version too: a
+  // build that knows only the first fourteen would drop them.
+  assert.equal(dieParts(dieSaid("plain", { from: featureUsed("Parry"), plus: [{ say: "chef", dice: "d8" }] })).worded, GM_DICE_VERSION);
+  assert.equal(dieParts(dieSaid("plain", { from: featureUsed("Parry"), plus: [null, false, undefined] })).worded, DICE_WORDS_VERSION);
+  assert.equal(rollSentence({ parts: dieParts(dieSaid("plain", { from: featureUsed("Parry"), plus: [{ say: "chef", dice: "d8" }] })) }), "Parry + Chef d8");
+  // One whose id this build does not know (a row a newer server stored)
+  // says nothing, and what stands before it is said.
+  assert.equal(rollWords(en, { die: { say: "short_rest_dice", at: 2, plus: [{ say: "a_feast", dice: "d4" }, { say: "chef", dice: "d8" }] }, worded: GM_DICE_VERSION }), "short rest: 2 hit dice + Chef d8");
+  // More dice that are no list, or hold what is no die (a row stored by
+  // other code), say nothing and break nothing.
+  for (const plus of ["x", {}, [null], ["x"], null]) {
+    assert.equal(rollWords(en, { die: { say: "short_rest_dice", at: 2, plus }, worded: GM_DICE_VERSION }), "short rest: 2 hit dice", JSON.stringify(plus));
+  }
+  // A build that does not know the fifteenth version shows such a roll by
+  // its stored sentence, as it did before these moved.
+  for (const site of ["hit-dice.ts, with all three", "sheet route, the hit die of a level gained", "ai-gate.ts, healing nobody named", "social-tools.ts, a stranger's reaction"]) {
+    const [, before, parts] = gmSite(site);
+    const later = { ...parts, worded: GM_DICE_VERSION + 1 };
+    assert.equal(makesWords(later), false, site);
+    assert.equal(rollChronicleLead(fr, { kind: "custom", detail: before, attacker: null, parts: later }, undefined), rollChronicleLead(fr, { kind: "custom", detail: before, attacker: null }, undefined), site);
+  }
+  // The words a seat is sent keep each creature by its name and no id, and
+  // what the die says after itself.
+  assert.deepEqual(wordParts(gmSite("death.ts, the hours a stabilized creature waits")[2]), { die: { say: "regains_hp", of: { kind: "sheet", name: "Aria" } }, worded: GM_DICE_VERSION });
+  assert.deepEqual(wordParts(gmSite("hit-dice.ts, with a bard's song")[2]), { die: { say: "short_rest_dice", at: 2, plus: [{ say: "song_of_rest", dice: "d6" }] }, worded: GM_DICE_VERSION });
+});
+
+// What a French, a Spanish and a German table read of each row.
+const GM_READ = {
+  "roll-tables route, a table of the GM's own": ["Wandering Monsters", "Wandering Monsters", "Wandering Monsters"],
+  "sheet route, the hit die of a level gained": ["niveau 3 : dé de vie d10", "nivel 3: dado de golpe d10", "Stufe 3: Trefferwürfel d10"],
+  "ai-gate.ts, healing the GM named": ["a healing draught c/ Aria", "a healing draught contra Aria", "a healing draught gegen Aria"],
+  "ai-gate.ts, healing nobody named": ["Soin c/ Aria", "Curación contra Aria", "Heilung gegen Aria"],
+  "ai-gate.ts, healing on a pet": ["Soin c/ Rex", "Curación contra Rex", "Heilung gegen Rex"],
+  "ai-gate.ts, healing on nobody the call names": ["Soin c/ la cible", "Curación contra el objetivo", "Heilung gegen das Ziel"],
+  "death.ts, the hours a stabilized creature waits": ["heures avant que Aria récupère 1 point de vie (1d4)", "horas hasta que Aria recupere 1 punto de golpe (1d4)", "Stunden, bis Aria 1 Trefferpunkt zurückerhält (1d4)"],
+  "hit-dice.ts, one hit die": ["repos court : 1 dé de vie", "descanso corto: 1 dado de golpe", "kurze Rast: 1 Trefferwürfel"],
+  "hit-dice.ts, several hit dice": ["repos court : 3 dés de vie", "descanso corto: 3 dados de golpe", "kurze Rast: 3 Trefferwürfel"],
+  "hit-dice.ts, with a bard's song": ["repos court : 2 dés de vie + Song of Rest d6", "descanso corto: 2 dados de golpe + Song of Rest d6", "kurze Rast: 2 Trefferwürfel + Song of Rest d6"],
+  "hit-dice.ts, with a chef's meal": ["repos court : 1 dé de vie + Chef d8", "descanso corto: 1 dado de golpe + Chef d8", "kurze Rast: 1 Trefferwürfel + Chef d8"],
+  "hit-dice.ts, inside a genie's vessel": ["repos court : 2 dés de vie + Sanctuary Vessel 3 par dé", "descanso corto: 2 dados de golpe + Sanctuary Vessel 3 por dado", "kurze Rast: 2 Trefferwürfel + Sanctuary Vessel 3 pro Würfel"],
+  "hit-dice.ts, with all three": ["repos court : 4 dés de vie + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 par dé", "descanso corto: 4 dados de golpe + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 por dado", "kurze Rast: 4 Trefferwürfel + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 pro Würfel"],
+  "relationship-tools.ts, whether someone of the story agrees": ["Mira : accepte ou non", "Mira: si acepta", "Mira: Zustimmung"],
+  "social-tools.ts, a stranger's reaction": ["Jet de réaction pour Mira", "Tirada de reacción para Mira", "Reaktionswurf für Mira"],
+};
+
+test("a French, a Spanish and a German table read the GM's own dice in their language, each row of them", () => {
+  assert.deepEqual(Object.keys(GM_READ).sort(), GM_SITES.map(([site]) => site).sort());
+  for (const [site, , parts] of GM_SITES) {
+    const [french, spanish, german] = GM_READ[site];
+    assert.equal(rollWords(fr, parts), french, site);
+    assert.equal(rollWords(es, parts), spanish, site);
+    assert.equal(rollWords(de, parts), german, site);
+  }
+});
+
+test("every sentence added with the GM's own dice has its line in French, in Spanish and in German", () => {
+  const catalogs = Object.fromEntries(["fr", "es", "de"].map((locale) => [locale, JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8")).messages]));
+  const slots = (words) => [...words.matchAll(/\{([a-z]+)\}/g)].map(([, name]) => name).sort();
+  const words = Object.entries(DIE_WORDS).filter(([id]) => isGmDie({ say: id })).map(([, sentence]) => sentence);
+  assert.equal(new Set(words).size, 6);
+  // What a short rest's dice say after themselves, and what joins them,
+  // written out as the dictionaries key them.
+  const more = ["Song of Rest {dice}", "Chef {dice}", "Sanctuary Vessel {at} a die", "{words} + {more}"];
+  // A feature's name is shown as written, so a line that is a name and its
+  // die is the same in every language, and so is the sign that joins them.
+  const SAME = { "Song of Rest {dice}": ["fr", "es", "de"], "Chef {dice}": ["fr", "es", "de"], "{words} + {more}": ["fr", "es", "de"] };
+  for (const english of [...words, ...more]) {
+    for (const [locale, messages] of Object.entries(catalogs)) {
+      const line = messages[english];
+      assert.equal(typeof line, "string", `${english}, in ${locale}`);
+      assert.equal(line === english, (SAME[english] ?? []).includes(locale), `${english}, in ${locale}`);
+      assert.deepEqual(slots(line), slots(english), `${english}, in ${locale}`);
+    }
+  }
+  // Healing nobody named is the engine's own word, which each has.
+  for (const [locale, messages] of Object.entries(catalogs)) {
+    assert.notEqual(messages[ROLL_EFFECTS.healing], ROLL_EFFECTS.healing, locale);
+  }
+});
+
+test("a creature kept from the table that the GM's own dice name is \"someone unseen\" to a seat not owed it, and the engine's own ids stay whatever a creature is called", () => {
+  const hidden = new Set(["bandit-1"]);
+  const sent = (parts, names = ["Bandit"], ids = hidden) => hideNames({ roll: { id: "r", kind: "custom", detail: rollSentence({ parts }), attacker: null, parts } }, names, { ids, reword: seatSentences }).roll;
+  const clean = (roll) => {
+    assert.equal(JSON.stringify(roll).includes("bandit-1"), false, "the hidden creature's id rode the roll");
+    assert.equal(/Bandit/i.test(JSON.stringify(roll)), false, "the hidden creature's name rode the roll");
+    return roll;
+  };
+  // Whom healing lands on, by its id.
+  const healed = clean(sent(gateHealing("", foeTarget({ id: "bandit-1", displayName: "Bandit" }))));
+  assert.equal(healed.detail, "Healing vs someone unseen");
+  assert.deepEqual(healed.parts.targets, [{ kind: "unseen" }]);
+  // Someone of the story has no id: where their name is, whole, a hidden
+  // creature's, they are "someone unseen", with a capital where they open
+  // the words and none after other words.
+  assert.equal(clean(sent(dieParts(dieSaid("whether_agree"), npcTarget({ name: "Bandit" })))).detail, "Someone unseen: whether they agree");
+  assert.equal(clean(sent(dieParts(dieSaid("reaction_roll", { of: npcTarget({ name: "Bandit" }) })))).detail, "Reaction roll for someone unseen");
+  // And where a hidden creature's name is only a part of theirs, the same:
+  // a capital in front, as the name replaced in the stored sentence had.
+  assert.equal(clean(sent(dieParts(dieSaid("whether_agree"), npcTarget({ name: "Bandit Chief" })))).detail, "Someone unseen Chief: whether they agree");
+  assert.equal(clean(sent(dieParts(dieSaid("reaction_roll", { of: npcTarget({ name: "Bandit Chief" }) })))).detail, "Reaction roll for someone unseen Chief");
+  // A table the GM named for one is read as any text is, and keeps its
+  // capital where it opens the words.
+  assert.equal(clean(sent(ownDieParts(namedUsed("Bandit's Loot")))).detail, "Someone unseen's Loot");
+  // The model's words for healing, the same.
+  assert.equal(clean(sent(gateHealing("Bandit's salve", sheetTarget(ARIA_ROLLS)))).detail, "Someone unseen's salve vs Aria");
+  // The ids of what a short rest's dice say after themselves, their dice
+  // and their numbers stay whatever a creature is called.
+  const other = new Set(["s-1"]);
+  const rest = sent(shortRest(4, "d8", "d8", 4), ["Song", "Chef", "Rest", "Vessel", "d8", "4", "song_of_rest", "sanctuary_vessel"], other);
+  assert.equal(rest.detail, "short rest: 4 hit dice + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 a die");
+  assert.deepEqual(rest.parts, shortRest(4, "d8", "d8", 4));
+  assert.equal(sent(gateHealing("", sheetTarget(ARIA_ROLLS)), ["Healing"], other).detail, "Healing vs Aria");
+  assert.equal(sent(dieParts(dieSaid("level_hit_die", { at: 3, dice: "d10" })), ["Level", "Hit", "d10"], other).detail, "level 3: hit die d10");
 });
 
 console.log(`\n${passed} roll words tests passed`);

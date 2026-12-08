@@ -1,7 +1,7 @@
 "use client";
 
 import { PageSkeleton } from "@/components/PageSkeleton";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type React from "react";
 import { ui } from "@/lib/ui";
 import { cn } from "@/lib/cn";
@@ -12,34 +12,26 @@ import { HowToPlayDialog } from "@/components/HowToPlayDialog";
 import AuthForm from "@/app/AuthForm";
 import { ChangePasswordForm } from "@/app/ChangePasswordForm";
 import { Dashboard } from "@/app/home/Dashboard";
+import { MeLoadProblem } from "@/components/MeLoadProblem";
+import { useMe } from "@/lib/use-me";
 
 export default function Home() {
-  const [checking, setChecking] = useState(true);
-  const [user, setUser] = useState<SessionUser | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/auth/me")
-      .then((response) => response.json())
-      .then((data) => {
-        if (!cancelled) {
-          setUser(data.user ?? null);
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        if (!cancelled) {
-          setChecking(false);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { me: user, loading: checking, error, setMe: setUser, retry } = useMe<SessionUser>();
 
   if (checking) {
     return (
       <PageSkeleton kind="home" />
+    );
+  }
+
+  // Not the sign-in door: nothing said this visitor is signed out.
+  if (error) {
+    return (
+      <main className="bg-starfield flex flex-1 items-center justify-center p-4 sm:p-6">
+        <div className={cn(ui.card, "ornate texture-noise auth-card w-full max-w-sm text-center font-serif text-sm text-stone-300 shadow-elev-2")}>
+          <MeLoadProblem error={error} onRetry={retry} />
+        </div>
+      </main>
     );
   }
 

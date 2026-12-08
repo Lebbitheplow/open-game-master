@@ -8,6 +8,7 @@ import { ArrowLeft, Play } from "lucide-react";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
+import { readWrite } from "@/lib/load-state";
 import { hostOffers, transcribesVoice, useCapabilities } from "@/lib/use-capabilities";
 import { decidesRemoval, leaveRefusal } from "@/lib/leave-table-logic";
 import { LeaveTableDialog, type LeaveTarget } from "@/app/campaigns/[campaignId]/LeaveTableDialog";
@@ -124,10 +125,10 @@ export function Lobby({
 
   // Inside the desktop or Android app, on the app's own world: the state of
   // the tunnel, watched but never started here. Opening a lobby is not
-  // asking to be online; the host says when, from the invite dialog or the
-  // app's own share screen. Elsewhere this is inert.
+  // asking to be online; the host says when, from the switch on the Room
+  // code card, the invite dialog or the app's own share screen. Elsewhere
+  // this is inert.
   const share = useShellShare(false);
-  const shareUrl = share.status?.url ?? "";
 
   // Whether this viewer may move the DM seats is the seat route's call
   // (primary DM or owner), asked of the server rather than re-derived from
@@ -362,20 +363,32 @@ export function Lobby({
     await activate(t("Could not start the adventure."));
   }
 
+  // Both say a refusal in the lobby's error line (audit F8): dropped, the
+  // press did nothing and said nothing.
   async function makeLead(userId: string) {
-    await fetch(`/api/campaigns/${campaign!.id}/lead`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId }),
-    });
+    const outcome = await readWrite(
+      t,
+      fetch(`/api/campaigns/${campaign!.id}/lead`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+      }),
+      t("The party lead was not changed."),
+    );
+    setError(outcome.error ?? "");
   }
 
   async function muteMember(userId: string, muted: boolean) {
-    await fetch(`/api/campaigns/${campaign!.id}/mute`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId, muted }),
-    });
+    const outcome = await readWrite(
+      t,
+      fetch(`/api/campaigns/${campaign!.id}/mute`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, muted }),
+      }),
+      t("That player's mute was not changed."),
+    );
+    setError(outcome.error ?? "");
   }
 
   // Moves a DM seat; userId null empties it (the server allows that only for
@@ -687,7 +700,7 @@ export function Lobby({
               campaignTitle={campaign.title}
               inviteCode={campaign.inviteCode}
               canRegenerate={isLead}
-              shareUrl={shareUrl}
+              share={share}
               codeRefused={roomCodeRefused(share.status, campaign.inviteCode)}
               className="lobby-enter order-2"
               style={enter(1)}

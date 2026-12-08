@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type HTMLAttributes } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
-import { contentName } from "@/lib/content/names";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 import { useLocale, useT } from "@/lib/locale";
 import { SheetGearRows, type PendingAsk } from "@/components/sheet/SheetGearRow";
 import { DOLL_PLACES, dollPlaceOf, dollTileLabel, dollTileLine, dollTileNames, dollView, type DollPlaceId, type DollTile } from "@/components/sheet/paperdoll-logic";
@@ -61,7 +61,7 @@ export function SheetPaperdoll({
 }) {
   const t = useT();
   const locale = useLocale();
-  const itemLabel = (name: string) => contentName("items", name, locale);
+  const itemLabel = (name: string) => carriedItemLabel(findNamed(sheet.equipment, name, (item) => [item.name]) ?? { name }, locale);
   const view = dollView(sheet.equipment, armor);
   const [picked, setPicked] = useState<DollPlaceId | null>(null);
   // A question (a second cloak, full hands) is asked on a row, so the place

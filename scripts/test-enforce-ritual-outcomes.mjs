@@ -3,6 +3,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
+const { companionRitualRequest } = await import("../src/lib/dm/slotless-cast-logic.ts");
 const { getClock } = await import("../src/lib/db/clock.ts");
 const { getCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { readRitualOutcomes, sharedRitualOutcomes } = await import("../src/lib/dm/ritual-outcome.ts");
@@ -28,6 +29,31 @@ const cast = (spell) => call("use_spell_slot", { characterId: id, spell, ritual:
 const message = () => listRecentMessages(world.campaignId, 20).findLast((entry) => entry.authorType === "dm");
 
 try {
+  await test("Only an explicit order to the named companion can recover a ritual", () => {
+    const names = ["Detect Magic", "Magie entdecken", "Détection de la magie", "Detectar magia"];
+    for (const order of [
+      "„Rowan, wir haben genug Zeit. Bitte wirke Magie entdecken jetzt als Ritual.“",
+      "Rowan, please cast Detect Magic as a ritual.",
+      "Rowan, lance Détection de la magie en rituel.",
+      "Rowan, lanza Detectar magia como ritual.",
+      "Rowan, wirk Magie entdecken als Ritual.",
+      "Rowan, zaubere Magie entdecken als Ritual.",
+      "Rowan, lancez Détection de la magie comme rituel, s'il vous plaît.",
+      "Rowan, por favor lance Detectar magia como un ritual.",
+    ]) assert.equal(companionRitualRequest(order, "Rowan", names), true, order);
+    for (const other of [
+      "Rowan, kannst du Magie entdecken als Ritual wirken?",
+      "Rowan, bitte wirke Magie entdecken als Ritual?",
+      "Rowan, wirke Magie entdecken als Ritual, falls es sicher ist.",
+      "Rowan, wirke nicht Magie entdecken als Ritual.",
+      "Rowan, wirke Magie entdecken als Ritual auf das Amulett.",
+      "Rowan, wirke Magie entdecken als Ritual. Warte erst.",
+      "Ash, bitte wirke Magie entdecken als Ritual.",
+      "Rowan, bitte wirke Alarm als Ritual.",
+      "Avery sagte: Rowan, bitte wirke Magie entdecken als Ritual.",
+    ]) assert.equal(companionRitualRequest(other, "Rowan", names), false, other);
+  });
+
   await test("Capability question stays dialogue even if the narrator attempts the cast", async () => {
     const start = clock();
     model.script([
@@ -53,6 +79,58 @@ try {
     assert.deepEqual(getCampaignMessage(message().id).ritualOutcomes, [
       { kind: "ritual-completed", casterId: id, caster: "Rowan", spell: "Detect Magic", minutes: 10 },
     ]);
+  });
+
+  await test("An explicitly requested companion self ritual cannot complete in prose alone", async () => {
+    world.patch(id, { concentratingOn: null });
+    const start = clock();
+    // Actual local Qwen completion, with no spell name in the narration.
+    const text = "Rowan nickt und breitet das Zauberbuch aus. „Ich beginne das Ritual.“\n\nZehn Minuten vergehen, bis Rowan die Augen öffnet. „Ich spüre keine magische Aura in diesem Raum.“";
+    const claim = { kind: "cast", caster: id, spell: "Detect Magic", quote: "Zehn Minuten vergehen, bis Rowan die Augen öffnet." };
+    model.script([reply({ text }), reply({ text: "Rowan beendet das bestätigte Ritual nach zehn Minuten. Die Fugen bleiben still, während ihr abwartet." })]);
+    model.claims(Array.from({ length: 4 }, () => ({ for: claim.quote, claims: [claim] })));
+    await model.turn(world, "„Rowan, wir haben genug Zeit. Bitte wirke Magie entdecken jetzt als Ritual.“", hero.id, hero.userId);
+    assert.equal(clock() - start, 10, "the ritual reported by the prose must go through the cast engine");
+    assert.equal(used(), 0, "even a recovered ritual uses no slot");
+    assert.equal(world.sheet(id).concentratingOn, "Detect Magic");
+    assert.deepEqual(message().ritualOutcomes, [
+      { kind: "ritual-completed", casterId: id, caster: "Rowan", spell: "Detect Magic", minutes: 10 },
+    ]);
+    const sent = [...model.requests, ...model.readerRequests].flatMap((request) => request.messages).map((entry) => String(entry.content));
+    assert.ok(sent.some((entry) => entry.includes(`Requested ritual: ${JSON.stringify({ casterId: id, spell: "Detect Magic" })}`) && entry.includes(claim.quote)),
+      "the existing reader receives the exact ritual reference beside the nameless Qwen prose");
+    assert.ok(sent.some((entry) => /ritual has now been resolved by the server/.test(entry)));
+  });
+
+  await test("A companion's narrated but unasked ritual still does not happen", async () => {
+    world.patch(id, { concentratingOn: null });
+    const start = clock();
+    const text = "Rowan vollendet Magie entdecken. Über den leeren Buchseiten schweben winzige helle Fünkchen.";
+    const claim = { kind: "cast", caster: id, spell: "Detect Magic", quote: "Rowan vollendet Magie entdecken." };
+    model.script([reply({ text }), reply({ text: "Rowan erwähnt, dass er diesen Zauber kennt, und lässt sein Buch auf dem Tisch liegen." })]);
+    model.claims([[claim], [claim]]);
+    await model.turn(world, "„Rowan, kannst du Magie entdecken als Ritual wirken?“", hero.id, hero.userId);
+    assert.equal(clock(), start, "no time passes on a question");
+    assert.equal(used(), 0, "nothing is spent");
+    assert.equal(world.sheet(id).concentratingOn ?? null, null);
+    assert.equal(message().ritualOutcomes, undefined);
+  });
+
+  await test("A named request does not cast while the companion merely prepares or refuses", async () => {
+    for (const text of [
+      "Rowan schlägt das Zauberbuch auf. Die Kreide liegt noch unberührt auf dem Tisch.",
+      "Rowan schließt das Buch und weigert sich, das Ritual an diesem Ort zu wirken.",
+    ]) {
+      world.patch(id, { concentratingOn: null });
+      const start = clock();
+      model.script([reply({ text })]);
+      model.claims([]);
+      await model.turn(world, "Rowan, bitte wirke Magie entdecken als Ritual.", hero.id, hero.userId);
+      assert.ok(model.readerRequests.some((request) => request.messages.some((entry) => String(entry.content).includes("This request is not evidence"))));
+      assert.equal(clock(), start, text);
+      assert.equal(world.sheet(id).concentratingOn ?? null, null);
+      assert.equal(message().ritualOutcomes, undefined);
+    }
   });
 
   await test("Rules rejection is not a completion, spends nothing in this case, and survives reload", async () => {

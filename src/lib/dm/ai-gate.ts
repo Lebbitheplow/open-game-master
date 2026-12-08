@@ -17,19 +17,25 @@
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 
+import { coinMove, formatPrice, purseCopper } from "@/lib/srd/currency";
 import { splitParts } from "@/lib/dm/action-parts-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { payOnTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy } from "@/lib/db/encounters";
-import { hiddenNow, shownName } from "@/lib/dm/board-hidden";
+import { hiddenNow } from "@/lib/dm/board-hidden";
 import { getRoll, type StoredRoll } from "@/lib/db/rolls";
 import { awayRefusal, canCrossAway } from "@/lib/dm/fight-away-logic";
 import { sceneCallRefusal } from "@/lib/dm/party-split";
-import { lentGearHeld } from "@/lib/dm/player-word";
+import { lentGearHeld, spendUnasked } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
-import { spellFactsFor } from "@/lib/content";
-import { rollAgainst } from "@/lib/roll-labels";
-import { rollCard, sourceDamage } from "@/lib/dm/roll-card";
+import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { slotRedirect } from "@/lib/dm/cast-redirect";
+import { castSpell } from "@/lib/dm/cast-guard";
+import { spellHeldProblem } from "@/lib/dm/cast-rules";
+import { resolveSheetRef } from "@/lib/dm/rolls";
+import { healElsewhere, healSourceNamed } from "@/lib/dm/sheet-name-logic";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { sourceDamage, wordedCard } from "@/lib/dm/roll-card";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
 import { rollCharacterSave } from "@/lib/dm/forced-save";
 import { canonicalCondition } from "@/lib/dm/set-condition";
@@ -49,7 +55,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
-import { conditionUsed, foeTarget, keptTarget, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
+import { conditionUsed, effectUsed, featureParts, foeTarget, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
@@ -120,6 +126,19 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       if (spell && spellFactsFor(spell)) {
         return { args: rawArguments };
       }
+      // Healing that is a potion's, a feature's or a held spell's is spent
+      // where that is spent, before any dice are rolled for it here.
+      const elsewhere = healNamedElsewhere(ctx, args);
+      if (elsewhere) {
+        return { result: elsewhere };
+      }
+      // A spell name nobody knows and no list of the caster's holds is the
+      // handler's to refuse, with that list (heal-spell.ts): no dice are
+      // thrown for it first.
+      const caster = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.characterId) ?? ""));
+      if (spell && caster && spellHeldProblem(caster, spell, null)) {
+        return { args: rawArguments };
+      }
       return number(ctx, args, "healing", String(args.characterId ?? ""));
     }
     case "damage_enemy":
@@ -158,9 +177,92 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     case "enemy_attack":
     case "request_roll":
       return claimSource(args, rawArguments);
+    case "use_spell_slot":
+      return slotCast(ctx, args, rawArguments);
+    // Coin a purse does not hold is not paid (coinShort below).
+    case "modify_gold": {
+      const short = coinShort(ctx, args);
+      return short ? { result: short } : { args: rawArguments };
+    }
+    // A question about a thing or a feature uses neither up
+    // (player-word.ts spendUnasked).
+    case "use_item":
+    case "use_resource": {
+      const sheet = ctx.sheetsById.get(String(args.characterId ?? ""));
+      const asked = sheet ? spendUnasked(ctx.campaign.id, ctx.turn, sheet) : null;
+      return asked ? { result: asked } : { args: rawArguments };
+    }
     default:
       return { args: rawArguments };
   }
+}
+
+// What a heal's words name among the party's own (sheet-name-logic.ts): a
+// carried healing item, a healing feature, a healing spell one of them holds.
+// The dice sent with it healed for free: the potion stayed in the pack, the
+// Second Wind unspent, the slot unspent (audit of 2026-12-06, B6). The words
+// are the reason and a `spell` that is no spell the server knows.
+function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const target = ctx.sheetsById.get(String(args.characterId ?? ""));
+  const said = [args.spell, args.reason].flatMap((value) => (typeof value === "string" && value.trim() ? [value.trim()] : []));
+  if (!target || !said.length || args.petName) {
+    return null;
+  }
+  const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
+  const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
+  const authors = spellAuthorsFor(ctx.campaign);
+  const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
+  return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+}
+
+// A spend the purse cannot cover is refused, with nothing taken: nobody at a
+// table pays 50 gp out of 5, and the purchase tool and the server's own
+// hand-off already refuse it (purchase-math.ts, item-claims-logic.ts). The
+// AI's modify_gold used to empty the purse and answer ok, and the toll was
+// told as paid (audit of 2026-12-06, A7). Coin that is TAKEN, not paid (a
+// cutpurse, a seizure, a fine collected by force), takes what is there: the
+// refusal says to send that amount. A person at the console keeps the floor
+// (mutations.ts), since they see the purse as they type.
+function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+  const sheet = resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById);
+  const move = coinMove(args.delta, args.coins);
+  if (!sheet || "problem" in move || move.copper >= 0) {
+    return null;
+  }
+  const held = purseCopper({ gold: sheet.gold, copper: sheet.copper });
+  if (-move.copper <= held) {
+    return null;
+  }
+  return {
+    error: `${sheet.name} has ${formatPrice(held)} and cannot pay ${formatPrice(-move.copper)}. Nothing changed. Tell it as coming up short: the price is not met. Only if the coin is taken from them, not paid (a theft, a seizure), send the ${formatPrice(held)} they have.`,
+    refused: "rules",
+  };
+}
+
+// A spell another tool rolls or applies, sent to use_spell_slot out of a
+// fight (cast-redirect.ts slotRedirect). In a fight the slot spent here opens
+// the casting on the caster's turn and the spell's own tool finishes it at no
+// further cost (cast-guard.ts sharesLeft), so that two-step is left as it is;
+// out of one no turn holds the casting open, and the second call paid again.
+// A spell cast into a ring is stored, not resolved. Only a cast that would
+// have been paid is sent on: one the caster cannot make (no such spell held,
+// no slot left) keeps the guard's own refusal, which says why.
+function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments: string): GateOutcome {
+  const spell = typeof args.spell === "string" ? args.spell.trim() : "";
+  const storing = typeof args.storeIn === "string" && Boolean(args.storeIn.trim());
+  const encounter = getActiveEncounter(ctx.campaign.id);
+  const fighting = Boolean(encounter && encounter.status === "active" && (encounter.kind ?? "fight") === "fight");
+  if (!spell || storing || fighting) {
+    return { args: rawArguments };
+  }
+  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }));
+  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById) : null;
+  if (!redirect || !sheet) {
+    return { args: rawArguments };
+  }
+  const level = Number(args.level);
+  const paid = castSpell(ctx.campaign, ctx.turn.id, sheet, { spell, ...(level >= 1 ? { level } : {}), ...(args.ritual === true ? { ritual: true } : {}), dryRun: true }, { record: () => {}, publish: () => {} });
+  return typeof paid.error === "string" ? { args: rawArguments } : { result: redirect };
 }
 
 // What a granted or revealed item is, when its name alone does not tell the
@@ -276,22 +378,23 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     }
     const sheet = ctx.sheetsById.get(targetId);
     const said = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-    // Whom it lands on, as the card says it: a pet by its own name, and a
-    // creature by the name the table may read now (a hidden one stays so).
     const foe = sheet ? null : getEnemy(targetId);
-    const whom = said(args.petName) || sheet?.name || (foe ? shownName(foe.encounterId, foe.id, foe.displayName) : "the target");
-    // The same, as a damage roll's target: a creature kept off the board is
-    // "someone unseen" on the roll's own row, as its words have always had it.
+    // Whom it lands on, as a roll's target: a creature kept off the board is
+    // "someone unseen" on the roll's own row, as its damage's words have
+    // always had it. Healing's wrote the same words with a capital ("Healing
+    // vs Someone unseen"), and reads as damage does now.
     const onto: RollTarget = said(args.petName) ? keptTarget("pet", { name: said(args.petName) }) : sheet ? sheetTarget(sheet) : foe ? (hiddenNow(foe.encounterId).has(foe.id) ? unseenTarget() : foeTarget(foe)) : unnamedTarget();
     // The model's own dice for harm with no creature behind it: the roll of
     // the spell it is, else of the words it gave for it, else the GM's own
     // dice. The hit's record is built from the same two arguments
     // (mutations.ts apply_damage). Whoever it lands on is its target.
-    // Healing is no attack and no damage: it names no roller.
+    // Healing is no attack and no damage: it names no roller. It is said by
+    // the words the model gave for it, shown as written, or is the engine's
+    // own "Healing" where it gave none.
     const rolled =
       what === "damage"
         ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, targets: [onto] }, thrownSaid("plain", dice, { type: said(args.type) }))
-        : rollCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", rollAgainst(said(args.reason).slice(0, 60) || "Healing", whom), dice, null);
+        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", featureParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
     // Dice the gate rolls are no roll the model asked for with request_roll:
     // the call let through below applies them, and the same total sent bare
     // afterwards finds nothing to pay for it.

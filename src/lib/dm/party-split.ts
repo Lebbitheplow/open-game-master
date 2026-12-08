@@ -1,6 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
-import { requestUtilityMessage } from "@/lib/dm/model";
-import { arcTextTimeoutMs } from "@/lib/model-client";
+import { askReader } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { getClock } from "@/lib/db/clock";
 import { getDmTurn } from "@/lib/db/dm-turns";
@@ -148,13 +147,8 @@ export async function readParting(
   campaign: Campaign,
   history: readonly CampaignMessage[],
   read: PartingReader = async (messages) => {
-    const { message, error } = await requestUtilityMessage(campaign.settings, messages, {
-      meta: { task: "party_split" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
-    });
-    return error ? null : stripReasoningArtifacts(String(message?.content ?? ""));
+    const reply = await askReader(campaign.settings, messages, { task: "party_split" });
+    return reply === null ? null : stripReasoningArtifacts(reply);
   },
 ): Promise<void> {
   const before = getParty(campaign.id);

@@ -3,7 +3,7 @@
 // closing the dialog took it away, and the panel's board stood bare until
 // something repainted. The canvas must be on whichever board is on screen,
 // and back on the panel's after every close.
-import { check, eventually, untilStill } from "../lib.mjs";
+import { check, eventually } from "../lib.mjs";
 
 // The picture is the canvas usePaintedMap marks (the sky's particles are a
 // canvas too). The enlarged view is a dialog; the panel's board is every
@@ -35,9 +35,10 @@ export default {
       await t.tap(page.locator(`${root}[aria-label="Enlarge battle map"]`).locator("visible=true").first());
       await eventually(() => page.locator(DIALOG_CANVAS).count(), { label: `the painted board in the enlarged view (open ${round})` });
       check((await panelCanvases(page, root)) === 0, "while the enlarged view is open, the panel's board draws its plain cells (the one canvas is in the dialog)");
-      // The view fades in; the picture is for the eye, the checks above are the proof.
-      await untilStill(page);
-      await t.shot(`enlarged-${round}`);
+      // Canvas ownership above is the check. The documentary picture can
+      // fast-forward the decorative frame glint instead of waiting for a
+      // compositor animation to settle on a loaded headless runner.
+      await t.shot(`enlarged-${round}`, { animations: "disabled" });
       await t.tap(page.locator(".cine-tabletop-close").first());
       await eventually(() => page.locator('[role="dialog"] [aria-label^="Board view"]').count().then((n) => n === 0), { label: `the enlarged view closing (${round})` });
       await eventually(() => panelCanvases(page, root), { label: `the painted board back on the panel after close ${round}` });

@@ -209,15 +209,18 @@ const CALL = /\b(?:requestUtilityMessage|requestDmMessage|arcModelCall)\(/g;
 const CLASSIFIED = {
   // The DM turn and everything that replays its conversation: the system
   // prompt is buildDmSystem's, which carries the directive.
-  "src/lib/dm/turn.ts": { prose: 4, machine: 0 },
-  // The body-state read of a narration (src/lib/dm/npc-state-guard.ts): a
-  // JSON list of who the prose holds, frees or downs, read by the server.
-  "src/lib/dm/npc-state-guard.ts": { prose: 0, machine: 1 },
-  "src/lib/dm/player-word-read.ts": { prose: 0, machine: 1 },
-  // The read of the players' words for whether the party parts
-  // (src/lib/dm/party-split.ts readParting): JSON the server parses. The one
-  // text it keeps, the place the others go to, is the players' own words.
-  "src/lib/dm/party-split.ts": { prose: 0, machine: 1 },
+  // Direct NPC dialogue is prose in the inherited table-language context,
+  // as is the one tool-free correction of narration that slipped into English.
+  "src/lib/dm/turn.ts": { prose: 6, machine: 0 },
+  // The per-turn readers' one call and its second ask (askReader), JSON the
+  // server parses every time: the claims reader's claim list (claims.ts),
+  // the read of an exchange for things and money changing hands (issue 1097,
+  // item-claims.ts), the body-state read of a narration (who the prose
+  // holds, frees or downs: npc-state-guard.ts), the read of a player's own
+  // words (player-word-read.ts), and the read of the players' words for
+  // whether the party parts (party-split.ts readParting; the one text it
+  // keeps, the place the others go to, is the players' own words).
+  "src/lib/dm/reader-call.ts": { prose: 0, machine: 2 },
   "src/lib/dm/continue-scene.ts": { prose: 1, machine: 0 },
   "src/lib/dm/renarrate.ts": { prose: 1, machine: 0 },
   "src/lib/dm/narration-guard.ts": { prose: 1, machine: 0 },
@@ -250,12 +253,7 @@ const CLASSIFIED = {
   "src/lib/dm/world-arc.ts": { prose: 1, machine: 0 },
   // WorldForge's forge, ask and draft, through one helper.
   "src/lib/dm/world-ai.ts": { prose: 1, machine: 0 },
-  // The claims reader and the waypoint judge: a JSON claim list, a list of
-  // step numbers.
-  "src/lib/dm/claims.ts": { prose: 0, machine: 1 },
-  // The read of an exchange for things and money changing hands (issue
-  // 1097): a JSON claim list the server holds to its own refs.
-  "src/lib/dm/item-claims.ts": { prose: 0, machine: 1 },
+  // The waypoint judge: a list of step numbers.
   "src/lib/dm/waypoint-tick.ts": { prose: 0, machine: 1 },
   // The image rewrite: English for an image model, never the table's language.
   "src/lib/image-english.ts": { prose: 0, machine: 1 },

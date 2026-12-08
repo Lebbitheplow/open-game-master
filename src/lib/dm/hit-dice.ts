@@ -26,6 +26,7 @@ import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { rollEnteredDice, rollExpression, type RollResult } from "@/lib/dice";
 import { rollCharacterDice, type DoorLanding } from "@/lib/dm/character-roll";
+import { dieParts, dieSaid } from "@/lib/roll-parts";
 import { onlineUserIds, publishPersisted } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
 import { songOfRestDieFor } from "@/lib/srd/feature-effects";
@@ -115,9 +116,15 @@ export function spendHitDice(input: {
   // proficiency bonus more (genie-vessel.ts): a flat amount, added below,
   // with nothing in it for the player to roll.
   const sanctuary = sanctuaryDieBonus(sheet);
-  const detail = `short rest: ${count} hit ${count === 1 ? "die" : "dice"}${
-    input.songDie ? ` + Song of Rest ${input.songDie}` : ""
-  }${input.chefDie ? ` + Chef ${input.chefDie}` : ""}${sanctuary ? ` + Sanctuary Vessel ${sanctuary.bonus} a die` : ""}`;
+  // What the card says: how many hit dice, then what a bard's song, a
+  // chef's meal and the vessel add to them, in fields
+  // (src/lib/roll-words.ts GM_DICE, PLUS_DICE).
+  const parts = dieParts(
+    dieSaid(count === 1 ? "short_rest_die" : "short_rest_dice", {
+      at: count,
+      plus: [input.songDie ? { say: "song_of_rest", dice: input.songDie } : null, input.chefDie ? { say: "chef", dice: input.chefDie } : null, sanctuary ? { say: "sanctuary_vessel", at: sanctuary.bonus } : null],
+    }),
+  );
   let outcome: RollResult;
   // How dice the player rolled came in; null for the server's own.
   let landing: DoorLanding | null = null;
@@ -133,7 +140,7 @@ export function spendHitDice(input: {
     // none was.
     landing = typed ? { physical: typed === input.faces.length, source: "physical" } : null;
   } else if (input.mayWait) {
-    ({ outcome, landing } = rollCharacterDice(campaign, sheet, { kind: "custom", expression, detail }));
+    ({ outcome, landing } = rollCharacterDice(campaign, sheet, { kind: "custom", expression, parts }));
   } else {
     outcome = rollExpression(expression);
   }
@@ -144,7 +151,7 @@ export function spendHitDice(input: {
     characterId: sheet.id,
     requestedBy: input.requestedBy,
     kind: "custom",
-    detail,
+    parts,
     result: outcome,
     turnId: input.turnId,
     landing,

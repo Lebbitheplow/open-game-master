@@ -218,10 +218,22 @@ export function containsPhrase(text: string, phrase: string): boolean {
 // written, either Unicode form, longest name first so "Marla Venn" is never
 // read as "Marla" with a word left over. The match's offsets are offsets
 // into that text, which a view or a reader slices.
+//
+// An apostrophe or a hyphen in a name is found as any of the marks it is
+// written with: a sheet says "O'Brien" and a model sets "O’Brien", a
+// "Jean-Luc" comes back with a no-break hyphen or an en dash. textKey reads
+// them all as one gap, and a pattern over text as written found none but the
+// stored one: no speaker for the line, and a hidden creature's name left on
+// the table (audit 2026-12-06, C8).
 export function namesPattern(names: Iterable<string>, flags: string): RegExp {
   const spellings = [...new Set([...names].flatMap((name) => [name.normalize("NFC"), name.normalize("NFD")]))]
     .sort((a, b) => b.length - a.length)
-    .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    .map((name) =>
+      name
+        .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/['’‘ʼ´]/g, "['’‘ʼ´]")
+        .replace(/[-‐‑–]/g, "[-‐‑–]"),
+    );
   return new RegExp(`(?<![${WORD_CHAR}])(?:${spellings.join("|")})(?![${WORD_CHAR}])`, flags);
 }
 
@@ -364,4 +376,225 @@ export function unquoted(text: string): string {
 export function asSentence(text: string): string {
   const clause = text.trim();
   return /[.!?…]["”’)]?$/u.test(clause) ? clause : `${clause}.`;
+}
+
+// Lexical hints for spoken questions. Unsupported languages fall back to the
+// normal turn flow; these hints do not resolve a name or authorize an action.
+const DEED_REQUEST = /(?:^|\s)(?:please|bitte|por favor|s['’]il (?:te|vous) pla[iî]t)(?=$|[,?!\s])/iu;
+const HYPOTHETICAL = /^(?:(?:what|how) (?:would|might|could)(?![\p{L}\p{M}\p{N}_])|(?:was|wie) (?:würde|könnte)(?![\p{L}\p{M}\p{N}_]))|(?:^|[,;]\s*)(?:if|wenn|falls|si)\s+/iu;
+const ROLL_REQUEST = /(?:^|\s)(?:roll|würfel\p{L}*|würfeln|jette|lance|tira)\s+(?:the dice|for|auf|sur|por|d20|einen?\s+wurf)/iu;
+// French asks a favour with "est-ce que tu peux ...", which opens like the
+// information questions below: "Mira, est-ce que tu peux soigner Arin ?" is
+// a request for the heal, as "Mira, can you heal Arin?" is in English.
+const MODAL_REQUEST = /(?:^|[\s,:])est-ce qu(?:e\s+|['’])(?:tu|vous)\s+(?:peux|pouvez|pourrais|pourriez|veux|voulez|voudrais|voudriez)(?![\p{L}])/iu;
+const INFORMATION: Record<string, RegExp> = {
+  english: /^(?:(?:what|which|when|where|why|who|whose|how|is|are|was|were|did|does|has|have)(?![\p{L}\p{M}\p{N}_]))/iu,
+  german: /^(?:(?:(?:an|auf|bei|in|mit|von|vor|zu)\s+)?(?:was|wer|wen|wem|wessen|wie|wo|woher|wohin|warum|wann|welch[\p{L}]*|ist|sind|war|waren|hat|hast|haben)(?![\p{L}\p{M}\p{N}_]))/iu,
+  french: /^(?:(?:qui|que|quoi|quand|comment|pourquoi|quel[\p{L}]*|où|est-ce|est|sont|a-t|as-tu)(?![\p{L}]))/iu,
+  spanish: /^(?:¿\s*)?(?:(?:qu[ée]|qui[ée]n(?:es)?|cu[áa]l(?:es)?|cu[áa]ndo|d[óo]nde|c[óo]mo|por qu[ée]|hay|es|son|ha)(?![\p{L}]))/iu,
+};
+
+// Explicit requests for the whole party's opinion. A bare "can you" could
+// be an instruction; these openings ask for advice even without a question mark.
+const PARTY_OPINION: Record<string, RegExp> = {
+  english: /^(?:what (?:do (?:you (?:all|both|guys)|we) think|are our options|should we do)|what(?:'s| is) everyone's advice|any ideas)(?=$|[\s,?:])/iu,
+  german: /^(?:was (?:meint ihr|denkt ihr|ratet ihr|haltet ihr davon|ist eure meinung|würdet ihr tun|für möglichkeiten haben wir|sollen wir tun)|wie seht ihr das|welche möglichkeiten haben wir|habt ihr (?:eine idee|ideen))(?=$|[\s,?:])/iu,
+  french: /^(?:qu['’]en pensez-vous|que pensez-vous|vous en pensez quoi|qu['’]est-ce que vous en pensez|que (?:devrions-nous|devons-nous|doit-on|devrait-on) faire|qu['’]est-ce qu['’]on fait|quelles sont nos options|(?:vous avez|avez-vous) (?:une idée|des idées))(?=$|[\s,?:])/iu,
+  spanish: /^(?:¿\s*)?(?:qué (?:pensáis|opináis|piensan|opinan|hacemos|deberíamos hacer|opciones tenemos)|alguna idea|tenéis (?:alguna idea|ideas))(?=$|[\s,?:])/iu,
+};
+
+// Asked of one named companion, these first-person questions request
+// advice. A second-person modal ("should you", "sollst du") is not covered.
+const NAMED_ADVICE: Record<string, RegExp> = {
+  english: /^(?:should (?:i|we)|what do you (?:think|suggest|recommend))(?=$|[\s,?:])/iu,
+  german: /^(?:soll ich|sollen wir|sollte ich|sollten wir|was (?:meinst|denkst|rätst|empfiehlst|hältst) du|wie siehst du das)(?=$|[\s,?:])/iu,
+  french: /^(?:dois-je|devrais-je|devons-nous|devrions-nous|(?:qu['’]en|que) penses-tu|tu en penses quoi|qu['’]est-ce que tu en penses|que me (?:conseilles|recommandes|suggères)-tu)(?=$|[\s,?:])/iu,
+  spanish: /^(?:¿\s*)?(?:debo|debería|deberíamos|debemos|qué (?:piensas|opinas|me recomiendas|sugieres|harías))(?=$|[\s,?:])/iu,
+};
+
+export function directQuestionTextRules(language: string) {
+  const pattern = Object.hasOwn(INFORMATION, language) ? INFORMATION[language] : undefined;
+  if (!pattern) return null;
+  return {
+    isPartyOpinion: (question: string) => Object.hasOwn(PARTY_OPINION, language) && PARTY_OPINION[language].test(question),
+    isNamedAdvice: (question: string) => Object.hasOwn(NAMED_ADVICE, language) && NAMED_ADVICE[language].test(question),
+    requestsAction: (question: string) => DEED_REQUEST.test(question) || ROLL_REQUEST.test(question) || MODAL_REQUEST.test(question),
+    isInformationQuestion: (content: string) => pattern.test(content) && !HYPOTHETICAL.test(content),
+  };
+}
+
+// A narrowly phrased lookup, not a keyword trigger. A story action that
+// happens to mention the quest log stays on the normal turn path.
+const QUEST_LOG_ALL = /^(?:(?:was steht (?:in (?:unserem|dem)|im) (?:questlog|quest-log|questtagebuch)|(?:zeig(?:e)? mir|öffne) (?:bitte )?das (?:questlog|quest-log|questtagebuch))|(?:what(?:'s| is) in (?:the|our) quest log|show me (?:the|our) quest log))\s*[?？]?$/iu;
+const QUEST_LOG_OPEN = /^(?:(?:was ist (?:noch (?:in (?:unserem|dem)|im)|(?:in (?:unserem|dem)|im)) (?:questlog|quest-log|questtagebuch)(?: noch)? offen|was ist (?:im|in unserem) (?:questlog|quest-log|questtagebuch) noch zu tun)|(?:what(?:'s| is) (?:still )?open in (?:the|our) quest log|what(?:'s| is) left in (?:the|our) quest log))\s*[?？]?$/iu;
+// In OOC a polite status question may mention what the players believe
+// already happened. Treat that preamble as a question, never as evidence
+// to tick a box or as something to send to a narrator.
+const OOC_QUEST_LOG_CONTEXT = /^kannst du mir zeigen,\s*was (?:nach [^.;!?？\r\n]{1,140} )?noch (?:im|in unserem) (?:questlog|quest-log|questtagebuch) offen ist\s*[?？]?$/iu;
+const QUEST_LOG_ADDRESS = /^@[gd]m(?=[\s,:])[, :\t]+/iu;
+// The same plain questions at a French or Spanish table, by the panel's own
+// names there (Journal de quêtes, Diario de misiones): the narrator misreads
+// the saved log in any language, so the stored answer serves them too.
+const FR_LOG = "(?:le |du )?journal (?:de|des) quêtes";
+const ES_LOG = "(?:el |del )?(?:diario|registro) de misiones";
+const QUEST_LOG_ALL_FR_ES = new RegExp(`^(?:¿\\s*)?(?:qu['’]est-ce qu['’]il y a dans ${FR_LOG}|que contient ${FR_LOG}|montre(?:-moi)? ${FR_LOG}|qu[eé] hay en ${ES_LOG}|mu[eé]strame ${ES_LOG}|ens[eé][ñn]ame ${ES_LOG})\\s*[?？]?$`, "iu");
+const QUEST_LOG_OPEN_FR_ES = new RegExp(`^(?:¿\\s*)?(?:qu['’]est-ce qui (?:reste|est encore) (?:ouvert|à faire) dans ${FR_LOG}|qu['’]est-ce qu['’]il reste (?:à faire )?dans ${FR_LOG}|qu[eé] (?:queda|sigue) (?:pendiente|abierto|por hacer) en ${ES_LOG})\\s*[?？]?$`, "iu");
+
+export function questLogReadScope(text: string, outOfCharacter: boolean): "all" | "open" | null {
+  const clean = unquoted(text.trim()).replace(QUEST_LOG_ADDRESS, "").trim();
+  if (/[\r\n]/u.test(clean)) return null;
+  if (QUEST_LOG_ALL.test(clean) || QUEST_LOG_ALL_FR_ES.test(clean)) return "all";
+  if (QUEST_LOG_OPEN.test(clean) || QUEST_LOG_OPEN_FR_ES.test(clean) || (outOfCharacter && OOC_QUEST_LOG_CONTEXT.test(clean))) return "open";
+  return null;
+}
+
+// Allow an unrelated in-world action before a distinct, read-only request.
+export function separateQuestLogTail(text: string): { action: string; scope: "all" } | null {
+  const match = /^([\s\S]*[.!?])\s+(?:danach prüfe ich im (?:questlog|quest-log|questtagebuch),\s*welchen teil des auftrags wir bereits erledigt haben|then I (?:check|look at) (?:the|our) quest log to see what we(?: have|['’]ve) completed)[.!?]?$/iu.exec(text.trim());
+  const action = match?.[1]?.trim();
+  return action ? { action, scope: "all" } : null;
+}
+
+// A defensive backstop, not a travel parser. The model still owns obstacles
+// and actual movement via move_party. Only cut an unambiguously asserted
+// arrival at an explicitly declared destination that is not on the map.
+// Unsupported phrasing is left alone rather than guessing a destination.
+// Every table language the menus have reads its own words: the narrator
+// skips move_party in any of them.
+const normalizePlace = (name: string) => name.normalize("NFC").toLocaleLowerCase().trim()
+  .replace(/^(?:the|den|dem|der|das|die|le|la|les|l['’]|el|los|las)\s*(?<=\s|['’])/u, "");
+const storyQuotes = /["„“”«»‹「『]/u;
+const deMove = /\b(?:ich|wir|und)\s+(?:geh(?:e|en)|lauf(?:e|en)|reit(?:e|en)|fahr(?:e|en)|reis(?:e|en)|folg(?:e|en))\s+(?:(?:jetzt|dann|gleich|weiter|zurück)\s+)*(?:(?:mit|der spur)\s+[^.!?]{1,70}?\s+)?(?:zu|zum|zur|nach|ins|in den|in die|in das)\s+([^;,!.?\n]+?)(?=\s+und\b|\s+aber\b|$|[;,!.?\n])/giu;
+const enMove = /\b(?:I|we)\s+(?:go|walk|ride|travel|head|return)\s+(?:(?:now|back|on)\s+)*(?:to|into)\s+([^;,!.?\n]+?)(?=\s+and\b|\s+but\b|$|[;,!.?\n])/giu;
+// French and Spanish: "Nous allons au port de Graufurt", "On retourne à
+// l'auberge"; "Vamos al puerto de Graufurt", "Regreso a la posada". A
+// Spanish verb carries its own person, so no pronoun is asked for.
+const frMove = /(?<![\p{L}])(?:je|nous|on)\s+(?:(?:nous|me)\s+)?(?:vais|allons|va|marche|marchons|retourne|retournons|rends|rendons|pars|partons|dirige|dirigeons|chevauche|chevauchons|voyage|voyageons)\s+(?:(?:maintenant|ensuite|alors|directement)\s+)*(?:avec\s+[^.!?]{1,70}?\s+)?(?:jusqu['’](?:au|à\s+la|à\s+l['’]|à)|vers\s+(?:le|la|les|l['’])?|à\s+la|à\s+l['’]|au|aux|à)\s*([^;,!.?\n]+?)(?=\s+et(?![\p{L}])|\s+mais(?![\p{L}])|$|[;,!.?\n])/giu;
+const esMove = /(?<![\p{L}])(?:voy|vamos|camino|caminamos|regreso|regresamos|vuelvo|volvemos|me\s+dirijo|nos\s+dirigimos|cabalgo|cabalgamos|viajo|viajamos|marcho|marchamos)\s+(?:(?:ahora|luego|entonces|directamente|de\s+vuelta)\s+)*(?:con\s+[^.!?]{1,70}?\s+)?(?:hacia\s+(?:el|la|los|las)?|hasta\s+(?:el|la|los|las)?|a\s+la|a\s+los|a\s+las|al|a)\s*([^;,!.?\n]+?)(?=\s+y(?![\p{L}])|\s+pero(?![\p{L}])|$|[;,!.?\n])/giu;
+const MOVE: Record<string, RegExp> = { german: deMove, english: enMove, french: frMove, spanish: esMove };
+const potential = /\b(?:wenn|falls|bevor|sobald|if|unless|before|once|might|would|not|never|nicht|nie)\b/iu;
+const frPotential = /(?<![\p{L}])(?:si|quand|lorsque|avant|dès|pourrait|pourriez|pas|jamais|ne)(?![\p{L}])|(?<![\p{L}])(?:n|s)['’]/iu;
+const esPotential = /(?<![\p{L}])(?:si|cuando|antes|podría|podríais|no|nunca|jamás)(?![\p{L}])/iu;
+const POTENTIAL: Record<string, RegExp> = { german: potential, english: potential, french: frPotential, spanish: esPotential };
+const deArrive = /\b(?:(?:ihr|wir|die gruppe|die drei)\s+erreich(?:t|en)|erreicht\s+ihr|(?:ihr|wir)\s+(?:kommt|kommen)\s*(?:[^.!?]{0,40}\s)?an\b|kommt\s+ihr\s*(?:[^.!?]{0,35}\s)?an\b)/iu;
+const enArrive = /\b(?:(?:you|the party|the group)\s+(?:reach(?:es)?|arrive(?:s)?(?:\s+at)?)|there\s+you\s+are)\b/iu;
+const frArrive = /(?<![\p{L}])(?:(?:vous|nous|le\s+groupe|les\s+trois)\s+(?:atteignez|atteignons|atteint|arrivez|arrivons|arrive|êtes\s+arrivés|sommes\s+arrivés)|vous\s+voilà|vous\s+y\s+voilà)(?![\p{L}])/iu;
+const esArrive = /(?<![\p{L}])(?:llegáis|llegas|llegan|llegamos|alcanzáis|alcanzas|alcanzan|alcanzamos|(?:el\s+grupo|los\s+tres)\s+(?:llega|alcanza))(?![\p{L}])/iu;
+const ARRIVE: Record<string, RegExp> = { german: deArrive, english: enArrive, french: frArrive, spanish: esArrive };
+const sentences = /[^.!?\n]+(?:[.!?]+|$)/gu;
+
+function explicitPlace(line: string, language: string) {
+  const blocked = POTENTIAL[language];
+  const matches = [...line.matchAll(MOVE[language])]
+    .filter((match) => {
+      // Only a first-person declarative clause, not a hypothetical/quote.
+      const offset = match.index ?? 0;
+      const prefix = line.slice(0, offset).split(/[.!?\n]/u).at(-1)?.trim() ?? "";
+      return !storyQuotes.test(prefix)
+        && !blocked.test(prefix)
+        && (!/^und\b/iu.test(match[0]) || /\b(?:ich|wir)\b/iu.test(prefix))
+        && line[(match.index ?? 0) + match[0].length] !== "?"
+        && !prefix.includes("¿")
+        && match[1].trim().split(/\s+/u).length <= 9;
+    })
+    .map((match) => normalizePlace(match[1]));
+  const unique = [...new Set(matches)];
+  return unique.length === 1 ? unique[0] : "";
+}
+
+function namesPlace(value: string, destination: string): boolean {
+  const name = ` ${normalizePlace(value).replace(/[,.!?;:]/gu, " ")} `;
+  return name.includes(` ${destination} `);
+}
+
+// `notice` is the table's line in its own language (the caller's tableT):
+// what the players read in place of the arrival.
+export function trimUnconfirmedArrival(
+  text: string,
+  playerLine: string,
+  actual: string | null,
+  language: string,
+  notice: string,
+): string {
+  if (!Object.hasOwn(MOVE, language)) return text;
+  const destination = explicitPlace(playerLine, language);
+  if (!destination || !actual || normalizePlace(actual) === destination) return text;
+
+  const arrival = ARRIVE[language];
+  const blocked = POTENTIAL[language];
+  let previousNamedRoute = false;
+  for (const found of text.matchAll(sentences)) {
+    const sentence = found[0];
+    const named = namesPlace(sentence, destination);
+    const asserted = sentence.match(arrival);
+    const generic = language === "german" && /\b(?:kommt|kommen)\b[^.!?]{0,40}\ban\b/iu.test(sentence);
+    // Warn only for direct assertions, never for speech or a conditional.
+    if (asserted && !storyQuotes.test(sentence) && !blocked.test(sentence)
+      && (named || (generic && previousNamedRoute))) {
+      // The sentences after a false arrival have no reliable vantage point.
+      // Keep any earlier part of the narration but do not file the false
+      // arrival or its dependent continuation in the shared history.
+      const before = text.slice(0, found.index).trimEnd();
+      return before ? `${before}\n\n${notice}` : notice;
+    }
+    previousNamedRoute = named && !storyQuotes.test(sentence) && !blocked.test(sentence);
+  }
+  return text;
+}
+
+// Cheap hint for a focused fact read in combat, not a finding of a hit. A
+// French or Spanish narrator writes the same unrecorded hit as any other.
+const COMBAT_RESULT: Record<string, RegExp> = {
+  german: /(?<![\p{L}])(?:trifft|traf|getroffen)(?![\p{L}])/iu,
+  english: /(?<![\p{L}])(?:hits?|strikes? home|finds? (?:its|the) mark)(?![\p{L}])/iu,
+  french: /(?<![\p{L}])(?:touche|touchent|touché|atteint|atteignent|frappe|frappent|transperce|entaille)(?![\p{L}])/iu,
+  spanish: /(?<![\p{L}])(?:golpea|golpean|alcanza|alcanzan|impacta|impactan|acierta|aciertan|atraviesa|hiere)(?![\p{L}])/iu,
+};
+
+export function soundsLikeCombatResult(text: string, language: string): boolean {
+  return Object.hasOwn(COMBAT_RESULT, language) && COMBAT_RESULT[language].test(text);
+}
+
+// Only an explicit refusal of a voluntary handoff. This does not resolve a
+// named item or prevent an unrelated loss imposed by an engine rule.
+export function refusesVoluntaryItemHandoff(words: string, reason: string, language: string): boolean {
+  if (language === "german") {
+    return /(?:^|[.!?;]\s*)ich (?:gebe|übergebe|händige) [^.!?;]{0,80}(?:nichts|nicht|keine?\p{L}*)(?:\s+ab|\s+aus)?(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:übergibt|übergeben|aushändigen|übergabe|abgabe|abgeben)(?![\p{L}])/iu.test(reason);
+  }
+  if (language === "english") {
+    return /(?:^|[.!?;]\s*)I (?:do not|don['’]t|will not|won['’]t) (?:hand|give|deliver) [^.!?;]+(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:hands? over|gives?|delivers?|handoff|handover)(?![\p{L}])/iu.test(reason);
+  }
+  // "Je ne donne rien", "Je ne lui remets pas la dague"; "No entrego nada",
+  // "No le doy la daga": the same refusal at a French or Spanish table.
+  if (language === "french") {
+    return /(?:^|[.!?;]\s*)je ne (?:\p{L}+ )?(?:donne|remets|cède|confie|livre)(?![\p{L}])[^.!?;]{0,80}(?:pas|rien|aucun\p{L}*)(?![\p{L}])[^.!?;]*(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:donne|donner|remet|remettre|remise|cède|céder|livre|livrer)(?![\p{L}])/iu.test(reason);
+  }
+  if (language === "spanish") {
+    return /(?:^|[.!?;]\s*)(?:yo )?no (?:\p{L}+ )?(?:doy|entrego|cedo|paso)(?![\p{L}])[^.!?;]*(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:da|dar|entrega|entregar|cede|ceder|pasa|pasar)(?![\p{L}])/iu.test(reason);
+  }
+  return false;
+}
+
+// A conservative fallback gate for sustained English prose at a German,
+// French or Spanish table. Do not flag English names, a few English words,
+// or short replies. Another table language has no list and is never flagged.
+const EN_NARRATION_SIGNALS = new Set("the you your they their she her he his with through from and toward have has looks says asks starts under into before after when about".split(" "));
+const TABLE_NARRATION_SIGNALS: Record<string, Set<string>> = {
+  german: new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" ")),
+  french: new Set("le la les un une des du et ou vous tu il elle ils elles est sont avec dans sur pour pas dit demande pendant ont mais".split(" ")),
+  spanish: new Set("el la los las un una unos unas y o vosotros tú él ella ellos ellas es son con en sobre para no dice pregunta mientras han pero".split(" ")),
+};
+
+export function mostlyEnglishNarration(text: string, language: string): boolean {
+  const own = Object.hasOwn(TABLE_NARRATION_SIGNALS, language) ? TABLE_NARRATION_SIGNALS[language] : null;
+  if (!own) return false;
+  const tokens = words(text).map((token) => textKey(token));
+  if (tokens.length < 24) return false;
+  const en = tokens.filter((token) => EN_NARRATION_SIGNALS.has(token)).length;
+  const table = tokens.filter((token) => own.has(token)).length;
+  return en >= 8 && en >= table * 4 + 2 && en >= tokens.length * 0.1;
 }

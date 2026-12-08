@@ -55,6 +55,12 @@ export function parseGrokModels(output: string): HarnessModel[] {
   return models;
 }
 
+// `grok --version` prints "grok 1.0.60 (01a8e1c591c0)": the version is the
+// first word that reads as one, not the last word, which is the build.
+export function grokVersion(output: string): string | undefined {
+  return /\d+\.\d+[\w.+-]*/.exec(output)?.[0] ?? (output.trim().split(/\s+/).pop() || undefined);
+}
+
 function textOf(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
@@ -217,6 +223,11 @@ export const grokAdapter: HarnessAdapter = {
   label: "Grok Build",
   binaryNames: ["grok"],
   installHint: "curl -fsSL https://x.ai/cli/install.sh | bash",
+  // xAI's npm package: the curl piped to bash is no use in PowerShell. Its
+  // postinstall script copies the program into ~/.grok/bin, and npm 12 runs
+  // it only when allowed by name: without the flag, 1.0.60 stayed in place
+  // under a package that said 1.0.104 (an older npm ignores the flag).
+  installHintWindows: "npm install -g --allow-scripts=@xai-official/grok @xai-official/grok",
   signInHint: "grok login",
   lockdown: "contained",
   paints: true,
@@ -232,7 +243,7 @@ export const grokAdapter: HarnessAdapter = {
     const models = parseGrokModels(listed.stdout);
     return {
       installed,
-      version: version.stdout.trim().split(/\s+/).pop(),
+      version: grokVersion(version.stdout),
       auth: signedOut
         ? { state: "signed-out" }
         : { state: models.length || /logged in/i.test(text) ? "ready" : "unknown", kind: env.XAI_API_KEY ? "api-key" : "subscription" },

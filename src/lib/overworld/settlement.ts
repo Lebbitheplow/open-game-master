@@ -26,6 +26,75 @@ export type Settlement = {
   hook: { title: string; body: string };
 };
 
+// The kinds of place where no settlement stands: underground, the dead's
+// ground, the wild, the water and the road. A place's kind is its scene (one
+// of the ambience beds, src/lib/ambience/catalog.ts sceneIds), which
+// move_party stores on it. The world simulation peoples a new place as a
+// settlement before the GM narrates it (src/lib/dm/turn.ts), and it read no
+// kind at all, so a goblin warren sent as a dungeon got six townsfolk and
+// two shops (audit 2026-12-06, E9).
+//
+// Every other kind may hold one and is peopled as before: the settlements
+// themselves (town, city, market, crowd) and the buildings a settlement has
+// (tavern, keep, temple, library, forge, arcane). So is a place sent with no
+// kind. Move a kind across by adding it here or taking it out;
+// scripts/test-scene-kind.mjs lists both sides and fails on a new kind until
+// it is put on one.
+export const UNSETTLED_SCENES: readonly string[] = [
+  // Underground.
+  "dungeon",
+  "cave",
+  "crypt",
+  "sewer",
+  "mine",
+  // Fallen or given to the dead.
+  "ruins",
+  "graveyard",
+  // The wild.
+  "forest",
+  "deep_forest",
+  "jungle",
+  "swamp",
+  "desert",
+  "mountain",
+  "tundra",
+  "plains",
+  // Water.
+  "river",
+  "waterfall",
+  "coast",
+  "ship",
+  "underwater",
+  // The party's own fire on the road.
+  "camp",
+];
+
+// The wild kinds where a village or a town may still stand, with the terrain
+// the settlement generator knows each by: a fishing village on the coast, a
+// mill town on the river. The server peoples none of them by itself (most
+// coasts are only a coast), and tells the GM the one call that does when
+// people live there (src/lib/dm/turn.ts). Underground, among the dead, at
+// sea or at the party's own fire nobody keeps a shop, so those say nothing.
+const VILLAGE_TERRAIN: Readonly<Record<string, SettlementTerrain>> = {
+  coast: "coast",
+  river: "river",
+  forest: "forest",
+  plains: "plains",
+  mountain: "mountains",
+  swamp: "swamp",
+  desert: "desert",
+};
+
+export function villageTerrainOf(scene: string | null | undefined): SettlementTerrain | null {
+  return (scene && VILLAGE_TERRAIN[scene]) || null;
+}
+
+// Whether a place of this kind may be peopled as a settlement. A place with
+// no kind may: nothing says it is not one.
+export function sceneHoldsSettlement(scene: string | null | undefined): boolean {
+  return !scene || !UNSETTLED_SCENES.includes(scene);
+}
+
 export function normalizeSettlementSize(raw: unknown): SettlementSize {
   return (SETTLEMENT_SIZES as readonly string[]).includes(String(raw)) ? (raw as SettlementSize) : "village";
 }

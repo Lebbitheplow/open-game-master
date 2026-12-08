@@ -343,7 +343,7 @@ await test("A grapple whose contest d20 is still with the player holds the turn;
 // The third door: a GM turn told while the card is open (another player
 // posted) whose narration hands the turn on, or the player's own words that
 // end it, moved the pointer after the narration with no look at the roll.
-await test("A narration that hands the turn on leaves it with the player while their attack roll is with them.", async () => {
+await test("An explicit end of turn leaves it with the player while their attack roll is with them.", async () => {
   const enemy = await stage(LUCKY);
   world.dice(3);
   await world.invoke("pc_attack", { characterId: hero.id, targetEnemyId: enemy.id });
@@ -351,7 +351,7 @@ await test("A narration that hands the turn on leaves it with the player while t
   const [pending] = open();
   assert.ok(pending?.thrown, "the miss waits on the choice");
   const told = createDmTurn(world.campaignId, []);
-  tools.resolveTurnFromNarration(told, hero.id);
+  tools.resolveTurnFromPlayerWords(told, hero.id);
   tools.advanceAfterTurn(getCampaignById(world.campaignId), told);
   assert.equal(kit.current().characterId, hero.id, "the turn waits for the card");
   assert.equal((await choose(pending.id, { keep: true })).status, 200);

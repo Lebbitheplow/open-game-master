@@ -4,6 +4,7 @@ import { Loader2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Wizard, type WizardStep } from "@/components/ui/Wizard";
 import { GoldTitle } from "@/components/ui/GoldTitle";
+import { forgetTtsVoices } from "@/lib/tts-voice-list";
 import { navigateTo } from "@/lib/navigation";
 import type { EnvDefaults, MaskedConfig } from "@/app/admin/AdminSettingsFields";
 import { draftFromConfig, draftStoryIsOpenAi, draftWithScan, picturesBlocker as picturesStepBlocker, type Draft } from "@/app/setup/draft";
@@ -17,6 +18,7 @@ import { YourAgentStep, type MadeConnection } from "@/app/setup/YourAgentStep";
 import { normalizeBaseUrl, storySourceForUrl } from "@/lib/setup/discovery-logic";
 import { fillsStep, suggestNarration, suggestPictures } from "@/lib/setup/suggest";
 import { useT } from "@/lib/locale";
+import { readWrite } from "@/lib/load-state";
 import {
   PAINTING_AGENTS,
   dictationPatch,
@@ -151,6 +153,8 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
       return false;
     }
     if (data?.config) setConfig(data.config as MaskedConfig);
+    // A step may have changed the speech backend, whose voices the pickers hold.
+    forgetTtsVoices();
     return true;
   }
 
@@ -272,12 +276,22 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
 
   async function finish() {
     setSaving(true);
-    await fetch("/api/admin/setup", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ state: "finished" }),
-    }).catch(() => null);
+    const outcome = await readWrite(
+      t,
+      fetch("/api/admin/setup", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ state: "finished" }),
+      }),
+      t("The setup was not marked as finished."),
+    );
     setSaving(false);
+    // Left unsaved, the server sends its admin back here at the next visit
+    // (audit F8): the wizard stays and says so, and Finish can be pressed again.
+    if (outcome.error !== null) {
+      setSaveError(outcome.error);
+      return;
+    }
     navigateTo("/?new=1");
   }
 

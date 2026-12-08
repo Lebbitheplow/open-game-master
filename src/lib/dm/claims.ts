@@ -7,11 +7,11 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
 import { getSheetById } from "@/lib/db/sheets";
+import { isConditionNamed } from "@/lib/srd/feature-names";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { arcTextTimeoutMs } from "@/lib/model-client";
-import { requestUtilityMessage } from "@/lib/dm/model";
+import { askReader } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { SRD_SKILLS } from "@/lib/srd";
 import spellManifest from "@/lib/srd/manifest/spells.json";
@@ -24,7 +24,8 @@ import {
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
 import { hasQuotedLine, type Speaker } from "@/lib/dm/speech";
-import { textKey } from "@/lib/language/text-logic";
+import { soundsLikeCombatResult, textKey, words } from "@/lib/language/text-logic";
+import { turnEndInWords } from "@/lib/dm/turn-end-words-logic";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { bondRefs, exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -41,6 +42,7 @@ import {
   type NarrationClaim,
   type PartRead,
   type ReaderGate,
+  type RitualReadingHint,
 } from "@/lib/dm/claims-logic";
 
 // The claims reader's rim: one utility-model call that reads a passage of
@@ -94,7 +96,17 @@ export function liveStateFor(campaignId: string): LiveState | null {
     ...(struck?.length ? { struck } : {}),
     // The party's fighters, so a blow the prose lands on one of them is
     // checked like a blow on an enemy (engine-boundary.ts unrolledBlowOn).
-    party: encounter.order.flatMap((entry) => (entry.kind === "pc" && entry.characterId ? [{ id: entry.characterId, name: entry.name }] : [])),
+    // With their hit points, so a drop the prose alone tells of one of them
+    // is ruled as an enemy's is (ruleClaims). A wild shape's hit points are
+    // the form's, not the sheet's: none are given for it.
+    party: encounter.order.flatMap((entry) => {
+      if (entry.kind !== "pc" || !entry.characterId) {
+        return [];
+      }
+      const sheet = getSheetById(entry.characterId);
+      const vitals = sheet && !sheet.wildShape ? { hp: sheet.currentHp, out: sheet.conditions.some((condition) => isConditionNamed(condition, "unconscious")) } : {};
+      return [{ id: entry.characterId, name: entry.name, ...vitals }];
+    }),
   };
 }
 
@@ -214,8 +226,15 @@ export async function readTurnEndInWords(
     return false;
   }
   const english = campaign.gameSettings.tableLanguage === "english";
+  // German, French and Spanish by their plain phrasings (turn-end-words-logic.ts),
+  // the reader for anything they leave open.
+  const decided = english ? null : turnEndInWords(text, campaign.gameSettings.tableLanguage);
+  if (decided !== null) {
+    return decided;
+  }
+  const walker = sheets.find((sheet) => sheet.id === characterId);
   if (english) {
-    if (englishEndsTurn(text)) {
+    if (englishEndsTurn(text, walker ? [walker.name, words(walker.name)[0] ?? ""] : [])) {
       return true;
     }
     if (englishKeepsTurn(text)) {
@@ -354,6 +373,7 @@ export async function readClaims(
     // The players' words this exchange, read for a bond beside the
     // narration (issue 641, src/lib/dm/story-moves.ts exchangeWords).
     words?: readonly ExchangeWords[];
+    ritual?: RitualReadingHint;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -415,6 +435,7 @@ export async function readClaims(
         input.text,
         input.heading,
         bonds?.words ?? "",
+        input.ritual,
       ),
     },
   ];
@@ -441,18 +462,12 @@ export async function readClaims(
     .digest("hex");
   let reply = rememberedReading(key);
   if (reply === null) {
-    const { message, error } = await requestUtilityMessage(campaign.settings, reading, {
-      meta: { task: "claims" },
-      timeoutMs: arcTextTimeoutMs(),
-      thinking: false,
-      temperature: 0,
-    });
-    if (error) {
+    reply = await askReader(campaign.settings, reading, { task: "claims" }, (text) => parseReaderReply(stripReasoningArtifacts(text)) !== null);
+    if (reply === null) {
       console.error(`[claims] ${input.label}: the reader call failed; the passage counts as claiming nothing`);
       input.onUnread?.();
       return [];
     }
-    reply = String(message?.content ?? "");
   }
   const raw = parseReaderReply(stripReasoningArtifacts(reply));
   // Only a reading that parsed is kept: an unreadable one is worth asking again.
@@ -516,7 +531,7 @@ export async function readReply(
   text: string,
   // attempts: the turn can still send the narrator back to roll a deed its
   // prose settled with no check (turn.ts, issue 1226).
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean },
+  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean; ritual?: RitualReadingHint },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
@@ -537,11 +552,26 @@ export async function readReply(
     outcomes,
     sheets,
     registering: state.registering,
+    ritual: state.ritual,
     onUnread: () => {
       unread = true;
     },
     ...(kinds.includes("bond") ? { words: exchangeWords(campaign.id, sheets, turn.createdAt) } : {}),
   });
+  // The wide read can miss an otherwise explicit hit in a busy exchange.
+  // Give the same reader a narrow second pass only for possible combat
+  // claimed hits with no recorded success and no hit/miss in the first pass.
+  if (state.inEncounter && kinds.includes("hit") && ![...outcomes.attacks.values()].some((attack) => attack.anyHit)
+      && !claims.some((claim) => claim.kind === "hit" || claim.kind === "miss")) {
+    const sentences = text.split(/(?<=[.!?])\s+/u);
+    const index = sentences.findIndex((sentence) => soundsLikeCombatResult(sentence, campaign.gameSettings.tableLanguage));
+    if (index >= 0) {
+      // Keep the preceding sentence so references like "it" still have a target.
+      const passage = sentences.slice(Math.max(0, index - 1), index + 1).join(" ");
+      const blow = await readClaims(campaign, { label: `turn ${turn.id}`, text: passage, kinds: ["hit", "miss"], outcomes, sheets });
+      claims.push(...blow);
+    }
+  }
   return { kinds, claims, outcomes, ...(unread ? { unread: true } : {}) };
 }
 

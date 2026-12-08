@@ -520,6 +520,13 @@ export function getCampaignForUser(campaignId: string, userId: string): Campaign
   return campaign;
 }
 
+// Every table in play, whatever its kind: what a starting server walks to put
+// right what the last process held in memory (src/lib/dm/restart-recovery.ts).
+export function listActiveCampaignIds(): string[] {
+  const rows = getDatabase().prepare(`SELECT id FROM campaigns WHERE status = 'active'`).all() as Array<{ id: string }>;
+  return rows.map((row) => row.id);
+}
+
 export function getCampaignById(campaignId: string): Campaign | null {
   const row = getDatabase()
     .prepare(`${CAMPAIGN_SELECT} WHERE c.id = ?`)

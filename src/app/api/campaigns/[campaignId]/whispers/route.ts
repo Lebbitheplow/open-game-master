@@ -9,7 +9,8 @@ import {
   listInboxWhispers,
   listWhispersForUser,
 } from "@/lib/db/dm-whispers";
-import { getSheetForUser, ownLivingSheet } from "@/lib/db/sheets";
+import { getSheetById, getSheetForUser, ownLivingSheet } from "@/lib/db/sheets";
+import { borrows } from "@/lib/lent-character-logic";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { publishEphemeral } from "@/lib/events";
 
@@ -76,7 +77,11 @@ export async function POST(
   }
 
   const named = parsed.data.characterId;
-  const sheet = named ? ownLivingSheet(campaignId, user.id, named) : getSheetForUser(campaignId, user.id);
+  // A hero this player stands in for whispers as their own does: the GM's
+  // answer comes back to whoever plays them (src/lib/dm/whispers.ts).
+  const lent = named ? getSheetById(named) : null;
+  const borrowed = lent && lent.campaignId === campaignId && borrows(lent, user.id) && lent.deathSaves?.dead !== true ? lent : null;
+  const sheet = named ? (ownLivingSheet(campaignId, user.id, named) ?? borrowed) : getSheetForUser(campaignId, user.id);
   if (named && !sheet) {
     return Response.json({ error: "That is not one of your characters at this table." }, { status: 404 });
   }

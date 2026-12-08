@@ -13,6 +13,7 @@
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { DirectCall, MessageIntent } from "@/lib/dm/intent-logic";
+import { declaringWords } from "@/lib/dm/player-word-logic";
 
 // A line the caster's player posted this turn, with the card it came on.
 export type PlayerLine = { content: string; intent?: MessageIntent | null };
@@ -21,9 +22,42 @@ export type PlayerLine = { content: string; intent?: MessageIntent | null };
 export type CastCreature = { id: string; name: string; kind: "enemy" | "ally" | "self" };
 
 // Whether the caster's player asked for the spell this turn: a card with
-// it, or their own words naming it.
-export function castDeclared(spell: string, lines: readonly PlayerLine[]): boolean {
-  return lines.some((line) => (line.intent?.spell ? textKey(line.intent.spell) === textKey(spell) : false) || containsPhrase(line.content, spell));
+// it, or their own words naming it in a line that does more than ask about
+// it, and not to turn it down (player-word-logic.ts declaringWords: "Would
+// Detect Magic show anything in here?" and "I don't want to waste Detect
+// Magic here" ask for no cast). `english`: whether the table plays in
+// English, as the other readers of a player's words take it.
+export function castDeclared(spell: string, lines: readonly PlayerLine[], english = true): boolean {
+  return lines.some((line) => (line.intent?.spell ? textKey(line.intent.spell) === textKey(spell) : false) || containsPhrase(declaringWords([line.content], english), spell));
+}
+
+// Only a single, addressed imperative gives the guard enough information
+// to recover an AI companion ritual. Questions, conditional requests, a
+// quoted command reported to someone else, and multiple orders stay with
+// the GM. Allow a short assurance about the time before the command. Each
+// language takes its everyday imperatives: "wirk" and "zaubere" beside
+// "wirke", the "vous" of a French table ("lancez", "comme rituel"), and
+// Spanish "lance" and "como un ritual", which read as no order before.
+const RITUAL_ORDER = [
+  /^(?:please )?cast (.+?) (?:now )?as (?:a )?ritual(?: now)?(?: please)?$/,
+  /^(?:bitte )?(?:wirke?|zaubere?) (.+?) (?:jetzt )?als ritual(?: jetzt)?(?: bitte)?$/,
+  /^(?:s il (?:te|vous) plaît )?lancez? (.+?) (?:maintenant )?(?:en|comme) rituel(?: maintenant)?(?: s il (?:te|vous) plaît)?$/,
+  /^(?:por favor )?lan[cz][ae] (.+?) (?:ahora )?como (?:un )?ritual(?: ahora)?(?: por favor)?$/,
+];
+const TIME_ASSURANCE = /^(?:(?:here )?we have (?:enough|plenty of) time|(?:hier )?wir haben genug zeit|nous avons assez de temps|tenemos tiempo suficiente)$/;
+const QUOTED = /^["'“”‘’„‚«»‹›]+|["'“”‘’„‚«»‹›]+$/gu;
+
+export function companionRitualRequest(line: string, caster: string, spellNames: readonly string[]): boolean {
+  const spoken = line.trim().replace(QUOTED, "").trim();
+  if (/[?？\r\n]/u.test(spoken)) return false;
+  const addressed = /^([^,:.!]+)[,:]\s*(.+)$/u.exec(spoken);
+  if (!addressed || !textKey(caster) || textKey(addressed[1]) !== textKey(caster)) return false;
+  const clauses = addressed[2].split(/[.!]/u).map(textKey).filter(Boolean);
+  if (clauses.length !== 1 && !(clauses.length === 2 && TIME_ASSURANCE.test(clauses[0]))) return false;
+  return RITUAL_ORDER.some((form) => {
+    const order = form.exec(clauses[clauses.length - 1]);
+    return order && spellNames.some((name) => order[1] === textKey(name));
+  });
 }
 
 // Whether a card the player played this turn carries the spell: the card

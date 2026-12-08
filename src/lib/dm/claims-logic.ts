@@ -11,11 +11,12 @@ import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import type { Speaker } from "./speech.ts";
 import { QUOTE, quotedText, speakerMatchers } from "./speech-prose.ts";
-import { textKey, words } from "../language/text-logic.ts";
+import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
 import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-moves-logic.ts";
 import { ARC_MARKER } from "./tool-text.ts";
+import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
 export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
 
@@ -206,7 +207,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
 // turned-down attack ("No more attacks, I'm done.") they were asked again
 // instead of ending it (issue 761).
 const ENGLISH_ENDS_TURN =
-  /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat['’]?s all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
+  /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat(?:['’]?s| is) all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
 
 // Words before the phrase, in its own clause, that say the turn is not ending
 // now: "Don't end my turn yet" and "I'll tell you when I end my turn" ended it
@@ -214,8 +215,20 @@ const ENGLISH_ENDS_TURN =
 // asks. A miss costs the same reader's reading as above.
 const ENGLISH_NOT_YET = /\b(?:don['’]?t|do not|doesn['’]?t|does not|not|never|won['’]?t|will not|can['’]?t|cannot|before|when|whenever|until|till|once|if|unless|without|hold off|wait to)\b/i;
 
-export function englishEndsTurn(text: string): boolean {
-  return [...text.matchAll(ENGLISH_ENDS_TURN)].some((match) => {
+// A player who speaks of their character ("Vyrrath is done.", "Poppy is
+// finished for this turn.") ends it as "I'm done" does, as a sentence of its
+// own: the turn of a character a player plays ends only on their word (PR
+// 1292), and the suites' own players said it so.
+function namedDone(names: readonly string[]): RegExp | null {
+  const named = names.map((name) => name.trim()).filter(Boolean);
+  return named.length
+    ? new RegExp(`${namesPattern(named, "u").source} is (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\\s*(?:[.!;\\n]|$))`, "giu")
+    : null;
+}
+
+export function englishEndsTurn(text: string, names: readonly string[] = []): boolean {
+  const named = namedDone(names);
+  return [...text.matchAll(ENGLISH_ENDS_TURN), ...(named ? text.matchAll(named) : [])].some((match) => {
     const before = text.slice(0, match.index);
     const clause = before.slice(Math.max(...[".", "!", "?", ";", ",", "\n"].map((mark) => before.lastIndexOf(mark))) + 1);
     const asks = /^[^.!;\n]*\?/.test(text.slice(match.index + match[0].length));
@@ -258,10 +271,23 @@ export function englishKeepsTurn(text: string): boolean {
 // turn coming to them. Words in another language stay the reader's.
 const OWN_TURN_ENDS = /\b(?:end(?:s|ed|ing)?|over|done|finish(?:ed|es)?|pass(?:es|ed)?|spent|up next)\b/i;
 
+// The name is read at a word's edge by Unicode, in either form and with
+// either apostrophe (text-logic.ts namesPattern): between two \b, which take
+// "É", "Å" or "ñ" for a gap, "It's Émile's turn" was no such line and handed
+// Émile's turn on. "Goes first" and "acts first" are "go first" and "act
+// first" said of the character by name (audit 2026-12-06, C11).
+const EDGE = { before: `(?<![${WORD_CHAR}])`, after: `(?![${WORD_CHAR}])` };
+
 export function englishOwnTurn(quote: string, name: string): boolean {
-  const who = name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const named = who ? `|${who}(?:['’]s)?` : "";
-  const own = new RegExp(`\\b(?:your${who ? `|${who}['’]s` : ""})\\s+(?:\\w+\\s+)?turn\\b|\\b(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up\\b|\\b(?:you${named})\\s+(?:go|act)\\s+first\\b`, "i");
+  const who = name.trim() ? namesPattern([name.trim()], "u").source : "";
+  const own = new RegExp(
+    [
+      `${EDGE.before}(?:your${who ? `|${who}['’]s` : ""})\\s+(?:[${WORD_CHAR}]+\\s+)?turn${EDGE.after}`,
+      `${EDGE.before}(?:you['’]re|you are${who ? `|${who} is` : ""})\\s+up${EDGE.after}`,
+      `${EDGE.before}(?:you${who ? `|${who}(?:['’]s)?` : ""})\\s+(?:go(?:es)?|acts?)\\s+first${EDGE.after}`,
+    ].join("|"),
+    "iu",
+  );
   const clauses = quote.split(/[.!?;\n]+/).filter((clause) => own.test(clause));
   return clauses.length > 0 && clauses.every((clause) => !OWN_TURN_ENDS.test(clause));
 }
@@ -358,12 +384,15 @@ export type ReaderRefs = {
 // readTurnEndInWords), under their own heading. A read that asks a bond
 // carries the players' words this exchange ahead of the narration (words):
 // the flirt or the ask is usually theirs, and the answer the narration's.
+export type RitualReadingHint = { casterId: string; spell: string };
+
 export function renderReaderInput(
   kinds: readonly ClaimKind[],
   refs: ReaderRefs,
   text: string,
   heading: "Narration" | "Player's words" = "Narration",
   words = "",
+  ritual?: RitualReadingHint,
 ): string {
   const creatures = refs.creatures.map((entry) => `"${entry.ref}" for ${entry.display}`).join(", ") || "(none)";
   const party = refs.party.map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)";
@@ -377,7 +406,10 @@ export function renderReaderInput(
   const bond = kinds.includes("bond");
   const people = bond ? `\nPeople refs: ${(refs.people ?? []).map((entry) => `"${entry.ref}" for ${entry.name}`).join(", ") || "(none)"}` : "";
   const said = bond && words.trim() ? `Player's words:\n<<<\n${words}\n>>>\n\n` : "";
-  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
+  const ritualHint = ritual && kinds.includes("cast")
+    ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
+    : "";
+  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${ritualHint}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
 }
 
 // The reply, read once at the boundary: a claim that is not shaped as its
@@ -540,8 +572,15 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         break;
       case "dies":
       case "downed":
+        // One of the party dropped in the telling is filed under their
+        // creature key, as a blow on them is: the claim was thrown away, so
+        // "Mira crumples, unconscious" stood with Mira at 30 of 30 hit
+        // points (audit of 2026-12-06, A12; engine-boundary.ts ruleClaims
+        // rules it against the sheet).
         if (context.creatureRefs.has(claim.target)) {
           kept.push(claim);
+        } else if (context.partyKeys?.has(claim.target)) {
+          kept.push({ ...claim, target: context.partyKeys.get(claim.target) as string });
         }
         break;
       case "amount":
@@ -641,46 +680,17 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // cutting «Tienila tu.» or “Keep it.” no longer leaves a lone » or ” on the
 // page, and cutting the sentence after a quote no longer takes its closing
 // mark with it. A cut sentence that opens or closes a speech whose other
-// sentences stay leaves its mark behind for them.
+// sentences stay leaves its mark behind for them (quote-logic.ts
+// speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
 const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:"|[ \t\u00a0\u202f]?[”»])?/g;
-
-// +1 when the sentence opens a speech it does not close, -1 when it closes
-// one an earlier sentence opened, 0 otherwise. A straight quote cannot say
-// which it is, so an odd one at the sentence's end closes and any other opens.
-function speechBalance(sentence: string): number {
-  const curly = count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
-  if (curly) {
-    return Math.sign(curly);
-  }
-  if (count(sentence, /"/g) % 2) {
-    return /"\s*$/.test(sentence) ? -1 : 1;
-  }
-  return 0;
-}
-
-// What a cut sentence leaves of the speech marks it held: the opening mark
-// (with the sentence's leading space and a French no-break space after it)
-// or the closing one (with the no-break space before it).
-function speechMarkLeft(sentence: string): { open?: string; close?: string } {
-  const balance = speechBalance(sentence);
-  if (balance > 0) {
-    const mark = /([«“"])([\u00a0\u202f]?)/.exec(sentence);
-    return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
-  }
-  if (balance < 0) {
-    const mark = /([\u00a0\u202f]?)([»”"])[^»”"]*$/.exec(sentence);
-    return mark ? { close: `${mark[1]}${mark[2]}` } : {};
-  }
-  return {};
-}
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {
     return text;
   }
   // Where each cut sentence starts, where it ends, and the speech mark it
-  // leaves for the sentences of its speech that stay.
-  const removals = new Map<number, { end: number; open?: string; close?: string }>();
+  // leaves for the sentences of its speech that stay (quote-logic.ts).
+  const removals = new Map<number, SentenceCut>();
   const sentences = [...text.matchAll(CUT_SENTENCE)];
   const cut = (quote: string) => {
     const sentence = sentences.find((match) => squash(match[0]).includes(quote));
@@ -711,38 +721,7 @@ export function withoutSentences(text: string, quotes: readonly string[]): strin
       }
     }
   }
-  let cleaned = "";
-  let cursor = 0;
-  // Where a kept opening mark starts in `cleaned`, while nothing but space
-  // has followed it: a closing mark left next to it means the whole speech
-  // went, and both marks go.
-  let openAt = -1;
-  for (const [start, removal] of [...removals].sort((a, b) => a[0] - b[0])) {
-    let kept = text.slice(cursor, start);
-    if (openAt >= 0) {
-      kept = kept.replace(/^[ \t]+/, "");
-    }
-    cleaned += kept;
-    if (kept.trim()) {
-      openAt = -1;
-    }
-    if (removal.close !== undefined) {
-      if (openAt >= 0) {
-        cleaned = cleaned.slice(0, openAt);
-        openAt = -1;
-      } else {
-        cleaned += removal.close;
-      }
-    }
-    if (removal.open !== undefined) {
-      openAt = cleaned.length;
-      cleaned += removal.open;
-    }
-    cursor = removal.end;
-  }
-  const rest = text.slice(cursor);
-  cleaned += openAt >= 0 ? rest.replace(/^[ \t]+/, "") : rest;
-  return cleaned
+  return withoutCutSentences(text, removals)
     .replace(/(^|\s)\*\*(\s|$)/g, "$1$2")
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")

@@ -13,7 +13,15 @@
 //     still rolls, after another one;
 //   - what the turn made is read from its calls: a request_roll, a roll
 //     that waited on its player and landed, each character a group_check
-//     rolled, and never a refused call.
+//     rolled, and never a refused call;
+//   - and from the rolls the turn recorded, so a roll made inside any other
+//     tool counts (audit 2026-12-06, E1): social_check's Persuasion and the
+//     save set_condition rolls were each told, read as an ask, and rolled a
+//     second time, the character left poisoned beside a card of a save made.
+//   - a result the prompt lists among the recent rolls, told again by the
+//     next turn's reply, is no ask either (E2): last turn's Insight 5, told
+//     as "With a 5 on her Insight check", rolled Insight again. Only the told
+//     total counts for those: a fresh attempt asked in words still rolls.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -23,7 +31,7 @@ import { TRAINED } from "./lib/enforce-combat.mjs";
 const { test, finish } = suite("test-enforce-told-roll");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
-const { madeRollsLine, rollAsksFromClaims, rollsMade } = await import("../src/lib/dm/rolls.ts");
+const { madeRollsLine, rollAsksFromClaims, rollsMade, rollsRecorded } = await import("../src/lib/dm/rolls.ts");
 
 // Wisdom 10 and no skill: the Insight total is the die's face.
 const kaia = world.addHero({ name: "Kaia", class: "fighter", level: 1, abilities: { wis: 10 }, proficiencies: TRAINED });
@@ -89,6 +97,70 @@ await test("A roll marker written beside the telling of a roll the turn made sen
   assert.ok(sent.endsWith("The rolls this turn already made stand and are never rolled again: Kaia's Insight check (5)."), `the roll the turn made was not named: ${sent}`);
 });
 
+await test("A Persuasion check rolled inside social_check, then told: the telling is read as a Persuasion ask and rolls nothing more.", async () => {
+  const told = "Kaia's Charisma (Persuasion) check comes up 7: the captain shakes his head.";
+  model.script([
+    reply({ calls: [call("set_npc", { name: "Captain Vane", attitude: "indifferent" })] }),
+    reply({ calls: [call("social_check", { characterId: kaia.id, npc: "Captain Vane", approach: "persuade", reason: "letting them through the gate" })] }),
+    reply({ text: `Kaia makes her case at the gate. ${told}` }),
+    reply({ text: "The captain waves the next cart forward." }),
+  ]);
+  model.claims([[ask({ check: "skill", skill: "persuasion", quote: told })]]);
+  const before = rolled();
+  world.dice(7, 15);
+  const dm = await model.turn(world, "I try to talk the captain into letting us through.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.equal(rolled() - before, 1, "the Persuasion check social_check rolled was rolled again from its telling");
+  assert.equal(model.served(), 3, "the turn asked the model again after the telling");
+  assert.ok(dm?.content.includes("comes up 7"), `the telling of the result was dropped: ${dm?.content}`);
+});
+
+await test("A save rolled inside set_condition, then told: the telling is read as a Constitution save ask and rolls nothing more, so the card and the sheet agree.", async () => {
+  const told = "Kaia's Constitution saving throw comes up 6, and the venom takes hold.";
+  model.script([
+    reply({ calls: [call("set_condition", { characterId: kaia.id, condition: "poisoned", saveAbility: "con", saveDc: 12, reason: "the needle trap's venom" })] }),
+    reply({ text: `The needle bites her thumb. ${told}` }),
+    reply({ text: "Her hand goes numb." }),
+  ]);
+  model.claims([[ask({ check: "save", ability: "con", quote: told })]]);
+  const before = rolled();
+  world.dice(6, 16);
+  const dm = await model.turn(world, "I open the little chest.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.equal(rolled() - before, 1, "the save set_condition rolled was rolled again from its telling");
+  assert.equal(model.served(), 2);
+  assert.ok(world.sheet(kaia.id).conditions.some((entry) => /poisoned/i.test(typeof entry === "string" ? entry : entry.name)), "the failed save left no condition");
+  assert.ok(dm?.content.includes("comes up 6"), `the telling of the result was dropped: ${dm?.content}`);
+  world.patch(kaia.id, { conditions: [] });
+});
+
+await test("Last turn's Insight check, told again in this turn's first reply, is not rolled again; the same check asked afresh in words the turn after still rolls.", async () => {
+  model.script([reply({ calls: [insight()] }), reply({ text: "Kaia studies the captain as he speaks, and his face gives nothing away." })]);
+  model.claims([[]]);
+  world.dice(5);
+  await model.turn(world, "I try to read his motive.", kaia.id, kaia.userId);
+  world.clearDice();
+  const told = "With a 5 on her Insight check, Kaia still cannot tell whether he lies.";
+  model.script([reply({ text: `${told} The captain turns back to his ledger.` }), reply({ text: "The captain says no more." })]);
+  model.claims([[ask({ check: "skill", skill: "insight", quote: told })]]);
+  const before = rolled();
+  world.dice(14);
+  const dm = await model.turn(world, "I wait and watch him a moment longer.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.equal(rolled() - before, 0, "last turn's roll, told again, was rolled again");
+  assert.equal(model.served(), 1, "the turn asked the model again after the telling");
+  assert.ok(dm?.content.includes("With a 5 on her Insight check"), `the telling was dropped: ${dm?.content}`);
+  // A fresh attempt, asked in words: the recent roll is no reason to hold it.
+  const asked = "Kaia, make another Insight check, DC 12.";
+  model.script([reply({ text: `The captain glances up from the ledger. ${asked}` }), reply({ text: "This time she catches the flicker in his eye." })]);
+  model.claims([[ask({ check: "skill", skill: "insight", dc: 12, quote: asked })]]);
+  const again = rolled();
+  world.dice(16);
+  await model.turn(world, "I press him about the missing page.", kaia.id, kaia.userId);
+  world.clearDice();
+  assert.equal(rolled() - again, 1, "a fresh Insight check asked in words was not rolled");
+});
+
 // ---- what the turn made ----
 
 const sheets = [kaia, brom];
@@ -124,6 +196,30 @@ await test("What the turn made: a request_roll by id or name, a roll that waited
   ]);
 });
 
+await test("What the turn recorded: each d20 roll a party character made, whatever tool rolled it, by its skill or its ability; never an attack, a damage roll, or a roll that is nobody's of the party.", () => {
+  const row = (fields) => ({ characterId: kaia.id, detail: "", parts: null, ...fields });
+  const made = rollsRecorded(
+    [
+      row({ kind: "skill_check", total: 7, parts: { used: { kind: "skill", key: "persuasion", name: "Persuasion" } } }),
+      row({ kind: "saving_throw", total: 6, parts: { used: { kind: "ability", key: "con", name: "Constitution" } } }),
+      row({ kind: "ability_check", total: 11, characterId: brom.id, parts: { used: { kind: "ability", key: "str", name: "Strength" } } }),
+      row({ kind: "initiative", total: 14 }),
+      row({ kind: "attack", total: 19 }),
+      row({ kind: "damage", total: 8 }),
+      // A foe's contest roll is nobody's of the party, and neither is a stranger's.
+      row({ kind: "skill_check", total: 15, characterId: null, parts: { used: { kind: "skill", key: "athletics", name: "Athletics" } } }),
+      row({ kind: "skill_check", total: 3, characterId: "someone-else", parts: { used: { kind: "skill", key: "stealth", name: "Stealth" } } }),
+    ],
+    sheets,
+  );
+  assert.deepEqual(made, [
+    { characterId: kaia.id, kind: "skill_check", skill: "persuasion", ability: null, total: 7 },
+    { characterId: kaia.id, kind: "saving_throw", skill: null, ability: "con", total: 6 },
+    { characterId: brom.id, kind: "ability_check", skill: null, ability: "str", total: 11 },
+    { characterId: kaia.id, kind: "initiative", skill: null, ability: null, total: 14 },
+  ]);
+});
+
 await test("An ask repeats a roll made: the same kind with the same skill or ability, or a bare check of the ability the skill check used; a different roll, or the same for someone else, does not.", () => {
   const made = [{ characterId: kaia.id, kind: "skill_check", skill: "insight", ability: null, total: 5 }];
   const text = "Kaia, roll it. Brom, roll it.";
@@ -148,6 +244,20 @@ await test("Words that hold the character's total tell their roll, whatever the 
   // Brom's own number is his: Kaia's 13 says nothing of it.
   const bromTold = rollAsksFromClaims("Brom rolls 13.", [ask({ character: brom.id, check: "skill", skill: "insight", quote: "Brom rolls 13." })], sheets, made);
   assert.equal(bromTold.calls.length, 1);
+});
+
+await test("A recent roll's total in the words tells that roll, whatever the reader made of them; the same roll asked with no total, or with the total only as its DC, is a fresh ask.", () => {
+  const recent = [{ characterId: kaia.id, kind: "skill_check", skill: "insight", ability: null, total: 5 }];
+  const told = "With a 5 on her Insight check, Kaia still cannot tell whether he lies.";
+  assert.deepEqual(rollAsksFromClaims(told, [ask({ check: "skill", skill: "insight", quote: told })], sheets, [], recent), { text: told, calls: [] });
+  assert.deepEqual(rollAsksFromClaims(told, [ask({ check: "save", ability: "wis", quote: told })], sheets, [], recent), { text: told, calls: [] });
+  const fresh = "Kaia, make an Insight check.";
+  assert.equal(rollAsksFromClaims(fresh, [ask({ check: "skill", skill: "insight", quote: fresh })], sheets, [], recent).calls.length, 1, "the same-roll rule is this turn's only");
+  const dc = "Kaia, make a DC 5 Insight check.";
+  assert.equal(rollAsksFromClaims(dc, [ask({ check: "skill", skill: "insight", dc: 5, quote: dc })], sheets, [], recent).calls.length, 1);
+  // Kaia's recent 5 says nothing of Brom's roll.
+  const brom5 = "Brom rolls a 5.";
+  assert.equal(rollAsksFromClaims(brom5, [ask({ character: brom.id, check: "skill", skill: "insight", quote: brom5 })], sheets, [], recent).calls.length, 1);
 });
 
 await test("The rolls named for the model: the character, the skill, the save's ability or the bare check's, and the total once it is in.", () => {

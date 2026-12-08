@@ -177,6 +177,30 @@ function table(title, lines) {
   console.log("ok: an empty reply at the output cap is logged with the prompt size");
 }
 
+// A saved completion must reach the narrator on the same request as stale
+// dialogue. A scripted backend checks the request, not the model's judgment.
+{
+  mode = "narrate";
+  const { insertQuest } = await import("../src/lib/db/quests.ts");
+  const campaign = table("Quest status", 0);
+  insertQuest({ campaignId: campaign.id, title: "Die vermisste Botenrolle", status: "done" });
+  insertQuest({ campaignId: campaign.id, title: "Secret completed errand", status: "done", visibility: "dm" });
+  insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: "dm", userId: null, characterId: null, content: "Die Wache behauptet: Die vermisste Botenrolle ist noch offen." });
+  insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: "player", userId: lead.id, characterId: null, content: "Ist die vermisste Botenrolle erledigt?" });
+  const first = requests.length;
+  await startDmTurn(campaign.id);
+  assert.equal(getDmTurn(getLatestDmTurnId(campaign.id)).status, "done");
+  const turnRequest = requests.slice(first).find((request) =>
+    request.messages.some((message) => message.role === "assistant" && String(message.content).includes("noch offen")),
+  );
+  assert.ok(turnRequest, "the narrator saw the earlier contradictory dialogue");
+  const context = turnRequest.messages.map(({ content }) => String(content)).join("\n");
+  assert.match(context, /Quest book status \(authoritative over earlier narration and NPC dialogue/);
+  assert.match(context, /Die vermisste Botenrolle: completed/);
+  assert.doesNotMatch(context, /Secret completed errand/);
+  console.log("ok: authoritative visible quest status accompanies contradictory dialogue");
+}
+
 server.close();
 // ---- 3. an agent program is charged for the catalogue it is handed -------------
 {

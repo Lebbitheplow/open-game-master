@@ -1,8 +1,9 @@
+import { playerIdOf } from "@/lib/lent-character-logic";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { insertWhisper, type WhisperRecipient } from "@/lib/db/dm-whispers";
 import { publishEphemeral } from "@/lib/events";
-import { resolveSheetRef } from "@/lib/dm/rolls";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { WHISPER_MAX_CHARS } from "@/lib/dm/whisper-limits";
@@ -33,6 +34,16 @@ export function deliverWhisper(
 ) {
   insertWhisper(campaignId, turnId, recipients, message);
   publishEphemeral(campaignId, "whisper_activity", {});
+}
+
+// Who reads a whisper meant for a character: whoever plays them now, as a
+// note passed across a table goes to the hand holding the sheet. A hero lent
+// to another player (lent-character-logic.ts) was whispered to its absent
+// owner alone, so the one playing them never learned what the hero alone
+// noticed (audit of 2026-12-06, F10). The hero's own player gets it as well:
+// it is their character's knowledge, and it waits for them unread.
+export function whisperReaders(sheet: Pick<CharacterSheet, "userId" | "playedBy" | "isCompanion">): string[] {
+  return [...new Set([playerIdOf(sheet), sheet.userId])];
 }
 
 // characterIds tolerates a comma-joined string and a singular characterId:
@@ -74,20 +85,19 @@ export function handleSendWhisper(
     }
   }
   if (!resolved.size) {
-    return { error: "No valid characterIds; use exact characterIds from GAME STATE.", retry: true };
+    // With the party, by name and id (audit 2026-12-06, A4): "from GAME
+    // STATE" named nobody to send it to.
+    return unknownSheetRef("characterIds", refs.join(", "), sheets);
   }
-  const recipients: WhisperRecipient[] = [...resolved.values()].map((sheet) => ({
-    userId: sheet.userId,
-    characterId: sheet.id,
-    characterName: sheet.name,
-  }));
+  const heroes = [...resolved.values()];
+  const recipients: WhisperRecipient[] = heroes.flatMap((sheet) => whisperReaders(sheet).map((userId) => ({ userId, characterId: sheet.id, characterName: sheet.name })));
   deliverWhisper(campaign.id, turnId, recipients, args.message);
   return {
     ok: true,
-    whisperedTo: recipients.map((recipient) => recipient.characterName),
+    whisperedTo: heroes.map((sheet) => sheet.name),
     // Character ids that got this whisper, so the turn can tell which pending
     // player messages were actually answered.
-    whisperedCharacterIds: recipients.map((recipient) => recipient.characterId),
+    whisperedCharacterIds: heroes.map((sheet) => sheet.id),
     note: "Delivered privately. Continue the shared scene without revealing it.",
   };
 }

@@ -88,13 +88,20 @@ gh release edit v0.29.4 --prerelease=false --latest
 gh release edit v0.20.3 --prerelease=false --latest --repo Lebbitheplow/open-game-master-client
 ```
 
-On Google Play, upload that client release's `.aab` to production (or promote it
-there from a testing track). The rest follows on its own:
+The rest follows on its own:
 
 - Docker tags the beta's existing image `:latest`, `:stable` and `:0.29`, with no
   rebuild ([docker-publish.yml](../.github/workflows/docker-publish.yml));
 - the `stable` branch moves to the tag
   ([stable-branch.yml](../.github/workflows/stable-branch.yml));
+- the Microsoft Store is sent that client release's package as the app's next
+  submission, which its certification then takes hours to days over
+  (`store-submit.yml` in the client repository);
+- Google Play is sent that client release's `.aab` on its production track, for
+  review (`play-submit.yml` in the client repository); where Play holds the change
+  for "Send for review" in Play Console, the run's log says so;
+- the snap moves to its stable channel (`snap-promote.yml` in the client
+  repository);
 - every server About dialog and desktop app on the stable channel now offers it.
 
 The next nightly bumps the minor.
