@@ -174,6 +174,11 @@ await test("Strike: the swing is rolled, the reaction is spent, and the goblin f
   assert.deepEqual(at(goblin.id), { x: 2, y: 7 }, "the walk did not go on after the swing");
   assert.match(JSON.stringify(answered(ask).opportunityAttacks ?? []), /Kara/, JSON.stringify(answered(ask)));
   assert.equal(asks().length, 0, "the card stayed up");
+  // The card asks a question and is never a roll: no roll on record says
+  // its line, whatever the answer (scripts/test-roll-sentence-sites.mjs
+  // QUESTION_CARDS).
+  assert.ok(ask.detail, "the card has no line");
+  assert.ok(listRecentRolls(world.campaignId, 400).every((roll) => !roll.detail.startsWith(ask.detail)), "the card's own line was stored as a roll");
 });
 
 await test("Let it go: nothing is rolled or spent, and the goblin walks on to where it was going.", async () => {
@@ -190,6 +195,11 @@ await test("Let it go: nothing is rolled or spent, and the goblin walks on to wh
   assert.equal(kit.enemy(goblin.id).currentHp, 40);
   assert.deepEqual(at(goblin.id), { x: 2, y: 7 });
   assert.match(JSON.stringify(answered(ask).opportunityAttacks ?? []), /Kara lets .+ go/, JSON.stringify(answered(ask)));
+  // The card asks a question and is never a roll: no roll on record says
+  // its line, whatever the answer (scripts/test-roll-sentence-sites.mjs
+  // QUESTION_CARDS).
+  assert.ok(ask.detail, "the card has no line");
+  assert.ok(listRecentRolls(world.campaignId, 400).every((roll) => !roll.detail.startsWith(ask.detail)), "the card's own line was stored as a roll");
 });
 
 await test("Only the player answers for their character: another player is refused.", async () => {

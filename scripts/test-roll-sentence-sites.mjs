@@ -62,6 +62,15 @@
 // rollOwnDice) is no sentence held in a variable, and is not counted in the
 // file that does it (BY_SAID `passedOn`).
 //
+// The ledger is at zero since step 3 of issue #1064: no file hands a roll's
+// door a sentence written by hand. What is left that looks like one is
+// classed, not counted, each by a list of its own below: the cards that ask
+// a question and are never a roll (QUESTION_CARDS), the reader of rows
+// stored before rolls had fields (OLD_ROW_READERS), and a waiting card's
+// kept sentence going back to a door (SAID_OF_CARD). A file that starts to
+// write a sentence is "not on the ledger" and fails; to list it there is to
+// say in a diff that a roll went back to English words.
+//
 // A sentence a roll already has goes back to a door through one helper
 // (src/lib/roll-words.ts saidOfCard): a waiting card as it is parked, and
 // the roll a landed card becomes, which hand the door the fields the card
@@ -284,6 +293,37 @@ const BY_SAID = {
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
+// The one use of a builder that writes no roll: the reader of a row stored
+// before rolls had fields finds an attack's weapon by the sentence that
+// release wrote ("Longsword vs ", src/lib/roll-parts.ts rollWeaponRow).
+// Stored rows are never rewritten, so it stays; a second use there, or one
+// anywhere else, is counted.
+const OLD_ROW_READERS = { "lib/roll-parts.ts": 1 };
+// The cards that ask a question and are never a roll, by what they are
+// parked for: a watch stop ("Goblin is about to attack Aria.",
+// src/lib/dm/foresight.ts) and the question before an opportunity attack
+// (src/lib/dm/opportunity-ask.ts). They go through a roll card's door
+// because a card is what a seat is shown, and the line they carry is the
+// card's title, not a roll's sentence: the roll route refuses a watch stop,
+// no roll is stored from an answered ask (src/lib/dm/held-call.ts), and
+// each has a test that no roll on record says its line
+// (scripts/test-enforce-portent.mjs, scripts/test-enforce-opportunity-ask.mjs).
+// Listed by file, so a new card of either kind, or a roll parked under one
+// of these names to slip a sentence past this guard, fails here.
+const QUESTION_CARDS = { "lib/dm/foresight.ts": { watch: 1 }, "lib/dm/opportunity-ask.ts": { opportunity: 1 } };
+const questionCards = {};
+const oldRowReaders = {};
+// What an object written at a door's call says it is parked for, where that
+// is written there as words.
+function parkedFor(call) {
+  for (const argument of call.arguments) {
+    const said = ts.isObjectLiteralExpression(argument) ? argument.properties.find((property) => ts.isPropertyAssignment(property) && named(property) === "parkedFor") : null;
+    if (said && ts.isStringLiteral(said.initializer)) {
+      return said.initializer.text;
+    }
+  }
+  return null;
+}
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -636,7 +676,12 @@ function sentencesIn(file, text, key) {
     if (ts.isCallExpression(node)) {
       const callee = ts.isIdentifier(node.expression) ? node.expression.text : null;
       if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && saysWithin(argument, "detail"))) {
-        count += 1;
+        const question = parkedFor(node);
+        if (question === "watch" || question === "opportunity") {
+          questionCards[key] = { ...questionCards[key], [question]: (questionCards[key]?.[question] ?? 0) + 1 };
+        } else {
+          count += 1;
+        }
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
         count += 1;
@@ -645,7 +690,11 @@ function sentencesIn(file, text, key) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {
-        count += 1;
+        if (Object.hasOwn(OLD_ROW_READERS, key)) {
+          oldRowReaders[key] = (oldRowReaders[key] ?? 0) + 1;
+        } else {
+          count += 1;
+        }
       }
     }
     // A forced save's own record, whoever takes it.
@@ -685,6 +734,7 @@ function saidOfCardIn(file, text) {
   return count;
 }
 
+const sorted = (counts) => Object.fromEntries(Object.entries(counts).sort(([a], [b]) => (a < b ? -1 : 1)));
 const found = {};
 const again = {};
 for (const file of walk(root)) {
@@ -706,6 +756,12 @@ if (process.argv.includes("--counts")) {
 }
 
 const problems = [];
+if (JSON.stringify(sorted(questionCards)) !== JSON.stringify(sorted(QUESTION_CARDS))) {
+  problems.push(`the cards that ask a question and are never a roll: the source holds ${JSON.stringify(sorted(questionCards))}, the guard lists ${JSON.stringify(sorted(QUESTION_CARDS))}. A card parked for "watch" or "opportunity" carries a title, not a roll's sentence; a roll says what it is in fields (src/lib/roll-parts.ts), and a new card that asks a question is listed here with a test that no roll comes of it.`);
+}
+if (JSON.stringify(sorted(oldRowReaders)) !== JSON.stringify(sorted(OLD_ROW_READERS))) {
+  problems.push(`the reader of rows stored before rolls had fields: the source calls a sentence builder ${JSON.stringify(sorted(oldRowReaders))} time(s) there, the guard lists ${JSON.stringify(sorted(OLD_ROW_READERS))}. A builder writes no new roll's sentence: a new roll says what it is in fields (src/lib/roll-parts.ts).`);
+}
 for (const file of new Set([...Object.keys(again), ...Object.keys(SAID_OF_CARD)])) {
   if ((again[file] ?? 0) !== (SAID_OF_CARD[file] ?? 0)) {
     problems.push(`${file}: uses saidOfCard ${again[file] ?? 0} time(s), the guard lists ${SAID_OF_CARD[file] ?? 0}. It hands a door the sentence a waiting card kept, and is for a card as it is parked and as it lands; a new roll says what it is in fields (src/lib/roll-parts.ts).`);

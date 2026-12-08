@@ -418,6 +418,12 @@ await test("A stop holds the attack unrolled; a number lands on its d20 and is p
   assert.equal((await answer(stop.id, { value: 3 })).status, 200);
   await settleQueue(fightWorld.campaignId);
   assert.equal(getDmTurn(stop.turnId).status, "done");
+  // The stop asks a question and is never a roll: answered, it has none of
+  // its own, and no roll on record says its line
+  // (scripts/test-roll-sentence-sites.mjs QUESTION_CARDS).
+  assert.ok(stop.detail, "the stop has no line");
+  assert.equal(getPendingRoll(stop.id).rollId, null, "a watch stop was answered with a roll of its own");
+  assert.ok(listRecentRolls(fightWorld.campaignId, 400).every((roll) => !roll.detail.startsWith(stop.detail)), "a watch stop's own line was stored as a roll");
   const all = hitRolls();
   assert.equal(all.length, before + 1);
   assert.equal(all.at(-1).breakdown.natural, 3, "the foretold 3 is the attack's d20");
