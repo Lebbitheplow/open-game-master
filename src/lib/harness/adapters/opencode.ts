@@ -61,7 +61,10 @@ const TRANSPORT_TRIES = 3;
 // opencode 2's own installer: the address opencode 1.19 itself uses for the
 // jump to 2.x. Its npm package is @opencode/cli; `opencode-ai` is 1.x.
 const INSTALL_HINT = "curl -fsSL https://opencode.ai/v2/install | bash";
-const INSTALL_HINT_WINDOWS = "npm install -g @opencode/cli";
+// The package puts its program in place from a postinstall script, which npm
+// 12 no longer runs unless it is allowed by name: without the flag the
+// install finishes and leaves no program behind (an older npm ignores it).
+const INSTALL_HINT_WINDOWS = "npm install -g --allow-scripts=@opencode/cli @opencode/cli";
 const NO_MODEL_MESSAGE = "opencode has no model it can use outside its own app. Connect a provider with `opencode auth login`.";
 
 type Effect = "allow" | "ask" | "deny";

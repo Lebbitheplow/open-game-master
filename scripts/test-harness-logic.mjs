@@ -63,6 +63,8 @@ const { buildDmMessages, buildGameStateBlock, ENCOUNTER_RULES, PLAYER_WHISPER_RU
   "../src/lib/dm/prompt.ts"
 );
 const { HELD_DICE_HEADING } = await import("../src/lib/dm/held-dice-logic.ts");
+const { ADAPTERS } = await import("../src/lib/harness/status.ts");
+const { desktopAppNote, newerModelsNote } = await import("../src/app/admin/agent-install-notes.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -1101,6 +1103,25 @@ test("opencode below 2 is installed but unsupported", () => {
   assert.deepEqual(opencodeVersion("opencode v2.0.27\n"), { version: "2.0.27", supported: true });
   assert.deepEqual(opencodeVersion("1.18.30\n"), { version: "1.18.30", supported: false });
   assert.equal(opencodeVersion("nonsense"), null);
+});
+
+test("every program a shell script installs has a command Windows can run too", () => {
+  for (const adapter of Object.values(ADAPTERS)) {
+    if (/\|\s*(ba)?sh\b/.test(adapter.installHint)) {
+      assert.ok(adapter.installHintWindows, `${adapter.label} installs with a shell script and has no Windows command`);
+      assert.doesNotMatch(adapter.installHintWindows, /\|\s*(ba)?sh\b/, `${adapter.label}'s Windows command`);
+    }
+  }
+  // npm 12 skips a package's install scripts unless they are allowed by name,
+  // and these two put their program in place from one.
+  assert.equal(ADAPTERS.grok.installHintWindows, "npm install -g --allow-scripts=@xai-official/grok @xai-official/grok");
+  assert.equal(ADAPTERS.opencode.installHintWindows, "npm install -g --allow-scripts=@opencode/cli @opencode/cli");
+});
+
+test("a missing program's card says a desktop app's copy does not count, and an installed one how to get newer models", () => {
+  const echo = (key, vars = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
+  assert.match(desktopAppNote(echo, "Codex"), /^Have Codex in a desktop app\? .*command-line program/);
+  assert.match(newerModelsNote(echo, "Codex"), /newer Codex: run its install command again/);
 });
 
 test("the sweep deletes only sessions a killed ODM run left behind", () => {

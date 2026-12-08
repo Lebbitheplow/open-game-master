@@ -12,6 +12,7 @@ import { useRecheckOnReturn } from "@/app/admin/recheck-on-return";
 import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
 import type { HarnessId, HarnessStatus } from "@/lib/harness/types";
+import { desktopAppNote, newerModelsNote } from "@/app/admin/agent-install-notes";
 
 type Update = (change: (draft: Draft) => Draft) => void;
 
@@ -171,6 +172,7 @@ export function AgentPanel({ draft, update }: { draft: Draft; update: Update }) 
           {chosen.availability === "ok" && !chosen.installed ? (
             <div className="su-row flex-col items-stretch">
               <span className="text-sm text-stone-200">{t("1. Install {name} on this computer", { name: chosen.label })}</span>
+              <span className="text-xs text-stone-400">{desktopAppNote(t, chosen.label)}</span>
               <CopyLine text={chosen.installHint ?? ""} label={t("install command")} />
               <span className="text-sm text-stone-200">{t("2. Sign it in")}</span>
               <CopyLine text={chosen.signInHint ?? ""} label={t("sign-in command")} />
@@ -214,6 +216,12 @@ export function AgentPanel({ draft, update }: { draft: Draft; update: Update }) 
                 recommended=""
                 onChange={(utilityModel) => setAgent({ utilityModel })}
               />
+            </div>
+          ) : null}
+          {chosen.installed && chosen.models.length > 0 && chosen.installHint ? (
+            <div className="space-y-1.5">
+              <span className="block text-xs text-stone-500">{newerModelsNote(t, chosen.label)}</span>
+              <CopyLine text={chosen.installHint} label={t("install command")} />
             </div>
           ) : null}
         </div>

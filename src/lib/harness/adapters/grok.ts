@@ -217,6 +217,11 @@ export const grokAdapter: HarnessAdapter = {
   label: "Grok Build",
   binaryNames: ["grok"],
   installHint: "curl -fsSL https://x.ai/cli/install.sh | bash",
+  // xAI's npm package: the curl piped to bash is no use in PowerShell. Its
+  // postinstall script copies the program into ~/.grok/bin, and npm 12 runs
+  // it only when allowed by name: without the flag, 1.0.60 stayed in place
+  // under a package that said 1.0.104 (an older npm ignores the flag).
+  installHintWindows: "npm install -g --allow-scripts=@xai-official/grok @xai-official/grok",
   signInHint: "grok login",
   lockdown: "contained",
   paints: true,
