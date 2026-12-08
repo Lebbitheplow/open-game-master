@@ -452,25 +452,42 @@ export function separateQuestLogTail(text: string): { action: string; scope: "al
 // and actual movement via move_party. Only cut an unambiguously asserted
 // arrival at an explicitly declared destination that is not on the map.
 // Unsupported phrasing is left alone rather than guessing a destination.
-const normalizePlace = (name: string) => name.normalize("NFC").toLocaleLowerCase().trim().replace(/^(?:the|den|dem|der|das|die)\s+/u, "");
+// Every table language the menus have reads its own words: the narrator
+// skips move_party in any of them.
+const normalizePlace = (name: string) => name.normalize("NFC").toLocaleLowerCase().trim()
+  .replace(/^(?:the|den|dem|der|das|die|le|la|les|l['’]|el|los|las)\s*(?<=\s|['’])/u, "");
 const storyQuotes = /["„“”«»‹「『]/u;
 const deMove = /\b(?:ich|wir|und)\s+(?:geh(?:e|en)|lauf(?:e|en)|reit(?:e|en)|fahr(?:e|en)|reis(?:e|en)|folg(?:e|en))\s+(?:(?:jetzt|dann|gleich|weiter|zurück)\s+)*(?:(?:mit|der spur)\s+[^.!?]{1,70}?\s+)?(?:zu|zum|zur|nach|ins|in den|in die|in das)\s+([^;,!.?\n]+?)(?=\s+und\b|\s+aber\b|$|[;,!.?\n])/giu;
 const enMove = /\b(?:I|we)\s+(?:go|walk|ride|travel|head|return)\s+(?:(?:now|back|on)\s+)*(?:to|into)\s+([^;,!.?\n]+?)(?=\s+and\b|\s+but\b|$|[;,!.?\n])/giu;
+// French and Spanish: "Nous allons au port de Graufurt", "On retourne à
+// l'auberge"; "Vamos al puerto de Graufurt", "Regreso a la posada". A
+// Spanish verb carries its own person, so no pronoun is asked for.
+const frMove = /(?<![\p{L}])(?:je|nous|on)\s+(?:(?:nous|me)\s+)?(?:vais|allons|va|marche|marchons|retourne|retournons|rends|rendons|pars|partons|dirige|dirigeons|chevauche|chevauchons|voyage|voyageons)\s+(?:(?:maintenant|ensuite|alors|directement)\s+)*(?:avec\s+[^.!?]{1,70}?\s+)?(?:jusqu['’](?:au|à\s+la|à\s+l['’]|à)|vers\s+(?:le|la|les|l['’])?|à\s+la|à\s+l['’]|au|aux|à)\s*([^;,!.?\n]+?)(?=\s+et(?![\p{L}])|\s+mais(?![\p{L}])|$|[;,!.?\n])/giu;
+const esMove = /(?<![\p{L}])(?:voy|vamos|camino|caminamos|regreso|regresamos|vuelvo|volvemos|me\s+dirijo|nos\s+dirigimos|cabalgo|cabalgamos|viajo|viajamos|marcho|marchamos)\s+(?:(?:ahora|luego|entonces|directamente|de\s+vuelta)\s+)*(?:con\s+[^.!?]{1,70}?\s+)?(?:hacia\s+(?:el|la|los|las)?|hasta\s+(?:el|la|los|las)?|a\s+la|a\s+los|a\s+las|al|a)\s*([^;,!.?\n]+?)(?=\s+y(?![\p{L}])|\s+pero(?![\p{L}])|$|[;,!.?\n])/giu;
+const MOVE: Record<string, RegExp> = { german: deMove, english: enMove, french: frMove, spanish: esMove };
 const potential = /\b(?:wenn|falls|bevor|sobald|if|unless|before|once|might|would|not|never|nicht|nie)\b/iu;
+const frPotential = /(?<![\p{L}])(?:si|quand|lorsque|avant|dès|pourrait|pourriez|pas|jamais|ne)(?![\p{L}])|(?<![\p{L}])(?:n|s)['’]/iu;
+const esPotential = /(?<![\p{L}])(?:si|cuando|antes|podría|podríais|no|nunca|jamás)(?![\p{L}])/iu;
+const POTENTIAL: Record<string, RegExp> = { german: potential, english: potential, french: frPotential, spanish: esPotential };
 const deArrive = /\b(?:(?:ihr|wir|die gruppe|die drei)\s+erreich(?:t|en)|erreicht\s+ihr|(?:ihr|wir)\s+(?:kommt|kommen)\s*(?:[^.!?]{0,40}\s)?an\b|kommt\s+ihr\s*(?:[^.!?]{0,35}\s)?an\b)/iu;
 const enArrive = /\b(?:(?:you|the party|the group)\s+(?:reach(?:es)?|arrive(?:s)?(?:\s+at)?)|there\s+you\s+are)\b/iu;
+const frArrive = /(?<![\p{L}])(?:(?:vous|nous|le\s+groupe|les\s+trois)\s+(?:atteignez|atteignons|atteint|arrivez|arrivons|arrive|êtes\s+arrivés|sommes\s+arrivés)|vous\s+voilà|vous\s+y\s+voilà)(?![\p{L}])/iu;
+const esArrive = /(?<![\p{L}])(?:llegáis|llegas|llegan|llegamos|alcanzáis|alcanzas|alcanzan|alcanzamos|(?:el\s+grupo|los\s+tres)\s+(?:llega|alcanza))(?![\p{L}])/iu;
+const ARRIVE: Record<string, RegExp> = { german: deArrive, english: enArrive, french: frArrive, spanish: esArrive };
 const sentences = /[^.!?\n]+(?:[.!?]+|$)/gu;
 
 function explicitPlace(line: string, language: string) {
-  const matches = [...line.matchAll(language === "german" ? deMove : enMove)]
+  const blocked = POTENTIAL[language];
+  const matches = [...line.matchAll(MOVE[language])]
     .filter((match) => {
       // Only a first-person declarative clause, not a hypothetical/quote.
       const offset = match.index ?? 0;
       const prefix = line.slice(0, offset).split(/[.!?\n]/u).at(-1)?.trim() ?? "";
       return !storyQuotes.test(prefix)
-        && !potential.test(prefix)
+        && !blocked.test(prefix)
         && (!/^und\b/iu.test(match[0]) || /\b(?:ich|wir)\b/iu.test(prefix))
         && line[(match.index ?? 0) + match[0].length] !== "?"
+        && !prefix.includes("¿")
         && match[1].trim().split(/\s+/u).length <= 9;
     })
     .map((match) => normalizePlace(match[1]));
@@ -483,17 +500,21 @@ function namesPlace(value: string, destination: string): boolean {
   return name.includes(` ${destination} `);
 }
 
+// `notice` is the table's line in its own language (the caller's tableT):
+// what the players read in place of the arrival.
 export function trimUnconfirmedArrival(
   text: string,
   playerLine: string,
   actual: string | null,
   language: string,
+  notice: string,
 ): string {
-  if (language !== "german" && language !== "english") return text;
+  if (!Object.hasOwn(MOVE, language)) return text;
   const destination = explicitPlace(playerLine, language);
   if (!destination || !actual || normalizePlace(actual) === destination) return text;
 
-  const arrival = language === "german" ? deArrive : enArrive;
+  const arrival = ARRIVE[language];
+  const blocked = POTENTIAL[language];
   let previousNamedRoute = false;
   for (const found of text.matchAll(sentences)) {
     const sentence = found[0];
@@ -501,18 +522,15 @@ export function trimUnconfirmedArrival(
     const asserted = sentence.match(arrival);
     const generic = language === "german" && /\b(?:kommt|kommen)\b[^.!?]{0,40}\ban\b/iu.test(sentence);
     // Warn only for direct assertions, never for speech or a conditional.
-    if (asserted && !storyQuotes.test(sentence) && !potential.test(sentence)
+    if (asserted && !storyQuotes.test(sentence) && !blocked.test(sentence)
       && (named || (generic && previousNamedRoute))) {
       // The sentences after a false arrival have no reliable vantage point.
       // Keep any earlier part of the narration but do not file the false
       // arrival or its dependent continuation in the shared history.
       const before = text.slice(0, found.index).trimEnd();
-      const notice = language === "german"
-        ? "Der Ortswechsel wurde noch nicht auf der Karte bestätigt."
-        : "The change of location has not been confirmed on the map.";
       return before ? `${before}\n\n${notice}` : notice;
     }
-    previousNamedRoute = named && !storyQuotes.test(sentence) && !potential.test(sentence);
+    previousNamedRoute = named && !storyQuotes.test(sentence) && !blocked.test(sentence);
   }
   return text;
 }

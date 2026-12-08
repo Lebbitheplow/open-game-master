@@ -26,9 +26,9 @@
   },
   "sites": {
     "lib/dm/turn-end-words-logic.ts#RegExp i": [["english-extra",5,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
-    "lib/dm/turn-end-words-logic.ts#str-key": [["key",1,"a fixed table-language id picks that language's turn-ending words (WORDS)"]],
-    "lib/dm/turn-end-words-logic.ts#re-word": [["english-extra",2,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
     "lib/dm/turn-end-words-logic.ts#str-alt": [["english-extra",3,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
+    "lib/dm/turn-end-words-logic.ts#re-word": [["english-extra",2,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
+    "lib/dm/turn-end-words-logic.ts#str-key": [["key",1,"a fixed table-language id picks that language's turn-ending words (WORDS)"]],
     "lib/characters/alignment-labels.ts#str-key": [["key",1,"A fixed alignment code selects a display label; unknown custom codes remain unchanged."]],
     "app/campaigns/[campaignId]/CalendarSection.tsx#str-list": [["key",1,"fixed repeat values for the calendar event API, not the translated labels"]],
     "lib/db/departures.ts#str-list": [["key",1,"the campaign_members column names a returning seat does not take back from the departure row (SEAT_STARTS_AFRESH): schema identifiers"]],
@@ -40,8 +40,8 @@
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/embedding-language-logic.ts#str-eq": [["key",1,"the host platform id (android), as node:os names it: a protocol token"]],
-    "lib/language/text-logic.ts#re-word": [["human",8,"recognize question phrases and exclude action requests (French \"est-ce que tu peux\" among them) or hypotheticals in the four supported languages"],["human",8,"openings in the four supported languages ask for group or named companion advice; no name resolved"],["human",4,"Bounded quest-log syntax and localized display of stored state"],["human",9,"Bilingual explicit arrival checked against the committed map; no record resolved"],["human",6,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
-    "lib/language/text-logic.ts#str-key": [["key",1,"choose lexical hints by a fixed table-language identifier"],["key",2,"fixed locale identifiers select the advice grammar"]],
+    "lib/language/text-logic.ts#re-word": [["human",8,"recognize question phrases and exclude action requests (French \"est-ce que tu peux\" among them) or hypotheticals in the four supported languages"],["human",8,"openings in the four supported languages ask for group or named companion advice; no name resolved"],["human",4,"Bounded quest-log syntax and localized display of stored state"],["human",15,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",6,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#str-key": [["key",1,"choose lexical hints by a fixed table-language identifier"],["key",2,"fixed locale identifiers select the advice grammar"],["key",3,"a fixed table-language id picks that language's travel and arrival words (MOVE, POTENTIAL, ARRIVE)"]],
     "lib/tts-segments.ts#re-word": [["key",1,"the [roll:...] marker a narration carries for its dice: markup the server writes, never words a person types"]],
     "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
     "lib/srd/workshop-uses.ts#toLowerCase": [["key",1,"a dice expression as stored (\"1d8+2\"), the engine's own format"]],
@@ -2399,7 +2399,7 @@
     "lib/jobs.ts#str-eq": [["key",1,"campaign status"]],
     "lib/language/language.ts#.normalize(": [["human",1,"the language helper"]],
     "lib/language/language.ts#toLowerCase": [["human",2,"the language helper"]],
-    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"],["human",1,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"],["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
     "lib/language/text-logic.ts#Intl.Collator": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#RegExp i": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#[a-z]": [["human",1,"the shared helpers themselves"]],
@@ -4097,9 +4097,9 @@
       ]
     ],
     "lib/dm/quest-logic.ts#str-key": [["key",2,"Bounded quest-log syntax and localized display of stored state"]],
-    "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
-    "lib/language/text-logic.ts#\\b": [["human",20,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
-    "lib/language/text-logic.ts#str-eq": [["key",3,"Bilingual explicit arrival checked against the committed map; no record resolved"],["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#\\b": [["human",20,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#str-eq": [["key",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
     "lib/language/text-logic.ts#str-split-list": [["human",2,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]]
   }
 }

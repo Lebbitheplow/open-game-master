@@ -7,6 +7,7 @@ import { questLogReadback } from "@/lib/dm/quest-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { withoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
+import { tableT } from "@/lib/dm/lend-character";
 import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
 import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
@@ -5363,14 +5364,17 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   // Persist the arrival only once the map agrees. Check after both a normal
   // move_party and the established parting settlement; neither is replaced
   // by a guess about prose. A concurrent player's next move is not this turn.
-  const travelInput = playerLinesSinceDm(campaignId)
-    .findLast((line) => claimed === null || line.seq < claimed);
-  if (travelInput) {
+  // A move this turn made is the map agreeing, whatever name the narrator
+  // gave the place: "Hafen von Graufurt" typed and "Graufurts Hafen" moved
+  // to lost a confirmed arrival to the name check.
+  const movedThisTurn = Boolean(owedMove) || turnCalls(turn.conversation, []).some((call) => call.name === "move_party" && call.result !== null && call.result.error === undefined);
+  if (lastPlayerInput && !movedThisTurn) {
     const checkedArrival = withoutUnconfirmedArrival(
       content,
-      travelInput.content,
+      lastPlayerInput.content,
       getCurrentLocation(campaignId)?.name ?? null,
       campaignLanguage(campaignId),
+      tableT(context.campaign)("The change of location has not been confirmed on the map."),
     );
     if (checkedArrival !== content) {
       // The discarded continuation may have followed real roll cards. Keep

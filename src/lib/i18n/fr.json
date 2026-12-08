@@ -10768,6 +10768,7 @@
     "Every character has fallen: the fight is lost.": "Tous les personnages sont tombés : le combat est perdu.",
     "The party lead skipped {character}'s turn.": "Le chef du groupe a passé le tour de {character}.",
     "I end my turn.": "Je termine mon tour.",
+    "The change of location has not been confirmed on the map.": "Le changement de lieu n'a pas encore été confirmé sur la carte.",
     "I stand up.": "Je me relève.",
     "I dismount.": "Je descends de monture.",
     "I mount {steed}.": "Je monte sur {steed}.",
