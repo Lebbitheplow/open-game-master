@@ -304,7 +304,7 @@ await test("a potion drunk (use_item Potion of Healing): its 2d4+2 is \"Potion o
     sheet: mira,
     french: "Potion de guérison (2d4+2)",
     spanish: "Potion of Healing (2d4+2)",
-    german: "Potion of Healing (2d4+2)",
+    german: "Heiltrank (2d4+2)",
   });
   assert.equal(world.sheet(mira.id).currentHp, 10);
 });

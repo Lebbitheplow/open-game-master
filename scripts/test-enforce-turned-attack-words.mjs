@@ -314,7 +314,7 @@ await test("Stand Against the Tide (enemy_attack misses a Hunter, use_reaction n
     turn: out.turnId,
     french: "Gourdin à nouveau (Stand Against the Tide) c/ Wolf",
     spanish: "Club otra vez (Stand Against the Tide) contra Wolf",
-    german: "Club erneut (Stand Against the Tide) gegen Wolf",
+    german: "Knüppel erneut (Stand Against the Tide) gegen Wolf",
   });
   assert.equal(made[0].expression, "1d20+4");
   holds(made[1], {
@@ -324,7 +324,7 @@ await test("Stand Against the Tide (enemy_attack misses a Hunter, use_reaction n
     turn: out.turnId,
     french: "Gourdin (Stand Against the Tide) c/ Wolf",
     spanish: "Club (Stand Against the Tide) contra Wolf",
-    german: "Club (Stand Against the Tide) gegen Wolf",
+    german: "Knüppel (Stand Against the Tide) gegen Wolf",
   });
   assert.equal(kit.enemy(wolf.id).currentHp, 400 - 7, "the club's 5 and 2 land on the other creature");
 });
@@ -346,7 +346,7 @@ await test("Tipsy Sway (enemy_attack misses a Drunken Master, use_reaction names
     turn: out.turnId,
     french: "Gourdin (Tipsy Sway) c/ Wolf",
     spanish: "Club (Tipsy Sway) contra Wolf",
-    german: "Club (Tipsy Sway) gegen Wolf",
+    german: "Knüppel (Tipsy Sway) gegen Wolf",
   });
   assert.equal(kit.enemy(wolf.id).currentHp, 400 - 7);
 });
@@ -373,7 +373,7 @@ await test("Instinctive Charm on an attack that missed (enemy_attack misses an e
       turn: out.turnId,
       french: "Gourdin (Instinctive Charm) c/ Wolf",
       spanish: "Club (Instinctive Charm) contra Wolf",
-      german: "Club (Instinctive Charm) gegen Wolf",
+      german: "Knüppel (Instinctive Charm) gegen Wolf",
     });
     assert.equal(kit.enemy(wolf.id).currentHp, 400 - 7);
   }
@@ -393,7 +393,7 @@ await test("Instinctive Charm on an attack that missed (enemy_attack misses an e
       turn: out.turnId,
       french: "Gourdin (Instinctive Charm) c/ Borin",
       spanish: "Club (Instinctive Charm) contra Borin",
-      german: "Club (Instinctive Charm) gegen Borin",
+      german: "Knüppel (Instinctive Charm) gegen Borin",
     });
     assert.equal(world.sheet(borin.id).currentHp, 300 - 7);
   }
@@ -422,7 +422,7 @@ await test("Protection (enemy_attack hits an ally beside a fighter with the styl
     turn: out.turnId,
     french: "Gourdin à nouveau, avec désavantage (Protection) c/ Rook",
     spanish: "Club otra vez, con desventaja (Protection) contra Rook",
-    german: "Club erneut, mit Nachteil (Protection) gegen Rook",
+    german: "Knüppel erneut, mit Nachteil (Protection) gegen Rook",
   });
   assert.equal(made[0].expression, "1d20");
   assert.equal(world.sheet(rook.id).currentHp, 300, "the hit points the club took come back");
@@ -444,7 +444,7 @@ await test("Shadowy Dodge (enemy_attack hits a Gloom Stalker, use_reaction): the
     turn: out.turnId,
     french: "Gourdin à nouveau, avec désavantage (Shadowy Dodge) c/ Sable",
     spanish: "Club otra vez, con desventaja (Shadowy Dodge) contra Sable",
-    german: "Club erneut, mit Nachteil (Shadowy Dodge) gegen Sable",
+    german: "Knüppel erneut, mit Nachteil (Shadowy Dodge) gegen Sable",
   });
 });
 
@@ -470,7 +470,7 @@ await test("a steel defender's Deflect Attack (use_resource Steel Defender, enem
     turn: out.turnId,
     french: `Gourdin à nouveau, avec désavantage (Deflect Attack) c/ ${defender.name}`,
     spanish: `Club otra vez, con desventaja (Deflect Attack) contra ${defender.name}`,
-    german: `Club erneut, mit Nachteil (Deflect Attack) gegen ${defender.name}`,
+    german: `Knüppel erneut, mit Nachteil (Deflect Attack) gegen ${defender.name}`,
   });
 });
 
@@ -494,7 +494,7 @@ await test("Runic Shield (enemy_attack hits an ally, use_reaction names the ally
     turn: out.turnId,
     french: "Gourdin à nouveau (Runic Shield) c/ Borin",
     spanish: "Club otra vez (Runic Shield) contra Borin",
-    german: "Club erneut (Runic Shield) gegen Borin",
+    german: "Knüppel erneut (Runic Shield) gegen Borin",
   });
   assert.equal(made[0].expression, "1d20");
   assert.equal(world.sheet(borin.id).currentHp, 300);
@@ -546,7 +546,7 @@ await test("a creature's attack at a knight's echo (use_resource Manifest Echo, 
     turn: out.turnId,
     french: "Goblin : Gourdin sur Aria's echo (CA 17)",
     spanish: "Goblin: Club contra Aria's echo (CA 17)",
-    german: "Goblin: Club auf Aria's echo (RK 17)",
+    german: "Goblin: Knüppel auf Aria's echo (RK 17)",
   });
   assert.equal(made[0].expression, "1d20+4");
 });
@@ -576,7 +576,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     turn: far.out.turnId,
     french: "Goblin : Gourdin sur Aria's body (CA 14, inconscient : avantage)",
     spanish: "Goblin: Club contra Aria's body (CA 14, inconsciente: ventaja)",
-    german: "Goblin: Club auf Aria's body (RK 14, bewusstlos: Vorteil)",
+    german: "Goblin: Knüppel auf Aria's body (RK 14, bewusstlos: Vorteil)",
   });
   assert.equal(far.made[0].expression, "2d20kh1+4");
   holds(far.made[1], {
@@ -586,7 +586,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     turn: far.out.turnId,
     french: "Goblin : Gourdin sur Aria's body",
     spanish: "Goblin: Club contra Aria's body",
-    german: "Goblin: Club auf Aria's body",
+    german: "Goblin: Knüppel auf Aria's body",
   });
   assert.equal(far.made[1].expression, "1d6+2");
   assert.equal(world.sheet(aria.id).currentHp, 300 - 3, "the blow lands on the warlock's own hit points, halved: a projected spirit resists a club");
@@ -604,7 +604,7 @@ await test("a creature's attack at the body a projected spirit left (use_resourc
     turn: near.out.turnId,
     french: "Goblin : Gourdin sur Aria's body (critique)",
     spanish: "Goblin: Club contra Aria's body (crítico)",
-    german: "Goblin: Club auf Aria's body (kritisch)",
+    german: "Goblin: Knüppel auf Aria's body (kritisch)",
   });
   assert.equal(near.made[1].expression, "1d6+1d6+2");
 });

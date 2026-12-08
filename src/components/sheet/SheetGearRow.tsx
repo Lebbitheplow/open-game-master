@@ -9,8 +9,8 @@ import { isHeldFocus } from "@/components/sheet/paperdoll-logic";
 import { armorChangeMinutes } from "@/lib/dm/don-doff";
 import { guessStands, matchArmor } from "@/lib/srd/armor";
 import { swapQuestion, wearConflict, type WearConflict } from "@/lib/srd/wear-slots";
-import { contentName } from "@/lib/content/names";
-import { magicItemBonus, rowName } from "@/lib/srd/item-row";
+import { findNamed } from "@/lib/language/text-logic";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 import { isTack } from "@/lib/srd/tack";
 import { useLocale } from "@/lib/locale";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
@@ -73,14 +73,7 @@ export function SheetGearRow({
   // be put on; only body armor is barred in a fight.
   const t = useT();
   const locale = useLocale();
-  // The row reads in the reader's language (gear, weapons, armor), the magic
-  // bonus riding on the translated base; the row's own key, the icon and
-  // every patch sent stay the stored English name.
-  const shownName = (() => {
-    const shown = contentName("items", { slug: item.slug, name: rowName(item) }, locale);
-    const bonus = magicItemBonus(item.name);
-    return bonus ? `${shown} +${bonus}` : shown;
-  })();
+  const shownName = carriedItemLabel(item, locale);
   const isArmor = matchArmor(item) !== null;
   const isShield = matchArmor(item)?.category === "shield";
   // What the fight bars now (sheet-state.ts wearLock): the route refused an
@@ -125,7 +118,7 @@ export function SheetGearRow({
   const question = useRef<HTMLDivElement>(null);
   const asking = conflict?.item ?? hands?.item ?? null;
   // The other rows a question names, in the reader's language as this row is.
-  const listed = (names: readonly string[]) => names.map((name) => contentName("items", name, locale)).join(t(" and "));
+  const listed = (names: readonly string[]) => names.map((name) => carriedItemLabel(findNamed(sheet.equipment, name, (item) => [item.name]) ?? { name }, locale)).join(t(" and "));
   useEffect(() => {
     if (asking) {
       question.current?.scrollIntoView({ block: "nearest" });
@@ -180,9 +173,9 @@ export function SheetGearRow({
         aria-busy={busy}
         aria-label={
           inHand
-            ? `${item.name}: ${wearLabel}. ${worn ? "Pack it away" : "Take it in hand"}.`
+            ? `${shownName}: ${wearLabel}. ${worn ? "Pack it away" : "Take it in hand"}.`
             : tack
-              ? `${item.name}: ${wearLabel}. ${worn ? "Take it off your mount" : "Put it on your mount"}.`
+              ? `${shownName}: ${wearLabel}. ${worn ? "Take it off your mount" : "Put it on your mount"}.`
               : undefined
         }
         title={

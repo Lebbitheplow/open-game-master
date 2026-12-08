@@ -6,7 +6,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { CountPop } from "@/components/ui/Reveal";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { contentName } from "@/lib/content/names";
+import { carriedItemLabel } from "@/lib/content/item-labels";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { formatPrice, purseCoins, purseCopper, type Purse } from "@/lib/srd/currency";
 import {
@@ -137,7 +137,7 @@ export function LoadBreakdown({
               return (
                 <tr key={line.index} data-unknown={line.totalLb === null ? "" : undefined}>
                   <th scope="row">
-                    <span className="block text-stone-200">{contentName("items", lineName, locale)}</span>
+                    <span className="block text-stone-200">{equipment[line.index] ? carriedItemLabel(equipment[line.index], locale) : lineName}</span>
                     {line.onMount || worn || note ? (
                       <span className="block text-[11px] text-stone-500">
                         {[

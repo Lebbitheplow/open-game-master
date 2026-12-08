@@ -91,7 +91,7 @@ import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
-import skillsJson from "@/lib/srd/skills.json";
+import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
 export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" | "de" };
@@ -913,12 +913,6 @@ const AGAIN_WORDS = "{words}, rolled again";
 // reads as it did; another language says the skill by its name there.
 const TAIL_WORDS = "{words}: {id}";
 
-// The skills by their id (src/lib/srd/skills.json, the list a sheet shows
-// them from): the name each has in English, and in French where the list
-// gives one. Spanish and German have no skill names yet and read the
-// English, as their sheets do (src/lib/srd/index.ts skillLabel).
-const SKILLS: ReadonlyMap<string, { name: string; fr?: string }> = new Map(skillsJson.skills.map((skill) => [skill.id, skill]));
-
 // The abilities' names, words of the dictionaries: what a check with no
 // skill is called where its sentence names it whole ("Strength to improvise").
 const ABILITY_WORDS: Record<string, string> = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
@@ -998,8 +992,7 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // the name a sheet of that language shows it under. Its stored name is
     // never read where the list has the skill, so a creature called
     // "Deception" kept from the table leaves the word alone.
-    const skill = used.key ? SKILLS.get(used.key) : undefined;
-    return skill ? (locale === "fr" && skill.fr ? skill.fr : skill.name) : used.name;
+    return used.key ? skillLabel(used.key, locale, used.name) : used.name;
   }
   if (used.kind === "effect") {
     // The engine's own name, by its id: a word of the dictionaries, in
@@ -1127,11 +1120,11 @@ function afterWords(t: RollTranslator, parts: RollWordParts): string[] {
 function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): string {
   const used = parts.used;
   const english = (t.locale ?? "en") === "en";
-  const skill = used?.kind === "skill" && used.key ? SKILLS.get(used.key) : undefined;
+  const skill = used?.kind === "skill" && used.key ? skillLabel(used.key, t.locale ?? "en", used.name) : "";
   const code = used?.kind === "ability" && used.key ? used.key.toUpperCase() : "";
   const ability = code ? t(code) : "";
   const whole = used?.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key) ? t(ABILITY_WORDS[used.key]) : "";
-  const name = skill ? (t.locale === "fr" && skill.fr ? skill.fr : skill.name) : whole || (used?.name ?? "");
+  const name = skill || whole || (used?.name ?? "");
   // The id is the code's own word, and English shows it as every check's
   // card has; another language has no such word and says the name.
   const id = english ? (used?.key ?? "") : skill ? name : ability || name;
