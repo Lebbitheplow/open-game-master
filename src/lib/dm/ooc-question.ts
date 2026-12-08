@@ -64,7 +64,7 @@ export function oocQuestionPending(history: readonly Line[], { heldMoves = false
   }
   const since = history
     .slice(lastDm + 1)
-    .filter((line) => !isUnansweredNote(line));
+    .filter((line) => !isUnansweredNote(line) && !(line.authorType === "system" && isOocAnswer(line.content)));
   return (
     since.some((line) => line.authorType === "player" && line.content.startsWith(OOC_PREFIX) && addressesDm(line.content)) &&
     since.every((line) => line.authorType === "player" && (heldMoves || line.content.startsWith(OOC_PREFIX)))

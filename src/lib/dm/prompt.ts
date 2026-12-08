@@ -53,7 +53,7 @@ import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
 import { MOMENT_INSTRUCTION, splitAtMoment, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
-import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
+import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
 import { companionRitualOptions } from "@/lib/dm/companion-rituals";
 import { conscienceSetting, consciousCompanions, souredLeaving } from "@/lib/dm/conscience";
@@ -117,7 +117,7 @@ import { ENEMY_TURNS_CUE } from "@/lib/dm/enemies-due";
 import { CREATURE_TYPES } from "@/lib/bestiary/creature-type";
 import { CHECK_KEY_PROPERTIES, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { stopWordsFor } from "@/lib/language/language";
-import { textKey } from "@/lib/language/text-logic";
+import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
@@ -2137,11 +2137,14 @@ export function buildDmMessages(
   // A halted turn's notice ("The GM ran into a problem: ...") is for the
   // table, not the story: a turn started over by Retry read it as a table
   // note and could narrate the server's trouble into the scene.
-  const told = history.filter((message) => !(message.authorType === "system" && haltedTurnPrefix(message.content)));
+  const told = history.filter((message) => !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))));
   const rendered = told.map((message) => {
     const name = message.characterId
       ? sheetsById.get(message.characterId)?.name ?? "Unknown"
       : "Unknown";
+    const inWorldAttempt = message.authorType === "player" && !message.intent && !saidAloud(message.content) && !message.content.startsWith("(ooc)")
+      ? separateQuestLogTail(message.content)?.action ?? message.content
+      : message.content;
     const content =
       message.authorType === "dm"
         ? dmText(message.content)
@@ -2155,7 +2158,7 @@ export function buildDmMessages(
                 : `[Table note] ${message.content}`
           : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`
-            : `[${name} | attempt] ${message.content}`;
+            : `[${name} | attempt] ${inWorldAttempt}`;
     // A card from the Hand rides under the words as a structured line, so
     // the model reads which tool resolves it and with which ids rather than
     // parsing the sentence (src/lib/dm/intent-logic.ts).
