@@ -56,8 +56,9 @@
 // refuses a sentence there, as it does at secretRoll and characterSave. The
 // three that took nothing but a sentence are gone (rollCard, dmRoll,
 // castersDamage) and may not come back under those names. What is read here
-// of the others stays: the type would take an object written by hand where
-// this holds a call to the builder. One of them handing on what it was
+// of the others stays beside the type, which now refuses fields written by
+// hand at a door (WordedParts carries a mark only the builders put on;
+// MARKED below holds the ways round it). One of them handing on what it was
 // handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
 // rollOwnDice) is no sentence held in a variable, and is not counted in the
 // file that does it (BY_SAID `passedOn`).
@@ -734,9 +735,69 @@ function saidOfCardIn(file, text) {
   return count;
 }
 
+// Fields that make a roll's words carry a mark only the builders put on
+// (WordedParts, src/lib/roll-parts.ts `built`), so the type checker refuses
+// an object written by hand where a door takes them. Two things give the
+// mark besides a builder, and each is listed by file:
+//   told  a use of makesWords, which tells fields read back from a stored
+//         row or a waiting card by their version. It is for a reader; a site
+//         that ran its own object through it would hand a door anything.
+//   cast  a type assertion that names WordedParts. The one is `built`.
+const MARKED = {
+  "lib/db/dm-turns.ts": { told: 1 },
+  "lib/dm/roll-record.ts": { told: 1 },
+  "lib/roll-labels.ts": { told: 3 },
+  "lib/roll-parts.ts": { cast: 1 },
+  "lib/roll-words.ts": { told: 5 },
+};
+function markedIn(file, text) {
+  if (!text.includes("makesWords") && !text.includes("WordedParts")) {
+    return null;
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const counts = {};
+  const visit = (node) => {
+    // Any use of makesWords but its declaration and its import under its own
+    // name: a call, the name handed on, an import under another name.
+    if (ts.isIdentifier(node) && node.text === "makesWords" && !ts.isFunctionDeclaration(node.parent) && (ts.isImportSpecifier(node.parent) ? node.parent.propertyName === node : true)) {
+      counts.told = (counts.told ?? 0) + 1;
+    }
+    if ((ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)) && /\bWordedParts\b/.test(node.type.getText(source))) {
+      counts.cast = (counts.cast ?? 0) + 1;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return Object.keys(counts).length ? counts : null;
+}
+// The mark itself, asked of the type checker: a door takes what a builder
+// returns and refuses the same fields without the mark, which is every
+// object a site could write. Fails if the mark is taken off the type.
+function markHolds() {
+  const file = path.join(root, "lib", "roll-mark-proof.ts").split(path.sep).join("/");
+  const lines = [
+    `import { featureParts, type RollParts, type WordedParts } from "./roll-parts";`,
+    `declare function door(parts: WordedParts): void;`,
+    `declare const byHand: RollParts & Pick<WordedParts, "worded">;`,
+    `door(featureParts("Rage"));`,
+    `door(byHand);`,
+  ];
+  const config = ts.parseJsonConfigFileContent(ts.readConfigFile(path.join(root, "..", "tsconfig.json"), ts.sys.readFile).config, ts.sys, path.join(root, ".."));
+  const options = { ...config.options, noEmit: true, incremental: false };
+  const host = ts.createCompilerHost(options);
+  const fallback = host.getSourceFile;
+  host.getSourceFile = (name, version) => (name === file ? ts.createSourceFile(name, lines.join("\n"), version, true) : fallback.call(host, name, version));
+  const exists = host.fileExists;
+  host.fileExists = (name) => name === file || exists.call(host, name);
+  const program = ts.createProgram([file], options, host);
+  const source = program.getSourceFile(file);
+  return program.getSemanticDiagnostics(source).map((found) => `line ${source.getLineAndCharacterOfPosition(found.start ?? 0).line + 1}: TS${found.code}`);
+}
+
 const sorted = (counts) => Object.fromEntries(Object.entries(counts).sort(([a], [b]) => (a < b ? -1 : 1)));
 const found = {};
 const again = {};
+const marked = {};
 for (const file of walk(root)) {
   const key = path.relative(root, file).split(path.sep).join("/");
   const text = fs.readFileSync(file, "utf8");
@@ -747,6 +808,10 @@ for (const file of walk(root)) {
   const uses = saidOfCardIn(file, text);
   if (uses) {
     again[key] = uses;
+  }
+  const marks = markedIn(file, text);
+  if (marks) {
+    marked[key] = marks;
   }
 }
 
@@ -761,6 +826,15 @@ if (JSON.stringify(sorted(questionCards)) !== JSON.stringify(sorted(QUESTION_CAR
 }
 if (JSON.stringify(sorted(oldRowReaders)) !== JSON.stringify(sorted(OLD_ROW_READERS))) {
   problems.push(`the reader of rows stored before rolls had fields: the source calls a sentence builder ${JSON.stringify(sorted(oldRowReaders))} time(s) there, the guard lists ${JSON.stringify(sorted(OLD_ROW_READERS))}. A builder writes no new roll's sentence: a new roll says what it is in fields (src/lib/roll-parts.ts).`);
+}
+for (const file of new Set([...Object.keys(marked), ...Object.keys(MARKED)])) {
+  if (JSON.stringify(sorted(marked[file] ?? {})) !== JSON.stringify(sorted(MARKED[file] ?? {}))) {
+    problems.push(`${file}: gives fields the builders' mark ${JSON.stringify(marked[file] ?? {})}, the guard lists ${JSON.stringify(MARKED[file] ?? {})}. A door takes what a builder returns (src/lib/roll-parts.ts); makesWords (told) is for fields read back from a stored row or a waiting card, and nothing but \`built\` is asserted to be WordedParts (cast). If this is a reader, list it in MARKED and say why in the diff.`);
+  }
+}
+const proof = markHolds();
+if (JSON.stringify(proof) !== JSON.stringify(["line 5: TS2345"])) {
+  problems.push(`the builders' mark: the type checker should take a builder's fields at a door and refuse the same fields written by hand (one error, line 5: TS2345), and it says ${JSON.stringify(proof)}. WordedParts (src/lib/roll-parts.ts) has lost its mark, or the proof no longer fits its builders.`);
 }
 for (const file of new Set([...Object.keys(again), ...Object.keys(SAID_OF_CARD)])) {
   if ((again[file] ?? 0) !== (SAID_OF_CARD[file] ?? 0)) {
