@@ -432,12 +432,19 @@ const QUEST_LOG_OPEN = /^(?:(?:was ist (?:noch (?:in (?:unserem|dem)|im)|(?:in (
 // to tick a box or as something to send to a narrator.
 const OOC_QUEST_LOG_CONTEXT = /^kannst du mir zeigen,\s*was (?:nach [^.;!?？\r\n]{1,140} )?noch (?:im|in unserem) (?:questlog|quest-log|questtagebuch) offen ist\s*[?？]?$/iu;
 const QUEST_LOG_ADDRESS = /^@[gd]m(?=[\s,:])[, :\t]+/iu;
+// The same plain questions at a French or Spanish table, by the panel's own
+// names there (Journal de quêtes, Diario de misiones): the narrator misreads
+// the saved log in any language, so the stored answer serves them too.
+const FR_LOG = "(?:le |du )?journal (?:de|des) quêtes";
+const ES_LOG = "(?:el |del )?(?:diario|registro) de misiones";
+const QUEST_LOG_ALL_FR_ES = new RegExp(`^(?:¿\\s*)?(?:qu['’]est-ce qu['’]il y a dans ${FR_LOG}|que contient ${FR_LOG}|montre(?:-moi)? ${FR_LOG}|qu[eé] hay en ${ES_LOG}|mu[eé]strame ${ES_LOG}|ens[eé][ñn]ame ${ES_LOG})\\s*[?？]?$`, "iu");
+const QUEST_LOG_OPEN_FR_ES = new RegExp(`^(?:¿\\s*)?(?:qu['’]est-ce qui (?:reste|est encore) (?:ouvert|à faire) dans ${FR_LOG}|qu['’]est-ce qu['’]il reste (?:à faire )?dans ${FR_LOG}|qu[eé] (?:queda|sigue) (?:pendiente|abierto|por hacer) en ${ES_LOG})\\s*[?？]?$`, "iu");
 
 export function questLogReadScope(text: string, outOfCharacter: boolean): "all" | "open" | null {
   const clean = unquoted(text.trim()).replace(QUEST_LOG_ADDRESS, "").trim();
   if (/[\r\n]/u.test(clean)) return null;
-  if (QUEST_LOG_ALL.test(clean)) return "all";
-  if (QUEST_LOG_OPEN.test(clean) || (outOfCharacter && OOC_QUEST_LOG_CONTEXT.test(clean))) return "open";
+  if (QUEST_LOG_ALL.test(clean) || QUEST_LOG_ALL_FR_ES.test(clean)) return "all";
+  if (QUEST_LOG_OPEN.test(clean) || QUEST_LOG_OPEN_FR_ES.test(clean) || (outOfCharacter && OOC_QUEST_LOG_CONTEXT.test(clean))) return "open";
   return null;
 }
 

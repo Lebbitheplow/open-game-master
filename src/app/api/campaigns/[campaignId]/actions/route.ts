@@ -1,4 +1,4 @@
-import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { tableT } from "@/lib/dm/lend-character";
 import { listQuests } from "@/lib/db/quests";
 import { questLogReadback } from "@/lib/dm/quest-logic";
 import { questLogReadScope } from "@/lib/language/text-logic";
@@ -334,12 +334,11 @@ export async function POST(
     ? questLogReadScope(parsed.data.content, kind === "ooc")
     : null;
   if (readScope) {
-    const locale = localeOfTableLanguage(campaign.gameSettings.tableLanguage);
     claimNarrationSeq(campaignId);
     const seq = allocateSeq(campaignId);
     const message = insertCampaignMessage({
       campaignId, seq, authorType: "system", glyph: "system-party",
-      content: oocAnswer(questLogReadback(listQuests(campaignId), readScope, locale === "de" ? "de" : "en")),
+      content: oocAnswer(questLogReadback(listQuests(campaignId), readScope, tableT(campaign))),
     });
     publishWithSeq(campaignId, seq, "message_added", { message });
     return Response.json({ messageId: message.id }, { status: 202 });

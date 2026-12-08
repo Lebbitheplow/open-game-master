@@ -5425,9 +5425,8 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   publishWithSeq(campaignId, claimed === null ? seq : allocateSeq(campaignId), "message_added", { message });
   if (questRead) {
     const reportSeq = allocateSeq(campaignId);
-    const locale = localeOfTableLanguage(campaignLanguage(campaignId));
     const report = insertCampaignMessage({ campaignId, seq: reportSeq, authorType: "system", glyph: "system-party",
-      content: oocAnswer(questLogReadback(listQuests(campaignId), questRead.scope, locale === "de" ? "de" : "en")) });
+      content: oocAnswer(questLogReadback(listQuests(campaignId), questRead.scope, tableT(context.campaign))) });
     publishWithSeq(campaignId, reportSeq, "message_added", { message: report });
   }
   setDmStatus(campaignId, "idle");

@@ -6,6 +6,10 @@ import { call } from "./lib/enforce-campaign.mjs";
 const { insertQuest, listQuests } = await import("../src/lib/db/quests.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getFloor } = await import("../src/lib/db/campaigns.ts");
+// The readback is a stored line in the table's language (tableT).
+await import("../src/lib/i18n/de-catalog.ts");
+await import("../src/lib/i18n/fr-catalog.ts");
+await import("../src/lib/i18n/es-catalog.ts");
 
 const model = await fakeModel();
 async function exercise({ language, query, kind, expect, known = true, mixed = false }) {
@@ -41,7 +45,7 @@ async function exercise({ language, query, kind, expect, known = true, mixed = f
       assert.ok(JSON.stringify(model.requests[0].messages).includes("Ich erzähle Ida"));
       assert.ok(!JSON.stringify(model.requests[0].messages).includes("Danach prüfe ich im Questlog"));
       const report=messages.findLast((msg)=>msg.authorType==="system"&&msg.content.includes("Questlog (gespeicherter Stand)"));
-      assert.match(report?.content??"",/Die Spur der gestohlenen Glocke.*Offen[\s\S]*□ Finden des Glockendiebs im Zollhaus/u);
+      assert.match(report?.content??"",/Die Spur der gestohlenen Glocke \(offen\)[\s\S]*□ Finden des Glockendiebs im Zollhaus/u);
     } else {
       const current = messages.at(-1)?.content ?? "";
       assert.match(current, expect, "An explicit readback is generated from stored quest rows");
@@ -57,11 +61,11 @@ try {
   await exercise({
     language: "german", kind: "ooc",
     query: "Kannst du mir zeigen, was nach Idas Rückerhalt der Glocke und dem Geständnis des Nachtwächters noch im Questlog offen ist?",
-    expect: /Die Spur der gestohlenen Glocke.*Offen[\s\S]*□ Finden des Glockendiebs im Zollhaus[\s\S]*✓ Spuren am Tor sichern/u,
+    expect: /Die Spur der gestohlenen Glocke \(offen\)[\s\S]*□ Finden des Glockendiebs im Zollhaus[\s\S]*✓ Spuren am Tor sichern/u,
   });
   await exercise({
     language: "english", kind: "say", query: "What is in the quest log?",
-    expect: /Open[\s\S]*Der erledigte Auftrag.*Completed/u,
+    expect: /\(open\)[\s\S]*Der erledigte Auftrag \(completed\)/u,
   });
   await exercise({
     language: "german", kind: "ooc", query: "@GM Was ist im Questlog noch offen?", known: false,
@@ -71,6 +75,16 @@ try {
     language: "german", kind: "do",
     query: "Ich erzähle Ida den letzten gesicherten Stand. Danach prüfe ich im Questlog, welchen Teil des Auftrags wir bereits erledigt haben.",
     mixed: true,
+  });
+  // French and Spanish tables ask the same plain questions in their words,
+  // and read the stored answer in them.
+  await exercise({
+    language: "french", kind: "ooc", query: "Qu'est-ce qu'il y a dans le journal de quêtes ?",
+    expect: /Journal de quêtes \(état enregistré\)[\s\S]*Die Spur der gestohlenen Glocke \(en cours\)[\s\S]*Der erledigte Auftrag \(terminée\)/u,
+  });
+  await exercise({
+    language: "spanish", kind: "say", query: "¿Qué queda pendiente en el diario de misiones?",
+    expect: /Diario de misiones \(estado guardado\)[\s\S]*Die Spur der gestohlenen Glocke \(abierta\)[\s\S]*□ Finden des Glockendiebs im Zollhaus/u,
   });
   console.log("Explicit journal readback is localized and authoritative, and mixed story moves still reach the GM.");
 } finally { model.close(); }

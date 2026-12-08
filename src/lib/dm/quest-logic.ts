@@ -167,34 +167,25 @@ export function questsVisibleTo(quests: Quest[], steersStory: boolean): Quest[] 
 
 // A journal lookup is an out-of-story table note, not a model turn. Always
 // use the party view, even when the person asking could see GM-only rows in
-// their own panel: this answer is published to the entire table.
-const JOURNAL_LABELS = {
-  en: {
-    title: "Quest log (saved state)",
-    empty: "No quests in the party log.",
-    emptyOpen: "No open quests in the party log.",
-    more: "Open the quest log to see more entries.",
-    status: { active: "Open", done: "Completed", failed: "Failed", hidden: "" },
-  },
-  de: {
-    title: "Questlog (gespeicherter Stand)",
-    empty: "Keine Aufträge im Questlog der Gruppe.",
-    emptyOpen: "Keine offenen Aufträge im Questlog der Gruppe.",
-    more: "Im Questlog findest du weitere Einträge.",
-    status: { active: "Offen", done: "Abgeschlossen", failed: "Gescheitert", hidden: "" },
-  },
+// their own panel: this answer is published to the entire table. `t` is the
+// table's own language (lend-character.ts tableT), as for every stored line.
+const JOURNAL_STATUS = {
+  active: "{title} (open)",
+  done: "{title} (completed)",
+  failed: "{title} (failed)",
+  hidden: "{title}",
 } as const;
 
-export function questLogReadback(quests: Quest[], scope: "all" | "open", locale: "en" | "de"): string {
-  const words = JOURNAL_LABELS[locale];
+export function questLogReadback(quests: Quest[], scope: "all" | "open", t: (key: string, vars?: Record<string, string | number>) => string): string {
+  const title = t("Quest log (saved state)");
   const visible = questsVisibleTo(quests, false).filter((quest) => scope === "all" || quest.status === "active");
-  if (!visible.length) return `${words.title}\n${scope === "open" ? words.emptyOpen : words.empty}`;
+  if (!visible.length) return `${title}\n${scope === "open" ? t("No open quests in the party log.") : t("No quests in the party log.")}`;
   const lines = visible.slice(0, 6).map((quest) => [
-    `${quest.title} — ${words.status[quest.status]}`,
+    t(JOURNAL_STATUS[quest.status], { title: quest.title }),
     ...quest.objectives.map(({ text, done }) => `${done ? "✓" : "□"} ${text}`),
   ].join("\n"));
-  if (visible.length > lines.length) lines.push(words.more);
-  return `${words.title}\n\n${lines.join("\n\n")}`;
+  if (visible.length > lines.length) lines.push(t("Open the quest log to see more entries."));
+  return `${title}\n\n${lines.join("\n\n")}`;
 }
 
 // ---- the arc's quests ----
