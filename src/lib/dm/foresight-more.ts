@@ -17,6 +17,7 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import { potionPlan } from "@/lib/dm/consumables";
 import { checksAbout, contestAbout, foeRoll, heroCheck, heroesAbout, heroSave, holdsCondition, oneFoe, unseen, type About, type Seen } from "@/lib/dm/foresight-saves";
 import { hasTrait } from "@/lib/dm/monster-abilities";
+import { says, WATCH_LINES } from "@/lib/dm/watch-line";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import { itemSpellCast } from "@/lib/srd/item-spells";
@@ -84,7 +85,7 @@ function itemAbout(args: Record<string, unknown>, user: CharacterSheet, sheets: 
   }
   if (potionPlan(item)?.kind === "poison") {
     const drinker = sheets.find((sheet) => sheet.id === args.targetCharacterId) ?? user;
-    return heroesAbout([drinker], ` against ${item.name.slice(0, 60)}`);
+    return heroesAbout([drinker], { against: item.name.slice(0, 60) });
   }
   const scroll = scrollSpell(item);
   if (scroll && user.spellcasting && (checklistSpell(scroll)?.level ?? 1) > highestSlotLevel(user)) {
@@ -104,7 +105,7 @@ function legendaryAbout(encounter: Encounter, args: Record<string, unknown>, she
   const named = sheets.find((sheet) => sheet.id === args.targetCharacterId);
   const heroes = named ? [named] : sheets.filter((sheet) => sheet.currentHp > 0 && withinFeet(encounter.id, enemy.id, sheet.id, 60));
   const rolls = [foeRoll(enemy, "attack"), ...heroes.filter((hero) => !unseen(hero)).map(heroSave)];
-  return { line: `${enemy.displayName} is about to take a legendary action.`, rollerId: enemy.id, rolls, perCreature: true, rollerWaits: false };
+  return { ...says(WATCH_LINES.legendary, { who: enemy.displayName }), rollerId: enemy.id, rolls, perCreature: true, rollerWaits: false };
 }
 
 // move_token in a fight: the mover's save in a spell's zone or a hazard on the
@@ -126,7 +127,7 @@ function moveAbout(encounter: Encounter, args: Record<string, unknown>, sheets: 
     : [foeRoll(foe!, "save"), ...sheets.filter((sheet) => sheet.currentHp > 0 && !unseen(sheet) && near(sheet.id)).map((sheet) => ({ tag: { roller: "hero" as const, kind: "attack" as const, who: sheet.name }, ref: sheet.id, name: sheet.name }))];
   // A walk with nobody in reach throws a d20 only in a zone, which the
   // stop cannot see before the path is walked; it stops only when it can.
-  return rolls.length > 1 ? { line: `${hero?.name ?? foe!.displayName} is about to move.`, rollerId: moverId, rolls, perCreature: true, rollerWaits: false } : null;
+  return rolls.length > 1 ? { ...says(WATCH_LINES.move, { who: hero?.name ?? foe!.displayName }), rollerId: moverId, rolls, perCreature: true, rollerWaits: false } : null;
 }
 
 // ---- the saves a pointer move rolls ----
@@ -177,8 +178,8 @@ export function moveSavesAbout(campaign: Campaign, encounter: Encounter, sheets:
   if (!seen.length) {
     return null;
   }
-  const line = seen.length === 1 ? `${leaving.name}'s turn is ending: ${seen[0].name} is about to make a saving throw.` : `${leaving.name}'s turn is ending: ${seen.length} creatures are about to make saving throws.`;
-  return { line, rollerId: leaving.id, rolls: seen, perCreature: true, rollerWaits: false };
+  const said = seen.length === 1 ? says(WATCH_LINES.turnEndSave, { leaving: leaving.name, who: seen[0].name }) : says(WATCH_LINES.turnEndSaves, { leaving: leaving.name, count: seen.length });
+  return { ...said, rollerId: leaving.id, rolls: seen, perCreature: true, rollerWaits: false };
 }
 
 export function moreAbout(campaign: Campaign, encounter: Encounter, name: string, args: Record<string, unknown>, sheets: readonly CharacterSheet[]): About | null {
@@ -195,7 +196,7 @@ export function moreAbout(campaign: Campaign, encounter: Encounter, name: string
   }
   if (name === "group_check" && Array.isArray(args.characterIds)) {
     const heroes = args.characterIds.map((ref) => sheets.find((sheet) => sheet.id === ref)).filter((hero): hero is CharacterSheet => Boolean(hero) && !unseen(hero!));
-    return checksAbout(heroes[0]?.id ?? "", heroes.map(heroCheck), heroes.length === 1 ? `${heroes[0].name} is about to make an ability check.` : `${heroes.length} characters are about to make ability checks.`);
+    return checksAbout(heroes[0]?.id ?? "", heroes.map(heroCheck), heroes.length === 1 ? says(WATCH_LINES.check, { who: heroes[0]?.name ?? "" }) : says(WATCH_LINES.checks, { count: heroes.length }));
   }
   if ((name === "scene_check" || name === "social_check") && user) {
     return contestAbout(user, null, "");

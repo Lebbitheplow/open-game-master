@@ -76,6 +76,8 @@ await test("A turn ending with a save a watcher could answer is held: the pointe
   const [stop] = stops();
   assert.ok(stop, "the move's stop is open");
   assert.match(stop.reason, /Kara's turn is ending: Kara is about to make a saving throw\./);
+  // The card words the line from its fields in the reader's language (watch-line.ts).
+  assert.deepEqual(publicPendingRoll(stop).watch.say, { text: "{leaving}'s turn is ending: {who} is about to make a saving throw.", vars: { leaving: "Kara", who: "Kara" } });
   assert.equal(activePublicEncounter(world.campaignId).turnHeld?.characterId, kara.id, "every view reads the held turn");
   const dodged = await world.invoke("take_action", { characterId: kara.id, action: "dodge" });
   assert.match(String(dodged.error ?? ""), /turn is ending/, "the ended turn takes nothing more");

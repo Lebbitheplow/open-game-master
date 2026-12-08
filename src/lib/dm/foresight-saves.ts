@@ -34,6 +34,7 @@ import { canonicalCondition } from "@/lib/dm/set-condition";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { findNamed, textKey } from "@/lib/language/text-logic";
+import { says, WATCH_LINES, type Said, type WatchSay } from "@/lib/dm/watch-line";
 import { POISON_COAT } from "@/lib/dm/attack-onhit";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { isConditionNamed, isNamed } from "@/lib/srd/feature-names";
@@ -52,7 +53,9 @@ export type Seen = { tag: RollTag; ref: string; name: string };
 // enemy's hit may force on its target.
 // `forcerId`: the creature whose spell or ability the call is, when it names
 // one (Slayer's Counter answers a save its prey forces).
-export type About = { line: string; rollerId: string; rolls: Seen[]; perCreature: boolean; rollerWaits: boolean; riderSaves?: Seen[]; forcerId?: string };
+// `say`: the line as a template and its names, where it is one of the common
+// sentences, for a card to word in its reader's language (watch-line.ts).
+export type About = { line: string; say?: WatchSay; rollerId: string; rolls: Seen[]; perCreature: boolean; rollerWaits: boolean; riderSaves?: Seen[]; forcerId?: string };
 
 export function holdsCondition(creature: { conditions?: readonly string[] }, ...names: string[]): boolean {
   return (creature.conditions ?? []).some((written) => isConditionNamed(written, ...names));
@@ -72,21 +75,39 @@ export function foeRoll(enemy: { id: string; displayName: string; slug?: string 
 
 const SAVE_ABILITIES = new Set(["str", "dex", "con", "int", "wis", "cha"]);
 
+// How a save's sentence ends: against something named (a spell, a trap),
+// which a card can word, or any other ending, which stays English.
+export type SaveEnd = string | { against: string };
+
 // The characters' saves, one each, or several the watcher picks from.
-export function heroesAbout(heroes: CharacterSheet[], against: string, many = "saving throws"): About | null {
+export function heroesAbout(heroes: CharacterSheet[], end: SaveEnd, many = "saving throws"): About | null {
   const seen = heroes.filter((hero, at) => !unseen(hero) && heroes.findIndex((each) => each.id === hero.id) === at);
   if (!seen.length) {
     return null;
   }
-  const line = seen.length === 1 ? `${seen[0].name} is about to make ${many === "saving throws" ? "a saving throw" : many}${against}.` : `${seen.length} characters are about to make ${many}${against}.`;
-  return { line, rollerId: seen[0].id, rolls: seen.map(heroSave), perCreature: seen.length > 1, rollerWaits: false };
+  const source = typeof end === "string" ? null : end.against;
+  const against = source === null ? (end as string) : ` against ${source}`;
+  const plain = many === "saving throws";
+  const line = seen.length === 1 ? `${seen[0].name} is about to make ${plain ? "a saving throw" : many}${against}.` : `${seen.length} characters are about to make ${many}${against}.`;
+  const said = plain && (source !== null || !end) ? savesSaid(seen.map((hero) => hero.name), source, "heroSaves") : { line };
+  return { ...said, rollerId: seen[0].id, rolls: seen.map(heroSave), perCreature: seen.length > 1, rollerWaits: false };
 }
 
-export function oneFoe(enemy: EncounterEnemy | null, line: (name: string) => string, rollerId?: string): About | null {
+// One save or several, against something named or nothing: the sentence in
+// both shapes. `many`: "creatures" (saves) or "characters" (heroSaves).
+export function savesSaid(names: readonly string[], source: string | null, many: "saves" | "heroSaves"): Said {
+  if (names.length === 1) {
+    return source === null ? says(WATCH_LINES.save, { who: names[0] }) : says(WATCH_LINES.saveAgainst, { who: names[0], source });
+  }
+  return source === null ? says(WATCH_LINES[many], { count: names.length }) : says(WATCH_LINES[`${many}Against`], { count: names.length, source });
+}
+
+export function oneFoe(enemy: EncounterEnemy | null, line: (name: string) => string | Said, rollerId?: string): About | null {
   if (!enemy || unseen(enemy)) {
     return null;
   }
-  return { line: line(enemy.displayName), rollerId: rollerId ?? enemy.id, rolls: [foeRoll(enemy, "save")], perCreature: false, rollerWaits: false };
+  const said = line(enemy.displayName);
+  return { ...(typeof said === "string" ? { line: said } : said), rollerId: rollerId ?? enemy.id, rolls: [foeRoll(enemy, "save")], perCreature: false, rollerWaits: false };
 }
 
 // apply_hazard (src/lib/dm/hazard-tools.ts): a trap by severity or a named
@@ -113,7 +134,7 @@ function hazardAbout(campaign: Campaign, args: Record<string, unknown>, sheets: 
     .filter((hero): hero is CharacterSheet => Boolean(hero) && !(weather && exposureShrug(hero!, type === "extreme_cold")));
   const hours = weather ? Math.max(1, Math.min(48, Math.trunc(Number(args.hours) || 1))) : 1;
   const reason = typeof args.reason === "string" && args.reason.trim() ? args.reason.trim() : (trap?.name ?? (isTrap ? "a trap" : weather ? (type === "extreme_cold" ? "the cold" : "the heat") : ""));
-  const against = reason ? ` against ${reason.slice(0, 80)}` : "";
+  const against = reason ? { against: reason.slice(0, 80) } : "";
   return heroesAbout(heroes, against, hours > 1 ? `${hours} saving throws, one an hour,` : "saving throws");
 }
 
@@ -149,7 +170,7 @@ function shapeAbout(campaign: Campaign, encounter: Encounter, args: Record<strin
     return contestAbout(caster, null, ` to end the spell`);
   }
   if (typeof args.targetEnemyId === "string" && enemyShapeSpellFor(engine)) {
-    return oneFoe(getFoe(args.targetEnemyId), (who) => `${caster.name} is about to cast ${spell} at ${who}.`, caster.id);
+    return oneFoe(getFoe(args.targetEnemyId), (who) => says(WATCH_LINES.cast, { who: caster.name, spell, targets: who }), caster.id);
   }
   if (!unwillingSaveFor(engine) || !Array.isArray(args.targetCharacterIds)) {
     return null;
@@ -157,7 +178,7 @@ function shapeAbout(campaign: Campaign, encounter: Encounter, args: Record<strin
   const targets = args.targetCharacterIds
     .map((ref) => sheets.find((sheet) => sheet.id === ref))
     .filter((target): target is CharacterSheet => Boolean(target) && target!.id !== caster.id && hostileTo(encounter, { kind: "sheet", id: caster.id }, { kind: "sheet", id: target!.id }));
-  return heroesAbout(targets, ` against ${spell}`);
+  return heroesAbout(targets, { against: spell });
 }
 
 // ---- the saves a character's own call makes creatures roll ----
@@ -184,9 +205,8 @@ function foesAbout(user: CharacterSheet, foes: EncounterEnemy[], what: string): 
   if (!seen.length) {
     return null;
   }
-  const against = ` against ${what.slice(0, 60)}`;
-  const line = seen.length === 1 ? `${seen[0].displayName} is about to make a saving throw${against}.` : `${seen.length} creatures are about to make saving throws${against}.`;
-  return { line, rollerId: user.id, rolls: seen.map((foe) => foeRoll(foe, "save")), perCreature: seen.length > 1, rollerWaits: false };
+  const said = savesSaid(seen.map((foe) => foe.displayName), what.slice(0, 60), "saves");
+  return { ...said, rollerId: user.id, rolls: seen.map((foe) => foeRoll(foe, "save")), perCreature: seen.length > 1, rollerWaits: false };
 }
 
 // use_resource on a feature that makes creatures save: Intimidating
@@ -249,7 +269,7 @@ function petAbout(args: Record<string, unknown>, owner: CharacterSheet): About |
   }
   const rolls: Seen[] = [{ tag: { roller: "hero", kind: "attack", who: pet.name }, ref: `pet:${owner.id}:${pet.name}`, name: pet.name }];
   if (attack.onHit?.save && !unseen(enemy)) rolls.push(foeRoll(enemy, "save"));
-  return { line: `${pet.name} is about to attack ${enemy.displayName}.`, rollerId: owner.id, rolls, perCreature: rolls.length > 1, rollerWaits: false };
+  return { ...says(WATCH_LINES.attackTarget, { who: pet.name, target: enemy.displayName }), rollerId: owner.id, rolls, perCreature: rolls.length > 1, rollerWaits: false };
 }
 
 const SAVE_MANEUVERS = ["trip attack", "menacing attack", "pushing attack", "disarming attack", "goading attack"];
@@ -283,13 +303,15 @@ export function heroCheck(hero: CharacterSheet): Seen {
 
 // One character's check, or a contest between a character and a creature:
 // each side's d20 is its own, and the watcher picks whose.
-export function checksAbout(rollerId: string, rolls: Seen[], line: string): About | null {
-  return rolls.length ? { line, rollerId, rolls, perCreature: rolls.length > 1, rollerWaits: false } : null;
+export function checksAbout(rollerId: string, rolls: Seen[], line: string | Said): About | null {
+  return rolls.length ? { ...(typeof line === "string" ? { line } : line), rollerId, rolls, perCreature: rolls.length > 1, rollerWaits: false } : null;
 }
 
 export function contestAbout(hero: CharacterSheet, foe: EncounterEnemy | null, what: string): About | null {
   const rolls = [...(unseen(hero) ? [] : [heroCheck(hero)]), ...(foe && !unseen(foe) ? [foeRoll(foe, "check")] : [])];
-  const line = foe ? `${hero.name} and ${foe.displayName} are about to roll a contest${what}.` : `${hero.name} is about to make an ability check${what}.`;
+  // What the check or the contest is for is the call's own words: only a
+  // plain check has fields.
+  const line = foe ? `${hero.name} and ${foe.displayName} are about to roll a contest${what}.` : what ? `${hero.name} is about to make an ability check${what}.` : says(WATCH_LINES.check, { who: hero.name });
   return checksAbout(hero.id, rolls, line);
 }
 
@@ -342,7 +364,7 @@ export function savesAbout(campaign: Campaign, encounter: Encounter, name: strin
     // allows one (afflictions.ts, between-io.ts characterSave).
     const hero = sheets.find((sheet) => sheet.id === args.characterId);
     const what = typeof args.name === "string" && args.name.trim() ? args.name.trim().slice(0, 60) : args.kind === "madness" ? "madness" : `a ${args.kind}`;
-    return hero ? heroesAbout([hero], ` against ${what}`) : null;
+    return hero ? heroesAbout([hero], { against: what }) : null;
   }
   return null;
 }

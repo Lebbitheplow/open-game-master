@@ -1365,6 +1365,7 @@
     "lib/db/creation-rolls.ts#LIKE": [["key",1,"class id, roll scope"]],
     "lib/db/creation-rolls.ts#toLowerCase": [["key",1,"class id, roll scope"]],
     "lib/dm/foresight.ts#str-eq": [["key",2,"tool names and a roll kind the engine fixes"]],
+    "lib/dm/watch-line.ts#str-key": [["key",1,"the watch stop's sentences under the fixed names its builders pick (WATCH_LINES); none is matched against text"]],
     "lib/dm/foresight-saves.ts#str-eq": [["key",13,"tool names, a dismount's cause, apply_hazard's hazard types, afflict's kinds and a formation rank the engine fixes"]],
     "lib/dm/foresight-saves.ts#str-list": [["key",2,"the six ability abbreviations a save names (tool argument); the Battle Master maneuvers whose rider asks a save, compared whole through isNamed"]],
     "lib/dm/foresight-more.ts#str-list": [["key",1,"the actions take_action names whose checks are contests (tool argument)"]],
