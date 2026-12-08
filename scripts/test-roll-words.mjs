@@ -5833,6 +5833,17 @@ test("a card that shows who rolls in front of the words leaves that name out of 
   const seen = hideNames({ parts: creature }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
   assert.deepEqual(seen.save.who, { kind: "unseen" });
   assert.equal(rollWords(en, seen, goblin), "Someone unseen: DEX save against Fireball");
+  // What stood after the name opens the words now: the engine's own words
+  // for a creature kept from the table take their capital there.
+  const lucky = hideNames({ parts: forcedSaveParts(saveParts("dex"), saveSaid("against", "Web", { of: GOBLIN_SAVES }), ARIA_STRUCK) }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
+  assert.equal(rollWords(en, lucky), "Aria: DEX save against someone unseen's Web");
+  assert.equal(rollWords(en, lucky, aria), "DEX save against someone unseen's Web");
+  const opens = hideNames({ parts: ownDieParts(namedUsed("Goblin's Loot"), sheetTarget(ARIA_ROLLS)) }, ["Goblin"]).parts;
+  assert.equal(rollWords(en, opens), "Aria: Someone unseen's Loot");
+  assert.equal(rollWords(en, opens, aria), "Someone unseen's Loot");
+  const luck = hideNames({ parts: saidCheckParts(checkParts({ skill: "persuasion" }), checkSaid("feature", { from: featureUsed("Goblin's Luck") }), ARIA_STRUCK) }, ["Goblin"]).parts;
+  assert.equal(rollWords(en, luck), "Aria: someone unseen's Luck");
+  assert.equal(rollWords(en, luck, aria), "Someone unseen's Luck");
   // A roll with no roller in its words reads the same with anyone in front.
   const plain = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), null);
   assert.equal(rollWords(en, plain, aria), rollWords(en, plain));
@@ -5866,6 +5877,17 @@ test("each surface says who is in front: the chronicle card and the toast by the
   // A source in front is nobody a roll's words name.
   const trap = stored(die, { attacker: { kind: "hazard", id: null, name: "Aria", hazard: "trap" } });
   assert.equal(rollCardLabel(en, trap, "Aria"), "Aria · Roll (Aria: Wild Surge)");
+  // Never by a name, on a surface that has one: a creature the fields name
+  // with no id is not known to be the one in front, though both are a
+  // "Goblin" of the same kind, and a pet is not its owner.
+  const named = { kind: "initiative", detail: "Goblin: initiative", parts: initiativeParts(nameTarget("enemy", "Goblin")), attacker: { kind: "enemy", id: "a-goblin", name: "Goblin" }, characterId: null, requestedBy: "dm" };
+  assert.equal(rollCardLabel(en, named, undefined), "Goblin · Initiative (Goblin: initiative)");
+  assert.equal(rollToastLead(en, named, undefined), "Goblin · Goblin: initiative");
+  assert.equal(rollChronicleLead(en, named, undefined), "Goblin · Goblin: initiative");
+  const twin = stored(forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), nameTarget("sheet", "Aria")));
+  assert.equal(rollCardLabel(en, twin, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
+  const pet = stored(save, { attacker: { kind: "pet", id: "aria", name: "Aria" } });
+  assert.equal(rollCardLabel(en, pet, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
   // A row stored before its parts reads by its sentence, whole.
   assert.equal(rollCardLabel(en, { ...stored(save), parts: null }, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
 
@@ -5876,6 +5898,12 @@ test("each surface says who is in front: the chronicle card and the toast by the
   assert.deepEqual(wordParts(save, "aria").save.who, { kind: "sheet", id: "aria", name: "Aria" });
   assert.deepEqual(wordParts(die, "aria").die.who, { kind: "sheet", id: "aria", name: "Aria" });
   assert.deepEqual(wordParts(initiativeParts(ARIA_STRUCK), "aria").check.who, { kind: "sheet", id: "aria", name: "Aria" });
+  // Only a character's: a creature whose id is the card's keeps none.
+  const sameId = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), GOBLIN_SAVES);
+  assert.deepEqual(wordParts(sameId, "a-goblin").save.who, { kind: "enemy", name: "Goblin" });
+  // By name alone the card cannot tell who is in front, and keeps the name.
+  const byName = { kind: "saving_throw", detail: "", reason: "", parts: wordParts(save) };
+  assert.equal(pendingWords(en, byName, { kind: "sheet", id: "aria" }), "Aria: DEX save against Fireball");
   // Whose effect a save is against stays a name, the card's own character's too.
   const own = forcedSaveParts(saveParts("wis"), saveSaid("against", "Sanctuary", { of: ARIA_STRUCK }), GOBLIN_SAVES);
   assert.deepEqual(wordParts(own, "aria").save, { say: "against", from: own.save.from, of: { kind: "sheet", name: "Aria" }, who: { kind: "enemy", name: "Goblin" } });

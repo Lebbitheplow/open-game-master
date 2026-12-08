@@ -1019,6 +1019,14 @@ function inFront(who: RollTarget | undefined, front: RollFront | null | undefine
   return Boolean(front && who && "id" in who && typeof who.id === "string" && who.id === front.id && who.kind === front.kind);
 }
 
+// The words that stood after a roller's name, once the name is left out:
+// they open the card's words now. The engine's own words for a creature the
+// table has not seen are in lower case after a name ("Aria: someone
+// unseen's Luck") and take their capital where they open.
+function unfronted(t: RollTranslator, words: string): string {
+  return words.startsWith(t(UNSEEN_NAME)) ? opening(words) : words;
+}
+
 // Whether a damage type is one of the engine's own, and so a note's id.
 export function isDamageNote(type: string): type is keyof typeof DAMAGE_NOTES {
   return Object.hasOwn(DAMAGE_NOTES, type);
@@ -1225,7 +1233,7 @@ function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck, f
   // in front: "Goblin (3)" says what the card's name alone does not.
   const one = inFront(check.who, front) && typeof check.count !== "number" ? "" : rollerWords(t, check.who);
   const who = one && typeof check.count === "number" ? t(GROUP_WORDS, { who: one, count: check.count }) : one;
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+  return [who ? t(ROLLER_WORDS, { who, words }) : check.who ? unfronted(t, words) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
 // The words of a saving throw: "Goblin: DEX save against Fireball (hurt)".
@@ -1245,7 +1253,7 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave, fron
   const name = parts.used?.kind === "ability" && parts.used.key && Object.hasOwn(ABILITY_WORDS, parts.used.key) ? t(ABILITY_WORDS[parts.used.key]) : "";
   const words = t(sentence, { ability: code ? t(code) : "", source, id, name, at: save.at ?? "", dc: save.dc ?? "" });
   const who = inFront(save.who, front) ? "" : rollerWords(t, save.who);
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+  return [who ? t(ROLLER_WORDS, { who, words }) : save.who ? unfronted(t, words) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
 // The words of a die that is no save and no check: "Aria: hours of Pale
@@ -1282,7 +1290,7 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie, front?:
   // rolled again) names them after its sentence and its notes instead,
   // joined as an attack's target is.
   const against = parts.aim && target ? `${t(parts.aim, { context: AIM_CONTEXT })} ${target}` : "";
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
+  return [who ? t(ROLLER_WORDS, { who, words }) : die.who ? unfronted(t, words) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
 }
 
 // The words of a roll its source made: "30 ft, 3d6 bludgeoning on Aria",
