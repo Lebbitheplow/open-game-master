@@ -2611,6 +2611,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         campaignId,
         catalogue: dmTurnToolCatalogue(campaign, imageEnabled, leanTools),
         turn: true,
+        // The reminder above is this call's alone; the program is kept
+        // under the turn's own conversation (issue 1308).
+        conversation: turn.conversation,
       },
       // Fitted again to the window before it goes: the prompt has grown by
       // every call and result so far (src/lib/dm/turn-fit.ts).
@@ -4654,7 +4657,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
     requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }], {
       tools,
       toolChoice: "none",
-      harness: { campaignId, turn: true },
+      harness: { campaignId, turn: true, conversation: turn.conversation },
       thinking: false,
       ...turnCallOptions(campaign, turn, "tools_closed_rescue"),
       onDelta: (text) => {
@@ -4761,7 +4764,15 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
         content: `[System] You have not yet privately answered these player messages. Reply to each one now using the send_whisper tool addressed to that character. Refuse any out-of-character request for levels, XP, perks, items, or abilities in-fiction, but resolve legitimate secret actions. Do not narrate anything to the shared table.\n${owed}`,
       },
     ],
-    { tools: [sendWhisperTool], toolChoice: "auto", thinking: true, ...turnCallOptions(campaign, turn, "whisper_backstop") },
+    {
+      tools: [sendWhisperTool],
+      toolChoice: "auto",
+      thinking: true,
+      // The program that ran the turn answers it, and one started here is
+      // held to the campaign's agent policy and stopped with the turn.
+      harness: { campaignId: campaign.id, turn: true, conversation: turn.conversation },
+      ...turnCallOptions(campaign, turn, "whisper_backstop"),
+    },
   );
   noteTurnCall(turn, "whisper_backstop", [sendWhisperTool], backstop);
   const { message } = backstop;

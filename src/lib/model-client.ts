@@ -231,6 +231,12 @@ export type ChatRequestOptions = {
     campaignId?: string;
     catalogue?: readonly unknown[];
     turn?: boolean;
+    // The turn's own conversation, when the call sends it with messages of
+    // its own after it (the table-language reminder, a tools-closed prompt).
+    // The bridge finds and releases the program by this array, and reads
+    // what follows it as this call's alone: keyed on the per-call copy, each
+    // call after the first started another program (issue 1308).
+    conversation?: readonly ChatMessage[];
   };
 };
 
