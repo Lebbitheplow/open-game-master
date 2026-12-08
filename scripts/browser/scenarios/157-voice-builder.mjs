@@ -145,7 +145,15 @@ export default {
       const box = visible(".session-well textarea");
       await eventually(async () => (await box.count()) && (await box.isEnabled()), { timeoutMs: 30_000, label: "the table's composer, open" });
       const typed = "I check the door for tr";
-      await box.fill(typed);
+      // The GM's opening turn starts with the adventure and holds the box
+      // while it writes, redrawing it: a line typed just before that went
+      // with it, before the builder was ever opened. Type it again until
+      // the box keeps it.
+      await eventually(async () => {
+        if ((await box.inputValue()) !== typed) await box.fill(typed);
+        await page.waitForTimeout(400);
+        return (await box.inputValue()) === typed;
+      }, { timeoutMs: 30_000, label: "the composer keeping the typed line" });
       await push(`/campaigns/${tableId}?view=character`);
       await eventually(() => chooser.count(), { timeoutMs: 30_000, label: "the hero chooser over the table" });
       check(await visible('[data-tour="header-voice"]').count(), "the builder over the table shows the voice button");
