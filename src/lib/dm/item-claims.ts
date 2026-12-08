@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { parseJson } from "@/lib/db/core";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
+import { listOpenItemProposals } from "@/lib/db/item-proposals";
 import { getSheetById } from "@/lib/db/sheets";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
@@ -19,6 +21,7 @@ import {
   isUsedUp,
   itemNote,
   itemNoteSubject,
+  itemMoves,
   unrecordedItems,
   wordsName,
   wordsNameHead,
@@ -307,7 +310,7 @@ export async function settleItemClaims(
     claims: readonly ItemClaim[];
     run?: (call: EngineItemCall) => Promise<Record<string, unknown>>;
   },
-): Promise<{ applied: number; noted: number }> {
+): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
   const open = openItems(campaign, input);
   const left = [...open.owed];
@@ -339,5 +342,17 @@ export async function settleItemClaims(
   if (applied || byCharacter.size) {
     console.warn(`[items] turn ${input.turn?.id ?? "(none)"}: the server carried out ${applied} hand-off(s) the story showed and left ${byCharacter.size} note(s) for the GM`);
   }
-  return { applied, noted: byCharacter.size };
+  // An offer can be valid without the player having taken it. Reuse the
+  // validated claims and normalized item moves, but only match the same
+  // character and named item against a still open offer from this turn.
+  const offered = campaign.gameSettings.inventoryApprovals && input.turn && input.claims.length
+    ? itemMoves(listOpenItemProposals(campaign.id)
+      .filter((proposal) => proposal.turnId === input.turn?.id && (proposal.toolName === "grant_item" || proposal.toolName === "remove_item"))
+      .map((proposal) => ({ name: proposal.toolName, args: { ...parseJson<Record<string, unknown>>(proposal.argsJson, {}) }, result: { ok: true } })))
+    : [];
+  const pendingTransfers = input.claims.filter((claim) =>
+    claim.copper === undefined && offered.some((move) =>
+      move.who === claim.character && move.way === (claim.change === "gains" ? "in" : "out") && !move.money && move.item !== undefined
+      && lineNamed([{ name: move.item }], claim.item) >= 0));
+  return { applied, noted: byCharacter.size, unresolved: left, pendingTransfers };
 }

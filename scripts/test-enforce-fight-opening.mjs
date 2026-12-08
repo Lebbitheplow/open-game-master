@@ -530,5 +530,20 @@ await test("The blow that ends the fight is damage dealt: a weapon's is on its w
   }
 });
 
+await test("A hit missed by the wide claims read gets a focused check before it reaches the table", async () => {
+  await kit.endFight();
+  await kit.fight(1, { heroFaces: { [alden.id]: 20 } });
+  const [enemy] = world.enemies();
+  const before = enemy.currentHp;
+  const clause = `Alden Veyr hits ${enemy.displayName}.`;
+  const realText = "Alden holds his sword ready; no attack was rolled.";
+  // The wide read fails to report the hit; the combat-only read finds it.
+  model.claims([[], [{ kind:"hit", target:normalizeCreatureName(enemy.displayName, "english"), quote:clause }]]);
+  model.script([reply({ text:clause }), reply({ text:realText })]);
+  const dm = await model.turn(world, "I move toward the enemy and ready my sword.", alden.id, alden.userId);
+  assert.ok(dm && !dm.content.includes(clause), dm?.content);
+  assert.equal(world.enemies()[0].currentHp, before);
+});
+
 model.close();
 finish();

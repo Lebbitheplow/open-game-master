@@ -210,8 +210,9 @@ const CLASSIFIED = {
   // The DM turn and everything that replays its conversation: the system
   // prompt is buildDmSystem's, which carries the directive.
   // The fact reviewer returns a structured record choice, never prose;
-  // direct NPC dialogue is prose in the inherited table-language context.
-  "src/lib/dm/turn.ts": { prose: 5, machine: 1 },
+  // direct NPC dialogue is prose in the inherited table-language context,
+  // as is the one tool-free correction of narration that slipped into English.
+  "src/lib/dm/turn.ts": { prose: 6, machine: 1 },
   // The per-turn readers' one call and its second ask (askReader), JSON the
   // server parses every time: the claims reader's claim list (claims.ts),
   // the read of an exchange for things and money changing hands (issue 1097,

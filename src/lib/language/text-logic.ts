@@ -508,3 +508,37 @@ export function trimUnconfirmedArrival(
   }
   return text;
 }
+
+// Cheap hint for a focused fact read in combat, not a finding of a hit.
+export function soundsLikeCombatResult(text: string, language: string): boolean {
+  if (language === "german") return /(?<![\p{L}])(?:trifft|traf|getroffen)(?![\p{L}])/iu.test(text);
+  if (language === "english") return /(?<![\p{L}])(?:hits?|strikes? home|finds? (?:its|the) mark)(?![\p{L}])/iu.test(text);
+  return false;
+}
+
+// Only an explicit refusal of a voluntary handoff. This does not resolve a
+// named item or prevent an unrelated loss imposed by an engine rule.
+export function refusesVoluntaryItemHandoff(words: string, reason: string, language: string): boolean {
+  if (language === "german") {
+    return /(?:^|[.!?;]\s*)ich (?:gebe|übergebe|händige) [^.!?;]{0,80}(?:nichts|nicht|keine?\p{L}*)(?:\s+ab|\s+aus)?(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:übergibt|übergeben|aushändigen|übergabe|abgabe|abgeben)(?![\p{L}])/iu.test(reason);
+  }
+  if (language === "english") {
+    return /(?:^|[.!?;]\s*)I (?:do not|don['’]t|will not|won['’]t) (?:hand|give|deliver) [^.!?;]+(?=$|[.!?;])/iu.test(words.trim())
+      && /(?<![\p{L}])(?:hands? over|gives?|delivers?|handoff|handover)(?![\p{L}])/iu.test(reason);
+  }
+  return false;
+}
+
+// A conservative fallback gate for sustained English prose on a German
+// table. Do not flag English names, a few English words, or short replies.
+const EN_NARRATION_SIGNALS = new Set("the you your they their she her he his with through from and toward have has looks says asks starts under into before after when about".split(" "));
+const DE_NARRATION_SIGNALS = new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" "));
+
+export function mostlyEnglishNarration(text: string): boolean {
+  const tokens = words(text).map((token) => textKey(token));
+  if (tokens.length < 24) return false;
+  const en = tokens.filter((token) => EN_NARRATION_SIGNALS.has(token)).length;
+  const de = tokens.filter((token) => DE_NARRATION_SIGNALS.has(token)).length;
+  return en >= 8 && en >= de * 4 + 2 && en >= tokens.length * 0.1;
+}

@@ -7,6 +7,8 @@ import { questLogReadback } from "@/lib/dm/quest-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { saidAloud } from "@/lib/dm/ooc-question";
 import { withoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
+import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
+import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -154,7 +156,7 @@ import {
   uncheckedAttempt,
   uncheckedAttemptPrompt,
 } from "@/lib/dm/engine-boundary";
-import { withoutAsides, type PartRead } from "@/lib/dm/claims-logic";
+import { withoutAsides, withoutSentences, type PartRead } from "@/lib/dm/claims-logic";
 import {
   createOrphanCloserFilter,
   arcBookkeepingPrompt,
@@ -210,7 +212,7 @@ import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
-import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
+import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
 import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
 import { intentLinesForPrompt } from "@/lib/dm/departure";
@@ -2605,7 +2607,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // The card's own tool call stands in for the first reply: the engine
     // resolves it below exactly as a call the model made, and the next call
     // narrates from the result (directCard).
-    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, turn.conversation, {
+    // After long tool exchanges the last instruction and tool outputs are
+    // often English. Repeat the table language on each actual narrator call,
+    // without saving duplicate instructions in the campaign conversation.
+    const proseLanguage = languageDirective(campaign.gameSettings.tableLanguage);
+    const narratorMessages = proseLanguage
+      ? [...turn.conversation, { role: "user" as const, content: proseLanguage }]
+      : turn.conversation;
+    const reply: DmCallResult = resolvesCard ? cardReply(direct) : await requestDmMessage(campaign.settings, narratorMessages, {
       tools,
       harness: {
         campaignId,
@@ -3822,6 +3831,18 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   let spoken: SpokenLine[] = [];
   if (!failed) {
     await ensureWhisperReplies(context, turn);
+    const draftLanguageCheck = turn.narrationParts.join("\n\n");
+    if (campaign.gameSettings.tableLanguage === "german" && mostlyEnglishNarration(draftLanguageCheck)) {
+      const languageRetry = await requestDmMessage(campaign.settings, [
+        { role: "system", content: withLanguage("Translate the supplied narration into natural German without adding or removing facts or actions. Keep original character and place names. Return only translated narration.", "german") },
+        { role: "user", content: draftLanguageCheck },
+      ], { tools: [], toolChoice: "none", thinking: false, timeoutMs: 20000, meta: { task: "german_narration_retry", turnId: turn.id } }).catch(() => null);
+      assertJobLive();
+      const translated = languageRetry?.error ? "" : stripToolText(stripReasoningArtifacts(extractStoryText(languageRetry?.message?.content))).trim();
+      turn.narrationParts = translated && !mostlyEnglishNarration(translated)
+        ? [translated]
+        : ["Der Spielleiter hat auf Englisch geantwortet. Der Spielstand wurde dadurch nicht erneut geändert."];
+    }
     // Last stop before the narration is persisted: cross-check the prose
     // against the outcomes this turn's tools actually resolved and against
     // the encounter as it now stands, and spend the one call held in
@@ -3873,7 +3894,41 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         ...(await Promise.all(turn.narrationParts.flatMap((part) => partItems.get(part) ?? []))).flat(),
         ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
       ];
-      await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
+      const transfers = await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
+      if (campaign.gameSettings.inventoryApprovals) {
+        // If the offer was never made, the player had no chance to accept.
+        // Keep neither a success sentence nor its spoken copy on the table.
+        // Actual offers and settled transfers have already been excluded
+        // from unresolved; do not touch the sheet or unrelated prose.
+        const pendingQuotes = transfers.pendingTransfers.map((claim) => claim.quote);
+        const unconfirmedQuotes = transfers.unresolved
+          .filter((claim) => claim.change === "gains" && claim.copper === undefined && !pendingQuotes.includes(claim.quote))
+          .map((claim) => claim.quote);
+        const quotes = [...unconfirmedQuotes, ...pendingQuotes];
+        const revised = turn.narrationParts.map((part) => withoutSentences(part, quotes));
+        if (revised.some((part, i) => part !== turn.narrationParts[i])) {
+          const note = {
+            en: "An unconfirmed item was not added to the inventory.",
+            de: "Ein nicht bestätigter Gegenstand wurde nicht ins Inventar übernommen.",
+            fr: "Un objet non confirmé n'a pas été ajouté à l’inventaire.",
+            es: "Un objeto sin confirmar no se añadió al inventario.",
+          }[localeOfTableLanguage(campaign.gameSettings.tableLanguage)];
+          const waiting = {
+            en: "The item still awaits your confirmation.",
+            de: "Der Gegenstand wartet noch auf deine Bestätigung.",
+            fr: "L’objet attend toujours votre confirmation.",
+            es: "El objeto aún está pendiente de tu confirmación.",
+          }[localeOfTableLanguage(campaign.gameSettings.tableLanguage)];
+          const changed = (candidates: readonly string[]) =>
+            turn.narrationParts.some((part) => withoutSentences(part, candidates) !== part);
+          turn.narrationParts = [
+            ...revised.filter(Boolean),
+            ...(changed(unconfirmedQuotes) ? [note] : []),
+            ...(changed(pendingQuotes) ? [waiting] : []),
+          ];
+          spoken = spoken.filter((line) => withoutSentences(line.line, quotes) === line.line);
+        }
+      }
       // The player's own words ended it ("...then I end my turn") and the
       // DM ruled on what they did, but nothing ended it: it ends now. An
       // announcement written by the narrator cannot take the player's turn.
@@ -4139,6 +4194,16 @@ async function resolveModelCall(
     const unable = deedRefusal(campaign.id, name, gated.args, sheets, sheetsById);
     if (unable) {
       return unable;
+    }
+    if (name === "remove_item") {
+      const proposed = parseJson<{ characterId?: string; reason?: string }>(gated.args, {});
+      if (proposed?.characterId && typeof proposed.reason === "string") {
+        const last = linesOf(context, turn, proposed.characterId).at(-1);
+        if (last && !last.intent && !saidAloud(last.content) && !last.content.startsWith("(ooc)")
+            && refusesVoluntaryItemHandoff(last.content, proposed.reason, campaign.gameSettings.tableLanguage)) {
+          return { error: "The player explicitly declined to hand anything over. Do not remove the item or narrate a handoff.", refused: "rules" };
+        }
+      }
     }
     const result =
       maybeProposeItemChange(campaign, turn.id, name, gated.args, sheetsById) ??
@@ -4625,7 +4690,7 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
     publishEphemeral(campaignId, "dm_delta", { text });
   });
   const ask = (tools: unknown[]) =>
-    requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: `${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}` }], {
+    requestDmMessage(campaign.settings, [...turn.conversation, { role: "user", content: withLanguage(`${TOOLS_CLOSED_PROMPT}${repeated ? TOOLS_CLOSED_REPEAT_NOTE : ""}`, campaign.gameSettings.tableLanguage) }], {
       tools,
       toolChoice: "none",
       harness: { campaignId, turn: true },

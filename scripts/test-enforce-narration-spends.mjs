@@ -93,6 +93,19 @@ await test("A potion drunk through use_item, read as Cure Wounds and tied to tha
   assert.equal(turn.message?.content.replace(card, ""), narration);
 });
 
+await test("A German table keeps the language directive on the final correction message", async () => {
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  const unsupported = "Vesper zaubert Hold Person.";
+  const narration = unsupported + " Ein schwarzes Mal erscheint auf der Tunika des Klerikers, während die Kerzen in der kalten Kapelle flackern.";
+  const rewrite = "Ein schwarzes Mal erscheint auf der Tunika des Klerikers, während die Kerzen in der kalten Kapelle flackern.";
+  const turn = await spendTurn(curse(), narration, [{ kind: "cast", caster: vesper.id, spell: "Hold Person", quote: unsupported }], rewrite);
+  assert.equal(turn.served, 3, "the guard did not make its correction call");
+  const finalPrompt = String(model.requests[2]?.messages.at(-1)?.content ?? "");
+  assert.match(finalPrompt, /TABLE LANGUAGE: The players read German\./u);
+  assert.equal(turn.message?.content, rewrite);
+});
+
 model.close();
 world.close();
 finish();

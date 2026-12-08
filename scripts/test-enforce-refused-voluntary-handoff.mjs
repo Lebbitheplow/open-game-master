@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { openWorld } from "./lib/enforce-world.mjs";
+import { call } from "./lib/enforce-campaign.mjs";
+import { fakeModel,reply,settleQueue,call as tool } from "./lib/enforce-narrator.mjs";
+const {getDmTurn,getLatestDmTurnId}=await import("../src/lib/db/dm-turns.ts");
+const {listRecentMessages}=await import("../src/lib/db/messages.ts");
+const {listOpenItemProposals}=await import("../src/lib/db/item-proposals.ts");
+const model=await fakeModel();
+const w=await openWorld({gameSettings:{tableLanguage:"german",ttsEnabled:false,inventoryApprovals:true}});
+try{
+ const hero=w.addHero({name:"Heda",level:1,equipment:[{name:"Dart",qty:1}]});
+ w.say("dm","Heda hat am Anleger noch einen Wurfpfeil bei sich.");
+ model.pointAt(w);
+ const item="Dart";
+ const quote="Heda hält den Wurfpfeil fest.";
+ const other="Ida wartet am Anleger.";
+ const prose=quote+" "+other;
+ const claim={kind:"item",who:hero.id,change:"gives",item,qty:1,quote};
+ model.items([[claim],[claim]]);
+ model.script([reply({calls:[tool("remove_item",{characterId:hero.id,item,qty:1,reason:"Heda übergibt den Wurfpfeil an Ida"})]}),reply({text:prose})]);
+ w.signIn(w.owner);
+ const r=await call(await w.route("campaigns/[campaignId]/actions"),"POST",{kind:"do",characterId:hero.id,content:"Ich gehe zu Ida an den Anleger. Den Wurfpfeil habe ich bei mir. Ich gebe nichts ab."},{campaignId:w.campaignId});
+ assert.equal(r.status,202);
+ await settleQueue(w.campaignId);
+ const out=listRecentMessages(w.campaignId).findLast(m=>m.authorType==="dm");
+ assert.ok(w.sheet(hero.id).equipment.some(i=>i.name===item));
+ const turn=getDmTurn(getLatestDmTurnId(w.campaignId));
+ assert.ok(turn.conversation.some(m=>m.role==="tool"&&String(m.content).includes("explicitly declined")), "the rule must explicitly refuse the offer rather than fail for another reason");
+ const open=listOpenItemProposals(w.campaignId);
+ assert.equal(open.length,0,"an explicit refusal must not generate a voluntary handoff offer");
+ assert.ok(w.sheet(hero.id).equipment.some(i=>i.name===item));
+ console.log("Explicit refusal leaves the item in the sheet and creates no transfer offer.");
+}finally{model.close();w.close();}

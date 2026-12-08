@@ -4104,10 +4104,11 @@
         "placeholder variable interpolation in passthrough fallback in paperdoll-logic.ts"
       ]
     ],
-    "lib/language/text-logic.ts#re-word": [["human",4,"Bounded quest-log syntax and localized display of stored state"],["human",9,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#re-word": [["human",4,"Bounded quest-log syntax and localized display of stored state"],["human",9,"Bilingual explicit arrival checked against the committed map; no record resolved"],["human",6,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
     "lib/dm/quest-logic.ts#str-key": [["key",2,"Bounded quest-log syntax and localized display of stored state"]],
     "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
     "lib/language/text-logic.ts#\\b": [["human",20,"Bilingual explicit arrival checked against the committed map; no record resolved"]],
-    "lib/language/text-logic.ts#str-eq": [["key",3,"Bilingual explicit arrival checked against the committed map; no record resolved"]]
+    "lib/language/text-logic.ts#str-eq": [["key",3,"Bilingual explicit arrival checked against the committed map; no record resolved"],["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#str-split-list": [["human",2,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]]
   }
 }
