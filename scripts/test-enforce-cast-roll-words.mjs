@@ -79,6 +79,7 @@ import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
 
@@ -292,7 +293,7 @@ function holdsSave(roll, { before, ability, say = "against", from, of, who, purp
   assert.equal(roll.attacker, null, `${what}: a save has no attacker`);
   assert.equal(roll.characterId, sheet ? sheet.id : null, `${what}: the character it concerns`);
   assert.equal(roll.visibility, sheet ? "public" : "dm", `${what}: who may see it`);
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", "Saving throw")} (${french})`, `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", "Saving throw")} (${behindFront(translate, "fr", french, roll, sheet)})`, `${what}: a French table's card`);
 }
 
 await test("cast_at_enemy with a save spell that deals damage: the creature's save names it in front and says the spell it is against, the damage says the spell and the creature by its id, and both store the sentences the site wrote before; a spell that reshapes a creature asks its save the same way", async () => {

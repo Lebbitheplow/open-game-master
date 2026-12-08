@@ -5781,4 +5781,114 @@ test("a creature kept from the table that the GM's own dice name is \"someone un
   assert.equal(sent(dieParts(dieSaid("level_hit_die", { at: 3, dice: "d10" })), ["Level", "Hit", "d10"], other).detail, "level 3: hit die d10");
 });
 
+// ---- step 3: a card names who rolls once ----
+
+test("a card that shows who rolls in front of the words leaves that name out of them, told by kind and id and never by a name; the stored sentence keeps it (issue #1064, step 3)", () => {
+  const aria = { kind: "sheet", id: "aria" };
+  const goblin = { kind: "enemy", id: "a-goblin" };
+  const save = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), ARIA_STRUCK);
+  const check = initiativeParts(ARIA_STRUCK);
+  const sway = toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: NPC_MIRA }));
+  const die = ownDieParts("Wild Surge", sheetTarget(ARIA_ROLLS));
+  // Nobody in front: the words name who rolls, as they always have.
+  assert.equal(rollWords(en, save), "Aria: DEX save against Fireball");
+  assert.equal(rollWords(en, check), "Aria: initiative");
+  assert.equal(rollWords(en, die), "Aria: Wild Surge");
+  // The character in front: the name is said once, by the card.
+  assert.equal(rollWords(en, save, aria), "DEX save against Fireball");
+  assert.equal(rollWords(en, check, aria), "initiative");
+  assert.equal(rollWords(en, die, aria), "Wild Surge");
+  assert.equal(rollWords(fr, save, aria), `jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")}`);
+  for (const t of [en, fr, es, de]) {
+    for (const parts of [save, check, sway, die]) {
+      const whole = rollWords(t, parts);
+      const opens = t("{who}: {words}", { who: "Aria", words: "" });
+      assert.ok(whole.startsWith(opens), `${whole}: names Aria in front`);
+      assert.equal(rollWords(t, parts, aria), whole.slice(opens.length), `${whole}: behind Aria`);
+    }
+  }
+  // What follows the sentence still does.
+  assert.equal(rollWords(en, { ...save, physical: true }, aria), `DEX save against Fireball ${PHYSICAL}`);
+  // The sentence a roll is stored with, which GAME STATE, Ask and an app not
+  // yet updated read with nothing in front, is as it was.
+  assert.equal(rollSentence({ parts: save }), "Aria: DEX save against Fireball");
+  // Anyone else in front, and the name stays: another creature, one with
+  // the same id and another kind, one with the same name and another id.
+  for (const other of [goblin, { kind: "enemy", id: "aria" }, { kind: "pet", id: "aria" }, { kind: "sheet", id: "aria-2" }, null, undefined]) {
+    assert.equal(rollWords(en, save, other), "Aria: DEX save against Fireball", JSON.stringify(other));
+    assert.equal(rollWords(en, die, other), "Aria: Wild Surge", JSON.stringify(other));
+  }
+  // A creature in front of its own roll is said once too.
+  const creature = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), GOBLIN_SAVES);
+  assert.equal(rollWords(en, creature, goblin), "DEX save against Fireball");
+  assert.equal(rollWords(en, creature, aria), "Goblin: DEX save against Fireball");
+  // Several that roll as one keep their name with their number.
+  assert.equal(rollWords(en, initiativeParts(GOBLIN_SAVES, 3), goblin), "Goblin (3): initiative");
+  // One the fields name with no id is nobody the card can tell: a pet by
+  // the name its owner keeps it under, a creature by its kind's name.
+  assert.equal(rollWords(en, initiativeParts(nameTarget("enemy", "Goblin")), goblin), "Goblin: initiative");
+  assert.equal(rollWords(en, initiativeParts(keptTarget("pet", { name: "Wolf" })), { kind: "pet", id: "aria" }), "Wolf: initiative");
+  // A creature kept from the table has no id in what a seat is sent, and
+  // stays "someone unseen" in the words whoever the card has in front.
+  const seen = hideNames({ parts: creature }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
+  assert.deepEqual(seen.save.who, { kind: "unseen" });
+  assert.equal(rollWords(en, seen, goblin), "Someone unseen: DEX save against Fireball");
+  // A roll with no roller in its words reads the same with anyone in front.
+  const plain = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), null);
+  assert.equal(rollWords(en, plain, aria), rollWords(en, plain));
+  const swing = attackParts({ name: "Longsword" }, GOBLIN_SAVES);
+  assert.equal(rollWords(en, swing, aria), rollWords(en, swing));
+});
+
+test("each surface says who is in front: the chronicle card and the toast by the roll's attacker, else the sheet it concerns; the cinematic line by an attacker alone; a waiting card by the character its title opens with", () => {
+  const save = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), ARIA_STRUCK);
+  const die = ownDieParts("Wild Surge", sheetTarget(ARIA_ROLLS));
+  const stored = (parts, more) => ({ kind: parts.save ? "saving_throw" : "custom", detail: rollSentence({ parts }), parts, attacker: null, characterId: "aria", requestedBy: "dm", ...more });
+  // The sheet a roll concerns, where the surface has its name.
+  assert.equal(rollCardLabel(en, stored(save), "Aria"), "Aria · Saving throw (DEX save against Fireball)");
+  assert.equal(rollCardLabel(fr, stored(save), "Aria"), `Aria · Jet de sauvegarde (jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")})`);
+  assert.equal(rollToastLead(en, stored(save), "Aria"), "Aria · DEX save against Fireball");
+  // Without the name nothing is in front, and the words keep it.
+  assert.equal(rollCardLabel(en, stored(save), undefined), "Saving throw (Aria: DEX save against Fireball)");
+  assert.equal(rollToastLead(en, stored(save), undefined), "The GM · Aria: DEX save against Fireball");
+  // A sheet another character's: the name in front is not who rolls.
+  assert.equal(rollCardLabel(en, stored(save, { characterId: "bren" }), "Bren"), "Bren · Saving throw (Aria: DEX save against Fireball)");
+  // The cinematic line of a roll with no attacker is its words alone.
+  assert.equal(rollChronicleLead(en, stored(save), "Aria"), "Aria: DEX save against Fireball");
+  // The attacker in front, on all three.
+  const mine = stored(die, { attacker: { kind: "sheet", id: "aria", name: "Aria" } });
+  assert.equal(rollCardLabel(en, mine, "Aria"), "Aria · Roll (Wild Surge)");
+  assert.equal(rollToastLead(en, mine, "Aria"), "Aria · Wild Surge");
+  assert.equal(rollChronicleLead(en, mine, "Aria"), "Aria · Wild Surge");
+  // An attacker who is someone else goes in front, and the words name who rolls.
+  const theirs = stored(die, { attacker: { kind: "enemy", id: "a-goblin", name: "Goblin" } });
+  assert.equal(rollCardLabel(en, theirs, "Aria"), "Goblin · Roll (Aria: Wild Surge)");
+  // A source in front is nobody a roll's words name.
+  const trap = stored(die, { attacker: { kind: "hazard", id: null, name: "Aria", hazard: "trap" } });
+  assert.equal(rollCardLabel(en, trap, "Aria"), "Aria · Roll (Aria: Wild Surge)");
+  // A row stored before its parts reads by its sentence, whole.
+  assert.equal(rollCardLabel(en, { ...stored(save), parts: null }, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
+
+  // A waiting card is sent names and no ids, but for the character it is
+  // dealt to where they are who rolls: the card says whose it is already.
+  assert.deepEqual(wordParts(save).save.who, { kind: "sheet", name: "Aria" });
+  assert.deepEqual(wordParts(save, "bren").save.who, { kind: "sheet", name: "Aria" });
+  assert.deepEqual(wordParts(save, "aria").save.who, { kind: "sheet", id: "aria", name: "Aria" });
+  assert.deepEqual(wordParts(die, "aria").die.who, { kind: "sheet", id: "aria", name: "Aria" });
+  assert.deepEqual(wordParts(initiativeParts(ARIA_STRUCK), "aria").check.who, { kind: "sheet", id: "aria", name: "Aria" });
+  // Whose effect a save is against stays a name, the card's own character's too.
+  const own = forcedSaveParts(saveParts("wis"), saveSaid("against", "Sanctuary", { of: ARIA_STRUCK }), GOBLIN_SAVES);
+  assert.deepEqual(wordParts(own, "aria").save, { say: "against", from: own.save.from, of: { kind: "sheet", name: "Aria" }, who: { kind: "enemy", name: "Goblin" } });
+  assert.equal(JSON.stringify(wordParts(own, "aria")).includes("a-goblin"), false);
+  const card = (whose) => ({ kind: "saving_throw", detail: rollSentence({ parts: save }), reason: rollSentence({ parts: save }), parts: wordParts(save, whose) });
+  const front = { kind: "sheet", id: "aria" };
+  assert.equal(pendingWords(en, card("aria"), front), "DEX save against Fireball");
+  assert.equal(pendingWords(fr, card("aria"), front), `jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")}`);
+  // A card from a server not yet updated carries no id, and reads as it did.
+  assert.equal(pendingWords(en, card(undefined), front), "Aria: DEX save against Fireball");
+  // A face with no name in front of the words keeps the name in them.
+  assert.equal(pendingWords(en, card("aria")), "Aria: DEX save against Fireball");
+  assert.equal(pendingReason(en, card("aria"), false), "Aria: DEX save against Fireball");
+});
+
 console.log(`\n${passed} roll words tests passed`);

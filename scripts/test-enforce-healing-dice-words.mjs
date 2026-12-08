@@ -113,6 +113,7 @@ import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-healing-dice-words");
@@ -299,7 +300,7 @@ function holds(roll, { before, parts, sheet, gm = false, french, spanish, german
   assert.equal(roll.dc, null, `${what}: it is rolled against no number`);
   for (const [t, words, table] of [[fr, french, "French"], [es, spanish, "Spanish"], [de, german, "German"]]) {
     if (words !== undefined) {
-      assert.equal(rollCardLabel(t, roll, sheet?.name), `${gm ? "" : `${sheet.name} · `}${rollKindLabel(t, "custom")} (${words})`, `${what}: a ${table} table's card`);
+      assert.equal(rollCardLabel(t, roll, sheet?.name), `${gm ? "" : `${sheet.name} · `}${rollKindLabel(t, "custom")} (${behindFront(translate, t.locale, words, roll, gm ? null : sheet)})`, `${what}: a ${table} table's card`);
     }
   }
 }

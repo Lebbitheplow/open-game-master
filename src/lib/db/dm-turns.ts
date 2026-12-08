@@ -1043,7 +1043,7 @@ export function publicPendingRoll(pending: PendingRoll): Omit<PendingRoll, "atta
   // in words. Where the parts make those words, the fields that do ride the
   // card, so it reads in the player's language (src/lib/roll-words.ts).
   delete rest.parts;
-  const words = wordParts(pending.parts);
+  const words = wordParts(pending.parts, pending.characterId);
   if (words) {
     rest.parts = words;
   }
