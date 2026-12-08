@@ -5585,19 +5585,24 @@ const shortRest = (count, song = null, chef = null, vessel = null) => dieParts(d
 // The sentence hit-dice.ts wrote by hand before, built as it built it.
 const shortRestBefore = (count, song = null, chef = null, vessel = null) => `short rest: ${count} hit ${count === 1 ? "die" : "dice"}${song ? ` + Song of Rest ${song}` : ""}${chef ? ` + Chef ${chef}` : ""}${vessel ? ` + Sanctuary Vessel ${vessel} a die` : ""}`;
 // The gate's healing, as ai-gate.ts says it: the model's words for it, cut
-// at sixty characters, or the engine's own name where it gave none.
-const gateHealing = (reason, onto) => featureParts(reason ? namedUsed(reason.slice(0, 60)) : effectUsed("healing"), onto);
+// at sixty characters, or the engine's own name where it gave none. It
+// lands "on" whom it heals. The site's hand-written sentence said "vs",
+// which reads as an attack, and is the one sentence here that was changed
+// on purpose (upstream issue #1275).
+const { healingOnParts } = await import("../src/lib/roll-parts.ts");
+const gateHealing = (reason, onto) => healingOnParts(reason ? namedUsed(reason.slice(0, 60)) : effectUsed("healing"), onto);
 const gateHealingBefore = (reason, whom) => `${reason.slice(0, 60) || "Healing"} vs ${whom}`;
+const gateHealingSays = (reason, whom) => `${reason.slice(0, 60) || "Healing"} on ${whom}`;
 
 // Each site with the sentence it wrote by hand before, built here as the
 // site built it, and the parts it hands its door now.
 const GM_SITES = [
   ["roll-tables route, a table of the GM's own", "Wandering Monsters", ownDieParts(namedUsed("Wandering Monsters"))],
   ["sheet route, the hit die of a level gained", `level ${3}: hit die d${10}`, dieParts(dieSaid("level_hit_die", { at: 3, dice: `d${10}` }))],
-  ["ai-gate.ts, healing the GM named", gateHealingBefore("a healing draught", "Aria"), gateHealing("a healing draught", sheetTarget(ARIA_ROLLS))],
-  ["ai-gate.ts, healing nobody named", gateHealingBefore("", "Aria"), gateHealing("", sheetTarget(ARIA_ROLLS))],
-  ["ai-gate.ts, healing on a pet", gateHealingBefore("", "Rex"), gateHealing("", keptTarget("pet", { name: "Rex" }))],
-  ["ai-gate.ts, healing on nobody the call names", gateHealingBefore("", "the target"), gateHealing("", unnamedTarget())],
+  ["ai-gate.ts, healing the GM named", gateHealingSays("a healing draught", "Aria"), gateHealing("a healing draught", sheetTarget(ARIA_ROLLS))],
+  ["ai-gate.ts, healing nobody named", gateHealingSays("", "Aria"), gateHealing("", sheetTarget(ARIA_ROLLS))],
+  ["ai-gate.ts, healing on a pet", gateHealingSays("", "Rex"), gateHealing("", keptTarget("pet", { name: "Rex" }))],
+  ["ai-gate.ts, healing on nobody the call names", gateHealingSays("", "the target"), gateHealing("", unnamedTarget())],
   ["death.ts, the hours a stabilized creature waits", `hours until ${"Aria"} regains 1 hit point (1d4)`, dieParts(dieSaid("regains_hp", { of: sheetTarget(ARIA_ROLLS) }))],
   ["hit-dice.ts, one hit die", shortRestBefore(1), shortRest(1)],
   ["hit-dice.ts, several hit dice", shortRestBefore(3), shortRest(3)],
@@ -5610,29 +5615,39 @@ const GM_SITES = [
 ];
 const gmSite = (site) => GM_SITES.find(([name]) => name === site);
 
-test("the GM's own dice store the sentence their site wrote by hand before, word for word", () => {
+test("the GM's own dice store the sentence their site wrote by hand before, word for word, but for healing, which lands \"on\" whom it heals where the hand-written sentence said \"vs\"", () => {
   assert.equal(new Set(GM_SITES.map(([site]) => site)).size, GM_SITES.length);
   for (const [site, before, parts] of GM_SITES) {
     assert.equal(rollSentence({ parts }), before, site);
     const roll = { kind: "custom", detail: rollSentence({ parts }), attacker: null, parts };
     assert.equal(rollChronicleLead(en, roll, undefined), before, site);
   }
-  // The one difference: healing on a creature the GM keeps off the board.
-  // Its site wrote the name the table may read, which opens with a capital
-  // ("Someone unseen"), after other words; the target is the engine's own
-  // now, in lower case there, as a damage roll's has always been.
+  // Healing's two differences. Its site wrote "vs", as an attack's sentence
+  // does; it says "on" now, as a feature's healing always has ("Lay on
+  // Hands: healing on Aria").
+  assert.equal(gateHealingBefore("", "Aria"), "Healing vs Aria");
+  assert.equal(gateHealingBefore("a healing draught", "Aria"), "a healing draught vs Aria");
+  assert.equal(rollSentence({ parts: gateHealing("a healing draught", sheetTarget(ARIA_ROLLS)) }), "a healing draught on Aria");
+  // A row stored while the sentence said "vs" keeps its own word: a roll is
+  // read by the aim it was stored with, and no stored row is rewritten.
+  assert.equal(rollSentence({ parts: { ...gateHealing("", sheetTarget(ARIA_ROLLS)), aim: "vs" } }), "Healing vs Aria");
+  assert.equal(rollWords(fr, { ...gateHealing("", sheetTarget(ARIA_ROLLS)), aim: "vs" }), "Soin c/ Aria");
+  // And healing on a creature the GM keeps off the board. Its site wrote
+  // the name the table may read, which opens with a capital ("Someone
+  // unseen"), after other words; the target is the engine's own now, in
+  // lower case there, as a damage roll's has always been.
   assert.equal(gateHealingBefore("", "Someone unseen"), "Healing vs Someone unseen");
-  assert.equal(rollSentence({ parts: gateHealing("", unseenTarget()) }), "Healing vs someone unseen");
-  assert.equal(rollWords(fr, gateHealing("", unseenTarget())), "Soin c/ quelqu’un hors de vue");
-  assert.equal(rollWords(es, gateHealing("", unseenTarget())), "Curación contra alguien fuera de la vista");
-  assert.equal(rollWords(de, gateHealing("", unseenTarget())), "Heilung gegen jemand Ungesehenes");
+  assert.equal(rollSentence({ parts: gateHealing("", unseenTarget()) }), "Healing on someone unseen");
+  assert.equal(rollWords(fr, gateHealing("", unseenTarget())), "Soin sur quelqu’un hors de vue");
+  assert.equal(rollWords(es, gateHealing("", unseenTarget())), "Curación sobre alguien fuera de la vista");
+  assert.equal(rollWords(de, gateHealing("", unseenTarget())), "Heilung auf jemand Ungesehenes");
   // The sentences, written out once: a card that fell back on a builder's
   // own mistake would agree with itself above.
   assert.equal(rollSentence({ parts: gmSite("hit-dice.ts, with all three")[2] }), "short rest: 4 hit dice + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 a die");
-  assert.equal(rollSentence({ parts: gmSite("ai-gate.ts, healing nobody named")[2] }), "Healing vs Aria");
+  assert.equal(rollSentence({ parts: gmSite("ai-gate.ts, healing nobody named")[2] }), "Healing on Aria");
   // The model's words for healing are cut at sixty characters, as before.
   const long = "a".repeat(70);
-  assert.equal(rollSentence({ parts: gateHealing(long, sheetTarget(ARIA_ROLLS)) }), `${"a".repeat(60)} vs Aria`);
+  assert.equal(rollSentence({ parts: gateHealing(long, sheetTarget(ARIA_ROLLS)) }), `${"a".repeat(60)} on Aria`);
   // Dice the player rolled at the table are marked after the words.
   assert.equal(rollSentence({ parts: { ...gmSite("hit-dice.ts, with a bard's song")[2], physical: true } }), `short rest: 2 hit dice + Song of Rest d6 ${PHYSICAL}`);
 });
@@ -5660,8 +5675,8 @@ test("the GM's own dice are the fifteenth version of the words, and one that say
   // The builders' own output, whole.
   assert.deepEqual(shortRest(1), { die: { say: "short_rest_die", at: 1 }, worded: GM_DICE_VERSION });
   assert.deepEqual(shortRest(4, "d8", null, 4), { die: { say: "short_rest_dice", at: 4, plus: [{ say: "song_of_rest", dice: "d8" }, { say: "sanctuary_vessel", at: 4 }] }, worded: GM_DICE_VERSION });
-  assert.deepEqual(gateHealing("", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", key: "healing", name: "Healing" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "vs", worded: GM_DICE_VERSION });
-  assert.deepEqual(gateHealing("a healing draught", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", name: "a healing draught" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "vs", worded: WORDS_VERSION });
+  assert.deepEqual(gateHealing("", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", key: "healing", name: "Healing" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "on", worded: GM_DICE_VERSION });
+  assert.deepEqual(gateHealing("a healing draught", sheetTarget(ARIA_ROLLS)), { used: { kind: "effect", name: "a healing draught" }, targets: [{ kind: "sheet", id: "aria", name: "Aria" }], aim: "on", worded: WORDS_VERSION });
   assert.deepEqual(gmSite("death.ts, the hours a stabilized creature waits")[2], { die: { say: "regains_hp", of: { kind: "sheet", id: "aria", name: "Aria" } }, worded: GM_DICE_VERSION });
   assert.deepEqual(gmSite("relationship-tools.ts, whether someone of the story agrees")[2], { die: { say: "whether_agree", who: { kind: "npc", name: "Mira" } }, worded: GM_DICE_VERSION });
   // More dice after any die's sentence make the fifteenth version too: a
@@ -5695,10 +5710,10 @@ test("the GM's own dice are the fifteenth version of the words, and one that say
 const GM_READ = {
   "roll-tables route, a table of the GM's own": ["Wandering Monsters", "Wandering Monsters", "Wandering Monsters"],
   "sheet route, the hit die of a level gained": ["niveau 3 : dé de vie d10", "nivel 3: dado de golpe d10", "Stufe 3: Trefferwürfel d10"],
-  "ai-gate.ts, healing the GM named": ["a healing draught c/ Aria", "a healing draught contra Aria", "a healing draught gegen Aria"],
-  "ai-gate.ts, healing nobody named": ["Soin c/ Aria", "Curación contra Aria", "Heilung gegen Aria"],
-  "ai-gate.ts, healing on a pet": ["Soin c/ Rex", "Curación contra Rex", "Heilung gegen Rex"],
-  "ai-gate.ts, healing on nobody the call names": ["Soin c/ la cible", "Curación contra el objetivo", "Heilung gegen das Ziel"],
+  "ai-gate.ts, healing the GM named": ["a healing draught sur Aria", "a healing draught sobre Aria", "a healing draught auf Aria"],
+  "ai-gate.ts, healing nobody named": ["Soin sur Aria", "Curación sobre Aria", "Heilung auf Aria"],
+  "ai-gate.ts, healing on a pet": ["Soin sur Rex", "Curación sobre Rex", "Heilung auf Rex"],
+  "ai-gate.ts, healing on nobody the call names": ["Soin sur la cible", "Curación sobre el objetivo", "Heilung auf das Ziel"],
   "death.ts, the hours a stabilized creature waits": ["heures avant que Aria récupère 1 point de vie (1d4)", "horas hasta que Aria recupere 1 punto de golpe (1d4)", "Stunden, bis Aria 1 Trefferpunkt zurückerhält (1d4)"],
   "hit-dice.ts, one hit die": ["repos court : 1 dé de vie", "descanso corto: 1 dado de golpe", "kurze Rast: 1 Trefferwürfel"],
   "hit-dice.ts, several hit dice": ["repos court : 3 dés de vie", "descanso corto: 3 dados de golpe", "kurze Rast: 3 Trefferwürfel"],
@@ -5755,7 +5770,7 @@ test("a creature kept from the table that the GM's own dice name is \"someone un
   };
   // Whom healing lands on, by its id.
   const healed = clean(sent(gateHealing("", foeTarget({ id: "bandit-1", displayName: "Bandit" }))));
-  assert.equal(healed.detail, "Healing vs someone unseen");
+  assert.equal(healed.detail, "Healing on someone unseen");
   assert.deepEqual(healed.parts.targets, [{ kind: "unseen" }]);
   // Someone of the story has no id: where their name is, whole, a hidden
   // creature's, they are "someone unseen", with a capital where they open
@@ -5770,14 +5785,14 @@ test("a creature kept from the table that the GM's own dice name is \"someone un
   // capital where it opens the words.
   assert.equal(clean(sent(ownDieParts(namedUsed("Bandit's Loot")))).detail, "Someone unseen's Loot");
   // The model's words for healing, the same.
-  assert.equal(clean(sent(gateHealing("Bandit's salve", sheetTarget(ARIA_ROLLS)))).detail, "Someone unseen's salve vs Aria");
+  assert.equal(clean(sent(gateHealing("Bandit's salve", sheetTarget(ARIA_ROLLS)))).detail, "Someone unseen's salve on Aria");
   // The ids of what a short rest's dice say after themselves, their dice
   // and their numbers stay whatever a creature is called.
   const other = new Set(["s-1"]);
   const rest = sent(shortRest(4, "d8", "d8", 4), ["Song", "Chef", "Rest", "Vessel", "d8", "4", "song_of_rest", "sanctuary_vessel"], other);
   assert.equal(rest.detail, "short rest: 4 hit dice + Song of Rest d8 + Chef d8 + Sanctuary Vessel 4 a die");
   assert.deepEqual(rest.parts, shortRest(4, "d8", "d8", 4));
-  assert.equal(sent(gateHealing("", sheetTarget(ARIA_ROLLS)), ["Healing"], other).detail, "Healing vs Aria");
+  assert.equal(sent(gateHealing("", sheetTarget(ARIA_ROLLS)), ["Healing"], other).detail, "Healing on Aria");
   assert.equal(sent(dieParts(dieSaid("level_hit_die", { at: 3, dice: "d10" })), ["Level", "Hit", "d10"], other).detail, "level 3: hit die d10");
 });
 

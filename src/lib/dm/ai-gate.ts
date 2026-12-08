@@ -55,7 +55,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
-import { conditionUsed, effectUsed, featureParts, foeTarget, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
+import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
@@ -385,19 +385,20 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     // Whom it lands on, as a roll's target: a creature kept off the board is
     // "someone unseen" on the roll's own row, as its damage's words have
     // always had it. Healing's wrote the same words with a capital ("Healing
-    // vs Someone unseen"), and reads as damage does now.
+    // vs Someone unseen"), and names it as damage does now.
     const onto: RollTarget = said(args.petName) ? keptTarget("pet", { name: said(args.petName) }) : sheet ? sheetTarget(sheet) : foe ? (hiddenNow(foe.encounterId).has(foe.id) ? unseenTarget() : foeTarget(foe)) : unnamedTarget();
     // The model's own dice for harm with no creature behind it: the roll of
     // the spell it is, else of the words it gave for it, else the GM's own
     // dice. The hit's record is built from the same two arguments
     // (mutations.ts apply_damage). Whoever it lands on is its target.
-    // Healing is no attack and no damage: it names no roller. It is said by
-    // the words the model gave for it, shown as written, or is the engine's
-    // own "Healing" where it gave none.
+    // Healing is no attack and no damage: it names no roller, and lands "on"
+    // whom it heals ("Healing on Aria"; "vs" reads as an attack). It is said
+    // by the words the model gave for it, shown as written, or is the
+    // engine's own "Healing" where it gave none.
     const rolled =
       what === "damage"
         ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, targets: [onto] }, thrownSaid("plain", dice, { type: said(args.type) }))
-        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", featureParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
+        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", healingOnParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
     // Dice the gate rolls are no roll the model asked for with request_roll:
     // the call let through below applies them, and the same total sent bare
     // afterwards finds nothing to pay for it.

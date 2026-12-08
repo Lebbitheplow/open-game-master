@@ -416,6 +416,15 @@ export function featureOnParts(feature: string, target: RollTarget): WordedParts
   return wordedParts(featureUsed(feature), [target], "on", []);
 }
 
+// Healing the GM's dice roll, with no feature behind it: "Healing on Aria",
+// or the words the GM gave for it, "a healing draught on Aria". It says
+// "on", as a feature's healing does ("Lay on Hands: healing on Aria"):
+// "vs" reads as an attack (upstream issue #1275). A row stored while it
+// said "vs" is read by the aim it was stored with.
+export function healingOnParts(healing: RollUsed, target: RollTarget): WordedParts {
+  return wordedParts(healing, [target], "on", []);
+}
+
 // A zone that is no spell (gear such as caltrops, a creature's own cloud)
 // as what a roll was made with: it has no key and is shown as its row names
 // it. So is a poison a save is against, by the name its row or its workshop

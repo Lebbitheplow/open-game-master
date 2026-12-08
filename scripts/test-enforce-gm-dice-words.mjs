@@ -77,12 +77,15 @@
 //     version: held by their words alone in scripts/test-roll-words.mjs,
 //     which holds every sentence above word for word too.
 //
-// One sentence is not what the site wrote by hand: healing dice sent for a
-// creature the GM keeps off the board. The hand-written line took the
-// creature's name from board-hidden.ts shownName, which says "Someone
-// unseen" with a capital, and stored "Healing vs Someone unseen"; the fields
-// name it as every other roll's target does, and store "Healing vs someone
-// unseen". Its case says so.
+// Healing's sentences are not what the site wrote by hand, in two ways.
+// The site wrote "Healing vs Aria", as an attack's sentence does; healing
+// lands "on" whom it heals now, "Healing on Aria" (upstream issue #1275),
+// so each healing case's `before` is the sentence as it reads today. And
+// for healing dice sent for a creature the GM keeps off the board, the
+// hand-written line took the creature's name from board-hidden.ts
+// shownName, which says "Someone unseen" with a capital, and stored
+// "Healing vs Someone unseen"; the fields name it as every other roll's
+// target does, and store "Healing on someone unseen". Its case says so.
 //
 // Every class, subclass, feature and feat here is one the bundled rules
 // know, and every creature is set by hand, so the suite reads the same with
@@ -214,9 +217,9 @@ const gm = (say, more = {}) => ({ die: { say, ...more }, worded: GM_DICE_VERSION
 // already.
 const tableDie = (name) => ({ die: { say: "plain", from: { kind: "effect", name } }, worded: DICE_WORDS_VERSION });
 // Healing the GM's dice roll: the GM's words for it, shown as written, in
-// the first version of the words ("X vs Y"), or the engine's own "Healing"
+// the first version of the words ("X on Y"), or the engine's own "Healing"
 // by its id in the fifteenth, and whom it lands on as the roll's target.
-const healing = (reason, onto) => ({ used: reason ? { kind: "effect", name: reason } : { kind: "effect", key: "healing", name: "Healing" }, targets: [onto], aim: "vs", worded: reason ? WORDS_VERSION : GM_DICE_VERSION });
+const healing = (reason, onto) => ({ used: reason ? { kind: "effect", name: reason } : { kind: "effect", key: "healing", name: "Healing" }, targets: [onto], aim: "on", worded: reason ? WORDS_VERSION : GM_DICE_VERSION });
 
 // The sentences added with this part, written out as the dictionaries key
 // them, each held to its French line: a card that fell back on English would
@@ -341,7 +344,7 @@ await test("the hit die of a level gained (the sheet route's PATCH at a table th
 
 // ---- healing the GM's dice roll ----
 
-await test("healing the GM's dice roll, named in words (heal with dice and a reason, from the console): \"a healing draught vs Aria\", the GM's words what the roll was made with, shown as written, and the character its target by their id, in the first version of the words; on their sheet and the call's turn", async () => {
+await test("healing the GM's dice roll, named in words (heal with dice and a reason, from the console): \"a healing draught on Aria\", the GM's words what the roll was made with, shown as written, and the character its target by their id, in the first version of the words; on their sheet and the call's turn", async () => {
   const world = await openWorld();
   const aria = world.addHero(fighter("Aria"));
   hurt(world, aria);
@@ -349,21 +352,21 @@ await test("healing the GM's dice roll, named in words (heal with dice and a rea
   assert.equal(world.sheet(aria.id).currentHp, 12);
   assert.equal(made.length, 1);
   holds(made[0], {
-    before: "a healing draught vs Aria",
+    before: "a healing draught on Aria",
     parts: healing("a healing draught", asSheet(aria)),
     sheet: aria,
     turn: out.turnId,
-    french: "a healing draught c/ Aria",
-    spanish: "a healing draught contra Aria",
-    german: "a healing draught gegen Aria",
+    french: "a healing draught sur Aria",
+    spanish: "a healing draught sobre Aria",
+    german: "a healing draught auf Aria",
   });
   assert.equal(made[0].expression, "2d4+2");
 });
 
-await test("healing the GM's dice roll, with no words for it (heal with dice, from the console and on an AI GM's turn): \"Healing vs Aria\", the engine's own name by its id, so a French table reads \"Soin\", in the fifteenth version", async () => {
+await test("healing the GM's dice roll, with no words for it (heal with dice, from the console and on an AI GM's turn): \"Healing on Aria\", the engine's own name by its id, so a French table reads \"Soin\", in the fifteenth version", async () => {
   const world = await openWorld();
   const aria = world.addHero(fighter("Aria"));
-  const read = { before: "Healing vs Aria", parts: healing("", asSheet(aria)), sheet: aria, french: "Soin c/ Aria", spanish: "Curación contra Aria", german: "Heilung gegen Aria" };
+  const read = { before: "Healing on Aria", parts: healing("", asSheet(aria)), sheet: aria, french: "Soin sur Aria", spanish: "Curación sobre Aria", german: "Heilung auf Aria" };
   hurt(world, aria);
   const console_ = await rolled(world, [2, 3], () => world.invoke("heal", { characterId: aria.id, dice: "2d4+2" }));
   assert.equal(console_.made.length, 1);
@@ -385,13 +388,13 @@ await test("an AI GM's words for healing are kept to sixty characters, as before
   const cut = await rolled(world, [2, 3], () => ai.call("heal", { characterId: aria.id, dice: "2d4+2", reason: "the warm light of the shrine washes over the wounded and knits flesh" }));
   assert.equal(cut.made.length, 1);
   holds(cut.made[0], {
-    before: "the warm light of the shrine washes over the wounded and kni vs Aria",
+    before: "the warm light of the shrine washes over the wounded and kni on Aria",
     parts: healing("the warm light of the shrine washes over the wounded and kni", asSheet(aria)),
     sheet: aria,
     turn: ai.id,
-    french: "the warm light of the shrine washes over the wounded and kni c/ Aria",
-    spanish: "the warm light of the shrine washes over the wounded and kni contra Aria",
-    german: "the warm light of the shrine washes over the wounded and kni gegen Aria",
+    french: "the warm light of the shrine washes over the wounded and kni sur Aria",
+    spanish: "the warm light of the shrine washes over the wounded and kni sobre Aria",
+    german: "the warm light of the shrine washes over the wounded and kni auf Aria",
   });
   hurt(world, aria);
   // The sixtieth character is the space after "knight": it is kept, as the
@@ -401,17 +404,17 @@ await test("an AI GM's words for healing are kept to sixty characters, as before
   const spaced = await rolled(world, [2, 3], () => ai.call("heal", { characterId: aria.id, dice: "2d4+2", reason: "the warm light of the shrine washes over the wounded knight and mends him" }));
   assert.equal(spaced.made.length, 1);
   holds(spaced.made[0], {
-    before: "the warm light of the shrine washes over the wounded knight  vs Aria",
+    before: "the warm light of the shrine washes over the wounded knight  on Aria",
     parts: healing(kept, asSheet(aria)),
     sheet: aria,
     turn: ai.id,
-    french: "the warm light of the shrine washes over the wounded knight  c/ Aria",
-    spanish: "the warm light of the shrine washes over the wounded knight  contra Aria",
-    german: "the warm light of the shrine washes over the wounded knight  gegen Aria",
+    french: "the warm light of the shrine washes over the wounded knight  sur Aria",
+    spanish: "the warm light of the shrine washes over the wounded knight  sobre Aria",
+    german: "the warm light of the shrine washes over the wounded knight  auf Aria",
   });
 });
 
-await test("healing the GM's dice roll for a character's pet (heal with dice and petName, on an AI GM's turn): \"Healing vs Rex\", the pet the roll's target by the name it is kept under, on its owner's sheet", async () => {
+await test("healing the GM's dice roll for a character's pet (heal with dice and petName, on an AI GM's turn): \"Healing on Rex\", the pet the roll's target by the name it is kept under, on its owner's sheet", async () => {
   const world = await openWorld();
   const aria = world.addHero(fighter("Aria"));
   world.patch(aria.id, { pets: [{ name: "Rex", kind: "other", form: "mastiff", hp: 3, maxHp: 30, ac: 10, speed: 40, attacks: [], notes: "" }] });
@@ -420,17 +423,17 @@ await test("healing the GM's dice roll for a character's pet (heal with dice and
   assert.equal(world.sheet(aria.id).pets[0].hp, 10);
   assert.equal(made.length, 1);
   holds(made[0], {
-    before: "Healing vs Rex",
+    before: "Healing on Rex",
     parts: healing("", { kind: "pet", name: "Rex" }),
     sheet: aria,
     turn: ai.id,
-    french: "Soin c/ Rex",
-    spanish: "Curación contra Rex",
-    german: "Heilung gegen Rex",
+    french: "Soin sur Rex",
+    spanish: "Curación sobre Rex",
+    german: "Heilung auf Rex",
   });
 });
 
-await test("healing dice sent for nobody the call names, and for a creature of the fight (heal with dice on an AI GM's turn, which the tool behind the gate refuses: it heals characters only): the gate's roll is stored as before, \"Healing vs the target\" with a target that has no name, and \"Healing vs Goblin\" with the creature by its id; on no sheet", async () => {
+await test("healing dice sent for nobody the call names, and for a creature of the fight (heal with dice on an AI GM's turn, which the tool behind the gate refuses: it heals characters only): the gate's roll is stored as before, \"Healing on the target\" with a target that has no name, and \"Healing on Goblin\" with the creature by its id; on no sheet", async () => {
   const world = await openWorld();
   const kit = await combatKit(world);
   const aria = world.addHero(fighter("Aria"));
@@ -439,22 +442,22 @@ await test("healing dice sent for nobody the call names, and for a creature of t
   const nobody = await rolled(world, [2, 3], () => ai.call("heal", { characterId: "nobody-at-all", dice: "2d4+2" }), { refused: true });
   assert.equal(nobody.made.length, 1);
   holds(nobody.made[0], {
-    before: "Healing vs the target",
+    before: "Healing on the target",
     parts: healing("", { kind: "unnamed" }),
     turn: ai.id,
-    french: "Soin c/ la cible",
-    spanish: "Curación contra el objetivo",
-    german: "Heilung gegen das Ziel",
+    french: "Soin sur la cible",
+    spanish: "Curación sobre el objetivo",
+    german: "Heilung auf das Ziel",
   });
   const creature = await rolled(world, [2, 3], () => ai.call("heal", { characterId: goblin.id, dice: "2d4+2" }), { refused: true });
   assert.equal(creature.made.length, 1);
   holds(creature.made[0], {
-    before: "Healing vs Goblin",
+    before: "Healing on Goblin",
     parts: healing("", asEnemy(goblin)),
     turn: ai.id,
-    french: "Soin c/ Goblin",
-    spanish: "Curación contra Goblin",
-    german: "Heilung gegen Goblin",
+    french: "Soin sur Goblin",
+    spanish: "Curación sobre Goblin",
+    german: "Heilung auf Goblin",
   });
 });
 
@@ -777,7 +780,7 @@ await test("a stranger's reaction (npc_reaction, bare and with a modifier): the 
 
 // ---- a creature the GM keeps off the board ----
 
-await test("a creature the GM keeps off the board (heal with dice sent for a creature, on an AI GM's turn): dice sent while its token is hidden are \"Healing vs someone unseen\" on the roll's own row, with neither its name nor its id (the hand-written line said \"Someone unseen\" here, with a capital); and a roll that named it while it was in sight is sent to a seat that does not see the whole map as \"Healing vs someone unseen\" too, the seat that sees the whole map kept from nothing", async () => {
+await test("a creature the GM keeps off the board (heal with dice sent for a creature, on an AI GM's turn): dice sent while its token is hidden are \"Healing on someone unseen\" on the roll's own row, with neither its name nor its id (the hand-written line said \"Someone unseen\" here, with a capital); and a roll that named it while it was in sight is sent to a seat that does not see the whole map as \"Healing on someone unseen\" too, the seat that sees the whole map kept from nothing", async () => {
   const world = await openWorld();
   const kit = await combatKit(world);
   const aria = world.addHero(fighter("Aria"));
@@ -785,17 +788,17 @@ await test("a creature the GM keeps off the board (heal with dice sent for a cre
   const ai = aiTurn(world);
   const leaks = (value) => JSON.stringify(value).includes(bandit.id) || /Bandit/.test(JSON.stringify(value));
   const seen = await rolled(world, [2, 3], () => ai.call("heal", { characterId: bandit.id, dice: "2d4+2" }), { refused: true });
-  const named = oneOf(seen.made, "Healing vs Bandit");
+  const named = oneOf(seen.made, "Healing on Bandit");
   setTokenHidden(kit.token(bandit.id).id, true);
   const unseen = await rolled(world, [2, 3], () => ai.call("heal", { characterId: bandit.id, dice: "2d4+2" }), { keep: true, refused: true });
   assert.equal(unseen.made.length, 1);
   holds(unseen.made[0], {
-    before: "Healing vs someone unseen",
+    before: "Healing on someone unseen",
     parts: healing("", { kind: "unseen" }),
     turn: ai.id,
-    french: "Soin c/ quelqu’un hors de vue",
-    spanish: "Curación contra alguien fuera de la vista",
-    german: "Heilung gegen jemand Ungesehenes",
+    french: "Soin sur quelqu’un hors de vue",
+    spanish: "Curación sobre alguien fuera de la vista",
+    german: "Heilung auf jemand Ungesehenes",
   });
   assert.equal(leaks(unseen.made[0]), false, "the roll's own row names the hidden creature");
   // The roll that named it before it was hidden, as each seat is sent it.
@@ -807,9 +810,9 @@ await test("a creature the GM keeps off the board (heal with dice sent for a cre
   const sent = hiddenFromSeat(world.campaignId, caps.fullMap, visible).find((roll) => roll.id === named.id);
   assert.ok(sent, "the seat is not sent the roll");
   assert.equal(leaks(sent), false, "the roll sent to the seat names the hidden creature");
-  assert.equal(sent.detail, "Healing vs someone unseen");
+  assert.equal(sent.detail, "Healing on someone unseen");
   assert.deepEqual(sent.parts, healing("", { kind: "unseen" }));
-  assert.equal(rollWords(fr, sent.parts), "Soin c/ quelqu’un hors de vue");
+  assert.equal(rollWords(fr, sent.parts), "Soin sur quelqu’un hors de vue");
 });
 
 await finish();
