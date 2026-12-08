@@ -125,10 +125,10 @@ export function Lobby({
 
   // Inside the desktop or Android app, on the app's own world: the state of
   // the tunnel, watched but never started here. Opening a lobby is not
-  // asking to be online; the host says when, from the invite dialog or the
-  // app's own share screen. Elsewhere this is inert.
+  // asking to be online; the host says when, from the switch on the Room
+  // code card, the invite dialog or the app's own share screen. Elsewhere
+  // this is inert.
   const share = useShellShare(false);
-  const shareUrl = share.status?.url ?? "";
 
   // Whether this viewer may move the DM seats is the seat route's call
   // (primary DM or owner), asked of the server rather than re-derived from
@@ -700,7 +700,7 @@ export function Lobby({
               campaignTitle={campaign.title}
               inviteCode={campaign.inviteCode}
               canRegenerate={isLead}
-              shareUrl={shareUrl}
+              share={share}
               codeRefused={roomCodeRefused(share.status, campaign.inviteCode)}
               className="lobby-enter order-2"
               style={enter(1)}

@@ -1,8 +1,10 @@
 // What the lobby reads out of the app's share status: a room code the table
 // registry refused (another device claimed it first) is flagged only while
-// the world is actually shared, and apps that do not report it flag nothing.
+// the world is actually shared, and apps that do not report it flag nothing;
+// and an invite shows only what leads to the table right now, so a world
+// that is not online never holds out a code nobody can use.
 import assert from "node:assert/strict";
-import { roomCodeRefused } from "../src/lib/shell-host.ts";
+import { inviteReach, roomCodeRefused } from "../src/lib/shell-host.ts";
 
 let passed = 0;
 function test(name, fn) {
@@ -26,6 +28,23 @@ test("an app that reports nothing, or a plain browser, flags nothing", () => {
 test("a stopped share or a remote server's pages flag nothing", () => {
   assert.equal(roomCodeRefused({ ...running, state: "stopped", refusedCodes: ["ABCD2345"] }, "ABCD2345"), false);
   assert.equal(roomCodeRefused({ ...running, supported: false, refusedCodes: ["ABCD2345"] }, "ABCD2345"), false);
+});
+
+test("the app's own world reaches nowhere until it is shared", () => {
+  assert.equal(inviteReach({ ...running, state: "stopped", url: "" }), "nowhere");
+  assert.equal(inviteReach({ ...running, state: "starting", url: "" }), "nowhere");
+  assert.equal(inviteReach({ ...running, state: "error", url: "", error: "The share tunnel closed unexpectedly." }), "nowhere");
+});
+
+test("shared online it reaches anywhere, on its Wi-Fi alone only the same room", () => {
+  assert.equal(inviteReach(running), "anywhere");
+  assert.equal(inviteReach({ ...running, lanUrl: "http://192.168.1.20:3210" }), "anywhere");
+  assert.equal(inviteReach({ ...running, state: "stopped", url: "", lanUrl: "http://192.168.1.20:3210" }), "wifi");
+});
+
+test("a server someone runs, a remote table's pages and a plain browser keep their own address", () => {
+  assert.equal(inviteReach(null), "server");
+  assert.equal(inviteReach({ ...running, supported: false, state: "stopped", url: "" }), "server");
 });
 
 console.log(`shell share: ${passed} tests passed`);

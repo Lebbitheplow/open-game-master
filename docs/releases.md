@@ -95,6 +95,9 @@ there from a testing track). The rest follows on its own:
   rebuild ([docker-publish.yml](../.github/workflows/docker-publish.yml));
 - the `stable` branch moves to the tag
   ([stable-branch.yml](../.github/workflows/stable-branch.yml));
+- the Microsoft Store is sent that client release's package as the app's next
+  submission, which its certification then takes hours to days over
+  (`store-submit.yml` in the client repository);
 - every server About dialog and desktop app on the stable channel now offers it.
 
 The next nightly bumps the minor.
