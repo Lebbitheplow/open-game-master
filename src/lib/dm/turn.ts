@@ -6,6 +6,7 @@ import { factReviewMessages, matchFactQuestion, reviewedFactReply, type FactQues
 import { questLogReadback } from "@/lib/dm/quest-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { saidAloud } from "@/lib/dm/ooc-question";
+import { withoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock } from "@/lib/db/clock";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
@@ -5291,6 +5292,26 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   const questRead = lastPlayerInput && !lastPlayerInput.intent && !saidAloud(lastPlayerInput.content) && !lastPlayerInput.content.startsWith("(ooc)")
     ? separateQuestLogTail(lastPlayerInput.content)
     : null;
+  // Persist the arrival only once the map agrees. Check after both a normal
+  // move_party and the established parting settlement; neither is replaced
+  // by a guess about prose. A concurrent player's next move is not this turn.
+  const travelInput = playerLinesSinceDm(campaignId)
+    .findLast((line) => claimed === null || line.seq < claimed);
+  if (travelInput) {
+    const checkedArrival = withoutUnconfirmedArrival(
+      content,
+      travelInput.content,
+      getCurrentLocation(campaignId)?.name ?? null,
+      campaignLanguage(campaignId),
+    );
+    if (checkedArrival !== content) {
+      // The discarded continuation may have followed real roll cards. Keep
+      // those cards, but do not leak speech read from discarded paragraphs.
+      const missingCards = turn.rollIds.map((id) => `[roll:${id}]`).filter((card) => !checkedArrival.includes(card));
+      content = [checkedArrival, ...missingCards].join("\n\n");
+      spoken = spoken.filter(({ line }) => checkedArrival.includes(line));
+    }
+  }
 
   const ritualOutcomes = sharedRitualOutcomes(
     turnCalls(turn.conversation, []),

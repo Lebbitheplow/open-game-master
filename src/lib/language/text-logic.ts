@@ -439,3 +439,72 @@ export function separateQuestLogTail(text: string): { action: string; scope: "al
   const action = match?.[1]?.trim();
   return action ? { action, scope: "all" } : null;
 }
+
+// A defensive backstop, not a travel parser. The model still owns obstacles
+// and actual movement via move_party. Only cut an unambiguously asserted
+// arrival at an explicitly declared destination that is not on the map.
+// Unsupported phrasing is left alone rather than guessing a destination.
+const normalizePlace = (name: string) => name.normalize("NFC").toLocaleLowerCase().trim().replace(/^(?:the|den|dem|der|das|die)\s+/u, "");
+const storyQuotes = /["„“”«»‹「『]/u;
+const deMove = /\b(?:ich|wir|und)\s+(?:geh(?:e|en)|lauf(?:e|en)|reit(?:e|en)|fahr(?:e|en)|reis(?:e|en)|folg(?:e|en))\s+(?:(?:jetzt|dann|gleich|weiter|zurück)\s+)*(?:(?:mit|der spur)\s+[^.!?]{1,70}?\s+)?(?:zu|zum|zur|nach|ins|in den|in die|in das)\s+([^;,!.?\n]+?)(?=\s+und\b|\s+aber\b|$|[;,!.?\n])/giu;
+const enMove = /\b(?:I|we)\s+(?:go|walk|ride|travel|head|return)\s+(?:(?:now|back|on)\s+)*(?:to|into)\s+([^;,!.?\n]+?)(?=\s+and\b|\s+but\b|$|[;,!.?\n])/giu;
+const potential = /\b(?:wenn|falls|bevor|sobald|if|unless|before|once|might|would|not|never|nicht|nie)\b/iu;
+const deArrive = /\b(?:(?:ihr|wir|die gruppe|die drei)\s+erreich(?:t|en)|erreicht\s+ihr|(?:ihr|wir)\s+(?:kommt|kommen)\s*(?:[^.!?]{0,40}\s)?an\b|kommt\s+ihr\s*(?:[^.!?]{0,35}\s)?an\b)/iu;
+const enArrive = /\b(?:(?:you|the party|the group)\s+(?:reach(?:es)?|arrive(?:s)?(?:\s+at)?)|there\s+you\s+are)\b/iu;
+const sentences = /[^.!?\n]+(?:[.!?]+|$)/gu;
+
+function explicitPlace(line: string, language: string) {
+  const matches = [...line.matchAll(language === "german" ? deMove : enMove)]
+    .filter((match) => {
+      // Only a first-person declarative clause, not a hypothetical/quote.
+      const offset = match.index ?? 0;
+      const prefix = line.slice(0, offset).split(/[.!?\n]/u).at(-1)?.trim() ?? "";
+      return !storyQuotes.test(prefix)
+        && !potential.test(prefix)
+        && (!/^und\b/iu.test(match[0]) || /\b(?:ich|wir)\b/iu.test(prefix))
+        && line[(match.index ?? 0) + match[0].length] !== "?"
+        && match[1].trim().split(/\s+/u).length <= 9;
+    })
+    .map((match) => normalizePlace(match[1]));
+  const unique = [...new Set(matches)];
+  return unique.length === 1 ? unique[0] : "";
+}
+
+function namesPlace(value: string, destination: string): boolean {
+  const name = ` ${normalizePlace(value).replace(/[,.!?;:]/gu, " ")} `;
+  return name.includes(` ${destination} `);
+}
+
+export function trimUnconfirmedArrival(
+  text: string,
+  playerLine: string,
+  actual: string | null,
+  language: string,
+): string {
+  if (language !== "german" && language !== "english") return text;
+  const destination = explicitPlace(playerLine, language);
+  if (!destination || !actual || normalizePlace(actual) === destination) return text;
+
+  const arrival = language === "german" ? deArrive : enArrive;
+  let previousNamedRoute = false;
+  for (const found of text.matchAll(sentences)) {
+    const sentence = found[0];
+    const named = namesPlace(sentence, destination);
+    const asserted = sentence.match(arrival);
+    const generic = language === "german" && /\b(?:kommt|kommen)\b[^.!?]{0,40}\ban\b/iu.test(sentence);
+    // Warn only for direct assertions, never for speech or a conditional.
+    if (asserted && !storyQuotes.test(sentence) && !potential.test(sentence)
+      && (named || (generic && previousNamedRoute))) {
+      // The sentences after a false arrival have no reliable vantage point.
+      // Keep any earlier part of the narration but do not file the false
+      // arrival or its dependent continuation in the shared history.
+      const before = text.slice(0, found.index).trimEnd();
+      const notice = language === "german"
+        ? "Der Ortswechsel wurde noch nicht auf der Karte bestätigt."
+        : "The change of location has not been confirmed on the map.";
+      return before ? `${before}\n\n${notice}` : notice;
+    }
+    previousNamedRoute = named && !storyQuotes.test(sentence) && !potential.test(sentence);
+  }
+  return text;
+}
