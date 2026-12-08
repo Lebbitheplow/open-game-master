@@ -6,6 +6,7 @@ import { cannotBeSurprised } from "@/lib/dm/surprise-guard";
 import { resolveCombatant, sheetsOnSide, sideOf, standingOn } from "@/lib/dm/combatant";
 import { attacksLeft, budgetApplies, type TurnBudget } from "@/lib/dm/action-budget";
 import { turnStillOwes } from "@/lib/dm/turn-budget";
+import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { resolveTargetFoe, sheetFoeView } from "@/lib/dm/sheet-foe";
 import { lashOutTarget } from "@/lib/dm/confusion";
 import type { SystemGlyph } from "@/lib/system-glyphs";
@@ -1362,7 +1363,9 @@ function handleEndTurn(
         retry: true,
       };
     }
-    if (!endsInWords && !turnStuck(campaign)) {
+    // A turn whose action, bonus action and movement are all spent ends on
+    // its own (turn-spent.ts), so the model's end_turn is taken for it.
+    if (!endsInWords && !turnStuck(campaign) && !turnAllSpent(campaign.id, sheet.id)) {
       return {
         error: `${sheet.name}'s player has not ended the turn. Keep it open, narrate what resolved, and stop.`,
         refused: "rules",
@@ -1539,9 +1542,10 @@ function partsToSendAgain(result: ToolResult): number[] {
   });
 }
 
-// Ends a turn its player ended in their own words (src/lib/dm/turn.ts):
-// the pointer moves after the narration, as for a turn end_turn resolved,
-// and the backstop plays the enemies it passes (advanceAfterTurn).
+// Ends a turn its player ended in their own words, or whose action, bonus
+// action and movement are all spent (src/lib/dm/turn.ts): the pointer moves
+// after the narration, as for a turn end_turn resolved, and the backstop
+// plays the enemies it passes (advanceAfterTurn).
 export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string) {
   markTurnResolved(turn, sheetId);
 }

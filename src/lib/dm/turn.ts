@@ -387,6 +387,7 @@ import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
 import { getBattleMapForEncounter, getTokenByRef, listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
+import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { suggestEnemies } from "@/lib/bestiary";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
@@ -3823,8 +3824,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   if (!failed) {
     await ensureWhisperReplies(context, turn);
     // Sustained English at a German, French or Spanish table is put into
-    // the table's language once, with no tools; what stays English is
-    // withheld with a line in the table's language (mostlyEnglishNarration
+    // the table's language once, with no tools (mostlyEnglishNarration
     // flags nothing at another table).
     const draftLanguageCheck = turn.narrationParts.join("\n\n");
     const tableLanguage = campaign.gameSettings.tableLanguage;
@@ -3836,9 +3836,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ], { tools: [], toolChoice: "none", thinking: false, timeoutMs: 20000, meta: { task: "narration_language_retry", turnId: turn.id } }).catch(() => null);
       assertJobLive();
       const translated = languageRetry?.error ? "" : stripToolText(stripReasoningArtifacts(extractStoryText(languageRetry?.message?.content))).trim();
-      turn.narrationParts = translated && !mostlyEnglishNarration(translated, tableLanguage)
-        ? [translated]
-        : [tableT(campaign)("The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.")];
+      // A translation that failed or came back English leaves the English
+      // standing: the story in the wrong language reads better than none
+      // (the maintainer's ruling, 2026-12-08).
+      if (translated && !mostlyEnglishNarration(translated, tableLanguage)) {
+        turn.narrationParts = [translated];
+      } else {
+        console.warn(`[dm-turn] turn ${turn.id}: the narration stayed in English after the language retry; it is shown as written.`);
+      }
     }
     // Last stop before the narration is persisted: cross-check the prose
     // against the outcomes this turn's tools actually resolved and against
@@ -3892,14 +3897,18 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         spoken = spoken.filter((line) => withoutSentences(line.line, quotes) === line.line);
       }
     }
-    // The player's own words ended it ("...then I end my turn") and the
-    // DM ruled on what they did, but nothing ended it: it ends now. An
+    // The player's own words ended it ("...then I end my turn"), or their
+    // action, bonus action and movement are all spent (turn-spent.ts), and
+    // the DM ruled on what they did, but nothing ended it: it ends now. An
     // announcement written by the narrator cannot take the player's turn.
     const waiting = turnOverFor(campaignId, turn);
     const walker = waiting ? sheets.find((sheet) => sheet.id === waiting) : undefined;
-    if (waiting && walker && ruledFor(turn.conversation, walker) && (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
-      console.warn(`[dm-turn] turn ${turn.id}: the player ended the turn in words and nothing ended it; it ends after the narration.`);
-      resolveTurnFromPlayerWords(turn, waiting);
+    if (waiting && walker && ruledFor(turn.conversation, walker)) {
+      const spent = turnAllSpent(campaignId, waiting);
+      if (spent || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
+        console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
+        resolveTurnFromPlayerWords(turn, waiting);
+      }
     }
   }
   // A turn the queue gave up on writes nothing if it ever wakes: its notice

@@ -107,8 +107,10 @@ await test("A German table keeps the language directive on the final correction 
 });
 
 // English slipping through at a French table: put into French once with
-// no tools, or withheld with the table's own line when it stays English.
-await test("A French table's English narration is put into French once, or withheld with a line in French", async () => {
+// no tools. What stays English is shown as written, never withheld behind a
+// notice (ruling of 2026-12-08: the story in the wrong language reads better
+// than none).
+await test("A French table's English narration is put into French once, or shown as written when it stays English", async () => {
   const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
   await import("../src/lib/i18n/fr-catalog.ts");
   updateGameSettings(world.campaignId, { tableLanguage: "french" });
@@ -118,7 +120,7 @@ await test("A French table's English narration is put into French once, or withh
     const translated = await spendTurn(curse(), english, [], french);
     assert.equal(translated.message?.content, french);
     const kept = await spendTurn(curse(), english, [], english);
-    assert.match(kept.message?.content ?? "", /^Le MJ a répondu en anglais/);
+    assert.equal(kept.message?.content, english, "English that stayed English after the retry was withheld");
   } finally {
     updateGameSettings(world.campaignId, { tableLanguage: "english" });
   }
