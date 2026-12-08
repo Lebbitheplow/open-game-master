@@ -2310,7 +2310,7 @@
     "lib/harness/adapters/pi.ts#\\w": [["key",1,"Pi's RPC event types, roles, stop reasons, CLI flags and model-list columns (protocol)"]],
     "lib/harness/adapters/opencode.ts#GLOB": [["key",1,"opencode tool names"]],
     "lib/harness/adapters/opencode.ts#re-word": [["key",1,"CLI flags, provider and server names, JSON literals (protocol)"],["english-source",1,"the OpenCode server's own English start-up line"]],
-    "lib/harness/adapters/opencode.ts#str-eq": [["key",4,"CLI flags, provider and server names, JSON literals (protocol)"]],
+    "lib/harness/adapters/opencode.ts#str-eq": [["key",5,"CLI flags, provider and server names (opencode's own provider id, listed once its providers have loaded), JSON literals (protocol)"]],
     "lib/harness/adapters/opencode.ts#str-list": [["key",2,"CLI flags, provider and server names, JSON literals (protocol)"]],
     "lib/harness/child-env.ts#re-word": [["key",1,"environment variable names"]],
     "lib/harness/child-env.ts#str-key": [["key",1,"environment variable names"]],
