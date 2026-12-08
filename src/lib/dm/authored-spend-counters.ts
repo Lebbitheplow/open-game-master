@@ -4,12 +4,13 @@
 // as every resolver of src/lib/dm/authored-spend-effects.ts does.
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import type { SpendDoes } from "@/lib/srd/authored-effects-types";
 import type { FullPatchSheetInput } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { isConditionNamed } from "@/lib/srd/feature-names";
+import { dieParts, dieSaid, featureUsed } from "@/lib/roll-parts";
 
 // The mark of a slot taken from Bolstering Magic, until a long rest.
 export const SLOT_TAKEN = "bolstered slot";
@@ -32,7 +33,7 @@ export function regainSlot(ctx: SpendContext, does: Extract<SpendDoes, { kind: "
   if (!Object.values(slots).some((slot) => slot.used > 0)) {
     return { error: `${target.name} has no spent spell slot for ${ctx.spend.name} to give back. Nothing was spent.`, refused: "rules" };
   }
-  const rolled = Number(rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", `${ctx.spend.name}: the slot's level`, does.die, null).total);
+  const rolled = Number(wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", dieParts(dieSaid("slots_level", { from: featureUsed(ctx.spend.name) })), does.die, null).total);
   const level = [...Array(Math.max(0, rolled)).keys()].map((index) => rolled - index).find((entry) => (slots[String(entry)]?.used ?? 0) > 0);
   if (!level || !target.spellcasting) {
     return { result: { regained: `${target.name} rolls ${rolled} and has no spent slot of that level or lower: nothing comes back.` } };

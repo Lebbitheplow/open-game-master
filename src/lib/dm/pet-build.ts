@@ -45,7 +45,10 @@ function featureNames(sheet: CharacterSheet): string[] {
 }
 
 function knowsFindFamiliar(sheet: CharacterSheet): boolean {
-  const spellList = sheet.spellcasting ? allSpellNames(sheet.spellcasting) : [];
+  // A wizard casts a ritual from the book without preparing it (SRD 5.1,
+  // Ritual Casting), and Find Familiar is one: the cast guard says whether
+  // this casting may read the book (cast-rules.ts spellHeldProblem).
+  const spellList = sheet.spellcasting ? [...allSpellNames(sheet.spellcasting), ...(sheet.spellcasting.spellbook ?? [])] : [];
   return [...spellList, ...featureNames(sheet)].some((name) => isNamed(name, "Find Familiar"));
 }
 

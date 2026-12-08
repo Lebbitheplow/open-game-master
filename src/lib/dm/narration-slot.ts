@@ -1,5 +1,5 @@
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getDmTurn } from "@/lib/db/dm-turns";
+import { getDmTurn, getNarrationClaim, setNarrationClaim } from "@/lib/db/dm-turns";
 import { publishEphemeral } from "@/lib/events";
 
 // Where a DM narration sits in the transcript (issue 68). A turn streams its
@@ -26,8 +26,15 @@ import { publishEphemeral } from "@/lib/events";
 // narration written at the end, so "Sir Hollis walked out on the party"
 // sat above the attack that made him leave (issue 668). Lives on
 // globalThis like the
-// DM queue (src/lib/dm/queue.ts), so dev-mode HMR cannot fork it. A turn
-// resumed after a restart has lost its claim and takes a fresh seq.
+// DM queue (src/lib/dm/queue.ts), so dev-mode HMR cannot fork it.
+//
+// A restart takes the map, and a turn parked on a player's dice outlives it.
+// Its narration then took a fresh seq under the line posted while it waited,
+// the turn that line asked for found the GM's message last, and the line was
+// never answered (audit 2026-12-06, E6). So a claim is also written on the
+// turn's row (src/lib/db/dm-turns.ts NarrationClaim) until it is taken, and a
+// starting server opens the slot of each turn still parked again from its
+// row (restoreNarrationSlot, src/lib/dm/restart-recovery.ts).
 
 // `person` is whether a person's message made the claim. A claim made by a
 // table note alone keeps the narration above the note, but nobody posted
@@ -90,7 +97,25 @@ export function claimNarrationSeq(campaignId: string, by: "person" | "line" = "p
     slot.seq = allocateSeq(campaignId);
     publishEphemeral(campaignId, "dm_draft_seq", { seq: slot.seq });
   }
+  // Written each time, not only as the place is first held: a claim made
+  // inside a tool call that then parked was rolled back with the call
+  // (src/lib/dm/held-call.ts), and the next one writes it again.
+  setNarrationClaim(slot.turnId, { seq: slot.seq, person: slot.person });
   return slot.seq;
+}
+
+// A starting server found this turn still parked (restart-recovery.ts): its
+// narration is still to come, so its slot is open again, at the place its row
+// says it held. True when a person's message made it hold that place: a line
+// was posted while it waited.
+export function restoreNarrationSlot(campaignId: string, turnId: string): boolean {
+  const held = slots().get(campaignId);
+  if (held?.turnId === turnId) {
+    return held.person;
+  }
+  const kept = getNarrationClaim(turnId);
+  slots().set(campaignId, { turnId, seq: kept?.seq ?? null, person: kept?.person ?? false });
+  return kept?.person ?? false;
 }
 
 // The seq the running turn's narration already holds, claiming none: a
@@ -131,6 +156,10 @@ export function takeNarrationSlot(campaignId: string, turnId: string): { seq: nu
     return { seq: null, person: false };
   }
   slots().delete(campaignId);
+  if (slot.seq !== null) {
+    // The place is spent: a retry of this turn must not find it on the row.
+    setNarrationClaim(turnId, null);
+  }
   return { seq: slot.seq, person: slot.person };
 }
 

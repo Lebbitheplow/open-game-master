@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import shippedSources from "./sources.json";
 import { cueById, cuesForLayer, type AmbienceLayer } from "@/lib/ambience/catalog";
+import { readLoopPoints, type LoopPoints } from "@/lib/ambience/loop-points-logic";
 
 // What is actually on disk. The catalog says what cues EXIST; this says
 // which of them this install can play, and who to credit for each file.
@@ -12,7 +13,8 @@ import { cueById, cuesForLayer, type AmbienceLayer } from "@/lib/ambience/catalo
 // script, with the sound pack from the admin panel, or by dropping files
 // in by hand. A cue may have several files: "battle.mp3", "battle-2.mp3"
 // and "battle-3.ogg" are three takes of the same cue, and the player moves
-// between them so a long fight is not one loop forever.
+// between them so a long fight is not one loop forever (unless the listener
+// asks it to repeat). A file's own loop tags are read at rebuild.
 //
 // Every consumer asks here first rather than assuming a file is there, so
 // a cue without one is silence, not an error.
@@ -40,6 +42,8 @@ export type InstalledTrack = {
   author: string;
   source: string;
   license: string;
+  // The loop the file's own tags mark (loop-points-logic.ts), if any.
+  loop?: LoopPoints;
 };
 
 // The lock: every file's credit, keyed by file name. Lives under data/ so it
@@ -155,7 +159,63 @@ export function writeLock(lock: AmbienceLock) {
 
 // ---- the manifest ----
 
-type ManifestEntry = { file?: unknown; title?: unknown; author?: unknown; source?: unknown; license?: unknown };
+type ManifestEntry = {
+  file?: unknown;
+  title?: unknown;
+  author?: unknown;
+  source?: unknown;
+  license?: unknown;
+  loopStart?: unknown;
+  loopEnd?: unknown;
+};
+
+// The loop a file on disk declares, read once here at rebuild so a client
+// asking which cues exist costs no file reads.
+export function fileLoopPoints(file: string): LoopPoints | null {
+  let fd: number | null = null;
+  try {
+    fd = openSync(file, "r");
+    const handle = fd;
+    const size = fstatSync(handle).size;
+    return readLoopPoints(
+      {
+        size,
+        read(offset, length) {
+          const buffer = Buffer.alloc(Math.max(0, Math.min(length, size - offset)));
+          const got = buffer.length ? readSync(handle, buffer, 0, buffer.length, offset) : 0;
+          return buffer.subarray(0, got);
+        },
+      },
+      path.extname(file),
+    );
+  } catch {
+    return null;
+  } finally {
+    if (fd !== null) {
+      closeSync(fd);
+    }
+  }
+}
+
+function loopFields(loop: LoopPoints | null): Pick<ManifestEntry, "loopStart" | "loopEnd"> {
+  if (!loop) {
+    return {};
+  }
+  return loop.end === undefined ? { loopStart: loop.start } : { loopStart: loop.start, loopEnd: loop.end };
+}
+
+// A loop read back from a manifest line; anything malformed is no loop.
+function manifestLoop(entry: ManifestEntry | undefined): LoopPoints | null {
+  const start = entry?.loopStart;
+  const end = entry?.loopEnd;
+  if (typeof start !== "number" || !Number.isFinite(start) || start < 0) {
+    return null;
+  }
+  if (end === undefined) {
+    return { start };
+  }
+  return typeof end === "number" && Number.isFinite(end) && end > start ? { start, end } : null;
+}
 
 // Rebuilt from what is actually on disk, every time. The lock supplies the
 // credits; a file with no lock entry is one somebody added by hand, and is
@@ -172,10 +232,11 @@ export function rebuildManifest(): number {
       continue;
     }
     const credit = lock[name];
+    const loop = loopFields(fileLoopPoints(path.join(/*turbopackIgnore: true*/ root, name)));
     (tracks[parsed.cueId] ??= []).push(
       credit
-        ? { file: name, title: credit.title, author: credit.author, source: credit.source, license: credit.license }
-        : { file: name, title: parsed.cueId, author: "Supplied locally", source: "", license: "Declared by the operator" },
+        ? { file: name, title: credit.title, author: credit.author, source: credit.source, license: credit.license, ...loop }
+        : { file: name, title: parsed.cueId, author: "Supplied locally", source: "", license: "Declared by the operator", ...loop },
     );
   }
   for (const list of Object.values(tracks)) {
@@ -203,6 +264,7 @@ export function parseManifest(parsed: unknown, exists: (file: string) => boolean
       if (!info || info.cueId !== cueId || !exists(file)) {
         continue;
       }
+      const loop = manifestLoop(entry);
       tracks.push({
         cueId,
         file,
@@ -212,6 +274,7 @@ export function parseManifest(parsed: unknown, exists: (file: string) => boolean
         author: text(entry?.author, "Unknown"),
         source: text(entry?.source),
         license: text(entry?.license, "Public domain"),
+        ...(loop ? { loop } : {}),
       });
     }
   }

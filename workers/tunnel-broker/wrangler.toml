@@ -100,13 +100,13 @@ id = "47fe1069128549d199527670da4b7dd5"
 crons = ["17 * * * *", "*/10 * * * *"]
 
 [vars]
-# Who the broker serves. "allow": everyone, as it always has, which is what
-# every app released before signing needs. "refuse": only requests signed
-# with one of CLIENT_KEYS get a tunnel, a room code, a relay or an assistant
-# link; the rest are told to run their own broker (and still get STUN for
-# voice). Change it to "refuse" once `node lanes.mjs` shows the unsigned
-# share has fallen to what you are willing to cut off, then deploy.
-UNSIGNED = "allow"
+# Who the broker serves. "refuse": only requests signed with one of
+# CLIENT_KEYS get a tunnel, a room code, a relay or an assistant link; the
+# rest are told to run their own broker (and still get STUN for voice, and
+# can always hand back what they made). "allow": everyone, as before
+# signing, which is the way back if a release ever goes out without its
+# key. `node lanes.mjs` shows who is still calling unsigned.
+UNSIGNED = "refuse"
 # Every session is named play-CODE in each of these zones (src/util.js,
 # playZones), and the app hears back the one in the domain it called the
 # broker on. ZONE_NAME stays the old domain while installed apps build room

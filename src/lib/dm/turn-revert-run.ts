@@ -1,8 +1,10 @@
+import { sweepAwayFromRestored } from "@/lib/db/departures";
 import { correctionsField } from "@/lib/correction-reasons";
 import { getCampaignById, releaseStaleFightFloor, type Campaign } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
 import { previewTurnClockRewind, rewindTurnClock } from "@/lib/db/clock";
 import { getDmTurn, markDmTurnReverted } from "@/lib/db/dm-turns";
+import { clearRitualOutcomesOfTurn } from "@/lib/db/messages";
 import { listAuditForTurn } from "@/lib/db/sheet-audit";
 import { listSheets, patchSheet } from "@/lib/db/sheets";
 import { regainedSettle } from "@/lib/dm/vitals-logic";
@@ -10,6 +12,7 @@ import { liveTurnChanges } from "@/lib/db/turn-changes";
 import { forgetTurnItemCasts } from "@/lib/db/item-cast-credits";
 import { REVERT_WINDOW_TURNS, revertWindowStart, turnHasKeptRows } from "@/lib/db/turn-rows";
 import { describeInstant } from "@/lib/dm/calendar";
+import { floorWithoutDeparted } from "@/lib/dm/departed-floor";
 import { forgetTurnAnswers, forgetTurnHits } from "@/lib/dm/last-hit";
 import { turnStillPlaying } from "@/lib/dm/queue";
 import { publishSceneState } from "@/lib/dm/scene-state";
@@ -139,11 +142,28 @@ export function runTurnRevert(
         publishSceneState(campaignId, currentScene(fresh));
       }
     }
+    // The receipts of rituals the turn finished are no longer true (PR 1254).
+    for (const message of clearRitualOutcomesOfTurn(campaignId, turnId)) {
+      publishPersisted(campaignId, "message_updated", { message });
+    }
     // After the sheets too: the fight's events, the test dice, the cards.
     const takenBack = changes.length || rows ? takeBackTurnChanges(campaign, turnId, changes) : 0;
     if (takenBack) {
       // `reverted`: the event log stops offering what the turn kept.
       publishPersisted(campaignId, "turn_changed", { reverted: turnId });
+    }
+    // A turn taken back puts its rows where the turn found them, and a
+    // player may have left the table since (issue 997): their character
+    // would stand in the fight's order again, holding a turn nobody takes.
+    // The same sweep a chapter rewind runs; it writes nothing when nobody
+    // has left.
+    if (takenBack) {
+      sweepAwayFromRestored(campaignId);
+      // Nor does the floor the turn found wait on them.
+      const without = floorWithoutDeparted(campaignId);
+      if (without) {
+        publishPersisted(campaignId, "floor_changed", { floor: without });
+      }
     }
     // A sheet whose hit points came back with its row, its death-save track
     // left from another turn, ends the dying it no longer has (issue 968,

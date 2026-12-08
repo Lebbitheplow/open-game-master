@@ -9,10 +9,9 @@
 // broker can keep its relay and its registries for the builds that sign
 // (workers/tunnel-broker/src/signature.js has the scheme and the reasons).
 //
-// A server built from a clone has no key and sends no header. It is served
-// for as long as the broker lets unsigned callers in; after that it gets
-// STUN alone for voice, and points ODM_ICE_BROKER_URL at a broker of its
-// own for a relay.
+// A server built from a clone has no key and sends no header. The project's
+// broker answers it with STUN alone for voice, and it points
+// ODM_ICE_BROKER_URL at a broker of its own for a relay.
 
 import { createHmac } from "node:crypto";
 import { serverEnv } from "@/lib/server-env";

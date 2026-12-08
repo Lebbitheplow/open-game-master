@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
-import { listMembers, setMemberDiceRolls, setMemberHoldRolls, setMemberPartyOrder, setMemberRealDice } from "@/lib/db/campaigns";
+import { campaignSeats, listMembers, setMemberDiceRolls, setMemberHoldRolls, setMemberPartyOrder, setMemberRealDice } from "@/lib/db/campaigns";
+import { leaveTable } from "@/lib/dm/leave-table";
+import { leaveRefusal } from "@/lib/leave-table-logic";
+import { requestT } from "@/lib/request-locale";
 import { DICE_HANDS, ROLL_GROUPS, diceChoicesOf, sameDiceForAll, type DiceChoices } from "@/lib/dice/held-rolls";
 import { listSheets } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -95,4 +98,33 @@ export async function PATCH(
   const member = listMembers(campaignId).find((entry) => entry.userId === context.user.id);
   publishPersisted(campaignId, "member_updated", { member });
   return Response.json({ member });
+}
+
+// Leave this table for good (issue 997, src/lib/leave-table-logic.ts).
+// Anybody may, except the player who started it and the person in the GM's
+// seat, who hands the seat on first. The character is kept, out of play,
+// and comes back with its player if the invite code seats them again.
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ campaignId: string }> },
+) {
+  const { campaignId } = await params;
+  const context = await requireMember(campaignId, request);
+  if (isErrorResponse(context)) {
+    return context;
+  }
+  const t = requestT(request);
+  const refusal = leaveRefusal({
+    seats: campaignSeats(context.campaign),
+    askedBy: context.user.id,
+    target: context.user.id,
+    targetIsMember: true,
+  });
+  if (refusal) {
+    return Response.json({ error: t(refusal.key, refusal.vars) }, { status: refusal.status });
+  }
+  if (!leaveTable(context.campaign, context.user.id, null)) {
+    return Response.json({ error: t("That player is not at this table.") }, { status: 404 });
+  }
+  return Response.json({ ok: true });
 }

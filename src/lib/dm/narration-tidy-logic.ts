@@ -4,8 +4,10 @@
 //
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.
 
-import { textKey } from "../language/text-logic.ts";
-import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers } from "./tool-text.ts";
+import { namesPattern, textKey } from "../language/text-logic.ts";
+import { withoutOocLabels } from "./ooc-question.ts";
+import { emphasisSpans, QUOTE, quotedText, setPiece, speechMarkLeft, UNSPOKEN_MARKS, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
+import { ARC_MARKER, DM_TOOL_NAME_PATTERN, withoutRollMarkers, withoutWithdrawnPassage } from "./tool-text.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 
 // A sentence shorter than this may be said twice on purpose: a shouted
@@ -28,23 +30,29 @@ function tidyBlankLines(text: string): string {
 // Each sentence once, in the order the turn first said it: a later call
 // repeating an earlier call's prose (Qwen3.6-35B at Q2 printed a paragraph
 // twice), or one reply repeating itself. A part left with nothing is dropped.
+// A sentence cut out of a speech leaves the speech its marks, as every other
+// cut does (quote-logic.ts withoutCutSentences), and a line or a paragraph
+// set in emphasis is a verse or a letter, whose refrain is meant: nothing in
+// it is counted or cut (audit 2026-12-06, C13).
 export function withoutRepeatedSentences(parts: readonly string[]): string[] {
   const seen = new Set<string>();
   const kept: string[] = [];
   for (const part of parts) {
-    let out = "";
-    for (const piece of part.match(SENTENCE) ?? [part]) {
-      const key = textKey(piece);
-      if (key.length >= MIN_REPEAT_CHARS) {
-        if (seen.has(key)) {
-          out += /\s*$/.exec(piece)?.[0] ?? "";
-          continue;
-        }
+    const verse = emphasisSpans(part);
+    const cuts = new Map<number, SentenceCut>();
+    for (const piece of part.matchAll(SENTENCE)) {
+      const key = textKey(piece[0]);
+      if (key.length < MIN_REPEAT_CHARS || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
+        continue;
+      }
+      if (seen.has(key)) {
+        // The space after the sentence stays, as the break between paragraphs.
+        cuts.set(piece.index, { end: piece.index + piece[0].trimEnd().length, ...speechMarkLeft(piece[0]) });
+      } else {
         seen.add(key);
       }
-      out += piece;
     }
-    const tidy = tidyBlankLines(out);
+    const tidy = tidyBlankLines(withoutCutSentences(part, cuts));
     if (tidy) {
       kept.push(tidy);
     }
@@ -167,7 +175,7 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(part, party)), names, language)))),
+    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(withoutWithdrawnPassage(part)), party)), names, language)))),
   );
 }
 
@@ -185,8 +193,10 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
   if (!names.length || !text.includes("[")) {
     return text;
   }
-  const named = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const out = text.replace(new RegExp(`^[ \\t]*\\[[ \\t]*(?:${named})[ \\t]*(?:\\|[^\\]\\n]{0,24})?\\][ \\t]*`, "gmu"), "");
+  // The name as the label writes it, whichever apostrophe or hyphen it was
+  // copied with (text-logic.ts namesPattern).
+  const named = namesPattern(names, "u").source;
+  const out = text.replace(new RegExp(`^[ \\t]*\\[[ \\t]*${named}[ \\t]*(?:\\|[^\\]\\n]{0,24})?\\][ \\t]*`, "gmu"), "");
   return out === text ? text : tidyBlankLines(out);
 }
 
@@ -203,20 +213,54 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
 // Read as the table would read it: a reply that tells something new in a
 // paragraph of its own and pastes an old one under it keeps the new one, and
 // only the paste is cut (withoutEarlierPassages, issues 1104 and 1109). What
-// is left once the paste is gone is a repeat when most of it is old too, or
-// when nothing is left.
+// is left once the paste is gone is a repeat when most of it is old too, when
+// nothing is left, or when the paste was most of the reply (issue 1265).
 export function repeatsNarration(text: string, previous: string): boolean {
-  const told = longSentences(previous);
+  return repeatsPassages(text, [previous]);
+}
+
+// The same reading against several passages at once, as withoutEarlierPassages
+// cuts: a paragraph pasted from any of them goes before the rest is judged.
+// A paste is also a repeat when it is most of the reply (pasteIsMostOf): the
+// line or two left under it is no telling of the turn.
+function repeatsPassages(text: string, passages: readonly string[]): boolean {
+  if (toldWhole(text, passages)) {
+    return true;
+  }
+  const told = passages.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length || longSentences(text).length < 2) {
     return false;
   }
-  const old = (sentence: readonly string[]) => told.some((before) => sameSentence(sentence, before));
-  const left = text
-    .split(/\n{2,}/)
-    .map(longSentences)
-    .filter((sentences) => !pastedFrom(sentences, told))
-    .flat();
+  const paragraphs = text.split(/\n{2,}/);
+  const pasted = paragraphs.filter((paragraph) => pastedFromAny(paragraph, told));
+  if (pasteIsMostOf(pasted, paragraphs)) {
+    return true;
+  }
+  const old = (sentence: readonly string[]) => told.some((passage) => passage.some((before) => sameSentence(sentence, before)));
+  const left = paragraphs
+    .filter((paragraph) => !pasted.includes(paragraph))
+    .flatMap(longSentences);
   return !left.length || left.filter(old).length / left.length >= 0.6;
+}
+
+// A reply that is an earlier passage, or a whole paragraph of one, word for
+// word: a terse narrator's loop ("You swing your sword. The goblin dodges. It
+// hisses at you. What do you do?", eight replies running) holds no sentence
+// long enough for the reading above, and was never a repeat (audit
+// 2026-12-06, C7). Eight words at least, so a call or a closing question said
+// again stays the model's to say. A stored passage opens on its turn's dice
+// cards, which are no part of what it told.
+const MIN_WHOLE_WORDS = 8;
+
+function toldWhole(text: string, passages: readonly string[]): boolean {
+  const key = textKey(text);
+  if ((key.match(WORD)?.length ?? 0) < MIN_WHOLE_WORDS) {
+    return false;
+  }
+  return passages.some((passage) => {
+    const told = withoutRollMarkers(passage);
+    return textKey(told) === key || told.split(/\n{2,}/).some((paragraph) => textKey(paragraph) === key);
+  });
 }
 
 // The marks that close a quotation or an aside in the table's languages: a
@@ -224,14 +268,23 @@ export function repeatsNarration(text: string, previous: string): boolean {
 const CLOSERS = "\"'”’“»«›‹)\\]」』";
 const CLOSERS_ONLY = new RegExp(`^[${CLOSERS}\\s]+$`, "u");
 const ENDS_ON_QUESTION = new RegExp(`[?？¿؟][\\s${CLOSERS}]*$`, "u");
+// What stands after a reply's last words and is none of them: a die's emoji,
+// a rule across the page, the space around them.
+const AFTER_LAST_WORDS = new RegExp(`[^\\p{L}\\p{N}.!?…？¿؟${CLOSERS}]+$`, "u");
 
 // The question a narration ends on: its last sentence, when that asks one.
 // A closing mark SENTENCE leaves on its own ("“" after „Was wollt ihr?",
 // " »" after « Que voulez-vous ?) is the end of the sentence before it, so a
 // German or French table's closing question is read as one too.
+//
+// Read as the voices read it: a question set in emphasis ("**What do you
+// do?**"), in a block quote, or with a mark after it is still the question
+// the reply ends on. Each closed a reply of its own and none was one, so the
+// note that names the repeated line never fired (audit 2026-12-06, C10).
 export function closingQuestion(text: string): string | null {
+  const spoken = text.replace(UNSPOKEN_MARKS, "").replace(AFTER_LAST_WORDS, "");
   // Untrimmed, so the space a French closer stands after stays with it.
-  const pieces = (text.trim().match(SENTENCE) ?? []).filter((piece) => piece.trim());
+  const pieces = (spoken.trim().match(SENTENCE) ?? []).filter((piece) => piece.trim());
   while (pieces.length > 1 && CLOSERS_ONLY.test(pieces[pieces.length - 1])) {
     const closer = pieces.pop() ?? "";
     pieces[pieces.length - 1] += closer;
@@ -263,17 +316,14 @@ export function closingVarietyNote(line: string): string {
   return `[Variety] Your last replies all ended on the same line ("${line}"). End this one another way: on what someone says or does, a sound, or the choice in front of the party, without that line.`;
 }
 
-// A line said aloud in a passage: the words inside a pair of quotation marks
-// of any table language. The pattern is speech-prose.ts QUOTE's, written out
-// here so this module still loads in plain Node.
-const SPOKEN = /[“"]([^“”"\n]{2,600})[”"]|«([^«»\n]{2,600})»|„([^„“”\n]{2,600})[“”]|»([^»«\n]{2,600})«/g;
-
 // A line shorter than this may well be said again: "Run!", a name called.
 const MIN_SPOKEN_WORDS = 4;
 
+// The lines said aloud in a passage, each as its words: what stands inside a
+// pair of quotation marks of any table language (quote-logic.ts QUOTE).
 function spokenLines(text: string): string[][] {
-  return [...text.matchAll(SPOKEN)]
-    .map((match) => textKey(match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").match(WORD) ?? [])
+  return [...text.matchAll(QUOTE)]
+    .map((match) => textKey(quotedText(match)).match(WORD) ?? [])
     .filter((said) => said.length >= MIN_SPOKEN_WORDS);
 }
 
@@ -290,8 +340,8 @@ export function repeatedSpeech(narrations: readonly string[], lookback = 3): str
   }
   const earlier = recent.slice(0, -1).flatMap(spokenLines);
   const newest = recent[recent.length - 1];
-  for (const match of newest.matchAll(SPOKEN)) {
-    const line = (match[1] ?? match[2] ?? match[3] ?? match[4] ?? "").trim();
+  for (const match of newest.matchAll(QUOTE)) {
+    const line = quotedText(match);
     const said = textKey(line).match(WORD) ?? [];
     if (said.length >= MIN_SPOKEN_WORDS && earlier.some((before) => sameSentence(said, before, 0.7))) {
       return line;
@@ -311,8 +361,15 @@ export function speechVarietyNote(line: string): string {
 // the newest: after two rolls Qwen3.6-35B wrote, word for word, the passage
 // from four replies back (the loot of a body searched long before), and the
 // table read the story jumping backwards (issue 942).
+//
+// The passages are also read together, as the paragraph cut reads them
+// (withoutEarlierPassages): a reply that pasted one paragraph from the newest
+// passage and another from the one before was no repeat of either alone, and
+// the cut then took both (issue 1265). Qwen3.6-35B searched an inn for a
+// counter-phrase, the table watched a whole reply stream, and read only the
+// inscription it found and "The Mark of Ash." once the paste was gone.
 export function repeatsEarlierNarration(text: string, earlier: readonly string[]): boolean {
-  return earlier.some((previous) => repeatsNarration(text, previous));
+  return earlier.some((previous) => repeatsNarration(text, previous)) || repeatsPassages(text, earlier);
 }
 
 // How many of the GM's newest passages a reply is held against.
@@ -369,19 +426,44 @@ function pastedFrom(sentences: readonly (readonly string[])[], passage: readonly
   return sentences.length >= 2 && sentences.filter((sentence) => passage.some((before) => sameSentence(sentence, before))).length / sentences.length >= 0.75;
 }
 
+function pastedFromAny(paragraph: string, told: readonly (readonly (readonly string[])[])[]): boolean {
+  const sentences = longSentences(paragraph);
+  return told.some((passage) => pastedFrom(sentences, passage));
+}
+
+// Whether the pasted paragraphs hold four in five of the words: what is left
+// once they are cut is a line or two, not the turn told (issue 1265). A new
+// sentence over one pasted paragraph (issues 1104, 1109 and 1191) is well
+// under that, and the cut keeps it.
+const MOSTLY_PASTED = 0.8;
+
+function pasteIsMostOf(pasted: readonly string[], paragraphs: readonly string[]): boolean {
+  const count = (texts: readonly string[]) => texts.reduce((sum, text) => sum + (textKey(text).match(WORD)?.length ?? 0), 0);
+  const all = count(paragraphs);
+  return all > 0 && count(pasted) / all >= MOSTLY_PASTED;
+}
+
 export function withoutEarlierPassages(parts: readonly string[], earlier: readonly string[]): string[] {
   const told = earlier.map(longSentences).filter((sentences) => sentences.length > 0);
   if (!told.length) {
     return [...parts];
   }
-  const kept = parts
+  const paragraphs = parts.map((part) => part.split(/\n{2,}/));
+  // A letter, an inscription or a verse the table hears again is not cut: it
+  // is the words asked for, and without it the table read only the line that
+  // introduced it (audit 2026-12-06, C3; issue 1204 leaves a line said again
+  // standing for the same reason).
+  const pasted = paragraphs.flat().filter((paragraph) => !setPiece(paragraph) && pastedFromAny(paragraph, told));
+  // A turn that is mostly paste was a repeat, which the checks above send
+  // back while they can. One that reaches the table anyway reaches it as the
+  // table watched it stream, not cut down to the line or two that was new.
+  if (pasteIsMostOf(pasted, paragraphs.flat())) {
+    return [...parts];
+  }
+  const kept = paragraphs
     .map((part) =>
       part
-        .split(/\n{2,}/)
-        .filter((paragraph) => {
-          const sentences = longSentences(paragraph);
-          return !told.some((passage) => pastedFrom(sentences, passage));
-        })
+        .filter((paragraph) => !pasted.includes(paragraph))
         .join("\n\n")
         .trim(),
     )
@@ -409,7 +491,9 @@ export const REPEATED_NARRATION_PROMPT =
 // An English bold heading for a turn, a round or the fight itself, read only
 // at an English table: "**Bram's Turn**", "**Round 1:**", "**Combat
 // begins.**", "**End of Avery's Turn.**".
-const ENGLISH_COMBAT_HEADING = /\*\*[^*\n]{0,40}?\b(?:turn|round|combat|initiative)\b[^*\n]{0,30}?\*\*[ \t]*[.:!]?/gi;
+// A bold line that ends on a question is the story's ("**Björn, it's your
+// turn. What do you do?**"), and stays.
+const ENGLISH_COMBAT_HEADING = /\*\*[^*\n]{0,40}?\b(?:turn|round|combat|initiative)\b[^*\n]{0,30}?(?<![?？][ \t]*)\*\*[ \t]*[.:!]?/gi;
 // An item number alone on its line: what cutting a sentence that quoted a
 // board square leaves of "1. Shadow 1 (moves to (7,13))" (dm/claims-logic.ts
 // metaQuotes, at every table). It counts as an item of the order it sat in.
@@ -417,9 +501,36 @@ const LONE_NUMBER = /^[ \t]*\d{1,2}\.[ \t]*\n/gm;
 const BARE_ITEM = /^\d{1,2}\.[ \t]*(?=\n)/;
 // What is left of a recited order once its names went: "1. 2. **Avery** **Bram**".
 const NUMBERS_LEFT = /(?:^|(?<=\s))\d{1,2}\.(?:\s+\d{1,2}\.)+(?:\s+\*\*[^*\n]{1,40}\*\*)*/g;
-// A bulleted line in a fight is a summary of it, not the story: "* **Masked
-// Thug 1 attacks Bram.**".
+// A bulleted line in a fight that opens on a combatant's name and goes on to
+// its numbers or a bold summary is a tally of the fight, not the story: "*
+// **Masked Thug 1 attacks Bram.**", "- Goblin 1: 7/7 HP", "* **Avery** (14)".
 const BULLET_LINE = /^[ \t]*[*•-][ \t]+(.+)$/gm;
+const BOLD_WHOLE = /^(\*\*|__).*\1[.:!]?$/;
+// A colon, an opening bracket, or a hyphen or dash of either length.
+const TALLY_OPENING = /^[ \t]*[:(\-\u2013\u2014]/;
+// A person called by name ("- Mira, derrière toi !"), a line that quotes
+// someone or one that asks a question is the story.
+const CALLED_BY_NAME = /^[ \t]*,[ \t]*\D/;
+const QUOTED_OR_ASKED = /[“”"«»„]|[?？][\s'’*_)]*$/;
+
+// Whether a bulleted line's body is the fight's bookkeeping. Any bulleted
+// line that held a combatant's name went before (audit 2026-12-06, C9): a
+// French line of dialogue set off by a dash ("- Tu vas payer pour ça, Björn
+// !"), and the choices a GM offered that named one ("- pull Mira clear of the
+// oil").
+function tallyLine(body: string, names: readonly string[]): boolean {
+  const opened = body.replace(/^(?:\*\*|__)[ \t]*/, "");
+  const name = names.find((candidate) => textKey(opened.slice(0, candidate.length)) === textKey(candidate) && !/^[\p{L}\p{N}]/u.test(opened.slice(candidate.length)));
+  if (!name) {
+    return false;
+  }
+  const rest = opened.slice(name.length).replace(/^(?:\*\*|__)/, "");
+  if (CALLED_BY_NAME.test(rest) || QUOTED_OR_ASKED.test(rest)) {
+    return false;
+  }
+  // A number of its own, past the ones the fight's names carry ("Goblin 1").
+  return BOLD_WHOLE.test(body.trim()) || TALLY_OPENING.test(rest) || /\d/.test(names.reduce((text, known) => text.replaceAll(known, ""), rest));
+}
 const ITEM_NUMBER = /^\d{1,2}\.[ \t]*(?:\*\*)?[ \t]*/;
 const ITEM_TAIL = /^(?:\*\*)?(?:[ \t]*\([^)\n]{1,12}\))?(?:\*\*)?/;
 
@@ -496,8 +607,7 @@ export function withoutCombatBookkeeping(text: string, names: readonly string[],
   if (!known.length) {
     return text;
   }
-  const keys = known.map((name) => textKey(name));
-  const unbulleted = text.replace(BULLET_LINE, (line, body: string) => (keys.some((key) => ` ${textKey(body)} `.includes(` ${key} `)) ? "" : line));
+  const unbulleted = text.replace(BULLET_LINE, (line, body: string) => (tallyLine(body, known) ? "" : line));
   // The order goes by its names before the English headings do: a bold
   // "**Avery (your turn)**" item is a heading's shape and, cut first, would
   // break the run it sits in.

@@ -7,8 +7,7 @@
 
 import { createHash } from "node:crypto";
 import type { Campaign } from "@/lib/db/campaigns";
-import { requestUtilityMessage } from "@/lib/dm/model";
-import { arcTextTimeoutMs } from "@/lib/model-client";
+import { askReader } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import type { WordReading } from "@/lib/dm/player-word-logic";
 
@@ -62,19 +61,20 @@ export async function readWords(campaign: Campaign, text: string): Promise<WordR
   if (kept) {
     return kept;
   }
-  const { message, error } = await requestUtilityMessage(
+  const reply = await askReader(
     campaign.settings,
     [
       { role: "system", content: SYSTEM },
       { role: "user", content: `Player's words:\n${text.slice(0, 2000)}` },
     ],
-    { meta: { task: "player_word" }, timeoutMs: arcTextTimeoutMs(), thinking: false, temperature: 0 },
+    { task: "player_word" },
+    (answer) => parseWordReading(answer) !== null,
   );
-  if (error) {
+  if (reply === null) {
     console.error("[player-word] the reader call failed; the words are read line by line");
     return null;
   }
-  const reading = parseWordReading(String(message?.content ?? ""));
+  const reading = parseWordReading(reply);
   if (reading) {
     if (readings.size >= MAX_KEPT) {
       readings.delete(readings.keys().next().value as string);

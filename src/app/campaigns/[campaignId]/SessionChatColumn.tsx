@@ -17,6 +17,7 @@ import { FightSummaryCard } from "@/app/campaigns/[campaignId]/FightSummaryCard"
 import { AskDock } from "@/app/campaigns/[campaignId]/AskPanel";
 import { DmCoverNotice } from "@/app/campaigns/[campaignId]/DmDelegationPanel";
 import { useT } from "@/lib/locale";
+import { tablePlans } from "@/lib/dm/ask-plan-logic";
 import type { CampaignState, NarrationStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import type { CampaignMessage } from "@/lib/db/messages";
 
@@ -86,7 +87,8 @@ export function SessionChatColumn({
 }) {
   const { campaign, messages, rolls, sheets, locations, dmStatus, utilityCalls } = state;
   // An older host has no take-back route (SERVER_FEATURES takeBackMove).
-  const offersTakeBack = hostOffers(useCapabilities(), "takeBackMove");
+  const capabilities = useCapabilities();
+  const offersTakeBack = hostOffers(capabilities, "takeBackMove");
   const t = useT();
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
   // The passage a player is objecting to (DisputeDialog.tsx); only a table
@@ -384,6 +386,11 @@ export function SessionChatColumn({
         open={askOpen}
         onOpenChange={onAskOpenChange}
         onAsked={refreshAsks}
+        // The planning talk (issue 1227): whoever steers the story, at a
+        // table an AI narrates every turn of (not an assisted one, which a
+        // person runs), on a host that has it. The server decides again on
+        // every ask.
+        canPlan={steersStory && tablePlans(state.campaign?.gameSettings?.dmMode ?? "ai") && hostOffers(capabilities, "askPlan")}
         sheets={sheets}
         cast={state.cast}
         places={locations}

@@ -9,6 +9,7 @@ import { LoreImageField } from "@/app/workshop/lore/LoreFields";
 import type { FramePlan, DeletePlan } from "@/lib/db/atlas-edit";
 import type { AtlasTarget } from "@/lib/worldforge/atlas-edit";
 import { frameOf } from "@/lib/worldforge/atlas-frame";
+import { followPoint, pointDraft, type PointAxis } from "@/lib/worldforge/point-draft-logic";
 import { ATLAS_SURFACE, type AtlasMap, type MapFit, type XY } from "@/lib/worldforge/model";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { PlacementList, type AtlasRegion } from "./AtlasRegion";
@@ -22,19 +23,21 @@ import type { WorldApi } from "./useWorld";
 
 // ---- positions as numbers ----
 
-const percent = (value: number) => Math.round(value * 1000) / 10;
-
 // A point on the map as two numbers: how far across and how far down, in
 // percent of the box. Saved when a field is left or Enter is pressed.
 export function PointFields({ at, label, onCommit }: { at: XY; label: string; onCommit: (to: XY) => void }) {
-  const [draft, setDraft] = useState({ x: String(percent(at.x)), y: String(percent(at.y)) });
+  const [draft, setDraft] = useState(() => pointDraft(at));
   const [shown, setShown] = useState(at);
+  // The field a number is being typed into, until it is saved or left.
+  const [typing, setTyping] = useState<PointAxis | null>(null);
   if (shown.x !== at.x || shown.y !== at.y) {
-    // Moved elsewhere (a drag, an arrow key): the fields follow.
+    // Moved elsewhere (a drag, an arrow key, a save coming back): the fields
+    // follow, but for the number being typed (point-draft-logic.ts).
     setShown(at);
-    setDraft({ x: String(percent(at.x)), y: String(percent(at.y)) });
+    setDraft(followPoint(draft, at, typing));
   }
   const commit = () => {
+    setTyping(null);
     const x = Number(draft.x);
     const y = Number(draft.y);
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
@@ -53,7 +56,10 @@ export function PointFields({ at, label, onCommit }: { at: XY; label: string; on
         inputMode="decimal"
         aria-label={`${label}: ${axis === "x" ? "across" : "down"} (percent)`}
         value={draft[axis]}
-        onChange={(event) => setDraft({ ...draft, [axis]: event.target.value })}
+        onChange={(event) => {
+          setTyping(axis);
+          setDraft({ ...draft, [axis]: event.target.value });
+        }}
         onBlur={commit}
         onKeyDown={(event) => {
           if (event.key === "Enter") commit();

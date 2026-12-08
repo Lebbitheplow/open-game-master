@@ -15,13 +15,13 @@ import {
 import { getDatabase } from "@/lib/db/core";
 import { countMessages, listMessagesPage } from "@/lib/db/messages";
 import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
-import { listSheets } from "@/lib/db/sheets";
+import { listSheets, sheetNamesById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { normalizeCandidate, type FactCandidate } from "@/lib/dm/fact-logic";
 import { CONSOLIDATION_INSTRUCTIONS, consolidationRetirements } from "@/lib/dm/fact-consolidation-logic";
 import { factsOnFileFor } from "@/lib/dm/fact-consolidation";
-import type { ChunkableMessage } from "@/lib/dm/scene-logic";
+import { transcriptLine, type ChunkableMessage } from "@/lib/dm/scene-logic";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { utilityContextTokens } from "@/lib/model-client";
@@ -185,7 +185,9 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
   const existing = stripMilestoneBlock(summary);
   const window = await utilityContextTokens(campaign.settings);
   const budget = transcriptBudgetTokens(window, estimateTokens(COMPACTION_SYSTEM) + estimateTokens(existing) + 450, SUMMARY_REPLY_TOKENS);
-  const line = (message: (typeof page)[number]) => `${message.authorType === "dm" ? "GM" : "Player"}: ${message.content}`;
+  // Each line under who wrote it, a table note as one (scene-logic.ts).
+  const names = sheetNamesById(campaignId);
+  const line = (message: (typeof page)[number]) => transcriptLine(message, names);
   const batch: typeof page = [];
   let spent = 0;
   for (const message of page) {
@@ -213,7 +215,7 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
     12,
   ).join("\n");
 
-  const { message } = await trackUtilityCall(campaign.id, "compaction", () =>
+  const { message, finishReason } = await trackUtilityCall(campaign.id, "compaction", () =>
     requestUtilityMessage(
       campaign.settings,
       [
@@ -239,7 +241,12 @@ export async function maybeCompactHistory(campaignId: string, options: { evicted
   );
 
   const updated = extractStoryText(message?.content);
-  if (!updated) {
+  // A summary cut at its reply cap is no summary: it stops mid-sentence,
+  // with the end of the one before it and the newest passages not yet in
+  // it. Kept, it replaced the whole one and moved the mark past lines
+  // nothing then covered (audit 2026-12-06, D4). Left as an empty reply is:
+  // the summary and the mark stay, and the fold is tried again later.
+  if (!updated || finishReason === "length") {
     return false;
   }
   {

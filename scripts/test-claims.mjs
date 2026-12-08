@@ -14,7 +14,7 @@ import { READER_PROMPT_START } from "./lib/claims-reader.mjs";
 const { test, finish } = suite("test-claims");
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 
-const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
+const { checkClaims, claimKindsFor, englishEndsTurn, englishKeepsTurn, englishOwnTurn, namedSpeakers, parseReaderReply, quoteAsks, readerSystem, renderReaderInput, withoutAsides, withoutSentences } = await import(
   "../src/lib/dm/claims-logic.ts"
 );
 const { askedThisTurn, leveledSpellNames, readClaims, ruledFor } = await import("../src/lib/dm/claims.ts");
@@ -118,6 +118,23 @@ await test("English words that name the end only to keep the turn or ask about i
   for (const said of ["I Dash.", "I attack the goblin.", "Then I end my turn.", "Don't end it yet.\n\nOkay, I end my turn."]) {
     assert.equal(englishKeepsTurn(said), false, said);
   }
+});
+
+// Audit 2026-12-06, C11: the name stood between two \b, which is no edge
+// beside a letter outside ASCII, so "It's Émile's turn" handed Émile's turn
+// on; and "goes first" was not "go first".
+await test("Words that tell the acting character the turn is theirs hand nothing on whatever letters the name opens or ends on, and \"goes first\" is read as \"go first\" is (issues 1099 and 1101).", () => {
+  for (const name of ["Jason", "Zoë", "Émile", "Åsa", "Örjan", "Íñigo", "Björn", "Ibáñez", "O'Brien", "Ægir"]) {
+    for (const quote of [`It's ${name}'s turn now.`, `${name} is up.`, `${name}, you're up.`, `${name} goes first.`, `${name} acts first.`, `${name}’s turn. What do you do?`]) {
+      assert.equal(englishOwnTurn(quote, name), true, quote);
+    }
+    for (const quote of [`That ends ${name}'s turn.`, `${name}'s turn is done.`, "It is now Bram's turn.", "The goblins act next.", `${name}son goes first.`, `Mc${name} is up.`]) {
+      assert.equal(englishOwnTurn(quote, name), false, quote);
+    }
+  }
+  assert.equal(englishOwnTurn("You go first.", "Émile"), true);
+  assert.equal(englishOwnTurn("It’s O’Brien’s turn now.", "O'Brien"), true, "the name set with the other apostrophe");
+  assert.equal(englishOwnTurn("It is your turn.", ""), true, "with no name to read");
 });
 
 await test("A turn handed on in a question ends nothing, at a table in any language; a statement beside a question still hands it on (issue 761).", () => {
@@ -232,8 +249,36 @@ await test("In a fight a hit on one of the party is kept under their creature ke
   const fight = { ...context(text, ALL), partyKeys: new Map([[mira.id, "mira"], ["mira", "mira"]]) };
   assert.deepEqual(checkClaims([{ kind: "hit", target: mira.id, quote: "The guard's blade bites into you" }], fight), [{ kind: "hit", target: "mira", quote: "The guard's blade bites into you" }]);
   assert.deepEqual(checkClaims([{ kind: "miss", target: "mira", quote: "The guard's blade bites into you" }], fight), [{ kind: "miss", target: "mira", quote: "The guard's blade bites into you" }]);
-  assert.deepEqual(checkClaims([{ kind: "downed", target: mira.id, quote: "Mira staggers" }], fight), [], "a drop is still a creature's alone");
+  // A drop or a death told of one of the party is kept the same way (audit of
+  // 2026-12-06, A12; this line held it to be a creature's alone, and the claim
+  // on a hero was thrown away unruled).
+  for (const kind of ["downed", "dies"]) {
+    assert.deepEqual(checkClaims([{ kind, target: mira.id, quote: "Mira staggers" }], fight), [{ kind, target: "mira", quote: "Mira staggers" }]);
+    assert.deepEqual(checkClaims([{ kind, target: "mira", quote: "Mira staggers" }], fight), [{ kind, target: "mira", quote: "Mira staggers" }]);
+    assert.deepEqual(checkClaims([{ kind, target: mira.id, quote: "Mira staggers" }], context(text, ALL)), [], "no fight, no party targets");
+  }
   assert.deepEqual(checkClaims([{ kind: "hit", target: mira.id, quote: "The guard's blade bites into you" }], context(text, ALL)), [], "no fight, no party targets");
+});
+
+await test("A party character told as down or dead in a fight is ruled against the sheet's hit points: up at 30 of 30 is a contradiction, at 0 or unconscious is not.", async () => {
+  const { ruleClaims } = await import("../src/lib/dm/engine-boundary.ts");
+  const quote = "she crumples to the moss, unconscious";
+  const ruled = (member, kind = "downed") =>
+    ruleClaims([{ kind, target: "mira", quote }], guardOutcomes([], { enemies: [{ id: "g1", name: "Goblin", hp: 7, maxHp: 7, status: "active" }], party: [{ id: mira.id, name: "Mira", ...member }] }, "english"));
+  assert.deepEqual(ruled({ hp: 30 }), [{ kind: "death", detail: "Mira is still up at 30 HP, but the narration drops them", clause: quote }]);
+  assert.deepEqual(ruled({ hp: 30 }, "dies"), [{ kind: "death", detail: "Mira is alive at 30 HP, but the narration kills them", clause: quote }]);
+  assert.deepEqual(ruled({ hp: 0 }), [], "down means 0 hit points");
+  assert.deepEqual(ruled({ hp: 12, out: true }), [], "put to sleep, she is out with hit points left");
+  assert.deepEqual(ruled({}), [], "no hit points known, nothing to rule against");
+  // The live state carries them: the sheet as it stands, in a running fight.
+  const { liveStateFor } = await import("../src/lib/dm/claims.ts");
+  const table = await openWorld({ gameSettings: { ttsEnabled: false } });
+  const hero = table.addHero({ name: "Mira", class: "wizard", level: 5, maxHp: 30 });
+  await table.beginFight([{ monster: "goblin", count: 1 }]);
+  assert.deepEqual(liveStateFor(table.campaignId).party, [{ id: hero.id, name: "Mira", hp: 30, out: false }]);
+  table.patch(hero.id, { currentHp: 0 });
+  assert.equal(liveStateFor(table.campaignId).party[0].hp, 0);
+  table.close();
 });
 
 await test("Every narration read is told who \"you\" is, with bonds asked or not.", () => {

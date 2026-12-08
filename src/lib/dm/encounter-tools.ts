@@ -118,8 +118,7 @@ import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
-import { characterCallUnasked, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
-import { englishEndsTurn } from "@/lib/dm/claims-logic";
+import { characterCallUnasked, playerEndsTurnInWords, sentMeanwhile } from "@/lib/dm/player-word";
 import {
   applyExtraEncounterCall,
   EXTRA_ENCOUNTER_TOOL_NAMES,
@@ -1337,9 +1336,8 @@ function handleEndTurn(
   }
   // The AI's own end_turn takes nothing the turn still owes its player: the
   // swings of Extra Attack the Attack action paid for, and the bonus swing it
-  // earned. pc_attack's endTurn and a narration that hands the turn on were
-  // already held to this (endTurnAfterAttack, narration-guard.ts); the plain
-  // call was not, so a two-weapon fighter's scimitar card was answered with
+  // earned. pc_attack's endTurn is also held to this (endTurnAfterAttack);
+  // the plain call formerly was not, so a two-weapon fighter's card was answered with
   // end_turn, the enemy went, and the Second Wind and off-hand swing they
   // were about to play came back as "the fight moved on" (issue 1104). Their
   // player ends it: the End Turn button, or their own words. A character the
@@ -1355,13 +1353,19 @@ function handleEndTurn(
       };
     }
     const owed = turnStillOwes(campaign.id, sheet.id);
-    const endsInWords = campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, sheet.id));
+    const endsInWords = playerEndsTurnInWords(campaign, sheet);
     if (!endsInWords && (owed.swings > 0 || owed.bonusSwing)) {
       const left = owed.swings;
       const what = left > 0 ? `${left === 1 ? "1 attack" : `${left} attacks`} of this turn's Attack action to make` : `${owed.bonusSwing} to make, earned with this turn's Attack action`;
       return {
         error: `${sheet.name} still has ${what}, and their player has not ended the turn, so it stays open and nothing was changed. Narrate what has resolved, ask what else ${sheet.name} does, and stop: their player makes it or ends the turn.`,
         retry: true,
+      };
+    }
+    if (!endsInWords && !turnStuck(campaign)) {
+      return {
+        error: `${sheet.name}'s player has not ended the turn. Keep it open, narrate what resolved, and stop.`,
+        refused: "rules",
       };
     }
   }
@@ -1469,6 +1473,10 @@ function endTurnAfterAttack(
   // open rolls carry the ask. Dropped here, "and end the turn" was lost on
   // real dice while the server's dice ended it.
   if (characterId && result[PC_ATTACK_PARKED]) {
+    const sheet = sheetsById.get(characterId);
+    if (turn.actor === "ai" && sheet && !aiPlaysSheet(campaign, sheet) && !playerEndsTurnInWords(campaign, sheet)) {
+      return result;
+    }
     for (const open of listPendingForTurn(turn.id)) {
       if (open.status === "pending" && open.attack && open.characterId === characterId) {
         setPendingAttack(open.id, { ...open.attack, endTurn: true });
@@ -1499,7 +1507,8 @@ function endTurnAfterAttack(
   // open, and end_turn ends it if they give the swings up.
   const owed = turn.actor === "ai" ? turnStillOwes(campaign.id, characterId) : { swings: 0, bonusSwing: null };
   const left = owed.swings;
-  const endsInWords = campaign.gameSettings.tableLanguage === "english" && englishEndsTurn(wordsThisTurn(campaign.id, characterId));
+  const ender = sheetsById.get(characterId);
+  const endsInWords = ender ? playerEndsTurnInWords(campaign, ender) : false;
   if (left > 0 && !endsInWords) {
     return {
       ...result,
@@ -1530,10 +1539,10 @@ function partsToSendAgain(result: ToolResult): number[] {
   });
 }
 
-// Ends a player's turn the narration already handed on (src/lib/dm/turn.ts):
+// Ends a turn its player ended in their own words (src/lib/dm/turn.ts):
 // the pointer moves after the narration, as for a turn end_turn resolved,
 // and the backstop plays the enemies it passes (advanceAfterTurn).
-export function resolveTurnFromNarration(turn: DmTurn, sheetId: string) {
+export function resolveTurnFromPlayerWords(turn: DmTurn, sheetId: string) {
   markTurnResolved(turn, sheetId);
 }
 

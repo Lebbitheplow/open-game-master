@@ -125,11 +125,39 @@ export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>
   // And whether a map is on the party's Atlas is shown only by its own
   // reviewed step (src/lib/db/party-atlas.ts); a save may still hide one.
   doc = keepPartyFields(before, doc);
+  moveFiledLore(campaignId, before, doc);
   saveWorldDoc(campaignId, doc);
   return { doc, conflicts, before };
 }
 
+// A lore type given another lore category (the Types view) takes the lore
+// entries filed under it along, so the row the DM reads and the wiki agree
+// on the category (issue 1267). Without this the entries kept the old
+// category in the DM's lore, and the wiki, which follows the row's
+// category, filed them under another type.
+function moveFiledLore(campaignId: string, before: WorldDoc, doc: WorldDoc) {
+  const moved = new Map<string, WorldType>();
+  for (const type of doc.types) {
+    const was = before.types.find((entry) => entry.id === type.id);
+    if (type.shelf === "lore" && was?.shelf === "lore" && was.loreCategory !== type.loreCategory) moved.set(type.id, type);
+  }
+  if (!moved.size) return;
+  for (const lore of listLoreEntries(campaignId)) {
+    const filed = typeFor(before, "lore", doc.entries[refOf("lore", lore.id)]?.typeId ?? "", lore.category);
+    const type = moved.get(filed.id);
+    if (type) updateLoreEntry(lore.id, { category: type.loreCategory });
+  }
+}
+
 // ---- the records, as entries ----
+
+// A lore entry's overlay with the type it files under for its row's
+// category (typeFor, issue 1267), so every reader of an entity, the wiki's
+// filter, the DM's world block, search and the WorldForge file alike, names
+// the same type without being handed the category.
+function filedEntry(doc: Pick<WorldDoc, "types">, entry: Entry, category: WorldLoreCategory): Entry {
+  return { ...entry, typeId: typeFor(doc, "lore", entry.typeId, category).id };
+}
 
 export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(campaignId)): WorldEntity[] {
   const entry = (ref: string) => doc.entries[ref] ?? readEntry({});
@@ -169,7 +197,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   }
   for (const lore of listLoreEntries(campaignId)) {
     const ref = refOf("lore", lore.id);
-    const own = entry(ref);
+    const own = filedEntry(doc, entry(ref), lore.category);
     out.push({
       ref, shelf: "lore", id: lore.id, name: lore.title, tagline: "", text: lore.body, aliases: own.aliases, tags: lore.tags, portrait: lore.imagePath, entry: own, createdAt: lore.createdAt,
       table: { category: lore.category, visibility: lore.visibility, pinned: lore.pinned },
@@ -214,7 +242,7 @@ function keptEntity(campaignId: string, doc: WorldDoc, ref: string): KeptEntity 
     return faction?.campaignId === campaignId ? { shelf: "faction", name: faction.name, tagline: faction.blurb, text: "", aliases: entry.aliases, tags: faction.tags, entry } : undefined;
   }
   const lore = parsed ? getLoreEntry(parsed.id) : null;
-  return lore?.campaignId === campaignId ? { shelf: "lore", name: lore.title, tagline: "", text: lore.body, aliases: entry.aliases, tags: lore.tags, entry } : undefined;
+  return lore?.campaignId === campaignId ? { shelf: "lore", name: lore.title, tagline: "", text: lore.body, aliases: entry.aliases, tags: lore.tags, entry: filedEntry(doc, entry, lore.category) } : undefined;
 }
 
 // The document with whatever points at a deleted record dropped, and the
@@ -365,7 +393,10 @@ export function nextEntry(doc: WorldDoc, ref: string, patch: EntityPatch): Entry
   const portrait = patch.portrait === undefined ? undefined : isUploadedImagePath(patch.portrait) ? patch.portrait : "";
   return readEntry({
     ...before,
-    typeId: type.id,
+    // A lore entry with no type of its own keeps none: it files under its
+    // row's category (typeFor). Saving the plainest type here pinned every
+    // lore entry edited in the wiki to Other, whatever its category became.
+    typeId: shelf !== "lore" ? type.id : typeId && doc.types.some((entry) => entry.id === typeId && entry.shelf === "lore") ? typeId : "",
     folderId: doc.folders.some((folder) => folder.id === folderId) ? folderId : "",
     canon: patch.canon ?? before.canon,
     article: patch.article ?? before.article,

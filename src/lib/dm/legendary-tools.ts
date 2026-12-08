@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { dominionHalves } from "@/lib/dm/genre-cc-a-dark-fantasy-more";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { type Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, orderEntryId, saveEncounter, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { regainBlockedBy } from "@/lib/dm/vitals-logic";
@@ -45,6 +45,7 @@ import { lairHolderRefusal } from "@/lib/dm/lair-logic";
 import { badArguments, toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { dieParts, dieSaid, foeTarget } from "@/lib/roll-parts";
 
 export { legendaryLairLines } from "@/lib/dm/legendary-logic";
 
@@ -182,7 +183,7 @@ export function refillLegendaryForTurn(encounter: Encounter, enemy: EncounterEne
     ...(enemy.stats.specials ?? []),
     ...(enemy.stats.traits ?? []).map(abilityFromLine).filter((entry): entry is MonsterAbility => entry !== null),
   ];
-  const rolled = rollRecharges(enemy.displayName, abilities, ledger, () => dmRoll(encounter.campaignId, null, "custom", `${enemy.displayName}: recharge`, "1d6").total);
+  const rolled = rollRecharges(enemy.displayName, abilities, ledger, () => wordedDmRoll(encounter.campaignId, null, "custom", dieParts(dieSaid("recharge"), foeTarget(enemy)), "1d6").total);
   encounter.legendary.abilities = { ...(encounter.legendary.abilities ?? {}), [enemy.id]: rolled.ledger ?? {} };
   return [...lines, ...rolled.lines];
 }

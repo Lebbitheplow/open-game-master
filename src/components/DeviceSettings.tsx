@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { readStored, writeStored } from "@/lib/safe-storage";
 import { DiceSourcesPanel } from "@/app/campaigns/[campaignId]/DiceSourcesDialog";
 import {
   PTT_KEY,
@@ -15,6 +16,7 @@ import {
 } from "@/app/campaigns/[campaignId]/useVoicePrefs";
 import {
   MIC_GAIN_MAX,
+  openMic,
   registerOutput,
   releaseOutput,
   supportsOutputSelection,
@@ -160,9 +162,9 @@ function useMicMeter(deviceId: string, gain: number) {
     stopRef.current?.();
     stopRef.current = null;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: deviceId ? { deviceId: { ideal: deviceId } } : true,
-      });
+      // Opened as dictation and the call open it, so the bar shows the
+      // microphone they would use.
+      const { stream } = await openMic(deviceId);
       const context = new AudioContext();
       const analyser = context.createAnalyser();
       analyser.fftSize = 512;
@@ -249,7 +251,7 @@ function useAudioFlag(field: AudioPrefField, fallback: boolean): boolean {
       };
     },
     () => {
-      const stored = window.localStorage.getItem(key);
+      const stored = readStored(key);
       return stored === null ? fallback : stored === "1";
     },
     () => fallback,
@@ -270,7 +272,7 @@ function useAudioLevel(field: AudioPrefField, fallback: number): number {
     () => {
       // A saved zero is a level, not an absence (the same reading PR 219
       // gave the narration hook); only nothing stored, or junk, falls back.
-      const stored = window.localStorage.getItem(key);
+      const stored = readStored(key);
       if (stored === null) {
         return fallback;
       }
@@ -505,7 +507,7 @@ function DiceSection() {
   const t = useT();
   const dice3d = useSyncExternalStore(
     subscribeDice3d,
-    () => window.localStorage.getItem(DICE3D_KEY) !== "off",
+    () => readStored(DICE3D_KEY) !== "off",
     () => true,
   );
   const shake = useShakeToRoll();
@@ -519,7 +521,7 @@ function DiceSection() {
           label={t("Roll 3D dice on the table")}
           on={dice3d}
           onChange={(on) => {
-            window.localStorage.setItem(DICE3D_KEY, on ? "on" : "off");
+            writeStored(DICE3D_KEY, on ? "on" : "off");
             window.dispatchEvent(new Event(DICE3D_EVENT));
           }}
         />

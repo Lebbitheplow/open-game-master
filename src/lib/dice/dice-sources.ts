@@ -12,6 +12,7 @@
 // browser-invented number would be the player's to predict.
 
 import { useCallback, useSyncExternalStore } from "react";
+import { readStored } from "@/lib/safe-storage";
 
 // The die shapes a dice expression can contain. d4..d20 can be fulfilled by a
 // Pixels die; d100 has no single physical Pixel, so it is manual-or-digital.
@@ -78,8 +79,7 @@ export function parseStored(raw: string): DiceSourceMap {
 }
 
 function getSnapshot(): DiceSourceMap {
-  const raw =
-    (typeof window !== "undefined" && window.localStorage.getItem(STORAGE_KEY)) || "";
+  const raw = readStored(STORAGE_KEY) || "";
   if (raw !== cachedRaw) {
     cachedRaw = raw;
     cachedMap = parseStored(raw);

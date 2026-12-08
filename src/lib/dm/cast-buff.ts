@@ -39,6 +39,7 @@ import { neutralizeOnePoison, neutralizesPoison } from "@/lib/dm/poison-neutrali
 import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
 import { castShares } from "@/lib/srd/spell-mechanics";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { castElsewhere } from "@/lib/dm/sheet-name-logic";
 import { castCure } from "@/lib/dm/cure-spell";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { handleDispelMagic } from "@/lib/dm/dispel";
@@ -149,6 +150,11 @@ export function handleCastBuff(
   // fighter's Darkness) needs none either: cast-rules.ts judges its use.
   const grantedSpell = grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)));
   if (!castsSpells(sheet) && !grantedSpell && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
+    // Second Wind sent here is the fighter's own feature (sheet-name-logic.ts).
+    const elsewhere = castElsewhere(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign))?.name ?? null);
+    if (elsewhere) {
+      return elsewhere;
+    }
     const refusal: ToolError = { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
     // A companion's offer answered with a yes is theirs to cast (issue 1214).
     return heldByCompanion(campaign, turn.id, sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)), refusal) ?? refusal;
@@ -160,11 +166,37 @@ export function handleCastBuff(
   if (commanding && commandsUndead(commanding, args.variant)) {
     return commandUndead(campaign, sheet, commanding, findSpellByName(args.spell, spellAuthorsFor(campaign))?.name ?? args.spell);
   }
-  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff" }, sheets, sheetsById);
+  const authors = spellAuthorsFor(campaign);
+  const spellFacts = spellFactsFor(args.spell, authors);
+  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
+  // Asked as a ritual only of a spell that has the tag: a stray `ritual` on
+  // Mage Armor stays the slot cast it always was.
+  const asRitual = args.ritual === true && spellFacts?.ritual === true;
+  // A local narrator sends a utility spell (Detect Magic, Identify, Disguise
+  // Self) here as a buff on the caster (PR 1245). The server holds no effect
+  // of it to lay, so the call is the plain cast use_spell_slot makes, and it
+  // is made there: the one guard asks the consent, the list, the ritual
+  // rules, the time and concentration, and a refusal comes back as its own.
+  // Told to send it again, a small model narrated the spell with nothing cast.
+  // A self-range spell aimed at somebody else is a mistake in the call, and
+  // stays one.
+  const aimedPastSelf = spellFacts?.range.kind === "self" && (args.targetCharacterIds ?? []).some((ref) => resolveSheetRef(ref, sheets, sheetsById)?.id !== sheet.id);
+  if (
+    spellFacts && !resolvedMech && !spellFacts.castThrough && !summonSpellFor(spellFacts.runsAs ?? spellFacts.name) &&
+    !isFindFamiliar(spellFacts.runsAs ?? spellFacts.name) &&
+    args.targetEnemyId === undefined && args.variant === undefined && args.endSpell === undefined &&
+    args.count === undefined && args.mix === undefined && args.kind === undefined &&
+    !aimedPastSelf
+  ) {
+    // `ritual` goes as it was sent: the guard says so of a spell without the tag.
+    return applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify({
+      characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
+    }), sheets, sheetsById).result;
+  }
+  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff", ...(asRitual ? { ritual: true } : {}) }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
-  const authors = spellAuthorsFor(campaign);
   // The published spell a table's workshop copy runs as, for every rule
   // keyed by a spell's name: a renamed Conjure Animals still calls its
   // beasts, a renamed Polymorph still turns its target. The copy is cast
@@ -187,10 +219,13 @@ export function handleCastBuff(
       applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
   }
-  const resolvedMech = spellMechanicsFor({ spell: args.spell, userIds: authors });
   if (!resolvedMech) {
+    // Past the guard above the caster holds it: a spell of this name the
+    // server has no facts of is a table's own, cast with use_spell_slot.
     return {
-      error: `The server does not know "${args.spell}", so it cannot apply its effect. Spend the slot with use_spell_slot and narrate it; a human GM can set a story condition from the console.`,
+      error: spellFacts
+        ? `${spellFacts.name} has no effect cast_buff applies${aimedPastSelf ? `, and its range is self: ${sheet.name} casts it on themselves only` : ""}. Nothing was cast or spent. Cast it with use_spell_slot${asRitual ? " (ritual: true)" : ""} and narrate it only once that succeeds.`
+        : `The server does not know "${args.spell}", so it cannot apply its effect. Nothing was cast or spent. Cast it with use_spell_slot and narrate it only once that succeeds; a human GM can set a story condition from the console.`,
       retry: true,
     };
   }
@@ -414,6 +449,9 @@ export function handleCastBuff(
       spell: args.spell,
       ...(args.level ? { level: args.level } : {}),
       via: "buff",
+      // Water Breathing or Water Walk asked as a ritual: ten minutes longer
+      // and no slot (SRD 5.1). The flag was dropped here and a slot paid.
+      ...(asRitual ? { ritual: true } : {}),
       ...(granted?.freeLimit && !withinFreeLimit(granted.freeLimit, sheet.id, targetSheets, targetRows.length, polymorphForm, condition) ? { freeFits: false } : {}),
       reason: (args.reason ?? "").slice(0, 200),
       ...placementArgs(args),
@@ -599,6 +637,8 @@ export function handleCastBuff(
     ...(cast.slot ? { slot: cast.slot } : {}),
     ...(cast.droppedConcentration ? { droppedConcentration: cast.droppedConcentration } : {}),
     ...(cast.metamagic ? { metamagic: cast.metamagic } : {}),
+    // The receipt of a ritual the table reads under the passage (ritual-outcome.ts).
+    ...(cast.ritualOutcome ? { ritualOutcome: cast.ritualOutcome } : {}),
     ...(summary ? { effect: summary } : {}),
     ...(resolvedMech.mech.note ? { spellNote: resolvedMech.mech.note } : {}),
     ...(resolvedMech.concentration ? { concentration: `${sheet.name} is concentrating on ${resolvedMech.name}.` } : {}),

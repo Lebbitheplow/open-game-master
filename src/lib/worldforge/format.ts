@@ -6,6 +6,7 @@ import {
   readDoc,
   readEntry,
   refOf,
+  typeFor,
   type Entry,
   type LoreCategory,
   type Shelf,
@@ -368,7 +369,9 @@ export function writeWorldForge(input: {
     const record = input.records.find((entry) => entry.ref === ref);
     return record?.entry.wfId || `odm_${ref.replace(/[^\w]+/g, "_")}`;
   };
-  const typeName = (record: ExportRecord) => doc.types.find((type) => type.id === record.entry.typeId && type.shelf === record.shelf)?.name ?? doc.types.find((type) => type.shelf === record.shelf)?.name ?? "Other";
+  // An entry with no type of its own is named as the wiki names it: an
+  // untyped lore entry went out as the first lore type, Artifact (WF-08).
+  const typeName = (record: ExportRecord) => typeFor(doc, record.shelf, record.entry.typeId).name;
   const entityImages: Record<string, string> = {};
   for (const record of input.records) if (record.portrait) entityImages[idOf(record.ref)] = record.portrait;
   const storyId = "st_odm_board";

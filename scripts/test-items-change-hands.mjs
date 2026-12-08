@@ -114,6 +114,30 @@ await test("A claim is recorded by a call of the turn that moved that thing that
   assert.equal(logic.unrecordedItems([given, claim({ quote: "the ration is hers" })], []).length, 1);
 });
 
+// Audit of 2026-12-06, A8: a turn that called take_rest, travel, pass_time or
+// downtime counted every hand-off as recorded, so a letter given, a ring
+// gained and a potion drunk in the same telling were never asked about.
+await test("A rest, the road, hours passing and downtime answer only food or drink used; downtime also answers what it finished.", () => {
+  const letter = claim({ item: "Sealed letter", said: true, quote: "The captain takes the sealed letter" });
+  const ring = claim({ change: "gains", item: "silver signet ring", carried: undefined, quote: "presses a silver signet ring into your palm" });
+  const potion = claim({ change: "uses", item: "Potion of Healing", said: true, quote: "Jason drains the potion" });
+  const coin = claim({ item: "5 gp", copper: 500, carried: undefined, said: true, quote: "counts five gold into her hand" });
+  const ration = claim({ change: "uses", quote: "Jason eats by the fire" });
+  const water = claim({ change: "uses", item: "Waterskin", quote: "Jason drinks deep" });
+  const told = [letter, ring, potion, coin, ration, water];
+  for (const name of ["take_rest", "travel", "pass_time"]) {
+    assert.deepEqual(logic.unrecordedItems(told, [ok(name, {})]), [letter, ring, potion, coin], name);
+  }
+  assert.deepEqual(logic.unrecordedItems(told, [ok("downtime", {})]), [letter, potion, coin], "downtime hands over what it finished");
+  // A ration given away at a rest is a hand-off, not the night's meal.
+  assert.deepEqual(logic.unrecordedItems([claim({})], [ok("take_rest", {})]), [claim({})]);
+  // The sheet's own line says what is food, where its name does not: a caller with the sheets says so.
+  const stew = claim({ change: "uses", item: "Ragoût de voyage" });
+  assert.deepEqual(logic.unrecordedItems([stew], [ok("take_rest", {})]), [stew]);
+  assert.deepEqual(logic.unrecordedItems([stew], [ok("take_rest", {})], () => true), []);
+  assert.deepEqual(logic.unrecordedItems(told, [{ name: "travel", args: {}, result: { error: "x", retry: true } }]), told, "a refused call eats nothing");
+});
+
 await test("A gain is recorded by a grant under any name, one grant a gain, and money by coin moved the same way.", () => {
   const ledger = claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" });
   const key = claim({ change: "gains", item: "iron key", carried: undefined, quote: "and an iron key" });
@@ -163,6 +187,26 @@ await test("The engine carries out only what the player's own words declared: a 
   assert.equal(logic.engineItemCall(paid, { ...input, said: "I pay the ferryman." }), null, "no amount of theirs");
   assert.equal(logic.engineItemCall({ ...paid, change: "loses" }, { ...input, said: "I walk on." }), null, "coin the world takes is the narrator's");
   assert.equal(logic.engineItemCall(paid, { ...input, said: "I pay the ferryman 5 gold.", purse: 300 }), null, "more than the purse holds");
+});
+
+await test("Words that name a carried thing only to ask about it, or to keep it, declare nothing (audit 2026-12-06, B2).", () => {
+  const input = { said: "", language: "english", others: [{ id: "b", name: "Bram" }], receiverId: null, purse: 1200 };
+  const potion = claim({ change: "uses", item: "Potion of Healing" });
+  const dagger = claim({ item: "Dagger" });
+  // A question, as typed and as the Say box sends it, at any table.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "What does this healing potion do?" }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: '"Tamsin, would you want my dagger?"' }), null);
+  assert.equal(logic.engineItemCall(claim({}), { ...input, said: "Does she want one of my rations?" }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, language: "german", said: "„Tamsin, willst du meinen Dagger?“" }), null);
+  // Turned down, in English.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I don't want to drink my healing potion yet." }), null);
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: "I won't give her my dagger. I keep walking." }), null);
+  // Declared: the words still settle it, and so does the reader's reading of a question.
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I drink my healing potion." })?.name, "use_item");
+  assert.equal(logic.engineItemCall(claim({}), { ...input, said: "I hand her a ration." })?.name, "remove_item");
+  assert.equal(logic.engineItemCall(dagger, { ...input, said: "Do you want it?\nI hand her my dagger." })?.name, "remove_item", "a later line gives it");
+  assert.equal(logic.engineItemCall(potion, { ...input, said: "I can't wait any longer, so I drink my healing potion." })?.name, "use_item");
+  assert.equal(logic.engineItemCall({ ...dagger, said: true }, { ...input, said: "Want my dagger? Here." })?.name, "remove_item", "the reader read them giving it");
 });
 
 await test("The narrator is told what moved, which tool makes each real, and that it may answer nothing changed hands.", () => {
@@ -314,6 +358,17 @@ await test("Coin a player counts out and the story takes is paid from the purse;
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)));
 });
 
+await test("A thing a player only asked about stays in the pack: the narrator is sent back for it, and the engine uses nothing up (audit 2026-12-06, B2).", async () => {
+  fresh();
+  const offered = `Mira takes the ration from your open hand and tucks it away beneath her furs.${LONG}`;
+  const claimed = { ...given("Mira takes the ration from your open hand"), said: false };
+  model.script([reply({ text: offered }), reply({ text: `Mira looks at the ration and shakes her head.${LONG}` })]);
+  model.items([[claimed], []]);
+  await model.turn(world, '"Mira, would you want one of my rations?"', jason.id, jason.userId);
+  assert.equal(pack("Rations (1 day)"), 10, "a ration left the pack on a question");
+  assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)), "the narrator was not asked whether it changed hands");
+});
+
 await test("With the table's outcome check off nothing is read, and nothing moves.", async () => {
   fresh();
   const off = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: false } });
@@ -348,6 +403,54 @@ await test("In a fight the exchange is read only when a player's own words name 
   model.script([reply({ text: `Jason pulls the cork with his teeth and drains the vial in one swallow, warmth spreading through his chest.${LONG}` })]);
   model.items([[drunk], [drunk]]);
   await model.turn(world, "I drink one of my Potions of Healing.", jason.id, jason.userId);
+  assert.ok(model.itemRequests.length >= 1, "the exchange was read");
+  assert.equal(pack("Potion of Healing"), 1, "one potion drunk");
+  assert.ok(world.sheet(jason.id).currentHp > 12, `healed (${world.sheet(jason.id).currentHp})`);
+  await kit.endFight();
+});
+
+// Audit of 2026-12-06, A9: in a fight the read ran only when the player's
+// words held every stem of the line's name, so "I drink my potion" beside a
+// Potion of Healing was never read, and the potion told as drunk stayed in
+// the pack.
+await test("In a fight a potion, a scroll or food is read on the head word of its name alone, and in the table's own name for it; a weapon or a rope still needs its whole name.", async () => {
+  for (const said of ["I drink my potion.", "I quaff the potion and keep fighting.", "I drink a health potion.", "I drink my healing potion."]) {
+    assert.equal(logic.wordsNameHead(said, "Potion of Healing", "english"), true, said);
+  }
+  assert.equal(logic.wordsNameHead("I read the scroll at the ogre.", "Spell Scroll (Identify)", "english"), true);
+  assert.equal(logic.wordsNameHead("I cast a spell at the ogre.", "Spell Scroll (Identify)", "english"), false, "the kind is the head word, not the word before it");
+  assert.equal(logic.wordsNameHead("I wolf down a ration.", "Rations (1 day)", "english"), true);
+  assert.equal(logic.wordsNameHead("Je bois ma potion.", "Potion de guérison", "french"), true);
+  assert.equal(logic.wordsNameHead("I heal myself.", "Potion of Healing", "english"), false);
+  assert.equal(logic.isUsedUp({ name: "Potion of Healing" }) && logic.isUsedUp({ name: "Spell Scroll" }) && logic.isUsedUp({ name: "Rations (1 day)" }), true);
+  assert.equal(logic.isUsedUp({ name: "Rope, hempen (50 feet)" }) || logic.isUsedUp({ name: "Longsword" }), false);
+
+  fresh();
+  await import("../src/lib/i18n/fr-catalog.ts");
+  const { itemsReadable } = await import("../src/lib/dm/item-claims.ts");
+  world.patch(jason.id, { currentHp: 12, equipment: [...world.sheet(jason.id).equipment, { name: "Potion of Healing", qty: 2 }, { name: "Rope, hempen (50 feet)", qty: 1 }] });
+  const kit = await combatKit(world);
+  await kit.fight(1);
+  const [goblin] = world.enemies();
+  kit.setEnemy(goblin.id, { maxHp: 200, currentHp: 200 });
+  kit.place(jason.id, 2, 2);
+  kit.place(goblin.id, 6, 2);
+  kit.giveTurn(jason.id);
+  const opens = (text, tableLanguage = "english") => {
+    const campaign = world.campaign();
+    return itemsReadable({ ...campaign, gameSettings: { ...campaign.gameSettings, tableLanguage } }, [world.sheet(jason.id)], [{ characterId: jason.id, name: "Jason", text }]);
+  };
+  assert.equal(opens("I grab the rope and hold on."), false, "a rope is no consumable: its whole name, as before");
+  assert.equal(opens("I swing my sword at it."), false);
+  assert.equal(opens("I drink my potion."), true);
+  assert.equal(opens("Je bois ma potion de guérison.", "french"), true, "the catalog's own name for the line");
+  assert.equal(opens("Je bois ma potion.", "french"), true);
+  assert.equal(opens("J'attaque le gobelin.", "french"), false);
+  // The whole turn: read, and drunk through use_item.
+  const drunk = { kind: "item", who: jason.id, change: "uses", item: "Potion of Healing", said: true, quote: "tips the red draught back" };
+  model.script([reply({ text: `Jason thumbs the stopper loose and tips the red draught back, and the cut along his ribs knits shut as the goblin circles.${LONG}` })]);
+  model.items([[drunk], [drunk]]);
+  await model.turn(world, "I drink my potion.", jason.id, jason.userId);
   assert.ok(model.itemRequests.length >= 1, "the exchange was read");
   assert.equal(pack("Potion of Healing"), 1, "one potion drunk");
   assert.ok(world.sheet(jason.id).currentHp > 12, `healed (${world.sheet(jason.id).currentHp})`);

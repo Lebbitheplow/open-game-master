@@ -3,8 +3,11 @@
 import { Check, Copy, KeyRound, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { UserAvatar, ui } from "@/lib/ui";
+import { copyText } from "@/lib/clipboard";
 import { KebabMenu } from "@/components/KebabMenu";
 import { PageSkeleton } from "@/components/PageSkeleton";
+import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
+import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -41,11 +44,19 @@ export function AdminUsersPanel({ meId }: { meId: string }) {
   );
   const [copied, setCopied] = useState(false);
 
+  // A read that fails is said, with a way to ask again (audit F9): the
+  // panel drew its skeleton for good, and a failed refresh after an action
+  // took the rows away with it.
+  const { loadError, settle } = useLoadStatus();
+
   const refresh = useCallback(() => {
-    fetch("/api/admin/users")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => setUsers(data?.users ?? null));
-  }, []);
+    void readLoad<{ users?: AdminUser[] }>(t, fetch("/api/admin/users"), t("Users")).then((outcome) => {
+      settle(outcome);
+      if (outcome.payload?.users) {
+        setUsers(outcome.payload.users);
+      }
+    });
+  }, [settle, t]);
 
   useEffect(() => {
     refresh();
@@ -154,7 +165,7 @@ export function AdminUsersPanel({ meId }: { meId: string }) {
   }
 
   if (!users) {
-    return <PageSkeleton kind="flat" className="px-0 py-2" />;
+    return loadError ? <LoadFailed error={loadError} onRetry={refresh} /> : <PageSkeleton kind="flat" className="px-0 py-2" />;
   }
 
   return (
@@ -173,8 +184,9 @@ export function AdminUsersPanel({ meId }: { meId: string }) {
               type="button"
               className={ui.btnSmall}
               onClick={() => {
-                navigator.clipboard.writeText(tempPassword.password);
-                setCopied(true);
+                // The password is shown once: a tick over an empty
+                // clipboard would lose it when the admin dismisses this.
+                void copyText(tempPassword.password).then(setCopied);
               }}
             >
               {copied ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />} {copied ? t("Copied") : t("Copy")}
@@ -187,6 +199,8 @@ export function AdminUsersPanel({ meId }: { meId: string }) {
       ) : null}
 
       {error ? <p role="alert" className="motion-shake text-sm text-red-400">{error}</p> : null}
+      {/* A refresh that failed: the rows are the last good ones. */}
+      {loadError ? <LoadFailed error={loadError} onRetry={refresh} /> : null}
 
       <section className="panel texture-noise rounded-xl p-5">
         <SectionHead

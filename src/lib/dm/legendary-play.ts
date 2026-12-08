@@ -35,7 +35,7 @@ import { charmedBy } from "@/lib/dm/enemy-profile";
 import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import { sheetSize } from "@/lib/srd";
 import { NEGATIVE_ENERGY, regainBlockedBy } from "@/lib/dm/vitals-logic";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { blocksMove, inBounds, tileAt } from "@/lib/battlemap/types";
 import { isNamed } from "@/lib/srd/feature-names";
 import { handleMoveToken, publishBattleMapUpdate } from "@/lib/dm/map-tools";
@@ -44,6 +44,7 @@ import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCover } from "@/lib/dm/swallow";
+import { actionUsed, dieParts, dieSaid, foeTarget, ownDieParts, sheetTarget } from "@/lib/roll-parts";
 
 export type Dispatch = (name: string, args: Record<string, unknown>) => Promise<ToolResult>;
 
@@ -220,7 +221,7 @@ async function fling(
   const DIRECTIONS = [
     [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1],
   ] as const;
-  const face = dmRoll(campaign.id, turn, "custom", `${enemy.displayName}: Fling's direction`, "1d8").total;
+  const face = wordedDmRoll(campaign.id, turn, "custom", dieParts(dieSaid("direction", { from: actionUsed({ name: "Fling" }) }), foeTarget(enemy)), "1d8").total;
   const [dx, dy] = DIRECTIONS[(Math.max(1, Math.min(8, face)) - 1) % 8];
   // The thrower's own squares are where the throw starts from, not a
   // creature it strikes or a place it lands.
@@ -259,7 +260,7 @@ async function fling(
   const count = Math.floor(flownFeet / 10);
   const dice = count > 0 ? step.dice.replace(/^1d/, `${count}d`) : null;
   if (struck && dice) {
-    const amount = dmRoll(campaign.id, turn, "custom", `${nameOf(target)}: thrown into ${struck.kind === "surface" ? "a solid surface" : "a creature"}`, dice).total;
+    const amount = wordedDmRoll(campaign.id, turn, "custom", dieParts(dieSaid(struck.kind === "surface" ? "thrown_into_surface" : "thrown_into_creature"), target.kind === "sheet" ? sheetTarget(target.sheet) : foeTarget(target.enemy)), dice).total;
     const hurt = await dispatch("apply_damage", { ...onTarget(target), amount: Math.max(1, amount), type: "bludgeoning", reason: `thrown by ${enemy.displayName}` });
     out.thrownDamage = typeof hurt.error === "string" ? hurt.error : `${nameOf(target)} strikes ${struck.kind === "surface" ? "a solid surface" : "a creature"} and takes ${amount} bludgeoning damage.`;
     if (struck.kind === "creature" && step.dc) {
@@ -353,7 +354,7 @@ async function drain(campaign: Campaign, turn: DmTurn, dispatch: Dispatch, enemy
     return { error: `${option} reaches a character ${enemy.displayName} has charmed.`, retry: true };
   }
   const before = getSheetById(target.sheet.id) ?? target.sheet;
-  const amount = dmRoll(campaign.id, turn, "custom", `${enemy.displayName}: ${option}`, step.dice).total;
+  const amount = wordedDmRoll(campaign.id, turn, "custom", ownDieParts(actionUsed({ name: option }), foeTarget(enemy)), step.dice).total;
   const hurt = await dispatch("apply_damage", { characterId: before.id, amount: Math.max(1, amount), type: step.type || undefined, magical: true, reason: option });
   if (typeof hurt.error === "string") {
     return hurt;

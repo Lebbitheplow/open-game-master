@@ -266,6 +266,13 @@ await test("An enemy's attack never stops for Chronal Shift: the reaction card a
   await enemyTurn([modelCall("enemy_attack", { enemyId: goblin.id, targetCharacterId: ally.id })]);
   world.clearDice();
   await settleQueue(world.campaignId);
+  // No watch stop before the attack roll. The hit's reaction card (Chronal
+  // Shift on an ally hit) is asked once the hit has landed, as a reaction's
+  // own stop before the GM goes on (issue 1247, reaction-stop.ts): let it stand.
+  const left = stops();
+  assert.ok(left.every((stop) => publicPendingRoll(stop).watch.power === "reaction"), JSON.stringify(left.map((stop) => publicPendingRoll(stop).watch)));
+  for (const stop of left) await answer(stop.id, { pass: true });
+  await settleQueue(world.campaignId);
   assert.equal(stops().length, 0);
 });
 

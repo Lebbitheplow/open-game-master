@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 import { copyText } from "@/lib/clipboard";
 import { drawQrCode } from "@/lib/qr-code";
 import { buildShareLinks } from "@/lib/share-link";
-import { roomCodeRefused, shareSheet } from "@/lib/shell-host";
+import { inviteReach, roomCodeRefused, shareSheet } from "@/lib/shell-host";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import { useShellShare } from "@/lib/use-shell-share";
@@ -186,6 +186,11 @@ export function InviteShareDialog({
   const shareState = hosting.status?.state ?? "stopped";
   const shareUrl = hosting.status?.url ?? "";
   const codeRefused = roomCodeRefused(hosting.status, inviteCode);
+  // What this invite can reach right now (shell-host.ts): a code is shown
+  // only where typing it leads here, a link and a QR only where they do.
+  const reach = hosting.pending ? "nowhere" : inviteReach(hosting.status);
+  const showLink = reach !== "nowhere";
+  const showCode = reach === "server" || reach === "anywhere";
 
   // A host sharing their world through a tunnel plays on 127.0.0.1, an
   // address guests cannot reach. The server's publicUrl (set by the apps
@@ -273,52 +278,66 @@ export function InviteShareDialog({
         {hosting.supported && hosting.status ? (
           <ShareOnlineRow status={hosting.status} onStart={hosting.start} onStop={hosting.stop} />
         ) : null}
-        <div className="flex flex-col items-center gap-1.5">
-          <InviteQr url={open ? appUrl : ""} size="12rem" />
-          <p className="eyebrow text-[10px] text-stone-400">{t("Scan to join")}</p>
-        </div>
-        <div className="flex w-full flex-col items-center text-center">
-          <p className="eyebrow mb-1.5 text-[10px] text-amber-200/70">{t("Room code")}</p>
-          <RoomCodeSigils code={inviteCode} size="lg" />
-          {codeRefused ? (
-            <RoomCodeHeldNotice
-              onNewCode={canRegenerate ? () => void regenerate() : undefined}
-              busy={regenerating}
-              className="mt-2"
-            />
-          ) : (
-            <p className="mt-2 text-xs text-stone-400">
-              {t("While you are sharing, a friend can type this code into the app and land here.")}
-            </p>
-          )}
-          <p className="mt-1 break-all font-code text-xs text-stone-500">{joinUrl}</p>
-        </div>
-        <span className="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent motion-rule" aria-hidden="true" />
-        <div className="flex w-full flex-wrap justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => copy("link")}
-            data-copied={copied === "link" ? "" : undefined}
-            className={cn(ui.btnSmall, "lobby-copy")}
-          >
-            {copied === "link" ? <CopyTick /> : <LinkIcon className="size-4" />}
-            {copied === "link" ? t("Copied") : t("Copy link")}
-          </button>
-          <button
-            type="button"
-            onClick={() => copy("code")}
-            data-copied={copied === "code" ? "" : undefined}
-            className={cn(ui.btnSmall, "lobby-copy")}
-          >
-            {copied === "code" ? <CopyTick /> : <Copy className="size-4" />}
-            {copied === "code" ? t("Copied") : t("Copy code")}
-          </button>
-          {sheet ? (
-            <button type="button" onClick={() => void share()} className={ui.btnSmall}>
-              <Share2 className="size-4" /> {t("Share", { context: "action.share" })}
+        {showLink ? (
+          <div className="flex flex-col items-center gap-1.5">
+            <InviteQr url={open ? appUrl : ""} size="12rem" />
+            <p className="eyebrow text-[10px] text-stone-400">{t("Scan to join")}</p>
+          </div>
+        ) : null}
+        {showLink ? (
+          <div className="flex w-full flex-col items-center text-center">
+            {showCode ? (
+              <>
+                <p className="eyebrow mb-1.5 text-[10px] text-amber-200/70">{t("Room code")}</p>
+                <RoomCodeSigils code={inviteCode} size="lg" />
+                {codeRefused ? (
+                  <RoomCodeHeldNotice
+                    onNewCode={canRegenerate ? () => void regenerate() : undefined}
+                    busy={regenerating}
+                    className="mt-2"
+                  />
+                ) : (
+                  <p className="mt-2 text-xs text-stone-400">
+                    {t("While you are sharing, a friend can type this code into the app and land here.")}
+                  </p>
+                )}
+              </>
+            ) : null}
+            <p className="mt-1 break-all font-code text-xs text-stone-500">{joinUrl}</p>
+          </div>
+        ) : null}
+        {showLink ? (
+          <span className="h-px w-full bg-gradient-to-r from-transparent via-amber-400/40 to-transparent motion-rule" aria-hidden="true" />
+        ) : null}
+        {showLink ? (
+          <div className="flex w-full flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => copy("link")}
+              data-copied={copied === "link" ? "" : undefined}
+              className={cn(ui.btnSmall, "lobby-copy")}
+            >
+              {copied === "link" ? <CopyTick /> : <LinkIcon className="size-4" />}
+              {copied === "link" ? t("Copied") : t("Copy link")}
             </button>
-          ) : null}
-        </div>
+            {showCode ? (
+              <button
+                type="button"
+                onClick={() => copy("code")}
+                data-copied={copied === "code" ? "" : undefined}
+                className={cn(ui.btnSmall, "lobby-copy")}
+              >
+                {copied === "code" ? <CopyTick /> : <Copy className="size-4" />}
+                {copied === "code" ? t("Copied") : t("Copy code")}
+              </button>
+            ) : null}
+            {sheet ? (
+              <button type="button" onClick={() => void share()} className={ui.btnSmall}>
+                <Share2 className="size-4" /> {t("Share", { context: "action.share" })}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
         {/* A polite region, so the confirmation is heard as well as seen. */}
         <p role="status" className="sr-only">
           {copied === "link" ? t("Invite link copied.") : copied === "code" ? t("Room code copied.") : ""}
@@ -343,9 +362,11 @@ export function InviteShareDialog({
   );
 }
 
-// The app's tunnel, as seen from the invite dialog: opening, open at an
-// address, failed, or off. Links and the QR above follow the address.
-function ShareOnlineRow({
+// The app's tunnel, as seen from the invite dialog and the lobby's Room code
+// card: opening, open at an address, failed, or off. It is the switch, and
+// while it is off it stands where the code would: the code, the link and
+// the QR follow the address and appear with it.
+export function ShareOnlineRow({
   status,
   onStart,
   onStop,
@@ -398,7 +419,7 @@ function ShareOnlineRow({
           ? status.error
           : status.lanUrl
             ? t("Only friends on your Wi-Fi can reach {url} until you share online.", { url: status.lanUrl })
-            : t("Share online and friends anywhere can join with the link below.")}
+            : t("Share online and the room code friends type appears here.")}
       </p>
     </div>
   );

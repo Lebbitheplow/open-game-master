@@ -145,6 +145,10 @@ export type UpstreamResult = {
   // The backend has no function calling and this reply came from the same
   // call sent again without tools (sampling-logic.ts toolsUnsupportedByServer).
   toolsDropped?: true;
+  // With a 413 the backend itself answered (contextOverflowWindow): the
+  // window its refusal named, and its own count of the request when it gave
+  // one (llama-server's n_prompt_tokens). Null for what it did not say.
+  overflow?: { window: number | null; promptTokens: number | null };
 };
 
 export type UpstreamUsage = TokenUsage & {
@@ -486,19 +490,24 @@ export function forgetContextWindows(): void {
   probedContextWindows.clear();
   reasoningKnobs.clear();
   probedModelParams.clear();
+  soleModelNames.clear();
 }
 
 // What a backend's refusal says of its window, when the request was too big
 // for it: llama-server names n_ctx, vLLM and OpenAI the maximum context
 // length. Null when the refusal was about something else; 0 when it was
-// about the window but named no size. LM Studio ("loaded with context length
+// about the window but named no size. llama-server words two refusals with
+// no size in them: "Context size has been exceeded." when a decode runs out
+// of room, and before its build of 2025-05-21 "Input prompt is too big
+// compared to KV size"; both read as a bare "Backend request failed (500)".
+// LM Studio ("loaded with context length
 // of only N"), Gemini ("exceeds the maximum number of tokens allowed (N)"),
 // xAI ("maximum prompt length is N") and text-generation-inference ("must be
 // <= N") word it their own way; each was a bare "Backend request failed"
 // and the window it names was never learned (gap sweep 2026-11-09).
 export function contextOverflowWindow(text: string): number | null {
   if (
-    !/exceed(?:s|ed)? the available context|context[_ ]length[_ ]exceeded|maximum context length|context window|exceed_context_size|too many tokens|prompt is too long|context the overflows|loaded with context length of only|exceeds the maximum number of tokens allowed|maximum prompt length is|`inputs` tokens \+ `max_new_tokens` must be/i.test(
+    !/exceed(?:s|ed)? the available context|context[_ ]length[_ ]exceeded|maximum context length|context window|exceed_context_size|context size has been exceeded|prompt is too big compared to kv size|too many tokens|prompt is too long|context the overflows|loaded with context length of only|exceeds the maximum number of tokens allowed|maximum prompt length is|`inputs` tokens \+ `max_new_tokens` must be/i.test(
       text,
     )
   ) {
@@ -1062,6 +1071,54 @@ function resolveCustomKey(
   return { isGlobalBackend, isUtilityBackend, resolvedKey };
 }
 
+// The one model each server was last found to list, for the tables that name
+// none: kept for the process, so what is filed per model (the template's
+// reasoning knob, a narrator's slots and prompt snapshots, the warm-up) is
+// found again without asking.
+const soleModelNames = new Map<string, string>();
+
+// The model a table's setting names, or with none typed the server's
+// configured one. Blank when neither names it.
+function namedCustomModel(baseUrl: string, model: string): string {
+  return (
+    (model || "").trim() ||
+    getGlobalConfig().text.customModel ||
+    serverEnv("OPENAI_COMPAT_MODEL") ||
+    (endpointKind(baseUrl) === "openrouter" ? serverEnv("OPENROUTER_MODEL") : "")
+  );
+}
+
+// The model a call to this address runs: the one named, else the one model
+// the server lists when it lists exactly one (src/lib/model-registry), with
+// whether the server answered the listing at all. Resolved here once for
+// everything that is kept per model. A table that names no model is the
+// documented single-model setup, and it lost all of it (audit 2026-12-06,
+// D5): the reasoning knob was filed under the blank name and read under the
+// listed one, so gpt-oss was never asked for low effort, and the narrator's
+// slot, snapshots and warm-up wanted a typed name.
+export async function resolveCustomModel(baseUrl: string, model: string, apiKey: string): Promise<{ id: string; answered: boolean }> {
+  const base = (baseUrl || "").trim();
+  const named = namedCustomModel(base, model);
+  if (named) {
+    return { id: named, answered: true };
+  }
+  const listing = await soleModelListing({ provider: "custom", baseUrl: base, apiKey: resolveCustomKey(base, apiKey, customChatEndpoint(base)).resolvedKey });
+  if (listing.id) {
+    soleModelNames.set(base, listing.id);
+  } else if (listing.answered) {
+    soleModelNames.delete(base);
+  }
+  return listing;
+}
+
+// The same without asking: the name as far as it is known now. Blank until
+// a call or a turn's opening (context-retrieval.ts probeStoryWindow) has
+// resolved it for a table that names none.
+export function knownCustomModel(baseUrl: string, model: string): string {
+  const base = (baseUrl || "").trim();
+  return namedCustomModel(base, model) || soleModelNames.get(base) || "";
+}
+
 // The key a request to this address goes out with when none is typed, the
 // way a turn's own call resolves it (above): the admin pages' probe and
 // model listing use it too, so they never try one host's key on another and
@@ -1146,36 +1203,28 @@ async function requestCustomMessageNow(
   // URL, so https://evil.test/.openrouter.ai must not read as OpenRouter.
   const isOpenRouter = caps.kind === "openrouter";
   // Nothing is named in code: a blank setting runs the one chat model the
-  // server lists, when it lists exactly one (src/lib/model-registry).
-  let resolvedModel =
-    (model || "").trim() ||
-    globalText.customModel ||
-    serverEnv("OPENAI_COMPAT_MODEL") ||
-    (isOpenRouter ? serverEnv("OPENROUTER_MODEL") : "");
-
+  // server lists, when it lists exactly one (resolveCustomModel).
+  const listing = await resolveCustomModel(trimmedBase, model, apiKey);
+  const resolvedModel = listing.id;
   if (!resolvedModel) {
-    const listing = await soleModelListing({ provider: "custom", baseUrl: trimmedBase, apiKey: resolveCustomKey(trimmedBase, apiKey, customChatEndpoint(trimmedBase)).resolvedKey });
-    resolvedModel = listing.id;
-    if (!resolvedModel) {
-      // A server that never answered the listing is down or misaddressed;
-      // only one that answered with several models needs a pick.
-      return {
-        error: listing.answered
-          ? Response.json(
-              {
-                error:
-                  "No model name set, and the server lists more than one. Pick the model in Text Model settings.",
-              },
-              { status: 400 },
-            )
-          : Response.json(
-              {
-                error: `Could not reach the backend at ${trimmedBase} to list its models. Check the URL and that your server is running.`,
-              },
-              { status: 502 },
-            ),
-      };
-    }
+    // A server that never answered the listing is down or misaddressed;
+    // only one that answered with several models needs a pick.
+    return {
+      error: listing.answered
+        ? Response.json(
+            {
+              error:
+                "No model name set, and the server lists more than one. Pick the model in Text Model settings.",
+            },
+            { status: 400 },
+          )
+        : Response.json(
+            {
+              error: `Could not reach the backend at ${trimmedBase} to list its models. Check the URL and that your server is running.`,
+            },
+            { status: 502 },
+          ),
+    };
   }
 
   // How this model runs its tools: Chat Completions until its first refusal
@@ -1379,7 +1428,9 @@ async function requestCustomMessageNow(
     const overflow = contextOverflowWindow(text);
     if (overflow !== null) {
       learnContextWindow(trimmedBase, model, overflow || null);
+      const counted = /"n_prompt_tokens"\s*:\s*(\d+)/.exec(text);
       return {
+        overflow: { window: overflow || null, promptTokens: counted ? Number.parseInt(counted[1], 10) : null },
         error: Response.json(
           {
             error: `The request was larger than the model's context window${overflow ? ` (${overflow.toLocaleString("en-US")} tokens, as the backend reports)` : ""}.`,

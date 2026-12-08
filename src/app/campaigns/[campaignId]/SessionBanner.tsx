@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 
 // One painted banner card for everything that interrupts the table above the
@@ -49,5 +50,26 @@ export function bannerButtonClass(primary = false) {
     ui.btnSmall,
     "session-banner-btn",
     primary && "border-amber-500/50 bg-amber-500/10 text-amber-100",
+  );
+}
+
+// The table's live connection has stayed down (useCampaignStream's
+// streamInterrupted): what is on screen stopped updating, which nothing said
+// before, so a seat waited on a turn or a ready mark that had already
+// happened. The live region is there before its words, so a screen reader
+// reads the notice once when it arrives and is not interrupted by it.
+// `className` spaces the banner where it sits and takes no room without it.
+export function StreamInterruptedNotice({ interrupted, className }: { interrupted: boolean; className?: string }) {
+  const t = useT();
+  return (
+    <div role="status" className="relative shrink-0">
+      {interrupted ? (
+        <div className={className}>
+          <SessionBanner glyph="tab-campaigns" tone="quiet" title={t("Live connection interrupted")}>
+            {t("The table may be out of date until the connection returns.")}
+          </SessionBanner>
+        </div>
+      ) : null}
+    </div>
   );
 }

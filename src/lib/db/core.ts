@@ -1097,6 +1097,12 @@ function ensureSchema(db: SqliteDatabase) {
     -- member. Like dm_whispers, content never rides the shared SSE stream:
     -- sends publish a contentless ask_activity event and each client fetches
     -- the rows it is allowed to see.
+    --
+    -- scope 'plan' (issue 1227) is the planning talk of the seat that keeps
+    -- the story's secrets: always private, listed to nobody else, and its
+    -- answer's proposals wait in proposals_json for that seat's approval.
+    -- Databases created before it shed the narrower CHECK in
+    -- rebuildAskScopes.
     CREATE TABLE IF NOT EXISTS campaign_asks (
       id TEXT PRIMARY KEY,
       campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
@@ -1104,10 +1110,11 @@ function ensureSchema(db: SqliteDatabase) {
       character_id TEXT,
       visibility TEXT NOT NULL DEFAULT 'private'
         CHECK (visibility IN ('private','table')),
-      scope TEXT NOT NULL CHECK (scope IN ('story','rules','sheet')),
+      scope TEXT NOT NULL CHECK (scope IN ('story','rules','sheet','plan')),
       question TEXT NOT NULL,
       answer TEXT NOT NULL DEFAULT '',
       citations_json TEXT NOT NULL DEFAULT '[]',
+      proposals_json TEXT NOT NULL DEFAULT '[]',
       status TEXT NOT NULL DEFAULT 'answered'
         CHECK (status IN ('answered','failed')),
       created_at TEXT NOT NULL
@@ -1297,6 +1304,27 @@ function ensureSchema(db: SqliteDatabase) {
       PRIMARY KEY (session_id, user_id)
     );
 
+    -- Who left this table for good (issue 997): a player who left by
+    -- themselves (removed_by NULL) or was removed by whoever decides. The
+    -- row is what keeps their characters out of play: the sheets stay, and
+    -- every reader of the party skips them (src/lib/db/departures.ts).
+    -- Not a table the chapter rewind restores, so a rewind cannot undo a
+    -- removal. may_rejoin 0 shuts the invite code to that player until
+    -- whoever decides lets them back. seat_json is the seat as they left it
+    -- (a mute, the character they fielded, their dice), put back when the
+    -- invite code seats them again: a leaver may always come back, so a
+    -- seat started afresh would lift the lead's mute for anyone who left
+    -- and rejoined.
+    CREATE TABLE IF NOT EXISTS table_departures (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      left_at TEXT NOT NULL,
+      removed_by TEXT,
+      may_rejoin INTEGER NOT NULL DEFAULT 1,
+      seat_json TEXT,
+      PRIMARY KEY (campaign_id, user_id)
+    );
+
     -- The per-user inbox behind the notification bell. campaign_id is a
     -- click-through hint only; the row is the user's, not the campaign's.
     CREATE TABLE IF NOT EXISTS notifications (
@@ -1377,6 +1405,9 @@ function ensureSchema(db: SqliteDatabase) {
       }
     }
   };
+
+  // A database that made the table before the seat was kept with it.
+  addColumns("table_departures", [["seat_json", `TEXT`]]);
 
   addColumns("campaign_members", [
     // Party-lead mute: the member stays at the table and can read, but the
@@ -1797,6 +1828,8 @@ function ensureSchema(db: SqliteDatabase) {
     // (src/lib/dm/persons-record.ts, issue 713). Its words stand alone for an
     // older screen. Null on every other message.
     ["roll_ids_json", `TEXT`],
+    // Confirmed public ritual receipts attached to the DM passage.
+    ["ritual_outcomes_json", `TEXT`],
     // Which take in variants_json a person wrote by editing the narration
     // (src/app/api/campaigns/[campaignId]/messages/[messageId]/edit): the
     // narrator's takes stay beside it, so an edit never loses the original
@@ -2632,6 +2665,11 @@ function ensureSchema(db: SqliteDatabase) {
   // traps, poisons and diseases, src/lib/homebrew/hazard-data.ts).
   rebuildHomebrewKinds(db);
 
+  // The fourth: campaign_asks.scope's CHECK gains 'plan' (issue 1227), and
+  // the row gains the proposals a planning answer made.
+  rebuildAskScopes(db);
+  addColumns("campaign_asks", [["proposals_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+
   // Reverse catch-up: library uploads used to skip campaign clones, so
   // sheets copied before their photo existed still have none. Fill-only.
   const sheetPortraitMarker = db
@@ -3273,6 +3311,43 @@ function rebuildHomebrewKinds(db: SqliteDatabase) {
       DROP TABLE homebrew_entries;
       ALTER TABLE homebrew_entries_rebuilt RENAME TO homebrew_entries;
     `);
+  } finally {
+    db.pragma("foreign_keys = ON");
+  }
+}
+
+// Widens campaign_asks.scope to take 'plan'. As rebuildHomebrewKinds: the
+// new table is the stored DDL with the list widened, detected from that DDL,
+// so it runs once. In one transaction, so a run cut short leaves the old
+// table whole and repeats on the next start. The table's index
+// goes with the dropped table, so it is made again here. Nothing points at
+// campaign_asks, so no cascade is suppressed while foreign keys are off.
+function rebuildAskScopes(db: SqliteDatabase) {
+  const ddl = db
+    .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'campaign_asks'`)
+    .get() as { sql: string } | undefined;
+  if (!ddl || ddl.sql.includes("'plan'")) {
+    return;
+  }
+  const widened = ddl.sql
+    .replace(/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?"?campaign_asks"?/i, "CREATE TABLE campaign_asks_rebuilt")
+    .replace("('story','rules','sheet')", "('story','rules','sheet','plan')");
+  if (!widened.includes("'plan'")) {
+    return;
+  }
+  db.pragma("foreign_keys = OFF");
+  try {
+    db.transaction(() => {
+      db.exec(`
+        DROP TABLE IF EXISTS campaign_asks_rebuilt;
+        ${widened};
+        INSERT INTO campaign_asks_rebuilt SELECT * FROM campaign_asks;
+        DROP TABLE campaign_asks;
+        ALTER TABLE campaign_asks_rebuilt RENAME TO campaign_asks;
+        CREATE INDEX IF NOT EXISTS idx_campaign_asks
+          ON campaign_asks(campaign_id, created_at);
+      `);
+    })();
   } finally {
     db.pragma("foreign_keys = ON");
   }
@@ -4020,7 +4095,11 @@ let plaintextWarned = false;
 // refuses to open it rather than run its schema sync over tables it does not
 // understand; going back across a bump takes the backup made before it.
 // Servers before revision 1 never read the field.
-export const SCHEMA_REVISION = 1;
+// Revision 2 (0.44.0): campaign_asks is rebuilt to take the "plan" scope. A
+// server before it would read a planning ask as an ordinary one and carry
+// its answer, which holds the story's secrets, into the follow-up thread of
+// an ask the table may be shown.
+export const SCHEMA_REVISION = 2;
 
 function schemaRevisionOf(db: SqliteDatabase): number {
   const rows = db.pragma("user_version") as Array<{ user_version?: unknown }>;

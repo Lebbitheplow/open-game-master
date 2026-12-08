@@ -2,13 +2,13 @@
 // each one is its own chunk, so a reader in English never downloads any
 // (translate.ts), nor the French name tables (fr-tables.ts). One fetch per
 // locale however many components ask.
-import { installFrTables } from "./fr-tables.ts";
+import { installFrTables, installNameTables } from "./fr-tables.ts";
 import { catalogInstalled, installCatalog, type Locale } from "./translate.ts";
 
 const loading = new Map<Locale, Promise<void>>();
 
-// Each language's own chunk. French brings its name tables with it, installed
-// first: the catalog's arrival is what re-renders.
+// Each language's own chunk. French and German bring their name tables with
+// them, installed first: the catalog's arrival is what re-renders.
 const FETCH: Record<Locale, () => Promise<unknown>> = {
   en: () => Promise.resolve(null),
   fr: () =>
@@ -22,7 +22,11 @@ const FETCH: Record<Locale, () => Promise<unknown>> = {
       return catalog;
     }),
   es: () => import("./es.json"),
-  de: () => import("./de.json"),
+  de: () =>
+    Promise.all([import("./de.json"), import("../content/names-de.ts")]).then(([catalog, names]) => {
+      installNameTables("de", names.DE_NAMES_BY_TABLE);
+      return catalog;
+    }),
 };
 
 export function loadCatalog(locale: Locale): Promise<void> {

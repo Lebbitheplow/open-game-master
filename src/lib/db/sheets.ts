@@ -3,6 +3,7 @@ import { withStartingCharges } from "@/lib/srd/item-charge-rules";
 import { rollExpression } from "@/lib/dice";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
+import { awaySheet } from "@/lib/db/departures";
 import { effectiveMaxHp, endedByRegain, maxHpRiders, removeConditions, tempHpClaims, withoutTempHpClaims, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { settlePact, vanishStrays } from "@/lib/dm/mt-srd-pact";
 import { endedByFallingUnconscious, endedByLosingWeapon, fellUnconscious, proneAsItFalls, rageSuspension } from "@/lib/dm/mt-srd-unconscious";
@@ -804,7 +805,7 @@ export function playingAsByCampaign(userId: string): Map<string, string> {
   const rows = getDatabase()
     .prepare(
       `SELECT campaign_id, name FROM character_sheets
-       WHERE user_id = ? AND (is_companion IS NULL OR is_companion = 0)
+       WHERE user_id = ? AND (is_companion IS NULL OR is_companion = 0) AND NOT ${awaySheet()}
        ORDER BY created_at ASC`,
     )
     .all(userId) as Array<{ campaign_id: string; name: string }>;
@@ -817,13 +818,45 @@ export function playingAsByCampaign(userId: string): Map<string, string> {
   return names;
 }
 
+// The characters at the table. One whose player left it for good (issue
+// 997, src/lib/db/departures.ts) is not among them: the sheet is kept, so
+// the lines they spoke keep their name and the same character comes back
+// with their player, but nothing that asks for the party finds them. That
+// is what takes them out of the fight order's roll call, the rests, the
+// experience shares, the difficulty of a fight and the GM's party list at
+// once. listAwaySheets has the others.
 export function listSheets(campaignId: string): CharacterSheet[] {
   const rows = getDatabase()
     .prepare(
-      `SELECT ${SHEET_COLUMNS} FROM character_sheets WHERE campaign_id = ? ORDER BY created_at ASC, rowid ASC`,
+      `SELECT ${SHEET_COLUMNS} FROM character_sheets WHERE campaign_id = ? AND NOT ${awaySheet()} ORDER BY created_at ASC, rowid ASC`,
     )
     .all(campaignId) as SheetRow[];
   return rows.map(mapSheet);
+}
+
+// Each character's name by its id, one whose player has left included: who
+// a line of the transcript was written as, for the helper calls that read a
+// transcript (src/lib/dm/scene-logic.ts transcriptLine).
+export function sheetNamesById(campaignId: string): Map<string, string> {
+  const rows = getDatabase().prepare(`SELECT id, name FROM character_sheets WHERE campaign_id = ?`).all(campaignId) as Array<{ id: string; name: string }>;
+  return new Map(rows.map((row) => [row.id, row.name]));
+}
+
+// The characters kept for players who left the table: the Gone list, the
+// clean-up as a player goes, and what a rewind sweeps out of a restored
+// fight.
+export function listAwaySheets(campaignId: string): CharacterSheet[] {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT ${SHEET_COLUMNS} FROM character_sheets WHERE campaign_id = ? AND ${awaySheet()} ORDER BY created_at ASC, rowid ASC`,
+    )
+    .all(campaignId) as SheetRow[];
+  return rows.map(mapSheet);
+}
+
+// Whether this character's player has left the table.
+export function sheetIsAway(sheetId: string): boolean {
+  return getDatabase().prepare(`SELECT 1 FROM character_sheets WHERE id = ? AND ${awaySheet()}`).get(sheetId) !== undefined;
 }
 
 // Mirror of per-class hit-die pools into the legacy single hitDice field:

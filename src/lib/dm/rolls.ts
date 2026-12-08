@@ -41,7 +41,8 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { askedParts, checkParts, initiativeParts, type RollParts, type RollSaid } from "@/lib/roll-parts";
+import { askedParts, checkParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
+import type { StoredRoll } from "@/lib/db/rolls";
 import { authoredCheckFloor } from "@/lib/srd/authored-effects-more";
 import { authoredCheckSwap } from "@/lib/srd/authored-effects";
 import { tranceResolved } from "@/lib/dm/ar-ws-trance-floor";
@@ -298,6 +299,12 @@ export function rollAsksFromClaims(
   claims: readonly NarrationClaim[],
   sheets: readonly CharacterSheet[],
   made: readonly MadeRoll[] = [],
+  // Rolls of earlier turns the prompt still lists as recent: words that hold
+  // one's total tell it again and ask nothing (audit 2026-12-06, E2: last
+  // turn's Insight 5, told as "With a 5 on her Insight check", rolled
+  // Insight again). Held to the told total alone, never to being the same
+  // roll, so a fresh attempt asked in words still rolls.
+  recent: readonly MadeRoll[] = [],
 ): { text: string; calls: ParsedToolCall[] } {
   const asks = claims.filter((claim) => claim.kind === "roll_ask");
   if (!text || !asks.length) {
@@ -323,7 +330,11 @@ export function rollAsksFromClaims(
     let any = false;
     for (const characterId of targets) {
       const roll: MadeRoll = { characterId, kind: CHECK_KIND[ask.check], skill: ask.skill ?? null, ability: ask.ability ?? null, total: null };
-      if (asked.has(`${characterId}\n${quote}`) || rolled.some((earlier) => sameRoll(earlier, roll) || toldTotal(ask, earlier, characterId))) {
+      if (
+        asked.has(`${characterId}\n${quote}`) ||
+        rolled.some((earlier) => sameRoll(earlier, roll) || toldTotal(ask, earlier, characterId)) ||
+        recent.some((earlier) => toldTotal(ask, earlier, characterId))
+      ) {
         continue;
       }
       asked.add(`${characterId}\n${quote}`);
@@ -346,7 +357,8 @@ export function rollAsksFromClaims(
 }
 
 // A d20 roll this turn already made, or put in front of its player, for one
-// character: from request_roll or group_check, as rollsMade reads them.
+// character: from request_roll or group_check, as rollsMade reads them, or
+// from the rolls the turn recorded (rollsRecorded).
 export type MadeRoll = {
   characterId: string;
   kind: (typeof CHECK_KIND)[keyof typeof CHECK_KIND];
@@ -440,6 +452,33 @@ export function rollsMade(conversation: readonly GuardMessage[], sheets: readonl
         made.push({ characterId, kind: skill ? "skill_check" : "ability_check", skill, ability: skill ? null : ability, total: total(entry?.total) });
       }
     }
+  }
+  return made;
+}
+
+// The d20 rolls among stored rolls, each by the party character who made it
+// and by its skill or its ability: what a turn rolled inside any tool, read
+// from the rolls it recorded. rollsMade reads two tools' calls, so a
+// Persuasion check social_check rolled, the save set_condition rolls, a
+// relationship beat, a stabilizing Medicine check and a contest's check were
+// each told by the next reply, read as an ask and rolled a second time
+// (audit 2026-12-06, E1). An attack or a damage roll is no check, and a roll
+// with no party character is a foe's own.
+export function rollsRecorded(rolls: readonly Pick<StoredRoll, "characterId" | "kind" | "total" | "parts" | "detail">[], sheets: readonly CharacterSheet[]): MadeRoll[] {
+  const party = new Set(sheets.map((sheet) => sheet.id));
+  const made: MadeRoll[] = [];
+  for (const roll of rolls) {
+    const kind = Object.values(CHECK_KIND).find((entry) => entry === roll.kind);
+    if (!kind || !roll.characterId || !party.has(roll.characterId)) {
+      continue;
+    }
+    made.push({
+      characterId: roll.characterId,
+      kind,
+      skill: kind === "skill_check" ? rollSkill(roll) : null,
+      ability: kind === "saving_throw" || kind === "ability_check" ? rollAbility(roll) : null,
+      total: roll.total,
+    });
   }
   return made;
 }

@@ -13,7 +13,7 @@
 import { textKey } from "@/lib/language/text-logic";
 type Locale = "en" | "fr" | "es" | "de";
 import { srdRaceId } from "@/lib/srd/race-id";
-import { frTables } from "@/lib/i18n/fr-tables";
+import { frTables, nameTables } from "@/lib/i18n/fr-tables";
 
 // The tables the maps carry, as the helper's callers name them.
 export type FrNamesTable =
@@ -104,9 +104,14 @@ const NONE: Record<string, Record<string, string>> = {};
 const frNames = () => frTables()?.names ?? NONE;
 const frTranslated = () => frTables()?.translated ?? NONE;
 
-function lookup(table: FrNamesTable, key: string): string | null {
+// French reads its two tables (the official names, then our translations);
+// any other language reads the one table installed for it, if any.
+function lookup(locale: Locale, table: FrNamesTable, key: string): string | null {
   if (!key) {
     return null;
+  }
+  if (locale !== "fr") {
+    return nameTables(locale)?.[table]?.[key] ?? null;
   }
   const names = frNames()[table];
   if (names) {
@@ -151,13 +156,13 @@ export function contentName(
   locale: Locale,
 ): string {
   const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if (locale !== "fr" || !row.name || (row.source && row.source !== "open5e")) {
+  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e")) {
     return row.name;
   }
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
   for (const each of tables) {
     for (const key of keysFor(each, row)) {
-      const hit = lookup(each, key);
+      const hit = lookup(locale, each, key);
       if (hit) {
         return hit;
       }

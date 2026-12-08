@@ -163,10 +163,28 @@ function actsBesideDeclined(text: string, names: readonly string[]): boolean {
   );
 }
 
+// How a question asks for an action of the speaker's own: leave ("Can I",
+// "Could I", "May I", "Let me") or a wish ("I'd like to", "I want to").
+const ASKS_LEAVE = /\b(?:(?:can|could|may|might)\s+(?:i|we)|let\s+(?:me|us)|(?:i|we)(?:['’]d|\s+would)\s+(?:like|love)\s+to|(?:i|we)\s+want\s+to)\b/i;
+// A question that weighs or asks how the rules work, by its first word: "What
+// happens if I attack?", "Should I ...?", "Would ...?", "Do I still have my
+// move?", "Does Second Wind use my bonus action?", "How much ...?".
+const WEIGHS = /^["'“‘\s]*(?:what|how|why|when|where|which|who|should|shall|would|will|do|does|did|is|are|am|was|were|have|has)\b/i;
+
 // Whether an English question asks for something the character does ("Can
-// I attack it?"), not about what someone else does.
+// I attack it?"), not about what someone else does. Audit 2026-12-06 (B10):
+// any question that held a fight verb declared the turn, so "Should I attack
+// the goblin or go for the wolf?" walked the token, "Does Second Wind use my
+// bonus action?" spent it and "Do I still have my move this turn?" let
+// end_turn end the turn. A question declares only when one sentence of it
+// asks leave for the action, or wishes it, with the action after those
+// words; one that weighs, asks how the rules work, or offers a choice ("...
+// or the wolf?") is answered, and the player then says what they do.
 function asksToAct(text: string): boolean {
-  return englishActs(text.replace(OTHERS_ACT, " "), []);
+  return text.split(/(?<=[.!?\n])\s*/).some((sentence) => {
+    const leave = ASKS_LEAVE.exec(sentence);
+    return leave !== null && !WEIGHS.test(sentence) && !/\bor\b/i.test(sentence) && englishActs(sentence.slice(leave.index + leave[0].length).replace(OTHERS_ACT, " "), []);
+  });
 }
 
 // Whether English words turn an action down ("I won't attack again").
@@ -221,24 +239,106 @@ const HEARS = new RegExp(`^(?:${SETTLE}\\s*[,:]?\\s+)?${HEAR_OUT}(?<called>(?:\\
 // second order ("Go on, confess"), which is more than listening.
 const CALLED = /^(?:\p{Lu}[\p{L}'-]*|then|please|friend)$/u;
 
+// Hearing someone out at a German, French or Spanish table: a short list of
+// what a player writes for it, with the settling in and the "I say" a line
+// may open with, and the one spoken to named after it. Audit 2026-12-06
+// (B9): read in English only, "Ich höre ihr zu.", "Je l'écoute." and "La
+// escucho." let the Persuasion roll through that "I listen to her" refuses.
+// The whole sentence must be this: "Ich höre ein Geräusch", "Continue tout
+// droit" and "Sigue al guardia" do something, and "Hör zu!" tells someone
+// else to listen.
+const HEARD_END = String.raw`(?:\s*,\s*(?:\p{Lu}[\p{L}'’-]*|bitte|s['’]il\s+(?:te|vous)\s+pla[iî]t|por\s+favor))?[\s,.!…]*$`;
+const HEARS_ELSEWHERE = new RegExp(
+  [
+    // German: "Ich höre (ihr) (aufmerksam) (zu)", "Ich bin ganz Ohr", "Ich
+    // möchte nur zuhören", "Erzähl weiter", "Sprich weiter".
+    String.raw`^(?:ich\s+(?:setze\s+mich(?:\s+hin)?|lehne\s+mich\s+zurück|nicke)\s+und\s+(?:sage\s*[:,]?\s*)?|ich\s+sage\s*[:,]?\s*)?(?:(?:ich\s+)?(?:bin\s+ganz\s+ohr|(?:will|möchte)\s+(?:(?:dir|ihm|ihr|ihnen|euch)\s+)?(?:(?:nur|einfach)\s+)?zuhören)|(?:(?<=\sund\s)|ich\s+)höre(?:\s+(?:dir|ihm|ihr|ihnen|euch))?(?:\s+(?:aufmerksam|genau|gut|still|einfach|nur))?(?:\s+zu)?|ganz\s+ohr|(?:erzähle?|sprich|rede)\s+(?:ruhig\s+)?weiter)${HEARD_END}`,
+    // French: "Je t'écoute", "Je l'écoute", "Je vous écoute", "J'écoute",
+    // "Je suis tout ouïe", "Continue", "Continuez".
+    String.raw`^(?:je\s+(?:m['’]assieds|m['’]installe|hoche\s+la\s+tête)\s+et\s+(?:je\s+dis\s*[:,]?\s*)?|je\s+dis\s*[:,]?\s*)?(?:je\s+(?:[tl]['’]|(?:vous|les|la|le)\s+)écoute|j['’]écoute|je\s+suis\s+toute?\s+ouïe|continue[zs]?)${HEARD_END}`,
+    // Spanish: "Te escucho", "La escucho", "Lo escucho", "Escucho", "Soy todo
+    // oídos", "Sigue", "Continúa".
+    String.raw`^(?:me\s+siento\s+y\s+(?:digo\s*[:,]?\s*)?|digo\s*[:,]?\s*)?(?:(?:(?:te|la|lo|le|los|las|les)\s+)?escucho|(?:soy\s+)?todo\s+oídos|sigue|siga|continúa|continúe)${HEARD_END}`,
+  ].join("|"),
+  "iu",
+);
+
 type SentenceKind = "question" | "tag" | "listen" | "settle" | null;
 
-// What each sentence of a line is. Every script reads a question mark; an
-// English table also reads who asks, an indirect question, and, when
-// `hearing`, words that only listen and the settling in around them.
+// A deed said with a tag question: "I climb the wall, ok?", "Wir klettern
+// einfach hoch, oder?", "Je grimpe au mur, d'accord ?", "Trepo el muro,
+// ¿vale?". The tag asks the table to nod, and the deed before it is the
+// player's own. Read as a question for its mark, it was refused as only
+// asked (audit 2026-12-06, B4). Only a clause in the speaker's own first
+// person counts, in the tag's language: "The door is locked, right?", "Das
+// ist der Hauptmann, oder?" and "Es el capitán, ¿no?" still ask, and so does
+// what asks leave ("I can climb that, right?", "Kann ich da hoch, oder?",
+// "Je peux grimper, non ?"): a GM says what it takes first.
+const TAG_END = String.raw`\s*[?？؟]["'”’“»)\]]*$`;
+const OWN_WORD = String.raw`(?![\p{L}\p{M}\p{N}_'’])`;
+const TAGGED_DEEDS: readonly { tag: RegExp; own: RegExp }[] = [
+  {
+    tag: new RegExp(String.raw`,\s*(?:ok|okay|alright|all\s+right|right|shall\s+we|is\s+that\s+ok(?:ay)?|does\s+that\s+work|no)${TAG_END}`, "iu"),
+    own: new RegExp(String.raw`^(?:(?:then|so|ok|okay|and|well|alright|right)[,\s]+)?(?:(?:i|we)(?:['’]ll|['’]m|['’]re|['’]d)?\s+(?!(?:can|could|may|might|should|would|wonder|ask)${OWN_WORD})\p{L}|let['’]s\s)`, "iu"),
+  },
+  {
+    tag: new RegExp(String.raw`,\s*(?:oder|ok|okay|ja|ne|gell|geht\s+das)${TAG_END}`, "iu"),
+    // The subject first, or after an adverb and the verb ("Dann schleiche
+    // ich"); the verb first asks ("Klettern wir hoch, oder?").
+    own: new RegExp(
+      String.raw`^(?:(?:ich|wir)\s+(?!(?:kann|können|könnte|könnten|darf|dürfen|frage|fragen)${OWN_WORD})\p{L}|(?:dann|also|jetzt|danach|gut|ok|okay)[,\s]+(?:(?:ich|wir)\s+(?!(?:kann|können|könnte|könnten|darf|dürfen)${OWN_WORD})\p{L}|(?!(?:kann|können|könnte|könnten|darf|dürfen)${OWN_WORD})\p{L}+\s+(?:ich|wir)${OWN_WORD}))`,
+      "iu",
+    ),
+  },
+  {
+    tag: new RegExp(String.raw`,\s*(?:d['’]accord|non|ça\s+marche)${TAG_END}`, "iu"),
+    own: new RegExp(String.raw`^(?:(?:alors|donc|bon|et)[,\s]+)?(?:je\s+|j['’]|on\s+|nous\s+)(?!(?:peux|peut|pouvons|pourrais|pourrait|me\s+demande)${OWN_WORD})\p{L}`, "iu"),
+  },
+  {
+    // Spanish drops the subject: the verb's own ending says who ("Trepo",
+    // "Me escabullo", "Trepamos"). "no" counts only behind its "¿": bare, it
+    // is the English tag above.
+    tag: new RegExp(String.raw`,\s*(?:¿\s*(?:vale|no|verdad)|vale|verdad)${TAG_END}`, "iu"),
+    own: new RegExp(
+      String.raw`^(?:(?:entonces|pues|bueno)[,\s]+)?(?:(?:yo|nosotros)\s+)?(?:(?:me|nos|lo|la|le|se)\s+)?(?!(?:eso|esto|ello|todo|algo|como|cuando|solo|pero|uno|otro|no|lo|yo|puedo|podemos)${OWN_WORD})\p{L}+(?:o|oy|[aei]mos)${OWN_WORD}`,
+      "iu",
+    ),
+  },
+];
+
+// The deed a sentence states before its tag question, or null when it has
+// no such tag or what stands before it is not the speaker's own doing.
+function taggedDeed(part: string): string | null {
+  for (const { tag, own } of TAGGED_DEEDS) {
+    const found = tag.exec(part);
+    const head = found ? part.slice(0, found.index).replace(/^["'“„«‘¿\s]+/, "") : "";
+    if (head && own.test(head)) {
+      return head;
+    }
+  }
+  return null;
+}
+
+// What each sentence of a line is. Every script reads a question mark (but
+// for a deed said with a tag question, taggedDeed); an English table also
+// reads who asks, an indirect question, and, when `hearing`, words that only
+// listen and the settling in around them.
 function sentenceKinds(text: string, english: boolean, hearing: boolean): SentenceKind[] {
   const parts = text
     .split(/(?<=[.!?。！？؟\n])\s*/)
     .map((part) => part.trim())
     .filter((part) => /[\p{L}\p{N}]/u.test(part));
-  return parts.map((part): SentenceKind => {
+  const kindOf = (part: string): SentenceKind => {
     if (/[?？؟]["'”’)\]]*$/.test(part)) {
-      return "question";
+      // A deed with a tag question is read as the deed alone.
+      const deed = taggedDeed(part);
+      return deed === null ? "question" : kindOf(deed);
     }
     // The quote mark a question closed with opens the tag's part.
     const bare = part.replace(/^["'”’“‘)\]\s]+/, "");
     if (!english) {
-      return null;
+      // Speech marks are only where the words were said, as below.
+      return hearing && HEARS_ELSEWHERE.test(part.replace(/["“”„«»‹›]/g, " ").replace(/\s+/g, " ").trim()) ? "listen" : null;
     }
     if (ASK_INDIRECT.test(bare)) {
       return "question";
@@ -270,7 +370,8 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
       return HEARING.test(plain) ? "listen" : "settle";
     }
     return null;
-  });
+  };
+  return parts.map(kindOf);
 }
 
 // A line that only asks: every sentence of it ends in a question mark, in
@@ -290,6 +391,29 @@ export function onlyAsks(text: string, english = true): boolean {
 export function onlyAsksOrListens(text: string, english = true): boolean {
   const kinds = sentenceKinds(text, english, true);
   return kinds.some((entry) => entry === "question" || entry === "listen") && kinds.every((entry) => entry !== null);
+}
+
+// A "not" and what it turns down, to the end of its clause or to the next
+// subject or joining word: the "don't want to waste Detect Magic here" of "I
+// don't want to waste Detect Magic here. I just look around.", and only the
+// "can't reach him" of "I can't reach him, so I cast Fire Bolt". DECLINED
+// reads a fight verb turned down; this reads a name, whatever the verb.
+const TURNED_DOWN =
+  /\b(?:don['’]?t|do not|doesn['’]?t|does not|didn['’]?t|won['’]?t|will not|wouldn['’]?t|would not|can['’]?t|cannot|not|never|no|without|instead of|rather than)\b(?:\s+(?!(?:i|you|he|she|it|we|they|when|whenever|if|unless|until|because|let|lets|that|and|but|then|so|instead|while)\b)[\p{L}\p{N}'’-]+)*/giu;
+
+// What of a player's lines can declare a thing by naming it: the lines that
+// do more than ask or listen, in any language, and at an English table
+// without what a "not" turns down. Audit 2026-12-06 (B2): the words naming a
+// spell or a carried thing counted as asking for it, so "Would Detect Magic
+// show anything in here?" and "I don't want to waste Detect Magic here" had
+// the server cast it once the narrator told it cast, "What does this healing
+// potion do?" drank the potion, and a Say line offering a dagger gave it
+// away.
+export function declaringWords(lines: readonly string[], english: boolean): string {
+  return lines
+    .filter((line) => !onlyAsksOrListens(line, english))
+    .map((line) => (english ? line.replace(TURNED_DOWN, " ") : line))
+    .join("\n");
 }
 
 // Whether every one of the character's lines only asks or listens: no Hand
@@ -316,6 +440,35 @@ const SPEECH_TAG =
 // player who writes their action into the Say box ("I attack him!") still
 // declared it.
 const SPOKEN_ACT = new RegExp(`\\b(?:i|i['’]ll|i will|i['’]m going to|i am going to)\\s+(?:(?:also|then|now|just|quickly)\\s+)?(?:${ACT_VERBS})\\b`, "i");
+
+// Leave asked for one's own deed: "Can I drink it?", "Darf ich die Rolle
+// lesen?", "Je peux la boire ?", "¿Puedo usarlo?". At a table that is the
+// player doing it once the GM says yes, so it is no bare question about a
+// thing. "Should I ...?" weighs and is left out.
+const ASKS_LEAVE_TO_USE = new RegExp(
+  [
+    String.raw`(?<!\p{L})(?:can|could|may|might)\s+(?:i|we)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:kann|darf|könnte|dürfte)\s+ich(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:können|dürfen|könnten|dürften)\s+wir(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:puis-je|je\s+peux|on\s+peut|pourrais-je|je\s+pourrais)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:puedo|podemos|podr[ií]a)(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// Whether what the players wrote only asks about something, so that using
+// it up is no answer (a potion drunk for "What does this potion do?", Second
+// Wind spent for "Does it come back on a short rest?": 3 of 6 such turns on
+// gpt-oss-20b, audit of 2026-12-06, B5). A line that asks leave to do it is
+// the player's own choice and spends as before.
+export function onlyAskedAbout(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
+  return onlyAsked(lines, english) && !lines.some((line) => ASKS_LEAVE_TO_USE.test(line.content));
+}
+
+// The answer to a spend sent for a question.
+export function askedSpendRefusal(name: string): string {
+  return `${name}'s player only asked a question, and nothing in it has ${name} use, drink or spend anything, so nothing was used. Answer the question from what ${name} knows (what it does, what it costs, when it comes back), then stop and let the player choose. Do not narrate ${name} using it.`;
+}
 
 // A line that is only the character's speech: everything in it stands between
 // quotation marks, in any language, or at an English table the rest only says
@@ -377,6 +530,26 @@ export function askedDeedRefusal(names: readonly string[]): string {
   return `${who}'s ${names.length > 1 ? "players" : "player"} only asked a question or listened, and a check answers something a character tries, which a question is not, so nothing was rolled. Answer the question from what the characters see and know (what is there, the ways it could be done, how hard each looks), then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then tries it, that attempt is the roll.`;
 }
 
+// Whether every line only speaks or only asks: no Hand card and nothing
+// done beside the words. The Say box sends its line as speech (speech.ts
+// spokenLine), and a line typed whole between quotation marks is the same.
+// What such words declare is not read here in any language but English's
+// first person (onlySpeaks): the word reader says it (player-word-read.ts),
+// and this only finds the lines that are its to read. PR 1264: a question
+// said with no question mark, as dictation writes one ("habt ihr ne idee wie
+// wir da hoch kommen ich hab nen seil aber ..."), read as no question, and
+// the one who asked climbed.
+export function onlySpoke(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, skill?: string): boolean {
+  return lines.length > 0 && lines.every((line) => !line.card && (onlySpeaks(line.content, english) || onlyAsksOrListens(line.content, english)) && !asksForCheck(line.content, skill));
+}
+
+// The refusal of a deed's check (a climb, a sneak) for characters whose
+// players only spoke in character, in words that declare nothing done.
+export function spokenDeedRefusal(names: readonly string[]): string {
+  const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : (names[0] ?? "The character");
+  return `${who}'s ${names.length > 1 ? "players" : "player"} only spoke in character, and the words say nothing their character does, so nothing was rolled. A check answers something a character tries. Answer what was said, in the voices of those spoken to and from what the characters see and know, then stop and let the players choose what to try. Do not narrate an attempt, a move or a check for them. If a player then says their character does it, that attempt is the roll.`;
+}
+
 export function readPlayerWord(
   said: readonly WordLine[],
   options: {
@@ -417,9 +590,10 @@ export function readPlayerWord(
     const acts = englishActs(all, options.names);
     const holdQuote = englishHold(all);
     const holds = holdQuote !== null;
-    // A question counts only when it asks for the action by its verb ("Can
-    // I attack it?"): naming the goblin in "Is the goblin still there?" asks
-    // nothing of the turn.
+    // A question counts only when it asks leave for the action by its verb
+    // ("Can I attack it?"): naming the goblin in "Is the goblin still
+    // there?" asks nothing of the turn, and neither does weighing an attack
+    // ("Should I attack the goblin or go for the wolf?").
     const saidDuring = during.some((line) => !asking(line) || asksToAct(line.content));
     const saidBefore = before.length > 0 && englishActs(before.map((line) => line.content).join("\n"), options.names);
     if (holds && !acts) {
@@ -472,7 +646,7 @@ export function unaskedRefusal(name: string, word: Pick<PlayerWord, "why">): str
     case "before_fight":
       return `${name} has not acted: their player spoke before this fight began and named nothing ${name} does in it. ${tail}`;
     case "held":
-      return `${name} has not acted: their player said ${name} stays where they are and named nothing else. Nothing was spent. If that is all ${name} does, end_turn ends the turn; otherwise wait for them to say what ${name} does.`;
+      return `${name} has not acted: their player said ${name} stays where they are and named nothing else. Nothing was spent. Ask what ${name} does next or whether they want to end their turn. Keep it open until the player ends it.`;
     case "declined":
       return `${name}'s player only said what ${name} will not do; they did not end the turn. Nothing was spent and the turn stays open. Ask them whether ${name} moves, uses a bonus action, or ends the turn, and wait for their answer.`;
     case "spoke":

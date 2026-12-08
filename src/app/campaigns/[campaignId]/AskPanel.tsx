@@ -1,18 +1,20 @@
 "use client";
 
-import { ChevronDown, Loader2, Send, Users } from "lucide-react";
-import { memo, useCallback, useId, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, Loader2, Send, Users } from "lucide-react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { cn } from "@/lib/cn";
 import { EmptyState } from "@/components/EmptyState";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { PanelError, PanelLoading, panelRow } from "./PanelKit";
+import { KitButton, PanelError, PanelLoading, panelRow } from "./PanelKit";
+import { announceArcChanged } from "./arc-changed";
 import { Prose } from "./Prose";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { LengthNote } from "@/components/ui/LengthNote";
 import type { CampaignAsk } from "@/lib/db/asks";
 import { QUESTION_MAX_CHARS, questionLength, type AskScope, type AskVisibility } from "@/lib/dm/ask-logic";
+import { PLAN_SCOPE, approvalRequest, beatEditOf, type PlanProposal } from "@/lib/dm/ask-plan-logic";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import type { CastMember } from "@/lib/dm/cast";
@@ -41,21 +43,202 @@ const SCOPE_LABELS: Record<string, string> = {
   story: "Story",
   rules: "Rules",
   sheet: "Sheet",
+  plan: "Plan",
 };
 
 // The picker offers "auto" on top of the stored scopes, and names the sheet
 // scope from the asker's point of view.
-const SCOPE_PICKER_LABELS: Record<AskScope | "auto", string> = {
+type PickedScope = AskScope | "auto" | typeof PLAN_SCOPE;
+const SCOPE_PICKER_LABELS: Record<PickedScope, string> = {
   auto: "Auto",
   story: "Story",
   rules: "Rules",
   sheet: "My sheet",
+  plan: "Plan",
 };
 
 // The painted glyph for what a question was about.
-const SCOPE_GLYPHS: Record<string, string> = { auto: "tab-reference", story: "tab-story", rules: "system-rules", sheet: "tab-characters" };
+const SCOPE_GLYPHS: Record<string, string> = { auto: "tab-reference", story: "tab-story", rules: "system-rules", sheet: "tab-characters", plan: "tab-dm" };
 
-function AskEntry({ ask, meUserId }: { ask: CampaignAsk; meUserId: string }) {
+// ---- what a planning answer proposed (issue 1227) ----
+//
+// The GM's answer may propose a change: a beat reworded, added or skipped, a
+// fact only the GM knows, a direction for the next turn. Nothing has changed
+// when a proposal is shown. Approve sends what the hand control for that
+// change sends (the Chapters tab's beat editor, the facts route, the
+// composer's private direction), so the server holds a proposal to every
+// rule it holds a hand edit to, and says no in the same words.
+
+type Translate = ReturnType<typeof useT>;
+
+function proposalTitle(proposal: PlanProposal, t: Translate): string {
+  switch (proposal.kind) {
+    case "reword_beat":
+      return t("Reword beat {beat}", { beat: proposal.beat });
+    case "skip_beat":
+      return t("Skip beat {beat}", { beat: proposal.beat });
+    case "add_beat":
+      return t("Add a beat to act {act}", { act: proposal.act });
+    case "fact":
+      return t("A fact only the GM knows");
+    default:
+      return t("A direction for the next turn");
+  }
+}
+
+// Where an approved proposal went, so the GM knows where to look for it.
+function approvedNote(proposal: PlanProposal, t: Translate): string {
+  if (proposal.kind === "fact") {
+    return t("Approved. It is in Story, Facts.");
+  }
+  if (proposal.kind === "direction") {
+    return t("Approved. The next turn follows it.");
+  }
+  return t("Approved. It is in Story, Chapters.");
+}
+
+// Sends an approved proposal through the route its hand control uses
+// (ask-plan-logic.ts approvalRequest), naming the proposal it settles: the
+// server makes the change and marks the card in one step, so a reload or a
+// second press never makes the change twice. The server's own words come
+// back on a refusal: a beat that already played, or one that reads
+// differently now.
+async function applyProposal(campaignId: string, askId: string, index: number, proposal: PlanProposal, t: Translate): Promise<string | null> {
+  const { route, method, body } = approvalRequest(proposal, { askId, proposal: index });
+  const response = await fetch(`/api/campaigns/${campaignId}/${route}`, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (response.ok) {
+    return null;
+  }
+  const data = (await response.json().catch(() => ({}))) as { error?: string };
+  return data.error || t("That could not be approved.");
+}
+
+function ProposalCard({
+  campaignId,
+  askId,
+  index,
+  proposal,
+  onSettled,
+}: {
+  campaignId: string;
+  askId: string;
+  index: number;
+  proposal: PlanProposal;
+  onSettled: () => Promise<void>;
+}) {
+  const t = useT();
+  const [busy, setBusy] = useState<"" | "approve" | "decline">("");
+  const [error, setError] = useState("");
+  const title = proposalTitle(proposal, t);
+  // A refusal is written under the buttons, and the newest card sits at the
+  // foot of the thread's scrolling list: the words landed just below its
+  // edge, so Approve seemed to do nothing. They are brought into view.
+  const refusal = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) {
+      refusal.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [error]);
+
+  const settle = async (state: "approved" | "declined") => {
+    if (busy) {
+      return;
+    }
+    setBusy(state === "approved" ? "approve" : "decline");
+    setError("");
+    try {
+      if (state === "approved") {
+        const refusal = await applyProposal(campaignId, askId, index, proposal, t);
+        if (refusal) {
+          setError(refusal);
+          // A card settled in another tab, or by a request whose answer was
+          // lost, reads as settled once the thread is read again.
+          await onSettled();
+          return;
+        }
+        if (beatEditOf(proposal)) {
+          announceArcChanged();
+        }
+      } else {
+        const declined = await fetch(`/api/campaigns/${campaignId}/ask`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ askId, proposal: index, state }),
+        });
+        if (!declined.ok) {
+          const data = (await declined.json().catch(() => ({}))) as { error?: string };
+          setError(data.error || t("Could not reach the server.", { context: "table.ask.unreachable" }));
+          await onSettled();
+          return;
+        }
+      }
+      await onSettled();
+    } catch {
+      setError(t("Could not reach the server.", { context: "table.ask.unreachable" }));
+    } finally {
+      setBusy("");
+    }
+  };
+
+  return (
+    <li data-proposal={proposal.kind} data-state={proposal.state} className="rounded-md border border-stone-700/50 bg-stone-950/60 p-2 text-xs leading-5">
+      <p className="font-medium text-stone-200">{title}</p>
+      {"was" in proposal && proposal.was ? (
+        <p className="text-stone-400">
+          <span className="text-stone-500">{t("As it is now:")}</span> {proposal.was}
+        </p>
+      ) : null}
+      {proposal.kind === "fact" && proposal.subject ? (
+        <p className="text-stone-400">
+          <span className="text-stone-500">{t("About", { context: "table.ask.about" })}</span> {proposal.subject}
+        </p>
+      ) : null}
+      {"text" in proposal ? (
+        <p className="text-stone-200">
+          {proposal.kind === "reword_beat" ? <span className="text-stone-500">{t("Proposed:")} </span> : null}
+          {proposal.text}
+        </p>
+      ) : null}
+      {proposal.state === "open" ? (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <KitButton tone="small" busy={busy === "approve"} disabled={busy !== ""} aria-label={t("Approve: {change}", { change: title })} onClick={() => void settle("approved")}>
+            {busy === "approve" ? null : <Check className="size-3.5" aria-hidden="true" />}
+            {t("Approve")}
+          </KitButton>
+          <KitButton tone="small" busy={busy === "decline"} disabled={busy !== ""} aria-label={t("Decline: {change}", { change: title })} onClick={() => void settle("declined")}>
+            {t("Decline")}
+          </KitButton>
+          <span className="text-[11px] italic text-stone-500">{t("Nothing changes until you approve.")}</span>
+        </div>
+      ) : (
+        <p role="status" className="mt-1 text-[11px] text-stone-400">
+          {proposal.state === "approved" ? approvedNote(proposal, t) : t("Declined. Nothing was changed.")}
+        </p>
+      )}
+      {error && proposal.state === "open" ? (
+        <div ref={refusal} className="mt-1.5">
+          <PanelError>{error}</PanelError>
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+function AskEntry({
+  campaignId,
+  ask,
+  meUserId,
+  onSettled,
+}: {
+  campaignId: string;
+  ask: CampaignAsk;
+  meUserId: string;
+  onSettled: () => Promise<void>;
+}) {
   const t = useT();
   const mine = ask.userId === meUserId;
   return (
@@ -98,6 +281,16 @@ function AskEntry({ ask, meUserId }: { ask: CampaignAsk; meUserId: string }) {
           ))}
         </div>
       ) : null}
+      {ask.proposals?.length ? (
+        <div className="reveal mt-2 space-y-1">
+          <SectionHead title={t("Proposed changes")} glyph="tab-dm" level="h4" />
+          <ul className="space-y-1">
+            {ask.proposals.map((proposal, index) => (
+              <ProposalCard key={index} campaignId={campaignId} askId={ask.id} index={index} proposal={proposal} onSettled={onSettled} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </li>
   );
 }
@@ -120,6 +313,7 @@ function AskDockInner({
   open,
   onOpenChange,
   onAsked,
+  canPlan = false,
   sheets,
   cast,
   places,
@@ -132,6 +326,10 @@ function AskDockInner({
   onOpenChange: (open: boolean) => void;
   // Refetches the thread once an answer lands.
   onAsked: () => Promise<void>;
+  // Whether this seat is offered the Plan scope (issue 1227): the seat that
+  // keeps the story's secrets, at a table an AI narrates. The server checks
+  // again; this only decides whether the chip is shown.
+  canPlan?: boolean;
   // The table's names, for the @ menu the composer below offers too (issue
   // 650): the same two boxes, inches apart, answer @ the same way.
   sheets: CampaignState["sheets"];
@@ -139,7 +337,11 @@ function AskDockInner({
   places: CampaignState["locations"];
 }) {
   const [question, setQuestion] = useState("");
-  const [scope, setScope] = useState<AskScope | "auto">("auto");
+  const [picked, setScope] = useState<PickedScope>("auto");
+  // A seat that stops steering mid-session loses the chip, and the pick
+  // with it.
+  const scope: PickedScope = picked === PLAN_SCOPE && !canPlan ? "auto" : picked;
+  const planning = scope === PLAN_SCOPE;
   const [visibility, setVisibility] = useState<AskVisibility>("private");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -201,7 +403,7 @@ function AskDockInner({
 
   const answered = asks.length;
   return (
-    <div className="border-t border-stone-900">
+    <div data-ask-dock="" className="border-t border-stone-900">
       <button
         type="button"
         onClick={() => onOpenChange(!open)}
@@ -226,7 +428,9 @@ function AskDockInner({
       <div className={cn("max-h-[28rem] flex-col", open ? "flex" : "hidden")}>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-1">
           <p className="pb-2 text-xs leading-5 text-stone-500">
-            {t("Questions about the story, the world, the rules, or your sheet. Answers come from what the campaign has on record and never move the story forward.")}
+            {planning
+              ? t("Planning with the GM. It reads the secret plan (the arc and its beats, the GM's facts, what the factions want) and may propose changes. Only you see this, and nothing changes until you approve it.")
+              : t("Questions about the story, the world, the rules, or your sheet. Answers come from what the campaign has on record and never move the story forward.")}
           </p>
           {!loaded ? (
             <PanelLoading label={t("Loading...")} rows={2} />
@@ -235,7 +439,7 @@ function AskDockInner({
           ) : (
             <ul className="stagger space-y-2">
               {asks.map((ask) => (
-                <AskEntry key={ask.id} ask={ask} meUserId={meUserId} />
+                <AskEntry key={ask.id} campaignId={campaignId} ask={ask} meUserId={meUserId} onSettled={onAsked} />
               ))}
               {pendingQuestion ? (
                 <li className={cn(panelRow, "live-in opacity-70")}>
@@ -257,7 +461,7 @@ function AskDockInner({
             <span>{t("About", { context: "table.ask.about" })}</span>
             {/* Each choice row is its own group, so each gets its own sliding pill. */}
             <span data-pill-group="" role="group" aria-label={t("About", { context: "table.ask.aboutAria" })} className="inline-flex flex-wrap items-center gap-1.5">
-            {(["auto", "story", "rules", "sheet"] as const).map((option) => (
+            {(canPlan ? (["auto", "story", "rules", "sheet", PLAN_SCOPE] as const) : (["auto", "story", "rules", "sheet"] as const)).map((option) => (
               <button data-on={scope === option ? "" : undefined}
                 key={option}
                 type="button"
@@ -270,8 +474,11 @@ function AskDockInner({
               </button>
             ))}
             </span>
-            <span className="ml-2">{t("Seen by")}</span>
-            <span data-pill-group="" role="group" aria-label={t("Seen by")} className="inline-flex flex-wrap items-center gap-1.5">
+            {/* A planning ask is always private (the server stores it so), so
+                the choice is not offered where it could not matter. */}
+            {planning ? <span className="ml-2">{t("Planning is seen only by you.")}</span> : null}
+            <span className={cn("ml-2", planning && "hidden")}>{t("Seen by")}</span>
+            <span data-pill-group="" role="group" aria-label={t("Seen by")} className={cn("flex-wrap items-center gap-1.5", planning ? "hidden" : "inline-flex")}>
             {(["private", "table"] as const).map((option) => (
               <Tooltip
                 key={option}
@@ -312,8 +519,8 @@ function AskDockInner({
                 }
               }}
               rows={2}
-              placeholder={t("Ask the GM about the story, the world, the rules, or your sheet")}
-              aria-label={t("Ask the GM about the story, the world, the rules, or your sheet")}
+              placeholder={planning ? t("Talk the plan over with the GM: where the story is going, a beat, a secret") : t("Ask the GM about the story, the world, the rules, or your sheet")}
+              aria-label={planning ? t("Talk the plan over with the GM: where the story is going, a beat, a secret") : t("Ask the GM about the story, the world, the rules, or your sheet")}
               aria-describedby={noteId}
               aria-invalid={tooLong || undefined}
               className={cn(ui.input, "resize-none text-xs leading-5", tooLong && "border-red-500/60")}

@@ -1,3 +1,7 @@
+import { tableT } from "@/lib/dm/lend-character";
+import { listQuests } from "@/lib/db/quests";
+import { questLogReadback } from "@/lib/dm/quest-logic";
+import { questLogReadScope } from "@/lib/language/text-logic";
 import { z } from "zod";
 import { ACTION_MAX_CHARS, formatCount, textLength } from "@/lib/text-limits";
 import { requestT } from "@/lib/request-locale";
@@ -44,7 +48,7 @@ import { TYPED_REACTION, directCardCalls, drawStopsCast, isStoredCast, isTypedRe
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { refusedPartsLine } from "@/lib/dm/action-parts-logic";
 import { directContextFor } from "@/lib/dm/direct-context";
-import { addressesDm } from "@/lib/dm/ooc-question";
+import { addressesDm, oocAnswer } from "@/lib/dm/ooc-question";
 import { spokenLine } from "@/lib/dm/speech";
 import { cardMoment, intentRefusal } from "@/lib/dm/intent-check";
 import { concentrationSwapFor } from "@/lib/dm/concentration-confirm";
@@ -53,6 +57,8 @@ import { confirmsSwap } from "@/lib/dm/concentration-confirm-logic";
 import { tableAuthors } from "@/lib/db/homebrew";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { isSecretActionBody, secretActionResponse } from "@/lib/dm/secret-action-request";
+import { answerReactionStopWithCard } from "@/lib/dm/reaction-stop";
+import { answerWatch } from "@/lib/dm/foresight-release";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -321,6 +327,22 @@ export async function POST(
   }
 
   const { kind } = parsed.data;
+  // An explicit quest-log read is table talk, even if typed in Say/Do.
+  // Never send an authored quest state to the storyteller to paraphrase:
+  // a confident wrong tick contradicts what the party sees in the panel.
+  const readScope = owned && !parsed.data.intent && !parsed.data.reaction && !parsed.data.concentrationAck
+    ? questLogReadScope(parsed.data.content, kind === "ooc")
+    : null;
+  if (readScope) {
+    claimNarrationSeq(campaignId);
+    const seq = allocateSeq(campaignId);
+    const message = insertCampaignMessage({
+      campaignId, seq, authorType: "system", glyph: "system-party",
+      content: oocAnswer(questLogReadback(listQuests(campaignId), readScope, tableT(campaign))),
+    });
+    publishWithSeq(campaignId, seq, "message_added", { message });
+    return Response.json({ messageId: message.id }, { status: 202 });
+  }
   // A table break (src/lib/dm/table-break.ts) stops play where it stands:
   // table talk goes on, nothing in character does, and the floor underneath
   // is left alone so Resume picks up exactly there.
@@ -499,6 +521,13 @@ export async function POST(
         { status: 409 },
       );
     }
+  }
+  // A reaction card played while the GM's call waits on this very
+  // character's reaction (issue 1247, reaction-stop.ts) answers that stop:
+  // the held call goes on with the reaction first. Posted as words, it
+  // reached the GM only after the call it was meant to come before.
+  if (intent?.card === "reaction" && !typedReaction && answerReactionStopWithCard(campaignId, sheet.id, intent, (id, chosen) => answerWatch(id, null, { chosen, shift: true }))) {
+    return Response.json({ resolved: true });
   }
   // A character in the plan the party is coordinating puts its move there,
   // not straight to the DM (issue 254): the plan resolves as one beat, and a

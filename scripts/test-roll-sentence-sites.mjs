@@ -154,6 +154,25 @@
 // dieParts), and anything else there is counted as a sentence. A suite of
 // their own holds what they store
 // (scripts/test-enforce-healing-dice-words.mjs).
+// A feature's own die (a die taken off a blow, a table's die, a distance, a
+// number to reach, a pool of hit points) is a die's sentence too, said by
+// dieSaid or by ownDieParts where it is the feature's name and nothing
+// else, and ownDieParts is one more builder the own-dice doors take. Where
+// its sentence names a second thing (a surge's entry, a score drained, the
+// spell Slow holds back) that is the roll's `used`, set by besideParts,
+// which this does not read. Eleven of its files hold a `reason` or a
+// `detail` of another kind and stay under the counted reading. A suite of
+// their own holds what they store
+// (scripts/test-enforce-own-die-words.mjs).
+// The GM's own dice (a table of the GM's own, a level's hit die, the hit
+// dice of a short rest, a stabilized creature's hours, whether someone of
+// the story agrees, a stranger's reaction, healing the GM's dice roll) are a
+// die's sentence too, or what a feature's damage is where the GM named the
+// healing in words. What a short rest's dice say after themselves (a die's
+// `plus`) is a list of the engine's own ids, which this does not read. Four
+// of its files hold a `reason` of another kind (a tool's argument, why a
+// sheet changed) and stay under the counted reading. A suite of their own
+// holds what they store (scripts/test-enforce-gm-dice-words.mjs).
 // The rolls nobody made (a trap's, a fall's, a draught's, the GM's own dice
 // for harm) are held at run time by a suite of their own
 // (scripts/test-enforce-sourced-roll-words.mjs) and by the sweep's hazard
@@ -200,9 +219,8 @@ const BY_PLACE = { rollCard: 4, dmRoll: 3, castersDamage: 3 };
 // named (namedCheck), which a creature's door hands on to a character's.
 const CHECK_FIELDS = ["checkSaid", "namedCheck"];
 // The dice of a character's own that heal or shield take what one of these
-// builds (src/lib/roll-parts.ts), or a sentence where their site has not
-// moved yet (a feature's own die).
-const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts"];
+// builds (src/lib/roll-parts.ts).
+const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts", "ownDieParts"];
 const BY_SAID = {
   rollCharacterSave: { at: 5, fields: ["saveSaid"] },
   // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).

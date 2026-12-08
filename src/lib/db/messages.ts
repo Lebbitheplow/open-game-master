@@ -1,3 +1,4 @@
+import { readRitualOutcomes, type RitualOutcome } from "@/lib/dm/ritual-outcome";
 import { normalizeSpeaker, normalizeSpokenLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
@@ -52,6 +53,7 @@ export type CampaignMessage = {
   // Who speaks each quoted line of a DM message, stored by its writer
   // (src/lib/dm/speech.ts). Empty where nobody speaks or before it existed.
   speech: SpokenLine[];
+  ritualOutcomes?: RitualOutcome[];
   // The shop a "<shop> is open" system line announces; the chat draws it
   // with a Browse wares button that opens the Market on that shop.
   shopId?: string;
@@ -86,6 +88,7 @@ type MessageRow = {
   speech_json?: string | null;
   shop_id?: string | null;
   roll_ids_json?: string | null;
+  ritual_outcomes_json?: string | null;
   created_at: string;
 };
 
@@ -96,6 +99,7 @@ function rollIdsOf(json: string | null | undefined): { rollIds?: string[] } {
 }
 
 function mapMessage(row: MessageRow): CampaignMessage {
+  const outcomes = row.author_type === "dm" ? readRitualOutcomes(parseJson<unknown>(row.ritual_outcomes_json ?? "null", null)) : [];
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -119,6 +123,7 @@ function mapMessage(row: MessageRow): CampaignMessage {
     speech: normalizeSpokenLines(parseJson<unknown>(row.speech_json ?? "null", null)),
     shopId: row.shop_id ?? undefined,
     ...rollIdsOf(row.roll_ids_json),
+    ...(outcomes.length ? { ritualOutcomes: outcomes } : {}),
     createdAt: row.created_at,
   };
 }
@@ -139,7 +144,7 @@ export function insertCampaignMessage(
     // DM message who speaks its quoted lines (src/lib/dm/speech.ts).
   } & (
     | { authorType: "player"; glyph?: never; speech?: never }
-    | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[] }
+    | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[]; ritualOutcomes?: readonly RitualOutcome[] }
     | { authorType: "system"; glyph: SystemGlyph; speech?: never; shopId?: string; rollIds?: readonly string[] }
   ),
 ): CampaignMessage {
@@ -149,9 +154,9 @@ export function insertCampaignMessage(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, created_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -171,6 +176,7 @@ export function insertCampaignMessage(
       input.speech?.length ? JSON.stringify(input.speech) : null,
       (input.authorType === "system" && input.shopId) || null,
       input.authorType === "system" && input.rollIds?.length ? JSON.stringify(input.rollIds) : null,
+      input.authorType === "dm" && input.ritualOutcomes?.length ? JSON.stringify(input.ritualOutcomes) : null,
       nowIso(),
     );
   touchCampaign(input.campaignId);
@@ -345,6 +351,22 @@ export function clearMessageDmTurn(messageId: string, dmTurnId: string): Campaig
     .prepare(`UPDATE campaign_messages SET dm_turn_id = NULL WHERE id = ? AND dm_turn_id = ?`)
     .run(messageId, dmTurnId);
   return result.changes > 0 ? getCampaignMessage(messageId) : null;
+}
+
+// A turn taken back keeps its passage (what was said was said), but not the
+// receipts under it (src/lib/dm/ritual-outcome.ts): a card that says the
+// server finished a ritual would stand beside a clock that no longer shows
+// its ten minutes. The passages changed; the caller publishes message_updated.
+export function clearRitualOutcomesOfTurn(campaignId: string, dmTurnId: string): CampaignMessage[] {
+  const db = getDatabase();
+  const held = db
+    .prepare(`SELECT id FROM campaign_messages WHERE campaign_id = ? AND dm_turn_id = ? AND author_type = 'dm' AND ritual_outcomes_json IS NOT NULL`)
+    .all(campaignId, dmTurnId) as Array<{ id: string }>;
+  const clear = db.prepare(`UPDATE campaign_messages SET ritual_outcomes_json = NULL WHERE id = ?`);
+  return held.flatMap(({ id }) => {
+    clear.run(id);
+    return getCampaignMessage(id) ?? [];
+  });
 }
 
 // The halted notice pointing at a turn, if it is still offering a retry.

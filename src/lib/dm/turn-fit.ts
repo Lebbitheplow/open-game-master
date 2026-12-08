@@ -12,6 +12,13 @@ import { storyContextTokens } from "@/lib/model-client";
 // the transcript gives way oldest first, the turn's own calls and results
 // never do (only the long fields of results before the latest call shrink),
 // and the reply keeps at least half the turn's reserve.
+//
+// The cut is the turn's, not the call's (audit 2026-12-06, D7). Near the
+// window each call dropped only the lines it needed, so the transcript began
+// on another line every call and the server read all of it again each time:
+// about 20K tokens a call on a 64K window. Now the first call that has to
+// drop leaves room for the calls after it, and what any call left out the
+// later ones leave out too (the trace's calls say how many lines).
 
 // The calls kept on a turn's trace; a turn makes four, plus a few rescues.
 const CALLS_KEPT = 16;
@@ -19,9 +26,11 @@ const CALLS_KEPT = 16;
 export function turnCallFit(turn: Pick<DmTurn, "contextTrace">): NonNullable<DmCallOptions["fit"]> {
   const shape = turn.contextTrace?.shape;
   if (shape && shape.promptMessages > 0) {
+    const dropped = Math.max(0, ...(turn.contextTrace?.calls ?? []).map((call) => call.dropped));
     return {
       ...(shape.historyEnd > shape.historyStart ? { history: { start: shape.historyStart, end: shape.historyEnd } } : {}),
       protectFrom: shape.promptMessages,
+      ...(dropped > 0 ? { dropped } : {}),
     };
   }
   // A turn from before the shape was kept: nothing is dropped, only the long
@@ -35,13 +44,21 @@ export function turnMinOutputTokens(campaign: Campaign): number {
   return Math.max(1_024, Math.floor(responseReserveTokens(storyContextTokens(campaign.settings)) / 2));
 }
 
+// The room a call that has to drop transcript lines leaves for the turn's
+// later calls: a sixteenth of the window, 4,000 tokens at most. A turn's
+// call and its result add about 700 tokens, and a turn makes four calls and
+// a rescue or two.
+export function turnDropHeadroomTokens(windowTokens: number): number {
+  return Math.min(4_000, Math.floor(windowTokens / 16));
+}
+
 export function turnCallOptions(
   campaign: Campaign,
   turn: Pick<DmTurn, "id" | "callIndex" | "contextTrace">,
   task: string,
 ): Pick<DmCallOptions, "fit" | "minOutputTokens" | "meta"> {
   return {
-    fit: turnCallFit(turn),
+    fit: { ...turnCallFit(turn), headroomTokens: turnDropHeadroomTokens(storyContextTokens(campaign.settings)) },
     minOutputTokens: turnMinOutputTokens(campaign),
     meta: { task, turnId: turn.id, callIndex: turn.callIndex },
   };

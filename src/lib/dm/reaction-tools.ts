@@ -15,7 +15,7 @@
 // Split from action-tools.ts, which re-exports the handler.
 
 import { wordedCard } from "@/lib/dm/roll-card";
-import { dieSaid, featureParts, foeTarget, recordedUsed, rolledAgainParts, sheetTarget } from "@/lib/roll-parts";
+import { dieSaid, featureParts, foeTarget, ownDieParts, recordedUsed, rolledAgainParts, sheetTarget } from "@/lib/roll-parts";
 import { heldAuthored, authoredReactionNamed, heldReaction } from "@/lib/srd/authored-effects";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { cuttingWordsImmunity } from "@/lib/dm/mt-srd-reach";
@@ -39,7 +39,7 @@ import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { classLevelFor } from "@/lib/srd/multiclass";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { spellEngineName, spellFactsFor } from "@/lib/content";
-import { addSheetCondition, rollCard } from "@/lib/dm/action-common";
+import { addSheetCondition } from "@/lib/dm/action-common";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import { devotedGuard } from "@/lib/dm/devoted-guard";
@@ -206,7 +206,7 @@ function deflectMissiles(ctx: Ctx): ToolResult {
   }
   spendReaction(ctx);
   const dex = computeSheetDerived(sheet).abilityMods.dex;
-  const die = rollCard(campaign, ctx.turn, sheet.id, "custom", `${sheet.name}: Deflect Missiles`, "1d10", null).total;
+  const die = wordedCard(campaign, ctx.turn, sheet.id, "custom", ownDieParts("Deflect Missiles", sheetTarget(sheet)), "1d10", null).total;
   const reduction = die + dex + (monk || sheet.level);
   const corrected = record.swings.map((swing, at) =>
     at === index ? cutBlow(swing, reduction) : swing,
@@ -329,7 +329,7 @@ function cuttingWords(ctx: Ctx): ToolResult {
     resources: { ...sheet.resources, bardic_inspiration: { max: pool.max, used: pool.used + 1 } },
   }, "Cutting Words: a Bardic Inspiration die");
   const dieExpression = bardDie(sheet);
-  const die = rollCard(campaign, ctx.turn, sheet.id, "custom", `${sheet.name}: Cutting Words`, dieExpression, null).total;
+  const die = wordedCard(campaign, ctx.turn, sheet.id, "custom", ownDieParts("Cutting Words", sheetTarget(sheet)), dieExpression, null).total;
   const swing = record.swings[index];
   // Off the attack roll when that turns the hit into a miss (a natural 20
   // hits whatever the total), otherwise off the damage.

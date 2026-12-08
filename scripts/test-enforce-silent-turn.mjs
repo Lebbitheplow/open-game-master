@@ -111,6 +111,20 @@ await test("A paragraph pasted from an earlier passage is cut from what the tabl
   assert.match(second?.content ?? "", /What do you do\?/);
 });
 
+await test("A reply that pastes paragraphs from two earlier passages under one new line is sent back once, and the table reads its retelling, not that line alone (issue 1265)", async () => {
+  const study =
+    "The runes are older than the camp, older than the road that brought you here. The script is High Elvish, a language of warding and binding, and Bran knows its roots.";
+  const rain =
+    "Rain hammers the canvas of the nearest tent, and the fire hisses under it. Somewhere past the wagons a horse stamps and blows, uneasy in the dark.";
+  await turn("I study the runes on the post.", [reply({ text: `${study}\n\nWhat do you do?` })]);
+  await turn("I wait for the rain to ease.", [reply({ text: `${rain}\n\nWhat do you do?` })]);
+  const pasted = `${study}\n\n${rain}\n\n*"By the Seal of the Seven, this place is hallowed."*\n\nThe Mark of Ash.`;
+  const retold =
+    "Bran works along the stockade with his hand on the wet timber until his fingers find a second carving, cut deep and blackened at the edges.\n\n*\"By the Seal of the Seven, this place is hallowed.\"*\n\nBeneath it, burned into the wood, is a mark he knows from the old wars: the Mark of Ash. What do you do?";
+  const message = await turn("I search the camp for a clue to the counter-phrase.", [reply({ text: pasted }), reply({ text: retold })]);
+  assert.equal(String(message?.content ?? "").trim(), retold, "the pasted reply was posted, or cut down to its new line");
+});
+
 // The report's turn, for a player who rolls their own dice.
 const submitRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
 async function rollCards(face) {

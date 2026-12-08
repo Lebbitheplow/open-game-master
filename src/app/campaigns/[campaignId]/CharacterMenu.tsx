@@ -6,11 +6,13 @@ import {
   BookUser,
   Crown,
   Flag,
+  LogOut,
   MessageSquare,
   MoreVertical,
   ShieldBan,
   StickyNote,
   UserMinus,
+  UserX,
   Users,
   Volume2,
   VolumeX,
@@ -35,6 +37,8 @@ export function CharacterMenu({
   onMessage,
   onTrade,
   onLend,
+  onLeave,
+  onRemove,
   canModerate = false,
   canMute = false,
   muted = false,
@@ -53,6 +57,11 @@ export function CharacterMenu({
   // with somebody to hand it to: opens the picker on the card. It lives here
   // so a card carries no picker until somebody asks for one.
   onLend?: () => void;
+  // Leaving a running table for good (issue 997, LeaveTableDialog): on my
+  // own character, "Leave this table"; on another player's, for whoever
+  // decides there, "Remove from the table". Both ask first.
+  onLeave?: () => void;
+  onRemove?: () => void;
   // Another player's character: report and block are offered.
   canModerate?: boolean;
   // The lead or owner looking at another player: mute and unmute.
@@ -173,6 +182,14 @@ export function CharacterMenu({
               <UserMinus className="size-3.5 text-red-400" /> {t("Dismiss companion")}
             </DropdownMenu.Item>
           ) : null}
+          {onLeave ? (
+            <>
+              <DropdownMenu.Separator className="my-1 h-px bg-stone-800" />
+              <DropdownMenu.Item className={item} data-leave-table-item="" onSelect={defer(onLeave)}>
+                <LogOut className="size-3.5 text-red-400" /> {t("Leave this table")}
+              </DropdownMenu.Item>
+            </>
+          ) : null}
           {canMute ? (
             <DropdownMenu.Item className={item} onSelect={() => setMuted(!muted)}>
               {muted ? (
@@ -184,6 +201,11 @@ export function CharacterMenu({
                   <VolumeX className="size-3.5 text-orange-400" /> {t("Mute player")}
                 </>
               )}
+            </DropdownMenu.Item>
+          ) : null}
+          {onRemove ? (
+            <DropdownMenu.Item className={item} data-remove-player-item="" onSelect={defer(onRemove)}>
+              <UserX className="size-3.5 text-red-400" /> {t("Remove from the table")}
             </DropdownMenu.Item>
           ) : null}
           {canModerate ? (

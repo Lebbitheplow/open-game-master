@@ -11,7 +11,7 @@ const { test, finish } = suite("test-campaign-creator-flow");
 const { DEFAULT_DRAFT } = await import("../src/app/create-campaign/draft.ts");
 const { tableSheet } = await import("../src/app/create-campaign/table-sheet.ts");
 const { GROUP_STEP } = await import("../src/app/create-campaign/groups.ts");
-const { withCapabilities } = await import("../src/app/create-campaign/capabilities.ts");
+const { offersCampaignBackendProbe, withCapabilities } = await import("../src/app/create-campaign/capabilities.ts");
 const { campaignPayload } = await import("../src/app/create-campaign/payload.ts");
 const summaries = await import("../src/app/create-campaign/summaries.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
@@ -89,6 +89,22 @@ await test("the server's limits keep what the person wanted, and change nothing 
   assert.deepEqual(capable.wanted, {});
 });
 
+await test("the first step offers the existing backend probe to admins only while the storyteller is not answering", () => {
+  const withStory = (story) => ({ story, images: { configured: true }, tts: { configured: false } });
+  const down = withStory({ configured: true, reachable: false, backendProbe: true });
+  assert.equal(offersCampaignBackendProbe(true, down), true);
+  assert.equal(offersCampaignBackendProbe(false, down), false, "only an admin may run the test");
+  const healthy = withStory({ configured: true, reachable: true, backendProbe: true });
+  assert.equal(offersCampaignBackendProbe(true, healthy), false, "a healthy server adds nothing to the creator");
+  assert.equal(offersCampaignBackendProbe(false, healthy), false);
+  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: false, backendProbe: false })), false, "agents do not use the HTTP probe");
+  assert.equal(offersCampaignBackendProbe(true, withStory({ configured: true, reachable: false })), false, "old hosts have not advertised the probe here");
+  assert.equal(offersCampaignBackendProbe(true, null), false);
+  const identity = read("IdentityFields.tsx");
+  assert.match(identity, /<BackendProbe which="story" baseUrl="" model="" onResult=\{setStoryProbePassed\} \/>/);
+  assert.match(identity, /storyUnreachable && \(aiNarrates \|\| showBackendProbe\) && !storyProbePassed/, "falling back to a human GM still shows the outage");
+});
+
 await test("the payload is normalized as it always was", () => {
   const draft = {
     ...DEFAULT_DRAFT,
@@ -117,6 +133,41 @@ await test("the payload is normalized as it always was", () => {
   // a multiplayer campaign, and the solo door is one player whatever the count.
   assert.equal(campaignPayload({ ...draft, maxPlayers: 1 }, { solo: false, aiNarrates: true }).maxPlayers, 1);
   assert.equal(campaignPayload({ ...draft, maxPlayers: 6 }, { solo: true, aiNarrates: true }).maxPlayers, 1);
+});
+
+// Audit F3: a safety line over 60 characters, or a 13th line. The creator
+// drew normalizeSafety(draft.safety) and posted the raw draft, which the
+// schema refuses, so Create failed with "Invalid campaign settings." naming
+// no field; the lobby's settings failed the same way.
+await test("a safety line over the limit leaves as the creator shows it, and the list field caps what it keeps", async () => {
+  const { LINE_LENGTH_MAX, LINE_MAX, normalizeSafety, safetyListFromText } = await import("../src/lib/dm/safety-logic.ts");
+  const { gameSettingsSchema } = await import("../src/lib/schemas/game-settings.ts");
+  const long = "graphic descriptions of animals being hurt or killed on the page";
+  assert.ok(long.length > LINE_LENGTH_MAX);
+  const thirteen = Array.from({ length: LINE_MAX + 1 }, (_, index) => `line ${index + 1}`);
+
+  // The list field: what is typed is kept as the server would keep it.
+  assert.deepEqual(safetyListFromText(`spiders,  ${long} ,, spiders`), ["spiders", long.slice(0, LINE_LENGTH_MAX)]);
+  assert.equal(safetyListFromText(thirteen.join(", ")).length, LINE_MAX);
+  assert.deepEqual(safetyListFromText("  "), []);
+  const fields = fs.readFileSync(new URL("../src/components/SafetyToneFields.tsx", import.meta.url), "utf8");
+  assert.match(fields, /onBlur=\{\(\) => onChange\(safetyListFromText\(text\)\)\}/, "the list field keeps its own split instead of the shared one");
+
+  // The creator: a draft that holds the raw text (a saved default, an older
+  // draft) still posts what the review shows.
+  const draft = { ...DEFAULT_DRAFT, safety: { ...DEFAULT_DRAFT.safety, lines: [long], veils: thirteen } };
+  const sent = campaignPayload(draft, { solo: false, aiNarrates: true }).gameSettings.safety;
+  assert.deepEqual(sent, normalizeSafety(draft.safety));
+  assert.equal(sent.lines[0].length, LINE_LENGTH_MAX);
+  assert.equal(sent.veils.length, LINE_MAX);
+  assert.equal(gameSettingsSchema.partial().safeParse({ safety: sent }).success, true, "the schema takes what the creator sends");
+  assert.equal(gameSettingsSchema.partial().safeParse({ safety: draft.safety }).success, false, "the raw draft is what the schema refused");
+
+  // The lobby's patch sends the same shape.
+  const groups = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/GameSettingsGroups.tsx", import.meta.url), "utf8");
+  assert.match(groups, /onSafety=\{\(safety\) => patch\(\{ safety: normalizeSafety\(safety\) \}\)\}/);
+  // And the hint says the limit, from the same two numbers.
+  assert.match(read("SafetyFields.tsx"), /count: LINE_MAX, length: LINE_LENGTH_MAX/);
 });
 
 await test("the closed groups and the review say what is set, from the draft", () => {

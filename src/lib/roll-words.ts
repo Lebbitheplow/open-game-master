@@ -91,7 +91,7 @@ import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
-import skillsJson from "@/lib/srd/skills.json";
+import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
 export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" | "de" };
@@ -227,6 +227,28 @@ export const TURNED_DICE_VERSION = 12;
 // shows such a roll by its stored sentence ("Cure Wounds on Aria (1d8+3)").
 // One that says nothing new ("Aria: Rally") is still made in the ninth.
 export const HEALING_DICE_VERSION = 13;
+
+// The version of the words a die makes where it is one of the sentences
+// added with a feature's own die (OWN_DICE): the dice a class's, a
+// creature's or a spell's feature rolls that are neither its damage nor its
+// healing, some of which name a second thing beside what they name (the
+// roll's `used`), as no die before them did. A build that knows only the
+// first thirteen shows such a roll by its stored sentence ("Aria: Wild Magic
+// Surge (on a 1 the magic surges)"). One that says nothing new ("Aria:
+// Parry") is still made in the ninth.
+export const OWN_DICE_VERSION = 14;
+
+// The version of the words a roll makes where it says something added with
+// the GM's own dice (GM_DICE: a level's hit die, the hit dice of a short
+// rest, the hours a stabilized creature waits, whether someone of the story
+// agrees, a stranger's reaction), some of which say more dice after their
+// sentence (a die's `plus`), as no die before them did; or the engine's own
+// name for healing nobody named (GM_EFFECTS). A build that knows only the
+// first fourteen shows such a roll by its stored sentence ("short rest: 2 hit
+// dice + Song of Rest 1d6"). One that says nothing new (a table of the GM's
+// own by its name, healing the GM named) is still made in the version that
+// has its words: the ninth, or the first.
+export const GM_DICE_VERSION = 15;
 
 // The fields a roll's words are made from, and no others: rollWords cannot
 // read a field that is not listed here, and a waiting card is sent exactly
@@ -370,6 +392,22 @@ const DICE_EFFECTS = {
   alchemists_fire: "alchemist's fire",
 } as const;
 
+// What the GM's own dice heal with where the GM gave no words for it. The
+// fourteenth version of the words did not have it.
+const GM_EFFECTS = {
+  healing: "Healing",
+} as const;
+const GM_EFFECT_IDS: ReadonlySet<string> = new Set(Object.keys(GM_EFFECTS));
+
+// Whether a roll names something the fourteenth version of the words did not
+// have as what it was made with: one of the engine's names added with the
+// GM's own dice. Such a roll is made in the fifteenth version
+// (src/lib/roll-parts.ts wordedParts).
+export function saysGmWords(named: unknown): boolean {
+  const used = named as { kind?: unknown; key?: unknown } | null | undefined;
+  return used?.kind === "effect" && typeof used.key === "string" && GM_EFFECT_IDS.has(used.key);
+}
+
 // The engine's own name for what a roll was made with where nobody named it:
 // an area a creature made with no spell or action behind it, the effect a
 // cast that names no spell throws. Stored as what was used with the kind
@@ -385,6 +423,7 @@ export const ROLL_EFFECTS = {
   ...FEATURE_EFFECTS,
   ...WORLD_EFFECTS,
   ...DICE_EFFECTS,
+  ...GM_EFFECTS,
 } as const;
 export type RollEffectId = keyof typeof ROLL_EFFECTS;
 
@@ -770,7 +809,98 @@ const HEALING_DICE = {
   healers_kit: "Healer: a healer's kit use on {target} (1d6 + 4 + {at} Hit Dice)",
 } as const;
 
-export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE, ...TURNED_DICE, ...HEALING_DICE } as const;
+// The sentences of a feature's own die, which the thirteenth version of the
+// words did not have: the dice a class's, a creature's or a spell's feature
+// rolls that are neither its damage nor its healing ("Aria: Parry" needs none
+// of them). `{source}` is the feature, shown as written, a spell by its
+// row's name, or a creature's own action, said as its attack is. `{used}` is
+// a second thing the sentence names (the roll's `used`: the spell a feature
+// rode, the entry of a table), and `{ability}` the three letters of an
+// ability where that is what was used. `{thing}` and `{owner}` are what the
+// die names and a creature where a sentence says both apart; `{target}` is
+// whom it lands on, `{at}` a number the sentence counts and `{dice}` the
+// dice as they are rolled.
+const OWN_DICE = {
+  // A feature's die with what it rode after it: "Spell Bombardment (Fire Bolt)".
+  beside: "{source} ({used})",
+  // A wild magic surge: the d20 that decides it, the table's die, and the
+  // dice of one of the table's entries, by the entry's name.
+  surges_on_1: "{source} (on a 1 the magic surges)",
+  wild_table: "{source}, the wild magic table",
+  part: "{source}, {used}",
+  // What a barbarian's wild surge throws.
+  shadowy_tendrils: "{source}, shadowy tendrils",
+  surge_temporary_hp: "{source}, temporary hit points",
+  spirits_burst: "{source}, the spirit's burst",
+  bolt_of_light: "{source}, bolt of light",
+  spells_stay_gone: "{source}, long rests the spells stay gone",
+  recharge_rests: "{source} recharge (long rests)",
+  slots_level: "{source}: the slot's level",
+  its_effect: "{source}: its effect",
+  distance: "{source}: distance",
+  // Divine Intervention's d100, with the cleric's level.
+  at_or_under: "{source} (at or under {at})",
+  beasts_answer: "{source}: how many beasts answer ({dice})",
+  the_arrow: "{source}, the arrow",
+  weapon_die: "{source}, one more weapon die",
+  // An area's save rolled for a knight's echo, with the knight's bonus.
+  echo_save: "{owner}'s echo: {ability} save against {thing}",
+  // A creature's own: an ability score its hit drains, a legendary action's
+  // throw, and the d6 that gives a spent action back.
+  drained_from: "{owner}'s {thing}: {ability} drained from {target}",
+  direction: "{source}'s direction",
+  thrown_into_surface: "thrown into a solid surface",
+  thrown_into_creature: "thrown into a creature",
+  recharge: "recharge",
+  // A spell's own: Confusion's pick, the pool a spell rolls, a Prismatic
+  // Spray's ray, Slow's d20 for a cast, Mirror Image's and Blink's d20.
+  picks_target: "{source} picks who it attacks",
+  can_affect: "{source}: hit points it can affect",
+  ray_strikes: "{source}: the ray that strikes {target}",
+  slow_cast: "{thing}: {owner} casts {used} (11 or higher and it waits for their next turn)",
+  turns_attack: "{source} ({at} or higher turns the attack)",
+  to_ethereal: "{source} (11 or higher: to the Ethereal Plane)",
+} as const;
+
+// The sentences of the GM's own dice, which the fourteenth version of the
+// words did not have: the dice the table's own rules roll for a character or
+// for someone of the story, with no feature behind them. `{at}` is a number
+// the sentence counts (a level, how many hit dice), `{dice}` the dice as they
+// are rolled, and `{source}` whom the sentence names: a character, or someone
+// of the story by the name the GM gave.
+const GM_DICE = {
+  // The hit die of a level gained, at a table that rolls its hit points.
+  level_hit_die: "level {at}: hit die {dice}",
+  // The hit dice a character spends on a short rest: one, or more.
+  short_rest_die: "short rest: {at} hit die",
+  short_rest_dice: "short rest: {at} hit dice",
+  // What a stabilized creature waits before it wakes.
+  regains_hp: "hours until {source} regains 1 hit point (1d4)",
+  // The mind of someone of the story, on the GM's own card.
+  whether_agree: "whether they agree",
+  // How a stranger takes to the party at first sight.
+  reaction_roll: "Reaction roll for {source}",
+} as const;
+
+// More dice a die's sentence says after itself (a die's `plus`), each a
+// sentence of the engine's own by its id, joined to what stands before it
+// (PLUS_WORDS): what a bard's song, a chef's meal and a genie's vessel add to
+// the hit dice of a short rest. The feature is named in each. `{dice}` is the
+// die it adds, `{at}` the number it adds to each die.
+const PLUS_DICE = {
+  song_of_rest: "Song of Rest {dice}",
+  chef: "Chef {dice}",
+  sanctuary_vessel: "Sanctuary Vessel {at} a die",
+} as const;
+export type RollPlusId = keyof typeof PLUS_DICE;
+const PLUS_WORDS = "{words} + {more}";
+
+// The two of them that open with whose a thing is in English: a creature
+// kept from the table opens them with a capital, as any sentence opens, in
+// each language whose line puts the owner first too.
+const OWNER_OPENS: ReadonlySet<string> = new Set(["echo_save", "drained_from"]);
+
+export const DIE_WORDS = { ...WORLD_DICE, ...FEATURE_DICE, ...TURNED_DICE, ...HEALING_DICE, ...OWN_DICE, ...GM_DICE } as const;
 export type RollDieId = keyof typeof DIE_WORDS;
 
 // Whether a die is said in a way the tenth version of the words did not
@@ -789,6 +919,19 @@ export function isTurnedDie(die: { say: string }): boolean {
 // thirteenth.
 export function isHealingDie(die: { say: string }): boolean {
   return Object.hasOwn(HEALING_DICE, die.say);
+}
+
+// Whether it is said in a way the thirteenth did not have, so it is made in
+// the fourteenth.
+export function isOwnDie(die: { say: string }): boolean {
+  return Object.hasOwn(OWN_DICE, die.say);
+}
+
+// Whether it is said in a way the fourteenth did not have, so it is made in
+// the fifteenth: one of the sentences added with the GM's own dice, or any
+// die that says more dice after its sentence.
+export function isGmDie(die: { say: string; plus?: unknown }): boolean {
+  return Object.hasOwn(GM_DICE, die.say) || Array.isArray(die.plus);
 }
 
 // How a roll nobody at the table made is said (src/lib/roll-sources.ts: a
@@ -838,12 +981,6 @@ const AGAIN_WORDS = "{words}, rolled again";
 // the ability's id, "Aria: Stealth to hide: stealth". Kept, so the English
 // reads as it did; another language says the skill by its name there.
 const TAIL_WORDS = "{words}: {id}";
-
-// The skills by their id (src/lib/srd/skills.json, the list a sheet shows
-// them from): the name each has in English, and in French where the list
-// gives one. Spanish and German have no skill names yet and read the
-// English, as their sheets do (src/lib/srd/index.ts skillLabel).
-const SKILLS: ReadonlyMap<string, { name: string; fr?: string }> = new Map(skillsJson.skills.map((skill) => [skill.id, skill]));
 
 // The abilities' names, words of the dictionaries: what a check with no
 // skill is called where its sentence names it whole ("Strength to improvise").
@@ -905,7 +1042,7 @@ const ENGLISH: RollTranslator = Object.assign((key: string, vars?: Record<string
 
 // Whether these parts make a roll's words, in a version this build knows.
 export function makesWords(parts: RollParts | null | undefined): parts is WordedParts {
-  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION || parts?.worded === TURNED_DICE_VERSION || parts?.worded === HEALING_DICE_VERSION;
+  return parts?.worded === WORDS_VERSION || parts?.worded === ACTION_WORDS_VERSION || parts?.worded === CAST_WORDS_VERSION || parts?.worded === SAVE_WORDS_VERSION || parts?.worded === CHECK_WORDS_VERSION || parts?.worded === ASKED_WORDS_VERSION || parts?.worded === FEATURE_WORDS_VERSION || parts?.worded === WORLD_WORDS_VERSION || parts?.worded === DICE_WORDS_VERSION || parts?.worded === THROWN_WORDS_VERSION || parts?.worded === FEATURE_DICE_VERSION || parts?.worded === TURNED_DICE_VERSION || parts?.worded === HEALING_DICE_VERSION || parts?.worded === OWN_DICE_VERSION || parts?.worded === GM_DICE_VERSION;
 }
 
 // What was used, in the reader's language: its row's name where its key says
@@ -924,8 +1061,7 @@ function usedWords(t: RollTranslator, used: RollUsed): string {
     // the name a sheet of that language shows it under. Its stored name is
     // never read where the list has the skill, so a creature called
     // "Deception" kept from the table leaves the word alone.
-    const skill = used.key ? SKILLS.get(used.key) : undefined;
-    return skill ? (locale === "fr" && skill.fr ? skill.fr : skill.name) : used.name;
+    return used.key ? skillLabel(used.key, locale, used.name) : used.name;
   }
   if (used.kind === "effect") {
     // The engine's own name, by its id: a word of the dictionaries, in
@@ -1053,11 +1189,11 @@ function afterWords(t: RollTranslator, parts: RollWordParts): string[] {
 function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): string {
   const used = parts.used;
   const english = (t.locale ?? "en") === "en";
-  const skill = used?.kind === "skill" && used.key ? SKILLS.get(used.key) : undefined;
+  const skill = used?.kind === "skill" && used.key ? skillLabel(used.key, t.locale ?? "en", used.name) : "";
   const code = used?.kind === "ability" && used.key ? used.key.toUpperCase() : "";
   const ability = code ? t(code) : "";
   const whole = used?.kind === "ability" && used.key && Object.hasOwn(ABILITY_WORDS, used.key) ? t(ABILITY_WORDS[used.key]) : "";
-  const name = skill ? (t.locale === "fr" && skill.fr ? skill.fr : skill.name) : whole || (used?.name ?? "");
+  const name = skill || whole || (used?.name ?? "");
   // The id is the code's own word, and English shows it as every check's
   // card has; another language has no such word and says the name.
   const id = english ? (used?.key ?? "") : skill ? name : ability || name;
@@ -1104,7 +1240,22 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string
   // Whom a feature's damage lands on, where its sentence names them: a
   // roll's targets, as an area's creatures are.
   const target = (parts.targets ?? []).map((one) => targetWords(t, one)).join(", ");
-  const words = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: die.of ? targetWords(t, die.of) : "", target, at: die.at ?? "", dice: die.dice ?? "", type });
+  // A second thing a feature's own die names beside what it names: what the
+  // roll was made with, said as it is anywhere, and an ability by its three
+  // letters where the sentence says it so ("STR drained from Aria").
+  const used = parts.used ? usedWords(t, parts.used) : "";
+  const ability = parts.used?.kind === "ability" && parts.used.key ? t(parts.used.key.toUpperCase()) : "";
+  const whose = die.of ? targetWords(t, die.of) : "";
+  const alone = t(sentence, { source: sourceWords(t, die), thing: die.from ? usedWords(t, die.from) : "", owner: whose, target, at: die.at ?? "", dice: die.dice ?? "", type, used, ability });
+  // More dice said after the sentence, each joined to what stands before it:
+  // "short rest: 2 hit dice + Song of Rest 1d6". One whose id this build does
+  // not know says nothing.
+  const plus = Array.isArray(die.plus) ? die.plus.filter((more) => Boolean(more) && typeof more === "object") : [];
+  const said = plus.reduce((words, more) => (Object.hasOwn(PLUS_DICE, more.say) ? t(PLUS_WORDS, { words, more: t(PLUS_DICE[more.say], { dice: more.dice ?? "", at: more.at ?? "" }) }) : words), alone);
+  // "someone unseen" is written in lower case: where it opens the words it
+  // takes a capital, which it does or not by the reader's language ("Someone
+  // unseen's Life Drain", "Life Drain de quelqu’un hors de vue").
+  const words = OWNER_OPENS.has(die.say) && die.of?.kind === "unseen" && whose && said.startsWith(whose) ? opening(said) : said;
   const who = rollerWords(t, die.who);
   // A die's sentence names its targets itself. One with `aim` (an attack
   // rolled again) names them after its sentence and its notes instead,

@@ -1,5 +1,33 @@
 {
   "messages": {
+    "The turning year": "Das Jahr im Wandel",
+    "Twelve months": "Zwölf Monate",
+    "Just count the days": "Nur die Tage zählen",
+    "Day {day}, year {year}{suffix} ({time})": "Tag {day}, Jahr {year}{suffix} ({time} Uhr)",
+    "{month} {day}, year {year}{suffix} ({time})": "{day}. {month}, Jahr {year}{suffix} ({time} Uhr)",
+    "{weekday}, {date}": "{weekday}, {date}",
+    "the day of {name}": "am Tag von {name}",
+    "under a full {name}": "unter dem Vollmond {name}",
+    "under a new {name}": "bei Neumond ({name})",
+    "Now: {date}": "Jetzt: {date}",
+    "Year suffix": "Zusatz zur Jahreszahl",
+    "Month {number} name": "Name von Monat {number}",
+    "Days in {name}": "Tage in {name}",
+    "Month {number}": "Monat {number}",
+    "Weekdays, comma separated": "Wochentage, durch Kommas getrennt",
+    "Moon name": "Name des Mondes",
+    "Festival month": "Monat des Festes",
+    "Festival day": "Tag des Festes",
+    "Festival name": "Name des Festes",
+    "Remove festival": "Fest entfernen",
+    "Save calendar": "Kalender speichern",
+    "Nothing on the calendar yet.": "Noch keine Ereignisse im Kalender.",
+    "Event month": "Monat des Ereignisses",
+    "Event day": "Tag des Ereignisses",
+    "Repeats": "Wiederholung",
+    "Who sees it": "Sichtbar für",
+    "What the table learns": "Was die Gruppe erfährt",
+    "What the table learns when it comes round": "Was die Gruppe erfährt, wenn das Ereignis eintritt",
     "Unlink it": "Verknüpfung lösen",
     "Made {made} of {total}. One was not made: each can be retried on its own below.": "{made} von {total} erstellt. Eines wurde nicht erstellt: Jedes lässt sich unten einzeln erneut versuchen.",
     ". Nothing is made yet.": ". Noch nichts erstellt.",
@@ -20,6 +48,9 @@
     "Connect": "Verbinden",
     "Try again": "Erneut versuchen",
     "Could not reach the server. Check your connection and try again.": "Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "The server did not answer as it should. It may be restarting. Try again in a moment.": "Der Server hat nicht wie erwartet geantwortet. Vielleicht startet er gerade neu. Versuche es gleich noch einmal.",
+    "Live connection interrupted": "Live-Verbindung unterbrochen",
+    "The table may be out of date until the connection returns.": "Bis die Verbindung wieder steht, können die Angaben am Tisch veraltet sein.",
     "Your session has ended. Sign in, then try again.": "Deine Sitzung ist abgelaufen. Melde dich an und versuche es dann erneut.",
     "Character not found or you do not have access to it.": "Charakter nicht gefunden, oder du hast keinen Zugriff darauf.",
     "The server could not load this character. Try again.": "Der Server konnte diesen Charakter nicht laden. Versuche es erneut.",
@@ -42,6 +73,8 @@
     "App settings": "App-Einstellungen",
     "App guide": "App-Anleitung",
     "Log out": "Abmelden",
+    "You were not logged out.": "Du wurdest nicht abgemeldet.",
+    "The setup was not marked as finished.": "Die Einrichtung wurde nicht als abgeschlossen gespeichert.",
     "Back to the app's home screen": "Zurück zum Startbildschirm der App",
     "Only the Game Master can do that.": "Das kann nur der Spielleiter.",
     "Only the party lead can do that.": "Das kann nur der Gruppenanführer.",
@@ -314,10 +347,10 @@
     "The Game Master has not spoken yet. Step in and the first scene is yours.": "Die Spielleitung hat noch nicht gesprochen. Tritt ein, und die erste Szene gehört dir.",
     "Your first tale": "Deine erste Geschichte",
     "Every campaign starts with an empty table.": "Jede Kampagne beginnt mit einem leeren Tisch.",
-    "Create one and invite your friends, or join theirs with a room code below.": "Erstelle eine und lade deine Freunde ein, oder tritt unten mit einem Raumcode ihrer bei.",
+    "Create one and invite your friends, or join theirs with a room code below.": "Erstelle eine Kampagne und lade Freunde ein. Oder gib unten einen Raumcode ein, um ihnen beizutreten.",
     "On this server an administrator starts the campaigns. Ask them for a room code and join below.": "Auf diesem Server starten Administratoren die Kampagnen. Bitte sie um einen Raumcode und tritt unten bei.",
-    "Forge a new world": "Schmiede eine neue Welt",
-    "The road is dark": "Der Weg ist dunkel",
+    "Forge a new world": "Erschaffe eine neue Welt",
+    "The road is dark": "Das Abenteuer muss warten",
     "Could not load your campaigns.": "Deine Kampagnen konnten nicht geladen werden.",
     "Waking the GM": "Die SL wird geweckt",
     "No AI storyteller · human-run tables": "Kein KI-Erzähler · von Menschen geleitete Tische",
@@ -333,10 +366,10 @@
     "Join with a code": "Mit Code beitreten",
     "Workshop": "Werkstatt",
     "Start here": "Hier starten",
-    "A prepared one-evening adventure, heroes included": "Ein vorbereitetes Ein-Abend-Abenteuer, Helden inklusive",
-    "Your own table: its world, its rules, your friends": "Dein eigener Tisch: seine Welt, seine Regeln, deine Freunde",
+    "A prepared one-evening adventure, heroes included": "Ein fertiges Abenteuer für einen Abend, mit spielbereiten Helden.",
+    "Your own table: its world, its rules, your friends": "Dein eigener Spieltisch: deine Welt, deine Regeln, deine Freunde",
     "A custom adventure for you alone": "Ein maßgeschneidertes Abenteuer nur für dich",
-    "Sit at a friend's table with their invite": "Setz dich mit einer Einladung an den Tisch eines Freundes",
+    "Sit at a friend's table with their invite": "Tritt mit einer Einladung dem Spieltisch eines Freundes bei.",
     "just now": "gerade eben",
     "{count} minutes ago": "vor {count} Minuten",
     "an hour ago": "vor einer Stunde",
@@ -388,8 +421,8 @@
     "Party of {count} at level {level}": "Gruppe aus {count} auf Stufe {level}",
     "Copy this workshop and everything in it": "Diese Werkstatt mit allem, was darin ist, kopieren",
     "Nothing on the bench yet. A workshop is yours alone, and nothing in it reaches a table until you bring it in.": "Noch nichts auf der Werkbank. Eine Werkstatt gehört nur dir, und nichts darin erreicht einen Spieltisch, bis du es hineinbringst.",
-    "Join with a room code": "Mit einem Raumcode beitreten",
-    "Join by sigil": "Mit Siegel beitreten",
+    "Join with a room code": "Mit Raumcode beitreten",
+    "Join by sigil": "Mit Raumcode beitreten",
     "A friend running a table gives you an eight-letter sigil.": "Ein Freund, der einen Spieltisch leitet, gibt dir ein Siegel aus acht Buchstaben.",
     "Room code": "Raumcode",
     "Joining...": "Beitritt läuft…",
@@ -734,7 +767,7 @@
     "Downed go deaf": "Gefallene werden taub",
     "At 0 hit points a character stops hearing the table": "Bei 0 Trefferpunkten hört ein Charakter den Tisch nicht mehr",
     "The server has its own switch for live audio too; if the owner keeps it off, these settings wait until it is on. Transcription is turned on from the lobby's Game settings, where everyone at the table is told it is on.": "Der Server hat auch einen eigenen Schalter für Live-Audio; hält der Besitzer ihn aus, warten diese Einstellungen, bis er an ist. Die Transkription wird in den Spieleinstellungen der Lobby eingeschaltet, wo allen am Tisch mitgeteilt wird, dass sie an ist.",
-    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.": "Eine Persönlichkeit der Spielleitung legt auch die Stimme des Erzählers fest, außer an einem Tisch in einer anderen Sprache, für die Kokoro eigene Stimmen hat{tail}. Grenzen und Schleier werden durch Kommas getrennt.",
+    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas: up to {count} of each, each up to {length} characters.": "Eine Persönlichkeit der Spielleitung legt auch die Stimme des Erzählers fest, außer an einem Tisch in einer anderen Sprache, für die Kokoro eigene Stimmen hat{tail}. Grenzen und Schleier werden durch Kommas getrennt: bis zu {count} von jedem, jeweils höchstens {length} Zeichen.",
     ", kept for when narration is on": ", bleibt erhalten, falls die Erzählung eingeschaltet wird",
     " and the narrator's voice": " und die Stimme des Erzählers",
     "Bring in prep": "Vorbereitung übernehmen",
@@ -3388,6 +3421,43 @@
     "Only you see the question and the answer.": "Nur du siehst die Frage und die Antwort.",
     "The whole table sees the question and the answer.": "Der ganze Spieltisch sieht die Frage und die Antwort.",
     "The story does not move.": "Die Geschichte bewegt sich nicht.",
+    "Plan": "Plan",
+    "Reword beat {beat}": "Beat {beat} umformulieren",
+    "Skip beat {beat}": "Beat {beat} überspringen",
+    "Add a beat to act {act}": "Einen Beat zu Akt {act} hinzufügen",
+    "A fact only the GM knows": "Ein Fakt, den nur der Spielleiter kennt",
+    "A direction for the next turn": "Eine Anweisung für den nächsten Zug",
+    "Approved. It is in Story, Facts.": "Genehmigt. Es steht unter Geschichte, Fakten.",
+    "Approved. The next turn follows it.": "Genehmigt. Der nächste Zug folgt ihr.",
+    "Approved. It is in Story, Chapters.": "Genehmigt. Es steht unter Geschichte, Kapitel.",
+    "That beat has changed since this was proposed. Ask again to get a fresh proposal.": "Dieser Beat hat sich seit dem Vorschlag geändert. Frag noch einmal, um einen neuen Vorschlag zu bekommen.",
+    "That could not be approved.": "Das konnte nicht genehmigt werden.",
+    "As it is now:": "So steht es jetzt:",
+    "Proposed:": "Vorgeschlagen:",
+    "Approve: {change}": "Genehmigen: {change}",
+    "Decline: {change}": "Ablehnen: {change}",
+    "Nothing changes until you approve.": "Nichts ändert sich, bis du es genehmigst.",
+    "Declined. Nothing was changed.": "Abgelehnt. Nichts wurde geändert.",
+    "Proposed changes": "Vorgeschlagene Änderungen",
+    "Planning is seen only by you.": "Die Planung siehst nur du.",
+    "Talk the plan over with the GM: where the story is going, a beat, a secret": "Besprich den Plan mit dem Spielleiter: wohin die Geschichte geht, ein Beat, ein Geheimnis",
+    "Planning with the GM. It reads the secret plan (the arc and its beats, the GM's facts, what the factions want) and may propose changes. Only you see this, and nothing changes until you approve it.": "Planung mit dem Spielleiter. Er liest den geheimen Plan (den Bogen und seine Beats, die Fakten des Spielleiters, was die Fraktionen wollen) und kann Änderungen vorschlagen. Nur du siehst das, und nichts ändert sich, bis du es genehmigst.",
+    "Planning with the GM is for tables an AI narrates. A person runs this one.": "Die Planung mit dem Spielleiter ist für Tische, die eine KI erzählt. Diesen leitet eine Person.",
+    "Only the seat that keeps the story's secrets can plan with the GM.": "Nur der Platz, der die Geheimnisse der Geschichte hütet, kann mit dem Spielleiter planen.",
+    "That proposal is already settled.": "Dieser Vorschlag ist bereits erledigt.",
+    "A beat needs some text.": "Ein Beat braucht etwas Text.",
+    "The arc is already at its 40-beat limit.": "Der Handlungsbogen hat seine Grenze von 40 Beats bereits erreicht.",
+    "That act does not exist yet.": "Diesen Akt gibt es noch nicht.",
+    "That beat does not exist.": "Diesen Beat gibt es nicht.",
+    "That beat already played; its waypoints are part of the record.": "Dieser Beat wurde bereits gespielt; seine Wegpunkte gehören zum Protokoll.",
+    "That waypoint does not exist.": "Diesen Wegpunkt gibt es nicht.",
+    "That beat already played. Its text is part of the record now.": "Dieser Beat wurde bereits gespielt. Sein Text gehört jetzt zum Protokoll.",
+    "That beat is already settled.": "Dieser Beat ist bereits erledigt.",
+    "That beat already played; the story cannot go back to it.": "Dieser Beat wurde bereits gespielt; die Geschichte kann nicht zu ihm zurückkehren.",
+    "There is nothing to swap with in that direction.": "In dieser Richtung gibt es nichts zum Tauschen.",
+    "Played beats stay where they are.": "Gespielte Beats bleiben, wo sie sind.",
+    "Beats can only be reordered within their own act.": "Beats lassen sich nur innerhalb ihres eigenen Akts umordnen.",
+    "This campaign has no arc yet.": "Diese Kampagne hat noch keinen Handlungsbogen.",
     "Ask the GM about the story, the world, the rules, or your sheet": "Frage den Spielleiter zur Geschichte, zur Welt, zu den Regeln oder zu deinem Charakterbogen",
     "Questions can be up to {count} characters": "Fragen dürfen bis zu {count} Zeichen lang sein",
     "Up to {count} characters": "Bis zu {count} Zeichen",
@@ -3407,6 +3477,7 @@
     "Private": "Privat",
     "X-card: pause the table without saying why. Nobody is told who pressed it.": "X-Karte: Halte den Tisch an, ohne zu sagen, warum. Niemand erfährt, wer sie gedrückt hat.",
     "Raise the X-card": "Die X-Karte heben",
+    "The X-card was not raised.": "Die X-Karte wurde nicht gehoben.",
     "Send": "Senden",
     "Speaking as": "Spricht als",
     "{name}, their turn": "{name}, am Zug",
@@ -4418,6 +4489,8 @@
     "Trade": "Tauschen",
     "Adjust stats": "Werte anpassen",
     "Make party lead": "Zur Gruppenleitung machen",
+    "The party lead was not changed.": "Die Gruppenleitung wurde nicht geändert.",
+    "That player's mute was not changed.": "Die Stummschaltung dieses Spielers wurde nicht geändert.",
     "Dismiss companion": "Gefährten entlassen",
     "Unmute player": "Stummschaltung des Spielers aufheben",
     "Mute player": "Spieler stummschalten",
@@ -4557,7 +4630,7 @@
     "No character yet": "Noch kein Charakter",
     "muted": "stummgeschaltet",
     "real dice": "echte Würfel",
-    "ready": "bereit",
+    "ready": "Bereit",
     "not ready": "nicht bereit",
     "Hand the party lead to this player": "Die Gruppenleitung an diesen Spieler übergeben",
     "make lead": "zur Leitung machen",
@@ -4626,6 +4699,8 @@
     "Call this session off? Everyone gets told.": "Diese Sitzung absagen? Alle werden benachrichtigt.",
     "Pick a new date and time.": "Wähle ein neues Datum und eine neue Uhrzeit.",
     "Could not move the session.": "Die Sitzung konnte nicht verschoben werden.",
+    "Your answer was not saved.": "Deine Antwort wurde nicht gespeichert.",
+    "The session was not called off.": "Die Sitzung wurde nicht abgesagt.",
     "AI Story Setup is on, and this campaign has a story arc from your Storyboard. When the adventure begins, Story Setup writes its own premise, opening scene and secret outline. It is given your arc to build from, but its opening can still differ from the one you prepared. Turn it off to begin from your imported story; the AI still narrates.": "Die KI-Geschichtseinrichtung ist an, und diese Kampagne hat einen Handlungsbogen aus deinem Storyboard. Wenn das Abenteuer beginnt, schreibt die Geschichtseinrichtung ihre eigene Prämisse, Eröffnungsszene und geheime Gliederung. Sie bekommt deinen Bogen als Grundlage, doch ihr Anfang kann trotzdem von dem abweichen, den du vorbereitet hast. Schalte sie aus, um mit deiner importierten Geschichte zu beginnen; die KI erzählt trotzdem.",
     "This Storyboard writes the campaign's story arc, and AI Story Setup is on. When the adventure begins, Story Setup writes its own premise, opening scene and secret outline. It is given your arc to build from, but its opening can still differ from the one you prepared. Turn it off to begin from your imported story; the AI still narrates.": "Dieses Storyboard schreibt den Handlungsbogen der Kampagne, und die KI-Geschichtseinrichtung ist an. Wenn das Abenteuer beginnt, schreibt die Geschichtseinrichtung ihre eigene Prämisse, Eröffnungsszene und geheime Gliederung. Sie bekommt deinen Bogen als Grundlage, doch ihr Anfang kann trotzdem von dem abweichen, den du vorbereitet hast. Schalte sie aus, um mit deiner importierten Geschichte zu beginnen; die KI erzählt trotzdem.",
     "Turn off AI Story Setup": "KI-Geschichtseinrichtung ausschalten",
@@ -4659,7 +4734,7 @@
     "Not shared online": "Nicht online geteilt",
     "Share online": "Online teilen",
     "Only friends on your Wi-Fi can reach {url} until you share online.": "Nur Freunde in deinem WLAN erreichen {url}, bis du online teilst.",
-    "Share online and friends anywhere can join with the link below.": "Teile online, dann können Freunde überall über den Link unten beitreten.",
+    "Share online and the room code friends type appears here.": "Teile online, und der Raumcode, den deine Freunde eingeben, erscheint hier.",
     "Party backstory": "Vorgeschichte der Gruppe",
     "Optional. How these characters know each other and why they travel together: who owes whom, what they survived, what they are after.": "Optional. Wie sich diese Charaktere kennen und warum sie gemeinsam reisen: wer wem etwas schuldet, was sie überlebt haben, was sie suchen.",
     "Save backstory": "Vorgeschichte speichern",
@@ -5667,7 +5742,7 @@
     "Sign in needed": "Anmeldung nötig",
     "Installed": "Installiert",
     "not on this computer": "nicht auf diesem Computer",
-    "installed": "installiert",
+    "installed": "Installiert",
     "1. Install {name} on this computer": "1. {name} auf diesem Computer installieren",
     "2. Sign it in": "2. Anmelden",
     "install command": "Installationsbefehl",
@@ -5834,7 +5909,7 @@
     " (the provider says \"{said}\")": " (der Anbieter sagt \"{said}\")",
     "Last call ({time}) asked for Fast but ran at standard speed{reported}, and was billed as standard.": "Der letzte Aufruf ({time}) verlangte Schnell, lief aber mit Standardgeschwindigkeit{reported} und wurde als Standard abgerechnet.",
     "Last call ({time}) asked for Fast; the provider did not say which speed ran.": "Der letzte Aufruf ({time}) verlangte Schnell; der Anbieter sagte nicht, welche Geschwindigkeit lief.",
-    "Fast answers sooner for about twice the price per token (2x to 2.5x of a Codex or Claude plan's usage, paid from usage credits on Claude). It applies to every campaign this setting serves.": "Schnell antwortet früher für etwa den doppelten Preis pro Token (das 2- bis 2,5-fache der Nutzung eines Codex- oder Claude-Tarifs, bei Claude aus Nutzungsguthaben bezahlt). Es gilt für jede Kampagne, die diese Einstellung bedient.",
+    "Fast answers sooner for about twice the price per token (2x to 2.5x of a Codex or Claude plan's usage, paid from usage credits on Claude). It applies to every campaign this setting serves.": "Der Schnellmodus antwortet früher und kostet pro Token etwa doppelt so viel. Bei Codex oder Claude verbraucht er etwa das 2- bis 2,5-Fache des Kontingents; Claude rechnet zusätzliche Nutzung über Guthaben ab. Die Einstellung gilt für alle Kampagnen, die dieses Modell verwenden.",
     "Fast is offered on OpenAI's own API (api.openai.com). Other OpenAI-compatible servers, OpenRouter and local models have no Fast tier ODM can ask for.": "Schnell wird auf der eigenen API von OpenAI (api.openai.com) angeboten. Andere OpenAI-kompatible Server, OpenRouter und lokale Modelle haben keine Schnellstufe, die ODM anfordern kann.",
     "Name the model first; Fast depends on it.": "Nenne zuerst das Modell; Schnell hängt davon ab.",
     "Pick the model first; {program} offers Fast per model.": "Wähle zuerst das Modell; {program} bietet Schnell je Modell an.",
@@ -6296,6 +6371,10 @@
     "Paints (untested)": "Malt (ungetestet)",
     "—": "—",
     "Install it on this machine, then check again": "Installiere es auf diesem Rechner und prüfe dann erneut",
+    "Then sign it in on this machine": "Melde es dann auf diesem Rechner an",
+    "Update {name}": "{name} aktualisieren",
+    "Have {name} in a desktop app? That copy doesn't count: Open Game Master runs the command-line program, installed with this command. It signs in with the same account.": "Du hast {name} in einer Desktop-App? Diese Kopie zählt nicht: Open Game Master führt das Kommandozeilenprogramm aus, das du mit diesem Befehl installierst. Es meldet sich mit demselben Konto an.",
+    "A model missing from this list? Newer models come with a newer {name}: run its install command again to update it.": "Fehlt ein Modell in dieser Liste? Neuere Modelle kommen mit einer neueren Version von {name}: Führe den Installationsbefehl erneut aus, um es zu aktualisieren.",
     "Sign it in on this machine, then check again": "Melde es auf diesem Rechner an und prüfe dann erneut",
     " (deprecated)": " (veraltet)",
     "Bookkeeping model": "Hilfsmodell",
@@ -6756,6 +6835,9 @@
     "No audio for this cue on this server": "Kein Audio für diesen Hinweis auf diesem Server",
     "Nothing is playing here.": "Hier läuft nichts.",
     "Next {layer} take": "Nächste {layer}-Version",
+    "Repeat": "Wiederholen",
+    "on repeat": "in Dauerschleife",
+    "Keep playing this song until the music changes. Next picks another, which then repeats.": "Spielt dieses Stück, bis die Musik wechselt. Nächste wählt ein anderes, das dann wiederholt wird.",
     "What to change": "Was geändert werden soll",
     "Hold the {layer} here": "{layer} hier fixieren",
     "The scene will leave this alone until you change it.": "Die Szene lässt das unverändert, bis du es änderst.",
@@ -10529,6 +10611,8 @@
     "thieves' tools and a dungeoneer's pack": "Diebeswerkzeug und ein Dungeon-Paket",
     "The GM's memory is not running": "Das Gedächtnis des Spielleiters läuft nicht",
     "This server's embedding model did not load, so the GM finds earlier scenes, lore and facts only by their exact words. The server log says why: make sure the server can download its embedding model (or run npm run fetch-model), then restart it.": "Das Embedding-Modell dieses Servers wurde nicht geladen, daher findet der Spielleiter frühere Szenen, Hintergrund und Fakten nur an ihrem genauen Wortlaut. Das Server-Log sagt warum: Stelle sicher, dass der Server sein Embedding-Modell herunterladen kann (oder führe npm run fetch-model aus), und starte ihn dann neu.",
+    "The app could not load its memory model. The GM can only find earlier scenes, lore and facts by keyword. Check your internet connection and restart the app so it can try again. If this keeps happening, use Report a problem.": "Die App konnte ihr Erinnerungsmodell nicht laden. Der Spielleiter findet frühere Szenen, Hintergrundwissen und Fakten nur über Stichwörter. Prüfe deine Internetverbindung und starte die App neu, damit sie es erneut versucht. Wenn der Fehler bleibt, wähle „Problem melden“.",
+    "The app's memory model only understands English. At a table playing in {languages}, the GM may miss earlier scenes, lore and facts when you describe them in other words. In your local world, open Admin > Settings > Language and select a server language other than English to use the multilingual memory model. Or play in English.": "Das Erinnerungsmodell der App versteht nur Englisch. Wenn ihr auf {languages} spielt, kann der Spielleiter frühere Szenen, Hintergrundwissen und Fakten übersehen, wenn ihr sie anders beschreibt. Öffne in deiner lokalen Welt „Admin > Einstellungen > Sprache“ und wähle eine andere Serversprache als Englisch. So verwendet die App das mehrsprachige Erinnerungsmodell. Alternativ könnt ihr auf Englisch spielen.",
     "The GM's memory cannot read {languages}": "Das Gedächtnis des Spielleiters kann {languages} nicht lesen",
     "This server's embedding model reads only English, so at a table playing in {languages} the GM misses earlier scenes, lore and facts the players describe in other words. An admin can set the server's language under Admin > Settings > Language: any language but English switches to a model that reads them all. An EMBEDDING_MODEL in .env.server wins over the language: set it to Xenova/multilingual-e5-small (with EMBEDDING_DTYPE=q8) or remove it, then restart. Or play in English.": "Das Embedding-Modell dieses Servers liest nur Englisch, daher übersieht der Spielleiter an einem Tisch, der auf {languages} spielt, frühere Szenen, Hintergrund und Fakten, welche die Spieler mit anderen Worten beschreiben. Ein Admin kann die Sprache des Servers unter Admin > Einstellungen > Sprache festlegen: Jede andere Sprache als Englisch wechselt zu einem Modell, das alle liest. Ein EMBEDDING_MODEL in .env.server hat Vorrang vor der Sprache: Setze es auf Xenova/multilingual-e5-small (mit EMBEDDING_DTYPE=q8) oder entferne es, und starte dann neu. Oder spiele auf Englisch.",
     "Head": "Kopf",
@@ -10712,6 +10796,17 @@
     "Every character has fallen: the fight is lost.": "Jeder Charakter ist gefallen: Der Kampf ist verloren.",
     "The party lead skipped {character}'s turn.": "Die Gruppenleitung hat den Zug von {character} übersprungen.",
     "I end my turn.": "Ich beende meinen Zug.",
+    "An unconfirmed item was not added to the inventory.": "Ein nicht bestätigter Gegenstand wurde nicht ins Inventar übernommen.",
+    "The item still awaits your confirmation.": "Der Gegenstand wartet noch auf deine Bestätigung.",
+    "The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.": "Der Spielleiter hat auf Englisch geantwortet, daher wird diese Erzählung nicht angezeigt. Würfe und Änderungen aus diesem Zug bleiben bestehen.",
+    "Quest log (saved state)": "Questlog (gespeicherter Stand)",
+    "No quests in the party log.": "Keine Aufträge im Questlog der Gruppe.",
+    "No open quests in the party log.": "Keine offenen Aufträge im Questlog der Gruppe.",
+    "Open the quest log to see more entries.": "Im Questlog findest du weitere Einträge.",
+    "{title} (open)": "{title} (offen)",
+    "{title} (completed)": "{title} (abgeschlossen)",
+    "{title} (failed)": "{title} (gescheitert)",
+    "The change of location has not been confirmed on the map.": "Der Ortswechsel wurde noch nicht auf der Karte bestätigt.",
     "I stand up.": "Ich stehe auf.",
     "I dismount.": "Ich steige ab.",
     "I mount {steed}.": "Ich besteige {steed}.",
@@ -11231,6 +11326,45 @@
     "{thing}: hit points {owner} wakes with ({dice})": "{thing}: Trefferpunkte, mit denen {owner} erwacht ({dice})",
     "{source} (a hit die)": "{source} (ein Trefferwürfel)",
     "Healer: a healer's kit use on {target} (1d6 + 4 + {at} Hit Dice)": "Heiler: eine Anwendung eines Heilersets auf {target} (1d6 + 4 + {at} Trefferwürfel)",
+    "{source} ({used})": "{source} ({used})",
+    "{source} (on a 1 the magic surges)": "{source} (bei einer 1 bricht die Magie aus)",
+    "{source}, the wild magic table": "{source}, die Tabelle der wilden Magie",
+    "{source}, {used}": "{source}, {used}",
+    "{source}, shadowy tendrils": "{source}, Schattenranken",
+    "{source}, temporary hit points": "{source}, temporäre Trefferpunkte",
+    "{source}, the spirit's burst": "{source}, die Explosion des Geistes",
+    "{source}, bolt of light": "{source}, Lichtstrahl",
+    "{source}, long rests the spells stay gone": "{source}, lange Rasten ohne die Zauber",
+    "{source} recharge (long rests)": "{source}, Aufladung (lange Rasten)",
+    "{source}: the slot's level": "{source}: Grad des Zauberplatzes",
+    "{source}: its effect": "{source}: Wirkung",
+    "{source}: distance": "{source}: Entfernung",
+    "{source} (at or under {at})": "{source} ({at} oder weniger)",
+    "{source}: how many beasts answer ({dice})": "{source}: Anzahl der Tiere, die kommen ({dice})",
+    "{source}, the arrow": "{source}, der Pfeil",
+    "{source}, one more weapon die": "{source}, ein weiterer Waffenwürfel",
+    "{owner}'s echo: {ability} save against {thing}": "Echo von {owner}: {ability}-Rettungswurf ({thing})",
+    "{owner}'s {thing}: {ability} drained from {target}": "{thing} von {owner}: {ability} von {target} entzogen",
+    "{source}'s direction": "Richtung von {source}",
+    "thrown into a solid surface": "gegen eine feste Fläche geschleudert",
+    "thrown into a creature": "gegen eine Kreatur geschleudert",
+    "recharge": "Aufladung",
+    "{source} picks who it attacks": "{source} wählt das Ziel",
+    "{source}: hit points it can affect": "{source}: betroffene Trefferpunkte",
+    "{source}: the ray that strikes {target}": "{source}: Strahl, der {target} trifft",
+    "{thing}: {owner} casts {used} (11 or higher and it waits for their next turn)": "{thing}: {owner} wirkt {used} (11 oder mehr: der Zauber wartet bis zum nächsten Zug)",
+    "{source} ({at} or higher turns the attack)": "{source} ({at} oder mehr lenkt den Angriff ab)",
+    "{source} (11 or higher: to the Ethereal Plane)": "{source} (11 oder mehr: auf die Ätherebene)",
+    "level {at}: hit die {dice}": "Stufe {at}: Trefferwürfel {dice}",
+    "short rest: {at} hit die": "kurze Rast: {at} Trefferwürfel",
+    "short rest: {at} hit dice": "kurze Rast: {at} Trefferwürfel",
+    "hours until {source} regains 1 hit point (1d4)": "Stunden, bis {source} 1 Trefferpunkt zurückerhält (1d4)",
+    "whether they agree": "Zustimmung",
+    "Reaction roll for {source}": "Reaktionswurf für {source}",
+    "Song of Rest {dice}": "Song of Rest {dice}",
+    "Chef {dice}": "Chef {dice}",
+    "Sanctuary Vessel {at} a die": "Sanctuary Vessel {at} pro Würfel",
+    "{words} + {more}": "{words} + {more}",
     "Treasure: gold ({dice})": "Schatz: Gold ({dice})",
     "Treasure: gold ({dice} × {at})": "Schatz: Gold ({dice} × {at})",
     "alchemist's fire": "Alchemistenfeuer",
@@ -11603,9 +11737,130 @@
     "Played by": "Gespielt von",
     "Take {name} back": "{name} zurückholen",
     "Let another player play them": "Von jemand anderem spielen lassen",
-    "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Der Spieler von {name} behält die Ausrüstung, während du den Charakter spielst: Benutze sie, aber verschenke sie nicht und lass sie nicht fallen."
+    "{name}'s own player keeps their gear while you play them: use it, but do not give it away or drop it.": "Der Spieler von {name} behält die Ausrüstung, während du den Charakter spielst: Benutze sie, aber verschenke sie nicht und lass sie nicht fallen.",
+    "Leave this table": "Diesen Tisch verlassen",
+    "Leave the table": "Tisch verlassen",
+    "Leave this table?": "Diesen Tisch verlassen?",
+    "leave table": "Tisch verlassen",
+    "Remove from the table": "Vom Tisch entfernen",
+    "Remove {name} from the table?": "{name} vom Tisch entfernen?",
+    "Gone": "Fort",
+    "Removed from the table": "Vom Tisch entfernt",
+    "Their player left the table": "Der Spieler hat den Tisch verlassen",
+    "Leave this table for good; your character stays yours": "Diesen Tisch endgültig verlassen; dein Charakter bleibt deiner",
+    "Remove this player from the table for good; their character goes with them": "Diesen Spieler endgültig vom Tisch entfernen; sein Charakter geht mit",
+    "Let them rejoin": "Rückkehr erlauben",
+    "Let them rejoin: {name}": "Rückkehr erlauben: {name}",
+    "Let {name} use the table's invite code again": "{name} den Einladungscode des Tisches wieder benutzen lassen",
+    "Played by {name}": "Gespielt von {name}",
+    "Change {name}'s numbers or move an item to someone in the party": "Die Werte von {name} ändern oder einen Gegenstand an jemanden aus der Gruppe geben",
+    "The invite code is closed to them": "Der Einladungscode ist für diesen Spieler gesperrt",
+    "The invite code will not let {name} back in until you allow it, from the Gone list.": "Der Einladungscode lässt {name} erst wieder herein, wenn du es in der Liste „Fort“ erlaubst.",
+    "Their character keeps everything it carries. If the party needs something from its pack, you can still move it afterwards: open Adjust on the character in the Gone list.": "Der Charakter behält alles, was er trägt. Braucht die Gruppe etwas aus seinem Gepäck, kannst du es auch danach noch weitergeben: Öffne Anpassen beim Charakter in der Liste „Fort“.",
+    "Your character keeps everything it carries. If the party needs something from its pack, hand it to another player before you go.": "Dein Charakter behält alles, was er trägt. Braucht die Gruppe etwas aus seinem Gepäck, gib es einem anderen Spieler, bevor du gehst.",
+    "You can come back later with the table's invite code.": "Mit dem Einladungscode des Tisches kannst du später zurückkommen.",
+    "You leave this table for good, and the party plays on without you.": "Du verlässt diesen Tisch endgültig, und die Gruppe spielt ohne dich weiter.",
+    "{name} leaves this table for good.": "{name} verlässt diesen Tisch endgültig.",
+    "That did not go through. Try again.": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "That player has not left this table.": "Dieser Spieler hat diesen Tisch nicht verlassen.",
+    "That player is not at this table.": "Dieser Spieler ist nicht an diesem Tisch.",
+    "Say what changes: mayRejoin, true.": "Sag, was sich ändert: mayRejoin, true.",
+    "The Game Master's seat has to be handed on before its holder can be removed.": "Der Platz des Spielleiters muss weitergegeben werden, bevor sein Inhaber entfernt werden kann.",
+    "The player who started the table cannot be removed from it.": "Der Spieler, der den Tisch eröffnet hat, kann nicht von ihm entfernt werden.",
+    "You are no longer at this table. Your character is kept in your own characters.": "Du bist nicht mehr an diesem Tisch. Dein Charakter bleibt bei deinen eigenen Charakteren erhalten.",
+    "You run this table: hand the Game Master's seat to someone else, or to the AI, before you leave.": "Du leitest diesen Tisch: Gib den Platz des Spielleiters an jemand anderen oder an die KI weiter, bevor du gehst.",
+    "You started this table, so you cannot leave it yet: handing a table to someone else is not built yet.": "Du hast diesen Tisch eröffnet und kannst ihn deshalb noch nicht verlassen: Einen Tisch an jemand anderen zu übergeben ist noch nicht möglich.",
+    "You were removed from that table. Ask whoever runs it to let you back in.": "Du wurdest von diesem Tisch entfernt. Bitte die Person, die ihn leitet, dich wieder hereinzulassen.",
+    "{name} has left the party. Write them out of the scene at the next natural moment.": "{name} hat die Gruppe verlassen. Schreib die Figur beim nächsten passenden Moment aus der Szene.",
+    "{names} have left the party. Write them out of the scene at the next natural moment.": "{names} haben die Gruppe verlassen. Schreib die Figuren beim nächsten passenden Moment aus der Szene.",
+    "{name} is back with the party. Bring them back into the scene at the next natural moment.": "{name} ist wieder bei der Gruppe. Bring die Figur beim nächsten passenden Moment zurück in die Szene.",
+    "{names} are back with the party. Bring them back into the scene at the next natural moment.": "{names} sind wieder bei der Gruppe. Bring die Figuren beim nächsten passenden Moment zurück in die Szene.",
+    "{name} is ready": "{name} ist bereit",
+    "Level {level} {ancestry} {calling}": "{ancestry} · {calling} · Stufe {level}",
+    "The portrait is still painting. It will appear here when it is done.": "Das Porträt wird gerade erstellt und erscheint hier, sobald es fertig ist.",
+    "Three things to try on your turn": "Drei Dinge, die du in deinem Zug ausprobieren kannst",
+    "Your sheet lists everything you can do once you sit down at a table.": "Auf deinem Charakterbogen steht, was du am Spieltisch tun kannst.",
+    "Don't show this again": "Nicht mehr anzeigen",
+    "Bring to a table": "An einen Spieltisch bringen",
+    "Could not save that. Try again.": "Speichern fehlgeschlagen. Versuch es noch einmal.",
+    "Women": "Frauen",
+    "Men": "Männer",
+    "Nonbinary people": "Nichtbinäre Personen",
+    "Suggested for {background}": "Vorschläge für {background}",
+    "Suggestions": "Vorschläge",
+    "Write my own": "Selbst schreiben",
+    "{field}, in your own words": "{field}: in eigenen Worten",
+    "Leave it blank": "Freilassen",
+    "Pick one, or write your own": "Wähle einen Vorschlag oder schreib selbst etwas.",
+    "Personality trait": "Persönlichkeitsmerkmal",
+    "Ideal": "Ideal",
+    "Flaw": "Schwäche",
+    "A habit or manner people notice about them.": "Eine Gewohnheit oder Eigenart, die anderen auffällt.",
+    "What they believe in and strive for.": "Woran dein Charakter glaubt und wonach er strebt.",
+    "A person, place or promise they hold dear.": "Ein Mensch, ein Ort oder ein Versprechen, das deinem Charakter viel bedeutet.",
+    "A weakness others could use against them.": "Eine Schwäche, die andere ausnutzen könnten.",
+    "{filter}: any": "{filter}: Alle",
+    "{filter}: {choice}": "{filter}: {choice}",
+    "needs it": "Erforderlich",
+    "not needed": "Nicht erforderlich",
+    "1 action": "1 Aktion",
+    "1 minute or longer": "1 Minute oder länger",
+    "Abjuration": "Bannmagie",
+    "Conjuration": "Beschwörung",
+    "Divination": "Erkenntnismagie",
+    "Enchantment": "Verzauberung",
+    "Evocation": "Hervorrufung",
+    "Illusion": "Illusion",
+    "Necromancy": "Nekromantie",
+    "Transmutation": "Verwandlung",
+    "Slots": "Zauberplätze",
+    "Ritual completed": "Ritual abgeschlossen",
+    "Ritual not performed": "Ritual nicht gewirkt",
+    "No spell slot spent": "Kein Zauberplatz verbraucht",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "once": "Einmalig",
+    "party": "Gruppe",
+    "Moon": "Mond",
+    "Month": "Monat",
+    "month {number}": "Monat {number}",
+    "Remove {title}": "{title} entfernen",
+    "The portrait couldn't be painted. You can paint or upload one from the sheet.": "Das Porträt konnte nicht erstellt werden. Auf dem Charakterbogen kannst du ein neues erstellen oder hochladen."
   },
   "contexts": {
+    "autumn": {
+      "calendar.season": "Herbst"
+    },
+    "summer": {
+      "calendar.season": "Sommer"
+    },
+    "spring": {
+      "calendar.season": "Frühling"
+    },
+    "winter": {
+      "calendar.season": "Winter"
+    },
+    "night": {
+      "calendar.dayPart": "Nacht"
+    },
+    "evening": {
+      "calendar.dayPart": "Abend"
+    },
+    "afternoon": {
+      "calendar.dayPart": "Nachmittag"
+    },
+    "midday": {
+      "calendar.dayPart": "Mittag"
+    },
+    "morning": {
+      "calendar.dayPart": "Morgen"
+    },
+    "before dawn": {
+      "calendar.dayPart": "vor Sonnenaufgang"
+    },
+    "deep night": {
+      "calendar.dayPart": "tiefe Nacht"
+    },
     "Arcane": {
       "appearance.theme.arcane": "Arkan"
     },
@@ -12042,14 +12297,16 @@
       "lorecheck.title": "Hintergrundprüfung"
     },
     "Arrange the table": {
-      "help.panel.layout.span2": "Tisch anordnen"
+      "help.panel.layout.span2": "Tisch anordnen",
+      "tour": "Den Spieltisch anordnen"
     },
     "Lead": {
       "admin.usage.th.lead": "Anführer"
     },
     "Waiting on you": {
       "friends.requests.ribbon": "Wartet auf dich",
-      "dm.console.queueTitle": "Wartet auf dich"
+      "dm.console.queueTitle": "Wartet auf dich",
+      "tour": "Was auf deine Entscheidung wartet"
     },
     "Roll dice": {
       "table.tray.title": "Würfeln"
@@ -12307,7 +12564,8 @@
     },
     "ready": {
       "board.hud.budget.actionReady": "bereit",
-      "board.hud.budget.reactionReady": "bereit"
+      "board.hud.budget.reactionReady": "bereit",
+      "table.lobby.readyBadge": "bereit"
     },
     "Next session": {
       "session.hold.next": "Nächste Sitzung"
@@ -12559,6 +12817,126 @@
     },
     "Culture": {
       "world.type": "Kultur"
+    },
+    "Month": {
+      "calendar.add": "Monat hinzufügen"
+    },
+    "Moons": {
+      "calendar.add": "Mond hinzufügen"
+    },
+    "Festival": {
+      "calendar.add": "Fest hinzufügen"
+    },
+    "Remove {title}": {
+      "calendar.event": "Ereignis „{title}“ entfernen"
+    },
+    "You run the table": {
+      "tour": "Du leitest den Spieltisch"
+    },
+    "You narrate in your own words; the app keeps the sheets, the dice, the maps and the record straight underneath you. This tour shows your console. Replay it any time from Help.": {
+      "tour": "Du erzählst in deinen eigenen Worten. Die App verwaltet Charakterbögen, Würfel, Karten und den Spielverlauf. Dieser Rundgang zeigt dir die Werkzeuge der Spielleitung. Du kannst ihn jederzeit über „Hilfe“ wiederholen."
+    },
+    "Narrate and OOC": {
+      "tour": "Erzählen und OOC"
+    },
+    "Narrate writes into the story as the Game Master. OOC is table talk. Player actions arrive as intents for you to answer. Type @ to pick a name: your whole cast is offered, and anyone the table has not met yet is marked.": {
+      "tour": "Mit „Erzählen“ schreibst du als Spielleitung direkt in die Geschichte. „OOC“ ist für Absprachen außerhalb der Rolle. Spieleraktionen kommen als Vorschläge bei dir an. Tippe @, um einen Namen auszuwählen: Du siehst alle Figuren, auch die, denen die Gruppe noch nicht begegnet ist. Diese sind eigens markiert."
+    },
+    "Your console": {
+      "tour": "Deine Spielleitungskonsole"
+    },
+    "Only the GM seats have this tab. It holds the floor, the story beats, the hand-over switches when an assistant is on, the queue of intents waiting on you, and every tool underneath.": {
+      "tour": "Nur die Spielleitung sieht diesen Reiter. Hier legst du fest, wer handeln darf, hältst den Verlauf fest und siehst, welche Spieleraktionen noch auf eine Entscheidung warten. Hier findest du auch deine Werkzeuge und kannst Aufgaben an eine Assistenz übergeben, falls eine eingerichtet ist."
+    },
+    "Who may act": {
+      "tour": "Wer handeln darf"
+    },
+    "Open the floor to everyone or hold it while you set a scene. During a fight the initiative order holds it for you.": {
+      "tour": "Gib die Runde für alle frei oder halte sie an, während du eine Szene vorbereitest. Im Kampf regelt die Initiative, wer an der Reihe ist."
+    },
+    "Write down what happened": {
+      "tour": "Wichtige Ereignisse festhalten"
+    },
+    "Because you narrate out loud, jot a line or two here every so often. Beats are what chapter summaries, recaps and the exported story are built from. Draft it for me writes one from the recent play.": {
+      "tour": "Wenn du mündlich erzählst, halte hier ab und zu in ein oder zwei Sätzen fest, was passiert ist. Daraus entstehen Kapitelzusammenfassungen, Rückblicke und der Export der Geschichte. Du kannst auch einen Entwurf aus den letzten Spielzügen erstellen lassen."
+    },
+    "Hand it over": {
+      "tour": "Aufgaben übergeben"
+    },
+    "Let the assistant take the monsters' turn, or cover the table for a counted stretch of answers while you step away.": {
+      "tour": "Lass die Assistenz den Zug der Monster übernehmen. Wenn du kurz weg musst, kannst du ihr den Spieltisch auch für eine festgelegte Zahl von Antworten überlassen."
+    },
+    "Player actions that need a ruling gather here. What should I press? suggests the tool and fills it in.": {
+      "tour": "Hier sammeln sich Spieleraktionen, für die deine Entscheidung nötig ist. „Was sollte ich drücken?“ schlägt dir das passende Werkzeug vor und füllt es aus."
+    },
+    "Your tools": {
+      "tour": "Deine Werkzeuge"
+    },
+    "Assist for stat blocks, DCs and odds. Combat, Party, World, Social, Story and Table for every ruling the engine can apply. Maps, Cast, Bestiary, Storyboard and Tables for prep.": {
+      "tour": "Unter „Assistenz“ findest du Spielwerte, Schwierigkeitsgrade und Erfolgschancen. Kampf, Gruppe, Welt, Soziales, Geschichte und Spieltisch bieten dir die Werkzeuge für Entscheidungen im Spiel. Karten, Besetzung, Bestiarium, Storyboard und Tabellen helfen bei der Vorbereitung."
+    },
+    "The world, at the table": {
+      "tour": "Die Welt am Spieltisch"
+    },
+    "Whoever runs the story has this tab: the campaign's own copy of its WorldForge world, so a change here stays at this table. Reveal to the party turns a secret into lore the players read, and the GM can put it on every screen as a handout. An Atlas map reaches the players' Map tab only once you show it to the party.": {
+      "tour": "Wer die Geschichte leitet, sieht hier die Kopie der WorldForge-Welt für diese Kampagne. Änderungen gelten nur an diesem Tisch. Mit „Der Gruppe offenbaren“ machst du ein Geheimnis zu sichtbarem Hintergrundwissen. Als Handout kannst du es allen zeigen. Eine Atlaskarte erscheint im Kartenreiter der Spieler erst, wenn du sie der Gruppe zeigst."
+    },
+    "The party at a glance": {
+      "tour": "Die Gruppe auf einen Blick"
+    },
+    "Every hero's face, hit points and class, down the left of the table, the one whose turn it is glowing. Select a card to open the party.": {
+      "tour": "Links siehst du die Porträts, Trefferpunkte und Klassen der Gruppe. Die Figur, die gerade dran ist, leuchtet auf. Klicke auf eine Karte, um die Gruppenansicht zu öffnen."
+    },
+    "Whose turn it is": {
+      "tour": "Wer an der Reihe ist"
+    },
+    "During a fight the turn order runs along the top bar, with whoever is acting lit in gold. Select a face to open the party.": {
+      "tour": "Im Kampf steht die Zugreihenfolge oben. Wer gerade handelt, ist golden hervorgehoben. Klicke auf ein Porträt, um die Gruppe und die vollständige Reihenfolge zu sehen."
+    },
+    "The party": {
+      "tour": "Die Gruppe"
+    },
+    "Sheets, hit points and conditions for everyone, and during combat the initiative order you can reorder.": {
+      "tour": "Hier findest du Charakterbögen, Trefferpunkte und Zustände aller Figuren. Im Kampf kannst du auch die Initiativreihenfolge ändern."
+    },
+    "Maps and the board": {
+      "tour": "Karten und Spielbrett"
+    },
+    "The scene map and the overworld. While a fight with a map is running, the battle board takes the middle of a wide screen with the chronicle beside it, or its own tab on a phone. Enlarge spreads the board across the whole screen with the chronicle and a box to keep narrating on its left, and the turn order down its right.": {
+      "tour": "Hier findest du die Szenen- und Weltkarte. Bei einem Kampf mit Karte steht das Spielbrett auf breiten Bildschirmen in der Mitte, mit dem Spielverlauf daneben. Auf dem Handy hat es einen eigenen Reiter. Mit „Vergrößern“ füllt das Brett den Bildschirm. Links bleiben der Verlauf und das Erzählfeld, rechts die Zugreihenfolge."
+    },
+    "Board or story": {
+      "tour": "Spielbrett oder Geschichte"
+    },
+    "While a fight with a map is on, this switch picks what fills the middle of the table: the board with the chronicle beside it, or the story as usual with the board in its tab. This browser remembers your choice.": {
+      "tour": "Im Kampf mit Karte bestimmst du hier, was in der Mitte steht: das Brett mit dem Spielverlauf daneben oder wie gewohnt die Geschichte mit dem Brett im eigenen Reiter. Der Browser merkt sich deine Wahl."
+    },
+    "On a wide screen this menu lets you move and resize the panels: drag the lines between them, give a tab such as Party, Story or Notes a pane of its own so several show at once, float one over the table or maximize it. Lock keeps it as it is, Reset brings back this arrangement. Only this browser keeps it; nothing changes for anyone else.": {
+      "tour": "Auf breiten Bildschirmen kannst du die Bereiche verschieben und vergrößern. Zieh an den Trennlinien oder gib Reitern wie „Gruppe“, „Geschichte“ oder „Notizen“ eigene Bereiche, um mehrere gleichzeitig zu sehen. Einen Bereich kannst du auch über den Tisch legen oder maximieren. Sperren behält die Anordnung bei. „Zurücksetzen“ stellt die ursprüngliche Anordnung wieder her. Deine Einstellung gilt nur in diesem Browser."
+    },
+    "Whispers": {
+      "tour": "Flüstern"
+    },
+    "Private lines to and from each player: a secret only one of them learns, or a question they did not want to ask aloud.": {
+      "tour": "Schreibe einzelnen Spielern privat. So erfährt nur die betreffende Person ein Geheimnis oder kann eine Frage stellen, die nicht alle hören sollen."
+    },
+    "The table's settings": {
+      "tour": "Einstellungen des Spieltischs"
+    },
+    "Settings holds everything this table can switch, in the campaign creator's named groups, beside the campaign's details and the Story AI. A change applies to everyone the moment you make it; the search finds a setting by its name.": {
+      "tour": "Hier stehen die Einstellungen aus der Kampagnenerstellung, die Kampagnendetails und die Erzähler-KI. Änderungen gelten sofort für alle am Spieltisch. Mit der Suche findest du Einstellungen nach ihrem Namen."
+    },
+    "Every other tab": {
+      "tour": "Weitere Reiter"
+    },
+    "On a phone the bar keeps your console and the tabs you use most. More lists the rest, the map, notes and settings among them, and lights up when one of them is waiting on you.": {
+      "tour": "Auf dem Handy bleiben deine Konsole und die wichtigsten Reiter sichtbar. Unter „Mehr“ findest du die übrigen, etwa Karte, Notizen und Einstellungen. „Mehr“ leuchtet auf, wenn dort etwas auf dich wartet."
+    },
+    "Help and the way home": {
+      "tour": "Hilfe und zurück zur Startseite"
+    },
+    "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
+      "tour": "Unter „Hilfe“ findest du Erklärungen zu den Bedienelementen und kannst diesen Rundgang wiederholen. Auf dem Handy liegt die Hilfe im Spieltischmenü neben Erzählung, Ton und Regelbuch. Im Kontomenü findest du deine Einstellungen und kannst dich abmelden oder in der App zur Startseite zurückkehren."
     }
   },
   "plurals": {
@@ -13537,6 +13915,18 @@
     "{count} time\u0000{count} times": [
       "{count} Mal",
       "{count} Mal"
+    ],
+    "You leave this table for good. {heroes} stays yours, as it is now, in your own characters, and the party plays on without it.\u0000You leave this table for good. {heroes} stay yours, as they are now, in your own characters, and the party plays on without them.": [
+      "Du verlässt diesen Tisch endgültig. {heroes} bleibt deiner, so wie er jetzt ist, bei deinen eigenen Charakteren, und die Gruppe spielt ohne ihn weiter.",
+      "Du verlässt diesen Tisch endgültig. {heroes} bleiben deine, so wie sie jetzt sind, bei deinen eigenen Charakteren, und die Gruppe spielt ohne sie weiter."
+    ],
+    "{name} leaves this table for good. {heroes} goes with them, kept as it is now, and the party plays on without it.\u0000{name} leaves this table for good. {heroes} go with them, kept as they are now, and the party plays on without them.": [
+      "{name} verlässt diesen Tisch endgültig. {heroes} geht mit, bleibt so erhalten, wie er jetzt ist, und die Gruppe spielt ohne ihn weiter.",
+      "{name} verlässt diesen Tisch endgültig. {heroes} gehen mit, bleiben so erhalten, wie sie jetzt sind, und die Gruppe spielt ohne sie weiter."
+    ],
+    "{count} minute elapsed\u0000{count} minutes elapsed": [
+      "{count} Minute vergangen",
+      "{count} Minuten vergangen"
     ]
   }
 }

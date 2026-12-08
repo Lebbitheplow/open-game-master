@@ -27,6 +27,7 @@ import { useT } from "@/lib/locale";
 export function EssentialsStep(
   props: StepProps & {
     active: boolean;
+    showBackendProbe: boolean;
     titleRef: Ref<HTMLInputElement>;
     defaultsBar: ReactNode;
     groups: GroupControl;
@@ -46,7 +47,7 @@ export function EssentialsStep(
     <div className={cn("space-y-4 text-sm", active && "cc-live")}>
       {props.defaultsBar}
       <TitleField draft={draft} patch={patch} inputRef={props.titleRef} />
-      <DmModeField draft={draft} patch={patch} gates={gates} />
+      <DmModeField draft={draft} patch={patch} gates={gates} showBackendProbe={props.showBackendProbe} />
       <PartyBasics draft={draft} patch={patch} gates={gates} />
       <WorldFields draft={draft} patch={patch} gates={gates} active={active} onPickGenre={props.onPickGenre} />
 

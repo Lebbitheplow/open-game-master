@@ -28,7 +28,7 @@ import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProv
 export type Capabilities = {
   // `model` is the storyteller's name for the title screen's status line
   // ("The DM is awake · qwen3.6-35b"); empty when nothing is configured.
-  story: { configured: boolean; reachable: boolean; model: string };
+  story: { configured: boolean; reachable: boolean; model: string; backendProbe: boolean };
   utility: { configured: boolean };
   // openaiPlace: where the OpenAI-kind image backend sends its requests,
   // "local" or the host's name (see `place` below). needsModel: the backend
@@ -405,6 +405,7 @@ export const SERVER_FEATURES = {
   // (issue #984): GET /api/embeddings/language, which an older host answers
   // with a 404, so the screens ask nothing there.
   embeddingLanguage: true,
+  embeddingEnglishAvailability: true,
   // Take back and rewrite the newest move: POST
   // /api/campaigns/[id]/messages/[messageId]/take-back, which an older host
   // answers with a 404, so the screens offer nothing there.
@@ -463,6 +464,17 @@ export const SERVER_FEATURES = {
   // route with a 404 and never sends the field, so the picker and the
   // "playing as" choice are not drawn there.
   lentCharacters: true,
+  // The "Plan" scope of Ask the GM (issue 1227): the ask route's `plan`
+  // scope and its proposals, and the facts route's `secret`. An older host
+  // refuses the scope and would store an approved secret as a fact the
+  // party reads, so the chip stays hidden there.
+  askPlan: true,
+  // A player leaving a running table for good, or removed from it (issue
+  // 997, src/lib/leave-table-logic.ts): DELETE /api/campaigns/[id]/members/me
+  // and /members/[userId], and the characters of the departed in the Gone
+  // list. An older host answers the routes with a 404 or a 405, so "Leave
+  // this table" and "Remove from the table" are not drawn there.
+  leaveTable: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
@@ -886,6 +898,8 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
     story: {
       configured: storyReady,
       reachable: storyReachable,
+      // The HTTP probe does not test the separate sign-in/agent path.
+      backendProbe: storyReady && (settings.textProvider === "local" || settings.textProvider === "custom"),
       model: storyReady ? storyModelName(configured ? settings : { ...settings, customModel: soleStoryModel, localTextModel: soleStoryModel }) : "",
     },
     utility: { configured: utilityConfigured(settings) },

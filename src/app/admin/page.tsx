@@ -14,7 +14,9 @@ import { AdminWorldsPanel } from "@/app/admin/AdminWorldsPanel";
 import { AdminAddonsPanel } from "@/app/admin/AdminAddonsPanel";
 import { AdminServerLogPanel } from "@/app/admin/AdminServerLogPanel";
 import { addonsOfferedHere } from "@/lib/addons/use-addons";
+import { MeLoadProblem } from "@/components/MeLoadProblem";
 import { useT } from "@/lib/locale";
+import { useMe } from "@/lib/use-me";
 import type { MessageKey } from "@/lib/messages-logic";
 
 type Me = {
@@ -52,18 +54,13 @@ const TABS: SegmentedOption<Tab>[] = [
 // API route re-checks the is_admin flag server-side.
 export default function AdminPage() {
   const t = useT();
-  const [me, setMe] = useState<Me | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { me, loading, error, retry } = useMe<Me>();
   const [tab, setTab] = useState<Tab>("settings");
   // A world one of the apps hosts sets itself up on the app's Story AI
   // screen, so the guided setup is not offered there.
   const [deviceWorld, setDeviceWorld] = useState(true);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => setMe(data?.user ?? null))
-      .finally(() => setLoading(false));
     fetch("/api/auth/providers")
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => setDeviceWorld(data?.deviceWorld === true))
@@ -72,6 +69,15 @@ export default function AdminPage() {
 
   if (loading) {
     return <PageLoading />;
+  }
+
+  // Not "Admins only.": nothing said this account is not an admin.
+  if (error) {
+    return (
+      <PageNotice user={null}>
+        <MeLoadProblem error={error} onRetry={retry} />
+      </PageNotice>
+    );
   }
 
   if (!me?.isAdmin) {

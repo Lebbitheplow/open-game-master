@@ -632,7 +632,10 @@ function publishSheet(campaign: Campaign, sheetId: string) {
 export function castBarred(
   campaign: Campaign,
   turnId: string,
-  cast: { characterId: string; spell: string; level?: number; via: string; units?: number },
+  // `ritual` as the cast itself will be asked: a ritual needs no slot and a
+  // wizard reads it from the book, so a preflight without it refused a legal
+  // Find Familiar for a spent slot or an unprepared spell.
+  cast: { characterId: string; spell: string; level?: number; via: string; units?: number; ritual?: boolean },
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
 ): ToolError | null {
@@ -982,7 +985,8 @@ function dmMutation(
         // Everything a healing spell asks is asked before the slot is spent
         // (src/lib/dm/heal-spell.ts): its healing can be derived, the target
         // is in reach, the dead are reached only by a revival spell inside
-        // its window. A name nobody published heals by the amount sent.
+        // its window. A name nobody published, written on the caster's own
+        // list by hand, heals by the amount sent; any other is refused.
         const outcome = castHealingSpell(
           campaign,
           turnId,
@@ -1186,7 +1190,17 @@ function dmMutation(
           ok: true,
           gold: change.purse.gold,
           purse: formatPurse(change.purse),
-          ...(change.short ? { short: formatPrice(change.short) } : {}),
+          // A loss the purse could not cover is floored, and said in words:
+          // "ok" beside a purse of 0 was told as the toll paid in full (audit
+          // of 2026-12-06, A7). This is what a person at the console gets;
+          // the AI's spend past the purse is refused before it reaches here
+          // (ai-gate.ts coinShort).
+          ...(change.short
+            ? {
+                short: formatPrice(change.short),
+                note: `${sheet.name}'s purse held only ${formatPrice(purseCopper({ gold: sheet.gold, copper: sheet.copper }))}: ${formatPrice(change.short)} of it was not paid. Tell it as coming up short, never as paid in full.`,
+              }
+            : {}),
         },
       };
     }

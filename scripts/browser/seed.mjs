@@ -258,6 +258,33 @@ messages.insertCampaignMessage({
   content: "The ford is quiet. Across the water a lantern swings on the ferryman's hut, and the rope bridge creaks in the wind.",
 });
 
+// A table whose newest passage carries the receipts of two rituals, one the
+// server finished and one the rules refused (PR 1254,
+// src/lib/dm/ritual-outcome.ts): scenario 159 reads the cards by night and
+// by day, on the desk and on a phone.
+const receipts = campaigns.createCampaign(world.owner.id, {
+  title: "Chalk Circle",
+  description: "A sealed vault, and time enough for a ritual.",
+  theme: "high-fantasy",
+  maxPlayers: 6,
+  startingLevel: 5,
+  difficulty: "normal",
+  gameSettings: { ttsEnabled: false },
+});
+campaigns.setCampaignStatus(receipts.id, "active");
+const scribe = sheets.createSheet(receipts.id, world.owner.id, 5, heroInput({ name: "Rowan Ashby", class: "wizard", level: 5 }));
+messages.insertCampaignMessage({
+  campaignId: receipts.id,
+  seq: campaigns.allocateSeq(receipts.id),
+  authorType: "dm",
+  speech: [],
+  content: "Rowan draws the last chalk line, and the dust of the vault begins to glow where old magic lies.",
+  ritualOutcomes: [
+    { kind: "ritual-completed", casterId: scribe.id, caster: scribe.name, spell: "Detect Magic", minutes: 10 },
+    { kind: "ritual-refused", casterId: scribe.id, caster: scribe.name, spell: "Mage Armor" },
+  ],
+});
+
 // A table one person plays with an AI storyteller and a party companion who
 // takes their orders in fights (src/lib/dm/companion-command.ts): the "In
 // fights" picker on the companion's Party card.
@@ -568,6 +595,56 @@ const nameTables = {};
     npcs.markNpcMet(npcs.getNpcByName(run.id, "Sildar Hallwinter").id);
     npcs.upsertNpc({ campaignId: run.id, name: "Iarno Albrek" });
     nameTables[`${viewport}Gm`] = run.id;
+  }
+}
+
+// A table per viewport for the Plan scope of Ask (issue 1227): an AI narrates
+// it and the lead steers it, so the lead holds the story's secrets and plays
+// Kara beside the player's Brann. The arc has a played beat, the beat in
+// play and two still ahead, for a proposal to reword, to skip and to be
+// refused on.
+const planTables = {};
+{
+  const { normalizeStoryArc } = await import("../../src/lib/dm/arc-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Plan Table (${viewport})`,
+      description: "A mining town being bled dry.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if (seated.error) {
+      throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Kara Venn", class: "fighter", level: 3 }));
+    sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Brann Holt", class: "rogue", level: 3 }));
+    campaigns.setStoryArc(
+      table.id,
+      normalizeStoryArc({
+        premise: "A mining town is being bled dry by its own baron.",
+        antagonist: "Baron Oswin",
+        acts: 2,
+        beats: [
+          { text: "The party arrives in Brackwater.", status: "done", act: 1 },
+          { text: "The party hears of the missing miners.", status: "active", act: 1 },
+          { text: "The party finds the foreman's ledger in the mine.", status: "pending", act: 1 },
+          { text: "The baron's men come for the ledger.", status: "pending", act: 2 },
+        ],
+      }),
+    );
+    messages.insertCampaignMessage({
+      campaignId: table.id,
+      seq: campaigns.allocateSeq(table.id),
+      authorType: "dm",
+      content: "The road into Brackwater is quiet, and the company store is the only lit window.",
+      speech: [],
+    });
+    planTables[viewport] = table.id;
   }
 }
 
@@ -966,6 +1043,68 @@ const lentTables = {};
       content: "Rain on the shutters of the Gilded Heron. Three chairs at the corner table, and a map nobody has unrolled yet.",
     });
     lentTables[viewport] = { id: table.id, ilse: ilse.id, kara: kara.id, dunmore: dunmore.id, away: away.username };
+  }
+}
+
+// Leaving a table for good (scenario leave-table, issue 997). Two tables per
+// viewport. At the first the lead runs an AI table of three and removes
+// Dunmore's player, who signs in to find the door shut and then opened
+// again. The second belongs to the player, with the lead seated as a guest:
+// the only place the scenario's own user can leave from, since the player
+// who started a table cannot go yet.
+const LEAVE_TITLE = "The Parting Road";
+const LEAVE_GUEST_TITLE = "Somebody Else's Hearth";
+const leaveTables = {};
+{
+  const goer = world.addUser("goer");
+  setUserPassword(goer.id, await hashPassword(PASSWORD), false);
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${LEAVE_TITLE} (${viewport})`,
+      description: "Three on the road, and one of them is not coming back.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, midGameJoinOpen: true },
+    });
+    const guestTable = campaigns.createCampaign(player.id, {
+      title: `${LEAVE_GUEST_TITLE} (${viewport})`,
+      description: "The player's own table, with the lead as a guest.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, midGameJoinOpen: true },
+    });
+    for (const [seat, users] of [[table, [player, goer]], [guestTable, [world.owner]]]) {
+      for (const user of users) {
+        const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(seat.id).inviteCode);
+        if (seated.error) {
+          throw new Error(`${user.username} could not join ${seat.title}: ${seated.error}`);
+        }
+      }
+      campaigns.setCampaignStatus(seat.id, "active");
+    }
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilse Marrow", class: "cleric", level: 3 }));
+    sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    const dunmore = sheets.createSheet(table.id, goer.id, 3, heroInput({ name: "Dunmore", class: "fighter", level: 3 }));
+    sheets.createSheet(guestTable.id, player.id, 3, heroInput({ name: "Kara Venn", class: "rogue", level: 3 }));
+    const wren = sheets.createSheet(guestTable.id, world.owner.id, 3, heroInput({ name: "Wren Alder", class: "ranger", level: 3 }));
+    for (const [seat, content] of [
+      [table, "The road forks at a milestone worn smooth. Three packs lean against it, and the rain has not decided yet."],
+      [guestTable, "A fire, a kettle, and a host who keeps the good chair for visitors."],
+    ]) {
+      messages.insertCampaignMessage({ campaignId: seat.id, seq: campaigns.allocateSeq(seat.id), authorType: "dm", speech: [], content });
+    }
+    leaveTables[viewport] = {
+      id: table.id,
+      code: campaigns.getCampaignById(table.id).inviteCode,
+      dunmore: dunmore.id,
+      goer: goer.username,
+      goerId: goer.id,
+      guest: { id: guestTable.id, code: campaigns.getCampaignById(guestTable.id).inviteCode, wren: wren.id },
+    };
   }
 }
 
@@ -5135,6 +5274,7 @@ const ids = {
   fallenTables,
   storySoFarTableId: storySoFarTable.id,
   lentTables,
+  leaveTables,
   clockTables,
   auditFields,
   audit1116,
@@ -5212,6 +5352,7 @@ const ids = {
   offerId: offer.id,
   offerSummary: offer.summary,
   quietId: quiet.id,
+  receiptsId: receipts.id,
   marketTableId: marketTable.id,
   marketShop: MARKET_SHOP,
   marketHeroId: marketHero.id,
@@ -5261,6 +5402,7 @@ const ids = {
   knownTables,
   romanceTables,
   nameTables,
+  planTables,
   pacts: pactTables,
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
@@ -5291,6 +5433,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(leaveTables).flatMap(([viewport, table]) => [[table.id, `${LEAVE_TITLE} (${viewport})`], [table.guest.id, `${LEAVE_GUEST_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(clockTables).map(([viewport, table]) => [table.id, `Clock Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(auditFields).map(([viewport, table]) => [table.id, `Audit Fields Table (${viewport})`])),
     ...audit1116Titles,
@@ -5345,6 +5488,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(knownTables).map(([viewport, id]) => [id, `Known Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(romanceTables).map(([viewport, table]) => [table.id, `Romance Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(nameTables).map(([key, id]) => [id, key.endsWith("Gm") ? `Names GM Table (${key.slice(0, -2)})` : `Names Table (${key})`])),
+    ...Object.fromEntries(Object.entries(planTables).map(([viewport, id]) => [id, `Plan Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(stopTables).map(([viewport, id]) => [id, `Stop Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(questTables).map(([viewport, table]) => [table.id, `Quest Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(wardrobe).map(([viewport, id]) => [id, `Wardrobe (${viewport})`])),

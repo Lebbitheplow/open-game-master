@@ -5,7 +5,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { placeCard, resolveSteps, skipVanished } = await import("../src/lib/tours/logic.ts");
+const { placeCard, resolveSteps, skipVanished, tourCopy } = await import("../src/lib/tours/logic.ts");
 const { finished, legacyKey, mergeLedgers, parseLedger, readDevice, settle, takeLegacy, writeDevice, deviceKey } = await import(
   "../src/lib/tours/account-logic.ts"
 );
@@ -40,6 +40,47 @@ test("resolveSteps keeps centred steps, lights the first present anchor, drops t
       ["b", "tab-battle"],
     ],
   );
+});
+
+// The German GM tour lives in the German catalog (the "tour" sense of each
+// English title and body), not in table.ts: there it rode in every reader's
+// first load of the table, and the next language would have needed fields
+// and a branch of its own. French keeps its fields.
+const { translate, installCatalog } = await import("../src/lib/i18n/translate.ts");
+test("the complete GM tour has German copy without replacing English or French", () => {
+  const say = (locale) => (english, vars) => translate(locale, english, vars);
+  // Before a catalog is in, and in a language with no tour entries, the card is whole English.
+  for (const step of DM_TOUR) {
+    assert.deepEqual(tourCopy(step, "de", say("de")), { title: step.title, body: step.body });
+  }
+  for (const locale of ["de", "es"]) {
+    installCatalog(locale, JSON.parse(readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8")));
+  }
+  for (const step of DM_TOUR) {
+    const german = tourCopy(step, "de", say("de"));
+    assert.notEqual(german.title, step.title, `missing German GM-tour title: ${step.id}`);
+    assert.notEqual(german.body, step.body, `missing German GM-tour text: ${step.id}`);
+    assert.deepEqual(tourCopy(step, "en", say("en")), { title: step.title, body: step.body });
+    assert.deepEqual(tourCopy(step, "fr", say("fr")), { title: step.titleFr, body: step.bodyFr });
+    // Spanish has no tour yet: no title is borrowed from another screen's word.
+    assert.deepEqual(tourCopy(step, "es", say("es")), { title: step.title, body: step.body });
+  }
+  assert.deepEqual(tourCopy(DM_TOUR[0], "de", say("de")), {
+    title: "Du leitest den Spieltisch",
+    body: "Du erzählst in deinen eigenen Worten. Die App verwaltet Charakterbögen, Würfel, Karten und den Spielverlauf. Dieser Rundgang zeigt dir die Werkzeuge der Spielleitung. Du kannst ihn jederzeit über „Hilfe“ wiederholen.",
+  });
+  const first = PLAYER_TOUR[0];
+  assert.deepEqual(tourCopy(first, "de", say("de")), { title: first.title, body: first.body });
+  assert.doesNotMatch(readFileSync(new URL("../src/lib/tours/table.ts", import.meta.url), "utf8"), /titleDe|bodyDe/, "no language but French has fields in the tour");
+});
+
+test("the GM speaker menu translates its own labels but keeps character names", () => {
+  const component = readFileSync(new URL("../src/app/campaigns/[campaignId]/SpeakerPicker.tsx", import.meta.url), "utf8");
+  for (const label of ["Speaking as", "The narrator", "The cast", "On the board"]) {
+    assert.ok(component.includes(`t("${label}")`), `untranslated speaker label: ${label}`);
+  }
+  assert.match(component, /label: member\.name/);
+  assert.match(component, /label: monster\.name/);
 });
 
 test("a player at a bare table (no maps, no voice, no narration) still gets a tour", () => {

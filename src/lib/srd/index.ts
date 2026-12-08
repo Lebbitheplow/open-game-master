@@ -7,7 +7,7 @@ import { dualWielderAcBonus } from "@/lib/srd/feat-ac";
 import backgroundsJson from "@/lib/srd/backgrounds.json";
 import classesJson from "@/lib/srd/classes.json";
 import racesJson from "@/lib/srd/races.json";
-import skillsJson from "@/lib/srd/skills.json";
+import { SRD_SKILLS } from "@/lib/srd/skill-labels";
 import spellSlotsJson from "@/lib/srd/spell-slots.json";
 import { CUSTOM_CLASSES, findCustomClass } from "@/lib/classes";
 import { computeArmorClass, unarmoredFormulasFor, type AcBreakdown, type UnarmoredFormula } from "@/lib/srd/armor";
@@ -35,24 +35,13 @@ import type {
 } from "@/lib/schemas/sheet";
 import { itemCastNumbers, runningItemSpell } from "@/lib/srd/item-cast-credit";
 
-import type { SrdBackground, SrdClass, SrdRace, SrdSkill } from "@/lib/srd/srd-types";
+import type { SrdBackground, SrdClass, SrdRace } from "@/lib/srd/srd-types";
 import { textKey } from "@/lib/language/text-logic";
 import { infusionWorn } from "@/lib/srd/infusions";
 
 export type { SrdBackground, SrdClass, SrdRace, SrdSkill } from "@/lib/srd/srd-types";
 
-export const SRD_SKILLS = skillsJson.skills as SrdSkill[];
-
-// A skill's name in the reader's language. The French names come from
-// Wizards of the Coast's official French SRD 5.1 (see skills.json's fr
-// field); a name the locale does not carry stays English.
-export function skillLabel(skillId: string, locale: "en" | "fr" | "es" | "de"): string {
-  const skill = SRD_SKILLS.find((entry) => entry.id === skillId.trim().toLowerCase());
-  if (!skill) {
-    return skillId;
-  }
-  return locale === "fr" && skill.fr ? skill.fr : skill.name;
-}
+export { SRD_SKILLS, skillLabel } from "@/lib/srd/skill-labels";
 export const SRD_CLASSES = classesJson.classes as SrdClass[];
 export const SRD_RACES = racesJson.races as SrdRace[];
 export const SRD_BACKGROUNDS = backgroundsJson.backgrounds as SrdBackground[];

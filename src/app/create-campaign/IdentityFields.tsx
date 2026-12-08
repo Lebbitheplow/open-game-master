@@ -1,7 +1,8 @@
 "use client";
 
+import { BackendProbe } from "@/app/admin/BackendProbe";
 import { Dices } from "lucide-react";
-import { useId, useMemo, type Ref } from "react";
+import { useId, useMemo, useState, type Ref } from "react";
 import OptionPicker, { type PickerGroup } from "@/app/characters/builder/OptionPicker";
 import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
 import { DM_MODES } from "@/lib/schemas/game-settings-options";
@@ -62,9 +63,10 @@ const DM_ROLE_KEYS: Record<(typeof DM_MODES)[number], string> = {
 // Who holds the DM seat. A server that positively has no AI storyteller
 // offers only the human seat; one whose storyteller is not answering keeps
 // every seat and says so.
-export function DmModeField({ draft, patch, gates }: StepProps) {
+export function DmModeField({ draft, patch, gates, showBackendProbe }: StepProps & { showBackendProbe: boolean }) {
   const t = useT();
   const { storyKnownMissing, storyUnreachable, aiNarrates } = gates;
+  const [storyProbePassed, setStoryProbePassed] = useState(false);
   return (
     <div>
       <FieldLabel className="mb-1.5">{t("Who runs this table?")}</FieldLabel>
@@ -90,8 +92,14 @@ export function DmModeField({ draft, patch, gates }: StepProps) {
       {storyKnownMissing ? (
         <p className="mt-1.5 text-xs text-stone-500">{t("This server has no AI storyteller, so a human runs the table.")}</p>
       ) : null}
-      {storyUnreachable && aiNarrates ? (
+      {storyUnreachable && (aiNarrates || showBackendProbe) && !storyProbePassed ? (
         <p className="mt-1.5 text-xs text-amber-300">{t("The AI backend is not answering right now. You can still create this campaign, but AI turns will fail until it is back.")}</p>
+      ) : null}
+      {showBackendProbe ? (
+        <div className="mt-2 rounded-lg border border-stone-800 bg-stone-950/40 p-3">
+          <span className="text-sm text-stone-200">{t("Try the storyteller the way a table will")}</span>
+          <BackendProbe which="story" baseUrl="" model="" onResult={setStoryProbePassed} />
+        </div>
       ) : null}
       {draft.dmMode === "steered" ? (
         <p className="mt-1.5 text-xs text-stone-500">{t("You take the steering seat: no character and no party slot. You see the arc, the sheets, the stat blocks and the whole map, direct the AI between turns and settle a disputed ruling; the AI narrates every turn, and the party lead is a player like any other.")}</p>

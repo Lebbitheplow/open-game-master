@@ -1,7 +1,7 @@
 "use client";
 
 import { diceChoiceLabel } from "@/lib/dice/dice-choice-words";
-import { Bot, Check, Crown, Trash2, UserPlus, Users, Volume2, VolumeX } from "lucide-react";
+import { Bot, Check, Crown, LogOut, Trash2, UserPlus, UserX, Users, Volume2, VolumeX } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -39,7 +39,9 @@ function SeatAction({
       <button
         type="button"
         onClick={onClick}
-        className="motion-press inline-flex items-center gap-1 rounded-full border border-stone-700/70 px-2.5 py-1 text-[11px] text-stone-400 hover:border-amber-500/40 hover:bg-stone-900 hover:text-amber-100"
+        // A finger-sized target at phone width, as the kit's own controls are
+        // (min-h-10); the compact chip from the small breakpoint up.
+        className="motion-press inline-flex min-h-10 items-center gap-1 rounded-full border border-stone-700/70 px-3 py-1 text-[11px] text-stone-400 hover:border-amber-500/40 hover:bg-stone-900 hover:text-amber-100 sm:min-h-0 sm:px-2.5"
       >
         {children}
       </button>
@@ -62,6 +64,9 @@ export function LobbyParty({
   onAssignSeat,
   canMute,
   onMute,
+  mayLeave,
+  onLeave,
+  meUserId = "",
   showParty,
   showCompanions,
   partyCompanions,
@@ -101,6 +106,12 @@ export function LobbyParty({
   // The lead or the owner may silence a player at this table.
   canMute: boolean;
   onMute: (userId: string, muted: boolean) => void;
+  // Leaving the table for good (issue 997): which rows offer it, for a
+  // player's own way out or for whoever removes a player. Absent on a host
+  // that has no such route.
+  mayLeave?: (userId: string) => boolean;
+  onLeave?: (userId: string) => void;
+  meUserId?: string;
   // A solo campaign has no party list, but its player may still keep
   // companions, so the two sections are switched separately.
   showParty: boolean;
@@ -214,7 +225,8 @@ export function LobbyParty({
                   const mayLead = canMakeLead && member.userId !== campaign.leadUserId;
                   const maySeat = humanDmTable && canAssignSeats && member.userId !== campaign.dmUserId;
                   const mayMute = canMute && member.userId !== campaign.leadUserId && member.role !== "owner";
-                  if (!mayLead && !maySeat && !mayMute) {
+                  const mayGo = Boolean(onLeave && mayLeave?.(member.userId));
+                  if (!mayLead && !maySeat && !mayMute && !mayGo) {
                     return null;
                   }
                   return (
@@ -268,6 +280,26 @@ export function LobbyParty({
                           ) : (
                             <>
                               <VolumeX className="size-3" /> {t("mute")}
+                            </>
+                          )}
+                        </SeatAction>
+                      ) : null}
+                      {mayGo ? (
+                        <SeatAction
+                          tip={
+                            member.userId === meUserId
+                              ? t("Leave this table for good; your character stays yours")
+                              : t("Remove this player from the table for good; their character goes with them")
+                          }
+                          onClick={() => onLeave?.(member.userId)}
+                        >
+                          {member.userId === meUserId ? (
+                            <>
+                              <LogOut className="size-3" /> {t("leave table")}
+                            </>
+                          ) : (
+                            <>
+                              <UserX className="size-3" /> {t("remove")}
                             </>
                           )}
                         </SeatAction>

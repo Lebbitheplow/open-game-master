@@ -5,7 +5,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
 import type { EnemyUse } from "@/lib/dm/enemy-casting";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { conditionImmunity, handleSetCondition } from "@/lib/dm/set-condition";
 import { laySpellConditionsOnEnemy, poolConditionMeta, poolDurationLine } from "@/lib/dm/spell-effects";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
@@ -13,6 +13,7 @@ import type { ToolResult } from "@/lib/dm/tool-errors";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { addDice } from "@/lib/srd/spell-scaling";
+import { actionUsed, dieParts, dieSaid } from "@/lib/roll-parts";
 
 // Sleep (and Color Spray) cast by a creature (SRD 5.1): no saving throw, one
 // pool of hit points rolled for the casting and spent on the creatures caught
@@ -37,7 +38,7 @@ export function enemySpellPool(
   const dice = addDice(pool.dice, pool.perSlotLevel, Math.max(0, (use.slotLevel ?? spellLevel) - spellLevel));
   const caster = { kind: "enemy" as const, id: use.enemy.id, name: use.enemy.displayName };
   use.commit();
-  const rolled = rollCard(campaign, turn, null, "custom", `${use.name}: hit points it can affect`, dice, caster).total;
+  const rolled = wordedCard(campaign, turn, null, "custom", dieParts(dieSaid("can_affect", { from: actionUsed({ name: use.name }) })), dice, caster).total;
   const meta = poolConditionMeta(pool, { spell: use.name, casterId: use.enemy.id, slotLevel: use.slotLevel ?? null });
   type Caught = { kind: "sheet"; sheet: CharacterSheet } | { kind: "enemy"; enemy: EncounterEnemy };
   const hp = (entry: Caught) => (entry.kind === "sheet" ? entry.sheet.currentHp : entry.enemy.currentHp);

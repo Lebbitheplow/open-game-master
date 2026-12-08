@@ -62,13 +62,13 @@ await test("The table owns the card's choices, the route's enum and the watch st
   const ids = table.AFTER_ROLL_ROWS.map((row) => row.id);
   assert.equal(new Set(ids).size, ids.length, "one row per choice");
   assert.deepEqual(table.AFTER_ROLL_IDS, ids);
-  assert.deepEqual(Object.keys(table.WATCH_FEATURES), ["portent", "cosmic_omen", "restore_balance", "slayers_counter", "cloud_rune", "chronal_shift", "flash_of_genius", "favored_by_the_gods", "convergent_future", "bend_luck", "bountiful_luck", "saving_face", "lucky_footwork", "inspired_ingenuity"]);
+  assert.deepEqual(Object.keys(table.WATCH_FEATURES), ["portent", "cosmic_omen", "restore_balance", "slayers_counter", "cloud_rune", "reaction", "chronal_shift", "flash_of_genius", "favored_by_the_gods", "convergent_future", "bend_luck", "bountiful_luck", "saving_face", "lucky_footwork", "inspired_ingenuity"]);
   // Portent, Cosmic Omen and Restore Balance go on the d20 before it is thrown.
   assert.deepEqual(Object.keys(table.WATCH_FEATURES).filter(table.armsBeforeRoll), ["portent", "cosmic_omen", "restore_balance"]);
   assert.deepEqual(table.SAVE_HELPS, ["flash_of_genius", "favored_by_the_gods"]);
   // The stop's own powers act at the stop; the watch rows are armed on the dice.
-  assert.deepEqual(["portent", "slayers_counter", "cloud_rune", "chronal_shift"].map(table.answeredAtStop), [false, true, true, false]);
-  assert.deepEqual(["portent", "slayers_counter", "cloud_rune", "chronal_shift", "bend_luck"].map(table.armsWatchRow), [false, false, false, true, true]);
+  assert.deepEqual(["portent", "slayers_counter", "cloud_rune", "reaction", "chronal_shift"].map(table.answeredAtStop), [false, true, true, true, false]);
+  assert.deepEqual(["portent", "slayers_counter", "cloud_rune", "reaction", "chronal_shift", "bend_luck"].map(table.armsWatchRow), [false, false, false, false, true, true]);
   for (const row of table.AFTER_ROLL_ROWS) {
     assert.ok(row.cost !== "counter" || row.counter, `${row.id}: a counter row names its counter`);
     // Bend Luck asks for sight and no range: "another creature you can see".

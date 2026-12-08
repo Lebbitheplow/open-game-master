@@ -50,6 +50,25 @@ export function noteReportedInput(
   return next;
 }
 
+// What a refusal for size that carries no count raises the estimate by.
+const REFUSAL_STEP = 1.15;
+
+// A backend refused a request as larger than its window: the estimate the
+// request was fitted by ran under the server's own count. Reports only come
+// from calls that were answered, so a turn that overflowed taught nothing
+// and every Retry was fitted, and refused, the same way (audit 2026-12-06,
+// D3). The server's count of the refused request (llama-server's
+// n_prompt_tokens) is the ratio itself and is taken whole, so the refit
+// fits; without one the ratio rises a step, and each refusal after it
+// another. Never lowered here, and capped as the reports are.
+export function noteRefusedInput(key: string, estimatedTokens: number, countedTokens: number | null): number {
+  const current = calibrationFor(key);
+  const wanted = countedTokens && countedTokens > 0 && estimatedTokens > 0 ? countedTokens / estimatedTokens : current * REFUSAL_STEP;
+  const next = Math.min(MAX_CALIBRATION, Math.max(current, wanted));
+  ratios().set(key, next);
+  return next;
+}
+
 export function resetCalibration(): void {
   ratios().clear();
 }

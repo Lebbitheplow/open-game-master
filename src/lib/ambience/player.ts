@@ -1,4 +1,5 @@
 import { bedUnderMusic, cueById } from "@/lib/ambience/catalog";
+import { loopWithin, wrappedTime, type LoopPoints } from "@/lib/ambience/loop-points-logic";
 
 // The table's sound, as a machine: two looping layers and a pool of
 // one-shots, with every rule about how they fade in, hand over and sit under
@@ -10,6 +11,9 @@ import { bedUnderMusic, cueById } from "@/lib/ambience/catalog";
 // before it ends, starts the next one (or the same one again) and crosses
 // between them. Changing cue is the same move with a different file, and
 // muting, ducking and the sliders only move the target the fades aim at.
+// A listener can make a layer repeat its take (issue 1262), and a take that
+// comes back after itself and marks loop points jumps back on the same
+// element instead (loop-points-logic.ts).
 //
 // Framework-free and element-agnostic: the hook hands in how to make an
 // element and how to let it go (the output router wants to know about every
@@ -106,6 +110,10 @@ export class AmbiencePlayer {
   private deps: PlayerDeps;
   private layers: Record<AmbienceLayerName, Layer>;
   private tracks: Record<string, string[]> = {};
+  // Loop points by take URL, for the takes whose files declare them.
+  private loops: Record<string, LoopPoints> = {};
+  // Layers the listener asked to stay on their take.
+  private repeat: Record<AmbienceLayerName, boolean> = { bed: false, music: false };
   // What the table asked for, kept apart from what is resolved: the scene
   // usually arrives before the library does, and must be tried again then.
   private wanted: Record<AmbienceLayerName, string | null> = { bed: null, music: null };
@@ -130,8 +138,9 @@ export class AmbiencePlayer {
 
   // Which cues this install can play and the takes each has. A cue that
   // loses its files mid-session goes quiet on the next scene call.
-  setTracks(tracks: Record<string, string[]>) {
+  setTracks(tracks: Record<string, string[]>, loops: Record<string, LoopPoints> = {}) {
     this.tracks = tracks;
+    this.loops = loops;
     this.setLayer("bed", this.wanted.bed);
     this.setLayer("music", this.wanted.music);
   }
@@ -179,8 +188,15 @@ export class AmbiencePlayer {
     this.changed();
   }
 
+  // Stay on the take that is playing rather than moving to the next one at
+  // its end. Takes effect at the next end: nothing is cut.
+  setRepeat(name: AmbienceLayerName, repeat: boolean) {
+    this.repeat[name] = repeat;
+  }
+
   // The next take of whatever this layer is playing, now rather than at the
-  // end. With one take it simply starts over, crossfaded.
+  // end. With one take it simply starts over, crossfaded. With repeat on,
+  // the take it lands on is the one that repeats.
   skip(name: AmbienceLayerName) {
     const layer = this.layers[name];
     if (!layer.cueId || !layer.urls.length) {
@@ -228,12 +244,19 @@ export class AmbiencePlayer {
       const voice = layer.current;
       if (voice) {
         this.advance(voice, now);
-        const left = Number.isFinite(voice.audio.duration) ? voice.audio.duration - voice.audio.currentTime : Infinity;
-        // Near the end: start the next take under this one. Only once the
-        // element reports a duration and is actually running, so a take
-        // still buffering is not pushed out by a stale number.
-        if (!voice.audio.paused && left <= CROSSFADE_MS / 1000 && voice.audio.currentTime > CROSSFADE_MS / 1000) {
-          this.start(layer, (layer.index + 1) % layer.urls.length, false);
+        const loop = this.loopOf(layer, voice);
+        if (loop) {
+          if (loop.end !== undefined && !voice.audio.paused && voice.audio.currentTime >= loop.end) {
+            voice.audio.currentTime = wrappedTime(voice.audio.currentTime, loop);
+          }
+        } else {
+          const left = Number.isFinite(voice.audio.duration) ? voice.audio.duration - voice.audio.currentTime : Infinity;
+          // Near the end: start the next take under this one. Only once the
+          // element reports a duration and is actually running, so a take
+          // still buffering is not pushed out by a stale number.
+          if (!voice.audio.paused && left <= CROSSFADE_MS / 1000 && voice.audio.currentTime > CROSSFADE_MS / 1000) {
+            this.start(layer, this.nextIndex(layer), false);
+          }
         }
       }
       for (const retiring of [...layer.retiring]) {
@@ -356,12 +379,21 @@ export class AmbiencePlayer {
       fadeTo: 1,
       fadeStart: this.deps.now(),
       onEnded: () => {
+        if (layer.current !== voice) {
+          return;
+        }
+        // A loop that runs to the end of its file, or one the tick missed:
+        // back to the loop's start on this element.
+        const loop = this.loopOf(layer, voice);
+        if (loop) {
+          voice.audio.currentTime = loop.start;
+          this.play(layer, voice);
+          return;
+        }
         // The tick missed the tail (a throttled background tab): hand over
         // now, with a cut rather than silence.
-        if (layer.current === voice) {
-          this.start(layer, (layer.index + 1) % layer.urls.length, true);
-          this.changed();
-        }
+        this.start(layer, this.nextIndex(layer), true);
+        this.changed();
       },
     };
     audio.addEventListener("ended", voice.onEnded);
@@ -373,6 +405,19 @@ export class AmbiencePlayer {
       voice.fadeStart = this.deps.now();
     }
     this.play(layer, voice);
+  }
+
+  // The take that follows this one: itself when the listener asked the
+  // layer to repeat.
+  private nextIndex(layer: Layer): number {
+    return this.repeat[layer.name] ? layer.index : (layer.index + 1) % layer.urls.length;
+  }
+
+  // The loop this voice keeps to, or null when it plays to the end and hands
+  // over: a take moving on to another plays its outro first.
+  private loopOf(layer: Layer, voice: Voice): LoopPoints | null {
+    const loop = this.loops[voice.url];
+    return loop && (this.repeat[layer.name] || layer.urls.length === 1) ? loopWithin(loop, voice.audio.duration) : null;
   }
 
   private play(layer: Layer, voice: Voice) {

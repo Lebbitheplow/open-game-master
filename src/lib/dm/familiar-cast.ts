@@ -59,6 +59,7 @@ export function castFindFamiliar(
     ...(spent.slot ? { slot: spent.slot } : {}),
     ...(spent.cost ? { cost: spent.cost } : {}),
     ...(spent.material ? { material: spent.material } : {}),
+    ...(spent.ritualOutcome ? { ritualOutcome: spent.ritualOutcome } : {}),
     note: "The familiar is bound to the caster as a pet (summon_pet's rules): it acts on its own, cannot attack, and vanishes at 0 hit points. Narrate exactly this.",
   };
 }

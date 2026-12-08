@@ -11,7 +11,7 @@
 // Pure, for the test suite.
 
 import type { HazardKind, RollAttacker, RollKind } from "@/lib/db/rolls";
-import { textKey } from "@/lib/language/text-logic";
+import { namesPattern, textKey } from "@/lib/language/text-logic";
 import type { RollRow, RollTarget, RollUsed } from "@/lib/roll-parts";
 
 export const UNSEEN_NAME = "someone unseen";
@@ -86,8 +86,8 @@ const SAVE_SOURCE_FIRST: ReadonlySet<unknown> = new Set(["used_again"]);
 const DIE_SOURCE_LATER: ReadonlySet<unknown> = new Set(["hours_of"]);
 // And the ones whose source opens them though they name whose a thing is
 // after it ("Violent Attraction: Aria's hit", "Heroes' Feast: Aria's hit
-// point maximum").
-const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with"]);
+// point maximum", "Slow: Aria casts Fire Bolt ...").
+const DIE_SOURCE_BEFORE_OWNER: ReadonlySet<unknown> = new Set(["hit_harder", "hit_harder_on", "hp_maximum", "owner_regains", "owner_regained", "wakes_with", "slow_cast"]);
 // One sentence of a roll nobody made opens with what it names (roll-words.ts
 // THROWN_WORDS `cast`: "Burning Hands, 3d6 fire"), so `from` keeps its
 // capital there; the other that names something says it after other words
@@ -102,14 +102,17 @@ const THROWN_SOURCE_OPENS: ReadonlySet<unknown> = new Set(["cast"]);
 export const DAMAGE_TYPE_IDS: ReadonlySet<unknown> = new Set(["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]);
 const DICE_WRITTEN = /^[0-9d+\-\s]+$/;
 const dieOwn = (field: string, key: string, inner: unknown) => (field === "die" || field === "thrown") && ((key === "dice" && typeof inner === "string" && DICE_WRITTEN.test(inner)) || (key === "type" && DAMAGE_TYPE_IDS.has(inner)));
+// More dice a die says after its sentence (RollDie `plus`) are the engine's
+// own ids, dice and numbers, and hold no text a creature's name can be in.
+const morePlus = (field: string, key: string) => field === "die" && key === "plus";
 // `unkey`: what leaves a key that names a hidden creature out of `from`
 // (hideNames, below).
-function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown) => unknown, rest: (value: unknown) => unknown, unkey: (sent: unknown, kept: unknown) => unknown = (sent) => sent): Record<string, unknown> {
+function saidSeen(field: string, save: Record<string, unknown>, seen: (target: unknown, opens?: boolean) => unknown, rest: (value: unknown) => unknown, unkey: (sent: unknown, kept: unknown) => unknown = (sent) => sent): Record<string, unknown> {
   const opens = field === "thrown" ? THROWN_SOURCE_OPENS.has(save.say) : field === "die" ? !DIE_SOURCE_LATER.has(save.say) && (!save.of || DIE_SOURCE_BEFORE_OWNER.has(save.say)) : field === "check" ? (SOURCE_OPENS.has(save.say) && !save.who) || CHECK_SOURCE_FIRST.has(save.say) : SAVE_SOURCE_FIRST.has(save.say);
   return Object.fromEntries(
     Object.entries(save).map(([key, inner]) => [
       key,
-      key === "who" || key === "of" ? seen(inner) : key === "say" || dieOwn(field, key, inner) ? inner : field === "thrown" && key === "type" ? afterDice(rest(inner), inner) : key === "from" ? unkey(opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner), inner) : rest(inner),
+      key === "who" || key === "of" ? seen(inner, key === "who") : key === "say" || dieOwn(field, key, inner) || morePlus(field, key) ? inner : field === "thrown" && key === "type" ? afterDice(rest(inner), inner) : key === "from" ? unkey(opens ? (engineIds(key, inner, rest) ?? rest(inner)) : midSentence(engineIds(key, inner, rest) ?? rest(inner), inner), inner) : rest(inner),
     ]),
   );
 }
@@ -277,7 +280,9 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     // is its alone, and its id still is.
     return hideTargets(payload, ids, reword, since);
   }
-  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map(escape).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  // Whole words, in either Unicode form and with whichever apostrophe or
+  // hyphen the prose set the name with (text-logic.ts namesPattern).
+  const pattern = namesPattern(names, "giu");
   let changed = false;
   // Whom a roll is against (src/lib/roll-parts.ts RollTarget). A creature
   // kept from the table is no name and no id there: the roll's words say
@@ -331,7 +336,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     changed = true;
     return Object.fromEntries(Object.entries(now).filter(([field]) => field !== "key"));
   };
-  const target = (value: unknown): unknown => {
+  const target = (value: unknown, opens = false): unknown => {
     const named = value && typeof value === "object" ? (value as Record<string, unknown>) : null;
     if (!named || typeof named.name !== "string") {
       return walk(value);
@@ -352,9 +357,12 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     // story's own roster, which is not among the creatures the table sees in
     // the fight: a hidden creature's name inside theirs is replaced as it is
     // in any text, and as it was while the roll's words were a sentence.
-    // They never open a roll's words, so the replacement is in lower case.
+    // Where they roll and are named in front (`opens`: a die's `who`, "Mira:
+    // whether they agree") the replacement keeps its capital; anywhere else
+    // they stand after other words, and it is in lower case.
     if (named.kind === "npc") {
-      return midSentence({ ...named, name: walk(named.name) }, named);
+      const seen = { ...named, name: walk(named.name) };
+      return opens ? seen : midSentence(seen, named);
     }
     return value;
   };
@@ -377,7 +385,12 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
       }
       const out: Record<string, unknown> = {};
       for (const [key, inner] of Object.entries(record)) {
-        out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map(target) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner));
+        // What a roll was made with opens its words, but beside a die: there
+        // it is a second thing the die's sentence names after other words
+        // ("Wild Magic Surge, ..."), so a name replaced at its start is in
+        // lower case.
+        const besideDie = key === "used" && isSaid("die", record.die);
+        out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map((one) => target(one)) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(besideDie ? midSentence(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner)), inner) : (engineIds(key, inner, walk) ?? walk(inner));
       }
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {

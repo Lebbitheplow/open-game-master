@@ -1,11 +1,8 @@
-// A player's turn ends where the table was told it ends. pc_attack's
-// endTurn ends it with the attack (encounter-tools.ts endTurnAfterAttack),
-// and a narration that hands the turn on ("It is now Kara's turn") ends it
-// after the narration although the model never called end_turn (claims.ts
-// turnOverFor, turn.ts). A narration that asks what they do next, or asks
-// whether they end the turn, ends nothing in any language, and neither does
-// one from a turn that asked that player for their answer (issue 761). The
-// player's own words ("...then I end my turn") end it too, once the DM ruled
+// A player's turn ends through the engine, not by an announcement in
+// narration ("It is now Kara's turn"). pc_attack's endTurn ends it with the
+// attack (encounter-tools.ts endTurnAfterAttack). A narration that asks what
+// they do next, whether they end the turn, or that asks that player for
+// their answer (issue 761) also ends nothing. The player's own words ("...then I end my turn") end it too, once the DM ruled
 // on what they did (claims.ts readTurnEndInWords); English words that only
 // keep it open answer without the reader. And a later
 // reply in the same turn that recalls a swing the turn already rolled is not
@@ -68,6 +65,13 @@ async function stage() {
   return goblin;
 }
 
+// Each turn is told in its own words: a reply that is an earlier passage word
+// for word is a repeat, and is sent back (narration-tidy-logic.ts
+// repeatsEarlierNarration). `retold` opens a narration several turns share on
+// a line of its own.
+let told = 0;
+const retold = (text) => `The chapel bell tolls ${(told += 1)}. ${text}`;
+
 async function playerTurn(line, entries, claims = []) {
   model.claims(claims);
   model.script(entries);
@@ -82,7 +86,7 @@ await test("pc_attack with endTurn ends the attacker's turn with the attack, and
   world.dice(15, 4);
   await playerTurn("I cut at the goblin, then I end my turn.", [
     reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword", endTurn: true })] }),
-    reply({ text: "Avery's longsword bites, and Avery falls back a step." }),
+    reply({ text: retold("Avery's longsword bites, and Avery falls back a step.") }),
   ]);
   const attack = model.requests[1] && model.results(model.requests[1]).at(-1)?.result;
   assert.match(String(attack?.turnEnded?.note ?? ""), /Avery's turn is over/, JSON.stringify(attack));
@@ -109,7 +113,7 @@ await test("pc_attack's endTurn keeps the turn open while Extra Attack's swing i
     world.dice(15, 4);
     await playerTurn("I cut at the goblin once, then I end my turn.", [
       reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: second.id, weapon: "Longsword", endTurn: true })] }),
-      reply({ text: "Avery's longsword bites, and Avery falls back a step." }),
+      reply({ text: retold("Avery's longsword bites, and Avery falls back a step.") }),
     ]);
     const ended = model.requests.at(-1) && model.results(model.requests.at(-1)).at(-1)?.result;
     assert.match(String(ended?.turnEnded?.note ?? ""), /Avery's turn is over/, JSON.stringify(ended));
@@ -148,12 +152,66 @@ await test("approach walks nobody into a swing something else refuses, and that 
   assert.equal(attack?.turnEnded, undefined);
 });
 
-await test("A narration that hands the turn on ends it after the narration, though the model never called end_turn", async () => {
+await test("A German single attack keeps the player's turn and removes an unsupported handoff from the saved story", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: false }]);
+    world.dice(15, 4);
+    const message = await playerTurn(
+      "Ich greife den Goblin mit meinem Langschwert an.",
+      [
+        reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+        reply({ text: "Avery trifft mit seinem Langschwert. Jetzt ist Kara an der Reihe." }),
+      ],
+      [{ for: "Avery trifft", claims: [{ kind: "turn_over", quote: "Jetzt ist Kara an der Reihe." }] }, { for: "Avery trifft", claims: [{ kind: "turn_over", quote: "Jetzt ist Kara an der Reihe." }] }],
+    );
+    assert.equal(current(), avery.id, "the story took the player's remaining movement and bonus action");
+    assert.equal(world.encounter().turnBudget?.attacksMade, 1, "the real attack still resolved");
+    assert.ok(message && !message.content.includes("Jetzt ist Kara an der Reihe"), message?.content);
+    assert.ok(message?.content.includes("Avery trifft"), `the actual attack can still be narrated: ${message?.content}`);
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+await test("The player's explicit German end still advances when narration alone could not", async () => {
+  const goblin = await stage();
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  try {
+    model.words([{ acts: true, holds: false, ends: true }]);
+    world.dice(15, 4);
+    await playerTurn(
+      "Ich schlage mit dem Langschwert zu. Dann beende ich meinen Zug.",
+      [
+        reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+        reply({ text: "Avery trifft den Goblin und senkt sein Schwert." }),
+      ],
+      [{ for: "Dann beende ich meinen Zug.", claims: [{ kind: "turn_over", quote: "Dann beende ich meinen Zug." }] }],
+    );
+    assert.equal(current(), kara.id, "the player's explicit end advances through the engine fallback");
+  } finally {
+    model.words([]);
+    updateGameSettings(world.campaignId, { tableLanguage: "english" });
+  }
+});
+
+await test("A fabricated handoff alone is not saved as the whole narration", async () => {
+  await stage();
+  const text = "It is now Kara's turn.";
+  const message = await playerTurn("I look for an opening in the goblin's guard.", [reply({ text })], [[{ kind: "turn_over", quote: text }]]);
+  assert.equal(current(), avery.id);
+  assert.ok(message && !message.content.includes(text), message?.content);
+});
+
+await test("A written handoff without an engine call cannot end the player's turn", async () => {
   await stage();
   const text = "Avery feints and slips clear of the goblin's blade. It is now Kara's turn.";
-  await playerTurn("I feint and slip clear.", [reply({ text })], [[{ kind: "turn_over", quote: "It is now Kara's turn." }]]);
+  const message = await playerTurn("I feint and slip clear.", [reply({ text })], [[{ kind: "turn_over", quote: "It is now Kara's turn." }]]);
   assert.ok(model.readerRequests.some((request) => String(request.messages?.[1]?.content ?? "").includes("turn_over")), "the reader was never asked whether the turn was handed on");
-  assert.equal(current(), kara.id, "the table was told it is Kara's turn and the pointer stayed on Avery");
+  assert.equal(current(), avery.id, "only the narration handed the player's turn on");
+  assert.ok(message && !message.content.includes("It is now Kara's turn"), message?.content);
 });
 
 // Extra Attack is part of the Attack action the player took: the prose
@@ -206,7 +264,7 @@ await test("A narration that hands the turn on ends nothing while the Attack act
     assert.equal(world.encounter().turnBudget?.bonusUsed, false);
     assert.ok(message && !/Your turn ends/.test(message.content), `the story still tells the kept turn over: ${message?.content}`);
     assert.match(message?.content ?? "", /scimitar bites deep/, "the rest of the story was cut with the hand-off");
-    // Once the bonus action is spent, the hand-off ends the turn as before.
+    // Even after the bonus attack, the player can still move or end their turn.
     world.dice(15, 4);
     await playerTurn(
       "I follow up with my Shortsword.",
@@ -216,7 +274,7 @@ await test("A narration that hands the turn on ends nothing while the Attack act
       ],
       [[{ kind: "turn_over", quote: "It is now Kara's turn." }], [{ kind: "turn_over", quote: "It is now Kara's turn." }]],
     );
-    assert.equal(current(), kara.id, "the hand-off after the off-hand attack ended nothing");
+    assert.equal(current(), avery.id, "the hand-off after the off-hand attack took the player's turn");
   } finally {
     world.patch(avery.id, { equipment: LONGSWORD });
   }
@@ -238,7 +296,7 @@ await test("pc_attack's endTurn keeps the turn open while the off-hand attack is
     world.dice(15, 4);
     await playerTurn("I slash at the goblin with my Scimitar, then I end my turn.", [
       reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: second.id, weapon: "Scimitar", endTurn: true })] }),
-      reply({ text: "Avery's scimitar bites, and Avery falls back a step." }),
+      reply({ text: retold("Avery's scimitar bites, and Avery falls back a step.") }),
     ]);
     assert.equal(current(), kara.id, "the player's own words ended nothing");
   } finally {
@@ -297,7 +355,7 @@ await test("The player's own words end the turn once the DM ruled on what they d
   kit.place(goblin.id, 15, 5);
   const ruled = [
     reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
-    reply({ text: "The goblin is too far off for Avery's blade to reach. What does Avery do?" }),
+    reply({ text: retold("The goblin is too far off for Avery's blade to reach. What does Avery do?") }),
   ];
   // Plain English needs no reader call.
   await playerTurn("I close in on the goblin and attack it, then I end my turn.", ruled, [[]]);
@@ -310,7 +368,7 @@ await test("The player's own words end the turn once the DM ruled on what they d
     "Me acerco al goblin y lo ataco, y termino mi turno.",
     [
       reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: again.id, weapon: "Longsword" })] }),
-      reply({ text: "The goblin is too far off for Avery's blade to reach. What does Avery do?" }),
+      reply({ text: retold("The goblin is too far off for Avery's blade to reach. What does Avery do?") }),
     ],
     [[], [{ kind: "turn_over", quote: "y termino mi turno." }]],
   );
@@ -322,7 +380,7 @@ await test("The English phrases are read at an English table only: at every othe
   const wordReads = () => model.readerRequests.filter((request) => String(request.messages?.[1]?.content ?? "").includes("Player's words:")).length;
   const swing = (goblin) => [
     reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
-    reply({ text: "The goblin is too far off for Avery's blade to reach. What does Avery do?" }),
+    reply({ text: retold("The goblin is too far off for Avery's blade to reach. What does Avery do?") }),
   ];
   for (const language of ["italian", "french", "spanish", "german"]) {
     updateGameSettings(world.campaignId, { tableLanguage: language });
@@ -347,7 +405,7 @@ await test("The English phrases are read at an English table only: at every othe
 await test("At an English table a reader's turn end on words that only declare a bonus action ends nothing", async () => {
   const swing = (goblin) => [
     reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
-    reply({ text: "The goblin is too far off for Avery's blade to reach. What does Avery do?" }),
+    reply({ text: retold("The goblin is too far off for Avery's blade to reach. What does Avery do?") }),
   ];
   const goblin = await stage();
   kit.place(goblin.id, 15, 5);
@@ -373,7 +431,7 @@ await test("The player's words that keep the turn open keep it, though the DM ru
     "I close in on the goblin and attack it. Don't end my turn yet, I want to move after.",
     [
       reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
-      reply({ text: "The goblin is too far off for Avery's blade to reach. What does Avery do?" }),
+      reply({ text: retold("The goblin is too far off for Avery's blade to reach. What does Avery do?") }),
     ],
     // A reader that misreads them is never asked (issue 761).
     [[], [{ kind: "turn_over", quote: "Don't end my turn yet" }]],
@@ -430,7 +488,7 @@ await test("A fight the DM turn itself opens: the line that tells its first char
     await kit.endFight();
     // The goblin's initiative, then Avery's and Kara's.
     world.dice(3, 20, 5);
-    const text = "A goblin breaks from the tree line, blade out. Avery is quickest. It is your turn. What do you do?";
+    const text = `A goblin breaks from the tree line, blade out${language === "english" ? "" : " again"}. Avery is quickest. It is your turn. What do you do?`;
     const message = await playerTurn(
       `I watch the tree line, seeing if they are approaching or running away (${language}).`,
       [reply({ calls: [call("start_encounter", { enemies: [{ monster: "goblin", count: 1 }], summary: "A goblin at the tree line" })] }), reply({ text })],
@@ -446,7 +504,7 @@ await test("A fight the DM turn itself opens: the line that tells its first char
   updateGameSettings(world.campaignId, { tableLanguage: "english" });
 });
 
-await test("A fight the DM turn opens and resolves a declared attack in is still handed on by its narration", async () => {
+await test("A fight the DM turn opens and resolves a declared attack in stays on the player", async () => {
   await kit.endFight();
   // The ogre's initiative, Avery's and Kara's, then Avery's swing.
   world.dice(3, 20, 5, 15, 4);
@@ -461,7 +519,7 @@ await test("A fight the DM turn opens and resolves a declared attack in is still
   );
   const swing = model.results(model.requests.at(-1)).at(-1)?.result;
   assert.equal(swing?.error, undefined, JSON.stringify(swing));
-  assert.equal(current(), kara.id, "a turn the fight opened on, attacked in and told over stayed open");
+  assert.equal(current(), avery.id, "the opening attack handed on the player's first turn");
 });
 
 await test("In a running fight, words that tell the waiting character the turn is theirs hand nothing on and stay in the story", async () => {
@@ -526,11 +584,25 @@ await test("The AI's own end_turn is refused while the Attack action's off-hand 
     await playerTurn("I slash at the goblin with my Scimitar. That's my turn.", [
       reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: second.id, weapon: "Scimitar" })] }),
       reply({ calls: [call("end_turn", { characterId: avery.id })] }),
-      reply({ text: "Avery's scimitar bites, and Avery falls back a step." }),
+      reply({ text: retold("Avery's scimitar bites, and Avery falls back a step.") }),
     ], [[]]);
     assert.equal(current(), kara.id, "the player's own words ended nothing");
   } finally {
     world.patch(avery.id, { equipment: LONGSWORD });
+  }
+});
+
+await test("An AI end_turn cannot take a player's turn after their one attack", async () => {
+  for (const inline of [false, true]) {
+    const goblin = await stage();
+    world.dice(1);
+    await playerTurn("I attack the goblin with my Longsword.", [
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword", ...(inline ? { endTurn: true } : {}) })] }),
+      ...(!inline ? [reply({ calls: [call("end_turn", { characterId: avery.id })] })] : []),
+      reply({ text: "Avery misses the goblin." }),
+    ], [[]]);
+    assert.equal(current(), avery.id, "the attack was not an instruction to end the turn");
+    world.clearDice();
   }
 });
 

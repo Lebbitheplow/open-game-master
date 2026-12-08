@@ -112,6 +112,8 @@ export async function fakeModel({ slots = 0 } = {}) {
   const itemRequests = [];
   let partingScript = [];
   const partingRequests = [];
+  let wordScript = [];
+  const wordRequests = [];
   let partingGate = null;
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
@@ -237,6 +239,16 @@ export async function fakeModel({ slots = 0 } = {}) {
         answerReader(res, itemScript.shift() ?? []);
         return;
       }
+      // The read of a player's own words (player-word-read.ts) takes the
+      // next entry of model.words([...]) when the test scripted one; with
+      // none it is answered as the claims reader is, which that read cannot
+      // use, so the engine falls back to its line-by-line rules.
+      if (wordScript.length && String(body.messages?.[1]?.content ?? "").startsWith("Player's words:")) {
+        wordRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
+        return;
+      }
       if (isReaderRequest(body)) {
         readerRequests.push(body);
         // An entry given as { for, claims } answers only the read of a
@@ -311,6 +323,15 @@ export async function fakeModel({ slots = 0 } = {}) {
       itemScript = [...entries];
       itemRequests.length = 0;
       globalThis.__odmItemReadings?.clear();
+    },
+    // What the read of a player's words answers, one per read:
+    // { acts, holds, declines, ends } (player-word-read.ts), and the reads
+    // it was sent. A reading is kept by its words, so a test words each
+    // line it wants read afresh differently.
+    wordRequests,
+    words: (entries) => {
+      wordScript = [...entries];
+      wordRequests.length = 0;
     },
     // What the parting read answers, one per read:
     // { stays: [{ name, quote }], to }.

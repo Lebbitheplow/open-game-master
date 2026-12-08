@@ -16,6 +16,7 @@ process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { buildCoverPrompt, coverStatus } = await import("../src/lib/campaign-cover.ts");
+const { CAMPAIGN_DESCRIPTION_MAX } = await import("../src/lib/campaign-types.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const {
   createCampaign,
@@ -82,7 +83,26 @@ test("the prompt is deterministic and bounded", () => {
     genre: "high_fantasy",
   };
   assert.equal(buildCoverPrompt(input), buildCoverPrompt(input));
-  assert.ok(buildCoverPrompt(input).length < 700);
+  // Bounded at the premise's own limit (audit F14): the words handed over
+  // may be an English rewrite that ran longer than what was typed.
+  assert.ok(buildCoverPrompt(input).includes("x".repeat(CAMPAIGN_DESCRIPTION_MAX)));
+  assert.ok(!buildCoverPrompt(input).includes("x".repeat(CAMPAIGN_DESCRIPTION_MAX + 1)));
+  assert.ok(buildCoverPrompt(input).length < CAMPAIGN_DESCRIPTION_MAX + 400);
+});
+
+// Audit F14: the creator takes a premise of 500 characters and the cover was
+// painted from its first 300, so whatever the premise ended on (often the
+// one image the author had in mind) never reached the painter.
+test("the cover is painted from the whole premise the creator takes", () => {
+  const ending = "A drowned bell rings under the harbour";
+  const description = `${"The keep stands empty. ".repeat(40).slice(0, CAMPAIGN_DESCRIPTION_MAX - ending.length - 1)} ${ending}`;
+  assert.equal(description.length, CAMPAIGN_DESCRIPTION_MAX);
+  assert.ok(buildCoverPrompt({ title: "Bells", description, theme: "", genre: "high_fantasy" }).includes(ending));
+  // One number for what the routes take and what the painter reads.
+  for (const route of ["../src/app/api/campaigns/route.ts", "../src/app/api/campaigns/[campaignId]/route.ts"]) {
+    const source = fs.readFileSync(new URL(route, import.meta.url), "utf8");
+    assert.match(source, /description: z\.string\(\)\.trim\(\)\.max\(CAMPAIGN_DESCRIPTION_MAX\)/, `${route} takes a premise of CAMPAIGN_DESCRIPTION_MAX characters`);
+  }
 });
 
 test("normalizeCampaignCover trusts only our own upload paths", () => {

@@ -143,9 +143,83 @@ try {
     ], "Rowan", true), false);
   });
 
+  // Audit 2026-12-06 (B3): the commonest ways to ask were not read as asking,
+  // and the cast went through: French in statement order, German Sie and ihr,
+  // a conditional, the companion named as the subject, a leading "¿", a
+  // compound of "zauber", and a question typed with no mark.
+  await test("A capability question is one in the forms a table asks it: statement order, Sie and ihr, the companion as subject, a leading ¿, and no question mark.", async () => {
+    const { companionCastIsOnlyAQuestion } = await import("../src/lib/dm/companion-question-logic.ts");
+    const asks = (content, english = false) => companionCastIsOnlyAQuestion([{ content }], "Rowan Ashby", english, ["Detect Magic", "Identify"]);
+    for (const question of [
+      "Rowan, tu peux lancer Détection de la magie ?", "Tu sais lancer Détection de la magie ?", "Rowan, tu connais des sorts de détection ?",
+      "Rowan, tu as un sort pour détecter la magie ?", "Vous pouvez lancer Détection de la magie ?", "Rowan, saurais-tu lancer Détection de la magie ?",
+      "Est-ce que Rowan peut lancer Détection de la magie ?",
+      "Können Sie Magie entdecken wirken, Rowan?", "Könnt ihr Magie entdecken wirken?", "Kennt ihr Heilzauber?",
+      "Rowan, beherrschst du eigentlich Erkenntniszauber?", "Rowan, beherrschst du Heilzauber?", "Kann Rowan eigentlich Magie entdecken?",
+      "Rowan, ¿sabrías lanzar Detectar magia?", "¿Rowan, puedes lanzar Detectar magia?", "¿Rowan puede lanzar Detectar magia?", "¿Oye Rowan, puedes lanzar Detectar magia?",
+      "Rowan, ¿te sabes Detectar magia?", "Rowan, ¿serías capaz de lanzar Detectar magia?",
+      "Rowan, would you be able to cast Detect Magic?", "Have you got Detect Magic, Rowan?", "Can Rowan cast Detect Magic?", "Does Rowan know Identify?",
+      "Rowan, can you cast Detect Magic", "Rowan, könntest du Magie entdecken wirken", "Can Rowan cast Detect Magic",
+    ]) {
+      assert.equal(asks(question), true, question);
+      assert.equal(asks(question, true), true, `${question} (english table)`);
+    }
+    for (const [other, why] of [
+      ["Can Pip cast Detect Magic?", "another companion is asked about"],
+      ["Rowan can cast Detect Magic.", "a statement"],
+      ["Tu peux lancer Détection de la magie.", "a go-ahead in statement order, with no mark"],
+      ["Puedes lanzar Detectar magia.", "a go-ahead, with no mark"],
+      ["Rowan, can you cast Detect Magic. Do it.", "a second sentence that tells them to"],
+      ["Would you cast Detect Magic?", "a polite request"],
+      ["Can Rowan cast Cure Wounds on him?", "aimed at someone"],
+      ["Könnt ihr die Tür öffnen?", "no magic asked about"],
+      ["Kann Rowan die Tür öffnen?", "no magic asked about"],
+    ]) {
+      assert.equal(asks(other), false, `${other}: ${why}`);
+    }
+  });
+
+  // Audit 2026-12-06 (B4): a plain request was held as a capability question
+  // unless it said please, now, or aimed the spell.
+  await test("A request in a table's plain words is a request: mal, kurz, uns, for us, go ahead and, so we can see, damit, nous, pour qu', para que.", async () => {
+    const { companionCastIsOnlyAQuestion } = await import("../src/lib/dm/companion-question-logic.ts");
+    const asks = (content, english = false) => companionCastIsOnlyAQuestion([{ content }], "Rowan Ashby", english, ["Detect Magic", "Light"]);
+    for (const request of [
+      "Rowan, can you cast Light so we can see?", "Rowan, can you cast Light so that we can see?", "Rowan, can you cast Detect Magic for us?", "Can you cast Light for me?",
+      "Rowan, can you go ahead and cast Detect Magic?",
+      "Rowan, kannst du mal Magie entdecken wirken?", "Rowan, kannst du kurz Magie entdecken wirken?", "Kannst du eben Licht zaubern?", "Kannst du schnell Licht zaubern?",
+      "Rowan, kannst du uns Licht zaubern?", "Kannst du mir Licht zaubern?", "Kannst du uns mal Licht zaubern?", "Könntest du mal Magie entdecken?", "Könnt ihr uns Licht zaubern?",
+      "Kannst du Licht zaubern, damit wir etwas sehen?",
+      "Rowan, peux-tu nous lancer Lumière ?", "Peux-tu me lancer Lumière ?", "Rowan, est-ce que tu peux lancer Lumière pour qu'on y voie ?", "Tu peux lancer Lumière pour que je voie ?",
+      "Rowan, ¿puedes lanzar Luz para que veamos?",
+    ]) {
+      assert.equal(asks(request), false, request);
+      assert.equal(asks(request, true), false, `${request} (english table)`);
+    }
+    // The forms that only ask stay questions.
+    for (const question of [
+      "Rowan, can you cast Detect Magic?", "Rowan, kannst du Magie entdecken wirken?", "Hallo Rowan, sag mal, kannst du Magie entdecken?",
+      "Rowan, peux-tu lancer Détection de la magie ?", "Rowan, ¿puedes lanzar Detectar magia?", "Könnt ihr Magie entdecken wirken?", "Can you cast spells at all?",
+    ]) {
+      assert.equal(asks(question), true, question);
+    }
+  });
+
+  await test("A plain request casts: \"Rowan, kannst du mal Magie entdecken wirken?\"", async () => {
+    const before = used();
+    model.script([reply({ calls: [cast()] }), reply({ text: "Rowan nickt und wirkt den Zauber; in der Truhe glimmt etwas." })]);
+    await model.turn(world, "Rowan, kannst du mal Magie entdecken wirken?", hero.id, hero.userId);
+    assert.equal(used(), before + 1, "the request was held as a capability question");
+    world.patch(id, { spellcasting: { ...world.sheet(id).spellcasting, slots: { 1: { max: 2, used: before } } }, concentratingOn: null });
+  });
+
   for (const [question, ritual] of [
     ["„Rowan, kannst du Magie entdecken wirken?“", false],
     ["«Can you cast Detect Magic as a ritual?»", true],
+    ["Kann Rowan eigentlich Magie entdecken?", false],
+    ["Rowan, könntest du Magie entdecken wirken", false],
+    ["Rowan, tu peux lancer Détection de la magie ?", false],
+    ["¿Rowan, puedes lanzar Detectar magia?", false],
   ]) {
     await test(`A capability question does not cast (${question})`, async () => {
       const before = world.sheet(id);
@@ -256,6 +330,59 @@ try {
     assert.equal(used(), before, "a ritual does not spend a slot");
     assert.equal(now() - start, 10, "the ritual uses game time, not a slot");
     assert.equal(world.sheet(id).concentratingOn, "Detect Magic", "the requested ritual was cast");
+  });
+
+  await test("A utility ritual sent as a self buff spends time but no slot, even with no slots left.", async () => {
+    const current = world.sheet(id).spellcasting;
+    const spell = "Detect Magic";
+    const selfRitual = () => call("cast_buff", { characterId: id, spell, ritual: true, targetCharacterIds: [id] });
+    world.patch(id, { spellcasting: { ...current, slots: { 1: { max: 2, used: 2 } } }, concentratingOn: null });
+    try {
+      const start = now();
+      const rolls = listRecentRolls(world.campaignId, 100).length;
+      model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan erklärt beide Möglichkeiten und wartet." })]);
+      await model.turn(world, "Hey Rowan, kannst du Detect Magic?", hero.id, hero.userId);
+      assert.equal(now(), start, "a question does not cast a ritual");
+      assert.equal(world.sheet(id).concentratingOn ?? null, null);
+      assert.match(model.requests.flatMap((request) => request.messages).filter((m) => m.role === "tool").map((m) => m.content).join(" "), /asked about capability, not for a cast/);
+      assert.equal(listRecentRolls(world.campaignId, 100).length, rolls);
+
+      model.script([reply({ calls: [selfRitual()] }), reply({ text: "Rowan wirkt das Ritual und schaut sich im Vorraum um." })]);
+      await model.turn(world, "Ja, Rowan, bitte wirke Detect Magic als Ritual. Hier haben wir genug Zeit.", hero.id, hero.userId);
+      assert.equal(now() - start, 10, "the wrongly routed but legal ritual should resolve through the cast guard");
+      assert.equal(used(), 2, "no slot was spent");
+      assert.equal(world.sheet(id).concentratingOn, spell);
+    } finally {
+      world.patch(id, { spellcasting: current });
+    }
+  });
+
+  await test("A different self ritual uses the same path but an invalid target is never auto-cast.", async () => {
+    const caster = world.sheet(clericId);
+    const spell = "Detect Poison and Disease";
+    world.patch(caster.id, {
+      spellcasting: { ...caster.spellcasting, prepared: [...caster.spellcasting.prepared, spell] },
+      equipment: [...caster.equipment, { name: "Component Pouch", qty: 1 }],
+      concentratingOn: null,
+    });
+    try {
+      const start = now();
+      const castAt = (target) => call("cast_buff", {
+        characterId: caster.id, spell, ritual: true, targetCharacterIds: [target],
+      });
+      model.script([reply({ calls: [castAt(hero.id)] }), reply({ text: "Ash hält inne und korrigiert das Ziel." })]);
+      await model.turn(world, "Ash, bitte wirke Detect Poison and Disease.", hero.id, hero.userId);
+      assert.equal(now(), start, "the wrongly targeted call must not cast");
+      assert.equal(world.sheet(caster.id).concentratingOn ?? null, null);
+
+      model.script([reply({ calls: [castAt(caster.id)] }), reply({ text: "Ash vollendet das Ritual am Proviant." })]);
+      await model.turn(world, "Ash, bitte wirke das Ritual jetzt auf dich selbst.", hero.id, hero.userId);
+      assert.equal(now() - start, 10);
+      assert.equal(world.sheet(caster.id).spellcasting.slots[1].used, caster.spellcasting.slots[1].used);
+      assert.equal(world.sheet(caster.id).concentratingOn, spell);
+    } finally {
+      world.patch(caster.id, { spellcasting: caster.spellcasting, equipment: caster.equipment, concentratingOn: caster.concentratingOn ?? null });
+    }
   });
 
   await test("With time pressure, a go-ahead permits a faster slot cast.", async () => {

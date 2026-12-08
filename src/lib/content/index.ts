@@ -1,4 +1,5 @@
 import { getContentDb } from "@/lib/content/db";
+import { spellSlugNamed } from "@/lib/content/spell-table-names";
 import { packWeightLb } from "@/lib/content/weight";
 import { listHomebrew } from "@/lib/db/homebrew";
 import { workshopClassId } from "@/lib/homebrew/class-data";
@@ -410,11 +411,16 @@ export function findSpellByName(name: string, authors?: string | string[]): Spel
   }
   const userIds = Array.isArray(authors) ? authors : authors ? [authors] : [];
   // A forgotten spell still answers for the lists that already hold it.
-  return (
-    searchSpells({ q: trimmed, userIds, limit: MAX_LIMIT, includeArchived: true }).find((entry) =>
-      spellNameMatches(entry, trimmed),
-    ) ?? null
+  const found = searchSpells({ q: trimmed, userIds, limit: MAX_LIMIT, includeArchived: true }).find((entry) =>
+    spellNameMatches(entry, trimmed),
   );
+  if (found) {
+    return found;
+  }
+  // The name the table's own language prints a published spell under
+  // ("Soins" for Cure Wounds, spell-table-names.ts), on a miss alone.
+  const slug = spellSlugNamed(trimmed);
+  return slug ? (allPackSpells().find((entry) => entry.slug === slug) ?? null) : null;
 }
 
 // The published spell a table's workshop copy runs as, or null for a

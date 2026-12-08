@@ -192,6 +192,7 @@ export function castSummon(
     ...(replaced.length ? { replaced: `${replaced.join(", ")} ${replaced.length === 1 ? "is" : "are"} gone: ${spell.single ? "one at a time" : "the first casting ended"}.` } : {}),
     ...(spent.slot ? { slot: spent.slot } : {}),
     ...(spent.cost ? { cost: spent.cost } : {}),
+    ...(spent.ritualOutcome ? { ritualOutcome: spent.ritualOutcome } : {}),
     ...(spent.droppedConcentration ? { droppedConcentration: spent.droppedConcentration } : {}),
     ...(spell.concentration ? { concentration: `${caster.name} is concentrating on ${castAs}; the creatures vanish when it ends${spell.hostileOnBreak ? " (if it breaks, the creature turns hostile instead)" : ""}.` } : {}),
     spellNote: spell.note,

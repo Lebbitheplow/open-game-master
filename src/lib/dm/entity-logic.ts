@@ -7,21 +7,23 @@
 // rarely spells a name the same way twice across fifty turns, so this is not
 // a rare edge case; it is the normal failure mode of a long campaign.
 //
-// Three tiers, and only the first resolves on its own. A containment or a
-// fuzzy match is a SUGGESTION for the party lead, never a silent merge:
+// Four tiers, and only the first resolves on its own. A name that differs
+// by its accents alone, a containment or a fuzzy match is a SUGGESTION for
+// the party lead (and for the model, by the tool that missed), never a silent
+// merge:
 // "Aldric" and "Alaric" are one typo apart and may well be two different
 // people, "Bruno the smith" is not "the smith", and quietly fusing two NPCs is
 // not something a table can easily undo. No title or role-word list decides
 // it, in any language: telling a title from a name needs a person.
 
-import { textKey } from "../language/text-logic.ts";
+import { searchKey, textKey } from "../language/text-logic.ts";
 
-export type MatchTier = "exact" | "containment" | "fuzzy";
+export type MatchTier = "exact" | "folded" | "containment" | "fuzzy";
 
 export type EntityMatch = {
   name: string;
   tier: MatchTier;
-  // Only "exact" is safe to apply; the other two need the lead.
+  // Only "exact" is safe to apply; the others need the lead.
   needsConfirmation: boolean;
 };
 
@@ -108,6 +110,21 @@ export function matchEntity(name: string, known: string[]): EntityMatch | null {
   for (const candidate of prepared) {
     if (candidate.normalized && candidate.normalized === normalized) {
       return { name: candidate.original, tier: "exact", needsConfirmation: false };
+    }
+  }
+
+  // The same name but for its accents or apostrophes (text-logic.ts
+  // searchKey): "Emile" for "Émile", "Senora Ibanez" for "Señora Ibáñez", as a
+  // player on an English keyboard types it and a model copies it. It was no
+  // match at all, so the name registered a second person (audit 2026-12-06,
+  // C6). It is marked for confirmation like the tiers below, for a caller
+  // that cannot tell, and read ahead of them: nearer than one name inside
+  // another or a typo. The NPC roster takes it as the same person
+  // (db/npcs.ts sameNpc).
+  const folded = searchKey(name);
+  for (const candidate of prepared) {
+    if (folded && searchKey(candidate.original) === folded) {
+      return { name: candidate.original, tier: "folded", needsConfirmation: true };
     }
   }
 

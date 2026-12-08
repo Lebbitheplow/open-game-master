@@ -4,19 +4,19 @@
 
 <br>
 
-[![Docker pulls](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FLebbitheplow%2Fopen-game-master%2Fbadges%2Fdocker-pulls.json)](https://hub.docker.com/r/lebbi/open-game-master)
-[![App downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FLebbitheplow%2Fopen-game-master%2Fbadges%2Fapp-downloads.json)](https://github.com/Lebbitheplow/open-game-master-client/releases)
-[![Server downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FLebbitheplow%2Fopen-game-master%2Fbadges%2Fserver-downloads.json)](https://github.com/Lebbitheplow/open-game-master/releases)
-[![Latest release](https://img.shields.io/github/v/release/Lebbitheplow/open-game-master?label=release&color=d4ab3a&labelColor=151229&style=flat-square)](https://github.com/Lebbitheplow/open-game-master/releases/latest)
-[![GitHub stars](https://img.shields.io/github/stars/Lebbitheplow/open-game-master?logo=github&logoColor=d4ab3a&color=d4ab3a&labelColor=151229&style=flat-square)](https://github.com/Lebbitheplow/open-game-master/stargazers)
-[![Discord](https://img.shields.io/badge/chat-Discord-e0703a?logo=discord&logoColor=e0703a&labelColor=151229&style=flat-square)](https://discord.gg/B2tQFr3TYD)
+[![Docker pulls](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/docker-pulls.svg)](https://hub.docker.com/r/lebbi/open-game-master)
+[![App downloads](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/app-downloads.svg)](https://github.com/Lebbitheplow/open-game-master-client/releases)
+[![Server downloads](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/server-downloads.svg)](https://github.com/Lebbitheplow/open-game-master/releases)
+[![Latest release](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/release.svg)](https://github.com/Lebbitheplow/open-game-master/releases/latest)
+[![GitHub stars](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/stars.svg)](https://github.com/Lebbitheplow/open-game-master/stargazers)
+[![Discord](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/discord.svg)](https://discord.gg/B2tQFr3TYD)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-d4ab3a?labelColor=151229&style=flat-square)](LICENSE)
-[![Node 22+](https://img.shields.io/badge/node-22%2B-d4ab3a?labelColor=151229&style=flat-square)](package.json)
-[![Ruleset: 5e SRD 5.1](https://img.shields.io/badge/ruleset-5e%20SRD%205.1-d4ab3a?labelColor=151229&style=flat-square)](docs/rules-coverage.md)
-[![Runs: fully on-device](https://img.shields.io/badge/runs-fully%20on--device-d4ab3a?labelColor=151229&style=flat-square)](docs/install.md#requirements)
-[![AI: local, API or CLI agent](https://img.shields.io/badge/AI-local%20%C2%B7%20API%20%C2%B7%20CLI%20agent-d4ab3a?labelColor=151229&style=flat-square)](docs/install.md#requirements)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e0703a?labelColor=151229&style=flat-square)](#)
+[![License: MIT](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/license.svg)](LICENSE)
+[![Node 22+](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/node.svg)](package.json)
+[![Ruleset: 5e SRD 5.1](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/ruleset.svg)](docs/rules-coverage.md)
+[![Runs: fully on-device](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/runs.svg)](docs/install.md#requirements)
+[![AI: local, API or CLI agent](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/ai.svg)](docs/install.md#requirements)
+[![PRs welcome](https://raw.githubusercontent.com/Lebbitheplow/open-game-master/badges/prs.svg)](#)
 
 </div>
 

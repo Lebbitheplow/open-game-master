@@ -22,6 +22,8 @@ import { runWithForetold } from "@/lib/dm/foresight";
 import { beforeChoiceOf } from "@/lib/dm/foresight-before";
 import { clearWatchAnswered, markWatchAnswered, runHeldCallNow } from "@/lib/dm/held-call";
 import { runInTurnScope } from "@/lib/dm/job-control";
+import { runReactionAtStop } from "@/lib/dm/reaction-stop";
+import { getSheetById } from "@/lib/db/sheets";
 import { setDmStatus } from "@/lib/dm/status";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
@@ -31,6 +33,9 @@ import { wakeDm } from "@/lib/dm/wake";
 export async function runWatchedCalls(campaign: Campaign, turn: DmTurn, watcherId: string, stop: WatchStop) {
   const picked = watchChoiceOf(stop);
   const shifting = armsWatchRow(stop.power);
+  // The reaction picked at a reaction's stop, first (reaction-stop.ts). No
+  // model reads what it did here: its own cards and notes tell the table.
+  runInTurnScope(turn.id, () => runReactionAtStop(campaign, turn, getSheetById(watcherId)?.name ?? "A character", stop));
   for (const [at, call] of stop.calls.entries()) {
     const choice = at === 0 ? beforeChoiceOf(stop, watcherId) : null;
     const shift = at === 0 && shifting && stop.shift && picked && armsWatchRow(stop.power) ? { wizardId: watcherId, rolls: picked.rolls, power: stop.power } : null;

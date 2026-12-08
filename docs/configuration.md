@@ -308,7 +308,8 @@ author, source and licence in `src/lib/ambience/sources.json`, in
 `public/ambience/manifest.json` and on the `/licenses` page. Nothing has to be
 installed. A cue may have several takes (`battle.mp3`, `battle-2.mp3`); the
 player moves between them so a long fight is not one loop forever, and Next
-in the sound panel skips ahead.
+in the sound panel skips ahead. A listener who would rather stay on one song,
+as a game does in a zone or a fight, turns on Repeat beside Next.
 
 **The sound pack.** A release may also attach `ambience-pack.zip`, the same
 library (or a newer one) as one file, for an install that wants to update
@@ -360,7 +361,13 @@ most twenty seconds).
 `.ogg`, `.opus`, `.m4a` and `.wav` all work) and rescan from the admin panel
 or run `npm run fetch-ambience -- --manifest`. It is never overwritten, it is
 credited as locally supplied, and it stays out of the pack: the licence is
-then yours to stand behind. Or pin exact URLs in `data/ambience-sources.json`,
+then yours to stand behind. A track cut to loop (most game soundtracks are)
+can say where: `LOOPSTART` with `LOOPLENGTH` or `LOOPEND`, in samples, as Ogg
+or Opus comments or mp3 ID3 `TXXX` tags, or a WAV's `smpl` loop. Whenever the
+track repeats, the first lap plays the intro and every later one jumps from
+the loop's end back to its start; a track moving on to the next take plays
+its outro first. `--normalise` keeps those tags through the re-encode. A file
+without them loops whole. Or pin exact URLs in `data/ambience-sources.json`,
 which win over everything:
 
   ```json
@@ -391,7 +398,8 @@ default. "Follows the scene" lets the engine pick a room from each new place
 and switch to combat music when initiative starts. The speaker in the table
 header opens the sound panel: what is playing and which take, a level each
 for the room and the music (per listener, synced to the account like the
-other audio preferences), Next, and, for whoever steers the story (the GM, or
+other audio preferences), Next and Repeat (also per listener), and, for
+whoever steers the story (the GM, or
 the party lead at an AI table), the pickers for the room, the music and the
 sounds with a hold per layer. The AI GM, the GM console and the panel all
 reach the same two engine actions, `set_ambience` and `play_sting`. Sound

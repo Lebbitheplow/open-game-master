@@ -20,6 +20,11 @@ export type SessionUser = {
 
 export type CampaignStatus = "lobby" | "active" | "ended";
 
+// How long a campaign's premise may be. The routes that take it and the
+// cover painter that reads it share the number (audit F14): the painter cut
+// at 300 of the 500 the creator took, so a premise's ending was never painted.
+export const CAMPAIGN_DESCRIPTION_MAX = 500;
+
 export const CAMPAIGN_DIFFICULTIES = ["easy", "normal", "hard", "deadly"] as const;
 export type CampaignDifficulty = (typeof CAMPAIGN_DIFFICULTIES)[number];
 

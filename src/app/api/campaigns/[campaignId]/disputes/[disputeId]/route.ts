@@ -1,15 +1,12 @@
 import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
-import { allocateSeq, campaignSeats, listMembers } from "@/lib/db/campaigns";
-import { castVote, getDispute, openVote, publicDispute, settleDispute, type RulingDispute } from "@/lib/db/disputes";
+import { campaignSeats, listMembers } from "@/lib/db/campaigns";
+import { castVote, getDispute, openVote, publicDispute, type RulingDispute } from "@/lib/db/disputes";
 import { correctionsField } from "@/lib/correction-reasons";
-import { getDatabase } from "@/lib/db/core";
-import { getCampaignMessage, insertCampaignMessage } from "@/lib/db/messages";
-import { recordTurnCorrection } from "@/lib/db/turn-ledger";
-import { storyNameOf } from "@/lib/characters/story-name";
-import { disputeTranscriptLine, tallyEarly, tallyVotes } from "@/lib/dm/dispute-logic";
+import { tallyEarly, tallyVotes } from "@/lib/dm/dispute-logic";
+import { settleRuling } from "@/lib/dm/dispute-settle";
 import { isDmSeat } from "@/lib/dm/viewer";
-import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { publishPersisted } from "@/lib/events";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -22,66 +19,11 @@ const actionSchema = z.object({
   vote: z.enum(["uphold", "overrule"]).optional(),
 });
 
-// Settling writes one system line into the transcript, so the table reads
-// the outcome where the ruling was, and the narrator reads it on its next
-// turn. The fix itself (undo, revert the turn) stays the steerer's call.
-function settle(
-  campaignId: string,
-  dispute: RulingDispute,
-  status: "upheld" | "overruled" | "withdrawn",
-  decidedBy: string | null,
-  byVote: boolean,
-): { settled: RulingDispute; correctionId: string | null } | null {
-  // An overruled ruling is the AI's narration ruled wrong (the issue's
-  // "upheld dispute": the objection stood). Its correction ledger row
-  // (issue #460) goes in with the ruling, tied to the turn that narrated
-  // the passage. "Upheld" keeps the ruling: nothing was corrected.
-  const { settled, correctionId } = getDatabase().transaction(() => {
-    const done = settleDispute(dispute.id, status, decidedBy);
-    const turnId = done && status === "overruled" ? getCampaignMessage(dispute.messageId)?.dmTurnId ?? null : null;
-    return {
-      settled: done,
-      correctionId: turnId
-        ? recordTurnCorrection({
-            campaignId,
-            turnId,
-            attribution: "direct",
-            kind: "dispute_overruled",
-            messageId: dispute.messageId,
-            userId: decidedBy ?? dispute.raisedByUserId,
-          })
-        : null,
-    };
-  })();
-  if (!settled) {
-    return null;
-  }
-  // The narrator reads this line on its next turn: it names the hero of
-  // whoever raised it, never their account (#658).
-  const raiser = storyNameOf(campaignId, dispute.raisedByUserId);
-  const seq = allocateSeq(campaignId);
-  const message = insertCampaignMessage({
-    campaignId,
-    seq,
-    authorType: "system",
-    glyph: "cue-bell",
-    content: disputeTranscriptLine({
-      status,
-      raisedBy: raiser ? `${raiser}'s player` : "A player",
-      reason: dispute.reason,
-      byVote,
-    }),
-  });
-  publishWithSeq(campaignId, seq, "message_added", { message });
-  publishPersisted(campaignId, "ruling_resolved", { dispute: publicDispute(settled) });
-  return { settled, correctionId };
-}
-
 // The answer to a settling action: the dispute, and the ledger row's id
 // for the reason chip when the one who settled it overruled the AI. A vote
 // the last ballot settled offers no chip: the row is the raiser's, not the
 // last voter's.
-function settledAnswer(outcome: ReturnType<typeof settle>, fallback?: RulingDispute, offerChip = true) {
+function settledAnswer(outcome: ReturnType<typeof settleRuling>, fallback?: RulingDispute, offerChip = true) {
   if (!outcome) {
     return fallback ? Response.json({ dispute: publicDispute(fallback) }) : Response.json({ error: "Already settled." }, { status: 400 });
   }
@@ -117,7 +59,7 @@ export async function POST(
     if (dispute.raisedByUserId !== context.user.id) {
       return Response.json({ error: "Only whoever raised it can withdraw it." }, { status: 403 });
     }
-    return settledAnswer(settle(campaignId, dispute, "withdrawn", context.user.id, false));
+    return settledAnswer(settleRuling(campaignId, dispute, "withdrawn", context.user.id, false));
   }
 
   if (action === "cast") {
@@ -133,7 +75,7 @@ export async function POST(
     }
     const tally = tallyVotes(voted.votes, voted.voterIds);
     if (tally.outcome) {
-      return settledAnswer(settle(campaignId, voted, tally.outcome, null, true), voted, false);
+      return settledAnswer(settleRuling(campaignId, voted, tally.outcome, null, true), voted, false);
     }
     publishPersisted(campaignId, "ruling_disputed", { dispute: publicDispute(voted) });
     return Response.json({ dispute: publicDispute(voted) });
@@ -156,7 +98,7 @@ export async function POST(
     }
     const tally = tallyVotes(opened.votes, opened.voterIds);
     if (tally.outcome) {
-      return settledAnswer(settle(campaignId, opened, tally.outcome, context.user.id, true), opened);
+      return settledAnswer(settleRuling(campaignId, opened, tally.outcome, context.user.id, true), opened);
     }
     publishPersisted(campaignId, "ruling_disputed", { dispute: publicDispute(opened) });
     return Response.json({ dispute: publicDispute(opened) });
@@ -165,7 +107,7 @@ export async function POST(
     if (dispute.status !== "voting") {
       return Response.json({ error: "There is no vote to count." }, { status: 400 });
     }
-    return settledAnswer(settle(campaignId, dispute, tallyEarly(dispute.votes, dispute.voterIds), context.user.id, true));
+    return settledAnswer(settleRuling(campaignId, dispute, tallyEarly(dispute.votes, dispute.voterIds), context.user.id, true));
   }
-  return settledAnswer(settle(campaignId, dispute, action === "uphold" ? "upheld" : "overruled", context.user.id, false));
+  return settledAnswer(settleRuling(campaignId, dispute, action === "uphold" ? "upheld" : "overruled", context.user.id, false));
 }

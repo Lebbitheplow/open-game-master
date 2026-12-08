@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { joinByInviteCode, publicCampaign } from "@/lib/db/campaigns";
+import { returnToTable } from "@/lib/dm/leave-table";
 import { publishPersisted } from "@/lib/events";
 import { checkLogin, recordLoginFailure, recordLoginSuccess } from "@/lib/login-throttle";
 
@@ -48,6 +49,12 @@ export async function POST(request: Request) {
     userId: user.id,
     username: user.username,
   });
+
+  // A player who had left this table is back, and their characters with
+  // them (issue 997): the table is told as it is of a newcomer.
+  if (result.returned) {
+    returnToTable(result.campaign, user.id);
+  }
 
   return Response.json({ campaign: publicCampaign(result.campaign) });
 }

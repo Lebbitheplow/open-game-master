@@ -35,7 +35,7 @@ function sourceLabel(row: ReceiptRow, t: (key: string, vars?: Record<string, str
 
 // The typed count. It commits on Enter or when focus leaves, so a 12 typed
 // on the way through a 1 does not settle the kit's set first.
-function QtyField({ row, onQty }: { row: ReceiptRow; onQty: (qty: number) => void }) {
+function QtyField({ row, label, onQty }: { row: ReceiptRow; label: string; onQty: (qty: number) => void }) {
   const t = useT();
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
@@ -52,7 +52,7 @@ function QtyField({ row, onQty }: { row: ReceiptRow; onQty: (qty: number) => voi
       min={0}
       max={MAX_QTY}
       value={draft ?? String(row.qty)}
-      aria-label={t("How many {name}", { name: row.name, context: "builder.gear.qtyAria" })}
+      aria-label={t("How many {name}", { name: label, context: "builder.gear.qtyAria" })}
       onChange={(event) => setDraft(event.target.value)}
       onBlur={commit}
       onKeyDown={(event) => {
@@ -101,7 +101,7 @@ export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptVi
         <tbody>
           {receipt.rows.map((row) => {
             const homebrew = row.slug?.startsWith("homebrew:") ?? false;
-            const shown = itemLabel ? itemLabel(row.name) : row.name;
+            const shown = !homebrew && itemLabel ? itemLabel(row.name) : row.name;
             return (
               <tr key={row.name} className="border-b border-stone-900 align-top last:border-0">
                 <td className="px-2 py-1.5">
@@ -112,7 +112,7 @@ export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptVi
                     </span>
                     {homebrew ? null : (
                       <InfoButton
-                        label={row.name}
+                        label={shown}
                         reference={{ kind: "items", slug: row.slug ?? contentSlug(row.name), name: row.name }}
                       />
                     )}
@@ -137,19 +137,19 @@ export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptVi
                       className={stepClass}
                       aria-label={
                         stepDown(row) === 0 && row.qty > 1
-                          ? t("Remove the kit's {count} {name}", { count: row.qty, name: row.name })
-                          : t("One fewer {name}", { name: row.name })
+                          ? t("Remove the kit's {count} {name}", { count: row.qty, name: shown })
+                          : t("One fewer {name}", { name: shown })
                       }
                       title={stepDown(row) === 0 && row.qty > 1 ? t("The kit's copies come and go together.") : undefined}
                       onClick={() => receipt.setQty(row.name, stepDown(row))}
                     >
                       <Minus className="size-3.5" />
                     </button>
-                    <QtyField row={row} onQty={(qty) => receipt.setQty(row.name, qty)} />
+                    <QtyField row={row} label={shown} onQty={(qty) => receipt.setQty(row.name, qty)} />
                     <button
                       type="button"
                       className={stepClass}
-                      aria-label={t("One more {name}", { name: row.name })}
+                      aria-label={t("One more {name}", { name: shown })}
                       disabled={row.qty >= MAX_QTY}
                       onClick={() => receipt.setQty(row.name, row.qty + 1)}
                     >
@@ -167,7 +167,7 @@ export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptVi
                     </span>
                     <button
                       type="button"
-                      aria-label={t("Remove all {name}", { name: row.name })}
+                      aria-label={t("Remove all {name}", { name: shown })}
                       onClick={() => receipt.setQty(row.name, 0)}
                       className="relative -mr-1 inline-flex size-6 after:absolute after:-inset-2.5 items-center justify-center rounded text-stone-500 hover:bg-stone-900 hover:text-stone-200"
                     >

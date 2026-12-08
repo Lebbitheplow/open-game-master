@@ -8,12 +8,23 @@ import type { TableLanguage } from "./schemas/game-settings-options.ts";
 
 // "unavailable": the model did not load, so retrieval runs on keyword
 // matching alone, whatever the language.
-export type EmbeddingLanguageVerdict = "reads" | "english_only" | "unavailable";
+// "left_out": this build runs without the embedding runtime on purpose, so
+// keyword matching is all it will ever have and there is nothing to fix.
+export type EmbeddingLanguageVerdict = "reads" | "english_only" | "unavailable" | "left_out";
+
+// The Android app's world ships without the embedding runtime (the phone
+// cannot load it), so a model that does not load there is how that build is
+// made, not a fault: said as "unavailable" it put a warning nobody can act on
+// above every table on the phone, for good. Screens draw nothing for a
+// verdict they do not warn about, so an older app's screens stay quiet too.
+export function verdictOnHost(verdict: EmbeddingLanguageVerdict, platform: string): EmbeddingLanguageVerdict {
+  return verdict === "unavailable" && platform === "android" ? "left_out" : verdict;
+}
 
 export type ProbedLanguage = Exclude<TableLanguage, "english">;
 
 // What the language check route answers.
-export type EmbeddingLanguageCheck = { language: ProbedLanguage; verdict: EmbeddingLanguageVerdict };
+export type EmbeddingLanguageCheck = { language: TableLanguage; verdict: EmbeddingLanguageVerdict };
 
 // Measured on the eight probe sentences in all 14 other table languages:
 // all-MiniLM-L6-v2, which reads English only, matched at most 4 (French; most

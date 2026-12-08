@@ -22,7 +22,7 @@ import {
   writeMicMode,
   type MicMode,
 } from "@/app/campaigns/[campaignId]/useVoicePrefs";
-import { registerOutput, releaseOutput, withMicGain } from "@/lib/audio-devices";
+import { openMic, registerOutput, releaseOutput, withMicGain } from "@/lib/audio-devices";
 import { micOpen } from "@/lib/voice/turn-logic";
 import { startTranscriptCapture } from "@/app/campaigns/[campaignId]/transcript-capture";
 
@@ -452,20 +452,16 @@ export function useVoiceRoom(
   // control is held, on a first join and a rejoin alike.
   const captureForJoin = useCallback(async () => {
     const savedMic = readMicId();
-    const stream = withMicGain(
-      await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-          // A saved device that has since been unplugged would make this
-          // throw outright, so it is a preference rather than a requirement.
-          ...(savedMic ? { deviceId: { ideal: savedMic } } : {}),
-        },
-      }),
-    );
+    const opened = await openMic(savedMic, {
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+    });
+    const stream = withMicGain(opened.stream);
+    // The choice stays the saved one; when that device was gone the
+    // default is what is live, and a failed switch later snaps back to it.
     activeMicRef.current = savedMic;
-    liveMicRef.current = savedMic;
+    liveMicRef.current = opened.picked ? savedMic : "";
     activeModeRef.current = readMicMode();
     mutedRef.current = false;
     talkingRef.current = false;

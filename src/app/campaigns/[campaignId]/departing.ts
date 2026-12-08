@@ -29,6 +29,17 @@ export type GoneEntry = {
   // The sheets they held before an earlier return (the sheet's own
   // formerSheetIds); an older server sends none.
   formerSheetIds?: string[];
+  // A companion (an older server names no kind), the character of a player
+  // who left the table, or a removed player who had no character (issue
+  // 997).
+  kind?: "hero" | "player";
+  // The player the row belongs to, on a hero's or a player's row.
+  userId?: string;
+  player?: string;
+  // Sent only to whoever decides who is removed: whether the invite code
+  // seats that player again, and the character itself for its Adjust.
+  mayRejoin?: boolean;
+  sheet?: CharacterSheet;
 };
 
 // A character as the story log draws a line of theirs: the name over it and

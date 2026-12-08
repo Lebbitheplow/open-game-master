@@ -10,8 +10,7 @@
 // where they are showing.
 import type { TourStep } from "@/lib/tours/logic";
 
-export const PLAYER_TOUR_ID = "table-player";
-export const DM_TOUR_ID = "table-dm";
+export { PLAYER_TOUR_ID, DM_TOUR_ID } from "./table-ids.ts";
 
 export const PLAYER_TOUR: TourStep[] = [
   {

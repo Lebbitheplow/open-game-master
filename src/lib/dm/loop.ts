@@ -32,6 +32,29 @@ function owedAfterDice() {
   return (globalThis.__odmTurnOwedAfterDice ??= new Set<string>());
 }
 
+// After a restart (src/lib/dm/restart-recovery.ts). The mark above died with
+// the last process, and so did the request it stood for: a line posted while
+// the narration waited on dice was never answered once the dice landed in a
+// new process (audit 2026-12-06, E6). The parked turn's row says a person
+// posted while it waited (narration-slot.ts restoreNarrationSlot), so the
+// table is owed again, and asked for a turn once that narration is told if a
+// line still waits (the drained hook below).
+//
+// Only where the post asked for a turn as it landed. A table that waits for
+// everyone held it for its own rule, which reads the post again as the
+// narration lands (table-wait.ts); a floor that is not open is let go by its
+// lead or its last answer; and a fight keeps its own ways, as below.
+export function oweTurnAfterRestart(campaignId: string): void {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || campaign.gameSettings.waitForTable || campaign.floor.mode !== "open") {
+    return;
+  }
+  const encounter = getActiveEncounter(campaignId);
+  if (!encounter || encounter.kind === "scene") {
+    owedAfterDice().add(campaignId);
+  }
+}
+
 // Whether the table's narration waits on a player's dice outside a fight: a
 // check the storyteller asked for, its card with the player. That turn has
 // not written its narration yet; it does when the dice land

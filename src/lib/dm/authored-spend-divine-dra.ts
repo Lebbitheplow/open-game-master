@@ -8,9 +8,9 @@
 // is written; these only answer or roll.
 import { patchSheet, getSheetById } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
-import { rollCard } from "@/lib/dm/roll-card";
+import { wordedCard } from "@/lib/dm/roll-card";
 import { rollOwnDice } from "@/lib/dm/character-roll";
-import { healedTarget, tempHpParts } from "@/lib/roll-parts";
+import { dieParts, dieSaid, featureUsed, healedTarget, tempHpParts } from "@/lib/roll-parts";
 import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import type { SpendAction, SpendDoes } from "@/lib/srd/authored-effects-types";
 import { resolveFormula } from "@/lib/srd/authored-effects";
@@ -52,7 +52,7 @@ type Option = { does: SpendDoes; action?: SpendAction; afterWeaponHit?: boolean 
 // more faces than options wraps round, so every face lands on one.
 export function rollOption(ctx: SpendContext, does: Extract<SpendDoes, { kind: "variants" }>): { key: string; option: Option } {
   const keys = Object.keys(does.options);
-  const face = Math.max(1, Number(rollCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", `${ctx.spend.name}: its effect`, `1${does.roll ?? "d6"}`, null).total));
+  const face = Math.max(1, Number(wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", dieParts(dieSaid("its_effect", { from: featureUsed(ctx.spend.name) })), `1${does.roll ?? "d6"}`, null).total));
   const key = keys[(face - 1) % keys.length];
   return { key, option: does.options[key] };
 }

@@ -47,12 +47,16 @@ export function WatchCard({
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const deadline = pending.watch ? new Date(pending.watch.deadline).getTime() : 0;
-  const [left, setLeft] = useState(() => Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+  // A reaction's stop keeps no clock while its player is alone at the table
+  // (reaction-stop.ts): the game waits for them, and the card counts nothing.
+  const timed = Boolean(pending.watch?.deadline);
+  const deadline = timed ? new Date(pending.watch!.deadline!).getTime() : 0;
+  const [left, setLeft] = useState(() => (timed ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : null));
   useEffect(() => {
+    if (!timed) return;
     const timer = setInterval(() => setLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))), 1000);
     return () => clearInterval(timer);
-  }, [deadline]);
+  }, [deadline, timed]);
   // Not a live region (it would speak every second): the watcher's buttons
   // name it as their description, so the time left is heard at each choice.
   const clockId = useId();
@@ -89,7 +93,7 @@ export function WatchCard({
     return (
       <CheckFrame className="mb-2 flex items-center justify-between gap-2 px-3 py-2 text-xs">
         <span className="min-w-0">
-          {pending.reason} {watcher?.name ?? t("A player")} {t("is deciding whether to use {feature}", { feature })}.
+          {pending.reason} {watcher?.name ?? t("A player")} {stopPower(power)?.words?.deciding ? t(stopPower(power)!.words!.deciding!) : t("is deciding whether to use {feature}", { feature })}.
         </span>
         {steersStory || left === 0 ? (
           <button
@@ -153,7 +157,7 @@ export function WatchCard({
                 key={value}
                 type="button"
                 disabled={busy || pick === null}
-                aria-describedby={clockId}
+                aria-describedby={left !== null ? clockId : undefined}
                 onClick={() => void answer({ value, ...choice })}
                 title={asking && pick !== null ? t("Use the foretold {value} as {name}'s d20. It is gone until your next long rest.", { value, name: choices[pick].name }) : t("Use the foretold {value} as this roll's d20. It is gone until your next long rest.")}
                 className={NUMBER}
@@ -165,7 +169,7 @@ export function WatchCard({
               <button
                 type="button"
                 disabled={busy || pick === null}
-                aria-describedby={clockId}
+                aria-describedby={left !== null ? clockId : undefined}
                 onClick={() => void answer({ shift: true, ...choice })}
                 title={t(fill(words.title, onto ?? t("the creature you pick")))}
                 className={NUMBER}
@@ -176,13 +180,15 @@ export function WatchCard({
         <button
           type="button"
           disabled={busy}
-          aria-describedby={clockId}
+          aria-describedby={left !== null ? clockId : undefined}
           onClick={() => void answer({ pass: true })}
           className={PLAIN}
         >
           {own?.pass ? t(own.pass) : t("Let it roll")}
         </button>
-        <span id={clockId} className="check-dim text-xs" aria-live="off"><span className="sr-only">{own?.passing ? t(own.passing) : `${t("It rolls on its own in")} `}</span>{left}s</span>
+        {left !== null ? (
+          <span id={clockId} className="check-dim text-xs" aria-live="off"><span className="sr-only">{own?.passing ? t(own.passing) : `${t("It rolls on its own in")} `}</span>{left}s</span>
+        ) : null}
       </div>
       {asking && picked === null ? <p className="check-dim mt-1 text-xs">{own?.pickFirst ? t(own.pickFirst) : t("Choose whose roll first.")}</p> : null}
       {error ? <p role="alert" className="mt-1.5 text-xs text-red-400">{error}</p> : null}

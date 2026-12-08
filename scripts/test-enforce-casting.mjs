@@ -249,6 +249,65 @@ await test("a ritual names its spell", async () => {
   await refused(mage, "use_spell_slot", { characterId: mage.id, level: 3, ritual: true });
 });
 
+// PR 1245: a local narrator sends a utility spell through cast_buff. Its
+// check before the cast asked the cast guard without `ritual`, so a ritual
+// was refused for a spent slot or an unprepared spell in the book (Find
+// Familiar, the ritual the tool's own description names), and the cast of a
+// buff with the tag (Water Breathing) dropped the flag and spent a slot.
+await test("a ritual sent through cast_buff is cast as one: no slot, ten minutes longer, with every slot spent", async () => {
+  const { getClock } = await import("../src/lib/db/clock.ts");
+  const table = castOnOwnTurn(await openWorld());
+  const book = ["Detect Magic", "Identify", "Alarm", "Find Familiar", "Water Breathing"];
+  const hero = table.addHero(wizard(5, { gold: 500, equipment: [{ name: "Component Pouch", qty: 1 }], spellcasting: { spellbook: book, prepared: ["Water Breathing", "Mage Armor"] } }));
+  const spent = Object.fromEntries(Object.entries(table.sheet(hero.id).spellcasting.slots).map(([level, slot]) => [level, { ...slot, used: slot.max }]));
+  table.patch(hero.id, { spellcasting: { ...table.sheet(hero.id).spellcasting, slots: spent } });
+  const slots = () => JSON.stringify(table.sheet(hero.id).spellcasting.slots);
+  const before = slots();
+  for (const [spell, minutes, more] of [["Detect Magic", 10, {}], ["Identify", 11, {}], ["Alarm", 11, {}], ["Find Familiar", 70, { variant: "owl" }], ["Water Breathing", 10, { targetCharacterIds: [hero.id] }]]) {
+    const at = getClock(table.campaignId).instant;
+    const out = await table.invoke("cast_buff", { characterId: hero.id, spell, ritual: true, ...more });
+    assert.equal(out.ok, true, `${spell}: ${out.error}`);
+    assert.equal(slots(), before, `${spell} as a ritual spent a slot`);
+    assert.equal(getClock(table.campaignId).instant - at, minutes, `${spell} as a ritual took the wrong time`);
+  }
+  assert.ok(table.sheet(hero.id).conditions.some((name) => /water breathing/i.test(name)), "the ritual's effect was not laid");
+  // The book holds Find Familiar for the ritual only: a slot cast of it is
+  // refused as any unprepared spell is.
+  table.patch(hero.id, { pets: [], spellcasting: { ...table.sheet(hero.id).spellcasting, slots: Object.fromEntries(Object.entries(spent).map(([level, slot]) => [level, { ...slot, used: 0 }])) } });
+  const fromSlot = await table.invoke("cast_buff", { characterId: hero.id, spell: "Find Familiar", variant: "owl" });
+  assert.equal(fromSlot.ok, false);
+  assert.equal(table.sheet(hero.id).spellcasting.slots["1"].used, 0);
+  table.patch(hero.id, { spellcasting: { ...table.sheet(hero.id).spellcasting, slots: spent } });
+  // A stray `ritual` on a buff without the tag stays the slot cast it was,
+  // and with no slot left that is the refusal.
+  const armor = await table.invoke("cast_buff", { characterId: hero.id, spell: "Mage Armor", ritual: true });
+  assert.equal(armor.ok, false);
+  assert.match(armor.error, /no spell slot/);
+  table.close();
+});
+
+await test("a utility spell sent through cast_buff is the cast use_spell_slot makes, and one aimed past its self range is sent back", async () => {
+  const table = castOnOwnTurn(await openWorld());
+  const hero = table.addHero(wizard(5, { spellcasting: { prepared: ["Disguise Self", "Detect Magic", "Mage Armor"] } }));
+  const friend = table.addHero({ class: "fighter", level: 5 });
+  const used = () => table.sheet(hero.id).spellcasting.slots["1"].used;
+  const disguise = await table.invoke("cast_buff", { characterId: hero.id, spell: "Disguise Self", targetCharacterIds: [hero.id] });
+  assert.equal(disguise.ok, true, disguise.error);
+  assert.equal(used(), 1, "the slot of a utility spell cast with one");
+  const aimed = await table.invoke("cast_buff", { characterId: hero.id, spell: "Detect Magic", targetCharacterIds: [friend.id] });
+  assert.equal(aimed.ok, false);
+  assert.equal(aimed.retry, true);
+  assert.match(aimed.error, /range is self.*Nothing was cast or spent.*use_spell_slot/);
+  assert.equal(used(), 1);
+  assert.equal(table.sheet(hero.id).concentratingOn ?? null, null);
+  // Only a spell with the tag is a ritual, said by the one guard.
+  const tagless = await table.invoke("cast_buff", { characterId: hero.id, spell: "Disguise Self", ritual: true });
+  assert.equal(tagless.ok, false);
+  assert.match(tagless.error, /no ritual tag/);
+  assert.equal(used(), 1);
+  table.close();
+});
+
 // SRD 5.1, Rituals: "The ritual version of a spell takes 10 minutes longer
 // to cast than normal." In a fight that is a spell of a minute or more
 // (Longer Casting Times: "you must spend your action each turn casting the

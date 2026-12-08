@@ -3,7 +3,7 @@
 // and tool tours. The account records which of these a person finished and
 // at which version; the route records no other id. No "@/" imports here:
 // scripts/test-tours.mjs loads it straight from disk.
-import { DM_TOUR_ID, PLAYER_TOUR_ID } from "./table.ts";
+import { DM_TOUR_ID, PLAYER_TOUR_ID } from "./table-ids.ts";
 import { HUB_TOUR_ID, SHELF_TOUR_ID, SYSTEM_TOURS, systemTourId } from "./workshop.ts";
 
 // The first fight's two-row card (HandTutorial.tsx). Kept here rather than

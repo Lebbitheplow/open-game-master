@@ -448,7 +448,7 @@ function openStopFor(
   line: string,
 ): string {
   const about = { line };
-  const { watcher, power, choices, hit } = found;
+  const { watcher, power, choices, hit, asks } = found;
   const pending = createPendingRoll({
     campaignId: campaign.id,
     turnId,
@@ -463,15 +463,30 @@ function openStopFor(
     reason: about.line,
     parkedFor: "watch",
   });
-  const deadline = new Date(Date.now() + WATCH_SECONDS * 1000).toISOString();
-  const [lead, ...also] = choices[0].rolls.map((roll) => roll.tag);
-  const held = setPendingWatch(pending.id, { calls: [...calls], tag: lead, ...(also.length ? { also } : {}), line: about.line, face: null, deadline, power, choices, ...(hit ? { hit } : {}) });
+  // A reaction's stop brings its own clock, or none (reaction-stop.ts).
+  const deadline = found.deadline === undefined ? new Date(Date.now() + WATCH_SECONDS * 1000).toISOString() : found.deadline;
+  // A reaction's stop holds no roll: its choices name none (reaction-stop.ts).
+  const [lead, ...also] = choices[0]?.rolls.map((roll) => roll.tag) ?? [];
+  const held = setPendingWatch(pending.id, {
+    calls: [...calls],
+    tag: lead ?? { roller: "enemy", kind: "attack" },
+    ...(also.length ? { also } : {}),
+    line: about.line,
+    face: null,
+    ...(deadline ? { deadline } : {}),
+    power,
+    choices,
+    ...(hit ? { hit } : {}),
+    ...(asks?.length ? { asks } : {}),
+  });
   publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(held ?? pending) });
   // Past the deadline the roll goes ahead on its own and nothing is spent.
-  const timer = setTimeout(() => {
-    void import("@/lib/dm/foresight-release").then(({ releaseWatchWhenDue }) => releaseWatchWhenDue(pending.id));
-  }, WATCH_SECONDS * 1000);
-  timer.unref?.();
+  if (deadline) {
+    const timer = setTimeout(() => {
+      void import("@/lib/dm/foresight-release").then(({ releaseWatchWhenDue }) => releaseWatchWhenDue(pending.id));
+    }, Math.max(0, new Date(deadline).getTime() - Date.now()));
+    timer.unref?.();
+  }
   return pending.id;
 }
 

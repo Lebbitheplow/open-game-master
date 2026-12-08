@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { BuildInfo, UpdateStatus } from "@/lib/build-info";
+import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { shellHost } from "@/lib/shell-host";
 import { ui } from "@/lib/ui";
@@ -155,12 +156,10 @@ export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boo
 
   async function copy() {
     if (!about) return;
-    try {
-      await navigator.clipboard.writeText(reportText(about));
+    // Refused everywhere (no clipboard, no fallback): the details stay on screen.
+    if (await copyText(reportText(about))) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // No clipboard here (an insecure address): the details stay on screen.
     }
   }
 

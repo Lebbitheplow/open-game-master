@@ -77,9 +77,13 @@ export default {
     const model = await fakeModel(port);
     const before = await (await api.get(`${base}/api/admin/settings`)).json().catch(() => ({}));
     const found = { provider: before?.text?.provider ?? "", customBaseUrl: before?.text?.customBaseUrl ?? "", customModel: before?.text?.customModel ?? "" };
-    const point = async (customModel) => {
+    // A second address with nothing behind it yet: the storyteller that is
+    // not answering when the wizard opens, and comes back while it is open.
+    const downPort = await freePort();
+    let revived = null;
+    const point = async (customModel, at = port) => {
       const saved = await api.patch(`${base}/api/admin/settings`, {
-        data: { text: { provider: "custom", customBaseUrl: `http://127.0.0.1:${port}/v1`, customModel } },
+        data: { text: { provider: "custom", customBaseUrl: `http://127.0.0.1:${at}/v1`, customModel } },
       });
       check(saved.ok(), `pointing the story backend at ${customModel} answered ${saved.status()}`);
     };
@@ -108,6 +112,73 @@ export default {
       await passed.getByText("Streams its narration after the tool result").scrollIntoViewIfNeeded();
       await t.shot("passed");
 
+      // The same check sits in the campaign wizard only while the server
+      // says its storyteller is not answering. Opening the wizard must never
+      // play a model turn, and a healthy server adds nothing to it.
+      let requests = 0;
+      const countProbe = (request) => {
+        if (request.method() === "POST" && new URL(request.url()).pathname === "/api/admin/backend-probe") requests++;
+      };
+      const story = async () => (await (await api.get(`${base}/api/capabilities`)).json().catch(() => ({}))).story ?? {};
+      const wizard = page.getByRole("dialog").filter({ has: page.locator(".wizard-continue") });
+      const preflight = wizard.getByRole("button", { name: "Test backend", exact: true });
+      const offline = wizard.getByText("The AI backend is not answering right now", { exact: false });
+      const openWizard = async () => {
+        // Leave first, so the wizard opens afresh and asks the server again.
+        await t.open("/admin");
+        const asked = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/capabilities", { timeout: 30_000 }).catch(() => null);
+        // The shell's own tile in the app, the page's on the website.
+        await t.open("/");
+        const tile = page.locator(`${root}[data-tour="tile-new-campaign"], [data-tour="tile-new-campaign"]`).locator("visible=true").first();
+        await eventually(() => tile.count(), { timeoutMs: 30_000, label: "the New campaign tile" });
+        await t.tap(tile);
+        await eventually(() => wizard.getByText("Who runs this table?").isVisible(), { timeoutMs: 30_000, label: "the campaign wizard's first step" });
+        await asked;
+      };
+      page.on("request", countProbe);
+      try {
+        await eventually(async () => (await story()).reachable === true, { timeoutMs: 40_000, label: "the server reports its storyteller as answering" });
+        await openWizard();
+        await page.waitForTimeout(500);
+        check((await preflight.count()) === 0, "a healthy storyteller puts no test in the campaign wizard");
+        check((await offline.count()) === 0, "and no warning");
+
+        await point("plays-well", downPort);
+        await eventually(async () => { const now = await story(); return now.configured === true && now.reachable === false && now.backendProbe === true; }, {
+          timeoutMs: 40_000,
+          label: "the server reports its storyteller as not answering",
+        });
+        await openWizard();
+        await eventually(() => preflight.isVisible(), { timeoutMs: 30_000, label: "the campaign wizard offers the storyteller test while it is not answering" });
+        check(await offline.isVisible(), "the wizard says the storyteller is not answering");
+        check(requests === 0, "opening the wizard did not run a backend test");
+        await preflight.scrollIntoViewIfNeeded();
+        await t.tap(preflight);
+        await eventually(() => wizard.getByRole("alert").locator("visible=true").count(), { timeoutMs: 60_000, label: "the test says the storyteller did not answer" });
+        check(requests === 1, "the button used the existing backend probe once");
+        check(await offline.isVisible(), "a failed test leaves the warning up");
+        // The probe route answers 502 for a storyteller it could not reach:
+        // the refusal this step asked for, not a fault behind the scenes.
+        const refused = t.fails.indexOf("status 502 /api/admin/backend-probe");
+        check(refused >= 0, "the failed test answered as a backend that is down does");
+        t.fails.splice(refused, 1);
+        await t.shot("campaign-preflight-down");
+
+        // The admin brings the storyteller back and tests again in place.
+        revived = await fakeModel(downPort);
+        await t.tap(preflight);
+        await eventually(() => wizard.getByText("plays-well can run the storyteller loop", { exact: false }).isVisible(), {
+          timeoutMs: 60_000,
+          label: "the storyteller passes its existing probe in the wizard once it is back",
+        });
+        check(requests === 2, "each press ran the existing backend probe once");
+        check((await offline.count()) === 0, "a passed test clears the warning");
+        await wizard.getByText("plays-well can run the storyteller loop", { exact: false }).scrollIntoViewIfNeeded();
+        await t.shot("campaign-preflight");
+      } finally {
+        page.off("request", countProbe);
+      }
+
       await point("broken-stream");
       const failed = await testOnce("the test turn's result for a broken stream");
       const said = (await failed.innerText()).replace(/\s+/g, " ");
@@ -127,6 +198,7 @@ export default {
     } finally {
       await api.patch(`${base}/api/admin/settings`, { data: { text: found } }).catch(() => undefined);
       model.close();
+      revived?.close();
     }
   },
 };

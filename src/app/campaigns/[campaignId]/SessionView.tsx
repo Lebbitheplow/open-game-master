@@ -1,8 +1,11 @@
 "use client";
 
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
+import { readStored, writeStored } from "@/lib/safe-storage";
+import { heldDraft, holdDraft } from "@/app/campaigns/[campaignId]/composer-draft";
 import { borrowedCharacters, gmTurnCompanion, gmTurnDominated, initiativeCharacter, selectedCharacter, typedReactors as typedReactorsOf } from "@/lib/player-characters";
 import { useTableThemeControl, useThemePrefs } from "@/lib/theme-mode";
+import { readWrite } from "@/lib/load-state";
 import { EquipmentArtProvider } from "@/components/ui/EquipmentArtProvider";
 import { ThemeOrnaments } from "@/components/ThemeOrnaments";
 
@@ -80,7 +83,7 @@ import { AddonViewSwitch, boardViewKey, useBoardView, useBoardViewOptions } from
 import { AddonBoardView } from "@/app/campaigns/[campaignId]/AddonBoardView";
 import { SessionHeader } from "@/app/campaigns/[campaignId]/SessionHeader";
 import { PrepLayer } from "@/app/campaigns/[campaignId]/CampaignPrep";
-import { SessionBanner, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
+import { SessionBanner, StreamInterruptedNotice, bannerButtonClass } from "@/app/campaigns/[campaignId]/SessionBanner";
 import { TestFightBanner } from "@/app/campaigns/[campaignId]/TestFightBanner";
 import { workshopHref } from "@/lib/workshop/links";
 import { aiRunsFoes as aiRunsFoesAt } from "@/lib/workshop/test-seats-logic";
@@ -195,7 +198,7 @@ let dice3dCache: boolean | null = null;
 
 function readDice3d(): boolean {
   if (dice3dCache === null) {
-    dice3dCache = window.localStorage.getItem("odm:dice3d") !== "off";
+    dice3dCache = readStored("odm:dice3d") !== "off";
   }
   return dice3dCache;
 }
@@ -289,7 +292,26 @@ export function SessionView({
   const turnChime = useTurnChime();
   const { campaign, me, sheets, messages, pendingRolls, auditLog, levelUps, locations, dmStatus, caps } =
     state;
-  const [input, setInput] = useState("");
+  // The unsent line survives the builder opened over the table, which draws
+  // in the table's place and unmounts it (composer-draft.ts).
+  const [input, setInput] = useState(() => heldDraft(campaign?.id ?? "", me?.id ?? ""));
+  const draftCampaignId = campaign?.id ?? "";
+  const draftUserId = me?.id ?? "";
+  // In the apps the account arrives after the table's first render, so the
+  // box first reads no seat at all; once the seat is known an empty box takes
+  // the line held for it, before the effect below would hold the empty box
+  // in its place and lose it.
+  const draftSeat = `${draftCampaignId}\n${draftUserId}`;
+  const [readSeat, setReadSeat] = useState(draftSeat);
+  if (readSeat !== draftSeat) {
+    setReadSeat(draftSeat);
+    if (!input) {
+      setInput(heldDraft(draftCampaignId, draftUserId));
+    }
+  }
+  useEffect(() => {
+    holdDraft(draftCampaignId, draftUserId, input);
+  }, [draftCampaignId, draftUserId, input]);
   const [kind, setKind] = useState<InputKind>("do");
   // The DM has no character, so "do" would be a mode they can never use.
   const [seenDmSeat, setSeenDmSeat] = useState(false);
@@ -345,7 +367,7 @@ export function SessionView({
   // land, or in its turn when it is not thrown (issue 843).
   const [stagedRoll, setStagedRoll] = useState<OverlayRoll | null>(null);
   const toggleDice3d = useCallback(() => {
-    window.localStorage.setItem("odm:dice3d", dice3d ? "off" : "on");
+    writeStored("odm:dice3d", dice3d ? "off" : "on");
     window.dispatchEvent(new Event(DICE3D_EVENT));
   }, [dice3d]);
   const [diceLookOpen, setDiceLookOpen] = useState(false);
@@ -502,7 +524,7 @@ export function SessionView({
   const [addonStageView, setAddonStageView] = useState<"board" | "story">("board");
   const restoreNativeView = useCallback(() => chooseBoardView(""), [chooseBoardView]);
   const [stageView, setStageView] = useState<"board" | "story">(() =>
-    typeof window !== "undefined" && window.localStorage.getItem("odm:stage-view") === "story" ? "story" : "board",
+    readStored("odm:stage-view") === "story" ? "story" : "board",
   );
   const toggleStage = useCallback(() => {
     if (sessionLayout) {
@@ -511,7 +533,7 @@ export function SessionView({
     }
     setStageView((current) => {
       const next = current === "board" ? "story" : "board";
-      window.localStorage.setItem("odm:stage-view", next);
+      writeStored("odm:stage-view", next);
       return next;
     });
   }, [sessionLayout]);
@@ -815,9 +837,16 @@ export function SessionView({
   const relationshipsEnabled = campaign?.gameSettings?.relationships !== "off";
 
   const campaignId = campaign?.id;
+  // A raise that did not reach the table must not look like one that did
+  // (audit F8): the player believes the story has stopped. It says so in the
+  // composer's error line, by the button.
   const raiseXCard = useCallback(() => {
-    void fetch(`/api/campaigns/${campaignId}/safety/x-card`, { method: "POST" });
-  }, [campaignId]);
+    void readWrite(t, fetch(`/api/campaigns/${campaignId}/safety/x-card`, { method: "POST" }), t("The X-card was not raised.")).then((outcome) => {
+      if (outcome.error !== null) {
+        setError(outcome.error);
+      }
+    });
+  }, [campaignId, t]);
 
   // End the session, or start the next (issue 586), for whoever steers the
   // story or the party lead, at a campaign in play on a host that has it.
@@ -1294,6 +1323,7 @@ export function SessionView({
     coordinating: Boolean(state.coordination),
     isLead,
     leadUserId: campaign.leadUserId,
+    ownerUserId: campaign.ownerUserId,
     canTransferLead: isLead || campaign.ownerUserId === me.id,
     // The same pair the PATCH route lets end it: the owner, or the DM proper.
     canEndCampaign:
@@ -1403,6 +1433,7 @@ export function SessionView({
         exit={headerExit}
         ribbon={headerRibbon}
       />
+      <StreamInterruptedNotice interrupted={state.streamInterrupted} className="px-3 py-1" />
 
       {/* The table itself. While prep is open it stays laid out under it,
           inert, so nothing in it is torn down or loses its place. */}

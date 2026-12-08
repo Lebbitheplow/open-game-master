@@ -22,7 +22,7 @@ register("./lib/register-routes.mjs", import.meta.url);
 
 const { TABLE_LANGUAGES } = await import("../src/lib/schemas/game-settings-options.ts");
 const { PROBE_ENGLISH, PROBE_SENTENCES } = await import("../src/lib/language/probe-sentences.ts");
-const { PROBE_MATCHES_NEEDED, readsBesideEnglish, seesEmbeddingWarning } = await import(
+const { PROBE_MATCHES_NEEDED, readsBesideEnglish, seesEmbeddingWarning, verdictOnHost } = await import(
   "../src/lib/embedding-language-logic.ts"
 );
 const { embeddingWarning } = await import("../src/lib/embedding-language-text.ts");
@@ -168,37 +168,57 @@ await test("a model that did not load is reported, and asked again once it does"
   assert.equal(await embeddingVerdict("french"), "reads");
 });
 
+await test("an English table detects an unavailable model and recovers using one readiness sentence", async () => {
+  forgetVerdicts();
+  useBrokenEmbedder();
+  const logged = console.error;
+  console.error = () => {};
+  try {
+    assert.equal(await embeddingVerdict("english"), "unavailable");
+  } finally {
+    console.error = logged;
+  }
+  useEmbedder(spellingSlot);
+  assert.equal(await embeddingVerdict("english"), "reads");
+  assert.deepEqual(embedded, [PROBE_ENGLISH[0]]);
+  assert.equal(await embeddingVerdict("english"), "reads");
+  assert.equal(embedded.length, 1);
+});
+
 await test("the check route answers about a language, to anyone signed in, and nothing else", async () => {
   useEmbedder(spellingSlot);
   forgetVerdicts();
   const player = createUser(`player-${randomBytes(3).toString("hex")}`, "x");
   as(null);
   assert.equal((await askLanguage("italian")).status, 401);
+  assert.equal((await askLanguage("english")).status, 401);
   as(player);
-  for (const bad of ["english", "klingon", "", undefined]) {
+  for (const bad of ["klingon", "", undefined]) {
     assert.equal((await askLanguage(bad)).status, 400, String(bad));
   }
+  assert.deepEqual(await askLanguage("english"), { status: 200, json: { language: "english", verdict: "reads" } });
   const answer = await askLanguage("italian");
   assert.equal(answer.status, 200);
   assert.deepEqual(answer.json, { language: "italian", verdict: "english_only" });
 });
 
-await test("the admin page learns which campaigns still in play read another language, and only the admin", async () => {
+await test("the admin page learns every campaign still in play, including English, and only the admin", async () => {
   const admin = createUser(`admin-${randomBytes(3).toString("hex")}`, "x", { isAdmin: true });
   const player = createUser(`player-${randomBytes(3).toString("hex")}`, "x");
   const base = { description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" };
   const italian = createCampaign(admin.id, { ...base, title: "Il drago", gameSettings: { tableLanguage: "italian" } }).id;
-  createCampaign(admin.id, { ...base, title: "The dragon", gameSettings: { tableLanguage: "english" } });
+  const english = createCampaign(admin.id, { ...base, title: "The dragon", gameSettings: { tableLanguage: "english" } }).id;
   const ended = createCampaign(admin.id, { ...base, title: "Le dragon", gameSettings: { tableLanguage: "french" } }).id;
   setCampaignStatus(ended, "ended");
-  assert.deepEqual(listCampaignLanguages(), [{ id: italian, title: "Il drago", language: "italian" }]);
+  const active = [{ id: italian, title: "Il drago", language: "italian" }, { id: english, title: "The dragon", language: "english" }];
+  assert.deepEqual(listCampaignLanguages(), active);
 
   as(player);
   assert.equal((await adminSettingsRoute.GET()).status, 403);
   as(admin);
   const response = await adminSettingsRoute.GET();
   assert.equal(response.status, 200);
-  assert.deepEqual((await response.json()).tableLanguageCampaigns, [{ id: italian, title: "Il drago", language: "italian" }]);
+  assert.deepEqual((await response.json()).tableLanguageCampaigns, active);
 });
 
 await test("the session and lobby warn whoever can fix it: the story's authority and the admins", () => {
@@ -238,6 +258,73 @@ await test("the warning names the languages and gives one fix, and says nothing 
   assert.match(unavailable.body, /did not load/);
   assert.match(unavailable.body, /npm run fetch-model/);
   assert.deepEqual(unavailable.languages, ["italian", "french"]);
+});
+
+await test("keyword fallback includes English and shows different guidance only for the local desktop world", () => {
+  assert.equal(embeddingWarning([{ language: "english", verdict: "reads" }]), null);
+  const failed = [{ language: "english", verdict: "unavailable" }];
+  const server = embeddingWarning(failed);
+  assert.equal(server.kind, "unavailable");
+  assert.deepEqual(server.languages, ["english"]);
+  assert.match(server.body, /server log/);
+  const desktop = embeddingWarning(failed, undefined, true);
+  assert.equal(desktop.kind, "unavailable");
+  assert.match(desktop.body, /by keyword/);
+  assert.match(desktop.body, /restart the app/);
+  assert.doesNotMatch(desktop.body, /npm|reinstall/i);
+  const language = embeddingWarning([{ language: "german", verdict: "english_only" }], undefined, true);
+  assert.equal(language.kind, "english_only");
+  assert.match(language.body, /playing in German/);
+  assert.match(language.body, /Admin > Settings > Language/);
+  assert.doesNotMatch(language.body, /\.env|npm/);
+});
+
+await test("the Android app's world, built without the embedding runtime, warns nobody in any language", async () => {
+  // What a phone's payload answers: the import itself fails, for good.
+  const absent = () => {
+    globalThis.__odmEmbedderPromise = undefined;
+    globalThis.__odmEmbedderFailure = {
+      at: Date.now(),
+      failures: 1,
+      permanent: true,
+      error: Object.assign(new Error("Cannot find module '@huggingface/transformers'"), { code: "ERR_MODULE_NOT_FOUND" }),
+    };
+  };
+  const logged = console.error;
+  console.error = () => {};
+  try {
+    for (const language of ["english", "french"]) {
+      forgetVerdicts();
+      absent();
+      assert.equal(await embeddingVerdict(language, "android"), "left_out", language);
+      assert.equal(embeddingWarning([{ language, verdict: "left_out" }]), null, language);
+      assert.equal(embeddingWarning([{ language, verdict: "left_out" }], undefined, true), null, language);
+      // The same failure anywhere else is a fault somebody can fix.
+      forgetVerdicts();
+      absent();
+      assert.equal(await embeddingVerdict(language, "linux"), "unavailable", language);
+    }
+  } finally {
+    console.error = logged;
+    forgetVerdicts();
+  }
+  assert.equal(verdictOnHost("english_only", "android"), "english_only");
+  assert.equal(verdictOnHost("reads", "android"), "reads");
+});
+
+await test("a model still loading or downloading says nothing yet, then answers", async () => {
+  forgetVerdicts();
+  globalThis.__odmEmbedderFailure = undefined;
+  let loaded;
+  globalThis.__odmEmbedderPromise = new Promise((resolve) => {
+    loaded = () => resolve((texts) => Promise.resolve({ tolist: () => texts.map(() => Array.from(oneHot(0))) }));
+  });
+  const asked = embeddingVerdict("english", "linux");
+  const early = await Promise.race([asked, new Promise((resolve) => setTimeout(() => resolve("still asking"), 150))]);
+  assert.equal(early, "still asking", "no verdict, so no warning, while the model loads");
+  loaded();
+  assert.equal(await asked, "reads");
+  forgetVerdicts();
 });
 
 console.log(`\n${passed} embedding-language tests passed`);

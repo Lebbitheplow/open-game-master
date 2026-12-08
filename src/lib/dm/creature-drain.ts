@@ -22,8 +22,9 @@ import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { partPair } from "@/lib/dm/enemy-riders";
 import { pairWhenDown } from "@/lib/dm/enemy-rider-falls";
-import { dmRoll } from "@/lib/dm/roll-card";
+import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { drainConditionName, drainOf } from "@/lib/srd/ability-drain-logic";
+import { abilityUsed, actionUsed, besideParts, dieParts, dieSaid, foeTarget } from "@/lib/roll-parts";
 
 export function drainCreature(campaign: Campaign, turn: DmTurn, attacker: EncounterEnemy, targetId: string, attackName: string, drain: ScoreDrain): string | null {
   const target = getEnemy(targetId);
@@ -33,7 +34,7 @@ export function drainCreature(campaign: Campaign, turn: DmTurn, attacker: Encoun
   if (!target || target.status !== "alive" || !isValidExpression(drain.dice)) {
     return null;
   }
-  const rolled = Math.max(0, dmRoll(campaign.id, turn, "custom", `${attacker.displayName}'s ${attackName}: ${drain.ability.toUpperCase()} drained from ${target.displayName}`, drain.dice).total);
+  const rolled = Math.max(0, wordedDmRoll(campaign.id, turn, "custom", besideParts(dieParts(dieSaid("drained_from", { from: actionUsed({ name: attackName }), of: foeTarget(attacker) }), null, [foeTarget(target)]), abilityUsed(drain.ability)), drain.dice).total);
   const meta: ConditionMetaMap = { ...(target.conditionMeta as ConditionMetaMap) };
   const before = drainOf(target.conditions, drain.ability);
   const from = before ? meta[before.name]?.scoreFrom : own;

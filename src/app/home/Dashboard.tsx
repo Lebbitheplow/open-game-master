@@ -306,8 +306,8 @@ export function Dashboard({ user, onLogout }: { user: SessionUser; onLogout: () 
         </section>
 
         <Suspense fallback={null}>
-          {createSeen ? <CreateCampaignDialog open={createOpen} onOpenChange={closesToApp(setCreateOpen)} onCreated={onCreated} /> : null}
-          {soloSeen ? <CreateCampaignDialog solo open={soloOpen} onOpenChange={closesToApp(setSoloOpen)} onCreated={onCreated} /> : null}
+          {createSeen ? <CreateCampaignDialog isAdmin={user.isAdmin} open={createOpen} onOpenChange={closesToApp(setCreateOpen)} onCreated={onCreated} /> : null}
+          {soloSeen ? <CreateCampaignDialog solo isAdmin={user.isAdmin} open={soloOpen} onOpenChange={closesToApp(setSoloOpen)} onCreated={onCreated} /> : null}
         </Suspense>
         <StarterDialog open={starterOpen} onOpenChange={closesToApp(setStarterOpen)} onCreated={onCreated} />
         <HowToPlayDialog open={howToOpen} onOpenChange={setHowToOpen} />

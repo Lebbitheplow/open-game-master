@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useParams } from "next/navigation";
 import { readMicId } from "@/app/campaigns/[campaignId]/useVoicePrefs";
+import { openMic } from "@/lib/audio-devices";
 import {
   DICTATION_BITRATE,
   DICTATION_MAX_MS,
@@ -312,15 +313,11 @@ export function useDictation({
     setState("starting");
     let stream: MediaStream;
     try {
-      const savedMic = readMicId();
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-          ...(savedMic ? { deviceId: { ideal: savedMic } } : {}),
-        },
-      });
+      ({ stream } = await openMic(readMicId(), {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      }));
     } catch {
       activeRef.current = false;
       setHint("Microphone unavailable. Check the permission for this page.");

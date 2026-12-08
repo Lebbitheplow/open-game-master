@@ -105,7 +105,9 @@ export function heroRows(catalog) {
     { id: "aoe_damage", tool: "aoe_damage", actor: "wren", kind: "cast", harms: "foe1", args: (t) => ({ casterCharacterId: t.wren.id, spell: "Fireball", enemyIds: [far(t)] }) },
     { id: "heal:spell", tool: "heal", actor: "sera", kind: "cast", reaches: true, prelude: (t) => t.world.patch(t.brom.id, { currentHp: 20 }), args: (t) => ({ characterId: t.brom.id, casterId: t.sera.id, spell: "Cure Wounds" }) },
     { id: "heal:bonus", tool: "heal", actor: "sera", kind: "bonus", reaches: true, prelude: (t) => t.world.patch(t.brom.id, { currentHp: 20 }), args: (t) => ({ characterId: t.brom.id, casterId: t.sera.id, spell: "Healing Word" }) },
-    { id: "use_spell_slot", tool: "use_spell_slot", actor: "wren", kind: "cast", args: (t) => ({ characterId: t.wren.id, level: 1, spell: "Mage Armor" }) },
+    // A spell the slot alone still spends: out of a fight the AI's use_spell_slot
+    // for a buff the server applies is sent on to cast_buff (cast-redirect.ts).
+    { id: "use_spell_slot", tool: "use_spell_slot", actor: "wren", kind: "cast", args: (t) => ({ characterId: t.wren.id, level: 1, spell: "Burning Hands" }) },
     { id: "use_resource:bonus", tool: "use_resource", actor: "brom", kind: "bonus", prelude: (t) => t.world.patch(t.brom.id, { currentHp: 20 }), args: (t) => ({ characterId: t.brom.id, resource: "Second Wind" }) },
     { id: "use_resource:free", tool: "use_resource", actor: "brom", kind: "free", args: (t) => ({ characterId: t.brom.id, resource: "Action Surge" }) },
     { id: "use_item", tool: "use_item", actor: "brom", kind: "action", prelude: (t) => t.world.patch(t.brom.id, { currentHp: 20 }), args: (t) => ({ characterId: t.brom.id, item: "Potion of Healing" }) },
@@ -323,7 +325,7 @@ export function quietRows() {
     deed("mount_up", "mount_up", "brom", (t) => ({ characterId: t.brom.id, mount: "Riding Horse" })),
     deed("cast_buff", "cast_buff", "sera", (t) => ({ characterId: t.sera.id, spell: "Bless", targetCharacterIds: [t.brom.id] })),
     deed("heal:spell", "heal", "sera", (t) => ({ characterId: t.brom.id, casterId: t.sera.id, spell: "Cure Wounds" }), { prelude: (t) => t.world.patch(t.brom.id, { currentHp: 20 }) }),
-    deed("use_spell_slot", "use_spell_slot", "wren", (t) => ({ characterId: t.wren.id, level: 1, spell: "Mage Armor" })),
+    deed("use_spell_slot", "use_spell_slot", "wren", (t) => ({ characterId: t.wren.id, level: 1, spell: "Burning Hands" })),
     deed("stabilize:check", "stabilize", "sera", (t) => ({ characterId: t.wren.id, healerId: t.sera.id, method: "check" }), { prelude: (t) => t.world.patch(t.wren.id, { currentHp: 0, conditions: ["unconscious", "prone"], deathSaves: { successes: 0, failures: 0, stable: false, dead: false } }) }),
     deed("downtime", "downtime", "brom", (t) => ({ days: 1, characterId: t.brom.id, activity: "profession", reason: "works the docks" })),
     deed("scene_check", "scene_check", "brom", (t) => ({ characterId: t.brom.id, approach: "shoulders the crowd aside", skill: "athletics", difficulty: "easy" }), {

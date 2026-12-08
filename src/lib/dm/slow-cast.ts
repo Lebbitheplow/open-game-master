@@ -17,6 +17,7 @@ import { rollExpression } from "@/lib/dice";
 import { publishPersisted } from "@/lib/events";
 import { addConditionInstance, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { besideParts, dieParts, dieSaid, sheetTarget, spellUsed } from "@/lib/roll-parts";
 
 export const SLOWED_CASTING = "slowed casting";
 
@@ -38,7 +39,7 @@ export function slowHoldsCast(campaign: Campaign, sheet: CharacterSheet, spell: 
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "custom",
-    detail: `Slow: ${sheet.name} casts ${spell} (11 or higher and it waits for their next turn)`,
+    parts: besideParts(dieParts(dieSaid("slow_cast", { from: spellUsed("Slow"), of: sheetTarget(sheet) })), spellUsed(spell)),
     result: outcome,
     // Thrown here, on the server's dice.
     landing: null,

@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { readStored } from "@/lib/safe-storage";
 import type { AmbienceState } from "@/lib/ambience/logic";
+import type { LoopPoints } from "@/lib/ambience/loop-points-logic";
 import { AmbiencePlayer, type AmbienceLayerName, type PlayerSnapshot } from "@/lib/ambience/player";
 import { registerOutput, releaseOutput } from "@/lib/audio-devices";
 import { AUDIO_PREF_FIELDS, hydrateAudioPrefs, writeAudioPref, type AudioPrefField } from "@/lib/audio-prefs";
@@ -29,12 +31,12 @@ function subscribePrefs(callback: () => void) {
 }
 
 function readFlag(field: AudioPrefField) {
-  const stored = window.localStorage.getItem(AUDIO_PREF_FIELDS[field].key);
+  const stored = readStored(AUDIO_PREF_FIELDS[field].key);
   return stored === null ? false : stored === "1";
 }
 
 function readLevel(field: AudioPrefField, fallback: number) {
-  const stored = window.localStorage.getItem(AUDIO_PREF_FIELDS[field].key);
+  const stored = readStored(AUDIO_PREF_FIELDS[field].key);
   if (stored === null) {
     return fallback;
   }
@@ -46,8 +48,11 @@ const readMuted = () => readFlag("ambienceMuted");
 const readVolume = () => readLevel("ambienceVolume", 0.6);
 const readBedLevel = () => readLevel("ambienceBedLevel", 1);
 const readMusicLevel = () => readLevel("ambienceMusicLevel", 1);
+const readMusicRepeat = () => readFlag("ambienceMusicRepeat");
 
-export type AmbienceTracks = Record<string, Array<{ url: string; title: string }>>;
+// A take's loop points, in seconds, come only from a server that read them
+// from the file's tags (src/lib/ambience/loop-points-logic.ts).
+export type AmbienceTracks = Record<string, Array<{ url: string; title: string; loopStart?: number; loopEnd?: number }>>;
 
 export type AmbienceCounts = Record<"bed" | "music" | "sting", { installed: number; total: number; files: number }>;
 
@@ -57,6 +62,9 @@ export type AmbienceAudio = {
   volume: number;
   bedLevel: number;
   musicLevel: number;
+  // The music stays on its song until the scene changes it or Next is
+  // pressed, rather than moving on to the cue's next take.
+  musicRepeat: boolean;
   unlocked: boolean;
   // A scene this install can play is set, and the browser has not had the
   // gesture it needs to start it. The player waits in silence until then,
@@ -82,6 +90,7 @@ export type AmbienceAudio = {
   setVolume: (volume: number) => void;
   setBedLevel: (level: number) => void;
   setMusicLevel: (level: number) => void;
+  setMusicRepeat: (repeat: boolean) => void;
   unlock: () => void;
   // The next take of a layer, now.
   skip: (layer: AmbienceLayerName) => void;
@@ -104,6 +113,7 @@ export function useAmbienceAudio(
   const volume = useSyncExternalStore(subscribePrefs, readVolume, () => 0.6);
   const bedLevel = useSyncExternalStore(subscribePrefs, readBedLevel, () => 1);
   const musicLevel = useSyncExternalStore(subscribePrefs, readMusicLevel, () => 1);
+  const musicRepeat = useSyncExternalStore(subscribePrefs, readMusicRepeat, () => false);
   const [unlocked, setUnlocked] = useState(false);
   const [tracks, setTracks] = useState<AmbienceTracks | null>(null);
   const [counts, setCounts] = useState<AmbienceCounts | null>(null);
@@ -166,10 +176,16 @@ export function useAmbienceAudio(
 
   useEffect(() => {
     const urls: Record<string, string[]> = {};
+    const loops: Record<string, LoopPoints> = {};
     for (const [cueId, takes] of Object.entries(tracks ?? {})) {
       urls[cueId] = takes.map((take) => take.url);
+      for (const take of takes) {
+        if (typeof take.loopStart === "number") {
+          loops[take.url] = typeof take.loopEnd === "number" ? { start: take.loopStart, end: take.loopEnd } : { start: take.loopStart };
+        }
+      }
     }
-    playerRef.current?.setTracks(urls);
+    playerRef.current?.setTracks(urls, loops);
   }, [tracks]);
 
   useEffect(() => {
@@ -181,6 +197,10 @@ export function useAmbienceAudio(
   }, [volume, bedLevel, musicLevel, muted]);
 
   useEffect(() => {
+    playerRef.current?.setRepeat("music", musicRepeat);
+  }, [musicRepeat]);
+
+  useEffect(() => {
     playerRef.current?.setUnlocked(unlocked && enabled);
   }, [unlocked, enabled]);
 
@@ -188,6 +208,7 @@ export function useAmbienceAudio(
   const setVolume = useCallback((next: number) => writeAudioPref("ambienceVolume", Math.max(0, Math.min(1, next))), []);
   const setBedLevel = useCallback((next: number) => writeAudioPref("ambienceBedLevel", Math.max(0, Math.min(1, next))), []);
   const setMusicLevel = useCallback((next: number) => writeAudioPref("ambienceMusicLevel", Math.max(0, Math.min(1, next))), []);
+  const setMusicRepeat = useCallback((next: boolean) => writeAudioPref("ambienceMusicRepeat", next), []);
   const unlock = useCallback(() => {
     setUnlocked(true);
     // Retry during the gesture itself, even when an earlier gesture already
@@ -239,6 +260,7 @@ export function useAmbienceAudio(
       volume,
       bedLevel,
       musicLevel,
+      musicRepeat,
       unlocked,
       waiting,
       installed,
@@ -251,10 +273,11 @@ export function useAmbienceAudio(
       setVolume,
       setBedLevel,
       setMusicLevel,
+      setMusicRepeat,
       unlock,
       skip,
       setDucked,
     }),
-    [muted, volume, bedLevel, musicLevel, unlocked, waiting, installed, tracks, counts, refresh, ambience, playing, setMuted, setVolume, setBedLevel, setMusicLevel, unlock, skip, setDucked],
+    [muted, volume, bedLevel, musicLevel, musicRepeat, unlocked, waiting, installed, tracks, counts, refresh, ambience, playing, setMuted, setVolume, setBedLevel, setMusicLevel, setMusicRepeat, unlock, skip, setDucked],
   );
 }

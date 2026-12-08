@@ -9,6 +9,7 @@ import {
   createOrphanCloserFilter,
   repeatedClosing,
   repeatedSpeech,
+  repeatsEarlierNarration,
   repeatsNarration,
   speechVarietyNote,
   tableNarrationParts,
@@ -62,6 +63,33 @@ check("a round heading and a bulleted summary of the round go", () => {
     withoutCombatBookkeeping("**Round 1:**\n* **Masked Thug 1 attacks Bram.**\nThe thugs act on the surprised party's lost turn.", FIGHT, "english"),
     "The thugs act on the surprised party's lost turn.",
   );
+});
+
+// Audit 2026-12-06, C9: every bulleted line holding a combatant's name went,
+// and so did a French line of dialogue set off by a dash, the choices a GM
+// offered, and the bold line that asked a player what they do.
+check("a bulleted line goes only as the fight's bookkeeping: dialogue set off by a dash, the choices offered and a bold question stay", () => {
+  const names = ["Björn", "Mira", "Goblin 1", "Goblin Chief"];
+  const french = "Le chef gobelin recule d'un pas.\n- Tu vas payer pour ça, Björn ! hurle-t-il.\n- Mira, derrière toi ! crie le garde.\nIl lève sa hache.";
+  assert.equal(withoutCombatBookkeeping(french, names, "french"), french);
+  const spanish = "El jefe goblin retrocede.\n- ¡Pagarás por esto, Björn! -grita.\nLevanta el hacha.";
+  assert.equal(withoutCombatBookkeeping(spanish, names, "spanish"), spanish);
+  const choices = "The chief backs toward the brazier. You could:\n- rush the Goblin Chief before he reaches it\n- pull Mira clear of the oil\n- hold the stair";
+  assert.equal(withoutCombatBookkeeping(choices, names, "english"), choices);
+  const asked = "The chief's axe bites the doorframe an inch from your ear.\n\n**Björn, it's your turn. What do you do?**";
+  assert.equal(withoutCombatBookkeeping(asked, names, "english"), asked);
+  for (const kept of ["- Mira could flank Goblin 1 from the stair", '- Mira: "Behind you!"', "- **Björn**, what do you do?", "* Mirabelle (14) is nobody in this fight"]) {
+    const text = `The chief snarls.\n${kept}\nHe lifts his axe.`;
+    assert.equal(withoutCombatBookkeeping(text, names, "english"), text, kept);
+  }
+  // What the cut is for still goes: a combatant's name, then its numbers or a
+  // bold summary of what it did.
+  for (const line of ["* **Goblin 1 attacks Mira.**", "- Goblin 1: 7/7 HP", "* **Björn** (14)", "• Mira hits Goblin 1 for 5 damage.", "- Goblin Chief - HP 21, AC 15", "- **Mira:** 12 of 20 hit points"]) {
+    for (const language of ["english", "french"]) {
+      assert.equal(withoutCombatBookkeeping(`The chief snarls.\n${line}\nHe lifts his axe.`, names, language), "The chief snarls.\n\nHe lifts his axe.", line);
+    }
+  }
+  assert.equal(withoutCombatBookkeeping("**Björn's Turn**\nThe chief snarls.", names, "english"), "The chief snarls.", "a turn heading still goes");
 });
 
 check("a numbered list of anything but the fight's own names stays", () => {
@@ -126,6 +154,42 @@ check("a reply printed twice in one part keeps one copy, and short lines may rep
   assert.deepEqual(withoutRepeatedSentences([`${paragraph} "Run!" "Run!"\n\n${paragraph}`]), [`${paragraph} "Run!" "Run!"`]);
 });
 
+// Audit 2026-12-06, C13: the cut took the mark that opened a speech with the
+// sentence it cut, so the rest of the line was no speech to the page or the
+// voices, and it cut a song's refrain as a sentence said twice.
+check("a sentence said again inside a speech goes and the speech keeps its marks; a verse set in emphasis keeps its refrain", () => {
+  const first = 'Mira points at the map. "The bridge is out, so we go around the marsh."';
+  const cut = (second) => withoutRepeatedSentences([first, second])[1];
+  assert.equal(
+    cut('Pike spits. "Around? That is two days." Mira does not look up. "The bridge is out, so we go around the marsh. Pack light." Pike mutters, "Fine."'),
+    'Pike spits. "Around? That is two days." Mira does not look up. "Pack light." Pike mutters, "Fine."',
+    "the speech it opened",
+  );
+  assert.equal(cut('Mira does not look up. "Pack light. The bridge is out, so we go around the marsh." Pike mutters, "Fine."'), 'Mira does not look up. "Pack light." Pike mutters, "Fine."', "the speech it closed");
+  assert.equal(cut('Mira does not look up. "The bridge is out, so we go around the marsh." Pike mutters, "Fine."'), 'Mira does not look up. Pike mutters, "Fine."', "a whole speech goes with both marks");
+  assert.equal(
+    withoutRepeatedSentences(["“The bridge is out, so we go around the marsh,” says Mira.", "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods."])[1],
+    "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods.",
+    "a sentence the first part told with its tag is another sentence",
+  );
+  assert.equal(
+    withoutRepeatedSentences(["“The bridge is out, so we go around the marsh.”", "Mira does not look up. “Pack light. The bridge is out, so we go around the marsh.” Pike nods."])[1],
+    "Mira does not look up. “Pack light.” Pike nods.",
+  );
+  const song = [
+    "The bard strikes a chord and sings:",
+    "*Down the river the lanterns go, carried where the cold winds blow,*",
+    "*and none who follow them come home, however far they roam.*",
+    "",
+    "*My father went with the autumn rain, my brother when the spring came again,*",
+    "*Down the river the lanterns go, carried where the cold winds blow,*",
+    "*and none who follow them come home, however far they roam.*",
+  ].join("\n");
+  assert.deepEqual(withoutRepeatedSentences([song]), [song]);
+  const verse = "*Down the river the lanterns go, carried where the cold winds blow,\nand none who follow them come home, however far they roam.*";
+  assert.deepEqual(withoutRepeatedSentences([`${verse}\n\nThe room joins in.\n\n${verse}`]), [`${verse}\n\nThe room joins in.\n\n${verse}`], "a verse set in emphasis as one block");
+});
+
 check("a part left with nothing is dropped", () => {
   const line = "Mist curls over the ford, cold and grey in the morning light.";
   assert.deepEqual(withoutRepeatedSentences([line, line]), [line]);
@@ -141,6 +205,24 @@ check("a reply that is mostly the last turn's narration is a repeat; one shared 
   assert.equal(repeatsNarration(fresh, last), false, "one sentence carried over is not a repeat");
   assert.equal(repeatsNarration("The goblin staggers back against the rocks, snarling.", last), false, "one sentence is too little to judge");
   assert.equal(repeatsNarration(last, ""), false);
+});
+
+// Audit 2026-12-06, C7: a terse narrator's loop was never a repeat, since the
+// check counted only sentences of thirty characters and wanted two of them.
+check("a reply that is an earlier passage, or a whole paragraph of one, word for word is a repeat however short its sentences; a short call or a part of a paragraph is not", () => {
+  const terse = "You swing your sword. The goblin dodges. It hisses at you. What do you do?";
+  assert.equal(repeatsEarlierNarration(terse, [terse]), true);
+  assert.equal(repeatsNarration(terse, terse), true);
+  assert.equal(repeatsEarlierNarration(terse, ["The cave mouth yawns.", `[roll:0b7a52a2-6c0f-4a53-9d0e-6a8e3a7a1c11]\n\n${terse}`, "Bram lights a torch."]), true, "under the dice cards of its turn");
+  assert.equal(repeatsEarlierNarration(terse, [`The cave mouth yawns ahead of you.\n\n${terse}`]), true, "one paragraph of a longer passage");
+  assert.equal(repeatsEarlierNarration("Der Gang ist dunkel... und still. Wasser tropft... irgendwo. Was tut ihr?", ["Der Gang ist dunkel... und still. Wasser tropft... irgendwo. Was tut ihr?"]), true);
+  const one = "The corridor stretches ahead into darkness, damp and silent, and somewhere water drips onto stone.";
+  assert.equal(repeatsEarlierNarration(one, [one]), true, "one long sentence");
+  assert.equal(repeatsEarlierNarration(`${one} What do you do?`, [`${one} What do you do?`]), true);
+  assert.equal(repeatsEarlierNarration("What do you do?", ["What do you do?"]), false, "a closing question alone");
+  assert.equal(repeatsEarlierNarration('"Run! Run for the gate!"', ['"Run! Run for the gate!"']), false, "a call of a few words may be made again");
+  assert.equal(repeatsEarlierNarration("The goblin dodges. It hisses at you. What do you do?", [terse]), false, "part of a paragraph is a callback");
+  assert.equal(repeatsEarlierNarration("You swing your sword. The goblin ducks. It spits at you. What do you do?", [terse]), false, "told in other words");
 });
 
 // gpt-oss-20b, a live play of 2026-11-24: the label the transcript gives a
@@ -160,9 +242,28 @@ check("a player's line label at the head of a reply or a paragraph goes and the 
     assert.equal(withoutLineLabels(kept, party), kept);
   }
   assert.equal(withoutLineLabels("[Avery] You wait.", []), "[Avery] You wait.", "a table with nobody named cuts nothing");
+  // The label copied with another apostrophe or hyphen than the sheet's (audit 2026-12-06, C8).
+  assert.equal(withoutLineLabels("[O’Brien | attempt] I open the door.", ["O'Brien"]), "I open the door.");
+  assert.equal(withoutLineLabels("[Jean‑Luc] You wait.", ["Jean-Luc"]), "You wait.");
+  assert.equal(withoutLineLabels("[O’Briens] is nobody at this table.", ["O'Brien"]), "[O’Briens] is nobody at this table.");
   // The turn's tidy cuts it with the rest, in or out of a fight.
   assert.deepEqual(tableNarrationParts(["[Avery] You grip your shortsword.", "[Bram | turn]\n\nThe wind shifts."], [], "english", party), ["You grip your shortsword.", "The wind shifts."]);
   assert.deepEqual(tableNarrationParts(["[Avery] You grip your shortsword."], [], "english"), ["[Avery] You grip your shortsword."], "as before for a caller that names nobody");
+});
+
+// Audit 2026-12-06, C2: the label of table talk at the head of a move's reply.
+check("the table-talk label at the head of a turn's reply or of a paragraph goes and the words under it stay; a word that only starts like it stays", () => {
+  const story = "Bran backs up three steps, runs and leaps.";
+  assert.deepEqual(tableNarrationParts([`(ooc) Yes: a running jump clears ten feet.\n\n${story}`], [], "english"), [`Yes: a running jump clears ten feet.\n\n${story}`]);
+  assert.deepEqual(tableNarrationParts([`${story}\n\n(OOC) The gap is ten feet.`], [], "english"), [`${story}\n\nThe gap is ten feet.`]);
+  assert.deepEqual(tableNarrationParts([`OOC: The gap is ten feet.\n\n${story}`], [], "english"), [`The gap is ten feet.\n\n${story}`]);
+  assert.deepEqual(tableNarrationParts(["(ooc)", story], [], "english"), [story], "a part of nothing but the label is dropped");
+  for (const kept of ["Ooch, that's a long way down.", "The note reads (ooc) in the margin.", "Oocyte-pale, the moon rises."]) {
+    assert.deepEqual(tableNarrationParts([kept], [], "english"), [kept]);
+  }
+  // The transcript's past passages are not read through this cut: a real
+  // answer to @GM keeps its label in the prompt (prompt.ts dmText).
+  assert.equal(withoutLineLabels("(ooc) Yes, about ten feet.", ["Bran"]), "(ooc) Yes, about ten feet.");
 });
 
 check("a sentence naming a DM tool is the model thinking aloud and goes; tool names that are words stay", () => {
@@ -317,12 +418,84 @@ check("a reply that is an earlier passage with a word or two changed is a repeat
   assert.equal(repeatsNarration(other, book), false);
 });
 
+// Issue 1265: Qwen3.6-35B searched an inn for a counter-phrase. The table
+// watched a whole reply stream, then read only the inscription it found and
+// "The Mark of Ash.": the rest was paragraphs of two earlier passages, which
+// the repeat check, reading one passage at a time, never called a repeat.
+check("a reply that is mostly paste, from one passage or from several, is a repeat and is never cut down to its new line (issue 1265)", () => {
+  const study =
+    "They are old, older than the inn, older than the village. The script is High Elvish, a language of warding and binding, and its roots are familiar to you.\n\nYou recognize the syntax of the binding, but the specific invocation is foreign to you. The magic is tuned to something that rejects your very nature.\n\nWhat do you do?";
+  const ward =
+    "The ward hums, pushing back against the darkness inside you. You can feel the weight of it, the promise of safety for anyone else who crosses this threshold.\n\nYou stand in the rain, the scimitar heavy on your back, the bandages soaked through. The door waits, and the last of the Seven is somewhere in these ruins.";
+  const reply = [
+    "They are old, older than the inn, older than the village. The script is High Elvish, a language of warding and binding, and its roots are familiar to you.",
+    "The ward hums, pushing back against the darkness inside you. You can feel the weight of it, the promise of safety for anyone else who crosses this threshold.",
+    '*"By the Seal of the Seven, this place is hallowed."*',
+    "The Mark of Ash.",
+    "You stand in the rain, the scimitar heavy on your back, the bandages soaked through. The door waits, and the last of the Seven is somewhere in these ruins.",
+  ].join("\n\n");
+  assert.equal(repeatsNarration(reply, study), false, "against the study alone, the ward's paragraphs are new");
+  assert.equal(repeatsNarration(reply, ward), false, "against the ward alone, the study's paragraph is new");
+  assert.equal(repeatsEarlierNarration(reply, [ward, study]), true, "read together, as the cut reads them, it is all paste");
+  assert.deepEqual(withoutEarlierPassages([reply], [ward, study]), [reply], "the table reads what streamed, not two lines");
+  // From one passage too: four in five of the words pasted.
+  const onePassage = `${study.split("\n\n").slice(0, 2).join("\n\n")}\n\nThe Mark of Ash.`;
+  assert.equal(repeatsNarration(onePassage, study), true);
+  // A new paragraph of its own over the paste is not one: only the paste goes.
+  const told = `You run your fingers along the lintel and find a second line of runes, scorched and half hidden under the soot.\n\n${reply}`;
+  assert.equal(repeatsEarlierNarration(told, [ward, study]), false);
+  assert.deepEqual(withoutEarlierPassages([told], [ward, study]), [
+    'You run your fingers along the lintel and find a second line of runes, scorched and half hidden under the soot.\n\n*"By the Seal of the Seven, this place is hallowed."*\n\nThe Mark of Ash.',
+  ]);
+});
+
+// Audit 2026-12-06, C3: the table asked to hear a letter again, and read only
+// the line that introduced it. The letter is three in four of the reply's
+// words, under the share issue 1265's guard keeps a reply whole at.
+check("a letter, an inscription or a verse read out again stays in the reply: a paragraph that is one quotation or one block of emphasis is no paste", () => {
+  const letter =
+    '"To whoever finds this: the vault under the chapel opens only at the ninth bell. Bring the silver key and leave the iron one behind. Do not trust the sexton, for he sold us to the Ash Court."';
+  const rain = "Rain drums on the chapel roof while you read. The sexton shuffles past the door with his lantern and does not look in.";
+  const earlier = [`Tucked in the dead courier's glove is a folded letter, its seal already broken.\n\n${letter}\n\n${rain}`, "Bram pockets the letter. Outside, the ninth hour is still a long way off."];
+  const again = `Bram unfolds the letter and reads it aloud for the others.\n\n${letter}`;
+  assert.equal(repeatsEarlierNarration(again, earlier), false);
+  assert.deepEqual(withoutEarlierPassages([again], earlier), [again]);
+  for (const [open, close] of [["„", "“"], ["« ", " »"], ["»", "«"], ["“", "”"], ['*"', '"*'], ["*", "*"], ["_", "_"]]) {
+    const set = `${open}${letter.slice(1, -1)}${close}`;
+    const read = `Bram unfolds the letter and reads it aloud for the others.\n\n${set}`;
+    assert.deepEqual(withoutEarlierPassages([read], [earlier[0].replace(letter, set)]), [read], set.slice(0, 12));
+  }
+  const verse = "*Down the river the lanterns go, carried where the cold winds blow,*\n*and none who follow them come home, however far they roam.*";
+  const sung = `The bard takes up the refrain once more, and this time the whole room sings.\n\n${verse}`;
+  assert.deepEqual(withoutEarlierPassages([sung], [`The bard strikes a chord.\n\n${verse}`]), [sung]);
+  // The story's own paragraph pasted beside it still goes, as before.
+  assert.deepEqual(withoutEarlierPassages([`${again}\n\n${rain}`], earlier), [again]);
+  // A paragraph that only opens on a quotation is prose, and is cut as before.
+  const told = '"The vault under the chapel opens only at the ninth bell," the courier had written in a cramped hand. He had sealed it twice over with black wax and a thumbprint.';
+  assert.deepEqual(withoutEarlierPassages([`Bram reads the letter over once more by the light of the lantern.\n\n${told}`], [told]), ["Bram reads the letter over once more by the light of the lantern."]);
+});
+
 check("a closing question in German or French quotation marks is read as one, so the same closing line is noticed at those tables too", () => {
   assert.equal(closingQuestion("Der Wirt lehnt sich vor. „Was wollt ihr hier?“"), "„Was wollt ihr hier?“");
   assert.equal(closingQuestion("Le garde se penche. « Que voulez-vous ? »"), "« Que voulez-vous ? »");
   assert.equal(closingQuestion("Der Wirt lehnt sich vor. »Was wollt ihr hier?«"), "»Was wollt ihr hier?«");
   assert.equal(closingQuestion("Der Wirt nickt. „Gut.“"), null);
   assert.equal(repeatedClosing(["Die Tür knarrt. „Was tut Bran?“", "Der Wind heult. „Was tut Bran?“"]), "„Was tut Bran?“");
+});
+
+// Audit 2026-12-06, C10: a model that sets its closing question in bold ends
+// every reply on it, and the note that names the repeated line never fired.
+check("a closing question set in emphasis, or with a mark or a rule after it, is read as the question it is", () => {
+  for (const close of ["**What do you do?**", "*What do you do?*", "_What do you do?_", "> What do you do?", "What do you do? 🎲", "What do you do?\n\n---", "***What do you do?***"]) {
+    assert.equal(closingQuestion(`The door creaks open.\n\n${close}`), "What do you do?", close);
+    assert.equal(repeatedClosing([`The door creaks open.\n\n${close}`, `Rain hammers the roof.\n\n${close}`]), "What do you do?", close);
+  }
+  assert.equal(closingQuestion("Die Tür knarrt.\n\n**Was tut ihr?**"), "Was tut ihr?");
+  assert.equal(closingQuestion("La puerta cruje.\n\n*¿Qué hacéis?*"), "¿Qué hacéis?");
+  assert.equal(closingQuestion("Der Wirt lehnt sich vor. *„Was wollt ihr hier?“*"), "„Was wollt ihr hier?“");
+  assert.equal(repeatedClosing(["The door creaks open. What do you do?", "Rain hammers the roof.\n\n**What do you do?**"]), "What do you do?", "plain in one reply and bold in the next");
+  assert.equal(closingQuestion("The door creaks open.\n\n**It stands ajar.**"), null);
+  assert.equal(closingQuestion("What do you do? The torch gutters. 🎲"), null);
 });
 
 // Issue 1190: one NPC, then a second, came back to the same warning.
@@ -333,6 +506,11 @@ check("a line said aloud again in the newest passages is found, nearly word for 
   assert.equal(repeatedSpeech([first, "Der Jäger zeigt auf den Boden. „Seht ihr die Spuren dort? Jemand war vor uns hier.“"]), null);
   assert.equal(repeatedSpeech(['"Run!" the guard shouts.', '"Run!" she shouts again.']), null, "a short call may be said again");
   assert.equal(repeatedSpeech([second]), null, "said once");
+  // Closed with the keyboard's straight quote, as a model often writes it (audit 2026-12-06, C5).
+  assert.equal(
+    repeatedSpeech(['Der Priester flüstert: „Die alten Götter warnen mich vor diesem Ort."', 'Die Wache nickt. „Die alten Götter warnen mich vor diesem Ort."']),
+    "Die alten Götter warnen mich vor diesem Ort.",
+  );
   assert.equal(repeatedSpeech([first, "The wind howls.", "Nothing moves.", second]), null, "only the newest passages count");
   assert.match(speechVarietyNote("Hier liegt eine Falle."), /^\[Variety\] "Hier liegt eine Falle\." has now been said more than once/);
 });

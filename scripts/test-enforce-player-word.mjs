@@ -181,6 +181,44 @@ await test("Another player's line is not this player's word.", async () => {
   assert.equal(out.error, REFUSAL("Kara"));
 });
 
+// Audit 2026-12-06 (B10): a question that named an action declared the turn,
+// so the model's call for it ran: the token walked, the bonus action was
+// spent, the turn ended.
+const ASKED = (name) =>
+  `${name} has not acted: their player only asked a question this turn. Answer it, then wait for them to say what ${name} does. Nothing was spent. Don't narrate an attempt; wait for them to say what ${name} does, or narrate the moment and stop.`;
+
+for (const [line, tool, args] of [
+  ["Should I attack the goblin or go for the wolf?", "pc_attack", (enemy) => ({ characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword", approach: true })],
+  ["What happens if I attack the goblin, does the wolf get a free hit on me?", "pc_attack", (enemy) => ({ characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword" })],
+  ["Does Second Wind use my bonus action?", "use_resource", () => ({ characterId: kara.id, resource: "Second Wind" })],
+  ["How much would Second Wind heal?", "use_resource", () => ({ characterId: kara.id, resource: "Second Wind" })],
+  ["Do I still have my move this turn?", "end_turn", () => ({ characterId: kara.id })],
+  ["Would I hit him more easily if I shove him first?", "take_action", (enemy) => ({ characterId: kara.id, action: "shove", targetEnemyId: enemy.id })],
+]) {
+  await test(`A question that only weighs an action declares no turn: ${tool} is refused after "${line}", spending nothing, and the turn stays Kara's.`, async () => {
+    const enemy = await stage(kara);
+    world.patch(kara.id, { currentHp: 20 });
+    world.say("player", line, kara);
+    assert.equal(characterAwaitingPlayer(world.campaignId)?.id, kara.id, "GAME STATE waits on Kara's player");
+    const before = spendable();
+    const out = await ai.invoke(tool, args(enemy));
+    assert.equal(out.ok, false, `${tool} ran on a question`);
+    assert.equal(out.error, ASKED("Kara"));
+    assert.equal(spendable(), before, "something was spent");
+    assert.equal(kit.current().characterId, kara.id);
+    world.patch(kara.id, { currentHp: 60 });
+  });
+}
+
+await test("A question that asks leave for the action still declares it: \"Can I attack the goblin?\" lets the attack through.", async () => {
+  const enemy = await stage(kara);
+  world.say("player", "Can I attack the goblin?", kara);
+  world.dice(15, 4);
+  const out = await ai.invoke("pc_attack", { characterId: kara.id, targetEnemyId: enemy.id, weapon: "Longsword" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+});
+
 // ---- words that only turn an action down ----
 
 // The 0.34.1 play-test (issue 761): after an attack, "I won't attack again"
@@ -222,12 +260,13 @@ await test("An end in her own words still ends it: \"I won't attack again, that'
   assert.equal(kit.current().characterId, brom.id);
 });
 
-await test("A move after the declined attack is still her word: \"I won't attack again, I step back.\" lets end_turn through as before.", async () => {
+await test("A move after the declined attack is still her word, but does not end her turn.", async () => {
   await stage(kara);
   world.say("player", "I won't attack again, I step back.", kara);
   assert.equal(characterAwaitingPlayer(world.campaignId), null);
   const ended = await ai.invoke("end_turn", { characterId: kara.id });
-  assert.equal(ended.ok, true, ended.error);
+  assert.equal(ended.ok, false, "movement did not give consent to end the turn");
+  assert.equal(kit.current().characterId, kara.id);
 });
 
 // Issue 1108: a taunt answered in character ('"He won't get the chance."',
@@ -476,5 +515,54 @@ await test("A turn parked for the player's own dice resumes on the input it park
   setMemberRealDice(world.campaignId, brom.userId, false);
 });
 
+await test("A German, French or Spanish end in the player's own words ends the combat turn, while a question, negation or condition does not", async () => {
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  try {
+    for (const [language, words, shouldEnd] of [
+      ["german", "Ich beende meinen Zug noch nicht.", false],
+      ["german", "Beende ich meinen Zug?", false],
+      ["german", "Wenn ich treffe, beende ich meinen Zug.", false],
+      ["german", "Ich beende meinen Zug.", true],
+      ["german", "Mein Zug ist vorbei.", true],
+      ["german", "Dann beende ich meinen Zug.", true],
+      ["french", "Je ne termine pas encore mon tour.", false],
+      ["french", "Je termine mon tour.", true],
+      ["spanish", "¿Termino mi turno?", false],
+      ["spanish", "Termino mi turno.", true],
+    ]) {
+      updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: language });
+      await stage(kara);
+      world.say("player", words, kara);
+      // The reader misses every end: the words alone decide.
+      model.script([reply({ text: '{"acts":false,"holds":false,"declines":false,"ends":false}' })]);
+      const ended = await ai.invoke("end_turn", { characterId: kara.id });
+      assert.equal(ended.ok, shouldEnd, words + ": " + ended.error);
+      assert.equal(kit.current().characterId, shouldEnd ? brom.id : kara.id);
+    }
+  } finally {
+    updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
+
+// Words the plain phrasings do not hold are the reader's, at every table
+// that does not play in English: its reading's end lets the AI's end_turn
+// through, and without one the turn stays with the player.
+await test("A French end the phrasings miss ends the turn on the reader's reading alone", async () => {
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "french" });
+  try {
+    // Two lines: the reading is kept per set of words (player-word-read.ts).
+    for (const [words, reading, shouldEnd] of [["Bon, à toi, le gobelin.", false, false], ["Bon, à toi maintenant, le gobelin.", true, true]]) {
+      await stage(kara);
+      world.say("player", words, kara);
+      model.script([reply({ text: JSON.stringify({ acts: reading, holds: false, declines: false, ends: reading }) })]);
+      const ended = await ai.invoke("end_turn", { characterId: kara.id });
+      assert.equal(ended.ok, shouldEnd, `reading ${reading}: ${ended.error}`);
+      assert.equal(kit.current().characterId, shouldEnd ? brom.id : kara.id);
+    }
+  } finally {
+    updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
 model.close();
 finish();

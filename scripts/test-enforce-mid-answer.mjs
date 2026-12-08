@@ -119,7 +119,7 @@ await test("In a fight, the reply under way does not end the turn of a player wh
 
 // The fight as the two tests below find it: Avery's turn, Kara next, one
 // sturdy goblin last, and Avery's attack on its way to a model that is slow.
-async function attackUnderWay(entries, claims = []) {
+async function attackUnderWay(entries, claims = [], playerLine = "I attack the goblin with my Longsword.") {
   await kit.endFight();
   await kit.fight(1, { heroFaces: { [avery.id]: 20, [kara.id]: 15 } });
   const [goblin] = world.enemies();
@@ -132,7 +132,7 @@ async function attackUnderWay(entries, claims = []) {
   const slow = held(reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }));
   model.claims(claims);
   model.script([slow.entry, ...entries]);
-  send(avery, "I attack the goblin with my Longsword.");
+  send(avery, playerLine);
   for (let waited = 0; waited < 400 && model.served() < 1; waited += 1) {
     await new Promise((resolve) => setTimeout(resolve, 5));
   }
@@ -154,7 +154,7 @@ await test("Nor does its narration, handing the turn on, end that turn", async (
 });
 
 await test("A word said in character while the GM answers keeps no turn open", async () => {
-  const slow = await attackUnderWay([reply({ calls: [call("end_turn", { characterId: avery.id })] }), reply({ text: "Avery's longsword bites, and Avery falls back a step." })]);
+  const slow = await attackUnderWay([reply({ calls: [call("end_turn", { characterId: avery.id })] }), reply({ text: "Avery's longsword bites, and Avery falls back a step." })], [], "I attack the goblin with my Longsword. I end my turn.");
   send(avery, '"Have at you!"');
   slow.release();
   await settleQueue(world.campaignId);
