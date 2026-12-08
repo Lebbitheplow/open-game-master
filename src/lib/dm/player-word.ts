@@ -28,7 +28,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, germanTurnDecision, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 
@@ -392,6 +392,8 @@ export function characterCallUnasked(
   if (typeof ref !== "string" || !sheet || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
     return null;
   }
+  if (ending && getCampaignById(campaignId)?.gameSettings.tableLanguage === "german"
+      && germanTurnDecision(wordsThisTurn(campaignId, sheet.id)) === true) return null;
   const word = playerWord(campaignId, sheet.id);
   if (ending && word.why === "held") {
     return null;

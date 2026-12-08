@@ -646,7 +646,7 @@ export function unaskedRefusal(name: string, word: Pick<PlayerWord, "why">): str
     case "before_fight":
       return `${name} has not acted: their player spoke before this fight began and named nothing ${name} does in it. ${tail}`;
     case "held":
-      return `${name} has not acted: their player said ${name} stays where they are and named nothing else. Nothing was spent. If that is all ${name} does, end_turn ends the turn; otherwise wait for them to say what ${name} does.`;
+      return `${name} has not acted: their player said ${name} stays where they are and named nothing else. Nothing was spent. Ask what ${name} does next or whether they want to end their turn. Keep it open until the player ends it.`;
     case "declined":
       return `${name}'s player only said what ${name} will not do; they did not end the turn. Nothing was spent and the turn stays open. Ask them whether ${name} moves, uses a bonus action, or ends the turn, and wait for their answer.`;
     case "spoke":
@@ -659,4 +659,21 @@ export function unaskedRefusal(name: string, word: Pick<PlayerWord, "why">): str
 // The refusal of a walk the words held still.
 export function heldRefusal(name: string, quote: string | null, tail = " Nothing was spent."): string {
   return `${name}'s player said ${name} stays where they are${quote ? ` ("${quote}")` : ""}, so the server will not walk them.${tail} Resolve only what they asked from where they stand, or ask them.`;
+}
+
+// A clear German decision is owned by the player, not the narrator's
+// reading. Questions, conditions and negatives must not advance the turn.
+export function germanTurnDecision(text: string): boolean | null {
+  for (const raw of text.match(/[^.!?\n]+(?:[.!?]+|$)/gu)?.reverse() ?? []) {
+    const line = raw.trim();
+    const clean = line.replace(/[.!?]+$/u, "").trim();
+    if (/^ich\s+beende\s+(?:jetzt\s+)?(?:meinen|den)\s+zug$/iu.test(clean)
+      || /^mein\s+zug\s+ist\s+(?:jetzt\s+)?(?:vorbei|beendet)$/iu.test(clean)) {
+      return !line.includes("?");
+    }
+    if (/\b(?:zug\b[^.!?]{0,40}\b(?:beend|vorbei)|(?:beend\p{L}*|(?:vorbei|fertig))\b[^.!?]{0,55}\b(?:meinen|meinem|mein|den|dem)\s+zug\b)/iu.test(line)) {
+      return false;
+    }
+  }
+  return null;
 }

@@ -10,7 +10,7 @@
 //   - a hold keeps the character where they stand: pc_attack's approach,
 //     move_token and a Dash toward someone all refuse to walk them, and
 //     nothing is spent or moved;
-//   - a hold with nothing else declares no action, but the turn may end;
+//   - a hold with nothing else declares no action or permission to end the turn;
 //   - a line that only asks a question declares nothing.
 // What stays: an attack named before the fight, a charge declared in it, and
 // the console's free hand. At a table in another language the words are read
@@ -116,17 +116,21 @@ await test("A hold in the fight with an attack: no walk by approach, move_token 
   assert.equal(near.ok, true, near.error);
 });
 
-await test("A hold and nothing else: no action is taken for her, but her turn may end.", async () => {
+await test("A hold and nothing else: no action is taken for her, and her turn stays open.", async () => {
   const goblin = await fightOn({ x: 5, y: 6 });
   world.say("dm", "The goblin snarls beside you. Kara?");
   world.say("player", "I hold still.", kara);
   const before = state();
   const swing = await ai.invoke("pc_attack", { characterId: kara.id, targetEnemyId: goblin.id, weapon: "Longsword" });
   assert.equal(swing.ok, false);
-  assert.match(swing.error, /^Kara has not acted: their player said Kara stays where they are and named nothing else\. Nothing was spent\. If that is all Kara does, end_turn ends the turn/);
+  assert.match(swing.error, /^Kara has not acted: their player said Kara stays where they are and named nothing else\. Nothing was spent\. Ask what Kara does next or whether they want to end their turn/);
   assert.equal(state(), before);
   const ended = await ai.invoke("end_turn", { characterId: kara.id });
-  assert.equal(ended.ok, true, ended.error);
+  assert.equal(ended.ok, false, "holding position is not consent to end the turn");
+  assert.equal(kit.current().characterId, kara.id);
+  world.say("player", "I end my turn.", kara);
+  const approved = await ai.invoke("end_turn", { characterId: kara.id });
+  assert.equal(approved.ok, true, approved.error);
   assert.notEqual(kit.current().characterId, kara.id);
 });
 

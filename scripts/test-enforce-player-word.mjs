@@ -260,12 +260,13 @@ await test("An end in her own words still ends it: \"I won't attack again, that'
   assert.equal(kit.current().characterId, brom.id);
 });
 
-await test("A move after the declined attack is still her word: \"I won't attack again, I step back.\" lets end_turn through as before.", async () => {
+await test("A move after the declined attack is still her word, but does not end her turn.", async () => {
   await stage(kara);
   world.say("player", "I won't attack again, I step back.", kara);
   assert.equal(characterAwaitingPlayer(world.campaignId), null);
   const ended = await ai.invoke("end_turn", { characterId: kara.id });
-  assert.equal(ended.ok, true, ended.error);
+  assert.equal(ended.ok, false, "movement did not give consent to end the turn");
+  assert.equal(kit.current().characterId, kara.id);
 });
 
 // Issue 1108: a taunt answered in character ('"He won't get the chance."',
@@ -514,5 +515,27 @@ await test("A turn parked for the player's own dice resumes on the input it park
   setMemberRealDice(world.campaignId, brom.userId, false);
 });
 
+await test("German explicit consent ends the combat turn, while a question or negation does not", async () => {
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
+  try {
+    for (const [words, shouldEnd] of [
+      ["Ich beende meinen Zug noch nicht.", false],
+      ["Beende ich meinen Zug?", false],
+      ["Wenn ich treffe, beende ich meinen Zug.", false],
+      ["Ich beende meinen Zug.", true],
+      ["Mein Zug ist vorbei.", true],
+    ]) {
+      await stage(kara);
+      world.say("player", words, kara);
+      model.script([reply({ text: '{"acts":false,"holds":false,"declines":false}' })]);
+      const ended = await ai.invoke("end_turn", { characterId: kara.id });
+      assert.equal(ended.ok, shouldEnd, words + ": " + ended.error);
+      assert.equal(kit.current().characterId, shouldEnd ? brom.id : kara.id);
+    }
+  } finally {
+    updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
 model.close();
 finish();

@@ -16,8 +16,7 @@ import {
 } from "@/lib/dm/engine-boundary";
 import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
-import { askedThisTurn, guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
-import { turnStillOwes } from "@/lib/dm/turn-budget";
+import { guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
@@ -68,7 +67,7 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; handedOn: string | null; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
@@ -104,39 +103,17 @@ async function readNarration(
   const waitingName = waiting ? (sheets.find((sheet) => sheet.id === waiting)?.name ?? "") : "";
   const english = campaign.gameSettings.tableLanguage === "english";
   const claims = [...known, ...read].filter((claim) => !(claim.kind === "turn_over" && english && englishOwnTurn(claim.quote, waitingName)));
-  // A turn this DM turn asked its player about stays theirs, whatever the
-  // narration reads as (claims.ts askedThisTurn).
-  const handedOn = waiting && claims.some((claim) => claim.kind === "turn_over") ? waiting : null;
-  const answerAwaited = handedOn !== null && askedThisTurn(campaign, turn.conversation, sheets, handedOn);
-  if (answerAwaited) {
-    console.warn(`[dm-turn] turn ${turn.id}: the narration reads as handing the turn on, but the turn asked its player for an answer; the turn stays theirs.`);
-  }
-  // A turn whose Attack action is under way, with Extra Attack's swings (or
-  // paid Flurry strikes) still to make, is not over because the prose says
-  // so: a level 5 fighter's one swing was narrated as their whole turn and
-  // the second attack was lost (issue 761's kin). Nor is one whose Attack
-  // action earned a bonus swing nothing has spent: a two-weapon fighter's
-  // scimitar swing was told as the whole turn, the enemies went, and the
-  // shortsword's attack was lost (issue 966). Their player ends it, or their
-  // own words do (turn.ts readTurnEndInWords).
-  const owed = handedOn !== null && !answerAwaited ? turnStillOwes(campaign.id, handedOn) : { swings: 0, bonusSwing: null };
-  if (owed.swings > 0) {
-    console.warn(`[dm-turn] turn ${turn.id}: the narration reads as handing the turn on with ${owed.swings} paid attack(s) still to make; the turn stays theirs.`);
-  } else if (owed.bonusSwing) {
-    console.warn(`[dm-turn] turn ${turn.id}: the narration reads as handing the turn on with ${owed.bonusSwing} still open; the turn stays theirs.`);
-  }
-  const keptTurn = handedOn !== null && (answerAwaited || owed.swings > 0 || owed.bonusSwing !== null);
+  // turnOverFor only names a player-controlled turn: an AI handoff is not
+  // a decision for that player, even when their last attack has resolved.
+  // The actual end-turn tools/control and the player's own words are handled
+  // by the engine; narration is only checked and corrected here.
   return {
     contradictions: ruleClaims(
       claims.filter((claim) => kinds.includes(claim.kind) && claim.kind !== "deed"),
       outcomes,
     ),
     lines: claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
-    handedOn: keptTurn ? null : handedOn,
-    // What told the table a turn was over that stays open: cut from the
-    // story (cutHandOff), or the player reads their turn ended while the
-    // board still waits on them.
-    keptQuotes: keptTurn ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
+    keptQuotes: waiting ? claims.flatMap((claim) => (claim.kind === "turn_over" ? [claim.quote] : [])) : [],
     // A deed is no contradiction: the turn notes the ones nothing recorded
     // (src/lib/dm/deed-claims.ts).
     deeds: claims.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])),
@@ -146,19 +123,13 @@ async function readNarration(
   };
 }
 
-// The sentences that told a kept turn over, cut from the story while enough
-// of it is left to read (as cutContradictions keeps it): "Your turn ends.
-// Fanatic 1 acts next." over a turn the board still gives the player.
+// A false handoff must not be persisted even when it was all the model
+// wrote. Finalization still shows the real rolls/results when prose is empty.
 function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
   if (!quotes.length) {
     return;
   }
-  const before = turn.narrationParts.join("\n\n").trim();
   const parts = turn.narrationParts.map((part) => withoutSentences(part, quotes).trim()).filter(Boolean);
-  const after = parts.join("\n\n");
-  if (after === before || after.length < Math.min(120, Math.floor(before.length / 3))) {
-    return;
-  }
   turn.narrationParts.length = 0;
   turn.narrationParts.push(...parts);
 }
@@ -168,13 +139,12 @@ function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
 // refused it with the rules' reason.
 export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: string };
 
-// What the guard leaves the turn: who speaks the narration's lines, and the
-// player's character whose turn the narration that stands hands on.
-// And the deeds it shows a party character commit (issue 503), which the
+// What the guard leaves the turn: who speaks the narration's lines, and
+// the deeds it shows a party character commit (issue 503), which the
 // turn holds against the relationship_beat calls it made. And what the
 // guard itself did, for the turn's narrator quality row (issue #460,
 // src/lib/narrator-quality.ts GuardOutcome), rather than only a log line.
-export type GuardedNarration = { spoken: SpokenLine[]; handedOn: string | null; deeds: DeedClaim[]; bonds?: BondClaim[]; guard: GuardReport };
+export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; guard: GuardReport };
 
 // The contradiction kinds found, and a line crossed, by name only.
 function kindsOf(contradictions: readonly Contradiction[], crossed: readonly string[]): GuardKind[] {
@@ -232,20 +202,20 @@ export async function enforceEngineBoundary(
   ritual?: RitualReadingHint,
 ): Promise<GuardedNarration> {
   if (!turn.narrationParts.join("\n\n").trim()) {
-    return { spoken: [], handedOn: null, deeds: [], guard: { outcome: "none", kinds: [] } };
+    return { spoken: [], deeds: [], guard: { outcome: "none", kinds: [] } };
   }
   // A line crossed is refused the same way a hit written on a miss is
   // (docs/vtt-parity-implementation-plan.md 9.1), whether or not the
   // outcome check is on: safety is not a setting.
   const lines = campaign.gameSettings.safety?.lines ?? [];
   const read = await readNarration(campaign, turn, sheets, turn.narrationParts, partReads, ritual);
-  const { lines: spoken, handedOn, deeds, bonds, unread } = read;
+  const { lines: spoken, deeds, bonds, unread } = read;
   cutHandOff(turn, read.keptQuotes);
   // What the table will read, and what a rewrite is asked to mend.
   const narration = turn.narrationParts.join("\n\n").trim();
   const crossed = lineViolations(narration, lines, campaign.gameSettings.tableLanguage);
   const found = kindsOf([...read.contradictions, ...(campaign.gameSettings.narrationGuard ? returned.map(() => ({ kind: "card" as const, detail: "", clause: "" })) : [])], crossed);
-  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, handedOn, deeds, bonds, guard: { outcome, kinds: found } });
+  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, deeds, bonds, guard: { outcome, kinds: found } });
   // A spell the prose cast with nothing behind it, which its player asked
   // for, is cast now rather than written out of the story (issue 570). The
   // rewrite then tells a rolled result as the dice fell; a cast that rolled
@@ -328,7 +298,7 @@ export async function enforceEngineBoundary(
   // A rewrite is only an improvement if it actually removes contradictions. A
   // model that swapped one wrong claim for another keeps its original text,
   // which at least the table already saw streaming.
-  const { contradictions: remaining, lines: respoken, handedOn: rehanded, keptQuotes: rekept } = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const { contradictions: remaining, lines: respoken, keptQuotes: rekept } = await readNarration(campaign, turn, sheets, [corrected], new Map());
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
   if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
     console.warn(
@@ -350,9 +320,9 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
-    return { spoken: respoken, handedOn: rehanded, deeds, guard: { outcome: "rewritten", kinds: found } };
+    return { spoken: respoken, deeds, guard: { outcome: "rewritten", kinds: found } };
   }
   turn.narrationParts.push(corrected);
   cutHandOff(turn, rekept);
-  return { spoken: respoken, handedOn: rehanded, deeds, guard: { outcome: "rewritten", kinds: found } };
+  return { spoken: respoken, deeds, guard: { outcome: "rewritten", kinds: found } };
 }
