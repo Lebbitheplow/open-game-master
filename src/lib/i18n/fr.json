@@ -10735,6 +10735,7 @@
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Arceau d’acier, pneus crantés et chaînes : la route du désert le jour, les feux du convoi la nuit.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Noyer sombre, laiton poli et feutre vert à la lueur du gaz.",
     "Lightning bottled in glass, between coils of copper wire.": "La foudre mise en bouteille, entre des bobines de fil de cuivre.",
+    "Black lacquer and nickel, light through the blinds, and one red rose.": "Laque noire et nickel, la lumière à travers les stores, et une seule rose rouge.",
     "Rolls {expression}": "Jet de {expression}",
     "{duration} passes:": "{duration} s’écoule :",
     "{duration} passes.": "{duration} s’écoule.",
@@ -11840,6 +11841,9 @@
     },
     "Galvanic": {
       "appearance.theme.galvanic": "Galvanique"
+    },
+    "Noir": {
+      "appearance.theme.noir": "Film noir"
     },
     "Light": {
       "appearance.brightness.light": "Clair"
