@@ -515,22 +515,49 @@ await test("A turn parked for the player's own dice resumes on the input it park
   setMemberRealDice(world.campaignId, brom.userId, false);
 });
 
-await test("German explicit consent ends the combat turn, while a question or negation does not", async () => {
+await test("A German, French or Spanish end in the player's own words ends the combat turn, while a question, negation or condition does not", async () => {
   const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
-  updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
   try {
-    for (const [words, shouldEnd] of [
-      ["Ich beende meinen Zug noch nicht.", false],
-      ["Beende ich meinen Zug?", false],
-      ["Wenn ich treffe, beende ich meinen Zug.", false],
-      ["Ich beende meinen Zug.", true],
-      ["Mein Zug ist vorbei.", true],
+    for (const [language, words, shouldEnd] of [
+      ["german", "Ich beende meinen Zug noch nicht.", false],
+      ["german", "Beende ich meinen Zug?", false],
+      ["german", "Wenn ich treffe, beende ich meinen Zug.", false],
+      ["german", "Ich beende meinen Zug.", true],
+      ["german", "Mein Zug ist vorbei.", true],
+      ["german", "Dann beende ich meinen Zug.", true],
+      ["french", "Je ne termine pas encore mon tour.", false],
+      ["french", "Je termine mon tour.", true],
+      ["spanish", "¿Termino mi turno?", false],
+      ["spanish", "Termino mi turno.", true],
     ]) {
+      updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: language });
       await stage(kara);
       world.say("player", words, kara);
-      model.script([reply({ text: '{"acts":false,"holds":false,"declines":false}' })]);
+      // The reader misses every end: the words alone decide.
+      model.script([reply({ text: '{"acts":false,"holds":false,"declines":false,"ends":false}' })]);
       const ended = await ai.invoke("end_turn", { characterId: kara.id });
       assert.equal(ended.ok, shouldEnd, words + ": " + ended.error);
+      assert.equal(kit.current().characterId, shouldEnd ? brom.id : kara.id);
+    }
+  } finally {
+    updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+});
+
+// Words the plain phrasings do not hold are the reader's, at every table
+// that does not play in English: its reading's end lets the AI's end_turn
+// through, and without one the turn stays with the player.
+await test("A French end the phrasings miss ends the turn on the reader's reading alone", async () => {
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "french" });
+  try {
+    // Two lines: the reading is kept per set of words (player-word-read.ts).
+    for (const [words, reading, shouldEnd] of [["Bon, à toi, le gobelin.", false, false], ["Bon, à toi maintenant, le gobelin.", true, true]]) {
+      await stage(kara);
+      world.say("player", words, kara);
+      model.script([reply({ text: JSON.stringify({ acts: reading, holds: false, declines: false, ends: reading }) })]);
+      const ended = await ai.invoke("end_turn", { characterId: kara.id });
+      assert.equal(ended.ok, shouldEnd, `reading ${reading}: ${ended.error}`);
       assert.equal(kit.current().characterId, shouldEnd ? brom.id : kara.id);
     }
   } finally {

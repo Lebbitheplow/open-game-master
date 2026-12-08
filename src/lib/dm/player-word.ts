@@ -28,9 +28,12 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, germanTurnDecision, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
+import { englishEndsTurn } from "@/lib/dm/claims-logic";
+import { turnEndInWords } from "@/lib/dm/turn-end-words-logic";
+import { words as wordsOf } from "@/lib/language/text-logic";
 
 // The character's own words since the DM last spoke, table talk and
 // reactions aside. A reaction card answers a hit in somebody else's turn
@@ -322,6 +325,33 @@ export function wordsThisTurn(campaignId: string, characterId: string): string {
     .join("\n\n");
 }
 
+// Whether the character's player ended their turn in their own words since
+// the GM last spoke: the one thing besides their End turn button that ends
+// the turn of a character a player plays (PR 1292: the narration's "It is
+// now Bram's turn" and the AI's own end_turn no longer do). English is read
+// here outright; German, French and Spanish by their plain phrasings, and
+// anything those leave open by the reader's kept reading of the same words
+// (prepareWordFor reads them before the call), as at every other table.
+export function playerEndsTurnInWords(campaign: Campaign, sheet: Pick<CharacterSheet, "id" | "name">): boolean {
+  const language = campaign.gameSettings.tableLanguage ?? "english";
+  const said = wordsThisTurn(campaign.id, sheet.id);
+  if (!said.trim()) {
+    return false;
+  }
+  if (language === "english") {
+    return englishEndsTurn(said, [sheet.name, wordsOf(sheet.name)[0] ?? ""]);
+  }
+  const decided = turnEndInWords(said, language);
+  if (decided !== null) {
+    return decided;
+  }
+  const text = ownWordsSinceDm(campaign.id, sheet.id)
+    .filter((line) => !line.intent?.card)
+    .map((line) => line.content)
+    .join("\n\n");
+  return Boolean(text.trim() && keptWordReading(campaign, text)?.ends);
+}
+
 // The character whose own turn waits on their player: a player's character
 // (not a companion) who could act, and whose player has not spoken since the
 // DM last did. GAME STATE says so (src/lib/dm/turn.ts buildEncounterState),
@@ -392,8 +422,10 @@ export function characterCallUnasked(
   if (typeof ref !== "string" || !sheet || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
     return null;
   }
-  if (ending && getCampaignById(campaignId)?.gameSettings.tableLanguage === "german"
-      && germanTurnDecision(wordsThisTurn(campaignId, sheet.id)) === true) return null;
+  const campaign = getCampaignById(campaignId);
+  if (ending && campaign && playerEndsTurnInWords(campaign, sheet)) {
+    return null;
+  }
   const word = playerWord(campaignId, sheet.id);
   if (ending && word.why === "held") {
     return null;

@@ -1,4 +1,3 @@
-import { germanTurnDecision } from "@/lib/dm/player-word-logic";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
@@ -25,7 +24,8 @@ import {
   type ResolvedOutcomes,
 } from "@/lib/dm/engine-boundary";
 import { hasQuotedLine, type Speaker } from "@/lib/dm/speech";
-import { soundsLikeCombatResult, textKey } from "@/lib/language/text-logic";
+import { soundsLikeCombatResult, textKey, words } from "@/lib/language/text-logic";
+import { turnEndInWords } from "@/lib/dm/turn-end-words-logic";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { bondRefs, exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import {
@@ -226,12 +226,15 @@ export async function readTurnEndInWords(
     return false;
   }
   const english = campaign.gameSettings.tableLanguage === "english";
-  if (campaign.gameSettings.tableLanguage === "german") {
-    const decision = germanTurnDecision(text);
-    if (decision !== null) return decision;
+  // German, French and Spanish by their plain phrasings (turn-end-words-logic.ts),
+  // the reader for anything they leave open.
+  const decided = english ? null : turnEndInWords(text, campaign.gameSettings.tableLanguage);
+  if (decided !== null) {
+    return decided;
   }
+  const walker = sheets.find((sheet) => sheet.id === characterId);
   if (english) {
-    if (englishEndsTurn(text)) {
+    if (englishEndsTurn(text, walker ? [walker.name, words(walker.name)[0] ?? ""] : [])) {
       return true;
     }
     if (englishKeepsTurn(text)) {

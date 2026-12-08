@@ -225,10 +225,11 @@ for (const text of [
   const read = word([line(text)]);
   assert.deepEqual([read.declares, read.why], [false, "asked"], text);
 }
-// A pure hold in the fight declares nothing but may end the turn.
+// A pure hold in the fight declares nothing, and ends nothing either: the
+// player still owns the turn (PR 1292), so the AI asks rather than ends it.
 const still = word([line("I hold still.")]);
 assert.deepEqual([still.declares, still.holds, still.why], [false, true, "held"]);
-assert.match(unaskedRefusal("Kara", still), /end_turn ends the turn/);
+assert.match(unaskedRefusal("Kara", still), /Ask what Kara does next or whether they want to end their turn\. Keep it open until the player ends it\./);
 // A hold with an action declares the action and still holds.
 const ground = word([line("I hold my ground and swing at anything that comes close.")]);
 assert.deepEqual([ground.declares, ground.holds], [true, true]);
@@ -371,5 +372,56 @@ assert.deepEqual(parseWordReading('Sure: {"acts": true, "holds": false} done'), 
 assert.deepEqual(parseWordReading('{"acts":false,"holds":false,"declines":true,"ends":true}'), { acts: false, holds: false, declines: true, ends: true });
 assert.equal(parseWordReading('{"acts":"yes"}'), null);
 assert.equal(parseWordReading("no json"), null);
+
+// A player's own words that end the turn, the only thing besides End turn
+// that ends a turn a player plays (PR 1292): German, French and Spanish
+// read by their plain phrasings, a question, a negation in the phrase's own
+// clause, or a condition before it keeping the turn open, and anything else
+// left to the reader (null).
+const { turnEndInWords } = await import("../src/lib/dm/turn-end-words-logic.ts");
+const { englishEndsTurn } = await import("../src/lib/dm/claims-logic.ts");
+for (const [language, text, ends] of [
+  ["german", "Ich beende meinen Zug.", true],
+  ["german", "Mein Zug ist vorbei.", true],
+  ["german", "Ich schlage mit dem Langschwert zu. Dann beende ich meinen Zug.", true],
+  ["german", "Ich greife nicht mehr an, ich beende meinen Zug.", true],
+  ["german", "Ich möchte meinen Zug beenden.", true],
+  ["german", "Das war's.", true],
+  ["german", "Ich beende meinen Zug noch nicht.", false],
+  ["german", "Beende ich meinen Zug?", false],
+  ["german", "Wenn ich treffe, beende ich meinen Zug.", false],
+  ["german", "Bevor ich meinen Zug beende, trinke ich einen Trank.", false],
+  ["german", "Ich greife den Goblin an.", null],
+  ["french", "Je termine mon tour.", true],
+  ["french", "J'attaque le gobelin, puis je termine mon tour.", true],
+  ["french", "Je n'attaque plus, je termine mon tour.", true],
+  ["french", "J'ai fini.", true],
+  ["french", "C'est tout pour moi.", true],
+  ["french", "Je ne termine pas encore mon tour.", false],
+  ["french", "Si je touche, je termine mon tour.", false],
+  ["french", "Je termine mon tour ?", false],
+  ["french", "J'attaque le gobelin.", null],
+  ["spanish", "Termino mi turno.", true],
+  ["spanish", "Ataco al goblin y termino mi turno.", true],
+  ["spanish", "No ataco más, termino mi turno.", true],
+  ["spanish", "Eso es todo.", true],
+  ["spanish", "No termino mi turno todavía.", false],
+  ["spanish", "¿Termino mi turno?", false],
+  ["spanish", "Si acierto, termino mi turno.", false],
+  ["spanish", "Ataco al goblin.", null],
+  ["english", "I end my turn.", null],
+]) {
+  assert.equal(turnEndInWords(text, language), ends, `${language}: ${text}`);
+}
+// In English, a player who speaks of their character by name ends it too,
+// and "that is all" as "that's all" does.
+for (const [text, ends] of [
+  ["Vyrrath is done.", true],
+  ["Tamsin stabs the goblin, and that is all.", true],
+  ["Vyrrath is done for.", false],
+  ["Vyrrath isn't done.", false],
+]) {
+  assert.equal(englishEndsTurn(text, ["Vyrrath Stormclaw", "Vyrrath", "Tamsin"]), ends, text);
+}
 
 console.log("test-player-word-logic: ok");

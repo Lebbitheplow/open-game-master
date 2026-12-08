@@ -269,7 +269,7 @@ await test("The model plays the enemies, then ends the next turn in the same rep
   }
   assert.equal(world.encounter().round, 2, "round 2's enemies acted in round 2");
   assert.equal(savesOf(world, hero("Vesper").id).length, 0, "nor has Vesper's turn come");
-  world.say("player", "I end my turn.", world.sheet(hero("Vyrrath Stormclaw").id));
+  world.say("player", "Vyrrath is done.", world.sheet(hero("Vyrrath Stormclaw").id));
   world.dice(10);
   const ended = await invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name: "end_turn", args: { characterId: hero("Vyrrath Stormclaw").id } });
   world.clearDice();

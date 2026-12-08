@@ -207,7 +207,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
 // turned-down attack ("No more attacks, I'm done.") they were asked again
 // instead of ending it (issue 761).
 const ENGLISH_ENDS_TURN =
-  /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat['’]?s all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
+  /\b(?:end(?:s|ing)?|finish(?:es|ing)?) (?:(?:my|the|his|her|their) )?turn\b|\bthat['’]?s (?:it for )?my turn\b|\bmy turn is (?:over|done)\b|\b(?:i['’]?m|i am) (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\s*(?:[.!;\n]|$))|\bthat(?:['’]?s| is) all(?: for (?:me|now|this turn))?(?=\s*(?:[.!;\n]|$))/gi;
 
 // Words before the phrase, in its own clause, that say the turn is not ending
 // now: "Don't end my turn yet" and "I'll tell you when I end my turn" ended it
@@ -215,8 +215,20 @@ const ENGLISH_ENDS_TURN =
 // asks. A miss costs the same reader's reading as above.
 const ENGLISH_NOT_YET = /\b(?:don['’]?t|do not|doesn['’]?t|does not|not|never|won['’]?t|will not|can['’]?t|cannot|before|when|whenever|until|till|once|if|unless|without|hold off|wait to)\b/i;
 
-export function englishEndsTurn(text: string): boolean {
-  return [...text.matchAll(ENGLISH_ENDS_TURN)].some((match) => {
+// A player who speaks of their character ("Vyrrath is done.", "Poppy is
+// finished for this turn.") ends it as "I'm done" does, as a sentence of its
+// own: the turn of a character a player plays ends only on their word (PR
+// 1292), and the suites' own players said it so.
+function namedDone(names: readonly string[]): RegExp | null {
+  const named = names.map((name) => name.trim()).filter(Boolean);
+  return named.length
+    ? new RegExp(`${namesPattern(named, "u").source} is (?:all )?(?:done|finished)(?: for (?:now|this turn|the turn))?(?=\\s*(?:[.!;\\n]|$))`, "giu")
+    : null;
+}
+
+export function englishEndsTurn(text: string, names: readonly string[] = []): boolean {
+  const named = namedDone(names);
+  return [...text.matchAll(ENGLISH_ENDS_TURN), ...(named ? text.matchAll(named) : [])].some((match) => {
     const before = text.slice(0, match.index);
     const clause = before.slice(Math.max(...[".", "!", "?", ";", ",", "\n"].map((mark) => before.lastIndexOf(mark))) + 1);
     const asks = /^[^.!;\n]*\?/.test(text.slice(match.index + match[0].length));

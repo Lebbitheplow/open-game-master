@@ -660,20 +660,3 @@ export function unaskedRefusal(name: string, word: Pick<PlayerWord, "why">): str
 export function heldRefusal(name: string, quote: string | null, tail = " Nothing was spent."): string {
   return `${name}'s player said ${name} stays where they are${quote ? ` ("${quote}")` : ""}, so the server will not walk them.${tail} Resolve only what they asked from where they stand, or ask them.`;
 }
-
-// A clear German decision is owned by the player, not the narrator's
-// reading. Questions, conditions and negatives must not advance the turn.
-export function germanTurnDecision(text: string): boolean | null {
-  for (const raw of text.match(/[^.!?\n]+(?:[.!?]+|$)/gu)?.reverse() ?? []) {
-    const line = raw.trim();
-    const clean = line.replace(/[.!?]+$/u, "").trim();
-    if (/^ich\s+beende\s+(?:jetzt\s+)?(?:meinen|den)\s+zug$/iu.test(clean)
-      || /^mein\s+zug\s+ist\s+(?:jetzt\s+)?(?:vorbei|beendet)$/iu.test(clean)) {
-      return !line.includes("?");
-    }
-    if (/\b(?:zug\b[^.!?]{0,40}\b(?:beend|vorbei)|(?:beend\p{L}*|(?:vorbei|fertig))\b[^.!?]{0,55}\b(?:meinen|meinem|mein|den|dem)\s+zug\b)/iu.test(line)) {
-      return false;
-    }
-  }
-  return null;
-}

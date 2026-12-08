@@ -183,7 +183,7 @@ export const endTurnTool: ToolDef = {
   function: {
     name: "end_turn",
     description:
-      "Mark the current character's combat turn as complete. THIS is what advances the initiative: an attack alone never ends a turn, because the character may still have movement or a bonus action. Call it when the player has spent or declined the rest of their turn (or their whole declared turn is resolved). The server advances the initiative after your narration and posts a note naming the next turn. Never announce whose turn is next yourself.",
+      "Mark the current character's combat turn as complete. THIS is what advances the initiative: an attack alone never ends a turn, because the character may still have movement or a bonus action. For a player's character, call it once their player says they are done (the server refuses it otherwise); for a companion you play, once its turn is resolved. The server advances the initiative after your narration and posts a note naming the next turn. Never announce whose turn is next yourself.",
     parameters: {
       type: "object",
       additionalProperties: false,

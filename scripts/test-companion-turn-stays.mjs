@@ -116,7 +116,7 @@ await test("A commanded companion's order after its spell walks it on the same t
 
 await test("The GM's end_turn ends a commanded companion's turn once its commander is done", async () => {
   const { world, tamsin, goblin } = await table();
-  world.say("player", "Tamsin stabs the goblin. I end my turn.", world.sheet(tamsin.id));
+  world.say("player", "Tamsin stabs the goblin, and that is all.", world.sheet(tamsin.id));
   const turn = createDmTurn(world.campaignId, [], "ai");
   await invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name: "pc_attack", args: { characterId: tamsin.id, attacks: [{ targetEnemyId: goblin.id, weapon: "Dagger" }] } });
   const ended = await invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name: "end_turn", args: { characterId: tamsin.id } });
