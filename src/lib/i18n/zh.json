@@ -272,6 +272,8 @@
     "Number outline": "数字描边",
     "Outline colour": "描边颜色",
     "Outline the numbers": "给数字描边",
+    "These numbers get an outline anyway, so they can be read.": "这些数字仍会加上描边，以便看清。",
+    "This outline is too close to the number colour to see, so the dice leave it out.": "这个描边颜色与数字颜色太接近，看不出来，所以骰子不画它。",
     "Pattern": "图案",
     "Finish": "质感",
     "The 3D preview needs WebGL. Your choices still apply at the table.": "3D 预览需要 WebGL。你的选择仍会在跑团桌上生效。",
