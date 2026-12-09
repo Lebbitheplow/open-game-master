@@ -9,7 +9,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { englishHold, englishActs, englishDeclines, onlyAsks, onlyAsksOrListens, onlyAsked, onlySpoke, spokenDeedRefusal, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
+const { englishHold, englishActs, englishDeclines, heldOff, heldOffRefusal, onlyAsks, onlyAsksOrListens, onlyAsked, onlySpoke, spokenDeedRefusal, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
 const { parseWordReading } = await import("../src/lib/dm/player-word-read.ts");
 
 const FIGHT = "2026-11-08T12:00:00.000Z";
@@ -229,6 +229,21 @@ for (const text of [
 }
 assert.equal(onlyAsksOrListens("Good afternoon. Is it far?", false), false, "the English courtesies are read at an English table only");
 assert.equal(onlyAsks("Good afternoon. Is it far?"), false, "the fight-turn reader keeps questions only");
+// Lines that only ask or greet, one of which says they are not going yet,
+// hold the party where it stands (heldOff, issue 1320).
+const said = (...texts) => texts.map((content) => ({ content, card: null }));
+assert.equal(heldOff(said('"Good afternoon. May we go in? We are not going in just yet, we only want to know if we may."'), true), true);
+assert.equal(heldOff(said("May we go in?", "Not yet."), true), true, "one line asks, another holds off");
+assert.equal(heldOff(said("We are not going in yet."), true), true);
+assert.equal(heldOff(said("„Dürfen wir hinein? Wir gehen aber noch nicht hinein.“"), false), true);
+assert.equal(heldOff(said("¿Podemos entrar? Todavía no entramos."), false), true);
+assert.equal(heldOff(said("May we go in?"), true), false, "a plain question for leave says nothing of waiting");
+assert.equal(heldOff(said("Good afternoon. May we go in?"), true), false);
+assert.equal(heldOff(said("Not yet.", "We go in."), true), false, "a line that goes is a choice made");
+assert.equal(heldOff(said("We are not going in yet, but Bram picks the lock."), true), false);
+assert.equal(heldOff([{ content: "Not yet.", card: "help" }], true), false, "a Hand card is a choice made");
+assert.equal(heldOff([], true), false);
+assert.equal(heldOffRefusal(["Kara", "Brom"]), "Kara and Brom's players said they are not going yet, so the party did not move. Answer where the party stands, and do not narrate them arriving: they go when a player says so.");
 
 // ---- the reading ----
 

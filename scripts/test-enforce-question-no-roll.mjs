@@ -206,6 +206,32 @@ for (const [language, [asked, [pressed]]] of Object.entries(ASKED_POLITELY)) {
   });
 }
 
+// Issue 1320 asked for leave granted "without moving the party": a player
+// who asks and says they are not going yet stays where they stand, so the
+// AI's move_party is refused. A plain question for leave, a deed, and the
+// person at the console still move.
+await test('Asking leave and saying "not yet" keeps the party where it stands: the AI\'s move_party is refused (issue 1320), and a plain ask, a deed or the console still move.', async () => {
+  const HELD = /^Kara's player said they are not going yet, so the party did not move\. Answer where the party stands/;
+  const move = (name, by = ai) => by.invoke("move_party", { name, visionClear: true, layoutDescription: "A long hall hung with paintings." });
+  scene(['"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."']);
+  assert.match(refusal(await move("Gallery Hall")), HELD);
+  scene(["We are not going in yet."]);
+  assert.match(refusal(await move("Gallery Hall")), HELD);
+  setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
+  try {
+    scene(["„Dürfen wir hinein und uns das erste Bild ansehen? Wir gehen aber noch nicht hinein.“"]);
+    assert.match(refusal(await move("Gallery Hall")), HELD);
+  } finally {
+    setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+  scene(["Can we head inside?"]);
+  resolved(await move("Gallery Hall"));
+  scene(["We go in, to the first painting."]);
+  resolved(await move("First Painting Alcove"));
+  scene(["We are not going in yet."]);
+  resolved(await move("Gallery Steps", world));
+});
+
 // ---- what stays as it was ----
 
 await test("A player who said nothing is not this: the scene may force a check.", async () => {

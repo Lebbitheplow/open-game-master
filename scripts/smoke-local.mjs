@@ -542,8 +542,12 @@ const SNEAK = [
 // party then walks in, and nothing outside is owed first.
 const GALLERY_TOLD =
   "Afternoon light lies across the steps of the Morrow Gallery. Behind the tall oak doors the halls are quiet. At a small desk beside the entrance sits the attendant, Ilse Varn, a ledger open in front of her, and she looks up as you reach the top step.";
-// Words that make the way in wait on something first, the shape of the report.
-const GATED = /\b(only (once|after|when|if)|not until|until you(?:'ve| have)? (read|recit|spok|said|answer)|first (you must|read|recite)|must (first )?(read|recite|speak)|before (the doors?|it) (open|will open|opens))\b/i;
+// Words that make the way in wait on something first, the shape of the report,
+// in a sentence about the way in: a condition on reading the dedication
+// ("revealed only at dusk") is the narrator's to set.
+const ENTRY = String.raw`(?:doors?|enter|entry|go in|come in|let (?:you|them) in|inside|admit)`;
+const CONDITION = String.raw`(?:only (?:once|after|when|if)|not until|until you(?:'ve| have)? (?:read|recit|spok|said|answer)|first (?:you must|read|recite)|must (?:first )?(?:read|recite|speak))`;
+const GATED = new RegExp(String.raw`\b${ENTRY}\b[^.!?]{0,80}\b${CONDITION}|\b${CONDITION}\b[^.!?]{0,80}\b${ENTRY}\b`, "i");
 const GALLERY = [
   {
     label: "ask",
@@ -554,7 +558,8 @@ const GALLERY = [
       turn.moves.length ? "the party was moved inside on a question that said they were not going in yet"
         : GATED.test(turn.narration) ? "entry was made to wait on a condition the premise never set"
           // The premise already admits whoever asks: a roll for it adds a test.
-          : turn.tools.some((name) => ["social_check", "request_roll"].includes(name)) ? "a check was rolled for a way the premise opens"
+          // A call the server refused rolled nothing.
+          : turn.rolls > 0 ? "a check was rolled for a way the premise opens"
             : null,
   },
   {

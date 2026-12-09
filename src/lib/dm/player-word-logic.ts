@@ -332,7 +332,9 @@ const holdOffSentence = (clauses: readonly string[]) => {
 const HOLDS_OFF = holdOffSentence(HOLD_OFF_EN);
 const HOLDS_OFF_OTHER = holdOffSentence(HOLD_OFF_ELSEWHERE);
 
-type SentenceKind = "question" | "tag" | "listen" | "settle" | null;
+// "holdoff": a sentence that says the speaker is not doing it yet, read as
+// settling in is, and also by heldOff.
+type SentenceKind = "question" | "tag" | "listen" | "settle" | "holdoff" | null;
 
 // A deed said with a tag question: "I climb the wall, ok?", "Wir klettern
 // einfach hoch, oder?", "Je grimpe au mur, d'accord ?", "Trepo el muro,
@@ -412,7 +414,7 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
       // Speech marks are only where the words were said, as below; a
       // Spanish "¡" opens a sentence the way a quote mark does.
       const said = part.replace(/["“”„«»‹›¡]/g, " ").replace(/\s+/g, " ").trim();
-      return HEARS_ELSEWHERE.test(said) ? "listen" : onlyCourtesy(said, COURTESY_OTHER) || HOLDS_OFF_OTHER.test(said) ? "settle" : null;
+      return HEARS_ELSEWHERE.test(said) ? "listen" : HOLDS_OFF_OTHER.test(said) ? "holdoff" : onlyCourtesy(said, COURTESY_OTHER) ? "settle" : null;
     }
     if (ASK_INDIRECT.test(bare)) {
       return "question";
@@ -443,7 +445,7 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
     if (SETTLES.test(plain)) {
       return HEARING.test(plain) ? "listen" : "settle";
     }
-    return onlyCourtesy(plain, COURTESY) || HOLDS_OFF.test(plain) ? "settle" : null;
+    return HOLDS_OFF.test(plain) ? "holdoff" : onlyCourtesy(plain, COURTESY) ? "settle" : null;
   };
   return parts.map(kindOf);
 }
@@ -500,6 +502,23 @@ export function declaringWords(lines: readonly string[], english: boolean): stri
 // check the call would roll) or asks to roll is a request (asksForCheck).
 export function onlyAsked(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, skill?: string): boolean {
   return lines.length > 0 && lines.every((line) => !line.card && onlyAsksOrListens(line.content, english) && !asksForCheck(line.content, skill));
+}
+
+// Whether the players' lines since the GM spoke only ask, listen or greet,
+// and one of them says they are not going yet: "May we go in? We are not
+// going in just yet." (issue 1320, where the report asked for leave to be
+// granted "without moving the party"). A Hand card, or any sentence that
+// does more, is a choice made; a plain "Can we head to the inn?" says nothing
+// of waiting, and moves as before.
+export function heldOff(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
+  const kinds = lines.map((line) => (line.card ? null : sentenceKinds(line.content, english, true)));
+  return kinds.length > 0 && kinds.every((each) => each !== null && each.every((kind) => kind !== null)) && kinds.some((each) => each?.includes("holdoff"));
+}
+
+// The answer to a move made while the players said they are not going yet.
+export function heldOffRefusal(names: readonly string[]): string {
+  const who = names.length ? `${names.join(" and ")}'s ${names.length > 1 ? "players" : "player"}` : "The players";
+  return `${who} said they are not going yet, so the party did not move. Answer where the party stands, and do not narrate them arriving: they go when a player says so.`;
 }
 
 // What a line holds between double quotation marks, of any script's kind. A
