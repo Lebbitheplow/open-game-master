@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/translate.ts";
 // The ask before a character's opportunity attack (src/lib/dm/opportunity-ask.ts),
 // in its pure half: what the card carries and the words it and the table read.
 // No "@/" imports, so the card on the table's page draws from this too.
@@ -13,7 +14,6 @@
 export type OpportunityTrigger = "leaves" | "enters" | "within" | "echo";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
-type Locale = "en" | "fr" | "es" | "de";
 
 // The card's question, carried on the parked roll (dm-turns.ts PendingCarry).
 // `walker` is the walker's name as the table sees it, `weapon` the one the

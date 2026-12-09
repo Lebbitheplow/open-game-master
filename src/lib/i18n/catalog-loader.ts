@@ -27,6 +27,7 @@ const FETCH: Record<Locale, () => Promise<unknown>> = {
       installNameTables("de", names.DE_NAMES_BY_TABLE);
       return catalog;
     }),
+  zh: () => import("./zh.json"),
 };
 
 export function loadCatalog(locale: Locale): Promise<void> {

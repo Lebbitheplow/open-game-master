@@ -1,3 +1,4 @@
+import type { Locale } from "../../../lib/i18n/translate.ts";
 // The build math table (backlog F10): every number the sheet will carry,
 // beside the picks, with the parts each is made of. Pure, so
 // scripts/test-builder-build-math.mjs can check it without React.
@@ -208,7 +209,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
     })),
   });
 
-  const locale = (t as { locale?: "en" | "fr" | "es" | "de" }).locale ?? "en";
+  const locale = (t as { locale?: Locale }).locale ?? "en";
   sections.push({
     id: "skills",
     title: t("Skills"),

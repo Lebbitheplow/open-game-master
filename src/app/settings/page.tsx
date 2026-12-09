@@ -1,4 +1,5 @@
 "use client";
+import type { Locale } from "../../lib/i18n/translate.ts";
 
 import { Check, Link2, Loader2, Trash2, Undo2 } from "lucide-react";
 import Link from "next/link";
@@ -64,7 +65,7 @@ type Me = {
 };
 
 function dueDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(localeTag(locale as "en" | "fr" | "es" | "de"), {
+  return new Date(iso).toLocaleDateString(localeTag(locale as Locale), {
     year: "numeric",
     month: "long",
     day: "numeric",

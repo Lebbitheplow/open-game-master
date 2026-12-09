@@ -9,7 +9,7 @@ export function parseLocale(raw: string | null | undefined): Locale | null {
 // The menus' language a table language asks for, where the menus have it:
 // French, Spanish and German, the translations the menus have besides
 // English.
-const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es", german: "de" };
+const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es", german: "de", chinese: "zh" };
 
 // The menus' language a server's own language asks for (global config
 // serverLanguage, set by its admin). English is every server's default and

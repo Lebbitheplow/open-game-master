@@ -15,6 +15,7 @@ const CHOICES: Array<{ id: LocaleChoice; label: string; glyph: string }> = [
   { id: "fr", label: "Français", glyph: "daypart-night" },
   { id: "es", label: "Español", glyph: "daypart-dawn" },
   { id: "de", label: "Deutsch", glyph: "daypart-day" },
+  { id: "zh", label: "简体中文", glyph: "system-lore" },
 ];
 
 export function LanguageSection() {

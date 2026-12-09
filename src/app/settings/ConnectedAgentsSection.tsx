@@ -1,4 +1,5 @@
 "use client";
+import type { Locale } from "../../lib/i18n/translate.ts";
 
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
@@ -65,7 +66,7 @@ export function agentScopeHint(t: (key: string) => string, id: AgentScopeId): st
 function makeWhen(t: (key: string) => string, locale: string): (iso: string | null) => string {
   return (iso: string | null) => {
     if (!iso) return t("never");
-    return new Date(iso).toLocaleDateString(localeTag(locale as "en" | "fr" | "es" | "de"), { month: "short", day: "numeric", year: "numeric" });
+    return new Date(iso).toLocaleDateString(localeTag(locale as Locale), { month: "short", day: "numeric", year: "numeric" });
   };
 }
 

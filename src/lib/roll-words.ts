@@ -94,7 +94,7 @@ import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, Rol
 import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
-export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: "en" | "fr" | "es" | "de" };
+export type RollTranslator = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 // The version of the words `worded` parts make. Raised when a field these
 // words are made from changes its meaning: rows are never rewritten, so a

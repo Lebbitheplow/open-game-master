@@ -1,3 +1,4 @@
+import type { Locale } from "../../../lib/i18n/translate.ts";
 // The quick-build engine: one set of rules that picks for the player when
 // they ask, and only then. The quiz (QuickBuildQuiz.tsx) asks four questions
 // and turns the answers into a class, a species and a background; "Fill
@@ -239,7 +240,7 @@ export type FillContext = {
   // picks' labels read in the reader's language.
   t: (key: string, vars?: Record<string, string | number>) => string;
   // The reader's locale, for the skills' official names.
-  locale?: "en" | "fr" | "es" | "de";
+  locale?: Locale;
   fields: BuilderDraftFields;
   derived: BuilderDerived;
   race: RaceOption | undefined;
@@ -268,7 +269,7 @@ export type FillRound = { patch: Partial<BuilderDraftFields>; filled: FilledPick
 
 // A skill's name in the reader's language (the official French words where
 // the dictionaries carry them), the English row standing in.
-const skillName = (id: string, locale: "en" | "fr" | "es" | "de" = "en") => skillLabel(id, locale);
+const skillName = (id: string, locale: Locale = "en") => skillLabel(id, locale);
 const has = (list: readonly string[], name: string) => list.some((entry) => textKey(entry) === textKey(name));
 
 // Fills a slot-indexed list's blanks (and the slots past its end) from the
