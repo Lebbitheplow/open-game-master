@@ -10796,6 +10796,10 @@
     "Black glass, magenta and cyan tube signs, and brushed steel.": "黑色玻璃、品红与青色的灯管招牌和拉丝钢。",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "防滚架钢管、轮胎纹路和锁链：白天是沙漠公路，夜晚是车队的篝火。",
     "Dark walnut, polished brass, and green baize by gaslight.": "深色胡桃木、抛光黄铜和煤气灯下的绿色台呢。",
+    "Lightning bottled in glass, between coils of copper wire.": "装在玻璃管里的闪电，夹在一圈圈铜线之间。",
+    "Black lacquer and nickel, light through the blinds, and one red rose.": "黑漆与镍、透过百叶窗的光，还有一朵红玫瑰。",
+    "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "布满充血眼睛的深色宅邸木料、隔着钉住的黑布尖叫的面孔，以及褪色的玫瑰墙纸。",
+    "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "黑布、牛油蜡烛，以及一条死人手臂拧成的绳索，紧抓着眼中燃着惨绿火焰的尖叫头骨。",
     "Rolls {expression}": "掷 {expression}",
     "{duration} passes:": "{duration}过去了：",
     "{duration} passes.": "{duration}过去了。",
@@ -12018,6 +12022,18 @@
     },
     "Gaslight": {
       "appearance.theme.gaslight": "煤气灯"
+    },
+    "Galvanic": {
+      "appearance.theme.galvanic": "电光"
+    },
+    "Noir": {
+      "appearance.theme.noir": "黑色电影"
+    },
+    "Haunted Manor": {
+      "appearance.theme.manor": "闹鬼庄园"
+    },
+    "Ossuary": {
+      "appearance.theme.ossuary": "藏骨堂"
     },
     "Light": {
       "appearance.brightness.light": "浅色"
