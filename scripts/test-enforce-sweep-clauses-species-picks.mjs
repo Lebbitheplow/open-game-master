@@ -125,7 +125,7 @@ for (const row of RACES) {
         t.world.clearDice();
         return out;
       };
-      const offered = (roller, dc) => allyChoicesFor(t.world.campaignId, t.sheet(roller), { kind: "saving_throw", outcome: thrown(), dc, detail: "wis" }).filter((option) => option.id === "saving_face").length;
+      const offered = (roller, dc) => allyChoicesFor(t.world.campaignId, t.sheet(roller), { kind: "saving_throw", outcome: thrown(), dc, save: "wis" }).filter((option) => option.id === "saving_face").length;
       const short = offered(who, 13);
       const carries = offered(who, 12);
       const paid = spendAfterRoll(getCampaignById(t.world.campaignId), t.sheet(who), "saving_face", thrown());
@@ -154,8 +154,8 @@ for (const row of RACES) {
         t.world.clearDice();
         return out;
       };
-      const offered = (roller, detail, dc = 14) => allyChoicesFor(t.world.campaignId, t.sheet(roller), { kind: "saving_throw", outcome: thrown(), dc, detail }).filter((option) => option.id === "lucky_footwork").length;
-      const seen = [offered(who, "DEX save against Fireball"), offered(who, "wis"), offered(who, "dex", 16), offered(down, "dex"), offered(other, "dex")];
+      const offered = (roller, save, dc = 14) => allyChoicesFor(t.world.campaignId, t.sheet(roller), { kind: "saving_throw", outcome: thrown(), dc, save }).filter((option) => option.id === "lucky_footwork").length;
+      const seen = [offered(who, "dex"), offered(who, "wis"), offered(who, "dex", 16), offered(down, "dex"), offered(other, "dex")];
       const out = thrown();
       t.world.dice(3);
       const paid = spendAfterRoll(getCampaignById(t.world.campaignId), t.sheet(who), "lucky_footwork", out);

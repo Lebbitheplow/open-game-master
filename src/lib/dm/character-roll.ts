@@ -41,11 +41,12 @@ import { takeFate } from "@/lib/dm/fate-turn";
 import { takeLineage } from "@/lib/dm/lineage-watch";
 import { tranceFloored } from "@/lib/dm/ar-ws-trance-floor";
 import { recordRoll } from "@/lib/dm/roll-record";
-import type { RollParts, RollSaid, WordedParts } from "@/lib/roll-parts";
+import { rollAbility, rollSkill, type RollParts, type WordedParts } from "@/lib/roll-parts";
+import type { Ability } from "@/lib/srd/authored-effects-types";
 import { rollSentence, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
-export type CharacterRoll = RollSaid<RollParts> & {
+export type CharacterRoll = { parts: WordedParts } & {
   // As the roll is stored: a death save is a saving throw.
   // Damage is theirs to roll on physical dice too ("You roll your attacks
   // and their damage"), and never waits on a choice. Nor do the other dice
@@ -57,13 +58,12 @@ export type CharacterRoll = RollSaid<RollParts> & {
   tag?: RollTag;
   // The whole roll, as a player would roll it at the table.
   expression: string;
-  // What the card and the roll's record say it is: `detail`, from a site
-  // that writes its own sentence, or `parts` that make the words
-  // (src/lib/roll-words.ts), from which the card's sentence is built.
-  // `parts` is also what the roll says of itself as fields
-  // (src/lib/roll-parts.ts), the same the site hands the door: a card this
-  // roll parks keeps them, for a landing that records the roll from the
-  // card.
+  // What the card and the roll's record say it is: `parts` that make the
+  // words (src/lib/roll-words.ts), from which the card's sentence is built.
+  // This door takes no sentence. They are also what the roll says of itself
+  // as fields (src/lib/roll-parts.ts), the same the site hands the door: a
+  // card this roll parks keeps them, for a landing that records the roll
+  // from the card.
   dc?: number | null;
   // An attack roll: what it must reach, for the after-the-roll card.
   attack?: { ac: number; critRange?: number; melee?: boolean };
@@ -99,8 +99,8 @@ function seatParks(campaign: Campaign, sheet: CharacterSheet, kind: string): "re
   return reason === "real_dice" || reason === "held" ? reason : null;
 }
 
-// A roll with its sentence in hand, whoever wrote it.
-type SaidRoll = Omit<CharacterRoll, "detail" | "parts"> & { detail: string; parts?: RollParts };
+// A roll with the English sentence its parts make in hand.
+type SaidRoll = Omit<CharacterRoll, "parts"> & { detail: string; parts?: RollParts };
 
 function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, outcome: RollResult): AfterRollOption[] {
   const reactionFree = reactionFreeFor(campaign.id, sheet.id);
@@ -115,10 +115,21 @@ function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, o
   }
   const dc = typeof roll.dc === "number" ? roll.dc : null;
   return [
-    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? roll.detail : null } }),
-    ...allyChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc, detail: roll.detail }),
+    // A check's skill and a save's ability are read from the roll's fields,
+    // as a stored roll's are (src/lib/roll-parts.ts): its sentence names
+    // more than them ("Aria: Stealth check to improvise").
+    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null } }),
+    ...allyChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc, save: savedWith(roll) }),
   ];
 }
+
+// A roll at the door as a rule reads one: its sentence, and its fields or
+// none (src/lib/roll-parts.ts rollSkill, rollAbility).
+const inFlight = (roll: SaidRoll) => ({ detail: roll.detail, parts: roll.parts ?? null });
+
+// The ability a save is made with, for the choices that answer one ability
+// alone (Lucky Footwork, a Dexterity save).
+const savedWith = (roll: SaidRoll): Ability | null => (roll.kind === "saving_throw" ? rollAbility(inFlight(roll)) : null);
 
 // Whether this character's initiative would wait on the after-the-roll card,
 // whatever its d20 shows: with no DC to reach, a luck point or a held die is
@@ -225,7 +236,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   }
   const settle = (outcome: RollResult) =>
     roll.settle ? roll.settle(outcome) : roll.settleHeldDie && typeof roll.dc === "number" && heldDieWaits(sheet, roll.dc) ? settleHeldDie(campaign.id, sheet.id, outcome, roll.dc) : outcome;
-  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), roll.detail));
+  return thrownHere(answerArmed(campaign.id, sheet.name, tag, roll.dc, settle(thrown), () => settle(throwOnce()), savedWith(roll)));
 }
 
 // The other dice of a character's own that a call rolls: the healing or the
@@ -233,7 +244,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 // Thrown through the door above, so a seat on physical dice rolls them;
 // stored under the one who rolls them, whoever they are for; sent to the
 // table; and added to the turn's cards, so the chronicle shows the roll. A
-// site that throws such dice calls this rather than rollCard (roll-card.ts),
+// site that throws such dice calls this rather than wordedCard (roll-card.ts),
 // which throws them where it stands.
 //
 // Dice the player rolled at the table are recorded as theirs, "(physical)" as
@@ -246,9 +257,9 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
 export function rollOwnDice(
   campaign: Campaign,
   roller: CharacterSheet,
-  // The sentence the dice's site wrote, or parts that make their words
-  // (src/lib/roll-parts.ts healingParts, tempHpParts, dicedParts, dieParts).
-  said: string | WordedParts,
+  // Parts that make the dice's words (src/lib/roll-parts.ts healingParts,
+  // tempHpParts, dicedParts, dieParts): this door takes no sentence.
+  said: WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): RollResult {
@@ -264,11 +275,11 @@ type OwnDiceOptions = { mayWait?: boolean; flatCard?: boolean; turn?: DmTurn | n
 export function rollOwnDiceStored(
   campaign: Campaign,
   roller: CharacterSheet,
-  said: string | WordedParts,
+  said: WordedParts,
   expression: string,
   options: OwnDiceOptions = {},
 ): { outcome: RollResult; roll: StoredRoll | null } {
-  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }), ...(options.mayWait === false ? { mayWait: false } : {}) });
+  const { outcome, landing } = rollAtDoor(campaign, roller, { kind: "custom", expression, parts: said, ...(options.mayWait === false ? { mayWait: false } : {}) });
   if (!options.flatCard && !outcome.terms.some((term) => term.kind === "dice")) {
     return { outcome, roll: null };
   }
@@ -279,7 +290,7 @@ export function rollOwnDiceStored(
     characterId: roller.id,
     requestedBy: "dm",
     kind: "custom",
-    ...(typeof said === "string" ? { detail: said.slice(0, 200) } : { parts: said }),
+    parts: said,
     result: outcome,
     turn: options.turn ?? null,
     landing,
@@ -293,7 +304,7 @@ const ROLLED_AGAIN: Partial<Record<RollTag["kind"], string>> = { save: "save", c
 // Shift rolls a save or check with a DC again and the new roll stands, and
 // Flash of Genius or Favored by the Gods adds to one that fails. A roll
 // nobody armed anything for comes back as it was.
-function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, dc: number | null | undefined, landed: RollResult, again: () => RollResult, detail?: string): RollResult {
+function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, dc: number | null | undefined, landed: RollResult, again: () => RollResult, save?: Ability | null): RollResult {
   const words = tag ? ROLLED_AGAIN[tag.kind] : undefined;
   if (!tag || !words || typeof dc !== "number") {
     return landed;
@@ -308,6 +319,6 @@ function answerArmed(campaignId: string, who: string, tag: RollTag | undefined, 
   outcome = takeFate(campaignId, tag, who, outcome, dc)?.outcome ?? outcome;
   // Saving Face, Lucky Footwork, Inspired Ingenuity or Bountiful Luck set on
   // it at the stop (lineage-watch.ts).
-  outcome = takeLineage(campaignId, tag, who, outcome, { dc }, detail)?.outcome ?? outcome;
+  outcome = takeLineage(campaignId, tag, who, outcome, { dc }, save)?.outcome ?? outcome;
   return takeSaveHelp(campaignId, tag, who, outcome, dc)?.outcome ?? outcome;
 }

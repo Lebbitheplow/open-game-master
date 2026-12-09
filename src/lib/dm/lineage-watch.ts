@@ -27,6 +27,7 @@ import { findNamed } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { holdsFeat } from "@/lib/srd/feat-effects";
 import { holdsFeature } from "@/lib/srd/feature-names";
+import type { Ability } from "@/lib/srd/authored-effects-types";
 
 export const LINEAGE_WATCH = ["saving_face", "lucky_footwork", "inspired_ingenuity", "bountiful_luck"] as const;
 export type LineageWatch = (typeof LINEAGE_WATCH)[number];
@@ -91,7 +92,7 @@ const KIND_WORDS: Partial<Record<RollTag["kind"], { stored: string; words: strin
 
 // The roll site's question for one armed at the stop: does it answer this
 // roll, now that its total is known? `target`: the DC of a check or save, or
-// the AC an attack must reach. `detail`: the save's record (Lucky Footwork
+// the AC an attack must reach. `save`: a save's ability (Lucky Footwork
 // answers a Dexterity save alone). Paid here when it does; null leaves the
 // roll as it was.
 export function takeLineage(
@@ -100,7 +101,7 @@ export function takeLineage(
   who: string,
   outcome: RollResult,
   target: { dc: number } | { ac: number; critRange: number },
-  detail?: string | null,
+  save?: Ability | null,
 ): { outcome: RollResult; line: string } | null {
   const armed = armedFor(campaignId, tag);
   const kind = tag ? KIND_WORDS[tag.kind] : undefined;
@@ -114,7 +115,7 @@ export function takeLineage(
   }
   const roll = "ac" in target
     ? { kind: "attack" as const, outcome, ac: target.ac, critRange: target.critRange }
-    : { kind: kind.stored, outcome, dc: target.dc, detail: detail ?? null };
+    : { kind: kind.stored, outcome, dc: target.dc, save: save ?? null };
   let spent: { outcome: RollResult } | null = null;
   if (armed.power === "bountiful_luck") {
     const roller = findNamed(listSheets(campaignId), who, (sheet) => [sheet.name]);

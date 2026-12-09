@@ -103,7 +103,8 @@ export function PendingRollCard({
 
   const character = sheets.find((sheet) => sheet.id === pending.characterId);
   // The card's words, as the roll's own card will read once it lands.
-  const detailText = pendingWords(t, pending).replaceAll("_", " ");
+  // The title opens with the character, so the words do not name them again.
+  const detailText = pendingWords(t, pending, character ? { kind: "sheet", id: character.id } : null).replaceAll("_", " ");
   // The title says the words: a reason that only repeats them is left out.
   const reason = pendingReason(t, pending, true);
   const label = `${character?.name ?? t("Someone")}: ${rollKindLabel(t, pending.kind)}${

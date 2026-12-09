@@ -34,7 +34,7 @@
 // Not driven here: a fall into a fissure (src/lib/dm/zone-quake.ts), which
 // scripts/test-enforce-cast-roll-words.mjs drives with the quake that opens
 // it and holds to its fields; and the damage of a cast whose caster has left
-// the table (src/lib/dm/roll-card.ts castersRoll with neither a sheet nor a
+// the table (src/lib/dm/roll-card.ts castersWordedDamage with neither a sheet nor a
 // creature: a curse's later damage, Acid Arrow's second burn, a feature's
 // damage on a creature that comes back), which needs a sheet deleted in the
 // middle of its own spell. Nor the GM's own dice on a character's pet or on

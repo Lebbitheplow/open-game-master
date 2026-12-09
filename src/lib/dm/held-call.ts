@@ -41,7 +41,7 @@ import {
   type WatchStop,
 } from "@/lib/db/dm-turns";
 import type { RollParts } from "@/lib/roll-parts";
-import type { CardLine } from "@/lib/roll-words";
+import { saidOfCard, type CardLine } from "@/lib/roll-words";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, turnKey } from "@/lib/db/encounters";
@@ -466,6 +466,9 @@ export function markWatchAnswered(campaignId: string, tape: Array<[number, numbe
 }
 
 function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: Trial, park: HeldPark & { tapeAt: number }): ToolResult {
+  // A card keeps 200 characters of a sentence it is parked with; one whose
+  // fields make its words keeps the sentence they make, whole.
+  const said = { detail: park.detail.slice(0, 200), parts: park.parts };
   const held: HeldRollCall = {
     name: call.name,
     rawArguments: call.rawArguments,
@@ -482,7 +485,8 @@ function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: T
     userId: park.sheet.userId,
     characterId: park.sheet.id,
     kind: park.kind,
-    detail: park.detail.slice(0, 200),
+    // What the door said of the roll (src/lib/roll-words.ts saidOfCard).
+    ...saidOfCard(said),
     expression: park.expression,
     advantage: park.advantage,
     dc: park.dc,
@@ -490,7 +494,6 @@ function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: T
     ...(park.line ? { line: park.line } : {}),
     visibility: park.visibility,
     parkedFor: park.parkedFor,
-    ...(park.parts ? { parts: park.parts } : {}),
     ...(park.thrown ? { thrown: park.thrown } : {}),
     carry: { call: held, ...(park.ask ? { ask: park.ask } : {}) },
   });
@@ -615,8 +618,8 @@ export function runHeldAgain(
       requestedBy: "player",
       // A card's own attack or damage dice are its character's.
       ...kindAndRoller(pending.kind, null, cardRoller(getSheetById(pending.characterId))),
-      detail: pending.detail,
-      parts: pending.parts,
+      // As the card kept it (src/lib/roll-words.ts saidOfCard).
+      ...saidOfCard(pending),
       advantage: pending.advantage,
       dc: pending.dc,
       result: outcome,

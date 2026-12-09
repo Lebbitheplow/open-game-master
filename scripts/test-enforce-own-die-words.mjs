@@ -85,6 +85,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
 import { rollHomes } from "./lib/roll-homes.mjs";
@@ -295,7 +296,7 @@ function holds(roll, { before, parts, kind = "custom", sheet = null, by = null, 
   assert.equal(rollWords(de, roll.parts), german, `${what}: a German table's words`);
   // The card: whose roll it is in front where the door wrote one, the
   // roll's kind, and its words in brackets.
-  assert.equal(rollCardLabel(fr, roll, undefined), `${by ? `${by.name} · ` : ""}${translate("fr", LABEL[kind])} (${french})`, `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, undefined), `${by ? `${by.name} · ` : ""}${translate("fr", LABEL[kind])} (${behindFront(translate, "fr", french, roll, null)})`, `${what}: a French table's card`);
 }
 
 // A die said plain with its roller in front reads the same in Spanish and

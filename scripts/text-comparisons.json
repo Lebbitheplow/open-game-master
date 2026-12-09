@@ -13,6 +13,19 @@
     "lib/language/language.ts",
     "lib/db/core.ts"
   ],
+  "cardSentences": {
+    "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/inspiration/route.ts": [1,"quoted: why a sheet's inspiration was spent, on the sheet's own record"],
+    "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/portent/route.ts": [1,"quoted: the roll a foretold number was spent on, in the line it posts"],
+    "lib/db/dm-turns.ts": [1,"stored: the sentence is read back from its column"],
+    "lib/dm/after-roll.ts": [1,"handed on: with the card's fields, or with none where they are empty, to the roll-parts readers (asRead)"],
+    "lib/dm/pending-roll-land.ts": [1,"quoted: the note to the GM that a card was still with its player when their turn ended"]
+  },
+  "doorSentences": {
+    "lib/dm/character-roll.ts": [4,"shown and handed on: the card's sentence, its reason where the site gave none, and the note to the GM that a player rolls it; and handed with the parts to the roll-parts readers (inFlight), which read the fields"]
+  },
+  "askedSentences": {
+    "lib/dm/invoke-roll.ts": [1,"handed on: with the parts to the roll-parts readers (flight), which read the fields"]
+  },
   "rollSentences": {
     "lib/db/rolls.ts": [1,"stored: the sentence is read back from its column; the one written there is the site's own or the one built from the roll's parts (src/lib/roll-words.ts rollSentence), and a roll with neither is refused"],
     "lib/dm/ask.ts": [1,"quoted: a roll among the evidence Ask hands the model"],
@@ -3271,7 +3284,7 @@
     "lib/dm/mt-srd-warlock.ts#str-eq": [["key",11,"the feature's own vocabulary: the words a call names a variant with (read through textKey), the marks it writes on an equipment row (conjured:<sheet id>, bonded, stowed, tome:<sheet id>) and the condition its watch lays; a carried line is found by lineNamed"]],
     "lib/dm/mt-srd-artificer.ts#str-list": [["key",1,"the artificer's own class id and the words a call ends a tinkered object with, and the counted condition the feature writes itself (tinkered objects (N)): engine vocabulary read through textKey"]],
     "lib/dm/mt-srd-bard.ts#str-list": [["key",1,"the words a call ends a Countercharm with (the tool's own vocabulary), read through textKey"]],
-    "lib/dm/mt-srd-druid.ts#re-word": [["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the line the engine itself writes for the save it rolls"]],
+    "lib/dm/mt-srd-druid.ts#re-word": [["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the name of what a save is against as its site says it in fields (a spell's own name, or the source a GM named)"]],
     "lib/dm/mt-srd-ranger.ts#str-eq": [["key",1,"a favored terrain against the land a call names: one fixed vocabulary (NATURAL_TERRAINS)"]],
     "lib/dm/mt-srd-metamagic.ts#toLowerCase": [["key",1,"the mark a paid Metamagic option leaves on the sorcerer (a condition ODM itself names), compared as keys through textKey"]],
     "lib/dm/invoke-roll.ts#\\b": [["table-language",2,"backstop reader: the model naming a request_roll a hit die (#932), in English; the reading that serves every language is take_rest itself, which the rest result and the rest rule point to"]],
@@ -3493,7 +3506,7 @@
     "lib/dm/mt-srd-monk.ts#\\b": [["english-source",1,"a missile too large for one hand, read in an enemy attack's own name (stat-block text: rock, boulder, ballista)"],["english-source",1,"a missile too large for one hand, read in an enemy attack's own name (stat-block text: rock, boulder, ballista)"]],
     "lib/dm/mt-srd-reach.ts#\\b": [["english-source",1,"charmed read in a stat block's condition immunities line (stat-block text)"],["english-source",1,"charmed read in a stat block's condition immunities line (stat-block text)"]],
     "lib/dm/mt-srd-paladin.ts#\\b": [["key",1,"the words a call names Lay on Hands' cure with (cure, disease, poison, neutralize): the tool's own vocabulary for the variant, read through textKey"],["key",1,"the words a call names Lay on Hands' cure with (cure, disease, poison, neutralize): the tool's own vocabulary for the variant, read through textKey"]],
-    "lib/dm/mt-srd-druid.ts#\\b": [["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the line the engine itself writes for the save it rolls"],["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the line the engine itself writes for the save it rolls"]],
+    "lib/dm/mt-srd-druid.ts#\\b": [["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the name of what a save is against as its site says it in fields (a spell's own name, or the source a GM named)"],["english-source",1,"the three SRD spells of plants magic makes to hold a creature (Entangle, Wall of Thorns, Grasping Vine), read in the name of what a save is against as its site says it in fields (a spell's own name, or the source a GM named)"]],
     "lib/characters/species-rules.ts#[a-z]": [["key",1,"a workshop shade's Living Origin id (\"homebrew:<id>-dwarf-origin\")"]],
     "lib/characters/species-rules.ts#re-word": [["key",1,"a workshop shade's Living Origin id (\"homebrew:<id>-dwarf-origin\")"]],
     "lib/classes/pack-class-registry.ts#\\b": [["english-source",8,"content-pack class rows (Open5e v2): a feature list's note rows, the feature that asks for the subclass and an Extra Attack under another name, read in the pack's English text"]],
@@ -3518,12 +3531,8 @@
     "lib/backgrounds/persona-logic.ts#str-key": [["key",1,"bundled background ids"]],
     "lib/backgrounds/persona-data.ts#str-key": [["key",1,"bundled background ids"]],
     "app/characters/builder/featPrereqs.ts#re-word": [["key",1,"a species' stored size (Tiny, Small)"]],
-    "lib/dm/lineage-after-roll-logic.ts#\\b": [["english-source",2,"ODM's own save record (\"DEX save against Fireball\", a request's bare \"dex\") read for its ability; a record that names none offers no Lucky Footwork"]],
-    "lib/dm/lineage-after-roll-logic.ts#toLowerCase": [["english-source",1,"ODM's own save record (\"DEX save against Fireball\", a request's bare \"dex\") read for its ability; a record that names none offers no Lucky Footwork"]],
-    "lib/dm/lineage-after-roll-logic.ts#re-word": [["english-source",1,"ODM's own save record (\"DEX save against Fireball\", a request's bare \"dex\") read for its ability; a record that names none offers no Lucky Footwork"]],
     "lib/dm/lineage-after-roll-logic.ts#str-list": [["key",1,"the conditions that set the speed to 0 (engine vocabulary)"]],
-    "lib/dm/lineage-after-roll-logic.ts#str-eq": [["key",2,"roll kinds and an ability id"]],
-    "lib/dm/lineage-after-roll-logic.ts#str-key": [["key",1,"ability words and codes to their ids"]],
+    "lib/dm/lineage-after-roll-logic.ts#str-eq": [["key",1,"a roll kind and an ability id"]],
     "lib/srd/owed-languages.ts#[a-z]": [["key",1,"language ids as keys"]],
     "lib/dm/genre-b-steampunk-defenses.ts#toLowerCase": [["key",1,"a damage type (engine vocabulary)"]],
     "lib/dm/genre-b-steampunk-defenses.ts#RegExp i": [["key",2,"a damage type word (engine vocabulary) in a stat block's immunity line, cut from it"]],

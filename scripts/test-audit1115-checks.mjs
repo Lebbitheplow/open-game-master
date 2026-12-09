@@ -433,7 +433,8 @@ await test("K10: Gloves of Thievery add +5 to a Dexterity check to pick a lock, 
   assert.match(asked.error, /about: locks, or 'none'/, asked.error);
   // The shared check door: the tool's proficiency and the gloves on a lock.
   const { rollCharacterCheck } = await import("../src/lib/dm/contest-roll.ts");
-  const pick = await forced([10], () => rollCharacterCheck(world.campaign(), world.sheet(picker.id), { ability: "dex", tool: "thieves' tools", about: "locks", dc: 15 }, "manacles"));
+  const { checkSaid } = await import("../src/lib/roll-parts.ts");
+  const pick = await forced([10], () => rollCharacterCheck(world.campaign(), world.sheet(picker.id), { ability: "dex", tool: "thieves' tools", about: "locks", dc: 15 }, checkSaid("slip_manacles")));
   assert.equal(pick.total, 10 + 9, `rollCharacterCheck picks the lock with the tools and the gloves: ${JSON.stringify(pick)}`);
 });
 

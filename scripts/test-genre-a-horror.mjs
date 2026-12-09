@@ -12,13 +12,14 @@ const { soleSurvivorResistances, soleSurvivorSpeed } = await import("../src/lib/
 const forced = await import("../src/lib/dm/forced-save.ts");
 const campaigns = await import("../src/lib/db/campaigns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
+const { saveSaid } = await import("../src/lib/roll-parts.ts");
 const d20s = () => t.world.diceLog().filter((die) => die.sides === 20).length;
 // One save the engine forces on the holder for a creature of the fight.
 function forcedSave(scene, from, resists, ability = "wis") {
   t.world.clearDice();
   t.world.diceLog();
   t.world.dice(5, 17);
-  forced.rollCharacterSave(campaigns.getCampaignById(t.world.campaignId), null, sheet(scene.holder.id), ability, 10, "a probe", resists, t.kit.enemy(from.id));
+  forced.rollCharacterSave(campaigns.getCampaignById(t.world.campaignId), null, sheet(scene.holder.id), ability, 10, saveSaid("plain"), resists, t.kit.enemy(from.id));
   t.world.clearDice();
   return d20s();
 }

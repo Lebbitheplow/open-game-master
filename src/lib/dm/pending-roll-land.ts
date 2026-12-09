@@ -46,6 +46,7 @@ import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { holdDeliveries, publishPersisted } from "@/lib/events";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
+import { saidOfCard } from "@/lib/roll-words";
 
 // What a landed roll leaves: its record, or, for dice whose call waits again
 // on another roll, the word that they are kept (held-call.ts runHeldAgain).
@@ -177,9 +178,9 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
           pending.attack && pending.characterId ? { kind: "sheet", id: pending.characterId, name: pending.attack.attacker } : null,
           cardRoller(pending.characterId ? getSheetById(pending.characterId) : null),
         ),
-        detail: pending.detail,
-        // As the card kept them; a card dealt before cards did has none.
-        parts: pending.parts,
+        // As the card kept it: its fields, or the sentence alone of a card
+        // dealt before cards kept any (src/lib/roll-words.ts saidOfCard).
+        ...saidOfCard(pending),
         advantage: pending.advantage,
         dc: pending.dc,
         result: outcome,

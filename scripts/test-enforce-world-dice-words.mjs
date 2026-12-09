@@ -36,6 +36,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { rollHomes } from "./lib/roll-homes.mjs";
 
@@ -231,8 +232,8 @@ function holdsDie(roll, { before, die, sheet = null, seen = "public", turn, fren
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, [turn], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", sheet, french), `${what}: a French table's card`);
-  assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", sheet, spanish), `${what}: a Spanish table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", sheet, behindFront(translate, "fr", french, roll, sheet)), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", sheet, behindFront(translate, "es", spanish, roll, sheet)), `${what}: a Spanish table's card`);
 }
 
 // ---- a poison ----

@@ -17,7 +17,7 @@ import { resolveRollExpression, type RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { getRoll } from "@/lib/db/rolls";
-import { checkParts, checkSaid, foeCheckParts, rollDecidesSurprise, rollSkill, saidCheckParts } from "@/lib/roll-parts";
+import { checkParts, checkSaid, foeCheckParts, initiativeParts, rollDecidesSurprise, rollSkill, saidCheckParts } from "@/lib/roll-parts";
 
 // What happens as a fight opens (SRD 5.1, Combat Step by Step): who is
 // surprised, decided by the hiders' Stealth against each opponent's passive
@@ -26,7 +26,7 @@ import { checkParts, checkSaid, foeCheckParts, rollDecidesSurprise, rollSkill, s
 // encounter-tools (the initiative totals go back through a callback).
 //
 // Inside the GM call that opens the fight, every roll here joins that call's
-// turn (issue #915): a creature's Stealth through dmRoll, a character's
+// turn (issue #915): a creature's Stealth through wordedDmRoll, a character's
 // Stealth and initiative through the one door for a roll's record
 // (roll-record.ts). No turn is handed in, so a fight opened outside a call
 // (a companion turning on the party, encounter-tools.ts startFightAgainst)
@@ -115,7 +115,7 @@ export function decideAmbush(
     // Filed as the ambush's own (`purpose`), so a call run again does not
     // take it for the GM's earlier ask (stealthThisTurn below), and said in
     // fields: "stealth, lying in wait", in the reader's language.
-    const parts = { ...saidCheckParts(resolved.parts ?? checkParts({ skill: "stealth" }), checkSaid("lie_in_wait"), null), purpose: "surprise" as const };
+    const parts = saidCheckParts({ ...(resolved.parts ?? checkParts({ skill: "stealth" })), purpose: "surprise" }, checkSaid("lie_in_wait"), null);
     // The player's own Stealth (src/lib/dm/character-roll.ts): a seat on
     // physical dice rolls it before the surprise is decided, as it then
     // rolls its initiative.
@@ -205,13 +205,16 @@ export function rollOpeningInitiative(
     spendRollCarriers(campaign.id, sheet.id, resolved.spendInspiration);
     // Thrown by the server, and still the player's to answer with what they
     // hold (Lucky, Bardic Inspiration: WAVE1 R4) before the order locks.
-    const outcome = rollCharacterD20(campaign, sheet, { kind: "initiative", expression: resolved.expression, ...resolved.said, mayWait: false });
+    // Its words are initiative's own, in fields (src/lib/roll-parts.ts), as
+    // the resolver says them of the roll it built.
+    const parts = initiativeParts();
+    const outcome = rollCharacterD20(campaign, sheet, { kind: "initiative", expression: resolved.expression, parts, mayWait: false });
     const roll = recordRoll({
       campaignId: campaign.id,
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "initiative",
-      ...resolved.said,
+      parts,
       result: outcome,
     });
     note = record(sheet.id, roll.total) ?? note;

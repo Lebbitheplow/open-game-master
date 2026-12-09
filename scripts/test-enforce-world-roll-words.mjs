@@ -80,6 +80,7 @@ import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { settleQueue } from "./lib/enforce-narrator.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
@@ -95,7 +96,6 @@ const { listOpenPendingRolls, publicPendingRoll } = await import("../src/lib/db/
 const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
 const { optionsForPending } = await import("../src/lib/dm/after-roll.ts");
-const { saveAbilityIn } = await import("../src/lib/dm/lineage-after-roll-logic.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
@@ -377,9 +377,9 @@ function holdsSave(roll, { before, ability = "con", say = "vs", from, who, at, s
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, [turn], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", "saving_throw", sheet, french, physical), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", "saving_throw", sheet, behindFront(translate, "fr", french, roll, sheet), physical), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", "saving_throw", sheet, spanish, physical), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", "saving_throw", sheet, behindFront(translate, "es", spanish, roll, sheet), physical), `${what}: a Spanish table's card`);
   }
 }
 
@@ -406,9 +406,9 @@ function holdsCheck(roll, { before, kind = "ability_check", skill, ability, chec
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, [turn], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet.name), cardIn("fr", kind, sheet, french, physical), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet.name), cardIn("fr", kind, sheet, behindFront(translate, "fr", french, roll, sheet), physical), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet.name), cardIn("es", kind, sheet, spanish, physical), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet.name), cardIn("es", kind, sheet, behindFront(translate, "es", spanish, roll, sheet), physical), `${what}: a Spanish table's card`);
   }
 }
 
@@ -435,7 +435,7 @@ await test("a disease of the table's own caught (afflict with a disease written 
     spanish: "Aria: salvación de DES contra Marsh Fever",
   });
   assert.equal(made[0].parts.worded, 3);
-  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de DEX contre Marsh Fever)");
+  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de DEX contre Marsh Fever)");
 });
 
 await test("a workshop disease's save after a long rest (afflict lays it with its symptoms, then take_rest): \"Aria: CON save vs Marsh Fever after a long rest\", a sentence of its own in the eighth version of the words, and a French table reads \"après un repos long\"", async () => {
@@ -782,7 +782,7 @@ await test("a Potion of Poison drunk (use_item Potion of Poison): the first save
   });
   holdsSave(turns[1], { ...potion, before: "Aria: CON save vs Potion of Poison, turn 2", say: "at_turn", at: 2, french: "Aria : jet de sauvegarde de CON contre Potion toxique, tour 2" });
   holdsSave(turns[2], { ...potion, before: "Aria: CON save vs Potion of Poison, turn 3", say: "at_turn", at: 3, french: "Aria : jet de sauvegarde de CON contre Potion toxique, tour 3" });
-  assert.equal(rollCardLabel(fr, turns[0], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Potion toxique, tour 1)");
+  assert.equal(rollCardLabel(fr, turns[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Potion toxique, tour 1)");
 });
 
 await test("the same potion carried under another name than its row's (use_item on a line named \"Murky Draught\" that says it is a Potion of Poison): the saves store the name as carried, with the row as the item's key, so the first is in the eighth version of the words too, and a French table reads the name as written", async () => {
@@ -1108,7 +1108,7 @@ await test("a scroll read above the reader's own slots (use_item on a scroll of 
     spanish: "Aria: lectura de un pergamino de Disintegrate",
   });
   assert.equal(made[0].parts.worded, 8);
-  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de caractéristique (Aria : lecture d’un parchemin de Désintégration)");
+  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de caractéristique (lecture d’un parchemin de Désintégration)");
 });
 
 await test("a scroll copied into a spellbook (learn_spell from a scroll): \"arcana, to copy See Invisibility from a scroll into the spellbook\", which names nobody in front and opens with the skill's id, and a French table reads the skill and the spell in French", async () => {
@@ -1237,7 +1237,7 @@ await test("a failed save of the world's rolled again by a feature (afflict Serp
   });
 });
 
-await test("Lucky Footwork's reader and a disease's Dexterity save that waits on its card (afflict with a workshop disease caught on a Dexterity save, 3 short): the save waits on a card whose sentence is the one the site wrote before, the reader still finds \"DEX\" in it and offers the d4, and the roll that lands from the card is the same save", async () => {
+await test("Lucky Footwork's reader and a disease's Dexterity save that waits on its card (afflict with a workshop disease caught on a Dexterity save, 3 short): the save waits on a card whose sentence is the one the site wrote before, the reader finds the save's ability in the card's fields and offers the d4, and the roll that lands from the card is the same save", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { race: "rabbitfolk" })]);
   // The suite's sheet takes no trait from its race: the trait is set on it.
   world.patch(aria.id, { features: [...world.sheet(aria.id).features.filter((entry) => entry.name !== "Lucky Footwork"), { name: "Lucky Footwork", source: "race" }] });
@@ -1252,8 +1252,8 @@ await test("Lucky Footwork's reader and a disease's Dexterity save that waits on
   assert.equal(card.detail, "Aria: DEX save vs Marsh Fever");
   const fields = { used: byAbility("dex"), resists: "disease", save: { say: "vs", from: named("Marsh Fever"), who: asSheet(aria) }, worded: CAST_WORDS_VERSION };
   assert.deepEqual(card.parts, fields);
-  // The reader reads the card's sentence, never its fields.
-  assert.equal(saveAbilityIn(card.detail), "dex");
+  // The rule reads the save's ability from the card's fields.
+  assert.equal(rollAbility(card), "dex");
   assert.ok(card.thrown.options.some((option) => option.id === "lucky_footwork"), "the card as thrown does not offer Lucky Footwork");
   assert.ok(optionsForPending(card, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), "the card read again does not offer Lucky Footwork");
 
@@ -1272,7 +1272,7 @@ await test("Lucky Footwork's reader and a disease's Dexterity save that waits on
   const landed = listRecentRolls(world.campaignId, 200).filter((roll) => !known.has(roll.id));
   assert.deepEqual(landed.map((roll) => [roll.kind, roll.detail, roll.characterId, roll.dc, roll.total, rollAbility(roll), rollResists(roll)]), [["saving_throw", "Aria: DEX save vs Marsh Fever", aria.id, 12, 12, "dex", "disease"]]);
   assert.deepEqual(landed[0].parts.save, fields.save);
-  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (Aria : jet de sauvegarde de DEX contre Marsh Fever"), true, rollCardLabel(fr, landed[0], aria.name));
+  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (jet de sauvegarde de DEX contre Marsh Fever"), true, rollCardLabel(fr, landed[0], aria.name));
   // The save made, nothing took hold.
   assert.equal((getClock(world.campaignId).afflictions?.[aria.id] ?? []).length, 0);
 });
@@ -1373,9 +1373,11 @@ await test("a poison's save on a seat that rolls its own dice (afflict Drow Pois
   assert.equal(card.reason, "Aria: CON save vs Drow Poison");
   const save = { say: "vs", from: poison("Drow Poison"), who: asSheet(aria) };
   assert.deepEqual(card.parts, { used: byAbility("con"), resists: "poison", save, worded: CAST_WORDS_VERSION }, "the card does not say the save in fields");
-  // What the seat is sent of it: the fields that make its words, and no id.
-  assert.deepEqual(publicPendingRoll(card).parts.save, { ...save, who: { kind: "sheet", name: aria.name } });
-  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Drow Poison)");
+  // What the seat is sent of it: the fields that make its words, and no id
+  // but the one the card is dealt to, who rolls: the card says whose it is,
+  // and names them once, in front.
+  assert.deepEqual(publicPendingRoll(card).parts.save, save);
+  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Drow Poison)");
 
   // The player enters their d20: a 12, one short of DC 13.
   const roll = await enters(world, aria, card, 12);
@@ -1407,7 +1409,7 @@ await test("a haggle on a seat that rolls its own dice (open_shop, then haggle):
   assert.equal(card.detail, "Aria: haggling at The Brass Scale (Persuasion)", "the card's sentence is not the one the site wrote before");
   const check = { say: "haggle", from: named("The Brass Scale"), who: asSheet(aria) };
   assert.deepEqual(card.parts, { used: bySkill("persuasion"), check, worded: WORLD_WORDS_VERSION }, "the card does not say the check in fields");
-  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Test de compétence (Aria : marchandage à The Brass Scale (Persuasion))");
+  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Test de compétence (marchandage à The Brass Scale (Persuasion))");
 
   // The player enters their d20: a 12, one short of a town's DC 13.
   const roll = await enters(world, aria, card, 12);
@@ -1423,7 +1425,7 @@ await test("a haggle on a seat that rolls its own dice (open_shop, then haggle):
     spanish: "Aria: regateo en The Brass Scale (Persuasion)",
   });
   assert.equal(roll.detail, "Aria: haggling at The Brass Scale (Persuasion) (physical)");
-  assert.equal(rollCardLabel(fr, roll, aria.name), "Aria · Test de compétence (Aria : marchandage à The Brass Scale (Persuasion) (dés physiques))");
+  assert.equal(rollCardLabel(fr, roll, aria.name), "Aria · Test de compétence (marchandage à The Brass Scale (Persuasion) (dés physiques))");
 });
 
 // ---- a creature the table has not seen ----

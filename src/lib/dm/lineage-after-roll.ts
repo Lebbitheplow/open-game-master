@@ -24,6 +24,7 @@ import { inPlay } from "@/lib/dm/roster";
 import { markReactionUsed } from "@/lib/dm/turn-budget";
 import { holdsFeature } from "@/lib/srd/feature-names";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { Ability } from "@/lib/srd/authored-effects-types";
 
 // The roller's allies they can see within 30 feet: the other characters in
 // play, up and not dead. Off a board the fiction decides, and every one of
@@ -35,7 +36,7 @@ export function alliesInSight(campaignId: string, sheet: CharacterSheet, feet = 
 }
 
 type Roll =
-  | { kind: string; outcome: RollResult; dc: number | null; spent?: readonly AfterRollId[]; detail?: string | null }
+  | { kind: string; outcome: RollResult; dc: number | null; spent?: readonly AfterRollId[]; save?: Ability | null }
   | { kind: "attack"; outcome: RollResult; ac: number; critRange: number };
 
 // The roller's own lineage choices on this roll (after-roll.ts allyChoicesFor
@@ -53,7 +54,7 @@ export function lineageChoicesFor(campaignId: string, sheet: CharacterSheet, rol
     taken: new Set("spent" in roll ? (roll.spent ?? []) : []),
     reactionFree: canReactNow(campaignId, sheet),
     allies: holdsFeature(sheet, "Saving Face") ? alliesInSight(campaignId, sheet) : 0,
-    detail: "detail" in roll ? roll.detail : null,
+    save: "save" in roll ? roll.save : null,
   });
 }
 

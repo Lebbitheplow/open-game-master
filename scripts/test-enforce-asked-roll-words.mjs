@@ -88,6 +88,7 @@ import fs from "node:fs";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { monsterKit } from "./lib/enforce-monsters.mjs";
 import { settleQueue } from "./lib/enforce-narrator.mjs";
@@ -328,16 +329,17 @@ function holds(roll, { before, kind = "skill_check", skill, ability, check, save
   // A card names its roller in front: who the roll names, else the sheet.
   const front = attacker?.name ?? sheet?.name;
   const card = (locale, words) => `${front ? `${front} · ` : ""}${translate(locale, LABEL[kind])} (${words}${physical ? ` ${physicalIn(locale)}` : ""})`;
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), card("fr", french), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), card("fr", behindFront(translate, "fr", french, roll, sheet)), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), card("es", spanish), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), card("es", behindFront(translate, "es", spanish, roll, sheet)), `${what}: a Spanish table's card`);
   }
 }
 
 // A creature or a character as a seat is sent it on a waiting card: by its
-// name, with no id.
+// name, with no id. Who rolls keeps theirs where they are the character the
+// card is dealt to (`whose`): the card says whose it is, and names them once.
 const sent = (target) => (target ? { kind: target.kind, name: target.name } : undefined);
-const sentWords = (words) => (words ? { ...words, ...(words.who ? { who: sent(words.who) } : {}), ...(words.of ? { of: sent(words.of) } : {}) } : undefined);
+const sentWords = (words, whose) => (words ? { ...words, ...(words.who ? { who: words.who.kind === "sheet" && words.who.id === whose ? words.who : sent(words.who) } : {}), ...(words.of ? { of: sent(words.of) } : {}) } : undefined);
 
 // One waiting card held to its sentence and its parts: what the server
 // keeps of it, and what its seat is sent, the fields that make its words and
@@ -359,8 +361,8 @@ function holdsCard(card, { before, kind = "skill_check", skill, ability, check, 
   );
   // What a save resists and what a rule asks of a roll stay on the server.
   const shown = publicPendingRoll(card).parts;
-  assert.deepEqual(shown, { ...(used ? { used } : {}), ...(check ? { check: sentWords(check) } : {}), ...(save ? { save: sentWords(save) } : {}), worded: ASKED_WORDS_VERSION }, `${what}: what its seat is sent`);
-  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, parts: shown }, sheet.name), `${sheet.name} · ${translate("fr", LABEL[kind])} (${french})`, `${what}: a French seat's card`);
+  assert.deepEqual(shown, { ...(used ? { used } : {}), ...(check ? { check: sentWords(check, sheet.id) } : {}), ...(save ? { save: sentWords(save, sheet.id) } : {}), worded: ASKED_WORDS_VERSION }, `${what}: what its seat is sent`);
+  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: shown }, sheet.name), `${sheet.name} · ${translate("fr", LABEL[kind])} (${behindFront(translate, "fr", french, { attacker: null, parts: shown }, sheet)})`, `${what}: a French seat's card`);
 }
 
 // ---- request_roll ----
@@ -745,7 +747,7 @@ await test("a group's check: each character's roll names them in front and says 
     });
   }
   assert.equal(creeps.made[0].detail, "Borin: group stealth check");
-  assert.equal(rollCardLabel(fr, creeps.made[0], borin.name), "Borin · Test de compétence (Borin : test de groupe de Discrétion)");
+  assert.equal(rollCardLabel(fr, creeps.made[0], borin.name), "Borin · Test de compétence (test de groupe de Discrétion)");
 
   // By a bare ability.
   args = { ability: "str", dc: 10, characterIds: [borin.id, corin.id], reason: "the gate" };
@@ -823,7 +825,7 @@ await test("a check to sway someone of the story: it names the character in fron
   assert.deepEqual(kinds(landed), ["skill_check"]);
   holds(landed[0], { before, skill, check: sways(aria), sheet: aria, dc: card.dc, turn: card.turnId, physical: true, french: `Aria : ${skillFr("persuasion")} sur Mira` });
   assert.equal(landed[0].detail, "Aria: persuasion on Mira (physical)");
-  assert.equal(rollCardLabel(fr, landed[0], aria.name), "Aria · Test de compétence (Aria : Persuasion sur Mira (dés physiques))");
+  assert.equal(rollCardLabel(fr, landed[0], aria.name), "Aria · Test de compétence (Persuasion sur Mira (dés physiques))");
 });
 
 await test("a beat between two people that rolls a skill: the check names the character in front and the one it is toward after, by name, and says the skill by its id; on a seat's own dice the card says the same in fields", async () => {
@@ -1170,7 +1172,7 @@ await test("a pact's sabotage: a theft at the night watch, a false trail and the
     spanish: "Corin: Sleight of Hand, en la noche",
   });
   assert.equal(taken[0].detail, "Corin: Sleight of Hand, in the night");
-  assert.equal(rollCardLabel(fr, taken[0], thief.name), "Corin · Test de compétence (Corin : Escamotage, dans la nuit)");
+  assert.equal(rollCardLabel(fr, taken[0], thief.name), "Corin · Test de compétence (Escamotage, dans la nuit)");
 
   // A guide's Survival against the party's best.
   const road = await pactTable({ corin: { class: "ranger" } });

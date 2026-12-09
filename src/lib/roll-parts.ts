@@ -199,9 +199,26 @@ export type RollParts = {
   worded?: number;
 };
 
-// Parts that make a roll's words: what a moved family's builders return,
-// and what a site may hand the door in place of a sentence.
-export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION | typeof GM_DICE_VERSION };
+// Parts that make a roll's words: what the builders return, and what a
+// site hands a door, which takes no sentence.
+// Only the builders in this module make them: the type carries a mark no
+// object written elsewhere has, so the type checker refuses an object
+// written at a door ({ used, worded: 1 }) and a builder's fields spread
+// into a new one with others over them ({ ...featureParts("Rage"), used }),
+// either of which could say anything. The mark is a class's private member
+// because a spread drops one. It does not stop a field set on a builder's
+// return afterwards, nor a sentence handed a builder where a name goes;
+// scripts/test-roll-sentence-sites.mjs reads the sites for those.
+// A stored roll's fields read back are told by makesWords
+// (src/lib/roll-words.ts), which looks at their version.
+declare class BuiltHere {
+  private readonly builtHere: true;
+}
+type Worded = RollParts & { worded: typeof WORDS_VERSION | typeof ACTION_WORDS_VERSION | typeof CAST_WORDS_VERSION | typeof SAVE_WORDS_VERSION | typeof CHECK_WORDS_VERSION | typeof ASKED_WORDS_VERSION | typeof FEATURE_WORDS_VERSION | typeof WORLD_WORDS_VERSION | typeof DICE_WORDS_VERSION | typeof THROWN_WORDS_VERSION | typeof FEATURE_DICE_VERSION | typeof TURNED_DICE_VERSION | typeof HEALING_DICE_VERSION | typeof OWN_DICE_VERSION | typeof GM_DICE_VERSION };
+export type WordedParts = Worded & BuiltHere;
+// The mark, put on by the builders below, which each end in this. It is a
+// type alone: nothing is added to what is stored. Not exported.
+const built = (parts: Worded): WordedParts => parts as WordedParts;
 
 // What a roll says of itself as it is recorded or dealt as a card: the
 // sentence its site wrote, or parts that make its words. One of the two,
@@ -209,6 +226,10 @@ export type WordedParts = RollParts & { worded: typeof WORDS_VERSION | typeof AC
 export type RollSaid<Parts = RollParts | null> = { detail: string; parts?: Parts } | { detail?: undefined; parts: WordedParts };
 
 // A stored roll, as its readers here take it.
+// A roll not yet on record has the same two, and is read the same way: a
+// waiting card as it is, a door's roll as it is thrown with its fields or
+// none (src/lib/dm/after-roll.ts, src/lib/dm/character-roll.ts,
+// src/lib/dm/invoke-roll.ts), so a rule asks one reader whichever it holds.
 type Recorded = Pick<StoredRoll, "parts" | "detail">;
 
 export const ABILITIES: readonly Ability[] = ["str", "dex", "con", "int", "wis", "cha"];
@@ -276,7 +297,7 @@ export function strikeParts(used: RollUsed, target: RollTarget, notes: readonly 
 function wordedParts(used: RollUsed, targets: readonly RollTarget[], aim: "vs" | "on", notes: readonly RollNote[]): WordedParts {
   const bare = used.kind === "action" && !used.key;
   const worded = saysGmWords(used) ? GM_DICE_VERSION : saysWorldWords(used) ? WORLD_WORDS_VERSION : saysFeatureWords(used, notes) ? FEATURE_WORDS_VERSION : notes.some(isLaterNote) ? CAST_WORDS_VERSION : bare ? ACTION_WORDS_VERSION : WORDS_VERSION;
-  return { used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded };
+  return built({ used, targets: [...targets], aim, ...(notes.length ? { notes: [...notes] } : {}), worded });
 }
 
 // The notes a site hands a builder, as they are stored: one of the engine's
@@ -440,7 +461,7 @@ export function saveSaid(say: RollSaveId, from?: string | RollUsed | null, more:
 // with the saves the world asks for (isWorldSave).
 export function forcedSaveParts(base: RollParts, said: SaveSaid, who: NamedTarget | null): WordedParts {
   const save: RollSave = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.at === "number" ? { at: said.at } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}) };
-  return { ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isWorldSave(save) ? WORLD_WORDS_VERSION : isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION };
+  return built({ ...base, save, ...(said.notes?.length ? { notes: [...said.notes] } : {}), worded: isWorldSave(save) ? WORLD_WORDS_VERSION : isFeatureSave(save, said.notes ?? []) ? FEATURE_WORDS_VERSION : isAskedSave(save) ? ASKED_WORDS_VERSION : isLaterSave(save) ? SAVE_WORDS_VERSION : CAST_WORDS_VERSION });
 }
 
 // A death save: a saving throw tied to no ability, so no rule reads one back
@@ -475,7 +496,7 @@ export function checkSaid(say: RollCheckId, more: { from?: string | RollUsed | n
 // the eighth for one added with the checks the world asks for (isWorldCheck).
 export function saidCheckParts(base: RollParts, said: CheckSaid, who: NamedTarget | null, tail = false): WordedParts {
   const check: RollCheck = { say: said.say, ...(said.from ? { from: said.from } : {}), ...(said.of ? { of: said.of } : {}), ...(who ? { who } : {}), ...(typeof said.dc === "number" ? { dc: said.dc } : {}), ...(said.again ? { again: true } : {}), ...(tail ? { tail: true } : {}), ...(typeof said.count === "number" ? { count: said.count } : {}) };
-  return { ...base, check, worded: isWorldCheck(check) ? WORLD_WORDS_VERSION : isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION };
+  return built({ ...base, check, worded: isWorldCheck(check) ? WORLD_WORDS_VERSION : isFeatureCheck(check) || saysFeatureWords(check.from) ? FEATURE_WORDS_VERSION : isLaterCheck(check) ? ASKED_WORDS_VERSION : CHECK_WORDS_VERSION });
 }
 
 // A roll asked for by name (request_roll, a player's own from their sheet),
@@ -521,7 +542,7 @@ export function dieSaid(say: RollDieId, more: { from?: RollUsed | null; of?: Nam
 // fourteenth for one added with a feature's own die (isOwnDie), or the
 // fifteenth for one added with the GM's own dice (isGmDie).
 export function dieParts(said: RollDie, who: NamedTarget | null = null, targets: readonly RollTarget[] = []): WordedParts {
-  return { die: { ...said, ...(who ? { who } : {}) }, ...(targets.length ? { targets: [...targets] } : {}), worded: isGmDie(said) ? GM_DICE_VERSION : isOwnDie(said) ? OWN_DICE_VERSION : isHealingDie(said) ? HEALING_DICE_VERSION : isTurnedDie(said) ? TURNED_DICE_VERSION : isFeatureDie(said) ? FEATURE_DICE_VERSION : DICE_WORDS_VERSION };
+  return built({ die: { ...said, ...(who ? { who } : {}) }, ...(targets.length ? { targets: [...targets] } : {}), worded: isGmDie(said) ? GM_DICE_VERSION : isOwnDie(said) ? OWN_DICE_VERSION : isHealingDie(said) ? HEALING_DICE_VERSION : isTurnedDie(said) ? TURNED_DICE_VERSION : isFeatureDie(said) ? FEATURE_DICE_VERSION : DICE_WORDS_VERSION });
 }
 
 // A feature's own die, said by the feature alone: "Aria: Parry", "Mote of
@@ -540,7 +561,7 @@ export function ownDieParts(feature: string | RollUsed, who: NamedTarget | null 
 // roll was made with. No rule reads it back: such a die is never a save's or
 // a check's kind of roll, which is how a rule finds the one it reads.
 export function besideParts(parts: WordedParts, used: RollUsed): WordedParts {
-  return { ...parts, used };
+  return built({ ...parts, used });
 }
 
 // An area's save rolled for a knight's echo, with the knight's bonus: "Aria's
@@ -604,7 +625,7 @@ export function recordedUsed(by: { kind: "enemy" | "sheet" | "hazard" }, attack:
 // the attack is against, joined as an attack's target is ("Bite again, at
 // disadvantage (Protection) vs Aria").
 export function rolledAgainParts(said: RollDie, feature: string, target: RollTarget): WordedParts {
-  return { ...namedAfter(dieParts(said, null, [target]), feature), aim: "vs" };
+  return built({ ...namedAfter(dieParts(said, null, [target]), feature), aim: "vs" });
 }
 
 // What a site says a source threw (a trap's damage, a fall's, a draught's),
@@ -623,13 +644,13 @@ export function thrownSaid(say: Exclude<RollThrownId, "attack">, dice: string, m
 // target as an area's are. The tenth version of the words, since no earlier
 // reader has these sentences.
 export function thrownParts(said: RollThrown, targets: readonly RollTarget[]): WordedParts {
-  return { thrown: said, targets: [...targets], aim: "on", worded: THROWN_WORDS_VERSION };
+  return built({ thrown: said, targets: [...targets], aim: "on", worded: THROWN_WORDS_VERSION });
 }
 
 // A source's attack roll against one target's armour (a trap's dart):
 // "Attack vs Aria, AC 16".
 export function sourceAttackParts(target: RollTarget, ac: number): WordedParts {
-  return { thrown: { say: "attack", at: ac }, targets: [target], aim: "vs", worded: THROWN_WORDS_VERSION };
+  return built({ thrown: { say: "attack", at: ac }, targets: [target], aim: "vs", worded: THROWN_WORDS_VERSION });
 }
 
 // An ability as what a sentence names whole, by its id: the ability a
@@ -637,6 +658,12 @@ export function sourceAttackParts(target: RollTarget, ac: number): WordedParts {
 // (Perception) check").
 export function abilityUsed(ability: Ability): RollUsed {
   return { kind: "ability", key: ability, name: ABILITY_NAMES[ability] ?? ability };
+}
+
+// The same save with its roller named in front: a character fighting the
+// party, whose save a creature's door hands on to the character's.
+export function namedSave(said: SaveSaid): SaveSaid {
+  return { ...said, named: true };
 }
 
 // The same check with its roller named in front: a character fighting the
@@ -712,7 +739,7 @@ export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
   const notes: RollNote[] = [...(parts.notes ?? []), { engine: note }];
   // A note added with a feature's saves makes the roll the seventh version,
   // as it does where a builder is handed it.
-  return { ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) };
+  return built({ ...parts, notes, ...(saysFeatureWords(null, notes) ? { worded: FEATURE_WORDS_VERSION } : {}) });
 }
 
 // The same roll with a name after it in brackets, shown as written: the
@@ -721,7 +748,7 @@ export function noted(parts: WordedParts, note: RollNoteId): WordedParts {
 // (Longsword)"). The name is a value handed in, never words of the code's:
 // the engine's own words after a roll are a note by its id (noted).
 export function namedAfter(parts: WordedParts, name: string): WordedParts {
-  return { ...parts, notes: [...(parts.notes ?? []), { typed: name }] };
+  return built({ ...parts, notes: [...(parts.notes ?? []), { typed: name }] });
 }
 
 // Whoever made a hit, as a creature a sentence names: a creature of the

@@ -14,7 +14,8 @@ import { board, holdTurn, nextTurn as nextZoneTurn } from "./lib/enforce-zones.m
 
 const { test, finish } = suite("test-enforce-damage-cards");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
-const { rollCard } = await import("../src/lib/dm/roll-card.ts");
+const { sheetAttacker, wordedCard } = await import("../src/lib/dm/roll-card.ts");
+const { featureParts, nameTarget } = await import("../src/lib/roll-parts.ts");
 
 const snapshot = (world) => new Set(listRecentRolls(world.campaignId, 200).map((roll) => roll.id));
 const cardsSince = (world, before) =>
@@ -328,10 +329,11 @@ await test("Mirror Image: the d20 that decides whether a duplicate is struck is 
 await test("A flat amount rolls no dice and stores no card; dice always do.", async () => {
   const { world, sheets: [fighter] } = await table([FIGHTER]);
   const before = snapshot(world);
-  assert.equal(rollCard(world.campaign(), null, fighter.id, "damage", "Aura of Conquest vs Goblin", "5", null).total, 5);
+  const aura = featureParts("Aura of Conquest", nameTarget("enemy", "Goblin"));
+  assert.equal(wordedCard(world.campaign(), null, fighter.id, "damage", aura, "5", sheetAttacker(fighter)).total, 5);
   assert.equal(cardsSince(world, before).length, 0, "a flat 5 was carded");
   world.dice(3);
-  rollCard(world.campaign(), null, fighter.id, "damage", "Aura vs Goblin", "1d4", null);
+  wordedCard(world.campaign(), null, fighter.id, "damage", aura, "1d4", sheetAttacker(fighter));
   world.clearDice();
   assert.equal(cardsSince(world, before).length, 1);
 });

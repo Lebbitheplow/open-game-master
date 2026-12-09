@@ -326,7 +326,7 @@ those places rather than to re-prove the rows already held.
 | medium | An NPC reaction with a penalty rolled `2d6+-3`, which no dice parser reads: a DM could not give a reaction roll a penalty from the console or the model. | `social-tools.ts` handleNpcReaction |
 | medium | A conjuring spell's creatures faded on the clock or at the round wrap and the caster went on concentrating on the spell: the next concentration spell was told it replaced one that no longer existed. | `concentration-upkeep.ts` endConcentrationOnFadedSummons, called from `condition-tick.ts` and `encounter-tools.ts` |
 | low | `aoe_damage` and `use_reaction` were offered at a quiet table and refused for want of a fight (`needsEncounter` unset). | `catalog-combat.ts` |
-| low | Under `hpMethod: rolled` the hit die a level-up rolled left no dice card: the player saw a number arrive and no die. | `sheet/route.ts` (now `rollCard`) |
+| low | Under `hpMethod: rolled` the hit die a level-up rolled left no dice card: the player saw a number arrive and no die. | `sheet/route.ts` (now `wordedCard`) |
 
 Everything else the four suites ask is held: 192 + 15 + 11 + 67 rules, no
 known gaps. The character creator's doors refused or corrected every

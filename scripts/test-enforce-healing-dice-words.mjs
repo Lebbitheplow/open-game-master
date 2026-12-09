@@ -19,7 +19,9 @@
 //     the character in front, in the ninth version of the words, which had
 //     that sentence already ("Rolf: Rally");
 //   - who it is recorded for and whose roll it is are who they were before:
-//     the character whose feature, spell or potion it is, whoever is healed;
+//     the character whose feature, spell or potion it is, whoever is healed
+//     (but Talking Cure's hit die, the counselled companion's own, and
+//     Triage's d4, the GM's);
 //   - a French table's card reads in French, a Spanish and a German one in
 //     theirs. A spell and an item read by their names in the reader's
 //     language where it has them ("Soins", "Potion de guérison"), a
@@ -51,22 +53,53 @@
 //     (cast-buff.ts): False Life and Heroes' Feast;
 //   - a maneuver's temporary hit points (maneuver-uses.ts): Rally;
 //   - temporary hit points as a turn ends (authored-turns.ts): Twilight
-//     Sanctuary.
+//     Sanctuary;
+//   - a pool of dice that heals another, a pool that heals another and a
+//     pool's temporary hit points for another (resource-tools.ts): Healing
+//     Light, Stim Injector and Inspiring Leader;
+//   - the temporary hit points a feature adds to a stim (genre-a-heals.ts):
+//     Extraction;
+//   - a slot burned to heal a beast's form (mutations.ts): Combat Wild Shape;
+//   - a shifter's form (mt-species-spends.ts): Shifting, Beasthide;
+//   - a spend's row that heals and one that gives temporary hit points
+//     (authored-spend-effects.ts): Field Repair, and Activate Cannon's
+//     protector;
+//   - a draught (genre-b-cure.ts): Emergency Draught;
+//   - the temporary hit points of a spell's variant (cast-buff.ts): Enhance
+//     Ability, bear's endurance;
+//   - hit points regained as a turn ends (authored-turns.ts): Protective
+//     Spirit;
+//   - a garden's healing as a turn starts (genre-cc-a-turns.ts): Garden of
+//     Grief;
+//   - a counselled companion's hit die at a short rest
+//     (genre-b-mystery-rest.ts): Talking Cure;
+//   - the hit points a stabilized patient wakes with
+//     (genre-a-dark-fantasy-vitals.ts): Triage, the one roll here the GM
+//     makes, on nobody's sheet and for the GM's eyes;
+//   - a drone mended as its rigger's turn starts
+//     (genre-a-cyberpunk-drones.ts): Self-Repair Protocol.
+// Each of these was changed on its line to say another sentence, and its
+// case failed.
 //
 // Not driven here:
-//   - the genre classes' rows (genre-a-cyberpunk-drones.ts,
-//     genre-a-dark-fantasy-vitals.ts, genre-a-heals.ts, genre-b-cure.ts,
-//     genre-b-mystery-rest.ts, genre-b-post-apocalyptic-spends.ts,
-//     genre-cc-a-turns.ts), Shifting (mt-species-spends.ts), Combat Wild
-//     Shape (mutations.ts), a pool that heals another or gives another
-//     temporary hit points (resource-tools.ts), a feature's healing and
-//     temporary hit points by a spend's row (authored-spend-effects.ts), and
-//     hit points regained as a turn starts (authored-turns.ts). Each is one
-//     line that hands the door a builder's fields.
+//   - three lines that hand the door a builder's fields and store no roll
+//     under the bundled rules, because every row that reaches them gives a
+//     flat amount, and a flat amount gets no card (roll-card.ts wordedCard,
+//     character-roll.ts rollOwnDice): the temporary hit points a spend's
+//     buff lays (authored-spend-effects.ts, case "buff": Symbiotic Entity
+//     gives four a level), hit points regained as a turn starts
+//     (authored-turns.ts authoredTurnStart: Elder Champion's 10, The Engine
+//     Eternal's 5, Autodoc Implant's and The Body Is a Prayer's Wisdom
+//     modifier) and Flock's Shepherd (genre-b-post-apocalyptic-spends.ts:
+//     the level and the Wisdom modifier). A wrong sentence's id on one of
+//     them changes nothing a table sees until a row there rolls dice; a case
+//     belongs here the day one does.
 //     scripts/test-roll-sentence-sites.mjs holds that a builder's call
 //     stands there and no sentence, and scripts/test-roll-words.mjs holds
-//     what each builder says with the fields the line gives it; neither
-//     runs the line, so a wrong sentence's id put there would pass both;
+//     what each builder says with the fields the line gives it;
+//   - a buff's temporary hit points for somebody else (resource-tools.ts):
+//     Fighting Spirit runs the line for its holder, and no bundled pool's
+//     buff gives them to another;
 //   - a creature the GM keeps off the board: every roll here is for a
 //     character, whom every seat sees. scripts/test-roll-words.mjs holds a
 //     hidden creature a healing die names to "someone unseen".
@@ -80,16 +113,18 @@ import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-healing-dice-words");
-const world = await openWorld({ campaign: { maxPlayers: 20 }, gameSettings: { dicePolicy: "real_allowed" } });
+const world = await openWorld({ campaign: { maxPlayers: 40 }, gameSettings: { dicePolicy: "real_allowed" } });
 const kit = await combatKit(world);
 
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+const { startTurnConditions } = await import("../src/lib/dm/condition-tick.ts");
 const { endTurns } = await import("../src/lib/dm/turn-end.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
@@ -151,7 +186,39 @@ const gale = world.addHero({
 });
 const sami = world.addHero({ name: "Sami", class: "fighter", subclass: "Samurai", level: 3, maxHp: 30, abilities: { str: 16, con: 10 }, proficiencies: TRAINED });
 const nyx = world.addHero({ name: "Nyx", class: "warlock", subclass: "The Genie", level: 14, maxHp: 80, abilities: { cha: 16, con: 10 }, proficiencies: TRAINED });
-const HEROES = [brakk, tam, mira, fenn, oren, pia, una, rolf, wim, moe, sela, ivo, ada, luna, gale, sami, nyx];
+// The holders of the features a spend's row, a turn and a rest roll for, the
+// genre classes' among them: each as its class table builds it at that
+// level, with the same scores, so every modifier but Dexterity and
+// Constitution (+2) is +3.
+const SCORES = { str: 16, dex: 14, con: 14, int: 16, wis: 16, cha: 16 };
+const holder = (name, build) => world.addHero({ name, maxHp: 60, abilities: SCORES, proficiencies: TRAINED, ...build });
+const cele = holder("Cele", { class: "warlock", subclass: "The Celestial", level: 3 });
+const doc = holder("Doc", { class: "trauma_doc", subclass: "Combat Medevac", level: 7 });
+const lea = holder("Lea", { class: "fighter", level: 5, feats: ["Inspiring Leader"] });
+const lune = holder("Lune", {
+  class: "druid", subclass: "Circle of the Moon", level: 2,
+  spellcasting: { ability: "wis", slots: { 1: { max: 3, used: 0 } }, prepared: [], known: [], cantrips: [] },
+});
+const shif = holder("Shif", {
+  class: "fighter", level: 5, race: "shifter", racialChoices: { variant: "beasthide" },
+  features: [{ name: "Beasthide (shifted: an extra 1d6 temporary hit points and 1 more AC)", source: "race" }],
+});
+const mack = holder("Mack", { class: "machinist", level: 1 });
+const reed = holder("Reed", { class: "paladin", subclass: "Oath of Redemption", level: 15 });
+const alma = holder("Alma", { class: "alchemist", subclass: "The Vitriolic School", level: 5 });
+const bea = holder("Bea", {
+  class: "cleric", level: 5,
+  spellcasting: { ability: "wis", slots: SLOTS, prepared: ["Enhance Ability"], known: [], cantrips: [] },
+});
+const alie = holder("Alie", { class: "alienist", level: 1 });
+const plag = holder("Plag", { class: "plague_doctor", subclass: "The Crow Guild", level: 6 });
+const grav = holder("Grav", { class: "grave_knight", subclass: "Court of the Wilted Rose", level: 11 });
+const arti = holder("Arti", {
+  class: "artificer", subclass: "Artillerist", level: 3,
+  spellcasting: { ability: "int", slots: { 1: { max: 3, used: 0 } }, prepared: [], known: [], cantrips: [] },
+});
+const rigg = holder("Rigg", { class: "rigger", subclass: "Drone Jockey", level: 9 });
+const HEROES = [brakk, tam, mira, fenn, oren, pia, una, rolf, wim, moe, sela, ivo, ada, luna, gale, sami, nyx, cele, doc, lea, lune, shif, mack, reed, alma, bea, alie, plag, grav, arti, rigg];
 const BASE = Object.fromEntries(HEROES.map((hero) => [hero.id, world.sheet(hero.id)]));
 
 // Every sheet as it was made, at its full hit points but for the ones a
@@ -216,9 +283,10 @@ assert.equal(says("fr", "{thing}: {owner}'s hit point maximum", { thing: "X", ow
 
 // One roll held to its sentence, its parts, who it is recorded for and its
 // card. `before`: the sentence the site wrote by hand. `parts`: its fields,
-// whole. `sheet`: the character whose roll it is. `french`, `spanish`,
+// whole. `sheet`: the character whose roll it is, or `gm: true` for dice the
+// GM rolls, on nobody's sheet and for the GM's eyes. `french`, `spanish`,
 // `german`: its words on a card.
-function holds(roll, { before, parts, sheet, french, spanish, german }) {
+function holds(roll, { before, parts, sheet, gm = false, french, spanish, german }) {
   assert.ok(roll, `no roll "${before}" was stored`);
   const what = `${roll.kind} "${roll.detail}"`;
   assert.equal(roll.kind, "custom", `${what}: its kind`);
@@ -227,12 +295,12 @@ function holds(roll, { before, parts, sheet, french, spanish, german }) {
   assert.equal(rollSentence({ parts: roll.parts }), roll.detail, `${what}: the stored sentence is not the one its parts make`);
   // Its parts are these and nothing more.
   assert.deepEqual(roll.parts, parts, `${what}: its parts, whole`);
-  assert.equal(roll.characterId, sheet.id, `${what}: the character it is recorded for`);
-  assert.equal(roll.visibility, "public", `${what}: who may see it`);
+  assert.equal(roll.characterId, gm ? null : sheet.id, `${what}: the character it is recorded for`);
+  assert.equal(roll.visibility, gm ? "dm" : "public", `${what}: who may see it`);
   assert.equal(roll.dc, null, `${what}: it is rolled against no number`);
   for (const [t, words, table] of [[fr, french, "French"], [es, spanish, "Spanish"], [de, german, "German"]]) {
     if (words !== undefined) {
-      assert.equal(rollCardLabel(t, roll, sheet.name), `${sheet.name} · ${rollKindLabel(t, "custom")} (${words})`, `${what}: a ${table} table's card`);
+      assert.equal(rollCardLabel(t, roll, sheet?.name), `${gm ? "" : `${sheet.name} · `}${rollKindLabel(t, "custom")} (${behindFront(translate, t.locale, words, roll, gm ? null : sheet)})`, `${what}: a ${table} table's card`);
     }
   }
 }
@@ -567,6 +635,278 @@ await test("temporary hit points as a turn ends (use_resource Channel Divinity, 
   });
   assert.equal(world.sheet(tam.id).tempHp, 3 + 9);
   await kit.endFight();
+});
+
+// ---- a pool for another, a spend's row, a turn and a rest ----
+
+// A fight with one character on their turn, Tam beside them and the creature
+// far off, for as long as the case runs. The fight ends when the case fails
+// too: left open, it would fail the cases after it for the open fight and
+// hide what their own rolls say.
+async function inFight(hero, run) {
+  await kit.fight(1, { heroFaces: Object.fromEntries(world.sheets().map((sheet) => [sheet.id, sheet.id === hero.id ? 19 : 3])) });
+  try {
+    const [enemy] = world.enemies();
+    kit.place(hero.id, 5, 5);
+    kit.place(tam.id, 4, 5);
+    kit.place(enemy.id, 12, 12);
+    kit.giveTurn(hero.id);
+    kit.freshRound();
+    return await run();
+  } finally {
+    await kit.endFight();
+  }
+}
+
+await test("a pool of dice that heals another (use_resource Healing Light with an amount): \"Healing Light on Tam (2d6)\", the feature, whom it heals by their id and the dice spent", async () => {
+  reset();
+  const { made } = await rolled([3, 4], () => spend(cele, "Healing Light", { targetCharacterId: tam.id, amount: 2 }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Healing Light on Tam (2d6)",
+    parts: die({ say: "dice_after_on", from: feature("Healing Light"), dice: "2d6" }, tam),
+    sheet: cele,
+    french: "Healing Light sur Tam (2d6)",
+    spanish: "Healing Light sobre Tam (2d6)",
+    german: "Healing Light auf Tam (2d6)",
+  });
+  assert.equal(world.sheet(tam.id).currentHp, 12);
+});
+
+await test("a pool that heals another, and the temporary hit points a feature adds to it (use_resource Stim Injector by a trauma doc with Extraction): \"Stim Injector on Tam (2d6+3)\", then \"Extraction: temporary hit points\", the feature and nobody, as before", async () => {
+  reset();
+  // The stim's 2d6, then Extraction's d6.
+  const { made } = await rolled([2, 3, 4], () => spend(doc, "Stim Injector", { targetCharacterId: tam.id }));
+  assert.equal(made.length, 2);
+  holds(made.find((roll) => roll.detail.startsWith("Stim Injector")), {
+    before: "Stim Injector on Tam (2d6+3)",
+    parts: die({ say: "dice_after_on", from: feature("Stim Injector"), dice: "2d6+3" }, tam),
+    sheet: doc,
+    french: "Stim Injector sur Tam (2d6+3)",
+    spanish: "Stim Injector sobre Tam (2d6+3)",
+    german: "Stim Injector auf Tam (2d6+3)",
+  });
+  holds(made.find((roll) => roll.detail.startsWith("Extraction")), {
+    before: "Extraction: temporary hit points",
+    parts: die({ say: "temporary_hp", from: feature("Extraction") }),
+    sheet: doc,
+    french: "Extraction : points de vie temporaires",
+    spanish: "Extraction: puntos de golpe temporales",
+    german: "Extraction: temporäre Trefferpunkte",
+  });
+  assert.equal(world.sheet(tam.id).currentHp, 13);
+  assert.equal(world.sheet(tam.id).tempHp, 4);
+});
+
+await test("a pool's temporary hit points for another (use_resource Inspiring Leader): \"Inspiring Leader (temporary HP) on Tam (8)\", what it gives where its dice would stand and whom it is for", async () => {
+  reset([]);
+  const { made } = await rolled([], () => spend(lea, "Inspiring Leader", { targetCharacterId: tam.id }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Inspiring Leader (temporary HP) on Tam (8)",
+    parts: die({ say: "temporary_dice_on", from: feature("Inspiring Leader"), dice: "8" }, tam),
+    sheet: lea,
+    french: "Inspiring Leader (PV temporaires) sur Tam (8)",
+    spanish: "Inspiring Leader (PG temporales) sobre Tam (8)",
+    german: "Inspiring Leader (temporäre TP) auf Tam (8)",
+  });
+  assert.equal(world.sheet(tam.id).tempHp, 8);
+});
+
+await test("Combat Wild Shape (use_spell_slot by a Moon druid in a beast's form): the slot's d8 is \"Combat Wild Shape (1d8)\", the feature and its dice", async () => {
+  reset([]);
+  const { made } = await inFight(lune, async () => {
+    await rolled([], () => spend(lune, "Wild Shape", { form: "wolf" }));
+    kit.freshTurn();
+    world.patch(lune.id, { wildShape: { ...world.sheet(lune.id).wildShape, beastHp: 1 } });
+    const healed = await rolled([4], () => world.invoke("use_spell_slot", { characterId: lune.id, level: 1, spell: "Combat Wild Shape" }));
+    assert.equal(world.sheet(lune.id).wildShape.beastHp, 5);
+    return healed;
+  });
+  world.patch(lune.id, { wildShape: BASE[lune.id].wildShape });
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Combat Wild Shape (1d8)",
+    parts: die({ say: "dice_after", from: feature("Combat Wild Shape"), dice: "1d8" }),
+    sheet: lune,
+    french: "Combat Wild Shape (1d8)",
+    spanish: "Combat Wild Shape (1d8)",
+    german: "Combat Wild Shape (1d8)",
+  });
+});
+
+await test("Shifting (use_resource by a Beasthide shifter): the level and Constitution with the subtype's d6 is \"Shif: Shifting (Beasthide) temporary hit points\", the shifter in front and the form what it names", async () => {
+  reset([]);
+  const { made } = await rolled([4], () => spend(shif, "Shifting"));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Shif: Shifting (Beasthide) temporary hit points",
+    parts: { die: { say: "temporary_hp_of", from: feature("Shifting (Beasthide)"), who: asSheet(shif) }, worded: HEALING_DICE_VERSION },
+    sheet: shif,
+    french: "Shif : Shifting (Beasthide), points de vie temporaires",
+    spanish: "Shif: Shifting (Beasthide), puntos de golpe temporales",
+    german: "Shif: Shifting (Beasthide), temporäre Trefferpunkte",
+  });
+  assert.equal(world.sheet(shif.id).tempHp, 5 + 2 + 4);
+});
+
+await test("a spend's row that heals (use_resource Field Repair on another): \"Field Repair: healing on Tam\"", async () => {
+  reset();
+  const { made } = await rolled([5], () => spend(mack, "Field Repair", { targetCharacterId: tam.id }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Field Repair: healing on Tam",
+    parts: die({ say: "healing_on", from: feature("Field Repair") }, tam),
+    sheet: mack,
+    french: "Field Repair : soins sur Tam",
+    spanish: "Field Repair: curación sobre Tam",
+    german: "Field Repair: Heilung auf Tam",
+  });
+  assert.equal(world.sheet(tam.id).currentHp, 13);
+});
+
+await test("a draught (use_resource Emergency Draught, drunk by another): \"Emergency Draught: healing\", the feature and nobody, as before", async () => {
+  reset();
+  const { made } = await rolled([2, 3], () => spend(alma, "Emergency Draught", { targetCharacterId: tam.id }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Emergency Draught: healing",
+    parts: die({ say: "healing", from: feature("Emergency Draught") }),
+    sheet: alma,
+    french: "Emergency Draught : soins",
+    spanish: "Emergency Draught: curación",
+    german: "Emergency Draught: Heilung",
+  });
+  assert.equal(world.sheet(tam.id).currentHp, 13);
+});
+
+await test("the temporary hit points of a spell's variant (cast_buff Enhance Ability, bear's endurance, on another): \"enhance ability (bear's endurance): temporary hit points on Tam\", named by the condition it lays, as before", async () => {
+  reset([]);
+  const { made } = await rolled([3, 4], () => world.invoke("cast_buff", { characterId: bea.id, spell: "Enhance Ability", variant: "bear's endurance", targetCharacterIds: [tam.id] }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "enhance ability (bear's endurance): temporary hit points on Tam",
+    parts: die({ say: "temporary_hp_on", from: feature("enhance ability (bear's endurance)") }, tam),
+    sheet: bea,
+    french: "enhance ability (bear's endurance) : points de vie temporaires sur Tam",
+    spanish: "enhance ability (bear's endurance): puntos de golpe temporales sobre Tam",
+    german: "enhance ability (bear's endurance): temporäre Trefferpunkte auf Tam",
+  });
+  assert.equal(world.sheet(tam.id).tempHp, 7);
+});
+
+await test("hit points regained as a turn ends (a Redemption paladin below half their hit points ends a turn): \"Protective Spirit: hit points regained\", the feature as its row names it", async () => {
+  reset([]);
+  const { made } = await inFight(reed, async () => {
+    world.patch(reed.id, { currentHp: 5 });
+    const ended = await rolled([4], () => endTurns(world.campaign(), world.encounter().id, [reed.id]));
+    // The d6 and half the paladin's level.
+    assert.equal(world.sheet(reed.id).currentHp, 5 + 4 + 7);
+    return ended;
+  });
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Protective Spirit: hit points regained",
+    parts: die({ say: "regained", from: feature("Protective Spirit") }),
+    sheet: reed,
+    french: "Protective Spirit : points de vie récupérés",
+    spanish: "Protective Spirit: puntos de golpe recuperados",
+    german: "Protective Spirit: zurückgewonnene Trefferpunkte",
+  });
+});
+
+await test("a garden's healing as a turn starts (use_resource Garden of Grief, then an ally's turn starts among the roses): \"Garden of Grief: Tam's hit points regained\", whose hit points by their id, and the knight's roll", async () => {
+  reset([]);
+  const { made } = await inFight(grav, async () => {
+    world.patch(tam.id, { currentHp: 5 });
+    await rolled([], () => spend(grav, "Garden of Grief"));
+    const started = await rolled([4], () => startTurnConditions(world.campaign(), world.encounter(), [tam.id]));
+    assert.equal(world.sheet(tam.id).currentHp, 9);
+    return started;
+  });
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Garden of Grief: Tam's hit points regained",
+    parts: die({ say: "owner_regained", from: feature("Garden of Grief"), of: asSheet(tam) }),
+    sheet: grav,
+    french: "Garden of Grief : points de vie récupérés par Tam",
+    spanish: "Garden of Grief: puntos de golpe recuperados por Tam",
+    german: "Garden of Grief: von Tam zurückgewonnene Trefferpunkte",
+  });
+});
+
+await test("a counselled companion's hit die (take_rest, short, with an alienist at the table): \"Tam: Talking Cure (a hit die)\", the companion in front, on their own sheet", async () => {
+  // Above half their hit points, so the rest spends none of the companion's
+  // own hit dice for them.
+  reset([]);
+  world.patch(tam.id, { currentHp: 20 });
+  const { made } = await rolled([6], () => world.invoke("take_rest", { kind: "short" }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Tam: Talking Cure (a hit die)",
+    parts: { die: { say: "a_hit_die", from: feature("Talking Cure"), who: asSheet(tam) }, worded: HEALING_DICE_VERSION },
+    sheet: tam,
+    french: "Tam : Talking Cure (un dé de vie)",
+    spanish: "Tam: Talking Cure (un Dado de Golpe)",
+    german: "Tam: Talking Cure (ein Trefferwürfel)",
+  });
+  assert.equal(world.sheet(tam.id).currentHp, 26);
+});
+
+await test("the hit points a patient wakes with (stabilize by a plague doctor with Triage): after the Medicine check comes \"Triage: hit points Tam wakes with (1d4)\", the GM's dice, on nobody's sheet and for the GM's eyes, as before", async () => {
+  reset([]);
+  world.patch(tam.id, { currentHp: 0, conditions: ["unconscious", "prone"], conditionMeta: {}, deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });
+  // The Medicine check's d20, then the d4.
+  const { made } = await rolled([15, 3], () => world.invoke("stabilize", { characterId: tam.id, healerId: plag.id }));
+  assert.equal(made.length, 2);
+  holds(made.find((roll) => roll.detail.startsWith("Triage")), {
+    before: "Triage: hit points Tam wakes with (1d4)",
+    parts: die({ say: "wakes_with", from: feature("Triage"), of: asSheet(tam), dice: "1d4" }),
+    gm: true,
+    french: "Triage : points de vie de Tam au réveil (1d4)",
+    spanish: "Triage: puntos de golpe con los que despierta Tam (1d4)",
+    german: "Triage: Trefferpunkte, mit denen Tam erwacht (1d4)",
+  });
+  assert.ok(world.sheet(tam.id).conditions.includes("triaged (3)"), "the d4's 3 is what the patient wakes with");
+});
+
+// The two cases that leave a creature of their own at the table come last.
+
+await test("a spend's row that gives temporary hit points (use_resource Eldritch Cannon, then Activate Cannon, protector): \"Activate Cannon: temporary hit points\", the spend as its row names it, one roll for everybody near the cannon", async () => {
+  reset([]);
+  await rolled([], () => spend(arti, "Eldritch Cannon"));
+  const { made } = await rolled([5], () => spend(arti, "Activate Cannon", { variant: "protector" }));
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Activate Cannon: temporary hit points",
+    parts: die({ say: "temporary_hp", from: feature("Activate Cannon") }),
+    sheet: arti,
+    french: "Activate Cannon : points de vie temporaires",
+    spanish: "Activate Cannon: puntos de golpe temporales",
+    german: "Activate Cannon: temporäre Trefferpunkte",
+  });
+  assert.equal(world.sheet(tam.id).tempHp, 8);
+});
+
+await test("a drone mended as its rigger's turn starts (use_resource Drone Companion, then the rigger's turn starts with a drone hurt): \"Self-Repair Protocol: Drone regains\", the drone by its id, and the rigger's roll", async () => {
+  reset([]);
+  const built = await rolled([], () => spend(rigg, "Drone Companion"));
+  const [drone] = built.out.result.summoned;
+  const { made } = await inFight(rigg, async () => {
+    world.patch(drone.characterId, { currentHp: 2 });
+    const started = await rolled([3, 4], () => startTurnConditions(world.campaign(), world.encounter(), [rigg.id]));
+    assert.equal(world.sheet(drone.characterId).currentHp, 9);
+    return started;
+  });
+  assert.equal(made.length, 1);
+  holds(made[0], {
+    before: "Self-Repair Protocol: Drone regains",
+    parts: die({ say: "owner_regains", from: feature("Self-Repair Protocol"), of: { kind: "sheet", id: drone.characterId, name: "Drone" } }),
+    sheet: rigg,
+    french: "Self-Repair Protocol : Drone récupère",
+    spanish: "Self-Repair Protocol: Drone recupera",
+    german: "Self-Repair Protocol: Drone gewinnt zurück",
+  });
 });
 
 world.close();

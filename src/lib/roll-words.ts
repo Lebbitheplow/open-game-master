@@ -90,7 +90,7 @@ import { contentName, type FrNamesTable } from "@/lib/content/names";
 import { UNSEEN_NAME } from "@/lib/hidden-names-logic";
 import { interpolate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
-import type { RollCheck, RollDie, RollNote, RollParts, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
+import type { RollCheck, RollDie, RollNote, RollParts, RollSaid, RollSave, RollTarget, RollThrown, RollUsed, WordedParts } from "@/lib/roll-parts";
 import { skillLabel } from "@/lib/srd/skill-labels";
 
 // The shape of a translator, as the pure sentence builders take it.
@@ -997,10 +997,35 @@ export const ROLL_CONDITIONS = ["blinded", "charmed", "deafened", "exhaustion", 
 const OWNED_WORDS = "{owner}'s {thing}";
 
 // A save or a check whose sentence names who rolls it in front: "Goblin: DEX
-// save against Fireball", "Aria: Stealth to hide". The card names a
-// character's roller in front of itself already; a creature's roll names it
-// here alone.
+// save against Fireball", "Aria: Stealth to hide". A card that shows that
+// same creature in front of the words leaves the name out of them (`inFront`
+// below); a roll with nobody in front names its roller here alone.
 const ROLLER_WORDS = "{who}: {words}";
+
+// Who a surface shows in front of a roll's words: the roll's attacker, or
+// the character it concerns (src/lib/roll-labels.ts). By what it is and its
+// id, never by its name.
+export type RollFront = { kind: string; id: string };
+
+// Whether the roller a sentence names is the creature already in front of
+// it, so the words say the name once ("Bryn · Roll (Wild Surge)", issue
+// #1064 step 3). Told by kind and id alone: two creatures that share a name
+// are two, a creature kept from the table ("someone unseen") has no id here
+// and stays named, and so does one a roll names with no id (a pet, a
+// group by its kind's name). The stored sentence is not touched: it is
+// read where nothing stands in front (GAME STATE, Ask, an app not yet
+// updated).
+function inFront(who: RollTarget | undefined, front: RollFront | null | undefined): boolean {
+  return Boolean(front && who && "id" in who && typeof who.id === "string" && who.id === front.id && who.kind === front.kind);
+}
+
+// The words that stood after a roller's name, once the name is left out:
+// they open the card's words now. The engine's own words for a creature the
+// table has not seen are in lower case after a name ("Aria: someone
+// unseen's Luck") and take their capital where they open.
+function unfronted(t: RollTranslator, words: string): string {
+  return words.startsWith(t(UNSEEN_NAME)) ? opening(words) : words;
+}
 
 // Whether a damage type is one of the engine's own, and so a note's id.
 export function isDamageNote(type: string): type is keyof typeof DAMAGE_NOTES {
@@ -1137,16 +1162,18 @@ function targetWords(t: RollTranslator, target: RollTarget): string {
 
 // The words of a roll, from its parts: "Longsword (opportunity attack) vs
 // Goblin (physical)". Who made the roll is not among them: the roller goes
-// in front of the card (src/lib/roll-labels.ts).
-export function rollWords(t: RollTranslator, parts: RollWordParts): string {
+// in front of the card (src/lib/roll-labels.ts). A save, a check and a die
+// name who rolls in their sentence; a surface that shows that creature in
+// front says so (`front`), and the words leave the name out.
+export function rollWords(t: RollTranslator, parts: RollWordParts, front?: RollFront | null): string {
   if (parts.save) {
-    return saveWords(t, parts, parts.save);
+    return saveWords(t, parts, parts.save, front);
   }
   if (parts.check) {
-    return checkWords(t, parts, parts.check);
+    return checkWords(t, parts, parts.check, front);
   }
   if (parts.die) {
-    return dieWords(t, parts, parts.die);
+    return dieWords(t, parts, parts.die, front);
   }
   if (parts.thrown) {
     return thrownWords(t, parts, parts.thrown);
@@ -1186,7 +1213,7 @@ function afterWords(t: RollTranslator, parts: RollWordParts): string[] {
 // athletics". The check itself is what was used, as a rule reads it back: a
 // skill by its id, or an ability. A skill the list does not have (a row a
 // newer server stored) is said as it was stored.
-function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): string {
+function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck, front?: RollFront | null): string {
   const used = parts.used;
   const english = (t.locale ?? "en") === "en";
   const skill = used?.kind === "skill" && used.key ? skillLabel(used.key, t.locale ?? "en", used.name) : "";
@@ -1202,16 +1229,18 @@ function checkWords(t: RollTranslator, parts: RollWordParts, check: RollCheck): 
   const plain = t(sentence, { name, id, ability, source: sourceWords(t, check), dc: check.dc ?? "" });
   const again = check.again ? t(AGAIN_WORDS, { words: plain }) : plain;
   const words = check.tail && id ? t(TAIL_WORDS, { words: again, id }) : again;
-  const one = rollerWords(t, check.who);
+  // Several that roll as one keep their name with their number, whoever is
+  // in front: "Goblin (3)" says what the card's name alone does not.
+  const one = inFront(check.who, front) && typeof check.count !== "number" ? "" : rollerWords(t, check.who);
   const who = one && typeof check.count === "number" ? t(GROUP_WORDS, { who: one, count: check.count }) : one;
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+  return [who ? t(ROLLER_WORDS, { who, words }) : check.who ? unfronted(t, words) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
 // The words of a saving throw: "Goblin: DEX save against Fireball (hurt)".
 // What forces it is said as anything a roll was made with is: a spell by its
 // key, the engine's own name for what nobody named by its id, any other name
 // as written.
-function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): string {
+function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave, front?: RollFront | null): string {
   const code = parts.used?.kind === "ability" && parts.used.key ? parts.used.key.toUpperCase() : "";
   const source = sourceWords(t, save);
   // An id this build does not know (a row a newer server stored) is said as
@@ -1223,8 +1252,8 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
   // The ability by its whole name, where a sentence says it so.
   const name = parts.used?.kind === "ability" && parts.used.key && Object.hasOwn(ABILITY_WORDS, parts.used.key) ? t(ABILITY_WORDS[parts.used.key]) : "";
   const words = t(sentence, { ability: code ? t(code) : "", source, id, name, at: save.at ?? "", dc: save.dc ?? "" });
-  const who = rollerWords(t, save.who);
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
+  const who = inFront(save.who, front) ? "" : rollerWords(t, save.who);
+  return [who ? t(ROLLER_WORDS, { who, words }) : save.who ? unfronted(t, words) : words, ...afterWords(t, parts)].filter(Boolean).join(" ");
 }
 
 // The words of a die that is no save and no check: "Aria: hours of Pale
@@ -1232,7 +1261,7 @@ function saveWords(t: RollTranslator, parts: RollWordParts, save: RollSave): str
 // names is said as what forces a save is, and a kind of harm by its type
 // where it is one of the engine's thirteen (a note's word, under the notes'
 // context), else as it was written.
-function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string {
+function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie, front?: RollFront | null): string {
   // An id this build does not know (a row a newer server stored) is said as
   // what it names alone.
   const sentence = Object.hasOwn(DIE_WORDS, die.say) ? DIE_WORDS[die.say] : DIE_WORDS.plain;
@@ -1256,12 +1285,12 @@ function dieWords(t: RollTranslator, parts: RollWordParts, die: RollDie): string
   // takes a capital, which it does or not by the reader's language ("Someone
   // unseen's Life Drain", "Life Drain de quelqu’un hors de vue").
   const words = OWNER_OPENS.has(die.say) && die.of?.kind === "unseen" && whose && said.startsWith(whose) ? opening(said) : said;
-  const who = rollerWords(t, die.who);
+  const who = inFront(die.who, front) ? "" : rollerWords(t, die.who);
   // A die's sentence names its targets itself. One with `aim` (an attack
   // rolled again) names them after its sentence and its notes instead,
   // joined as an attack's target is.
   const against = parts.aim && target ? `${t(parts.aim, { context: AIM_CONTEXT })} ${target}` : "";
-  return [who ? t(ROLLER_WORDS, { who, words }) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
+  return [who ? t(ROLLER_WORDS, { who, words }) : die.who ? unfronted(t, words) : words, ...afterWords(t, parts), against].filter(Boolean).join(" ");
 }
 
 // The words of a roll its source made: "30 ft, 3d6 bludgeoning on Aria",
@@ -1293,6 +1322,25 @@ export function rollSentence(said: { detail?: string; parts?: RollParts | null }
     throw new Error("A roll is handed the sentence its site wrote (`detail`) or parts that make its words (src/lib/roll-parts.ts): this one has neither.");
   }
   return said.detail;
+}
+
+// What a roll already said, handed to a door again: a waiting card as it is
+// parked with what the door said of it, and the roll a landed card becomes.
+// Its parts where they make words, from which the door builds the sentence
+// anew; else the sentence it kept, with whatever fields stand beside it. A
+// card dealt by a release older than fields, still waiting across an
+// upgrade, has a sentence alone, and so has a card that asks a question and
+// is no roll (src/lib/dm/opportunity-ask.ts). This is the one place a kept
+// sentence goes back to a door (scripts/test-roll-sentence-sites.mjs).
+// Fields the card has none of are handed on as none (`null`, not left out):
+// the door then stores a roll with none, read by its words, where one left
+// to it would be given fields of the door's own.
+export function saidOfCard<Parts extends RollParts | null>(said: { detail: string; parts?: Parts }): RollSaid<Parts> {
+  const kept: Parts | undefined = said.parts;
+  if (makesWords(kept)) {
+    return { parts: kept };
+  }
+  return said.parts === undefined ? { detail: said.detail } : { detail: said.detail, parts: said.parts };
 }
 
 // What a player does with their dice before they enter them, each step by
@@ -1386,22 +1434,26 @@ const nameOnly = (target: RollTarget): RollTarget => (target.kind === "object" |
 // A save's words name who rolls it and whose effect it is against: by name
 // only too, on a waiting card.
 // A check's words name creatures in the same two places.
-const saidNamesOnly = <Said extends RollSave | RollCheck | RollDie>(said: Said): Said => ({ ...said, ...(said.who ? { who: nameOnly(said.who) } : {}), ...(said.of ? { of: nameOnly(said.of) } : {}) });
+// Who rolls keeps their id where they are the character the card is dealt
+// to (`whose`): the card says whose it is already, and its title leaves out
+// of the words the name it shows in front (rollWords `front`).
+const saidNamesOnly = <Said extends RollSave | RollCheck | RollDie>(said: Said, whose?: string | null): Said => ({ ...said, ...(said.who ? { who: whose && said.who.kind === "sheet" && said.who.id === whose ? said.who : nameOnly(said.who) } : {}), ...(said.of ? { of: nameOnly(said.of) } : {}) });
 
 // What a roll card waiting on its player's dice is sent of its parts: the
 // fields that make its words, so the card reads in the player's language.
 // What a rule reads back (a save's purpose, what it resists) stays on the
 // server until the roll lands, and so does a target's id: the words need
-// only its name, which the card's sentence already says. Undefined for a
-// card whose site still writes its sentence.
-export function wordParts(parts: RollParts | null | undefined): RollWordParts | undefined {
+// only its name, which the card's sentence already says. The one id sent is
+// the card's own character's (`whose`), where they are who rolls. Undefined
+// for a card whose site still writes its sentence.
+export function wordParts(parts: RollParts | null | undefined, whose?: string | null): RollWordParts | undefined {
   if (!makesWords(parts)) {
     return undefined;
   }
   const sent: Record<string, unknown> = {};
   for (const field of WORD_FIELDS) {
     if (parts[field] !== undefined) {
-      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : field === "save" ? saidNamesOnly(parts.save as RollSave) : field === "check" ? saidNamesOnly(parts.check as RollCheck) : field === "die" ? saidNamesOnly(parts.die as RollDie) : parts[field];
+      sent[field] = field === "targets" ? (parts.targets ?? []).map(nameOnly) : field === "save" ? saidNamesOnly(parts.save as RollSave, whose) : field === "check" ? saidNamesOnly(parts.check as RollCheck, whose) : field === "die" ? saidNamesOnly(parts.die as RollDie, whose) : parts[field];
     }
   }
   return sent as RollWordParts;

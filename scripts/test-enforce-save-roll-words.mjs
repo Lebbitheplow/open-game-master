@@ -78,6 +78,7 @@ import fs from "node:fs";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { settleQueue } from "./lib/enforce-narrator.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
@@ -332,9 +333,9 @@ function holdsSave(roll, { before, ability, say, from, of, who, purpose, notes, 
   if (turn) {
     assert.ok(getDmTurn(turn).rollIds.includes(roll.id), `${what}: it is not on the turn of the call that made it`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", "Saving throw")} (${french})`, `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", "Saving throw")} (${behindFront(translate, "fr", french, roll, sheet)})`, `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("es", "Saving throw")} (${spanish})`, `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("es", "Saving throw")} (${behindFront(translate, "es", spanish, roll, sheet)})`, `${what}: a Spanish table's card`);
   }
 }
 
@@ -360,8 +361,8 @@ await test("a creature's hit that asks a save of a character: the save names the
     spanish: inFrontEs(aria.name, sayEs("vs", "con", ownedEs(wolf.displayName, "Bite"))),
   });
   assert.equal(made[2].detail, "Aria: CON save vs Wolf's Bite");
-  assert.equal(rollCardLabel(fr, made[2], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Morsure de Wolf)");
-  assert.equal(rollCardLabel(es, made[2], aria.name), "Aria · Tirada de salvación (Aria: salvación de CON contra Bite de Wolf)");
+  assert.equal(rollCardLabel(fr, made[2], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Morsure de Wolf)");
+  assert.equal(rollCardLabel(es, made[2], aria.name), "Aria · Tirada de salvación (salvación de CON contra Bite de Wolf)");
 });
 
 await test("a creature's hit that asks a save of another creature of the fight: the save names the creature struck in front and the striker as whose attack it is, both by their ids, and is a GM's row on no sheet", async () => {
@@ -1071,7 +1072,7 @@ await test("a creature the GM keeps off the board whose hit asks a character's s
     assert.equal(roll.detail, "Aria: CON save vs someone unseen's Bite", `${where}: the save's sentence`);
     assert.deepEqual(roll.parts.save, { say: "vs", from: action("Bite"), of: { kind: "unseen" }, who: asSheet(aria) }, `${where}: the save's own words`);
     assert.equal(leaks(roll), false, `${where}: the save names the hidden creature`);
-    assert.equal(rollCardLabel(fr, roll, aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Morsure de quelqu’un hors de vue)", `${where}: a French table's card`);
+    assert.equal(rollCardLabel(fr, roll, aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Morsure de quelqu’un hors de vue)", `${where}: a French table's card`);
   };
   // What the table is sent and the log keeps (src/lib/table-delivery.ts).
   unseen(tablePayloadFor(world.campaignId, "roll_result", { roll: save, source: "digital" }).roll, "the table");
@@ -1098,7 +1099,7 @@ await test("a creature the GM keeps off the board whose hit asks a character's s
   const shown = tablePayloadFor(world.campaignId, "roll_result", { roll: bySeen.made[2], source: "digital" }).roll;
   assert.equal(shown.detail, "Aria: CON save vs Bandit Captain's Bite");
   assert.deepEqual(shown.parts.save.of, asEnemy(captain), "the creature the table sees was taken for the hidden one");
-  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON contre Morsure de Bandit Captain)");
+  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON contre Morsure de Bandit Captain)");
   const again = saved(hiddenFromSeat(world.campaignId, false, listRollsVisibleTo(world.campaignId, { adjudicates: false, steersStory: false }, [borin.id], 20)));
   assert.deepEqual(again.map((roll) => roll.detail), ["Aria: CON save vs Bandit Captain's Bite"], "a reload renamed the creature the table sees");
 });

@@ -17,17 +17,6 @@
     "a feature's own die": ["lib/dm/ar-ws-bombardment.ts","lib/dm/ar-ws-wild-surge.ts","lib/dm/ar-ws-word.ts","lib/dm/authored-mote.ts","lib/dm/authored-reactions.ts","lib/dm/authored-spend-counters.ts","lib/dm/authored-spend-divine-dra.ts","lib/dm/combat-actions.ts","lib/dm/confusion.ts","lib/dm/creature-drain.ts","lib/dm/enemy-spell-pool.ts","lib/dm/genre-b-post-apocalyptic-beast.ts","lib/dm/genre-gh-horror-plays.ts","lib/dm/jump-move.ts","lib/dm/legendary-steps.ts","lib/dm/legendary-tools.ts","lib/dm/maneuver-reactions.ts","lib/dm/mt-fb-arcane-shot.ts","lib/dm/mt-mr-spends.ts","lib/dm/orcish-fury.ts","lib/dm/reaction-counters.ts","lib/dm/slow-cast.ts","lib/dm/spell-defenses.ts","lib/dm/spell-pool.ts","lib/dm/spirit-tales.ts"],
     "the GM's own dice": ["app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/roll/route.ts","app/api/campaigns/[campaignId]/sheet/route.ts","lib/dm/ai-gate.ts"]
   },
-  "total": 19,
-  "sites": {
-    "lib/dm/character-roll.ts": 2,
-    "lib/dm/contest-roll.ts": 3,
-    "lib/dm/forced-save.ts": 4,
-    "lib/dm/foresight.ts": 1,
-    "lib/dm/held-call.ts": 2,
-    "lib/dm/opportunity-ask.ts": 1,
-    "lib/dm/pending-roll-land.ts": 1,
-    "lib/dm/resource-tools.ts": 1,
-    "lib/dm/roll-card.ts": 3,
-    "lib/roll-parts.ts": 1
-  }
+  "total": 0,
+  "sites": {}
 }

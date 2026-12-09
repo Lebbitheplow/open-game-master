@@ -786,7 +786,7 @@ const CAST_SITES = [
   ["the same on a pet (pet-zones.ts)", rollAgainst("Spike Growth", "Rex"), castParts(zoneUsed({ spell: "Spike Growth" }, {}), REX), WORDS_VERSION],
   ["a zone that gear laid, which is no spell (zone-triggers.ts)", rollAgainst("Caltrops", "Goblin"), castParts(zoneUsed({ spell: "Caltrops" }, { mundane: true }), foeTarget(GOBLIN)), WORDS_VERSION],
   ["Fire Shield burning who struck its bearer (spell-retort.ts)", rollAgainst("Fire Shield", "Goblin"), castParts("Fire Shield", foeTarget(GOBLIN)), WORDS_VERSION],
-  ["Bestow Curse's extra damage (spell-retort.ts, through castersDamage)", rollAgainst("Bestow Curse", "Goblin"), castParts("Bestow Curse", foeTarget(GOBLIN)), WORDS_VERSION],
+  ["Bestow Curse's extra damage (spell-retort.ts, through castersWordedDamage)", rollAgainst("Bestow Curse", "Goblin"), castParts("Bestow Curse", foeTarget(GOBLIN)), WORDS_VERSION],
   ["Acid Arrow's second burn (spell-turn-end.ts)", rollAgainst("Acid Arrow (second burn)", "Goblin"), castParts("Acid Arrow", foeTarget(GOBLIN), "second_burn"), CAST_WORDS_VERSION],
   ["what a spell deals at the end of its target's turn (spell-turn-end.ts)", rollAgainst("Phantasmal Killer", "Goblin"), castParts("Phantasmal Killer", foeTarget(GOBLIN)), WORDS_VERSION],
   ...RAY_COLORS.map((color) => [`a Prismatic Spray's ${color} ray (prismatic.ts)`, rollAgainst(`Prismatic Spray (${color})`, "Aria"), castParts("Prismatic Spray", ARIA_STRUCK, color), CAST_WORDS_VERSION]),
@@ -2062,7 +2062,7 @@ const viaFeatureSave = (ability, words) => `${"Aria"}: ${ability.toUpperCase()} 
 // resolver says the save resists rides beside its words.
 const featureSave = (ability, said, resists) => forcedSaveParts({ ...saveParts(ability), ...(resists ? { resists } : {}) }, said, ARIA_STRUCK);
 // The contest's site named each skill by its id with a capital, and its
-// creature's side went through the plain card (roll-card.ts rollCard), which
+// creature's side went through the plain card (roll-card.ts rollCard, since removed), which
 // kept 120 characters.
 const skillLabel = (skill) => `${skill[0].toUpperCase()}${skill.slice(1)}`;
 const viaCard = (words) => words.slice(0, 120);
@@ -3817,7 +3817,7 @@ const REGENERATION = "Ring of Regeneration";
 const ACID = "acid";
 // The door of a public die kept 200 characters of its sentence
 // (between-io.ts publicDie), and so did the GM's own (roll-card.ts dmRoll);
-// a card's kept 120 (roll-card.ts rollCard).
+// a card's kept 120 (roll-card.ts rollCard). Both doors are since removed.
 const kept120 = (words) => words.slice(0, 120);
 // The SRD's diseases whose onset is rolled: one that shows in a day rolls none.
 const ONSET_ROLLED = Object.values(DISEASES).filter((disease) => disease.onset.dice !== "1");
@@ -4181,7 +4181,7 @@ const GOBLIN_NAMED = nameTarget("enemy", "Goblin");
 // stored before, built here as the site built it, the parts its door makes
 // now, its source, the kind of roll, and the sheet it is filed under where
 // it lands on a character. A card's door kept 120 characters of the old
-// sentence (roll-card.ts rollCard); a site that threw its own dice stored it
+// sentence (roll-card.ts rollCard, since removed); a site that threw its own dice stored it
 // whole (sourceDamageThrown).
 const SOURCED_SITES = [
   ["ai-gate.ts, the GM's dice for harm on a character", kept120(thrownOnBefore({ dice: "2d6+3", type: "fire" || undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "2d6+3", { type: "fire" }), [ARIA_STRUCK]), harmSource("", "a gout of flame", UNNAMED_HARM), "damage", "Aria"],
@@ -4210,9 +4210,9 @@ const SOURCED_SITES = [
   ["roll-card.ts castDamage, a spell a trap throws at a character", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: "Burning Hands" }, ["Aria"])), thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed("Burning Hands") }), [ARIA_STRUCK]), castSource(GLYPH, "Burning Hands", true), "damage", "Aria"],
   ["roll-card.ts castDamage, a spell that is the source itself", kept120(thrownOnBefore({ dice: "3d6", type: "fire", note: undefined }, ["Aria"])), thrownParts(thrownSaid("plain", "3d6", { type: "fire" }), [ARIA_STRUCK]), effectSource("Burning Hands"), "damage", "Aria"],
   ["roll-card.ts castDamage, a hazard that names no spell, at a pet", kept120(thrownOnBefore({ dice: "2d6", type: undefined, note: undefined }, ["Rex"])), thrownParts(thrownSaid("plain", "2d6", { type: undefined }), [REX]), namedSource("a gout of flame"), "damage", undefined],
-  ["roll-card.ts castersRoll, a feature's damage once its caster has left", kept120(thrownOnBefore({ dice: "10d10", type: "psychic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [GOBLIN_NAMED]), effectSource("Hurl Through Hell"), "damage", undefined],
-  ["roll-card.ts castersRoll, a spell's later damage with no caster", kept120(thrownOnBefore({ dice: "1d8", type: "necrotic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d8", { type: "necrotic" }), [GOBLIN_SAVES]), effectSource("Bestow Curse"), "damage", undefined],
-  ["roll-card.ts castersRoll, Acid Arrow's second burn with no caster", kept120(thrownOnBefore({ note: "second burn", dice: "2d4", type: "acid" }, ["Goblin"])), thrownParts(thrownSaid("second_burn", "2d4", { type: "acid" }), [GOBLIN_SAVES]), effectSource("Acid Arrow"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, a feature's damage once its caster has left", kept120(thrownOnBefore({ dice: "10d10", type: "psychic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "10d10", { type: "psychic" }), [GOBLIN_NAMED]), effectSource("Hurl Through Hell"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, a spell's later damage with no caster", kept120(thrownOnBefore({ dice: "1d8", type: "necrotic" }, ["Goblin"])), thrownParts(thrownSaid("plain", "1d8", { type: "necrotic" }), [GOBLIN_SAVES]), effectSource("Bestow Curse"), "damage", undefined],
+  ["roll-card.ts castersWordedDamage, Acid Arrow's second burn with no caster", kept120(thrownOnBefore({ note: "second burn", dice: "2d4", type: "acid" }, ["Goblin"])), thrownParts(thrownSaid("second_burn", "2d4", { type: "acid" }), [GOBLIN_SAVES]), effectSource("Acid Arrow"), "damage", undefined],
 ];
 const sourcedSite = (site) => SOURCED_SITES.find(([name]) => name === site);
 // A roll's kind as a card says it, and its source as it stands in front: the
@@ -4378,9 +4378,9 @@ const SOURCED_READ = {
   "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],
-  "roll-card.ts castersRoll, a feature's damage once its caster has left": ["10d10 psychique sur Goblin", "10d10 psíquico sobre Goblin"],
-  "roll-card.ts castersRoll, a spell's later damage with no caster": ["1d8 nécrotique sur Goblin", "1d8 necrótico sobre Goblin"],
-  "roll-card.ts castersRoll, Acid Arrow's second burn with no caster": ["seconde brûlure, 2d4 acide sur Goblin", "segunda quemadura, 2d4 ácido sobre Goblin"],
+  "roll-card.ts castersWordedDamage, a feature's damage once its caster has left": ["10d10 psychique sur Goblin", "10d10 psíquico sobre Goblin"],
+  "roll-card.ts castersWordedDamage, a spell's later damage with no caster": ["1d8 nécrotique sur Goblin", "1d8 necrótico sobre Goblin"],
+  "roll-card.ts castersWordedDamage, Acid Arrow's second burn with no caster": ["seconde brûlure, 2d4 acide sur Goblin", "segunda quemadura, 2d4 ácido sobre Goblin"],
 };
 
 test("a French and a Spanish table read the rolls nobody made in their language, each row of them, with the source in front as it was named and a kind of harm of the engine's by its word", () => {
@@ -5779,6 +5779,144 @@ test("a creature kept from the table that the GM's own dice name is \"someone un
   assert.deepEqual(rest.parts, shortRest(4, "d8", "d8", 4));
   assert.equal(sent(gateHealing("", sheetTarget(ARIA_ROLLS)), ["Healing"], other).detail, "Healing vs Aria");
   assert.equal(sent(dieParts(dieSaid("level_hit_die", { at: 3, dice: "d10" })), ["Level", "Hit", "d10"], other).detail, "level 3: hit die d10");
+});
+
+// ---- step 3: a card names who rolls once ----
+
+test("a card that shows who rolls in front of the words leaves that name out of them, told by kind and id and never by a name; the stored sentence keeps it (issue #1064, step 3)", () => {
+  const aria = { kind: "sheet", id: "aria" };
+  const goblin = { kind: "enemy", id: "a-goblin" };
+  const save = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), ARIA_STRUCK);
+  const check = initiativeParts(ARIA_STRUCK);
+  const sway = toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: NPC_MIRA }));
+  const die = ownDieParts("Wild Surge", sheetTarget(ARIA_ROLLS));
+  // Nobody in front: the words name who rolls, as they always have.
+  assert.equal(rollWords(en, save), "Aria: DEX save against Fireball");
+  assert.equal(rollWords(en, check), "Aria: initiative");
+  assert.equal(rollWords(en, die), "Aria: Wild Surge");
+  // The character in front: the name is said once, by the card.
+  assert.equal(rollWords(en, save, aria), "DEX save against Fireball");
+  assert.equal(rollWords(en, check, aria), "initiative");
+  assert.equal(rollWords(en, die, aria), "Wild Surge");
+  assert.equal(rollWords(fr, save, aria), `jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")}`);
+  for (const t of [en, fr, es, de]) {
+    for (const parts of [save, check, sway, die]) {
+      const whole = rollWords(t, parts);
+      const opens = t("{who}: {words}", { who: "Aria", words: "" });
+      assert.ok(whole.startsWith(opens), `${whole}: names Aria in front`);
+      assert.equal(rollWords(t, parts, aria), whole.slice(opens.length), `${whole}: behind Aria`);
+    }
+  }
+  // What follows the sentence still does.
+  assert.equal(rollWords(en, { ...save, physical: true }, aria), `DEX save against Fireball ${PHYSICAL}`);
+  // The sentence a roll is stored with, which GAME STATE, Ask and an app not
+  // yet updated read with nothing in front, is as it was.
+  assert.equal(rollSentence({ parts: save }), "Aria: DEX save against Fireball");
+  // Anyone else in front, and the name stays: another creature, one with
+  // the same id and another kind, one with the same name and another id.
+  for (const other of [goblin, { kind: "enemy", id: "aria" }, { kind: "pet", id: "aria" }, { kind: "sheet", id: "aria-2" }, null, undefined]) {
+    assert.equal(rollWords(en, save, other), "Aria: DEX save against Fireball", JSON.stringify(other));
+    assert.equal(rollWords(en, die, other), "Aria: Wild Surge", JSON.stringify(other));
+  }
+  // A creature in front of its own roll is said once too.
+  const creature = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), GOBLIN_SAVES);
+  assert.equal(rollWords(en, creature, goblin), "DEX save against Fireball");
+  assert.equal(rollWords(en, creature, aria), "Goblin: DEX save against Fireball");
+  // Several that roll as one keep their name with their number.
+  assert.equal(rollWords(en, initiativeParts(GOBLIN_SAVES, 3), goblin), "Goblin (3): initiative");
+  // One the fields name with no id is nobody the card can tell: a pet by
+  // the name its owner keeps it under, a creature by its kind's name.
+  assert.equal(rollWords(en, initiativeParts(nameTarget("enemy", "Goblin")), goblin), "Goblin: initiative");
+  assert.equal(rollWords(en, initiativeParts(keptTarget("pet", { name: "Wolf" })), { kind: "pet", id: "aria" }), "Wolf: initiative");
+  // A creature kept from the table has no id in what a seat is sent, and
+  // stays "someone unseen" in the words whoever the card has in front.
+  const seen = hideNames({ parts: creature }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
+  assert.deepEqual(seen.save.who, { kind: "unseen" });
+  assert.equal(rollWords(en, seen, goblin), "Someone unseen: DEX save against Fireball");
+  // What stood after the name opens the words now: the engine's own words
+  // for a creature kept from the table take their capital there.
+  const lucky = hideNames({ parts: forcedSaveParts(saveParts("dex"), saveSaid("against", "Web", { of: GOBLIN_SAVES }), ARIA_STRUCK) }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
+  assert.equal(rollWords(en, lucky), "Aria: DEX save against someone unseen's Web");
+  assert.equal(rollWords(en, lucky, aria), "DEX save against someone unseen's Web");
+  const opens = hideNames({ parts: ownDieParts(namedUsed("Goblin's Loot"), sheetTarget(ARIA_ROLLS)) }, ["Goblin"]).parts;
+  assert.equal(rollWords(en, opens), "Aria: Someone unseen's Loot");
+  assert.equal(rollWords(en, opens, aria), "Someone unseen's Loot");
+  const luck = hideNames({ parts: saidCheckParts(checkParts({ skill: "persuasion" }), checkSaid("feature", { from: featureUsed("Goblin's Luck") }), ARIA_STRUCK) }, ["Goblin"]).parts;
+  assert.equal(rollWords(en, luck), "Aria: someone unseen's Luck");
+  assert.equal(rollWords(en, luck, aria), "Someone unseen's Luck");
+  // A roll with no roller in its words reads the same with anyone in front.
+  const plain = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), null);
+  assert.equal(rollWords(en, plain, aria), rollWords(en, plain));
+  const swing = attackParts({ name: "Longsword" }, GOBLIN_SAVES);
+  assert.equal(rollWords(en, swing, aria), rollWords(en, swing));
+});
+
+test("each surface says who is in front: the chronicle card and the toast by the roll's attacker, else the sheet it concerns; the cinematic line by an attacker alone; a waiting card by the character its title opens with", () => {
+  const save = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), ARIA_STRUCK);
+  const die = ownDieParts("Wild Surge", sheetTarget(ARIA_ROLLS));
+  const stored = (parts, more) => ({ kind: parts.save ? "saving_throw" : "custom", detail: rollSentence({ parts }), parts, attacker: null, characterId: "aria", requestedBy: "dm", ...more });
+  // The sheet a roll concerns, where the surface has its name.
+  assert.equal(rollCardLabel(en, stored(save), "Aria"), "Aria · Saving throw (DEX save against Fireball)");
+  assert.equal(rollCardLabel(fr, stored(save), "Aria"), `Aria · Jet de sauvegarde (jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")})`);
+  assert.equal(rollToastLead(en, stored(save), "Aria"), "Aria · DEX save against Fireball");
+  // Without the name nothing is in front, and the words keep it.
+  assert.equal(rollCardLabel(en, stored(save), undefined), "Saving throw (Aria: DEX save against Fireball)");
+  assert.equal(rollToastLead(en, stored(save), undefined), "The GM · Aria: DEX save against Fireball");
+  // A sheet another character's: the name in front is not who rolls.
+  assert.equal(rollCardLabel(en, stored(save, { characterId: "bren" }), "Bren"), "Bren · Saving throw (Aria: DEX save against Fireball)");
+  // The cinematic line of a roll with no attacker is its words alone.
+  assert.equal(rollChronicleLead(en, stored(save), "Aria"), "Aria: DEX save against Fireball");
+  // The attacker in front, on all three.
+  const mine = stored(die, { attacker: { kind: "sheet", id: "aria", name: "Aria" } });
+  assert.equal(rollCardLabel(en, mine, "Aria"), "Aria · Roll (Wild Surge)");
+  assert.equal(rollToastLead(en, mine, "Aria"), "Aria · Wild Surge");
+  assert.equal(rollChronicleLead(en, mine, "Aria"), "Aria · Wild Surge");
+  // An attacker who is someone else goes in front, and the words name who rolls.
+  const theirs = stored(die, { attacker: { kind: "enemy", id: "a-goblin", name: "Goblin" } });
+  assert.equal(rollCardLabel(en, theirs, "Aria"), "Goblin · Roll (Aria: Wild Surge)");
+  // A source in front is nobody a roll's words name.
+  const trap = stored(die, { attacker: { kind: "hazard", id: null, name: "Aria", hazard: "trap" } });
+  assert.equal(rollCardLabel(en, trap, "Aria"), "Aria · Roll (Aria: Wild Surge)");
+  // Never by a name, on a surface that has one: a creature the fields name
+  // with no id is not known to be the one in front, though both are a
+  // "Goblin" of the same kind, and a pet is not its owner.
+  const named = { kind: "initiative", detail: "Goblin: initiative", parts: initiativeParts(nameTarget("enemy", "Goblin")), attacker: { kind: "enemy", id: "a-goblin", name: "Goblin" }, characterId: null, requestedBy: "dm" };
+  assert.equal(rollCardLabel(en, named, undefined), "Goblin · Initiative (Goblin: initiative)");
+  assert.equal(rollToastLead(en, named, undefined), "Goblin · Goblin: initiative");
+  assert.equal(rollChronicleLead(en, named, undefined), "Goblin · Goblin: initiative");
+  const twin = stored(forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), nameTarget("sheet", "Aria")));
+  assert.equal(rollCardLabel(en, twin, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
+  const pet = stored(save, { attacker: { kind: "pet", id: "aria", name: "Aria" } });
+  assert.equal(rollCardLabel(en, pet, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
+  // A row stored before its parts reads by its sentence, whole.
+  assert.equal(rollCardLabel(en, { ...stored(save), parts: null }, "Aria"), "Aria · Saving throw (Aria: DEX save against Fireball)");
+
+  // A waiting card is sent names and no ids, but for the character it is
+  // dealt to where they are who rolls: the card says whose it is already.
+  assert.deepEqual(wordParts(save).save.who, { kind: "sheet", name: "Aria" });
+  assert.deepEqual(wordParts(save, "bren").save.who, { kind: "sheet", name: "Aria" });
+  assert.deepEqual(wordParts(save, "aria").save.who, { kind: "sheet", id: "aria", name: "Aria" });
+  assert.deepEqual(wordParts(die, "aria").die.who, { kind: "sheet", id: "aria", name: "Aria" });
+  assert.deepEqual(wordParts(initiativeParts(ARIA_STRUCK), "aria").check.who, { kind: "sheet", id: "aria", name: "Aria" });
+  // Only a character's: a creature whose id is the card's keeps none.
+  const sameId = forcedSaveParts(saveParts("dex"), saveSaid("against", "Fireball"), GOBLIN_SAVES);
+  assert.deepEqual(wordParts(sameId, "a-goblin").save.who, { kind: "enemy", name: "Goblin" });
+  // By name alone the card cannot tell who is in front, and keeps the name.
+  const byName = { kind: "saving_throw", detail: "", reason: "", parts: wordParts(save) };
+  assert.equal(pendingWords(en, byName, { kind: "sheet", id: "aria" }), "Aria: DEX save against Fireball");
+  // Whose effect a save is against stays a name, the card's own character's too.
+  const own = forcedSaveParts(saveParts("wis"), saveSaid("against", "Sanctuary", { of: ARIA_STRUCK }), GOBLIN_SAVES);
+  assert.deepEqual(wordParts(own, "aria").save, { say: "against", from: own.save.from, of: { kind: "sheet", name: "Aria" }, who: { kind: "enemy", name: "Goblin" } });
+  assert.equal(JSON.stringify(wordParts(own, "aria")).includes("a-goblin"), false);
+  const card = (whose) => ({ kind: "saving_throw", detail: rollSentence({ parts: save }), reason: rollSentence({ parts: save }), parts: wordParts(save, whose) });
+  const front = { kind: "sheet", id: "aria" };
+  assert.equal(pendingWords(en, card("aria"), front), "DEX save against Fireball");
+  assert.equal(pendingWords(fr, card("aria"), front), `jet de sauvegarde de DEX contre ${contentName("spells", "Fireball", "fr")}`);
+  // A card from a server not yet updated carries no id, and reads as it did.
+  assert.equal(pendingWords(en, card(undefined), front), "Aria: DEX save against Fireball");
+  // A face with no name in front of the words keeps the name in them.
+  assert.equal(pendingWords(en, card("aria")), "Aria: DEX save against Fireball");
+  assert.equal(pendingReason(en, card("aria"), false), "Aria: DEX save against Fireball");
 });
 
 console.log(`\n${passed} roll words tests passed`);
