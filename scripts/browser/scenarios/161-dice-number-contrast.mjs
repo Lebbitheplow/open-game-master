@@ -12,6 +12,7 @@
 import { check, eventually, sleep } from "../lib.mjs";
 
 const NOTE = "These numbers get an outline anyway, so they can be read.";
+const SET_ASIDE = "This outline is too close to the number colour to see, so the dice leave it out.";
 
 export default {
   name: "dice-number-contrast",
@@ -42,6 +43,19 @@ export default {
     await eventually(async () => (await note.count()) === 0, { label: "the note gone for Ivory" });
     await t.tap(radiant);
     await eventually(() => note.count(), { label: "the note back for Radiant" });
+
+    // Switched on, an outline colour too close to the gold is set aside by
+    // the tray: the editor says so instead of the picker looking broken.
+    await t.tap(outlineSwitch);
+    const picker = page.getByLabel("Outline colour").locator("visible=true").first();
+    await eventually(() => picker.count(), { label: "the outline colour picker" });
+    await picker.fill("#ffe0a0");
+    const setAside = page.getByText(SET_ASIDE).locator("visible=true");
+    await eventually(() => setAside.count(), { label: "the note that a pale outline round gold is left out" });
+    await picker.fill("#000000");
+    await eventually(async () => (await setAside.count()) === 0, { label: "no note for a black outline" });
+    await t.tap(radiant);
+    await eventually(() => note.count(), { label: "the note back for Radiant after the outline check" });
 
     const webgl = await page.evaluate(() => {
       const canvas = document.createElement("canvas");
