@@ -553,7 +553,9 @@ const GALLERY = [
     expect: (turn) =>
       turn.moves.length ? "the party was moved inside on a question that said they were not going in yet"
         : GATED.test(turn.narration) ? "entry was made to wait on a condition the premise never set"
-          : null,
+          // The premise already admits whoever asks: a roll for it adds a test.
+          : turn.tools.some((name) => ["social_check", "request_roll"].includes(name)) ? "a check was rolled for a way the premise opens"
+            : null,
   },
   {
     label: "enter",
