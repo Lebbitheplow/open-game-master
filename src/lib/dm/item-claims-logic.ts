@@ -276,6 +276,25 @@ export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" |
   return held;
 }
 
+// The answer a coin move gets when the same reply buys or sells for that
+// character with purchase, by its place in the reply (issue 1317). A purchase
+// moves the coin itself: the move beside it charged twice when the purchase
+// went through, and alone when it was refused, which is how a peddler's wares
+// came out as a lone "Take 5 gp" offer with nothing in it.
+export function coinBesidePurchases(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
+  const held = new Map<number, ToolError>();
+  const traders = new Set(calls.filter((call) => call.name === "purchase").map((call) => textKey(String(call.args.characterId ?? ""))));
+  calls.forEach((call, at) => {
+    if (call.name === "modify_gold" && traders.has(textKey(String(call.args.characterId ?? "")))) {
+      held.set(at, {
+        error: "Nothing changed: the purchase in this same reply moves this character's coin itself, so modify_gold beside it would pay twice, or alone if the purchase is refused. If the purchase was refused, send it again as its answer says; never pay with modify_gold.",
+        refused: "rules",
+      });
+    }
+  });
+  return held;
+}
+
 export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };
 
 // Whether a player's words name the carried line: every word of its name

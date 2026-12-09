@@ -270,6 +270,29 @@ await test("goods no list has, bought at an agreed price, are one offer that mov
   assert.equal(sheet().equipment.find((item) => item.name === "Scroll of Shield")?.spell, "Shield");
 });
 
+await test("an offer its tool would refuse is never made, so the player is never shown one that cannot be accepted (issue 1317)", async () => {
+  // The live run's scroll: grant_item with worth 0, staged, then refused on
+  // approval as "Invalid arguments (worth: Too small)".
+  const before = pending().length;
+  const made = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 0, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(made.ok, undefined);
+  assert.equal(made.retry, true);
+  assert.match(made.error, /^Invalid arguments\. No offer was made\. \(worth: /);
+  assert.equal(pending().length, before, "no offer staged");
+  // With a worth, the srdName no list holds is what applying would refuse:
+  // it is refused now, not when the player accepts.
+  const unlisted = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 50, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(unlisted.retry, true);
+  assert.match(unlisted.error, /no SRD or pack item is called "Scroll of Shield"/);
+  assert.equal(pending().length, before, "no offer staged");
+  // As the answer says: no srdName, what it is in tags. That offer applies when accepted.
+  const fixed = offer("grant_item", { item: "Shield Scroll", qty: 1, tags: ["scroll"], worth: 50, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(fixed.ok, true, fixed.error);
+  const accepted = await answer(nysaUser, lastPending().id, "approve");
+  assert.equal(accepted.status, 200, accepted.body.error);
+  assert.equal(sheet().equipment.find((item) => item.name === "Shield Scroll")?.spell, "Shield");
+});
+
 await test("with item offers off, a grant applies at once and nothing here runs", async () => {
   const other = await openWorld({ gameSettings: { inventoryApprovals: false } });
   const hero = other.addHero({ class: "fighter", level: 1 });

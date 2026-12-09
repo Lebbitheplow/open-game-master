@@ -224,7 +224,7 @@ import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
-import { handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
+import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords } from "@/lib/dm/story-moves";
@@ -3617,13 +3617,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const castStopped = new Map<string, ToolResult>();
     // A thing or coin sent beside the roll that decides it waits for the
     // result (issue 1165, item-claims-logic.ts): read under the names the
-    // engine reads, so a retired name is held too.
-    const handOffsHeld = handOffsBesideRolls(
-      toolCalls.map((toolCall) => {
-        const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
-        return { name: merged.name, args: argsObject(merged.rawArguments) };
-      }),
-    );
+    // engine reads, so a retired name is held too. A coin move beside a
+    // purchase for the same character is refused (issue 1317).
+    const replyCalls = toolCalls.map((toolCall) => {
+      const merged = mergedCallText(toolCall.name, toolCall.rawArguments);
+      return { name: merged.name, args: argsObject(merged.rawArguments) };
+    });
+    const handOffsHeld = new Map([...coinBesidePurchases(replyCalls), ...handOffsBesideRolls(replyCalls)]);
     // The first call of this reply that waits on a player's own dice out of
     // a fight (audit 2026-12-06 E4): XP and a quest written as done stood on
     // screen while the die was still in the player's hand. What a roll's

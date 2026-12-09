@@ -38,7 +38,7 @@ export function computePurchase(
   const item = carried ?? { name: args.item, srdName: args.srdName };
   const listCp = listPriceCp(item);
   if (listCp === null && args.price === undefined) {
-    return { error: `Nothing prices "${args.item}": send this purchase again with price, the gold one is worth, so the goods and the coin move together; never move the coin apart with modify_gold. Nothing changed.`, retry: true };
+    return { error: `Nothing prices "${args.item}": send this purchase again with price on the item, the gold each one costs as the story agreed (10 gold for two is price 5), so the goods and the coin move together; never move the coin apart with modify_gold. Nothing changed.`, retry: true };
   }
   const price = args.price ?? 0;
   const eachCp =

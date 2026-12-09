@@ -541,6 +541,25 @@ await test("A thing or coin sent in the same reply as a check, a social roll or 
   assert.match(error.error, /^Nothing changed: remove_item was sent in the same reply as relationship_beat, whose result decides whether this happens/);
 });
 
+// ---- a coin move sent beside a purchase (issue 1317) ----
+
+await test("A coin move sent in the same reply as a purchase for the same character is refused; for someone else it runs.", () => {
+  const held = (calls) => [...logic.coinBesidePurchases(calls).keys()];
+  // The live run's reply: the coin first, the purchase the forge refused after.
+  const pay = { name: "modify_gold", args: { characterId: "kara-id", delta: -5, coins: "5 gp" } };
+  const buy = { name: "purchase", args: { characterId: "kara-id", action: "buy", items: [{ item: "Silverleaf wrap", qty: 2 }], shop: "Hilda's Forge" } };
+  assert.deepEqual(held([pay, buy]), [0]);
+  assert.deepEqual(held([buy, pay]), [1], "sent after, it would pay twice");
+  assert.deepEqual(held([{ ...pay, args: { ...pay.args, characterId: "Kara" } }, { ...buy, args: { ...buy.args, characterId: " kara" } }]), [0], "by name as by id");
+  assert.deepEqual(held([{ ...pay, args: { ...pay.args, characterId: "brom-id" } }, buy]), [], "another character's coin");
+  assert.deepEqual(held([pay]), []);
+  assert.deepEqual(held([pay, { name: "grant_item", args: { characterId: "kara-id", item: "Rope" } }]), [], "a grant is not a purchase");
+  const [error] = logic.coinBesidePurchases([pay, buy]).values();
+  assert.equal(error.refused, "rules");
+  assert.match(error.error, /^Nothing changed: the purchase in this same reply moves this character's coin itself/);
+  assert.match(error.error, /never pay with modify_gold/);
+});
+
 {
   const npcs = await import("../src/lib/db/npcs.ts");
   await world.invoke("set_npc", { name: "Bram Quill", gender: "Male", location: "the forge" });
