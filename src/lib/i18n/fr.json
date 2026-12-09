@@ -237,6 +237,7 @@
     "Number outline": "Contour des chiffres",
     "Outline colour": "Couleur du contour",
     "Outline the numbers": "Dessiner le contour des chiffres",
+    "These numbers get an outline anyway, so they can be read.": "Ces chiffres gardent un contour pour rester lisibles.",
     "Pattern": "Motif",
     "Finish": "Finition",
     "The 3D preview needs WebGL. Your choices still apply at the table.": "L’aperçu 3D nécessite WebGL. Tes choix restent appliqués à la table.",

@@ -1597,6 +1597,7 @@
     "lib/dice.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a dice term's sign"]],
     "lib/dice.ts#whole-single": [["key",1,"dice terms rejoined"]],
     "lib/dice/dice-box-lifecycle.ts#whole": [["key",1,"event types"]],
+    "lib/dice/dice-look.ts#number": [["key",2,"a hex colour's channels and the size that starts a canvas font string, never a record's name"]],
     "lib/dice/dice-look.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dice/dice-sources.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dice/pixels-dice.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
