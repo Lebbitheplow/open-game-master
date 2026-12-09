@@ -36,6 +36,8 @@ export const WATCH_LINES = {
   turnEndSaves: "{leaving}'s turn is ending: {count} creatures are about to make saving throws.",
   legendary: "{who} is about to take a legendary action.",
   move: "{who} is about to move.",
+  // A reaction's stop before a creature's spell (reaction-stop.ts).
+  casting: "{who} is casting {spell}.",
 } as const;
 
 // A sentence in both shapes: the English line every reader had, and the

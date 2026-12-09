@@ -57,6 +57,7 @@ import { DiceTapeCursor, nextChoice, nextDecided } from "@/lib/dm/held-call-logi
 import type { OpportunityAsk, OpportunityChoice } from "@/lib/dm/opportunity-ask-logic";
 import { settleAfterCall } from "@/lib/dm/ar-ws-after-call";
 import type { RollTag } from "@/lib/dice-script-logic";
+import type { WatchSay } from "@/lib/dm/watch-line";
 
 // What a roll that must wait asks for: the card it parks.
 export type HeldPark = {
@@ -123,7 +124,8 @@ declare global {
   var __odmAnyoneWatching: ((campaignId: string) => boolean) | undefined;
   // foresight.ts openStopFor, registered there: a watch stop's card for one
   // watcher, holding these calls. Its id.
-  var __odmOpenStop: ((campaign: Campaign, turnId: string, calls: readonly HeldCallSpecShape[], found: OpenedStop, line: string) => string) | undefined;
+  // `say`: the line in fields (watch-line.ts), where it is a common sentence.
+  var __odmOpenStop: ((campaign: Campaign, turnId: string, calls: readonly HeldCallSpecShape[], found: OpenedStop, line: string, say?: WatchSay) => string) | undefined;
   // reaction-stop.ts reactionStopFor, registered there: the stop before a GM
   // call that a player's reaction waits on, opened, or null.
   var __odmReactionStop: ((campaign: Campaign, turn: DmTurn, call: HeldCallSpecShape, answered: boolean) => string | null) | undefined;

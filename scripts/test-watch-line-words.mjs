@@ -14,7 +14,7 @@ const { WATCH_LINES, says, watchLineWords } = await import("../src/lib/dm/watch-
 const { installCatalog, translate } = await import("../src/lib/i18n/translate.ts");
 
 const catalogs = {};
-for (const locale of ["fr", "es", "de"]) {
+for (const locale of ["fr", "es", "de", "zh"]) {
   catalogs[locale] = JSON.parse(fs.readFileSync(new URL(`../src/lib/i18n/${locale}.json`, import.meta.url), "utf8"));
   installCatalog(locale, catalogs[locale]);
 }
@@ -25,7 +25,7 @@ const templates = Object.entries(WATCH_LINES);
 assert.ok(templates.length >= 10, "the common sentences are listed");
 for (const [key, english] of templates) {
   assert.match(english, /\.$/, `${key} is a whole sentence`);
-  for (const locale of ["fr", "es", "de"]) {
+  for (const locale of ["fr", "es", "de", "zh"]) {
     const worded = catalogs[locale].messages[english];
     assert.ok(worded, `${locale}.json has no words for the watch line "${english}"`);
     assert.notEqual(worded, english, `${locale}.json repeats the English for "${english}"`);
@@ -51,7 +51,7 @@ assert.match(french, /Goblin/);
 assert.match(french, /Aria/);
 assert.doesNotMatch(french, /is about to/);
 assert.doesNotMatch(french, /\{/, "nothing is left unfilled");
-for (const locale of ["fr", "es", "de"]) {
+for (const locale of ["fr", "es", "de", "zh"]) {
   const worded = watchLineWords(ending.say, ending.line, t(locale));
   assert.doesNotMatch(worded, /turn is ending|is about to/, `${locale}: the end of a turn is worded`);
   assert.equal(worded.split("Wren Hale").length - 1, 2, `${locale}: both names are kept`);
@@ -61,4 +61,17 @@ assert.equal(watchLineWords(null, "A hit landed.", t("de")), "A hit landed.");
 // Fields that are not a template and its names (a row written by hand) are not read.
 assert.equal(watchLineWords({ text: 5, vars: null }, "Kara is about to move.", t("fr")), "Kara is about to move.");
 
-console.log(`test-watch-line-words: ${templates.length} sentences in 3 languages`);
+// 4. The held turn's notice beside the stop (TurnHoldNote.tsx) reads in the
+// reader's language too: both sentences are catalog keys with the watcher's
+// name as a field.
+const hold = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/TurnHoldNote.tsx", import.meta.url), "utf8");
+for (const english of ["Your turn is ending: it passes once {who} has answered the roll it brings.", "The turn is ending: it passes once {who} has answered the roll it brings."]) {
+  assert.ok(hold.includes(`t(${JSON.stringify(english)}, { who })`), `TurnHoldNote.tsx says "${english}" through the catalogs`);
+  for (const locale of ["fr", "es", "de", "zh"]) {
+    const worded = catalogs[locale].messages[english];
+    assert.ok(worded && worded !== english, `${locale}.json has no words for "${english}"`);
+    assert.deepEqual(slots(worded), ["who"], `${locale}.json names other things than "${english}" does`);
+  }
+}
+
+console.log(`test-watch-line-words: ${templates.length} sentences in 4 languages`);
