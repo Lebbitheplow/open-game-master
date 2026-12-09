@@ -66,6 +66,13 @@ export async function runStorySetup(campaignId: string) {
             prepared
               ? " The table has prepared a story arc: the premise restates it, the opening scene is where its first beat begins, and the secret outline follows its beats in their order, adding detail rather than a different plot."
               : ""
+          }${
+            // The table's own start stands (issue 1318): an outline that
+            // opened somewhere else led the arc planner, which keeps to it,
+            // away from the job the table wrote.
+            campaign.description
+              ? " When the table's premise notes say where the story starts or name the party's first job, keep both as written: the opening scene is that place, and the secret outline's first beat is that job."
+              : ""
           }`,
           campaign.gameSettings.tableLanguage,
         ),

@@ -136,7 +136,11 @@ export const RECAP_PREFIX = "Previously: ";
 // that asks the AI DM for the opening scene travels with it in the prompt
 // alone (src/lib/dm/prompt.ts), where the table never sees it.
 export const ADVENTURE_BEGINS_NOTE = "The party is assembled and the adventure begins.";
-export const OPENING_SCENE_CUE = "Introduce the opening scene, set the premise, and give the party their first decision.";
+// A premise that names where the party starts or the job they are given
+// there is where the story opens, and the job goes on the quest log even when
+// the arc's planner left it off (issue 1318).
+export const OPENING_SCENE_CUE =
+  "Introduce the opening scene, set the premise, and give the party their first decision. Where the premise names the party's starting place or first job, open there with that job, and add the job with set_quest unless the quest log already holds it.";
 
 // Marks the system message a halted DM turn writes. The client pairs it with
 // the message's dmTurnId to offer the lead a retry of that exact turn.

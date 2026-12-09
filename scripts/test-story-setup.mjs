@@ -124,5 +124,32 @@ await test("Turning the setting off from the warning saves it, and the start run
   fresh.close();
 });
 
+// Issue 1318: a table whose premise names where the party starts and the job
+// they are given there keeps both. The pass was handed the premise as notes
+// only, and an outline that opened elsewhere led the arc planner, which keeps
+// to the outline, away from the job the table wrote.
+await test("The setup pass keeps the start and the first job a premise names.", async () => {
+  const { runStorySetup } = await import("../src/lib/dm/setup.ts");
+  const premise = "Die Gruppe startet im Rathaus bei Ratsdienerin Eske. Der Auftrag lautet: Die Uhrzeit der Ratssitzung vom Aushang im Lesesaal ablesen, sie bei Schreiber Tom bestätigen lassen und Eske melden.";
+  const written = await openWorld({ status: "lobby", campaign: { description: premise } });
+  const blank = await openWorld({ status: "lobby" });
+  const model = await fakeModel();
+  const sent = [];
+  for (const table of [written, blank]) {
+    model.pointAt(table);
+    model.script([reply({ text: '{"premise":"Ein Auftrag im Rathaus.","openingScene":"Das Rathaus.","secretOutline":"1. Die Uhrzeit am Aushang."}' })]);
+    await runStorySetup(table.campaignId);
+    sent.push(model.requests.at(-1).messages);
+  }
+  const [toWritten, toBlank] = sent;
+  assert.match(toWritten[0].content, /When the table's premise notes say where the story starts or name the party's first job, keep both as written: the opening scene is that place, and the secret outline's first beat is that job\./);
+  assert.ok(toWritten[1].content.includes(`Table's own premise notes: ${premise}`));
+  assert.doesNotMatch(toBlank[0].content, /premise notes say where the story starts/, "a table with no premise has nothing to keep");
+  assert.equal(campaigns.getCampaignById(written.campaignId).description, premise, "the table's premise is never rewritten");
+  model.close();
+  written.close();
+  blank.close();
+});
+
 world.close();
 finish();
