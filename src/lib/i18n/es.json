@@ -10765,6 +10765,8 @@
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Vidrio negro, rótulos de tubo magenta y cian, y acero cepillado.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Tubos de jaula antivuelco, huellas de neumático y cadenas: la carretera del desierto de día, las hogueras del convoy de noche.",
     "Dark walnut, polished brass, and green baize by gaslight.": "Nogal oscuro, latón pulido y paño verde a la luz de gas.",
+    "Lightning bottled in glass, between coils of copper wire.": "El rayo embotellado en vidrio, entre bobinas de hilo de cobre.",
+    "Black lacquer and nickel, light through the blinds, and one red rose.": "Laca negra y níquel, la luz a través de las persianas y una sola rosa roja.",
     "Rolls {expression}": "Tira {expression}",
     "{duration} passes:": "{duration} pasa:",
     "{duration} passes.": "{duration} pasa.",
@@ -11891,6 +11893,12 @@
     },
     "Gaslight": {
       "appearance.theme.gaslight": "Luz de gas"
+    },
+    "Galvanic": {
+      "appearance.theme.galvanic": "Galvánico"
+    },
+    "Noir": {
+      "appearance.theme.noir": "Cine negro"
     },
     "Light": {
       "appearance.brightness.light": "Claro"

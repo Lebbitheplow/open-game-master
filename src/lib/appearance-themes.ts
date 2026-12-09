@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -211,6 +211,47 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/gaslight/green-baize-v1.webp",
       corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
       backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+    },
+  },
+  {
+    id: "galvanic", name: "Galvanic", description: "Lightning bottled in glass, between coils of copper wire.", icon: "zap", suits: ["steampunk"],
+    // Each rail is a glass tube of lightning about 5% of the frame wide and
+    // the coil at each corner fills 9% of the side, so a tiled rail repeats
+    // only every nine rail widths. The frame has no separate corner piece
+    // and serves both modes.
+    frameSlice: 9,
+    // Night is the workshop at work: bakelite under the panels, lightning
+    // jumping between the coils.
+    art: {
+      texture: "/assets/themes/galvanic/dark-bakelite-v1.webp",
+      frame: "/assets/themes/galvanic/lightning-tube-frame-v1.webp",
+      backdrop: "/assets/themes/galvanic/storm-workshop-night-v1.webp",
+    },
+    // Day is the same room with the coils quiet: pale beech under the
+    // panels, the lightning still in its tubes.
+    artDay: {
+      texture: "/assets/themes/galvanic/pale-beech-v1.webp",
+      backdrop: "/assets/themes/galvanic/storm-workshop-morning-v1.webp",
+    },
+  },
+  {
+    id: "noir", name: "Noir", description: "Black lacquer and nickel, light through the blinds, and one red rose.", icon: "blinds", suits: ["mystery", "cyberpunk"],
+    // The rail is a black lacquer band between two nickel beads in the outer
+    // 10% of the frame; its mitre ends at 10%, so the slice sits just past it.
+    frameSlice: 11,
+    // The lacquer rail serves both modes and meets in a plain mitre: the
+    // theme has no corner piece. Night is the
+    // office by streetlight through the blinds, on black blotter.
+    art: {
+      texture: "/assets/themes/noir/black-blotter-v1.webp",
+      frame: "/assets/themes/noir/ebony-nickel-frame-v1.webp",
+      backdrop: "/assets/themes/noir/office-by-streetlamp-v1.webp",
+    },
+    // Day is the same office on an overcast morning: white bond paper and
+    // the blinds' shadows in grey.
+    artDay: {
+      texture: "/assets/themes/noir/white-bond-v1.webp",
+      backdrop: "/assets/themes/noir/office-by-morning-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
