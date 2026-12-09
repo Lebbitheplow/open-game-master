@@ -175,6 +175,61 @@ assert.equal(onlyAsksOrListens("Sigo adelante.", false), false, "another languag
 assert.equal(onlyAsksOrListens("I listen to her story.", false), false, "the English words are read at an English table only");
 assert.match(askedSwayRefusal("Kara"), /^Kara's player only asked a question or listened, .*nothing was rolled\. Answer in character/);
 
+// A greeting, a thank-you, and words that say the asker is not doing it yet
+// or only wants to know leave a question only asking (issue 1320: they read
+// as acts, and Persuasion rolled for an attendant who admits whoever asks).
+for (const text of [
+  '"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."',
+  "Hello! Can we come in?",
+  "Thank you, Ilse. Is the hall open today?",
+  "Excuse me, sir. Where is the first painting?",
+  "Hello there. Do you know the road?",
+  "May we enter? Not yet, we're just asking.",
+  "Could we go inside? We won't go in yet.",
+  "Is the gallery open? I'd just like to know.",
+  "Good morning, Ilse! Good morning. Is it far?",
+]) {
+  assert.equal(onlyAsksOrListens(text), true, text);
+  assert.equal(onlyAsked([{ content: text, card: null }], true), true, text);
+}
+for (const text of [
+  "Good afternoon.",
+  "Good afternoon. Let us in now.",
+  "Hello. We go in.",
+  "May we go in? We are not going in yet, but we will force the door if you refuse.",
+  "Thanks, now open the door.",
+  "Please, open the door.",
+  "Not yet. I draw my sword.",
+  "Can we come in? We only want to know if you'll open it, or we break it down.",
+  "Thank you, Ilse. Give me the key.",
+]) {
+  assert.equal(onlyAsksOrListens(text), false, text);
+}
+for (const text of [
+  "„Guten Tag. Dürfen wir hinein und uns das erste Bild ansehen? Wir gehen aber noch nicht hinein.“",
+  "Danke, Frau Varn. Ist die Galerie heute offen?",
+  "Wir wollen nur wissen, ob wir dürfen. Dürfen wir rein?",
+  "Bonjour, madame. Pouvons-nous entrer ? Nous n'entrons pas encore.",
+  "Merci. Où est le premier tableau ? Je demande juste.",
+  "¡Hola! ¿Podemos entrar? Todavía no entramos, solo queremos saber si podemos.",
+  "Gracias, señora. ¿Dónde está el cuadro? No entramos todavía.",
+]) {
+  assert.equal(onlyAsksOrListens(text, false), true, text);
+}
+for (const text of [
+  "Guten Tag. Wir gehen hinein.",
+  "Danke. Und jetzt gib mir den Schlüssel.",
+  "Noch nicht. Ich ziehe mein Schwert.",
+  "Bonjour. Nous entrons.",
+  "Merci, maintenant ouvrez la porte.",
+  "Hola. Entramos.",
+  "Todavía no, pero te vamos a obligar.",
+]) {
+  assert.equal(onlyAsksOrListens(text, false), false, text);
+}
+assert.equal(onlyAsksOrListens("Good afternoon. Is it far?", false), false, "the English courtesies are read at an English table only");
+assert.equal(onlyAsks("Good afternoon. Is it far?"), false, "the fight-turn reader keeps questions only");
+
 // ---- the reading ----
 
 // The report: "hold still" before the fight began is no fight turn.
