@@ -178,19 +178,21 @@ export function rulebookPage(id: string, locale: BookLocale = "en"): RulebookPag
   };
 }
 
-// Chinese terms can occur within a run of Han characters without spaces.
+// Chinese writes no spaces between words, so the word index (search.ts) never
+// finds a term inside a run of Han characters: a query holding one is matched
+// as a substring of each page's text. Han has no case, so nothing is folded.
 let chinesePassages: Array<{ page: RulebookPage; text: string }> | undefined;
 
 function searchChinese(query: string, limit = 24): SearchResponse {
-  const term = query.trim().toLowerCase();
+  const term = query.trim();
   const chapters = stateFor("zh").chapterById;
   chinesePassages ??= books.zh.pages.map((page) => ({
     page,
     text: parseBook(page.md).map(blockText).join(" ").replace(/\s+/g, " "),
   }));
   const hits = chinesePassages.flatMap(({ page, text }) => {
-    const titleMatch = page.title.toLowerCase().includes(term);
-    const position = text.toLowerCase().indexOf(term);
+    const titleMatch = page.title.includes(term);
+    const position = text.indexOf(term);
     if (!titleMatch && position < 0) return [];
     const chapter = chapters.get(page.chapter)!;
     const start = Math.max(0, position - 24);
