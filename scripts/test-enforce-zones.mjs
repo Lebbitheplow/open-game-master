@@ -872,6 +872,26 @@ await test("Off the board an area spell keeps its concentration when nobody is c
   assert.equal(world.sheet(druid.id).concentratingOn, "Entangle");
 });
 
+// SRD 5.1, Land's Stride: "advantage on saving throws against plants that
+// are magically created or manipulated to impede movement, such those
+// created by the entangle spell". An area's save names the area alone in
+// its words, so the rule reads the spell the area is.
+await test("Land's Stride: a druid caught in an enemy's Entangle rolls its STR save with advantage, and not in its Fireball", async () => {
+  const d20s = async (args) => {
+    const { world, sheets: [druid], enemies: [hag] } = await table([caster("druid", "wis", [])], 1, { spells: ["Entangle", "Fireball"] });
+    world.patch(druid.id, { features: [...(world.sheet(druid.id).features ?? []), { name: "Land's Stride", source: "class" }] });
+    world.clearDice();
+    world.diceLog();
+    world.dice(2, 2, 2, 2);
+    const out = await world.invoke("aoe_damage", { casterEnemyId: hag.id, characterIds: [druid.id], ...args });
+    const thrown = world.diceLog().filter((die) => die.sides === 20).length;
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return thrown;
+  };
+  assert.deepEqual([await d20s({ spell: "Entangle", saveAbility: "str", dc: 15 }), await d20s({ spell: "Fireball", saveAbility: "dex", dc: 15 })], [2, 1], "Entangle, then Fireball");
+});
+
 await test("An enemy's spell that only lays an area (Darkness) is cast through aoe_damage with no targets: the area is on the board, held by the enemy's concentration.", async () => {
   const { world, enemies: [mage] } = await board([FIGHTER], { 0: { x: 4, y: 4 }, e0: { x: 16, y: 4 } }, { stats: { spells: ["Darkness"] } });
   const out = await world.invoke("aoe_damage", { casterEnemyId: mage.id, spell: "Darkness", saveAbility: "dex", dc: 10, atX: 10, atY: 4 });

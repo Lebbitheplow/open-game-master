@@ -372,6 +372,15 @@ await test("Land's Stride: advantage on a save against plants that magic made to
   assert.equal(d20s(saveSaid("against", "Entangle")), 1, "a save against Entangle was rolled twice without Land's Stride");
   world.patch(tank.id, { features: [{ name: "Land's Stride", source: "class" }] });
   const seen = [d20s(saveSaid("against", "Entangle")), d20s(saveSaid("against", "Wall of Thorns")), d20s(saveSaid("against", "Fireball")), d20s(saveSaid("plain"))];
+  // A save to keep concentration while the thorns cut is not made against
+  // the plants: the area is where it is made (zone-triggers.ts).
+  world.clearDice();
+  world.diceLog();
+  world.dice(9, 9);
+  rollCharacterSave(getCampaignById(world.campaignId), null, world.sheet(tank.id), "con", 5, saveSaid("keep_in", "Wall of Thorns"), undefined, null, null, false, { purpose: "concentration" });
+  const kept = world.diceLog().filter((die) => die.sides === 20).length;
+  world.clearDice();
+  assert.equal(kept, 1, "a save to keep concentration in Wall of Thorns had Land's Stride's advantage");
   // A character whose own name is a plant spell's: named in the save's
   // words, which the rule does not read.
   const name = world.sheet(tank.id).name;

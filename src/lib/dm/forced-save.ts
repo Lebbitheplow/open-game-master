@@ -344,6 +344,10 @@ export type SaveExtra = {
   // What a rule later asks of this save (src/lib/roll-parts.ts): the save
   // to keep concentration says so here, as a field, not in its words.
   purpose?: RollPurpose;
+  // The spell whose area forces the save, where the save's words name the
+  // area alone ("STR save vs area", aoe-characters.ts): Land's Stride reads
+  // it, so an enemy's Entangle cast over a druid is a save against Entangle.
+  area?: string;
 };
 
 export type SaveOrigin = { ref: string } | { at: { x: number; y: number } };
@@ -412,8 +416,12 @@ export function rollCharacterSave(
   // Diehard: advantage against what would exhaust them.
   const diehard = diehardSaveAdvantage(sheet, resists?.against);
   // Land's Stride: advantage against Entangle and its kind (mt-srd-druid.ts).
+  // A save to keep concentration names the area it is made in, and is not
+  // made against the plants: no trait keyed to what a save resists reads one
+  // (its sites hand no `resists`).
   // Nemesis Study: a save the detective's nemesis forces (genre-b-mystery-dossier.ts).
-  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? landsStrideClaim(sheet, said.from);
+  const stride = extra?.purpose === "concentration" ? null : landsStrideClaim(sheet, extra?.area ? { name: extra.area } : said.from);
+  const claimed = claim ?? horrorCultSave(sheet, resists, from) ?? (diehard ? { advantage: "advantage" as const, reason: "Diehard: advantage against exhaustion" } : null) ?? nemesisClaim(campaign.id, sheet, from) ?? stride;
   const waits = heldDieWaits(sheet, dc);
   const resolved = resolveRollExpression(
     {
