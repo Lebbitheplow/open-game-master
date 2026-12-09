@@ -123,7 +123,7 @@ await test("with no shop where the party stands, a purchase pays the list price;
   assert.equal(lastLedger(marla)?.delta?.shop, undefined);
   const unpriced = await world.invoke("purchase", { characterId: marla.id, item: "A carved idol", action: "buy" });
   assert.equal(unpriced.ok, false);
-  assert.match(unpriced.error, /send price/);
+  assert.match(unpriced.error, /send this purchase again with price/);
   ok(await world.invoke("purchase", { characterId: marla.id, item: "A carved idol", action: "buy", price: 2.5 }));
   assert.equal(purse(marla), before - 1500 - 250, "half a gold piece is 0.5");
   upsertCurrentLocation({ campaignId: world.campaignId, name: "Oakhollow" });
@@ -155,7 +155,7 @@ await test("a purchase staged as an offer names the price the engine will charge
   // From the console, where nothing asks for the item's row first.
   const unpriced = await offers.invoke("purchase", { characterId: buyer.id, item: "A carved idol", action: "buy" });
   assert.equal(unpriced.ok, false);
-  assert.match(unpriced.error, /send price/);
+  assert.match(unpriced.error, /send this purchase again with price/);
   assert.equal(listOpenItemProposals(offers.campaignId).length, 1, "no offer staged for a price nobody named");
 });
 

@@ -1475,7 +1475,7 @@
     "lib/dm/ai-boundary.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ai-boundary.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
     "lib/dm/ai-gate.ts#str-case": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/ai-gate.ts#str-eq": [["key",7,"tool schema enums and field names, tool names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/ai-gate.ts#str-eq": [["key",6,"tool schema enums and field names, tool names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ai-gate.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/ai-gate.ts#toLowerCase": [["key",1,"ability abbreviation (tool argument)"]],
     "lib/dm/ai-gate.ts#toUpperCase": [["display",1,"ability abbreviation shown in a roll note"]],

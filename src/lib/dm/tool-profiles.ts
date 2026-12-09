@@ -378,6 +378,11 @@ export const COMPACT_OMITS: Record<string, string[]> = {
   // The question a check in the dark asks names it, and is heard.
   request_roll: ["seenIn"],
   group_check: ["seenIn"],
+  // What goods no list has are, and a scroll's spell (issue 1317): with them
+  // a shop turn's group no longer fitted the 16K core. A purchase of such
+  // goods is refused by the gate naming both (ai-gate.ts itemFacts), and the
+  // retry that sends them is read.
+  purchase: ["items[].tags", "items[].spell"],
 };
 
 // Arguments only a table with a pet can use (ProfileSignals.pets): a call to

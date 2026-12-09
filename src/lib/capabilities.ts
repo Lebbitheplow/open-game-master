@@ -475,6 +475,10 @@ export const SERVER_FEATURES = {
   // list. An older host answers the routes with a 404 or a 405, so "Leave
   // this table" and "Remove from the table" are not drawn there.
   leaveTable: true,
+  // The console's Buy or sell reading what bought goods no list has are and
+  // a scroll's spell (issue 1317): purchase's tags and spell, which an older
+  // host's purchase drops unread, so the fields are not drawn there.
+  purchaseGoods: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

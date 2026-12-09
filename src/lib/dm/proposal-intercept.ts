@@ -36,7 +36,7 @@ function quotedPurchase(args: OfferArgs, sheet: CharacterSheet): OfferArgs | Too
   const item = sold ?? { name, srdName: typeof (args as { srdName?: unknown }).srdName === "string" ? String((args as { srdName?: unknown }).srdName) : undefined };
   const listCp = listPriceCp(item);
   if (listCp === null) {
-    return args.price === undefined ? { error: `Nothing prices "${name}": send price, the gold one is worth. No offer was made.`, retry: true } : args;
+    return args.price === undefined ? { error: `Nothing prices "${name}": send this purchase again with price, the gold one is worth, so the goods and the coin are one offer; never move the coin apart with modify_gold. No offer was made.`, retry: true } : args;
   }
   return { ...args, price: (args.action === "sell" ? saleValueCp(item, listCp) : listCp) / 100 };
 }

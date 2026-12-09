@@ -341,6 +341,12 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
       },
       { name: "price", label: "Gold each", kind: "number", min: 0, max: 100000, help: "Only for a thing no shelf or list prices." },
       { ...ITEM_SRD_NAME_FIELD, help: `Buying only. ${ITEM_SRD_NAME_FIELD.help}` },
+      // Goods no list has, bought whole (issue 1317): without these a stall's
+      // wares or a scroll went through Give item and Adjust gold, two offers
+      // a player could answer apart. Shown while buying, on a host that reads
+      // them.
+      { ...ITEM_TAGS_FIELD, onlyWhen: { field: "action", equals: ["buy"] }, host: { feature: "purchaseGoods" } },
+      { ...ITEM_SPELL_FIELD, onlyWhen: { field: "action", equals: ["buy"] }, host: { feature: "purchaseGoods" } },
       REASON,
     ],
   },

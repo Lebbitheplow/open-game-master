@@ -1434,12 +1434,21 @@ function dmMutation(
       if ("error" in listed) {
         return { result: listed };
       }
+      // What bought goods no list has are, and a scroll's spell, as
+      // grant_item reads them: the coin and the goods in one step (#1317).
+      const tags = action === "buy" ? sentItemTags({ name: itemName, ...listed }, args.tags, args.spell) : undefined;
+      const scroll = action === "buy" ? scrollSpellFor(campaign, { name: itemName, ...listed, tags }, args.spell, "purchase") : {};
+      if ("error" in scroll) {
+        return { result: scroll };
+      }
       const outcome = computePurchase(sheet, {
         item: itemName,
         price: args.price,
         qty: args.qty ?? 1,
         action,
         srdName: listed.srdName,
+        tags,
+        ...scroll,
       });
       if ("error" in outcome) {
         return { result: outcome };

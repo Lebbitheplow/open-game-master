@@ -52,7 +52,7 @@ export const resourceTools: ToolDef[] = [
     function: {
       name: "purchase",
       description:
-        "Resolve a character buying or selling items in one audited step. Every item of the trade goes in items, one entry each, in one call. A shop standing here that stocks the item (or buys it) trades it from its own shelf at its own prices; anywhere else the list price is paid, and a seller gets half. Loot no list has, or a spell scroll, is granted with grant_item (its tags, its spell) and paid for with modify_gold.",
+        "Resolve a character buying or selling items in one audited step. A shop standing here that stocks the item (or buys it) trades from its own shelf at its own prices; anywhere else the list price is paid, and a seller gets half. Goods no list has, a scroll too, are bought here with price and tags: coin and goods move together.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -72,14 +72,21 @@ export const resourceTools: ToolDef[] = [
             items: {
               type: "object",
               properties: {
-                item: { type: "string", description: "Item name, without its worth: price carries that." },
+                item: { type: "string", description: "Item name, without its price." },
                 qty: { type: "integer", minimum: 1, maximum: 99 },
                 srdName: {
                   type: "string",
                   description:
-                    "The SRD or pack item's English name ('Longsword') when item is in other words. Sent with the first call: the server prices an item only by that name. Omit it when item already is that English name.",
+                    "The SRD or pack item's English name ('Longsword') when item is in other words. Sent with the first call, as the server prices an item by it alone.",
                 },
                 price: { type: "number", description: "Gold each, for a thing no shelf or list prices." },
+                // What goods no list has are, and a scroll's spell (issue
+                // 1317), as grant_item's: the handler's schema holds a tag to
+                // the list, which a 16K window has no room to spell out. The
+                // compact set leaves both off (tool-profiles.ts COMPACT_OMITS)
+                // and the gate's refusal names them.
+                tags: { type: "array", items: { type: "string" }, description: "As grant_item's." },
+                spell: { type: "string", description: "A scroll's spell." },
               },
               required: ["item"],
             },

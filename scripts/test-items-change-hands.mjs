@@ -218,6 +218,28 @@ await test("The narrator is told what moved, which tool makes each real, and tha
   assert.match(logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined })]), /make it real now with grant_item; if it did not/);
 });
 
+// Issue 1317: a buy at a stall, told with no call, had its coin settled alone
+// ("Paid in the story") and its goods left to the narrator: the purse paid for
+// nothing, and under inventory approvals "Take 5 gp" was the only offer.
+await test("Coin paid beside goods gained, or goods handed over beside coin gained, is a trade: neither half is the engine's alone, and the GM is told purchase.", () => {
+  const paid = claim({ item: "5 gp", copper: 500, carried: undefined, said: true });
+  const wraps = claim({ change: "gains", item: "silverleaf wrap", qty: 2, carried: undefined });
+  const ration = claim({});
+  const earned = claim({ change: "gains", item: "3 sp", copper: 30, carried: undefined });
+  const bram = (entry) => ({ ...entry, character: "b", name: "Bram" });
+  assert.deepEqual([...logic.tradeHalves([paid, wraps])], [paid, wraps], "a buy");
+  assert.deepEqual([...logic.tradeHalves([ration, earned])], [ration, earned], "a sale");
+  assert.equal(logic.tradeHalves([{ ...paid, change: "loses" }, wraps]).size, 2, "coin the reader filed as lost is still the price");
+  // Coin alone, goods alone, or the halves on two characters: no trade.
+  assert.equal(logic.tradeHalves([paid]).size, 0);
+  assert.equal(logic.tradeHalves([wraps, ration]).size, 0);
+  assert.equal(logic.tradeHalves([paid, bram(wraps)]).size, 0);
+  assert.equal(logic.tradeHalves([bram(paid), bram(wraps), ration]).size, 2);
+  assert.match(logic.itemNote([paid, wraps]), /make it real now with purchase \(the goods and the coin in one call\); if it did not/);
+  assert.doesNotMatch(logic.itemNote([paid, wraps]), /modify_gold|grant_item/);
+  assert.match(logic.unrecordedItemsPrompt([paid, wraps]), /purchase for a sale or a buy, the goods and the coin in one call \(never grant_item or remove_item beside modify_gold\)/);
+});
+
 // ---- whole turns ----
 
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
@@ -356,6 +378,31 @@ await test("Coin a player counts out and the story takes is paid from the purse;
   await model.turn(world, "I ask her where Kethan went.", jason.id, jason.userId);
   assert.equal(pack("Rations (1 day)"), 10, "nothing the player did not give");
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)));
+});
+
+// Issue 1317, as it was played: two wraps from a stall no list prices, five
+// gold for both. The engine paid the five gold itself and left the wraps;
+// the purchase the narrator tried was refused toward grant_item and
+// modify_gold. Now the narrator is sent back for the trade whole, and the
+// purchase that names what the wraps are and their price moves both.
+await test("Issue 1317: a stall's goods bought in prose alone are one purchase, coin and goods together, and the engine never pays for them alone.", async () => {
+  fresh();
+  const sold = `Bea takes your five gold and folds both silverleaf wraps into a scrap of linen for you.${LONG}`;
+  const paid = { kind: "item", who: jason.id, change: "gives", item: "5 gp", said: true, quote: "Bea takes your five gold" };
+  const wraps = { kind: "item", who: jason.id, change: "gains", item: "silverleaf wrap", qty: 2, quote: "folds both silverleaf wraps" };
+  const buy = (entry) => call("purchase", { characterId: jason.id, action: "buy", items: [{ item: "Silverleaf wrap", qty: 2, price: 2.5, ...entry }] });
+  model.script([reply({ text: sold }), reply({ calls: [buy({})] }), reply({ calls: [buy({ tags: [] })] }), reply({ text: sold.replace("scrap", "square") })]);
+  model.items([[paid, wraps], [paid, wraps], [paid, wraps], [paid, wraps]]);
+  await model.turn(world, "I buy both fresh silverleaf wraps from Bea for five gold in all, as agreed.", jason.id, jason.userId);
+  const sentBack = asked().find((text) => /no tool moved this turn/.test(text)) ?? "";
+  assert.match(sentBack, /Jason hands over 5 gp/, "the coin is the narrator's to settle, not paid by the engine alone");
+  assert.match(sentBack, /purchase for a sale or a buy, the goods and the coin in one call/);
+  const refusal = model.requests.flatMap((request) => request.messages).filter((message) => message.role === "tool").map((message) => String(message.content)).find((text) => /No item the game knows has that name/.test(text)) ?? "";
+  assert.match(refusal, /tags naming what it is \(tags \[\] when none fits\) and price, the gold each agreed, in this same purchase/, refusal);
+  assert.doesNotMatch(refusal, /modify_gold/, "never sent to split the coin from the goods");
+  assert.equal(world.sheet(jason.id).gold, 7, "five gold paid, once");
+  assert.equal(pack("Silverleaf wrap"), 2, "and both wraps in the pack");
+  assert.equal(notes().length, 0);
 });
 
 await test("A thing a player only asked about stays in the pack: the narrator is sent back for it, and the engine uses nothing up (audit 2026-12-06, B2).", async () => {
