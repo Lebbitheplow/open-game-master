@@ -82,6 +82,7 @@ const { unpaidCastPrompt } = await import("../src/lib/dm/slotless-cast-logic.ts"
 const { REPEATED_NARRATION_PROMPT, closingVarietyNote } = await import("../src/lib/dm/narration-tidy-logic.ts");
 const { RENARRATE_DIRECTIVE } = await import("../src/lib/dm/renarrate-logic.ts");
 const { buildPinnedMemoriesBlock } = await import("../src/lib/dm/pin-logic.ts");
+const { ADVENTURE_BEGINS_NOTE, OPENING_SCENE_CUE } = await import("../src/lib/campaign-types.ts");
 const { undoneLine } = await import("../src/lib/dm/refused-calls-logic.ts");
 
 // The draft as the table holds it: every piece the filter lets through, as
@@ -123,7 +124,7 @@ await test("The chronicle scroll and the title screen's glance never show a card
 // The other lines the server writes into the model's conversation, as it
 // writes them, each a line a model can copy back as its reply.
 const SERVER_LINES = [
-  "[Table note] The party is assembled and the adventure begins. Introduce the opening scene, set the premise, and give the party their first decision.",
+  `[Table note] ${ADVENTURE_BEGINS_NOTE} ${OPENING_SCENE_CUE}`,
   "[Kara | attempt] I swing at the goblin.",
   "[Authoritative direction from the party lead; weave it into the story now] A storm rolls in.",
   "[An offer was settled by the player's own answer; authoritative, and never to be offered or asked again] Kara took the ring.",
