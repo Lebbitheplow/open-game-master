@@ -293,9 +293,12 @@ export function DiceLookEditor({ className }: { className?: string }) {
           </div>
           {/* With the switch off the tray still outlines numbers too close to
               their face colour (numberOutline); say so, or the switch looks
-              broken. */}
+              broken. With it on, a colour too close to the numbers' own is
+              set aside, and the picker would look broken in the same way. */}
           {!outlined && numberOutline(look) ? (
             <p className="text-xs text-stone-500">{t("These numbers get an outline anyway, so they can be read.")}</p>
+          ) : outlined && numberOutline(look) !== look.outline ? (
+            <p className="text-xs text-stone-500">{t("This outline is too close to the number colour to see, so the dice leave it out.")}</p>
           ) : null}
         </div>
         <div className="space-y-3">

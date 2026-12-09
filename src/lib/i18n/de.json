@@ -274,6 +274,7 @@
     "Outline colour": "Umrissfarbe",
     "Outline the numbers": "Zahlen umranden",
     "These numbers get an outline anyway, so they can be read.": "Diese Zahlen bekommen trotzdem einen Umriss, damit sie lesbar sind.",
+    "This outline is too close to the number colour to see, so the dice leave it out.": "Dieser Umriss liegt zu nah an der Zahlenfarbe, um sichtbar zu sein, deshalb lassen die Würfel ihn weg.",
     "Pattern": "Muster",
     "Finish": "Oberfläche",
     "The 3D preview needs WebGL. Your choices still apply at the table.": "Die 3D-Vorschau benötigt WebGL. Deine Auswahl gilt trotzdem am Tisch.",
