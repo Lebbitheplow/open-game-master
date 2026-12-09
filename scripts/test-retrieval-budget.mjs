@@ -36,7 +36,7 @@ const { buildMoment, buildTurnRetrieval } = await import("../src/lib/dm/context-
 const { renderHouseRulesWithTrace } = await import("../src/lib/dm/rules-logic.ts");
 const { selectRuleChunks } = await import("../src/lib/dm/rules-activation-logic.ts");
 const { loreBudgetChars, LORE_BUDGET_MIN } = await import("../src/lib/dm/lore-selection.ts");
-const { embed, EMBED_BATCH } = await import("../src/lib/embeddings.ts");
+const { configureEmbedTimeouts, embed, EmbedTimeout, EMBED_BATCH } = await import("../src/lib/embeddings.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { setHouseRules, listRuleChunks, setRuleChunkFlags } = await import("../src/lib/db/rules.ts");
@@ -149,6 +149,27 @@ await test("a foreground call with many texts is embedded a batch at a time, in 
   assert.deepEqual(sizes, [EMBED_BATCH, EMBED_BATCH, 3], "no call over the batch size");
   assert.deepEqual(vectors.map((vector) => vector[0]), texts.map((_, index) => index), "each vector is its own text's");
   globalThis.__odmEmbedderPromise = stub();
+});
+
+// Batching must not stretch the wait: the foreground budget is the whole
+// call's, as it was when the call was one embed, not each batch's.
+await test("a batched foreground call shares one budget across its batches", async () => {
+  const sizes = [];
+  globalThis.__odmEmbedderPromise = Promise.resolve(async (texts) => {
+    sizes.push(texts.length);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    return { tolist: () => texts.map(() => Array.from({ length: 384 }, () => 0.05)) };
+  });
+  configureEmbedTimeouts({ foregroundMs: 100 });
+  try {
+    const started = Date.now();
+    await assert.rejects(embed(Array.from({ length: 3 * EMBED_BATCH }, (_, index) => `piece ${index}`)), EmbedTimeout);
+    assert.ok(Date.now() - started < 180, "gave up at the call's budget, not a budget per batch");
+    assert.deepEqual(sizes, [EMBED_BATCH, EMBED_BATCH], "the batch past the budget was never started");
+  } finally {
+    configureEmbedTimeouts({ foregroundMs: 20_000 });
+    globalThis.__odmEmbedderPromise = stub();
+  }
 });
 
 await test("a table with nothing to rank by meaning waits on no embedder", async () => {

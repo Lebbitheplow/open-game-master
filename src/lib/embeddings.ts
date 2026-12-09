@@ -266,8 +266,10 @@ function pumpEmbedTasks() {
   });
 }
 
-// One task on the serial queue: the embedder over exactly these texts.
-function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[]> {
+// One task on the serial queue: the embedder over exactly these texts. A
+// foreground task gives up at `deadline` (ms since the epoch), by default
+// the foreground budget from now.
+function queueEmbed(texts: string[], background: boolean, deadline?: number): Promise<Float32Array[]> {
   return new Promise<Float32Array[]>((resolve, reject) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const task: EmbedTask = {
@@ -285,10 +287,13 @@ function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[
     };
     if (!background) {
       const ms = embedTimeouts().foregroundMs;
-      timer = setTimeout(() => {
-        task.dropped = true;
-        reject(new EmbedTimeout(ms));
-      }, ms);
+      timer = setTimeout(
+        () => {
+          task.dropped = true;
+          reject(new EmbedTimeout(ms));
+        },
+        deadline === undefined ? ms : Math.max(0, deadline - Date.now()),
+      );
       timer.unref?.();
     }
     embedTasks()[background ? "background" : "foreground"].push(task);
@@ -308,11 +313,15 @@ function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[
 // of 8 ran thousands of texts with memory flat.
 export const EMBED_BATCH = 8;
 
-// Embeds texts on the queue a batch at a time.
+// Embeds texts on the queue a batch at a time. A foreground call keeps the
+// one budget it had as a single embed, shared by its batches: a budget per
+// batch would let a chapter's 128 scene pieces hold the table on "writing
+// the chapter" for sixteen budgets instead of falling back to words.
 async function queueInBatches(texts: string[], background: boolean): Promise<Float32Array[]> {
+  const deadline = background ? undefined : Date.now() + embedTimeouts().foregroundMs;
   const vectors: Float32Array[] = [];
   for (let start = 0; start < texts.length; start += EMBED_BATCH) {
-    vectors.push(...(await queueEmbed(texts.slice(start, start + EMBED_BATCH), background)));
+    vectors.push(...(await queueEmbed(texts.slice(start, start + EMBED_BATCH), background, deadline)));
   }
   return vectors;
 }
