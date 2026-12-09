@@ -129,8 +129,10 @@ function parseLines(lines: string[], anchors: Map<string, number>): BookBlock[] 
     const heading = HEADING.exec(line);
     if (heading) {
       flush();
-      const text = heading[2].trim();
-      out.push({ kind: "heading", level: heading[1].length, text, anchor: claimAnchor(anchors, text) });
+      const original = heading[2].trim();
+      const explicit = /^(.*) \{#([a-z0-9-]+)\}$/.exec(original);
+      const text = explicit?.[1] ?? original;
+      out.push({ kind: "heading", level: heading[1].length, text, anchor: claimAnchor(anchors, explicit?.[2] ?? text) });
       index += 1;
       continue;
     }

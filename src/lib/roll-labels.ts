@@ -1,3 +1,4 @@
+import type { Locale } from "./i18n/translate.ts";
 // How a roll is worded wherever it is stored or shown: the detail the engine
 // writes, the chronicle card, cinematic mode's toast and chronicle line. An
 // attack or damage roll records its attacker, who goes in front, and its
@@ -20,7 +21,7 @@ import { cardLine, makesWords, rollWords, type CardLine, type RollFront, type Ro
 
 type Worded = Pick<StoredRoll, "kind" | "detail" | "attacker" | "parts"> & { characterId?: string | null };
 
-function localizeRollWhat(what: string, locale: "en" | "fr" | "es" | "de"): string {
+function localizeRollWhat(what: string, locale: Locale): string {
   if (locale !== "fr" || !what) return what;
   const key = textKey(what);
   const w = contentName("weapons", key, "fr");
@@ -30,7 +31,7 @@ function localizeRollWhat(what: string, locale: "en" | "fr" | "es" | "de"): stri
   return what;
 }
 
-function localizeDetail(detail: string, locale: "en" | "fr" | "es" | "de"): string {
+function localizeDetail(detail: string, locale: Locale): string {
   if (locale !== "fr" || !detail) return detail;
   const vsAt = detail.indexOf(" vs ");
   if (vsAt > 0) {

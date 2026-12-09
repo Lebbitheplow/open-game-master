@@ -2558,7 +2558,7 @@
     ],
     "lib/rulebook/crosswalk.ts#str-list": [["key",1,"page ids and engine field names"]],
     "lib/rulebook/crosswalk.ts#toLowerCase": [["display",1,"engine keys shown as words"]],
-    "lib/rulebook/markdown.ts#[a-z]": [["key",1,"anchor slug"]],
+    "lib/rulebook/markdown.ts#[a-z]": [["key",2,"anchor slug, and a heading's explicit {#anchor} a translated book carries"]],
     "lib/rulebook/markdown.ts#re-word": [["english-source",2,"the bundled SRD rulebook's own table captions"]],
     "lib/rulebook/markdown.ts#toLowerCase": [["key",1,"anchor slug"]],
     "lib/rulebook/search.ts#toLowerCase": [["english-source",1,"rulebook search: the query is stemmed as the English SRD text it is matched against is (the rulebook is English)"]],

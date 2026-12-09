@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/translate.ts";
 // An official SRD name in the reader's language, at render time.
 //
 // The interface's language is client state (src/lib/locale.ts) and the
@@ -11,7 +12,6 @@
 // (src/lib/srd/index.ts) already works for skills.
 
 import { textKey } from "@/lib/language/text-logic";
-type Locale = "en" | "fr" | "es" | "de";
 import { srdRaceId } from "@/lib/srd/race-id";
 import { frTables, nameTables } from "@/lib/i18n/fr-tables";
 

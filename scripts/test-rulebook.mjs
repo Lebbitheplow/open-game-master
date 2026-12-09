@@ -673,6 +673,39 @@ try {
     assert.equal(walk.where, crosswalkFor(rulebookPage("fireball").page, "en").where);
   });
 
+  // ---- the Chinese book ----
+  // No official Chinese SRD 5.1 exists. srd-5.1-zh.json is a contributor's
+  // Simplified Chinese translation of the English book (discussion #1307),
+  // bound under the same page ids, its headings carrying the English anchors.
+  await test("the Chinese book binds the same pages under the same ids", () => {
+    const enPages = rulebookPages();
+    const zhPages = rulebookPages("zh");
+    assert.deepEqual(zhPages.map((page) => page.id), enPages.map((page) => page.id));
+    assert.deepEqual(zhPages.map((page) => [page.chapter, page.kind]), enPages.map((page) => [page.chapter, page.kind]));
+    assert.deepEqual(
+      rulebookContents("zh").chapters.map((chapter) => [chapter.id, chapter.numeral, chapter.pages]),
+      rulebookContents().chapters.map((chapter) => [chapter.id, chapter.numeral, chapter.pages]),
+    );
+    // Every page is in Chinese: none falls back to its English page.
+    assert.deepEqual(zhPages.filter((page) => !/\p{Script=Han}/u.test(page.md)).map((page) => page.id), []);
+    assert.equal(rulebookPage("fireball", "zh").next.id, rulebookPage("fireball").next.id);
+  });
+
+  await test("a Chinese heading keeps the English anchor, so links into the book still land", () => {
+    const combat = parseBook(rulebookPage("combat", "zh").page.md);
+    const english = parseBook(rulebookPage("combat").page.md);
+    const anchors = (blocks) => blocks.filter((block) => block.kind === "heading").map((block) => block.anchor);
+    assert.deepEqual(anchors(combat), anchors(english));
+    assert.ok(combat.filter((block) => block.kind === "heading").every((block) => !/\{#/.test(block.text)), "the anchor mark is not shown");
+  });
+
+  const topZh = (query) => rulebookSearch(query, undefined, "zh").hits[0];
+  await test("the Chinese book's search finds Chinese words inside a run of characters", () => {
+    assert.equal(topZh("火球").page, "fireball");
+    assert.ok(rulebookSearch("豁免", undefined, "zh").hits.length > 0);
+    assert.equal(rulebookSearch("火球").hits.length, 0, "no Chinese words in the English book's index");
+  });
+
   await test("the request's Accept-Language picks the book", () => {
     assert.equal(localeFromAcceptLanguage("es"), "es");
     assert.equal(localeFromAcceptLanguage("es-MX,es;q=0.9,en;q=0.8"), "es");

@@ -7403,7 +7403,7 @@
     "Sky": "Cielo",
     "Yours to invent": "Para que los inventes tú",
     "weather table": "tabla del tiempo",
-    "The Game Master writes the story in this language, and the server reads the story and your messages in it. The app and the rulebook read French, Spanish and German; the rules reference reads French. Any language but English needs a multilingual embedding model on the server (EMBEDDING_MODEL in the README).": "El Game Master escribe la historia en este idioma, y el servidor lee la historia y tus mensajes en él. La aplicación y el reglamento se leen en francés, en español y en alemán; la referencia de reglas, en francés. Cualquier idioma que no sea el inglés necesita un modelo de embeddings multilingüe en el servidor (EMBEDDING_MODEL en el README).",
+    "The Game Master writes the story in this language, and the server reads the story and your messages in it. The app and the rulebook read French, Spanish, German and Simplified Chinese; the rules reference reads French. Any language but English needs a multilingual embedding model on the server (EMBEDDING_MODEL in the README).": "El Game Master escribe la historia en este idioma, y el servidor lee la historia y tus mensajes en él. La aplicación y el reglamento se leen en francés, en español, en alemán y en chino simplificado; la referencia de reglas, en francés. Cualquier idioma que no sea el inglés necesita un modelo de embeddings multilingüe en el servidor (EMBEDDING_MODEL en el README).",
     "The Storyteller": "El Narrador",
     "Warm, generous, sweeping.": "Cálido, generoso, grandioso.",
     "The Referee": "El Árbitro",

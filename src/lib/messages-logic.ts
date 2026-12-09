@@ -25,7 +25,7 @@ export function formatMessage(template: string, vars?: MessageVars): string {
 // The BCP 47 tag a locale resolves to, for toLocaleDateString and friends.
 // Spanish names no country: its readers are in twenty of them. German
 // neither: Germany, Austria and Switzerland write dates the same way.
-const LOCALE_TAGS: Record<Locale, string> = { en: "en-US", fr: "fr-FR", es: "es", de: "de" };
+const LOCALE_TAGS: Record<Locale, string> = { en: "en-US", fr: "fr-FR", es: "es", de: "de", zh: "zh-Hans" };
 
 export function localeTag(locale: Locale): string {
   return LOCALE_TAGS[locale];

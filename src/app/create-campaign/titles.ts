@@ -1,3 +1,4 @@
+import type { Locale } from "../../lib/i18n/translate.ts";
 // A title to start from, for someone who would rather name the campaign once
 // they know what it is: the dice beside the title field roll one in the
 // genre's own words. Always editable, never required to be kept. Pure, for
@@ -11,7 +12,6 @@
 // Voix du royaume de cendre » assembles mechanically and always reads
 // right. Evocative translations, not word-for-word ones.
 
-type Locale = "en" | "fr" | "es" | "de";
 type Bank = { things: string[]; places: string[]; marks: string[] };
 
 const FANTASY: Bank = {

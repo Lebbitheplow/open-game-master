@@ -89,6 +89,11 @@ export default function LicensesPage() {
           </span>
         </p>
         <p>
+          A reader whose interface is in Simplified Chinese reads it in an unofficial Chinese translation of
+          the English book, contributed by a player and mostly machine-made (Wizards of the Coast publishes
+          no Chinese SRD 5.1), under the same license.
+        </p>
+        <p>
           Expanded character options, spells, items, and monsters are imported from the{" "}
           <span className="text-stone-100">Open5e</span> dataset (open5e.com), which
           aggregates open-licensed tabletop content. Each source document and its license

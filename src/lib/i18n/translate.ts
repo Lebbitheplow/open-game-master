@@ -1,7 +1,7 @@
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
-// de.json).
-const LOCALES = ["en", "fr", "es", "de"] as const;
+// de.json, zh.json).
+const LOCALES = ["en", "fr", "es", "de", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(raw: unknown): raw is Locale {

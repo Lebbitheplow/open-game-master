@@ -9,19 +9,21 @@ const { translate, translatePlural, catalogInstalled } = await import("../src/li
 
 // 0. A catalog is installed, never imported by the translator: imported, its
 // 1 MB rode in every page's first load (scripts/bundle-budget.json). Until it
-// is in, French, Spanish and German read English; the server's modules install
-// them, a browser fetches each as its own chunk.
+// is in, French, Spanish, German and Chinese read English; the server's
+// modules install them, a browser fetches each as its own chunk.
 assert.equal(catalogInstalled("fr"), false);
 assert.equal(catalogInstalled("es"), false);
 assert.equal(catalogInstalled("de"), false);
+assert.equal(catalogInstalled("zh"), false);
 assert.equal(translate("fr", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("es", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("de", "Loading…"), "Loading…", "no catalog yet: the English source");
+assert.equal(translate("zh", "Loading…"), "Loading…", "no catalog yet: the English source");
 for (const file of ["../src/lib/i18n/translate.ts", "../src/lib/messages-logic.ts", "../src/lib/locale.tsx"]) {
   const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
-  assert.doesNotMatch(source, /^import[^;]*(?:fr|es|de)\.json/m, `${file} imports a catalog into every page`);
+  assert.doesNotMatch(source, /^import[^;]*(?:fr|es|de|zh)\.json/m, `${file} imports a catalog into every page`);
 }
-for (const locale of ["fr", "es", "de"]) {
+for (const locale of ["fr", "es", "de", "zh"]) {
   assert.ok(fs.readFileSync(new URL("../src/lib/i18n/catalog-loader.ts", import.meta.url), "utf8").includes(`import("./${locale}.json")`), `the browser fetches the ${locale} catalog on demand`);
   for (const file of ["../src/lib/request-locale.ts", "../src/app/layout.tsx", "../src/instrumentation.ts"]) {
     assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(`i18n/${locale}-catalog`), `${file} installs the ${locale} catalog on the server`);
@@ -35,16 +37,20 @@ assert.equal(catalogInstalled("es"), true);
 assert.equal(catalogInstalled("de"), false);
 await import("../src/lib/i18n/de-catalog.ts");
 assert.equal(catalogInstalled("de"), true);
+assert.equal(catalogInstalled("zh"), false);
+await import("../src/lib/i18n/zh-catalog.ts");
+assert.equal(catalogInstalled("zh"), true);
 const { localeFromAcceptLanguage, localeOfServerLanguage, localeOfTableLanguage, resolveLocale, resolveRequestLocale } = await import("../src/lib/i18n/locale.ts");
 const { localeTag } = await import("../src/lib/messages-logic.ts");
 const frCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8"));
 const esCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8"));
 const deCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8"));
+const zhCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/zh.json", import.meta.url), "utf8"));
 
 // JSON.parse keeps the last of two equal keys without a word, so a key that
 // two branches each add merges cleanly and one translation silently wins.
 // Walk the text itself: within each object every key is said once.
-for (const file of ["fr.json", "es.json", "de.json"]) {
+for (const file of ["fr.json", "es.json", "de.json", "zh.json"]) {
   const text = fs.readFileSync(new URL(`../src/lib/i18n/${file}`, import.meta.url), "utf8");
   const seen = [new Set()];
   const repeated = [];
@@ -113,6 +119,11 @@ assert.equal(translate("de", "Loading…"), "Wird geladen…");
 assert.equal(translate("de", "Cancel"), "Abbrechen");
 assert.equal(translate("de", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
 assert.equal(translate("de", "Level {level}", { level: 5 }), "Stufe 5");
+// Simplified Chinese, from zh.json.
+assert.equal(translate("zh", "Loading…"), "正在加载…");
+assert.equal(translate("zh", "Cancel"), "取消");
+assert.equal(translate("zh", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
+assert.equal(translate("zh", "Level {level}", { level: 5 }), "5 级");
 
 // These builder labels preserve the original English and translate as a unit.
 for (const [source, german] of [["Don't show this again", "Nicht mehr anzeigen"], ["Slots", "Zauberplätze"]]) {
@@ -137,6 +148,9 @@ assert.equal(translatePlural("es", "{count} day", "{count} days", { count: 2 }),
 assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 0 }), "0 Tage");
 assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 1 }), "1 Tag");
 assert.equal(translatePlural("de", "{count} day", "{count} days", { count: 2 }), "2 Tage");
+// Chinese has no plural: one word for every count.
+assert.equal(translatePlural("zh", "{count} day", "{count} days", { count: 1 }), "1 天");
+assert.equal(translatePlural("zh", "{count} day", "{count} days", { count: 2 }), "2 天");
 
 // 5. Server-side locale resolution priority: saved > cookie > Accept-Language > en
 assert.equal(resolveLocale({ savedLocale: "fr", cookieHeader: "odm_locale=en", acceptLanguage: "en-US" }), "fr");
@@ -168,6 +182,16 @@ assert.equal(localeOfServerLanguage("german"), "de");
 assert.equal(resolveLocale({ serverLocale: localeOfServerLanguage("german"), acceptLanguage: "en-US" }), "de");
 assert.equal(localeOfTableLanguage("german"), "de");
 assert.equal(localeTag("de"), "de");
+// Simplified Chinese from the reader's choice, the cookie or the browser's
+// languages. It is no table language (the server reads a table's story with
+// a Snowball stemmer, which has none for Chinese), so no server or table
+// language asks for it.
+assert.equal(resolveLocale({ savedLocale: "zh", cookieHeader: "odm_locale=fr", acceptLanguage: "en-US" }), "zh");
+assert.equal(resolveLocale({ cookieHeader: "odm_locale=zh", acceptLanguage: "en-US" }), "zh");
+assert.equal(resolveLocale({ acceptLanguage: "zh-CN,zh;q=0.9,en;q=0.8" }), "zh");
+assert.equal(localeFromAcceptLanguage("it-IT,zh-Hans;q=0.8"), "zh");
+assert.equal(localeOfServerLanguage("chinese"), null);
+assert.equal(localeTag("zh"), "zh-Hans");
 assert.equal(localeTag("fr"), "fr-FR");
 // A French server opens in French for a reader who chose nothing; their own
 // choice still wins, and an English server (every server's default) leaves
@@ -198,7 +222,7 @@ const varsOf = (s) =>
     .map((m) => m[1])
     .filter((v) => v !== "article")
     .sort();
-for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog]]) {
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog]]) {
   for (const [en, said] of Object.entries(catalog.messages)) {
     assert.deepEqual(varsOf(said), varsOf(en), `${name}: placeholder mismatch in messages for: ${en}`);
   }
@@ -215,12 +239,12 @@ for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], [
   }
 }
 
-// 7. The Spanish and German catalogs are the French one's twins: all are
+// 7. The Spanish, German and Chinese catalogs are the French one's twins: all are
 // filled from the same English strings, so a string one carries and another
 // does not is a screen that reads half in English. (A new English string
 // lands in none until its translation is added, and reads English
 // meanwhile.)
-for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog]]) {
+for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog]]) {
   for (const part of ["messages", "plurals"]) {
     const missing = Object.keys(frCatalog[part]).filter((key) => !Object.hasOwn(catalog[part], key));
     assert.deepEqual(missing.slice(0, 5), [], `${name} lacks ${missing.length} ${part} that fr.json carries`);
@@ -242,9 +266,12 @@ assert.equal(translate("es", "Conditions"), "Estados", "the official word, as th
 assert.equal(translate("de", "Save"), "Speichern");
 assert.equal(translate("de", "Save", { context: "workshop.bestiary.attack.save" }), "Rettungswurf");
 assert.equal(translate("de", "Conditions"), "Zustände", "the official word of the German print");
+assert.equal(translate("zh", "Save"), "保存");
+assert.equal(translate("zh", "Save", { context: "workshop.bestiary.attack.save" }), "豁免");
+assert.equal(translate("zh", "Cover", { context: "rulebook.quick" }), "掩护", "cover from an arrow");
 // No em dash where the English has none (the house style; scripts and copy
 // alike).
-for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog]]) {
+for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog]]) {
   for (const [en, said] of Object.entries(catalog.messages)) {
     assert.ok(en.includes("\u2014") || !said.includes("\u2014"), `${name} adds an em dash to: ${en}`);
   }

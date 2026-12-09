@@ -18,6 +18,8 @@ import data from "./srd-5.1.json";
 import frData from "./srd-5.1-fr.json";
 import esData from "./srd-5.1-es.json";
 import deData from "./srd-5.1-de.json";
+import zhData from "./srd-5.1-zh.json";
+import { blockText, parseBook } from "./markdown";
 import { isLocale, type Locale } from "../i18n/translate.ts";
 import { localeOfTag } from "../i18n/locale.ts";
 import { buildIndex, buildIndexInSlices, searchRulebook, type RulebookIndex } from "./search";
@@ -82,10 +84,10 @@ function merged(book: RulebookData): RulebookData {
   return { ...book, pages: enBook.pages.map((page) => printed.get(page.id) ?? page) };
 }
 
-const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData) };
+const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData), zh: merged(zhData as RulebookData) };
 
 // A book's search stems as the language the book is written in.
-const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german" };
+const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german", zh: "english" };
 
 // The rules a table reaches for in the middle of a session. Every anchor is
 // asserted to exist by scripts/test-rulebook.mjs. The labels are the
@@ -176,7 +178,36 @@ export function rulebookPage(id: string, locale: BookLocale = "en"): RulebookPag
   };
 }
 
+// Chinese writes no spaces between words, so the word index (search.ts) never
+// finds a term inside a run of Han characters: a query holding one is matched
+// as a substring of each page's text. Han has no case, so nothing is folded.
+let chinesePassages: Array<{ page: RulebookPage; text: string }> | undefined;
+
+function searchChinese(query: string, limit = 24): SearchResponse {
+  const term = query.trim();
+  const chapters = stateFor("zh").chapterById;
+  chinesePassages ??= books.zh.pages.map((page) => ({
+    page,
+    text: parseBook(page.md).map(blockText).join(" ").replace(/\s+/g, " "),
+  }));
+  const hits = chinesePassages.flatMap(({ page, text }) => {
+    const titleMatch = page.title.includes(term);
+    const position = text.indexOf(term);
+    if (!titleMatch && position < 0) return [];
+    const chapter = chapters.get(page.chapter)!;
+    const start = Math.max(0, position - 24);
+    return [{
+      page: page.id, title: page.title, kind: page.kind,
+      chapter: chapter.title, numeral: chapter.numeral,
+      snippet: text.slice(start, Math.max(0, position) + 75),
+      words: [term], score: titleMatch ? 2 : 1,
+    }];
+  });
+  return { hits: hits.sort((a, b) => b.score - a.score).slice(0, limit) };
+}
+
 export function rulebookSearch(query: string, limit?: number, locale: BookLocale = "en"): SearchResponse {
+  if (locale === "zh" && /\p{Script=Han}/u.test(query)) return searchChinese(query, limit);
   const state = stateFor(locale);
   state.index ??= buildIndex(books[locale].pages, books[locale].chapters, INDEX_LANGUAGE[locale]);
   return { hits: searchRulebook(state.index, query, limit) };
@@ -186,6 +217,7 @@ export function rulebookSearch(query: string, limit?: number, locale: BookLocale
 // (buildIndexInSlices) and every search that arrives meanwhile waits on the
 // same build.
 export async function rulebookSearchAsync(query: string, limit?: number, locale: BookLocale = "en"): Promise<SearchResponse> {
+  if (locale === "zh" && /\p{Script=Han}/u.test(query)) return searchChinese(query, limit);
   const state = stateFor(locale);
   if (!state.index) {
     state.building ??= buildIndexInSlices(books[locale].pages, books[locale].chapters, 24, INDEX_LANGUAGE[locale]).finally(() => {

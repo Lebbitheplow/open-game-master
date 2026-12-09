@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/translate.ts";
 import { describeContentEntry } from "@/lib/help";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS } from "@/lib/help/terms";
 import { translate } from "@/lib/messages-logic";
@@ -20,7 +21,6 @@ import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 
 type Row = Record<string, unknown>;
 type T = (key: string, vars?: Record<string, string | number>) => string;
-type Locale = "en" | "fr" | "es" | "de";
 
 const enT: T = (key, vars) => translate("en", key, vars);
 

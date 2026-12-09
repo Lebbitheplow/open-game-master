@@ -1,4 +1,5 @@
 "use client";
+import type { Locale } from "../../../lib/i18n/translate.ts";
 
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { Copy, EyeOff, Flag, Scale, Undo2, VenetianMask } from "lucide-react";
@@ -442,7 +443,7 @@ export function translateSystemNote(t: T, raw: string): string {
 // Translates engine-bound English sentences emitted by `composeSentence` at
 // display time so the campaign chat log renders in the user's locale without
 // changing the stored English action prose that the DM engine parses.
-function translatePlayerAction(t: T, locale: "en" | "fr" | "es" | "de", raw: string): string {
+function translatePlayerAction(t: T, locale: Locale, raw: string): string {
   if (locale === "en") return raw;
   const trimmed = raw.trim();
   if (trimmed === "I end my turn.") return t("I end my turn.");
@@ -506,7 +507,7 @@ function translatePlayerAction(t: T, locale: "en" | "fr" | "es" | "de", raw: str
   return raw;
 }
 
-function translateActionTail(t: T, locale: "en" | "fr" | "es" | "de", tail: string): string {
+function translateActionTail(t: T, locale: Locale, tail: string): string {
   const CLAUSES = [
     "I attack recklessly.",
     "If it hits, I use Stunning Strike.",
@@ -734,7 +735,7 @@ export function translateTurnChangeLine(t: T, raw: string): string {
   return raw;
 }
 
-export function translateAuditReason(t: T, locale: "en" | "fr" | "es" | "de", reason: string): string {
+export function translateAuditReason(t: T, locale: Locale, reason: string): string {
   if (locale === "en") return reason;
   if (reason === "healed while dying") return t("healed while dying");
   if (reason === "damage while dying") return t("damage while dying");

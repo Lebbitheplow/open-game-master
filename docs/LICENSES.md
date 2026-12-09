@@ -110,6 +110,26 @@ the print's own legal notice («Rechtliche Informationen») as its last page. Th
 interface's own German (`src/lib/i18n/de.json`) is a machine translation of
 this project's English strings, under the project's own license.
 
+`src/lib/rulebook/srd-5.1-zh.json` is the same book in Simplified Chinese.
+Wizards of the Coast publishes no Chinese SRD 5.1: this is an unofficial
+translation of the English book above, contributed by dgluz948-dotcom
+(discussion #1307), mostly machine-made, with its titles, subtitle lines and
+chapter names corrected by a second machine pass. A reader whose interface is
+in Chinese reads it instead. As a translation of the SRD 5.1 it is shared
+under the same CC-BY-4.0 license
+(https://creativecommons.org/licenses/by/4.0/legalcode), and its last page
+carries Wizards' attribution statement in English after the Chinese:
+
+> This work includes material taken from the System Reference Document 5.1
+> ("SRD 5.1") by Wizards of the Coast LLC and available at
+> https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is
+> licensed under the Creative Commons Attribution 4.0 International License
+> available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+The interface's own Chinese (`src/lib/i18n/zh.json`) began as the same
+contributor's translation and was corrected by a machine pass; it is under
+the project's own license.
+
 ### The SRD 5.1 goods in the content pack
 
 The seven equipment packs, ammunition bundles, mounts and tack the Open5e v1
