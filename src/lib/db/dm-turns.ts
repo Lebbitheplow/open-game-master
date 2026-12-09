@@ -9,6 +9,7 @@ import { parkReasonFor, readDiceChoices, type ParkReason } from "@/lib/dice/held
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { AfterRollId, WatchPower } from "@/lib/dm/after-roll-table";
 import type { RollTag } from "@/lib/dice-script-logic";
+import type { WatchSay } from "@/lib/dm/watch-line";
 import type { OpportunityAsk, OpportunityChoice } from "@/lib/dm/opportunity-ask-logic";
 import { writeTurnQuality } from "@/lib/db/turn-ledger";
 import { currentTurnId, releaseStandIn, standInFor } from "@/lib/dm/job-control";
@@ -821,6 +822,9 @@ export type WatchStop = {
   // spell at a creature is the caster's attack or the creature's save.
   also?: RollTag[];
   line: string;
+  // The line as a template and its names, where it is a common sentence: the
+  // card words it in its reader's language (src/lib/dm/watch-line.ts).
+  say?: WatchSay;
   face: number | null;
   // When it goes ahead on its own. Absent on a reaction's stop while its
   // player is alone at the table (reaction-stop.ts): the game waits for them.
@@ -1052,9 +1056,10 @@ export function publicPendingRoll(pending: PendingRoll): Omit<PendingRoll, "atta
   // The creatures to pick from are ones the table can see (foresight.ts
   // reads only those), so their names and the shift's words ride too.
   if (pending.watch) {
-    const { line, deadline, power, choices } = pending.watch;
+    const { line, say, deadline, power, choices } = pending.watch;
     rest.watch = {
       line,
+      ...(say ? { say } : {}),
       deadline,
       ...(power ? { power } : {}),
       ...(choices?.length ? { choices: choices.map((choice) => ({ name: choice.name, when: shiftWhen(choice) })) } : {}),

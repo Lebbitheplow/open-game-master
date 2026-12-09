@@ -2,6 +2,7 @@
 
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { WatchPower } from "@/lib/dm/after-roll-table";
+import type { WatchSay } from "@/lib/dm/watch-line";
 import type { OpportunityAsk } from "@/lib/dm/opportunity-ask-logic";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { isHaltedTurnNotice, type CampaignMember, type SessionUser } from "@/lib/campaign-types";
@@ -95,7 +96,9 @@ export type PendingRoll = {
   // A watch stop (src/lib/dm/foresight.ts): what it waits on, which feature
   // it is for, and whose roll it may answer when there is more than one
   // (`when`: the words a Chronal Shift waits for, "if it succeeds").
-  watch?: { line: string; deadline: string; power?: WatchPower; choices?: Array<{ name: string; when: string }> } | null;
+  // `say`: the line's template and names, worded in the reader's language
+  // (src/lib/dm/watch-line.ts); absent, the card shows the English line.
+  watch?: { line: string; say?: WatchSay; deadline: string; power?: WatchPower; choices?: Array<{ name: string; when: string }> } | null;
   // What the roll carries that its card reads: the before-the-roll features
   // already used on it (src/lib/dm/before-roll-logic.ts).
   // `ask`: the question before an opportunity attack (src/lib/dm/opportunity-ask-logic.ts).
