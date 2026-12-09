@@ -237,6 +237,7 @@
     "Number outline": "Contorno de los números",
     "Outline colour": "Color del contorno",
     "Outline the numbers": "Contornear los números",
+    "These numbers get an outline anyway, so they can be read.": "Estos números llevan contorno de todos modos, para que se lean.",
     "Pattern": "Patrón",
     "Finish": "Acabado",
     "The 3D preview needs WebGL. Your choices still apply at the table.": "La vista previa 3D necesita WebGL. Tus elecciones se siguen aplicando en la mesa.",

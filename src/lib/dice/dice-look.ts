@@ -10,7 +10,8 @@ export type DiceTexture = (typeof DICE_TEXTURES)[number]["id"];
 export type DiceMaterial = (typeof DICE_MATERIALS)[number]["id"];
 
 export type DiceLook = {
-  // Hex colours (#rrggbb). outline may be "" for no outline.
+  // Hex colours (#rrggbb). outline may be "" for none chosen, which still
+  // outlines numbers that would be hard to read (numberOutline).
   face: string;
   numbers: string;
   outline: string;
@@ -49,7 +50,7 @@ export const DICE_MATERIALS = [
 ] as const;
 
 // The tray's original look, so an account that never opened the editor
-// sees exactly what it always did.
+// keeps its colours; the tray now outlines its gold numbers in black.
 export const DEFAULT_DICE_LOOK: DiceLook = {
   face: "#FFFFFF",
   numbers: "#F9B333",
@@ -61,6 +62,9 @@ export const DEFAULT_DICE_LOOK: DiceLook = {
 // Starting points, each a full look the player can then tweak. Drawn from
 // the tray library's own themes, flattened to one colour where the library
 // paints each die a different one.
+// Starry night drops the library's white outline: its pale numbers already
+// stand out from the navy, and the outline, once drawn thick enough to
+// see, swallowed them.
 export const DICE_LOOK_PRESETS: ReadonlyArray<{ id: string; label: string; look: DiceLook }> = [
   { id: "radiant", label: "Radiant", look: DEFAULT_DICE_LOOK },
   {
@@ -121,7 +125,7 @@ export const DICE_LOOK_PRESETS: ReadonlyArray<{ id: string; label: string; look:
   {
     id: "starrynight",
     label: "Starry night",
-    look: { face: "#091636", numbers: "#8597AD", outline: "#FFFFFF", texture: "speckles", material: "plastic" },
+    look: { face: "#091636", numbers: "#8597AD", outline: "", texture: "speckles", material: "plastic" },
   },
   {
     id: "glitterparty",
@@ -222,6 +226,60 @@ export function diceLookKey(look: DiceLook): string {
   return `odm:${look.face}:${look.numbers}:${look.outline || "none"}:${look.texture}:${look.material}`;
 }
 
+// How bright the trays light their dice. The library's own 0.7, and the
+// 0.8 and 0.9 the trays used, rendered a white face mid grey, so every
+// number sat on a darker face than its colour said and the gold of the
+// default look all but vanished. 1.25 shows white as white without
+// washing it out.
+export const DICE_TRAY_LIGHT = 1.25;
+
+// WCAG relative luminance and contrast ratio of two #rrggbb colours.
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((at) => {
+    const value = parseInt(hex.slice(at, at + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function contrastRatio(a: string, b: string): number {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+// Numbers at least this far from their face read without help: WCAG's
+// figure for body text, since a die's number is small and seen moving.
+export const READABLE_NUMBER_CONTRAST = 4.5;
+
+// A chosen outline this close to its number colour is set aside: drawn
+// thick enough to see, it swallows the number (Starry night's white round
+// pale blue, 3.0 to 1, saved in accounts before that preset dropped it).
+// WCAG's figure for shapes that must be told apart.
+const DISTINCT_OUTLINE_CONTRAST = 3;
+
+// The outline the tray draws round a look's numbers. A chosen outline is
+// kept unless it would swallow the numbers. Otherwise, numbers that
+// already stand out are left bare and any others get black or white,
+// whichever is further from the number colour: the default gold on white
+// measured 1.8 to 1, and with textures and shading on top the numbers
+// could not be read at all.
+export function numberOutline(look: DiceLook): string {
+  if (look.outline && contrastRatio(look.outline, look.numbers) >= DISTINCT_OUTLINE_CONTRAST) return look.outline;
+  if (contrastRatio(look.numbers, look.face) >= READABLE_NUMBER_CONTRAST) return "";
+  return contrastRatio(look.numbers, "#000000") >= contrastRatio(look.numbers, "#FFFFFF") ? "#000000" : "#FFFFFF";
+}
+
+// The width of a number's outline stroke, in canvas px, for the canvas
+// font the library sets for it, always "<size>pt <family>" ("85.33pt
+// Arial"): a sixth of the type size, so about a twelfth shows outside
+// the fill. Checked by eye on every preset: thinner let busy textures
+// through, thicker closed up the counters of 6, 8 and 9. A font that
+// does not start with a size gives 0, which leaves the library's width.
+export function numberOutlineWidth(font: string): number {
+  const points = parseFloat(font);
+  return Number.isFinite(points) && points > 0 ? points * (4 / 3) * 0.16 : 0;
+}
+
 // The dice-box-threejs config fragment for a look. The custom colour set
 // wins over any named theme, and the material is set both on the set and
 // on the box because the library reads it from either depending on the
@@ -242,7 +300,7 @@ export function diceLookTheme(look: DiceLook): {
       name: diceLookKey(look),
       foreground: look.numbers,
       background: look.face,
-      outline: look.outline || "none",
+      outline: numberOutline(look) || "none",
       texture: look.texture,
       material: look.material,
     },
