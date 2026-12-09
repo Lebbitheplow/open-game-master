@@ -266,7 +266,13 @@ function send(route: Route, messages: ChatMessage[], options: ChatRequestOptions
       options,
       route.backendRole === "utility"
         ? { role: "utility" }
-        : { role: "story", campaignId: options.harness?.campaignId, catalogue: options.harness?.catalogue, turn: options.harness?.turn },
+        : {
+            role: "story",
+            campaignId: options.harness?.campaignId,
+            catalogue: options.harness?.catalogue,
+            turn: options.harness?.turn,
+            conversation: options.harness?.conversation,
+          },
     );
   }
   if (route.provider === "local") {
