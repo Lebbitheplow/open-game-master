@@ -10769,6 +10769,8 @@
     "Dark walnut, polished brass, and green baize by gaslight.": "Nogal oscuro, latón pulido y paño verde a la luz de gas.",
     "Lightning bottled in glass, between coils of copper wire.": "El rayo embotellado en vidrio, entre bobinas de hilo de cobre.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Laca negra y níquel, la luz a través de las persianas y una sola rosa roja.",
+    "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Madera oscura cubierta de ojos inyectados en sangre, rostros que gritan tras una tela negra clavada y papel pintado de rosas desvaídas.",
+    "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Paño negro, velas de sebo y una soga de brazos muertos que aferran calaveras que gritan, con un fuego verde enfermizo en los ojos.",
     "Rolls {expression}": "Tira {expression}",
     "{duration} passes:": "{duration} pasa:",
     "{duration} passes.": "{duration} pasa.",
@@ -11900,6 +11902,12 @@
     },
     "Noir": {
       "appearance.theme.noir": "Cine negro"
+    },
+    "Haunted Manor": {
+      "appearance.theme.manor": "Mansión encantada"
+    },
+    "Ossuary": {
+      "appearance.theme.ossuary": "Osario"
     },
     "Light": {
       "appearance.brightness.light": "Claro"

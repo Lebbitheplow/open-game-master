@@ -10797,6 +10797,8 @@
     "Dark walnut, polished brass, and green baize by gaslight.": "Dunkles Nussbaumholz, polierte Messingteile und grünes Tuch bei Gaslicht.",
     "Lightning bottled in glass, between coils of copper wire.": "Blitze in Glas gefangen, zwischen Spulen aus Kupferdraht.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Schwarzer Lack und Nickel, Licht durch die Jalousien und eine einzige rote Rose.",
+    "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Dunkles Holz voller blutunterlaufener Augen, Gesichter, die durch angenageltes schwarzes Tuch schreien, und verblichene Rosentapete.",
+    "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Schwarzes Tuch, Talgkerzen und ein Strang toter Arme, die schreiende Schädel umklammern, in deren Augen fahlgrünes Feuer brennt.",
     "Rolls {expression}": "Würfelt {expression}",
     "{duration} passes:": "{duration} vergehen:",
     "{duration} passes.": "{duration} vergeht.",
@@ -11933,6 +11935,12 @@
     },
     "Noir": {
       "appearance.theme.noir": "Film noir"
+    },
+    "Haunted Manor": {
+      "appearance.theme.manor": "Spukhaus"
+    },
+    "Ossuary": {
+      "appearance.theme.ossuary": "Beinhaus"
     },
     "Light": {
       "appearance.brightness.light": "Hell"

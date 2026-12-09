@@ -44,6 +44,8 @@ export const THEME_ARRIVALS: Record<AppearanceTheme, ArrivalId> = {
   gaslight: "drop",
   galvanic: "glitch",
   noir: "pour",
+  manor: "pour",
+  ossuary: "burn",
 };
 
 // What the incoming page's snapshot is given for this frame.

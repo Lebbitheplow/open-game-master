@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -252,6 +252,49 @@ export const APPEARANCE_THEMES = [
     artDay: {
       texture: "/assets/themes/noir/white-bond-v1.webp",
       backdrop: "/assets/themes/noir/office-by-morning-v1.webp",
+    },
+  },
+  {
+    id: "manor", name: "Haunted Manor", description: "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.", icon: "ghost", suits: ["horror"],
+    // The rail is house timber with eyes opening in it, each rail stitched
+    // from two painted lengths so no eye comes round again for about twelve
+    // rail widths. Each corner is a block of nailed black cloth with a face
+    // screaming through it, as painted, so all four stay the right way up:
+    // the theme has no corner piece. The corner of each block that reaches into
+    // the page is cut away in a curve, flush with the rails. The block ends at
+    // 9.53% of the side.
+    frameSlice: 9.53,
+    art: {
+      texture: "/assets/themes/manor/night-wallpaper-v1.webp",
+      frame: "/assets/themes/manor/watching-timber-frame-v1.webp",
+      backdrop: "/assets/themes/manor/moonlit-hall-v1.webp",
+    },
+    // The same hall on a grey morning: the wallpaper's own faded cream and
+    // rose, the candle out. The timber and the eyes do not change.
+    artDay: {
+      texture: "/assets/themes/manor/faded-rose-wallpaper-v1.webp",
+      backdrop: "/assets/themes/manor/grey-morning-hall-v1.webp",
+    },
+  },
+  {
+    id: "ossuary", name: "Ossuary", description: "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.", icon: "bone", suits: ["horror"],
+    // The rail is a rope twisted from torn-off arms, one length of two arms
+    // turned into all four sides, and each corner is a screaming skull held
+    // by the rope's last hand, as painted, so all four stay the right way
+    // up. The corner block ends at 20.9% of the side, where the rope repeats.
+    frameSlice: 20.9,
+    // The rope serves both modes; the skulls are the frame's own corners, so
+    // the theme has no corner piece. Night is
+    // the crypt by tallow candles, on a black pall.
+    art: {
+      texture: "/assets/themes/ossuary/black-pall-v1.webp",
+      frame: "/assets/themes/ossuary/skull-and-arm-rope-frame-v1.webp",
+      backdrop: "/assets/themes/ossuary/candlelit-ossuary-v1.webp",
+    },
+    // Day is the same crypt by grey daylight: undyed linen, the candles out.
+    artDay: {
+      texture: "/assets/themes/ossuary/undyed-linen-v1.webp",
+      backdrop: "/assets/themes/ossuary/ossuary-by-daylight-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
