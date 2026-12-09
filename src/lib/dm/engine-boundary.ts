@@ -982,6 +982,36 @@ export function unmovedArrivalPrompt(arrival: Extract<NarrationClaim, { kind: "a
   return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
 }
 
+// The tools that pass the time a rest or an hour takes: a call that ran and
+// was not refused, or one the reply being read sends. A rest or hours told
+// beside one of them are the clock's.
+const CLOCK_TOOLS: ReadonlySet<string> = new Set(["take_rest", "pass_time", "travel"]);
+export function passedTime(conversation: readonly GuardMessage[], sending: ReadonlyArray<{ name: string }> = []): boolean {
+  return (
+    sending.some((call) => CLOCK_TOOLS.has(call.name)) ||
+    collectExchanges(conversation).some((exchange) => CLOCK_TOOLS.has(exchange.name) && exchange.result !== null && exchange.result.error === undefined)
+  );
+}
+
+// The first rest or hours the narration told with no clock behind them:
+// only asked of a reply when the turn moved no clock and still can
+// (claims.ts readReply clock), so either is owed a tool.
+export function untoldTime(claims: readonly NarrationClaim[]): Extract<NarrationClaim, { kind: "rested" | "elapsed" }> | null {
+  return claims.find((claim): claim is Extract<NarrationClaim, { kind: "rested" | "elapsed" }> => claim.kind === "rested" || claim.kind === "elapsed") ?? null;
+}
+
+// A night slept in the prose alone gives back no hit points, hit dice or
+// slots and leaves the sky at its hour; hours waited in it run no effect
+// out and bring no dusk. The way out when it did not happen is to tell the
+// moment again without it, as an arrival with no move is (issue 1315).
+export function untoldTimePrompt(claim: Extract<NarrationClaim, { kind: "rested" | "elapsed" }>): string {
+  if (claim.kind === "rested") {
+    return `[System] Your narration has the party take a ${claim.rest} rest ("${claim.quote}"), but no take_rest ran: no one regained hit points, hit dice or spell slots and the clock has not moved, so the sheets and the sky disagree with the story. If they do rest, call take_rest with kind ${claim.rest}, then narrate the rest from its result. If the rest has not happened (only planned, cut short, or not yet begun), tell the moment again as it is, without it.`;
+  }
+  const span = claim.hours === 1 ? "an hour" : `about ${claim.hours} hours`;
+  return `[System] Your narration lets ${span} pass ("${claim.quote}"), but nothing moved the clock, so the hour, the sky and every timed effect disagree with the story. If that time did pass, call pass_time (amount ${claim.hours}, unit hours), or travel for a march on the road, or take_rest for a night's sleep, then narrate from its result. If less time passed, tell the moment again without it.`;
+}
+
 export function unrolledBlowPrompt(clause: string): string {
   return `[System] Your narration resolves an attack that no tool rolled this turn ("${clause}"), so it has not happened: no dice were rolled and no hit points changed. Resolve only the attack the acting player declared, with its tool, and narrate from the result: pc_attack with their characterId and one entry in attacks per attack, each with its targetEnemyId and weapon (approach true when they close in on a target out of reach), cast_at_enemy for a spell; an enemy acts only on its own turn, through enemy_attack. Never act for a character whose player has not declared an action. If the attack cannot happen yet (out of reach, not their turn), say so instead of resolving it.`;
 }

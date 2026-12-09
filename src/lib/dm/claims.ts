@@ -7,6 +7,8 @@ import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounte
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
 import { getSheetById } from "@/lib/db/sheets";
+import { justRested } from "@/lib/db/clock";
+import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -22,6 +24,7 @@ import {
   type GuardMessage,
   type LiveState,
   type ResolvedOutcomes,
+  passedTime,
 } from "@/lib/dm/engine-boundary";
 import { hasQuotedLine, type Speaker } from "@/lib/dm/speech";
 import { soundsLikeCombatResult, textKey, words } from "@/lib/language/text-logic";
@@ -424,7 +427,10 @@ export async function readClaims(
     return [];
   }
   const reading = [
-    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived")) },
+    {
+      role: "system" as const,
+      content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived"), kinds.includes("rested")),
+    },
     {
       role: "user" as const,
       content: renderReaderInput(
@@ -539,6 +545,8 @@ export async function readReply(
   // prose settled with no check (turn.ts, issue 1226). arrival: where the map
   // has the party, while the turn can still send the narrator back to
   // move_party for an arrival its prose told with no move (issue 1315).
+  // clock: the turn can still send it back to take_rest or pass_time for a
+  // rest or hours its prose told with no clock.
   state: {
     inEncounter: boolean;
     encounterNudged: boolean;
@@ -547,6 +555,7 @@ export async function readReply(
     attempts?: boolean;
     ritual?: RitualReadingHint;
     arrival?: string;
+    clock?: boolean;
   },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
@@ -560,6 +569,7 @@ export async function readReply(
     turnOver: Boolean(turnOverFor(campaign.id, turn)),
     attempts: !state.inEncounter && Boolean(state.attempts),
     arrival: !state.inEncounter && Boolean(state.arrival),
+    clock: !state.inEncounter && Boolean(state.clock),
   });
   let unread = false;
   const claims = await readClaims(campaign, {
@@ -593,21 +603,32 @@ export async function readReply(
   return { kinds, claims, outcomes, ...(unread ? { unread: true } : {}) };
 }
 
+// The turn passed no hour on the clock, by a tool or otherwise, and the
+// party is not waking from a rest the clock has not moved on from: a rest or
+// hours told over it would be the prose's alone.
+export function clockStood(campaignId: string, sheets: readonly CharacterSheet[], turn: Pick<DmTurn, "id" | "conversation">): boolean {
+  return !passedTime(turn.conversation) && turnClockMinutes(campaignId, turn.id) < 60 && !sheets.some((sheet) => justRested(campaignId, sheet.id));
+}
+
 // The narrator's asides in prose no reply read covers and that goes to the
 // table as it is: the forced final call's and the rescue's after it
 // (src/lib/dm/turn.ts), a reroll's take (renarrate.ts) and a continuation
-// (continue-scene.ts). Asides alone are asked, since nothing else found
-// there could still run.
+// (continue-scene.ts). Asides are asked, since nothing else found there
+// could still run; and, for a take or a continuation of a turn that moved no
+// clock, the rests and hours it tells, which have no tools to make them
+// (claims-logic.ts withoutUntoldTime).
 export async function readAsides(
   campaign: Campaign,
   sheets: readonly CharacterSheet[],
   turn: Pick<DmTurn, "id" | "conversation">,
   text: string,
+  heldToClock = false,
 ): Promise<NarrationClaim[]> {
+  const clock = heldToClock && clockStood(campaign.id, sheets, turn);
   return readClaims(campaign, {
     label: `turn ${turn.id}`,
     text,
-    kinds: ["aside"],
+    kinds: clock ? ["aside", "rested", "elapsed"] : ["aside"],
     outcomes: guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage),
     sheets,
   });

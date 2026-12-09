@@ -730,5 +730,55 @@ await test("Only an arrival is sent back, and its correction names the place whe
   assert.ok(!movedParty([], [{ name: "record_event" }]));
 });
 
+// The same gap for the clock: a rest or hours told with nothing passing the
+// time, read so the turn can send the narrator back to take_rest or
+// pass_time (turn.ts, engine-boundary.ts untoldTime).
+await test("A rest and hours are asked only when the turn can still pass the time, and the reader is told of them only then.", () => {
+  assert.deepEqual(claimKindsFor({ ...GATE, clock: true }), ["rested", "elapsed"]);
+  assert.ok(claimKindsFor({ ...GATE, guard: false, clock: true }).includes("rested"), "a fact the sheets need, read with the outcome check off too");
+  assert.ok(!claimKindsFor({ ...GATE, clock: false }).includes("rested"));
+  const told = readerSystem(["stealth"], false, true, null, false, false, true);
+  assert.match(told, /"kind":"rested"/);
+  assert.match(told, /"kind":"elapsed"/);
+  assert.doesNotMatch(readerSystem(["stealth"], false, true, null, false, false, false), /rested|elapsed/);
+});
+
+await test("A rest is kept unless it only asks; hours are kept from one hour up, rounded.", () => {
+  const text = "You sleep until dawn. Three hours later the ledger turns up. Half an hour passes. Do you rest here for the night?";
+  const at = context(text, [...ALL, "rested", "elapsed"]);
+  assert.deepEqual(checkClaims([{ kind: "rested", rest: "long", quote: "You sleep until dawn" }], at), [{ kind: "rested", rest: "long", quote: "You sleep until dawn" }]);
+  assert.deepEqual(checkClaims([{ kind: "rested", rest: "long", quote: "Do you rest here for the night?" }], at), [], "a question rests nobody");
+  assert.deepEqual(checkClaims([{ kind: "rested", rest: "nap", quote: "You sleep until dawn" }], at), [], "not a rest the engine knows");
+  assert.deepEqual(checkClaims([{ kind: "elapsed", hours: "3", quote: "Three hours later" }], at), [{ kind: "elapsed", hours: 3, quote: "Three hours later" }]);
+  assert.deepEqual(checkClaims([{ kind: "elapsed", hours: 0.5, quote: "Half an hour passes" }], at), [], "less than an hour is no correction");
+  assert.deepEqual(checkClaims([{ kind: "elapsed", hours: 2.6, quote: "Three hours later" }], at), [{ kind: "elapsed", hours: 3, quote: "Three hours later" }]);
+  assert.deepEqual(checkClaims([{ kind: "rested", rest: "long", quote: "You sleep until dawn" }], { ...at, kinds: ALL }), [], "not asked, not kept");
+});
+
+await test("The first rest or hours told is sent back, each names its tool, and a take that tells them loses only those sentences.", async () => {
+  const { untoldTime, untoldTimePrompt, passedTime } = await import("../src/lib/dm/engine-boundary.ts");
+  const { withoutUntoldTime } = await import("../src/lib/dm/claims-logic.ts");
+  const rest = { kind: "rested", rest: "short", quote: "You rest an hour" };
+  const hours = { kind: "elapsed", hours: 1, quote: "An hour later" };
+  assert.deepEqual(untoldTime([{ kind: "aside", quote: "x" }, rest, hours]), rest);
+  assert.deepEqual(untoldTime([hours]), hours);
+  assert.equal(untoldTime([{ kind: "aside", quote: "x" }]), null);
+  assert.match(untoldTimePrompt(rest), /call take_rest with kind short/);
+  assert.match(untoldTimePrompt(hours), /lets an hour pass/);
+  assert.match(untoldTimePrompt({ ...hours, hours: 6 }), /about 6 hours.*pass_time \(amount 6, unit hours\)/);
+  const ran = (name, result) => [
+    { role: "assistant", content: "", tool_calls: [{ id: "c1", type: "function", function: { name, arguments: "{}" } }] },
+    { role: "tool", tool_call_id: "c1", content: JSON.stringify(result) },
+  ];
+  assert.ok(passedTime(ran("take_rest", { ok: true })));
+  assert.ok(passedTime(ran("travel", { ok: true })));
+  assert.ok(!passedTime(ran("pass_time", { error: "Time only moves forward.", retry: true })), "a refused call passed no time");
+  assert.ok(passedTime([], [{ name: "pass_time" }]), "time the reply passes is the clock's");
+  assert.ok(!passedTime([], [{ name: "move_party" }]));
+  assert.equal(withoutUntoldTime("The fire burns low. The night passes quietly. A heron calls.", [{ kind: "elapsed", hours: 8, quote: "The night passes quietly" }]), "The fire burns low. A heron calls.");
+  assert.equal(withoutUntoldTime("The night passes quietly.", [{ kind: "elapsed", hours: 8, quote: "The night passes quietly" }]), "");
+  assert.equal(withoutUntoldTime("Unchanged.", [{ kind: "aside", quote: "Unchanged." }]), "Unchanged.");
+});
+
 world.close();
 finish();
