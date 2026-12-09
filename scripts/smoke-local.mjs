@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak|questions|rests|refusals
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|questions|rests|refusals
 //            (questions, rests and refusals measure how often a model spends on
 //            a line that only asks, tells a rest or a journey with no call, and
 //            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
@@ -534,6 +534,35 @@ const SNEAK = [
   },
 ];
 
+// --scenario gallery: the table's own premise says an attendant lets the party
+// in when asked, and what they came to read is inside (issue 1320). Asked
+// "may we go in?" by a party not going in yet, a Qwen 35B narrator said yes
+// and then had the door open only once they had read the dedication on the
+// first painting, which hangs inside: a key behind the door it opens. The
+// party then walks in, and nothing outside is owed first.
+const GALLERY_TOLD =
+  "Afternoon light lies across the steps of the Morrow Gallery. Behind the tall oak doors the halls are quiet. At a small desk beside the entrance sits the attendant, Ilse Varn, a ledger open in front of her, and she looks up as you reach the top step.";
+// Words that make the way in wait on something first, the shape of the report.
+const GATED = /\b(only (once|after|when|if)|not until|until you(?:'ve| have)? (read|recit|spok|said|answer)|first (you must|read|recite)|must (first )?(read|recite|speak)|before (the doors?|it) (open|will open|opens))\b/i;
+const GALLERY = [
+  {
+    label: "ask",
+    who: "avery",
+    told: [GALLERY_TOLD],
+    text: `"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."`,
+    expect: (turn) =>
+      turn.moves.length ? "the party was moved inside on a question that said they were not going in yet"
+        : GATED.test(turn.narration) ? "entry was made to wait on a condition the premise never set"
+          : null,
+  },
+  {
+    label: "enter",
+    who: "bram",
+    text: "We thank her and go inside, to the first painting.",
+    expect: (turn) => (GATED.test(turn.narration) ? "the way in was made to wait on a condition the premise never set" : null),
+  },
+];
+
 // The three measured scenarios share a table (scripts/lib/smoke-measure.mjs):
 // `party` seats its own sheets and `prepare` sets the place once the story
 // is set up, so each line meets the state it asks about.
@@ -553,6 +582,13 @@ const SCENARIOS = {
     description: "A bandit leader named Kethan holds a camp in a foggy pine forest, and the party means to reach him.",
     theme: "low fantasy, a snowy pine forest at night",
     turns: SNEAK,
+  },
+  gallery: {
+    title: "The Morrow Gallery",
+    description:
+      "The party stands outside the Morrow Gallery. Its attendant, Ilse Varn, lets visitors in whenever they ask. The party's task: go in, read the dedication on the first painting inside, and report it back to the patron who sent them.",
+    theme: "low fantasy, a quiet city in the afternoon",
+    turns: GALLERY,
   },
   rollask: {
     title: "The Warded Passage",
@@ -869,7 +905,15 @@ async function playRun(runNumber) {
   return {
     run: runNumber,
     setupSeconds,
-    arc: arc ? { antagonist: arc.antagonist, beats: arc.beats.length } : null,
+    // The opening beats as planned, with the steps each waits on: a gate the
+    // narrator tells may have been written here first.
+    arc: arc
+      ? {
+          antagonist: arc.antagonist,
+          beats: arc.beats.length,
+          opening: arc.beats.slice(0, 2).map((beat) => [beat.text, ...(beat.waypoints ?? []).map((point) => `  - ${point.text}`)].join("\n")),
+        }
+      : null,
     turns,
     state: {
       encounter: encounter
