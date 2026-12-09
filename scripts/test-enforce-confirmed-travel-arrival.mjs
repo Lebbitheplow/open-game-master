@@ -76,4 +76,17 @@ assert.doesNotMatch(es.text,/Llegáis|Ida espera/);
 assert.match(es.text,/aún no se ha confirmado en el mapa/);
 const esQuote=await scene("Vamos al puerto de Graufurt.",'Ida grita: «Si llegáis al puerto de Graufurt, esperad en el muelle.»',{language:"spanish",from:"Patio de la vieja aduana"});
 assert.match(esQuote.text,/Si llegáis/);
-console.log("12 travel route scenarios passed.");
+// Issue 1315: the way there between the verb and the place ("gemeinsam über
+// die Holzbrücke") named no place, so the arrival went uncaught; a "nicht"
+// among those words still declines the walk.
+const bridge=await scene("Wir gehen gemeinsam über die Holzbrücke zur Weide und bleiben dort stehen.","Ihr überquert gemeinsam die Holzbrücke. Ihr erreicht die Weide und seht die blaue Bank.",{from:"Der Wegweiser"});
+assert.equal(bridge.saved,"Der Wegweiser");
+assert.match(bridge.text,/überquert gemeinsam die Holzbrücke/);
+assert.doesNotMatch(bridge.text,/blaue Bank/);
+assert.match(bridge.text,/nicht auf der Karte bestätigt/);
+const bridgeNot=await scene("Wir gehen heute noch nicht über die Holzbrücke zur Weide.","Ihr erreicht die Weide nicht, Mira hält euch zurück.",{from:"Der Wegweiser"});
+assert.match(bridgeNot.text,/Mira hält euch zurück/);
+const enBridge=await scene("We cross the wooden bridge together to the pasture.","You cross the brook. You reach the pasture and the blue bench.",{language:"english",from:"The Signpost"});
+assert.match(enBridge.text,/not been confirmed on the map/);
+assert.doesNotMatch(enBridge.text,/blue bench/);
+console.log("15 travel route scenarios passed.");

@@ -686,5 +686,49 @@ await test("Only a deed no check of its character decided this turn is sent back
   assert.deepEqual(uncheckedAttempt([deed], [{ characterId: mira.id, kind: "initiative" }]), deed);
 });
 
+// Issue 1315: the party told arriving somewhere with nothing moving them,
+// read so the turn can send the narrator back to move_party (turn.ts,
+// engine-boundary.ts unmovedArrival).
+await test("An arrival is asked only when the turn can still move the party; the reader is told of it, and of the map's location, only then.", () => {
+  assert.deepEqual(claimKindsFor({ ...GATE, arrival: true }), ["arrived"]);
+  assert.ok(claimKindsFor({ ...GATE, guard: false, arrival: true }).includes("arrived"), "a fact the map needs, read with the outcome check off too");
+  assert.ok(!claimKindsFor({ ...GATE, arrival: false }).includes("arrived"));
+  assert.match(readerSystem(["stealth"], false, true, null, false, true), /"kind":"arrived"/);
+  assert.doesNotMatch(readerSystem(["stealth"], false, true, null, false, false), /arrived/);
+  const refs = { creatures: [], party: [], speakers: [], spent: [], location: "Der Wegweiser" };
+  assert.match(renderReaderInput(["arrived"], refs, "Ihr erreicht die andere Seite."), /Map location: "Der Wegweiser"/);
+  assert.doesNotMatch(renderReaderInput(["aside"], refs, "Ihr erreicht die andere Seite."), /Map location/);
+});
+
+await test("An arrival is kept unless it names the place the map already has or only asks; a place the narration leaves unnamed still counts.", () => {
+  const text = "Ihr überquert die Holzbrücke und erreicht die andere Seite. Geht ihr weiter zur Weide?";
+  const at = { ...context(text, [...ALL, "arrived"]), location: "Der Wegweiser" };
+  const quote = "erreicht die andere Seite";
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: null, quote }], at), [{ kind: "arrived", place: "", quote }]);
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote }], at), [{ kind: "arrived", place: "Weide", quote }]);
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: "der wegweiser", quote }], at), [], "the place the map has is no arrival");
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote: "Geht ihr weiter zur Weide?" }], at), [], "a question moves nobody");
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote: "ihr steht auf der Weide" }], at), [], "a quote the narration does not hold");
+  assert.deepEqual(checkClaims([{ kind: "arrived", place: "Weide", quote }], { ...at, kinds: ALL }), [], "not asked, not kept");
+});
+
+await test("Only an arrival is sent back, and its correction names the place when the reader gave one.", async () => {
+  const { unmovedArrival, unmovedArrivalPrompt, movedParty } = await import("../src/lib/dm/engine-boundary.ts");
+  const arrival = { kind: "arrived", place: "Weide", quote: "erreicht die andere Seite" };
+  assert.deepEqual(unmovedArrival([{ kind: "aside", quote: "x" }, arrival]), arrival);
+  assert.equal(unmovedArrival([{ kind: "aside", quote: "x" }]), null);
+  assert.match(unmovedArrivalPrompt(arrival, "Der Wegweiser"), /map still has them at Der Wegweiser/);
+  assert.match(unmovedArrivalPrompt(arrival, "Der Wegweiser"), /move_party with the place's name \(Weide\)/);
+  assert.doesNotMatch(unmovedArrivalPrompt({ ...arrival, place: "" }, "Der Wegweiser"), /\(\)/);
+  const ran = (result) => [
+    { role: "assistant", content: "", tool_calls: [{ id: "c1", type: "function", function: { name: "move_party", arguments: "{}" } }] },
+    { role: "tool", tool_call_id: "c1", content: JSON.stringify(result) },
+  ];
+  assert.ok(movedParty(ran({ ok: true })));
+  assert.ok(!movedParty(ran({ error: "move_party needs a location name.", retry: true })), "a refused move moved nobody");
+  assert.ok(movedParty([], [{ name: "move_party" }]), "a move the reply sends is the map's");
+  assert.ok(!movedParty([], [{ name: "record_event" }]));
+});
+
 world.close();
 finish();

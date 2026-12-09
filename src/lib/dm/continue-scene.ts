@@ -8,6 +8,7 @@ import {
   type CampaignMessage,
 } from "@/lib/db/messages";
 import { withoutAsides } from "@/lib/dm/claims-logic";
+import { takeWithoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { fightNames } from "@/lib/db/encounters";
 import { withoutCombatBookkeeping, withoutOrphanClosers, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
@@ -127,6 +128,9 @@ export async function runContinueScene(input: {
     // And the fight's bookkeeping and tool talk, as a turn's own parts lose
     // them before the table reads them (turn.ts, narration-tidy-logic.ts).
     continuation = withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(continuation, fightNames(campaign.id, turn.createdAt), campaign.gameSettings.tableLanguage))).trim();
+    // And an arrival the turn never made: a continuation has no tools to
+    // move with.
+    continuation = takeWithoutUnconfirmedArrival(campaign, message, turn.conversation, continuation);
   }
   if (!continuation) {
     return { error: "The GM returned nothing; try again.", status: 502 };

@@ -957,6 +957,31 @@ export function uncheckedAttemptPrompt(attempt: Extract<NarrationClaim, { kind: 
   return `[System] Your narration tells ${attempt.name}'s attempt with no check this turn ("${attempt.quote}"), so nothing has decided it yet. If it could go either way (someone could see or hear them, a fall, a lock or a foe could stop them), call request_roll for ${attempt.name}: characterId ${attempt.character}, kind skill_check, skill ${attempt.skill} (or the skill the try truly takes)${watched}, then narrate what the check decides. check_notice does not decide it: that tests what the party notices. If nothing could have stopped it, tell the moment again as it was.`;
 }
 
+// Whether a turn moved the party: a move_party that ran and was not refused,
+// or one the reply being read sends. An arrival told beside it is the map's.
+export function movedParty(conversation: readonly GuardMessage[], sending: ReadonlyArray<{ name: string }> = []): boolean {
+  return (
+    sending.some((call) => call.name === "move_party") ||
+    collectExchanges(conversation).some((exchange) => exchange.name === "move_party" && exchange.result !== null && exchange.result.error === undefined)
+  );
+}
+
+// The first arrival the narration told while nothing moved the party: only
+// asked of a reply when the turn made no move and can still make one
+// (claims.ts readReply arrival), so any such claim is owed a move_party.
+export function unmovedArrival(claims: readonly NarrationClaim[]): Extract<NarrationClaim, { kind: "arrived" }> | null {
+  return claims.find((claim): claim is Extract<NarrationClaim, { kind: "arrived" }> => claim.kind === "arrived") ?? null;
+}
+
+// The party told across the brook to the pasture with no move_party stayed at
+// the signpost on the map, before and after a reload (issue 1315). The way out
+// when they are not there yet, or the place is part of where they stand, is
+// to tell the moment again without the arrival.
+export function unmovedArrivalPrompt(arrival: Extract<NarrationClaim, { kind: "arrived" }>, here: string): string {
+  const named = arrival.place ? ` (${arrival.place})` : "";
+  return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
+}
+
 export function unrolledBlowPrompt(clause: string): string {
   return `[System] Your narration resolves an attack that no tool rolled this turn ("${clause}"), so it has not happened: no dice were rolled and no hit points changed. Resolve only the attack the acting player declared, with its tool, and narrate from the result: pc_attack with their characterId and one entry in attacks per attack, each with its targetEnemyId and weapon (approach true when they close in on a target out of reach), cast_at_enemy for a spell; an enemy acts only on its own turn, through enemy_attack. Never act for a character whose player has not declared an action. If the attack cannot happen yet (out of reach, not their turn), say so instead of resolving it.`;
 }

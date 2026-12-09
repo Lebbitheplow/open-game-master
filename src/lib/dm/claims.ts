@@ -374,6 +374,8 @@ export async function readClaims(
     // narration (issue 641, src/lib/dm/story-moves.ts exchangeWords).
     words?: readonly ExchangeWords[];
     ritual?: RitualReadingHint;
+    // Where the map has the party, for an arrival (issue 1315).
+    location?: string;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -415,12 +417,14 @@ export async function readClaims(
   const named = namedSpeakers(input.text, speakers);
   // A bond only of a passage that names someone tracked (issue 641).
   const bonds = input.kinds.includes("bond") ? bondRefs(campaign, input.sheets, input.text, input.words ?? [], Boolean(input.outcomes.liveFight)) : null;
-  const kinds = input.kinds.filter((kind) => (kind !== "speaker" || named.size > 0 || hasQuotedLine(input.text)) && (kind !== "bond" || bonds !== null));
+  const kinds = input.kinds.filter(
+    (kind) => (kind !== "speaker" || named.size > 0 || hasQuotedLine(input.text)) && (kind !== "bond" || bonds !== null) && (kind !== "arrived" || Boolean(input.location)),
+  );
   if (!kinds.length) {
     return [];
   }
   const reading = [
-    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled")) },
+    { role: "system" as const, content: readerSystem(SKILL_IDS, kinds.includes("speaker"), kinds.length > 1, bonds?.mode ?? null, kinds.includes("settled"), kinds.includes("arrived")) },
     {
       role: "user" as const,
       content: renderReaderInput(
@@ -431,6 +435,7 @@ export async function readClaims(
           speakers: [...named].map(([ref, speaker]) => ({ ref, name: speaker.name, aliases: speaker.aliases })),
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
+          location: input.location,
         },
         input.text,
         input.heading,
@@ -492,6 +497,7 @@ export async function readClaims(
     spent: new Map(spent.map((spend) => [spend.ref, spend.characterId])),
     speakers: named,
     ...(bonds ? { companions: bonds.companions, people: bonds.people, words: input.words ?? [] } : {}),
+    ...(input.location ? { location: input.location } : {}),
   });
   if (process.env.DM_DEBUG) {
     console.log(`[dm-debug] claims ${input.label}: asked ${kinds.join(",")}; ${JSON.stringify(claims)}`);
@@ -530,8 +536,18 @@ export async function readReply(
   turn: Pick<DmTurn, "id" | "conversation" | "resolvedCharacterIds" | "createdAt">,
   text: string,
   // attempts: the turn can still send the narrator back to roll a deed its
-  // prose settled with no check (turn.ts, issue 1226).
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean; ritual?: RitualReadingHint },
+  // prose settled with no check (turn.ts, issue 1226). arrival: where the map
+  // has the party, while the turn can still send the narrator back to
+  // move_party for an arrival its prose told with no move (issue 1315).
+  state: {
+    inEncounter: boolean;
+    encounterNudged: boolean;
+    damageNudged: boolean;
+    registering: readonly string[];
+    attempts?: boolean;
+    ritual?: RitualReadingHint;
+    arrival?: string;
+  },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
@@ -543,6 +559,7 @@ export async function readReply(
     aside: true,
     turnOver: Boolean(turnOverFor(campaign.id, turn)),
     attempts: !state.inEncounter && Boolean(state.attempts),
+    arrival: !state.inEncounter && Boolean(state.arrival),
   });
   let unread = false;
   const claims = await readClaims(campaign, {
@@ -553,6 +570,7 @@ export async function readReply(
     sheets,
     registering: state.registering,
     ritual: state.ritual,
+    location: state.arrival,
     onUnread: () => {
       unread = true;
     },

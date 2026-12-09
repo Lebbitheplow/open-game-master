@@ -9,6 +9,7 @@ import {
   type CampaignMessage,
 } from "@/lib/db/messages";
 import { withoutAsides } from "@/lib/dm/claims-logic";
+import { takeWithoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { fightNames } from "@/lib/db/encounters";
 import { tableNarrationParts, withoutCombatBookkeeping, withoutOrphanClosers, withoutRepeatedSentences, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
@@ -170,6 +171,8 @@ export async function runRenarrate(input: {
     // and a sentence the parts ahead of it already said.
     narration = withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(narration, names, language)));
     narration = withoutRepeatedSentences([...parts.slice(0, -1), narration]).slice(parts.length - 1).join("\n\n").trim();
+    // And an arrival the turn never made: a take has no tools to move with.
+    narration = takeWithoutUnconfirmedArrival(campaign, message, turn.conversation, narration);
   }
   if (!narration) {
     return { error: "The GM returned nothing; try again.", status: 502 };
