@@ -464,6 +464,20 @@ export function paidSwingsLeft(budget: TurnBudget): number {
   return action + Math.max(0, budget.flurryStrikes ?? 0);
 }
 
+// The turn's action and bonus action are both gone, with nothing bought
+// still to come: no swing paid for and not made, no Action Surge or Haste
+// action left. Slowed, the turn has an action or a bonus action, so either
+// one spent is all of it. Movement is the board's (turn-spent.ts asks it).
+export function actionsAllSpent(budget: TurnBudget): boolean {
+  if (paidSwingsLeft(budget) > 0 || (budget.grantedActions ?? 0) > 0 || (budget.extraActions ?? 0) > 0) {
+    return false;
+  }
+  if (budget.slowed) {
+    return budget.actionUsed || budget.bonusUsed || budget.attacksMade > 0;
+  }
+  return budget.actionUsed && budget.bonusUsed;
+}
+
 // Once-per-turn riders (Sneak Attack). Returns null when already spent.
 export function claimOncePerTurn(budget: TurnBudget, key: string): TurnBudget | null {
   if (budget.oncePerTurn.includes(key)) {
