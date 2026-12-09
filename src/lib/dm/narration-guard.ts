@@ -68,11 +68,15 @@ async function readNarration(
   parts: readonly string[],
   partReads: ReadonlyMap<string, PartRead>,
   ritual?: RitualReadingHint,
-): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; unread: boolean }> {
+): Promise<{ contradictions: Contradiction[]; lines: SpokenLine[]; keptQuotes: string[]; deeds: DeedClaim[]; bonds: BondClaim[]; fight: FightClaim[]; unread: boolean }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = guardKinds(campaign, outcomes, sheets);
   const waiting = turnOverFor(campaign.id, turn);
-  const asked: ClaimKind[] = waiting ? [...kinds, "turn_over"] : kinds;
+  // While a fight runs, whether the narration that stands ends it or takes a
+  // foe out of it, guard or no guard: the turn carries out what it told when
+  // no call was left to make it (issue 1316, src/lib/dm/fight-told.ts).
+  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : [];
+  const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
   const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
   // A part read before this turn's outcomes gave the guard more to check (an
   // attack resolved after its prose was read) was never asked those kinds,
@@ -118,6 +122,7 @@ async function readNarration(
     // A deed is no contradiction: the turn notes the ones nothing recorded
     // (src/lib/dm/deed-claims.ts).
     deeds: claims.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])),
+    fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
     unread: failedRead && kinds.length > 0,
@@ -145,7 +150,8 @@ export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: st
 // turn holds against the relationship_beat calls it made. And what the
 // guard itself did, for the turn's narrator quality row (issue #460,
 // src/lib/narrator-quality.ts GuardOutcome), rather than only a log line.
-export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; guard: GuardReport };
+// And what it told of the fight: an end, or a foe gone from it (issue 1316).
+export type GuardedNarration = { spoken: SpokenLine[]; deeds: DeedClaim[]; bonds?: BondClaim[]; fight?: FightClaim[]; guard: GuardReport };
 
 // The contradiction kinds found, and a line crossed, by name only.
 function kindsOf(contradictions: readonly Contradiction[], crossed: readonly string[]): GuardKind[] {
@@ -157,6 +163,7 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
 }
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
+type FightClaim = Extract<NarrationClaim, { kind: "fight_end" | "flees" }>;
 type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 
 // When the rewrite cannot be used, the sentences that contradict the results
@@ -216,7 +223,7 @@ export async function enforceEngineBoundary(
   const narration = turn.narrationParts.join("\n\n").trim();
   const crossed = lineViolations(narration, lines, campaign.gameSettings.tableLanguage);
   const found = kindsOf([...read.contradictions, ...(campaign.gameSettings.narrationGuard ? returned.map(() => ({ kind: "card" as const, detail: "", clause: "" })) : [])], crossed);
-  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, deeds, bonds, guard: { outcome, kinds: found } });
+  const kept = (outcome: GuardOutcome): GuardedNarration => ({ spoken, deeds, bonds, fight: read.fight, guard: { outcome, kinds: found } });
   // A spell the prose cast with nothing behind it, which its player asked
   // for, is cast now rather than written out of the story (issue 570). The
   // rewrite then tells a rolled result as the dice fell; a cast that rolled
@@ -302,7 +309,7 @@ export async function enforceEngineBoundary(
   // A rewrite is only an improvement if it actually removes contradictions. A
   // model that swapped one wrong claim for another keeps its original text,
   // which at least the table already saw streaming.
-  const { contradictions: remaining, lines: respoken, keptQuotes: rekept } = await readNarration(campaign, turn, sheets, [corrected], new Map());
+  const { contradictions: remaining, lines: respoken, keptQuotes: rekept, fight: refight } = await readNarration(campaign, turn, sheets, [corrected], new Map());
   const stillCrossed = lineViolations(corrected, lines, campaign.gameSettings.tableLanguage);
   if (remaining.length + stillCrossed.length >= contradictions.length + crossed.length) {
     console.warn(
@@ -324,9 +331,9 @@ export async function enforceEngineBoundary(
       paragraphs[paragraphs.length - 1],
     );
     cutHandOff(turn, rekept);
-    return { spoken: respoken, deeds, guard: { outcome: "rewritten", kinds: found } };
+    return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
   }
   turn.narrationParts.push(corrected);
   cutHandOff(turn, rekept);
-  return { spoken: respoken, deeds, guard: { outcome: "rewritten", kinds: found } };
+  return { spoken: respoken, deeds, fight: refight, guard: { outcome: "rewritten", kinds: found } };
 }

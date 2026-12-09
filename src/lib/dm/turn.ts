@@ -147,6 +147,7 @@ import {
   fakeEncounterPrompt,
   fightAnnounced,
   fightEnded,
+  fleeingFoes,
   initiativeStartsFight,
   unpaidCast,
   unrolledBlowAt,
@@ -157,6 +158,7 @@ import {
   uncheckedAttempt,
   uncheckedAttemptPrompt,
   unendedFightPrompt,
+  unfledFoePrompt,
 } from "@/lib/dm/engine-boundary";
 import { withoutAsides, withoutSentences, type PartRead } from "@/lib/dm/claims-logic";
 import {
@@ -213,6 +215,7 @@ import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
+import { settleFightTold, type FightCall } from "@/lib/dm/fight-told";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
@@ -2396,6 +2399,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And the same single shot for a fight the prose ended while the encounter
   // runs on, with no end_encounter behind it (issue 1316).
   let endNudged = false;
+  // And for a foe the prose took out of the fight with no enemy_flees.
+  let fleeNudged = false;
   // The same single shot for a blow landed in prose alone: a damage figure
   // that no tool rolled this turn (unrolledFigure).
   let damageNudged = false;
@@ -2757,6 +2762,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           inEncounter,
           encounterNudged,
           endNudged,
+          fleeNudged,
           damageNudged,
           registering: registeringNames(structuredCalls),
           ritual: !structuredCalls.length ? ritualReadingHint(context, turn) : undefined,
@@ -3362,6 +3368,28 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         saveDmTurn(turn);
         continue;
       }
+      // One foe the prose ran off, with its token, its hit points and its
+      // turn still on the board. Held back the same way, once a turn; the
+      // live board says which foes still stand (one that enemy_flees already
+      // took out is gone from it).
+      const fleeing =
+        !finalCall && toolsLeft && !fleeNudged && inEncounter && keptProse()
+          ? fleeingFoes(claims, liveStateFor(campaignId), campaign.gameSettings.tableLanguage)
+          : [];
+      if (fleeing.length) {
+        fleeNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: unfledFoePrompt(fleeing) });
+        saveDmTurn(turn);
+        continue;
+      }
       // A blow that only the prose landed did not happen either: the sheet
       // keeps its hit points while the table reads "Hit! 8 damage." (issue
       // 91). Hold it back and send the model to the tool that resolves it.
@@ -3891,6 +3919,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // the engine records a declared one, or the GM reads a note next turn
     // (issue 641, src/lib/dm/story-moves-settle.ts).
     settleStoryMoves(campaign, { turn, sheets, claims: [...guarded.deeds, ...(guarded.bonds ?? [])], record: true });
+    // A fight the narration that stands ended, or a foe it ran off, with no
+    // call left to make it so (issue 1316, src/lib/dm/fight-told.ts): the
+    // server makes the call the story made.
+    await settleFightTold(campaign, turn, guarded.fight ?? [], (call) => runItemCall(context, turn, call));
     // A thing or money the narration that stands moved and no call recorded
     // (issue 1097, src/lib/dm/item-claims.ts): what a player's own words
     // declared is carried out now, through the turn's own rails, and the rest
@@ -4483,7 +4515,7 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
 // settleItemClaims): through the same rails as a model's call, and beside
 // them in the turn's conversation, so a turn read again finds it recorded
 // and a turn taken back takes it back too.
-async function runItemCall(context: TurnContext, turn: DmTurn, call: EngineItemCall): Promise<Record<string, unknown>> {
+async function runItemCall(context: TurnContext, turn: DmTurn, call: EngineItemCall | FightCall): Promise<Record<string, unknown>> {
   const id = `item_${turn.conversation.length}`;
   const rawArguments = JSON.stringify(call.args);
   turn.conversation.push({ role: "assistant", content: "", tool_calls: [{ id, type: "function", function: { name: call.name, arguments: rawArguments } }] });

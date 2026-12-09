@@ -18,7 +18,7 @@ import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-mov
 import { ARC_MARKER } from "./tool-text.ts";
 import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
-export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
+export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "flees", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
 
 // The skills a deed the narration settles is read for (the settled kind):
 // the body's own checks, which someone or something could stop. A word with
@@ -43,6 +43,8 @@ export type NarrationClaim =
   | { kind: "cast"; caster: string; casterId?: string; spell: string; quote: string }
   | { kind: "fight_start"; quote: string }
   | { kind: "fight_end"; quote: string }
+  // A foe the narration takes out of the fight alive, by its creature key.
+  | { kind: "flees"; target: string; quote: string }
   | {
       kind: "roll_ask";
       character: string;
@@ -91,6 +93,9 @@ export type ReaderGate = {
   // A fight runs, and the one correction for a fight the prose ended with
   // no end_encounter behind it is unspent (issue 1316).
   fightEnd?: boolean;
+  // A fight runs, and the one correction for a foe the prose took out of it
+  // with no enemy_flees behind it is unspent.
+  foesFlee?: boolean;
   // The passage holds a quoted line, so who speaks it can be stored with
   // the message.
   speech: boolean;
@@ -142,6 +147,9 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   }
   if (gate.fightEnd) {
     kinds.push("fight_end");
+  }
+  if (gate.foesFlee) {
+    kinds.push("flees");
   }
   if (gate.rollAsk && gate.party) {
     kinds.push("roll_ask");
@@ -195,7 +203,12 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // while the board kept round 1 and the sentinel at full hit points (issue
   // 1316); a talk about stopping, or a foe dropping, is no such end.
   fight_end:
-    '{"kind":"fight_end","quote":Q}: the fight the party is in is over now, with foes still standing: it is called off or stopped, both sides stand down, the foes give up, yield or flee together, or the party gets away. quote is the words that end it. Never for: a question, an offer or a talk about stopping ("Shall I end the drill?", "say the word and it stops"); a promise or a plan to stop later; a pause in which the fight is still on; one foe falling, dying or fleeing while others still fight; the last foe killed or knocked out (the server ends that fight itself); a fight between others the party is not in.',
+    '{"kind":"fight_end","quote":Q}: the fight the party is in is over now, though not every foe was beaten: it is called off or stopped (a drill, a spar or a test ended, a foe switched off or called back), both sides stand down, the foes give up, yield or flee together, or the party gets away. quote is the words that end it. Never for: a question, an offer or a talk about stopping ("Shall I end the drill?", "say the word and it stops"); a promise or a plan to stop later; a pause in which the fight is still on; one foe falling, dying or fleeing while others still fight; the last foe killed or knocked out (the server ends that fight itself); a fight between others the party is not in.',
+  // The same for one foe: the board kept a goblin the story had run into the
+  // trees, its turn still in the order and its token where it stood. Backing
+  // off and falling are named as no such going.
+  flees:
+    '{"kind":"flees","target":REF,"quote":Q}: that creature leaves the fight now, alive: it runs off, escapes, slips away out of reach or sight, or teleports away. target is the one leaving; one claim for each that leaves. Never for: one that only backs off, falls back a few steps or takes cover and is still in the fight; one that falls, dies or is knocked out; one that only threatens, means or tries to run, or is stopped; a party character.',
   roll_ask:
     '{"kind":"roll_ask","character":PARTY_REF|"all","check":"skill"|"ability"|"save"|"initiative","skill":SKILL,"ability":"str"|"dex"|"con"|"int"|"wis"|"cha","dc":N,"quote":Q}: the narration asks a party character to roll now. skill only for a skill check; ability for a save or a bare ability check; dc only when stated.',
   // Narrow on purpose: a sentence it names is cut from the narration, so
@@ -443,6 +456,7 @@ const claimSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("fight_start"), quote: quoteField }),
   z.object({ kind: z.literal("fight_end"), quote: quoteField }),
+  z.object({ kind: z.literal("flees"), target: z.string().min(1).max(120), quote: quoteField }),
   z.object({
     kind: z.literal("roll_ask"),
     character: z.string().min(1).max(120),
@@ -583,6 +597,12 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
           if (context.attackRefs.has(target) || context.creatureRefs.has(target) || context.partyKeys?.has(target)) {
             kept.push({ ...claim, target });
           }
+        }
+        break;
+      // Only a creature of the fight: the party leaves no fight this way.
+      case "flees":
+        if (context.creatureRefs.has(claim.target) && !context.partyKeys?.has(claim.target) && !quoteAsks(context.text, claim.quote)) {
+          kept.push(claim);
         }
         break;
       case "dies":
