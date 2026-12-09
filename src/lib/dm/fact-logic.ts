@@ -51,6 +51,23 @@ export type FactLike = {
   knownBy: FactKnownBy;
 };
 
+// What a character says is only what they said (issue 1314). The calls that
+// turn play into memory (the running summary, a chapter's condensed spans,
+// its summary and facts, the facts compaction pulls, the returning table's
+// recap) read the narration and the characters' speech as one text, so an
+// herbalist's whispered "someone cast a spell here", taken back a turn later,
+// came out as "a magical encounter" in the facts on file, and a stopped mill
+// wheel nobody looked behind came out as sabotage. Each such call carries
+// this rule.
+export const SAID_IS_NOT_SHOWN =
+  'Keep what happened apart from what was said: only what the narration shows happening is what happened. What a character says, guesses, suspects or claims stays theirs and is told as theirs ("she guessed it was a spell"), never as something that happened; leave out a guess its speaker took back or that play disproved, and add no cause, motive or explanation that play did not show.';
+
+// The same rule for the calls that judge from play whether a planned thing
+// has happened (the beat and waypoint judges, the arc's refresh): a guess
+// about the thing must not tick it.
+export const GUESS_IS_NOT_EVENT =
+  "Someone guessing, suspecting or claiming a thing is not the thing happening.";
+
 export const FACT_MAX_CHARS = 300;
 export const SUBJECT_MAX_CHARS = 80;
 

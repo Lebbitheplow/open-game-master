@@ -53,7 +53,7 @@ export function renderFactsOnFile(facts: FactOnFile[]): { text: string; shown: S
 }
 
 export const CONSOLIDATION_INSTRUCTIONS =
-  'The facts already on file are listed under handles like [f3]. Do not return a fact already on file. When a fact you return updates or corrects one on file, add "replaces": its handle to that fact. Add "retire": the handles of facts on file that this transcript proves false, or that only repeat another fact on file; an empty array when none.';
+  'The facts already on file are listed under handles like [f3]. Do not return a fact already on file. When a fact you return updates or corrects one on file, add "replaces": its handle to that fact. Add "retire": the handles of facts on file that this transcript shows to be false (a character only saying so shows nothing), or that only repeat another fact on file; an empty array when none.';
 
 // The ids of the shown facts a reply retires: each returned fact's
 // `replaces` and the `retire` list. A handle that was not shown retires
