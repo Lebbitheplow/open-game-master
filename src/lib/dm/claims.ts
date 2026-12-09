@@ -531,13 +531,16 @@ export async function readReply(
   text: string,
   // attempts: the turn can still send the narrator back to roll a deed its
   // prose settled with no check (turn.ts, issue 1226).
-  state: { inEncounter: boolean; encounterNudged: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean; ritual?: RitualReadingHint },
+  // endNudged: the one correction for a fight the prose ended is spent
+  // (turn.ts, issue 1316).
+  state: { inEncounter: boolean; encounterNudged: boolean; endNudged?: boolean; damageNudged: boolean; registering: readonly string[]; attempts?: boolean; ritual?: RitualReadingHint },
 ): Promise<PartRead & { outcomes: ResolvedOutcomes }> {
   const outcomes = guardOutcomes(turn.conversation, liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const kinds = claimKindsFor({
     ...guardGate(campaign, outcomes, sheets),
     rollAsk: true,
     fightStart: !state.inEncounter && !state.encounterNudged,
+    fightEnd: state.inEncounter && !state.endNudged,
     unrolled: !state.damageNudged && !outcomes.damageNumbers.length,
     speech: hasQuotedLine(text),
     aside: true,

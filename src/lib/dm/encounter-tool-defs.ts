@@ -164,7 +164,7 @@ export const endEncounterTool: ToolDef = {
   function: {
     name: "end_encounter",
     description:
-      "End the active encounter when it resolves any way other than every enemy dying: flight, surrender, parley, or party defeat. Victory by killing every enemy ends automatically.",
+      "End the active encounter when it resolves any way other than every enemy dying: flight, surrender, parley, a fight called off (truce), or party defeat. Victory by killing every enemy ends automatically.",
     parameters: {
       type: "object",
       additionalProperties: false,

@@ -55,6 +55,22 @@ await test("Only the kinds engine state can rule on are asked, and nothing is as
   assert.deepEqual(claimKindsFor({ ...GATE, guard: false, speech: true }), ["speaker"]);
   // So is a turn handed on: it moves the fight, it rules on nothing.
   assert.deepEqual(claimKindsFor({ ...GATE, guard: false, turnOver: true }), ["turn_over"]);
+  // And a fight the prose ends while it runs (issue 1316), guard or no guard.
+  assert.deepEqual(claimKindsFor({ ...GATE, guard: false, fightEnd: true }), ["fight_end"]);
+  assert.deepEqual(claimKindsFor({ ...GATE, fightStart: true, fightEnd: true, rollAsk: true, party: true }), ["cast", "fight_start", "fight_end", "roll_ask"]);
+});
+
+await test("A fight the prose ends is a claim of its own, and a question or an offer to stop is none (issue 1316).", () => {
+  const text = 'Nell twists the key. "The exercise is stopped," she says. "Shall I start it again?"';
+  const base = { text, attackRefs: new Set(), creatureRefs: new Set(), party: new Map(), leveledSpells: new Set(), normalizeSpell: (name) => name, skills: new Set(), spent: new Map(), speakers: new Map() };
+  const ended = [{ kind: "fight_end", quote: "The exercise is stopped" }];
+  assert.deepEqual(checkClaims(ended, { ...base, kinds: ["fight_end"] }), ended);
+  assert.deepEqual(checkClaims(ended, { ...base, kinds: ["fight_start"] }), []);
+  assert.deepEqual(checkClaims([{ kind: "fight_end", quote: "Shall I start it again?" }], { ...base, kinds: ["fight_end"] }), []);
+  const system = readerSystem([], false);
+  assert.match(system, /"kind":"fight_end".*it is called off or stopped, both sides stand down/);
+  assert.match(system, /"kind":"fight_end".*Never for: a question, an offer or a talk about stopping/);
+  assert.match(system, /"kind":"fight_end".*the last foe killed or knocked out \(the server ends that fight itself\)/);
 });
 
 await test("A turn handed on is a claim of its own, kept only when it was asked and quotes the narration.", () => {

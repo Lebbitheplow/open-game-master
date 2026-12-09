@@ -18,6 +18,7 @@ const {
   buildCorrectionPrompt,
   collectExchanges,
   fightAnnounced,
+  fightEnded,
   guardOutcomes,
   normalizeCreatureName,
   resolveOutcomes,
@@ -28,6 +29,7 @@ const {
   unrolledDamagePrompt,
   unrolledEnemyBlowPrompt,
   unrolledFigure,
+  unendedFightPrompt,
 } = await import("../src/lib/dm/engine-boundary.ts");
 
 let passed = 0;
@@ -582,6 +584,21 @@ test("the fake-encounter correction quotes what read as a fight, says what to ca
   assert.match(prompt, /no encounter exists/);
   assert.match(prompt, /If nobody has attacked anyone, call no tool and give the same narration again/);
   assert.match(prompt, /encounter panel/);
+});
+
+test("a fight ended in prose is a fight_end claim (issue 1316)", () => {
+  assert.equal(fightEnded([{ kind: "fight_end", quote: "The exercise is stopped." }]), true);
+  assert.equal(fightEnded([{ kind: "fight_start", quote: "Roll initiative!" }]), false);
+  assert.equal(fightEnded([]), false);
+});
+
+test("the unended-fight correction quotes the end, names end_encounter and a truce for a fight called off, and lets the model keep the fight on", () => {
+  const prompt = unendedFightPrompt([{ kind: "fight_end", quote: "The exercise is stopped." }]);
+  assert.match(prompt, /\("The exercise is stopped\."\)/);
+  assert.match(prompt, /never called end_encounter, so the encounter is still running/);
+  assert.match(prompt, /truce when both sides stop or it is called off/);
+  assert.match(prompt, /victory only when every foe is beaten/);
+  assert.match(prompt, /If the fight is not over, call no tool and tell the moment again with the fight still on/);
 });
 
 test("a figure no tool rolled and the model was never shown is a blow landed in prose", () => {

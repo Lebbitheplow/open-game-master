@@ -18,7 +18,7 @@ import { BOND_MOVES, bondClaim, bondKindLine, type BondClaim } from "./story-mov
 import { ARC_MARKER } from "./tool-text.ts";
 import { speechMarkLeft, withoutCutSentences, type SentenceCut } from "./quote-logic.ts";
 
-export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
+export const CLAIM_KINDS = ["hit", "miss", "dies", "downed", "amount", "cast", "fight_start", "fight_end", "roll_ask", "aside", "speaker", "turn_over", "deed", "bond", "settled"] as const;
 
 // The skills a deed the narration settles is read for (the settled kind):
 // the body's own checks, which someone or something could stop. A word with
@@ -42,6 +42,7 @@ export type NarrationClaim =
   // casterId: the party ref (a sheet id), so an unpaid cast can be cast.
   | { kind: "cast"; caster: string; casterId?: string; spell: string; quote: string }
   | { kind: "fight_start"; quote: string }
+  | { kind: "fight_end"; quote: string }
   | {
       kind: "roll_ask";
       character: string;
@@ -87,6 +88,9 @@ export type ReaderGate = {
   // No fight runs, and the one correction for a fight announced in prose
   // is unspent.
   fightStart: boolean;
+  // A fight runs, and the one correction for a fight the prose ended with
+  // no end_encounter behind it is unspent (issue 1316).
+  fightEnd?: boolean;
   // The passage holds a quoted line, so who speaks it can be stored with
   // the message.
   speech: boolean;
@@ -136,6 +140,9 @@ export function claimKindsFor(gate: ReaderGate): ClaimKind[] {
   if (gate.fightStart) {
     kinds.push("fight_start");
   }
+  if (gate.fightEnd) {
+    kinds.push("fight_end");
+  }
   if (gate.rollAsk && gate.party) {
     kinds.push("roll_ask");
   }
@@ -182,6 +189,13 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // ogre's jabbing finger and sparring guards as fights before they did).
   fight_start:
     '{"kind":"fight_start","quote":Q}: a fight begins now. Report it for any one of: a call to roll initiative; a stat-block style enemy roster (enemy counts with challenge ratings, a surprise field); hostile creatures attacking a party character now: an ambush springing on them, enemies charging, leaping or rushing at them, a blow struck or a shot loosed at one of them (the attack beginning is enough, landed or not). quote is the words of that attack or that call. Never for words, threats, demands, warnings or gestures, or weapons drawn or aimed with no attack made yet; a fight between others that no party character is in (sparring, a brawl across the room); a fight that might come, is told as past, or is over.',
+  // Narrow on purpose, as fight_start is: a claim here sends the narrator
+  // back to end_encounter or to tell the moment again with the fight still
+  // on. A supervisor told the drill stopped and its sentinel powering down
+  // while the board kept round 1 and the sentinel at full hit points (issue
+  // 1316); a talk about stopping, or a foe dropping, is no such end.
+  fight_end:
+    '{"kind":"fight_end","quote":Q}: the fight the party is in is over now, with foes still standing: it is called off or stopped, both sides stand down, the foes give up, yield or flee together, or the party gets away. quote is the words that end it. Never for: a question, an offer or a talk about stopping ("Shall I end the drill?", "say the word and it stops"); a promise or a plan to stop later; a pause in which the fight is still on; one foe falling, dying or fleeing while others still fight; the last foe killed or knocked out (the server ends that fight itself); a fight between others the party is not in.',
   roll_ask:
     '{"kind":"roll_ask","character":PARTY_REF|"all","check":"skill"|"ability"|"save"|"initiative","skill":SKILL,"ability":"str"|"dex"|"con"|"int"|"wis"|"cha","dc":N,"quote":Q}: the narration asks a party character to roll now. skill only for a skill check; ability for a save or a bare ability check; dc only when stated.',
   // Narrow on purpose: a sentence it names is cut from the narration, so
@@ -428,6 +442,7 @@ const claimSchema = z.discriminatedUnion("kind", [
     quote: quoteField,
   }),
   z.object({ kind: z.literal("fight_start"), quote: quoteField }),
+  z.object({ kind: z.literal("fight_end"), quote: quoteField }),
   z.object({
     kind: z.literal("roll_ask"),
     character: z.string().min(1).max(120),
@@ -588,8 +603,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
       case "aside":
         kept.push(claim);
         break;
-      // A question about the turn only asks (quoteAsks).
+      // A question about the turn only asks (quoteAsks), as one about
+      // stopping the fight does.
       case "turn_over":
+      case "fight_end":
         if (!quoteAsks(context.text, claim.quote)) {
           kept.push(claim);
         }

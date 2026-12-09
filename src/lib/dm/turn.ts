@@ -146,6 +146,7 @@ import {
   earlierFigures,
   fakeEncounterPrompt,
   fightAnnounced,
+  fightEnded,
   initiativeStartsFight,
   unpaidCast,
   unrolledBlowAt,
@@ -155,6 +156,7 @@ import {
   unrolledDamagePrompt,
   uncheckedAttempt,
   uncheckedAttemptPrompt,
+  unendedFightPrompt,
 } from "@/lib/dm/engine-boundary";
 import { withoutAsides, withoutSentences, type PartRead } from "@/lib/dm/claims-logic";
 import {
@@ -2391,6 +2393,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // One shot at fixing a fight announced in prose without start_encounter; a
   // model that ignores the correction keeps its text rather than looping.
   let encounterNudged = false;
+  // And the same single shot for a fight the prose ended while the encounter
+  // runs on, with no end_encounter behind it (issue 1316).
+  let endNudged = false;
   // The same single shot for a blow landed in prose alone: a damage figure
   // that no tool rolled this turn (unrolledFigure).
   let damageNudged = false;
@@ -2751,6 +2756,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ? await readReply(campaign, sheets, turn, salvage.text, {
           inEncounter,
           encounterNudged,
+          endNudged,
           damageNudged,
           registering: registeringNames(structuredCalls),
           ritual: !structuredCalls.length ? ritualReadingHint(context, turn) : undefined,
@@ -3333,6 +3339,26 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         answerRanAbove(fightOwnsFloor(campaignId), false);
         turn.conversation.push({ role: "user", content: fakeEncounterPrompt(claims) });
         // Saved again: the save above still carried the withheld announcement.
+        saveDmTurn(turn);
+        continue;
+      }
+      // A fight the prose ended is not over either: the board keeps the
+      // initiative, the turn and the foes (issue 1316). Held back the same
+      // way, once a turn, and the model is sent to end_encounter or to tell
+      // the moment again with the fight still on. The encounter is looked up
+      // again: the server ends a fight itself (the whole party dead), and
+      // one it ended needs no call.
+      if (!finalCall && toolsLeft && !endNudged && inEncounter && keptProse() && fightEnded(claims) && getActiveEncounter(campaignId)) {
+        endNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: unendedFightPrompt(claims) });
         saveDmTurn(turn);
         continue;
       }
