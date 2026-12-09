@@ -154,7 +154,7 @@ function applyTicks(campaignId: string, arc: StoryArc, beatNumber: number, index
   return ticked;
 }
 
-const WAYPOINT_JUDGE_SYSTEM = `You are checking which steps of a D&D story beat have actually happened in the most recent play. You are given the beat, a numbered list of its steps, and the recent play. Reply with ONLY a JSON array of the numbers of the steps that have clearly and fully happened in that play, for example [2] or [1,3]. Working toward a step is not the step. Reply [] if none has.`;
+const WAYPOINT_JUDGE_SYSTEM = `You are checking which steps of a D&D story beat have actually happened in the most recent play. You are given the beat, a numbered list of its steps, and the recent play. Reply with ONLY a JSON array of the numbers of the steps that have clearly and fully happened in that play, for example [2] or [1,3]. Working toward a step is not the step. A step to defeat someone has also happened when the party settled them without a fight, so they no longer stand in the way (talked down, won over, driven off, outwitted). Reply [] if none has.`;
 
 // The backstop: one small call that reads the chapter's play since the
 // last beat and ticks whichever open waypoints it shows. Returns the texts
