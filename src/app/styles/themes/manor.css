@@ -136,7 +136,7 @@
 /* The frame's corner block is a face in cloth, half as wide again as the
    rail of eyes beside it. The painting is drawn at the block's width, so the
    rail is about two thirds of that: 35px on the table, 42px on a lobby
-   card, 16px and 18px on a phone. The layout keeps room for the rail, not
+   card, 11px and 18px on a phone. The layout keeps room for the rail, not
    the block, so only a face reaches into a corner, where no text starts;
    the table keeps 46px, which also holds the enlarged map's heading clear
    of the whole block. */
@@ -149,10 +149,16 @@
 [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 52px; }
 [data-appearance="manor"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 62px; }
 @media (max-width: 1023px) {
-  [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 24px; }
+  [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 16px; }
 }
 @media (max-width: 540px) {
   [data-appearance="manor"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 27px; }
 }
 /* Dark timber on a dark wall: a soft shadow seats it on the page. */
 [data-appearance="manor"] .theme-ornaments::before { filter: drop-shadow(0 2px 3px #0009); }
+/* A phone keeps 12px for the rail and nothing for a shadow: under the top
+   rail it fell on the table's name, and beside the left one on the bar's
+   first icon (scenario phone-frame). */
+@media (max-width: 1023px) {
+  [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { filter: none; }
+}
