@@ -64,12 +64,14 @@ export function targetContinueWords(text: string): ContinueTarget {
 // everything-except-the-player framing is what keeps a continue from stalling
 // into scenery description.
 //
-// Two deliberate ODM divergences, both narrowing:
+// Three deliberate ODM divergences, all narrowing:
 //   - No dice. NE-P allows up to three tool calls during a continue; ODM
 //     treats a continue as prose-only, because a tool call here would resolve
 //     mechanics outside any turn and outside the engine boundary contract.
 //   - Party-wide phrasing. NE-P is single-player, so its PC line names one
 //     character; ODM has a table, and the DM must not speak for any of them.
+//   - The moment keeps its mood. NE-P's "tension builds" turned a Continue
+//     on a won fight or a quiet camp into new dread (issue #1330).
 export function buildContinueDirective(currentTake: string): string {
   const { lower, upper } = targetContinueWords(currentTake);
   const lengthLine =
@@ -81,7 +83,7 @@ export function buildContinueDirective(currentTake: string): string {
     "- Write the next passage of the story: new in-fiction narrative prose that moves the current beat forward.",
     "- Pick up exactly where your previous reply ended, same scene, same moment, mid-beat. Do not restart, re-describe, or summarize anything that already happened.",
     "- NEVER write meta commentary. Nothing about the story being paused or awaiting input; no \"your move\", \"your call\", or \"what do you do\" prompts. If your previous reply ended in meta text like that, ignore that ending entirely and resume the fiction from the last in-fiction moment.",
-    "- Everyone and everything EXCEPT the player characters may act: NPCs speak and move, the environment shifts, tension builds. The moment keeps unfolding in real time.",
+    "- Everyone and everything EXCEPT the player characters may act: NPCs speak and move, the environment shifts, and the moment keeps its own mood: a tense one tightens, a calm or triumphant one stays so. The moment keeps unfolding in real time.",
     "- Do not open a new scene, skip time, change location, or introduce new arrivals, random events, or encounters. Deepen and extend only what is already present in the scene.",
     "- Do not act, speak, or decide for any player character beyond what their player already committed to. End at the point where the party would next need to choose or respond, a story beat that invites a response, never an explicit prompt for input.",
     lengthLine,

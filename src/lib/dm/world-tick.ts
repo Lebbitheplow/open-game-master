@@ -109,8 +109,10 @@ function persistTickResult(campaignId: string, result: TickResult) {
 
 // The per-turn tick: one d1000 roll per engine, sparks queued for the next
 // player-driven turn. `moved` is whether the turn moved the story, which
-// restarts the stall clock. Never throws (heartbeat callers must not wedge).
-export function tickWorldState(campaignId: string, options: { moved?: boolean } = {}) {
+// restarts the stall clock; `peaked` whether it ended a fight or settled a
+// beat, which rolls no trouble on top of the win. Never throws (heartbeat
+// callers must not wedge).
+export function tickWorldState(campaignId: string, options: { moved?: boolean; peaked?: boolean } = {}) {
   try {
     const campaign = getCampaignById(campaignId);
     if (!campaign?.gameSettings.worldSimulation) {
@@ -119,7 +121,7 @@ export function tickWorldState(campaignId: string, options: { moved?: boolean } 
     const result = tickWorld(
       parseTickState(getWorldTickJson(campaignId)),
       campaign.storyArc?.worldArcs ?? [],
-      { inEncounter: Boolean(getActiveEncounter(campaignId)), moved: options.moved },
+      { inEncounter: Boolean(getActiveEncounter(campaignId)), moved: options.moved, peaked: options.peaked },
       Math.random,
       // The table's combat pace moves the encounter dice (issue #432).
       pacedTickConfig(tickConfig(), campaign.gameSettings.combatPace),

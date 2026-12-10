@@ -10,6 +10,7 @@ import {
   pacedTickConfig,
   parseTickState,
   storyMoved,
+  storyPeaked,
   surpriseChance,
   tickWorld,
   tickWorldQuietly,
@@ -147,6 +148,48 @@ test("the story moves with a ticked waypoint, a settled beat, a new place or a f
   assert.equal(storyMoved(mark, { ...mark, beat: 1, settled: 1 }), true);
   assert.equal(storyMoved(mark, { ...mark, place: "the road" }), true);
   assert.equal(storyMoved(mark, { ...mark, fight: "stag" }), true);
+});
+
+// Issue #1330: a won fight or a settled beat lands as a win. Trouble the
+// dice queued before it waits, and the dice roll none on top of it.
+test("a fight that ended or a beat that settled is a peak; other movement is not", () => {
+  const mark = { beat: 0, ticked: 1, settled: 0, place: "oakhaven", fight: "" };
+  assert.equal(storyPeaked({ ...mark, fight: "stag" }, mark), true, "the fight ended");
+  assert.equal(storyPeaked(mark, { ...mark, beat: 1, settled: 1 }), true, "a beat settled");
+  assert.equal(storyPeaked(mark, { ...mark, fight: "stag" }), false, "a fight starting is no win");
+  assert.equal(storyPeaked(mark, { ...mark, place: "the road", ticked: 2 }), false, "a new place or a waypoint is no win");
+  assert.equal(storyPeaked({ ...mark, fight: "stag" }, { ...mark, fight: "stag" }), false, "a fight going on is no win");
+});
+
+test("a peak drops the queued surprise, encounter and stall notes and keeps the world's news", () => {
+  const queued = {
+    ...emptyTickState(),
+    sinceSurprise: 30,
+    sinceEncounter: 80,
+    sinceMoved: 3,
+    sparks: [
+      { kind: "surprise", text: "a reversal" },
+      { kind: "encounter", text: "something finds the party" },
+      { kind: "world", arcId: "a1", text: "word from the north" },
+    ],
+  };
+  const after = tickWorld(queued, [], { inEncounter: false, moved: true, peaked: true }, () => 0).state;
+  assert.deepEqual(after.sparks.map((spark) => spark.kind), ["world"], "the dice at 0 roll nothing on a peak");
+  assert.equal(after.sinceSurprise, 0);
+  assert.equal(after.sinceEncounter, 0, "the encounter clock starts again from the win");
+  assert.equal(after.sinceMoved, 0);
+  // The next turn rolls again, from the start of its ramp.
+  const next = tickWorld(after, [], { inEncounter: false }, () => 0.999).state;
+  assert.equal(next.sinceSurprise, 1);
+  assert.equal(next.sinceEncounter, 1);
+  assert.equal(encounterChance(next.sinceEncounter, config), 0, "inside the encounter grace again");
+});
+
+test("without a peak the dice roll as before", () => {
+  const queued = { ...emptyTickState(), sinceEncounter: 80, sparks: [{ kind: "surprise", text: "a reversal" }] };
+  const after = tickWorld(queued, [], { inEncounter: false, moved: true }, () => 0).state;
+  assert.ok(after.sparks.some((spark) => spark.kind === "surprise"));
+  assert.ok(after.sparks.some((spark) => spark.kind === "encounter"));
 });
 
 test("sparks replace per kind and the queue stays bounded", () => {

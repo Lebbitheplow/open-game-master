@@ -271,7 +271,7 @@ import { listChapters } from "@/lib/db/chapters";
 import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
 import { listActiveFacts } from "@/lib/db/facts";
 import { consumePendingSparks, storyMarkFor, tickWorldState } from "@/lib/dm/world-tick";
-import { storyMoved } from "@/lib/dm/world-tick-logic";
+import { storyMoved, storyPeaked } from "@/lib/dm/world-tick-logic";
 import { conversationInFlight } from "@/lib/dm/conversation-logic";
 import { advanceDirectorNotes, advanceWindowOpen, tickAdvances } from "@/lib/dm/advance-tick";
 import { heldStepNotes, romanceAnswerOwed } from "@/lib/dm/romance-held";
@@ -4083,8 +4083,10 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // The world-simulation heartbeat: pure dice, sparks land in the NEXT
     // turn's prompt, so background clocks never trigger model calls. A turn
-    // that moved the story restarts the stall clock.
-    tickWorldState(campaignId, { moved: storyMoved(markBefore, storyMarkFor(campaignId)) });
+    // that moved the story restarts the stall clock, and one that ended a
+    // fight or settled a beat lets the win land (issue #1330).
+    const markAfter = storyMarkFor(campaignId);
+    tickWorldState(campaignId, { moved: storyMoved(markBefore, markAfter), peaked: storyPeaked(markBefore, markAfter) });
     // NPC advances (issue 501) count AI turns whether or not world
     // simulation is on, and roll beside the world tick, not inside it.
     tickAdvances(context.campaign, bumpAiTurns(campaignId), turn.narrationParts.join("\n\n"));

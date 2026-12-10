@@ -64,6 +64,9 @@ check("the directive carries NE-P's load-bearing instructions", () => {
   assert.match(text, /ignore that ending entirely/i);
   // The framing that keeps a continue from stalling into scenery.
   assert.match(text, /EXCEPT the player characters may act/i);
+  // Issue #1330: the moment keeps its mood; a won fight is not made tense.
+  assert.match(text, /keeps its own mood/i);
+  assert.doesNotMatch(text, /tension builds/i);
   // PC agency, which ODM needs at least as much as NE-P does.
   assert.match(text, /Do not act, speak, or decide for any player character/i);
   assert.match(text, /invites a response, never an explicit prompt for input/i);
