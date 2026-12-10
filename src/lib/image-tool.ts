@@ -14,14 +14,17 @@ const REFERENCES_HELP =
   "The characters to pass as visual references: exact characterIds from GAME STATE. At most two, and only when those characters should appear.";
 
 // A table that switched pop scares on (src/lib/dm/scare-logic.ts) is shown
-// the tool whole. Every other table is shown generateImageTool below, the
-// same tool without the two scare fields, so their words cost its prompt
-// nothing.
+// the tool with its scare fields, and with `calm` too when its backend can
+// change one picture into another (imageEditsReady). Every other table is
+// shown generateImageTool below, the same tool without them, so their words
+// cost its prompt nothing.
 const SCARE_HELP =
   "True for a pop scare: instead of waiting under the passage, the picture lands on every screen at once, full size, the moment it is painted. Only for the instant dread pays off and something is suddenly THERE, and rarely: one works, a second soon after does not, and is painted as an ordinary picture. Prompt the thing itself, close and facing the viewer.";
 const STING_HELP = "With scare: the one sound that lands with the picture.";
+const CALM_HELP =
+  "With scare, for a picture that changes: the same view a moment before, calm, with nothing wrong in it yet. That picture is shown under the passage first, like any other. A little later it fills every screen and turns into the prompt's picture. Write the prompt as that same view with the thing now in it.";
 
-export const scareImageTool = {
+export const swapImageTool = {
   type: "function",
   function: {
     name: "generate_image",
@@ -36,19 +39,28 @@ export const scareImageTool = {
         characterIds: { type: "array", maxItems: MAX_IMAGE_REFERENCES, items: { type: "string" }, description: REFERENCES_HELP },
         scare: { type: "boolean", description: SCARE_HELP },
         sting: { type: "string", enum: cueIds("sting"), description: STING_HELP },
+        calm: { type: "string", description: CALM_HELP },
       },
       required: ["prompt"],
     },
   },
 } as const;
 
-const { prompt, reason, characterIds } = scareImageTool.function.parameters.properties;
+const { prompt, reason, characterIds, scare, sting } = swapImageTool.function.parameters.properties;
+
+export const scareImageTool = {
+  type: "function",
+  function: {
+    ...swapImageTool.function,
+    parameters: { ...swapImageTool.function.parameters, properties: { prompt, reason, characterIds, scare, sting } },
+  },
+} as const;
 
 export const generateImageTool = {
   type: "function",
   function: {
-    ...scareImageTool.function,
-    parameters: { ...scareImageTool.function.parameters, properties: { prompt, reason, characterIds } },
+    ...swapImageTool.function,
+    parameters: { ...swapImageTool.function.parameters, properties: { prompt, reason, characterIds } },
   },
 } as const;
 
@@ -60,6 +72,7 @@ export const imageToolArgsSchema = z.object({
   // Read loosely and checked against the sound catalog where it is used: a
   // sound the table does not have must not cost the picture.
   sting: z.string().optional(),
+  calm: z.string().optional(),
 });
 
 export type ImageToolArgs = z.infer<typeof imageToolArgsSchema>;

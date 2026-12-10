@@ -54,7 +54,7 @@ const {
   readOpencodeEvent,
   OPENCODE_BUILT_IN_ACTIONS,
 } = await import("../src/lib/harness/adapters/opencode.ts");
-const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
+const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, readPicture, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
 const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await import("../src/lib/harness/images.ts");
 const { maskAccount } = await import("../src/lib/harness/status.ts");
 const { knownInstallDirs, npmShimTarget } = await import("../src/lib/harness/discover.ts");
@@ -1176,12 +1176,34 @@ test("the sweep finds the temp dir however opencode spells it: through a symlink
   assert.deepEqual(staleOdmSessions(sessions, { tmpdir, now: Date.now(), exists: () => false, canonical }), ["via-link", "real", "slashes-and-dot"]);
 });
 
+test("the picture Grok says it saved is read only from inside the folders it may write", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "odm-grok-picture-"));
+  try {
+    const inside = path.join(root, "sessions", "one", "images");
+    fs.mkdirSync(inside, { recursive: true });
+    fs.writeFileSync(path.join(inside, "a.jpg"), "picture");
+    fs.writeFileSync(path.join(root, "outside.jpg"), "secret");
+    const folder = path.join(root, "sessions");
+    assert.equal(readPicture(path.join(inside, "a.jpg"), [folder])?.toString(), "picture");
+    assert.equal(readPicture(path.join(root, "outside.jpg"), [folder]), null, "a file elsewhere is not opened");
+    assert.equal(readPicture(path.join(folder, "..", "outside.jpg"), [folder]), null, "nor one reached by climbing out");
+    assert.equal(readPicture(path.join(inside, "missing.jpg"), [folder]), null);
+    assert.equal(readPicture(folder, [folder]), null, "nor the folder itself");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("Grok Build runs in dontAsk with an agent profile naming only ODM's tools", () => {
   assert.deepEqual(grokArgs(), ["--permission-mode", "dontAsk", "agent", "stdio"]);
   const profile = grokAgentProfile("SYS", false);
   assert.ok(profile.includes('tools: ["odm__*"]'));
   assert.ok(profile.includes("SYS"));
   assert.ok(grokAgentProfile("S", true).includes('"image_gen"'));
+  // A run that changes a picture gets the editing tool, and not the other.
+  const editing = grokAgentProfile("S", true, true);
+  assert.ok(editing.includes('"image_edit"') && !editing.includes('"image_gen"'));
+  assert.equal(grokAdapter.edits, true);
   // The version, not the build hash that follows it.
   assert.equal(grokVersion("grok 1.0.60 (01a8e1c591c0)\n"), "1.0.60");
   assert.equal(grokVersion("0.2.106"), "0.2.106");

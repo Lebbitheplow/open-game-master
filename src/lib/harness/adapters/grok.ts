@@ -11,7 +11,8 @@
 // folder is an empty scratch directory; and the program is told the client
 // offers no file system or terminal at all.
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { startJsonRpc } from "../jsonrpc-stdio.ts";
 import { runProgram } from "../process.ts";
@@ -29,9 +30,10 @@ export function grokArgs(): string[] {
 }
 
 // An agent profile listing ODM's tools only. Grok names MCP tools
-// server__tool; the image tools are added for a picture run alone.
-export function grokAgentProfile(system: string, images: boolean): string {
-  const tools = ["odm__*", ...(images ? ["image_gen"] : [])];
+// server__tool; an image tool is added for a picture run alone, the drawing
+// one or, for a run that changes a picture, the editing one.
+export function grokAgentProfile(system: string, images: boolean, edits = false): string {
+  const tools = ["odm__*", ...(images ? [edits ? "image_edit" : "image_gen"] : [])];
   return [
     "---",
     "name: odm-dm",
@@ -61,16 +63,38 @@ export function grokVersion(output: string): string | undefined {
   return /\d+\.\d+[\w.+-]*/.exec(output)?.[0] ?? (output.trim().split(/\s+/).pop() || undefined);
 }
 
+// A picture file the program says it saved, when it is inside one of the
+// folders it may write and no larger than a picture is.
+const MAX_PICTURE_FILE_BYTES = 8 * 1024 * 1024;
+export function readPicture(file: string, within: string[]): Buffer | null {
+  const full = path.resolve(file);
+  const inside = within.some((folder) => {
+    const relative = path.relative(path.resolve(folder), full);
+    return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+  });
+  try {
+    return inside && statSync(full).size <= MAX_PICTURE_FILE_BYTES ? readFileSync(full) : null;
+  } catch {
+    return null;
+  }
+}
+
 function textOf(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
 async function start(options: HarnessStartOptions) {
   const profilePath = path.join(options.cwd, "odm-dm.md");
-  writeFileSync(profilePath, grokAgentProfile(options.system, Boolean(options.images)), { mode: 0o600 });
+  writeFileSync(profilePath, grokAgentProfile(options.system, Boolean(options.images), Boolean(options.edits)), { mode: 0o600 });
   let closed = false;
   let sessionId = "";
   let turnText = "";
+  // A picture run's own tool, by the calls that named it. Grok asks leave
+  // before it paints (seen in 1.0.104; the ask is titled "imagine: ..." with
+  // no tool name in it), and a run that refused the ask ended with no
+  // picture. The call is known by its id from the update that announced it.
+  const pictureTool = options.images ? (options.edits ? "image_edit" : "image_gen") : "";
+  const pictureCalls = new Set<string>();
 
   const peer = startJsonRpc(
     options.binary,
@@ -93,6 +117,21 @@ async function start(options: HarnessStartOptions) {
           }
           return;
         }
+        if (kind === "tool_call" && pictureTool && update.title === pictureTool && typeof update.toolCallId === "string") {
+          pictureCalls.add(update.toolCallId);
+        }
+        // Its result names the file Grok saved, in its own session folder
+        // under ~/.grok and not in the run's folder, where the picture runner
+        // looks: the file is read here and handed on as the picture. Only a
+        // path inside Grok's own folder or the run's is opened, and the
+        // runner checks the bytes are a picture before keeping them.
+        if (kind === "tool_call_update" && update.status === "completed" && pictureCalls.has(textOf(update.toolCallId))) {
+          const saved = textOf((update.rawOutput as { path?: unknown } | undefined)?.path);
+          const bytes = saved ? readPicture(saved, [options.cwd, path.join(os.homedir(), ".grok")]) : null;
+          if (bytes) {
+            options.onEvent({ type: "image", bytes, mime: "image/jpeg" });
+          }
+        }
         if (kind === "tool_call" || kind === "tool_call_update") {
           // A new tool round begins; text written before it was not the
           // narration. The bridge was streamed that text already, so it is
@@ -108,9 +147,9 @@ async function start(options: HarnessStartOptions) {
       },
       onRequest(method, params) {
         if (method === "session/request_permission") {
-          const toolCall = (params.toolCall ?? {}) as { title?: string; kind?: string; rawInput?: unknown };
+          const toolCall = (params.toolCall ?? {}) as { toolCallId?: string; title?: string; kind?: string; rawInput?: unknown };
           const title = textOf(toolCall.title);
-          const odm = /\bodm__|^odm[_ ]/i.test(title) || toolCall.kind === "mcp";
+          const odm = /\bodm__|^odm[_ ]/i.test(title) || toolCall.kind === "mcp" || pictureCalls.has(textOf(toolCall.toolCallId));
           const opts = (params.options ?? []) as Array<{ optionId: string; kind?: string }>;
           const allow = opts.find((option) => option.kind === "allow_once") ?? opts.find((option) => /allow/.test(option.kind ?? ""));
           const reject = opts.find((option) => option.kind === "reject_once") ?? opts.find((option) => /reject/.test(option.kind ?? ""));
@@ -231,6 +270,7 @@ export const grokAdapter: HarnessAdapter = {
   signInHint: "grok login",
   lockdown: "contained",
   paints: true,
+  edits: true,
   async probe(binary, env) {
     const version = await runProgram(binary, ["--version"], env, 15_000);
     const installed = version.code === 0;

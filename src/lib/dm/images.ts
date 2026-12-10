@@ -1,4 +1,4 @@
-import { generateStoryImage, imageProducerReady } from "@/lib/image-generate";
+import { editStoryImage, generateStoryImage, imageEditsReady, imageProducerReady } from "@/lib/image-generate";
 import { imagesAvailable } from "@/lib/capabilities";
 import {
   getCampaignMessage,
@@ -17,7 +17,7 @@ import { presetFor } from "@/lib/worlds/preset";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { publishScare, scareForRequest } from "@/lib/dm/scare";
-import { scaresOn } from "@/lib/dm/scare-logic";
+import { SWAP_DWELL_MS, SWAP_SETTLE_MS, scaresOn, swapPrompt } from "@/lib/dm/scare-logic";
 
 // Ephemeral progress refinements for the pending-media placeholders. The
 // durable truth stays derivable (a message with imageRequest and no
@@ -81,12 +81,59 @@ export function fulfillMessageImage(
       const typed = typedStyle(campaign.settings, "scene");
       // The AI DM writes its prompt in English, a human DM may not.
       const english = await toEnglishForImage(campaign, { prompt, style: typed });
-      const image = await generateStoryImage(settings, {
-        prompt: scenePrompt(typed ? english.style : look.scene, english.prompt),
-        mode: request.mode ?? settings.imageMode,
-        aspect: request.aspect ?? settings.aspect,
-        negative: boundaryNegativeTerms(boundaries),
-      });
+      const style = typed ? english.style : look.scene;
+      const paint = (subject: string) =>
+        generateStoryImage(settings, {
+          prompt: scenePrompt(style, subject),
+          mode: request.mode ?? settings.imageMode,
+          aspect: request.aspect ?? settings.aspect,
+          negative: boundaryNegativeTerms(boundaries),
+        });
+      // A scare that changes: the calm view is painted and hung first, as an
+      // ordinary picture, and the rest happens behind it.
+      const calm = request.scare?.calm && imageEditsReady(settings) ? request.scare.calm : "";
+      if (calm) {
+        const calmEnglish = await toEnglishForImage(campaign, { prompt: calm, style: "" });
+        const before = await paint(calmEnglish.prompt);
+        if (!setMessageGeneratedImage(messageId, before)) {
+          return;
+        }
+        publishPersisted(campaignId, "image_ready", { messageId, image: before });
+        const hung = Date.now();
+        // From here nothing may fail the picture the table already has. The
+        // edit refused or broken (a proxy with no edit door, a moderation
+        // refusal) leaves the scare as the one still, painted from words.
+        let after: GeneratedImage | null = null;
+        let from: GeneratedImage | undefined = before;
+        try {
+          after = await editStoryImage(settings, {
+            source: before,
+            prompt: swapPrompt(english.prompt),
+            mode: request.mode ?? settings.imageMode,
+            aspect: request.aspect ?? settings.aspect,
+            negative: boundaryNegativeTerms(boundaries),
+          });
+        } catch {
+          from = undefined;
+          after = await paint(english.prompt).catch(() => null);
+        }
+        if (!after) {
+          return;
+        }
+        // The calm picture is looked at before it turns.
+        await new Promise((resolve) => setTimeout(resolve, Math.max(0, SWAP_DWELL_MS - (Date.now() - hung))));
+        // Still that passage's picture: one a person replaced meanwhile stays.
+        if (getCampaignMessage(messageId)?.generatedImage?.id !== before.id || !setMessageGeneratedImage(messageId, after)) {
+          return;
+        }
+        publishScare(campaignId, messageId, after, request.scare ?? {}, from);
+        // The passage's own picture changes once the moment has played, so
+        // the small one does not give the big one away.
+        const landed = after;
+        setTimeout(() => publishPersisted(campaignId, "image_ready", { messageId, image: landed }), SWAP_SETTLE_MS).unref?.();
+        return;
+      }
+      const image = await paint(english.prompt);
       if (!setMessageGeneratedImage(messageId, image)) {
         return;
       }

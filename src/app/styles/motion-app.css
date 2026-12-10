@@ -672,6 +672,22 @@ html[data-effects="low"] .dictate-dot { animation: none; }
   30% { transform: scale(1.12) translate(0, 0); }
   100% { transform: scale(1.2) translate(0, 0); }
 }
+/* A scare that changes: the calm picture is held still at full size, and the
+   one it turns into starts from that same size, so the cut reads as the
+   picture itself changing. Two cuts in all, the second a beat after the
+   first, and still nothing repeats. */
+.scare-picture-calm { animation: none; }
+.scare-picture-turn { animation-name: scare-turn; }
+@keyframes scare-turn {
+  0% { transform: scale(1); }
+  9% { transform: scale(1.14) translate(0, 0); }
+  13% { transform: scale(1.12) translate(-9px, 5px); }
+  17% { transform: scale(1.13) translate(8px, -6px); }
+  21% { transform: scale(1.12) translate(-6px, -3px); }
+  25% { transform: scale(1.12) translate(4px, 3px); }
+  30% { transform: scale(1.12) translate(0, 0); }
+  100% { transform: scale(1.2) translate(0, 0); }
+}
 [data-effects="low"] .scare-picture { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .scare-picture { animation: none !important; }

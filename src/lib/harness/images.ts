@@ -48,6 +48,13 @@ export function acceptImage(bytes: Buffer | null | undefined): { bytes: Buffer; 
   return kind ? { bytes, ext: kind.ext } : null;
 }
 
+// Whether the admin's program can change a picture it painted: one that
+// paints for the tables and whose image tool edits.
+export function harnessEditsReady(): boolean {
+  const config = harnessConfig();
+  return harnessImagesReady() && isHarnessId(config.id) && Boolean(ADAPTERS[config.id].edits);
+}
+
 // Whether the admin's program may paint for the tables right now.
 export function harnessImagesReady(): boolean {
   const config = harnessConfig();
@@ -65,6 +72,9 @@ const ASPECT_WORDS: Record<AspectPreset, string> = {
   landscape: "landscape (3:2, wider than tall)",
 };
 
+// The file a picture to change is put down as, for the program to open.
+const SOURCE_NAME = "picture-to-change";
+
 function newestImageIn(dir: string, since: number): Buffer | null {
   let best: { file: string; mtime: number } | null = null;
   const walk = (folder: string, depth: number) => {
@@ -75,7 +85,7 @@ function newestImageIn(dir: string, since: number): Buffer | null {
       const full = path.join(folder, entry.name);
       if (entry.isDirectory()) {
         walk(full, depth + 1);
-      } else if (/\.(png|jpe?g|webp)$/i.test(entry.name)) {
+      } else if (/\.(png|jpe?g|webp)$/i.test(entry.name) && !entry.name.startsWith(SOURCE_NAME)) {
         const mtime = statSync(full).mtimeMs;
         if (mtime >= since && (!best || mtime > best.mtime)) {
           best = { file: full, mtime };
@@ -110,6 +120,9 @@ export async function generateHarnessImage(options: {
   negative?: string;
   // The admin's test picture runs before images are switched on.
   force?: boolean;
+  // A picture to change instead of a blank page: the run is handed this
+  // file and the editing tool, and the prompt says what changes.
+  source?: Buffer;
 }): Promise<GeneratedImage> {
   const config = harnessConfig();
   if (!isHarnessId(config.id) || !ADAPTERS[config.id].paints) {
@@ -122,8 +135,16 @@ export async function generateHarnessImage(options: {
   if (!binary) {
     throw new Error("The server's agent program was not found.");
   }
+  const source = options.source ? acceptImage(options.source) : null;
+  if (options.source && (!source || !ADAPTERS[config.id].edits)) {
+    throw new Error("The server's agent program cannot change that picture.");
+  }
   const started = Date.now();
   const cwd = makeRunDir("odm-harness-img-");
+  const sourceFile = source ? `${SOURCE_NAME}.${source.ext}` : "";
+  if (source) {
+    writeFileSync(path.join(cwd, sourceFile), source.bytes);
+  }
   const env = buildChildEnv(process.env, config.id, await childPath(binary), { HOME: os.homedir() });
   const adapter = adapterFor(config.id);
   let captured: Buffer | null = null;
@@ -151,12 +172,14 @@ export async function generateHarnessImage(options: {
       adapter
         .start({
           binary,
-          system:
-            "You make one picture for a tabletop role-playing game. Use your image generation tool exactly once to draw what is asked, then reply with the single word done. Do not use any other tool.",
+          system: source
+            ? `You change one picture for a tabletop role-playing game. Use your image editing tool exactly once on the file ${sourceFile} in the current folder, changing what is asked and keeping everything else in it as it is, then reply with the single word done. Do not use any other tool.`
+            : "You make one picture for a tabletop role-playing game. Use your image generation tool exactly once to draw what is asked, then reply with the single word done. Do not use any other tool.",
           model: config.model,
           effort: "",
           mcp: null,
           images: true,
+          edits: Boolean(source),
           cwd,
           env,
           onEvent: (event) => {
@@ -185,8 +208,8 @@ export async function generateHarnessImage(options: {
           }
           started.send(
             [
-              `Draw: ${options.prompt}`,
-              `Shape: ${ASPECT_WORDS[options.aspect]}.`,
+              source ? `Change ${sourceFile}: ${options.prompt}` : `Draw: ${options.prompt}`,
+              source ? "Keep its shape and size." : `Shape: ${ASPECT_WORDS[options.aspect]}.`,
               options.negative ? `Leave out: ${options.negative}.` : "",
             ]
               .filter(Boolean)

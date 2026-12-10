@@ -9,10 +9,16 @@
 //   `scare` event that is never replayed, after the picture is stored, and
 //   carries its sound only at a table that plays sounds;
 // - a second scare inside the spacing is an ordinary picture;
-// - a scare that reaches a screen late is history, not a moment.
+// - a scare that reaches a screen late is history, not a moment;
+// - where a picture can be changed (the OpenAI backend, here a stand-in
+//   server), a scare given a calm view hangs that first as an ordinary
+//   picture and then lands the edit of it, naming the picture it turns
+//   from; an endpoint with no edit door gets the one still instead.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
+import zlib from "node:zlib";
 import os from "node:os";
 import path from "node:path";
 import { register } from "node:module";
@@ -30,8 +36,8 @@ const home = process.cwd();
 process.chdir(dir);
 register("./lib/register-alias.mjs", new URL(`file://${path.join(home, "scripts", "x.mjs")}`));
 
-const { scaresOn, scareReady, scareFresh, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
-const { generateImageTool, scareImageTool, imageToolArgsSchema, parseGenerateImageToolCall } = await import("../src/lib/image-tool.ts");
+const { scaresOn, scareReady, scareFresh, swapPrompt, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
+const { generateImageTool, scareImageTool, swapImageTool, imageToolArgsSchema, parseGenerateImageToolCall } = await import("../src/lib/image-tool.ts");
 const { scenePictureSlot } = await import("../src/app/campaigns/[campaignId]/mediaSlot.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 
@@ -66,6 +72,12 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
   assert.ok(scare.sting.enum.includes("scream"));
   assert.equal(scare.prompt, plain.prompt, "the same picture tool otherwise");
   assert.equal(scareImageTool.function.name, "generate_image");
+  // The calm view is on the copy for a table whose backend changes pictures.
+  assert.ok(!("calm" in scare) && !("calm" in plain));
+  const swap = swapImageTool.function.parameters.properties;
+  assert.equal(swap.calm.type, "string");
+  assert.equal(swap.scare, scare.scare);
+  assert.match(swapPrompt("a face in the water"), /^Keep this exact picture.*a face in the water$/);
 
   assert.equal(imageToolArgsSchema.parse({ prompt: "x" }).scare, undefined, "not a scare unless asked");
   const parsed = parseGenerateImageToolCall([
@@ -85,6 +97,8 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
     null,
     "nor while it paints",
   );
+  // One that changes hangs a calm picture first, and that one says it is coming.
+  assert.ok(scenePictureSlot({ ...waiting, imageRequest: { ...waiting.imageRequest, scare: { calm: "the still water" } } }, undefined));
   const failed = { createdAt: at, imageRequest: { needed: false, prompt: "x", scare: {}, failed: "The backend is away." } };
   assert.equal(scenePictureSlot(failed, undefined)?.status?.state, "failed", "a scare that could not be painted still says so");
 }
@@ -176,6 +190,8 @@ try {
   campaign = set({}, { ambienceEnabled: false });
   assert.deepEqual(scareForRequest(campaign, { scare: true, sting: "scream" }, { spaced: false }), {});
   assert.equal(scareForRequest(campaign, { scare: false }, { spaced: false }), undefined, "not asked, not a scare");
+  // This backend cannot change a picture: a calm view is let go, one still.
+  assert.deepEqual(scareForRequest(campaign, { scare: true, calm: "the still water" }, { spaced: false }), {});
 
   // An ordinary picture at the same table is no scare.
   const quiet = narrate();
@@ -184,6 +200,93 @@ try {
   await queueDrained();
   assert.ok(getCampaignMessage(quiet.id).generatedImage?.url);
   assert.equal(scares().length, 0);
+
+  // ---- a scare that changes, on a stand-in for the OpenAI images API ----
+  const png = (shade) => {
+    const chunk = (type, data) => {
+      const body = Buffer.concat([Buffer.from(type), data]);
+      const out = Buffer.alloc(body.length + 8);
+      out.writeUInt32BE(data.length, 0);
+      body.copy(out, 4);
+      out.writeUInt32BE(zlib.crc32(body) >>> 0, body.length + 4);
+      return out;
+    };
+    const head = Buffer.alloc(13);
+    head.writeUInt32BE(8, 0);
+    head.writeUInt32BE(8, 4);
+    head.set([8, 0, 0, 0, 0], 8);
+    const rows = Buffer.concat(Array.from({ length: 8 }, () => Buffer.from([0, ...Array(8).fill(shade)])));
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", zlib.deflateSync(rows)), chunk("IEND", Buffer.alloc(0))]);
+  };
+  const calls = [];
+  let editDoor = true;
+  const api = http.createServer((request, response) => {
+    const parts = [];
+    request.on("data", (part) => parts.push(part));
+    request.on("end", () => {
+      const body = Buffer.concat(parts);
+      calls.push({ path: request.url, type: request.headers["content-type"] ?? "", body });
+      response.setHeader("Content-Type", "application/json");
+      if (request.url === "/v1/images/edits" && !editDoor) {
+        response.statusCode = 404;
+        response.end(JSON.stringify({ error: { message: "Not found" } }));
+        return;
+      }
+      response.end(JSON.stringify({ data: [{ b64_json: png(request.url === "/v1/images/edits" ? 200 : 40).toString("base64") }] }));
+    });
+  });
+  await new Promise((resolve) => api.listen(0, "127.0.0.1", resolve));
+  try {
+    saveGlobalConfig({
+      images: { defaultBackend: "openai", openaiBaseUrl: `http://127.0.0.1:${api.address().port}/v1`, openaiApiKey: "sk-not-real", openaiModel: "painter" },
+    });
+    campaign = set({ imageBackend: "openai" });
+    const { imageEditsReady } = await import("../src/lib/image-generate.ts");
+    assert.equal(imageEditsReady(campaign.settings), true);
+    const turning = narrate();
+    seen.length = 0;
+    const swap = handleGenerateImage(
+      campaign,
+      JSON.stringify({ prompt: "a pale face surging up out of the water", scare: true, calm: "still black water beside the ferry" }),
+    );
+    assert.equal(swap.ok, true, JSON.stringify(swap));
+    assert.equal(getCampaignMessage(turning.id).imageRequest.scare.calm, "still black water beside the ferry");
+    await queueDrained();
+    assert.deepEqual(calls.map((call) => call.path), ["/v1/images/generations", "/v1/images/edits"]);
+    assert.match(JSON.parse(calls[0].body.toString()).prompt, /still black water/, "the calm view is painted from its own words");
+    assert.match(calls[1].type, /^multipart\/form-data/);
+    const sent = calls[1].body.toString("latin1");
+    assert.match(sent, /name="image\[\]"/, "the calm picture goes with the request");
+    assert.match(sent, /Keep this exact picture[^]*a pale face surging/);
+    const ready = seen.filter((event) => event.type === "image_ready");
+    assert.equal(ready.length, 1, "the calm picture is hung as an ordinary one, before anything else");
+    assert.equal(scares().length, 1);
+    assert.equal(scares()[0].data.from, ready[0].data.image.url, "the scare names the picture it turns from");
+    const after = getCampaignMessage(turning.id).generatedImage;
+    assert.equal(scares()[0].data.url, after.url, "and the passage keeps the one it turned into");
+    assert.notEqual(after.url, ready[0].data.image.url);
+    assert.ok(seen.findIndex((event) => event.type === "image_ready") < seen.findIndex((event) => event.type === "scare"));
+    // The passage's own picture changes a moment after the scare, not before.
+    await new Promise((resolve) => setTimeout(resolve, 1_700));
+    assert.equal(seen.filter((event) => event.type === "image_ready").at(-1).data.image.url, after.url);
+
+    // An endpoint with no edit door: the one still, painted from the words,
+    // and the calm view is not asked of this server again.
+    editDoor = false;
+    calls.length = 0;
+    seen.length = 0;
+    const single = narrate();
+    assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "a hand on the rail", scare: true, calm: "the empty rail" })).ok, true);
+    await queueDrained();
+    assert.deepEqual(calls.map((call) => call.path), ["/v1/images/generations", "/v1/images/edits", "/v1/images/generations"]);
+    assert.equal(scares().length, 1);
+    assert.equal(scares()[0].data.from, undefined, "one still, no turn");
+    assert.equal(scares()[0].data.url, getCampaignMessage(single.id).generatedImage.url);
+    assert.equal(imageEditsReady(campaign.settings), false);
+    assert.deepEqual(scareForRequest(campaign, { scare: true, calm: "the empty rail" }, { spaced: false }), {});
+  } finally {
+    await new Promise((resolve) => api.close(resolve));
+  }
   stop();
   console.log("pop scare: ok");
 } finally {

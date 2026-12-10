@@ -1,8 +1,11 @@
 import { getGlobalConfig } from "@/lib/app-config";
 import { comfyModelPicked, generateComfyImage } from "@/lib/comfyui";
 import { comfyModel } from "@/lib/image-models/catalog";
-import { generateOpenAiImage, openAiImagesConfigured, openAiImagesPaid } from "@/lib/openai-images";
-import { generateHarnessImage, harnessImagesReady } from "@/lib/harness/images";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { editOpenAiImage, generateOpenAiImage, openAiEditsReady, openAiImagesConfigured, openAiImagesPaid } from "@/lib/openai-images";
+import { isGeneratedImagePath } from "@/lib/uploads";
+import { generateHarnessImage, harnessEditsReady, harnessImagesReady } from "@/lib/harness/images";
 import { PaidAiRefusedError, paidAiAllowedNow } from "@/lib/shared-host";
 import { recordUsage } from "@/lib/usage/ledger";
 import type { AspectPreset, GeneratedImage, ImageMode, StorySettings } from "@/lib/types";
@@ -85,5 +88,40 @@ export async function generateStoryImage(
     units: 1,
     durationMs: Date.now() - started,
   });
+  return image;
+}
+
+// Whether this campaign's backend can make one picture out of another, the
+// same view with something changed: the OpenAI images API's edit endpoint,
+// or an agent program whose image tool edits (Grok's). ComfyUI paints from
+// words alone here. The pop scare's two stills need it
+// (src/lib/dm/images.ts); a table without it gets the one.
+export function imageEditsReady(settings: Pick<StorySettings, "imageBackend" | "customBaseUrl" | "customApiKey">): boolean {
+  return settings.imageBackend === "openai" ? openAiEditsReady(settings) : settings.imageBackend === "harness" && harnessEditsReady();
+}
+
+// A picture this server painted, changed as the prompt says. Asks the same
+// leave of the shared-host policy as a new picture and is counted the same.
+export async function editStoryImage(
+  settings: StorySettings,
+  options: { source: Pick<GeneratedImage, "url">; prompt: string; mode: ImageMode; aspect: AspectPreset; negative?: string },
+): Promise<GeneratedImage> {
+  if (!imageEditsReady(settings)) {
+    throw new Error("This campaign's picture backend cannot change a picture.");
+  }
+  // Only a picture of our own making is ever sent anywhere.
+  if (!isGeneratedImagePath(options.source.url)) {
+    throw new Error("Only a picture this server painted can be changed.");
+  }
+  const backend = settings.imageBackend === "harness" ? "harness" : "openai";
+  const paid = backend === "harness" || openAiImagesPaid(settings);
+  if (paid && !paidAiAllowedNow()) {
+    throw new PaidAiRefusedError("images");
+  }
+  const started = Date.now();
+  const source = readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", options.source.url));
+  const request = { prompt: options.prompt, mode: options.mode, aspect: options.aspect, source };
+  const image = await (backend === "harness" ? generateHarnessImage({ ...request, negative: options.negative }) : editOpenAiImage(request, settings));
+  recordUsage({ kind: "image", role: options.mode, backend, model: "", paid, units: 1, durationMs: Date.now() - started });
   return image;
 }
