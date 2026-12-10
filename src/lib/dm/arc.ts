@@ -1,3 +1,4 @@
+import { GUESS_IS_NOT_EVENT } from "@/lib/dm/fact-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import { campaignSeats, getCampaignById, latestSeq, setStoryArc } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
@@ -630,7 +631,7 @@ async function fillWaypoints(campaignId: string, arc: StoryArc): Promise<StoryAr
 
 const JUDGE_SYSTEM = `You are checking whether one specific story beat of a D&D campaign has actually happened yet. Answer in one word.
 
-You are given the beat and the most recent play. Reply with ONLY the word YES if the beat has clearly and fully happened in that play, or ONLY the word NO if it has not. Working toward the beat is NO. A beat is YES only when the thing it describes has actually occurred in the narration.`;
+You are given the beat and the most recent play. Reply with ONLY the word YES if the beat has clearly and fully happened in that play, or ONLY the word NO if it has not. Working toward the beat is NO. A beat is YES only when the thing it describes has actually occurred in the narration. ${GUESS_IS_NOT_EVENT}`;
 
 // Backstop for complete_beat. The DM reliably NARRATES a beat landing but
 // only calls the tool about half the time (measured on qwen3.6-35b), so
@@ -698,7 +699,7 @@ export async function judgeBeatCompleted(campaignId: string, sinceSeq: number): 
 
 const REFRESH_SYSTEM = `You maintain the AI GM's secret story arc between chapters of a D&D 5e campaign. Keep it brief and answer quickly. Compare the arc with what actually happened in the chapter that just closed and reply with ONLY a strict JSON object, no code fences, shaped exactly: {"beatsDone": int[], "beatsSkipped": int[], "beatAnnotations": [{"beat": int, "detail": string}], "beatRewrites": [{"beat": int, "text": string}], "activeBeat": int|null, "subArcUpdates": [{"id": string, "status": "active"|"resolved"|"abandoned", "resolution": string}], "newSubArcs": [{"name": string, "goal": string, "hook": string, "beats": string[]}], "eventsFired": string[], "eventsDropped": string[], "newEvents": [${EVENT_SHAPE}], "castUpdates": [{"id": string, "notes": string, "status": "active"|"gone"}], "newCast": [{"name": string, "role": string, "agenda": string, "notes": string}], "sketchUpdates": [{"act": int, "milestone": string, "boss": ${BOSS_SHAPE}|null, "allies": string[]}], "worldArcUpdates": [{"id": string, "stance": "unaware"|"ignoring"|"opposing"|"aiding"|"fleeing", "consequence": string}]}
 
-Be conservative. Empty arrays are a correct answer when little changed.
+Be conservative. Empty arrays are a correct answer when little changed. ${GUESS_IS_NOT_EVENT}
 - beatsDone: mark a main beat done only if the chapter clearly accomplished it. Never renumber existing beats.
 - beatsSkipped: use only when the party's own choices made a beat genuinely moot and it will never happen. This is how a story that went its own way keeps moving instead of stalling on a beat nobody will reach.
 - beatAnnotations: at most 3. Attach what the table specifically did to the beat it touched, so later scenes can call back to it by name ("they let Marl go free and he owes them"). This is the normal way play changes the main beats; the beat's own text stays exactly as written.

@@ -10,6 +10,9 @@
 //    window, in a batch the utility window holds, not at 120 messages;
 // 4. a running summary cut at its reply cap is not kept: the summary before
 //    it and its mark stay, as when nothing came back.
+// Every call that writes play into memory (a span, the closing call, the
+// running summary, the facts compaction pulls) is told that a character's
+// guess is theirs, not something that happened (issue 1314).
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -34,6 +37,9 @@ const {
   MAX_CONDENSED_SPANS,
 } = await import("../src/lib/dm/chapter-summary-logic.ts");
 const { estimateTokens } = await import("../src/lib/dm/context-budget.ts");
+const { SAID_IS_NOT_SHOWN } = await import("../src/lib/dm/fact-logic.ts");
+const saysSaidIsNotShown = (body, what) =>
+  assert.ok(String(body.messages[0].content).includes(SAID_IS_NOT_SHOWN), `${what} keeps a character's guess theirs (issue 1314)`);
 
 // ---- pure: spans and the record kept without a summary -----------------------------
 {
@@ -224,6 +230,10 @@ function table(title, lines, promiseAt = 1, recordMilestone = true) {
     const tokens = Math.ceil(JSON.stringify(body.messages).length / 4);
     assert.ok(tokens + (body.max_tokens ?? 0) <= 16_384, `each call fits the window (${tokens} + ${body.max_tokens})`);
   }
+  for (const body of spanCalls) {
+    saysSaidIsNotShown(body, "a span");
+  }
+  saysSaidIsNotShown(closing, "the closing call");
   const closed = listChapters(campaign.id).find((chapter) => chapter.status === "closed");
   assert.equal(closed.title, "The Gate");
   assert.deepEqual(getCampaignSummaryState(campaign.id).summary, "", "a real summary takes over: the running one restarts");
@@ -241,6 +251,10 @@ function table(title, lines, promiseAt = 1, recordMilestone = true) {
   assert.equal(await maybeCompactHistory(campaign.id, { evicted: 20 }), true);
   const fold = requests.find((body) => String(body.messages[0].content).includes("canonical campaign memory"));
   assert.ok(fold, "twenty lines out are folded now");
+  saysSaidIsNotShown(fold, "the running summary");
+  const facts = requests.find((body) => String(body.messages[0].content).includes("Extract durable memory"));
+  assert.ok(facts, "the fold pulls facts from the same lines");
+  saysSaidIsNotShown(facts, "the facts compaction pulls");
   const tokens = Math.ceil(JSON.stringify(fold.messages).length / 4);
   assert.ok(tokens + (fold.max_tokens ?? 0) <= 8_192, `the batch fits the utility window (${tokens} + ${fold.max_tokens})`);
   const state = getCampaignSummaryState(campaign.id);
