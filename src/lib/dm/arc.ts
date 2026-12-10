@@ -229,8 +229,9 @@ function partyCapabilityContext(campaignId: string): string {
 // capability nobody has" rule. A beat whose only road runs through a
 // dispelled ward is unplayable at a party with no caster, and the DM cannot
 // rescue it at the table without abandoning the beat, so it must never be
-// written in the first place.
-const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: no "dispel the ward" with no caster who could, no "read the Draconic tablet" with no reader. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
+// written in the first place. Nor may a beat's key lie past its own obstacle,
+// or a beat gate a way the premise opens (issue 1320, the DM's rule's twin).
+const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: no "dispel the ward" with no caster who could, no "read the Draconic tablet" with no reader. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
 
 const EVENT_SHAPE =
   '{"kind": "npc_encounter"|"ally"|"twist"|"betrayal"|"deadline"|"discovery"|"setpiece", "name": string, "detail": string, "trigger": string, "actHint": int|null}';

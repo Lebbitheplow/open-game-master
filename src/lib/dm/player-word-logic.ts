@@ -263,7 +263,78 @@ const HEARS_ELSEWHERE = new RegExp(
   "iu",
 );
 
-type SentenceKind = "question" | "tag" | "listen" | "settle" | null;
+// A greeting or a thank-you around a question, and words that say the asker
+// is not doing the thing yet or only wants to know: "Good afternoon. May we
+// go in? We are not going in just yet, we only want to know if we may." Read
+// as acts, they let a Persuasion roll through for an attendant the table's
+// own premise says admits whoever asks (issue 1320), where the same question
+// alone is refused. Neither asks nor tries anything, so like settling in they
+// leave a line that asks still only asking. Each language by its own words,
+// as the listening lists above; a sentence that says anything more, a "but
+// let us in now" or a "no, we go in", is read as before.
+const COURTESY_EN = String.raw`(?:good\s+(?:morning|afternoon|evening|day)|hello|hi|hey|greetings|well\s+met|excuse\s+me|pardon(?:\s+me)?|forgive\s+me|thank\s+you(?:\s+(?:kindly|so\s+much))?|thanks|many\s+thanks|please)`;
+const COURTESY_ELSEWHERE = String.raw`(?:guten\s+(?:tag|morgen|abend)|hallo|grüß\s+(?:gott|dich|euch|sie)|servus|moin|entschuldigung|entschuldigen\s+sie|verzeihung|danke(?:\s+schön)?|vielen\s+dank|bitte|bonjour|bonsoir|salut|excusez-moi|excuse-moi|pardon|merci(?:\s+beaucoup)?|s['’]il\s+vous\s+pla[iî]t|buen(?:os|as)\s+(?:días|tardes|noches)|buen\s+día|hola|disculpe|disculpa|perdón|perdone|gracias|muchas\s+gracias|por\s+favor)`;
+// A courtesy may name the one spoken to: "Thank you, Ilse", "Hello there",
+// "Guten Tag, Frau Varn", "Merci, madame". A name is capitalised: "Thanks,
+// now open it" says more.
+const COURTESY_TITLE = String.raw`(?:sir|madam|ma['’]am|miss|friend|my\s+(?:lady|lord)|there|frau|herr|madame|monsieur|mademoiselle|señora?|señorita)`;
+const courtesyWords = (words: string) => new RegExp(String.raw`^${words}(?:\s+${COURTESY_TITLE}(?:\s+[\p{L}'’-]+)?)?$`, "iu");
+const COURTESY = courtesyWords(COURTESY_EN);
+const COURTESY_OTHER = courtesyWords(COURTESY_ELSEWHERE);
+const TITLE_ONLY = new RegExp(String.raw`^${COURTESY_TITLE}(?:\s+[\p{L}'’-]+)?$`, "iu");
+const NAME_ONLY = /^\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*)?$/u;
+
+// Whether a sentence is only courtesies, with the one spoken to named.
+function onlyCourtesy(sentence: string, words: RegExp): boolean {
+  const pieces = sentence
+    .split(/\s*[,.!…]+\s*/u)
+    .map((piece) => piece.trim())
+    .filter(Boolean);
+  return pieces.some((piece) => words.test(piece)) && pieces.every((piece) => words.test(piece) || TITLE_ONLY.test(piece) || NAME_ONLY.test(piece));
+}
+// What an indirect "...if we may" runs on to, with no second thought joined.
+const IF_TAIL = (word: string) => String.raw`(?:\s*,?\s*${word}\b(?![^,;]*\b(?:and|then|but|or|und|dann|aber|oder|et|puis|mais|ou|y|luego|pero|o)\b)[^,;]*)?`;
+const HOLD_OFF_EN = [
+  // "We are not going in just yet", "I'm not entering yet".
+  String.raw`(?:i|we)(?:['’](?:m|re)|\s+(?:am|are))\s+not\s+\p{L}+ing(?:\s+(?:in|inside|there|in\s+there|anywhere))?(?:\s+just)?\s+yet`,
+  // "We won't go in yet", "I don't enter just yet".
+  String.raw`(?:i|we)\s+(?:won['’]t|will\s+not|don['’]t|do\s+not)\s+\p{L}+(?:\s+(?:in|inside|there|in\s+there))?(?:\s+just)?\s+yet`,
+  // "We only want to know if we may", "I'd just like to ask".
+  String.raw`(?:i|we)(?:\s+(?:just|only)\s+(?:want|wanted|wish|wished)|(?:['’]d|\s+would)\s+(?:just|only)\s+like)\s+to\s+(?:know|ask)${IF_TAIL("(?:if|whether)")}`,
+  // "I'm just asking", "Only asking", "Not yet".
+  String.raw`(?:(?:i|we)(?:['’](?:m|re)|\s+(?:am|are))\s+)?(?:just|only)\s+asking`,
+  String.raw`not\s+(?:just\s+)?yet`,
+];
+const HOLD_OFF_ELSEWHERE = [
+  // German: "Wir gehen aber noch nicht hinein", "Noch nicht", "Wir wollen nur
+  // wissen, ob wir dürfen", "Ich frage nur".
+  String.raw`(?:(?:ich|wir)\s+\p{L}+(?:\s+(?:aber|jetzt|erst|doch|ja))*\s+)?noch\s+nicht(?:\s+(?:hinein|herein|rein|ein|hin|los|weiter|rüber))?`,
+  String.raw`(?:ich|wir)\s+(?:will|wollen|möchte|möchten)\s+(?:nur|bloß|erst\s*(?:ein)?mal)(?:\s+kurz)?\s+(?:wissen|fragen)${IF_TAIL("ob")}`,
+  String.raw`(?:ich|wir)\s+(?:frage|fragen)\s+(?:ja\s+)?(?:nur|bloß)`,
+  // French: "Nous n'entrons pas encore", "Pas encore", "Nous voulons juste
+  // savoir si nous pouvons", "Je demande juste".
+  String.raw`(?:(?:je|nous|on)\s+(?:n['’]|ne\s+)(?:y\s+)?\p{L}+\s+)?pas\s+(?:encore|tout\s+de\s+suite)(?:\s+\p{L}+)?`,
+  String.raw`(?:je|nous|on)\s+(?:veux|voulons|veut|voudrais|voudrions)\s+(?:juste|seulement|simplement)\s+(?:savoir|demander)${IF_TAIL("si")}`,
+  String.raw`je\s+demande\s+(?:juste|seulement|simplement)`,
+  // Spanish: "Todavía no entramos", "No entramos todavía", "Solo queremos
+  // saber si podemos", "Solo pregunto".
+  String.raw`(?:todavía|aún)\s+no(?:\s+\p{L}+){0,2}`,
+  String.raw`no\s+\p{L}+(?:\s+\p{L}+)?\s+(?:todavía|aún)`,
+  String.raw`(?:solo|sólo)\s+(?:quiero|queremos|quería|queríamos)\s+(?:saber|preguntar)${IF_TAIL("si")}`,
+  String.raw`(?:solo|sólo)\s+(?:pregunto|preguntamos)`,
+];
+// A sentence of hold-offs alone, joined by commas or an "and" or a "but".
+const holdOffSentence = (clauses: readonly string[]) => {
+  const clause = `(?:${clauses.join("|")})`;
+  const join = String.raw`(?:\s*[,;]\s*|\s+)(?:(?:and|but|und|aber|et|mais|y|pero)\s+)?`;
+  return new RegExp(String.raw`^(?:(?:but|and|aber|und|mais|et|pero|y)\s+)?${clause}(?:${join}${clause})*[\s,.!…]*$`, "iu");
+};
+const HOLDS_OFF = holdOffSentence(HOLD_OFF_EN);
+const HOLDS_OFF_OTHER = holdOffSentence(HOLD_OFF_ELSEWHERE);
+
+// "holdoff": a sentence that says the speaker is not doing it yet, read as
+// settling in is, and also by heldOff.
+type SentenceKind = "question" | "tag" | "listen" | "settle" | "holdoff" | null;
 
 // A deed said with a tag question: "I climb the wall, ok?", "Wir klettern
 // einfach hoch, oder?", "Je grimpe au mur, d'accord ?", "Trepo el muro,
@@ -337,8 +408,13 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
     // The quote mark a question closed with opens the tag's part.
     const bare = part.replace(/^["'”’“‘)\]\s]+/, "");
     if (!english) {
-      // Speech marks are only where the words were said, as below.
-      return hearing && HEARS_ELSEWHERE.test(part.replace(/["“”„«»‹›]/g, " ").replace(/\s+/g, " ").trim()) ? "listen" : null;
+      if (!hearing) {
+        return null;
+      }
+      // Speech marks are only where the words were said, as below; a
+      // Spanish "¡" opens a sentence the way a quote mark does.
+      const said = part.replace(/["“”„«»‹›¡]/g, " ").replace(/\s+/g, " ").trim();
+      return HEARS_ELSEWHERE.test(said) ? "listen" : HOLDS_OFF_OTHER.test(said) ? "holdoff" : onlyCourtesy(said, COURTESY_OTHER) ? "settle" : null;
     }
     if (ASK_INDIRECT.test(bare)) {
       return "question";
@@ -369,7 +445,7 @@ function sentenceKinds(text: string, english: boolean, hearing: boolean): Senten
     if (SETTLES.test(plain)) {
       return HEARING.test(plain) ? "listen" : "settle";
     }
-    return null;
+    return HOLDS_OFF.test(plain) ? "holdoff" : onlyCourtesy(plain, COURTESY) ? "settle" : null;
   };
   return parts.map(kindOf);
 }
@@ -426,6 +502,23 @@ export function declaringWords(lines: readonly string[], english: boolean): stri
 // check the call would roll) or asks to roll is a request (asksForCheck).
 export function onlyAsked(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean, skill?: string): boolean {
   return lines.length > 0 && lines.every((line) => !line.card && onlyAsksOrListens(line.content, english) && !asksForCheck(line.content, skill));
+}
+
+// Whether the players' lines since the GM spoke only ask, listen or greet,
+// and one of them says they are not going yet: "May we go in? We are not
+// going in just yet." (issue 1320, where the report asked for leave to be
+// granted "without moving the party"). A Hand card, or any sentence that
+// does more, is a choice made; a plain "Can we head to the inn?" says nothing
+// of waiting, and moves as before.
+export function heldOff(lines: readonly Pick<WordLine, "content" | "card">[], english: boolean): boolean {
+  const kinds = lines.map((line) => (line.card ? null : sentenceKinds(line.content, english, true)));
+  return kinds.length > 0 && kinds.every((each) => each !== null && each.every((kind) => kind !== null)) && kinds.some((each) => each?.includes("holdoff"));
+}
+
+// The answer to a move made while the players said they are not going yet.
+export function heldOffRefusal(names: readonly string[]): string {
+  const who = names.length ? `${names.join(" and ")}'s ${names.length > 1 ? "players" : "player"}` : "The players";
+  return `${who} said they are not going yet, so the party did not move. Answer where the party stands, and do not narrate them arriving: they go when a player says so.`;
 }
 
 // What a line holds between double quotation marks, of any script's kind. A

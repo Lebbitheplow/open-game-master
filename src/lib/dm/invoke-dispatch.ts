@@ -77,7 +77,7 @@ import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type One
 import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { sceneSheets } from "@/lib/dm/party-split";
 import { conductGate } from "@/lib/dm/party-conduct";
-import { characterCallUnasked, prepareWordFor } from "@/lib/dm/player-word";
+import { characterCallUnasked, moveHeldOff, prepareWordFor } from "@/lib/dm/player-word";
 import { EXPLORE_TOOL_NAMES, handleExploreCall } from "@/lib/dm/explore-tools";
 import { watchRungs } from "@/lib/dm/romance-stage-lines";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -359,6 +359,11 @@ function engineCall(
     case "move_party":
     case "update_location":
       return (async () => {
+        // Players who said they are not going yet stay where they stand.
+        const held = name === "move_party" ? moveHeldOff(campaign.id, turn) : null;
+        if (held) {
+          return held;
+        }
         const pictures =
           campaign.gameSettings.mapsEnabled &&
           imageProducerReady(campaign.settings) &&
