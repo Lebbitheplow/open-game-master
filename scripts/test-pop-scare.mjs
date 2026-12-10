@@ -152,6 +152,8 @@ try {
   // On, at a table that plays sounds: the scare lands once, with its sound,
   // after the picture is stored.
   campaign = set({}, { ambienceEnabled: true, safety: { ...campaign.gameSettings.safety, boundaries: "standard" } });
+  // A model that set the flag and named no sound still lands one.
+  assert.deepEqual(scareForRequest(campaign, { scare: true }), { sting: "scream" });
   const passage = narrate();
   const asked = handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the glass", scare: true, sting: "scream" }));
   assert.equal(asked.ok, true, JSON.stringify(asked));
@@ -173,6 +175,8 @@ try {
   // the catalog does not have, or a table with sounds off, costs nothing.
   assert.equal(scareForRequest(campaign, { scare: true, sting: "scream" }), undefined, "one just landed, and a person's counts");
   assert.deepEqual(scareForRequest(campaign, { scare: true, sting: "kazoo" }, { spaced: false }), {});
+  // A person's at the console stays as silent as they left it.
+  assert.deepEqual(scareForRequest(campaign, { scare: true }, { spaced: false }), {});
   campaign = set({}, { ambienceEnabled: false });
   assert.deepEqual(scareForRequest(campaign, { scare: true, sting: "scream" }, { spaced: false }), {});
   assert.equal(scareForRequest(campaign, { scare: false }, { spaced: false }), undefined, "not asked, not a scare");

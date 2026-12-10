@@ -19,7 +19,8 @@ const REFERENCES_HELP =
 // nothing.
 const SCARE_HELP =
   "True for a pop scare: instead of waiting under the passage, the picture lands on every screen at once, full size, the moment it is painted. Only for the instant dread pays off and something is suddenly THERE, and rarely: one works, a second soon after does not, and is painted as an ordinary picture. Prompt the thing itself, close and facing the viewer.";
-const STING_HELP = "With scare: the one sound that lands with the picture.";
+const STING_HELP =
+  "With scare: the one sound that lands with the picture. Always give one, the sound the thing itself would make; a scare with none gets a scream.";
 
 export const scareImageTool = {
   type: "function",
