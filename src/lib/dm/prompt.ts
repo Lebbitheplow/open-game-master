@@ -45,7 +45,7 @@ import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import { genreClassIds } from "@/lib/classes";
-import { renderArcPrompt } from "@/lib/dm/arc-logic";
+import { renderArcPrompt, renderedOpenSubArcs } from "@/lib/dm/arc-logic";
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
@@ -1404,10 +1404,12 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // section 5.7). The arc's own sub-arcs are in the arc render; this adds
   // the DM's hand-written quests and the objectives ticked under both.
   const quests = listQuests(campaign.id);
+  const inArcRender = new Set(campaign.storyArc ? renderedOpenSubArcs(campaign.storyArc).map((subArc) => subArc.id) : []);
   const questBlock = renderQuestsForPrompt(
-    // An arc quest whose thread left the arc is in no arc render, so it is
-    // listed like the GM's own.
-    quests.filter((quest) => quest.source === "dm" || !quest.sourceRef || quest.objectives.some((objective) => objective.done)),
+    // An arc quest whose thread left the arc, or one past the arc render's
+    // few open threads, is in no arc render, so it is listed like the GM's
+    // own.
+    quests.filter((quest) => quest.source === "dm" || !inArcRender.has(quest.sourceRef) || quest.objectives.some((objective) => objective.done)),
   );
   const settledQuests = renderSettledQuestsForPrompt(quests, playerText);
   state.questsBlock = [questBlock, settledQuests].filter(Boolean).join("\n\n");

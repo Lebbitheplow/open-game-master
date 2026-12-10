@@ -5,7 +5,7 @@ import { listChapters } from "@/lib/db/chapters";
 import { slainFoeNames } from "@/lib/db/encounters";
 import { retireArcQuests } from "@/lib/db/quests";
 import { hasHumanDm, narratorIsAi } from "@/lib/dm/viewer";
-import { listMessagesInSeqRange } from "@/lib/db/messages";
+import { getLatestDmMessage, listMessagesInSeqRange } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -238,6 +238,14 @@ function partyCapabilityContext(campaignId: string): string {
 // or a beat gate a way the premise opens (issue 1320, the DM's rule's twin).
 const SOLVABLE_RULE = `Every beat, sub-arc step, and event must be reachable by THIS party, so read the roster before you write one. Never make the only way forward a spell, proficiency, or item nobody has: no "dispel the ward" with no caster who could, no "read the Draconic tablet" with no reader. A key never lies past the obstacle it opens: no door that opens only for words written on the far side of it. Where the premise says how the way opens (a keeper who admits whoever asks), keep it so. Build the obstacle around what these characters can actually do, or write in the ally, item, or second route that gets them through.`;
 
+// The sub-arcs are the party's quest log (db/quests.ts syncArcQuests), and a
+// premise that opened on a stated job ("find the time on the notice, have
+// Tom confirm it, report to Eske") was planned around three threads of the
+// planner's own, so the log never held the job the table wrote (issue
+// 1318). Said only before the first scene: once play is under way the job
+// may be done, and a plan written then would put it back on the log.
+const OPENING_JOB_RULE = `The adventure has not begun yet. When the premise says where the party starts or names a job they are given there, the story opens exactly there on exactly that job: the FIRST of the subArcs is that job, its name and goal in the premise's own terms (the people, places and steps it names) and its beats the steps it lists, and act 1's first beat is the party taking it on. The other subArcs are threads beside it, never in its place.`;
+
 const EVENT_SHAPE =
   '{"kind": "npc_encounter"|"ally"|"twist"|"betrayal"|"deadline"|"discovery"|"setpiece", "name": string, "detail": string, "trigger": string, "actHint": int|null}';
 
@@ -450,6 +458,7 @@ export async function generateStoryArc(
       campaign.dmOutline
         ? `The GM's existing secret outline; keep the arc consistent with it:\n${campaign.dmOutline}`
         : "",
+      campaign.description && !getLatestDmMessage(campaignId) ? OPENING_JOB_RULE : "",
     ]
       .filter(Boolean)
       .join("\n\n");

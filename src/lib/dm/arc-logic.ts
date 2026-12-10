@@ -403,6 +403,15 @@ const EVENT_KINDS: ArcEventKind[] = [
 // Render budgets: the arc shares GAME STATE with sheets, the encounter, and
 // the map, so every list is bounded.
 const RENDER_OPEN_SUB_ARCS = 4;
+
+// The open sub-arcs the arc render lists for the GM. Each is a quest on the
+// party's log (db/quests.ts syncArcQuests), and the quest block in GAME STATE
+// (prompt.ts) lists the arc's quests that are not here: an arc holds up to
+// MAX_SUB_ARCS, and a fifth open thread was on the party's log while the GM
+// saw it nowhere, so it could never be settled (issue 1318).
+export function renderedOpenSubArcs(arc: StoryArc): SubArc[] {
+  return arc.subArcs.filter((subArc) => subArc.status === "active" || subArc.status === "pending").slice(0, RENDER_OPEN_SUB_ARCS);
+}
 const RENDER_CAST = 6;
 const RENDER_FUTURE_SKETCHES = 3;
 // The window of main beats around [NOW] (issue #301): a board act can run to
@@ -2906,12 +2915,10 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
     }
   }
 
-  const open = arc.subArcs.filter(
-    (subArc) => subArc.status === "active" || subArc.status === "pending",
-  );
+  const open = renderedOpenSubArcs(arc);
   if (open.length) {
     lines.push("Active quests (quest-scale arcs; weave them toward the main beats):");
-    for (const subArc of open.slice(0, RENDER_OPEN_SUB_ARCS)) {
+    for (const subArc of open) {
       const beats = subArc.beats.length ? ` | expected: ${subArc.beats.join(" -> ")}` : "";
       lines.push(`- [${subArc.id}] ${subArc.name} | goal: ${subArc.goal}${subArc.hook ? ` | hook: ${subArc.hook}` : ""}${beats}`);
     }
