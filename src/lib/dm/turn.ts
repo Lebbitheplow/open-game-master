@@ -10,7 +10,8 @@ import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
 import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
 import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
-import { getClock } from "@/lib/db/clock";
+import { getClock, justRested } from "@/lib/db/clock";
+import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { carryDroppedItems } from "@/lib/db/dropped-items";
 import { armsWatchRow } from "@/lib/dm/after-roll-table";
@@ -155,6 +156,12 @@ import {
   unrolledDamagePrompt,
   uncheckedAttempt,
   uncheckedAttemptPrompt,
+  movedParty,
+  unmovedArrival,
+  unmovedArrivalPrompt,
+  passedTime,
+  untoldTime,
+  untoldTimePrompt,
 } from "@/lib/dm/engine-boundary";
 import { withoutAsides, withoutSentences, type PartRead } from "@/lib/dm/claims-logic";
 import {
@@ -2400,6 +2407,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And out of a fight for a deed the prose settled with no check: a sneak
   // past watchers or a climb let through or failed with no die (issue 1226).
   let attemptNudged = false;
+  // And for the party arriving somewhere in prose alone, while the map keeps
+  // them where they were (issue 1315).
+  let arrivalNudged = false;
+  // And for a rest or hours the prose tells passing while the clock stands:
+  // a night slept with no take_rest gave back no slot and brought no dawn.
+  let clockNudged = false;
   // What each kept reply was read for, by its persisted text, so the guard
   // at the end of the turn reads only what no read covered.
   const partReads = new Map<string, PartRead>();
@@ -2747,6 +2760,26 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...salvage.calls,
     ];
     const replyRead = !finalCall && Boolean(salvage.text.trim()) && !structuredCalls.some(resolvesOutcome);
+    // Where the map has the party, while an arrival told with no move can
+    // still be sent back to move_party: nothing moved them this turn (or
+    // moves them in this reply), the players' own parting is not owed a move
+    // the server makes at the end of the turn, and a call is left to move in.
+    const here =
+      replyRead && !inEncounter && !arrivalNudged && turn.callIndex < MAX_MODEL_CALLS - 1 && !movedParty(turn.conversation, structuredCalls) && !partingOwed(campaign)
+        ? getCurrentLocation(campaignId)?.name
+        : undefined;
+    // And whether a rest or hours told with no clock can still be sent back
+    // to take_rest or pass_time: nothing passed an hour this turn (or passes
+    // time in this reply), the party is not waking from a rest the clock has
+    // not moved on from, and a call is left to pass it in.
+    const clockOpen =
+      replyRead &&
+      !inEncounter &&
+      !clockNudged &&
+      turn.callIndex < MAX_MODEL_CALLS - 1 &&
+      !passedTime(turn.conversation, structuredCalls) &&
+      turnClockMinutes(campaignId, turn.id) < 60 &&
+      !sheets.some((sheet) => justRested(campaignId, sheet.id));
     const read = replyRead
       ? await readReply(campaign, sheets, turn, salvage.text, {
           inEncounter,
@@ -2758,6 +2791,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           // the next call rolls and the one after narrates. The last call is
           // sent with no tools, so a roll asked of it is never made.
           attempts: !attemptNudged && turn.callIndex < MAX_MODEL_CALLS - 1,
+          arrival: here,
+          clock: clockOpen,
         })
       : null;
     const claims = inEncounter ? read?.claims ?? [] : initiativeStartsFight(read?.claims ?? []);
@@ -3244,6 +3279,16 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // plays asks nothing of it. Sent back only while a call is left to roll
     // it in.
     const checksUnrolled = (sent: readonly string[]) => (!finalCall && toolsLeft && !askedCheckNudged && keptProse() ? askedUnrolled(sent) : []);
+    // The party told arriving somewhere with nothing moving them: the map
+    // kept them at the signpost while the story stood them at the pasture's
+    // blue bench (issue 1315). Read only when the turn could still move them.
+    const arrivalUnmoved = () => (here && !finalCall && toolsLeft && !arrivalNudged && read && keptProse() ? unmovedArrival(claims) : null);
+    // A rest or hours told while the clock stood still. Read only when the
+    // turn could still pass the time; asked again after this reply's calls
+    // ran, since one that moved the clock an hour (a downtime week, a ritual)
+    // told its time on it.
+    const timeUntold = () =>
+      clockOpen && !finalCall && toolsLeft && !clockNudged && read && keptProse() && turnClockMinutes(campaignId, turn.id) < 60 ? untoldTime(claims) : null;
 
     if (!needsFollowUp) {
       saveDmTurn(turn);
@@ -3398,6 +3443,44 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         });
         answerRanAbove(fightOwnsFloor(campaignId), false);
         turn.conversation.push({ role: "user", content: uncheckedAttemptPrompt(attempt) });
+        saveDmTurn(turn);
+        continue;
+      }
+      // An arrival the prose told with no move_party is on no map: the party
+      // stood at the pasture in the story and at the signpost on the board,
+      // before and after a reload (issue 1315). Held back and sent once to
+      // move_party, or to be told again without the arrival.
+      const arrival = arrivalUnmoved();
+      if (arrival && here) {
+        arrivalNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrival, here) });
+        saveDmTurn(turn);
+        continue;
+      }
+      // A rest or hours told with no take_rest or pass_time: the sheets kept
+      // their wounds and spent slots and the sky its hour while the story
+      // slept the night through. Held back and sent once to the tool, or to
+      // be told again without the time.
+      const untold = timeUntold();
+      if (untold) {
+        clockNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: untoldTimePrompt(untold) });
         saveDmTurn(turn);
         continue;
       }
@@ -3762,6 +3845,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const deedOwed = getActiveEncounter(campaignId) ? null : deedUnrolled();
     // This reply's calls are in the conversation by now, each with its answer.
     const asksOwed = deedOwed ? [] : checksUnrolled([]);
+    // And an arrival the prose told beside calls that moved nobody (issue
+    // 1315): a fight one of them started owns the scene instead.
+    const arrivalOwed = deedOwed || asksOwed.length || getActiveEncounter(campaignId) ? null : arrivalUnmoved();
+    // And a rest or hours told beside calls that passed no time.
+    const timeOwed = deedOwed || asksOwed.length || arrivalOwed || getActiveEncounter(campaignId) ? null : timeUntold();
     if (deedOwed || asksOwed.length) {
       if (deedOwed) {
         attemptNudged = true;
@@ -3770,6 +3858,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       }
       withdraw();
       turn.conversation.push({ role: "user", content: deedOwed ? uncheckedAttemptPrompt(deedOwed) : askedCheckPrompt(asksOwed) });
+    } else if (arrivalOwed && here) {
+      arrivalNudged = true;
+      withdraw();
+      turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrivalOwed, here) });
+    } else if (timeOwed) {
+      clockNudged = true;
+      withdraw();
+      turn.conversation.push({ role: "user", content: untoldTimePrompt(timeOwed) });
     }
 
     saveDmTurn(turn);
@@ -5344,7 +5440,7 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   // A move this turn made is the map agreeing, whatever name the narrator
   // gave the place: "Hafen von Graufurt" typed and "Graufurts Hafen" moved
   // to lost a confirmed arrival to the name check.
-  const movedThisTurn = Boolean(owedMove) || turnCalls(turn.conversation, []).some((call) => call.name === "move_party" && call.result !== null && call.result.error === undefined);
+  const movedThisTurn = Boolean(owedMove) || movedParty(turn.conversation, []);
   if (lastPlayerInput && !movedThisTurn) {
     const checkedArrival = withoutUnconfirmedArrival(
       content,

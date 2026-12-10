@@ -7,7 +7,8 @@ import {
   setMessageVariants,
   type CampaignMessage,
 } from "@/lib/db/messages";
-import { withoutAsides } from "@/lib/dm/claims-logic";
+import { withoutAsides, withoutUntoldTime } from "@/lib/dm/claims-logic";
+import { takeWithoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { fightNames } from "@/lib/db/encounters";
 import { withoutCombatBookkeeping, withoutOrphanClosers, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
@@ -123,10 +124,16 @@ export async function runContinueScene(input: {
   // call (src/lib/dm/turn.ts); a continuation that was only the model's plan
   // adds nothing.
   if (continuation) {
-    continuation = withoutAsides(continuation, await readAsides(campaign, listSheets(campaign.id), turn, continuation), campaign.gameSettings.tableLanguage);
+    // So are the rests and hours it tells over a turn that moved no clock:
+    // "the night passes quietly" with no tool to pass it.
+    const read = await readAsides(campaign, listSheets(campaign.id), turn, continuation, true);
+    continuation = withoutUntoldTime(withoutAsides(continuation, read, campaign.gameSettings.tableLanguage), read);
     // And the fight's bookkeeping and tool talk, as a turn's own parts lose
     // them before the table reads them (turn.ts, narration-tidy-logic.ts).
     continuation = withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(continuation, fightNames(campaign.id, turn.createdAt), campaign.gameSettings.tableLanguage))).trim();
+    // And an arrival the turn never made: a continuation has no tools to
+    // move with.
+    continuation = takeWithoutUnconfirmedArrival(campaign, message, turn.conversation, continuation);
   }
   if (!continuation) {
     return { error: "The GM returned nothing; try again.", status: 502 };

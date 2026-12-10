@@ -464,13 +464,18 @@ export function separateQuestLogTail(text: string): { action: string; scope: "al
 const normalizePlace = (name: string) => name.normalize("NFC").toLocaleLowerCase().trim()
   .replace(/^(?:the|den|dem|der|das|die|le|la|les|l['’]|el|los|las)\s*(?<=\s|['’])/u, "");
 const storyQuotes = /["„“”«»‹「『]/u;
-const deMove = /\b(?:ich|wir|und)\s+(?:geh(?:e|en)|lauf(?:e|en)|reit(?:e|en)|fahr(?:e|en)|reis(?:e|en)|folg(?:e|en))\s+(?:(?:jetzt|dann|gleich|weiter|zurück)\s+)*(?:(?:mit|der spur)\s+[^.!?]{1,70}?\s+)?(?:zu|zum|zur|nach|ins|in den|in die|in das)\s+([^;,!.?\n]+?)(?=\s+und\b|\s+aber\b|$|[;,!.?\n])/giu;
-const enMove = /\b(?:I|we)\s+(?:go|walk|ride|travel|head|return)\s+(?:(?:now|back|on)\s+)*(?:to|into)\s+([^;,!.?\n]+?)(?=\s+and\b|\s+but\b|$|[;,!.?\n])/giu;
+// The way there may come between the verb and the place: "Wir gehen
+// gemeinsam über die Holzbrücke zur Weide" named no place to the pattern that
+// took only a few words there, and the arrival it told went uncaught (issue
+// 1315). Up to 60 characters short of a comma are read there, and a "not"
+// among them is checked like the rest.
+const deMove = /\b(?:ich|wir|und)\s+(?:geh(?:e|en)|lauf(?:e|en)|reit(?:e|en)|fahr(?:e|en)|reis(?:e|en)|folg(?:e|en)|überquer(?:e|en)|wander(?:e|n)|marschier(?:e|en))\s+(?:(?:jetzt|dann|gleich|weiter|zurück)\s+)*(?:(?:mit|der spur)\s+[^.!?]{1,70}?\s+|(?:[^.!?;,\n]{1,60}?\s+)?)(?:zu|zum|zur|nach|ins|in den|in die|in das)\s+([^;,!.?\n]+?)(?=\s+und\b|\s+aber\b|$|[;,!.?\n])/giu;
+const enMove = /\b(?:I|we)\s+(?:go|walk|ride|travel|head|return|cross|march|hike)\s+(?:(?:now|back|on)\s+)*(?:[^.!?;,\n]{1,60}?\s+)?(?:to|into)\s+([^;,!.?\n]+?)(?=\s+and\b|\s+but\b|$|[;,!.?\n])/giu;
 // French and Spanish: "Nous allons au port de Graufurt", "On retourne à
 // l'auberge"; "Vamos al puerto de Graufurt", "Regreso a la posada". A
 // Spanish verb carries its own person, so no pronoun is asked for.
-const frMove = /(?<![\p{L}])(?:je|nous|on)\s+(?:(?:nous|me)\s+)?(?:vais|allons|va|marche|marchons|retourne|retournons|rends|rendons|pars|partons|dirige|dirigeons|chevauche|chevauchons|voyage|voyageons)\s+(?:(?:maintenant|ensuite|alors|directement)\s+)*(?:avec\s+[^.!?]{1,70}?\s+)?(?:jusqu['’](?:au|à\s+la|à\s+l['’]|à)|vers\s+(?:le|la|les|l['’])?|à\s+la|à\s+l['’]|au|aux|à)\s*([^;,!.?\n]+?)(?=\s+et(?![\p{L}])|\s+mais(?![\p{L}])|$|[;,!.?\n])/giu;
-const esMove = /(?<![\p{L}])(?:voy|vamos|camino|caminamos|regreso|regresamos|vuelvo|volvemos|me\s+dirijo|nos\s+dirigimos|cabalgo|cabalgamos|viajo|viajamos|marcho|marchamos)\s+(?:(?:ahora|luego|entonces|directamente|de\s+vuelta)\s+)*(?:con\s+[^.!?]{1,70}?\s+)?(?:hacia\s+(?:el|la|los|las)?|hasta\s+(?:el|la|los|las)?|a\s+la|a\s+los|a\s+las|al|a)\s*([^;,!.?\n]+?)(?=\s+y(?![\p{L}])|\s+pero(?![\p{L}])|$|[;,!.?\n])/giu;
+const frMove = /(?<![\p{L}])(?:je|nous|on)\s+(?:(?:nous|me)\s+)?(?:vais|allons|va|marche|marchons|retourne|retournons|rends|rendons|pars|partons|dirige|dirigeons|chevauche|chevauchons|voyage|voyageons|traverse|traversons)\s+(?:(?:maintenant|ensuite|alors|directement)\s+)*(?:avec\s+[^.!?]{1,70}?\s+|(?:[^.!?;,\n]{1,60}?\s+)?)(?:jusqu['’](?:au|à\s+la|à\s+l['’]|à)|vers\s+(?:le|la|les|l['’])?|à\s+la|à\s+l['’]|au|aux|à)\s*([^;,!.?\n]+?)(?=\s+et(?![\p{L}])|\s+mais(?![\p{L}])|$|[;,!.?\n])/giu;
+const esMove = /(?<![\p{L}])(?:voy|vamos|camino|caminamos|regreso|regresamos|vuelvo|volvemos|me\s+dirijo|nos\s+dirigimos|cabalgo|cabalgamos|viajo|viajamos|marcho|marchamos|cruzo|cruzamos)\s+(?:(?:ahora|luego|entonces|directamente|de\s+vuelta)\s+)*(?:con\s+[^.!?]{1,70}?\s+|(?:[^.!?;,\n]{1,60}?\s+)?)(?:hacia\s+(?:el|la|los|las)?|hasta\s+(?:el|la|los|las)?|a\s+la|a\s+los|a\s+las|al|a)\s*([^;,!.?\n]+?)(?=\s+y(?![\p{L}])|\s+pero(?![\p{L}])|$|[;,!.?\n])/giu;
 const MOVE: Record<string, RegExp> = { german: deMove, english: enMove, french: frMove, spanish: esMove };
 const potential = /\b(?:wenn|falls|bevor|sobald|if|unless|before|once|might|would|not|never|nicht|nie)\b/iu;
 const frPotential = /(?<![\p{L}])(?:si|quand|lorsque|avant|dès|pourrait|pourriez|pas|jamais|ne)(?![\p{L}])|(?<![\p{L}])(?:n|s)['’]/iu;
@@ -490,8 +495,12 @@ function explicitPlace(line: string, language: string) {
       // Only a first-person declarative clause, not a hypothetical/quote.
       const offset = match.index ?? 0;
       const prefix = line.slice(0, offset).split(/[.!?\n]/u).at(-1)?.trim() ?? "";
+      // The words between the verb and the place too: "Wir gehen noch nicht
+      // zum Hafen" declines the walk the route gap would otherwise read.
+      const route = match[0].slice(0, match[0].length - match[1].length);
       return !storyQuotes.test(prefix)
         && !blocked.test(prefix)
+        && !blocked.test(route)
         && (!/^und\b/iu.test(match[0]) || /\b(?:ich|wir)\b/iu.test(prefix))
         && line[(match.index ?? 0) + match[0].length] !== "?"
         && !prefix.includes("¿")
