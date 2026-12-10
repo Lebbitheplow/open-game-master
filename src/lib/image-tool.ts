@@ -20,7 +20,8 @@ const REFERENCES_HELP =
 // cost its prompt nothing.
 const SCARE_HELP =
   "True for a pop scare: instead of waiting under the passage, the picture lands on every screen at once, full size, the moment it is painted. Only for the instant dread pays off and something is suddenly THERE, and rarely: one works, a second soon after does not, and is painted as an ordinary picture. Prompt the thing itself, close and facing the viewer.";
-const STING_HELP = "With scare: the one sound that lands with the picture.";
+const STING_HELP =
+  "With scare: the one sound that lands with the picture. Always give one, the sound the thing itself would make; a scare with none gets a scream.";
 const CALM_HELP =
   "With scare, for a picture that changes: the same view a moment before, calm, with nothing wrong in it yet. That picture is shown under the passage first, like any other. A little later it fills every screen and turns into the prompt's picture. Write the prompt as that same view with the thing now in it.";
 

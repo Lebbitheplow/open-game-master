@@ -56,3 +56,8 @@ export const SWAP_SETTLE_MS = 1_500;
 export function swapPrompt(prompt: string): string {
   return `Keep this exact picture: the same view, framing, setting, light and style. Nothing already in it moves. Change only this: ${prompt}`;
 }
+
+// The sound a Game Master model's scare lands with when it named none: the
+// sudden sound is half of the fright, and a model that set the flag and
+// forgot the sound would otherwise land a silent picture.
+export const DEFAULT_SCARE_STING = "scream";
