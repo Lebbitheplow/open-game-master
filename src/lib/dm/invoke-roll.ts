@@ -440,8 +440,10 @@ export function handleRequestRoll(
       dc: args.dc ?? null,
       reason: args.reason?.slice(0, 200) ?? "",
       targetEnemyId: args.kind === "damage" ? args.targetEnemyId ?? null : null,
-      // The mote the spent inspiration die carried, set off as the roll lands.
-      ...(mote ? { carry: { mote } } : {}),
+      // The mote the spent inspiration die carried, set off as the roll lands,
+      // and the tool a check is made with, for the offers that read it once
+      // the player's dice are in (after-roll.ts optionsForPending).
+      ...(mote || args.tool ? { carry: { ...(mote ? { mote } : {}), ...(args.tool ? { tool: args.tool } : {}) } } : {}),
       asked: aiAsked,
       // The screen holds while the player's dice are on their way.
       visibility: model ? "public" : args.visibility ?? "public",
