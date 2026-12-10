@@ -270,6 +270,7 @@ import {
 import { listChapters } from "@/lib/db/chapters";
 import { listDmPrepNotes, listPublicCampaignNotes } from "@/lib/db/notes";
 import { listActiveFacts } from "@/lib/db/facts";
+import { factQuestionCue, matchFactQuestion } from "@/lib/dm/fact-question";
 import { consumePendingSparks, storyMarkFor, tickWorldState } from "@/lib/dm/world-tick";
 import { storyMoved, storyPeaked } from "@/lib/dm/world-tick-logic";
 import { conversationInFlight } from "@/lib/dm/conversation-logic";
@@ -1023,6 +1024,24 @@ async function openTurn(
         .filter((sheet) => sheet.isCompanion && sheet.companionKind === "party" && !sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id))
         .map((sheet): Speaker => ({ id: sheet.id, kind: "pc", name: sheet.name })));
   }
+  // A spoken question to one NPC or companion about something the party has
+  // on record: the records ride after the transcript, beside the question
+  // (src/lib/dm/fact-question.ts). Both the full turn and the companion's
+  // answer above read them, as both start from this prompt.
+  let factCue = "";
+  if (!oocOnly && !pendingWhispers.length && !getActiveEncounter(campaignId)) {
+    const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
+    factCue = factQuestionCue(matchFactQuestion(history, [
+      ...npcs.filter((npc) => !npc.companionSheetId),
+      ...context.sheets.map((sheet) => ({
+        id: sheet.id,
+        name: sheet.name,
+        human: !sheet.isCompanion,
+        aliases: npcs.filter((npc) => npc.companionSheetId === sheet.id).flatMap((npc) => npc.aliases),
+        witnessIds: npcs.filter((npc) => npc.companionSheetId === sheet.id).map((npc) => npc.id),
+      })),
+    ], listActiveFacts(campaignId), campaign.gameSettings.tableLanguage));
+  }
 
   // A player answering someone who just spoke to them
   // (src/lib/dm/conversation-logic.ts): the reply is that person's answer,
@@ -1123,6 +1142,7 @@ async function openTurn(
   const chapterImportance = peakImportanceByChapter(campaignId);
   const promptState: DmGameState = {
       campaign,
+      factCue,
       ruleContext,
       // The window the prompt is actually being built against; without this
       // every budget silently fell back to the default rather than the

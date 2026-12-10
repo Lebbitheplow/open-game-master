@@ -48,6 +48,7 @@
     "lib/dm/fight-check-logic.ts#str-eq": [["key",2,"a roll's kind and the skill ids the engine resolved from the call (findSkill), its own vocabulary; the call's words are never read"]],
     "lib/dm/direct-npc-question.ts#re-word": [["key",1,"strip the optional json code fence from the model response format"]],
     "lib/dm/direct-npc-question.ts#str-key": [["key",1,"fixed locale codes select a display-only fallback"]],
+    "lib/dm/fact-question.ts#str-eq": [["key",1,"a stored fact's visibility, status and category against their schema values (party, active, world), never words in table prose"]],
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/embedding-language-logic.ts#str-eq": [["key",1,"the host platform id (android), as node:os names it: a protocol token"]],
