@@ -783,6 +783,18 @@ export const STORY_ADJUDICATIONS: CatalogEntry[] = [
         kind: "characters",
         help: "Two at most: their portraits are passed as references.",
       },
+      {
+        name: "scare",
+        label: "Pop scare",
+        kind: "boolean",
+        help: "Lands on every screen at once when it is painted, with no warning under the passage. Only at a table that switched pop scares on.",
+      },
+      {
+        name: "sting",
+        label: "Sound with the scare",
+        kind: "select",
+        options: cueOptions("sting"),
+      },
     ],
   },
 ];

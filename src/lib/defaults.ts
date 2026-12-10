@@ -39,6 +39,8 @@ export const DEFAULT_STORY_SETTINGS: StorySettings = {
   aspect: "square",
   imageGenerationEnabled: true,
   autoImages: true,
+  // A sudden full-screen picture is something a table opts into.
+  popScares: false,
   // The genre's or world pack's own look, which is what every campaign made
   // before the choice existed already had.
   artStyle: "setting",

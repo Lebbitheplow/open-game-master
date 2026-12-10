@@ -43,7 +43,7 @@ import type { SideThread } from "@/lib/db/side-chat";
 import { EMPTY_AMBIENCE, type AmbienceState } from "@/lib/ambience/logic";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { redactFx, type FxEvent } from "@/lib/battlemap/fx-plan";
-import type { CameraEvent, HandoutShown, SceneState, TitleCard } from "@/lib/scene/state";
+import type { CameraEvent, HandoutShown, ScareEvent, SceneState, TitleCard } from "@/lib/scene/state";
 import type { MapPing } from "@/lib/dm/board-logic";
 import { capsForRole, type ViewerCaps } from "@/lib/dm/viewer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -326,6 +326,9 @@ export type CampaignState = {
   // A chapter, encounter or DM title card. Persisted so it lands in the
   // log; the overlay shows each once, in order.
   titleCard: TitleCard | null;
+  // A pop scare's picture, just painted (src/lib/dm/scare.ts). Ephemeral
+  // like a sting: never replayed, dropped once the overlay has played it.
+  scare: ScareEvent | null;
   // Cards that arrived while one was playing (an act's end, the new act,
   // then the chapter, all from one close): shown one after another rather
   // than the newest replacing the rest mid-flight.
@@ -465,6 +468,7 @@ const initialState: CampaignState = {
   fx: [],
   scene: null,
   titleCard: null,
+  scare: null,
   titleCardQueue: [],
   camera: null,
   handout: null,
@@ -503,6 +507,7 @@ type Action =
   | { type: "fxPlayed"; ids: string[] }
   | { type: "sting"; cue: string }
   | { type: "titleCardShown"; id: string }
+  | { type: "scareDone"; id: string }
   | { type: "cameraDone" }
   | { type: "encounter"; encounter: PublicEncounter | null }
   | { type: "rolls"; rolls: StoredRoll[] }
@@ -591,6 +596,8 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
       const played = new Set(action.ids);
       return { ...state, fx: state.fx.filter((entry) => !played.has(entry.id)) };
     }
+    case "scareDone":
+      return state.scare?.id === action.id ? { ...state, scare: null } : state;
     case "titleCardShown": {
       if (state.titleCard?.id !== action.id) {
         return state;
@@ -786,6 +793,18 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           }
           if (card.sting) {
             next.ambienceSting = { cue: card.sting, at: card.at };
+          }
+          return next;
+        }
+        case "scare": {
+          const url = typeof payload.url === "string" ? payload.url : "";
+          if (url) {
+            next.scare = {
+              id: String(payload.id ?? url),
+              url,
+              ...(typeof payload.sting === "string" && payload.sting ? { sting: payload.sting } : {}),
+              at: Number(payload.at ?? Date.now()),
+            };
           }
           return next;
         }
@@ -1326,6 +1345,8 @@ const EPHEMERAL_EVENTS = [
   "map_ping",
   // One sound, once. Worthless after the fact, so never replayed.
   "ambience_sting",
+  // A pop scare is a moment: late is worse than never.
+  "scare",
   // Who is on the call right now. Worthless after the fact, so it is never
   // replayed to a reconnecting client.
   "voice_roster",
@@ -1937,6 +1958,7 @@ export function useCampaignStream(campaignId: string) {
     (id: string) => dispatch({ type: "titleCardShown", id }),
     [],
   );
+  const markScareDone = useCallback((id: string) => dispatch({ type: "scareDone", id }), []);
   const markCameraDone = useCallback(() => dispatch({ type: "cameraDone" }), []);
   // A sting this client decided to play (your-turn chime); goes through the
   // same channel as the server's so volume and muting apply.
@@ -1946,6 +1968,7 @@ export function useCampaignStream(campaignId: string) {
     state,
     markFxPlayed,
     markTitleCardShown,
+    markScareDone,
     markCameraDone,
     playSting,
     refresh,

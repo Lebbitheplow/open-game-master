@@ -16,6 +16,8 @@ import { artDirection, scenePrompt, typedStyle } from "@/lib/art-direction";
 import { presetFor } from "@/lib/worlds/preset";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { publishScare, scareForRequest } from "@/lib/dm/scare";
+import { scaresOn } from "@/lib/dm/scare-logic";
 
 // Ephemeral progress refinements for the pending-media placeholders. The
 // durable truth stays derivable (a message with imageRequest and no
@@ -89,6 +91,10 @@ export function fulfillMessageImage(
         return;
       }
       publishPersisted(campaignId, "image_ready", { messageId, image });
+      // A pop scare lands now, on whoever is here (src/lib/dm/scare.ts).
+      if (request.scare) {
+        publishScare(campaignId, messageId, image, request.scare);
+      }
     } catch (error) {
       const reason = pictureFailureReason(error);
       publishMediaStatus(campaignId, "image", messageId, "failed", reason);
@@ -160,10 +166,20 @@ export function handleGenerateImage(
   } catch (error) {
     return badArguments("Invalid arguments: illustrating needs a prompt.", error, rawArguments);
   }
+  if (args.scare && !scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries)) {
+    return {
+      error:
+        campaign.gameSettings.safety?.boundaries === "family"
+          ? "A family table plays no pop scares. Leave the scare off to draw an ordinary picture."
+          : "Pop scares are off for this campaign. Switch them on beside the picture settings, or leave the scare off.",
+      retry: true,
+    };
+  }
   const message = getLatestDmMessage(campaign.id);
   if (!message) {
     return { error: "Narrate something first; the picture hangs under the passage it draws.", retry: true };
   }
+  const scare = scareForRequest(campaign, args, { spaced: false });
   const request: ImageRequest = {
     needed: true,
     prompt: args.prompt,
@@ -172,6 +188,7 @@ export function handleGenerateImage(
     aspect: campaign.settings.aspect,
     reason: args.reason,
     characterIds: [],
+    ...(scare ? { scare } : {}),
   };
   if (!setMessageImageRequest(message.id, request)) {
     return { error: "That passage is no longer there.", retry: true };

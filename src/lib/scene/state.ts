@@ -42,6 +42,14 @@ export type TitleCard = {
   at: number;
 };
 
+// A pop scare's picture, painted and landing now (src/lib/dm/scare.ts).
+export type ScareEvent = {
+  id: string;
+  url: string;
+  sting?: string;
+  at: number;
+};
+
 export type CameraEvent = {
   mode: "pull" | "lock" | "free";
   // Tile coordinates of the centre and a zoom factor, when pulling or locking.

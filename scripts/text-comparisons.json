@@ -554,7 +554,7 @@
     "app/campaigns/[campaignId]/useBoardCamera.ts#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useBoardCamera.ts#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useBoardCamera.ts#str-list": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/useCampaignStream.ts#str-case": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/useCampaignStream.ts#str-case": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useCampaignStream.ts#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useCampaignStream.ts#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/useHoldToDictate.ts#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

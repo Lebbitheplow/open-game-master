@@ -1,0 +1,163 @@
+// The pop scare (src/lib/dm/scare-logic.ts): a picture the Game Master asks
+// to land on every screen at once. The seed's player runs this table by
+// hand and the lead plays at it.
+//
+// A table starts with scares off, and a scare asked for then is refused.
+// Switched on, a scare on its way shows no "Illustrating the scene..." under
+// its passage, and when its picture arrives the player's screen cuts to it,
+// full size, and it is gone again within a few seconds, leaving the picture
+// under its passage. The phone runs with reduced motion: nothing covers the
+// screen there at all, and the picture is simply under its passage.
+//
+// The switch itself sits with the picture settings, says what it does, reads
+// as pressed or not to a screen reader, is a finger-sized target on a phone,
+// and goes away with the pictures. Checked by axe in the night and day
+// themes.
+import zlib from "node:zlib";
+import { axeViolations, check, eventually, openPanelTab, seeAllTours, signIn, sleep, untilStill } from "../lib.mjs";
+
+// A real PNG of the given size, as a data URL for /api/upload.
+function pngDataUrl(width, height) {
+  const chunk = (type, data) => {
+    const head = Buffer.alloc(4);
+    head.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(zlib.crc32(body));
+    return Buffer.concat([head, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = 2;
+  const rows = zlib.deflateSync(Buffer.alloc((width * 3 + 1) * height, 120));
+  const bytes = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", rows), chunk("IEND", Buffer.alloc(0))]);
+  return `data:image/png;base64,${bytes.toString("base64")}`;
+}
+
+export default {
+  name: "pop-scare",
+  viewports: ["desktop", "phone"],
+  async run(t) {
+    const { page, root, ids, viewport, base } = t;
+    const table = ids.masked[viewport];
+    const campaign = `${base}/api/campaigns/${table.id}`;
+    const reduced = viewport === "phone";
+    if (reduced) {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+    }
+
+    // The storyteller's own session, a browser of its own on the website.
+    const storyteller = await page.context().browser().newContext({ viewport: reduced ? { width: 390, height: 844 } : { width: 1366, height: 900 } });
+    await signIn(storyteller, base, ids.player, ids.password);
+    await seeAllTours(storyteller.request, base);
+    const gm = storyteller.request;
+    const settings = async () => (await (await gm.get(`${campaign}/story-settings`)).json()).settings;
+    const save = async (update, what) => check((await gm.patch(`${campaign}/story-settings`, { data: update })).ok(), `${what} saved`);
+    const invoke = async (args) => {
+      const response = await gm.post(`${campaign}/dm/invoke`, { data: { name: "generate_image", args } });
+      return { status: response.status(), body: await response.json().catch(() => ({})) };
+    };
+    const narrate = async (content) => {
+      const response = await gm.post(`${campaign}/dm/narrate`, { data: { content } });
+      check(response.ok(), `the narration answered ${response.status()}`);
+      return (await response.json()).messageId;
+    };
+    const before = await settings();
+    const stage = page.locator(".scare-stage");
+    const waiting = page.getByText("Illustrating the scene...");
+
+    try {
+      check(before.popScares === false, "a table starts with pop scares off");
+      await save({ imageGenerationEnabled: true, popScares: false }, "pictures on, scares off");
+      await t.open(`/campaigns/${table.id}`);
+
+      // Off: asking for one is refused, in words that say where the switch is.
+      await narrate("The ferry rope creaks, and then it stops creaking.");
+      const refused = await invoke({ prompt: "a pale face under the water, looking up", scare: true });
+      check(refused.status === 409 && /Pop scares are off/.test(refused.body.error ?? ""), `a scare at a table that has them off is refused: ${JSON.stringify(refused)}`);
+
+      // On. The scare is asked for, and nothing under the passage says so.
+      await save({ popScares: true }, "scares on");
+      const passage = await narrate("Something under the ferry knocks, three times.");
+      await eventually(() => page.getByText("Something under the ferry knocks, three times.").count(), { label: "the passage on the player's screen" });
+      const asked = await invoke({ prompt: "a pale face under the water, looking up", scare: true });
+      check(asked.status === 200 && asked.body.result?.illustrating === passage, `the scare was asked for: ${JSON.stringify(asked)}`);
+      // Time is the check: a placeholder would show within this while.
+      await sleep(1_500);
+      check((await waiting.count()) === 0, "a scare on its way shows no placeholder under its passage");
+      check((await stage.count()) === 0, "and nothing has jumped yet");
+
+      // Its picture arrives (hung by the storyteller, as the picture queue
+      // would have): the screen cuts to it, or under reduced motion does not.
+      const uploaded = await gm.post(`${base}/api/upload`, { data: { dataUrl: pngDataUrl(640, 480), name: "face.png", type: "image/png" } });
+      check(uploaded.ok(), `the picture uploaded: ${uploaded.status()}`);
+      const hung = await gm.post(`${campaign}/dm/messages/${passage}/image`, { data: { url: (await uploaded.json()).url } });
+      check(hung.ok(), `the picture was hung: ${hung.status()}`);
+      const inline = page.locator(`${root}button[aria-label^="Enlarge image"]`).locator("visible=true");
+      if (reduced) {
+        await eventually(() => inline.count(), { label: "the picture under its passage" });
+        // Time is the check: the overlay would have cut in within this while.
+        await sleep(2_000);
+        check((await stage.count()) === 0, "a device that asks for reduced motion is never covered");
+        await t.shot("reduced-motion");
+      } else {
+        await eventually(() => stage.count(), { timeoutMs: 10_000, label: "the scare on the player's screen" });
+        const box = await stage.boundingBox();
+        const size = page.viewportSize();
+        check(box && box.width >= size.width - 1 && box.height >= size.height - 1, `the scare covers the screen: ${JSON.stringify(box)}`);
+        check((await stage.getAttribute("aria-label")) === "Close the picture", "and says how to close it");
+        await t.shot("scare");
+        await eventually(async () => (await stage.count()) === 0, { timeoutMs: 8_000, label: "the scare gone on its own" });
+        await eventually(() => inline.count(), { label: "the picture left under its passage" });
+      }
+
+      // A second picture, not asked for as a scare, is an ordinary one.
+      const quiet = await narrate("The river is only a river again.");
+      const plain = await invoke({ prompt: "the empty river at dusk" });
+      check(plain.status === 200, `an ordinary picture was asked for: ${JSON.stringify(plain)}`);
+      await eventually(() => waiting.count(), { label: "an ordinary picture says it is coming" });
+      const second = await gm.post(`${base}/api/upload`, { data: { dataUrl: pngDataUrl(320, 240), name: "river.png", type: "image/png" } });
+      check((await gm.post(`${campaign}/dm/messages/${quiet}/image`, { data: { url: (await second.json()).url } })).ok(), "the second picture was hung");
+      await eventually(async () => (await inline.count()) >= 2, { label: "the second picture under its passage" });
+      await sleep(1_000);
+      check((await stage.count()) === 0, "an ordinary picture never jumps");
+
+      // The switch, as whoever runs the story sees it.
+      const desk = await storyteller.newPage();
+      const w = { ...t, page: desk, app: false, root: "", tap: (locator) => locator.click() };
+      await desk.goto(`${base}/campaigns/${table.id}`, { waitUntil: "networkidle", timeout: 120_000 });
+      await openPanelTab(w, "settings");
+      const panel = desk.locator("#ss-ai").locator("visible=true").first();
+      const toggle = panel.getByRole("button", { name: "Pop scares" });
+      await eventually(() => toggle.count(), { timeoutMs: 30_000, label: "the Pop scares switch" });
+      await toggle.scrollIntoViewIfNeeded();
+      check((await toggle.getAttribute("aria-pressed")) === "true", "the switch reads as on");
+      check((await panel.getByText("A sudden full-screen picture at a frightening moment.", { exact: false }).count()) > 0, "and says what it does");
+      if (reduced) {
+        const target = await toggle.boundingBox();
+        check(target && target.height >= 40, `a finger-sized target on a phone: ${JSON.stringify(target)}`);
+      }
+      for (const theme of ["night", "day"]) {
+        await desk.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+        await untilStill(desk);
+        const found = await axeViolations(desk, "#ss-ai");
+        check(!found.length, `axe on the picture settings (${theme}): ${found.map((entry) => `${entry.id}: ${entry.help}`).join("; ").slice(0, 600)}`);
+        await desk.screenshot({ path: t.shotPath(`switch-${theme}`) }).catch(() => {});
+      }
+      await toggle.click();
+      await eventually(async () => (await settings()).popScares === false, { label: "the switch turned scares off" });
+      await eventually(async () => (await toggle.getAttribute("aria-pressed")) === "false", { label: "the switch reads as off" });
+      await untilStill(desk);
+      await desk.screenshot({ path: t.shotPath("switch-off") }).catch(() => {});
+      // With pictures off there is nothing for it to switch.
+      await save({ imageGenerationEnabled: false }, "pictures off");
+      await eventually(async () => (await toggle.count()) === 0, { label: "the switch gone with the pictures" });
+      await desk.close();
+    } finally {
+      await gm.patch(`${campaign}/story-settings`, { data: { imageGenerationEnabled: before.imageGenerationEnabled, popScares: before.popScares } }).catch(() => {});
+      await storyteller.close();
+    }
+  },
+};

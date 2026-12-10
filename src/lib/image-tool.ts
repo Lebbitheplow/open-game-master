@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cueIds } from "./ambience/catalog.ts";
 
 // The narrator/DM-facing image tool, shared by the solo story route and the
 // campaign DM loop. The backend that fulfills it is /api/images.
@@ -12,7 +13,15 @@ const PROMPT_HELP =
 const REFERENCES_HELP =
   "The characters to pass as visual references: exact characterIds from GAME STATE. At most two, and only when those characters should appear.";
 
-export const generateImageTool = {
+// A table that switched pop scares on (src/lib/dm/scare-logic.ts) is shown
+// the tool whole. Every other table is shown generateImageTool below, the
+// same tool without the two scare fields, so their words cost its prompt
+// nothing.
+const SCARE_HELP =
+  "True for a pop scare: instead of waiting under the passage, the picture lands on every screen at once, full size, the moment it is painted. Only for the instant dread pays off and something is suddenly THERE, and rarely: one works, a second soon after does not, and is painted as an ordinary picture. Prompt the thing itself, close and facing the viewer.";
+const STING_HELP = "With scare: the one sound that lands with the picture.";
+
+export const scareImageTool = {
   type: "function",
   function: {
     name: "generate_image",
@@ -25,9 +34,21 @@ export const generateImageTool = {
         prompt: { type: "string", description: PROMPT_HELP },
         reason: { type: "string", description: "Why this scene earns a picture. Private." },
         characterIds: { type: "array", maxItems: MAX_IMAGE_REFERENCES, items: { type: "string" }, description: REFERENCES_HELP },
+        scare: { type: "boolean", description: SCARE_HELP },
+        sting: { type: "string", enum: cueIds("sting"), description: STING_HELP },
       },
       required: ["prompt"],
     },
+  },
+} as const;
+
+const { prompt, reason, characterIds } = scareImageTool.function.parameters.properties;
+
+export const generateImageTool = {
+  type: "function",
+  function: {
+    ...scareImageTool.function,
+    parameters: { ...scareImageTool.function.parameters, properties: { prompt, reason, characterIds } },
   },
 } as const;
 
@@ -35,6 +56,10 @@ export const imageToolArgsSchema = z.object({
   prompt: z.string().min(1),
   reason: z.string().optional(),
   characterIds: z.array(z.string()).max(MAX_IMAGE_REFERENCES).optional(),
+  scare: z.boolean().optional(),
+  // Read loosely and checked against the sound catalog where it is used: a
+  // sound the table does not have must not cost the picture.
+  sting: z.string().optional(),
 });
 
 export type ImageToolArgs = z.infer<typeof imageToolArgsSchema>;

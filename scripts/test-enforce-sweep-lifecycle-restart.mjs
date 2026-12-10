@@ -88,6 +88,7 @@ const REGISTRY = {
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
   "prompt-snapshot.ts:__odmSnapshotNarrators": { kind: PLUMBING, what: "prompt snapshots: what each narrator's slots hold, restored from the saved files when forgotten" },
   "prompt-snapshot.ts:__odmSnapshotProbes": { kind: PLUMBING, what: "prompt snapshots: a narrator being asked whether it keeps them" },
+  "scare.ts:lastScareAt": { kind: PLUMBING, what: "when each table last had a pop scare: empty, an AI Game Master's next scare is not held back by one from before the restart" },
   "queue.ts:releases": { kind: PLUMBING, what: "the queue" },
   "queue.ts:__odmDmQueues": { kind: PLUMBING, what: "the queue, recovered at boot" },
   "queue.ts:__odmDmPauses": { kind: PLUMBING, what: "the queue" },

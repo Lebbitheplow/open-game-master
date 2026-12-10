@@ -56,6 +56,10 @@ export type ImageRequest = {
   // false). The failure itself is only an ephemeral media_status, so this is
   // what a reload or a late joiner reads instead of a placeholder that spins.
   failed?: string;
+  // A pop scare (src/lib/dm/scare-logic.ts): painted like any picture, but
+  // no placeholder gives it away, and it lands on every screen at once with
+  // this sound, if the table plays sounds.
+  scare?: { sting?: string };
 };
 
 // A picture once painted: where it is served from and what made it.
@@ -110,6 +114,9 @@ type PictureSettings = {
   aspect: AspectPreset;
   imageGenerationEnabled: boolean;
   autoImages: boolean;
+  // Pop scares: the Game Master may land a frightening picture on every
+  // screen at once. Off unless the table asks for it.
+  popScares: boolean;
   // How the maps and scene pictures look. "custom" reads the two texts; an
   // empty one keeps the setting's style for that kind of picture.
   artStyle: ArtStyle;
