@@ -268,6 +268,9 @@ export type DmEncounterState = {
 };
 
 export type DmGameState = {
+  // The party's records on a question put to one NPC or companion this turn
+  // (src/lib/dm/fact-question.ts factQuestionCue); empty when none applies.
+  factCue?: string;
   // The player messages whose cards the engine resolves before the model is
   // asked (src/lib/dm/turn.ts directCards): their card lines say so.
   engineCardIds?: ReadonlySet<string>;
@@ -2184,7 +2187,10 @@ export function buildDmMessages(
   // gives way. The newest line is always kept, cut to fit when it alone is
   // over. Whatever this estimate misses, the whole request is fitted again
   // before every call (src/lib/dm/request-fit.ts).
-  const capability = state.encounter ? "" : companionCapabilityCue(state.campaign, state.sheets, history);
+  // What a named companion can cast, and what the party has on record about
+  // a question put to one NPC (src/lib/dm/fact-question.ts): both said after
+  // the transcript, beside the question they answer.
+  const capability = state.encounter ? "" : [companionCapabilityCue(state.campaign, state.sheets, history), state.factCue ?? ""].filter(Boolean).join("\n\n");
   const fixedTokens =
     estimateTokens(systemParts.join("\n\n")) + estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
   const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);
