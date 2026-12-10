@@ -29,8 +29,12 @@
 //     call that made it;
 //   - a French table's card reads in French, a Spanish and a German one in
 //     theirs. A creature's attack reads by the creature attack names where
-//     the reader's language has it ("Gourdin"), a character's weapon and a
-//     feature's name as written.
+//     the reader's language has it ("Gourdin"), a character's weapon by the
+//     row the hit's record kept ("Épée longue"), and a feature's name as
+//     written. A record that kept the weapon's name alone (one written
+//     before it kept more) reads as written, and so does a weapon carried
+//     under another name than its row's ("Longsword +1"). An opportunity
+//     attack rolled again says so in the engine's note for it.
 //
 // The sites, each by the real call that reaches it (a GM's tool through the
 // console's door):
@@ -44,7 +48,8 @@
 //     steel defender's Deflect Attack (authored-reactions.ts
 //     rollHitAgainAtDisadvantage), and Runic Shield (authored-reactions.ts
 //     resolve, a reroll_hit row), on a creature's attack and on that of a
-//     character fighting the party;
+//     character fighting the party, each on its turn and as an opportunity
+//     attack (opportunity.ts, opportunity-strike.ts);
 //   - a creature's attack at a knight's echo (mt-fb-echo.ts
 //     enemyStrikesEcho), and at the body a projected spirit left, its attack
 //     and its damage, plain and critical (spirit-projection.ts
@@ -84,9 +89,12 @@ const { test, finish } = suite("test-enforce-turned-attack-words");
 
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { setTokenHidden } = await import("../src/lib/db/battle-maps.ts");
+const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { capsFor } = await import("../src/lib/db/campaigns.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
 const { moveToSide } = await import("../src/lib/dm/combat-sides.ts");
+const { freshLastHit, writeLastHit } = await import("../src/lib/dm/last-hit.ts");
+const { resolveOpportunityAttacks } = await import("../src/lib/dm/opportunity.ts");
 const { summonsOf } = await import("../src/lib/dm/summon-store.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
@@ -231,8 +239,9 @@ const turned = (feature, target, used = CLUB) => ({ used, targets: [target], aim
 // An attack's d20 rolled again, "Club again (Runic Shield) vs Borin": a die
 // said "again", or "again_disadvantage" where the new die is rolled to keep
 // the lower, the attack what it names, and whom the attack is against, in
-// the twelfth version of the words.
-const again = (say, feature, target, from = CLUB) => ({ die: { say, from }, targets: [target], notes: [{ typed: feature }], aim: "vs", worded: TURNED_DICE_VERSION });
+// the twelfth version of the words. `note`: the engine's note the attack was
+// rolled under, before the feature.
+const again = (say, feature, target, from = CLUB, note = null) => ({ die: { say, from }, targets: [target], notes: [...(note ? [{ engine: note }] : []), { typed: feature }], aim: "vs", worded: TURNED_DICE_VERSION });
 // A creature's attack at what a character left on the board, "Goblin: Club
 // at Aria's echo (AC 17)": how the die is said, the attack, the number its
 // sentence counts where it has one, and the creature in front as its roller.
@@ -501,17 +510,61 @@ await test("Runic Shield (enemy_attack hits an ally, use_reaction names the ally
   assert.equal(world.sheet(borin.id).currentHp, 300);
 });
 
-await test("Runic Shield on the attack of a character fighting the party (a companion turned on the party, pc_attack hits an ally with a longsword, use_reaction names the ally): \"Longsword again (Runic Shield) vs Borin\", the weapon an effect by the name the hit kept, shown as written in every language, and the character's roll", async () => {
-  const { world, kit, heroes: [kara, borin, aldric], foes: { Goblin: goblin } } = await table([runeKnight("Kara"), fighter("Borin"), fighter("Aldric", { level: 3 })], [{ name: "Goblin" }]);
+// A companion turned on the party beside the ally they strike, a Rune Knight
+// two squares off, and the goblin out of everyone's way. `gear`: what the
+// turncoat carries.
+async function turncoatTable(gear = GEAR) {
+  const { world, kit, heroes: [kara, borin, aldric], foes: { Goblin: goblin } } = await table([runeKnight("Kara"), fighter("Borin"), fighter("Aldric", { level: 3, equipment: gear })], [{ name: "Goblin" }]);
   moveToSide(world.campaign(), aldric.id, "foe");
   kit.place(kara.id, 5, 5);
   kit.place(borin.id, 5, 7);
   kit.place(aldric.id, 5, 8);
   kit.place(goblin.id, 12, 12);
+  return { world, kit, kara, borin, aldric, goblin };
+}
+// The turncoat's weapon hits the ally on the turncoat's turn: its d20 and
+// its d8.
+async function turncoatHits(world, kit, aldric, borin) {
   kit.giveTurn(aldric.id);
   kit.freshRound();
-  // The longsword's d20 and its d8.
   await rolled(world, [16, 4], () => world.invoke("pc_attack", { characterId: aldric.id, targetEnemyId: borin.id }), { keep: true });
+}
+const LONGSWORD = { kind: "weapon", key: "longsword", name: "Longsword" };
+
+await test("Runic Shield on the attack of a character fighting the party (a companion turned on the party, pc_attack hits an ally with a longsword, use_reaction names the ally): \"Longsword again (Runic Shield) vs Borin\", the weapon by its row as the hit's record kept it, which a French table reads \"Épée longue à nouveau (Runic Shield) c/ Borin\", and the character's roll", async () => {
+  const { world, kit, kara, borin, aldric } = await turncoatTable();
+  await turncoatHits(world, kit, aldric, borin);
+  // The record keeps what the attack was made with beside its name.
+  const record = freshLastHit(world.campaignId, borin.id);
+  assert.equal(record.attack, "Longsword");
+  assert.deepEqual(record.used, LONGSWORD);
+  assert.equal("note" in record, false);
+  // A seat is sent the hit by its name, as before, and nothing of what the
+  // record keeps beside it.
+  const [sent] = activePublicEncounter(world.campaignId).lastHits;
+  assert.equal(sent.attack, "Longsword");
+  assert.deepEqual([sent.used, sent.note], [undefined, undefined]);
+  const { out, made } = await rolled(world, [2], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Longsword again (Runic Shield) vs Borin",
+    parts: again("again", "Runic Shield", asSheet(borin), LONGSWORD),
+    by: asSheet(aldric),
+    turn: out.turnId,
+    french: "Épée longue à nouveau (Runic Shield) c/ Borin",
+    spanish: "Longsword otra vez (Runic Shield) contra Borin",
+    german: "Langschwert erneut (Runic Shield) gegen Borin",
+  });
+});
+
+await test("a hit's record written before it kept what was used (the same hit, its record stored with the weapon's name alone): Runic Shield's d20 names the weapon as an effect by that name, shown as written in every language, as it did", async () => {
+  const { world, kit, kara, borin, aldric } = await turncoatTable();
+  await turncoatHits(world, kit, aldric, borin);
+  const { used, ...before } = freshLastHit(world.campaignId, borin.id);
+  assert.deepEqual(used, LONGSWORD);
+  writeLastHit(world.campaignId, before);
+  assert.equal("used" in freshLastHit(world.campaignId, borin.id), false);
   const { out, made } = await rolled(world, [2], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
   assert.deepEqual(kinds(made), ["attack"]);
   holds(made[0], {
@@ -523,6 +576,81 @@ await test("Runic Shield on the attack of a character fighting the party (a comp
     french: "Longsword à nouveau (Runic Shield) c/ Borin",
     spanish: "Longsword otra vez (Runic Shield) contra Borin",
     german: "Longsword erneut (Runic Shield) gegen Borin",
+  });
+});
+
+await test("Runic Shield on a weapon carried under another name than its row's (the turncoat's \"Longsword +1\"): the record keeps the name with the row's key, and the d20 rolled again reads \"Longsword +1\" as written in every language, as the attack's own roll does", async () => {
+  const { world, kit, kara, borin, aldric } = await turncoatTable([{ name: "Longsword +1", qty: 1, equipped: true }]);
+  await turncoatHits(world, kit, aldric, borin);
+  const carried = { kind: "weapon", key: "longsword", name: "Longsword +1" };
+  assert.deepEqual(freshLastHit(world.campaignId, borin.id).used, carried);
+  const { out, made } = await rolled(world, [2], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Longsword +1 again (Runic Shield) vs Borin",
+    parts: again("again", "Runic Shield", asSheet(borin), carried),
+    by: asSheet(aldric),
+    turn: out.turnId,
+    french: "Longsword +1 à nouveau (Runic Shield) c/ Borin",
+    spanish: "Longsword +1 otra vez (Runic Shield) contra Borin",
+    german: "Longsword +1 erneut (Runic Shield) gegen Borin",
+  });
+});
+
+await test("Runic Shield on a turncoat's opportunity attack (the ally walks out of the turncoat's reach, their player's own move; use_reaction names the ally): the record keeps the weapon and the engine's note beside the name \"Longsword (opportunity attack)\", and the d20 is \"Longsword again (opportunity attack) (Runic Shield) vs Borin\", which a French table reads \"Épée longue à nouveau (attaque d’opportunité) (Runic Shield) c/ Borin\"", async () => {
+  const { world, kit, kara, borin, aldric } = await turncoatTable();
+  kit.giveTurn(borin.id);
+  kit.freshRound();
+  // The turncoat's d20 and the longsword's d8 as Borin walks off.
+  const route = await world.route("campaigns/[campaignId]/battle-map/move");
+  world.signIn({ id: borin.userId });
+  await rolled(world, [16, 4], async () => {
+    const response = await route.POST(new Request("http://odm.test/move", { method: "POST", body: JSON.stringify({ x: 5, y: 4 }) }), { params: Promise.resolve({ campaignId: world.campaignId }) });
+    assert.equal(response.status, 200, await response.clone().text());
+  }, { keep: true });
+  const record = freshLastHit(world.campaignId, borin.id);
+  assert.equal(record.attack, "Longsword (opportunity attack)");
+  assert.deepEqual(record.used, LONGSWORD);
+  assert.equal(record.note, "opportunity");
+  const { out, made } = await rolled(world, [2], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Longsword again (opportunity attack) (Runic Shield) vs Borin",
+    parts: again("again", "Runic Shield", asSheet(borin), LONGSWORD, "opportunity"),
+    by: asSheet(aldric),
+    turn: out.turnId,
+    french: "Épée longue à nouveau (attaque d’opportunité) (Runic Shield) c/ Borin",
+    spanish: "Longsword otra vez (ataque de oportunidad) (Runic Shield) contra Borin",
+    german: "Langschwert erneut (Gelegenheitsangriff) (Runic Shield) gegen Borin",
+  });
+});
+
+await test("Runic Shield on a creature's opportunity attack (the ally walks out of the goblin's reach; use_reaction names the ally): the record keeps the creature's action and the engine's note beside the name \"Club (opportunity attack)\", and the d20 is \"Club again (opportunity attack) (Runic Shield) vs Borin\", the club read through the creature attack names, which a French table reads \"Gourdin à nouveau (attaque d’opportunité) (Runic Shield) c/ Borin\"", async () => {
+  const { world, kit, heroes: [kara, borin], foes: { Goblin: goblin } } = await table([runeKnight("Kara"), fighter("Borin")], [{ name: "Goblin" }]);
+  kit.place(kara.id, 5, 5);
+  kit.place(borin.id, 5, 7);
+  kit.place(goblin.id, 5, 8);
+  kit.giveTurn(borin.id);
+  kit.freshRound();
+  // The club's d20 and its d6 as Borin walks off.
+  await rolled(world, [16, 4], () => resolveOpportunityAttacks(world.campaign(), borin.id, { x: 5, y: 7 }, { x: 5, y: 5 }, false, [{ x: 5, y: 6 }, { x: 5, y: 5 }]), { keep: true });
+  const record = freshLastHit(world.campaignId, borin.id);
+  assert.equal(record.attack, "Club (opportunity attack)");
+  assert.deepEqual(record.used, CLUB);
+  assert.equal(record.note, "opportunity");
+  const { out, made } = await rolled(world, [3], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Club again (opportunity attack) (Runic Shield) vs Borin",
+    parts: again("again", "Runic Shield", asSheet(borin), CLUB, "opportunity"),
+    by: asEnemy(goblin),
+    turn: out.turnId,
+    french: "Gourdin à nouveau (attaque d’opportunité) (Runic Shield) c/ Borin",
+    spanish: "Club otra vez (ataque de oportunidad) (Runic Shield) contra Borin",
+    german: "Knüppel erneut (Gelegenheitsangriff) (Runic Shield) gegen Borin",
   });
 });
 

@@ -4881,7 +4881,12 @@ test("a creature kept from the table that a feature's damage names is \"someone 
 // the English word for word, what a French, a Spanish and a German table
 // read, the version of each, and a hidden creature.
 
-const { recordedUsed, rolledAgainParts } = await import("../src/lib/roll-parts.ts");
+const { recordedNote, recordedUsed, rolledAgainParts } = await import("../src/lib/roll-parts.ts");
+// A hit's record as its writer keeps it: who made it and the attack's name,
+// and beside them what the attack was made with and the engine's note it was
+// rolled under, where the writer keeps those.
+const hitBy = (kind, attack, more = {}) => ({ attacker: { kind }, attack, ...more });
+const LONGSWORD_HIT = hitBy("sheet", "Longsword", { used: swingUsed({ weapon: "Longsword", base: "Longsword" }) });
 const BITE = { name: "Bite" };
 const TIDE = "Stand Against the Tide";
 const ECHO = tokenTarget({ kind: "prop", refId: "echo:aria", name: "Aria's echo" });
@@ -4895,11 +4900,11 @@ const TURNED_SITES = [
   ["authored-reactions-more.ts, a miss turned onto another creature", rollAgainst(`${BITE.name} (${"Misdirection"})`, "Wolf"), namedAfter(actionParts(BITE, WOLF_OWNS), "Misdirection")],
   ["ar-ws-charm-miss.ts, a miss turned onto a creature", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Wolf"), namedAfter(actionParts(BITE, hitterTarget({ kind: "enemy", id: WOLF.id, name: "Wolf" })), "Beguiling Defenses")],
   ["ar-ws-charm-miss.ts, a miss turned onto a character", rollAgainst(`${BITE.name} (${"Beguiling Defenses"})`, "Aria"), namedAfter(actionParts(BITE, hitterTarget({ kind: "sheet", id: "aria", name: "Aria" })), "Beguiling Defenses")],
-  ["reaction-tools.ts, Protection has a creature's attack rolled again", rollAgainst(`${"Bite"} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Protection", ARIA_STRUCK)],
-  ["authored-reactions.ts, a feature has a hit rolled again at disadvantage", rollAgainst(`${"Bite"} again, at disadvantage (${"Shadowy Dodge"})`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Shadowy Dodge", ARIA_STRUCK)],
-  ["authored-reactions.ts, a reaction has a hit rolled again", rollAgainst(`${"Bite"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed({ kind: "enemy" }, "Bite") }), "Restore Balance", ARIA_STRUCK)],
-  ["authored-reactions.ts, a character's hit rolled again", rollAgainst(`${"Longsword"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed({ kind: "sheet" }, "Longsword") }), "Restore Balance", ARIA_STRUCK)],
-  ["reaction-tools.ts, a trap's hit rolled again", rollAgainst(`${SCYTHE} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed({ kind: "hazard" }, SCYTHE) }), "Protection", ARIA_STRUCK)],
+  ["reaction-tools.ts, Protection has a creature's attack rolled again", rollAgainst(`${"Bite"} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hitBy("enemy", "Bite")) }), "Protection", ARIA_STRUCK)],
+  ["authored-reactions.ts, a feature has a hit rolled again at disadvantage", rollAgainst(`${"Bite"} again, at disadvantage (${"Shadowy Dodge"})`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hitBy("enemy", "Bite")) }), "Shadowy Dodge", ARIA_STRUCK)],
+  ["authored-reactions.ts, a reaction has a hit rolled again", rollAgainst(`${"Bite"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed(hitBy("enemy", "Bite")) }), "Restore Balance", ARIA_STRUCK)],
+  ["authored-reactions.ts, a character's hit rolled again", rollAgainst(`${"Longsword"} again (${"Restore Balance"})`, "Aria"), rolledAgainParts(dieSaid("again", { from: recordedUsed(LONGSWORD_HIT) }), "Restore Balance", ARIA_STRUCK)],
+  ["reaction-tools.ts, a trap's hit rolled again", rollAgainst(`${SCYTHE} again, at disadvantage (Protection)`, "Aria"), rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hitBy("hazard", SCYTHE)) }), "Protection", ARIA_STRUCK)],
   ["mt-fb-echo.ts, a creature's attack at an echo", `${"Goblin"}: ${BITE.name} at ${"Aria's echo"} (AC ${16})`, dieParts(dieSaid("at_ac", { from: actionUsed(BITE), at: 16 }), GOBLIN_SAVES, [ECHO])],
   ["spirit-projection.ts, a creature's attack at a spirit's body", `${"Goblin"}: ${BITE.name} at ${"Aria's body"} (AC ${14}, unconscious: advantage)`, dieParts(dieSaid("at_ac_unconscious", { from: actionUsed(BITE), at: 14 }), GOBLIN_SAVES, [BODY])],
   ["spirit-projection.ts, what its hit deals", `${"Goblin"}: ${BITE.name} at ${"Aria's body"}`, dieParts(dieSaid("at", { from: actionUsed(BITE) }), GOBLIN_SAVES, [BODY])],
@@ -4939,13 +4944,49 @@ test("a turned attack's damage is the second version of the words, and an attack
   // An attack rolled again: the attack, the feature, and whom it is against,
   // joined as an attack's target is.
   assert.deepEqual(rolledAgainParts(dieSaid("again", { from: actionUsed(BITE) }), TIDE, WOLF_OWNS), { die: { say: "again", from: { kind: "action", name: "Bite" } }, targets: [WOLF_OWNS], notes: [{ typed: TIDE }], aim: "vs", worded: TURNED_DICE_VERSION });
-  // The attack a hit's record kept: a creature's is its action, read through
-  // the creature attack names; a character's or a trap's is shown as written.
-  assert.deepEqual(recordedUsed({ kind: "enemy" }, "Bite"), { kind: "action", name: "Bite" });
-  assert.deepEqual(recordedUsed({ kind: "sheet" }, "Longsword"), { kind: "effect", name: "Longsword" });
-  assert.deepEqual(recordedUsed({ kind: "hazard" }, SCYTHE), { kind: "effect", name: SCYTHE });
+  // The attack a hit's record kept by its name alone: a creature's is its
+  // action, read through the creature attack names; a character's or a
+  // trap's is shown as written, as a record written before it kept what was
+  // used reads.
+  assert.deepEqual(recordedUsed(hitBy("enemy", "Bite")), { kind: "action", name: "Bite" });
+  assert.deepEqual(recordedUsed(hitBy("sheet", "Longsword")), { kind: "effect", name: "Longsword" });
+  assert.deepEqual(recordedUsed(hitBy("hazard", SCYTHE)), { kind: "effect", name: SCYTHE });
   // A record read back with an attacker of no kind known here.
-  assert.deepEqual(recordedUsed({ kind: "toString" }, "Bite"), { kind: "effect", name: "Bite" });
+  assert.deepEqual(recordedUsed(hitBy("toString", "Bite")), { kind: "effect", name: "Bite" });
+  // A record that kept what was used says it: a character's weapon by its
+  // row, so a French table reads its name there, and one carried under
+  // another name than its row's as written.
+  assert.deepEqual(recordedUsed(LONGSWORD_HIT), { kind: "weapon", key: "longsword", name: "Longsword" });
+  const againWith = (record, swing) => rolledAgainParts(dieSaid("again", { from: recordedUsed(record, swing) }), "Runic Shield", ARIA_STRUCK, recordedNote(record, swing));
+  assert.equal(rollSentence({ parts: againWith(LONGSWORD_HIT) }), "Longsword again (Runic Shield) vs Aria");
+  assert.equal(rollWords(fr, againWith(LONGSWORD_HIT)), "Épée longue à nouveau (Runic Shield) c/ Aria");
+  assert.equal(rollWords(fr, againWith(hitBy("sheet", "Longsword"))), "Longsword à nouveau (Runic Shield) c/ Aria");
+  const renamed = hitBy("sheet", "Longsword +1", { used: swingUsed({ weapon: "Longsword +1", base: "Longsword" }) });
+  assert.equal(rollWords(fr, againWith(renamed)), "Longsword +1 à nouveau (Runic Shield) c/ Aria");
+  const dubbed = hitBy("sheet", "Oathkeeper", { used: swingUsed({ weapon: "Oathkeeper" }) });
+  assert.deepEqual(recordedUsed(dubbed), { kind: "weapon", name: "Oathkeeper" });
+  assert.equal(rollWords(fr, againWith(dubbed)), "Oathkeeper à nouveau (Runic Shield) c/ Aria");
+  // What the record kept is its own attack's: a swing of a routine that was
+  // another attack is read by that attack's name, and a swing that names the
+  // record's own attack by the record.
+  const routine = hitBy("enemy", "Scimitar", { used: actionUsed({ name: "Scimitar" }), note: "opportunity" });
+  assert.deepEqual(recordedUsed(routine, { attack: "Bite" }), { kind: "action", name: "Bite" });
+  assert.equal(recordedNote(routine, { attack: "Bite" }), null);
+  assert.deepEqual(recordedUsed(routine, { attack: "Scimitar" }), { kind: "action", name: "Scimitar" });
+  assert.equal(recordedNote(routine, {}), "opportunity");
+  // An opportunity attack's record keeps the engine's note beside what was
+  // used, and its name says both as it did: the d20 rolled again says the
+  // note before the feature, in the twelfth version of the words, and a
+  // record that kept the name alone reads it as written.
+  const strike = hitBy("sheet", "Longsword (opportunity attack)", { used: LONGSWORD_HIT.used, note: "opportunity" });
+  assert.deepEqual(againWith(strike), { die: { say: "again", from: { kind: "weapon", key: "longsword", name: "Longsword" } }, targets: [ARIA_STRUCK], notes: [{ engine: "opportunity" }, { typed: "Runic Shield" }], aim: "vs", worded: TURNED_DICE_VERSION });
+  assert.equal(rollSentence({ parts: againWith(strike) }), "Longsword again (opportunity attack) (Runic Shield) vs Aria");
+  assert.equal(rollWords(fr, againWith(strike)), "Épée longue à nouveau (attaque d’opportunité) (Runic Shield) c/ Aria");
+  assert.equal(recordedNote(hitBy("sheet", "Longsword (opportunity attack)")), null);
+  assert.equal(rollSentence({ parts: againWith(hitBy("sheet", "Longsword (opportunity attack)")) }), "Longsword (opportunity attack) again (Runic Shield) vs Aria");
+  const bitten = hitBy("enemy", "Bite (opportunity attack)", { used: actionUsed(BITE), note: "opportunity" });
+  assert.equal(rollWords(fr, againWith(bitten)), "Morsure à nouveau (attaque d’opportunité) (Runic Shield) c/ Aria");
+  assert.equal(rollWords(fr, againWith(hitBy("enemy", "Bite (opportunity attack)"))), "Bite (opportunity attack) à nouveau (Runic Shield) c/ Aria");
   // A die with targets and no `aim` (a feature's damage that lands on a
   // creature its sentence names) says them once, in its sentence.
   assert.equal(rollSentence({ parts: dieParts(dieSaid("onto", { from: featureUsed("Counter-Intrusion") }), null, [GOBLIN_SAVES]) }), "Counter-Intrusion: Goblin");
@@ -4972,7 +5013,7 @@ const TURNED_READ = {
   "reaction-tools.ts, Protection has a creature's attack rolled again": ["Morsure à nouveau, avec désavantage (Protection) c/ Aria", "Bite otra vez, con desventaja (Protection) contra Aria", "Bite erneut, mit Nachteil (Protection) gegen Aria"],
   "authored-reactions.ts, a feature has a hit rolled again at disadvantage": ["Morsure à nouveau, avec désavantage (Shadowy Dodge) c/ Aria", "Bite otra vez, con desventaja (Shadowy Dodge) contra Aria", "Bite erneut, mit Nachteil (Shadowy Dodge) gegen Aria"],
   "authored-reactions.ts, a reaction has a hit rolled again": ["Morsure à nouveau (Restore Balance) c/ Aria", "Bite otra vez (Restore Balance) contra Aria", "Bite erneut (Restore Balance) gegen Aria"],
-  "authored-reactions.ts, a character's hit rolled again": ["Longsword à nouveau (Restore Balance) c/ Aria", "Longsword otra vez (Restore Balance) contra Aria", "Longsword erneut (Restore Balance) gegen Aria"],
+  "authored-reactions.ts, a character's hit rolled again": ["Épée longue à nouveau (Restore Balance) c/ Aria", "Longsword otra vez (Restore Balance) contra Aria", "Langschwert erneut (Restore Balance) gegen Aria"],
   "reaction-tools.ts, a trap's hit rolled again": ["Scything Blade à nouveau, avec désavantage (Protection) c/ Aria", "Scything Blade otra vez, con desventaja (Protection) contra Aria", "Scything Blade erneut, mit Nachteil (Protection) gegen Aria"],
   "mt-fb-echo.ts, a creature's attack at an echo": ["Goblin : Morsure sur Aria's echo (CA 16)", "Goblin: Bite contra Aria's echo (CA 16)", "Goblin: Bite auf Aria's echo (RK 16)"],
   "spirit-projection.ts, a creature's attack at a spirit's body": ["Goblin : Morsure sur Aria's body (CA 14, inconscient : avantage)", "Goblin: Bite contra Aria's body (CA 14, inconsciente: ventaja)", "Goblin: Bite auf Aria's body (RK 14, bewusstlos: Vorteil)"],

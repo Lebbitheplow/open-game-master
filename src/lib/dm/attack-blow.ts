@@ -143,7 +143,7 @@ export function landSwingBlow(
       ...(normal ? { normal: { raw: Math.max(0, normal.total), from: dealt } } : {}),
       flags: { ...(record.magical ? { magical: true } : {}), ...(record.material ?? {}), ...(record.blow ?? {}) },
     });
-    hitLog.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: record.weapon, type: record.damageType ?? "", ranged: record.ranged === true });
+    hitLog.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: record.weapon, used: swingUsed(record, record.kind === "spell"), type: record.damageType ?? "", ranged: record.ranged === true });
   }
   if ("error" in applied) {
     return applied;
