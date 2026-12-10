@@ -2,7 +2,8 @@
 // the same way T3 Code drives it.
 //
 // NOT YET RUN on a real install (Grok Build is not installed on the machine
-// this was written on), so the admin page marks its lockdown unproven.
+// this was written on), so the admin page marks its lockdown unproven. Its
+// picture run was since run on Grok Build 1.0.104 on Windows.
 //
 // Lockdown, "contained": `--permission-mode dontAsk` refuses anything not
 // pre-approved; every permission request ODM receives for anything but its
