@@ -547,9 +547,14 @@ export async function readReply(
   // move_party for an arrival its prose told with no move (issue 1315).
   // clock: the turn can still send it back to take_rest or pass_time for a
   // rest or hours its prose told with no clock.
+  // endNudged: the one correction for a fight the prose ended is spent
+  // (turn.ts, issue 1316).
+  // fleeNudged: the same for a foe the prose ran off.
   state: {
     inEncounter: boolean;
     encounterNudged: boolean;
+    endNudged?: boolean;
+    fleeNudged?: boolean;
     damageNudged: boolean;
     registering: readonly string[];
     attempts?: boolean;
@@ -563,6 +568,8 @@ export async function readReply(
     ...guardGate(campaign, outcomes, sheets),
     rollAsk: true,
     fightStart: !state.inEncounter && !state.encounterNudged,
+    fightEnd: state.inEncounter && !state.endNudged,
+    foesFlee: state.inEncounter && !state.fleeNudged,
     unrolled: !state.damageNudged && !outcomes.damageNumbers.length,
     speech: hasQuotedLine(text),
     aside: true,

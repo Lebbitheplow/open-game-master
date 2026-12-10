@@ -763,6 +763,8 @@ export function ruleClaims(claims: readonly NarrationClaim[], outcomes: Resolved
         }
         break;
       case "fight_start":
+      case "fight_end":
+      case "flees":
       case "roll_ask":
         break;
     }
@@ -822,6 +824,61 @@ export function initiativeStartsFight(claims: readonly NarrationClaim[]): Narrat
 export function fakeEncounterPrompt(claims: readonly NarrationClaim[]): string {
   const quote = claims.find((claim) => claim.kind === "fight_start")?.quote ?? "";
   return `[System] Your narration reads as a fight starting${quote ? ` ("${quote}")` : ""}, but you never called start_encounter, so no encounter exists: no enemies, no initiative, no hit points. Combat runs only on server-tracked enemies. If a fight is starting, call start_encounter now with those enemies, then narrate the fight breaking out from the tool results. If nobody has attacked anyone, call no tool and give the same narration again. Do not restate enemy counts, CR, or stat-block details in prose; the encounter panel shows the table those.`;
+}
+
+// The other side of the same mistake: a fight the prose ends while the
+// encounter runs on. A supervisor said "The exercise is stopped" and told
+// the sentinel powering down, with no end_encounter behind it, and the board
+// kept round 1, the player's turn and the sentinel at full hit points, after
+// a reload too (issue 1316). The reader reports it as a fight_end claim: a
+// fight called off, stood down, given up or fled; never a talk of stopping,
+// nor a last foe killed, which the server ends itself.
+export function fightEnded(claims: readonly NarrationClaim[]): boolean {
+  return claims.some((claim) => claim.kind === "fight_end");
+}
+
+// What the turn loop sends back for it, quoting the words that end the
+// fight. The way back is offered as well, as fakeEncounterPrompt offers it:
+// a fight that is not over is told again as still on, not ended for the
+// asking. A fight both sides call off is a truce, not a victory.
+export function unendedFightPrompt(claims: readonly NarrationClaim[]): string {
+  const quote = claims.find((claim) => claim.kind === "fight_end")?.quote ?? "";
+  return `[System] Your narration ends the fight${quote ? ` ("${quote}")` : ""}, but you never called end_encounter, so the encounter is still running: the initiative order, the turn and the foes' hit points stay on the board. If the fight is over now, call end_encounter with the outcome that fits (truce when both sides stop or it is called off, enemies_fled when the foes give up or run, party_fled when the party gets away; victory only when every foe is beaten), then narrate from the result. If the fight is not over, call no tool and tell the moment again with the fight still on.`;
+}
+
+// The same for one foe: the narration runs it off into the trees while the
+// board keeps its token, its hit points and its turn in the order. A claim
+// names a creature key, which several foes of one kind share ("Goblin 1" and
+// "Goblin 2" are both "goblin"): every foe still standing under that key is
+// listed, and only the caller knows whether it may pick among them.
+export type FleeingFoe = { name: string; enemyIds: string[]; quote: string };
+
+export function fleeingFoes(claims: readonly NarrationClaim[], live: LiveState | null, language: TableLanguage): FleeingFoe[] {
+  if (!live) {
+    return [];
+  }
+  const found: FleeingFoe[] = [];
+  for (const claim of claims) {
+    if (claim.kind !== "flees" || found.some((entry) => normalizeCreatureName(entry.name, language) === claim.target)) {
+      continue;
+    }
+    // Still standing: one lying at 0 hit points is knocked out, not running.
+    const standing = live.enemies.filter((enemy) => enemy.status === "alive" && enemy.hp > 0 && normalizeCreatureName(enemy.name, language) === claim.target);
+    if (standing.length) {
+      found.push({ name: standing.length === 1 ? standing[0].name : claim.target, enemyIds: standing.map((enemy) => enemy.id), quote: claim.quote });
+    }
+  }
+  return found;
+}
+
+// What the turn loop sends back for it. enemy_flees holds the rules (a foe
+// goes on its own turn, and a blow on the way out may stop it), so the way
+// back covers a refusal too.
+export function unfledFoePrompt(foes: readonly FleeingFoe[]): string {
+  const names = foes.map((foe) => foe.name).join(" and ");
+  const quote = foes[0]?.quote ?? "";
+  const many = foes.length > 1 || foes.some((foe) => foe.enemyIds.length > 1);
+  return `[System] Your narration takes ${names} out of the fight${quote ? ` ("${quote}")` : ""}, but you never called enemy_flees, so ${many ? "they are" : "it is"} still on the board, with ${many ? "their turns" : "its turn"} in the initiative order. For each one leaving the fight now, call enemy_flees with its enemyId from GAME STATE, then narrate from the result: it says whether it got away (a foe goes on its own turn, and a blow on the way out may stop it). For one that stays, or that the result keeps in the fight, call no tool for it and tell the moment again with it still in the fight.`;
 }
 
 // ---------------------------------------------------------------------------

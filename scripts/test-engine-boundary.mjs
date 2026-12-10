@@ -18,6 +18,8 @@ const {
   buildCorrectionPrompt,
   collectExchanges,
   fightAnnounced,
+  fightEnded,
+  fleeingFoes,
   guardOutcomes,
   normalizeCreatureName,
   resolveOutcomes,
@@ -28,6 +30,8 @@ const {
   unrolledDamagePrompt,
   unrolledEnemyBlowPrompt,
   unrolledFigure,
+  unendedFightPrompt,
+  unfledFoePrompt,
 } = await import("../src/lib/dm/engine-boundary.ts");
 
 let passed = 0;
@@ -582,6 +586,47 @@ test("the fake-encounter correction quotes what read as a fight, says what to ca
   assert.match(prompt, /no encounter exists/);
   assert.match(prompt, /If nobody has attacked anyone, call no tool and give the same narration again/);
   assert.match(prompt, /encounter panel/);
+});
+
+test("a fight ended in prose is a fight_end claim (issue 1316)", () => {
+  assert.equal(fightEnded([{ kind: "fight_end", quote: "The exercise is stopped." }]), true);
+  assert.equal(fightEnded([{ kind: "fight_start", quote: "Roll initiative!" }]), false);
+  assert.equal(fightEnded([]), false);
+});
+
+test("the unended-fight correction quotes the end, names end_encounter and a truce for a fight called off, and lets the model keep the fight on", () => {
+  const prompt = unendedFightPrompt([{ kind: "fight_end", quote: "The exercise is stopped." }]);
+  assert.match(prompt, /\("The exercise is stopped\."\)/);
+  assert.match(prompt, /never called end_encounter, so the encounter is still running/);
+  assert.match(prompt, /truce when both sides stop or it is called off/);
+  assert.match(prompt, /victory only when every foe is beaten/);
+  assert.match(prompt, /If the fight is not over, call no tool and tell the moment again with the fight still on/);
+});
+
+test("a foe run off in prose names the foes still standing under its key, and none that fell or fled", () => {
+  const live = {
+    enemies: [
+      { id: "g1", name: "Goblin 1", hp: 7, maxHp: 7, status: "alive" },
+      { id: "g2", name: "Goblin 2", hp: 0, maxHp: 7, status: "alive" },
+      { id: "w1", name: "Wolf", hp: 11, maxHp: 11, status: "alive" },
+      { id: "o1", name: "Orc", hp: 15, maxHp: 15, status: "fled" },
+    ],
+  };
+  const flees = (target) => ({ kind: "flees", target, quote: `the ${target} runs` });
+  assert.deepEqual(fleeingFoes([flees("goblin")], live, "english"), [{ name: "Goblin 1", enemyIds: ["g1"], quote: "the goblin runs" }]);
+  assert.deepEqual(fleeingFoes([flees("orc")], live, "english"), []);
+  assert.deepEqual(fleeingFoes([flees("wolf"), flees("wolf")], live, "english").map((foe) => foe.enemyIds), [["w1"]]);
+  assert.deepEqual(fleeingFoes([flees("goblin")], { enemies: [...live.enemies, { id: "g3", name: "Goblin 3", hp: 7, maxHp: 7, status: "alive" }] }, "english")[0].enemyIds, ["g1", "g3"]);
+  assert.deepEqual(fleeingFoes([flees("goblin")], null, "english"), []);
+  assert.deepEqual(fleeingFoes([{ kind: "fight_end", quote: "It is over." }], live, "english"), []);
+});
+
+test("the unfled-foe correction quotes the going, names enemy_flees and its rules, and lets the foe stay", () => {
+  const one = unfledFoePrompt([{ name: "Wolf", enemyIds: ["w1"], quote: "The wolf bolts." }]);
+  assert.match(one, /takes Wolf out of the fight \("The wolf bolts\."\), but you never called enemy_flees, so it is still on the board, with its turn/);
+  assert.match(one, /a foe goes on its own turn, and a blow on the way out may stop it/);
+  assert.match(one, /For one that stays, or that the result keeps in the fight, call no tool for it/);
+  assert.match(unfledFoePrompt([{ name: "goblin", enemyIds: ["g1", "g3"], quote: "The goblins scatter." }]), /so they are still on the board, with their turns/);
 });
 
 test("a figure no tool rolled and the model was never shown is a blow landed in prose", () => {
