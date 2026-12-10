@@ -77,4 +77,49 @@ test("outside the stream, a thing with no time of its own takes the replacement,
   assert.equal(hideNames(payload, [], { since: began }), payload);
 });
 
+// A seat could count the creatures it is not shown, tell one from another and
+// know an earlier "someone unseen" once it steps out, by the id a roll kept
+// beside its words.
+test("a roll says a creature kept from the table by no id: not as who made it, not as whom its damage landed on", () => {
+  const bandit = { kind: "enemy", id: "e-hid", name: "Bandit" };
+  const goblin = { kind: "enemy", id: "e-seen", name: "Goblin" };
+  const mira = { kind: "sheet", id: "s-mira", name: "Mira" };
+  const hidden = { ids: new Set(["e-hid"]) };
+  const made = { roll: { id: "r1", attacker: bandit, targetEnemyId: null, parts: { die: { say: "own", who: bandit }, targets: [mira] } } };
+  assert.deepEqual(hideNames(made, ["Bandit"], hidden).roll, {
+    id: "r1",
+    attacker: { kind: "enemy", name: "Someone unseen" },
+    targetEnemyId: null,
+    // The roller its words name is the one in front of the card, and says so.
+    parts: { die: { say: "own", who: { kind: "unseen", front: true } }, targets: [mira] },
+  });
+  const struck = { roll: { id: "r2", attacker: mira, targetEnemyId: "e-hid", parts: { targets: [bandit] } }, pendingRoll: { id: "p1", targetEnemyId: "e-hid" } };
+  assert.deepEqual(hideNames(struck, ["Bandit"], hidden), { roll: { id: "r2", attacker: mira, targetEnemyId: null, parts: { targets: [{ kind: "unseen" }] } }, pendingRoll: { id: "p1", targetEnemyId: null } });
+  // A creature the table sees keeps its id in both, whoever else is hidden.
+  const seen = { roll: { id: "r3", attacker: goblin, targetEnemyId: "e-seen", parts: { die: { say: "own", who: goblin } } } };
+  assert.equal(hideNames(seen, ["Bandit"], hidden), seen);
+  // Another the roll names, hidden too, is no roller in front.
+  const other = { roll: { attacker: bandit, parts: { die: { say: "own", who: { kind: "enemy", id: "e-hid-2", name: "Bandit" } } } } };
+  assert.deepEqual(hideNames(other, ["Bandit"], { ids: new Set(["e-hid", "e-hid-2"]) }).roll.parts.die.who, { kind: "unseen" });
+  // A roll held inside another's record is read by its own roller.
+  const nested = { roll: { attacker: bandit, held: { attacker: mira, parts: { die: { say: "own", who: bandit } } } } };
+  assert.deepEqual(hideNames(nested, ["Bandit"], hidden).roll.held.parts.die.who, { kind: "unseen" });
+  assert.deepEqual(hideNames(nested, [], hidden).roll.held.parts.die.who, { kind: "unseen" });
+  // Whom a roll is against is never the one in front.
+  assert.deepEqual(hideNames({ roll: { attacker: bandit, parts: { targets: [bandit] } } }, ["Bandit"], hidden).roll.parts.targets, [{ kind: "unseen" }]);
+});
+
+test("a hidden creature that shares a seen one's name keeps the name and loses the id", () => {
+  const lurker = { kind: "enemy", id: "e-hid", name: "Goblin" };
+  const hidden = { ids: new Set(["e-hid"]) };
+  const made = { roll: { attacker: lurker, targetEnemyId: "e-hid", parts: { die: { say: "own", who: lurker }, targets: [lurker] } } };
+  assert.deepEqual(hideNames(made, [], hidden).roll, {
+    attacker: { kind: "enemy", name: "Goblin" },
+    targetEnemyId: null,
+    parts: { die: { say: "own", who: { kind: "unseen", front: true } }, targets: [{ kind: "unseen" }] },
+  });
+  const seen = { roll: { attacker: { kind: "enemy", id: "e-seen", name: "Goblin" }, targetEnemyId: "e-seen" } };
+  assert.equal(hideNames(seen, [], hidden), seen);
+});
+
 console.log(`hidden-names: ${passed} tests passed`);
