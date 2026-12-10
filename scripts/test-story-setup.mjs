@@ -101,6 +101,30 @@ await test("The setup pass is handed the imported arc to build on.", async () =>
   model.close();
 });
 
+// Issue 1319: a premise that started the party before a workshop got an
+// opening scene inside it from this pass, and the opening was told in there.
+await test("A premise the table wrote holds the opening scene to where it starts the party; with none, the pass is free to place it.", async () => {
+  const { runStorySetup } = await import("../src/lib/dm/setup.ts");
+  for (const description of ["Die Gruppe beginnt vor der Werkstatt im alten Leuchthaus bei Hüter Malko.", ""]) {
+    const table = await openWorld({ status: "lobby", campaign: { description } });
+    const model = await fakeModel();
+    model.pointAt(table);
+    model.script([reply({ text: '{"premise":"A lighthouse has gone dark.","openingScene":"Before the workshop door.","secretOutline":"1. The lens is cracked."}' })]);
+    await runStorySetup(table.campaignId);
+    const [system, user] = model.requests[0].messages;
+    if (description) {
+      assert.match(system.content, /premise notes say where the party begins, openingScene puts them at exactly that spot/);
+      assert.match(user.content, /Table's own premise notes: Die Gruppe beginnt vor der Werkstatt/);
+      assert.equal(campaigns.getCampaignById(table.campaignId).description, description, "the table's premise was replaced");
+    } else {
+      assert.doesNotMatch(system.content, /premise notes say where the party begins/, "a rule about a premise nobody wrote");
+    }
+    assert.equal(campaigns.getCampaignById(table.campaignId).scene, "Before the workshop door.");
+    model.close();
+    table.close();
+  }
+});
+
 await test("Turning the setting off from the warning saves it, and the start runs no setup pass.", async () => {
   const fresh = await openWorld({ status: "lobby" });
   runContentImport({ sourceId: workshop.id, campaignId: fresh.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
