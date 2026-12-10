@@ -276,6 +276,25 @@ export function handOffsBesideRolls(calls: ReadonlyArray<Pick<ItemCall, "name" |
   return held;
 }
 
+// The answer a coin move gets when the same reply buys or sells for that
+// character with purchase, by its place in the reply (issue 1317). A purchase
+// moves the coin itself: the move beside it charged twice when the purchase
+// went through, and alone when it was refused, which is how a peddler's wares
+// came out as a lone "Take 5 gp" offer with nothing in it.
+export function coinBesidePurchases(calls: ReadonlyArray<Pick<ItemCall, "name" | "args">>): Map<number, ToolError> {
+  const held = new Map<number, ToolError>();
+  const traders = new Set(calls.filter((call) => call.name === "purchase").map((call) => textKey(String(call.args.characterId ?? ""))));
+  calls.forEach((call, at) => {
+    if (call.name === "modify_gold" && traders.has(textKey(String(call.args.characterId ?? "")))) {
+      held.set(at, {
+        error: "Nothing changed: the purchase in this same reply moves this character's coin itself, so modify_gold beside it would pay twice, or alone if the purchase is refused. If the purchase was refused, send it again as its answer says; never pay with modify_gold.",
+        refused: "rules",
+      });
+    }
+  });
+  return held;
+}
+
 export type EngineItemCall = { name: "remove_item" | "use_item" | "handle_item" | "modify_gold"; args: Record<string, unknown> };
 
 // Whether a player's words name the carried line: every word of its name
@@ -381,6 +400,27 @@ export function engineItemCall(
   return { name: "remove_item", args: { characterId: claim.character, item: claim.item, ...qty, reason: "Given away in the story" } };
 }
 
+// The halves of a trade the story told and no call recorded: coin a
+// character paid beside goods they gained is a buy, goods they handed over
+// beside coin they gained a sale. Settled one half at a time, a stall's buy
+// took the coin with no goods (issue 1317: "Take 5 gp" alone, under inventory
+// approvals the only offer the player saw) and a sale took the goods with
+// no coin. Both halves stay the narrator's, which purchase settles in one call.
+export function tradeHalves(claims: readonly ItemClaim[]): Set<ItemClaim> {
+  const halves = new Set<ItemClaim>();
+  for (const character of new Set(claims.map((claim) => claim.character))) {
+    const own = claims.filter((claim) => claim.character === character);
+    const coin = (gains: boolean) => own.filter((claim) => claim.copper !== undefined && (claim.change === "gains") === gains);
+    const goods = (way: "gains" | "gives") => own.filter((claim) => claim.copper === undefined && claim.change === way);
+    for (const [paid, got] of [[coin(false), goods("gains")], [goods("gives"), coin(true)]]) {
+      if (paid.length && got.length) {
+        [...paid, ...got].forEach((claim) => halves.add(claim));
+      }
+    }
+  }
+  return halves;
+}
+
 const VERB: Record<ItemClaim["change"], string> = { gains: "gains", gives: "hands over", uses: "uses up", loses: "loses" };
 
 function claimLine(claim: ItemClaim): string {
@@ -399,7 +439,7 @@ ${open
   .slice(0, 6)
   .map((claim) => `- ${claimLine(claim)}`)
   .join("\n")}
-Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy; modify_gold when only coins move. If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
+Make each one real with its tool now, then narrate the moment again from the results: grant_item for a thing gained (a gift, loot, something picked up and kept); remove_item for a thing given to someone outside the party, taken or destroyed; handle_item with action hand for a thing passed to a party member; use_item for something eaten, drunk or used up; purchase for a sale or a buy, the goods and the coin in one call (never grant_item or remove_item beside modify_gold); modify_gold when only coins move. If nothing changed hands (it was only offered, shown or asked for), call no tool and give the same narration again.`;
 }
 
 // The notes a turn leaves the GM for what is still open when it ends, as
@@ -419,7 +459,10 @@ const TOOL: Record<ItemClaim["change"], string> = {
 };
 
 export function itemNote(claims: readonly ItemClaim[]): string {
-  const tools = [...new Set(claims.map((claim) => (claim.copper !== undefined ? "modify_gold" : TOOL[claim.change])))];
+  // A trade's halves are one purchase: told as modify_gold and grant_item,
+  // the next turn made them two offers again (issue 1317).
+  const trade = tradeHalves(claims);
+  const tools = [...new Set(claims.map((claim) => (trade.has(claim) ? "purchase (the goods and the coin in one call)" : claim.copper !== undefined ? "modify_gold" : TOOL[claim.change])))];
   return `Your last narration had ${claims.map(claimLine).join("; ")}, and no tool recorded it, so the sheet has not changed. If it happened, make it real now with ${tools.join(", ")}; if it did not (the thing was only offered or shown), leave it.`;
 }
 

@@ -360,5 +360,7 @@ export function renderShopsForPrompt(shops: Array<Shop & { keeperName: string }>
     });
     return `- ${shop.name}${shop.keeperName ? ` (kept by ${shop.keeperName})` : ""}, ${shop.kind}${shop.buys ? ", buys at half" : ", does not buy"}: ${shelf || "bare shelves"}${haggled.length ? `. Haggled: ${haggled.join("; ")}` : ""}`;
   });
-  return `SHOPS HERE (prices are the server's; purchase moves the coin and the goods at this shelf's prices; a haggle moves them only for the characters it names):\n${lines.join("\n")}`;
+  // A seller who is none of these is still a purchase (issue 1317): a live
+  // narrator told a peddler's sale was impossible, she "isn't a shop".
+  return `SHOPS HERE (prices are the server's; purchase moves the coin and the goods at this shelf's prices; a haggle moves them only for the characters it names; a seller not listed here is a purchase with no shop named):\n${lines.join("\n")}`;
 }

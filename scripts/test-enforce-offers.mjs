@@ -235,6 +235,64 @@ await test("an offer stored under an argument's older name is applied and compar
   assert.equal(proposals.getItemProposal(row.id).outcome, "Nysa now carries Brass compass.");
 });
 
+// Issue 1317: goods no list has (a stall's wares) were sent to grant_item and
+// modify_gold, two offers; the player saw "Take 5 gp" alone and no goods. A
+// purchase carries their tags and price, so the coin and the goods are one
+// offer, answered once.
+await test("goods no list has, bought at an agreed price, are one offer that moves the coin and the goods together", async () => {
+  world.patch(nysa.id, { gold: 10, copper: 0, equipment: [{ name: "Dart", qty: 10 }] });
+  const before = pending().length;
+  const made = offer("purchase", { action: "buy", item: "Silverleaf wrap", qty: 2, price: 2.5, tags: [], reason: "Bea's stall" });
+  assert.equal(made.ok, true, made.error);
+  assert.equal(pending().length, before + 1, "one offer, not a coin offer beside a goods offer");
+  const row = lastPending();
+  assert.equal(row.summary, "Nysa buys Silverleaf wrap x2 for 5 gold");
+  assert.equal(sheet().gold, 10, "nothing moves until it is answered");
+  assert.equal(held("Silverleaf wrap"), 0);
+  const done = await answer(nysaUser, row.id, "approve");
+  assert.equal(done.status, 200, done.body.error);
+  assert.equal(sheet().gold, 5, "the agreed price is paid");
+  assert.equal(held("Silverleaf wrap"), 2, "and the goods land with it");
+  assert.match(settledLine(), /Nysa accepted the offer: Nysa buys Silverleaf wrap x2 for 5 gold\. Nysa's purse now holds 5 gp; Nysa carries Silverleaf wrap x2\./);
+  // Unpriced, it is sent back as a purchase, never split into a coin offer.
+  const unpriced = offer("purchase", { action: "buy", item: "Moonleaf wrap", tags: [] });
+  assert.equal(unpriced.retry, true);
+  assert.match(unpriced.error, /send this purchase again with price/);
+  assert.match(unpriced.error, /never move the coin apart with modify_gold/);
+  // A spell scroll is bought the same way, at its list price, its spell on
+  // the line it lands as.
+  world.patch(nysa.id, { gold: 60 });
+  const scroll = offer("purchase", { action: "buy", item: "Scroll of Shield", price: 1, tags: ["consumable", "scroll"], spell: "Shield" });
+  assert.equal(scroll.ok, true, scroll.error);
+  const bought = await answer(nysaUser, lastPending().id, "approve");
+  assert.equal(bought.status, 200, bought.body.error);
+  assert.equal(sheet().gold, 10, "a 1st-level scroll's list price, not the price sent");
+  assert.equal(sheet().equipment.find((item) => item.name === "Scroll of Shield")?.spell, "Shield");
+});
+
+await test("an offer its tool would refuse is never made, so the player is never shown one that cannot be accepted (issue 1317)", async () => {
+  // The live run's scroll: grant_item with worth 0, staged, then refused on
+  // approval as "Invalid arguments (worth: Too small)".
+  const before = pending().length;
+  const made = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 0, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(made.ok, undefined);
+  assert.equal(made.retry, true);
+  assert.match(made.error, /^Invalid arguments\. No offer was made\. \(worth: /);
+  assert.equal(pending().length, before, "no offer staged");
+  // With a worth, the srdName no list holds is what applying would refuse:
+  // it is refused now, not when the player accepts.
+  const unlisted = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 50, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(unlisted.retry, true);
+  assert.match(unlisted.error, /no SRD or pack item is called "Scroll of Shield"/);
+  assert.equal(pending().length, before, "no offer staged");
+  // As the answer says: no srdName, what it is in tags. That offer applies when accepted.
+  const fixed = offer("grant_item", { item: "Shield Scroll", qty: 1, tags: ["scroll"], worth: 50, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(fixed.ok, true, fixed.error);
+  const accepted = await answer(nysaUser, lastPending().id, "approve");
+  assert.equal(accepted.status, 200, accepted.body.error);
+  assert.equal(sheet().equipment.find((item) => item.name === "Shield Scroll")?.spell, "Shield");
+});
+
 await test("with item offers off, a grant applies at once and nothing here runs", async () => {
   const other = await openWorld({ gameSettings: { inventoryApprovals: false } });
   const hero = other.addHero({ class: "fighter", level: 1 });

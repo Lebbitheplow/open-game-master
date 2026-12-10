@@ -285,13 +285,16 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   const spell = typeof args.spell === "string" ? args.spell : undefined;
   const tags = sentItemTags({ name: itemName, srdName }, Array.isArray(args.tags) ? listedItemTags(args.tags) : undefined, spell) ?? carried?.tags;
   const item = { name: itemName, ...(srdName ? { srdName } : {}), ...(tags ? { tags } : {}) };
-  // purchase takes no tags or spell, and handle_item no spell: what they
-  // cannot say, grant_item does (and modify_gold pays for it).
-  const grants = name === "grant_item" || name === "reveal_item";
-  const viaGrant = name === "purchase" ? "grant_item and paid for with modify_gold" : "grant_item";
+  // handle_item takes no spell: a scroll it cannot say, grant_item does. A
+  // purchase says all of it, so goods no list has are bought in one call:
+  // sent to grant_item and modify_gold, a stall's wares became two offers,
+  // and the coin was taken with no goods (issue 1317).
+  const grants = name !== "handle_item";
   if (!tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName)) {
-    const loot = name === "purchase" ? `; loot no list has is granted with ${viaGrant}, tags naming what it is` : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
-    const scroll = grants ? "; a spell scroll names its spell in spell" : `; a spell scroll is granted with ${viaGrant}, its spell in spell`;
+    const loot = name === "purchase"
+      ? ", or, for goods no list has, tags naming what it is (tags [] when none fits) and price, the gold each agreed, in this same purchase"
+      : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
+    const scroll = grants ? "; a spell scroll names its spell in spell" : "; a spell scroll is granted with grant_item, its spell in spell";
     return {
       result: {
         error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name${loot}${scroll}. No item the game knows has that name. Nothing changed yet.`,
@@ -315,7 +318,7 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   // A workshop scroll that names the spell it holds ("The spell it holds")
   // carries it onto the sheet.
   if (hasItemTag(item, "scroll") && !spell?.trim() && !heldSpell(entry())) {
-    const how = grants ? "send it again with" : `grant it with ${viaGrant}, naming`;
+    const how = grants ? "send it again with" : "grant it with grant_item, naming";
     return {
       result: {
         error: `${name}: ${how} the spell "${itemName}" holds in spell, as the spell lists name it; a scroll the party cannot read yet is granted unidentified. Nothing changed yet.`,

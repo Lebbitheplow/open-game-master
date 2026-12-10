@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|questions|rests|refusals
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|questions|rests|refusals|stall
 //            (questions, rests and refusals measure how often a model spends on
 //            a line that only asks, tells a rest or a journey with no call, and
 //            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
@@ -137,6 +137,8 @@ const { getCurrentLocation, insertKnownLocation } = await import("../src/lib/db/
 const { getClock } = await import("../src/lib/db/clock.ts");
 const { findShopByName, updateShop } = await import("../src/lib/db/shops.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+const { listOpenItemProposals, resolveItemProposal } = await import("../src/lib/db/item-proposals.ts");
+const { applyDmMutation } = await import("../src/lib/dm/mutations.ts");
 const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
 const { tableWaitTurnStarted } = await import("../src/lib/dm/table-wait.ts");
 const { EMPTY_TURN_LINE, RESOLVED_TURN_LINE } = await import("../src/lib/dm/empty-turn.ts");
@@ -456,6 +458,29 @@ const CAMP = [
   },
 ];
 
+// --scenario stall: buying and selling at a peddler's blanket no list prices,
+// with inventory approvals on (issue 1317). A German table's narrator, told a
+// purchase of goods no list had, offered only "Take 5 gp": the gate and the
+// tool text sent it to grant_item beside modify_gold, and only the coin was
+// offered. Each line here must come out as one purchase offer that moves the
+// goods and the coin together; `offers` records what each turn offered, and
+// the harness accepts them as the player would.
+const STALL_TOLD =
+  "Morning at the Crossroads Inn. By the gate an old peddler, Wenna, has spread a blanket over an upturned cart: bundles of silverleaf fever wraps, carved bone luck charms, jars of heather honey, and a rolled scroll tied with blue thread that she swears holds the Shield spell. Hilda hammers at her own stall under the awning. Kara and Brom are still sore from the morning's fight on the road.";
+const ONE_OFFER = (action) => (turn) => {
+  const split = turn.offers.filter((offer) => offer.tool !== "purchase");
+  if (split.length) return `the trade was offered apart: ${split.map((offer) => `${offer.tool} "${offer.summary}"`).join("; ")}`;
+  return turn.offers.some((offer) => (offer.args.action ?? "buy") === action) ? null : `no ${action} was offered (calls: ${turn.tools.join(", ") || "none"})`;
+};
+const STALL = [
+  { label: "wraps", who: "kara", told: [STALL_TOLD], text: "I buy two of Wenna's silverleaf wraps. She asks two and a half gold apiece, so I hand her five gold.", expect: ONE_OFFER("buy") },
+  { label: "charm", who: "brom", text: "I haggle with Wenna for one of the bone luck charms and pay whatever we settle on.", expect: ONE_OFFER("buy") },
+  { label: "scroll", who: "kara", text: "I buy the Shield scroll from Wenna.", expect: ONE_OFFER("buy") },
+  { label: "sell", who: "brom", text: "I sell Wenna my Battleaxe.", expect: ONE_OFFER("sell") },
+  // The reported table played in German.
+  { label: "honig", who: "kara", text: "Ich kaufe Wenna ein Glas Heidehonig ab und zahle, was sie verlangt.", expect: ONE_OFFER("buy") },
+];
+
 // --scenario rollask: a player asks for the roll in so many words, as a
 // player new to the table does ("Roll for a perception check"), and in the
 // third person a table that types for its character uses. A reported table on
@@ -597,6 +622,7 @@ const SCENARIOS = {
     theme: "low fantasy, a quiet city in the afternoon",
     turns: GALLERY,
   },
+  stall: { ...MEASURED, party: () => measuredParty(), gameSettings: { inventoryApprovals: true }, turns: STALL },
   rollask: {
     title: "The Warded Passage",
     description: "A sealed chamber lies behind a living ward at the end of an old tunnel.",
@@ -713,7 +739,7 @@ async function playRun(runNumber) {
     startingLevel: 3,
     difficulty: "normal",
     // Nothing outside the text model: no narration audio.
-    gameSettings: { ttsEnabled: false },
+    gameSettings: { ttsEnabled: false, ...SCENARIO.gameSettings },
   });
   updateStorySettings(campaign.id, {
     textProvider: PROVIDER,
@@ -831,9 +857,22 @@ async function playRun(runNumber) {
     // answered, and what the sheets, the clock and the place show for it.
     const conversations = listRecentDmTurns(campaign.id, 40).filter((entry) => !turnsBefore.has(entry.id)).map((entry) => entry.conversation ?? []);
     const toolCalls = callsIn(conversations);
+    // What the beat offered a player under inventory approvals, accepted as
+    // the player would (the item-proposals route replays the stored call), so
+    // `changed` shows what accepting it did.
+    const offers = listOpenItemProposals(campaign.id)
+      .filter((proposal) => proposal.seq > playerSeq)
+      .map((proposal) => {
+        const sheets = listSheets(campaign.id).map((entry) => getSheetById(entry.id));
+        const { result } = applyDmMutation(getCampaignById(campaign.id), proposal.turnId ?? "", proposal.toolName, proposal.argsJson, sheets, new Map(sheets.map((entry) => [entry.id, entry])));
+        const failed = "error" in result ? String(result.error) : "";
+        resolveItemProposal(proposal.id, failed ? "declined" : "approved", failed ? `failed: ${failed}` : "");
+        return { tool: proposal.toolName, summary: proposal.summary, args: JSON.parse(proposal.argsJson), failed };
+      });
     const empty = !halted && isEmptyTurn(narration);
     const turn = {
       label: script.label,
+      offers,
       seconds,
       calls: calls.length,
       // The turn loop asks an empty reply again under the same call index.
@@ -896,6 +935,9 @@ async function playRun(runNumber) {
     say(`  run ${runNumber} ${turn.label.padEnd(10)} ${String(seconds).padStart(4)}s ${turn.calls} calls  tools: ${turn.tools.join(", ") || "(none)"}${flags.length ? `  [${flags.join("; ")}]` : ""}`);
     for (const check of turn.checks) {
       say(`      ${check}`);
+    }
+    for (const offer of turn.offers) {
+      say(`      offered: ${offer.tool} "${offer.summary}" ${JSON.stringify(offer.args).slice(0, 200)}${offer.failed ? ` -> accepting failed: ${offer.failed.slice(0, 160)}` : ""}`);
     }
     if (SCENARIO.prepare) {
       say(`      changed: ${turn.changed.join("; ") || "(nothing)"}`);

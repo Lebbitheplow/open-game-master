@@ -263,11 +263,19 @@ await test("finding 11: purchase is gated as grant_item is, and the bought line 
   assert.equal(carried("Lanterna schermabile").srdName, "Lantern, Hooded");
 });
 
-await test("purchase carries srdName, described in its own field, which the compact profile keeps with the field. Loot no list has, and a spell scroll, are granted with grant_item and paid for with modify_gold, at every table.", async () => {
+// Issue 1317: loot no list has, and a spell scroll, were sent to grant_item
+// and paid for with modify_gold, two offers a player could answer apart: a
+// stall's wares came out as "Take 5 gp" alone. purchase now carries what they
+// are, so the coin and the goods move in one call.
+await test("purchase carries srdName, described in its own field, which the compact profile keeps with the field. Goods no list has, and a spell scroll, are bought in the same purchase with their tags and spell, at every table.", async () => {
   const purchase = resourceTools.find((entry) => entry.function.name === "purchase");
-  assert.match(purchase.function.parameters.properties.items.items.properties.srdName.description, /the SRD or pack item's English name \('Longsword'\) when item is in other words\. Sent with the first call/i);
+  const fields = purchase.function.parameters.properties.items.items.properties;
+  assert.match(fields.srdName.description, /the SRD or pack item's English name \('Longsword'\) when item is in other words\. Sent with the first call/i);
+  assert.ok(fields.tags && fields.spell, "what goods no list has are, and a scroll's spell");
+  assert.match(purchase.function.description, /Goods no list has, a scroll too, are bought here with price and tags: coin and goods move together\./);
   const compact = compactTool(purchase);
-  assert.deepEqual(Object.keys(compact.function.parameters.properties.items.items.properties), Object.keys(purchase.function.parameters.properties.items.items.properties));
+  // A 16K window has no room for tags and spell; the gate names them when they are needed.
+  assert.deepEqual(Object.keys(compact.function.parameters.properties.items.items.properties), Object.keys(fields).filter((key) => key !== "tags" && key !== "spell"));
   assert.match(compact.function.parameters.properties.items.items.properties.srdName.description, /English name \('Longsword'\)/, "the compact field keeps what it is");
   // At a shop or not since buy_item and sell_item folded into it (issue #471).
   assert.equal(compact.function.description, "Resolve a character buying or selling items in one audited step.");
@@ -275,15 +283,24 @@ await test("purchase carries srdName, described in its own field, which the comp
   for (const item of ["Portafortuna", "Porte-bonheur", "Amuleto de la suerte", "Glücksbringer", "Lucky charm"]) {
     const asked = await ai("purchase", { characterId: hero.id, item, price: 1, action: "buy", reason: "the market" }, hero);
     assert.equal(asked.retry, true, `${item}: bought without asking`);
-    assert.match(asked.error, /loot no list has is granted with grant_item and paid for with modify_gold/);
+    assert.match(asked.error, /for goods no list has, tags naming what it is \(tags \[\] when none fits\) and price, the gold each agreed, in this same purchase/);
+    assert.doesNotMatch(asked.error, /modify_gold/);
     assert.equal(carried(item), undefined);
   }
+  // Sent again with what it is, it is bought, coin and goods together.
+  const charm = await ai("purchase", { characterId: hero.id, item: "Glücksbringer", tags: [], price: 1, action: "buy", reason: "the market" }, hero);
+  assert.equal(charm.ok, true, charm.error);
+  assert.equal(carried("Glücksbringer")?.qty, 1);
   for (const item of ["Pergamena", "Parchemin", "Pergamino", "Schriftrolle", "Scroll"]) {
     const asked = await ai("purchase", { characterId: hero.id, item, srdName: "Spell Scroll", price: 50, action: "buy", reason: "the market" }, hero);
     assert.equal(asked.retry, true, `${item}: a scroll bought with no spell`);
-    assert.match(asked.error, /grant it with grant_item and paid for with modify_gold, naming the spell/);
+    assert.match(asked.error, /send it again with the spell .* holds in spell/);
+    assert.doesNotMatch(asked.error, /modify_gold/);
     assert.equal(carried(item), undefined);
   }
+  const scroll = await ai("purchase", { characterId: hero.id, item: "Schriftrolle", srdName: "Spell Scroll", spell: "Shield", price: 50, action: "buy", reason: "the market" }, hero);
+  assert.equal(scroll.ok, true, scroll.error);
+  assert.equal(carried("Schriftrolle")?.spell, "Shield", "the scroll holds the spell it was bought with");
 });
 
 await test("Every item ODM's own class, pack and genre kits write is the row it names: the druid's Wooden Shield is a Shield.", async () => {
