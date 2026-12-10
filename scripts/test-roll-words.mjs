@@ -1763,7 +1763,8 @@ const ASKED_SITES = [
   ["initiative.ts, a creature rolling again", `${"Goblin"}: initiative`, initiativeParts(GOBLIN_SAVES), "initiative"],
   ["encounter-spawn.ts, a creature alone", `${"Goblin 1"}: initiative`, initiativeParts(nameTarget("enemy", "Goblin 1")), "initiative"],
   ["encounter-spawn.ts, a group that rolls as one", `${"Goblin"} (${3}): initiative`, initiativeParts(nameTarget("enemy", "Goblin"), 3), "initiative"],
-  ["summon-store.ts, summoned creatures", `${"Wolf"}: initiative`, initiativeParts(nameTarget("sheet", "Wolf")), "initiative"],
+  ["summon-store.ts, a summoned creature alone", `${"Polar Bear"}: initiative`, initiativeParts(sheetTarget({ id: "bear", name: "Polar Bear" })), "initiative"],
+  ["summon-store.ts, summoned creatures that roll as one", `${"Wolf"} (${8}): initiative`, initiativeParts(nameTarget("sheet", "Wolf"), 8), "initiative"],
   ["check-tools.ts, a group check by a skill", `${"Aria"}: group ${"stealth" ?? undefined} check`, toolCheck({ skill: "stealth" }, checkSaid("group")), "skill_check"],
   ["check-tools.ts, a group check by a bare ability", `${"Aria"}: group ${undefined ?? "str"} check`, toolCheck({ ability: "str" }, checkSaid("group")), "ability_check"],
   ["social-tools.ts, swaying someone of the story", `${"Aria"}: ${"persuasion"} on ${"Mira"}`, toolCheck({ skill: "persuasion" }, checkSaid("sway", { of: NPC_MIRA })), "skill_check"],
@@ -1789,7 +1790,7 @@ const ASKED_SITES = [
 const KIND_LABELS = { skill_check: "Skill check", ability_check: "Ability check", saving_throw: "Saving throw", initiative: "Initiative" };
 
 test("each roll asked for by name stores the sentence its site wrote by hand before, word for word", () => {
-  assert.equal(ASKED_SITES.length, 33);
+  assert.equal(ASKED_SITES.length, 34);
   for (const [site, before, parts, kind] of ASKED_SITES) {
     assert.equal(rollSentence({ parts }), before, site);
     assert.equal(rollSentence({ parts: atDoor(parts, true) }), `${before} ${PHYSICAL}`, `${site}, on the player's own dice`);

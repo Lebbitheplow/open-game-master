@@ -699,8 +699,28 @@ await test("creatures summoned as a group into a fight whose order is set roll o
   const form = { name: "Wolf" };
   const created = world.sheets().filter((sheet) => sheet.summon);
   assert.equal(created.length, 8);
-  holds(cast.made[0], { ...foeInitiative(byName("sheet", "Wolf")), before: `${form.name}: initiative`, sheet: created[0], turn: cast.out.turnId, french: "Wolf : initiative", spanish: "Wolf: iniciativa" });
-  assert.equal(rollCardLabel(fr, cast.made[0], created[0].name), "Wolf 1 · Initiative (Wolf : initiative)");
+  holds(cast.made[0], { ...foeInitiative(byName("sheet", "Wolf"), 8), before: `${form.name} (8): initiative`, sheet: created[0], turn: cast.out.turnId, french: "Wolf (8) : initiative", spanish: "Wolf (8): iniciativa" });
+  // Filed under the first of them, whose card names the pack after it.
+  assert.equal(created[0].name, "Wolf 1");
+  assert.equal(rollCardLabel(fr, cast.made[0], created[0].name), "Wolf 1 · Initiative (Wolf (8) : initiative)");
+});
+
+await test("a creature summoned alone into a fight whose order is set rolls initiative under its own name, by its id, on its own sheet: its card names it once", async () => {
+  const druid = { name: "Dara", class: "druid", level: 5, maxHp: 300, abilities: { wis: 18 }, proficiencies: TRAINED, spellcasting: { ability: "wis", slots: slotsOf(FULL_CASTER_SLOTS[4]), known: [], prepared: ["Conjure Animals"], cantrips: [] } };
+  const { world, kit, heroes: [dara], foes: { Goblin: goblin } } = await table([druid], [{ name: "Goblin" }]);
+  kit.place(dara.id, 5, 5);
+  kit.place(goblin.id, 15, 5);
+  // The one beast's d20.
+  const cast = await rolled(world, [9], () => world.invoke("cast_buff", { characterId: dara.id, spell: "Conjure Animals", level: 3, variant: "polar bear" }));
+  assert.deepEqual(kinds(cast.made), ["initiative"]);
+  const created = world.sheets().filter((sheet) => sheet.summon);
+  assert.equal(created.length, 1);
+  const [beast] = created;
+  assert.equal(beast.name, "Polar Bear");
+  holds(cast.made[0], { ...foeInitiative(asSheet(beast)), before: `${beast.name}: initiative`, sheet: beast, turn: cast.out.turnId, french: `${beast.name} : initiative`, spanish: `${beast.name}: iniciativa` });
+  const en = Object.assign((key, vars) => translate("en", key, vars), { locale: "en" });
+  assert.equal(rollCardLabel(en, cast.made[0], beast.name), "Polar Bear · Initiative (initiative)");
+  assert.equal(rollCardLabel(fr, cast.made[0], beast.name), "Polar Bear · Initiative (initiative)");
 });
 
 await test("the order reset: every creature rolls again on the GM's dice under its own name, by its id; a character's initiative a GM then asks for by name is the resolver's own word, and the ones the fight rolls for itself are the same, on no turn", async () => {
