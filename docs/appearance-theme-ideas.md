@@ -75,7 +75,7 @@ silently treating its status as verified.
 | --- | --- | --- | --- | --- |
 | `arcane` | Arcane | Indigo stone, celestial brass, amethyst | Every genre no other theme claims | PR 962, draft |
 | `woodland` | Ancient Woodland | Carved oak, living ivy, silver leaf | None; selected explicitly | PR 962, draft |
-| `gothic` | Gothic | Cathedral stone, silver tracery, garnet glass | Dark fantasy, horror | PR 962, draft |
+| `gothic` | Gothic | Cathedral stone, silver tracery, garnet glass | Dark fantasy (horror too until 2026-12-10) | PR 962, draft |
 
 All three have painted textures, borders, corners and fallback scenery. Their
 artwork reaches the lobby, active session and enlarged battle-map dialog, in
@@ -132,7 +132,7 @@ identities. Proposed claims are not active defaults.
 | `skyfarer` | Skyfarer | Canvas envelopes, rope rigging, teak decks, brass instruments, open sky | None; suits steampunk and high fantasy | **idea** | Proposed 2026-11-16 (Albert and Fable) for airships and sky islands. Shares sky blue with Radiant Heights; rigging and canvas against marble and halos keep them apart. The display name is a placeholder. |
 | `noir` | Noir | Black lacquer between nickel beads, light through the blinds, and one red rose in the scenery. By night the office by streetlamp on black blotter; by day the same office on an overcast morning, on white bond paper | None; suits mystery and cyberpunk | **built** | Proposed 2026-11-16 (Albert and Fable). Nearly colourless, so selected, warning and disabled states were planned before any ornament. First built with deco corner blocks and a red crest; both were removed (Albert, 2026-11-24): the rail meets in a plain mitre and the rose is the theme's only red. One corner of the painted frame is mirrored into all four, so the light matches. |
 | `atomic` | Atomic Age | The cheerful 1950s future after it ended. By day pastel enamel steel, rounded chrome, cream and mint panels, faded poster colour; by night the shelter underneath: steel bulkheads, bakelite dials, green screen glow | None; suits post-apocalyptic | **idea** | Proposed 2026-11-22 (Albert and Fable) as the second post-apocalyptic theme, held for the batch after Wasteland. Wasteland carries the desert road war by day and by night; this carries the shelter. Mid-century atomic-age design is a general style, but use nothing owned by a published game: no mascot figures, wrist computers, branded drinks, numbered shelter doors, or a blue and yellow suit pairing. Painted dials and switches must not look like controls. The display name is a placeholder. |
-| `manor` | Haunted Manor | The house nobody lives in: peeling floral wallpaper, dust sheets over furniture, cobwebbed banisters, tarnished candlesticks, tall windows. By day grey light through dirty glass on faded paper; by night cold moonlight and one candle | None; suits horror | **built** | Built 2026-12-08 (pull request 1312): the rail is dark house timber with bloodshot eyes in it and a face screaming through nailed black cloth at each corner, on dark rose wallpaper by night and faded cream by day. Proposed 2026-11-23 (Albert) as a haunted house for horror; the look in this row was the first sketch (Fable). Its horror neighbours are Gothic (cathedral stone), Unquiet Depths (drowned stone) and Ossuary (bone and cloth): this one is domestic, a home gone wrong, wood, paper and cloth with no stone or bone. Gaslight is also a period room but suits mystery, a different genre. Use no named house, family or ghost from a published story, film or game. Wear and cobwebs stay on the frame, off reading surfaces. The display name is a placeholder. |
+| `manor` | Haunted Manor | The house nobody lives in: peeling floral wallpaper, dust sheets over furniture, cobwebbed banisters, tarnished candlesticks, tall windows. By day grey light through dirty glass on faded paper; by night cold moonlight and one candle | Horror, since 2026-12-10 | **built** | Built 2026-12-08 (pull request 1312): the rail is dark house timber with bloodshot eyes in it and a face screaming through nailed black cloth at each corner, on dark rose wallpaper by night and faded cream by day. Proposed 2026-11-23 (Albert) as a haunted house for horror; the look in this row was the first sketch (Fable). Its horror neighbours are Gothic (cathedral stone), Unquiet Depths (drowned stone) and Ossuary (bone and cloth): this one is domestic, a home gone wrong, wood, paper and cloth with no stone or bone. Gaslight is also a period room but suits mystery, a different genre. Use no named house, family or ghost from a published story, film or game. Wear and cobwebs stay on the frame, off reading surfaces. The display name is a placeholder. |
 
 A genre may have more than one theme. A look earns a place when it reads as
 different from every other theme, or when it fits a genre better than anything
@@ -155,8 +155,10 @@ that compete with warnings.
 Second themes noted for later, once the first for their genre exists: a
 corporate tower for cyberpunk (white panels, chrome, one cold accent) and an
 overgrown ruin for post-apocalyptic (cracked concrete, moss, faded road signs).
-Horror shares Gothic with dark fantasy today. Unquiet Depths, Ossuary and
-Haunted Manor are built for it.
+Horror shared Gothic with dark fantasy until 2026-12-10, when it was the
+closest look the catalog had. Haunted Manor is horror's default now (Albert,
+2026-12-10), Unquiet Depths and Ossuary also suit it, and Gothic keeps dark
+fantasy and no longer suits horror.
 
 **Science fiction** was also mentioned as a later direction in the original
 discussion, but has no named theme or visual brief yet. Define that brief before
@@ -186,7 +188,7 @@ suit the genre and it would leave out at least three.
 | --- | --- |
 | High fantasy | Arcane, Ancient Woodland, High Kingdoms, Hearth & Haven, Deep Forge, Sunken Tide, Frostbound, Sunscorched, Radiant Heights, Twilight Court, Inferno, Skyfarer |
 | Dark fantasy | Gothic, Ossuary, Inferno, Deep Forge, Arcane |
-| Horror | Ossuary, Haunted Manor, Unquiet Depths, Gothic |
+| Horror | Haunted Manor (default), Ossuary, Unquiet Depths |
 | Mystery | Gaslight, Unquiet Depths, Noir |
 | Steampunk | Brassworks, Galvanic, Skyfarer |
 | Cyberpunk | Neon District, Noir |
