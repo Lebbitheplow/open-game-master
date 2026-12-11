@@ -1,6 +1,7 @@
-// Issue 1262: the music can stay on its song instead of moving to the cue's
-// next take, and a file's own loop points (LOOPSTART / LOOPLENGTH tags, a
-// WAV's smpl chunk) are read and looped at, so the intro plays once.
+// Issue 1262: the music can stay on its song, and the room on its sound,
+// instead of moving to the cue's next take, and a file's own loop points
+// (LOOPSTART / LOOPLENGTH tags, a WAV's smpl chunk) are read and looped at,
+// so the intro plays once.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -293,6 +294,27 @@ await test("with repeat on, the song comes back instead of the cue's next take",
   nearEnd(made[4]);
   advance(50);
   assert.equal(made[5].src, firstUrl, "without repeat the next take plays");
+  player.dispose();
+});
+
+await test("the room repeats its sound on its own, and the music still moves on", async () => {
+  const { player, made, advance } = makePlayer();
+  player.setTracks({ ...TAKES, tavern: ["/ambience/tavern.ogg", "/ambience/tavern-2.ogg"] });
+  player.setRepeat("bed", true);
+  player.setScene("tavern", "battle");
+  await flush();
+  advance(CROSSFADE_MS);
+  const bed = made.find((audio) => audio.src.includes("tavern"));
+  const song = made.find((audio) => audio.src.includes("battle"));
+  const bedUrl = bed.src;
+  const songUrl = song.src;
+  nearEnd(bed);
+  nearEnd(song);
+  advance(50);
+  const laps = made.slice(2);
+  assert.equal(laps.length, 2, "both layers started their next lap");
+  assert.equal(laps.find((audio) => audio.src.includes("tavern")).src, bedUrl, "the room came back to its own take");
+  assert.notEqual(laps.find((audio) => audio.src.includes("battle")).src, songUrl, "the music moved to its next take");
   player.dispose();
 });
 

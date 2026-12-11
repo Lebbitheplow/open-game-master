@@ -22,9 +22,11 @@ export type AudioPrefField =
   // for a listener who wants the tavern but not the lute.
   | "ambienceBedLevel"
   | "ambienceMusicLevel"
-  // The music stays on the song that is playing until the scene changes it
-  // or the listener presses Next (issue 1262).
+  // A layer stays on the take that is playing until the scene changes it or
+  // the listener presses Next (issue 1262): the music's song, and the room's
+  // sound where a table gave a room more than one take.
   | "ambienceMusicRepeat"
+  | "ambienceBedRepeat"
   | "chimeMuted";
 
 // The localStorage keys and change events predate the account sync and are
@@ -40,6 +42,7 @@ export const AUDIO_PREF_FIELDS: Record<AudioPrefField, { key: string; event: str
   ambienceBedLevel: { key: "odm_ambience_bed_level", event: "odm-ambience-prefs" },
   ambienceMusicLevel: { key: "odm_ambience_music_level", event: "odm-ambience-prefs" },
   ambienceMusicRepeat: { key: "odm_ambience_music_repeat", event: "odm-ambience-prefs", flag: true },
+  ambienceBedRepeat: { key: "odm_ambience_bed_repeat", event: "odm-ambience-prefs", flag: true },
   chimeMuted: { key: "odm_chat_chime_muted", event: "odm-chime-prefs", flag: true },
 };
 
