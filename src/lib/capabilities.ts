@@ -63,6 +63,10 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // Pop scares: story-settings' `popScares`, the picture tool's scare
+  // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
+  // drops the field unread, so its switch would never stay on.
+  popScares: true,
   // The level-up's "change a choice": PATCH sheet's `levelUpChanges`, which
   // an older host drops unread (Storm Aura's environment, an invocation).
   levelUpChanges: true,

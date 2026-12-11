@@ -65,6 +65,7 @@ export function normalizeSettings(
     imageMode: choice("imageMode", isImageMode),
     imageGenerationEnabled: choice("imageGenerationEnabled", isSwitch),
     autoImages: choice("autoImages", isSwitch),
+    popScares: choice("popScares", isSwitch),
     artStyle: choice("artStyle", isArtStyle),
     artStyleMap: text("artStyleMap", ART_STYLE_TEXT_MAX),
     artStyleScene: text("artStyleScene", ART_STYLE_TEXT_MAX),

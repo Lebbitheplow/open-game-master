@@ -1,0 +1,49 @@
+import { cueById } from "@/lib/ambience/catalog";
+import type { Campaign } from "@/lib/db/campaigns";
+import { publishEphemeral } from "@/lib/events";
+import { DEFAULT_SCARE_STING, scareReady, scaresOn } from "@/lib/dm/scare-logic";
+import type { GeneratedImage, ImageRequest } from "@/lib/types";
+
+// When each table last had a scare, for the spacing scare-logic.ts asks
+// for. Kept in memory: a restart forgetting it costs one early scare.
+const lastScareAt = new Map<string, number>();
+
+// What a picture asked for as a scare becomes on its request: the flag, and
+// its sound when the table plays sounds and has that one. Undefined when
+// this table plays no scares, or had one too recently, and the picture is
+// then an ordinary one. `spaced: false` is a person at the console, who
+// decides the pacing themself, and whose scare with no sound chosen is
+// meant to be silent; a model's gets DEFAULT_SCARE_STING.
+export function scareForRequest(
+  campaign: Campaign,
+  asked: { scare?: boolean; sting?: string },
+  options: { spaced: boolean } = { spaced: true },
+): ImageRequest["scare"] | undefined {
+  if (!asked.scare || !scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries)) {
+    return undefined;
+  }
+  const now = Date.now();
+  if (options.spaced && !scareReady(lastScareAt.get(campaign.id), now)) {
+    return undefined;
+  }
+  lastScareAt.set(campaign.id, now);
+  if (!campaign.gameSettings.ambienceEnabled) {
+    return {};
+  }
+  const named = asked.sting ? cueById(asked.sting) : null;
+  const cue = named?.layer === "sting" ? named : options.spaced ? cueById(DEFAULT_SCARE_STING) : null;
+  return cue ? { sting: cue.id } : {};
+}
+
+// The scare itself: told once to whoever is at the table now and never
+// replayed, like a sting (ambience-tools.ts). A seat that reconnects a
+// minute later finds the picture under its passage and nothing jumps.
+export function publishScare(campaignId: string, messageId: string, image: GeneratedImage, scare: NonNullable<ImageRequest["scare"]>) {
+  publishEphemeral(campaignId, "scare", {
+    id: image.id,
+    messageId,
+    url: image.url,
+    ...(scare.sting ? { sting: scare.sting } : {}),
+    at: Date.now(),
+  });
+}

@@ -56,6 +56,7 @@ const patchSchema = z.object({
   aspect: z.enum(["square", "portrait", "landscape"]).optional(),
   imageGenerationEnabled: z.boolean().optional(),
   autoImages: z.boolean().optional(),
+  popScares: z.boolean().optional(),
   artStyle: z.enum(ART_STYLES).optional(),
   artStyleMap: z.string().trim().max(ART_STYLE_TEXT_MAX).optional(),
   artStyleScene: z.string().trim().max(ART_STYLE_TEXT_MAX).optional(),

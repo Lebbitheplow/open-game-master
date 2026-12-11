@@ -115,7 +115,9 @@ import { canAct } from "@/lib/dm/can-act";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
-import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
+import { generateImageTool, parseGenerateImageToolCall, scareImageTool } from "@/lib/image-tool";
+import { scaresOn } from "@/lib/dm/scare-logic";
+import { scareForRequest } from "@/lib/dm/scare";
 import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -2022,7 +2024,12 @@ export function dmTurnTools(
     ...(inEncounter ? [] : restTools),
     ...companionTools(campaign, inEncounter),
     ...(leanTools ? mutationTools.filter((tool) => keptWhenTrimmed(tool.function.name, inEncounter)) : mutationTools),
-    ...(imageEnabled && !(leanTools && inEncounter) ? [generateImageTool] : []),
+    // A table that switched pop scares on is shown the picture tool with
+    // its scare fields (src/lib/dm/scare-logic.ts); every other table's
+    // prompt carries none of their words.
+    ...(imageEnabled && !(leanTools && inEncounter)
+      ? [scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries) ? scareImageTool : generateImageTool]
+      : []),
     ];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
   // COMPACT_PET_FIELDS), on every profile: request_roll's petName (issue
@@ -3178,7 +3185,11 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (!turn.imageArgs) {
       const parsedImage = parseGenerateImageToolCall(echoedToolCalls);
       if (parsedImage?.prompt) {
-        turn.imageArgs = { prompt: parsedImage.prompt, reason: parsedImage.reason };
+        turn.imageArgs = {
+          prompt: parsedImage.prompt,
+          reason: parsedImage.reason,
+          ...(parsedImage.scare ? { scare: true, ...(parsedImage.sting ? { sting: parsedImage.sting } : {}) } : {}),
+        };
       }
     }
 
@@ -5549,6 +5560,9 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   );
   const imageEnabled =
     context.campaign.settings.imageGenerationEnabled && context.campaign.settings.autoImages;
+  // Asked for as a pop scare, and this table plays them, and has not just
+  // had one (src/lib/dm/scare.ts): otherwise an ordinary picture.
+  const scare = imageEnabled && turn.imageArgs?.prompt ? scareForRequest(context.campaign, turn.imageArgs) : undefined;
   const seq = claimed ?? allocateSeq(campaignId);
   const message = insertCampaignMessage({
     campaignId,
@@ -5565,6 +5579,7 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
             aspect: context.campaign.settings.aspect,
             reason: turn.imageArgs.reason,
             characterIds: [],
+            ...(scare ? { scare } : {}),
           }
         : undefined,
     locationId: turn.locationId ?? undefined,

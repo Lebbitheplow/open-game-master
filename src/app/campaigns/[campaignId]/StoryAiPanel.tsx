@@ -14,6 +14,7 @@ import { endpointKind } from "@/lib/dm/sampling-logic";
 import { shellHost } from "@/lib/shell-host";
 import type { TextProvider } from "@/lib/text-models";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The translator's shape, for the label helpers below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -68,13 +69,18 @@ export function StoryAiPanel({
   campaignId,
   settings,
   steersStory,
+  familyTable = false,
 }: {
   campaignId: string;
   settings: StorySettings;
   steersStory: boolean;
+  // A family table plays no pop scares (src/lib/dm/scare-logic.ts), so it
+  // is not offered the switch.
+  familyTable?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const t = useT();
+  const capabilities = useCapabilities();
   // Every control renders the server's settings, so a refused PATCH changes
   // nothing on screen; without this line it changes nothing silently.
   const [error, setError] = useState("");
@@ -584,6 +590,27 @@ export function StoryAiPanel({
           </p>
         ) : settings.imageGenerationEnabled && !deviceManaged ? (
           <ImagesNote backend={settings.imageBackend} />
+        ) : null}
+        {settings.imageGenerationEnabled && !familyTable && hostOffers(capabilities, "popScares") ? (
+          <div className="reveal flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={settings.popScares}
+              onClick={() => patch({ popScares: !settings.popScares })}
+              className={cn(
+                "min-h-10 rounded-md border px-3 py-1 sm:min-h-0 sm:px-2",
+                settings.popScares
+                  ? "border-amber-700 bg-amber-950/50 text-amber-200"
+                  : "border-stone-700 text-stone-400",
+              )}
+            >
+              {t("Pop scares")}
+            </button>
+            <span className="min-w-0 flex-1 basis-56 text-stone-500">
+              {t("A sudden full-screen picture at a frightening moment. Off until you switch it on. A device set to reduce motion never plays it.")}
+              {settings.popScares && !settings.autoImages ? ` ${t("An AI Game Master uses it only with Auto scenes on.")}` : ""}
+            </span>
+          </div>
         ) : null}
         {settings.imageGenerationEnabled ? (
           <div className="reveal space-y-2">
