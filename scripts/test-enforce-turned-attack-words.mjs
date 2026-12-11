@@ -556,7 +556,10 @@ await test("a creature's attack at a knight's echo (use_resource Manifest Echo, 
 const undead = (name) => hero(name, "warlock", "The Undead", 20, { abilities: { cha: 16 }, ac: 14, acOverride: true });
 
 await test("a creature's attack at the body a projected spirit left (use_resource Spirit Projection, the spirit moved off, enemy_attack names \"Aria's body\"): the attack is \"Goblin: Club at Aria's body (AC 14, unconscious: advantage)\", two d20 keeping the higher; its damage from 10 feet off is \"Goblin: Club at Aria's body\", and from beside the body \"Goblin: Club at Aria's body (critical)\", each a die with the creature in front, which a French table reads \"inconscient : avantage\" and \"critique\"", async () => {
-  const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([undead("Aria")], [{ name: "Goblin" }]);
+  // Its club reaches 10 feet, so the swing from 10 feet off is made from
+  // there: a club of 5 feet walks in beside the body first, as it does to
+  // anyone (enemy-prop-approach.ts), and every hit from there is a critical.
+  const { world, kit, heroes: [aria], foes: { Goblin: goblin } } = await table([undead("Aria")], [{ name: "Goblin", stats: { attacks: [{ ...DUMMY.attacks[0], mode: "melee", reach: 10 }] } }]);
   kit.place(aria.id, 5, 5);
   kit.place(goblin.id, 5, 7);
   await rolled(world, [], () => spend(world, aria, "Spirit Projection"));
