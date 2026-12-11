@@ -51,6 +51,7 @@ import { GREAT_WEAPON_MASTER_READY, BRUTAL_ATTACK_USED, brutalAttackApplies, ORC
 import { holdsFeat } from "@/lib/srd/feat-effects";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { hasCondition } from "@/lib/srd/authored-effects";
+import { swingUsed } from "@/lib/roll-parts";
 
 // The once-a-turn mark of Living Legend's turned miss, and its condition.
 const LIVING_LEGEND = "living legend";
@@ -233,7 +234,7 @@ export function missSwing(scene: SwingScene, record: AttackRecord, judged: Judge
   if (isSheetFoe(enemy)) {
     const hitLog = openLastHit(campaign.id, enemy.id);
     hitLog.swing(toHit, judged.targetAc, { hit: false, crit: false, raw: 0, advantage: record.advantage ?? "none", ranged: record.ranged === true });
-    hitLog.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: record.weapon, type: record.damageType ?? "", ranged: record.ranged === true });
+    hitLog.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: record.weapon, used: swingUsed(record, record.kind === "spell"), type: record.damageType ?? "", ranged: record.ranged === true });
   }
   if (spellRider?.beam) {
     breakConcentration(campaign, scene.turn.id, sheet.id, `${spellRider.beam} missed`);
