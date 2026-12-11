@@ -108,6 +108,8 @@ export function useAmbienceAudio(
   ambience: AmbienceState,
   sting: { cue: string; at: number } | null,
   enabled: boolean,
+  // A sting about to sound at a set moment, "" for none (a pop scare's).
+  soon = "",
 ): AmbienceAudio {
   const muted = useSyncExternalStore(subscribePrefs, readMuted, () => true);
   const volume = useSyncExternalStore(subscribePrefs, readVolume, () => 0.6);
@@ -245,6 +247,13 @@ export function useAmbienceAudio(
       playerRef.current?.sting(sting.cue);
     }
   }, [sting, enabled]);
+
+  // Fetched ahead, once the list of files is in, so it starts on its moment.
+  useEffect(() => {
+    if (soon && enabled && tracks) {
+      playerRef.current?.prime(soon);
+    }
+  }, [soon, enabled, tracks]);
 
   const installed = Boolean(tracks && Object.keys(tracks).length);
   const waiting =

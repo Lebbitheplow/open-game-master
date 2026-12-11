@@ -119,7 +119,8 @@ export class AmbiencePlayer {
   private wanted: Record<AmbienceLayerName, string | null> = { bed: null, music: null };
   private levels: Levels = { master: 0.6, bed: 1, music: 1, muted: false, ducked: false };
   private unlocked = false;
-  private stings: { audio: AudioLike; gain: number }[] = [];
+  // `ready` is the file an idle element was handed ahead of its sting.
+  private stings: { audio: AudioLike; gain: number; ready: string }[] = [];
   private listeners = new Set<() => void>();
   private disposed = false;
   // How loud the bed sits under the music (bedUnderMusic), eased over a
@@ -215,20 +216,59 @@ export class AmbiencePlayer {
     if (!url || !this.unlocked || this.levels.muted) {
       return;
     }
-    let sting = this.stings.find((entry) => entry.audio.paused || entry.audio.ended);
+    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
+    let sting = this.stings.find((entry) => entry.ready === url && idle(entry));
+    const primed = Boolean(sting);
+    // Another sound leaves a primed element for its own sting while the
+    // pool has room, and takes it only when it does not.
+    sting ??= this.stings.find((entry) => !entry.ready && idle(entry));
+    if (!sting && this.stings.length >= STING_POOL) {
+      sting = this.stings.find(idle);
+    }
     if (!sting) {
       if (this.stings.length < STING_POOL) {
-        sting = { audio: this.deps.create(url), gain: 0 };
+        sting = { audio: this.deps.create(url), gain: 0, ready: "" };
         this.stings.push(sting);
       } else {
         sting = this.stings[0];
         this.stings.push(...this.stings.splice(0, 1));
       }
     }
-    sting.audio.src = url;
+    // Handing a primed element its file again would start the fetch over.
+    if (!primed) {
+      sting.audio.src = url;
+    }
+    sting.ready = "";
     sting.gain = cueById(cueId)?.gain ?? 0.7;
     sting.audio.volume = clamp(this.levels.master * sting.gain);
     void sting.audio.play().catch(() => {});
+  }
+
+  // A sting the table is about to hear at a set moment (a pop scare's):
+  // its file is fetched and decoded now, so the sound starts on the moment
+  // and not a beat after it. Loading needs no gesture, so a table not yet
+  // unlocked is primed too. A pool with every element sounding is left
+  // alone: the sting then loads as it plays, as any other does.
+  prime(cueId: string) {
+    const url = this.tracks[cueId]?.[0];
+    if (!url || this.levels.muted) {
+      return;
+    }
+    const idle = (entry: { audio: AudioLike }) => entry.audio.paused || entry.audio.ended;
+    if (this.stings.some((entry) => entry.ready === url && idle(entry))) {
+      return;
+    }
+    let sting = this.stings.find(idle);
+    if (!sting) {
+      if (this.stings.length >= STING_POOL) {
+        return;
+      }
+      sting = { audio: this.deps.create(url), gain: 0, ready: "" };
+      this.stings.push(sting);
+    }
+    sting.audio.preload = "auto";
+    sting.audio.src = url;
+    sting.ready = url;
   }
 
   // ---- time ----
