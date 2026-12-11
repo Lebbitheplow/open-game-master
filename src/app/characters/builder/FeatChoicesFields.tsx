@@ -12,7 +12,7 @@ import { featSpellsAnything, type CastingAbility } from "@/lib/srd/feat-spells";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { textKey } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
-import { contentName } from "@/lib/content/names";
+import { contentName, trainingLanguageLabel } from "@/lib/content/names";
 import { skillLabel } from "@/lib/srd";
 import ContentPicker from "./ContentPicker";
 import { PickPill } from "./steps/shared";
@@ -273,7 +273,7 @@ export default function FeatChoicesFields({
                   (language) =>
                     !heldLanguages.has(textKey(language)) &&
                     (mine.languages[index] === language || !mine.languages.includes(language)),
-                ).map((language) => ({ value: language as string, label: language as string })),
+                ).map((language) => ({ value: language as string, label: trainingLanguageLabel(language, locale) })),
               ]}
             />
           ))}
