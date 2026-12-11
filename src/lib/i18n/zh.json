@@ -4502,7 +4502,7 @@
     "Armor class": "护甲等级",
     "Set by hand; armor does not change it.": "手动设置；护甲不会改变它。",
     "Speed": "速度",
-    "{speed} ft": "{speed} ft",
+    "{speed} ft": "{speed} 英尺",
     "Initiative": "先攻",
     "Passive perception": "被动察觉",
     "Proficiency": "熟练",
@@ -9216,6 +9216,7 @@
     "Core class": "核心职业",
     "Suits any class": "适合任何职业",
     "Suits {list}": "适合{list}",
+    ", ": "、",
     "Choose {bonus}": "选择 {bonus}",
     "Choose a bonus": "选择加值",
     "All {bonus}": "全部 {bonus}",
@@ -12665,7 +12666,8 @@
       "workshop.bestiary.attack.typePlaceholder": "挥砍"
     },
     " and ": {
-      "auth.legal.and": "和"
+      "auth.legal.and": "和",
+      "builder.languageList": "、"
     },
     "Type": {
       "table.hand.tutorial.typeTag": "类型",
@@ -13105,9 +13107,6 @@
     },
     "+2 damage with a one-handed melee weapon and no other weapon in hand.": {
       "builder.fightingStyle.description": "持单手近战武器且另一只手未持其他武器时，伤害+2。"
-    },
-    "Great Weapon Fighting": {
-      "builder.fightingStyle.name": "巨武器战斗"
     },
     "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon.": {
       "builder.fightingStyle.description": "双手持用具有双手或两用属性的近战武器攻击时，可以重掷掷出 1 或 2 的伤害骰，并须采用新结果。"
