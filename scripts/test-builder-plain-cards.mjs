@@ -227,7 +227,7 @@ await test("the steps and the header speak through the same words", () => {
   const ancestry = read("src/app/characters/builder/steps/AncestryStep.tsx");
   const builder = read("src/app/characters/builder/CharacterBuilder.tsx");
   assert.match(calling, /classCard\(\{/, "the class step cards through cardFaces.ts");
-  assert.match(ancestry, /lineageCard\(\{ slide \}\)/, "the lineage step too");
+  assert.match(ancestry, /lineageCard\(\{ slide, locale \}\)/, "the lineage step too");
   assert.match(builder, /hitDieChip\(klass\.hitDie, numbers\)/, "the header's hit die is in words");
   assert.ok(!/`d\$\{klass\.hitDie\}`/.test(builder), "and never a bare die");
 });
