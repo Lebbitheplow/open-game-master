@@ -1200,6 +1200,10 @@ test("Grok Build runs in dontAsk with an agent profile naming only ODM's tools",
   assert.ok(profile.includes('tools: ["odm__*"]'));
   assert.ok(profile.includes("SYS"));
   assert.ok(grokAgentProfile("S", true).includes('"image_gen"'));
+  // A run that changes a picture gets the editing tool, and not the other.
+  const editing = grokAgentProfile("S", true, true);
+  assert.ok(editing.includes('"image_edit"') && !editing.includes('"image_gen"'));
+  assert.equal(grokAdapter.edits, true);
   // The version, not the build hash that follows it.
   assert.equal(grokVersion("grok 1.0.60 (01a8e1c591c0)\n"), "1.0.60");
   assert.equal(grokVersion("0.2.106"), "0.2.106");

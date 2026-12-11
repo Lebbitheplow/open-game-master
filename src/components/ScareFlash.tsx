@@ -18,10 +18,17 @@ import type { ScareEvent } from "@/lib/scene/state";
 // passage like any other, and that seat reads it there. So does a seat it
 // reaches late, or one whose tab is in the background.
 //
+// One that changes (two stills) cuts first to the calm picture the table
+// already has under the passage, full size and still, and a beat later that
+// picture turns into the frightening one. The sound waits for the turn.
+//
 // Any key or a tap takes it down at once.
 
 const HOLD_MS = 1900;
 const OUT_MS = 450;
+// A scare that changes holds on its calm picture this long before it turns:
+// long enough to be recognised as the picture already under the passage.
+const CALM_MS = 900;
 
 export function ScareFlash({
   scare,
@@ -37,7 +44,7 @@ export function ScareFlash({
   blocked?: boolean;
 }) {
   const t = useT();
-  const [shown, setShown] = useState<{ id: string; url: string; leaving: boolean } | null>(null);
+  const [shown, setShown] = useState<{ id: string; url: string; stage: "calm" | "turn" | "one"; leaving: boolean } | null>(null);
 
   // The latest callbacks, without making them a reason to restart.
   const done = useRef(onDone);
@@ -53,6 +60,7 @@ export function ScareFlash({
   const url = scare?.url ?? "";
   const at = scare?.at ?? 0;
   const cue = scare?.sting ?? "";
+  const from = scare?.from ?? "";
   useEffect(() => {
     if (!id || !url) {
       return;
@@ -69,28 +77,46 @@ export function ScareFlash({
     };
     // Nothing shows until the picture can: a black screen waiting on a slow
     // download is a warning, and the lunge would play on nothing.
-    const picture = new Image();
-    picture.onload = () => {
-      if (cancelled) {
-        return;
-      }
-      if (!scareFresh(at, Date.now()) || stopped.current) {
-        done.current(id);
-        return;
-      }
-      setShown({ id, url, leaving: false });
+    // Both pictures of one that changes are in hand before either shows.
+    const sources = from ? [from, url] : [url];
+    let waiting = sources.length;
+    const land = (stage: "turn" | "one") => {
+      setShown({ id, url, stage, leaving: false });
       if (cue) {
         sting.current(cue);
       }
       timers.push(window.setTimeout(() => setShown((now) => (now?.id === id ? { ...now, leaving: true } : now)), HOLD_MS));
       timers.push(window.setTimeout(finish, HOLD_MS + OUT_MS));
     };
-    picture.onerror = () => {
-      if (!cancelled) {
-        done.current(id);
+    const ready = () => {
+      waiting -= 1;
+      if (cancelled || waiting > 0) {
+        return;
       }
+      if (!scareFresh(at, Date.now()) || stopped.current) {
+        done.current(id);
+        return;
+      }
+      if (!from) {
+        land("one");
+        return;
+      }
+      setShown({ id, url: from, stage: "calm", leaving: false });
+      timers.push(window.setTimeout(() => land("turn"), CALM_MS));
     };
-    picture.src = url;
+    let failed = false;
+    for (const source of sources) {
+      const picture = new Image();
+      picture.onload = ready;
+      picture.onerror = () => {
+        if (!cancelled && !failed) {
+          failed = true;
+          cancelled = true;
+          done.current(id);
+        }
+      };
+      picture.src = source;
+    }
     const dismiss = () => finish();
     window.addEventListener("keydown", dismiss);
     return () => {
@@ -100,7 +126,7 @@ export function ScareFlash({
         window.clearTimeout(timer);
       }
     };
-  }, [id, url, at, cue]);
+  }, [id, url, at, cue, from]);
 
   if (!shown) {
     return null;
@@ -122,7 +148,17 @@ export function ScareFlash({
     >
       {/* The picture is under its passage with its description; here it is the moment only. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={shown.url} alt="" className="scare-picture h-full w-full object-contain" draggable={false} />
+      <img
+        key={shown.stage}
+        src={shown.url}
+        alt=""
+        className={cn(
+          "scare-picture h-full w-full object-contain",
+          shown.stage === "calm" && "scare-picture-calm",
+          shown.stage === "turn" && "scare-picture-turn",
+        )}
+        draggable={false}
+      />
     </button>
   );
 }

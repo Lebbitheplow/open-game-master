@@ -795,6 +795,12 @@ export const STORY_ADJUDICATIONS: CatalogEntry[] = [
         kind: "select",
         options: cueOptions("sting"),
       },
+      {
+        name: "calm",
+        label: "Calm view first",
+        kind: "text",
+        help: "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above.",
+      },
     ],
   },
 ];

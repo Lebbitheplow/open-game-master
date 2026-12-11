@@ -115,7 +115,8 @@ import { canAct } from "@/lib/dm/can-act";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
-import { generateImageTool, parseGenerateImageToolCall, scareImageTool } from "@/lib/image-tool";
+import { generateImageTool, parseGenerateImageToolCall, scareImageTool, swapImageTool } from "@/lib/image-tool";
+import { imageEditsReady } from "@/lib/image-generate";
 import { scaresOn } from "@/lib/dm/scare-logic";
 import { scareForRequest } from "@/lib/dm/scare";
 import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
@@ -2026,9 +2027,16 @@ export function dmTurnTools(
     ...(leanTools ? mutationTools.filter((tool) => keptWhenTrimmed(tool.function.name, inEncounter)) : mutationTools),
     // A table that switched pop scares on is shown the picture tool with
     // its scare fields (src/lib/dm/scare-logic.ts); every other table's
-    // prompt carries none of their words.
+    // prompt carries none of their words. The calm view of a scare that
+    // changes is offered only where a picture can be changed.
     ...(imageEnabled && !(leanTools && inEncounter)
-      ? [scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries) ? scareImageTool : generateImageTool]
+      ? [
+          !scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries)
+            ? generateImageTool
+            : imageEditsReady(campaign.settings)
+              ? swapImageTool
+              : scareImageTool,
+        ]
       : []),
     ];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
@@ -3188,7 +3196,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         turn.imageArgs = {
           prompt: parsedImage.prompt,
           reason: parsedImage.reason,
-          ...(parsedImage.scare ? { scare: true, ...(parsedImage.sting ? { sting: parsedImage.sting } : {}) } : {}),
+          ...(parsedImage.scare
+            ? { scare: true, ...(parsedImage.sting ? { sting: parsedImage.sting } : {}), ...(parsedImage.calm ? { calm: parsedImage.calm } : {}) }
+            : {}),
         };
       }
     }

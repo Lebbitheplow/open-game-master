@@ -42,6 +42,21 @@ export function scareFresh(at: number, now: number): boolean {
   return now - at >= 0 ? now - at <= SCARE_FRESH_MS : at - now <= SCARE_FRESH_MS;
 }
 
+// A scare that changes (two stills): the calm picture hangs under its
+// passage at least this long before it turns, so it has been looked at. The
+// edit usually takes longer than this by itself.
+export const SWAP_DWELL_MS = 4_000;
+
+// How long after the scare lands the passage's own picture is replaced by
+// the frightening one: past the beat the overlay holds on the calm picture.
+export const SWAP_SETTLE_MS = 1_500;
+
+// What the edit is asked for: the same view, with the prompt's thing in it.
+// The model is told what to keep, because left alone it redraws the scene.
+export function swapPrompt(prompt: string): string {
+  return `Keep this exact picture: the same view, framing, setting, light and style. Nothing already in it moves. Change only this: ${prompt}`;
+}
+
 // The sound a Game Master model's scare lands with when it named none: the
 // sudden sound is half of the fright, and a model that set the flag and
 // forgot the sound would otherwise land a silent picture.

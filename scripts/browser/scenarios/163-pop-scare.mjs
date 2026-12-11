@@ -9,15 +9,23 @@
 // under its passage. The phone runs with reduced motion: nothing covers the
 // screen there at all, and the picture is simply under its passage.
 //
+// A scare that changes, where pictures can be changed: the server's OpenAI
+// picture backend is pointed at a stand-in here that paints one flat
+// picture and "edits" it into another. The calm one is hung under its
+// passage without a jump; a few seconds later the screen cuts to it, and it
+// turns into the second, which is the one left under the passage. Under
+// reduced motion only the picture under the passage changes.
+//
 // The switch itself sits with the picture settings, says what it does, reads
 // as pressed or not to a screen reader, is a finger-sized target on a phone,
 // and goes away with the pictures. Checked by axe in the night and day
 // themes.
+import http from "node:http";
 import zlib from "node:zlib";
-import { axeViolations, check, eventually, openPanelTab, seeAllTours, signIn, sleep, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, freePort, openPanelTab, seeAllTours, signIn, sleep, untilStill } from "../lib.mjs";
 
-// A real PNG of the given size, as a data URL for /api/upload.
-function pngDataUrl(width, height) {
+// A real PNG of the given size and flat shade.
+function pngBytes(width, height, shade = 120) {
   const chunk = (type, data) => {
     const head = Buffer.alloc(4);
     head.writeUInt32BE(data.length);
@@ -31,9 +39,31 @@ function pngDataUrl(width, height) {
   header.writeUInt32BE(height, 4);
   header[8] = 8;
   header[9] = 2;
-  const rows = zlib.deflateSync(Buffer.alloc((width * 3 + 1) * height, 120));
-  const bytes = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", rows), chunk("IEND", Buffer.alloc(0))]);
-  return `data:image/png;base64,${bytes.toString("base64")}`;
+  // Each row is a filter byte (0, none) and then its pixels.
+  const row = Buffer.alloc(width * 3 + 1, shade);
+  row[0] = 0;
+  const rows = zlib.deflateSync(Buffer.concat(Array.from({ length: height }, () => row)));
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", header), chunk("IDAT", rows), chunk("IEND", Buffer.alloc(0))]);
+}
+
+// The same, as a data URL for /api/upload.
+const pngDataUrl = (width, height) => `data:image/png;base64,${pngBytes(width, height).toString("base64")}`;
+
+// A stand-in for the OpenAI images API: a new picture is one shade, an edit
+// of a picture another.
+async function fakePainter(port) {
+  const asked = [];
+  const server = http.createServer((request, response) => {
+    request.resume();
+    request.on("end", () => {
+      asked.push(request.url);
+      const edit = request.url === "/v1/images/edits";
+      response.setHeader("Content-Type", "application/json");
+      response.end(JSON.stringify({ data: [{ b64_json: pngBytes(1024, 1024, edit ? 200 : 60).toString("base64") }] }));
+    });
+  });
+  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  return { asked, close: () => new Promise((resolve) => server.close(resolve)) };
 }
 
 export default {
@@ -123,6 +153,46 @@ export default {
       await eventually(async () => (await inline.count()) >= 2, { label: "the second picture under its passage" });
       await sleep(1_000);
       check((await stage.count()) === 0, "an ordinary picture never jumps");
+
+      // A scare that changes: painted by the stand-in, calm first.
+      const port = await freePort();
+      const painter = await fakePainter(port);
+      const found = (await (await t.api.get(`${base}/api/admin/settings`)).json().catch(() => ({})))?.images ?? {};
+      try {
+        const pointed = await t.api.patch(`${base}/api/admin/settings`, {
+          data: { images: { openaiBaseUrl: `http://127.0.0.1:${port}/v1`, openaiModel: "stand-in", openaiApiKey: "sk-not-real" } },
+        });
+        check(pointed.ok(), `pointing the picture backend at the stand-in answered ${pointed.status()}`);
+        await save({ imageBackend: "openai" }, "the OpenAI picture backend");
+        await narrate("You lean out over the rail. The water is black and flat.");
+        const pictures = await inline.count();
+        const turning = await invoke({ prompt: "a pale face surging up out of the water", scare: true, calm: "still black water beside a ferry rail" });
+        check(turning.status === 200, `a scare that changes was asked for: ${JSON.stringify(turning)}`);
+        await eventually(async () => (await inline.count()) > pictures, { timeoutMs: 20_000, label: "the calm picture under its passage" });
+        const calmSrc = await inline.last().locator("img").getAttribute("src");
+        check((await stage.count()) === 0, "the calm picture is hung without a jump");
+        const turned = async () => (await inline.last().locator("img").getAttribute("src")) !== calmSrc;
+        if (reduced) {
+          await eventually(turned, { timeoutMs: 20_000, label: "the picture under the passage changed" });
+          check((await stage.count()) === 0, "and nothing covered a screen that asks for reduced motion");
+        } else {
+          check(!(await turned()), "and it is still the calm one while it is looked at");
+          await eventually(() => stage.locator(".scare-picture-calm").count(), { timeoutMs: 20_000, every: 50, label: "the screen cut to the calm picture" });
+          await eventually(() => stage.locator(".scare-picture-turn").count(), { timeoutMs: 5_000, every: 50, label: "the picture turned" });
+          await t.shot("turned");
+          await eventually(async () => (await stage.count()) === 0, { timeoutMs: 8_000, label: "the scare gone on its own" });
+          await eventually(turned, { label: "the picture it turned into left under the passage" });
+        }
+        check(painter.asked.join(" ") === "/v1/images/generations /v1/images/edits", `one picture painted and one changed: ${painter.asked.join(" ")}`);
+      } finally {
+        await save({ imageBackend: before.imageBackend }, "the picture backend put back");
+        await t.api
+          .patch(`${base}/api/admin/settings`, {
+            data: { images: { openaiBaseUrl: found.openaiBaseUrl ?? "", openaiModel: found.openaiModel ?? "", ...(found.hasOpenaiApiKey ? {} : { openaiApiKey: "" }) } },
+          })
+          .catch(() => undefined);
+        await painter.close();
+      }
 
       // The switch, as whoever runs the story sees it.
       const desk = await storyteller.newPage();

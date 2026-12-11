@@ -46,6 +46,8 @@ export type TitleCard = {
 export type ScareEvent = {
   id: string;
   url: string;
+  // The calm picture it changes from, when it is one that changes.
+  from?: string;
   sting?: string;
   at: number;
 };

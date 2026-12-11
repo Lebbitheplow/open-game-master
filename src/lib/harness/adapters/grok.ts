@@ -31,9 +31,10 @@ export function grokArgs(): string[] {
 }
 
 // An agent profile listing ODM's tools only. Grok names MCP tools
-// server__tool; the image tools are added for a picture run alone.
-export function grokAgentProfile(system: string, images: boolean): string {
-  const tools = ["odm__*", ...(images ? ["image_gen"] : [])];
+// server__tool; an image tool is added for a picture run alone, the drawing
+// one or, for a run that changes a picture, the editing one.
+export function grokAgentProfile(system: string, images: boolean, edits = false): string {
+  const tools = ["odm__*", ...(images ? [edits ? "image_edit" : "image_gen"] : [])];
   return [
     "---",
     "name: odm-dm",
@@ -85,7 +86,7 @@ function textOf(value: unknown): string {
 
 async function start(options: HarnessStartOptions) {
   const profilePath = path.join(options.cwd, "odm-dm.md");
-  writeFileSync(profilePath, grokAgentProfile(options.system, Boolean(options.images)), { mode: 0o600 });
+  writeFileSync(profilePath, grokAgentProfile(options.system, Boolean(options.images), Boolean(options.edits)), { mode: 0o600 });
   let closed = false;
   let sessionId = "";
   let turnText = "";
@@ -93,7 +94,7 @@ async function start(options: HarnessStartOptions) {
   // before it paints (seen in 1.0.104; the ask is titled "imagine: ..." with
   // no tool name in it), and a run that refused the ask ended with no
   // picture. The call is known by its id from the update that announced it.
-  const pictureTool = options.images ? "image_gen" : "";
+  const pictureTool = options.images ? (options.edits ? "image_edit" : "image_gen") : "";
   const pictureCalls = new Set<string>();
 
   const peer = startJsonRpc(
@@ -270,6 +271,7 @@ export const grokAdapter: HarnessAdapter = {
   signInHint: "grok login",
   lockdown: "contained",
   paints: true,
+  edits: true,
   async probe(binary, env) {
     const version = await runProgram(binary, ["--version"], env, 15_000);
     const installed = version.code === 0;

@@ -157,6 +157,9 @@ export type HarnessStartOptions = {
   toolNames?: readonly string[];
   // Native image tool on, for a picture run. Everything else stays off.
   images?: boolean;
+  // With images: this run changes a picture already in its folder, so it
+  // gets the edit tool in place of the drawing one.
+  edits?: boolean;
   cwd: string;
   env: Record<string, string>;
   onEvent: (event: HarnessEvent) => void;
@@ -181,6 +184,10 @@ export type HarnessAdapter = {
   lockdown: Lockdown;
   // Whether the program has its own image tool.
   paints: boolean;
+  // Whether that tool can also change a picture it is handed and keep the
+  // rest of it as it was (Grok's image_edit, seen to hold a scene when told
+  // what to keep). The pop scare's second still is made that way.
+  edits?: boolean;
   // Whether the older transcript may join the system prompt in whole chunks
   // (src/lib/harness/render.ts renderTurn): only a program that reads its
   // system prompt from a file and caches it in blocks gains by it, and only

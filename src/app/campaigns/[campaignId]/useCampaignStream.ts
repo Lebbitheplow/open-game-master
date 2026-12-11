@@ -802,6 +802,7 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
             next.scare = {
               id: String(payload.id ?? url),
               url,
+              ...(typeof payload.from === "string" && payload.from ? { from: payload.from } : {}),
               ...(typeof payload.sting === "string" && payload.sting ? { sting: payload.sting } : {}),
               at: Number(payload.at ?? Date.now()),
             };
