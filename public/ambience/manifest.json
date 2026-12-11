@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-11T05:18:48.514Z",
+  "generatedAt": "2026-12-11T00:05:11.483Z",
   "tracks": {
     "arcane": [
       {
@@ -495,6 +495,15 @@
       {
         "file": "scream.opus",
         "title": "Horror scream1",
+        "author": "Vinrax",
+        "source": "https://opengameart.org/content/horror-scream1",
+        "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "scream_close": [
+      {
+        "file": "scream_close.opus",
+        "title": "Horror scream1 (excerpt)",
         "author": "Vinrax",
         "source": "https://opengameart.org/content/horror-scream1",
         "license": "Public domain (CC0 or PD Mark)"

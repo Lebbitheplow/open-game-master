@@ -179,3 +179,33 @@ export function admit(candidate, { layer, query }) {
   }
   return { ok: true, why: "" };
 }
+
+// A pin may take only a piece of its recording: `cut: { from, seconds }`,
+// both in seconds. One recording can then serve two cues that want different
+// moments of it (a scream heard far off, swell and all, and the same scream
+// from where it is already loud). The piece fades in over a few
+// milliseconds, so a cut made mid-wave does not click, and out over its
+// last quarter, a second at most.
+export function cutOf(pin) {
+  const from = Number(pin?.cut?.from);
+  const seconds = Number(pin?.cut?.seconds);
+  return Number.isFinite(from) && from >= 0 && Number.isFinite(seconds) && seconds > 0 ? { from, seconds } : null;
+}
+
+// ffmpeg's arguments for a cut: where to seek the input, and how long to
+// keep and how to fade what comes out.
+export function cutArgs(cut) {
+  const fade = Math.min(1, cut.seconds / 4);
+  return {
+    seek: ["-ss", String(cut.from)],
+    keep: ["-t", String(cut.seconds), "-af", `afade=t=in:d=0.03,afade=t=out:st=${cut.seconds - fade}:d=${fade}`],
+  };
+}
+
+// What "this file is already used" is counted by. A whole recording is its
+// URL; a piece of one is the URL and the piece, so the whole and a piece of
+// it, or two pieces, are not taken for the same track.
+export function pieceKey(entry) {
+  const cut = cutOf(entry);
+  return cut ? `${entry.url}#${cut.from}+${cut.seconds}` : entry.url;
+}

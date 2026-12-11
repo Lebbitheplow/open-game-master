@@ -76,6 +76,14 @@
     "source": "https://opengameart.org/content/horror-scream1",
     "url": "https://opengameart.org/sites/default/files/scream_horror1_0.mp3"
   },
+  "scream_close.opus": {
+    "title": "Horror scream1 (excerpt)",
+    "author": "Vinrax",
+    "license": "Public domain (CC0 or PD Mark)",
+    "source": "https://opengameart.org/content/horror-scream1",
+    "url": "https://opengameart.org/sites/default/files/scream_horror1_0.mp3",
+    "cut": { "from": 0.8, "seconds": 3.5 }
+  },
   "crow.opus": {
     "title": "Crows singing",
     "author": "IgnasD",

@@ -148,6 +148,34 @@ test("a track file names its cue and its take", () => {
   assert.equal(parseTrackFile("polka.mp3"), null, "a file for no cue belongs to nothing");
   assert.equal(parseTrackFile("../tavern.mp3"), null, "a path is not a track name");
   assert.equal(parseTrackFile("deep_forest-2.m4a").cueId, "deep_forest");
+  assert.equal(parseTrackFile("scream_close.opus").cueId, "scream_close", "not a take of the scream");
+});
+
+// One recording can serve two cues that want different moments of it.
+test("a pin can take a piece of its recording", async () => {
+  const { cutArgs, cutOf, pieceKey } = await import("./lib/ambience-gate.mjs");
+  const { default: shipped } = await import("../src/lib/ambience/sources.json", { with: { type: "json" } });
+  const whole = shipped["scream.opus"];
+  const piece = shipped["scream_close.opus"];
+  assert.equal(piece.url, whole.url, "the close scream is cut from the scream's own recording");
+  assert.equal(cutOf(whole), null);
+  assert.deepEqual(cutOf(piece), { from: 0.8, seconds: 3.5 });
+  assert.equal(pieceKey(whole), whole.url);
+  assert.notEqual(pieceKey(piece), pieceKey(whole), "so the whole being here does not stop the piece being fetched");
+  assert.match(piece.title, /\(excerpt\)$/, "and it is credited as part of the work");
+  // A cut nobody could make is no cut, and the file is taken whole.
+  assert.equal(cutOf({ url: "x", cut: { from: -1, seconds: 3 } }), null);
+  assert.equal(cutOf({ url: "x", cut: { from: 0, seconds: 0 } }), null);
+  const args = cutArgs({ from: 0.8, seconds: 3.5 });
+  assert.deepEqual(args.seek, ["-ss", "0.8"]);
+  assert.deepEqual(args.keep.slice(0, 2), ["-t", "3.5"]);
+  assert.match(args.keep[3], /afade=t=out:st=2\.625:d=0\.875$/, "it fades out over its last quarter");
+  assert.match(cutArgs({ from: 0, seconds: 60 }).keep[3], /afade=t=out:st=59:d=1$/, "a second at most");
+  // The sting it was cut for is one the catalog has, and is what a scare
+  // with no sound named lands with.
+  const { DEFAULT_SCARE_STING } = await import("../src/lib/dm/scare-logic.ts");
+  assert.equal(cueById(DEFAULT_SCARE_STING)?.layer, "sting");
+  assert.equal(DEFAULT_SCARE_STING, "scream_close");
 });
 
 test("the next take takes the lowest free number", () => {
