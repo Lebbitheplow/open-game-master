@@ -63,3 +63,12 @@ export function swapPrompt(prompt: string): string {
 // is loud from its first instant and over in a few seconds, as the picture
 // is.
 export const DEFAULT_SCARE_STING = "scream_close";
+
+// The close scream is newer than the sound pack an app may already hold
+// (the apps keep their pack across upgrades), and a sting with no file plays
+// nothing. Where it is missing, the far scream it was cut from stands in.
+export const FALLBACK_SCARE_STING = "scream";
+
+export function defaultScareSting(installed: (cueId: string) => boolean): string {
+  return installed(DEFAULT_SCARE_STING) ? DEFAULT_SCARE_STING : FALLBACK_SCARE_STING;
+}

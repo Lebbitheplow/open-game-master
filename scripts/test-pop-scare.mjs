@@ -36,7 +36,7 @@ const home = process.cwd();
 process.chdir(dir);
 register("./lib/register-alias.mjs", new URL(`file://${path.join(home, "scripts", "x.mjs")}`));
 
-const { scaresOn, scareReady, scareFresh, swapPrompt, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
+const { scaresOn, scareReady, scareFresh, swapPrompt, defaultScareSting, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
 const { generateImageTool, scareImageTool, swapImageTool, imageToolArgsSchema, parseGenerateImageToolCall } = await import("../src/lib/image-tool.ts");
 const { scenePictureSlot } = await import("../src/app/campaigns/[campaignId]/mediaSlot.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
@@ -61,6 +61,11 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
   // A screen whose clock runs a little behind the server's still plays it.
   assert.equal(scareFresh(5_000, 4_000), true);
   assert.equal(scareFresh(5_000 + SCARE_FRESH_MS + 1, 0), false);
+
+  // The close scream where this install has its file; the far scream it was
+  // cut from where it does not (an app's sound pack from before it).
+  assert.equal(defaultScareSting(() => true), "scream_close");
+  assert.equal(defaultScareSting((cueId) => cueId === "scream"), "scream");
 }
 
 // ---- the tool: the scare fields are only on the scare table's copy ----
@@ -181,6 +186,13 @@ try {
   // after the picture is stored.
   campaign = set({}, { ambienceEnabled: true, safety: { ...campaign.gameSettings.safety, boundaries: "standard" } });
   // A model that set the flag and named no sound still lands one.
+  // This install's library holds the close scream.
+  fs.mkdirSync(path.join(dir, "public", "ambience"), { recursive: true });
+  fs.copyFileSync(path.join(home, "public", "ambience", "scream_close.opus"), path.join(dir, "public", "ambience", "scream_close.opus"));
+  fs.writeFileSync(
+    path.join(dir, "public", "ambience", "manifest.json"),
+    JSON.stringify({ tracks: { scream_close: [{ file: "scream_close.opus", title: "x", author: "x", source: "", license: "x" }] } }),
+  );
   assert.deepEqual(scareForRequest(campaign, { scare: true }), { sting: "scream_close" });
   const passage = narrate();
   const asked = handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the glass", scare: true, sting: "scream" }));

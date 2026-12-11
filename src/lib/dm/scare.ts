@@ -2,7 +2,8 @@ import { cueById } from "@/lib/ambience/catalog";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { publishEphemeral } from "@/lib/events";
 import { imageEditsReady } from "@/lib/image-generate";
-import { DEFAULT_SCARE_STING, scareReady, scaresOn } from "@/lib/dm/scare-logic";
+import { defaultScareSting, scareReady, scaresOn } from "@/lib/dm/scare-logic";
+import { installedTracks } from "@/lib/ambience/library";
 import type { GeneratedImage, ImageRequest } from "@/lib/types";
 
 // When each table last had a scare, for the spacing scare-logic.ts asks
@@ -15,7 +16,7 @@ const lastScareAt = new Map<string, number>();
 // this table plays no scares, or had one too recently, and the picture is
 // then an ordinary one. `spaced: false` is a person at the console, who
 // decides the pacing themself, and whose scare with no sound chosen is
-// meant to be silent; a model's gets DEFAULT_SCARE_STING.
+// meant to be silent; a model's gets the default (defaultScareSting).
 export function scareForRequest(
   campaign: Campaign,
   asked: { scare?: boolean; sting?: string; calm?: string },
@@ -34,7 +35,7 @@ export function scareForRequest(
     named?.layer === "sting"
       ? named
       : campaign.gameSettings.ambienceEnabled && options.spaced
-        ? cueById(DEFAULT_SCARE_STING)
+        ? cueById(defaultScareSting((cueId) => installedTracks().some((track) => track.cueId === cueId)))
         : null;
   const calm = asked.calm?.trim();
   return {
