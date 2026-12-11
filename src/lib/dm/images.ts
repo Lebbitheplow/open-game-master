@@ -129,6 +129,12 @@ export function fulfillMessageImage(
         if (getCampaignMessage(messageId)?.generatedImage?.id !== before.id || !setMessageGeneratedImage(messageId, after)) {
           return;
         }
+        // A table that switched scares off meanwhile sees the picture change
+        // under its passage, and nothing jumps.
+        if (!scaresStillOn(campaignId)) {
+          publishPersisted(campaignId, "image_ready", { messageId, image: after });
+          return;
+        }
         publishScare(campaignId, messageId, after, request.scare ?? {}, from);
         // The passage's own picture changes once the moment has played, so
         // the small one does not give the big one away.

@@ -95,6 +95,9 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
     assert.equal(fields[name].host?.feature, "popScares", `${name}: only on a host that reads it`);
   }
   assert.deepEqual(fields.sting.onlyWhen, { field: "scare", equals: ["true"] }, "the sound only with a scare ticked");
+  assert.equal(fields.calm.variant, "popScares");
+  assert.equal(fields.calm.host?.feature, "popScares");
+  assert.deepEqual(fields.calm.onlyWhen, { field: "scare", equals: ["true"] }, "the calm view only with a scare ticked");
 }
 
 // ---- the placeholder: a scare on its way shows nothing ----
@@ -306,6 +309,18 @@ try {
     // The passage's own picture changes a moment after the scare, not before.
     await new Promise((resolve) => setTimeout(resolve, 1_700));
     assert.equal(seen.filter((event) => event.type === "image_ready").at(-1).data.image.url, after.url);
+
+    // Scares switched off while it changes: the picture under the passage
+    // still turns, and nothing jumps.
+    seen.length = 0;
+    const quietTurn = narrate();
+    assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the rail", scare: true, calm: "the rail at night" })).ok, true);
+    set({ popScares: false });
+    await queueDrained();
+    assert.equal(scares().length, 0, "switched off meanwhile, so nothing jumps");
+    const turnedQuietly = getCampaignMessage(quietTurn.id).generatedImage;
+    assert.equal(seen.filter((event) => event.type === "image_ready").at(-1).data.image.url, turnedQuietly.url, "the passage shows the picture it turned into");
+    campaign = set({ popScares: true });
 
     // An endpoint with no edit door: the one still, painted from the words,
     // and the calm view is not asked of this server again.
