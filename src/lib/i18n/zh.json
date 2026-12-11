@@ -9155,7 +9155,7 @@
     "Tank": "坦克",
     "Stand in front and keep the others safe.": "站在前面，保护其他人的安全。",
     "Deal the damage": "输出伤害",
-    "DPS": "DPS",
+    "DPS": "输出",
     "End fights fast, with a blade, a bow or a spell.": "用刀剑、弓箭或法术速战速决。",
     "Keep everyone alive": "让所有人活下来",
     "Healer": "治疗者",
@@ -10349,7 +10349,7 @@
     "though it matches the scene ({terms})": "尽管它与场景匹配（{terms}）",
     "{count} events already shown": "已显示 {count} 个事件",
     "over the {budget}-character event budget": "超出 {budget} 字的事件预算",
-    "A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by.": "一个特质、一个理想、一个牵绊和一个缺陷：GM 用这四句短话来扮演你的英雄。",
+    "A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by.": "用特质、理想、牵绊和缺点这四条简短描述，帮助主持人理解你的角色。",
     "Add a personality": "添加性格",
     "Change personality": "修改性格",
     "Save personality": "保存性格",
@@ -11900,7 +11900,7 @@
     "Character sheet": "角色卡",
     "Inventory": "物品栏",
     "Currency": "钱币",
-    "Acrobatics": "体操",
+    "Acrobatics": "特技",
     "Animal Handling": "驯兽",
     "Arcana": "奥秘",
     "Athletics": "运动",
@@ -11945,7 +11945,25 @@
     "Playing as {name}": "当前角色：{name}",
     "My dice: {label}": "我的掷骰方式：{label}",
     "Natural 1!": "天然 1！",
-    "contest": "对抗"
+    "contest": "对抗",
+    "Lay on Hands": "圣疗",
+    "Lay on Hands (HP pool)": "圣疗（生命值储备）",
+    "Great Weapon Fighting": "巨武器战斗",
+    "Female": "女性",
+    "Male": "男性",
+    "Nonbinary": "非二元性别",
+    "Artificer": "奇械师",
+    "from the {className} table at level {level}": "来自 {level} 级的 {className} 表",
+    "{className} level {level}": "{className} {level} 级",
+    "halved ({count})": "减半（{count}）",
+    "{count} at level 1": "1 级时 {count}",
+    "6 at level 1 + 2 a level after = {count}": "1 级时 6 + 之后每级 2 = {count}",
+    "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "你准备一份小法术列表，以智力施法，并用你的工具作为法器。你的注法与你法术同等重要。",
+    "Magical Tinkering": "魔法修补",
+    "Personality (optional)": "个性（可选）",
+    "Pick from the {background}'s suggestions or write your own.": "你可以从「{background}」背景的建议中选择，也可以自己写。",
+    "Pick from the suggestions or write your own.": "你可以选用建议，也可以自己写。",
+    "Leave any of them blank. The party can read these, and you can change them later from your character sheet.": "任意一项均可留空。队伍成员可以查看这些内容，之后你也可以在角色卡上修改。"
   },
   "contexts": {
     "autumn": {
@@ -13069,6 +13087,1473 @@
     },
     "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
       "tour": "帮助会解释每个按钮，并可重新播放这次引导。在手机上，它与旁白、声音和规则书共用跑团桌菜单。旁边的账户菜单包含设置、退出登录，在应用内还有返回主屏幕的入口。"
+    },
+    "Archery": {
+      "builder.fightingStyle.name": "箭术"
+    },
+    "+2 to attack rolls with ranged weapons.": {
+      "builder.fightingStyle.description": "使用远程武器时，攻击检定+2。"
+    },
+    "Defense": {
+      "builder.fightingStyle.name": "防御"
+    },
+    "+1 AC while wearing armor.": {
+      "builder.fightingStyle.description": "穿着护甲时，护甲等级（AC）+1。"
+    },
+    "Dueling": {
+      "builder.fightingStyle.name": "决斗"
+    },
+    "+2 damage with a one-handed melee weapon and no other weapon in hand.": {
+      "builder.fightingStyle.description": "持单手近战武器且另一只手未持其他武器时，伤害+2。"
+    },
+    "Great Weapon Fighting": {
+      "builder.fightingStyle.name": "巨武器战斗"
+    },
+    "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon.": {
+      "builder.fightingStyle.description": "双手持用具有双手或两用属性的近战武器攻击时，可以重掷掷出 1 或 2 的伤害骰，并须采用新结果。"
+    },
+    "Protection": {
+      "builder.fightingStyle.name": "守护"
+    },
+    "Reaction: impose disadvantage on an attack against an ally within 5 ft, using your shield.": {
+      "builder.fightingStyle.description": "反应：使用你的盾牌，使一次针对5英尺内盟友的攻击具有劣势。"
+    },
+    "Two-Weapon Fighting": {
+      "builder.fightingStyle.name": "双武器战斗"
+    },
+    "Add your ability modifier to the damage of your off-hand attack.": {
+      "builder.fightingStyle.description": "将你的属性调整值加到副手攻击的伤害上。"
+    },
+    "Common": {
+      "sheet.training.language": "通用语"
+    },
+    "Dwarvish": {
+      "sheet.training.language": "矮人语"
+    },
+    "Elvish": {
+      "sheet.training.language": "精灵语"
+    },
+    "Giant": {
+      "sheet.training.language": "巨人语"
+    },
+    "Gnomish": {
+      "sheet.training.language": "侏儒语"
+    },
+    "Goblin": {
+      "sheet.training.language": "地精语"
+    },
+    "Halfling": {
+      "sheet.training.language": "半身人语"
+    },
+    "Orc": {
+      "sheet.training.language": "兽人语"
+    },
+    "Abyssal": {
+      "sheet.training.language": "深渊语"
+    },
+    "Celestial": {
+      "sheet.training.language": "天界语"
+    },
+    "Draconic": {
+      "sheet.training.language": "龙语"
+    },
+    "Deep Speech": {
+      "sheet.training.language": "深层语"
+    },
+    "Infernal": {
+      "sheet.training.language": "炼狱语"
+    },
+    "Primordial": {
+      "sheet.training.language": "原初语"
+    },
+    "Sylvan": {
+      "sheet.training.language": "木族语"
+    },
+    "Undercommon": {
+      "sheet.training.language": "地底通用语"
+    },
+    "Auran": {
+      "sheet.training.language": "风族语"
+    },
+    "Aquan": {
+      "sheet.training.language": "水族语"
+    },
+    "Ignan": {
+      "sheet.training.language": "火族语"
+    },
+    "Terran": {
+      "sheet.training.language": "土族语"
+    },
+    "Darkvision 60 ft": {
+      "builder.lineage.trait": "黑暗视觉 60 英尺"
+    },
+    "Dwarven Resilience (adv. vs poison)": {
+      "builder.lineage.trait": "矮人坚韧（对抗毒素的优势）"
+    },
+    "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)": {
+      "builder.lineage.trait": "矮人战斗训练（战斧、手斧、轻锤、战锤）"
+    },
+    "Stonecunning": {
+      "builder.lineage.trait": "石工巧手"
+    },
+    "+1 HP per level (Dwarven Toughness)": {
+      "builder.lineage.trait": "每级 +1 生命值（矮人强韧）"
+    },
+    "Dwarven Armor Training (light and medium armor)": {
+      "builder.lineage.trait": "矮人护甲训练（轻甲和中甲）"
+    },
+    "Superior Darkvision 120 ft": {
+      "builder.lineage.trait": "高等黑暗视觉 120 英尺"
+    },
+    "Duergar Resilience (adv. vs illusions, charmed and paralyzed)": {
+      "builder.lineage.trait": "灰矮人韧性（对抗幻术、魅惑和麻痹时具有优势）"
+    },
+    "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)": {
+      "builder.lineage.trait": "灰矮人魔法（3级起可对自身施放变巨术，5级起可对自身施放隐形术，各1次/长休，无需材料成分）"
+    },
+    "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)": {
+      "builder.lineage.trait": "阳光敏感（在直射阳光下，攻击检定和基于视觉的感知检定具有劣势）"
+    },
+    "Fey Ancestry (adv. vs charm, immune to magical sleep)": {
+      "builder.lineage.trait": "精类血统（对抗魅惑具有优势，免疫魔法睡眠）"
+    },
+    "Trance": {
+      "builder.lineage.trait": "出神"
+    },
+    "Elf Weapon Training (longsword, shortsword, shortbow, longbow)": {
+      "builder.lineage.trait": "精灵武器训练（长剑、短剑、短弓、长弓）"
+    },
+    "One wizard cantrip": {
+      "builder.lineage.trait": "一个法师戏法"
+    },
+    "Perception proficiency (Keen Senses)": {
+      "builder.lineage.trait": "察觉熟练（敏锐感官）"
+    },
+    "Fleet of Foot (35 ft speed)": {
+      "builder.lineage.trait": "轻捷步伐（速度35英尺）"
+    },
+    "Mask of the Wild (hide when lightly obscured by nature)": {
+      "builder.lineage.trait": "野性面具（在自然环境中轻度遮蔽时可以进行躲藏）"
+    },
+    "Drow Magic (dancing lights cantrip)": {
+      "builder.lineage.trait": "卓尔魔法（舞光术戏法）"
+    },
+    "Fey Step (misty step, 1/short rest)": {
+      "builder.lineage.trait": "精类步（迷踪步，1次/短休）"
+    },
+    "Sea Elf Training (spear, trident, light crossbow, net)": {
+      "builder.lineage.trait": "海精灵训练（矛、三叉戟、轻弩、网）"
+    },
+    "30 ft swim speed": {
+      "builder.lineage.trait": "30英尺游泳速度"
+    },
+    "Amphibious (breathe air and water)": {
+      "builder.lineage.trait": "两栖（可以呼吸空气和水）"
+    },
+    "Friend of the Sea (share simple ideas with beasts that have a swimming speed)": {
+      "builder.lineage.trait": "海洋之友（可以与具有游泳速度的野兽交流简单想法）"
+    },
+    "Lucky (reroll nat 1 on d20)": {
+      "builder.lineage.trait": "幸运（d20掷出自然1时可重掷）"
+    },
+    "Brave (adv. vs frightened)": {
+      "builder.lineage.trait": "勇敢（对抗恐惧具有优势）"
+    },
+    "Halfling Nimbleness": {
+      "builder.lineage.trait": "半身人灵巧"
+    },
+    "Naturally Stealthy": {
+      "builder.lineage.trait": "天生潜行"
+    },
+    "Stout Resilience (adv. vs poison, resistance to poison damage)": {
+      "builder.lineage.trait": "壮实韧性（对抗毒素具有优势，具有毒素伤害抗性）"
+    },
+    "One extra language": {
+      "builder.lineage.trait": "一门额外语言"
+    },
+    "One feat of your choice (pick it in the feats section)": {
+      "builder.lineage.trait": "自选一个专长（在专长部分选择）"
+    },
+    "One skill proficiency of your choice": {
+      "builder.lineage.trait": "自选一项技能熟练"
+    },
+    "Draconic Ancestry": {
+      "builder.lineage.trait": "龙裔血统"
+    },
+    "Breath Weapon (2d6, DC 8 + CON mod + PB)": {
+      "builder.lineage.trait": "吐息武器（2d6，DC 8 + 体质调整值 + 熟练加值）"
+    },
+    "Damage Resistance (ancestry type)": {
+      "builder.lineage.trait": "伤害抗性（血统类型）"
+    },
+    "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)": {
+      "builder.lineage.trait": "侏儒狡黠（对抗魔法的智力/感知/魅力豁免检定具有优势）"
+    },
+    "Artificer's Lore": {
+      "builder.lineage.trait": "工匠学识"
+    },
+    "Tinker": {
+      "builder.lineage.trait": "修补匠"
+    },
+    "Natural Illusionist (minor illusion cantrip)": {
+      "builder.lineage.trait": "天生幻术师（次级幻影戏法）"
+    },
+    "Speak with Small Beasts": {
+      "builder.lineage.trait": "与小型野兽交谈"
+    },
+    "Stone Camouflage (adv. on Stealth in rocky terrain)": {
+      "builder.lineage.trait": "石之伪装（在岩石地形中潜行具有优势）"
+    },
+    "Fey Ancestry": {
+      "builder.lineage.trait": "精类血统"
+    },
+    "Two skill proficiencies of your choice (Skill Versatility)": {
+      "builder.lineage.trait": "自选两项技能熟练（技能多才）"
+    },
+    "Intimidation proficiency (Menacing)": {
+      "builder.lineage.trait": "威吓熟练（威吓者）"
+    },
+    "Relentless Endurance": {
+      "builder.lineage.trait": "不屈耐力"
+    },
+    "Savage Attacks": {
+      "builder.lineage.trait": "凶蛮攻击"
+    },
+    "Hellish Resistance (fire)": {
+      "builder.lineage.trait": "地狱抗性（火焰）"
+    },
+    "Infernal Legacy (thaumaturgy cantrip)": {
+      "builder.lineage.trait": "炼狱传承（奇术戏法）"
+    },
+    "Celestial Resistance (necrotic and radiant)": {
+      "builder.lineage.trait": "天界抗性（黯蚀和光耀）"
+    },
+    "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)": {
+      "builder.lineage.trait": "治愈之手（一个动作：被触碰的生物恢复等于你熟练加值数量的d4生命值，每长休1次）"
+    },
+    "Light Bearer (the light cantrip)": {
+      "builder.lineage.trait": "光明使者（光亮戏法）"
+    },
+    "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)": {
+      "builder.lineage.trait": "天界启示（从3级起，一个附赠动作：天界之翼、内在光辉或黯蚀寿衣，持续1分钟，每回合一次额外伤害等于你的熟练加值，每长休1次）"
+    },
+    "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)": {
+      "builder.lineage.trait": "石之坚韧（减少1d12 + 体质调整值的伤害，每短休1次）"
+    },
+    "Powerful Build (count as one size larger for carrying)": {
+      "builder.lineage.trait": "强力体格（负重时视为大一个体型）"
+    },
+    "Mountain Born (cold and altitude adapted)": {
+      "builder.lineage.trait": "山居者（适应寒冷和高海拔）"
+    },
+    "Athletics proficiency (Natural Athlete)": {
+      "builder.lineage.trait": "运动熟练（天生运动员）"
+    },
+    "Firbolg Magic (detect magic and disguise self, 1/short rest each)": {
+      "builder.lineage.trait": "皮克精魔法（侦测魔法和易容术，各每短休1次）"
+    },
+    "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)": {
+      "builder.lineage.trait": "隐匿步（以一个附赠动作隐形直到你的下个回合，每短休1次）"
+    },
+    "Speech of Beast and Leaf (beasts and plants understand you)": {
+      "builder.lineage.trait": "兽与叶之语（野兽和植物能理解你）"
+    },
+    "Feline Agility (double your speed for a turn, refreshed by not moving)": {
+      "builder.lineage.trait": "猫科敏捷（一回合内速度翻倍，不移动即可恢复）"
+    },
+    "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "猫爪（20英尺攀爬速度，1d4挥砍徒手打击）"
+    },
+    "Perception proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "察觉熟练（猫之天赋）"
+    },
+    "Stealth proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "隐匿熟练（猫之天赋）"
+    },
+    "Expert Forgery (advantage on checks to duplicate writing and craftwork)": {
+      "builder.lineage.trait": "伪造专家（复制笔迹和工艺品的检定具有优势）"
+    },
+    "Mimicry (reproduce any sound you have heard)": {
+      "builder.lineage.trait": "拟声（重现你听过的任何声音）"
+    },
+    "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)": {
+      "builder.lineage.trait": "天狗训练（从特技、欺瞒、巧手、隐匿中选择两项技能）"
+    },
+    "Natural Armor (AC 17, unmodified by Dexterity)": {
+      "builder.lineage.trait": "天生护甲（AC 17，不受敏捷调整）"
+    },
+    "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)": {
+      "builder.lineage.trait": "甲壳防御（缩回壳内，AC +4且豁免具有优势，但无法移动或执行动作）"
+    },
+    "Hold Breath (up to 1 hour)": {
+      "builder.lineage.trait": "屏息（最多1小时）"
+    },
+    "Claws (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "利爪（1d4挥砍徒手打击）"
+    },
+    "Survival proficiency (Tortle Instinct)": {
+      "builder.lineage.trait": "求生熟练（陆龟直觉）"
+    },
+    "Fire Resistance": {
+      "builder.lineage.trait": "火焰抗性"
+    },
+    "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "引火术（产生火焰，3级起每长休一次燃烧之手）"
+    },
+    "Acid Resistance": {
+      "builder.lineage.trait": "强酸抗性"
+    },
+    "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "唤浪术（塑水，3级起每长休一次造水术/枯水术）"
+    },
+    "Lightning Resistance": {
+      "builder.lineage.trait": "闪电抗性"
+    },
+    "Unending Breath (hold your breath indefinitely)": {
+      "builder.lineage.trait": "无尽呼吸（无限期屏息）"
+    },
+    "Mingle with the Wind (levitate 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "御风术（3级起每长休一次浮空术）"
+    },
+    "Earth Walk (difficult terrain of earth or stone costs no extra movement)": {
+      "builder.lineage.trait": "大地行走（土或石构成的困难地形不会消耗额外移动力）"
+    },
+    "Merge with Stone (pass without trace 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "融身入石（3级起每长休一次行踪无迹）"
+    },
+    "Shapechanger (alter your appearance as an action, no action economy cost to revert)": {
+      "builder.lineage.trait": "变形者（用一个动作改变外貌，恢复原貌无需动作）"
+    },
+    "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)": {
+      "builder.lineage.trait": "变形灵直觉（从欺瞒、洞悉、威吓、游说中选择两项技能）"
+    },
+    "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)": {
+      "builder.lineage.trait": "构装体韧性（无需进食、饮水或睡眠；免疫疾病、毒素和魔法睡眠）"
+    },
+    "Integrated Protection (+1 AC)": {
+      "builder.lineage.trait": "集成保护（AC +1）"
+    },
+    "Sentry's Rest (6 hours of inactive alertness in place of sleep)": {
+      "builder.lineage.trait": "哨兵之憩（6小时静止警觉代替睡眠）"
+    },
+    "One skill and one tool of your choice (Specialized Design)": {
+      "builder.lineage.trait": "自选一项技能和一种工具（专业设计）"
+    },
+    "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)": {
+      "builder.lineage.trait": "小型狂怒（对抗体型更大的生物时，每次短休一次，额外伤害等于你的等级）"
+    },
+    "Nimble Escape (Disengage or Hide as a bonus action)": {
+      "builder.lineage.trait": "灵巧逃脱（附赠动作撤离或躲藏）"
+    },
+    "Long-Limbed (5 extra feet of reach on melee attacks on your turn)": {
+      "builder.lineage.trait": "长臂（你的回合内近战攻击触及范围增加5英尺）"
+    },
+    "Surprise Attack (2d6 extra damage on a surprised creature in the first round)": {
+      "builder.lineage.trait": "突袭（第一轮对受惊生物造成额外2d6伤害）"
+    },
+    "Stealth proficiency (Sneaky)": {
+      "builder.lineage.trait": "隐匿熟练（鬼祟）"
+    },
+    "Natural Armor (AC 13 + DEX)": {
+      "builder.lineage.trait": "天生护甲（AC 13 + 敏捷调整值）"
+    },
+    "Bite (1d6 piercing unarmed strike)": {
+      "builder.lineage.trait": "啃咬（1d6穿刺伤害的徒手打击）"
+    },
+    "Hold Breath (up to 15 minutes)": {
+      "builder.lineage.trait": "屏息（最多15分钟）"
+    },
+    "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)": {
+      "builder.lineage.trait": "饥饿之颚（附赠动作啃咬，获得临时生命值，每次短休一次）"
+    },
+    "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)": {
+      "builder.lineage.trait": "猎人传说（从驯兽、自然、察觉、隐匿、生存中选择两项技能）"
+    },
+    "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)": {
+      "builder.lineage.trait": "狡诈工匠（短休时，用被杀生物的骨头和皮制作一面盾牌、一根短棒、一支标枪或飞镖）"
+    },
+    "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)": {
+      "builder.lineage.trait": "好斗（附赠动作：向你能看见的敌对生物移动至多等于你速度的距离）"
+    },
+    "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)": {
+      "builder.lineage.trait": "原始直觉（从驯兽、洞悉、威吓、医药、自然、察觉、生存中选择两项技能）"
+    },
+    "Cold Resistance": {
+      "builder.lineage.trait": "寒冷抗性"
+    },
+    "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)": {
+      "builder.lineage.trait": "操控气与水（3级起可施放云雾术，5级起可施放造风术和水墙术，各每次长休一次）"
+    },
+    "Emissary of the Sea (share simple ideas with beasts that breathe water)": {
+      "builder.lineage.trait": "海洋使者（与呼吸水的野兽交流简单想法）"
+    },
+    "Magic Resistance (adv. on saves against spells and other magic)": {
+      "builder.lineage.trait": "魔法抗性（对抗法术和其他魔法的豁免检定具有优势）"
+    },
+    "Poison Immunity (immune to poison damage and the poisoned condition)": {
+      "builder.lineage.trait": "毒素免疫（免疫毒素伤害和中毒状态）"
+    },
+    "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)": {
+      "builder.lineage.trait": "蛇之魔法（毒液喷溅戏法，随意对蛇施放动物 friendship，3级起可施放暗示术，每次长休一次）"
+    },
+    "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)": {
+      "builder.lineage.trait": "乞求、畏缩与哀求（一个动作：直到你下回合结束，盟友对你10英尺内敌人的攻击具有优势，每次短休一次）"
+    },
+    "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)": {
+      "builder.lineage.trait": "群体战术（若盟友在目标生物5英尺内，你对该生物的攻击检定具有优势）"
+    },
+    "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "飞行（飞行速度50英尺，穿着中甲或重甲时不可用）"
+    },
+    "Talons (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "利爪（1d4挥砍伤害的徒手打击）"
+    },
+    "Martial Training (light armor and two martial weapons of your choice)": {
+      "builder.lineage.trait": "军事训练（轻甲和两件自选的军用武器）"
+    },
+    "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": {
+      "builder.lineage.trait": "保全面子（每次短休一次，在一次未命中或失败的检定或豁免后，你视野内30英尺内每名盟友使该掷骰+1，最多+5）"
+    },
+    "Fey (your creature type is fey, not humanoid)": {
+      "builder.lineage.trait": "精类（你的生物类型为精类，而非类人）"
+    },
+    "Ram (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "冲撞（1d4 钝击，徒手打击）"
+    },
+    "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)": {
+      "builder.lineage.trait": "狂欢者（表演和游说熟练，以及一件自选乐器）"
+    },
+    "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)": {
+      "builder.lineage.trait": "欢跃（掷一个 d8，将结果加到每次跳远或跳高的距离上，单位为英尺）"
+    },
+    "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "飞行（飞行速度等于你的步行速度，穿着中甲或重甲时不可用）"
+    },
+    "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)": {
+      "builder.lineage.trait": "妖精魔法（戏法：德鲁伊伎俩；3 级起可施展妖火，5 级起可施展变巨/缩小术。每个法术每天可免费施展一次，完成长休后恢复，也可使用你的法术位施展。施法关键属性从智力、感知、魅力中选择）"
+    },
+    "Stealth proficiency (Silent Feathers)": {
+      "builder.lineage.trait": "隐匿熟练（静羽）"
+    },
+    "Hooves (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "蹄击（1d4 钝击，徒手打击）"
+    },
+    "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": {
+      "builder.lineage.trait": "冲锋（直线冲向一个生物至少 30 英尺并用近战武器命中它后，可以用附赠动作对其发动一次蹄击）"
+    },
+    "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": {
+      "builder.lineage.trait": "马体（计算负重和你可推动或拖动的重量时，视为大一个体型；每攀爬 1 英尺需额外消耗 4 英尺移动力）"
+    },
+    "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)": {
+      "builder.lineage.trait": "生存者（从驯兽、医药、自然、生存中选择一项技能熟练）"
+    },
+    "Hare-Trigger (add your proficiency bonus to initiative)": {
+      "builder.lineage.trait": "兔起鹘落（先攻检定加上你的熟练加值）"
+    },
+    "Perception proficiency (Leporine Senses)": {
+      "builder.lineage.trait": "察觉熟练（兔类感官）"
+    },
+    "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": {
+      "builder.lineage.trait": "兔跃（附赠动作跳跃，距离为 5 英尺乘以你的熟练加值；每天可使用的次数等于你的熟练加值，完成长休后恢复）"
+    },
+    "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)": {
+      "builder.lineage.trait": "幸运步法（敏捷豁免检定失败时，可用反应加 1d4；倒地或速度为 0 时不可用）"
+    },
+    "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)": {
+      "builder.lineage.trait": "变形（附赠动作，获得等于你的等级加体质调整值的临时生命值，持续 1 分钟；完成短休后恢复）"
+    },
+    "Dwarven Resilience": {
+      "builder.lineage.trait": "矮人坚韧"
+    },
+    "Dwarven Combat Training": {
+      "builder.lineage.trait": "矮人战斗训练"
+    },
+    "+1 HP per level": {
+      "builder.lineage.trait": "每级 +1 生命值"
+    },
+    "Dwarven Armor Training": {
+      "builder.lineage.trait": "矮人护甲训练"
+    },
+    "Duergar Resilience": {
+      "builder.lineage.trait": "灰矮人韧性"
+    },
+    "Duergar Magic": {
+      "builder.lineage.trait": "灰矮人魔法"
+    },
+    "Sunlight Sensitivity": {
+      "builder.lineage.trait": "阳光敏感"
+    },
+    "Elf Weapon Training": {
+      "builder.lineage.trait": "精灵武器训练"
+    },
+    "Perception proficiency": {
+      "builder.lineage.trait": "察觉熟练"
+    },
+    "Fleet of Foot": {
+      "builder.lineage.trait": "轻捷步伐"
+    },
+    "Mask of the Wild": {
+      "builder.lineage.trait": "野性面具"
+    },
+    "Drow Magic": {
+      "builder.lineage.trait": "卓尔魔法"
+    },
+    "Fey Step": {
+      "builder.lineage.trait": "精类步"
+    },
+    "Sea Elf Training": {
+      "builder.lineage.trait": "海精灵训练"
+    },
+    "Amphibious": {
+      "builder.lineage.trait": "两栖"
+    },
+    "Friend of the Sea": {
+      "builder.lineage.trait": "海洋之友"
+    },
+    "Lucky": {
+      "builder.lineage.trait": "幸运"
+    },
+    "Brave": {
+      "builder.lineage.trait": "勇敢"
+    },
+    "Stout Resilience": {
+      "builder.lineage.trait": "壮实韧性"
+    },
+    "One feat of your choice": {
+      "builder.lineage.trait": "自选一个专长"
+    },
+    "Breath Weapon": {
+      "builder.lineage.trait": "吐息武器"
+    },
+    "Damage Resistance": {
+      "builder.lineage.trait": "伤害抗性"
+    },
+    "Gnome Cunning": {
+      "builder.lineage.trait": "侏儒狡黠"
+    },
+    "Natural Illusionist": {
+      "builder.lineage.trait": "天生幻术师"
+    },
+    "Stone Camouflage": {
+      "builder.lineage.trait": "石之伪装"
+    },
+    "Two skill proficiencies of your choice": {
+      "builder.lineage.trait": "自选两项技能熟练"
+    },
+    "Intimidation proficiency": {
+      "builder.lineage.trait": "威吓熟练"
+    },
+    "Hellish Resistance": {
+      "builder.lineage.trait": "地狱抗性"
+    },
+    "Infernal Legacy": {
+      "builder.lineage.trait": "炼狱传承"
+    },
+    "Celestial Resistance": {
+      "builder.lineage.trait": "天界抗性"
+    },
+    "Healing Hands": {
+      "builder.lineage.trait": "治愈之手"
+    },
+    "Light Bearer": {
+      "builder.lineage.trait": "光明使者"
+    },
+    "Celestial Revelation": {
+      "builder.lineage.trait": "天界启示"
+    },
+    "Stone's Endurance": {
+      "builder.lineage.trait": "石之坚韧"
+    },
+    "Powerful Build": {
+      "builder.lineage.trait": "强力体格"
+    },
+    "Mountain Born": {
+      "builder.lineage.trait": "山居者"
+    },
+    "Athletics proficiency": {
+      "builder.lineage.trait": "运动熟练"
+    },
+    "Firbolg Magic": {
+      "builder.lineage.trait": "皮克精魔法"
+    },
+    "Hidden Step": {
+      "builder.lineage.trait": "隐匿步"
+    },
+    "Speech of Beast and Leaf": {
+      "builder.lineage.trait": "兽与叶之语"
+    },
+    "Feline Agility": {
+      "builder.lineage.trait": "猫科敏捷"
+    },
+    "Cat's Claws": {
+      "builder.lineage.trait": "猫爪"
+    },
+    "Stealth proficiency": {
+      "builder.lineage.trait": "隐匿熟练"
+    },
+    "Expert Forgery": {
+      "builder.lineage.trait": "伪造专家"
+    },
+    "Mimicry": {
+      "builder.lineage.trait": "拟声"
+    },
+    "Kenku Training": {
+      "builder.lineage.trait": "天狗训练"
+    },
+    "Natural Armor": {
+      "builder.lineage.trait": "天生护甲"
+    },
+    "Shell Defense": {
+      "builder.lineage.trait": "甲壳防御"
+    },
+    "Hold Breath": {
+      "builder.lineage.trait": "屏息"
+    },
+    "Claws": {
+      "builder.lineage.trait": "利爪"
+    },
+    "Survival proficiency": {
+      "builder.lineage.trait": "求生熟练"
+    },
+    "Reach to the Blaze": {
+      "builder.lineage.trait": "引火术"
+    },
+    "Call to the Wave": {
+      "builder.lineage.trait": "唤浪术"
+    },
+    "Unending Breath": {
+      "builder.lineage.trait": "无尽呼吸"
+    },
+    "Mingle with the Wind": {
+      "builder.lineage.trait": "御风术"
+    },
+    "Earth Walk": {
+      "builder.lineage.trait": "大地行走"
+    },
+    "Merge with Stone": {
+      "builder.lineage.trait": "融身入石"
+    },
+    "Shapechanger": {
+      "builder.lineage.trait": "变形者"
+    },
+    "Changeling Instincts": {
+      "builder.lineage.trait": "变形灵直觉"
+    },
+    "Constructed Resilience": {
+      "builder.lineage.trait": "构装体韧性"
+    },
+    "Integrated Protection": {
+      "builder.lineage.trait": "集成保护"
+    },
+    "Sentry's Rest": {
+      "builder.lineage.trait": "哨兵之憩"
+    },
+    "One skill and one tool of your choice": {
+      "builder.lineage.trait": "自选一项技能和一种工具"
+    },
+    "Fury of the Small": {
+      "builder.lineage.trait": "小型狂怒"
+    },
+    "Nimble Escape": {
+      "builder.lineage.trait": "灵巧逃脱"
+    },
+    "Long-Limbed": {
+      "builder.lineage.trait": "长臂"
+    },
+    "Surprise Attack": {
+      "builder.lineage.trait": "突袭"
+    },
+    "Bite": {
+      "builder.lineage.trait": "啃咬"
+    },
+    "Hungry Jaws": {
+      "builder.lineage.trait": "饥饿之颚"
+    },
+    "Hunter's Lore": {
+      "builder.lineage.trait": "猎人传说"
+    },
+    "Cunning Artisan": {
+      "builder.lineage.trait": "狡诈工匠"
+    },
+    "Aggressive": {
+      "builder.lineage.trait": "好斗"
+    },
+    "Primal Intuition": {
+      "builder.lineage.trait": "原始直觉"
+    },
+    "Control Air and Water": {
+      "builder.lineage.trait": "操控气与水"
+    },
+    "Emissary of the Sea": {
+      "builder.lineage.trait": "海洋使者"
+    },
+    "Magic Resistance": {
+      "builder.lineage.trait": "魔法抗性"
+    },
+    "Poison Immunity": {
+      "builder.lineage.trait": "毒素免疫"
+    },
+    "Serpent Magic": {
+      "builder.lineage.trait": "蛇之魔法"
+    },
+    "Grovel, Cower, and Beg": {
+      "builder.lineage.trait": "乞求、畏缩与哀求"
+    },
+    "Pack Tactics": {
+      "builder.lineage.trait": "群体战术"
+    },
+    "Flight": {
+      "builder.lineage.trait": "飞行"
+    },
+    "Talons": {
+      "builder.lineage.trait": "利爪"
+    },
+    "Martial Training": {
+      "builder.lineage.trait": "军事训练"
+    },
+    "Saving Face": {
+      "builder.lineage.trait": "保全面子"
+    },
+    "Fey": {
+      "builder.lineage.trait": "精类"
+    },
+    "Ram": {
+      "builder.lineage.trait": "冲撞"
+    },
+    "Reveler": {
+      "builder.lineage.trait": "狂欢者"
+    },
+    "Mirthful Leaps": {
+      "builder.lineage.trait": "欢跃"
+    },
+    "Fairy Magic": {
+      "builder.lineage.trait": "妖精魔法"
+    },
+    "Hooves": {
+      "builder.lineage.trait": "蹄击"
+    },
+    "Charge": {
+      "builder.lineage.trait": "冲锋"
+    },
+    "Equine Build": {
+      "builder.lineage.trait": "马体"
+    },
+    "Survivor": {
+      "builder.lineage.trait": "生存者"
+    },
+    "Hare-Trigger": {
+      "builder.lineage.trait": "兔起鹘落"
+    },
+    "Rabbit Hop": {
+      "builder.lineage.trait": "兔跃"
+    },
+    "Lucky Footwork": {
+      "builder.lineage.trait": "幸运步法"
+    },
+    "Shifting": {
+      "builder.lineage.trait": "变形"
+    },
+    "I find a lesson from scripture in almost everything that happens.": {
+      "builder.persona.suggestion": "我几乎能从发生的每件事中找到经文中的教诲。"
+    },
+    "I keep my voice low and my hands folded, the way the temple taught me.": {
+      "builder.persona.suggestion": "我压低嗓音、双手交叠，一如神殿教导我的那样。"
+    },
+    "I offer a blessing to strangers whether they want one or not.": {
+      "builder.persona.suggestion": "无论陌生人是否想要，我都会向他们献上祝福。"
+    },
+    "Quiet unsettles me, so I fill it with prayer.": {
+      "builder.persona.suggestion": "寂静让我不安，所以我用祈祷来填满它。"
+    },
+    "Devotion. The rites matter, and I will keep them even on the road. (Lawful)": {
+      "builder.persona.suggestion": "虔诚。仪式很重要，即使在旅途中我也会坚持。 (守序)"
+    },
+    "Compassion. My faith means nothing if I walk past someone in need. (Good)": {
+      "builder.persona.suggestion": "同情。如果我走过需要帮助的人身边，我的信仰就毫无意义。 (善良)"
+    },
+    "Renewal. The old order of the temple must change, and I will help change it. (Chaotic)": {
+      "builder.persona.suggestion": "革新。神庙的旧秩序必须改变，我会帮助改变它。 (混乱)"
+    },
+    "Purpose. I trust that my god has a task for me, and I mean to find it. (Any)": {
+      "builder.persona.suggestion": "使命。我相信我的神有任务交给我，我决心找到它。 (任意)"
+    },
+    "I carry a relic from my temple and would die before letting it be defiled.": {
+      "builder.persona.suggestion": "我带着神庙的一件圣物，宁死也不让它被亵渎。"
+    },
+    "The priest who raised me vanished, and I am searching for them.": {
+      "builder.persona.suggestion": "抚养我的牧师失踪了，我正在寻找他们。"
+    },
+    "I owe my life to a stranger who shared my faith, and I mean to repay it.": {
+      "builder.persona.suggestion": "我欠一个与我同信仰的陌生人一条命，我决心偿还。"
+    },
+    "A rival temple slandered mine, and I will clear its name.": {
+      "builder.persona.suggestion": "一个敌对神庙诽谤了我的神庙，我要为它正名。"
+    },
+    "I judge those who do not share my faith more harshly than I should.": {
+      "builder.persona.suggestion": "我对那些不与我同信仰的人评判过于严厉。"
+    },
+    "I trust anyone who wears the holy symbol of my god.": {
+      "builder.persona.suggestion": "我信任任何佩戴我神祇圣徽的人。"
+    },
+    "I hide a doubt about my god that I have never spoken aloud.": {
+      "builder.persona.suggestion": "我对我神祇的怀疑从未说出口。"
+    },
+    "Once I decide something is sacred, I will not bend on it.": {
+      "builder.persona.suggestion": "一旦我认定某事是神圣的，我就不会妥协。"
+    },
+    "I have a new name and a new story for every town.": {
+      "builder.persona.suggestion": "我在每个城镇都有新名字和新故事。"
+    },
+    "I flatter people out of habit, even when I want nothing from them.": {
+      "builder.persona.suggestion": "我习惯性地奉承别人，即使我对他无所求。"
+    },
+    "I always know where the nearest exit is.": {
+      "builder.persona.suggestion": "我总是知道最近的出口在哪里。"
+    },
+    "I laugh at my own jokes before anyone else can.": {
+      "builder.persona.suggestion": "我会在别人之前先笑自己的笑话。"
+    },
+    "Freedom. Nobody gets to tell me who I am. (Chaotic)": {
+      "builder.persona.suggestion": "自由。没人能告诉我我是谁。 (混乱)"
+    },
+    "Fairness. I only fleece people who can afford it, or who deserve it. (Good)": {
+      "builder.persona.suggestion": "公平。我只骗那些负担得起的人，或者活该的人。 (善良)"
+    },
+    "Comfort. A soft bed and a full purse are worth a few lies. (Neutral)": {
+      "builder.persona.suggestion": "舒适。一张软床和一个饱满的钱包值得说几个谎。 (中立)"
+    },
+    "Craft. A con done well is a work of art. (Any)": {
+      "builder.persona.suggestion": "手艺。一场精彩的骗局是艺术品。 (任意)"
+    },
+    "I once swindled the wrong person, and they are still looking for me.": {
+      "builder.persona.suggestion": "我曾骗错了人，他们还在找我。"
+    },
+    "My old partner went to prison in my place. I owe them everything.": {
+      "builder.persona.suggestion": "我的老搭档替我进了监狱。我欠他们一切。"
+    },
+    "I send part of every take to a family who thinks I am a merchant.": {
+      "builder.persona.suggestion": "我把每次所得的一部分寄给一个以为我是商人的家庭。"
+    },
+    "There is one mark I could never fool, and I will try again.": {
+      "builder.persona.suggestion": "有一个目标我从未能骗过，我会再试一次。"
+    },
+    "I cannot pass up a gullible target, even when it puts us all at risk.": {
+      "builder.persona.suggestion": "我无法放过一个轻信的目标，即使这会让我们所有人陷入危险。"
+    },
+    "I lie when the truth would serve me better.": {
+      "builder.persona.suggestion": "当真相对我更有利时，我反而会说谎。"
+    },
+    "Coin in front of me is coin I already think of as mine.": {
+      "builder.persona.suggestion": "我面前的硬币，我早已视为己有。"
+    },
+    "I panic when someone sees through one of my stories.": {
+      "builder.persona.suggestion": "当有人看穿我的某个故事时，我会惊慌失措。"
+    },
+    "I size up every room for what is worth taking.": {
+      "builder.persona.suggestion": "我打量每个房间，看有什么值得拿走。"
+    },
+    "I keep my back to the wall and my voice down.": {
+      "builder.persona.suggestion": "我背靠墙壁，压低声音。"
+    },
+    "I talk my way around a problem before I reach for a knife.": {
+      "builder.persona.suggestion": "在伸手拿刀之前，我会先靠嘴皮子绕开问题。"
+    },
+    "I never forget a face, or a debt.": {
+      "builder.persona.suggestion": "我从不忘记一张脸，或一笔债。"
+    },
+    "Loyalty. I do not sell out my crew, ever. (Lawful)": {
+      "builder.persona.suggestion": "忠诚。我绝不背叛我的团队。（守序）"
+    },
+    "Freedom. Laws are chains made by rich people. (Chaotic)": {
+      "builder.persona.suggestion": "自由。法律是富人打造的锁链。（混乱）"
+    },
+    "Redemption. I want to be more than what I have done. (Good)": {
+      "builder.persona.suggestion": "救赎。我想超越我过去的所作所为。（善良）"
+    },
+    "Greed. I will do whatever it takes to get rich. (Evil)": {
+      "builder.persona.suggestion": "贪婪。为了发财，我什么都愿意做。（邪恶）"
+    },
+    "My old gang is in trouble, and I am the only one who got out.": {
+      "builder.persona.suggestion": "我的旧帮派陷入麻烦，而我是唯一逃出来的人。"
+    },
+    "I am saving every coin to buy a better life for someone I love.": {
+      "builder.persona.suggestion": "我正在攒下每一枚硬币，为我爱的人买更好的生活。"
+    },
+    "A guard captain ruined my life, and one day I will return the favor.": {
+      "builder.persona.suggestion": "一个卫兵队长毁了我的人生，总有一天我会以牙还牙。"
+    },
+    "I stole something I should not have, and its owner wants it back.": {
+      "builder.persona.suggestion": "我偷了不该偷的东西，而它的主人想要回去。"
+    },
+    "When I see something valuable, I start planning how to take it.": {
+      "builder.persona.suggestion": "当我看到值钱的东西时，我就开始盘算怎么拿走它。"
+    },
+    "I would rather run than fight fair.": {
+      "builder.persona.suggestion": "我宁愿逃跑也不愿公平战斗。"
+    },
+    "I assume everyone is working an angle, because I always am.": {
+      "builder.persona.suggestion": "我假设每个人都在打自己的算盘，因为我也总是如此。"
+    },
+    "An innocent died because of a job I did, and I hide it.": {
+      "builder.persona.suggestion": "因为我干的一票，一个无辜者死了，而我隐瞒了这件事。"
+    },
+    "I turn every meal into an audience.": {
+      "builder.persona.suggestion": "我把每顿饭都变成一场表演。"
+    },
+    "I know a song for every occasion, and some for no occasion at all.": {
+      "builder.persona.suggestion": "我知道一首适合每个场合的歌，还有些歌完全不适合任何场合。"
+    },
+    "I change my voice to fit whoever I am talking to.": {
+      "builder.persona.suggestion": "我会改变声音来迎合与我交谈的人。"
+    },
+    "Applause is the best thing in the world, and silence the worst.": {
+      "builder.persona.suggestion": "掌声是世上最好的东西，而沉默是最糟的。"
+    },
+    "Joy. The world is grim enough; people need something to smile about. (Good)": {
+      "builder.persona.suggestion": "欢乐。世界已经够严峻了；人们需要一些能微笑的理由。（善良）"
+    },
+    "Expression. Art should say what others are afraid to. (Chaotic)": {
+      "builder.persona.suggestion": "表达。艺术应该说出别人不敢说的话。（混乱）"
+    },
+    "Fame. I will be remembered long after I am gone. (Any)": {
+      "builder.persona.suggestion": "名声。在我离去很久之后，我仍会被铭记。（任意）"
+    },
+    "Tradition. The old songs keep the old truths alive. (Lawful)": {
+      "builder.persona.suggestion": "传统。古老的歌谣让古老的真理生生不息。（守序）"
+    },
+    "My first instrument belonged to my teacher, and I would never part with it.": {
+      "builder.persona.suggestion": "我的第一件乐器属于我的老师，我永远不会与它分离。"
+    },
+    "A rival performer stole my best work, and I want it back.": {
+      "builder.persona.suggestion": "一个对手表演者偷走了我最好的作品，我要把它拿回来。"
+    },
+    "I perform to honor a troupe that was lost on the road.": {
+      "builder.persona.suggestion": "我表演是为了纪念一个在旅途中失散的剧团。"
+    },
+    "Someone in my audience once saved my life. I still look for their face.": {
+      "builder.persona.suggestion": "我观众中的某个人曾救过我的命。我仍在寻找他们的面孔。"
+    },
+    "I cannot resist a dramatic gesture, however badly timed.": {
+      "builder.persona.suggestion": "我无法抗拒戏剧性的举动，无论时机多么糟糕。"
+    },
+    "I need to be the center of attention, and I sulk when I am not.": {
+      "builder.persona.suggestion": "我需要成为关注的焦点，否则我就会闷闷不乐。"
+    },
+    "I spend money as fast as I earn it.": {
+      "builder.persona.suggestion": "我花钱和赚钱一样快。"
+    },
+    "I fall in love with someone new in every town.": {
+      "builder.persona.suggestion": "我在每个城镇都会爱上新的人。"
+    },
+    "I judge people by what they do, not who their parents were.": {
+      "builder.persona.suggestion": "我评判人看他们做什么，而不是看他们的父母是谁。"
+    },
+    "When someone is in trouble, I step in before I think.": {
+      "builder.persona.suggestion": "当有人遇到麻烦时，我会不假思索地介入。"
+    },
+    "I speak plainly and expect others to do the same.": {
+      "builder.persona.suggestion": "我说话直率，也希望别人如此。"
+    },
+    "I still work with my hands to keep them honest.": {
+      "builder.persona.suggestion": "我仍然用双手工作，以保持诚实。"
+    },
+    "Justice. The powerful should answer for what they do. (Good)": {
+      "builder.persona.suggestion": "正义。强者应该为自己的行为负责。（善良）"
+    },
+    "Independence. Common folk can rule themselves. (Chaotic)": {
+      "builder.persona.suggestion": "独立。平民可以自治。（混乱）"
+    },
+    "Duty. My village trusted me, and I will not let them down. (Lawful)": {
+      "builder.persona.suggestion": "责任。我的村庄信任我，我不会让他们失望。（守序）"
+    },
+    "Destiny. I was meant for something more than the fields. (Any)": {
+      "builder.persona.suggestion": "命运。我注定要成就比田野更多的事情。（任意）"
+    },
+    "My home village still tells the story of what I did, and I mean to deserve it.": {
+      "builder.persona.suggestion": "我的家乡仍在传颂我所做的事，我决心配得上它。"
+    },
+    "A lord took everything from my family, and I will see it returned.": {
+      "builder.persona.suggestion": "一位领主夺走了我家的一切，我要看到它被归还。"
+    },
+    "I protect the people who cannot protect themselves.": {
+      "builder.persona.suggestion": "我保护那些无法保护自己的人。"
+    },
+    "I carry a token from the first person I saved.": {
+      "builder.persona.suggestion": "我带着我救过的第一个人的信物。"
+    },
+    "I am convinced I can win any fight, however bad the odds.": {
+      "builder.persona.suggestion": "我确信自己能赢得任何战斗，无论胜算多么渺茫。"
+    },
+    "I do not trust anyone with fine clothes and soft hands.": {
+      "builder.persona.suggestion": "我不信任任何穿着华丽、双手柔软的人。"
+    },
+    "My stubborn pride keeps me from asking for help.": {
+      "builder.persona.suggestion": "我固执的骄傲让我不愿寻求帮助。"
+    },
+    "I believe my own legend a little too much.": {
+      "builder.persona.suggestion": "我有点太相信自己的传奇了。"
+    },
+    "I judge everything by how well it was made.": {
+      "builder.persona.suggestion": "我以制作的好坏来评判一切。"
+    },
+    "I always have a price in mind, even for a kindness.": {
+      "builder.persona.suggestion": "我心里总有个价码，即便是善举也不例外。"
+    },
+    "I talk shop with anyone who stands still long enough.": {
+      "builder.persona.suggestion": "只要有人愿意站着听，我就跟他们聊本行。"
+    },
+    "I keep careful records of every deal I make.": {
+      "builder.persona.suggestion": "我做的每一笔交易都仔细记录在案。"
+    },
+    "Community. A guild protects its own, and so do I. (Lawful)": {
+      "builder.persona.suggestion": "社群。公会保护自己人，我也一样。（守序）"
+    },
+    "Excellence. Good enough never is. (Any)": {
+      "builder.persona.suggestion": "卓越。差不多永远不够。（任意）"
+    },
+    "Generosity. My skill is a gift I should share. (Good)": {
+      "builder.persona.suggestion": "慷慨。我的技艺是应当分享的礼物。（善良）"
+    },
+    "Ambition. One day I will run the guild. (Evil)": {
+      "builder.persona.suggestion": "野心。总有一天我会掌管公会。（邪恶）"
+    },
+    "The workshop where I learned my craft means everything to me.": {
+      "builder.persona.suggestion": "我学手艺的那间工坊对我意味着一切。"
+    },
+    "I made something for a patron who never paid, and I will collect.": {
+      "builder.persona.suggestion": "我为一位主顾做了东西，他从未付钱，我会讨回来。"
+    },
+    "My guild sponsored my travels, and I owe them a return.": {
+      "builder.persona.suggestion": "公会资助了我的旅行，我欠他们一份回报。"
+    },
+    "I am searching for a lost technique my master spoke of.": {
+      "builder.persona.suggestion": "我正在寻找我师父提过的一门失传技艺。"
+    },
+    "I will do almost anything to get my hands on something rare.": {
+      "builder.persona.suggestion": "为了弄到稀罕东西，我几乎什么都愿意做。"
+    },
+    "I look down on anyone who works carelessly.": {
+      "builder.persona.suggestion": "我看不起任何做事马虎的人。"
+    },
+    "I cannot let an insult to my work pass.": {
+      "builder.persona.suggestion": "对我的作品出言不逊，我绝不能当作没听见。"
+    },
+    "I am sure there is a better deal around the next corner.": {
+      "builder.persona.suggestion": "我确信下一个转角就有更好的交易。"
+    },
+    "I am comfortable with long silences, and other people are not.": {
+      "builder.persona.suggestion": "长时间沉默让我自在，别人却不然。"
+    },
+    "I talk to animals as if they were old friends.": {
+      "builder.persona.suggestion": "我跟动物说话，就像跟老朋友说话一样。"
+    },
+    "I take my time before I answer anything.": {
+      "builder.persona.suggestion": "回答任何事之前，我都要慢慢来。"
+    },
+    "Crowds and noise wear on me quickly.": {
+      "builder.persona.suggestion": "人群和噪音很快就会让我疲惫。"
+    },
+    "Knowledge. The truth I found in solitude must be understood. (Neutral)": {
+      "builder.persona.suggestion": "知识。我在独处中发现的真相必须被理解。（中立）"
+    },
+    "Peace. Most quarrels are not worth having. (Good)": {
+      "builder.persona.suggestion": "和平。大多数争吵都不值得。（善良）"
+    },
+    "Self-reliance. I answer to no one but my own conscience. (Chaotic)": {
+      "builder.persona.suggestion": "自立。除了自己的良心，我不对任何人负责。（混乱）"
+    },
+    "Discipline. Mind and body must be kept in order. (Lawful)": {
+      "builder.persona.suggestion": "纪律。身心都必须保持井然有序。（守序）"
+    },
+    "The discovery I made in isolation must reach the right ears.": {
+      "builder.persona.suggestion": "我在与世隔绝中获得的发现，必须传到该听到的人耳中。"
+    },
+    "I left my retreat to find the one person I still care about.": {
+      "builder.persona.suggestion": "我离开隐居地，是为了找到我仍然在乎的那个人。"
+    },
+    "I keep a journal of everything I have seen since I came back to the world.": {
+      "builder.persona.suggestion": "我记着一本日记，写满我重返世间后所见的一切。"
+    },
+    "Something terrible drove me into hiding, and I mean to face it.": {
+      "builder.persona.suggestion": "某种可怕的东西迫使我躲藏起来，我打算直面它。"
+    },
+    "I forget the manners other people expect.": {
+      "builder.persona.suggestion": "我忘了别人期望的礼节。"
+    },
+    "I hold secrets so tightly that I hurt those around me.": {
+      "builder.persona.suggestion": "我把秘密守得太紧，以至于伤害了身边的人。"
+    },
+    "I am sure my insight puts me above ordinary concerns.": {
+      "builder.persona.suggestion": "我确信自己的洞察力让我超越于凡俗事务之上。"
+    },
+    "I let my curiosity lead me into danger.": {
+      "builder.persona.suggestion": "我让好奇心把我引入险境。"
+    },
+    "My manners are flawless, even in a muddy tavern.": {
+      "builder.persona.suggestion": "我的举止无可挑剔，即使在泥泞的酒馆里也是如此。"
+    },
+    "I expect to be listened to, and I usually am.": {
+      "builder.persona.suggestion": "我期望别人听我说话，而且通常他们确实在听。"
+    },
+    "I am quick to praise good service and slow to forgive bad.": {
+      "builder.persona.suggestion": "我乐于称赞良好的服务，却迟迟不肯原谅糟糕的服务。"
+    },
+    "I hide my worries behind a polite smile.": {
+      "builder.persona.suggestion": "我用礼貌的微笑掩饰自己的忧虑。"
+    },
+    "Responsibility. Privilege means duty to those below me. (Lawful)": {
+      "builder.persona.suggestion": "责任。特权意味着对下位者的义务。（守序）"
+    },
+    "Nobility. True worth is shown by deeds, not by birth. (Good)": {
+      "builder.persona.suggestion": "高贵。真正的价值体现在行动上，而非出身。（善良）"
+    },
+    "Power. Influence is the only thing that lasts. (Evil)": {
+      "builder.persona.suggestion": "权力。影响力是唯一持久的东西。（邪恶）"
+    },
+    "Family. The honor of my house comes first. (Any)": {
+      "builder.persona.suggestion": "家族。我家族的荣誉高于一切。（任意）"
+    },
+    "My house has fallen on hard times, and I will restore it.": {
+      "builder.persona.suggestion": "我的家族已陷入困境，我将重振它。"
+    },
+    "I am promised in marriage to someone I have never met.": {
+      "builder.persona.suggestion": "我与一个素未谋面的人有婚约。"
+    },
+    "A servant raised me more than my parents did, and I would do anything for them.": {
+      "builder.persona.suggestion": "一位仆人比我的父母更多地抚养了我，我愿意为他们做任何事。"
+    },
+    "A rival house wronged mine, and I will see it humbled.": {
+      "builder.persona.suggestion": "一个敌对的家族曾冤枉我的家族，我要看着它颜面扫地。"
+    },
+    "I secretly think I am better than everyone else.": {
+      "builder.persona.suggestion": "我私下认为自己比所有人都强。"
+    },
+    "I cannot stand to be seen doing menial work.": {
+      "builder.persona.suggestion": "我无法忍受被人看到做低贱的工作。"
+    },
+    "I hide a scandal that could ruin my family.": {
+      "builder.persona.suggestion": "我隐藏着一桩可能毁掉我家族的丑闻。"
+    },
+    "I spend coin as if it will never run out.": {
+      "builder.persona.suggestion": "我花钱如流水，仿佛永远花不完。"
+    },
+    "I am more at home under the stars than under a roof.": {
+      "builder.persona.suggestion": "比起屋顶之下，我在星空下更自在。"
+    },
+    "I measure people by how they treat the land.": {
+      "builder.persona.suggestion": "我以人们对待土地的方式来衡量他们。"
+    },
+    "I would rather track a beast than make small talk.": {
+      "builder.persona.suggestion": "我宁愿追踪一头野兽，也不愿闲聊。"
+    },
+    "I eat whatever is put in front of me and ask what else there is.": {
+      "builder.persona.suggestion": "放在我面前的东西我都吃，还会问还有什么可吃的。"
+    },
+    "Change. Life is a river, and I go where it carries me. (Chaotic)": {
+      "builder.persona.suggestion": "变化。生活是一条河，我随它漂流。（混乱）"
+    },
+    "Harmony. Take only what the wild can spare. (Good)": {
+      "builder.persona.suggestion": "和谐。只取荒野所能给予的。（善良）"
+    },
+    "Strength. The weak are protected by the strong, or they perish. (Evil)": {
+      "builder.persona.suggestion": "力量。弱者受强者保护，否则便会灭亡。（邪恶）"
+    },
+    "Kin. My people's ways must survive. (Lawful)": {
+      "builder.persona.suggestion": "亲族。我族人的生活方式必须延续下去。（守序）"
+    },
+    "My tribe was scattered, and I will bring them back together.": {
+      "builder.persona.suggestion": "我的部落被驱散了，我要让他们重新团聚。"
+    },
+    "I carry the bones of an ancestor to their proper resting place.": {
+      "builder.persona.suggestion": "我带着一位祖先的遗骨，要将其送到安息之地。"
+    },
+    "A beast I raised was taken from me, and I will find it.": {
+      "builder.persona.suggestion": "我养大的一只野兽被夺走了，我要找到它。"
+    },
+    "I swore to guard a sacred place in the wild.": {
+      "builder.persona.suggestion": "我曾发誓守护荒野中的一处圣地。"
+    },
+    "I do not trust towns, or the people who live in them.": {
+      "builder.persona.suggestion": "我不信任城镇，也不信任住在那里的人。"
+    },
+    "I solve problems with force when patience would do.": {
+      "builder.persona.suggestion": "在耐心就能解决问题的时候，我却用武力解决。"
+    },
+    "I drink too deeply when the hunt is over.": {
+      "builder.persona.suggestion": "狩猎结束后，我喝得太多了。"
+    },
+    "I will not back down from a challenge, however foolish.": {
+      "builder.persona.suggestion": "面对挑战，无论多么愚蠢，我都不会退缩。"
+    },
+    "I quote books that nobody else has read.": {
+      "builder.persona.suggestion": "我引用没人读过的书。"
+    },
+    "I lose track of time whenever I find something new to study.": {
+      "builder.persona.suggestion": "每当发现新东西可以研究，我就会忘记时间。"
+    },
+    "I correct other people's facts, kindly but always.": {
+      "builder.persona.suggestion": "我总是善意地纠正别人的事实错误，从不例外。"
+    },
+    "I take notes on everything, including conversations.": {
+      "builder.persona.suggestion": "我对一切事物都做笔记，包括谈话。"
+    },
+    "Knowledge. Understanding is the path to everything worth having. (Neutral)": {
+      "builder.persona.suggestion": "知识。理解是通往一切值得拥有之物的道路。（中立）"
+    },
+    "Sharing. Knowledge locked away does no good. (Good)": {
+      "builder.persona.suggestion": "分享。被锁起来的知识毫无用处。（善良）"
+    },
+    "Order. The world makes sense once it is properly catalogued. (Lawful)": {
+      "builder.persona.suggestion": "秩序。一旦被妥善分类，世界就说得通了。（守序）"
+    },
+    "Mastery. Knowing more than others is power over them. (Evil)": {
+      "builder.persona.suggestion": "精通。比他人知道得更多就是对他人的力量。（邪恶）"
+    },
+    "I am searching for a book that may not exist.": {
+      "builder.persona.suggestion": "我在寻找一本可能并不存在的书。"
+    },
+    "My old library burned, and I will learn what started the fire.": {
+      "builder.persona.suggestion": "我原来的图书馆烧毁了，我要查明起火的原因。"
+    },
+    "My mentor left a question unanswered, and I will answer it.": {
+      "builder.persona.suggestion": "我的导师留下了一个未解答的问题，我要解答它。"
+    },
+    "I guard a secret that scholars would kill for.": {
+      "builder.persona.suggestion": "我守护着一个学者们会为之杀人的秘密。"
+    },
+    "I overlook obvious answers while I chase clever ones.": {
+      "builder.persona.suggestion": "我在追逐巧妙答案时忽略了显而易见的答案。"
+    },
+    "I am easily distracted by the promise of new knowledge.": {
+      "builder.persona.suggestion": "我很容易被新知识的承诺分散注意力。"
+    },
+    "I talk down to people who know less than I do.": {
+      "builder.persona.suggestion": "我对懂得比我少的人说话居高临下。"
+    },
+    "I would risk a great deal to read a forbidden text.": {
+      "builder.persona.suggestion": "为了读到一份禁书，我愿意冒很大的险。"
+    },
+    "I have a sea story for every situation, and most are true.": {
+      "builder.persona.suggestion": "任何场合我都能讲一个航海故事，而且大多是真的。"
+    },
+    "I work hard and play harder.": {
+      "builder.persona.suggestion": "我拼命干活，玩得更拼命。"
+    },
+    "Storms do not frighten me; still water does.": {
+      "builder.persona.suggestion": "风暴吓不倒我；平静的水面才会。"
+    },
+    "I curse like a deckhand when I am angry, and often when I am not.": {
+      "builder.persona.suggestion": "我生气时会像水手一样骂人，不生气时也常常如此。"
+    },
+    "Crew. We live or drown together. (Lawful)": {
+      "builder.persona.suggestion": "船员。我们要么一起活，要么一起淹死。（守序）"
+    },
+    "Freedom. The open sea answers to no king. (Chaotic)": {
+      "builder.persona.suggestion": "自由。开阔的大海不向任何国王低头。（混乱）"
+    },
+    "Mastery. I will captain my own ship one day. (Any)": {
+      "builder.persona.suggestion": "精通。总有一天我要当上自己船的船长。（任意）"
+    },
+    "Fairness. Every hand gets an honest share. (Good)": {
+      "builder.persona.suggestion": "公平。每个人都该分到诚实的一份。（善良）"
+    },
+    "My first ship sank, and I want to know why.": {
+      "builder.persona.suggestion": "我的第一艘船沉了，我想知道为什么。"
+    },
+    "I left someone waiting in a port, and I mean to go back.": {
+      "builder.persona.suggestion": "我把某个人留在了港口等待，我打算回去。"
+    },
+    "A captain once spared me when they should not have, and I owe them.": {
+      "builder.persona.suggestion": "有位船长曾在不该饶我时饶了我一命，我欠他一份情。"
+    },
+    "I am hunting the pirates who took my shipmates.": {
+      "builder.persona.suggestion": "我在追捕那些夺走我船友的海盗。"
+    },
+    "I follow orders only when I like who gives them.": {
+      "builder.persona.suggestion": "只有当发令的人合我意时，我才会服从命令。"
+    },
+    "I gamble away my wages faster than I earn them.": {
+      "builder.persona.suggestion": "我输掉工钱的速度比赚到它们还快。"
+    },
+    "I cannot resist a bet, or a dare.": {
+      "builder.persona.suggestion": "我抵挡不住打赌或激将的诱惑。"
+    },
+    "I believe every sailor's superstition and act on them.": {
+      "builder.persona.suggestion": "我相信水手的每一种迷信，并照此行事。"
+    },
+    "I keep my gear clean and ready, even when we are resting.": {
+      "builder.persona.suggestion": "即使休息时，我也把装备保持干净、随时可用。"
+    },
+    "I am polite to officers and blunt with everyone else.": {
+      "builder.persona.suggestion": "我对军官彬彬有礼，对其他人则直言不讳。"
+    },
+    "I can sleep anywhere and wake at the smallest sound.": {
+      "builder.persona.suggestion": "我在哪儿都能睡着，再小的声音也能把我惊醒。"
+    },
+    "I tell war stories that make the battles sound smaller than they were.": {
+      "builder.persona.suggestion": "我讲的战争故事总把战斗说得比实际小。"
+    },
+    "Duty. Orders exist for a reason. (Lawful)": {
+      "builder.persona.suggestion": "职责。命令的存在自有其理由。（守序）"
+    },
+    "Protection. I fight so others do not have to. (Good)": {
+      "builder.persona.suggestion": "守护。我战斗，是为了让别人不必战斗。（善良）"
+    },
+    "Glory. A soldier's name should be remembered. (Any)": {
+      "builder.persona.suggestion": "荣耀。士兵的名字应当被铭记。（任意）"
+    },
+    "Might. The strong decide, and I intend to be strong. (Evil)": {
+      "builder.persona.suggestion": "强权。强者说了算，而我要成为强者。（邪恶）"
+    },
+    "I will never forget the comrade who died beside me.": {
+      "builder.persona.suggestion": "我永远不会忘记在我身旁死去的战友。"
+    },
+    "My old unit still counts on me, wherever I am.": {
+      "builder.persona.suggestion": "无论我身在何处，我的老部队仍然指望着我。"
+    },
+    "I carry the banner of a company that no longer exists.": {
+      "builder.persona.suggestion": "我扛着一面早已不存在的连队的旗帜。"
+    },
+    "An officer sent us into a slaughter, and I will see them answer for it.": {
+      "builder.persona.suggestion": "一个军官把我们送进了屠场，我要让他们为此付出代价。"
+    },
+    "Nightmares of a battle long past still keep me up.": {
+      "builder.persona.suggestion": "久远战役的噩梦仍然让我夜不能寐。"
+    },
+    "I obey anyone who sounds like they are in command.": {
+      "builder.persona.suggestion": "谁听起来像是个指挥官，我就听谁的。"
+    },
+    "I cannot admit when I am beaten.": {
+      "builder.persona.suggestion": "我无法承认自己被打败了。"
+    },
+    "I have little patience for those who have never seen a fight.": {
+      "builder.persona.suggestion": "我对那些从未见过战斗的人没什么耐心。"
+    },
+    "I keep a little food hidden, just in case.": {
+      "builder.persona.suggestion": "我总会藏一点食物，以防万一。"
+    },
+    "I fidget when I have to sit still.": {
+      "builder.persona.suggestion": "不得不坐着不动时，我会坐立不安。"
+    },
+    "I know the shortcuts through every alley in town.": {
+      "builder.persona.suggestion": "我知道镇上每条小巷的近路。"
+    },
+    "I trust kids and animals more than grown folk.": {
+      "builder.persona.suggestion": "比起成年人，我更信任孩子和动物。"
+    },
+    "Respect. Everyone deserves dignity, especially the poor. (Good)": {
+      "builder.persona.suggestion": "尊重。每个人都应享有尊严，尤其是穷人。（善良）"
+    },
+    "Community. The street looks after its own. (Lawful)": {
+      "builder.persona.suggestion": "社群。街头的人会照顾自己人。（守序）"
+    },
+    "Change. The city's rich should know what hunger feels like. (Chaotic)": {
+      "builder.persona.suggestion": "变革。城里的富人应该知道饥饿是什么滋味。（混乱）"
+    },
+    "Survival. I do what I must to see tomorrow. (Neutral)": {
+      "builder.persona.suggestion": "生存。为了看到明天，我会做我必须做的事。（中立）"
+    },
+    "I look after the street kids who are still where I was.": {
+      "builder.persona.suggestion": "我照顾那些仍处在我当年境地的街头孩子。"
+    },
+    "A kind stranger fed me once, and I want to find them.": {
+      "builder.persona.suggestion": "曾有一位好心的陌生人给过我吃的，我想找到他们。"
+    },
+    "I am saving to buy a home of my own.": {
+      "builder.persona.suggestion": "我正在攒钱，想买一个属于自己的家。"
+    },
+    "A gang boss still thinks I owe them, and maybe I do.": {
+      "builder.persona.suggestion": "一个帮派头目仍然认为我欠他们的，也许我确实欠。"
+    },
+    "I take things that are not mine without thinking.": {
+      "builder.persona.suggestion": "我会不假思索地拿走不属于我的东西。"
+    },
+    "I run from a fight I cannot win, and leave others behind.": {
+      "builder.persona.suggestion": "我会逃离赢不了的战斗，把别人抛在身后。"
+    },
+    "I do not trust anyone who offers help for free.": {
+      "builder.persona.suggestion": "我不信任任何免费提供帮助的人。"
+    },
+    "I would sell out a stranger to keep my friends fed.": {
+      "builder.persona.suggestion": "为了让朋友们吃饱，我会出卖一个陌生人。"
+    },
+    "I am curious about everything, and I ask too many questions.": {
+      "builder.persona.suggestion": "我对一切都好奇，而且问题太多。"
+    },
+    "I keep calm when everyone else is shouting.": {
+      "builder.persona.suggestion": "当别人都在大喊大叫时，我能保持冷静。"
+    },
+    "I make friends quickly and remember every one of them.": {
+      "builder.persona.suggestion": "我能很快交到朋友，并且记得他们每一个人。"
+    },
+    "I speak little, but I mean every word.": {
+      "builder.persona.suggestion": "我话不多，但字字当真。"
+    },
+    "I always have a joke ready, especially when things look grim.": {
+      "builder.persona.suggestion": "我总是备着一个笑话，尤其是在情况不妙的时候。"
+    },
+    "I am fiercely organized, down to how I pack my bag.": {
+      "builder.persona.suggestion": "我极有条理，连背包怎么收拾都一丝不苟。"
+    },
+    "I tell the truth even when it costs me.": {
+      "builder.persona.suggestion": "我说真话，哪怕要付出代价。"
+    },
+    "I hum or whistle when I think nobody is listening.": {
+      "builder.persona.suggestion": "我以为没人听的时候会哼歌或吹口哨。"
+    },
+    "Kindness. A little help changes more than people think. (Good)": {
+      "builder.persona.suggestion": "善良。一点小小的帮助，改变的东西比人们想象的多。（善良）"
+    },
+    "Honor. My word is the one thing nobody can take from me. (Lawful)": {
+      "builder.persona.suggestion": "荣誉。我的诺言是任何人都夺不走的东西。（守序）"
+    },
+    "Freedom. Everyone should choose their own road. (Chaotic)": {
+      "builder.persona.suggestion": "自由。每个人都该选择自己的路。（混乱）"
+    },
+    "Balance. Extremes break things; the middle path holds. (Neutral)": {
+      "builder.persona.suggestion": "平衡。极端会毁掉一切；中道方能持守。（中立）"
+    },
+    "Ambition. I will make something of myself, whatever it takes. (Any)": {
+      "builder.persona.suggestion": "野心。无论付出什么代价，我都要闯出一番名堂。（任意）"
+    },
+    "Knowledge. Understanding the world is worth any risk. (Neutral)": {
+      "builder.persona.suggestion": "知识。理解这个世界值得冒任何风险。（中立）"
+    },
+    "My family is everything to me, even the ones I fight with.": {
+      "builder.persona.suggestion": "家人对我来说就是一切，哪怕是我与之争吵的那些。"
+    },
+    "I owe a debt to someone who saved my life.": {
+      "builder.persona.suggestion": "我欠一位救过我性命的人一份债。"
+    },
+    "I am searching for someone I lost long ago.": {
+      "builder.persona.suggestion": "我在寻找很久以前失去的某个人。"
+    },
+    "My hometown is in danger, and I left to find a way to save it.": {
+      "builder.persona.suggestion": "我的家乡正身处险境，我离开是为了找到拯救它的办法。"
+    },
+    "I made a promise to a dying friend, and I will keep it.": {
+      "builder.persona.suggestion": "我向一位垂死的朋友许下诺言，我一定会信守。"
+    },
+    "An enemy from my past is hunting me.": {
+      "builder.persona.suggestion": "我过去的敌人正在追猎我。"
+    },
+    "I am quick to anger and slow to forgive.": {
+      "builder.persona.suggestion": "我易怒而记仇。"
+    },
+    "I cannot keep a secret to save my life.": {
+      "builder.persona.suggestion": "我守不住秘密，哪怕会要了我的命。"
+    },
+    "I trust too easily, and I have paid for it before.": {
+      "builder.persona.suggestion": "我太容易轻信他人，并为此付出过代价。"
+    },
+    "I am too proud to admit when I am wrong.": {
+      "builder.persona.suggestion": "我太骄傲，不肯承认自己错了。"
+    },
+    "I take foolish risks to prove that I am brave.": {
+      "builder.persona.suggestion": "为了证明自己勇敢，我会冒愚蠢的风险。"
+    },
+    "Greed gets the better of me when there is treasure in sight.": {
+      "builder.persona.suggestion": "一看到财宝，贪婪就会占上风。"
     }
   },
   "plurals": {
