@@ -719,7 +719,7 @@ export function SpellsSection({
     spellbookCap: wizard ? bookCap : null,
     spellCap: spellAdvice,
     known: spellStyle === "known",
-  }, t);
+  }, locale !== "en" ? t : undefined);
   const listTitle = spellStyle === "known" ? t("Known spells") : t("Prepared");
   const named = (list: string[]) => list.map((name) => spellLabel(name));
   const chosenLists = [

@@ -13123,7 +13123,7 @@
       "calendar.dayPart": "nuit"
     },
     "evening": {
-      "calendar.dayPart": "soirée"
+      "calendar.dayPart": "soir"
     },
     "afternoon": {
       "calendar.dayPart": "après-midi"
