@@ -59,7 +59,7 @@ export type ImageRequest = {
   // A pop scare (src/lib/dm/scare-logic.ts): painted like any picture, but
   // no placeholder gives it away, and it lands on every screen at once with
   // this sound, if the table plays sounds.
-  scare?: { sting?: string; calm?: string };
+  scare?: { sting?: string };
 };
 
 // A picture once painted: where it is served from and what made it.

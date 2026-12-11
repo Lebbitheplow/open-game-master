@@ -196,7 +196,11 @@ async function budgetRow(id, fn) {
 {
   const plain = world.campaign();
   const every = everythingOn(plain);
-  for (const [label, campaign, image] of [["default", plain, false], ["every-family", every, true]]) {
+  // A table that switched pop scares on: the server makes its scares from a
+  // picture and a startling sting, so it is offered what any other table is
+  // and the guard holds there too (issue 1343).
+  const scary = { ...every, settings: { ...every.settings, imageGenerationEnabled: true, popScares: true } };
+  for (const [label, campaign, image] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true]]) {
     const leanTokens = larger(campaign, image, true);
     const fullTokens = larger(campaign, image, false);
     const leanSpare = 48_000 - leanTokens - MIN_LEAN_ROOM_TOKENS;

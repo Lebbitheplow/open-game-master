@@ -11,10 +11,11 @@
 //
 // A scare that changes, where pictures can be changed: the server's OpenAI
 // picture backend is pointed at a stand-in here that paints one flat
-// picture and "edits" it into another. The calm one is hung under its
-// passage without a jump; a few seconds later the screen cuts to it, and it
-// turns into the second, which is the one left under the passage. Under
-// reduced motion only the picture under the passage changes.
+// picture and "edits" it into another. The scene's picture is painted and
+// hung as an ordinary one; the scare asked for next turns that very picture:
+// the screen cuts to it, and it turns into the second, which is left under
+// the scare's passage. Under reduced motion only the picture under the
+// passage arrives.
 //
 // The switch itself sits with the picture settings, says what it does, reads
 // as pressed or not to a screen reader, is a finger-sized target on a phone,
@@ -154,7 +155,7 @@ export default {
       await sleep(1_000);
       check((await stage.count()) === 0, "an ordinary picture never jumps");
 
-      // A scare that changes: painted by the stand-in, calm first.
+      // A scare that changes: the stand-in paints the scene, then changes it.
       const port = await freePort();
       const painter = await fakePainter(port);
       const found = (await (await t.api.get(`${base}/api/admin/settings`)).json().catch(() => ({})))?.images ?? {};
@@ -166,24 +167,25 @@ export default {
         await save({ imageBackend: "openai" }, "the OpenAI picture backend");
         await narrate("You lean out over the rail. The water is black and flat.");
         const pictures = await inline.count();
-        const turning = await invoke({ prompt: "a pale face surging up out of the water", scare: true, calm: "still black water beside a ferry rail" });
-        check(turning.status === 200, `a scare that changes was asked for: ${JSON.stringify(turning)}`);
-        await eventually(async () => (await inline.count()) > pictures, { timeoutMs: 20_000, label: "the calm picture under its passage" });
-        const calmSrc = await inline.last().locator("img").getAttribute("src");
-        check((await stage.count()) === 0, "the calm picture is hung without a jump");
-        const turned = async () => (await inline.last().locator("img").getAttribute("src")) !== calmSrc;
+        const scene = await invoke({ prompt: "still black water beside a ferry rail" });
+        check(scene.status === 200, `the scene's picture was asked for: ${JSON.stringify(scene)}`);
+        await eventually(async () => (await inline.count()) > pictures, { timeoutMs: 20_000, label: "the scene's picture under its passage" });
+        check((await stage.count()) === 0, "the scene's picture is hung without a jump");
+        await narrate("Something rises under the black water.");
+        const turning = await invoke({ prompt: "a pale face surging up out of the water", scare: true });
+        check(turning.status === 200, `a scare was asked for: ${JSON.stringify(turning)}`);
+        const landed = async () => (await inline.count()) > pictures + 1;
         if (reduced) {
-          await eventually(turned, { timeoutMs: 20_000, label: "the picture under the passage changed" });
+          await eventually(landed, { timeoutMs: 20_000, label: "the picture it turned into under its passage" });
           check((await stage.count()) === 0, "and nothing covered a screen that asks for reduced motion");
         } else {
-          check(!(await turned()), "and it is still the calm one while it is looked at");
-          await eventually(() => stage.locator(".scare-picture-calm").count(), { timeoutMs: 20_000, every: 50, label: "the screen cut to the calm picture" });
+          await eventually(() => stage.locator(".scare-picture-calm").count(), { timeoutMs: 20_000, every: 50, label: "the screen cut to the scene's picture" });
           await eventually(() => stage.locator(".scare-picture-turn").count(), { timeoutMs: 5_000, every: 50, label: "the picture turned" });
           await t.shot("turned");
           await eventually(async () => (await stage.count()) === 0, { timeoutMs: 8_000, label: "the scare gone on its own" });
-          await eventually(turned, { label: "the picture it turned into left under the passage" });
+          await eventually(landed, { label: "the picture it turned into left under its passage" });
         }
-        check(painter.asked.join(" ") === "/v1/images/generations /v1/images/edits", `one picture painted and one changed: ${painter.asked.join(" ")}`);
+        check(painter.asked.join(" ") === "/v1/images/generations /v1/images/edits", `the scene painted once, then changed: ${painter.asked.join(" ")}`);
       } finally {
         await save({ imageBackend: before.imageBackend }, "the picture backend put back");
         await t.api

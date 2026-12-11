@@ -33,9 +33,8 @@ export function scenePictureSlot(
   }
   if (request.needed) {
     // A pop scare on its way shows nothing: "Illustrating the scene..."
-    // under the passage is the warning it must not give. One that changes
-    // hangs a calm picture first, which is an ordinary picture on its way.
-    return request.scare && !request.scare.calm ? null : { status: live };
+    // under the passage is the warning it must not give.
+    return request.scare ? null : { status: live };
   }
   if (request.failed) {
     return { status: live ?? failedStatus("image", request.failed, message.createdAt) };

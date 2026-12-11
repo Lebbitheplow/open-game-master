@@ -40,6 +40,7 @@ import { handlePartyStash } from "@/lib/dm/party-tools";
 import { handleClearEffect, handleSetEffect } from "@/lib/dm/effect-tools";
 import { handleEndScene, handleSceneCheck, handleStartScene } from "@/lib/dm/scene-tools";
 import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
+import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
 import { handleItemCall } from "@/lib/dm/gear-tool";
 import {
@@ -343,7 +344,7 @@ function engineCall(
     case "set_ambience":
       return handleSetAmbience(campaign, rawArguments);
     case "play_sting":
-      return handlePlaySting(campaign, rawArguments);
+      return handlePlaySting(campaign, rawArguments, (cueId) => takeStartleSting(campaign, turn, cueId));
     case "mount_up":
       return handleMountUp(campaign, rawArguments, sheets, sheetsById, turn);
     case "dismount":
@@ -379,7 +380,7 @@ function engineCall(
     case "request_player_input":
       return handleRequestPlayerInput(campaign, rawArguments, sheets, sheetsById);
     case "generate_image":
-      return handleGenerateImage(campaign, rawArguments);
+      return handleGenerateImage(campaign, rawArguments, context.aiCall && turn ? turn.id : undefined);
     case "record_event":
       return handleRecordEvent(campaign, rawArguments, sheets, sheetsById);
     case "complete_beat": {

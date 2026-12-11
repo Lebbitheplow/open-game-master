@@ -71,7 +71,7 @@ export type DmTurn = {
   // roll spent, as it did when the roll's own row was stamped.
   askedRollIds: string[];
   paidRollIds: string[];
-  imageArgs: { prompt: string; reason?: string; scare?: boolean; sting?: string; calm?: string } | null;
+  imageArgs: { prompt: string; reason?: string; scare?: boolean; sting?: string } | null;
   locationId: string | null;
   mutationCount: number;
   encounterCount: number;
