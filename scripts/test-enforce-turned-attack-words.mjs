@@ -654,6 +654,68 @@ await test("Runic Shield on a creature's opportunity attack (the ally walks out 
   });
 });
 
+// Protection reads the hit's record through the same two functions as Runic
+// Shield (reaction-tools.ts protection), so a turncoat's weapon is said by
+// its row there too.
+await test("Protection on the attack of a character fighting the party (pc_attack hits an ally beside a fighter with the style and a shield, use_reaction names the ally): \"Longsword again, at disadvantage (Protection) vs Borin\", the weapon by its row as the hit's record kept it, which a French table reads \"Épée longue à nouveau, avec désavantage (Protection) c/ Borin\"", async () => {
+  const { world, kit, heroes: [garr, borin, aldric] } = await table([shielded("Garr"), fighter("Borin"), fighter("Aldric", { level: 3 })], [{ name: "Goblin" }]);
+  pick(world, garr, "Fighting Style: Protection");
+  moveToSide(world.campaign(), aldric.id, "foe");
+  kit.place(garr.id, 5, 6);
+  kit.place(borin.id, 5, 7);
+  kit.place(aldric.id, 5, 8);
+  kit.place(world.enemies()[0].id, 12, 12);
+  await turncoatHits(world, kit, aldric, borin);
+  assert.deepEqual(freshLastHit(world.campaignId, borin.id).used, LONGSWORD);
+  // The longsword's d20 again: a 2 is kept, and misses.
+  const { out, made } = await rolled(world, [2], () => react(world, garr, "Protection", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Longsword again, at disadvantage (Protection) vs Borin",
+    parts: again("again_disadvantage", "Protection", asSheet(borin), LONGSWORD),
+    by: asSheet(aldric),
+    turn: out.turnId,
+    french: "Épée longue à nouveau, avec désavantage (Protection) c/ Borin",
+    spanish: "Longsword otra vez, con desventaja (Protection) contra Borin",
+    german: "Langschwert erneut, mit Nachteil (Protection) gegen Borin",
+  });
+});
+
+// A turncoat's spell attack is a spell on the hit's record, by its row, as
+// the attack's own roll said it.
+await test("Runic Shield on a spell attack of a character fighting the party (pc_attack hits an ally with Fire Bolt, use_reaction names the ally): the record keeps the spell as the attack's own roll was worded from it, and the d20 rolled again is \"Fire Bolt again (Runic Shield) vs Borin\", which a French table reads in French", async () => {
+  const mage = hero("Aldric", "wizard", "", 3, { abilities: { int: 16 }, spellcasting: { ability: "int", slots: { 1: { max: 4, used: 0 } }, known: [], prepared: [], cantrips: ["Fire Bolt"] } });
+  const { world, kit, heroes: [kara, borin, aldric] } = await table([runeKnight("Kara"), fighter("Borin"), mage], [{ name: "Goblin" }]);
+  moveToSide(world.campaign(), aldric.id, "foe");
+  kit.place(kara.id, 5, 5);
+  kit.place(borin.id, 5, 7);
+  kit.place(aldric.id, 5, 12);
+  kit.place(world.enemies()[0].id, 15, 15);
+  kit.giveTurn(aldric.id);
+  kit.freshRound();
+  // Fire Bolt's d20 and its d10.
+  const cast = await rolled(world, [16, 4], () => world.invoke("pc_attack", { characterId: aldric.id, targetEnemyId: borin.id, spell: "Fire Bolt" }), { keep: true });
+  const own = cast.made.find((roll) => roll.kind === "attack");
+  assert.ok(own, "the spell attack rolled no d20");
+  const record = freshLastHit(world.campaignId, borin.id);
+  assert.equal(record.attack, "Fire Bolt");
+  assert.equal(record.used.kind, "spell");
+  assert.deepEqual(record.used, own.parts.used);
+  const { out, made } = await rolled(world, [2], () => react(world, kara, "Runic Shield", { targetCharacterId: borin.id }), { keep: true });
+  assert.deepEqual(kinds(made), ["attack"]);
+  holds(made[0], {
+    kind: "attack",
+    before: "Fire Bolt again (Runic Shield) vs Borin",
+    parts: again("again", "Runic Shield", asSheet(borin), own.parts.used),
+    by: asSheet(aldric),
+    turn: out.turnId,
+    french: "Trait de feu à nouveau (Runic Shield) c/ Borin",
+    spanish: "Fire Bolt otra vez (Runic Shield) contra Borin",
+    german: "Fire Bolt erneut (Runic Shield) gegen Borin",
+  });
+});
+
 // ---- a creature's attack at what a character left on the board ----
 
 await test("a creature's attack at a knight's echo (use_resource Manifest Echo, enemy_attack names \"Aria's echo\"): \"Goblin: Club at Aria's echo (AC 17)\", a die said \"at_ac\" with the attack, the echo's Armor Class and the creature in front by its id, the echo furniture of the board with no id, which a French table reads \"Goblin : Gourdin sur Aria's echo (CA 17)\"", async () => {
