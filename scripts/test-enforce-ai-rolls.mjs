@@ -13,6 +13,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
+import { call } from "./lib/enforce-campaign.mjs";
 import { abilityMod, suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-enforce-ai-rolls");
@@ -143,6 +144,42 @@ await test("a roll parked for a player's own dice remembers the model's call, an
   assert.equal(pending.turnId, turn.id);
   assert.equal(pending.characterId, hero.id);
   assert.equal(pending.dc, 20);
+});
+
+// The tool a check is made with is in neither its kind nor its words, and a
+// card that waited on the player's dice dropped it: once the dice were in, a
+// choice that reads the tool (Psi-Bolstered Knack, for a tool the rogue is
+// proficient with) was never offered, though the same check rolled by the
+// server offered it.
+await test("a tool check parked for a player's own dice keeps its tool, so what reads the tool is offered once the dice are in", async () => {
+  const world = await openWorld({ gameSettings: { dicePolicy: "real_allowed" } });
+  const player = world.addUser("roller");
+  const SKILLED = { skills: ["stealth"], saves: [], expertise: [], languages: ["Common"], tools: ["thieves' tools"], armor: ["light"], weapons: ["simple", "martial"] };
+  const hero = world.addHero({ class: "rogue", subclass: "Soulknife", level: 9, user: player, abilities: { dex: 16 }, proficiencies: SKILLED });
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const enter = async (args, face) => {
+    const asked = await world.invoke("request_roll", { characterId: hero.id, kind: "ability_check", ability: "dex", dc: 16, reason: "a lock", ...args });
+    assert.equal(asked.ok, true, asked.error);
+    const [pending] = listOpenPendingRolls(world.campaignId);
+    assert.ok(pending && !pending.thrown, "the check waits on the player's dice");
+    world.signIn({ id: player.id });
+    const entered = await call(pendingRoute, "POST", { dice: [face] }, { campaignId: world.campaignId, pendingRollId: pending.id });
+    assert.equal(entered.status, 200, JSON.stringify(entered.json));
+    const [waiting] = listOpenPendingRolls(world.campaignId);
+    return { parked: pending, offered: (waiting?.thrown?.options ?? []).map((option) => option.id), waiting };
+  };
+  setMemberRealDice(world.campaignId, player.id, true);
+  // 5 + Dexterity + proficiency is 12 against DC 16: a d8 can close it.
+  const lock = await enter({ tool: "thieves' tools" }, 5);
+  assert.equal(lock.parked.carry?.tool, "thieves' tools", "the card kept the tool");
+  assert.deepEqual(lock.offered, ["psi_knack"], "a failed check with a tool the rogue is proficient with");
+  if (lock.waiting) {
+    assert.equal((await call(await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll"), "POST", { keep: true }, { campaignId: world.campaignId, pendingRollId: lock.waiting.id })).status, 200);
+  }
+  // With no tool the same bare Dexterity check is no proficient check.
+  const bare = await enter({}, 5);
+  assert.equal(bare.parked.carry?.tool, undefined);
+  assert.deepEqual(bare.offered, [], "a bare ability check is not offered it");
 });
 
 await test("the model has no screen to roll behind: its rolls are the table's", async () => {
