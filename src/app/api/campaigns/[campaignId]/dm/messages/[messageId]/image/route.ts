@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getCampaignMessage, setMessageGeneratedImage } from "@/lib/db/messages";
 import { uploadedImageRecord } from "@/lib/dm/images";
-import { publishScare } from "@/lib/dm/scare";
+import { publishScare, scaresStillOn } from "@/lib/dm/scare";
 import { publishPersisted } from "@/lib/events";
 import { isUploadedImagePath } from "@/lib/uploads";
 
@@ -53,7 +53,7 @@ export async function POST(
   // or a slow one) lands with the picture its GM hung there instead, as the
   // queue's would have (src/lib/dm/scare.ts).
   const scare = message.imageRequest?.needed && !message.generatedImage ? message.imageRequest.scare : undefined;
-  if (scare) {
+  if (scare && scaresStillOn(campaignId)) {
     publishScare(campaignId, messageId, image, scare);
   }
   return Response.json({ ok: true, image });

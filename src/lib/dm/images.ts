@@ -16,7 +16,7 @@ import { artDirection, scenePrompt, typedStyle } from "@/lib/art-direction";
 import { presetFor } from "@/lib/worlds/preset";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
-import { publishScare, scareForRequest } from "@/lib/dm/scare";
+import { publishScare, scareForRequest, scaresStillOn } from "@/lib/dm/scare";
 import { SWAP_DWELL_MS, SWAP_SETTLE_MS, scaresOn, swapPrompt } from "@/lib/dm/scare-logic";
 
 // Ephemeral progress refinements for the pending-media placeholders. The
@@ -65,6 +65,9 @@ export function fulfillMessageImage(
     return Promise.resolve();
   }
   publishMediaStatus(campaignId, "image", messageId, "queued");
+  // The passage's picture as it is asked for, to tell whether a person hung
+  // one of their own while this one waited and painted.
+  const hungBefore = getCampaignMessage(messageId)?.generatedImage?.id;
   return enqueueMediaJob(`image ${messageId}`, async () => {
     publishMediaStatus(campaignId, "image", messageId, "generating");
     try {
@@ -134,12 +137,16 @@ export function fulfillMessageImage(
         return;
       }
       const image = await paint(english.prompt);
+      // One a person hung meanwhile already landed as the scare (the
+      // message image route), so this one must not jump a second time.
+      const hungMeanwhile = getCampaignMessage(messageId)?.generatedImage?.id !== hungBefore;
       if (!setMessageGeneratedImage(messageId, image)) {
         return;
       }
       publishPersisted(campaignId, "image_ready", { messageId, image });
-      // A pop scare lands now, on whoever is here (src/lib/dm/scare.ts).
-      if (request.scare) {
+      // A pop scare lands now, on whoever is here (src/lib/dm/scare.ts),
+      // unless the table switched scares off while it painted.
+      if (request.scare && !hungMeanwhile && scaresStillOn(campaignId)) {
         publishScare(campaignId, messageId, image, request.scare);
       }
     } catch (error) {

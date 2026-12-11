@@ -209,8 +209,9 @@ export default {
         const target = await toggle.boundingBox();
         check(target && target.height >= 40, `a finger-sized target on a phone: ${JSON.stringify(target)}`);
       }
-      for (const theme of ["night", "day"]) {
-        await desk.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+      // The themes are "dark" and "light" on <html>; the shots keep their names.
+      for (const [theme, mode] of [["night", "dark"], ["day", "light"]]) {
+        await desk.evaluate((value) => (document.documentElement.dataset.theme = value), mode);
         await untilStill(desk);
         const found = await axeViolations(desk, "#ss-ai");
         check(!found.length, `axe on the picture settings (${theme}): ${found.map((entry) => `${entry.id}: ${entry.help}`).join("; ").slice(0, 600)}`);

@@ -86,6 +86,17 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
   assert.deepEqual(parsed, { prompt: "a face at the glass", scare: true, sting: "scream" });
 }
 
+// ---- the console's Illustrate form: the scare fields only where they matter ----
+{
+  const { STORY_ADJUDICATIONS } = await import("../src/lib/dm/catalog-world.ts");
+  const fields = Object.fromEntries(STORY_ADJUDICATIONS.find((entry) => entry.name === "generate_image").fields.map((field) => [field.name, field]));
+  for (const name of ["scare", "sting"]) {
+    assert.equal(fields[name].variant, "popScares", `${name}: only at a table that plays scares`);
+    assert.equal(fields[name].host?.feature, "popScares", `${name}: only on a host that reads it`);
+  }
+  assert.deepEqual(fields.sting.onlyWhen, { field: "scare", equals: ["true"] }, "the sound only with a scare ticked");
+}
+
 // ---- the placeholder: a scare on its way shows nothing ----
 {
   const at = new Date().toISOString();
@@ -107,9 +118,9 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, allocateSeq, updateStorySettings, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
-const { insertCampaignMessage, getCampaignMessage } = await import("../src/lib/db/messages.ts");
+const { insertCampaignMessage, getCampaignMessage, setMessageGeneratedImage } = await import("../src/lib/db/messages.ts");
 const { handleGenerateImage } = await import("../src/lib/dm/images.ts");
-const { scareForRequest } = await import("../src/lib/dm/scare.ts");
+const { scareForRequest, publishScare } = await import("../src/lib/dm/scare.ts");
 const { subscribe, listEventsSince } = await import("../src/lib/events.ts");
 const { enqueueMediaJob } = await import("../src/lib/media-queue.ts");
 const { imageVariantsSettled } = await import("../src/lib/image-variants.ts");
@@ -204,6 +215,28 @@ try {
   await queueDrained();
   assert.ok(getCampaignMessage(quiet.id).generatedImage?.url);
   assert.equal(scares().length, 0);
+
+  // A table that switches scares off while one paints gets its picture
+  // quietly: it said it wants none.
+  const switched = narrate();
+  seen.length = 0;
+  assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the glass", scare: true })).ok, true);
+  set({ popScares: false });
+  await queueDrained();
+  assert.ok(getCampaignMessage(switched.id).generatedImage?.url, "the picture is still painted");
+  assert.equal(scares().length, 0, "switched off while it painted, so nothing jumps");
+  // One a person hung on the passage meanwhile landed as the scare (the
+  // message image route does that), so the queue's picture does not jump a
+  // second time.
+  campaign = set({ popScares: true });
+  const hungOver = narrate();
+  seen.length = 0;
+  assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the glass", scare: true })).ok, true);
+  const own = { ...getCampaignMessage(switched.id).generatedImage, id: "hung-by-hand" };
+  setMessageGeneratedImage(hungOver.id, own);
+  publishScare(campaign.id, hungOver.id, own, {});
+  await queueDrained();
+  assert.equal(scares().length, 1, "one scare, the person's");
 
   // ---- a scare that changes, on a stand-in for the OpenAI images API ----
   const png = (shade) => {

@@ -119,8 +119,9 @@ export type CatalogField = {
   onlyWhen?: { field: string; equals: string[] };
   // Shown, and sent, only at a table with this variant rule on: a meal or
   // scarce water counts for nothing without the supplies variant
-  // (DmActionForm.tsx).
-  variant?: "supplies";
+  // (DmActionForm.tsx). "popScares" is the table's pop scare switch, read
+  // the same way: a scare asked for at a table that plays none is refused.
+  variant?: "supplies" | "popScares";
   // An empty input here is an answer, not a field left blank: the facade
   // passes "" on to the handler instead of dropping it (src/lib/dm/invoke.ts
   // normalizeArgs), and the handler decides what an empty answer means. A

@@ -1,5 +1,5 @@
 import { cueById } from "@/lib/ambience/catalog";
-import type { Campaign } from "@/lib/db/campaigns";
+import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { publishEphemeral } from "@/lib/events";
 import { imageEditsReady } from "@/lib/image-generate";
 import { DEFAULT_SCARE_STING, scareReady, scaresOn } from "@/lib/dm/scare-logic";
@@ -41,6 +41,14 @@ export function scareForRequest(
     ...(cue ? { sting: cue.id } : {}),
     ...(calm && imageEditsReady(campaign.settings) ? { calm } : {}),
   };
+}
+
+// Whether the table still plays scares when the picture is ready. A paint
+// takes a minute; a table that switched them off, or became a family table,
+// in that minute has said it wants none, and the picture lands quietly.
+export function scaresStillOn(campaignId: string): boolean {
+  const campaign = getCampaignById(campaignId);
+  return Boolean(campaign && scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries));
 }
 
 // The scare itself: told once to whoever is at the table now and never

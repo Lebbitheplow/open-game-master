@@ -88,7 +88,7 @@ export default function TablePage({ params }: { params: Promise<{ campaignId: st
         <X className="size-4" />
       </Link>
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
-      <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} />
+      <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <HandoutStage campaignId={campaignId} handout={state.handout} userId={state.me.id} steersStory={false} canTakeDown={false} onDismiss={async () => {}} />
     </main>
   );
