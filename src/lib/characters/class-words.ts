@@ -8,6 +8,7 @@
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName } from "@/lib/content/names";
 import type { Locale } from "@/lib/messages-logic";
+import { translate } from "@/lib/i18n/translate";
 
 export type ClassWordsSource = {
   class: string;
@@ -76,13 +77,13 @@ export function classDisplayNameFor(id: string, locale: Locale = "en"): string {
   if (named) {
     return named;
   }
-  if (locale === "fr") {
+  if (locale === "fr" || locale === "zh") {
     const official = contentName("classes", spaced(id), locale);
     if (official !== spaced(id)) {
       return official;
     }
   }
-  return idAsName(id);
+  return locale === "zh" ? translate(locale, idAsName(id)) : idAsName(id);
 }
 
 // A species' name: the homebrew name the server derived, else its id as a name.
