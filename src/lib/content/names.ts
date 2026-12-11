@@ -1,4 +1,4 @@
-import type { Locale } from "../i18n/translate.ts";
+import { translate, type Locale } from "../i18n/translate.ts";
 // An official SRD name in the reader's language, at render time.
 //
 // The interface's language is client state (src/lib/locale.ts) and the
@@ -150,6 +150,13 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
 // maps' tables, or "items" for the sheet's carried gear, which reads gear,
 // weapons and armor. Returns the name unchanged unless the locale's map
 // carries it.
+export function trainingLanguageLabel(language: string, locale: Locale): string {
+  if (locale !== "zh") return language;
+  const canonical = language.trim().replace(/(^|\s)([a-z])/g, (_, prefix: string, letter: string) => prefix + letter.toUpperCase());
+  const label = translate(locale, canonical, { context: "sheet.training.language" });
+  return label === canonical ? language : label;
+}
+
 export function contentName(
   table: FrNamesTable | "items",
   ref: NamedRow | string,
@@ -211,6 +218,7 @@ function localizeTraitTail(tail: string): string {
 }
 
 export function speciesTraitName(raceId: string, traitLine: string, locale: Locale): string {
+  if (locale === "zh") return translate(locale, traitLine, { context: "builder.lineage.trait" });
   if (locale !== "fr" || !traitLine) {
     return traitLine;
   }
