@@ -6,6 +6,7 @@
 // shell, and must fail the build.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -1189,6 +1190,28 @@ test("the picture Grok says it saved is read only from inside the folders it may
     assert.equal(readPicture(path.join(folder, "..", "outside.jpg"), [folder]), null, "nor one reached by climbing out");
     assert.equal(readPicture(path.join(inside, "missing.jpg"), [folder]), null);
     assert.equal(readPicture(folder, [folder]), null, "nor the folder itself");
+    // A link inside that leads out is judged by where it leads.
+    if (process.platform !== "win32") {
+      fs.symlinkSync(path.join(root, "outside.jpg"), path.join(inside, "link.jpg"));
+      assert.equal(readPicture(path.join(inside, "link.jpg"), [folder]), null, "nor a link inside that leads out");
+      // A folder reached through a link still holds what is in it.
+      fs.symlinkSync(folder, path.join(root, "via-link"));
+      assert.equal(readPicture(path.join(inside, "a.jpg"), [path.join(root, "via-link")])?.toString(), "picture");
+      assert.equal(readPicture(path.join(root, "via-link", "one", "images", "a.jpg"), [folder])?.toString(), "picture");
+      // A FIFO named as the picture is refused at once, where a blocking
+      // read would hold the server until something wrote to it.
+      const fifo = path.join(inside, "pipe.png");
+      if (spawnSync("mkfifo", [fifo]).status === 0) {
+        assert.equal(readPicture(fifo, [folder]), null, "nor a FIFO");
+      }
+    }
+    // Nothing over the cap, however it reports its size.
+    const big = path.join(inside, "big.png");
+    fs.writeFileSync(big, "");
+    fs.truncateSync(big, 8 * 1024 * 1024 + 1);
+    assert.equal(readPicture(big, [folder]), null, "nor a file over 8 MB");
+    fs.truncateSync(big, 8 * 1024 * 1024);
+    assert.equal(readPicture(big, [folder])?.length, 8 * 1024 * 1024, "a file at the cap is read");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

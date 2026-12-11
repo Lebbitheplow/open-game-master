@@ -12,7 +12,7 @@
 // folder is an empty scratch directory; and the program is told the client
 // offers no file system or terminal at all.
 
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, constants, fstatSync, openSync, readSync, realpathSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { startJsonRpc } from "../jsonrpc-stdio.ts";
@@ -65,18 +65,52 @@ export function grokVersion(output: string): string | undefined {
 }
 
 // A picture file the program says it saved, when it is inside one of the
-// folders it may write and no larger than a picture is.
+// folders it may write and no larger than a picture is. The path comes from
+// the program, so it is judged by where it really leads: links are followed
+// before the check (a link in the session folder to a key elsewhere is
+// outside), the last step is opened without following a link swapped in
+// since, and the size is read from the open file and never trusted past the
+// cap, so a file that grows after the check is not read whole. A FIFO or
+// device is not a picture: non-blocking open, then refused as not a file.
 const MAX_PICTURE_FILE_BYTES = 8 * 1024 * 1024;
 export function readPicture(file: string, within: string[]): Buffer | null {
-  const full = path.resolve(file);
-  const inside = within.some((folder) => {
-    const relative = path.relative(path.resolve(folder), full);
-    return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
-  });
+  let fd: number | null = null;
   try {
-    return inside && statSync(full).size <= MAX_PICTURE_FILE_BYTES ? readFileSync(full) : null;
+    const full = realpathSync(path.resolve(file));
+    const inside = within.some((folder) => {
+      let root: string;
+      try {
+        root = realpathSync(path.resolve(folder));
+      } catch {
+        return false;
+      }
+      const relative = path.relative(root, full);
+      return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+    });
+    if (!inside) {
+      return null;
+    }
+    // O_NOFOLLOW and O_NONBLOCK are not defined on Windows, where neither
+    // a FIFO nor a swapped link of this kind applies.
+    fd = openSync(full, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+    const stat = fstatSync(fd);
+    if (!stat.isFile() || stat.size > MAX_PICTURE_FILE_BYTES) {
+      return null;
+    }
+    const buffer = Buffer.alloc(MAX_PICTURE_FILE_BYTES + 1);
+    let length = 0;
+    let read = 0;
+    do {
+      read = readSync(fd, buffer, length, buffer.length - length, null);
+      length += read;
+    } while (read > 0 && length <= MAX_PICTURE_FILE_BYTES);
+    return length > MAX_PICTURE_FILE_BYTES ? null : buffer.subarray(0, length);
   } catch {
     return null;
+  } finally {
+    if (fd !== null) {
+      closeSync(fd);
+    }
   }
 }
 
@@ -118,17 +152,25 @@ async function start(options: HarnessStartOptions) {
           }
           return;
         }
-        if (kind === "tool_call" && pictureTool && update.title === pictureTool && typeof update.toolCallId === "string") {
-          pictureCalls.add(update.toolCallId);
+        // An id announced again under another title is that tool's now, so
+        // its ask is refused like any other.
+        if (kind === "tool_call" && typeof update.toolCallId === "string") {
+          if (pictureTool && update.title === pictureTool) {
+            pictureCalls.add(update.toolCallId);
+          } else {
+            pictureCalls.delete(update.toolCallId);
+          }
         }
         // Its result names the file Grok saved, in its own session folder
-        // under ~/.grok and not in the run's folder, where the picture runner
-        // looks: the file is read here and handed on as the picture. Only a
-        // path inside Grok's own folder or the run's is opened, and the
-        // runner checks the bytes are a picture before keeping them.
+        // under ~/.grok/sessions and not in the run's folder, where the
+        // picture runner looks: the file is read here and handed on as the
+        // picture. Only a path inside that session folder or the run's is
+        // opened (the rest of ~/.grok is Grok's own state, which no picture
+        // needs), and the runner checks the bytes are a picture before
+        // keeping them.
         if (kind === "tool_call_update" && update.status === "completed" && pictureCalls.has(textOf(update.toolCallId))) {
           const saved = textOf((update.rawOutput as { path?: unknown } | undefined)?.path);
-          const bytes = saved ? readPicture(saved, [options.cwd, path.join(os.homedir(), ".grok")]) : null;
+          const bytes = saved ? readPicture(saved, [options.cwd, path.join(os.homedir(), ".grok", "sessions")]) : null;
           if (bytes) {
             options.onEvent({ type: "image", bytes, mime: "image/jpeg" });
           }
