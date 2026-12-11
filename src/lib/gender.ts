@@ -25,8 +25,7 @@ const GENDER_LABELS_FR: Record<string, string> = {
 // does not know it (a free-text value read as unspecified never lands
 // here). An empty gender reads as the label its picker gives it.
 export function genderLabel(gender: Gender, locale: Locale): string {
-  if (locale === "zh") return translate(locale, gender);
-  return locale === "fr" ? (GENDER_LABELS_FR[gender] ?? gender) : gender;
+  return locale === "fr" ? (GENDER_LABELS_FR[gender] ?? gender) : translate(locale, gender);
 }
 
 // A stored value as a choice. Sheets written through the API before the
