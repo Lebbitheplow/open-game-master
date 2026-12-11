@@ -1016,7 +1016,16 @@ export type RollFront = { kind: string; id: string };
 // read where nothing stands in front (GAME STATE, Ask, an app not yet
 // updated).
 function inFront(who: RollTarget | undefined, front: RollFront | null | undefined): boolean {
-  return Boolean(front && who && "id" in who && typeof who.id === "string" && who.id === front.id && who.kind === front.kind);
+  if (!front || !who) {
+    return false;
+  }
+  // The one roller the table has not seen and the card already shows in
+  // front: the seat is sent no id for it, and a word that it is that one
+  // (src/lib/hidden-names-logic.ts UNSEEN_IN_FRONT).
+  if (who.kind === "unseen") {
+    return who.front === true;
+  }
+  return "id" in who && typeof who.id === "string" && who.id === front.id && who.kind === front.kind;
 }
 
 // The words that stood after a roller's name, once the name is left out:

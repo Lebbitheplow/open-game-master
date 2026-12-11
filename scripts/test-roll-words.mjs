@@ -5848,6 +5848,20 @@ test("a card that shows who rolls in front of the words leaves that name out of 
   const seen = hideNames({ parts: creature }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;
   assert.deepEqual(seen.save.who, { kind: "unseen" });
   assert.equal(rollWords(en, seen, goblin), "Someone unseen: DEX save against Fireball");
+  // Where that creature made the roll, the card has "Someone unseen" in
+  // front already and the words say it once: the seat is sent no id to tell
+  // it by, and a word on the roller that it is the one in front.
+  const own = hideNames({ attacker: { kind: "enemy", id: "a-goblin", name: "Goblin" }, parts: creature }, ["Goblin"], { ids: new Set(["a-goblin"]) });
+  assert.deepEqual(own.attacker, { kind: "enemy", name: "Someone unseen" });
+  assert.deepEqual(own.parts.save.who, { kind: "unseen", front: true });
+  assert.equal(rollWords(en, own.parts, { kind: own.attacker.kind, id: own.attacker.id }), "DEX save against Fireball");
+  // And so each surface reads, by the roller the seat's copy still has.
+  const sent = { kind: "saving_throw", detail: "Goblin: DEX save against Fireball", characterId: null, ...own };
+  assert.equal(rollCardLabel(en, sent, undefined), "Someone unseen · Saving throw (DEX save against Fireball)");
+  assert.equal(rollToastLead(en, sent, undefined), "Someone unseen · DEX save against Fireball");
+  assert.equal(rollChronicleLead(en, sent, undefined), "Someone unseen · DEX save against Fireball");
+  // Read with nothing in front (GAME STATE, a chronicle line), it is named.
+  assert.equal(rollWords(en, own.parts), "Someone unseen: DEX save against Fireball");
   // What stood after the name opens the words now: the engine's own words
   // for a creature kept from the table take their capital there.
   const lucky = hideNames({ parts: forcedSaveParts(saveParts("dex"), saveSaid("against", "Web", { of: GOBLIN_SAVES }), ARIA_STRUCK) }, ["Goblin"], { ids: new Set(["a-goblin"]) }).parts;

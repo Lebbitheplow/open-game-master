@@ -364,8 +364,11 @@ export function payloadForViewer(
     if (access !== "full") {
       return null;
     }
+    // The whole row is read back for the seat it is for, and is owed the
+    // table's replacement like any other row a seat reads: a creature kept
+    // from the map is kept from a roll only its player sees, too.
     const whole = roll.id ? getRoll(roll.id) : null;
-    return whole ? { ...(stored as Payload), roll: whole } : stored;
+    return whole ? { ...(stored as Payload), roll: hiddenFromSeat(campaign.id, capsFor(campaign, viewer.userId).fullMap, whole) } : stored;
   }
 
   const sheet = sheetOf(type, stored);

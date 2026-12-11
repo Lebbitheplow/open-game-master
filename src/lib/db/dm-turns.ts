@@ -1051,6 +1051,18 @@ export function publicPendingRoll(pending: PendingRoll): Omit<PendingRoll, "atta
   if (words) {
     rest.parts = words;
   }
+  // The call a roll stopped and what its run answered (held-call.ts) are the
+  // model's own words to the engine and the engine's to the model: the
+  // arguments name creatures by id, the table's unseen ones among them, in a
+  // string no reader of names or ids looks inside, and the dice the first
+  // run drew ride with them. The engine reads both off the stored card; no
+  // seat's card shows either.
+  if (rest.carry && ("call" in rest.carry || "answer" in rest.carry)) {
+    const carry = { ...rest.carry };
+    delete carry.call;
+    delete carry.answer;
+    rest.carry = Object.keys(carry).length ? carry : null;
+  }
   // A stop's held calls are the model's own words, and may name what the table
   // has not seen: the card reads its line and its time.
   // The creatures to pick from are ones the table can see (foresight.ts

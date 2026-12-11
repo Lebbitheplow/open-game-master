@@ -88,7 +88,7 @@ export type RollPurpose = "concentration" | "surprise";
 // harm the GM's own dice deal a creature kept off the board
 // (src/lib/dm/ai-gate.ts), whose words have always called it so for every
 // seat, the GM's too.
-export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount" | "npc"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen" } | { kind: "unnamed" };
+export type RollTarget = { kind: "sheet" | "enemy" | "pet" | "mount" | "npc"; id?: string; name: string } | { kind: "object"; name?: string } | { kind: "unseen"; front?: true } | { kind: "unnamed" };
 
 // A target that is a creature with a name: what the builders below return.
 export type NamedTarget = Extract<RollTarget, { name: string }>;
