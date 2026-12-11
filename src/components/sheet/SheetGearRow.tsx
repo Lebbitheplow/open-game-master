@@ -173,9 +173,9 @@ export function SheetGearRow({
         aria-busy={busy}
         aria-label={
           inHand
-            ? `${shownName}: ${wearLabel}. ${worn ? "Pack it away" : "Take it in hand"}.`
+            ? `${shownName}: ${wearLabel}. ${worn ? t("Pack it away") : t("Take it in hand")}.`
             : tack
-              ? `${shownName}: ${wearLabel}. ${worn ? "Take it off your mount" : "Put it on your mount"}.`
+              ? `${shownName}: ${wearLabel}. ${worn ? t("Take it off your mount") : t("Put it on your mount")}.`
               : undefined
         }
         title={

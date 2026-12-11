@@ -34,19 +34,19 @@ export async function GET(request: Request) {
   if (!user) {
     return unauthorized();
   }
+  const t = requestT(request);
 
   const voice = (new URL(request.url).searchParams.get("voice") ?? "").trim();
   if (!isPreviewableVoice(voice)) {
-    return Response.json({ error: "Unknown voice." }, { status: 400 });
+    return Response.json({ error: t("Unknown voice.") }, { status: 400 });
   }
   const backend = ttsBackend();
   if (backend.provider === "off") {
-    return Response.json({ error: "Narration is switched off on this server." }, { status: 409 });
+    return Response.json({ error: t("Narration is switched off on this server.") }, { status: 409 });
   }
-  const t = requestT(request);
   const previewLine = t(PREVIEW_LINE);
   if (!voicePreviewCached(voice, previewLine) && !mayRender(user.id)) {
-    return Response.json({ error: "That is a lot of new voices at once. Try again in a few minutes." }, { status: 429 });
+    return Response.json({ error: t("That is a lot of new voices at once. Try again in a few minutes.") }, { status: 429 });
   }
 
   let name: string;

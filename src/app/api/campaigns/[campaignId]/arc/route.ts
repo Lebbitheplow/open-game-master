@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 // the AI steers by and players must never see it (publicCampaign strips it
 // from every campaign payload for the same reason).
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -30,9 +30,10 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
   return Response.json({ arc: campaign.storyArc, dmOutline: campaign.dmOutline });
 }
@@ -107,6 +108,7 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   // An arc edit waits on the storyteller's queue, which runs nothing
   // between sessions (session-hold.ts): answered now instead.
   const between = refuseBetweenSessions(campaignId);
@@ -115,12 +117,11 @@ export async function PATCH(
   }
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
   // applyBeatEdit is pure and says no in English; the Chapters tab and a
   // proposal's card show the refusal as it comes, so it is put in the
   // asker's language here.
-  const t = requestT(request);
   if (!campaign.storyArc) {
     return Response.json({ error: t("This campaign has no arc yet.") }, { status: 409 });
   }
@@ -128,7 +129,7 @@ export async function PATCH(
   const raw = await request.json().catch(() => ({}));
   const parsed = editSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid edit." }, { status: 400 });
+    return Response.json({ error: t("Invalid edit.") }, { status: 400 });
   }
 
   // Queued, so an edit and a live turn never write story_arc_json at once:

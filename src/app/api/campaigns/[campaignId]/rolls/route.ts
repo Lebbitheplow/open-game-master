@@ -15,6 +15,7 @@ import { recordRoll } from "@/lib/dm/roll-record";
 import type { RollParts, RollSaid } from "@/lib/roll-parts";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { ABILITIES } from "@/lib/schemas/sheet";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -75,17 +76,18 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
 
   const raw = await request.json().catch(() => ({}));
   const parsed = rollRequestSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid roll request." }, { status: 400 });
+    return Response.json({ error: t("Invalid roll request.") }, { status: 400 });
   }
 
   const input = parsed.data;
   const sheet = actingSheetFor(campaignId, context.user.id, input.characterId);
   if (input.characterId && !sheet) {
-    return Response.json({ error: "That is not one of your characters." }, { status: 404 });
+    return Response.json({ error: t("That is not one of your characters.") }, { status: 404 });
   }
   // A character somebody plays for its own player rolls from their hands.
   const lent = lentRefusal(sheet, context.user.id);

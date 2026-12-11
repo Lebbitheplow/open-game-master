@@ -94,10 +94,11 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const raw = await request.json().catch(() => ({}));
   const parsed = armSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Nothing to arm." }, { status: 400 });
+    return Response.json({ error: t("Nothing to arm.") }, { status: 400 });
   }
 
   // Clamp before storing, not just before prompting, so what the lead reads
@@ -109,12 +110,12 @@ export async function POST(
   // The Romance cue only where romance is played and the safety tools allow
   // it (issue 501).
   if (oneShot === "romance" && !romanceCueAllowed(context.campaign.gameSettings)) {
-    return Response.json({ error: "Romance is off at this table, so there is no Romance cue." }, { status: 409 });
+    return Response.json({ error: t("Romance is off at this table, so there is no Romance cue.") }, { status: 409 });
   }
   const { approves } = parsed.data;
   const hold = approves ? approvalHold(campaignId, context.user.id, approves, "director") : null;
   if (hold) {
-    return Response.json({ error: requestT(request)(hold.error) }, { status: hold.status });
+    return Response.json({ error: t(hold.error) }, { status: hold.status });
   }
   setDirectorArm({
     campaignId,

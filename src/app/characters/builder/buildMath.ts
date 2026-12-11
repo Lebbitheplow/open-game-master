@@ -308,9 +308,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
       ? [
           {
             id: `weapon-${row.name}`,
-            // Chinese names the weapon; the other languages keep the
-            // receipt's own name, as they did before.
-            label: locale === "zh" ? contentName("items", row.name, locale) : row.name,
+            label: contentName("items", row.name, locale),
             value: t("{toHit} to hit, {damage} {type}", {
               toHit: formatModifier(row.weapon.toHit),
               damage: row.weapon.damage,

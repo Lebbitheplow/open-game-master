@@ -11855,7 +11855,286 @@
     "Illusion": "Illusion",
     "Necromancy": "Nécromancie",
     "Transmutation": "Transmutation",
-    "Slots": "Emplacements"
+    "Slots": "Emplacements",
+    "Invalid test request.": "Requête de test invalide.",
+    "Narration is switched off, so there is nothing to test.": "La narration est désactivée, il n’y a donc rien à tester.",
+    "This server did not list any voices. Type a default voice it knows, then test again.": "Ce serveur n’a listé aucune voix. Saisis une voix par défaut qu’il connaît, puis réessaie.",
+    "Invalid upload.": "Téléversement invalide.",
+    "PDF is empty or larger than 25MB.": "Le PDF est vide ou dépasse 25 Mo.",
+    "That is not a PDF.": "Ce fichier n’est pas un PDF.",
+    "That PDF is password protected.": "Ce PDF est protégé par un mot de passe.",
+    "Image is empty or larger than 8MB.": "L’image est vide ou dépasse 8 Mo.",
+    "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).": "Cette image est trop grande. Garde-la sous 64 mégapixels (8 000 par 8 000).",
+    "More: limits, follow-ups and immunity": "Plus : limites, suites et immunité",
+    "Limit": "Limite",
+    "How often it can be used": "À quelle fréquence elle peut être utilisée",
+    "No limit": "Aucune limite",
+    "Once a turn": "Une fois par tour",
+    "Once a round": "Une fois par round",
+    "Shares its uses with": "Partage ses utilisations avec",
+    "An ability whose recharge or uses this one shares": "Une capacité dont celle-ci partage la recharge ou les utilisations",
+    "A second save of": "Un second jet de sauvegarde de",
+    "The ability this save comes with, on the same use": "La capacité qui accompagne ce jet de sauvegarde, lors de la même utilisation",
+    "Immune after a success": "Immunisé après une réussite",
+    "How long a creature that saves is immune": "Durée d’immunité d’une créature qui réussit le jet",
+    "Fails by": "Échoue de",
+    "A save failed by this much or more lays a worse condition": "Un jet de sauvegarde raté d’au moins cet écart inflige un état plus grave",
+    "Then also": "Puis aussi",
+    "The condition a save failed by that much lays": "L’état infligé par un jet raté d’un tel écart",
+    "Also lays": "Inflige aussi",
+    "Damage ends it": "Les dégâts y mettent fin",
+    "The condition ends when the target takes damage": "L’état prend fin quand la cible subit des dégâts",
+    "It uses this as its bonus action, beside its action": "Elle l’utilise en action bonus, en plus de son action",
+    "Regenerates only while it has half its hit points or fewer": "Se régénère seulement s’il lui reste la moitié de ses PV ou moins",
+    "Only while it has half its hit points or fewer": "Seulement à la moitié de ses PV ou moins",
+    "A number of rounds": "Un nombre de rounds",
+    "Until the start of its next turn": "Jusqu’au début de son prochain tour",
+    "Until the end of its next turn": "Jusqu’à la fin de son prochain tour",
+    "Until the start of the target's next turn": "Jusqu’au début du prochain tour de la cible",
+    "Until the end of the target's next turn": "Jusqu’à la fin du prochain tour de la cible",
+    "Until the target finishes a long rest": "Jusqu’à ce que la cible termine un repos long",
+    "Lasts": "Dure",
+    "How long the condition lasts": "Durée de l’état",
+    "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.": "Événement {event} : rien dans ce monde ne s’appelle « {name} », donc personne n’arrive.",
+    "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.": "Événement {event} : avec tous ceux encore debout, cela fait {count} créatures alors qu’un combat en accepte 8 ; personne n’arrive.",
+    "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.": "Événement {event} : avec tous ceux encore debout, cela fait {xp} PX pour un plafond de {ceiling} ; personne n’arrive.",
+    "Always on": "Toujours actif",
+    "none: words for the GM": "aucun : texte pour le MJ",
+    "The engine applies these while the character has this feature, from the level it is gained. No attunement.": "Le moteur les applique tant que le personnage possède cette aptitude, dès le niveau où il l’obtient. Sans harmonisation.",
+    "A short or long rest": "Un repos court ou long",
+    "A long rest": "Un repos long",
+    "An action": "Une action",
+    "A bonus action": "Une action bonus",
+    "A reaction": "Une réaction",
+    "No action": "Aucune action",
+    "The GM reads its words": "Le MJ lit son texte",
+    "Heals its user": "Soigne son utilisateur",
+    "Heals a creature it touches": "Soigne une créature touchée",
+    "Temporary hit points": "Points de vie temporaires",
+    "Damage, a save for half": "Dégâts, jet de sauvegarde pour moitié",
+    "A condition on a failed save": "Un état en cas d’échec au jet",
+    "{count} a {rest} rest": "{count} par repos {rest}",
+    "Limited use": "Utilisation limitée",
+    "Has limited uses": "A des utilisations limitées",
+    "A card in a fight, its uses counted and given back on a rest.": "Une carte en combat, dont les utilisations sont comptées et récupérées après un repos.",
+    "Comes back after": "Revient après",
+    "Takes": "Prend",
+    "Effect when used": "Effet à l’utilisation",
+    "Counted and dealt as a card; the GM resolves it from the feature's words.": "Comptée et distribuée comme une carte ; le MJ la résout d’après le texte de l’aptitude.",
+    "Die": "Dé",
+    "For a minute.": "Pendant une minute.",
+    "For the GM's narration: the GM springs it when this happens.": "Pour la narration du MJ : il le déclenche quand cela se produit.",
+    "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.": "Note pour le MJ : la table repère un piège uniquement par Perception ou Investigation, un test d’Arcanes reste donc à ta discrétion.",
+    "A note for the GM, who asks for the check: the table rolls no disarm by itself.": "Note pour le MJ, qui demande le test : la table ne lance aucun jet de désamorçage d’elle-même.",
+    "Damage nobody saves against holds four kinds: remove one before taking the save away.": "Les dégâts sans jet de sauvegarde acceptent quatre types : retire-en un avant de supprimer le jet.",
+    "Everyone it catches already has four conditions: remove one before taking the save away.": "Toutes les cibles ont déjà quatre états : retire-en un avant de supprimer le jet.",
+    "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.": "Ce qu’une créature entravée lance à son tour pour se libérer ; un filet qui tombe demande FOR DD 10.",
+    "10 rounds a minute; empty until they break free.": "10 rounds par minute ; vide jusqu’à ce qu’elle se libère.",
+    "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.": "10 rounds par minute ; l’état d’un échec dure 1 minute sauf si tu fixes une autre durée.",
+    "A note for the GM: no shop stocks it and nothing charges it.": "Note pour le MJ : aucune boutique ne le vend et rien ne le facture.",
+    "Shots past the range and up to this are at disadvantage. Empty: twice the range.": "Les tirs au-delà de la portée normale et jusqu’à celle-ci subissent un désavantage. Vide : le double de la portée.",
+    "Save on a hit, or a condition": "Jet de sauvegarde à l’impact, ou un état",
+    "Remove this save": "Retirer ce jet de sauvegarde",
+    "Save on a hit": "Jet de sauvegarde à l’impact",
+    "DC {dc} or {condition}": "DD {dc} ou {condition}",
+    "Used up when cast": "Consommé au lancement",
+    "Cast as a bonus action": "Lancé en action bonus",
+    "These take effect only when the item requires attunement: tick \"Requires attunement\" above.": "Ces options ne s’appliquent que si l’objet nécessite l’harmonisation : coche « Nécessite l’harmonisation » ci-dessus.",
+    "Heals when used": "Soigne à l’utilisation",
+    "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.": "Un nombre ou des dés. Mangé, bu ou utilisé, il est consommé et soigne autant ; en combat, c’est une carte en Main. Laisse vide s’il ne soigne pas.",
+    "The spell it holds": "Le sort qu’il contient",
+    "Find the spell the scroll holds": "Trouver le sort du parchemin",
+    "Pick the spell it holds...": "Choisir le sort qu’il contient...",
+    "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.": "Lu comme un parchemin de sort : seule une classe ayant ce sort sur sa liste peut le lire, et un sort de niveau supérieur au lecteur demande un test.",
+    "Find the published item it runs as": "Trouver l’objet publié dont il reprend les règles",
+    "Pick a published item...": "Choisir un objet publié...",
+    "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.": "Le moteur applique les règles de cet objet à celui-ci, sous son propre nom : l’effet d’une potion bue, d’une fiole lancée ou d’un poison sur une lame. Laisse vide pour un objet distinct.",
+    "{count} weapons of the player's choice, from {list}": "{count} armes au choix du joueur, parmi {list}",
+    "{count} skills or tools of the player's choice": "{count} compétences ou outils au choix du joueur",
+    "Expertise in {count} of its skills, the player's choice": "Expertise dans {count} de ses compétences, au choix du joueur",
+    "A living origin: the player picks the people it was in life": "Une origine vivante : le joueur choisit le peuple qu’il était de son vivant",
+    "Also asks the player, from the species it was copied from": "Demande aussi au joueur, d’après l’espèce dont elle est copiée",
+    "flies": "vole",
+    "swims": "nage",
+    "climbs": "escalade",
+    "Moves at the table: walks, and {list}.": "Se déplace à la table : marche, et {list}.",
+    "Only walks at the table.": "Marche uniquement à la table.",
+    "Add a speed": "Ajouter une vitesse",
+    "Flying": "Vol",
+    "Swimming": "Nage",
+    "Climbing": "Escalade",
+    "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.": "Un trait à utilisations limitées est une carte en combat ; le reste est du texte pour le MJ et les règles lues à la table.",
+    "Area shape": "Forme de la zone",
+    "from the description": "d’après la description",
+    "sphere": "sphère",
+    "cube": "cube",
+    "cone, from the caster": "cône, depuis le lanceur",
+    "line, from the caster": "ligne, depuis le lanceur",
+    "cylinder": "cylindre",
+    "With the size, lays the area on the board and on the card.": "Avec la taille, place la zone sur le plateau et sur la carte.",
+    "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.": "Laisse vide pour les lire depuis la description. Un sort mineur les lance deux fois au niveau 5, trois fois au niveau 11 et quatre fois au niveau 17, comme 1d10 de Trait de feu devient 2d10, 3d10 et 4d10.",
+    "Temp HP per slot level": "PV temp. par niveau d’emplacement",
+    "Added for each slot level above the spell's own.": "Ajoutés pour chaque niveau d’emplacement au-dessus de celui du sort.",
+    "What it ends": "Ce qu’il termine",
+    "When used": "À l’utilisation",
+    "Nothing the rules run": "Rien d’automatisé",
+    "What drinking, eating or using it does, as the potions do. It is used up.": "Ce que fait le fait de le boire, manger ou utiliser, comme les potions. Il est consommé.",
+    "Lasts (minutes)": "Durée (minutes)",
+    "Strength score": "Valeur de Force",
+    "A hill giant's is 21, a storm giant's 29.": "Celle d’un géant des collines est 21, d’un géant des tempêtes 29.",
+    "Use a healing item": "Utiliser un objet de soin",
+    "An action, for you or an ally within reach: it is used up, and heals what it says.": "Une action, pour toi ou un allié à portée : l’objet est consommé et soigne ce qui est indiqué.",
+    "I use my {item} on {who}.": "J’utilise mon {item} sur {who}.",
+    "I use my {item}.": "J’utilise mon {item}.",
+    "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.": "La réplique est arrivée, mais le navigateur ne lit pas encore le son. Clique n’importe où sur la page, puis réessaie.",
+    "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.": "La réplique est arrivée, mais n’a pas pu être lue ici : cet appareil ne prend pas en charge l’audio envoyé par le serveur vocal.",
+    "thieves' tools": "outils de voleur",
+    "5 or 2d4+2": "5 ou 2d4+2",
+    "Cast through a melee weapon, and you carry none.": "Lancé via une arme de mêlée, mais tu n’en portes aucune.",
+    "Cast through a ranged weapon, and you carry none.": "Lancé via une arme à distance, mais tu n’en portes aucune.",
+    "Cast through your {weapon}.": "Lancé via ton {weapon}.",
+    "No active battle map.": "Aucune carte de combat active.",
+    "You have no token on this map.": "Tu n’as aucun pion sur cette carte.",
+    "That move stands: something has happened since it was made, so it cannot be taken back.": "Ce déplacement est définitif : quelque chose s’est produit depuis, il ne peut donc plus être annulé.",
+    "This server has no image model to paint with. Upload a portrait instead.": "Ce serveur n’a aucun modèle d’image pour peindre. Téléverse plutôt un portrait.",
+    "Invalid roll request.": "Requête de jet invalide.",
+    "remove": "retirer",
+    "Women": "Femmes",
+    "Men": "Hommes",
+    "Nonbinary people": "Personnes non binaires",
+    "Leaves the party": "Quitte le groupe",
+    "Still cares for": "Tient toujours à",
+    "Invalid question.": "Question invalide.",
+    "Invalid proposal.": "Proposition invalide.",
+    "Proposal not found.": "Proposition introuvable.",
+    "That is not a companion at this table.": "Ce personnage n’est pas un compagnon à cette table.",
+    "Say which character.": "Indique quel personnage.",
+    "Romance is off at this table, so there is no Romance cue.": "La romance est désactivée à cette table, il n’y a donc aucun signal de romance.",
+    "Already settled.": "Déjà tranché.",
+    "That dispute is already settled.": "Ce litige est déjà tranché.",
+    "Only whoever raised it can withdraw it.": "Seule la personne qui l’a soulevé peut le retirer.",
+    "There is no vote open on that dispute.": "Aucun vote n’est ouvert sur ce litige.",
+    "Say uphold or overrule.": "Indique confirmer ou infirmer.",
+    "You have no vote on this one.": "Tu ne participes pas au vote sur celui-ci.",
+    "Only whoever steers the story can rule on that.": "Seule la personne qui dirige l’histoire peut trancher cela.",
+    "There is no vote to count.": "Aucun vote à dépouiller.",
+    "Invalid fact.": "Fait invalide.",
+    "Unknown table language.": "Langue de table inconnue.",
+    "Pack it away": "Range-le",
+    "Take it in hand": "Prends-le en main",
+    "Take it off your mount": "Retire-le de ta monture",
+    "Put it on your mount": "Place-le sur ta monture",
+    "Nothing to arm.": "Rien à préparer.",
+    "Dispute not found.": "Litige introuvable.",
+    "The vote is already open.": "Le vote est déjà ouvert.",
+    "Invalid message.": "Message invalide.",
+    "That is not one of your characters at this table.": "Ce personnage ne fait pas partie des tiens à cette table.",
+    "You need a character to whisper to the GM.": "Il te faut un personnage pour chuchoter au MJ.",
+    "The GM has not answered your last private messages yet.": "Le MJ n’a pas encore répondu à tes derniers messages privés.",
+    "The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.": "Le MJ a répondu en anglais, donc cette narration n’est pas affichée. Les jets et les changements de ce tour restent valides.",
+    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.": "Une personnalité de MJ définit aussi la voix du narrateur, sauf à une table dans une autre langue pour laquelle Kokoro dispose de ses propres voix{tail}. Les lignes et les voiles sont séparés par des virgules.",
+    "Share online and friends anywhere can join with the link below.": "Partage en ligne et tes amis pourront rejoindre de n’importe où grâce au lien ci-dessous.",
+    "Menu": "Menu",
+    "Back home": "Retour à l’accueil",
+    "Home": "Accueil",
+    "Close settings": "Fermer les paramètres",
+    "User guide": "Guide d’utilisation",
+    "Close the guide": "Fermer le guide",
+    "Add a server": "Ajouter un serveur",
+    "Begin your world": "Crée ton monde",
+    "Start playing": "Commencer à jouer",
+    "Story AI for this device's world": "IA narrative pour le monde de cet appareil",
+    "No AI": "Sans IA",
+    "Your OpenAI API key": "Ta clé API OpenAI",
+    "An agent you already have": "Un agent que tu possèdes déjà",
+    "Local AI on this machine": "IA locale sur cette machine",
+    "Pick your storyteller": "Choisis ton conteur",
+    "Could not change the app language.": "Impossible de changer la langue de l’application.",
+    "Your world on this computer": "Ton monde sur cet ordinateur",
+    "This computer": "Cet ordinateur",
+    "Hide offline": "Masquer hors ligne",
+    "Campaign settings": "Paramètres de la campagne",
+    "Start adventure": "Lancer l’aventure",
+    "Server language": "Langue du serveur",
+    "No": "Non",
+    "Import": "Importer",
+    "Filter": "Filtrer",
+    "Start session": "Lancer la session",
+    "Dice tray": "Piste à dés",
+    "Difficulty Class": "Degré de difficulté",
+    "Start combat": "Lancer le combat",
+    "End combat": "Terminer le combat",
+    "Next turn": "Tour suivant",
+    "Movement": "Déplacement",
+    "Distance": "Distance",
+    "Short rest": "Repos court",
+    "Long rest": "Repos long",
+    "Rest": "Repos",
+    "Maximum hit points": "Points de vie maximum",
+    "Armour class": "Classe d’armure",
+    "Armor Class": "Classe d’armure",
+    "Character sheet": "Feuille de personnage",
+    "Inventory": "Inventaire",
+    "Currency": "Monnaie",
+    "Acrobatics": "Acrobaties",
+    "Animal Handling": "Dressage",
+    "Arcana": "Arcanes",
+    "Athletics": "Athlétisme",
+    "Insight": "Perspicacité",
+    "Intimidation": "Intimidation",
+    "Medicine": "Médecine",
+    "Performance": "Représentation",
+    "Persuasion": "Persuasion",
+    "Survival": "Survie",
+    "Barbarian": "Barbare",
+    "Bard": "Barde",
+    "Cleric": "Clerc",
+    "Druid": "Druide",
+    "Fighter": "Guerrier",
+    "Monk": "Moine",
+    "Paladin": "Paladin",
+    "Ranger": "Rôdeur",
+    "Rogue": "Roublard",
+    "Sorcerer": "Ensorceleur",
+    "Warlock": "Occultiste",
+    "Wizard": "Magicien",
+    "Human": "Humain",
+    "Elf": "Elfe",
+    "Dwarf": "Nain",
+    "Gnome": "Gnome",
+    "Dragonborn": "Drakéide",
+    "Tiefling": "Tieffelin",
+    "Half-Elf": "Demi-elfe",
+    "Half-Orc": "Demi-orque",
+    "NPCs": "PNJ",
+    "Fog of war": "Brouillard de guerre",
+    "Tokens": "Pions",
+    "Select": "Sélectionner",
+    "Pan": "Déplacer la vue",
+    "Centre map": "Centrer la carte",
+    "Chapter": "Chapitre",
+    "Logs": "Journaux",
+    "Handouts": "Aides de jeu",
+    "World map": "Carte du monde",
+    "Settings saved.": "Paramètres enregistrés.",
+    "What does {character} do?": "Que fait {character} ?",
+    "Playing as {name}": "Tu joues {name}",
+    "My dice: {label}": "Mes dés : {label}",
+    "Natural 1!": "1 naturel !",
+    "contest": "opposition",
+    "{className} level {level}": "{className} niveau {level}",
+    "halved ({count})": "divisé par deux ({count})",
+    "from the {className} table at level {level}": "selon la table de {className} au niveau {level}",
+    "Personality (optional)": "Personnalité (facultatif)",
+    "Pick from the {background}'s suggestions or write your own.": "Choisis parmi les suggestions de {background} ou écris les tiennes.",
+    "Pick from the suggestions or write your own.": "Choisis parmi les suggestions ou écris les tiennes.",
+    "Leave any of them blank. The party can read these, and you can change them later from your character sheet.": "Tu peux laisser n’importe quel champ vide. Le groupe peut les lire, et tu pourras les modifier plus tard depuis ta feuille de personnage.",
+    "Lay on Hands": "Imposition des mains",
+    "Lay on Hands (HP pool)": "Imposition des mains (réserve de PV)",
+    "Great Weapon Fighting": "Arme à deux mains",
+    "Artificer": "Artificier",
+    "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "Tu prépares une petite liste et lances tes sorts avec l’Intelligence, en utilisant tes outils comme focaliseur. Tes infusions comptent autant que tes sorts.",
+    "Magical Tinkering": "Bricolage magique"
   },
   "contexts": {
     "Arcane": {
@@ -12306,14 +12585,16 @@
       "lorecheck.title": "Vérification du lore"
     },
     "Arrange the table": {
-      "help.panel.layout.span2": "Arranger la table"
+      "help.panel.layout.span2": "Arranger la table",
+      "tour": "Organiser la table"
     },
     "Lead": {
       "admin.usage.th.lead": "Chef"
     },
     "Waiting on you": {
       "friends.requests.ribbon": "Ça t’attend",
-      "dm.console.queueTitle": "Ce qui t’attend"
+      "dm.console.queueTitle": "Ce qui t’attend",
+      "tour": "En attente de toi"
     },
     "Roll dice": {
       "table.tray.title": "Lancer les dés"
@@ -12571,7 +12852,8 @@
     },
     "ready": {
       "board.hud.budget.actionReady": "prête",
-      "board.hud.budget.reactionReady": "prête"
+      "board.hud.budget.reactionReady": "prête",
+      "table.lobby.readyBadge": "prêt"
     },
     "Next session": {
       "session.hold.next": "Prochaine séance"
@@ -12824,6 +13106,894 @@
     },
     "Culture": {
       "world.type": "Culture"
+    },
+    "autumn": {
+      "calendar.season": "automne"
+    },
+    "summer": {
+      "calendar.season": "été"
+    },
+    "spring": {
+      "calendar.season": "printemps"
+    },
+    "winter": {
+      "calendar.season": "hiver"
+    },
+    "night": {
+      "calendar.dayPart": "nuit"
+    },
+    "evening": {
+      "calendar.dayPart": "soirée"
+    },
+    "afternoon": {
+      "calendar.dayPart": "après-midi"
+    },
+    "midday": {
+      "calendar.dayPart": "midi"
+    },
+    "morning": {
+      "calendar.dayPart": "matin"
+    },
+    "before dawn": {
+      "calendar.dayPart": "avant l’aube"
+    },
+    "deep night": {
+      "calendar.dayPart": "nuit profonde"
+    },
+    "Month": {
+      "calendar.add": "Mois"
+    },
+    "Moons": {
+      "calendar.add": "Lunes"
+    },
+    "Festival": {
+      "calendar.add": "Festival"
+    },
+    "Remove {title}": {
+      "calendar.event": "Supprimer {title}"
+    },
+    "You run the table": {
+      "tour": "Tu mènes la table"
+    },
+    "You narrate in your own words; the app keeps the sheets, the dice, the maps and the record straight underneath you. This tour shows your console. Replay it any time from Help.": {
+      "tour": "Tu racontes l’histoire avec tes propres mots ; l’application garde les feuilles, les dés, les cartes et le journal en ordre en coulisses. Cette visite présente ta console. Tu peux la relancer à tout moment depuis Aide."
+    },
+    "Narrate and OOC": {
+      "tour": "Narration et hors-jeu"
+    },
+    "Narrate writes into the story as the Game Master. OOC is table talk. Player actions arrive as intents for you to answer. Type @ to pick a name: your whole cast is offered, and anyone the table has not met yet is marked.": {
+      "tour": "Narration écrit dans l’histoire en tant que Maître du jeu. Hors-jeu sert aux discussions autour de la table. Les actions des joueurs arrivent sous forme d’intentions auxquelles répondre. Tape @ pour choisir un nom : toute ta distribution est proposée, et les personnages que la table n’a pas encore rencontrés sont signalés."
+    },
+    "Your console": {
+      "tour": "Ta console"
+    },
+    "Only the GM seats have this tab. It holds the floor, the story beats, the hand-over switches when an assistant is on, the queue of intents waiting on you, and every tool underneath.": {
+      "tour": "Seuls les sièges de MJ ont cet onglet. Il regroupe la prise de parole, les temps forts de l’histoire, les boutons de relais lorsqu’un assistant est actif, la file d’intentions en attente de ta réponse et tous les outils en dessous."
+    },
+    "Who may act": {
+      "tour": "Qui peut agir"
+    },
+    "Open the floor to everyone or hold it while you set a scene. During a fight the initiative order holds it for you.": {
+      "tour": "Ouvre la parole à tout le monde ou garde-la pendant que tu plantes le décor. Pendant un combat, l’ordre d’initiative s’en charge pour toi."
+    },
+    "Write down what happened": {
+      "tour": "Note ce qui s’est passé"
+    },
+    "Because you narrate out loud, jot a line or two here every so often. Beats are what chapter summaries, recaps and the exported story are built from. Draft it for me writes one from the recent play.": {
+      "tour": "Comme tu racontes à voix haute, note une ligne ou deux ici de temps en temps. Les temps forts servent à générer les résumés de chapitre, les récapitulatifs et l’histoire exportée. Rédige-le pour moi en écrit un à partir des événements récents."
+    },
+    "Hand it over": {
+      "tour": "Passe le relais"
+    },
+    "Let the assistant take the monsters' turn, or cover the table for a counted stretch of answers while you step away.": {
+      "tour": "Laisse l’assistant jouer le tour des monstres, ou tenir la table pendant un nombre défini de réponses si tu t’absentes."
+    },
+    "Player actions that need a ruling gather here. What should I press? suggests the tool and fills it in.": {
+      "tour": "Les actions des joueurs qui demandent une décision se rassemblent ici. Sur quoi dois-je appuyer ? suggère l’outil adapté et le préremplit."
+    },
+    "Your tools": {
+      "tour": "Tes outils"
+    },
+    "Assist for stat blocks, DCs and odds. Combat, Party, World, Social, Story and Table for every ruling the engine can apply. Maps, Cast, Bestiary, Storyboard and Tables for prep.": {
+      "tour": "Assistance pour les blocs de statistiques, les DD et les probabilités. Combat, Groupe, Monde, Social, Histoire et Table pour chaque décision que le moteur peut appliquer. Cartes, Distribution, Bestiaire, Scénario et Tables pour la préparation."
+    },
+    "The world, at the table": {
+      "tour": "Le monde, à la table"
+    },
+    "Whoever runs the story has this tab: the campaign's own copy of its WorldForge world, so a change here stays at this table. Reveal to the party turns a secret into lore the players read, and the GM can put it on every screen as a handout. An Atlas map reaches the players' Map tab only once you show it to the party.": {
+      "tour": "La personne qui mène l’histoire dispose de cet onglet : la copie propre à la campagne de son monde WorldForge, afin que toute modification reste à cette table. Révéler au groupe transforme un secret en savoir lisible par les joueurs, et le MJ peut l’afficher sur chaque écran comme aide de jeu. Une carte de l’Atlas n’apparaît dans l’onglet Carte des joueurs qu’une fois montrée au groupe."
+    },
+    "The party at a glance": {
+      "tour": "Le groupe en un coup d’œil"
+    },
+    "Every hero's face, hit points and class, down the left of the table, the one whose turn it is glowing. Select a card to open the party.": {
+      "tour": "Le portrait, les points de vie et la classe de chaque héros s’affichent à gauche de la table, avec une lueur sur celui dont c’est le tour. Sélectionne une carte pour ouvrir le groupe."
+    },
+    "Whose turn it is": {
+      "tour": "À qui le tour"
+    },
+    "During a fight the turn order runs along the top bar, with whoever is acting lit in gold. Select a face to open the party.": {
+      "tour": "Pendant un combat, l’ordre des tours défile dans la barre supérieure, et le personnage actif brille en doré. Sélectionne un portrait pour ouvrir le groupe."
+    },
+    "The party": {
+      "tour": "Le groupe"
+    },
+    "Sheets, hit points and conditions for everyone, and during combat the initiative order you can reorder.": {
+      "tour": "Feuilles, points de vie et états de tout le monde, et pendant le combat l’ordre d’initiative que tu peux réorganiser."
+    },
+    "Maps and the board": {
+      "tour": "Cartes et plateau"
+    },
+    "The scene map and the overworld. While a fight with a map is running, the battle board takes the middle of a wide screen with the chronicle beside it, or its own tab on a phone. Enlarge spreads the board across the whole screen with the chronicle and a box to keep narrating on its left, and the turn order down its right.": {
+      "tour": "La carte de scène et la carte du monde. Lorsqu’un combat avec carte est en cours, le plateau tactique occupe le centre sur grand écran avec la chronique à côté, ou son propre onglet sur téléphone. Agrandir étend le plateau sur tout l’écran avec la chronique et une zone pour continuer à raconter à gauche, et l’ordre des tours à droite."
+    },
+    "Board or story": {
+      "tour": "Plateau ou histoire"
+    },
+    "While a fight with a map is on, this switch picks what fills the middle of the table: the board with the chronicle beside it, or the story as usual with the board in its tab. This browser remembers your choice.": {
+      "tour": "Lorsqu’un combat avec carte est en cours, ce sélecteur choisit ce qui occupe le centre de la table : le plateau avec la chronique à côté, ou l’histoire comme d’habitude avec le plateau dans son onglet. Ce navigateur mémorise ton choix."
+    },
+    "On a wide screen this menu lets you move and resize the panels: drag the lines between them, give a tab such as Party, Story or Notes a pane of its own so several show at once, float one over the table or maximize it. Lock keeps it as it is, Reset brings back this arrangement. Only this browser keeps it; nothing changes for anyone else.": {
+      "tour": "Sur grand écran, ce menu te permet de déplacer et redimensionner les panneaux : fais glisser les séparateurs entre eux, donne à un onglet comme Groupe, Histoire ou Notes son propre volet pour en afficher plusieurs à la fois, fais-en flotter un au-dessus de la table ou agrandis-le. Verrouiller conserve cette disposition, Réinitialiser rétablit l’agencement d’origine. Seul ce navigateur la garde en mémoire ; rien ne change pour les autres."
+    },
+    "Whispers": {
+      "tour": "Chuchotements"
+    },
+    "Private lines to and from each player: a secret only one of them learns, or a question they did not want to ask aloud.": {
+      "tour": "Messages privés avec chaque joueur : un secret que seul l’un d’eux découvre, ou une question qu’il ne voulait pas poser à voix haute."
+    },
+    "The table's settings": {
+      "tour": "Les paramètres de la table"
+    },
+    "Settings holds everything this table can switch, in the campaign creator's named groups, beside the campaign's details and the Story AI. A change applies to everyone the moment you make it; the search finds a setting by its name.": {
+      "tour": "Paramètres regroupe tout ce que cette table peut ajuster, dans les catégories du créateur de campagne, aux côtés des détails de la campagne et de l’IA narrative. Chaque changement s’applique immédiatement à tout le monde ; la recherche permet de trouver un paramètre par son nom."
+    },
+    "Every other tab": {
+      "tour": "Tous les autres onglets"
+    },
+    "On a phone the bar keeps your console and the tabs you use most. More lists the rest, the map, notes and settings among them, and lights up when one of them is waiting on you.": {
+      "tour": "Sur téléphone, la barre garde ta console et tes onglets les plus utilisés. Plus liste le reste — carte, notes et paramètres — et s’allume quand l’un d’eux attend une action de ta part."
+    },
+    "Help and the way home": {
+      "tour": "Aide et retour à l’accueil"
+    },
+    "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
+      "tour": "Aide explique chaque bouton et relance cette visite. Sur téléphone, elle partage le menu de table avec la narration, le son et le livre de règles. Le menu du compte à côté contient les paramètres, la déconnexion et, dans l’application, le retour à l’écran d’accueil."
+    },
+    "Archery": {
+      "builder.fightingStyle.name": "Archerie"
+    },
+    "+2 to attack rolls with ranged weapons.": {
+      "builder.fightingStyle.description": "+2 aux jets d’attaque avec les armes à distance."
+    },
+    "Defense": {
+      "builder.fightingStyle.name": "Défense"
+    },
+    "+1 AC while wearing armor.": {
+      "builder.fightingStyle.description": "+1 à la CA lorsque tu portes une armure."
+    },
+    "Dueling": {
+      "builder.fightingStyle.name": "Duel"
+    },
+    "+2 damage with a one-handed melee weapon and no other weapon in hand.": {
+      "builder.fightingStyle.description": "+2 aux dégâts avec une arme de corps à corps à une main et aucune autre arme en main."
+    },
+    "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon.": {
+      "builder.fightingStyle.description": "Relance les 1 et les 2 aux dés de dégâts avec une arme de corps à corps à deux mains ou polyvalente."
+    },
+    "Protection": {
+      "builder.fightingStyle.name": "Protection"
+    },
+    "Reaction: impose disadvantage on an attack against an ally within 5 ft, using your shield.": {
+      "builder.fightingStyle.description": "Réaction : impose un désavantage à une attaque contre un allié à 1,5 m (5 pi) ou moins, à l’aide de ton bouclier."
+    },
+    "Two-Weapon Fighting": {
+      "builder.fightingStyle.name": "Combat à deux armes"
+    },
+    "Add your ability modifier to the damage of your off-hand attack.": {
+      "builder.fightingStyle.description": "Ajoute ton modificateur de caractéristique aux dégâts de ton attaque avec la main secondaire."
+    },
+    "I find a lesson from scripture in almost everything that happens.": {
+      "builder.persona.suggestion": "Je trouve une leçon des écritures dans presque tout ce qui arrive."
+    },
+    "I keep my voice low and my hands folded, the way the temple taught me.": {
+      "builder.persona.suggestion": "Je parle à voix basse et garde les mains jointes, comme on me l’a appris au temple."
+    },
+    "I offer a blessing to strangers whether they want one or not.": {
+      "builder.persona.suggestion": "J’offre une bénédiction aux inconnus, qu’ils en veuillent une ou non."
+    },
+    "Quiet unsettles me, so I fill it with prayer.": {
+      "builder.persona.suggestion": "Le silence m’inquiète, alors je le comble par la prière."
+    },
+    "Devotion. The rites matter, and I will keep them even on the road. (Lawful)": {
+      "builder.persona.suggestion": "Dévotion. Les rites comptent, et je les respecterai même sur la route. (Loyal)"
+    },
+    "Compassion. My faith means nothing if I walk past someone in need. (Good)": {
+      "builder.persona.suggestion": "Compassion. Ma foi ne vaut rien si je passe devant quelqu’un dans le besoin. (Bon)"
+    },
+    "Renewal. The old order of the temple must change, and I will help change it. (Chaotic)": {
+      "builder.persona.suggestion": "Renouveau. L’ancien ordre du temple doit changer, et j’y contribuerai. (Chaotique)"
+    },
+    "Purpose. I trust that my god has a task for me, and I mean to find it. (Any)": {
+      "builder.persona.suggestion": "Dessein. Je sais que mon dieu a une mission pour moi, et je compte la découvrir. (Tout alignement)"
+    },
+    "I carry a relic from my temple and would die before letting it be defiled.": {
+      "builder.persona.suggestion": "Je porte une relique de mon temple et je mourrais plutôt que de la laisser profaner."
+    },
+    "The priest who raised me vanished, and I am searching for them.": {
+      "builder.persona.suggestion": "Le prêtre qui m’a élevé a disparu, et je suis à sa recherche."
+    },
+    "I owe my life to a stranger who shared my faith, and I mean to repay it.": {
+      "builder.persona.suggestion": "Je dois la vie à un inconnu qui partageait ma foi, et je compte m’acquitter de cette dette."
+    },
+    "A rival temple slandered mine, and I will clear its name.": {
+      "builder.persona.suggestion": "Un temple rival a calomnié le mien, et je laverai son honneur."
+    },
+    "I judge those who do not share my faith more harshly than I should.": {
+      "builder.persona.suggestion": "Je juge ceux qui ne partagent pas ma foi plus sévèrement que je ne le devrais."
+    },
+    "I trust anyone who wears the holy symbol of my god.": {
+      "builder.persona.suggestion": "J’accorde ma confiance à quiconque porte le symbole sacré de mon dieu."
+    },
+    "I hide a doubt about my god that I have never spoken aloud.": {
+      "builder.persona.suggestion": "Je dissimule un doute sur mon dieu que je n’ai jamais exprimé à voix haute."
+    },
+    "Once I decide something is sacred, I will not bend on it.": {
+      "builder.persona.suggestion": "Une fois que j’ai décidé qu’une chose est sacrée, je ne fléchis jamais."
+    },
+    "I have a new name and a new story for every town.": {
+      "builder.persona.suggestion": "J’ai un nouveau nom et une nouvelle histoire pour chaque ville."
+    },
+    "I flatter people out of habit, even when I want nothing from them.": {
+      "builder.persona.suggestion": "Je flatte les gens par habitude, même quand je n’attends rien d’eux."
+    },
+    "I always know where the nearest exit is.": {
+      "builder.persona.suggestion": "Je sais toujours où se trouve la sortie la plus proche."
+    },
+    "I laugh at my own jokes before anyone else can.": {
+      "builder.persona.suggestion": "Je ris de mes propres blagues avant que quiconque puisse le faire."
+    },
+    "Freedom. Nobody gets to tell me who I am. (Chaotic)": {
+      "builder.persona.suggestion": "Liberté. Personne n’a le droit de me dicter qui je suis. (Chaotique)"
+    },
+    "Fairness. I only fleece people who can afford it, or who deserve it. (Good)": {
+      "builder.persona.suggestion": "Équité. Je ne plume que ceux qui peuvent se le permettre, ou qui le méritent. (Bon)"
+    },
+    "Comfort. A soft bed and a full purse are worth a few lies. (Neutral)": {
+      "builder.persona.suggestion": "Confort. Un lit douillet et une bourse pleine valent bien quelques mensonges. (Neutre)"
+    },
+    "Craft. A con done well is a work of art. (Any)": {
+      "builder.persona.suggestion": "Artisanat. Une arnaque bien ficelée est une œuvre d’art. (Tout alignement)"
+    },
+    "I once swindled the wrong person, and they are still looking for me.": {
+      "builder.persona.suggestion": "J’ai un jour escroqué la mauvaise personne, et elle me cherche encore."
+    },
+    "My old partner went to prison in my place. I owe them everything.": {
+      "builder.persona.suggestion": "Mon ancien complice est allé en prison à ma place. Je lui dois tout."
+    },
+    "I send part of every take to a family who thinks I am a merchant.": {
+      "builder.persona.suggestion": "J’envoie une part de chaque gain à une famille qui me croit marchand."
+    },
+    "There is one mark I could never fool, and I will try again.": {
+      "builder.persona.suggestion": "Il y a une cible que je n’ai jamais réussi à duper, et je tenterai de nouveau ma chance."
+    },
+    "I cannot pass up a gullible target, even when it puts us all at risk.": {
+      "builder.persona.suggestion": "Je ne résiste pas à une cible crédule, même si cela nous met tous en danger."
+    },
+    "I lie when the truth would serve me better.": {
+      "builder.persona.suggestion": "Je mens alors même que la vérité me servirait mieux."
+    },
+    "Coin in front of me is coin I already think of as mine.": {
+      "builder.persona.suggestion": "L’or devant moi est déjà mien dans mon esprit."
+    },
+    "I panic when someone sees through one of my stories.": {
+      "builder.persona.suggestion": "Je panique dès que quelqu’un perce à jour l’une de mes histoires."
+    },
+    "I size up every room for what is worth taking.": {
+      "builder.persona.suggestion": "J’évalue chaque pièce pour repérer ce qui vaut la peine d’être volé."
+    },
+    "I keep my back to the wall and my voice down.": {
+      "builder.persona.suggestion": "Je garde le dos au mur et la voix basse."
+    },
+    "I talk my way around a problem before I reach for a knife.": {
+      "builder.persona.suggestion": "J’essaie de me sortir d’affaire par la parole avant de dégainer."
+    },
+    "I never forget a face, or a debt.": {
+      "builder.persona.suggestion": "Je n’oublie jamais un visage, ni une dette."
+    },
+    "Loyalty. I do not sell out my crew, ever. (Lawful)": {
+      "builder.persona.suggestion": "Loyauté. Je ne trahis jamais mon équipe, quoi qu’il arrive. (Loyal)"
+    },
+    "Freedom. Laws are chains made by rich people. (Chaotic)": {
+      "builder.persona.suggestion": "Liberté. Les lois sont des chaînes forgées par les riches. (Chaotique)"
+    },
+    "Redemption. I want to be more than what I have done. (Good)": {
+      "builder.persona.suggestion": "Rédemption. Je veux valoir mieux que mes actes passés. (Bon)"
+    },
+    "Greed. I will do whatever it takes to get rich. (Evil)": {
+      "builder.persona.suggestion": "Cupidité. Je ferai tout ce qu’il faut pour devenir riche. (Mauvais)"
+    },
+    "My old gang is in trouble, and I am the only one who got out.": {
+      "builder.persona.suggestion": "Mon ancienne bande a des ennuis, et je suis le seul à m’en être sorti."
+    },
+    "I am saving every coin to buy a better life for someone I love.": {
+      "builder.persona.suggestion": "J’économise chaque pièce pour offrir une vie meilleure à un être cher."
+    },
+    "A guard captain ruined my life, and one day I will return the favor.": {
+      "builder.persona.suggestion": "Un capitaine de la garde a brisé ma vie, et un jour je lui rendrai la pareille."
+    },
+    "I stole something I should not have, and its owner wants it back.": {
+      "builder.persona.suggestion": "J’ai volé quelque chose que je n’aurais pas dû prendre, et son propriétaire le veut en retour."
+    },
+    "When I see something valuable, I start planning how to take it.": {
+      "builder.persona.suggestion": "Dès que je vois un objet de valeur, je commence à échafauder un plan pour le dérober."
+    },
+    "I would rather run than fight fair.": {
+      "builder.persona.suggestion": "Je préfère fuir plutôt que de me battre à armes égales."
+    },
+    "I assume everyone is working an angle, because I always am.": {
+      "builder.persona.suggestion": "Je pars du principe que tout le monde a une arrière-pensée, car c’est toujours mon cas."
+    },
+    "An innocent died because of a job I did, and I hide it.": {
+      "builder.persona.suggestion": "Un innocent est mort à cause d’un coup que j’ai fait, et je le cache."
+    },
+    "I turn every meal into an audience.": {
+      "builder.persona.suggestion": "Je transforme chaque repas en spectacle."
+    },
+    "I know a song for every occasion, and some for no occasion at all.": {
+      "builder.persona.suggestion": "Je connais une chanson pour chaque occasion, et d’autres sans aucune raison."
+    },
+    "I change my voice to fit whoever I am talking to.": {
+      "builder.persona.suggestion": "Je change de voix pour m’adapter à mon interlocuteur."
+    },
+    "Applause is the best thing in the world, and silence the worst.": {
+      "builder.persona.suggestion": "Les applaudissements sont la plus belle chose au monde, et le silence la pire."
+    },
+    "Joy. The world is grim enough; people need something to smile about. (Good)": {
+      "builder.persona.suggestion": "Joie. Le monde est déjà assez sombre ; les gens ont besoin de sourire. (Bon)"
+    },
+    "Expression. Art should say what others are afraid to. (Chaotic)": {
+      "builder.persona.suggestion": "Expression. L’art doit dire ce que les autres craignent d’exprimer. (Chaotique)"
+    },
+    "Fame. I will be remembered long after I am gone. (Any)": {
+      "builder.persona.suggestion": "Gloire. On se souviendra de moi longtemps après ma mort. (Tout alignement)"
+    },
+    "Tradition. The old songs keep the old truths alive. (Lawful)": {
+      "builder.persona.suggestion": "Tradition. Les vieux chants gardent les anciennes vérités vivantes. (Loyal)"
+    },
+    "My first instrument belonged to my teacher, and I would never part with it.": {
+      "builder.persona.suggestion": "Mon premier instrument appartenait à mon maître, et je ne m’en séparerai jamais."
+    },
+    "A rival performer stole my best work, and I want it back.": {
+      "builder.persona.suggestion": "Un artiste rival m’a volé ma meilleure œuvre, et je la veux en retour."
+    },
+    "I perform to honor a troupe that was lost on the road.": {
+      "builder.persona.suggestion": "Je joue pour honorer une troupe perdue sur les routes."
+    },
+    "Someone in my audience once saved my life. I still look for their face.": {
+      "builder.persona.suggestion": "Quelqu’un dans mon public m’a sauvé la vie un jour. Je cherche encore son visage."
+    },
+    "I cannot resist a dramatic gesture, however badly timed.": {
+      "builder.persona.suggestion": "Je ne résiste pas à un geste théâtral, même au pire moment."
+    },
+    "I need to be the center of attention, and I sulk when I am not.": {
+      "builder.persona.suggestion": "J’ai besoin d’être au centre de l’attention, et je boude quand ce n’est pas le cas."
+    },
+    "I spend money as fast as I earn it.": {
+      "builder.persona.suggestion": "Je dépense l’argent aussi vite que je le gagne."
+    },
+    "I fall in love with someone new in every town.": {
+      "builder.persona.suggestion": "Je tombe amoureux de quelqu’un de nouveau dans chaque ville."
+    },
+    "I judge people by what they do, not who their parents were.": {
+      "builder.persona.suggestion": "Je juge les gens à leurs actes, pas à leur naissance."
+    },
+    "When someone is in trouble, I step in before I think.": {
+      "builder.persona.suggestion": "Quand quelqu’un a des ennuis, j’interviens avant même de réfléchir."
+    },
+    "I speak plainly and expect others to do the same.": {
+      "builder.persona.suggestion": "Je parle franc et j’attends des autres qu’ils en fassent autant."
+    },
+    "I still work with my hands to keep them honest.": {
+      "builder.persona.suggestion": "Je travaille toujours de mes mains pour rester honnête."
+    },
+    "Justice. The powerful should answer for what they do. (Good)": {
+      "builder.persona.suggestion": "Justice. Les puissants doivent répondre de leurs actes. (Bon)"
+    },
+    "Independence. Common folk can rule themselves. (Chaotic)": {
+      "builder.persona.suggestion": "Indépendance. Les gens du peuple peuvent se gouverner eux-mêmes. (Chaotique)"
+    },
+    "Duty. My village trusted me, and I will not let them down. (Lawful)": {
+      "builder.persona.suggestion": "Devoir. Mon village m’a fait confiance, et je ne le décevrai pas. (Loyal)"
+    },
+    "Destiny. I was meant for something more than the fields. (Any)": {
+      "builder.persona.suggestion": "Destinée. J’étais destiné à plus grand que les champs. (Tout alignement)"
+    },
+    "My home village still tells the story of what I did, and I mean to deserve it.": {
+      "builder.persona.suggestion": "Mon village natal raconte encore ce que j’ai accompli, et je compte mériter cette réputation."
+    },
+    "A lord took everything from my family, and I will see it returned.": {
+      "builder.persona.suggestion": "Un seigneur a tout pris à ma famille, et je ferai en sorte qu’il le rende."
+    },
+    "I protect the people who cannot protect themselves.": {
+      "builder.persona.suggestion": "Je protège ceux qui ne peuvent pas se défendre."
+    },
+    "I carry a token from the first person I saved.": {
+      "builder.persona.suggestion": "Je garde un souvenir de la première personne que j’ai sauvée."
+    },
+    "I am convinced I can win any fight, however bad the odds.": {
+      "builder.persona.suggestion": "Je suis convaincu de pouvoir gagner n’importe quel combat, quelles que soient les chances."
+    },
+    "I do not trust anyone with fine clothes and soft hands.": {
+      "builder.persona.suggestion": "Je me méfie de quiconque porte de beaux habits et a les mains douces."
+    },
+    "My stubborn pride keeps me from asking for help.": {
+      "builder.persona.suggestion": "Mon orgueil têtu m’empêche de demander de l’aide."
+    },
+    "I believe my own legend a little too much.": {
+      "builder.persona.suggestion": "Je crois un peu trop à ma propre légende."
+    },
+    "I judge everything by how well it was made.": {
+      "builder.persona.suggestion": "Je juge toute chose à la qualité de sa fabrication."
+    },
+    "I always have a price in mind, even for a kindness.": {
+      "builder.persona.suggestion": "J’ai toujours un prix en tête, même pour un service rendu."
+    },
+    "I talk shop with anyone who stands still long enough.": {
+      "builder.persona.suggestion": "Je parle métier avec quiconque reste assez longtemps devant moi."
+    },
+    "I keep careful records of every deal I make.": {
+      "builder.persona.suggestion": "Je tiens un registre précis de chaque marché que je conclus."
+    },
+    "Community. A guild protects its own, and so do I. (Lawful)": {
+      "builder.persona.suggestion": "Communauté. Une guilde protège les siens, et moi aussi. (Loyal)"
+    },
+    "Excellence. Good enough never is. (Any)": {
+      "builder.persona.suggestion": "Excellence. « Assez bien » ne l’est jamais. (Tout alignement)"
+    },
+    "Generosity. My skill is a gift I should share. (Good)": {
+      "builder.persona.suggestion": "Générosité. Mon savoir-faire est un don que je dois partager. (Bon)"
+    },
+    "Ambition. One day I will run the guild. (Evil)": {
+      "builder.persona.suggestion": "Ambition. Un jour, je dirigerai la guilde. (Mauvais)"
+    },
+    "The workshop where I learned my craft means everything to me.": {
+      "builder.persona.suggestion": "L’atelier où j’ai appris mon métier compte plus que tout pour moi."
+    },
+    "I made something for a patron who never paid, and I will collect.": {
+      "builder.persona.suggestion": "J’ai fabriqué une pièce pour un commanditaire qui ne m’a jamais payé, et je récupérerai mon dû."
+    },
+    "My guild sponsored my travels, and I owe them a return.": {
+      "builder.persona.suggestion": "Ma guilde a financé mes voyages, et je lui dois un retour sur investissement."
+    },
+    "I am searching for a lost technique my master spoke of.": {
+      "builder.persona.suggestion": "Je recherche une technique perdue dont parlait mon maître."
+    },
+    "I will do almost anything to get my hands on something rare.": {
+      "builder.persona.suggestion": "Je ferais presque n’importe quoi pour mettre la main sur un objet rare."
+    },
+    "I look down on anyone who works carelessly.": {
+      "builder.persona.suggestion": "Je méprise quiconque travaille avec négligence."
+    },
+    "I cannot let an insult to my work pass.": {
+      "builder.persona.suggestion": "Je ne peux pas laisser passer une insulte à mon travail."
+    },
+    "I am sure there is a better deal around the next corner.": {
+      "builder.persona.suggestion": "Je suis sûr qu’une meilleure affaire m’attend au prochain tournant."
+    },
+    "I am comfortable with long silences, and other people are not.": {
+      "builder.persona.suggestion": "Les longs silences ne me gênent pas, contrairement aux autres."
+    },
+    "I talk to animals as if they were old friends.": {
+      "builder.persona.suggestion": "Je parle aux animaux comme à de vieux amis."
+    },
+    "I take my time before I answer anything.": {
+      "builder.persona.suggestion": "Je prends toujours le temps de réfléchir avant de répondre."
+    },
+    "Crowds and noise wear on me quickly.": {
+      "builder.persona.suggestion": "La foule et le bruit m’épuisent rapidement."
+    },
+    "Knowledge. The truth I found in solitude must be understood. (Neutral)": {
+      "builder.persona.suggestion": "Connaissance. La vérité trouvée dans la solitude doit être comprise. (Neutre)"
+    },
+    "Peace. Most quarrels are not worth having. (Good)": {
+      "builder.persona.suggestion": "Paix. La plupart des querelles ne valent pas la peine d’être menées. (Bon)"
+    },
+    "Self-reliance. I answer to no one but my own conscience. (Chaotic)": {
+      "builder.persona.suggestion": "Autonomie. Je ne réponds qu’à ma propre conscience. (Chaotique)"
+    },
+    "Discipline. Mind and body must be kept in order. (Lawful)": {
+      "builder.persona.suggestion": "Discipline. L’esprit et le corps doivent rester ordonnés. (Loyal)"
+    },
+    "The discovery I made in isolation must reach the right ears.": {
+      "builder.persona.suggestion": "La découverte que j’ai faite dans mon isolement doit parvenir aux bonnes oreilles."
+    },
+    "I left my retreat to find the one person I still care about.": {
+      "builder.persona.suggestion": "J’ai quitté ma retraite pour retrouver la seule personne qui compte encore pour moi."
+    },
+    "I keep a journal of everything I have seen since I came back to the world.": {
+      "builder.persona.suggestion": "Je tiens un journal de tout ce que j’ai vu depuis mon retour dans le monde."
+    },
+    "Something terrible drove me into hiding, and I mean to face it.": {
+      "builder.persona.suggestion": "Quelque chose de terrible m’a poussé à me cacher, et je compte bien l’affronter."
+    },
+    "I forget the manners other people expect.": {
+      "builder.persona.suggestion": "J’oublie les bonnes manières que les autres attendent."
+    },
+    "I hold secrets so tightly that I hurt those around me.": {
+      "builder.persona.suggestion": "Je garde si jalousement mes secrets que je blesse ceux qui m’entourent."
+    },
+    "I am sure my insight puts me above ordinary concerns.": {
+      "builder.persona.suggestion": "Je suis certain que ma clairvoyance me place au-dessus des soucis ordinaires."
+    },
+    "I let my curiosity lead me into danger.": {
+      "builder.persona.suggestion": "Je laisse ma curiosité me mener droit au danger."
+    },
+    "My manners are flawless, even in a muddy tavern.": {
+      "builder.persona.suggestion": "Mes manières sont irréprochables, même dans une taverne boueuse."
+    },
+    "I expect to be listened to, and I usually am.": {
+      "builder.persona.suggestion": "Je m’attends à être écouté, et c’est généralement le cas."
+    },
+    "I am quick to praise good service and slow to forgive bad.": {
+      "builder.persona.suggestion": "Je loue promptement le bon service et pardonne difficilement le mauvais."
+    },
+    "I hide my worries behind a polite smile.": {
+      "builder.persona.suggestion": "Je cache mes inquiétudes derrière un sourire poli."
+    },
+    "Responsibility. Privilege means duty to those below me. (Lawful)": {
+      "builder.persona.suggestion": "Responsabilité. Le privilège implique un devoir envers ceux qui sont en dessous de moi. (Loyal)"
+    },
+    "Nobility. True worth is shown by deeds, not by birth. (Good)": {
+      "builder.persona.suggestion": "Noblesse. La vraie valeur se prouve par les actes, pas par la naissance. (Bon)"
+    },
+    "Power. Influence is the only thing that lasts. (Evil)": {
+      "builder.persona.suggestion": "Pouvoir. L’influence est la seule chose qui dure. (Mauvais)"
+    },
+    "Family. The honor of my house comes first. (Any)": {
+      "builder.persona.suggestion": "Famille. L’honneur de ma maison passe avant tout. (Tout alignement)"
+    },
+    "My house has fallen on hard times, and I will restore it.": {
+      "builder.persona.suggestion": "Ma maison traverse une période difficile, et je lui rendrai sa gloire."
+    },
+    "I am promised in marriage to someone I have never met.": {
+      "builder.persona.suggestion": "Je suis promis en mariage à quelqu’un que je n’ai jamais rencontré."
+    },
+    "A servant raised me more than my parents did, and I would do anything for them.": {
+      "builder.persona.suggestion": "Un serviteur m’a élevé plus que mes parents, et je ferais n’importe quoi pour lui."
+    },
+    "A rival house wronged mine, and I will see it humbled.": {
+      "builder.persona.suggestion": "Une maison rivale a fait du tort à la mienne, et je la verrai humiliée."
+    },
+    "I secretly think I am better than everyone else.": {
+      "builder.persona.suggestion": "Je pense secrètement valoir mieux que tout le monde."
+    },
+    "I cannot stand to be seen doing menial work.": {
+      "builder.persona.suggestion": "Je ne supporte pas d’être vu en train de faire des tâches subalternes."
+    },
+    "I hide a scandal that could ruin my family.": {
+      "builder.persona.suggestion": "Je cache un scandale qui pourrait ruiner ma famille."
+    },
+    "I spend coin as if it will never run out.": {
+      "builder.persona.suggestion": "Je dépense l’or comme s’il était inépuisable."
+    },
+    "I am more at home under the stars than under a roof.": {
+      "builder.persona.suggestion": "Je me sens plus chez moi sous les étoiles que sous un toit."
+    },
+    "I measure people by how they treat the land.": {
+      "builder.persona.suggestion": "Je juge les gens à la façon dont ils traitent la terre."
+    },
+    "I would rather track a beast than make small talk.": {
+      "builder.persona.suggestion": "Je préfère pister une bête plutôt que de faire la conversation."
+    },
+    "I eat whatever is put in front of me and ask what else there is.": {
+      "builder.persona.suggestion": "Je mange tout ce qu’on pose devant moi et j’en redemande."
+    },
+    "Change. Life is a river, and I go where it carries me. (Chaotic)": {
+      "builder.persona.suggestion": "Changement. La vie est un fleuve, et je vais où son courant me porte. (Chaotique)"
+    },
+    "Harmony. Take only what the wild can spare. (Good)": {
+      "builder.persona.suggestion": "Harmonie. Ne prends à la nature que ce qu’elle peut offrir. (Bon)"
+    },
+    "Strength. The weak are protected by the strong, or they perish. (Evil)": {
+      "builder.persona.suggestion": "Force. Les faibles sont protégés par les forts, ou périssent. (Mauvais)"
+    },
+    "Kin. My people's ways must survive. (Lawful)": {
+      "builder.persona.suggestion": "Lignée. Les traditions de mon peuple doivent survivre. (Loyal)"
+    },
+    "My tribe was scattered, and I will bring them back together.": {
+      "builder.persona.suggestion": "Ma tribu a été dispersée, et je la rassemblerai."
+    },
+    "I carry the bones of an ancestor to their proper resting place.": {
+      "builder.persona.suggestion": "Je porte les ossements d’un ancêtre jusqu’à sa dernière demeure."
+    },
+    "A beast I raised was taken from me, and I will find it.": {
+      "builder.persona.suggestion": "On m’a enlevé une bête que j’avais élevée, et je la retrouverai."
+    },
+    "I swore to guard a sacred place in the wild.": {
+      "builder.persona.suggestion": "J’ai juré de veiller sur un lieu sacré en pleine nature."
+    },
+    "I do not trust towns, or the people who live in them.": {
+      "builder.persona.suggestion": "Je me méfie des villes et de ceux qui y vivent."
+    },
+    "I solve problems with force when patience would do.": {
+      "builder.persona.suggestion": "Je règle les problèmes par la force là où la patience suffirait."
+    },
+    "I drink too deeply when the hunt is over.": {
+      "builder.persona.suggestion": "Je bois beaucoup trop une fois la chasse terminée."
+    },
+    "I will not back down from a challenge, however foolish.": {
+      "builder.persona.suggestion": "Je ne recule jamais devant un défi, aussi insensé soit-il."
+    },
+    "I quote books that nobody else has read.": {
+      "builder.persona.suggestion": "Je cite des livres que personne d’autre n’a lus."
+    },
+    "I lose track of time whenever I find something new to study.": {
+      "builder.persona.suggestion": "Je perds la notion du temps dès que je trouve un nouveau sujet d’étude."
+    },
+    "I correct other people's facts, kindly but always.": {
+      "builder.persona.suggestion": "Je corrige les erreurs factuelles des autres, gentiment mais systématiquement."
+    },
+    "I take notes on everything, including conversations.": {
+      "builder.persona.suggestion": "Je prends des notes sur tout, y compris les conversations."
+    },
+    "Knowledge. Understanding is the path to everything worth having. (Neutral)": {
+      "builder.persona.suggestion": "Connaissance. Comprendre est la voie vers tout ce qui mérite d’être acquis. (Neutre)"
+    },
+    "Sharing. Knowledge locked away does no good. (Good)": {
+      "builder.persona.suggestion": "Partage. Un savoir enfermé ne sert à rien. (Bon)"
+    },
+    "Order. The world makes sense once it is properly catalogued. (Lawful)": {
+      "builder.persona.suggestion": "Ordre. Le monde prend tout son sens une fois dûment catalogué. (Loyal)"
+    },
+    "Mastery. Knowing more than others is power over them. (Evil)": {
+      "builder.persona.suggestion": "Maîtrise. En savoir plus que les autres donne du pouvoir sur eux. (Mauvais)"
+    },
+    "I am searching for a book that may not exist.": {
+      "builder.persona.suggestion": "Je recherche un livre qui n’existe peut-être même pas."
+    },
+    "My old library burned, and I will learn what started the fire.": {
+      "builder.persona.suggestion": "Mon ancienne bibliothèque a brûlé, et je découvrirai ce qui a déclenché l’incendie."
+    },
+    "My mentor left a question unanswered, and I will answer it.": {
+      "builder.persona.suggestion": "Mon mentor a laissé une question sans réponse, et j’y répondrai."
+    },
+    "I guard a secret that scholars would kill for.": {
+      "builder.persona.suggestion": "Je garde un secret pour lequel des érudits tueraient."
+    },
+    "I overlook obvious answers while I chase clever ones.": {
+      "builder.persona.suggestion": "Je passe à côté des réponses évidentes à force de chercher des solutions ingénieuses."
+    },
+    "I am easily distracted by the promise of new knowledge.": {
+      "builder.persona.suggestion": "La promesse d’un nouveau savoir me distrait facilement."
+    },
+    "I talk down to people who know less than I do.": {
+      "builder.persona.suggestion": "Je parle avec condescendance à ceux qui en savent moins que moi."
+    },
+    "I would risk a great deal to read a forbidden text.": {
+      "builder.persona.suggestion": "Je prendrais de grands risques pour lire un texte interdit."
+    },
+    "I have a sea story for every situation, and most are true.": {
+      "builder.persona.suggestion": "J’ai une histoire de mer pour chaque situation, et la plupart sont vraies."
+    },
+    "I work hard and play harder.": {
+      "builder.persona.suggestion": "Je travaille dur et je profite encore plus."
+    },
+    "Storms do not frighten me; still water does.": {
+      "builder.persona.suggestion": "Les tempêtes ne m’effraient pas ; les eaux calmes, oui."
+    },
+    "I curse like a deckhand when I am angry, and often when I am not.": {
+      "builder.persona.suggestion": "Je jure comme un matelot quand je suis en colère, et souvent même quand je ne le suis pas."
+    },
+    "Crew. We live or drown together. (Lawful)": {
+      "builder.persona.suggestion": "Équipage. On vit ou on coule ensemble. (Loyal)"
+    },
+    "Freedom. The open sea answers to no king. (Chaotic)": {
+      "builder.persona.suggestion": "Liberté. La haute mer ne répond à aucun roi. (Chaotique)"
+    },
+    "Mastery. I will captain my own ship one day. (Any)": {
+      "builder.persona.suggestion": "Maîtrise. Je serai un jour capitaine de mon propre navire. (Tout alignement)"
+    },
+    "Fairness. Every hand gets an honest share. (Good)": {
+      "builder.persona.suggestion": "Équité. Chaque matelot reçoit sa juste part. (Bon)"
+    },
+    "My first ship sank, and I want to know why.": {
+      "builder.persona.suggestion": "Mon premier navire a sombré, et je veux savoir pourquoi."
+    },
+    "I left someone waiting in a port, and I mean to go back.": {
+      "builder.persona.suggestion": "J’ai laissé quelqu’un m’attendre dans un port, et je compte bien revenir."
+    },
+    "A captain once spared me when they should not have, and I owe them.": {
+      "builder.persona.suggestion": "Un capitaine m’a épargné un jour alors qu’il n’aurait pas dû, et j’ai une dette envers lui."
+    },
+    "I am hunting the pirates who took my shipmates.": {
+      "builder.persona.suggestion": "Je traque les pirates qui ont enlevé mes compagnons d’équipage."
+    },
+    "I follow orders only when I like who gives them.": {
+      "builder.persona.suggestion": "Je n’obéis aux ordres que lorsque j’apprécie celui qui les donne."
+    },
+    "I gamble away my wages faster than I earn them.": {
+      "builder.persona.suggestion": "Je perds ma solde au jeu plus vite que je ne la gagne."
+    },
+    "I cannot resist a bet, or a dare.": {
+      "builder.persona.suggestion": "Je ne résiste ni à un pari, ni à un défi."
+    },
+    "I believe every sailor's superstition and act on them.": {
+      "builder.persona.suggestion": "Je crois à toutes les superstitions de marin et j’agis en conséquence."
+    },
+    "I keep my gear clean and ready, even when we are resting.": {
+      "builder.persona.suggestion": "Je garde mon équipement propre et prêt, même au repos."
+    },
+    "I am polite to officers and blunt with everyone else.": {
+      "builder.persona.suggestion": "Je suis poli avec les officiers et direct avec tout le monde."
+    },
+    "I can sleep anywhere and wake at the smallest sound.": {
+      "builder.persona.suggestion": "Je peux dormir n’importe où et me réveiller au moindre bruit."
+    },
+    "I tell war stories that make the battles sound smaller than they were.": {
+      "builder.persona.suggestion": "Je raconte des récits de guerre qui font paraître les batailles moins rudes qu’elles ne l’étaient."
+    },
+    "Duty. Orders exist for a reason. (Lawful)": {
+      "builder.persona.suggestion": "Devoir. Les ordres existent pour une raison. (Loyal)"
+    },
+    "Protection. I fight so others do not have to. (Good)": {
+      "builder.persona.suggestion": "Protection. Je me bats pour que d’autres n’aient pas à le faire. (Bon)"
+    },
+    "Glory. A soldier's name should be remembered. (Any)": {
+      "builder.persona.suggestion": "Gloire. Le nom d’un soldat doit rester dans les mémoires. (Tout alignement)"
+    },
+    "Might. The strong decide, and I intend to be strong. (Evil)": {
+      "builder.persona.suggestion": "Puissance. Les forts décident, et j’ai bien l’intention d’être fort. (Mauvais)"
+    },
+    "I will never forget the comrade who died beside me.": {
+      "builder.persona.suggestion": "Je n’oublierai jamais le camarade tombé à mes côtés."
+    },
+    "My old unit still counts on me, wherever I am.": {
+      "builder.persona.suggestion": "Mon ancienne unité compte toujours sur moi, où que je sois."
+    },
+    "I carry the banner of a company that no longer exists.": {
+      "builder.persona.suggestion": "Je porte la bannière d’une compagnie qui n’existe plus."
+    },
+    "An officer sent us into a slaughter, and I will see them answer for it.": {
+      "builder.persona.suggestion": "Un officier nous a envoyés au massacre, et je m’assurerai qu’il en réponde."
+    },
+    "Nightmares of a battle long past still keep me up.": {
+      "builder.persona.suggestion": "Les cauchemars d’une bataille lointaine m’empêchent encore de dormir."
+    },
+    "I obey anyone who sounds like they are in command.": {
+      "builder.persona.suggestion": "J’obéis à quiconque prend le ton d’un commandant."
+    },
+    "I cannot admit when I am beaten.": {
+      "builder.persona.suggestion": "Je suis incapable d’admettre que je suis vaincu."
+    },
+    "I have little patience for those who have never seen a fight.": {
+      "builder.persona.suggestion": "J’ai peu de patience envers ceux qui n’ont jamais connu le combat."
+    },
+    "I keep a little food hidden, just in case.": {
+      "builder.persona.suggestion": "Je garde un peu de nourriture cachée, au cas où."
+    },
+    "I fidget when I have to sit still.": {
+      "builder.persona.suggestion": "Je ne tiens pas en place quand je dois rester assis."
+    },
+    "I know the shortcuts through every alley in town.": {
+      "builder.persona.suggestion": "Je connais les raccourcis de chaque ruelle de la ville."
+    },
+    "I trust kids and animals more than grown folk.": {
+      "builder.persona.suggestion": "Je fais plus confiance aux enfants et aux animaux qu’aux adultes."
+    },
+    "Respect. Everyone deserves dignity, especially the poor. (Good)": {
+      "builder.persona.suggestion": "Respect. Tout le monde mérite la dignité, surtout les plus pauvres. (Bon)"
+    },
+    "Community. The street looks after its own. (Lawful)": {
+      "builder.persona.suggestion": "Communauté. La rue veille sur les siens. (Loyal)"
+    },
+    "Change. The city's rich should know what hunger feels like. (Chaotic)": {
+      "builder.persona.suggestion": "Changement. Les riches de la ville devraient savoir ce que la faim fait ressentir. (Chaotique)"
+    },
+    "Survival. I do what I must to see tomorrow. (Neutral)": {
+      "builder.persona.suggestion": "Survie. Je fais ce qu’il faut pour voir le lendemain. (Neutre)"
+    },
+    "I look after the street kids who are still where I was.": {
+      "builder.persona.suggestion": "Je veille sur les enfants des rues qui sont encore là où j’étais."
+    },
+    "A kind stranger fed me once, and I want to find them.": {
+      "builder.persona.suggestion": "Un inconnu bienveillant m’a nourri un jour, et je veux le retrouver."
+    },
+    "I am saving to buy a home of my own.": {
+      "builder.persona.suggestion": "J’économise pour m’acheter un toit à moi."
+    },
+    "A gang boss still thinks I owe them, and maybe I do.": {
+      "builder.persona.suggestion": "Un chef de bande pense encore que je lui dois quelque chose, et il a peut-être raison."
+    },
+    "I take things that are not mine without thinking.": {
+      "builder.persona.suggestion": "Je prends ce qui ne m’appartient pas sans même y réfléchir."
+    },
+    "I run from a fight I cannot win, and leave others behind.": {
+      "builder.persona.suggestion": "Je fuis un combat perdu d’avance en laissant les autres derrière moi."
+    },
+    "I do not trust anyone who offers help for free.": {
+      "builder.persona.suggestion": "Je me méfie de quiconque propose son aide gratuitement."
+    },
+    "I would sell out a stranger to keep my friends fed.": {
+      "builder.persona.suggestion": "Je vendrais un inconnu pour nourrir mes amis."
+    },
+    "I am curious about everything, and I ask too many questions.": {
+      "builder.persona.suggestion": "Je suis curieux de tout, et je pose trop de questions."
+    },
+    "I keep calm when everyone else is shouting.": {
+      "builder.persona.suggestion": "Je garde mon calme quand tout le monde crie."
+    },
+    "I make friends quickly and remember every one of them.": {
+      "builder.persona.suggestion": "Je me fais vite des amis et je me souviens de chacun d’eux."
+    },
+    "I speak little, but I mean every word.": {
+      "builder.persona.suggestion": "Je parle peu, mais je pèse chacun de mes mots."
+    },
+    "I always have a joke ready, especially when things look grim.": {
+      "builder.persona.suggestion": "J’ai toujours une blague prête, surtout quand la situation s’assombrit."
+    },
+    "I am fiercely organized, down to how I pack my bag.": {
+      "builder.persona.suggestion": "Je suis d’une organisation redoutable, jusque dans la façon de faire mon sac."
+    },
+    "I tell the truth even when it costs me.": {
+      "builder.persona.suggestion": "Je dis la vérité même quand cela me coûte."
+    },
+    "I hum or whistle when I think nobody is listening.": {
+      "builder.persona.suggestion": "Je fredonne ou sifflote quand je pense que personne n’écoute."
+    },
+    "Kindness. A little help changes more than people think. (Good)": {
+      "builder.persona.suggestion": "Bonté. Un peu d’aide change plus de choses qu’on ne le croit. (Bon)"
+    },
+    "Honor. My word is the one thing nobody can take from me. (Lawful)": {
+      "builder.persona.suggestion": "Honneur. Ma parole est la seule chose que personne ne peut me prendre. (Loyal)"
+    },
+    "Freedom. Everyone should choose their own road. (Chaotic)": {
+      "builder.persona.suggestion": "Liberté. Chacun devrait choisir sa propre route. (Chaotique)"
+    },
+    "Balance. Extremes break things; the middle path holds. (Neutral)": {
+      "builder.persona.suggestion": "Équilibre. Les extrêmes brisent tout ; la voie du milieu tient bon. (Neutre)"
+    },
+    "Ambition. I will make something of myself, whatever it takes. (Any)": {
+      "builder.persona.suggestion": "Ambition. Je ferai quelque chose de ma vie, quoi qu’il en coûte. (Tout alignement)"
+    },
+    "Knowledge. Understanding the world is worth any risk. (Neutral)": {
+      "builder.persona.suggestion": "Connaissance. Comprendre le monde vaut tous les risques. (Neutre)"
+    },
+    "My family is everything to me, even the ones I fight with.": {
+      "builder.persona.suggestion": "Ma famille est tout pour moi, même ceux avec qui je me dispute."
+    },
+    "I owe a debt to someone who saved my life.": {
+      "builder.persona.suggestion": "J’ai une dette envers quelqu’un qui m’a sauvé la vie."
+    },
+    "I am searching for someone I lost long ago.": {
+      "builder.persona.suggestion": "Je recherche quelqu’un que j’ai perdu il y a longtemps."
+    },
+    "My hometown is in danger, and I left to find a way to save it.": {
+      "builder.persona.suggestion": "Ma ville natale est en danger, et je suis parti chercher un moyen de la sauver."
+    },
+    "I made a promise to a dying friend, and I will keep it.": {
+      "builder.persona.suggestion": "J’ai fait une promesse à un ami mourant, et je la tiendrai."
+    },
+    "An enemy from my past is hunting me.": {
+      "builder.persona.suggestion": "Un ennemi de mon passé me traque."
+    },
+    "I am quick to anger and slow to forgive.": {
+      "builder.persona.suggestion": "Je m’emporte vite et je pardonne lentement."
+    },
+    "I cannot keep a secret to save my life.": {
+      "builder.persona.suggestion": "Je suis incapable de garder un secret."
+    },
+    "I trust too easily, and I have paid for it before.": {
+      "builder.persona.suggestion": "Je fais confiance trop facilement, et j’en ai déjà payé le prix."
+    },
+    "I am too proud to admit when I am wrong.": {
+      "builder.persona.suggestion": "Je suis trop fier pour admettre quand j’ai tort."
+    },
+    "I take foolish risks to prove that I am brave.": {
+      "builder.persona.suggestion": "Je prends des risques insensés pour prouver mon courage."
+    },
+    "Greed gets the better of me when there is treasure in sight.": {
+      "builder.persona.suggestion": "La cupidité prend le dessus dès qu’un trésor est en vue."
     }
   },
   "plurals": {
