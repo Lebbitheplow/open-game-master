@@ -11,9 +11,8 @@ export const SRD_SKILLS = skillsJson.skills as SrdSkill[];
 export function skillLabel(skillId: string, locale: Locale, fallback = skillId): string {
   const skill = findNamed(SRD_SKILLS, skillId, (entry) => [entry.id]);
   if (!skill) return fallback;
-  if (locale === "zh") return translate(locale, skill.name);
   const shown = locale === "fr" ? skill.fr : nameTables(locale)?.skills?.[skill.id];
-  return shown || skill.name;
+  return shown || translate(locale, skill.name);
 }
 
 // Old skill-check cards sometimes carry only the bare English label.
