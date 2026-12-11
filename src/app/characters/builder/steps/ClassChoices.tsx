@@ -92,7 +92,10 @@ export function ClassChoices({
             {expertiseOptions.map((skillId) => {
               const skill = SRD_SKILLS.find((entry) => entry.id === skillId);
               const selected = expertiseChosen.includes(skillId);
-              const label = skill ? skillLabel(skill.id, locale) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
+              // Chinese names the skill; the other languages keep the
+              // English name (and the bare tool id) the pill showed before.
+              const zh = locale === "zh";
+              const label = skill ? (zh ? skillLabel(skill.id, locale) : skill.name) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
               return (
                 <PickPill
                   key={skillId}
@@ -112,7 +115,7 @@ export function ClassChoices({
                     })
                   }
                 >
-                  {label}
+                  {zh || skill ? label : skillId}
                 </PickPill>
               );
             })}

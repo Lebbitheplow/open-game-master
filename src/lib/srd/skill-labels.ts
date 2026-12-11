@@ -12,7 +12,10 @@ export function skillLabel(skillId: string, locale: Locale, fallback = skillId):
   const skill = findNamed(SRD_SKILLS, skillId, (entry) => [entry.id]);
   if (!skill) return fallback;
   const shown = locale === "fr" ? skill.fr : nameTables(locale)?.skills?.[skill.id];
-  return shown || translate(locale, skill.name);
+  // Chinese falls back to its catalog; Spanish, with no skills table, keeps
+  // the English name its sheet showed (its catalog's few skill keys belong
+  // to other screens and would translate some skills and not others).
+  return shown || (locale === "zh" ? translate(locale, skill.name) : skill.name);
 }
 
 // Old skill-check cards sometimes carry only the bare English label.

@@ -233,17 +233,27 @@ export function IdentityStep({
       {asksPersona ? (
         <StepPanel
           title={t("Personality (optional)")}
-          help={[
-            t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by."),
-            background ? t("Pick from the {background}'s suggestions or write your own.", { background: contentName("backgrounds", background.name, locale) }) : t("Pick from the suggestions or write your own."),
-            t("Leave any of them blank. The party can read these, and you can change them later from your character sheet."),
-          ].join(" ")}
+          // Chinese reads the help in three sentences of its catalog. The
+          // other languages keep the one English paragraph they showed: their
+          // catalogs carry only the first sentence, which would leave a
+          // French or German first sentence before two English ones.
+          help={
+            locale === "zh"
+              ? [
+                  t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by."),
+                  background ? t("Pick from the {background}'s suggestions or write your own.", { background: contentName("backgrounds", background.name, locale) }) : t("Pick from the suggestions or write your own."),
+                  t("Leave any of them blank. The party can read these, and you can change them later from your character sheet."),
+                ].join(" ")
+              : `A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by. Pick from ${
+                  background ? `the ${background.name}'s suggestions` : "the suggestions"
+                } or write your own. Leave any of them blank. The party can read these, and you can change them later from your character sheet.`
+          }
         >
           <PersonalityFields
             value={state.persona ?? EMPTY_PERSONA}
             onChange={state.setPersona}
             suggestions={personaSuggestionsFor(background)}
-            backgroundName={background ? contentName("backgrounds", background.name, locale) : undefined}
+            backgroundName={background && locale === "zh" ? contentName("backgrounds", background.name, locale) : background?.name}
           />
         </StepPanel>
       ) : null}

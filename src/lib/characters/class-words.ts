@@ -77,9 +77,20 @@ export function classDisplayNameFor(id: string, locale: Locale = "en"): string {
   if (named) {
     return named;
   }
+  if (locale === "fr") {
+    const official = contentName("classes", spaced(id), locale);
+    if (official !== spaced(id)) {
+      return official;
+    }
+  }
   const plain = idAsName(id);
-  const official = contentName("classes", plain, locale);
-  return official === plain ? translate(locale, plain) : official;
+  // Chinese also reads the catalog for a class the maps do not name; the
+  // other languages keep the id as a name they showed before.
+  if (locale === "zh") {
+    const official = contentName("classes", plain, locale);
+    return official === plain ? translate(locale, plain) : official;
+  }
+  return plain;
 }
 
 // A species' name: the homebrew name the server derived, else its id as a name.

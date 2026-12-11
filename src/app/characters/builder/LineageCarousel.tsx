@@ -176,7 +176,9 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
             <span className="font-display font-semibold uppercase tracking-[0.12em] text-amber-400/90">{t("Good fits ")}</span>
             {fits.kind === "any"
               ? t("Any class: its bonuses are yours to place.")
-              : `${fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ")}.`}
+              : locale === "zh"
+                ? `${fits.names.map((name) => contentName("classes", name, locale)).join("、")}.`
+                : `${fits.names.join(", ")}.`}
           </p>
         ) : null}
         {slide.packBlurb ? (

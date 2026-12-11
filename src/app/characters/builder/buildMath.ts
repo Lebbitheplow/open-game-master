@@ -308,7 +308,9 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
       ? [
           {
             id: `weapon-${row.name}`,
-            label: contentName("items", row.name, locale),
+            // Chinese names the weapon; the other languages keep the
+            // receipt's own name, as they did before.
+            label: locale === "zh" ? contentName("items", row.name, locale) : row.name,
             value: t("{toHit} to hit, {damage} {type}", {
               toHit: formatModifier(row.weapon.toHit),
               damage: row.weapon.damage,
@@ -365,8 +367,11 @@ export function knownSoFarRows({
 }): BuildMathRow[] {
   const say = (key: string, vars: Record<string, string | number> = {}, english: string) =>
     typeof t === "function" ? t(key, vars) : english;
+  // A rules name (an ability, a skill, the class) in Chinese words; the other
+  // languages keep the English names these rows showed before Chinese came.
+  const named = (english: string) => (locale === "zh" ? say(english, {}, english) : english);
   const bonuses = ABILITIES.flatMap((ability) =>
-    racialBonus[ability] ? [`${say(ABILITY_NAMES[ability], {}, ABILITY_NAMES[ability])} ${formatModifier(racialBonus[ability] ?? 0)}`] : [],
+    racialBonus[ability] ? [`${named(ABILITY_NAMES[ability])} ${formatModifier(racialBonus[ability] ?? 0)}`] : [],
   );
   // The bumps the race leaves to the player (a half-elf's two +1s) that are
   // not placed yet: a placed one is in racialBonus beyond the race's own.
@@ -396,7 +401,7 @@ export function knownSoFarRows({
   const variant = race?.variants ? pickedVariant(race) : null;
   const skills = proficientSkills.flatMap((id) => {
     const skill = findSkill(id);
-    return skill ? [say(skill.name, {}, skill.name)] : [];
+    return skill ? [named(skill.name)] : [];
   });
   // The level's bonus: a character being built is attuned to nothing yet
   // (attuning takes a short rest in play), so no Ioun Stone of Mastery adds.
@@ -409,12 +414,12 @@ export function knownSoFarRows({
     },
     ...(klass
       ? [
-          { id: "hit-die", label: say("Hit die", {}, "Hit die"), value: `d${klass.hitDie}`, working: say(klass.name, {}, klass.name) },
+          { id: "hit-die", label: say("Hit die", {}, "Hit die"), value: `d${klass.hitDie}`, working: named(klass.name) },
           {
             id: "save-proficiencies",
             label: say("Proficient saves", {}, "Proficient saves"),
-            value: klass.saves.map((save) => say(ABILITY_NAMES[save] ?? save, {}, ABILITY_NAMES[save] ?? save)).join(", "),
-            working: say(klass.name, {}, klass.name),
+            value: klass.saves.map((save) => named(ABILITY_NAMES[save] ?? save)).join(", "),
+            working: named(klass.name),
           },
         ]
       : []),

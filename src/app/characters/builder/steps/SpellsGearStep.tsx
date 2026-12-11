@@ -713,7 +713,7 @@ export function SpellsSection({
     spellSlots: derived.spellSlots,
   });
   const caps = capLines({
-    className: contentName("classes", klass.name, locale),
+    className: locale === "zh" ? contentName("classes", klass.name, locale) : klass.name,
     level: derived.casterLevel ?? derived.effectiveLevel,
     cantripCap,
     spellbookCap: wizard ? bookCap : null,
@@ -721,7 +721,9 @@ export function SpellsSection({
     known: spellStyle === "known",
   }, locale === "zh" ? t : undefined);
   const listTitle = spellStyle === "known" ? t("Known spells") : t("Prepared");
-  const named = (list: string[]) => list.map((name) => spellLabel(name));
+  // The chosen lists name spells as the tiles do in Chinese; the other
+  // languages keep the names these lists showed before.
+  const named = (list: string[]) => list.map((name) => (locale === "zh" ? spellLabel(name) : displayName(pack, "spells", name)));
   const chosenLists = [
     ...(cantripCap !== null
       ? [{ id: "cantrips", title: t("Cantrips", { context: "sheet.spells.cantrips" }), count: `${chosenCantrips.length}/${cantripCap}`, names: named(chosenCantrips) }]
