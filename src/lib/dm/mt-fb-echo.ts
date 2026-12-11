@@ -29,7 +29,7 @@ import type { SpendContext } from "@/lib/dm/authored-spend-effects";
 import { tilesApart } from "@/lib/dm/board-reach";
 import { isIncapacitated, removeConditions } from "@/lib/dm/condition-logic";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
-import { approachProp } from "@/lib/dm/enemy-prop-approach";
+import { approachProp, propLeadAttack } from "@/lib/dm/enemy-prop-approach";
 import { attackNamed } from "@/lib/dm/enemy-profile";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { recordTrigger } from "@/lib/dm/last-save";
@@ -383,8 +383,8 @@ export function enemyStrikesEcho(
   if (attackName && !named) {
     return noneNamed(`${enemy.displayName} has no attack called`, attackName, enemy.stats.attacks.map((entry) => entry.name));
   }
-  // The call named none: its first, as the creature's turn picks one.
-  const attack = named ?? enemy.stats.attacks[0];
+  // The call named none: the one enemy_attack would lead with (enemy-prop-approach.ts).
+  const attack = named ?? propLeadAttack(campaign, encounter, enemy, echo);
   if (!attack) {
     return { error: `${enemy.displayName} has no attack on its block to make at ${echo.name}.`, retry: true };
   }

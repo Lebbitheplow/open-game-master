@@ -17,12 +17,24 @@ import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import type { BattleToken } from "@/lib/battlemap/types";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, saveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
-import { approachTarget, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
+import { approachTarget, reachesThisTurn, spendEnemyAction, standUpIfProne } from "@/lib/dm/enemy-approach";
 import { resolveEnemyRef } from "@/lib/dm/enemy-damage";
-import { enemyAttackProfile, swingMode } from "@/lib/dm/enemy-profile";
+import { enemyAttackProfile, plannedSwings, swingMode } from "@/lib/dm/enemy-profile";
 import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
 import { readiedHolder } from "@/lib/dm/readied-release";
 import type { ToolResult } from "@/lib/dm/tool-errors";
+
+// The attack a call that names none makes at the prop, as enemy_attack picks
+// its lead for a creature (enemy-profile.ts plannedSwings): of the action's
+// attacks, the first swing of the routine whose swings land from here this
+// turn, else its first. A scout out of melee reach shoots ("two melee
+// attacks or two ranged attacks"), where the block's first attack, its
+// shortsword, was swung and refused. Null for a block with no action attack.
+export function propLeadAttack(campaign: Campaign, encounter: Encounter, enemy: EncounterEnemy, prop: BattleToken): EnemyAttack | null {
+  const actionAttacks = enemy.stats.attacks.filter((attack) => !attack.bonusAction);
+  const reaches = (attack: EnemyAttack) => reachesThisTurn(campaign, encounter.id, enemy, prop.refId, enemyAttackProfile(attack, enemy.stats.traits ?? []));
+  return plannedSwings(enemy.stats, actionAttacks, null, { reaches })[0] ?? null;
+}
 
 // `stop`: the whole answer, when no swing is rolled. Otherwise `walk`, what
 // getting there took, for the strike's result to carry beside its own.

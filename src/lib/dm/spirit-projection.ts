@@ -36,7 +36,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
-import { approachProp } from "@/lib/dm/enemy-prop-approach";
+import { approachProp, propLeadAttack } from "@/lib/dm/enemy-prop-approach";
 import { attackNamed } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
@@ -127,7 +127,8 @@ export function enemyStrikesBody(
   if (attackName && !named) {
     return noneNamed(`${enemy.displayName} has no attack called`, attackName, enemy.stats.attacks.map((entry) => entry.name));
   }
-  const attack = named ?? enemy.stats.attacks[0];
+  // The call named none: the one enemy_attack would lead with (enemy-prop-approach.ts).
+  const attack = named ?? propLeadAttack(campaign, encounter, enemy, body);
   if (!attack) {
     return { error: `${enemy.displayName} has no attack on its block to make at ${body.name}.`, retry: true };
   }

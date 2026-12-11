@@ -45,12 +45,12 @@ const BOW = { name: "Shortbow", toHit: 4, damage: "1d6+2", type: "piercing", mod
 // feet) or the attacks the case gives it, on an open floor. `leave`: the
 // feature the hero spends to leave a prop behind, which is then set on
 // (1,5) while the hero steps away to (1,1).
-async function table(sheet, leave, attacks = DUMMY.attacks) {
+async function table(sheet, leave, attacks = DUMMY.attacks, block = {}) {
   const world = await openWorld();
   const kit = await combatKit(world);
   const hero = world.addHero({ maxHp: 300, proficiencies: TRAINED, ...sheet });
   await world.beginFight([{ monster: "goblin", name: "Goblin" }], { heroFaces: { [hero.id]: 19 } });
-  const goblin = kit.setEnemy(world.enemies()[0].id, { ac: 12, maxHp: 400, currentHp: 400, stats: { ...DUMMY, attacks } });
+  const goblin = kit.setEnemy(world.enemies()[0].id, { ac: 12, maxHp: 400, currentHp: 400, stats: { ...DUMMY, attacks, ...block } });
   const board = kit.openField();
   assert.ok(board.width >= 16, `the board is ${board.width} squares wide, too narrow for a creature 65 feet off`);
   kit.scatter();
@@ -101,7 +101,9 @@ const warlock = { name: "Aria", class: "warlock", subclass: "The Undead", level:
 const body = (attacks) => table(warlock, "Spirit Projection", attacks);
 // An Echo Knight of 5th level: the echo's AC is 14 + 3.
 const knight = { name: "Aria", class: "fighter", subclass: "Echo Knight", level: 5, abilities: { str: 16 } };
-const echo = (attacks) => table(knight, "Manifest Echo", attacks);
+const echo = (attacks, block) => table(knight, "Manifest Echo", attacks, block);
+// A scout's choice of routine: two melee attacks or two ranged ones.
+const CLUB_OR_BOW = [[...DUMMY.attacks, BOW], { routines: [[{ attack: DUMMY.attacks[0].name, count: 2 }], [{ attack: "Shortbow", count: 2 }]] }];
 
 // ---- the body a projected spirit left ----
 
@@ -188,6 +190,19 @@ await test("a shortbow 65 feet from the echo shoots from where it stands, inside
   assert.deepEqual(at(t), [14, 5]);
   assert.equal(out.movedTo, undefined);
   assert.equal(t.kit.token(t.prop.refId), null, "the echo is off the board");
+});
+
+// A call that names no attack leads with what enemy_attack would: of a
+// club routine and a bow routine, the one that lands from here.
+await test("named no attack, a creature of a club routine and a bow routine shoots the echo from 65 feet, and clubs it from beside it", async () => {
+  const far = await echo(...CLUB_OR_BOW);
+  const shot = await strikeFrom(far, 14, 5, [15]);
+  assert.equal(shot.hit, true, JSON.stringify(shot));
+  assert.deepEqual(at(far), [14, 5], "it shot from where it stood");
+  assert.match(shot.applied, /^Goblin's Shortbow \(19\) hits/);
+  const near = await echo(...CLUB_OR_BOW);
+  const clubbed = await strikeFrom(near, 1, 6, [15]);
+  assert.match(clubbed.applied ?? "", new RegExp(`^Goblin's ${DUMMY.attacks[0].name} \\(19\\) hits`), JSON.stringify(clubbed));
 });
 
 await test("a club already beside the echo does not move and destroys it", async () => {
