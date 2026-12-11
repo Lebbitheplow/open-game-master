@@ -10,6 +10,7 @@
   },
   "sites": {
     "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"]],
+    "app/characters/builder/buildMath.ts#bypass": [["key",1,"a receipt weapon's name shown by its official Chinese name (contentName), display only; the math reads the receipt row itself"]],
     "lib/content/item-labels.ts#bypass": [["parse",2,"Read the displayed item name solely to preserve a custom spelling or extract its printed magic bonus; no rule lookup bypasses rowName."]],
     "lib/content/item-labels.ts#whole-single": [["identity",1,"Compare the whole name with the canonical row through textKey to preserve custom item names."],["key",1,"Recognize a translation-table miss by its unchanged fallback display label."]],
     "app/campaigns/[campaignId]/PushToTalk.tsx#whole-single": [["key",1,"the hint line already shown and the draft as it stood at the mark: ODM's own strings, no record's name"]],
@@ -670,7 +671,7 @@
     "app/characters/[characterId]/ready/page.tsx#partial": [["parse",1,"an id turned into words for display"]],
     "app/characters/builder/AbilityEditor.tsx#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/characters/builder/cardFaces.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "app/characters/builder/cardFaces.ts#whole-single": [["key",1,"a class's plays-like reading against its own id, textKey on both sides, for the card's play line (\"Core class\")"]],
+    "app/characters/builder/cardFaces.ts#whole-single": [["key",2,"a class's plays-like reading against its own id, textKey on both sides, for the card's play line (\"Core class\"), in English and in Chinese"]],
     "app/characters/builder/AbilityText.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/characters/builder/AbilityExplainers.tsx#fallback": [["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/AsiFeatEditor.tsx#bypass": [["key",3,"a picked catalog entry's name (English rows)"]],
@@ -3325,7 +3326,7 @@
     "lib/dm/prepared-fit.ts#partial": [["key",2,"a roster row's resolved creature by the ref that row wrote, read as the roster is cut"]],
     "lib/dm/enemy-blow.ts#partial": [["key",1,"damage types: a part of a blow that is radiant (Undead Fortitude)"]],
     "lib/dm/enemy-blow.ts#whole": [["key",1,"damage types: the types whose resistance Elemental Adept sets aside, by textKey"]],
-    "app/characters/builder/steps/AncestryStep.tsx#partial": [["key",1,"a lineage id written as display words (each word capitalised), never matched against a record"]],
+    "app/characters/builder/steps/AncestryStep.tsx#partial": [["key",1,"a lineage id written as display words (each word capitalised), never matched against a record"],["parse",1,"a lineage's note cut at its \" · \" into trait lines for their Chinese names; names no record"]],
     "app/characters/builder/LevelUpSheet.tsx#fallback": [["key",1,"the gate names an owed pick on the sheet first, else the build's earliest owed pick: an order of blocks, never a name lookup"]],
     "app/workshop/homebrew/SpeciesChoiceFields.tsx#first": [["authoring",1,"the first ability no increase row holds yet, for a new row"]],
     "app/workshop/homebrew/SpeciesChoiceFields.tsx#keyed": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
@@ -3597,9 +3598,16 @@
         "key",
         1,
         "another language's installed names table (German's core names) by the same normalized keys"
+      ],
+      [
+        "key",
+        2,
+        "Open5e's slashless spell slug to the hyphenated key (SPELL_KEY_OVERRIDES) and that key's read in the installed spell table"
       ]
     ],
     "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"]],
+    "lib/content/names.ts#whole-single": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"]],
+    "lib/content/names.ts#fallback": [["key",1,"another language's spell table read by Open5e's slashless slug, else by the hyphenated key the same spell holds there (antipathysympathy, antipathy-sympathy): the same row's other key, never another record"]],
     "lib/dm/charge-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"the attacks a Charge or Pounce line names, split on its \"or\""]],
     "lib/dm/charge-logic.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/charge-logic.ts#whole": [["identity",2,"the attack a Charge or Pounce names, by whole name or its singular (textKey on both sides), among the block's attacks"]],
@@ -3873,6 +3881,7 @@
         "character builder card text formatting/parsing"
       ]
     ],
+    "app/characters/builder/LineageCarousel.tsx#partial": [["parse",1,"a Chinese trait line split at its bracket into name and text for the card (\"name（text）\"), after the catalog read it whole; names no record"]],
     "app/characters/builder/LineageCarousel.tsx#keyed": [
       [
         "key",
