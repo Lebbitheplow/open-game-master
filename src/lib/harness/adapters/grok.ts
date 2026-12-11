@@ -2,7 +2,8 @@
 // the same way T3 Code drives it.
 //
 // NOT YET RUN on a real install (Grok Build is not installed on the machine
-// this was written on), so the admin page marks its lockdown unproven.
+// this was written on), so the admin page marks its lockdown unproven. Its
+// picture run was since run on Grok Build 1.0.104 on Windows.
 //
 // Lockdown, "contained": `--permission-mode dontAsk` refuses anything not
 // pre-approved; every permission request ODM receives for anything but its
@@ -11,7 +12,8 @@
 // folder is an empty scratch directory; and the program is told the client
 // offers no file system or terminal at all.
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { startJsonRpc } from "../jsonrpc-stdio.ts";
 import { runProgram } from "../process.ts";
@@ -61,6 +63,22 @@ export function grokVersion(output: string): string | undefined {
   return /\d+\.\d+[\w.+-]*/.exec(output)?.[0] ?? (output.trim().split(/\s+/).pop() || undefined);
 }
 
+// A picture file the program says it saved, when it is inside one of the
+// folders it may write and no larger than a picture is.
+const MAX_PICTURE_FILE_BYTES = 8 * 1024 * 1024;
+export function readPicture(file: string, within: string[]): Buffer | null {
+  const full = path.resolve(file);
+  const inside = within.some((folder) => {
+    const relative = path.relative(path.resolve(folder), full);
+    return relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative);
+  });
+  try {
+    return inside && statSync(full).size <= MAX_PICTURE_FILE_BYTES ? readFileSync(full) : null;
+  } catch {
+    return null;
+  }
+}
+
 function textOf(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
@@ -71,6 +89,12 @@ async function start(options: HarnessStartOptions) {
   let closed = false;
   let sessionId = "";
   let turnText = "";
+  // A picture run's own tool, by the calls that named it. Grok asks leave
+  // before it paints (seen in 1.0.104; the ask is titled "imagine: ..." with
+  // no tool name in it), and a run that refused the ask ended with no
+  // picture. The call is known by its id from the update that announced it.
+  const pictureTool = options.images ? "image_gen" : "";
+  const pictureCalls = new Set<string>();
 
   const peer = startJsonRpc(
     options.binary,
@@ -93,6 +117,21 @@ async function start(options: HarnessStartOptions) {
           }
           return;
         }
+        if (kind === "tool_call" && pictureTool && update.title === pictureTool && typeof update.toolCallId === "string") {
+          pictureCalls.add(update.toolCallId);
+        }
+        // Its result names the file Grok saved, in its own session folder
+        // under ~/.grok and not in the run's folder, where the picture runner
+        // looks: the file is read here and handed on as the picture. Only a
+        // path inside Grok's own folder or the run's is opened, and the
+        // runner checks the bytes are a picture before keeping them.
+        if (kind === "tool_call_update" && update.status === "completed" && pictureCalls.has(textOf(update.toolCallId))) {
+          const saved = textOf((update.rawOutput as { path?: unknown } | undefined)?.path);
+          const bytes = saved ? readPicture(saved, [options.cwd, path.join(os.homedir(), ".grok")]) : null;
+          if (bytes) {
+            options.onEvent({ type: "image", bytes, mime: "image/jpeg" });
+          }
+        }
         if (kind === "tool_call" || kind === "tool_call_update") {
           // A new tool round begins; text written before it was not the
           // narration. The bridge was streamed that text already, so it is
@@ -108,9 +147,9 @@ async function start(options: HarnessStartOptions) {
       },
       onRequest(method, params) {
         if (method === "session/request_permission") {
-          const toolCall = (params.toolCall ?? {}) as { title?: string; kind?: string; rawInput?: unknown };
+          const toolCall = (params.toolCall ?? {}) as { toolCallId?: string; title?: string; kind?: string; rawInput?: unknown };
           const title = textOf(toolCall.title);
-          const odm = /\bodm__|^odm[_ ]/i.test(title) || toolCall.kind === "mcp";
+          const odm = /\bodm__|^odm[_ ]/i.test(title) || toolCall.kind === "mcp" || pictureCalls.has(textOf(toolCall.toolCallId));
           const opts = (params.options ?? []) as Array<{ optionId: string; kind?: string }>;
           const allow = opts.find((option) => option.kind === "allow_once") ?? opts.find((option) => /allow/.test(option.kind ?? ""));
           const reject = opts.find((option) => option.kind === "reject_once") ?? opts.find((option) => /reject/.test(option.kind ?? ""));

@@ -54,7 +54,7 @@ const {
   readOpencodeEvent,
   OPENCODE_BUILT_IN_ACTIONS,
 } = await import("../src/lib/harness/adapters/opencode.ts");
-const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
+const { grokAdapter, grokArgs, grokAgentProfile, grokVersion, readPicture, GROK_ENV } = await import("../src/lib/harness/adapters/grok.ts");
 const { sniffImage, imageSize, acceptImage, MAX_HARNESS_IMAGE_BYTES } = await import("../src/lib/harness/images.ts");
 const { maskAccount } = await import("../src/lib/harness/status.ts");
 const { knownInstallDirs, npmShimTarget } = await import("../src/lib/harness/discover.ts");
@@ -1174,6 +1174,24 @@ test("the sweep finds the temp dir however opencode spells it: through a symlink
     { id: "parent-gone", metadata: tag, location: { directory: path.join(dir, "no-such-tmp", "odm-harness-d") } },
   ];
   assert.deepEqual(staleOdmSessions(sessions, { tmpdir, now: Date.now(), exists: () => false, canonical }), ["via-link", "real", "slashes-and-dot"]);
+});
+
+test("the picture Grok says it saved is read only from inside the folders it may write", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "odm-grok-picture-"));
+  try {
+    const inside = path.join(root, "sessions", "one", "images");
+    fs.mkdirSync(inside, { recursive: true });
+    fs.writeFileSync(path.join(inside, "a.jpg"), "picture");
+    fs.writeFileSync(path.join(root, "outside.jpg"), "secret");
+    const folder = path.join(root, "sessions");
+    assert.equal(readPicture(path.join(inside, "a.jpg"), [folder])?.toString(), "picture");
+    assert.equal(readPicture(path.join(root, "outside.jpg"), [folder]), null, "a file elsewhere is not opened");
+    assert.equal(readPicture(path.join(folder, "..", "outside.jpg"), [folder]), null, "nor one reached by climbing out");
+    assert.equal(readPicture(path.join(inside, "missing.jpg"), [folder]), null);
+    assert.equal(readPicture(folder, [folder]), null, "nor the folder itself");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("Grok Build runs in dontAsk with an agent profile naming only ODM's tools", () => {
