@@ -23,6 +23,8 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
+import { caster } from "./lib/enforce-spell-kit.mjs";
+import { freshTurn } from "./lib/enforce-spells.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const campaigns = await import("../src/lib/db/campaigns.ts");
@@ -426,6 +428,39 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.equal(names((await call(fight, fightPlayer, "/messages")).body.messages), true, "its token shown, GET /messages names it");
   assert.equal(names(await boardHint(fightPlayer)), true, "its token shown, the board's hint names it");
   assert.equal(byId((await call(fight, fightPlayer, "/rolls")).body.rolls), true, "its token shown, GET /rolls says it by id");
+});
+
+await test("a swing or a spell at a creature the GM keeps off the board draws no effect: its square and its token's id reach no seat", async () => {
+  const fight = await openWorld({ gameSettings: { dmMode: "human" } });
+  const fightPlayer = fight.addUser("player");
+  const wizard = fight.addHero({ ...caster("wizard", "int", ["Magic Missile"], [], 5), user: fightPlayer, name: "Ilse", maxHp: 60, equipment: [{ name: "Dagger", qty: 1, equipped: true }] });
+  // An ogre, so it stands through both rounds of a swing and three darts.
+  await fight.beginFight([{ monster: "ogre", count: 1 }], { enemyFace: 1, heroFaces: { [wizard.id]: 20 } });
+  const ogre = fight.enemies()[0];
+  const kit = await combatKit(fight);
+  kit.openField();
+  kit.place(wizard.id, 2, 2);
+  kit.place(ogre.id, 3, 2);
+  const token = kit.token(ogre.id);
+  const strike = async () => {
+    const live = await heard(fight, [fightPlayer], async () => {
+      await freshTurn(fight);
+      fight.dice(15, 4, 4, 4, 4);
+      const swing = await fight.invoke("pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: ogre.id }] });
+      assert.equal(swing.ok, true, `the swing was refused: ${swing.error}`);
+      await freshTurn(fight);
+      const cast = await fight.invoke("cast_at_enemy", { characterId: wizard.id, targetEnemyId: ogre.id, spell: "Magic Missile", level: 1 });
+      fight.clearDice();
+      assert.equal(cast.ok, true, `the spell was refused: ${cast.error}`);
+    });
+    return live.get(fightPlayer.id).filter((event) => event.type === "fx");
+  };
+  setTokenHidden(token.id, true);
+  assert.equal(has(await strike(), token.id), false, "an effect handed the player the hidden token's id");
+  // Shown, the same two draw on its token: the check above reads real effects.
+  setTokenHidden(token.id, false);
+  const shown = await strike();
+  assert.equal(shown.filter((event) => has(event, token.id)).length, 2, "the swing and the spell draw on a creature the table sees");
 });
 
 await test("a hero who answers to a hidden creature's name keeps it on a reload, as on the stream", async () => {

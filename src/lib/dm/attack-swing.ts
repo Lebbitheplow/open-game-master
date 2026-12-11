@@ -495,6 +495,13 @@ export function attackStage(campaignId: string, sheet: CharacterSheet, enemy: En
     return null;
   }
   recordEncounterTarget(encounter.id, encounter.round, sheet.id, enemy.id);
+  // A creature the GM keeps off the board stays off it: the swing's arc would
+  // draw every seat its square and hand them its token's id, as its own
+  // attacks and an unseen death already do not (enemy-attack.ts,
+  // enemy-damage.ts). The target line above is the board view's to filter.
+  if (to.hidden) {
+    return null;
+  }
   return { from: from.at, to: to.at, fromTokenId: from.tokenId, toTokenId: to.tokenId };
 }
 
