@@ -423,6 +423,10 @@ export function handleRequestRoll(
   // The player rolls this kind of roll themselves, on screen or with dice
   // in hand (src/lib/dice/held-rolls.ts).
   const ownDice = sheet ? seatHolds(realDiceUserIds, sheet.userId, args.kind) : false;
+  // A save asked with a DC goes on record with the foe whose turn it is as
+  // it lands (recordRequestedSave, below): a card that waits carries the
+  // ability, so the roll that lands from it is put on record too.
+  const requestedSave = args.kind === "saving_throw" && args.dc !== undefined && args.ability ? { requestedSave: args.ability } : null;
   if (sheet && (foretelling || ownDice)) {
     const pending = createPendingRoll({
       campaignId,
@@ -443,17 +447,18 @@ export function handleRequestRoll(
       // The mote the spent inspiration die carried, set off as the roll lands,
       // and the tool a check is made with, for the offers that read it once
       // the player's dice are in (after-roll.ts optionsForPending).
-      ...(mote || args.tool ? { carry: { ...(mote ? { mote } : {}), ...(args.tool ? { tool: args.tool } : {}) } } : {}),
+      ...(mote || args.tool || requestedSave ? { carry: { ...(mote ? { mote } : {}), ...(args.tool ? { tool: args.tool } : {}), ...requestedSave } } : {}),
       asked: aiAsked,
       // The screen holds while the player's dice are on their way.
       visibility: model ? "public" : args.visibility ?? "public",
       ...(ownDice ? {} : { parkedFor: "foretold" as const }),
     });
-    if (foretelling) {
-      const told = [contestLine, ...(resolved.conditionNotes ?? [])].filter(Boolean).join("; ");
-      if (told) {
-        setPendingCombatNote(pending.id, told);
-      }
+    // What the server's throw would have told the model of the contest and
+    // the conditions, for the answer the resumed turn writes: dice entered
+    // at the table are told it too, as a foretold roll is.
+    const told = [contestLine, ...(resolved.conditionNotes ?? [])].filter(Boolean).join("; ");
+    if (told) {
+      setPendingCombatNote(pending.id, told);
     }
     publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
     return {
@@ -508,7 +513,7 @@ export function handleRequestRoll(
         reason: args.reason?.slice(0, 200) ?? "",
         // The tool a check is made with, for the offers that read it again
         // as the roll changes (after-roll.ts optionsForPending).
-        ...(args.tool ? { carry: { tool: args.tool } } : {}),
+        ...(args.tool || requestedSave ? { carry: { ...(args.tool ? { tool: args.tool } : {}), ...requestedSave } } : {}),
         asked: aiAsked,
         parkedFor: "after_roll",
         thrown: { outcome, options, choosing: false, landing: { status: "fallback", physical: false, source: "digital" }, deadline: afterRollDeadline(campaignId, sheet.userId) },

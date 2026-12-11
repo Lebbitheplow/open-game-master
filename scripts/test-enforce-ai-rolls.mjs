@@ -15,10 +15,12 @@ import fs from "node:fs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { call } from "./lib/enforce-campaign.mjs";
 import { abilityMod, suite } from "./lib/enforce-harness.mjs";
+import { combatKit } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-ai-rolls");
 const { handleRequestRoll } = await import("../src/lib/dm/invoke-roll.ts");
-const { createDmTurn, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const { createDmTurn, getPendingRoll, listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+const { triggerEvents } = await import("../src/lib/dm/reaction-triggers.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { heldRollUserIds } = await import("../src/lib/dice/held-rolls.ts");
@@ -180,6 +182,45 @@ await test("a tool check parked for a player's own dice keeps its tool, so what 
   const bare = await enter({}, 5);
   assert.equal(bare.parked.carry?.tool, undefined);
   assert.deepEqual(bare.offered, [], "a bare ability check is not offered it");
+});
+
+// The two dice paths share what the server's throw does beside the roll: a
+// save asked on a foe's turn goes on record with that foe (Vigilant Rebuke
+// answers it), and the model is told the contest it was set against. Dice
+// entered at the table did neither.
+await test("dice entered for a requested save or contest land as the server's would: the save on record with the foe, the contest told", async () => {
+  const world = await openWorld({ gameSettings: { dicePolicy: "real_allowed" } });
+  const kit = await combatKit(world);
+  const player = world.addUser("roller");
+  const hero = world.addHero({ class: "fighter", level: 5, maxHp: 40, user: player });
+  await kit.fight(1, { heroFaces: { [hero.id]: 15 } });
+  const [enemy] = world.enemies();
+  const encounter = world.encounter();
+  kit.saveEncounter({ ...encounter, turnIndex: encounter.order.findIndex((entry) => entry.enemyId === enemy.id), turnBudget: null });
+  setMemberRealDice(world.campaignId, player.id, true);
+  const pendingRoute = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]");
+  const enter = async (face) => {
+    const [pending] = listOpenPendingRolls(world.campaignId);
+    assert.ok(pending && !pending.thrown, "the roll waits on the player's dice");
+    world.signIn({ id: player.id });
+    const entered = await call(pendingRoute, "POST", { dice: [face] }, { campaignId: world.campaignId, pendingRollId: pending.id });
+    assert.equal(entered.status, 200, JSON.stringify(entered.json));
+    return getPendingRoll(pending.id);
+  };
+  const asked = await world.invoke("request_roll", { characterId: hero.id, kind: "saving_throw", ability: "wis", dc: 15, reason: "a frightful glare" });
+  assert.equal(asked.result?.parked, true, JSON.stringify(asked));
+  await enter(4);
+  const [save] = triggerEvents(world.campaignId).filter((event) => event.kind === "save" && event.characterId === hero.id);
+  assert.ok(save, "the save entered at the table is on record");
+  assert.equal(save.creatureId, enemy.id);
+  assert.equal(save.success, false);
+  // A contest: the creature's side is thrown by the server as the card is dealt.
+  world.dice(10);
+  const contested = await world.invoke("request_roll", { characterId: hero.id, kind: "skill_check", skill: "stealth", againstEnemyId: enemy.id, reason: "slipping past" });
+  world.clearDice();
+  assert.equal(contested.result?.parked, true, JSON.stringify(contested));
+  const landed = await enter(12);
+  assert.match(landed.combatNote ?? "", /rolled Perception 10;/, "the model is told what the creature rolled");
 });
 
 await test("the model has no screen to roll behind: its rolls are the table's", async () => {

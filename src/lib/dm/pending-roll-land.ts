@@ -25,6 +25,7 @@ import { settleAttackDie } from "@/lib/dm/forced-save";
 import { rollsCanWait } from "@/lib/dm/after-roll";
 import { afterToHitLanded, runQueuedParts } from "@/lib/dm/pc-attack-parts";
 import { moteAfterRoll } from "@/lib/dm/authored-mote";
+import { recordRequestedSave } from "@/lib/dm/last-save";
 import { rollExpression, type RollResult } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
 import { throwDamage } from "@/lib/dm/attack-damage-dice";
@@ -223,7 +224,7 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
     if (pending.kind === "initiative") {
       const note = recordInitiativeRoll(campaignId, pending.characterId, roll.total);
       if (note) {
-        setPendingCombatNote(pending.id, note);
+        setPendingCombatNote(pending.id, beside(pending, note));
       }
       // Superior Inspiration, Perfect Self: a use back on rolling initiative,
       // for dice entered at the table as for dice the server threw.
@@ -270,8 +271,14 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
       const sheet = pending.characterId ? getSheetById(pending.characterId) : null;
       const line = sheet ? moteAfterRoll(campaign, sheet, pending.carry.mote, pending.kind, roll.breakdown) : null;
       if (line) {
-        setPendingCombatNote(pending.id, line);
+        setPendingCombatNote(pending.id, beside(pending, line));
       }
+    }
+    // A save request_roll asked for goes on record as it lands, with the foe
+    // whose turn it is, as the server's throw puts it (invoke-roll.ts):
+    // Vigilant Rebuke and the other answers to a save read it.
+    if (pending.kind === "saving_throw" && pending.characterId && pending.dc !== null && pending.carry?.requestedSave) {
+      recordRequestedSave(campaignId, pending.characterId, pending.carry.requestedSave, roll.total >= pending.dc);
     }
 
     // A combatant who left the fight during the call takes no turn with them.
@@ -283,6 +290,13 @@ function landOne(campaign: Campaign, pending: PendingRoll, thrown: RollResult, l
     postPersonsRecord(campaign, after, record);
   }
   return roll;
+}
+
+// A note the landing writes, after what the card already told: the contest
+// and the conditions request_roll noted as it dealt it (invoke-roll.ts).
+function beside(pending: PendingRoll, note: string): string {
+  const told = getPendingRoll(pending.id)?.combatNote;
+  return told ? `${told}; ${note}` : note;
 }
 
 export function landPendingRoll(campaign: Campaign, pending: PendingRoll, outcome: RollResult, landing: RollLanding): Landed | null {
