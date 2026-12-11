@@ -77,13 +77,9 @@ export function classDisplayNameFor(id: string, locale: Locale = "en"): string {
   if (named) {
     return named;
   }
-  if (locale === "fr" || locale === "zh") {
-    const official = contentName("classes", spaced(id), locale);
-    if (official !== spaced(id)) {
-      return official;
-    }
-  }
-  return locale === "zh" ? translate(locale, idAsName(id)) : idAsName(id);
+  const plain = idAsName(id);
+  const official = contentName("classes", plain, locale);
+  return official === plain ? translate(locale, plain) : official;
 }
 
 // A species' name: the homebrew name the server derived, else its id as a name.
