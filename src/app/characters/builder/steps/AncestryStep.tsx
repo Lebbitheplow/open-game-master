@@ -19,7 +19,7 @@ import type { CardFacet } from "../OptionCardGrid";
 import type { Ability } from "@/lib/schemas/sheet";
 import { OptionCardGrid, type OptionCardGroup } from "../OptionCardGrid";
 import type { PickerGroup } from "../OptionPicker";
-import { contentName } from "@/lib/content/names";
+import { contentName, speciesTraitName, trainingLanguageLabel } from "@/lib/content/names";
 import { knownTraining } from "../FeatChoicesFields";
 import { RacialChoicesSection } from "../RacialChoicesSection";
 import type { BackgroundOption, RaceOption } from "../useBuilderOptions";
@@ -29,7 +29,7 @@ import { bonusLanguageCount } from "../submit";
 import { StepPanel, inputClass } from "./shared";
 
 function languageHelp(t: (key: string, vars?: Record<string, string | number>) => string, race: RaceOption, background: BackgroundOption | undefined, locale: Locale = "en"): string {
-  const langs = race.languages.join(locale === "fr" ? " et " : " and ");
+  const langs = race.languages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : locale === "fr" ? " et " : " and ");
   const parts = [t("{race} speaks {langs}", { race: contentName("species", race.name, locale), langs })];
   const choice = race.languageChoice;
   const open = race.bonusLanguages - (choice?.count ?? 0);
@@ -40,7 +40,7 @@ function languageHelp(t: (key: string, vars?: Record<string, string | number>) =
     parts.push(t("{join} {count} of your choice", { join: choice ? t("and") : t("plus"), count: open }));
   }
   if (background?.knownLanguages?.length) {
-    parts.push(t("and {langs} from your {background} background", { langs: background.knownLanguages.join(" and "), background: background.name }));
+    parts.push(t("and {langs} from your {background} background", { langs: background.knownLanguages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : " and "), background: background.name }));
   }
   if (background?.languages) {
     parts.push(
@@ -104,10 +104,10 @@ export function AncestryStep({
           if (!slide) {
             return [];
           }
-          return [lineageCard({ slide })];
+          return [lineageCard({ slide, locale })];
         }),
       })),
-    [raceGroups, slides],
+    [raceGroups, slides, locale],
   );
   const facets = useMemo(() => raceFacets(t, locale, slides), [t, locale, slides]);
 
@@ -136,7 +136,7 @@ export function AncestryStep({
               <span className="text-amber-200">{contentName("species", race.name, locale)}</span>
               {race.source ? <span className="font-mono text-[0.875rem] text-stone-500"> · {race.source}</span> : null}
               <span className="text-amber-200">: </span>
-              {race.note}
+              {locale === "zh" ? race.note.split(" · ").map((trait) => speciesTraitName(race.id, trait, locale)).join(" · ") : race.note}
             </span>
             <InfoButton
               label={contentName("species", race.name, locale)}
@@ -206,7 +206,7 @@ export function AncestryStep({
                       !race.languages.includes(language) &&
                       !(background?.knownLanguages ?? []).includes(language) &&
                       (state.bonusLanguages[index] === language || !state.bonusLanguages.includes(language)),
-                  ).map((language) => ({ value: language as string, label: language as string })),
+                  ).map((language) => ({ value: language as string, label: trainingLanguageLabel(language, locale) })),
                 ]}
               />
             ))}

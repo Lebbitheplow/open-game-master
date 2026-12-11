@@ -713,15 +713,15 @@ export function SpellsSection({
     spellSlots: derived.spellSlots,
   });
   const caps = capLines({
-    className: klass.name,
+    className: contentName("classes", klass.name, locale),
     level: derived.casterLevel ?? derived.effectiveLevel,
     cantripCap,
     spellbookCap: wizard ? bookCap : null,
     spellCap: spellAdvice,
     known: spellStyle === "known",
-  });
+  }, locale === "zh" ? t : undefined);
   const listTitle = spellStyle === "known" ? t("Known spells") : t("Prepared");
-  const named = (list: string[]) => list.map((name) => displayName(pack, "spells", name));
+  const named = (list: string[]) => list.map((name) => spellLabel(name));
   const chosenLists = [
     ...(cantripCap !== null
       ? [{ id: "cantrips", title: t("Cantrips", { context: "sheet.spells.cantrips" }), count: `${chosenCantrips.length}/${cantripCap}`, names: named(chosenCantrips) }]
@@ -818,7 +818,7 @@ export function SpellsSection({
       {starters ? (
         <p className="mb-2 text-xs text-stone-400">
           <Star className="mr-1 inline size-3 fill-amber-300 text-amber-300" aria-hidden="true" />
-          {starters.why}{" "}
+          {t(starters.why)}{" "}
           <button
             type="button"
             onClick={addSuggested}

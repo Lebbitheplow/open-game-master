@@ -5,6 +5,7 @@ import { useId } from "react";
 import { AttractionPicker, CHARACTER_ATTRACTION_HINT } from "@/components/AttractionPicker";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { LengthNote } from "@/components/ui/LengthNote";
+import { contentName } from "@/lib/content/names";
 import { cn } from "@/lib/cn";
 import { genderLabel } from "@/lib/gender";
 import { useLocale, useT } from "@/lib/locale";
@@ -231,16 +232,18 @@ export function IdentityStep({
 
       {asksPersona ? (
         <StepPanel
-          title="Personality (optional)"
-          help={`A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by. Pick from ${
-            background ? `the ${background.name}'s suggestions` : "the suggestions"
-          } or write your own. Leave any of them blank. The party can read these, and you can change them later from your character sheet.`}
+          title={t("Personality (optional)")}
+          help={[
+            t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by."),
+            background ? t("Pick from the {background}'s suggestions or write your own.", { background: contentName("backgrounds", background.name, locale) }) : t("Pick from the suggestions or write your own."),
+            t("Leave any of them blank. The party can read these, and you can change them later from your character sheet."),
+          ].join(" ")}
         >
           <PersonalityFields
             value={state.persona ?? EMPTY_PERSONA}
             onChange={state.setPersona}
             suggestions={personaSuggestionsFor(background)}
-            backgroundName={background?.name}
+            backgroundName={background ? contentName("backgrounds", background.name, locale) : undefined}
           />
         </StepPanel>
       ) : null}

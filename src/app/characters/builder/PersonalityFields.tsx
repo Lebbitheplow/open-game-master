@@ -51,7 +51,7 @@ export function PersonalityFields({
         const groups: PickerGroup[] = [
           {
             label: suggestions.fromBackground && backgroundName ? t("Suggested for {background}", { background: backgroundName }) : t("Suggestions"),
-            options: list.map((line) => ({ id: line, name: line })),
+            options: list.map((line) => ({ id: line, name: t(line, { context: "builder.persona.suggestion" }) })),
           },
           {
             label: null,
@@ -89,7 +89,7 @@ export function PersonalityFields({
                 maxLength={PERSONA_ENTRY_MAX}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the focus moves in only when the player just picked writing their own and the box is still empty
                 autoFocus={writing[key] && current === ""}
-                placeholder={list[0] ?? ""}
+                placeholder={list[0] ? t(list[0], { context: "builder.persona.suggestion" }) : ""}
                 aria-label={t("{field}, in your own words", { field: t(PERSONA_LABELS[key]) })}
                 className={cn(ui.input, "reveal mt-2 min-h-10 w-full")}
               />
@@ -114,7 +114,7 @@ export function PersonaLines({ persona }: { persona?: Partial<Persona> | null })
       {given.map((key) => (
         <div key={key}>
           <dt className="text-xs uppercase tracking-wide text-stone-500">{t(PERSONA_LABELS[key])}</dt>
-          <dd className="font-serif leading-relaxed text-stone-300">{persona?.[key]}</dd>
+          <dd className="font-serif leading-relaxed text-stone-300">{t(persona?.[key] ?? "", { context: "builder.persona.suggestion" })}</dd>
         </div>
       ))}
     </dl>

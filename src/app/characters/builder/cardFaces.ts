@@ -7,6 +7,8 @@
 // "constitution" finds a card either way. Pure, so
 // scripts/test-builder-plain-cards.mjs reads every bundled class and lineage
 // through the same code the steps render.
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import type { ClassRoleReading } from "@/lib/srd/class-roles";
 import { abilityName, asiChips, asiChoiceChip, casterChip, classArt, hitDieChip, type LineageEntry } from "./lineage";
@@ -18,11 +20,16 @@ import { EASY_CLASSES } from "./playstyles";
 // blend, "Cleric style" for a class that plays like one other, and "Core
 // class" for one of the core four itself (rather than "Wizard: like Wizard").
 // A reading guessed from a pack class's numbers says so.
-export function playLine(reading: ClassRoleReading | undefined, id: string): string {
+export function playLine(reading: ClassRoleReading | undefined, id: string, locale: Locale = "en"): string {
   if (!reading) {
     return "";
   }
   const like = reading.playsLike.split(/\s*\+\s*/).filter(Boolean);
+  if (locale === "zh") {
+    if (textKey(reading.playsLike) === textKey(id)) return translate(locale, "Core class");
+    const names = like.map((name) => contentName("classes", name, locale)).join(" / ");
+    return translate(locale, "Plays like {like}", { like: names }) + (reading.suggested ? translate(locale, " (suggested)") : "");
+  }
   const line =
     like.length > 1
       ? `${like.join("/")} mix`
@@ -38,6 +45,7 @@ export function classCard({
   reading,
   gender,
   numbers,
+  locale = "en",
 }: {
   // The picker's row: its name, its book, and in `meta` the canonical class
   // behind a reskin ("d10 · Paladin").
@@ -46,6 +54,7 @@ export function classCard({
   reading: ClassRoleReading | undefined;
   gender?: string | null;
   numbers: boolean;
+  locale?: Locale;
 }): OptionCardView {
   // Under a reskin the canonical class name follows the play line, the same
   // fact the dropdown kept in its meta column.
@@ -60,7 +69,7 @@ export function classCard({
     // heading does not say it (issue #116: a Marshal looked like a Core
     // Rules class). Saves are left to the chosen-class line and the "?"
     // box: the least of what a player chooses a class by.
-    tagline: [playLine(reading, option.id), canonical, option.source].filter(Boolean).join(" · "),
+    tagline: [playLine(reading, option.id, locale), canonical, option.source].filter(Boolean).join(" · "),
     // "Easy to learn" leads where it applies: about play, where the
     // setting's seal on the plate is about the world. The caster is a chip
     // of its own, so the play line is never cut to make room for it.
@@ -80,7 +89,9 @@ export function classCard({
 
 export function lineageCard({
   slide,
+  locale = "en",
 }: {
+  locale?: Locale;
   slide: LineageEntry & { art: string; canonical?: string; sourceOnCard?: string };
 }): OptionCardView {
   const chips = asiChips(slide.asi).slice(0, 2);
@@ -94,7 +105,7 @@ export function lineageCard({
     // line. Under a reskin the canonical name follows, so a player always
     // knows which SRD race they are actually taking; then the book, where
     // the heading does not say it (issue #116).
-    tagline: [suitsLine(slide), slide.canonical, slide.sourceOnCard].filter(Boolean).join(" · "),
+    tagline: [suitsLine(slide, locale), slide.canonical, slide.sourceOnCard].filter(Boolean).join(" · "),
     // What it raises ("CON +2"), and a bonus the player places ("Choose +1
     // / +1").
     chips: [...chips.map((chip) => chip.label), ...(choice ? [choice] : [])],
@@ -103,10 +114,13 @@ export function lineageCard({
 }
 
 // The first two classes a lineage's bonuses suit, for its card.
-function suitsLine(slide: LineageEntry): string {
+function suitsLine(slide: LineageEntry, locale: Locale): string {
   const fits = lineageFits(slide, 2);
   if (!fits) {
     return "";
+  }
+  if (locale === "zh") {
+    return fits.kind === "any" ? translate(locale, "Suits any class") : translate(locale, "Suits {list}", { list: fits.names.map((name) => contentName("classes", name, locale)).join("、") });
   }
   return fits.kind === "any" ? "Suits any class" : `Suits ${fits.names.join(", ")}`;
 }

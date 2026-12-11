@@ -4,7 +4,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeSkill } from "@/lib/help";
-import { SRD_SKILLS } from "@/lib/srd";
+import { skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { expertiseAllowed, expertiseSlotsFor, THIEVES_TOOLS } from "@/lib/srd/features";
 import type { ClassOption } from "../useBuilderOptions";
 import type { BuilderActions, BuilderDerived } from "../useBuilderDerived";
@@ -92,10 +92,11 @@ export function ClassChoices({
             {expertiseOptions.map((skillId) => {
               const skill = SRD_SKILLS.find((entry) => entry.id === skillId);
               const selected = expertiseChosen.includes(skillId);
+              const label = skill ? skillLabel(skill.id, locale) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
               return (
                 <PickPill
                   key={skillId}
-                  label={skill?.name ?? (skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId)}
+                  label={label}
                   selected={selected}
                   info={{ text: skill ? describeSkill(t, skillId, locale) : t("Your proficiency bonus is doubled for ability checks you make with thieves' tools.") }}
                   onClick={() =>
@@ -111,7 +112,7 @@ export function ClassChoices({
                     })
                   }
                 >
-                  {skill?.name ?? skillId}
+                  {label}
                 </PickPill>
               );
             })}
@@ -150,8 +151,8 @@ export function ClassChoices({
                   }
                   className={optionCard(selected)}
                 >
-                  <span className="block text-xs">{style.name}</span>
-                  <span className="block text-sm text-stone-500">{style.description}</span>
+                  <span className="block text-xs">{locale === "zh" ? t(style.name, { context: "builder.fightingStyle.name" }) : style.name}</span>
+                  <span className="block text-sm text-stone-500">{locale === "zh" ? t(style.description, { context: "builder.fightingStyle.description" }) : style.description}</span>
                 </button>
               );
             })}

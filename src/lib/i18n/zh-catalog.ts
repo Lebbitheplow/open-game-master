@@ -9,6 +9,9 @@
 // reads wrong is corrected in zh.json, by its English key; a line it does
 // not carry reads English.
 import zhCatalog from "./zh.json";
+import zhNames from "../content/names-zh.json";
+import { installNameTables } from "./fr-tables.ts";
 import { installCatalog } from "./translate.ts";
 
+installNameTables("zh", zhNames);
 installCatalog("zh", zhCatalog);
