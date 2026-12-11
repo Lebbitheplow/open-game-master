@@ -114,6 +114,7 @@ export function rollCharacterCheck(
     parts,
     dc: check.dc ?? null,
     ...(check.advantage ? { advantage: check.advantage } : {}),
+    ...(check.tool ? { tool: check.tool } : {}),
     settleHeldDie: waits,
   });
   recordRoll({

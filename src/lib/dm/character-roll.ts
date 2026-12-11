@@ -87,6 +87,10 @@ export type CharacterRoll = { parts: WordedParts } & {
   settle?: (thrown: RollResult) => RollResult;
   // False for a roll that never waits on its player's choice.
   mayWait?: boolean;
+  // The tool an ability check is made with (thieves' tools on a lock), which
+  // neither the kind nor the words say: the choices that read it
+  // (Psi-Bolstered Knack) are offered on it, and a card it parks keeps it.
+  tool?: string;
 };
 
 // Why this player's rolls of this kind park, at this table, now.
@@ -118,7 +122,7 @@ function choicesFor(campaign: Campaign, sheet: CharacterSheet, roll: SaidRoll, o
     // A check's skill and a save's ability are read from the roll's fields,
     // as a stored roll's are (src/lib/roll-parts.ts): its sentence names
     // more than them ("Aria: Stealth check to improvise").
-    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null } }),
+    ...afterRollOptions(sheet, { kind: roll.kind, outcome, dc, reactionFree, check: { skill: roll.kind === "skill_check" ? rollSkill(inFlight(roll)) : null, tool: roll.tool } }),
     ...allyChoicesFor(campaign.id, sheet, { kind: roll.kind, outcome, dc, save: savedWith(roll) }),
   ];
 }
@@ -199,6 +203,7 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     ...(roll.line ? { line: roll.line } : {}),
     visibility: roll.visibility ?? "public",
     ...(roll.parts ? { parts: roll.parts } : {}),
+    ...(roll.tool ? { tool: roll.tool } : {}),
   };
   const mayWait = held && visible && roll.mayWait !== false && hasDice(roll.expression);
   const parks = mayWait ? seatParks(campaign, sheet, roll.kind) : null;

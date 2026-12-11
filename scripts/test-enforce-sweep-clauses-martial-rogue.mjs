@@ -589,6 +589,23 @@ const sneakDice = (level) => Math.ceil(level / 2);
     assert.ok(improvised.ok || card.open().length, improvised.error);
     assert.deepEqual(card.offered(), ["psi_knack"], "a failed Stealth check a tool threw is a check with a skill the rogue is proficient in");
     await card.keepAll(adept);
+    // A lock a tool picks itself (manacles on a creature, manacles.ts) is a
+    // check with thieves' tools too: the check door handed the choices no
+    // tool, so the rogue was never offered the die on it.
+    const [bound] = await stage(adept);
+    kit.setEnemy(bound.id, { conditions: ["restrained"], conditionMeta: { restrained: { source: "manacles" } } });
+    world.patch(adept.id, { equipment: [...RAPIER.equipment, { name: "Thieves' tools", qty: 1, equipped: false }] });
+    world.clearDice();
+    world.dice(5);
+    const picking = await world.invoke("take_action", { characterId: adept.id, action: "use_object", item: "Thieves' tools", targetEnemyId: bound.id });
+    world.clearDice();
+    assert.ok(picking.ok || card.open().length, picking.error);
+    // 5 + Dexterity + proficiency is 12 against the lock's DC 15.
+    assert.deepEqual(card.offered(), ["psi_knack"], "a failed lock pick with thieves' tools the rogue is proficient with");
+    assert.equal(card.open()[0]?.carry?.tool, "Thieves' tools", "the card keeps the tool, so the choice is still the rogue's once pressed");
+    const opened = await card.choose(adept, "psi_knack", 4);
+    assert.equal(opened.roll.total, 5 + MOD + prof(9) + 4, "the die is added to the pick");
+    await card.keepAll(adept);
   });
 
   // Rend Mind: a Sneak Attack with a psychic blade, a Wisdom save or stunned

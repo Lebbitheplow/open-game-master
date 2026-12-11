@@ -82,6 +82,9 @@ export type HeldPark = {
   note: string;
   // What the roll says of itself as fields (character-roll.ts CharacterRoll).
   parts?: RollParts;
+  // The tool a check is made with, kept on the card for the choices that
+  // read it once the dice are in (after-roll.ts optionsForPending).
+  tool?: string;
 };
 
 type Trial = {
@@ -497,7 +500,7 @@ function parkCard(campaign: Campaign, turn: DmTurn, call: HeldCallSpec, trial: T
     visibility: park.visibility,
     parkedFor: park.parkedFor,
     ...(park.thrown ? { thrown: park.thrown } : {}),
-    carry: { call: held, ...(park.ask ? { ask: park.ask } : {}) },
+    carry: { call: held, ...(park.ask ? { ask: park.ask } : {}), ...(park.tool ? { tool: park.tool } : {}) },
   });
   publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
   if (park.thrown?.deadline) {
