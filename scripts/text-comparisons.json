@@ -1073,7 +1073,7 @@
     "lib/agents/workbench.ts#[a-z]": [["key",1,"id format"]],
     "lib/agents/workbench.ts#str-eq": [["key",9,"tool schema enums, field names and actions"]],
     "lib/agents/workbench.ts#str-list": [["key",37,"tool schema enums, field names and actions"],["key",2,"tool schema enums"]],
-    "lib/ambience/catalog.ts#str-list": [["english-source",155,"cue keywords and search phrases: read only by scripts/fetch-ambience.mjs against English asset-site metadata, never against table text"],["key",1,"ambience bed ids"]],
+    "lib/ambience/catalog.ts#str-list": [["english-source",157,"cue keywords and search phrases: read only by scripts/fetch-ambience.mjs against English asset-site metadata, never against table text"],["key",1,"ambience bed ids"]],
     "lib/ambience/library.ts#[a-z]": [["key",2,"file extension, cue ids"]],
     "lib/ambience/library.ts#localeCompare": [["key",1,"file extension, cue ids"]],
     "lib/ambience/library.ts#str-list": [["key",1,"ambience layer ids"]],

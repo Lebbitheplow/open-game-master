@@ -614,6 +614,18 @@ const STINGS: AmbienceCue[] = [
     gain: 0.6,
   },
   {
+    // The same recording as "scream", from where it is already loud
+    // (src/lib/ambience/sources.json): that one swells for a second, which
+    // suits a cry down a corridor and lands late under a sudden picture.
+    id: "scream_close",
+    layer: "sting",
+    label: "Scream, close",
+    blurb: "Right here, with no warning.",
+    keywords: ["scream", "shriek", "in their face", "jump"],
+    search: ["sudden scream sound effect", "jump scare scream"],
+    gain: 0.7,
+  },
+  {
     id: "sword_clash",
     layer: "sting",
     label: "Steel on steel",

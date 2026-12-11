@@ -153,7 +153,7 @@ try {
   // after the picture is stored.
   campaign = set({}, { ambienceEnabled: true, safety: { ...campaign.gameSettings.safety, boundaries: "standard" } });
   // A model that set the flag and named no sound still lands one.
-  assert.deepEqual(scareForRequest(campaign, { scare: true }), { sting: "scream" });
+  assert.deepEqual(scareForRequest(campaign, { scare: true }), { sting: "scream_close" });
   const passage = narrate();
   const asked = handleGenerateImage(campaign, JSON.stringify({ prompt: "a face at the glass", scare: true, sting: "scream" }));
   assert.equal(asked.ok, true, JSON.stringify(asked));

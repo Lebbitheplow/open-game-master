@@ -79,7 +79,7 @@ export const ambienceTools: ToolDef[] = [
     function: {
       name: "play_sting",
       description:
-        "Play one sound, once, over whatever is already playing: a thunderclap, a door slamming, a roar out of the dark. Call it for a single beat you want the table to flinch at. It changes nothing about the scene's ambience.",
+        "Play one sound, once, over whatever is already playing: a thunderclap, a door slamming, a roar out of the dark. For a single beat the table should flinch at. The ambience stays as it is.",
       parameters: {
         type: "object",
         additionalProperties: false,

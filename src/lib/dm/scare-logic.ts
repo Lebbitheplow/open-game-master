@@ -44,5 +44,7 @@ export function scareFresh(at: number, now: number): boolean {
 
 // The sound a Game Master model's scare lands with when it named none: the
 // sudden sound is half of the fright, and a model that set the flag and
-// forgot the sound would otherwise land a silent picture.
-export const DEFAULT_SCARE_STING = "scream";
+// forgot the sound would otherwise land a silent picture. The close scream
+// is loud from its first instant and over in a few seconds, as the picture
+// is.
+export const DEFAULT_SCARE_STING = "scream_close";

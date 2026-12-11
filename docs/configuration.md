@@ -382,6 +382,11 @@ which win over everything:
   }
   ```
 
+A pin can take only a piece of its recording: add `"cut": { "from": 0.8, "seconds": 3.5 }`
+(both in seconds) and the file is cut to that piece, faded at both ends and
+credited as an excerpt. The shipped close scream is the scream's own
+recording from where it is already loud.
+
 **Making the pack.** `npm run pack-ambience` zips every public-domain or
 attribution-licensed track on disk with its credits (`--all` takes every
 file, `--include-generated` the takes below). `npm run fetch-ambience --
