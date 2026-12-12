@@ -216,6 +216,40 @@ await test("A fight that ends between turns has the next turn's first message re
   assert.deepEqual(actions(), ["restore:0:0"], "a restarted server was left to read the prompt again");
 });
 
+// The live table of 2026-12-12: two tables on a two-slot server just
+// restarted, and a turn's restore queued 76 seconds behind the other table's
+// warm-up on its slot. It waited inside "setting the scene", which may take
+// 90, and the turn was stopped before its first call.
+await test("A restore that waits on the narrator's slot longer than the scene may take to set is a wait on the model: the turn is not stopped for it.", async () => {
+  const { configureDmWatchdog, DM_WATCHDOG_DEFAULTS } = await import("../src/lib/dm/queue.ts");
+  const { requestDmTurn } = await import("../src/lib/dm/loop.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const { DM_HALTED_PREFIX } = await import("../src/lib/campaign-types.ts");
+  fresh();
+  model.slots.restart();
+  // Setting the scene may take 4.5 s on this clock, a wait on the narrator 12.5 s.
+  configureDmWatchdog({ checkMs: 20, graceMs: 150, scale: 0.05 });
+  model.slots.restoreAfter(6_500);
+  try {
+    model.script([reply({ text: "The loft is quiet again." })]);
+    // Through the table's own queue, where the watchdog keeps its clock.
+    world.say("player", "I listen at the hatch.", world.sheet(alden.id));
+    await requestDmTurn(world.campaignId);
+    await quiet();
+    const told = listRecentMessages(world.campaignId, 20);
+    assert.deepEqual(
+      told.filter((message) => message.authorType === "system" && message.content.startsWith(DM_HALTED_PREFIX)).map((message) => message.content),
+      [],
+      "the turn was stopped while its prompt was put back",
+    );
+    assert.equal(told.filter((message) => message.authorType === "dm").at(-1)?.content, "The loft is quiet again.");
+    assert.deepEqual(actions(), ["restore:0:0"]);
+  } finally {
+    model.slots.restoreAfter(0);
+    configureDmWatchdog(DM_WATCHDOG_DEFAULTS);
+  }
+});
+
 await test("A snapshot the server lost, or one a call did not reuse, is written again.", async () => {
   // Lost: the restore is refused, the call goes on, and the turn's end saves.
   fresh();

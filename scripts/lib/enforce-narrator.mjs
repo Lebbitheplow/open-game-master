@@ -102,7 +102,8 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // restores slots by file name, and keeps what was asked of it, in order with
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
-// loseFiles() forgets the files, and cached is what each reply reports reused.
+// loseFiles() forgets the files, restoreAfter(ms) keeps a restore waiting on
+// its slot, and cached is what each reply reports reused.
 //
 // fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
 // request by its template and counts it (src/lib/dm/tool-cost.ts): it answers
@@ -194,7 +195,9 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
       }
       slotState.files.add(file);
       slotState.restarted = false;
-      return json(200, { id_slot: Number(action[1]), filename: file, [kind === "save" ? "n_saved" : "n_restored"]: 30_000 });
+      const answer = () => json(200, { id_slot: Number(action[1]), filename: file, [kind === "save" ? "n_saved" : "n_restored"]: 30_000 });
+      // A restore waits for the slot to finish what it is doing.
+      return kind === "restore" && slotState.restoreAfterMs ? void setTimeout(answer, slotState.restoreAfterMs) : answer();
     }
     res.writeHead(404).end();
   }
@@ -433,6 +436,10 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
         slotState.restarted = true;
       },
       loseFiles: () => slotState.files.clear(),
+      // How long a restore waits on the slot before it answers (0: at once).
+      restoreAfter: (ms) => {
+        slotState.restoreAfterMs = ms;
+      },
       files: () => [...slotState.files],
       set cached(tokens) {
         slotState.cached = tokens;

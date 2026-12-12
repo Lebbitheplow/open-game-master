@@ -44,8 +44,9 @@ const OFFERED_TTL_MS = 30 * 60_000;
 const REFUSED_TTL_MS = 5 * 60_000;
 const PROBE_TIMEOUT_MS = 2_000;
 // A save or a restore waits for the slot to finish what it is doing, then
-// moves about a gigabyte.
-const ACTION_TIMEOUT_MS = 180_000;
+// moves about a gigabyte. Exported for the turn that waits on one
+// (turn-warmup.ts readyTurnHead): its watchdog allows the same.
+export const SNAPSHOT_ACTION_TIMEOUT_MS = 180_000;
 const STORE_SETTING = "promptSnapshots";
 // A call that reused less than this of a restored prompt restored the wrong
 // one: the file is forgotten and written again.
@@ -231,7 +232,7 @@ function writeEntries(narrator: Narrator, entries: SnapshotEntry[]): void {
 async function slotAction(narrator: Narrator, slot: number, action: "save" | "restore", file: string): Promise<boolean> {
   const started = Date.now();
   try {
-    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { filename: file }, ACTION_TIMEOUT_MS);
+    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { filename: file }, SNAPSHOT_ACTION_TIMEOUT_MS);
     if (answer.status !== 200) {
       console.warn(`[dm] the narrator could not ${action} a prompt snapshot (${answer.status}): ${answer.text.slice(0, 200)}`);
       return false;
