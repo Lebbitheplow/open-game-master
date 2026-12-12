@@ -21,8 +21,20 @@ declare global {
 const contentDbPath =
   process.env.CONTENT_DB_PATH || path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "content", "open5e.sqlite");
 
+// Whether this copy of the module has handed the pack's feats and classes to
+// its engines. The handle is shared on globalThis, but the registries are
+// per copy, and the server's bundle holds more than one (the pages rendered
+// on the server have their own). A copy that found the pack already open
+// registered nothing, so the pages' copy re-derived every sheet at the first
+// page it rendered with no Mechanist table, and wrote back a Metallurgist
+// with no class feature at all, Juggernaut's Athletics gone from the sheet.
+let registeredHere = false;
+
 export function getContentDb(): SqliteDatabase | null {
   if (globalThis.__odmContentDb !== undefined) {
+    if (globalThis.__odmContentDb && !registeredHere) {
+      registerPack(globalThis.__odmContentDb);
+    }
     return globalThis.__odmContentDb;
   }
   if (!existsSync(/*turbopackIgnore: true*/ contentDbPath)) {
@@ -40,9 +52,14 @@ export function getContentDb(): SqliteDatabase | null {
       `[content] The content pack at ${contentDbPath} is revision ${globalThis.__odmContentRevision}; this server needs ${PACK_REVISION}. Run npm run setup, or node scripts/fetch-content-pack.mjs, to replace it.`,
     );
   }
+  registerPack(db);
+  return db;
+}
+
+function registerPack(db: SqliteDatabase): void {
+  registeredHere = true;
   registerPackFeats(db);
   registerPackClassRows(db);
-  return db;
 }
 
 // The pack's own classes (Black Flag's Mechanist) as feature tables the
