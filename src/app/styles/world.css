@@ -3003,6 +3003,12 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
   .cine-fight-board[data-foot-band="tight"] .turn-hud-who { display: inline; }
   .cine-fight-board[data-foot-band="tight"] .board-turn-hud { top: 0.5rem; }
   .cine-fight-board[data-foot-band="tight"] :is(.board-undo-word, [data-tour="battle-initiative"] > .board-eyebrow > span) { display: none; }
+  /* A little higher (the close band) the order keeps its faces, and the row
+     at the strip's foot stands at their height: where it would reach them
+     (data-row-yields, useBoardCamera.ts) Undo move keeps its arrow, and
+     where that is not enough the faces give way too. */
+  .cine-fight-board[data-row-yields] .board-undo-word,
+  .cine-fight-board[data-row-yields="order"] .board-view [data-tour="battle-initiative"] > :is(:last-child, .board-eyebrow > span) { display: none; }
   /* The Hand's hint is a second sentence beside its heading. On a narrow
      board it pushed the pips and Hide to a second row, and the Hand stood
      21px further up the map for it. */
