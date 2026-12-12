@@ -110,7 +110,7 @@ export function deleteQuest(questId: string): void {
   getDatabase().prepare(`DELETE FROM quests WHERE id = ?`).run(questId);
 }
 
-type ArcThread = { id: string; name: string; goal: string; status: "pending" | "active" | "resolved" | "abandoned" };
+type ArcThread = { id: string; name: string; goal: string; status: "pending" | "active" | "resolved" | "abandoned"; heldFor?: string[] };
 
 // The sub-arcs as their quest rows have them (quest-logic.ts
 // reconcileSubArcs), for setStoryArc to store: a quest the table settled or
@@ -145,6 +145,10 @@ export function syncArcQuests<T extends ArcThread>(campaignId: string, subArcs: 
           db.prepare(`UPDATE quests SET status = ?, updated_at = ? WHERE id = ?`).run(status, now, current.id);
           changed = true;
         }
+      } else if (subArc.status === "pending" && subArc.heldFor?.length) {
+        // A thread the plan holds back (arc-logic.ts holdSpoilerThreads) is
+        // on no log until the story names what it would give away.
+        continue;
       } else {
         const objectives = [{ id: "goal", text: subArc.goal.slice(0, 240), done: status === "done" }];
         db.prepare(

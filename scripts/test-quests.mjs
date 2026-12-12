@@ -23,7 +23,8 @@ const { copyQuests, listQuests, retireArcQuests, syncArcQuests, insertQuest } = 
 const { editQuest } = await import("../src/lib/db/quest-arc.ts");
 const { handleSetQuest, handleTickObjective } = await import("../src/lib/dm/binder-tools.ts");
 const { subscribe } = await import("../src/lib/events.ts");
-const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { holdSpoilerThreads, normalizeStoryArc, spoilerTerms } = await import("../src/lib/dm/arc-logic.ts");
+const { releaseHeldThreads } = await import("../src/lib/dm/held-threads.ts");
 const { ADVENTURE_BEGINS_NOTE, OPENING_SCENE_CUE, openingSceneCue } = await import("../src/lib/campaign-types.ts");
 const {
   arcQuestStatus,
@@ -374,6 +375,78 @@ test("an open arc quest past the arc render's four is listed in the quest block"
   for (const name of threads.slice(0, 4)) {
     assert.ok(!questBlock.includes(`- ${name} (`), `${name} is listed twice`);
   }
+});
+
+// Live table of 2026-12-12: before the opening narration the party's log
+// read "The Hidden Tower: Descend into the underground tower and collect
+// moonstone fragments" and "The River Spirit: Stop Malin and the summoned
+// river spirit before the flood": the last act's place and the villain's
+// name, from a planner asked for opening threads.
+test("a thread that names what the plan is keeping stays off the party's log until the story says the name", () => {
+  const mill = createCampaign(dm.id, { title: "The Drowned Mill", description: "The miller of Harrow Ford has not been seen in three days.", theme: "a river village in autumn", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
+  const planned = normalizeStoryArc({
+    premise: "The miller of Harrow Ford has vanished.",
+    stakes: "The river will flood.",
+    antagonist: "Malin Thorne, a disgraced wizard trapped beneath the mill",
+    beats: [{ text: "The elder hires the party", status: "active", act: 1 }, { text: "The party visits the mill", act: 1 }],
+    saga: {
+      title: "Whispers on Harrow Ford",
+      plannedActs: 3,
+      sagaIndex: 1,
+      priorSagas: [],
+      finaleBoss: { name: "Malin Thorne", detail: "Bound to the moonstone." },
+      sketches: [
+        { act: 1, status: "detailed", title: "The Silent Wheel", place: "Harrow Ford", milestone: "The party takes the job.", boss: null },
+        { act: 2, status: "sketch", title: "Under the Wheel", place: "Hidden Tower Beneath the Mill", milestone: "The party descends.", boss: { name: "The Sprite Wardens", detail: "Corrupted sprites." } },
+        { act: 3, status: "sketch", title: "The Flood", place: "The Moonstone Vault", milestone: "The spirit is freed.", boss: { name: "Malin Thorne", detail: "At last." } },
+      ],
+    },
+    subArcs: [
+      { id: "sa1", name: "The Missing Miller", goal: "Investigate the miller's disappearance.", hook: "", beats: [], status: "active" },
+      { id: "sa2", name: "The Crystal Mystery", goal: "Determine the source of the crystalline shells on the sheep.", hook: "", beats: [], status: "active" },
+      { id: "sa3", name: "The Hidden Tower", goal: "Descend into the underground tower and collect moonstone fragments.", hook: "", beats: [], status: "active" },
+      { id: "sa4", name: "The River Spirit", goal: "Stop Malin and the summoned river spirit before the flood.", hook: "", beats: [], status: "active" },
+    ],
+  });
+  assert.ok(planned.saga, "the saga did not parse");
+  const open = [mill.title, "The miller of Harrow Ford has not been seen in three days.", "a river village in autumn"].join("\n");
+  assert.deepEqual(spoilerTerms({ antagonist: planned.antagonist, sketches: planned.saga.sketches, finaleBoss: planned.saga.finaleBoss }, open).sort(), ["hidden tower beneath the mill", "malin", "malin thorne", "moonstone vault", "sprite", "sprite wardens", "thorne", "wardens"]);
+  const held = holdSpoilerThreads(planned, open);
+  assert.deepEqual(held.subArcs.map((subArc) => [subArc.id, subArc.status, subArc.heldFor ?? []]), [
+    ["sa1", "active", []],
+    ["sa2", "active", []],
+    ["sa3", "pending", ["hidden tower"]],
+    ["sa4", "pending", ["malin"]],
+  ]);
+  // A word the table's own premise says is no secret, and the first thread is
+  // the job the story opens on, whatever it names.
+  const told = holdSpoilerThreads(planned, `${open}\nThey say Malin Thorne sleeps under the wheel, in the hidden tower.`);
+  assert.ok(told.subArcs.every((subArc) => subArc.status === "active"));
+  const first = holdSpoilerThreads({ ...planned, subArcs: [planned.subArcs[3], planned.subArcs[0]] }, open);
+  assert.equal(first.subArcs[0].status, "active");
+
+  setStoryArc(mill.id, held);
+  const log = () => questLogLines(listQuests(mill.id));
+  assert.deepEqual(log(), ["The Missing Miller: Investigate the miller's disappearance.", "The Crystal Mystery: Determine the source of the crystalline shells on the sheep."]);
+  assert.deepEqual(getCampaignById(mill.id).storyArc.subArcs.map((subArc) => subArc.heldFor ?? []), [[], [], ["hidden tower"], ["malin"]], "the held words are kept with the arc");
+  // A narration that names neither opens nothing.
+  assert.equal(releaseHeldThreads(mill.id, "The wheel turns in the dark, and the runes on its rim glow faintly."), false);
+  assert.equal(log().length, 2);
+  // The elder speaks the wizard's name: that thread opens, the other stays.
+  assert.equal(releaseHeldThreads(mill.id, "“It was Malin who cut those runes,” the elder says at last."), true);
+  assert.deepEqual(log().map((line) => line.split(":")[0]), ["The Missing Miller", "The Crystal Mystery", "The River Spirit"]);
+  assert.equal(getCampaignById(mill.id).storyArc.subArcs.find((subArc) => subArc.id === "sa4").status, "active");
+  assert.equal(releaseHeldThreads(mill.id, "Malin again."), false, "an open thread is not opened twice");
+  // The party finds the hatch: the hidden tower is said, and its quest is on the log.
+  assert.equal(releaseHeldThreads(mill.id, "Beneath the hatch a stair winds down into a hidden tower."), true);
+  assert.equal(log().length, 4);
+  // The arc's own refresh opening a held thread puts it on the log too.
+  const again = createCampaign(dm.id, { title: "The Drowned Mill II", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
+  setStoryArc(again.id, held);
+  assert.equal(questLogLines(listQuests(again.id)).length, 2);
+  const refreshed = getCampaignById(again.id).storyArc;
+  setStoryArc(again.id, { ...refreshed, subArcs: refreshed.subArcs.map((subArc) => (subArc.id === "sa3" ? { ...subArc, status: "active" } : subArc)) }, refreshed);
+  assert.equal(questLogLines(listQuests(again.id)).length, 3);
 });
 
 test("a list of filler lines never replaces a quest's steps, and a new quest keeps only its real lines", () => {

@@ -232,6 +232,7 @@ import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTa
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
 import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
 import { intentLinesForPrompt } from "@/lib/dm/departure";
+import { releaseHeldThreads } from "@/lib/dm/held-threads";
 import { clearParting, elsewhereBySheet, followersOf, isUnnamedPlace, noteWalk, partingOwed, planPartyMove, readParting, sceneCutDue, sceneHistory, settlePartyMove, splitBlockFor } from "@/lib/dm/party-split";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
@@ -5618,6 +5619,9 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     publishWithSeq(campaignId, reportSeq, "message_added", { message: report });
   }
   setDmStatus(campaignId, "idle");
+  // A quest held back for a name the story has now said goes on the log
+  // (src/lib/dm/held-threads.ts).
+  releaseHeldThreads(campaignId, content);
   // Whoever spoke to the party in it has met them (issue 580).
   if (meetSpeakers(context.campaign, message.speech ?? [])) {
     publishEphemeral(campaignId, "relationships_updated", {});
