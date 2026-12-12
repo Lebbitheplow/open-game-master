@@ -178,6 +178,7 @@ import {
   REPEATED_NARRATION_PROMPT,
   repeatsEarlierNarration,
   withoutEarlierPassages,
+  withoutPlayerEchoes,
   tableNarrationParts,
   withoutOrphanClosers,
 } from "@/lib/dm/narration-tidy-logic";
@@ -5494,12 +5495,16 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   // guard's rewrite included), never one of the real ones placed below.
   // A paragraph pasted from one of the GM's newest passages is not told
   // again (issues 1104 and 1109).
+  // Nor is a player's own line of this beat, copied out as a paragraph.
   const narrationParts = withoutEarlierPassages(
-    tableNarrationParts(
-      turn.narrationParts,
-      fightNames(campaignId, turn.createdAt),
-      campaignLanguage(campaignId),
-      listSheets(campaignId).map((sheet) => sheet.name),
+    withoutPlayerEchoes(
+      tableNarrationParts(
+        turn.narrationParts,
+        fightNames(campaignId, turn.createdAt),
+        campaignLanguage(campaignId),
+        listSheets(campaignId).map((sheet) => sheet.name),
+      ),
+      playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
   );
