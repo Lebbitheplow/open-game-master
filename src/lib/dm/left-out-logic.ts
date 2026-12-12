@@ -1,20 +1,24 @@
 import { keyWords } from "@/lib/dm/conscience-voice-logic";
 import { textKey } from "@/lib/language/text-logic";
 
-// Players a telling passes over. Three players each wrote a line in one beat
+// Words a telling passes over. Three players each wrote a line in one beat
 // (a question to the innkeeper, a look round the kitchen, a question to the
 // guests by the fire); the storyteller rolled the look round the kitchen and
-// told it alone, and the other two were never answered: their lines sat above
-// the narration as if it had replied to them, so nothing brought them back
-// (live table of 2026-12-12, a 20B local narrator, twice in two tables). The
-// check is the server's and costs the prompt nothing: a telling that answers
-// one of the characters who acted and not another is sent back once to answer
-// them all. A line is answered when the telling names its character or takes
-// up one of the line's own words ("You press on the sooty panel" names nobody
-// and answers the one who pressed on it). Pure; turn.ts reads the lines and
-// sends the telling back.
+// told it alone, and the two who had spoken were never answered: their lines
+// sat above the narration as if it had replied to them, so nothing brought
+// them back (live table of 2026-12-12, a 20B local narrator, at two tables).
+// The check is the server's and costs the prompt nothing. A line is answered
+// when the telling names its character or takes up one of the line's own
+// words ("You press on the sooty panel" names nobody and answers the one who
+// pressed on it). A telling that answers one who acted and passes over what
+// another said aloud stands, and the storyteller is asked once to add the
+// reply those words are owed. Only words said aloud are held to it: a deed
+// done beside the others ("I follow her in", "I wait by the rail") is told
+// with the scene and asks for no line of its own. Pure; turn.ts reads the
+// lines and asks.
 
-export type TurnLine = { name: string; content: string };
+// `spoken`: said aloud in character (ooc-question.ts saidAloud).
+export type TurnLine = { name: string; content: string; spoken: boolean };
 
 const WORD_BREAK = /[^\p{L}\p{N}]+/u;
 const LINE_CHARS = 240;
@@ -27,29 +31,35 @@ function nameWords(name: string): string[] {
   return words.length ? [...new Set([words[0], words[words.length - 1]])] : [];
 }
 
-// The lines this telling answers neither by their character's name nor by a
-// word of their own, when it answers at least one other who acted: a telling
-// that takes up nobody's line (a scene told over everyone's head) is left
-// alone. One line per character, their newest. `stopWords`: the table
-// language's (language.ts stopWordsFor), so "what" and "the" answer nothing.
+// What was said aloud this turn that the telling answers neither by the
+// speaker's name nor by a word of the line, when it answers at least one
+// other who acted: a telling that takes up nobody's line (a scene told over
+// everyone's head) is left alone. One line per character, their newest.
+// `stopWords`: the table language's (language.ts stopWordsFor), so "what" and
+// "the" answer nothing.
 export function leftOut(narration: string, lines: readonly TurnLine[], stopWords: ReadonlySet<string>): TurnLine[] {
   const told = new Set(textKey(narration).split(WORD_BREAK));
   const toldKeys = new Set(keyWords(narration, stopWords));
-  const newest = new Map<string, TurnLine>();
-  for (const line of lines) {
-    newest.set(textKey(line.name), line);
-  }
   const answered = (line: TurnLine) => nameWords(line.name).some((word) => told.has(word)) || keyWords(line.content, stopWords).some((word) => toldKeys.has(word));
-  const acted = [...newest.values()];
-  return acted.some(answered) ? acted.filter((line) => !answered(line)) : [];
+  if (!lines.some(answered)) {
+    return [];
+  }
+  const passed = new Map<string, TurnLine>();
+  for (const line of lines) {
+    if (line.spoken && !answered(line)) {
+      passed.set(textKey(line.name), line);
+    }
+  }
+  return [...passed.values()];
 }
 
 export function leftOutPrompt(lines: readonly TurnLine[]): string {
   const names = lines.map((line) => line.name).join(" and ");
   const said = lines.map((line) => `${line.name}: ${line.content.replace(/\s+/g, " ").trim().slice(0, LINE_CHARS)}`).join("\n");
-  // "Answered by name" alone was read as a cue to write the passed-over
-  // hero's next line for them, and one of two was still left out (the same
-  // live table): the telling is asked for what the world answers each, and
-  // told whose words are not its to write.
-  return `[System] Your narration passes over ${names}, who also acted this turn:\n${said}\nEvery player who acted is owed what their words or their deed brings. Tell the moment again in the same scene: keep what you told, and add what the world answers ${lines.length === 1 ? names : "each of them"} (the one they spoke to replies, their deed finds or changes something), naming ${lines.length === 1 ? "them" : "each"}. Make any roll or call a deed needs first, keep what this turn's dice and calls already decided, and never write a player character's words or choices.`;
+  // The telling stands and the rest is added to it. Asked to tell the moment
+  // again, a 20B narrator told only the two it had passed over and dropped
+  // the roll it had told the first time; asked to answer them "by name", it
+  // wrote the passed-over hero's next line for him (the same live table).
+  const each = lines.length === 1 ? names : "each of them";
+  return `[System] Your narration stands, and it passes over what ${names} said this turn:\n${said}\nWords a player's character says to someone in the scene are owed an answer. Write only what comes next in the same scene, without repeating what you told: what the one ${each} spoke to says or does in reply, naming ${each}. Make any roll or call that needs first, and never write a player character's words or choices.`;
 }

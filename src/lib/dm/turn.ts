@@ -2453,8 +2453,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And for a rest or hours the prose tells passing while the clock stands:
   // a night slept with no take_rest gave back no slot and brought no dawn.
   let clockNudged = false;
-  // And for a player whose line the telling passes over while it answers
-  // another's (left-out-logic.ts).
+  // And for words a player said aloud that the telling passes over while it
+  // answers another's line (left-out-logic.ts).
   let leftOutNudged = false;
   // What each kept reply was read for, by its persisted text, so the guard
   // at the end of the turn reads only what no read covered.
@@ -3573,17 +3573,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         saveDmTurn(turn);
         continue;
       }
-      // A player the telling passes over while it answers another: three
-      // wrote a line each, one was rolled for and told, and the other two
-      // were never answered (left-out-logic.ts). Held back and sent once to
-      // answer them all.
+      // Words a player said aloud that the telling passes over while it
+      // answers another: three wrote a line each, one was rolled for and
+      // told, and the two who had spoken were never answered
+      // (left-out-logic.ts). The telling stands, and the storyteller is
+      // asked once to add the reply those words are owed.
       const passedOver =
         !finalCall && toolsLeft && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
           ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage))
           : [];
       if (passedOver.length) {
         leftOutNudged = true;
-        holdBack();
         turn.conversation.push({
           role: "assistant",
           ...carried,
@@ -4551,13 +4551,16 @@ function cardsToSettle(context: TurnContext, turn: DmTurn): PlayedCard[] {
 }
 
 // What each character's player wrote in character this turn, before it
-// began, under the character's name (left-out-logic.ts). Table talk is no
-// move, and a card is the engine's to answer.
+// began, under the character's name, and whether it was said aloud
+// (left-out-logic.ts). Table talk is no move, and a card is the engine's to
+// answer.
 function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
   const began = Date.parse(turn.createdAt);
   return playerLinesSinceDm(context.campaign.id).flatMap((message) => {
     const sheet = message.characterId ? context.sheetsById.get(message.characterId) : undefined;
-    return sheet && !message.intent && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began ? [{ name: sheet.name, content: message.content }] : [];
+    return sheet && !message.intent && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began
+      ? [{ name: sheet.name, content: message.content, spoken: saidAloud(message.content) }]
+      : [];
   });
 }
 
