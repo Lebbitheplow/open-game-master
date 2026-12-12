@@ -444,6 +444,34 @@ test("a hit on one of two same-named enemies is caught when nothing hit either o
   assert.deepEqual(rule([about("hit", "bandit")], [refused, hitOne], live), []);
 });
 
+test("a corpse from an earlier turn does not stand in for its living namesake", () => {
+  // The live table of 2026-12-12: Sprite 2 lay dead from the round before, a
+  // mace blow on Sprite 1 that no call rolled was told as a kill, and it
+  // stood with Sprite 1 alive on the board.
+  const live = {
+    enemies: [
+      { id: "e1", name: "Sprite 1", hp: 1, maxHp: 2, status: "alive" },
+      { id: "e2", name: "Sprite 2", hp: 0, maxHp: 2, status: "dead" },
+    ],
+  };
+  const ended = { name: "end_turn", args: { characterId: "c1" }, result: { ok: true, nextTurn: "Vex", round: 2 } };
+  const found = rule([about("hit", "sprite"), about("dies", "sprite")], [ended], live);
+  assert.deepEqual(kinds(found), ["death", "hit"]);
+  assert.match(found.find((entry) => entry.kind === "hit").detail, /no attack on Sprite 1 was rolled this turn/);
+  assert.match(found.find((entry) => entry.kind === "death").detail, /Sprite 1 is alive at 1\/2 HP, but the narration kills it/);
+  // Killed by a call of this very turn: the death told is that one's, and the
+  // clause stands as it did.
+  const kill = {
+    name: "pc_attack",
+    args: { characterId: "c1", targetEnemyId: "e2", weapon: "mace" },
+    result: { attacker: "Sera", target: "Sprite 2", rolled: 18, vsAc: 15, hit: true, damage: 4, hp: "0/2", dead: true },
+  };
+  assert.deepEqual(rule([about("hit", "sprite"), about("dies", "sprite")], [kill], live), []);
+  // With every one of the name dead, a blow told on it is a blow on nobody, as before.
+  const corpses = { enemies: live.enemies.map((enemy) => ({ ...enemy, hp: 0, status: "dead" })) };
+  assert.deepEqual(rule([about("hit", "sprite"), about("dies", "sprite")], [ended], corpses), []);
+});
+
 // ---------------------------------------------------------------------------
 // Part 4: the ruling's deliberate false negatives
 // ---------------------------------------------------------------------------

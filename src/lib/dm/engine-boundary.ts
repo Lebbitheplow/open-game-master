@@ -569,8 +569,24 @@ export function resolveOutcomes(
     }
     // The encounter's own hit points come last, so they win: they are the
     // state after every call this turn made.
+    //
+    // A corpse from an earlier turn does not stand in for a namesake still on
+    // its feet. Sprite 2 lay dead from the round before; a mace blow on
+    // Sprite 1 that no call rolled was told as a kill, and it stood, with
+    // Sprite 1 alive on the board and the next player told there was nothing
+    // left to shoot (live table of 2026-12-12). Both are "sprite" here, death
+    // is sticky, and so the name read as a dead creature: a blow on it was a
+    // blow on nobody and its death no news. Nothing this turn touched the
+    // name, so whatever the prose tells of it now it tells of the one
+    // standing. When a call of this turn did touch it, the dead one may be
+    // this turn's kill, and both are kept as before.
+    const standing = new Set(live.enemies.filter((enemy) => enemy.status === "alive").map((enemy) => normalizeCreatureName(enemy.name, language)));
     for (const enemy of live.enemies) {
       if (enemy.status !== "alive" && enemy.status !== "dead") {
+        continue;
+      }
+      const key = normalizeCreatureName(enemy.name, language);
+      if (enemy.status === "dead" && standing.has(key) && !touched.has(key)) {
         continue;
       }
       recordCreature(creatures, enemy.name, {
