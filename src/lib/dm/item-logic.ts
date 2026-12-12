@@ -190,8 +190,6 @@ export function srdNameFor(srdName: string | undefined, what: string, itemName?:
 
 // What a tool says a granted item is: the tags it sent, else a spell scroll
 // when it names a spell for a thing no row knows.
-// An empty list is no tags sent (a small model writes "tags":[] beside an
-// item it has nothing to say about).
 export function sentItemTags(item: Pick<TaggedItem, "name" | "srdName">, tags: ItemTag[] | undefined, spell: string | undefined): ItemTag[] | undefined {
-  return tags?.length ? tags : spell?.trim() && !itemRow(item) ? ["consumable", "scroll"] : undefined;
+  return tags ?? (spell?.trim() && !itemRow(item) ? ["consumable", "scroll"] : undefined);
 }
