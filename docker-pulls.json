@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "label": "docker pulls",
+  "message": "15k",
+  "color": "d4ab3a",
+  "labelColor": "151229",
+  "style": "flat-square",
+  "namedLogo": "docker",
+  "logoColor": "d4ab3a"
+}
