@@ -44,7 +44,8 @@ import { wardOf } from "@/lib/dm/arcane-ward";
 import { actedThisTurn, recordTurnEnd } from "@/lib/dm/last-save";
 import type { BlowFlags } from "@/lib/dm/pc-damage";
 import type { Retort, RiderMark, WaitingAnswer } from "@/lib/dm/retort-logic";
-import { rollKeepsConcentration } from "@/lib/roll-parts";
+import { rollKeepsConcentration, type RollUsed } from "@/lib/roll-parts";
+import type { RollNoteId } from "@/lib/roll-words";
 
 export type SwingRecord = {
   // The attack this swing was, when a multiattack swings several (a
@@ -232,6 +233,14 @@ export type LastHit = {
   // record written before that was kept says nothing.
   attacker: { kind: "enemy" | "sheet" | "hazard"; id: string | null; name: string; hazard?: HazardKind };
   attack: string;
+  // What the attack was made with, as its own roll said it (a character's
+  // weapon by its row, src/lib/roll-parts.ts swingUsed), and the engine's
+  // note it was rolled under ("opportunity"): a roll a reaction makes of it
+  // again is worded from these in the reader's language (recordedUsed).
+  // Absent where the writer keeps the name alone, and on records written
+  // before they were kept: the name is then read as it always was.
+  used?: RollUsed;
+  note?: RollNoteId;
   type: string;
   ranged: boolean;
   // What made the damage: an attack (with swings), a fall, or a spell's
@@ -914,6 +923,8 @@ export function openLastHit(campaignId: string, characterId: string) {
     close(what: {
       attacker: LastHit["attacker"];
       attack: string;
+      used?: RollUsed;
+      note?: RollNoteId;
       type: string;
       ranged: boolean;
       source?: LastHit["source"];
@@ -932,6 +943,7 @@ export function openLastHit(campaignId: string, characterId: string) {
         ...rollingTurn(),
         attacker: what.attacker,
         attack: what.attack,
+        ...(what.used ? { used: what.used, ...(what.note ? { note: what.note } : {}) } : {}),
         type: what.type,
         ranged: what.ranged,
         source: what.source ?? "attack",

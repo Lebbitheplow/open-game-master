@@ -22,6 +22,7 @@ import { holdsFeature } from "@/lib/srd/feature-names";
 import { textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { RollResult } from "@/lib/dice";
+import type { Ability } from "@/lib/srd/authored-effects-types";
 
 export const SAVING_FACE = "race_saving_face";
 export const SAVING_FACE_FEET = 30;
@@ -32,23 +33,6 @@ export const INGENUITY_FACE = 10;
 
 export const LINEAGE_AFTER_ROLL: readonly AfterRollId[] = ["saving_face", "lucky_footwork", "inspired_ingenuity"];
 export const isLineageAfterRoll = (id: AfterRollId) => LINEAGE_AFTER_ROLL.includes(id);
-
-const ABILITY_WORDS: Record<string, string> = {
-  str: "str", strength: "str", dex: "dex", dexterity: "dex", con: "con", constitution: "con",
-  int: "int", intelligence: "int", wis: "wis", wisdom: "wis", cha: "cha", charisma: "cha",
-};
-
-// The ability of a save as its record names it: the bare ability a request
-// names ("dex"), or a forced save's words ("DEX save against Fireball",
-// "Dexterity save"). Null when the record does not say.
-export function saveAbilityIn(detail: string | null | undefined): string | null {
-  const words = textKey(detail ?? "");
-  if (ABILITY_WORDS[words]) {
-    return ABILITY_WORDS[words];
-  }
-  const named = /\b(str|dex|con|int|wis|cha|strength|dexterity|constitution|intelligence|wisdom|charisma)\b(?:\s+saving)?\s+(?:save|throw)/i.exec(detail ?? "");
-  return named ? ABILITY_WORDS[named[1].toLowerCase()] : null;
-}
 
 // Lucky Footwork's bar: prone, or a condition that sets the speed to 0.
 const GROUNDED = ["prone", "grappled", "restrained", "paralyzed", "petrified", "stunned", "unconscious"];
@@ -75,8 +59,9 @@ export type LineageRoll = {
   reactionFree: boolean;
   // The roller's allies in sight within 30 feet (lineage-after-roll.ts).
   allies: number;
-  // The roll's record, which names a save's ability.
-  detail?: string | null;
+  // The ability a save is made with, read from the roll's fields by whoever
+  // holds the roll (src/lib/roll-parts.ts rollAbility).
+  save?: Ability | null;
 };
 
 // Whether a number added carries the roll as it stands: a missed attack (a
@@ -103,7 +88,7 @@ export function lineageOffers(sheet: CharacterSheet, roll: LineageRoll): AfterRo
   }
   if (
     roll.kind === "saving_throw" &&
-    saveAbilityIn(roll.detail) === "dex" &&
+    roll.save === "dex" &&
     roll.reactionFree &&
     !roll.taken.has("lucky_footwork") &&
     !footworkGrounded(sheet) &&

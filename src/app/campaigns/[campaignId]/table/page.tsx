@@ -12,6 +12,7 @@ import { MapPanel } from "@/app/campaigns/[campaignId]/MapPanel";
 import { useCampaignStream } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { HandoutStage } from "@/components/HandoutStage";
 import { SceneTitle } from "@/components/SceneTitle";
+import { ScareFlash } from "@/components/ScareFlash";
 import { useCoversBackdrop } from "@/lib/backdrop-cover";
 
 // The table view (docs/vtt-parity-implementation-plan.md 13.2): the player
@@ -24,7 +25,7 @@ import { useCoversBackdrop } from "@/lib/backdrop-cover";
 export default function TablePage({ params }: { params: Promise<{ campaignId: string }> }) {
   const t = useT();
   const { campaignId } = use(params);
-  const { state, refreshBattleMap, markFxPlayed, markCameraDone, markTitleCardShown } = useCampaignStream(campaignId);
+  const { state, refreshBattleMap, markFxPlayed, markCameraDone, markTitleCardShown, markScareDone, playSting } = useCampaignStream(campaignId);
   // The view fills the window once it is up, and the layout's backdrop rests
   // behind it (src/lib/backdrop-cover.ts); its loading and error states do not.
   useCoversBackdrop(!state.loading && !state.error && Boolean(state.campaign) && Boolean(state.me));
@@ -87,6 +88,7 @@ export default function TablePage({ params }: { params: Promise<{ campaignId: st
         <X className="size-4" />
       </Link>
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <HandoutStage campaignId={campaignId} handout={state.handout} userId={state.me.id} steersStory={false} canTakeDown={false} onDismiss={async () => {}} />
     </main>
   );

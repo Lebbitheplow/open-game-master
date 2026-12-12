@@ -82,17 +82,17 @@ export function capLines(input: {
   spellbookCap: number | null;
   spellCap: { label: string; count: number; sum?: PreparedSum } | null;
   known: boolean;
-}): Array<{ id: string; label: string; line: string }> {
+}, t?: (key: string, vars?: Record<string, string | number>) => string): Array<{ id: string; label: string; line: string }> {
   const { className, level } = input;
-  const table = `from the ${className} table at level ${level}`;
+  const table = t?.("from the {className} table at level {level}", { className, level }) ?? `from the ${className} table at level ${level}`;
   const lines: Array<{ id: string; label: string; line: string }> = [];
   if (input.cantripCap !== null) {
-    lines.push({ id: "cantrips", label: "Cantrips", line: `${input.cantripCap}, ${table}` });
+    lines.push({ id: "cantrips", label: t?.("Cantrips") ?? "Cantrips", line: `${input.cantripCap}, ${table}` });
   }
   if (input.spellbookCap !== null) {
     lines.push({
       id: "spellbook",
-      label: "Spellbook",
+      label: t?.("Spellbook") ?? "Spellbook",
       line: level > 1 ? `6 at level 1 + 2 a level after = ${input.spellbookCap}` : `${input.spellbookCap} at level 1`,
     });
   }
@@ -100,8 +100,8 @@ export function capLines(input: {
     const { count, sum } = input.spellCap;
     lines.push(
       input.known || !sum
-        ? { id: "list", label: input.known ? "Known" : "Prepared", line: `${count}, ${table}` }
-        : { id: "list", label: "Prepared", line: preparedCapLine(className, sum, count) },
+        ? { id: "list", label: t?.(input.known ? "Known" : "Prepared") ?? (input.known ? "Known" : "Prepared"), line: `${count}, ${table}` }
+        : { id: "list", label: t?.("Prepared") ?? "Prepared", line: preparedCapLine(className, sum, count, t) },
     );
   }
   return lines;

@@ -179,4 +179,20 @@ await test("Combat pace (issue #432): balanced adds nothing; fewer or more fight
   assert.equal(refused.status, 400);
 });
 
+// Issue #1330: "each reply reveals something, raises the stakes, or wants a
+// decision" read as "every reply escalates". The pacing line lets tension
+// fall, gives a quiet act a quiet answer and lets a win land first: briefly
+// in a compact prompt, whose 16K tool budget has no room to grow, and in full
+// in the full rules.
+await test("The pacing rule lets tension rise and fall and a win land before new trouble.", () => {
+  const compact = { inEncounter: false, groups: new Set(), caster: false, features: false, classFeatures: false, featSpells: false, dying: false, arc: false, recall: false, map: false, legendary: false, moreTools: false };
+  for (const rules of [DM_SYSTEM, dmSystemText(false, compact)]) {
+    assert.match(rules, /tension rises and falls, a quiet act gets a quiet answer, and a win lands before new trouble/);
+    assert.doesNotMatch(rules, /each reply reveals something, raises the stakes/);
+  }
+  assert.match(DM_SYSTEM, /raising the stakes is one way among them, for when the story has earned it, never a habit/);
+  assert.match(DM_SYSTEM, /pays off first: relief, thanks, praise, the spoils, a moment to breathe/);
+  assert.match(DM_SYSTEM, /Never answer a triumph with fresh danger or dread/);
+});
+
 finish();

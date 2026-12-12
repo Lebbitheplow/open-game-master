@@ -479,9 +479,9 @@ await test("A damage roll the GM asks the server to throw for a character is tha
 });
 
 await test("The helpers that put a source's roll on record word it from what it threw and on whom, and do not say the source again.", async () => {
-  const { castDamage, castersDamage, sourceAttack, sourceDamage, sourceDamageThrown } = await import("../src/lib/dm/roll-card.ts");
+  const { castDamage, castersWordedDamage, sourceAttack, sourceDamage, sourceDamageThrown } = await import("../src/lib/dm/roll-card.ts");
   const { rollExpression } = await import("../src/lib/dice.ts");
-  const { nameTarget, thrownSaid } = await import("../src/lib/roll-parts.ts");
+  const { castParts, nameTarget, thrownSaid } = await import("../src/lib/roll-parts.ts");
   const { castSource, effectSource, fallSource, gmSource, itemSource, namedSource, trapSource } = await import("../src/lib/roll-sources.ts");
   const { world: words, sheets: [fighter] } = await table([{ ...FIGHTER, name: "Aria" }]);
   const campaign = words.campaign();
@@ -494,9 +494,10 @@ await test("The helpers that put a source's roll on record word it from what it 
   sourceDamage(campaign, null, itemSource("Potion of Poison"), aria, thrownSaid("at_turn", "2d6", { type: "poison", at: 2 }));
   sourceAttack(campaign, null, trapSource("Scything Blade"), { characterId: fighter.id, target: on }, 16, "1d20+8");
   // A character's later damage is theirs while their sheet is there, a creature's is that creature's, and the spell's own once neither is left.
-  castersDamage(campaign, null, fighter, "Bestow Curse vs Goblin", "Bestow Curse", "Goblin", { dice: "1d8", type: "necrotic" });
-  castersDamage(campaign, null, null, "Bestow Curse vs Goblin", "Bestow Curse", "Goblin", { dice: "1d8", type: "necrotic" });
-  castersDamage(campaign, null, null, "Acid Arrow (second burn) vs Aria", "Acid Arrow", "Aria", { dice: "2d4", type: "acid" }, { id: "enemy-mage", displayName: "Mage" });
+  const cursed = castParts("Bestow Curse", nameTarget("enemy", "Goblin"));
+  castersWordedDamage(campaign, null, fighter, cursed, "Bestow Curse", { dice: "1d8", type: "necrotic" });
+  castersWordedDamage(campaign, null, null, cursed, "Bestow Curse", { dice: "1d8", type: "necrotic" });
+  castersWordedDamage(campaign, null, null, castParts("Acid Arrow", on, "second_burn"), "Acid Arrow", { dice: "2d4", type: "acid" }, { id: "enemy-mage", displayName: "Mage" });
   // Dice a site threw itself are worded the same way.
   sourceDamageThrown(campaign, null, gmSource(), { targets: [nameTarget("enemy", "Goblin 1"), nameTarget("enemy", "Goblin 2")] }, thrownSaid("plain", "2d6", { type: "fire" }), rollExpression("2d6"));
   // A cast with no creature behind it: the named source says its spell, the spell alone says what it throws, and so do the GM's own dice.

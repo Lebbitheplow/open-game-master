@@ -10,6 +10,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { OWNS_ESCAPE } from "@/lib/owned-escape";
 import { ui } from "@/lib/ui";
 import { spellLevelOf } from "@/lib/srd/spell-lists";
@@ -713,15 +714,15 @@ export function SpellsSection({
     spellSlots: derived.spellSlots,
   });
   const caps = capLines({
-    className: klass.name,
+    className: builderSpeaks(locale) ? contentName("classes", klass.name, locale) : klass.name,
     level: derived.casterLevel ?? derived.effectiveLevel,
     cantripCap,
     spellbookCap: wizard ? bookCap : null,
     spellCap: spellAdvice,
     known: spellStyle === "known",
-  });
+  }, builderSpeaks(locale) ? t : undefined);
   const listTitle = spellStyle === "known" ? t("Known spells") : t("Prepared");
-  const named = (list: string[]) => list.map((name) => displayName(pack, "spells", name));
+  const named = (list: string[]) => list.map((name) => (builderSpeaks(locale) ? spellLabel(name) : displayName(pack, "spells", name)));
   const chosenLists = [
     ...(cantripCap !== null
       ? [{ id: "cantrips", title: t("Cantrips", { context: "sheet.spells.cantrips" }), count: `${chosenCantrips.length}/${cantripCap}`, names: named(chosenCantrips) }]
@@ -818,7 +819,7 @@ export function SpellsSection({
       {starters ? (
         <p className="mb-2 text-xs text-stone-400">
           <Star className="mr-1 inline size-3 fill-amber-300 text-amber-300" aria-hidden="true" />
-          {starters.why}{" "}
+          {t(starters.why)}{" "}
           <button
             type="button"
             onClick={addSuggested}

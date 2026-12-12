@@ -354,6 +354,26 @@ test("a copied campaign keeps its quest log, ticks and all", () => {
   const to = listQuests(copy.id).map(({ title, status, objectives, source, sourceRef, visibility }) => ({ title, status, objectives, source, sourceRef, visibility }));
   assert.deepEqual(to, from);
 });
+// Issue 1318: the arc render lists four open threads, and the quest block
+// left out every unticked arc quest as "in the arc render", so a fifth open
+// thread was on the party's log while the GM saw it nowhere and could never
+// settle it.
+const { buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
+test("an open arc quest past the arc render's four is listed in the quest block", () => {
+  const table = createCampaign(dm.id, { title: "Five threads", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
+  const threads = ["Find the bell", "Calm the miller", "Map the weir", "Burn the nest", "Ask Tom the time"];
+  setStoryArc(table.id, storyArc(threads.map((name, index) => ({ id: `sa${index + 1}`, name, goal: `${name}, done`, hook: "", beats: [], status: "active" }))));
+  assert.equal(listQuests(table.id).length, 5);
+  const block = buildGameStateBlock({ campaign: getCampaignById(table.id), members: [], sheets: [], recentRolls: [], storySummary: "" });
+  const arcLines = block.split("\n").filter((line) => /^- \[sa\d\] /.test(line));
+  assert.deepEqual(arcLines.map((line) => /^- \[sa\d\] ([^|]+) \|/.exec(line)[1].trim()), threads.slice(0, 4), "the arc render lists four");
+  const questBlock = block.slice(block.indexOf("Quests (the party's log"));
+  assert.match(questBlock, /^- Ask Tom the time \(\[ \] Ask Tom the time, done\)$/m, "the fifth is in the quest block");
+  for (const name of threads.slice(0, 4)) {
+    assert.ok(!questBlock.includes(`- ${name} (`), `${name} is listed twice`);
+  }
+});
+
 stopHearing();
 
 console.log(`test-quests: ${passed} passed`);

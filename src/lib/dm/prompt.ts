@@ -45,7 +45,7 @@ import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
 import { genreClassIds } from "@/lib/classes";
-import { renderArcPrompt } from "@/lib/dm/arc-logic";
+import { renderArcPrompt, renderedOpenSubArcs } from "@/lib/dm/arc-logic";
 import type { ArcTrace } from "@/lib/dm/arc-relevance";
 import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
@@ -268,6 +268,9 @@ export type DmEncounterState = {
 };
 
 export type DmGameState = {
+  // The party's records on a question put to one NPC or companion this turn
+  // (src/lib/dm/fact-question.ts factQuestionCue); empty when none applies.
+  factCue?: string;
   // The player messages whose cards the engine resolves before the model is
   // asked (src/lib/dm/turn.ts directCards): their card lines say so.
   engineCardIds?: ReadonlySet<string>;
@@ -1404,10 +1407,12 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // section 5.7). The arc's own sub-arcs are in the arc render; this adds
   // the DM's hand-written quests and the objectives ticked under both.
   const quests = listQuests(campaign.id);
+  const inArcRender = new Set(campaign.storyArc ? renderedOpenSubArcs(campaign.storyArc).map((subArc) => subArc.id) : []);
   const questBlock = renderQuestsForPrompt(
-    // An arc quest whose thread left the arc is in no arc render, so it is
-    // listed like the GM's own.
-    quests.filter((quest) => quest.source === "dm" || !quest.sourceRef || quest.objectives.some((objective) => objective.done)),
+    // An arc quest whose thread left the arc, or one past the arc render's
+    // few open threads, is in no arc render, so it is listed like the GM's
+    // own.
+    quests.filter((quest) => quest.source === "dm" || !inArcRender.has(quest.sourceRef) || quest.objectives.some((objective) => objective.done)),
   );
   const settledQuests = renderSettledQuestsForPrompt(quests, playerText);
   state.questsBlock = [questBlock, settledQuests].filter(Boolean).join("\n\n");
@@ -2184,7 +2189,10 @@ export function buildDmMessages(
   // gives way. The newest line is always kept, cut to fit when it alone is
   // over. Whatever this estimate misses, the whole request is fitted again
   // before every call (src/lib/dm/request-fit.ts).
-  const capability = state.encounter ? "" : companionCapabilityCue(state.campaign, state.sheets, history);
+  // What a named companion can cast, and what the party has on record about
+  // a question put to one NPC (src/lib/dm/fact-question.ts): both said after
+  // the transcript, beside the question they answer.
+  const capability = state.encounter ? "" : [companionCapabilityCue(state.campaign, state.sheets, history), state.factCue ?? ""].filter(Boolean).join("\n\n");
   const fixedTokens =
     estimateTokens(systemParts.join("\n\n")) + estimateTokens(state.directorBlock ?? "") + estimateTokens(capability);
   const historyAllowance = historyAllowanceTokens(state.contextLimitTokens, fixedTokens);

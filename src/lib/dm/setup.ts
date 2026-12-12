@@ -14,6 +14,16 @@ import { requestDmMessage } from "@/lib/dm/model";
 import { partyStoryOf, partyStorySetupLines } from "@/lib/dm/party-story";
 import { backgroundWords, classWords, raceWords } from "@/lib/sheet-words";
 
+// Where the table's own premise starts the party, the opening scene this pass
+// writes starts them there (issue 1319). The pass was handed the premise as
+// notes and told nothing of where it puts the party, yet its scene replaces
+// the campaign's current scene, which the opening narration reads beside the
+// premise: a scene at the workshop's bench for a premise that starts the
+// party before its door sets the two against each other. Last, so it
+// outranks the prepared arc's "where its first beat begins".
+const OPENING_PLACE_RULE =
+  " When the table's premise notes say where the party begins, openingScene puts them at exactly that spot (before a door stays before it), with nothing done there yet that the players have not chosen.";
+
 // Pre-session story setup: one model call that invents a premise, opening
 // scene, and a SECRET outline the DM steers by. Runs on the campaign's DM
 // queue right before the kickoff narration.
@@ -65,6 +75,14 @@ export async function runStorySetup(campaignId: string) {
           `You design the seed of a D&D 5e campaign. Reply with ONLY a JSON object, no code fences, shaped exactly: {"premise": string, "openingScene": string, "secretOutline": string}. premise: 2-3 sentences the players will read. openingScene: one sentence naming where the story opens. secretOutline: 6-10 numbered beats for the GM only, with a central antagonist, two twists, and a finale; players never see this.${
             prepared
               ? " The table has prepared a story arc: the premise restates it, the opening scene is where its first beat begins, and the secret outline follows its beats in their order, adding detail rather than a different plot."
+              : ""
+          }${
+            // The table's own start stands (issue 1318): an outline that
+            // opened somewhere else led the arc planner, which keeps to it,
+            // away from the job the table wrote. OPENING_PLACE_RULE last, as
+            // issue 1319 placed it.
+            campaign.description
+              ? " When the table's premise notes say where the story starts or name the party's first job, keep both as written: the opening scene is that place, and the secret outline's first beat is that job." + OPENING_PLACE_RULE
               : ""
           }`,
           campaign.gameSettings.tableLanguage,

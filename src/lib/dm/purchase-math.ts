@@ -12,6 +12,7 @@ import { alreadyInPack, notCarried } from "@/lib/dm/item-logic";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { lineNamed } from "@/lib/srd/item-row";
 import { cursedHold } from "@/lib/srd/cursed-items";
+import type { ItemTag } from "@/lib/schemas/item-tags";
 
 // A purchase or a sale outside a shop. The table prices it, not the model:
 // the content pack's list price (or the worth the item was given) is what a
@@ -21,8 +22,11 @@ import { cursedHold } from "@/lib/srd/cursed-items";
 // the worth of what was bought; it is asked for only then.
 export function computePurchase(
   sheet: CharacterSheet,
-  // srdName: the row a bought item is, as grant_item takes it.
-  args: { item: string; price?: number; qty: number; action: "buy" | "sell"; srdName?: string },
+  // srdName: the row a bought item is, as grant_item takes it; tags and a
+  // scroll's spell, what goods no list has are (issue 1317: without them a
+  // stall's wares went to grant_item and modify_gold, two offers a player
+  // could answer apart, and the coin was taken with no goods).
+  args: { item: string; price?: number; qty: number; action: "buy" | "sell"; srdName?: string; tags?: ItemTag[]; spell?: string },
 ): Outcome | ToolError {
   // What is sold is the carried line, with what it is (item-tags.ts).
   const carried = args.action === "sell" ? sheet.equipment[lineNamed(sheet.equipment, args.item)] : undefined;
@@ -34,7 +38,7 @@ export function computePurchase(
   const item = carried ?? { name: args.item, srdName: args.srdName };
   const listCp = listPriceCp(item);
   if (listCp === null && args.price === undefined) {
-    return { error: `Nothing prices "${args.item}": send price, the gold one is worth. Nothing changed.`, retry: true };
+    return { error: `Nothing prices "${args.item}": send this purchase again with price on the item, the gold each one costs as the story agreed (10 gold for two is price 5), so the goods and the coin move together; never move the coin apart with modify_gold. Nothing changed.`, retry: true };
   }
   const price = args.price ?? 0;
   const eachCp =
@@ -54,7 +58,7 @@ export function computePurchase(
       };
     }
     const paid = addCopper(purse, -totalCp).purse;
-    const items = grantItemMath(sheet.equipment, args.item.slice(0, 80), args.qty, { srdName: args.srdName, ...(listCp === null && price > 0 ? { worth: price } : {}) });
+    const items = grantItemMath(sheet.equipment, args.item.slice(0, 80), args.qty, { srdName: args.srdName, tags: args.tags, spell: args.spell, ...(listCp === null && price > 0 ? { worth: price } : {}) });
     return {
       patch: { gold: paid.gold, copper: paid.copper, equipment: items.equipment },
       result: {

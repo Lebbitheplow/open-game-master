@@ -542,6 +542,10 @@ const FOR_A_PERSON_ONLY = {
   add_companion: ["background", "skills"],
   // The console's Kind picker; the storyteller names the kind in variant.
   cast_buff: ["kind"],
+  // A pop scare a person ticks and gives its sound. A model is shown neither:
+  // the server makes its scare from a picture and a startling sting, so the
+  // fields cost a local model's window nothing (src/lib/dm/scare-logic.ts).
+  generate_image: ["scare", "sting"],
 };
 
 // A tool that takes a declaration's parts as a list (pc_attack's attacks,

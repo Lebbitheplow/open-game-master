@@ -32,7 +32,9 @@ export function scenePictureSlot(
     return null;
   }
   if (request.needed) {
-    return { status: live };
+    // A pop scare on its way shows nothing: "Illustrating the scene..."
+    // under the passage is the warning it must not give.
+    return request.scare ? null : { status: live };
   }
   if (request.failed) {
     return { status: live ?? failedStatus("image", request.failed, message.createdAt) };

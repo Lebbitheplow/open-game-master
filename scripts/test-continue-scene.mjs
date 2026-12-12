@@ -64,6 +64,9 @@ check("the directive carries NE-P's load-bearing instructions", () => {
   assert.match(text, /ignore that ending entirely/i);
   // The framing that keeps a continue from stalling into scenery.
   assert.match(text, /EXCEPT the player characters may act/i);
+  // Issue #1330: the moment keeps its mood; a won fight is not made tense.
+  assert.match(text, /keeps its own mood/i);
+  assert.doesNotMatch(text, /tension builds/i);
   // PC agency, which ODM needs at least as much as NE-P does.
   assert.match(text, /Do not act, speak, or decide for any player character/i);
   assert.match(text, /invites a response, never an explicit prompt for input/i);
@@ -206,7 +209,9 @@ console.log(`continue-scene: ${passed} tests passed`);
     const continued = await runContinueScene({ campaignId: world.campaignId, messageId: first.id });
     assert.ok("message" in continued, continued.error);
     assert.equal(continued.message.content, `${opening}\n\n${story}`);
-    assert.match(asked(0), /^Ask: aside$/m, "the reader was asked for asides alone");
+    // And for the rests and hours it tells, which a turn that moved no clock
+    // never passed (test-enforce-untold-time.mjs).
+    assert.match(asked(0), /^Ask: aside, rested, elapsed$/m, "the reader was asked for asides and for time no tool passed");
   });
 
   await continues.test("A continuation that is only the model's plan is refused as an empty one, and the message is left as it was.", async () => {

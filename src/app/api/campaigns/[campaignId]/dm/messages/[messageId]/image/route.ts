@@ -2,6 +2,7 @@ import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getCampaignMessage, setMessageGeneratedImage } from "@/lib/db/messages";
 import { uploadedImageRecord } from "@/lib/dm/images";
+import { publishScare, scaresStillOn } from "@/lib/dm/scare";
 import { publishPersisted } from "@/lib/events";
 import { isUploadedImagePath } from "@/lib/uploads";
 
@@ -48,5 +49,12 @@ export async function POST(
     return Response.json({ error: "That passage is no longer there." }, { status: 404 });
   }
   publishPersisted(campaignId, "image_ready", { messageId, image });
+  // A pop scare asked for on this passage and still unpainted (no backend,
+  // or a slow one) lands with the picture its GM hung there instead, as the
+  // queue's would have (src/lib/dm/scare.ts).
+  const scare = message.imageRequest?.needed && !message.generatedImage ? message.imageRequest.scare : undefined;
+  if (scare && scaresStillOn(campaignId)) {
+    publishScare(campaignId, messageId, image, scare);
+  }
   return Response.json({ ok: true, image });
 }

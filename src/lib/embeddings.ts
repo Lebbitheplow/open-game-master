@@ -266,8 +266,10 @@ function pumpEmbedTasks() {
   });
 }
 
-// One task on the serial queue: the embedder over exactly these texts.
-function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[]> {
+// One task on the serial queue: the embedder over exactly these texts. A
+// foreground task gives up at `deadline` (ms since the epoch), by default
+// the foreground budget from now.
+function queueEmbed(texts: string[], background: boolean, deadline?: number): Promise<Float32Array[]> {
   return new Promise<Float32Array[]>((resolve, reject) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const task: EmbedTask = {
@@ -285,10 +287,13 @@ function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[
     };
     if (!background) {
       const ms = embedTimeouts().foregroundMs;
-      timer = setTimeout(() => {
-        task.dropped = true;
-        reject(new EmbedTimeout(ms));
-      }, ms);
+      timer = setTimeout(
+        () => {
+          task.dropped = true;
+          reject(new EmbedTimeout(ms));
+        },
+        deadline === undefined ? ms : Math.max(0, deadline - Date.now()),
+      );
       timer.unref?.();
     }
     embedTasks()[background ? "background" : "foreground"].push(task);
@@ -296,11 +301,30 @@ function queueEmbed(texts: string[], background: boolean): Promise<Float32Array[
   });
 }
 
-// Background indexing goes in batches this small, so a turn's query waits
-// behind at most one of them, never a whole re-index (the context audit's
-// F12: the queue puts the foreground first, but cannot stop a batch that has
-// already begun).
-export const BACKGROUND_EMBED_BATCH = 8;
+// Every embed runs in batches this small, a player's own included.
+// Background indexing needs them so a turn's query waits behind at most one,
+// never a whole re-index (the context audit's F12: the queue puts the
+// foreground first, but cannot stop a batch that has already begun). Every
+// call needs them because onnxruntime sizes its tensors by the whole batch:
+// in the desktop app's Electron, whose allocator traps on a request it cannot
+// place, 32 texts of 512 tokens killed the server outright (SIGTRAP), and 128
+// scene pieces, a chapter's worth handed over at once by the facts-on-file
+// ranking (fact-consolidation.ts), did the same on their second run. Batches
+// of 8 ran thousands of texts with memory flat.
+export const EMBED_BATCH = 8;
+
+// Embeds texts on the queue a batch at a time. A foreground call keeps the
+// one budget it had as a single embed, shared by its batches: a budget per
+// batch would let a chapter's 128 scene pieces hold the table on "writing
+// the chapter" for sixteen budgets instead of falling back to words.
+async function queueInBatches(texts: string[], background: boolean): Promise<Float32Array[]> {
+  const deadline = background ? undefined : Date.now() + embedTimeouts().foregroundMs;
+  const vectors: Float32Array[] = [];
+  for (let start = 0; start < texts.length; start += EMBED_BATCH) {
+    vectors.push(...(await queueEmbed(texts.slice(start, start + EMBED_BATCH), background, deadline)));
+  }
+  return vectors;
+}
 
 // A turn's query, search_lore's and recall's are often the same text twice
 // in a row (a retry, a resume, the scene line alone): its vector is kept, by
@@ -356,14 +380,10 @@ export async function embed(
     return [];
   }
   if (options.background) {
-    const vectors: Float32Array[] = [];
-    for (let start = 0; start < texts.length; start += BACKGROUND_EMBED_BATCH) {
-      vectors.push(...(await queueEmbed(texts.slice(start, start + BACKGROUND_EMBED_BATCH), true)));
-    }
-    return vectors;
+    return queueInBatches(texts, true);
   }
   if (!options.query || texts.length > QUERY_CACHE_TEXTS || texts.some((text) => text.length > QUERY_CACHE_CHARS)) {
-    return queueEmbed(texts, false);
+    return queueInBatches(texts, false);
   }
   const cache = queryVectors();
   const model = embeddingKey();

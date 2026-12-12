@@ -6,6 +6,7 @@ import { requestUtilityMessage } from "@/lib/dm/model";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { renderArcForPrompt, type StoryArc } from "@/lib/dm/arc-logic";
 import { parseWorldArcsJson, type WorldArc } from "@/lib/dm/world-arc-logic";
+import { tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 
 // World-arc generation: the one model call the world-simulation engine ever
 // makes. It runs when a campaign has no unresolved world arcs (at arc
@@ -19,7 +20,9 @@ Reply with ONLY a strict JSON array, no code fences, shaped exactly: [{"name": s
 
 name: the arc's short name. driver: who or what pushes it forward (a faction or figure, not the party). rungs: 5 to 7 ordered escalation stages, each ONE sentence describing a world change observable in play (rumors, prices, refugees, omens, troop movements), from first whisper to full catastrophe or triumph. The last rung is what happens if nobody ever stops it.
 
-Rules: grow the arcs out of the campaign's own antagonist, factions, and unfinished threads rather than inventing an unrelated world; at most one arc may belong to the main antagonist. Do not include the party in any rung; these are what the WORLD does. Every string under 220 characters. Players never see this.`;
+Rules: grow the arcs out of the campaign's own antagonist, factions, and unfinished threads rather than inventing an unrelated world; at most one arc may belong to the main antagonist. Do not include the party in any rung; these are what the WORLD does. Every string under 220 characters. Players never see this.
+
+${TABLE_LIMITS_RULE} An arc can be a harvest, a festival, a trade war or a rival's ambition as well as a threat.`;
 
 export async function generateWorldArcs(
   campaignId: string,
@@ -44,6 +47,9 @@ export async function generateWorldArcs(
           content: [
             `The story arc these world arcs orbit:\n${renderArcForPrompt(arc)}`,
             chapters ? `Chapters played so far:\n${chapters}` : "",
+            // The clocks ran on the arc alone, and a peaceful table's off-screen
+            // world still marched toward catastrophe (issue 1321).
+            tableTermsLines(campaign),
           ]
             .filter(Boolean)
             .join("\n\n"),

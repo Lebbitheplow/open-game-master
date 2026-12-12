@@ -12,6 +12,11 @@ const PROMPT_HELP =
 const REFERENCES_HELP =
   "The characters to pass as visual references: exact characterIds from GAME STATE. At most two, and only when those characters should appear.";
 
+// The same at every table. A pop scare is not asked for here: the server
+// makes one from a picture and a startling sting in the same turn
+// (src/lib/dm/scare-logic.ts), so the scare costs a local model's window
+// nothing. Even a one-line flag here took the 48K trimmed set under the
+// 1,500 tokens its guard keeps spare (issue 1343).
 export const generateImageTool = {
   type: "function",
   function: {
@@ -35,6 +40,12 @@ export const imageToolArgsSchema = z.object({
   prompt: z.string().min(1),
   reason: z.string().optional(),
   characterIds: z.array(z.string()).max(MAX_IMAGE_REFERENCES).optional(),
+  // The console's Illustrate form only (catalog-world.ts): a person ticks
+  // a pop scare and picks its sound. A model is shown neither.
+  scare: z.boolean().optional(),
+  // Read loosely and checked against the sound catalog where it is used: a
+  // sound the table does not have must not cost the picture.
+  sting: z.string().optional(),
 });
 
 export type ImageToolArgs = z.infer<typeof imageToolArgsSchema>;

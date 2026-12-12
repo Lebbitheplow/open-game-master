@@ -191,6 +191,8 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   session_started: TABLE,
   // Media and sound.
   image_ready: TABLE,
+  // A pop scare's picture arriving: every seat at once, or it is no scare.
+  scare: TABLE,
   media_status: TABLE,
   tts_stream: TABLE,
   tts_ready: TABLE,

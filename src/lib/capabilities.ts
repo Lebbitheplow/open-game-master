@@ -63,6 +63,10 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // Pop scares: story-settings' `popScares`, the Illustrate form's scare
+  // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
+  // drops the field unread, so its switch would never stay on.
+  popScares: true,
   // The level-up's "change a choice": PATCH sheet's `levelUpChanges`, which
   // an older host drops unread (Storm Aura's environment, an invocation).
   levelUpChanges: true,
@@ -475,6 +479,10 @@ export const SERVER_FEATURES = {
   // list. An older host answers the routes with a 404 or a 405, so "Leave
   // this table" and "Remove from the table" are not drawn there.
   leaveTable: true,
+  // The console's Buy or sell reading what bought goods no list has are and
+  // a scroll's spell (issue 1317): purchase's tags and spell, which an older
+  // host's purchase drops unread, so the fields are not drawn there.
+  purchaseGoods: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

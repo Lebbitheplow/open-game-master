@@ -150,6 +150,7 @@ export function SessionSettings({
             campaignId={campaign.id}
             settings={campaign.settings}
             steersStory={steersStory}
+            familyTable={campaign.gameSettings?.safety?.boundaries === "family"}
           />
         </div>
       ) : null}

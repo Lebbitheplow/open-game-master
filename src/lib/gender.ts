@@ -4,6 +4,7 @@
 // way at every table, whatever language the table plays in. Pure and
 // zod-free, so the builder and the NPC form import it.
 import type { Locale } from "./messages-logic";
+import { translate } from "./i18n/translate";
 
 export const GENDERS = ["Female", "Male", "Nonbinary"] as const;
 export type Gender = (typeof GENDERS)[number] | "";
@@ -24,7 +25,10 @@ const GENDER_LABELS_FR: Record<string, string> = {
 // does not know it (a free-text value read as unspecified never lands
 // here). An empty gender reads as the label its picker gives it.
 export function genderLabel(gender: Gender, locale: Locale): string {
-  return locale === "fr" ? (GENDER_LABELS_FR[gender] ?? gender) : gender;
+  if (locale === "fr") {
+    return GENDER_LABELS_FR[gender] ?? gender;
+  }
+  return locale === "zh" ? translate(locale, gender) : gender;
 }
 
 // A stored value as a choice. Sheets written through the API before the

@@ -23,6 +23,8 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { combatKit } from "./lib/enforce-combat.mjs";
+import { caster } from "./lib/enforce-spell-kit.mjs";
+import { freshTurn } from "./lib/enforce-spells.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const campaigns = await import("../src/lib/db/campaigns.ts");
@@ -275,6 +277,20 @@ await test("T02: a visible effect on an enemy the DM keeps off the board names i
 
 // ---- a creature the GM keeps off the board, read outside the stream ----
 
+await test("a waiting card is sent to the table without the call it stopped or what that call answered", async () => {
+  const { publicPendingRoll } = await import("../src/lib/db/dm-turns.ts");
+  const call = { name: "enemy_attack", rawArguments: JSON.stringify({ enemyId: "e-hid", targetCharacterId: "s-mira" }), decided: [], tape: [17, 4] };
+  const card = { id: "p1", kind: "saving_throw", characterId: "s-mira", parts: null, watch: null, carry: { call, answer: JSON.stringify({ ok: true, enemy: "Bandit" }), tool: "Thieves' Tools", before: ["cosmic_omen"], asked: true } };
+  const sent = publicPendingRoll(card);
+  assert.deepEqual(sent.carry, { tool: "Thieves' Tools", before: ["cosmic_omen"], asked: true }, "what the card's own buttons read stays");
+  assert.equal(JSON.stringify(sent).includes("e-hid"), false, "the held call's arguments ride the card");
+  assert.equal(JSON.stringify(sent).includes("Bandit"), false, "the held call's answer rides the card");
+  assert.deepEqual(card.carry.call, call, "the stored card lost the call the engine runs again");
+  assert.equal(publicPendingRoll({ ...card, carry: { call } }).carry, null, "a card that carried only the call carries nothing");
+  const plain = { ...card, carry: { tool: "Thieves' Tools" } };
+  assert.equal(publicPendingRoll(plain).carry, plain.carry, "a card with no held call is sent as it is");
+});
+
 await test("a reload names no creature the GM keeps off the board: the first load, the routes that read its lists one by one, a waiting roll card and the board's own hint read 'someone unseen', as the stream said", async () => {
   const fight = await openWorld({ gameSettings: { dmMode: "human", dicePolicy: "real_allowed" } });
   const fightPlayer = fight.addUser("player");
@@ -298,6 +314,9 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   setTokenHidden(getTokenByRef(board.id, bandit.id).id, true);
   const names = (value) => new RegExp(`\\b${bandit.displayName}\\b`, "i").test(JSON.stringify(value));
   const unseen = (value) => /someone unseen/i.test(JSON.stringify(value));
+  // Its id, wherever it stands: in a field of the roll's own (who made it,
+  // whom its damage landed on) or inside the model's held call on a card.
+  const byId = (value) => JSON.stringify(value).includes(bandit.id);
 
   // A blow that lands naming it (a roll, a table note, a sheet change and
   // the fight's record of the hit), then a card that waits on the player's
@@ -318,6 +337,9 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.ok(of(live.get(fightPlayer.id), "roll_result").length, "the player heard the roll land");
   assert.equal(names(of(live.get(fightPlayer.id), "roll_result")), false, "live: the landed roll names it to the player");
   assert.equal(names(of(live.get(fight.owner.id), "roll_result")), true, "live: the GM, who sees the whole map, reads its name");
+  assert.equal(byId(of(live.get(fightPlayer.id), "roll_result")), false, "live: the landed roll says it by id to the player");
+  assert.equal(byId(of(live.get(fight.owner.id), "roll_result")), true, "live: the GM's roll keeps its id");
+  assert.equal(byId(of(replayed(fight, fightPlayer), "roll_result")), false, "replay: the landed roll says it by id to the player");
 
   // The card as it is dealt, live and on a reconnect.
   assert.ok(of(live.get(fightPlayer.id), "roll_pending").length, "the player was dealt a card to roll");
@@ -325,6 +347,22 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.equal(unseen(of(live.get(fightPlayer.id), "roll_pending")), true, "live: the waiting card says someone unseen");
   assert.equal(names(of(live.get(fight.owner.id), "roll_pending")), true, "live: the GM's card keeps its name");
   assert.equal(names(of(replayed(fight, fightPlayer), "roll_pending")), false, "replay: the waiting card names it to the player");
+  assert.equal(byId(of(live.get(fightPlayer.id), "roll_pending")), false, "live: the waiting card says it by id to the player");
+  assert.equal(byId(of(replayed(fight, fightPlayer), "roll_pending")), false, "replay: the waiting card says it by id to the player");
+
+  // A roll only its player sees is read back whole for them, and is owed the
+  // same replacement: the words a GM gave it name the creature.
+  campaigns.setMemberRealDice(fight.campaignId, fightPlayer.id, false);
+  const own = await heard(fight, [fightPlayer, fight.owner], async () => {
+    const asked = await fight.invoke("request_roll", { characterId: watcher.id, kind: "custom", expression: "1d20", reason: `a glimpse of the ${bandit.displayName}`, visibility: "self" });
+    assert.equal(asked.ok, true, `the roll was refused: ${asked.error}`);
+  });
+  campaigns.setMemberRealDice(fight.campaignId, fightPlayer.id, true);
+  const glimpse = (view) => of(view, "roll_result").filter((event) => /glimpse/.test(JSON.stringify(event)));
+  assert.ok(glimpse(own.get(fightPlayer.id)).length, "the player heard their own roll land, with its words");
+  assert.equal(names(glimpse(own.get(fightPlayer.id))), false, "live: a roll only its player sees names it to them");
+  assert.equal(unseen(glimpse(own.get(fightPlayer.id))), true, "live: a roll only its player sees says someone unseen");
+  assert.equal(names(glimpse(own.get(fight.owner.id))), true, "live: the GM reads its name in that roll");
 
   // A page's first load.
   const loaded = (await call(fight, fightPlayer, "")).body;
@@ -333,9 +371,14 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.equal(unseen(loaded.rolls), true, "first load: the roll says someone unseen");
   assert.equal(names(loaded.pendingRolls), false, "first load: the waiting card names it to the player");
   assert.equal(unseen(loaded.pendingRolls), true, "first load: the waiting card says someone unseen");
+  assert.equal(byId(loaded.rolls), false, "first load: a roll says it by id to the player");
+  assert.equal(byId(loaded.pendingRolls), false, "first load: the waiting card says it by id to the player");
+  // The roller in front of a seen creature's roll is still told by its id.
+  assert.ok(loaded.rolls.every((roll) => !roll.attacker || roll.attacker.kind !== "sheet" || typeof roll.attacker.id === "string"), "first load: a character's roll lost its roller's id");
   const gmLoaded = (await call(fight, fight.owner, "")).body;
   assert.equal(names(gmLoaded.rolls), true, "first load: the GM's rolls keep its name");
   assert.equal(names(gmLoaded.pendingRolls), true, "first load: the GM's waiting card keeps its name");
+  assert.equal(byId(gmLoaded.rolls), true, "first load: the GM's rolls keep its id");
   // The same blow in the first load's other lists: the table note of it,
   // the sheet change it made and the fight's record of the last hit.
   for (const [list, what] of [["messages", "the message list"], ["auditLog", "the sheet-change list"], ["encounter", "the fight"]]) {
@@ -354,6 +397,7 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.ok(listed.rolls.length, "GET /rolls lists the roll");
   assert.equal(names(listed.rolls), false, "GET /rolls: a roll names it to the player");
   assert.equal(unseen(listed.rolls), true, "GET /rolls: the roll says someone unseen");
+  assert.equal(byId(listed.rolls), false, "GET /rolls: a roll says it by id to the player");
   assert.equal(names((await call(fight, fight.owner, "/rolls")).body.rolls), true, "GET /rolls: the GM's rolls keep its name");
 
   // The transcript a page at a time, and the fight read on its own.
@@ -383,6 +427,40 @@ await test("a reload names no creature the GM keeps off the board: the first loa
   assert.equal(names((await call(fight, fightPlayer, "/rolls")).body.rolls), true, "its token shown, GET /rolls names it");
   assert.equal(names((await call(fight, fightPlayer, "/messages")).body.messages), true, "its token shown, GET /messages names it");
   assert.equal(names(await boardHint(fightPlayer)), true, "its token shown, the board's hint names it");
+  assert.equal(byId((await call(fight, fightPlayer, "/rolls")).body.rolls), true, "its token shown, GET /rolls says it by id");
+});
+
+await test("a swing or a spell at a creature the GM keeps off the board draws no effect: its square and its token's id reach no seat", async () => {
+  const fight = await openWorld({ gameSettings: { dmMode: "human" } });
+  const fightPlayer = fight.addUser("player");
+  const wizard = fight.addHero({ ...caster("wizard", "int", ["Magic Missile"], [], 5), user: fightPlayer, name: "Ilse", maxHp: 60, equipment: [{ name: "Dagger", qty: 1, equipped: true }] });
+  // An ogre, so it stands through both rounds of a swing and three darts.
+  await fight.beginFight([{ monster: "ogre", count: 1 }], { enemyFace: 1, heroFaces: { [wizard.id]: 20 } });
+  const ogre = fight.enemies()[0];
+  const kit = await combatKit(fight);
+  kit.openField();
+  kit.place(wizard.id, 2, 2);
+  kit.place(ogre.id, 3, 2);
+  const token = kit.token(ogre.id);
+  const strike = async () => {
+    const live = await heard(fight, [fightPlayer], async () => {
+      await freshTurn(fight);
+      fight.dice(15, 4, 4, 4, 4);
+      const swing = await fight.invoke("pc_attack", { characterId: wizard.id, attacks: [{ targetEnemyId: ogre.id }] });
+      assert.equal(swing.ok, true, `the swing was refused: ${swing.error}`);
+      await freshTurn(fight);
+      const cast = await fight.invoke("cast_at_enemy", { characterId: wizard.id, targetEnemyId: ogre.id, spell: "Magic Missile", level: 1 });
+      fight.clearDice();
+      assert.equal(cast.ok, true, `the spell was refused: ${cast.error}`);
+    });
+    return live.get(fightPlayer.id).filter((event) => event.type === "fx");
+  };
+  setTokenHidden(token.id, true);
+  assert.equal(has(await strike(), token.id), false, "an effect handed the player the hidden token's id");
+  // Shown, the same two draw on its token: the check above reads real effects.
+  setTokenHidden(token.id, false);
+  const shown = await strike();
+  assert.equal(shown.filter((event) => has(event, token.id)).length, 2, "the swing and the spell draw on a creature the table sees");
 });
 
 await test("a hero who answers to a hidden creature's name keeps it on a reload, as on the stream", async () => {

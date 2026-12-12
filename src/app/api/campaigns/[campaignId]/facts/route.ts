@@ -85,7 +85,7 @@ export async function POST(
   }
   const parsed = createSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid fact." }, { status: 400 });
+    return Response.json({ error: t("Invalid fact.") }, { status: 400 });
   }
   const { sourceSeq, secret, approves, ...data } = parsed.data;
   const hold = approves ? approvalHold(campaignId, context.user.id, approves, "facts") : null;

@@ -73,7 +73,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { register } from "node:module";
-import { acceptLicense, admit, durationOk, redistributable } from "./lib/ambience-gate.mjs";
+import { acceptLicense, admit, cutArgs, cutOf, durationOk, pieceKey, redistributable } from "./lib/ambience-gate.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -657,21 +657,25 @@ function probe(file) {
 // LOOPSTART and LOOPLENGTH mark the part to repeat (issue 1262) keeps them,
 // counted again at Opus's 48 kHz. A bed cut short loses its loop, since the
 // cut and its fade moved the end the loop was written for.
+//
+// A pin that takes a piece of its recording (`cut`, ambience-gate.mjs) is
+// cut to that piece here, whatever its layer, and credited as an excerpt.
 const BED_MAX_SECONDS = 240;
 const OPUS_KBPS = 64;
 
-function normalise(file, layer) {
+function normalise(file, layer, cut = null) {
   const { seconds } = probe(file);
   const extension = path.extname(file).toLowerCase();
-  const trim = layer === "bed" && seconds > BED_MAX_SECONDS + 15;
+  const trim = !cut && layer === "bed" && seconds > BED_MAX_SECONDS + 15;
   const reencode = extension !== ".opus";
-  if (!trim && !reencode) {
+  if (!trim && !reencode && !cut) {
     return { file, excerpt: false };
   }
   const target = `${file.replace(/\.[a-z0-9]+$/i, "")}.opus`;
   const temp = `${target}.tmp.opus`;
-  const loop = trim ? null : fileLoopPoints(file);
-  const args = ["-loglevel", "error", "-y", "-i", file, "-vn", "-map_metadata", "-1"];
+  const loop = trim || cut ? null : fileLoopPoints(file);
+  const piece = cut ? cutArgs(cut) : null;
+  const args = ["-loglevel", "error", "-y", ...(piece?.seek ?? []), "-i", file, "-vn", "-map_metadata", "-1", ...(piece?.keep ?? [])];
   if (trim) {
     args.push("-t", String(BED_MAX_SECONDS), "-af", `afade=t=out:st=${BED_MAX_SECONDS - 3}:d=3`);
   }
@@ -683,7 +687,7 @@ function normalise(file, layer) {
     execFileSync("ffmpeg", args, { stdio: "inherit" });
     unlinkSync(file);
     execFileSync("mv", [temp, target]);
-    return { file: target, excerpt: trim };
+    return { file: target, excerpt: trim || Boolean(cut) };
   } catch {
     try {
       unlinkSync(temp);
@@ -768,7 +772,8 @@ if (flag("export-sources")) {
   const out = {};
   for (const [name, entry] of Object.entries(lock)) {
     if (entry.origin === "fetched" && entry.url && redistributable(entry.license)) {
-      out[name] = { title: entry.title, author: entry.author, license: entry.license, source: entry.source, url: entry.url };
+      const cut = cutOf(entry);
+      out[name] = { title: entry.title, author: entry.author, license: entry.license, source: entry.source, url: entry.url, ...(cut ? { cut } : {}) };
     }
   }
   writeFileSync(SHIPPED, `${JSON.stringify(out, null, 2)}\n`);
@@ -819,7 +824,16 @@ let skipped = 0;
 const missing = [];
 // One file serves one cue: the forest and the night forest should not be
 // the same birds, and three fights should not share one march.
-const usedEverywhere = new Set([...rejects, ...Object.values(lock).flatMap((entry) => [entry.url, entry.source].filter(Boolean))]);
+// A piece cut from a recording is its own file (pieceKey): the page it
+// came from is shared with the whole, so only the whole claims the page.
+const claims = (entry) => (cutOf(entry) ? [pieceKey(entry)] : [entry.url, entry.source]).filter(Boolean);
+// Only a file that is here uses anything: the lock also holds the shipped
+// pins, and a shipped track missing from this install must still be
+// fetchable from its own pin.
+const usedEverywhere = new Set([
+  ...rejects,
+  ...Object.entries(lock).filter(([name]) => existsSync(path.join(OUT_DIR, name))).flatMap(([, entry]) => claims(entry)),
+]);
 
 // A pin: somebody chose that file deliberately, and the licence they
 // recorded is theirs to stand behind. The operator's pins name a cue; the
@@ -834,6 +848,7 @@ function pinnedHits(cue) {
       license: pin.license ?? "Declared by the operator",
       source: pin.source ?? pin.url,
       url: pin.url,
+      ...(cutOf(pin) ? { cut: cutOf(pin) } : {}),
       source_name: "pinned",
       origin: "local",
     });
@@ -849,7 +864,7 @@ function pinnedHits(cue) {
     }
   }
   const seen = new Set();
-  return hits.filter((hit) => !seen.has(hit.url) && seen.add(hit.url));
+  return hits.filter((hit) => !seen.has(pieceKey(hit)) && seen.add(pieceKey(hit)));
 }
 
 for (const cue of cues) {
@@ -865,12 +880,12 @@ for (const cue of cues) {
   const taken = new Set(
     Object.entries(lock)
       .filter(([name]) => parseTrackFile(name)?.cueId === cue.id && existing.includes(name))
-      .flatMap(([, entry]) => [entry.url, entry.source].filter(Boolean)),
+      .flatMap(([, entry]) => claims(entry)),
   );
   for (const url of usedEverywhere) {
     taken.add(url);
   }
-  const queue = pinnedHits(cue).filter((hit) => !taken.has(hit.url));
+  const queue = pinnedHits(cue).filter((hit) => !taken.has(pieceKey(hit)));
   const found = candidatesFor(cue, taken);
   let got = 0;
   let tried = 0;
@@ -880,9 +895,8 @@ for (const cue of cues) {
       break;
     }
     tried += 1;
-    taken.add(hit.url);
-    if (hit.source) {
-      taken.add(hit.source);
+    for (const claim of claims(hit)) {
+      taken.add(claim);
     }
     console.log(`  ${hit.title} — ${hit.author} [${hit.source_name}]`);
     console.log(`  ${hit.license} · ${hit.source}${hit.seconds ? ` · ${Math.round(hit.seconds)}s` : ""}`);
@@ -900,21 +914,24 @@ for (const cue of cues) {
         console.log(`  ! ${Math.round(measured)}s is the wrong length for a ${cue.layer}; next`);
         continue;
       }
-      const { file: target, excerpt } = normalise(path.join(OUT_DIR, fetched), cue.layer);
+      const cut = cutOf(hit);
+      const { file: target, excerpt } = normalise(path.join(OUT_DIR, fetched), cue.layer, cut);
       const file = path.basename(target);
       const seconds = probeSeconds(target);
       lock[file] = {
-        title: excerpt ? `${hit.title} (excerpt)` : hit.title,
+        title: excerpt && !/\(excerpt\)$/.test(hit.title ?? "") ? `${hit.title} (excerpt)` : hit.title,
         author: hit.author,
         license: hit.license,
         source: hit.source,
         origin: hit.origin ?? "fetched",
         url: hit.url,
+        ...(cut ? { cut } : {}),
         ...(seconds ? { seconds: Math.round(seconds) } : {}),
       };
       writeLock(lock);
-      usedEverywhere.add(hit.url);
-      usedEverywhere.add(hit.source);
+      for (const claim of claims(hit)) {
+        usedEverywhere.add(claim);
+      }
       console.log(`  saved ${(bytes / 1024 / 1024).toFixed(1)} MB as ${file}${seconds ? ` (${Math.round(seconds)}s)` : ""}`);
       filled += 1;
       got += 1;

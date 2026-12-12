@@ -7,7 +7,7 @@
 // handed no turn at all: Sleep's pool of hit points, the dice of an authored
 // spend, a creature's initiative as a fight opens. recordRoll stores a roll,
 // sends it, adds it to its turn and says how it landed, and the helpers every
-// such site already calls (rollCard, dmRoll, secretRoll, rollOwnDice) go
+// such site already calls (wordedCard, wordedDmRoll, secretRoll, rollOwnDice) go
 // through it.
 //
 // What is held here:
@@ -125,11 +125,14 @@ const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { entryDice, rollExpression } = await import("../src/lib/dice.ts");
 const { isHeldPark, parkHeldCall, registerNamedHeldRunner, runHeld, takeDecided } = await import("../src/lib/dm/held-call.ts");
 const { recordRoll, revealRolls } = await import("../src/lib/dm/roll-record.ts");
-const { askedParts, attackParts, checkParts, checkSaid, namedUsed, rollPhysical, rollSkill, saidCheckParts, saveParts, saveSaid } = await import("../src/lib/roll-parts.ts");
+const { askedParts, attackParts, checkParts, checkSaid, featureParts, namedUsed, rollPhysical, rollSkill, saidCheckParts, saveParts, saveSaid } = await import("../src/lib/roll-parts.ts");
+// A die under words of the test's own, as a GM names something: the doors
+// take no sentence, and a name a person gave is shown as written.
+const namedDie = (words) => featureParts(namedUsed(words));
 // A secret action's check as its site says it (src/lib/dm/pact-players.ts):
 // "Deception, in secret", in fields. The door takes no sentence.
 const inSecret = (skill) => saidCheckParts(checkParts({ skill }), checkSaid("in_secret"), null);
-const { dmRoll, rollCard, secretRoll } = await import("../src/lib/dm/roll-card.ts");
+const { secretRoll, wordedCard, wordedDmRoll } = await import("../src/lib/dm/roll-card.ts");
 const { rollCharacterCheck, rollFeatureSave } = await import("../src/lib/dm/contest-roll.ts");
 const { characterSave } = await import("../src/lib/dm/between-io.ts");
 const { rollCharacterSave } = await import("../src/lib/dm/forced-save.ts");
@@ -189,8 +192,8 @@ await test("the helpers a site calls put their roll on the call's turn when hand
   const turn = newTurn();
   const mark = rollMark();
   runHeld(campaign(), turn, SPEC, () => {
-    rollCard(campaign(), null, hero.id, "custom", "a card's die", "1d6", null);
-    dmRoll(world.campaignId, null, "custom", "the GM's die", "1d6");
+    wordedCard(campaign(), null, hero.id, "custom", namedDie("a card's die"), "1d6", null);
+    wordedDmRoll(world.campaignId, null, "custom", namedDie("the GM's die"), "1d6");
   });
   saveDmTurn(turn);
   const rolls = rollsAfter(world.campaignId, mark);
@@ -203,9 +206,9 @@ await test("a check or save a tool rolls for a character is on the call's turn h
   const mark = rollMark();
   const sheet = () => world.sheet(hero.id);
   runHeld(campaign(), turn, SPEC, () => {
-    rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: a check handed no turn");
-    rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: a check handed a copy", getDmTurn(turn.id));
-    rollFeatureSave(campaign(), sheet(), "con", 10, "a feature's save");
+    rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, checkSaid("hide", { named: true }));
+    rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, checkSaid("hide", { named: true }), getDmTurn(turn.id));
+    rollFeatureSave(campaign(), sheet(), "con", 10, saveSaid("plain"));
     characterSave(campaign(), sheet(), { ability: "con", dc: 10, said: saveSaid("recuperating", null, { named: true }) });
   });
   saveDmTurn(turn);
@@ -214,7 +217,7 @@ await test("a check or save a tool rolls for a character is on the call's turn h
   assert.deepEqual(storedIds(turn.id), inCall.map((roll) => roll.id));
   const other = newTurn();
   const outside = rollMark();
-  rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: a check outside a call", other);
+  rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, checkSaid("hide", { named: true }), other);
   const made = rollsAfter(world.campaignId, outside).map((roll) => roll.id);
   assert.equal(made.length, 1);
   assert.deepEqual(other.rollIds, made);
@@ -224,10 +227,10 @@ await test("a check or save a tool rolls for a character is on the call's turn h
 await test("a d20 the player entered for a check or save a tool rolls is on record and sent as theirs, by each helper", () => {
   const sheet = () => world.sheet(hero.id);
   const helpers = {
-    rollCharacterCheck: ["skill_check", () => rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, "Dicey: Athletics")],
-    rollFeatureSave: ["saving_throw", () => rollFeatureSave(campaign(), sheet(), "con", 10, "a feature's save")],
+    rollCharacterCheck: ["skill_check", () => rollCharacterCheck(campaign(), sheet(), { skill: "athletics" }, checkSaid("hide", { named: true }))],
+    rollFeatureSave: ["saving_throw", () => rollFeatureSave(campaign(), sheet(), "con", 10, saveSaid("plain"))],
     characterSave: ["saving_throw", () => characterSave(campaign(), sheet(), { ability: "con", dc: 10, said: saveSaid("recuperating", null, { named: true }) })],
-    rollCharacterSave: ["saving_throw", (turn) => rollCharacterSave(campaign(), turn, sheet(), "con", 10, "Dicey: CON save, forced")],
+    rollCharacterSave: ["saving_throw", (turn) => rollCharacterSave(campaign(), turn, sheet(), "con", 10, saveSaid("plain", null, { named: true }))],
   };
   for (const [name, [kind, roll]] of Object.entries(helpers)) {
     const turn = newTurn();
@@ -347,7 +350,7 @@ await test("a call that saved its turn midway, opened a stand-in turn and then p
     saveDmTurn(live);
     standIn = openStandInTurn(world.campaignId);
     recordRoll(aRoll({ turn: standIn }));
-    rollCard(campaign(), null, hero.id, "custom", "a card handed no turn", "1d6", null);
+    wordedCard(campaign(), null, hero.id, "custom", namedDie("a card handed no turn"), "1d6", null);
     parkHeldCall({ sheet: { id: sheet.id, userId: sheet.userId, name: sheet.name }, kind: "custom", detail: "a die to wait on", expression: "1d6", advantage: "none", dc: null, reason: "the roll record's test", visibility: "public", parkedFor: "real_dice", note: "wait" });
   });
   assert.equal(isHeldPark(out), true, "the call did not park");
@@ -1092,7 +1095,7 @@ await test("at a table a person runs, a player's dice for a held call whose run 
   const run = (campaignNow) => {
     const standIn = openStandInTurn(campaignNow.id);
     try {
-      rollCharacterSave(campaignNow, standIn, table.sheet(seat.id), "dex", 10, "DEX save against a wall of thorns");
+      rollCharacterSave(campaignNow, standIn, table.sheet(seat.id), "dex", 10, saveSaid("against", "Wall of Thorns"));
     } finally {
       closeStandInTurn(standIn);
     }
@@ -1586,7 +1589,10 @@ await test("dice a player entered for a held call that is refused once they land
     const [roll] = made;
     assert.equal(landed?.id, roll.id);
     assert.deepEqual(rollHomes(roll.id).turns, [turn.id], `${what}: the dice are not on the call's turn, once`);
-    assert.match(roll.detail, /\(physical\)$/);
+    // A card with a sentence and no fields (one dealt by a release older
+    // than fields) keeps it through the park and the landing.
+    assert.equal(pending.detail, "a die to wait on", `${what}: the card did not keep the sentence it was parked with`);
+    assert.equal(roll.detail, "a die to wait on (physical)", `${what}: the roll did not keep its card's sentence`);
     assert.deepEqual(toldOf(table, seq, roll.id), [["physical", pending.id]], `${what}: not sent once, as the player's dice, with the card they answer`);
     if (line) {
       onOneLine(made, "the dice of the refused call", table);
@@ -1942,12 +1948,27 @@ await test("a roll card keeps what its roll is while it waits and hands it to th
     // A check asked for by name says its words in fields beside what a rule
     // reads back of it (roll-parts.ts askedParts).
     assert.deepEqual(card.parts, askedParts("skill_check", checkParts({ skill: "athletics" })), "the card does not keep what its roll is");
-    assert.deepEqual(landed(card).parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
+    const fromFields = landed(card);
+    assert.deepEqual(fromFields.parts, { ...askedParts("skill_check", checkParts({ skill: "athletics" })), physical: true });
+    // These fields make the roll's words, so its sentence is built again
+    // from them as it lands: the card's, with whose dice they were.
+    assert.equal(fromFields.detail, `${card.detail} (physical)`, "a card that kept its fields landed a roll with another sentence than they make");
+    // A card whose fields say what a rule reads back and make no words, as
+    // a release between the two dealt them: its sentence is the roll's, and
+    // its fields stand beside it.
+    const between = await deal();
+    getDatabase().prepare("UPDATE pending_rolls SET parts_json = ? WHERE id = ?").run(JSON.stringify(checkParts({ skill: "athletics" })), between.id);
+    const beside = landed(listOpenPendingRolls(table.campaignId).find((pending) => pending.id === between.id));
+    assert.deepEqual(beside.parts, { ...checkParts({ skill: "athletics" }), physical: true }, "a card whose fields make no words lost them as it landed");
+    assert.equal(beside.detail, `${between.detail} (physical)`, "a card whose fields make no words lost its sentence as it landed");
     // A card dealt before cards kept their parts, landing now.
     const old = await deal();
     getDatabase().prepare("UPDATE pending_rolls SET parts_json = NULL WHERE id = ?").run(old.id);
     const roll = landed(listOpenPendingRolls(table.campaignId).find((pending) => pending.id === old.id));
     assert.equal(roll.parts, null, "a roll from a card with no parts was stored as one that has them, so no rule can find its skill");
+    // The sentence the card kept is the roll's, word for word, with whose
+    // dice they were said in words, as a row with no fields says it.
+    assert.equal(roll.detail, `${old.detail} (physical)`, "a card dealt before cards kept their fields lost its sentence as it landed");
     assert.equal(rollSkill(roll, ["athletics"]), "athletics");
     assert.ok(rollPhysical(roll));
   } finally {

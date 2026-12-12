@@ -101,6 +101,30 @@ await test("The setup pass is handed the imported arc to build on.", async () =>
   model.close();
 });
 
+// Issue 1319: a premise that started the party before a workshop got an
+// opening scene inside it from this pass, and the opening was told in there.
+await test("A premise the table wrote holds the opening scene to where it starts the party; with none, the pass is free to place it.", async () => {
+  const { runStorySetup } = await import("../src/lib/dm/setup.ts");
+  for (const description of ["Die Gruppe beginnt vor der Werkstatt im alten Leuchthaus bei Hüter Malko.", ""]) {
+    const table = await openWorld({ status: "lobby", campaign: { description } });
+    const model = await fakeModel();
+    model.pointAt(table);
+    model.script([reply({ text: '{"premise":"A lighthouse has gone dark.","openingScene":"Before the workshop door.","secretOutline":"1. The lens is cracked."}' })]);
+    await runStorySetup(table.campaignId);
+    const [system, user] = model.requests[0].messages;
+    if (description) {
+      assert.match(system.content, /premise notes say where the party begins, openingScene puts them at exactly that spot/);
+      assert.match(user.content, /Table's own premise notes: Die Gruppe beginnt vor der Werkstatt/);
+      assert.equal(campaigns.getCampaignById(table.campaignId).description, description, "the table's premise was replaced");
+    } else {
+      assert.doesNotMatch(system.content, /premise notes say where the party begins/, "a rule about a premise nobody wrote");
+    }
+    assert.equal(campaigns.getCampaignById(table.campaignId).scene, "Before the workshop door.");
+    model.close();
+    table.close();
+  }
+});
+
 await test("Turning the setting off from the warning saves it, and the start runs no setup pass.", async () => {
   const fresh = await openWorld({ status: "lobby" });
   runContentImport({ sourceId: workshop.id, campaignId: fresh.campaignId, selection: ["storyboard"], houseRulesMode: "replace" });
@@ -122,6 +146,33 @@ await test("Turning the setting off from the warning saves it, and the start run
   assert.ok(campaigns.getCampaignById(fresh.campaignId).storyArc, "the imported arc stays for the DM");
   model.close();
   fresh.close();
+});
+
+// Issue 1318: a table whose premise names where the party starts and the job
+// they are given there keeps both. The pass was handed the premise as notes
+// only, and an outline that opened elsewhere led the arc planner, which keeps
+// to the outline, away from the job the table wrote.
+await test("The setup pass keeps the start and the first job a premise names.", async () => {
+  const { runStorySetup } = await import("../src/lib/dm/setup.ts");
+  const premise = "Die Gruppe startet im Rathaus bei Ratsdienerin Eske. Der Auftrag lautet: Die Uhrzeit der Ratssitzung vom Aushang im Lesesaal ablesen, sie bei Schreiber Tom bestätigen lassen und Eske melden.";
+  const written = await openWorld({ status: "lobby", campaign: { description: premise } });
+  const blank = await openWorld({ status: "lobby" });
+  const model = await fakeModel();
+  const sent = [];
+  for (const table of [written, blank]) {
+    model.pointAt(table);
+    model.script([reply({ text: '{"premise":"Ein Auftrag im Rathaus.","openingScene":"Das Rathaus.","secretOutline":"1. Die Uhrzeit am Aushang."}' })]);
+    await runStorySetup(table.campaignId);
+    sent.push(model.requests.at(-1).messages);
+  }
+  const [toWritten, toBlank] = sent;
+  assert.match(toWritten[0].content, /When the table's premise notes say where the story starts or name the party's first job, keep both as written: the opening scene is that place, and the secret outline's first beat is that job\./);
+  assert.ok(toWritten[1].content.includes(`Table's own premise notes: ${premise}`));
+  assert.doesNotMatch(toBlank[0].content, /premise notes say where the story starts/, "a table with no premise has nothing to keep");
+  assert.equal(campaigns.getCampaignById(written.campaignId).description, premise, "the table's premise is never rewritten");
+  model.close();
+  written.close();
+  blank.close();
 });
 
 world.close();

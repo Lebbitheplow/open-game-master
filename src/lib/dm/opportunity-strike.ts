@@ -289,7 +289,7 @@ export function pcOpportunitySwing(input: {
   }
   const targetAc = enemyAcWithEffects(campaign.id, enemy) + cover;
   const hitLog = isSheetFoe(enemy) ? openLastHit(campaign.id, enemy.id) : null;
-  const closeLog = () => hitLog?.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: `${profile.weapon} (opportunity attack)`, type: profile.damageType, ranged: false });
+  const closeLog = () => hitLog?.close({ attacker: { kind: "sheet", id: sheet.id, name: sheet.name }, attack: `${profile.weapon} (opportunity attack)`, used: swingUsed(profile), note: "opportunity", type: profile.damageType, ranged: false });
   // What the attack roll and its damage say of themselves, which makes their
   // words (src/lib/roll-words.ts): the weapon, the walker it is swung at,
   // and the engine's note that it is an opportunity attack.

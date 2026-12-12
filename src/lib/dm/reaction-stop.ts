@@ -59,11 +59,15 @@ import { reactionRefusal } from "@/lib/dm/reaction-gate";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
+import { says, WATCH_LINES, type WatchSay } from "@/lib/dm/watch-line";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 export const REACTION_POWER = "reaction" as const;
 
-type Found = { watcher: CharacterSheet; choices: WatchChoice[]; asks: string[]; line: string };
+// `say`: the line in fields, for a card in another language (watch-line.ts):
+// the spell's own sentence has them, a hit's prompt is the Hand card's words
+// and stays the English line.
+type Found = { watcher: CharacterSheet; choices: WatchChoice[]; asks: string[]; line: string; say?: WatchSay };
 
 function argsOf(raw: string): Record<string, unknown> {
   try {
@@ -161,7 +165,7 @@ function castChoices(campaignId: string, encounter: Encounter, call: HeldCall, w
   return {
     choices: [{ name: "Counterspell", rolls: [], calls: [{ name: "use_reaction", args: { characterId: watcher.id, feature: "Counterspell", spell, targetEnemyId: enemy.id } }] }],
     asks: [key],
-    line: `${enemy.displayName} is casting ${spell}.`,
+    ...says(WATCH_LINES.casting, { who: enemy.displayName, spell }),
   };
 }
 
@@ -183,6 +187,7 @@ function reactionFor(campaign: Campaign, turn: DmTurn, call: HeldCall): Found | 
       choices: [...(cast?.choices ?? []), ...(hits?.choices ?? [])],
       asks: [...(cast?.asks ?? []), ...(hits?.asks ?? [])],
       line: [cast?.line, hits?.line].filter(Boolean).join(" "),
+      ...(cast?.say && !hits ? { say: cast.say } : {}),
     };
   }
   return null;
@@ -201,7 +206,7 @@ export function reactionStopFor(campaign: Campaign, turn: DmTurn, call: HeldCall
   }
   const deadline = afterRollDeadline(campaign.id, found.watcher.userId) ?? null;
   const stop: OpenedStop = { watcher: found.watcher, power: REACTION_POWER, choices: found.choices, asks: found.asks, deadline };
-  return globalThis.__odmOpenStop?.(campaign, turn.id, [call], stop, found.line) ?? null;
+  return globalThis.__odmOpenStop?.(campaign, turn.id, [call], stop, found.line, found.say) ?? null;
 }
 
 globalThis.__odmReactionStop = reactionStopFor;

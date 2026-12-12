@@ -91,6 +91,7 @@ import assert from "node:assert/strict";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { settleQueue } from "./lib/enforce-narrator.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
@@ -107,7 +108,6 @@ const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 const { listRecentRolls, listRollsVisibleTo } = await import("../src/lib/db/rolls.ts");
 const { optionsForPending } = await import("../src/lib/dm/after-roll.ts");
 const { skipCurrentTurn } = await import("../src/lib/dm/encounter-tools.ts");
-const { saveAbilityIn } = await import("../src/lib/dm/lineage-after-roll-logic.ts");
 const { translate } = await import("../src/lib/i18n/translate.ts");
 await import("../src/lib/i18n/fr-catalog.ts");
 await import("../src/lib/i18n/es-catalog.ts");
@@ -336,9 +336,9 @@ function holdsSave(roll, { before, ability, say = "against", from, of, who, note
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, turn ? [turn] : [], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", "saving_throw", sheet, french), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", "saving_throw", sheet, behindFront(translate, "fr", french, roll, sheet)), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", "saving_throw", sheet, spanish), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", "saving_throw", sheet, behindFront(translate, "es", spanish, roll, sheet)), `${what}: a Spanish table's card`);
   }
 }
 
@@ -367,9 +367,9 @@ function holdsCheck(roll, { before, kind = "skill_check", skill, ability, check,
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, turn ? [turn] : [], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", kind, sheet, french), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), cardIn("fr", kind, sheet, behindFront(translate, "fr", french, roll, sheet)), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", kind, sheet, spanish), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), cardIn("es", kind, sheet, behindFront(translate, "es", spanish, roll, sheet)), `${what}: a Spanish table's card`);
   }
 }
 
@@ -477,7 +477,7 @@ await test("a sorcerer's Wild Magic Surge that coughs a thunderclap (use_spell_s
     french: "Borin : jet de sauvegarde de CON contre Wild Magic Surge",
     spanish: "Borin: salvación de CON contra Wild Magic Surge",
   });
-  assert.equal(rollCardLabel(fr, his, borin.name), "Borin · Jet de sauvegarde (Borin : jet de sauvegarde de CON contre Wild Magic Surge)");
+  assert.equal(rollCardLabel(fr, his, borin.name), "Borin · Jet de sauvegarde (jet de sauvegarde de CON contre Wild Magic Surge)");
 });
 
 // ---- the four arms of an authored reaction ----
@@ -1340,7 +1340,7 @@ await test("Relentless Rage (apply_damage drops a raging barbarian, and enemy_at
     french: "Aria : jet de sauvegarde de CON, Relentless Rage",
     spanish: "Aria: salvación de CON, Relentless Rage",
   });
-  assert.equal(rollCardLabel(fr, fell.made[0], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de CON, Relentless Rage)");
+  assert.equal(rollCardLabel(fr, fell.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de CON, Relentless Rage)");
   assert.equal(world.sheet(aria.id).currentHp, 0, "the failed save lets them fall");
 
   // Up again and raging, the goblin beside them: the second use is against
@@ -1411,7 +1411,7 @@ await test("Indomitable (request_roll fails a Dexterity save and then a Wisdom s
     spanish: "Aria: salvación de SAB, nueva tirada de Indomitable",
   };
   holdsSave(first.made[0], { ...reroll, turn: first.out.turnId });
-  assert.equal(rollCardLabel(fr, first.made[0], aria.name), "Aria · Jet de sauvegarde (Aria : jet de sauvegarde de SAG, relance de Indomitable)");
+  assert.equal(rollCardLabel(fr, first.made[0], aria.name), "Aria · Jet de sauvegarde (jet de sauvegarde de SAG, relance de Indomitable)");
   assert.ok(first.made[0].total < first.made[0].dc, "the reroll did not fail");
   // The second reroll's d20 (a 19 makes it). The save failed last is now the
   // first reroll's own row: a use that read no ability of it would be
@@ -1548,7 +1548,7 @@ await test("a feature's contest of one skill against another's (use_resource Ins
     french: "Aria : Perspicacité contre Tromperie de Goblin : Perspicacité",
     spanish: "Aria: Insight contra Deception de Goblin: Insight",
   });
-  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de compétence (Aria : Perspicacité contre Tromperie de Goblin : Perspicacité)");
+  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de compétence (Perspicacité contre Tromperie de Goblin : Perspicacité)");
   holdsCheck(made[1], {
     before: "Goblin: Deception against Aria's Insight",
     skill: "deception",
@@ -1728,7 +1728,7 @@ await test("legendary_resist after a legendary creature fails a feature's save (
   assert.equal((await world.invoke("legendary_resist", { enemyId: goblin.id })).ok, false);
 });
 
-await test("Lucky Footwork's reader and a feature's save that waits on its card (request_roll fails a Dexterity save; use_resource Indomitable falls 3 short): the reroll waits on a card whose sentence is the one the site wrote before, the reader still finds \"DEX\" in it and offers the d4, and the roll that lands from the card is the same save", async () => {
+await test("Lucky Footwork's reader and a feature's save that waits on its card (request_roll fails a Dexterity save; use_resource Indomitable falls 3 short): the reroll waits on a card whose sentence is the one the site wrote before, the reader finds the save's ability in the card's fields and offers the d4, and the roll that lands from the card is the same save", async () => {
   const { world, heroes: [aria] } = await table([fighter("Aria", { level: 9, race: "rabbitfolk" })]);
   // The suite's sheet takes no trait from its race: the trait is set on it.
   world.patch(aria.id, { features: [...world.sheet(aria.id).features.filter((entry) => entry.name !== "Lucky Footwork"), { name: "Lucky Footwork", source: "race" }] });
@@ -1744,10 +1744,16 @@ await test("Lucky Footwork's reader and a feature's save that waits on its card 
   assert.deepEqual([card.kind, card.parkedFor, card.characterId, card.dc], ["saving_throw", "after_roll", aria.id, 15]);
   assert.equal(card.detail, "Aria: DEX save, Indomitable reroll");
   assert.deepEqual(card.parts, { used: byAbility("dex"), save: { say: "rerolled", from: feature("Indomitable"), who: asSheet(aria) }, worded: FEATURE_WORDS_VERSION });
-  // The reader reads the card's sentence, never its fields.
-  assert.equal(saveAbilityIn(card.detail), "dex");
+  // The rule reads the save's ability from the card's fields.
+  assert.equal(rollAbility(card), "dex");
   assert.ok(card.thrown.options.some((option) => option.id === "lucky_footwork"), "the card as thrown does not offer Lucky Footwork");
   assert.ok(optionsForPending(card, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), "the card read again does not offer Lucky Footwork");
+  // The same card as a release older than a door's fields dealt it, still
+  // waiting across an upgrade: a sentence, and fields that are empty or
+  // none. It is read by its words.
+  for (const parts of [{}, null]) {
+    assert.ok(optionsForPending({ ...card, parts }, card.thrown.outcome).some((option) => option.id === "lucky_footwork"), `a card with ${parts ? "empty" : "no"} fields does not offer Lucky Footwork by its sentence`);
+  }
 
   // The player takes it: the d4 (a 3) carries the save.
   const route = await world.route("campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll");
@@ -1764,7 +1770,7 @@ await test("Lucky Footwork's reader and a feature's save that waits on its card 
   const landed = listRecentRolls(world.campaignId, 200).filter((roll) => !known.has(roll.id));
   assert.deepEqual(landed.map((roll) => [roll.kind, roll.detail, roll.characterId, roll.dc, roll.total, rollAbility(roll)]), [["saving_throw", "Aria: DEX save, Indomitable reroll", aria.id, 15, 15, "dex"]]);
   assert.deepEqual(landed[0].parts.save, { say: "rerolled", from: feature("Indomitable"), who: asSheet(aria) });
-  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (Aria : jet de sauvegarde de DEX, relance de Indomitable"), true, rollCardLabel(fr, landed[0], aria.name));
+  assert.equal(rollCardLabel(fr, landed[0], aria.name).startsWith("Aria · Jet de sauvegarde (jet de sauvegarde de DEX, relance de Indomitable"), true, rollCardLabel(fr, landed[0], aria.name));
 });
 
 // ---- a creature the table has not seen ----

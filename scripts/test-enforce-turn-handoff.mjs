@@ -606,6 +606,68 @@ await test("An AI end_turn cannot take a player's turn after their one attack", 
   }
 });
 
+// Ruling of 2026-12-08: a turn whose action, bonus action and movement are
+// all spent ends on its own, as the End Turn button would end it. The attack
+// that spends the last of it ends it after the narration, with or without
+// the model's own end_turn; the walk that spends the last foot ends it on the
+// board and wakes the GM for whoever is next.
+const { moveToken } = await import("../src/lib/db/battle-maps.ts");
+function spendAllBut(characterId, { action = true, feet = 0 } = {}) {
+  const encounter = world.encounter();
+  kit.saveEncounter({
+    ...encounter,
+    turnBudget: { ownerId: characterId, round: encounter.round, actionUsed: action, bonusUsed: true, reactionUsed: false, attacksMade: action ? 1 : 0, attacksAllowed: 1, oncePerTurn: [], dashed: false, disengaged: false },
+  });
+  const token = kit.token(characterId);
+  moveToken(token.id, token.x, token.y, 6 - feet / 5);
+}
+
+await test("A turn whose action, bonus action and movement are all spent ends after the narration, with or without end_turn", async () => {
+  for (const ending of [false, true]) {
+    const goblin = await stage();
+    spendAllBut(avery.id, { action: false });
+    world.dice(15, 4);
+    await playerTurn("I attack the goblin with my Longsword.", [
+      reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+      ...(ending ? [reply({ calls: [call("end_turn", { characterId: avery.id })] })] : []),
+      reply({ text: retold("Avery's longsword bites into the goblin.") }),
+    ], [[]]);
+    assert.equal(current(), kara.id, `a spent turn stayed open (${ending ? "with" : "without"} end_turn)`);
+  }
+});
+
+await test("The same attack with movement left keeps the turn open", async () => {
+  const goblin = await stage();
+  spendAllBut(avery.id, { action: false, feet: 10 });
+  world.dice(15, 4);
+  await playerTurn("I attack the goblin with my Longsword.", [
+    reply({ calls: [call("pc_attack", { characterId: avery.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }),
+    reply({ calls: [call("end_turn", { characterId: avery.id })] }),
+    reply({ text: retold("Avery's longsword bites into the goblin. What else does Avery do?") }),
+  ], [[]]);
+  assert.equal(current(), avery.id, "10 feet of movement were left and the turn ended");
+});
+
+await test("The walk that spends the last foot of a turn whose action and bonus action are gone ends it on the board", async () => {
+  const goblin = await stage();
+  kit.openField();
+  kit.place(goblin.id, 15, 15);
+  spendAllBut(avery.id, { feet: 10 });
+  model.script([reply({ text: retold("Kara steadies her blade as the goblin snarls.") })]);
+  const route = await world.route("campaigns/[campaignId]/battle-map/move");
+  world.signIn({ id: avery.userId });
+  const response = await route.POST(
+    new Request("http://odm.test/move", { method: "POST", body: JSON.stringify({ x: 5, y: 3 }) }),
+    { params: Promise.resolve({ campaignId: world.campaignId }) },
+  );
+  const body = await response.json();
+  assert.equal(response.status, 200, JSON.stringify(body));
+  assert.equal(body.turnEnded, true, JSON.stringify(body));
+  assert.equal(body.view?.undoMove, undefined, "a walk the turn moved on from offered to be taken back");
+  await settleQueue(world.campaignId);
+  assert.equal(current(), kara.id, "the last foot of movement left the turn open");
+});
+
 await kit.endFight();
 model.close();
 world.close();

@@ -1,4 +1,4 @@
-import { generateStoryImage, imageProducerReady } from "@/lib/image-generate";
+import { editStoryImage, generateStoryImage, imageEditsReady, imageProducerReady } from "@/lib/image-generate";
 import { imagesAvailable } from "@/lib/capabilities";
 import {
   getCampaignMessage,
@@ -16,6 +16,8 @@ import { artDirection, scenePrompt, typedStyle } from "@/lib/art-direction";
 import { presetFor } from "@/lib/worlds/preset";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { calmPictureFor, noteAgentPicture, publishScare, scareForRequest, scaresStillOn } from "@/lib/dm/scare";
+import { SWAP_SETTLE_MS, repaintPrompt, scaresOn, swapPrompt } from "@/lib/dm/scare-logic";
 
 // Ephemeral progress refinements for the pending-media placeholders. The
 // durable truth stays derivable (a message with imageRequest and no
@@ -63,6 +65,9 @@ export function fulfillMessageImage(
     return Promise.resolve();
   }
   publishMediaStatus(campaignId, "image", messageId, "queued");
+  // The passage's picture as it is asked for, to tell whether a person hung
+  // one of their own while this one waited and painted.
+  const hungBefore = getCampaignMessage(messageId)?.generatedImage?.id;
   return enqueueMediaJob(`image ${messageId}`, async () => {
     publishMediaStatus(campaignId, "image", messageId, "generating");
     try {
@@ -79,16 +84,76 @@ export function fulfillMessageImage(
       const typed = typedStyle(campaign.settings, "scene");
       // The AI DM writes its prompt in English, a human DM may not.
       const english = await toEnglishForImage(campaign, { prompt, style: typed });
-      const image = await generateStoryImage(settings, {
-        prompt: scenePrompt(typed ? english.style : look.scene, english.prompt),
-        mode: request.mode ?? settings.imageMode,
-        aspect: request.aspect ?? settings.aspect,
-        negative: boundaryNegativeTerms(boundaries),
-      });
+      const style = typed ? english.style : look.scene;
+      const paint = (subject: string) =>
+        generateStoryImage(settings, {
+          prompt: scenePrompt(style, subject),
+          mode: request.mode ?? settings.imageMode,
+          aspect: request.aspect ?? settings.aspect,
+          negative: boundaryNegativeTerms(boundaries),
+        });
+      // A scare that changes: where the backend can change a picture, the
+      // scene's last picture, which the table has already looked at, turns
+      // into this one (scare-logic.ts calmPicture). The edit refused or
+      // broken (a proxy with no edit door, a moderation refusal) leaves the
+      // scare as one still, painted from words.
+      const calm = request.scare && imageEditsReady(settings) ? calmPictureFor(campaignId, messageId) : null;
+      if (calm) {
+        let from: GeneratedImage | undefined = calm;
+        let after: GeneratedImage;
+        try {
+          after = await editStoryImage(settings, {
+            source: calm,
+            // ComfyUI repaints a region from a description of the whole
+            // scene, the picture's own and then the scare; an editing model
+            // is told what to keep.
+            prompt: settings.imageBackend === "comfyui" ? repaintPrompt(calm.prompt, english.prompt) : swapPrompt(english.prompt),
+            mode: request.mode ?? settings.imageMode,
+            aspect: request.aspect ?? settings.aspect,
+            negative: boundaryNegativeTerms(boundaries),
+          });
+        } catch {
+          from = undefined;
+          after = await paint(english.prompt);
+        }
+        const hungMeanwhile = getCampaignMessage(messageId)?.generatedImage?.id !== hungBefore;
+        if (!setMessageGeneratedImage(messageId, after)) {
+          return;
+        }
+        // A table that switched scares off meanwhile, or a person who hung
+        // their own picture over it (which landed as the scare), gets the
+        // picture under its passage and nothing jumps.
+        if (hungMeanwhile || !scaresStillOn(campaignId) || !from) {
+          publishPersisted(campaignId, "image_ready", { messageId, image: after });
+          if (!hungMeanwhile && !from && scaresStillOn(campaignId)) {
+            publishScare(campaignId, messageId, after, request.scare ?? {});
+          }
+          return;
+        }
+        publishScare(campaignId, messageId, after, request.scare ?? {}, from);
+        // The passage's own picture comes once the moment has played, so the
+        // small one does not give the big one away.
+        const landed = after;
+        setTimeout(() => publishPersisted(campaignId, "image_ready", { messageId, image: landed }), SWAP_SETTLE_MS).unref?.();
+        return;
+      }
+      const image = await paint(english.prompt);
+      // One a person hung meanwhile already landed as the scare (the
+      // message image route), so this one must not jump a second time.
+      const hungMeanwhile = getCampaignMessage(messageId)?.generatedImage?.id !== hungBefore;
       if (!setMessageGeneratedImage(messageId, image)) {
         return;
       }
       publishPersisted(campaignId, "image_ready", { messageId, image });
+      // A pop scare lands now, on whoever is here (src/lib/dm/scare.ts),
+      // unless the table switched scares off while it painted.
+      // A connected agent program's sting may have made the picture a scare
+      // while it painted (scare.ts takeStartleSting), so the request is read
+      // as it stands now.
+      const scare = getCampaignMessage(messageId)?.imageRequest?.scare ?? request.scare;
+      if (scare && !hungMeanwhile && scaresStillOn(campaignId)) {
+        publishScare(campaignId, messageId, image, scare);
+      }
     } catch (error) {
       const reason = pictureFailureReason(error);
       publishMediaStatus(campaignId, "image", messageId, "failed", reason);
@@ -150,6 +215,9 @@ export async function fulfillAutoImage(
 export function handleGenerateImage(
   campaign: Campaign,
   rawArguments: string,
+  // A connected agent program's turn, whose startling sting may make this
+  // picture a scare (scare.ts takeStartleSting).
+  agentTurnId?: string,
 ): ToolResult {
   if (!campaign.settings.imageGenerationEnabled) {
     return { error: "Image generation is off for this campaign.", retry: true };
@@ -160,10 +228,22 @@ export function handleGenerateImage(
   } catch (error) {
     return badArguments("Invalid arguments: illustrating needs a prompt.", error, rawArguments);
   }
+  if (args.scare && !scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries)) {
+    return {
+      error:
+        campaign.gameSettings.safety?.boundaries === "family"
+          ? "A family table plays no pop scares. Leave the scare off to draw an ordinary picture."
+          : "Pop scares are off for this campaign. Switch them on beside the picture settings, or leave the scare off.",
+      retry: true,
+    };
+  }
   const message = getLatestDmMessage(campaign.id);
   if (!message) {
     return { error: "Narrate something first; the picture hangs under the passage it draws.", retry: true };
   }
+  // A person's scare is theirs to pace; a connected agent program's is
+  // spaced like the model's own.
+  const scare = scareForRequest(campaign, args, { spaced: Boolean(agentTurnId) });
   const request: ImageRequest = {
     needed: true,
     prompt: args.prompt,
@@ -172,9 +252,13 @@ export function handleGenerateImage(
     aspect: campaign.settings.aspect,
     reason: args.reason,
     characterIds: [],
+    ...(scare ? { scare } : {}),
   };
   if (!setMessageImageRequest(message.id, request)) {
     return { error: "That passage is no longer there.", retry: true };
+  }
+  if (agentTurnId) {
+    noteAgentPicture(campaign.id, agentTurnId, message.id);
   }
   const updated = getCampaignMessage(message.id);
   if (updated) {

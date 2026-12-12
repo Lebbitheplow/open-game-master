@@ -643,6 +643,36 @@ export function castBarred(
   return typeof check.error === "string" ? toolError(check) : null;
 }
 
+// What applyDmMutation would refuse in a call stored to run later, before any
+// sheet is read: an offer under inventoryApprovals is replayed through it on
+// approval, and one made from arguments it refuses could never be accepted.
+// A live table's scroll bought with grant_item was offered with worth 0, and
+// then with srdName "Scroll of Shield", which no list holds (issue 1317). The
+// arguments, then the item a grant or a buy names, as their cases below read
+// it; what the sheet decides is left to approval.
+export function offerArgsRefusal(campaign: Campaign, toolName: string, input: unknown): ToolError | null {
+  const parsed = argsSchema.safeParse(input);
+  if (!parsed.success) {
+    return invalidArguments("Invalid arguments. No offer was made.", parsed.error, input);
+  }
+  const args = parsed.data;
+  const name = (args.item ?? "").trim().slice(0, 80);
+  if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
+    return null;
+  }
+  const listed = srdNameFor(args.srdName, toolName);
+  if ("error" in listed) {
+    return listed;
+  }
+  const priced = toolName === "grant_item" ? worthProblem({ name, ...listed }, args.worth, toolName) : null;
+  if (priced) {
+    return priced;
+  }
+  const tags = sentItemTags({ name, ...listed }, args.tags, args.spell);
+  const scroll = scrollSpellFor(campaign, { name, ...listed, tags }, args.spell, toolName);
+  return "error" in scroll ? scroll : null;
+}
+
 // Applies one mutation tool call. Returns the compact tool result the model
 // narrates from. Never throws: errors come back as {error} results.
 // Whose call it is, for what its damage counts toward (acting-party.ts): a
@@ -1434,12 +1464,21 @@ function dmMutation(
       if ("error" in listed) {
         return { result: listed };
       }
+      // What bought goods no list has are, and a scroll's spell, as
+      // grant_item reads them: the coin and the goods in one step (#1317).
+      const tags = action === "buy" ? sentItemTags({ name: itemName, ...listed }, args.tags, args.spell) : undefined;
+      const scroll = action === "buy" ? scrollSpellFor(campaign, { name: itemName, ...listed, tags }, args.spell, "purchase") : {};
+      if ("error" in scroll) {
+        return { result: scroll };
+      }
       const outcome = computePurchase(sheet, {
         item: itemName,
         price: args.price,
         qty: args.qty ?? 1,
         action,
         srdName: listed.srdName,
+        tags,
+        ...scroll,
       });
       if ("error" in outcome) {
         return { result: outcome };

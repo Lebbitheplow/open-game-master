@@ -552,4 +552,37 @@ test("every file that reads a stored roll's sentence is listed, read by read, wi
   }
 });
 
+// ---- The sentence of a roll not yet on record ----
+// A roll has a sentence before it is stored too: a card that waits on a
+// player (src/lib/db/dm-turns.ts), a roll at the door
+// (src/lib/dm/character-roll.ts) and a roll asked for by name as the
+// resolver made it (src/lib/dm/rolls.ts). The rules that answer such a roll
+// ask the roll-parts readers (rollSkill, rollAbility), handing them the
+// sentence beside the fields; none reads a fact out of the sentence itself.
+// A test of the words can hide from the scan, as above (the sentence put in
+// an object, handed to a function, cut first), and three rules once did
+// exactly that, unseen. So every read is listed, file by file, with what it
+// does with the sentence: a new read fails here until someone says what it
+// is for.
+const FLIGHT = { cardSentences: "/lib/db/dm-turns.ts", doorSentences: "/lib/dm/character-roll.ts", askedSentences: "/lib/dm/rolls.ts" };
+
+for (const [list, declaredIn] of Object.entries(FLIGHT)) {
+  const sites = rollSentenceSites(program, root, declaredIn);
+  test(`every read of a sentence declared in ${declaredIn} is listed with what it does with it, and none tests it for words (${list})`, () => {
+    const tests = [...sites].filter(([key]) => key.endsWith("#tested"));
+    assert.deepEqual(
+      tests.map(([key, count]) => `${key.split("#")[0]} (${count})`),
+      [],
+      "the detail of a roll not yet on record is a sentence for people. What a rule reads of it is a field of its parts: hand the sentence and the parts to the readers in src/lib/roll-parts.ts (rollSkill, rollAbility)",
+    );
+    const reads = Object.fromEntries([...sites].filter(([key]) => key.endsWith("#read")).map(([key, count]) => [key.split("#")[0], count]));
+    const listed = Object.fromEntries(Object.entries(classified[list]).map(([file, [count]]) => [file, count]));
+    assert.deepEqual(reads, listed, `a roll's sentence is read somewhere new before the roll is on record, or no longer where it was (${list} in scripts/text-comparisons.json). A fact a rule needs is a field: read it with src/lib/roll-parts.ts. A sentence that is shown, quoted, stored or handed to those readers is listed with its count and what is done with it.`);
+    assert.ok(Object.keys(reads).length > 0, "no read was found at all; this scan has lost sight of it");
+    for (const [file, [, reason]] of Object.entries(classified[list])) {
+      assert.ok(typeof reason === "string" && reason.trim(), `${file}: a ${list} entry says what is done with the sentence`);
+    }
+  });
+}
+
 console.log(`\n${passed} text comparison tests passed`);

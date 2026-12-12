@@ -211,9 +211,31 @@ function afterDice(sent: unknown, kept: unknown): unknown {
   return typeof sent === "string" && typeof kept === "string" ? (midSentence({ name: sent }, { name: kept }) as { name: string }).name : sent;
 }
 
+// A roll's own two fields that say a creature by id beside its words: who made
+// it (`attacker`, src/lib/db/rolls.ts RollAttacker) and whom its damage
+// landed on (`targetEnemyId`, on a roll and on a waiting card). A creature
+// kept from the table is no id there either, as it is none among the roll's
+// targets: by the id a seat could count the creatures it is not shown, tell
+// one from another, and know an earlier "someone unseen" once the creature
+// steps out. The public fight does the same for who dealt a hit
+// (src/lib/db/encounter-view.ts lastHits).
+function hiddenRoller(record: Record<string, unknown>, ids: ReadonlySet<string>): { kind: unknown; id: string } | null {
+  const by = record.attacker && typeof record.attacker === "object" && !Array.isArray(record.attacker) ? (record.attacker as Record<string, unknown>) : null;
+  return by && typeof by.id === "string" && ids.has(by.id) ? { kind: by.kind, id: by.id } : null;
+}
+const withoutId = (roller: unknown): unknown => Object.fromEntries(Object.entries(roller as Record<string, unknown>).filter(([field]) => field !== "id"));
+const hiddenTarget = (key: string, value: unknown, ids: ReadonlySet<string>) => key === "targetEnemyId" && typeof value === "string" && ids.has(value);
+// The roller a roll's words name, where it is that hidden creature in front
+// of the card: no name and no id, and a word that it is the one in front, so
+// the card says "someone unseen" once (src/lib/roll-words.ts inFront).
+const UNSEEN_IN_FRONT = { kind: "unseen", front: true } as const;
+const isRoller = (target: unknown, roller: { kind: unknown; id: string } | null) => Boolean(roller && target && typeof target === "object" && (target as Record<string, unknown>).id === roller.id && (target as Record<string, unknown>).kind === roller.kind);
+
 // Only whom a roll is against, by id: for a payload no hidden name is in.
 function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, since?: string): T {
   let changed = false;
+  // The hidden creature that made the roll being read, while its fields are.
+  let roller: { kind: unknown; id: string } | null = null;
   const walk = (value: unknown): unknown => {
     if (Array.isArray(value)) {
       return value.map(walk);
@@ -223,17 +245,28 @@ function hideTargets<T>(payload: T, ids: ReadonlySet<string>, reword?: Reword, s
         return value;
       }
       const out: Record<string, unknown> = {};
-      const byId = (target: unknown): unknown => {
+      const outer = roller;
+      // A record that says who made it is a roll of its own: one inside
+      // another's is read by its own roller, hidden or seen.
+      const own = hiddenRoller(value as Record<string, unknown>, ids);
+      roller = "attacker" in value ? own : roller;
+      const byId = (target: unknown, rolls = false): unknown => {
         const id = target && typeof target === "object" ? (target as Record<string, unknown>).id : undefined;
         if (typeof id === "string" && ids.has(id)) {
           changed = true;
-          return { kind: "unseen" };
+          return rolls && isRoller(target, roller) ? UNSEEN_IN_FRONT : { kind: "unseen" };
         }
         return target;
       };
       for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = key === "targets" && Array.isArray(inner) ? inner.map(byId) : isSaid(key, inner) ? saidSeen(key, inner, byId, walk) : walk(inner);
+        if ((own && key === "attacker") || hiddenTarget(key, inner, ids)) {
+          changed = true;
+          out[key] = key === "attacker" ? withoutId(inner) : null;
+          continue;
+        }
+        out[key] = key === "targets" && Array.isArray(inner) ? inner.map((one) => byId(one)) : isSaid(key, inner) ? saidSeen(key, inner, byId, walk) : walk(inner);
       }
+      roller = outer;
       reworded(out, value as Record<string, unknown>, reword);
       return out;
     }
@@ -284,6 +317,8 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
   // hyphen the prose set the name with (text-logic.ts namesPattern).
   const pattern = namesPattern(names, "giu");
   let changed = false;
+  // The hidden creature that made the roll being read, while its fields are.
+  let roller: { kind: unknown; id: string } | null = null;
   // Whom a roll is against (src/lib/roll-parts.ts RollTarget). A creature
   // kept from the table is no name and no id there: the roll's words say
   // "someone unseen" for it, in the reader's language. Its name replaced in
@@ -351,7 +386,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
     const unseen = typeof named.id === "string" ? ids.has(named.id) : whole.has(textKey(named.name));
     if (unseen) {
       changed = true;
-      return { kind: "unseen" };
+      return opens && isRoller(named, roller) ? UNSEEN_IN_FRONT : { kind: "unseen" };
     }
     // Someone of the story a check is about (kind "npc") is named from the
     // story's own roster, which is not among the creatures the table sees in
@@ -384,7 +419,22 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
         return value;
       }
       const out: Record<string, unknown> = {};
+      const outer = roller;
+      // A record that says who made it is a roll of its own: one inside
+      // another's is read by its own roller, hidden or seen.
+      const own = hiddenRoller(record, ids);
+      roller = "attacker" in record ? own : roller;
       for (const [key, inner] of Object.entries(record)) {
+        if (hiddenTarget(key, inner, ids)) {
+          changed = true;
+          out[key] = null;
+          continue;
+        }
+        if (own && key === "attacker") {
+          changed = true;
+          out[key] = withoutId(walk(inner));
+          continue;
+        }
         // What a roll was made with opens its words, but beside a die: there
         // it is a second thing the die's sentence names after other words
         // ("Wild Magic Surge, ..."), so a name replaced at its start is in
@@ -392,6 +442,7 @@ export function hideNames<T>(payload: T, names: readonly string[], options: Hide
         const besideDie = key === "used" && isSaid("die", record.die);
         out[key] = ownId(key, inner) ? inner : key === "targets" && Array.isArray(inner) ? inner.map((one) => target(one)) : isSaid(key, inner) ? saidSeen(key, inner, target, walk, unkeyed) : key === "used" ? unkeyed(besideDie ? midSentence(engineIds(key, inner, walk) ?? walk(inner), inner) : (engineIds(key, inner, walk) ?? walk(inner)), inner) : (engineIds(key, inner, walk) ?? walk(inner));
       }
+      roller = outer;
       // A tracker entry ({ name, hidden }) of a creature kept from the table.
       if (typeof record.name === "string" && "hidden" in record && out.name !== record.name) {
         out.hidden = true;

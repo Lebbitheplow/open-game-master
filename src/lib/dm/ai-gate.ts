@@ -55,7 +55,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
-import { conditionUsed, effectUsed, featureParts, foeTarget, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
+import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
   campaign: Campaign;
@@ -285,13 +285,16 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   const spell = typeof args.spell === "string" ? args.spell : undefined;
   const tags = sentItemTags({ name: itemName, srdName }, Array.isArray(args.tags) ? listedItemTags(args.tags) : undefined, spell) ?? carried?.tags;
   const item = { name: itemName, ...(srdName ? { srdName } : {}), ...(tags ? { tags } : {}) };
-  // purchase takes no tags or spell, and handle_item no spell: what they
-  // cannot say, grant_item does (and modify_gold pays for it).
-  const grants = name === "grant_item" || name === "reveal_item";
-  const viaGrant = name === "purchase" ? "grant_item and paid for with modify_gold" : "grant_item";
+  // handle_item takes no spell: a scroll it cannot say, grant_item does. A
+  // purchase says all of it, so goods no list has are bought in one call:
+  // sent to grant_item and modify_gold, a stall's wares became two offers,
+  // and the coin was taken with no goods (issue 1317).
+  const grants = name !== "handle_item";
   if (!tags && !srdName && !itemRow(item) && !isTableGearName(ctx.campaign.id, itemName)) {
-    const loot = name === "purchase" ? `; loot no list has is granted with ${viaGrant}, tags naming what it is` : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
-    const scroll = grants ? "; a spell scroll names its spell in spell" : `; a spell scroll is granted with ${viaGrant}, its spell in spell`;
+    const loot = name === "purchase"
+      ? ", or, for goods no list has, tags naming what it is (tags [] when none fits) and price, the gold each agreed, in this same purchase"
+      : ", or, for loot no list has, tags naming what it is (tags [] when none fits)";
+    const scroll = grants ? "; a spell scroll names its spell in spell" : "; a spell scroll is granted with grant_item, its spell in spell";
     return {
       result: {
         error: `${name}: send it again with srdName, the SRD or pack item "${itemName}" is by its English name${loot}${scroll}. No item the game knows has that name. Nothing changed yet.`,
@@ -315,7 +318,7 @@ function itemFacts(ctx: GateContext, name: string, args: Record<string, unknown>
   // A workshop scroll that names the spell it holds ("The spell it holds")
   // carries it onto the sheet.
   if (hasItemTag(item, "scroll") && !spell?.trim() && !heldSpell(entry())) {
-    const how = grants ? "send it again with" : `grant it with ${viaGrant}, naming`;
+    const how = grants ? "send it again with" : "grant it with grant_item, naming";
     return {
       result: {
         error: `${name}: ${how} the spell "${itemName}" holds in spell, as the spell lists name it; a scroll the party cannot read yet is granted unidentified. Nothing changed yet.`,
@@ -382,19 +385,20 @@ function number(ctx: GateContext, args: Record<string, unknown>, what: "damage" 
     // Whom it lands on, as a roll's target: a creature kept off the board is
     // "someone unseen" on the roll's own row, as its damage's words have
     // always had it. Healing's wrote the same words with a capital ("Healing
-    // vs Someone unseen"), and reads as damage does now.
+    // vs Someone unseen"), and names it as damage does now.
     const onto: RollTarget = said(args.petName) ? keptTarget("pet", { name: said(args.petName) }) : sheet ? sheetTarget(sheet) : foe ? (hiddenNow(foe.encounterId).has(foe.id) ? unseenTarget() : foeTarget(foe)) : unnamedTarget();
     // The model's own dice for harm with no creature behind it: the roll of
     // the spell it is, else of the words it gave for it, else the GM's own
     // dice. The hit's record is built from the same two arguments
     // (mutations.ts apply_damage). Whoever it lands on is its target.
-    // Healing is no attack and no damage: it names no roller. It is said by
-    // the words the model gave for it, shown as written, or is the engine's
-    // own "Healing" where it gave none.
+    // Healing is no attack and no damage: it names no roller, and lands "on"
+    // whom it heals ("Healing on Aria"; "vs" reads as an attack). It is said
+    // by the words the model gave for it, shown as written, or is the
+    // engine's own "Healing" where it gave none.
     const rolled =
       what === "damage"
         ? sourceDamage(ctx.campaign, ctx.turn, harmSource(said(args.spell), said(args.reason), UNNAMED_HARM), { characterId: sheet ? sheet.id : null, targets: [onto] }, thrownSaid("plain", dice, { type: said(args.type) }))
-        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", featureParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
+        : wordedCard(ctx.campaign, ctx.turn, sheet ? sheet.id : null, "custom", healingOnParts(said(args.reason) ? namedUsed(said(args.reason).slice(0, 60)) : effectUsed("healing"), onto), dice, null);
     // Dice the gate rolls are no roll the model asked for with request_roll:
     // the call let through below applies them, and the same total sent bare
     // afterwards finds nothing to pay for it.

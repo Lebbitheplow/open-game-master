@@ -74,6 +74,7 @@ import { deedUnasked, swayUnasked } from "@/lib/dm/player-word";
 import { companionCheckRefusal } from "@/lib/dm/companion-question";
 import { deedCheck, swaySkill } from "@/lib/dm/player-word-logic";
 import { rollPetCheck } from "@/lib/dm/pet-check-roll";
+import { rollAbility, rollSkill } from "@/lib/roll-parts";
 
 // A roll the model names as a hit die (#932).
 const HIT_DIE = /\bhit[\s-]*di(?:e|ce)\b/i;
@@ -370,6 +371,9 @@ export function handleRequestRoll(
   if ("error" in resolved) {
     return toolError(resolved);
   }
+  // What the rules that answer this roll read of it before it is on record:
+  // its fields where it has them, as a stored roll is read.
+  const flight = { detail: resolved.detail, parts: "parts" in resolved ? (resolved.parts ?? null) : null };
   if ("autoFail" in resolved) {
     // Failed for the dark the roller stands in, with no light named for what
     // they look at: the model may know that place is lit.
@@ -419,6 +423,10 @@ export function handleRequestRoll(
   // The player rolls this kind of roll themselves, on screen or with dice
   // in hand (src/lib/dice/held-rolls.ts).
   const ownDice = sheet ? seatHolds(realDiceUserIds, sheet.userId, args.kind) : false;
+  // A save asked with a DC goes on record with the foe whose turn it is as
+  // it lands (recordRequestedSave, below): a card that waits carries the
+  // ability, so the roll that lands from it is put on record too.
+  const requestedSave = args.kind === "saving_throw" && args.dc !== undefined && args.ability ? { requestedSave: args.ability } : null;
   if (sheet && (foretelling || ownDice)) {
     const pending = createPendingRoll({
       campaignId,
@@ -436,18 +444,21 @@ export function handleRequestRoll(
       dc: args.dc ?? null,
       reason: args.reason?.slice(0, 200) ?? "",
       targetEnemyId: args.kind === "damage" ? args.targetEnemyId ?? null : null,
-      // The mote the spent inspiration die carried, set off as the roll lands.
-      ...(mote ? { carry: { mote } } : {}),
+      // The mote the spent inspiration die carried, set off as the roll lands,
+      // and the tool a check is made with, for the offers that read it once
+      // the player's dice are in (after-roll.ts optionsForPending).
+      ...(mote || args.tool || requestedSave ? { carry: { ...(mote ? { mote } : {}), ...(args.tool ? { tool: args.tool } : {}), ...requestedSave } } : {}),
       asked: aiAsked,
       // The screen holds while the player's dice are on their way.
       visibility: model ? "public" : args.visibility ?? "public",
       ...(ownDice ? {} : { parkedFor: "foretold" as const }),
     });
-    if (foretelling) {
-      const told = [contestLine, ...(resolved.conditionNotes ?? [])].filter(Boolean).join("; ");
-      if (told) {
-        setPendingCombatNote(pending.id, told);
-      }
+    // What the server's throw would have told the model of the contest and
+    // the conditions, for the answer the resumed turn writes: dice entered
+    // at the table are told it too, as a foretold roll is.
+    const told = [contestLine, ...(resolved.conditionNotes ?? [])].filter(Boolean).join("; ");
+    if (told) {
+      setPendingCombatNote(pending.id, told);
     }
     publishPersisted(campaignId, "roll_pending", { pendingRoll: publicPendingRoll(pending) });
     return {
@@ -475,7 +486,7 @@ export function handleRequestRoll(
     if (sheet && typeof args.dc === "number" && canWaitOnRoll(args.kind)) {
       outcome = takeFate(campaignId, purpose, sheet.name, outcome, args.dc)?.outcome ?? outcome;
       // Saving Face, Lucky Footwork, Inspired Ingenuity or Bountiful Luck (lineage-watch.ts).
-      outcome = takeLineage(campaignId, purpose, sheet.name, outcome, { dc: args.dc }, resolved.detail)?.outcome ?? outcome;
+      outcome = takeLineage(campaignId, purpose, sheet.name, outcome, { dc: args.dc }, args.kind === "saving_throw" ? rollAbility(flight) : null)?.outcome ?? outcome;
     }
     // The server threw it: the dice wait on the player when something they
     // hold could change the result, or a wizard beside them could make them
@@ -483,8 +494,8 @@ export function handleRequestRoll(
     const options = canWait && sheet && fresh
       // A luck point spent before the throw (luck: true) was this roll's one.
       ? [
-          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: reactionFreeFor(campaignId, fresh.id), check: { skill: args.kind === "skill_check" ? resolved.detail : null, tool: args.tool } }),
-          ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, detail: resolved.detail }),
+          ...afterRollOptions(fresh, { kind: args.kind, outcome, dc: args.dc ?? null, spent: resolved.spendInspiration?.split("|").includes(LUCK_SPEND) ? ["lucky"] : [], reactionFree: reactionFreeFor(campaignId, fresh.id), check: { skill: args.kind === "skill_check" ? rollSkill(flight) : null, tool: args.tool } }),
+          ...allyChoicesFor(campaignId, fresh, { kind: args.kind, outcome, dc: args.dc ?? null, save: args.kind === "saving_throw" ? rollAbility(flight) : null }),
         ]
       : [];
     if (sheet && options.length) {
@@ -502,7 +513,7 @@ export function handleRequestRoll(
         reason: args.reason?.slice(0, 200) ?? "",
         // The tool a check is made with, for the offers that read it again
         // as the roll changes (after-roll.ts optionsForPending).
-        ...(args.tool ? { carry: { tool: args.tool } } : {}),
+        ...(args.tool || requestedSave ? { carry: { ...(args.tool ? { tool: args.tool } : {}), ...requestedSave } } : {}),
         asked: aiAsked,
         parkedFor: "after_roll",
         thrown: { outcome, options, choosing: false, landing: { status: "fallback", physical: false, source: "digital" }, deadline: afterRollDeadline(campaignId, sheet.userId) },

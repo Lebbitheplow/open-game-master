@@ -115,6 +115,19 @@ await test("a shop here that does not stock the item leaves the trade at list pr
   assert.equal(lastLedger(marla)?.delta?.shop, undefined, "no shop sold it");
 });
 
+await test("a purchase naming a shop that does not stock it is refused, and told the seller who is no shop is a purchase with none named (issue 1317)", async () => {
+  // The live run's call: a peddler's wraps sent at the one shop standing here.
+  const before = purse(marla);
+  const out = await ai.invoke("purchase", { characterId: marla.id, item: "Silverleaf wrap", qty: 2, action: "buy", shop: "Brann's Forge" });
+  assert.equal(out.ok, false);
+  assert.match(out.error, /does not stock "Silverleaf wrap"[\s\S]*bought with purchase, no shop named, and price for goods no list has\. Nothing was bought\./);
+  assert.equal(purse(marla), before);
+  // As the answer says: no shop named, a price and what it is.
+  ok(await ai.invoke("purchase", { characterId: marla.id, item: "Silverleaf wrap", qty: 2, action: "buy", price: 2.5, tags: ["consumable"] }));
+  assert.equal(purse(marla), before - 500);
+  assert.equal(carries(marla, "Silverleaf wrap"), 2);
+});
+
 await test("with no shop where the party stands, a purchase pays the list price; a thing nothing prices asks for one", async () => {
   upsertCurrentLocation({ campaignId: world.campaignId, name: "The Old Road" });
   const before = purse(marla);
@@ -123,7 +136,7 @@ await test("with no shop where the party stands, a purchase pays the list price;
   assert.equal(lastLedger(marla)?.delta?.shop, undefined);
   const unpriced = await world.invoke("purchase", { characterId: marla.id, item: "A carved idol", action: "buy" });
   assert.equal(unpriced.ok, false);
-  assert.match(unpriced.error, /send price/);
+  assert.match(unpriced.error, /send this purchase again with price/);
   ok(await world.invoke("purchase", { characterId: marla.id, item: "A carved idol", action: "buy", price: 2.5 }));
   assert.equal(purse(marla), before - 1500 - 250, "half a gold piece is 0.5");
   upsertCurrentLocation({ campaignId: world.campaignId, name: "Oakhollow" });
@@ -155,7 +168,7 @@ await test("a purchase staged as an offer names the price the engine will charge
   // From the console, where nothing asks for the item's row first.
   const unpriced = await offers.invoke("purchase", { characterId: buyer.id, item: "A carved idol", action: "buy" });
   assert.equal(unpriced.ok, false);
-  assert.match(unpriced.error, /send price/);
+  assert.match(unpriced.error, /send this purchase again with price/);
   assert.equal(listOpenItemProposals(offers.campaignId).length, 1, "no offer staged for a price nobody named");
 });
 

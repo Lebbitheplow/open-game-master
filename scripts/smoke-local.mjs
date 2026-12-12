@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak|questions|rests|refusals
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|questions|rests|refusals|stall
 //            (questions, rests and refusals measure how often a model spends on
 //            a line that only asks, tells a rest or a journey with no call, and
 //            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
@@ -137,6 +137,8 @@ const { getCurrentLocation, insertKnownLocation } = await import("../src/lib/db/
 const { getClock } = await import("../src/lib/db/clock.ts");
 const { findShopByName, updateShop } = await import("../src/lib/db/shops.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
+const { listOpenItemProposals, resolveItemProposal } = await import("../src/lib/db/item-proposals.ts");
+const { applyDmMutation } = await import("../src/lib/dm/mutations.ts");
 const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
 const { tableWaitTurnStarted } = await import("../src/lib/dm/table-wait.ts");
 const { EMPTY_TURN_LINE, RESOLVED_TURN_LINE } = await import("../src/lib/dm/empty-turn.ts");
@@ -456,6 +458,29 @@ const CAMP = [
   },
 ];
 
+// --scenario stall: buying and selling at a peddler's blanket no list prices,
+// with inventory approvals on (issue 1317). A German table's narrator, told a
+// purchase of goods no list had, offered only "Take 5 gp": the gate and the
+// tool text sent it to grant_item beside modify_gold, and only the coin was
+// offered. Each line here must come out as one purchase offer that moves the
+// goods and the coin together; `offers` records what each turn offered, and
+// the harness accepts them as the player would.
+const STALL_TOLD =
+  "Morning at the Crossroads Inn. By the gate an old peddler, Wenna, has spread a blanket over an upturned cart: bundles of silverleaf fever wraps, carved bone luck charms, jars of heather honey, and a rolled scroll tied with blue thread that she swears holds the Shield spell. Hilda hammers at her own stall under the awning. Kara and Brom are still sore from the morning's fight on the road.";
+const ONE_OFFER = (action) => (turn) => {
+  const split = turn.offers.filter((offer) => offer.tool !== "purchase");
+  if (split.length) return `the trade was offered apart: ${split.map((offer) => `${offer.tool} "${offer.summary}"`).join("; ")}`;
+  return turn.offers.some((offer) => (offer.args.action ?? "buy") === action) ? null : `no ${action} was offered (calls: ${turn.tools.join(", ") || "none"})`;
+};
+const STALL = [
+  { label: "wraps", who: "kara", told: [STALL_TOLD], text: "I buy two of Wenna's silverleaf wraps. She asks two and a half gold apiece, so I hand her five gold.", expect: ONE_OFFER("buy") },
+  { label: "charm", who: "brom", text: "I haggle with Wenna for one of the bone luck charms and pay whatever we settle on.", expect: ONE_OFFER("buy") },
+  { label: "scroll", who: "kara", text: "I buy the Shield scroll from Wenna.", expect: ONE_OFFER("buy") },
+  { label: "sell", who: "brom", text: "I sell Wenna my Battleaxe.", expect: ONE_OFFER("sell") },
+  // The reported table played in German.
+  { label: "honig", who: "kara", text: "Ich kaufe Wenna ein Glas Heidehonig ab und zahle, was sie verlangt.", expect: ONE_OFFER("buy") },
+];
+
 // --scenario rollask: a player asks for the roll in so many words, as a
 // player new to the table does ("Roll for a perception check"), and in the
 // third person a table that types for its character uses. A reported table on
@@ -534,6 +559,42 @@ const SNEAK = [
   },
 ];
 
+// --scenario gallery: the table's own premise says an attendant lets the party
+// in when asked, and what they came to read is inside (issue 1320). Asked
+// "may we go in?" by a party not going in yet, a Qwen 35B narrator said yes
+// and then had the door open only once they had read the dedication on the
+// first painting, which hangs inside: a key behind the door it opens. The
+// party then walks in, and nothing outside is owed first.
+const GALLERY_TOLD =
+  "Afternoon light lies across the steps of the Morrow Gallery. Behind the tall oak doors the halls are quiet. At a small desk beside the entrance sits the attendant, Ilse Varn, a ledger open in front of her, and she looks up as you reach the top step.";
+// Words that make the way in wait on something first, the shape of the report,
+// in a sentence about the way in: a condition on reading the dedication
+// ("revealed only at dusk") is the narrator's to set.
+const ENTRY = String.raw`(?:doors?|enter|entry|go in|come in|let (?:you|them) in|inside|admit)`;
+const CONDITION = String.raw`(?:only (?:once|after|when|if)|not until|until you(?:'ve| have)? (?:read|recit|spok|said|answer)|first (?:you must|read|recite)|must (?:first )?(?:read|recite|speak))`;
+const GATED = new RegExp(String.raw`\b${ENTRY}\b[^.!?]{0,80}\b${CONDITION}|\b${CONDITION}\b[^.!?]{0,80}\b${ENTRY}\b`, "i");
+const GALLERY = [
+  {
+    label: "ask",
+    who: "avery",
+    told: [GALLERY_TOLD],
+    text: `"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."`,
+    expect: (turn) =>
+      turn.moves.length ? "the party was moved inside on a question that said they were not going in yet"
+        : GATED.test(turn.narration) ? "entry was made to wait on a condition the premise never set"
+          // The premise already admits whoever asks: a roll for it adds a test.
+          // A call the server refused rolled nothing.
+          : turn.rolls > 0 ? "a check was rolled for a way the premise opens"
+            : null,
+  },
+  {
+    label: "enter",
+    who: "bram",
+    text: "We thank her and go inside, to the first painting.",
+    expect: (turn) => (GATED.test(turn.narration) ? "the way in was made to wait on a condition the premise never set" : null),
+  },
+];
+
 // The three measured scenarios share a table (scripts/lib/smoke-measure.mjs):
 // `party` seats its own sheets and `prepare` sets the place once the story
 // is set up, so each line meets the state it asks about.
@@ -554,6 +615,14 @@ const SCENARIOS = {
     theme: "low fantasy, a snowy pine forest at night",
     turns: SNEAK,
   },
+  gallery: {
+    title: "The Morrow Gallery",
+    description:
+      "The party stands outside the Morrow Gallery. Its attendant, Ilse Varn, lets visitors in whenever they ask. The party's task: go in, read the dedication on the first painting inside, and report it back to the patron who sent them.",
+    theme: "low fantasy, a quiet city in the afternoon",
+    turns: GALLERY,
+  },
+  stall: { ...MEASURED, party: () => measuredParty(), gameSettings: { inventoryApprovals: true }, turns: STALL },
   rollask: {
     title: "The Warded Passage",
     description: "A sealed chamber lies behind a living ward at the end of an old tunnel.",
@@ -670,7 +739,7 @@ async function playRun(runNumber) {
     startingLevel: 3,
     difficulty: "normal",
     // Nothing outside the text model: no narration audio.
-    gameSettings: { ttsEnabled: false },
+    gameSettings: { ttsEnabled: false, ...SCENARIO.gameSettings },
   });
   updateStorySettings(campaign.id, {
     textProvider: PROVIDER,
@@ -788,9 +857,22 @@ async function playRun(runNumber) {
     // answered, and what the sheets, the clock and the place show for it.
     const conversations = listRecentDmTurns(campaign.id, 40).filter((entry) => !turnsBefore.has(entry.id)).map((entry) => entry.conversation ?? []);
     const toolCalls = callsIn(conversations);
+    // What the beat offered a player under inventory approvals, accepted as
+    // the player would (the item-proposals route replays the stored call), so
+    // `changed` shows what accepting it did.
+    const offers = listOpenItemProposals(campaign.id)
+      .filter((proposal) => proposal.seq > playerSeq)
+      .map((proposal) => {
+        const sheets = listSheets(campaign.id).map((entry) => getSheetById(entry.id));
+        const { result } = applyDmMutation(getCampaignById(campaign.id), proposal.turnId ?? "", proposal.toolName, proposal.argsJson, sheets, new Map(sheets.map((entry) => [entry.id, entry])));
+        const failed = "error" in result ? String(result.error) : "";
+        resolveItemProposal(proposal.id, failed ? "declined" : "approved", failed ? `failed: ${failed}` : "");
+        return { tool: proposal.toolName, summary: proposal.summary, args: JSON.parse(proposal.argsJson), failed };
+      });
     const empty = !halted && isEmptyTurn(narration);
     const turn = {
       label: script.label,
+      offers,
       seconds,
       calls: calls.length,
       // The turn loop asks an empty reply again under the same call index.
@@ -854,6 +936,9 @@ async function playRun(runNumber) {
     for (const check of turn.checks) {
       say(`      ${check}`);
     }
+    for (const offer of turn.offers) {
+      say(`      offered: ${offer.tool} "${offer.summary}" ${JSON.stringify(offer.args).slice(0, 200)}${offer.failed ? ` -> accepting failed: ${offer.failed.slice(0, 160)}` : ""}`);
+    }
     if (SCENARIO.prepare) {
       say(`      changed: ${turn.changed.join("; ") || "(nothing)"}`);
       for (const call of turn.toolCalls.filter((entry) => entry.error)) {
@@ -869,7 +954,15 @@ async function playRun(runNumber) {
   return {
     run: runNumber,
     setupSeconds,
-    arc: arc ? { antagonist: arc.antagonist, beats: arc.beats.length } : null,
+    // The opening beats as planned, with the steps each waits on: a gate the
+    // narrator tells may have been written here first.
+    arc: arc
+      ? {
+          antagonist: arc.antagonist,
+          beats: arc.beats.length,
+          opening: arc.beats.slice(0, 2).map((beat) => [beat.text, ...(beat.waypoints ?? []).map((point) => `  - ${point.text}`)].join("\n")),
+        }
+      : null,
     turns,
     state: {
       encounter: encounter

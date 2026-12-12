@@ -309,7 +309,8 @@ author, source and licence in `src/lib/ambience/sources.json`, in
 installed. A cue may have several takes (`battle.mp3`, `battle-2.mp3`); the
 player moves between them so a long fight is not one loop forever, and Next
 in the sound panel skips ahead. A listener who would rather stay on one song,
-as a game does in a zone or a fight, turns on Repeat beside Next.
+as a game does in a zone or a fight, turns on Repeat beside Next; a room with
+several takes has its own Repeat on the Room row.
 
 **The sound pack.** A release may also attach `ambience-pack.zip`, the same
 library (or a newer one) as one file, for an install that wants to update
@@ -381,6 +382,11 @@ which win over everything:
     }
   }
   ```
+
+A pin can take only a piece of its recording: add `"cut": { "from": 0.8, "seconds": 3.5 }`
+(both in seconds) and the file is cut to that piece, faded at both ends and
+credited as an excerpt. The shipped close scream is the scream's own
+recording from where it is already loud.
 
 **Making the pack.** `npm run pack-ambience` zips every public-domain or
 attribution-licensed track on disk with its credits (`--all` takes every

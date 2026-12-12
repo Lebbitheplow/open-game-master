@@ -1,4 +1,5 @@
-// Which files still write a roll's sentence by hand (issue #1064, step 2).
+// Which files write a roll's sentence by hand: none (issue #1064, steps 2
+// and 3).
 //
 // A roll's `detail` was a sentence each site wrote, in English, and a table
 // in another language read it half translated. A family of sites that has
@@ -48,6 +49,42 @@
 //     (thrownOn, attackOn), which are gone and may not come back under
 //     those names.
 //
+// The doors themselves take fields alone since their last callers moved: a
+// character's check, save and own dice, a creature's forced save, and the
+// door a character's d20 is thrown through (rollCharacterCheck,
+// rollCharacterSave, rollOwnDice, rollOwnDiceStored, the `record` of
+// rollEnemySave, rollCharacterD20, rollCharacterDice). The type checker
+// refuses a sentence there, as it does at secretRoll and characterSave. The
+// three that took nothing but a sentence are gone (rollCard, dmRoll,
+// castersDamage) and may not come back under those names. What is read here
+// of the others stays beside the type, which refuses an object written at a
+// door and a builder's fields spread into a new one (WordedParts carries a
+// mark the builders put on; MARKED below says what it does not stop). One
+// of them handing on what it was
+// handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
+// rollOwnDice) is no sentence held in a variable, and is not counted in the
+// file that does it (BY_SAID `passedOn`).
+//
+// The ledger is at zero since step 3 of issue #1064: no file hands a roll's
+// door a sentence written by hand. What is left that looks like one is
+// classed, not counted, each by a list of its own below: the cards that ask
+// a question and are never a roll (QUESTION_CARDS), the reader of rows
+// stored before rolls had fields (OLD_ROW_READERS), and a waiting card's
+// kept sentence going back to a door (SAID_OF_CARD). A file that starts to
+// write a sentence is "not on the ledger" and fails; to list it there is to
+// say in a diff that a roll went back to English words.
+//
+// A sentence a roll already has goes back to a door through one helper
+// (src/lib/roll-words.ts saidOfCard): a waiting card as it is parked, and
+// the roll a landed card becomes, which hand the door the fields the card
+// kept, or its sentence where it kept none that make words (a card dealt by
+// a release older than fields; a card that asks a question). The helper is
+// spread into what the door is handed, so nothing here reads a `detail`
+// there. Who may call it is listed (SAID_OF_CARD), and it is handed a name
+// and nothing written in place: a new caller would be a new way round this
+// guard. What that cannot see: the helper reached through an object
+// (`words["saidOfCard"]`), and what the name it is handed holds.
+//
 // In a moved file the scan is wider, since nothing there has a sentence to
 // write: any `detail` written into any object (so one spread into a door's
 // argument, held in a variable first, or handed to a door by another name
@@ -91,9 +128,7 @@
 // name, and the callers of a helper that takes words from them: such a
 // helper is counted once, where it hands the words on. In any
 // file: a door or a builder (`checkSaid`, `saveSaid`) held under another
-// name. And in a file the ledger still counts: a moved roll put back to a
-// sentence while one of the file's counted sentences moves, which leaves
-// the count as it was. A roll asked for by name is seen where its door is
+// name. A roll asked for by name is seen where its door is
 // handed the resolver's sentence again as a `detail` written into the call
 // (src/lib/dm/invoke-roll.ts spreads what the resolver says,
 // `...resolved.said`, and writes no `detail` to a door, so one written there
@@ -221,8 +256,16 @@ const CHECK_FIELDS = ["checkSaid", "namedCheck"];
 // The dice of a character's own that heal or shield take what one of these
 // builds (src/lib/roll-parts.ts).
 const OWN_DICE_FIELDS = ["healingParts", "tempHpParts", "dicedParts", "dieParts", "ownDieParts"];
+// `passedOn`: the file where the door's own helper hands on what it was
+// handed itself (rollOwnDice to rollOwnDiceStored, rollHealing to
+// rollOwnDice). Only a parameter of the function the call stands in is let
+// through there: the type checker holds a parameter to fields, since these
+// doors take no sentence, and whoever calls the helper is read at its own
+// call. A name the function made itself is counted, there as anywhere.
 const BY_SAID = {
-  rollCharacterSave: { at: 5, fields: ["saveSaid"] },
+  // A character's save takes what saveSaid builds, or the same with its
+  // roller named (namedSave), which a creature's door hands on to it.
+  rollCharacterSave: { at: 5, fields: ["saveSaid", "namedSave"] },
   // A save a feature has its own character roll (src/lib/dm/contest-roll.ts).
   rollFeatureSave: { at: 4, fields: ["saveSaid"] },
   // A potion's save, and the check an item's spell waits on
@@ -236,8 +279,8 @@ const BY_SAID = {
   // A character's own dice for healing or temporary hit points
   // (src/lib/dm/character-roll.ts), and the helper a pool's and a potion's go
   // through (src/lib/dm/resource-tools.ts).
-  rollOwnDice: { at: 2, fields: OWN_DICE_FIELDS },
-  rollOwnDiceStored: { at: 2, fields: OWN_DICE_FIELDS },
+  rollOwnDice: { at: 2, fields: OWN_DICE_FIELDS, passedOn: "lib/dm/resource-tools.ts" },
+  rollOwnDiceStored: { at: 2, fields: OWN_DICE_FIELDS, passedOn: "lib/dm/character-roll.ts" },
   rollHealing: { at: 2, fields: OWN_DICE_FIELDS },
   publishRoll: { at: 2, fields: ["dieSaid"] },
   // The damage of a roll nobody at the table made: a trap's, a fall's, a
@@ -251,6 +294,37 @@ const BY_SAID = {
 // The builders of a sentence, and the module they live in.
 const BUILDERS = new Set(["rollAgainst", "rollOn", "thrownOn", "attackOn"]);
 const BUILDERS_HOME = "lib/roll-labels.ts";
+// The one use of a builder that writes no roll: the reader of a row stored
+// before rolls had fields finds an attack's weapon by the sentence that
+// release wrote ("Longsword vs ", src/lib/roll-parts.ts rollWeaponRow).
+// Stored rows are never rewritten, so it stays; a second use there, or one
+// anywhere else, is counted.
+const OLD_ROW_READERS = { "lib/roll-parts.ts": 1 };
+// The cards that ask a question and are never a roll, by what they are
+// parked for: a watch stop ("Goblin is about to attack Aria.",
+// src/lib/dm/foresight.ts) and the question before an opportunity attack
+// (src/lib/dm/opportunity-ask.ts). They go through a roll card's door
+// because a card is what a seat is shown, and the line they carry is the
+// card's title, not a roll's sentence: the roll route refuses a watch stop,
+// no roll is stored from an answered ask (src/lib/dm/held-call.ts), and
+// each has a test that no roll on record says its line
+// (scripts/test-enforce-portent.mjs, scripts/test-enforce-opportunity-ask.mjs).
+// Listed by file, so a new card of either kind, or a roll parked under one
+// of these names to slip a sentence past this guard, fails here.
+const QUESTION_CARDS = { "lib/dm/foresight.ts": { watch: 1 }, "lib/dm/opportunity-ask.ts": { opportunity: 1 } };
+const questionCards = {};
+const oldRowReaders = {};
+// What an object written at a door's call says it is parked for, where that
+// is written there as words.
+function parkedFor(call) {
+  for (const argument of call.arguments) {
+    const said = ts.isObjectLiteralExpression(argument) ? argument.properties.find((property) => ts.isPropertyAssignment(property) && named(property) === "parkedFor") : null;
+    if (said && ts.isStringLiteral(said.initializer)) {
+      return said.initializer.text;
+    }
+  }
+  return null;
+}
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -389,21 +463,51 @@ function handedElsewhere(node) {
 // Whether a call hands such a door a sentence where it could hand fields.
 // A choice between two ways of saying it in fields is fields: each arm is
 // held to the builder.
-function handsSentence(node) {
+function handsSentence(node, key) {
   const door = ts.isIdentifier(node.expression) && Object.hasOwn(BY_SAID, node.expression.text) ? BY_SAID[node.expression.text] : null;
   const said = door ? node.arguments[door.at] : null;
+  if (said && door.passedOn === key && handedIn(said)) {
+    return false;
+  }
   const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
-  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm));
+  return Boolean(said) && !arms(said).every((arm) => ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && door.fields.includes(arm.expression.text) && builtInFields(arm, key));
 }
+// Whether a name is a parameter of a function the node stands in: what the
+// function was handed, which its own callers are read for, and nothing it
+// wrote itself.
+function handedIn(node) {
+  if (!ts.isIdentifier(node)) {
+    return false;
+  }
+  for (let at = node.parent; at; at = at.parent) {
+    if (ts.isFunctionLike(at) && at.parameters.some((parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === node.text)) {
+      return true;
+    }
+  }
+  return false;
+}
+// Where a creature's forced save hands a character's door the save its own
+// caller said (`record.save`, a field its options type holds to saveSaid's
+// fields): the one file where the builder that names a save's roller may be
+// handed a field of what the function was handed.
+const RECORD_SAVE = "lib/dm/forced-save.ts";
 // The builder that names a check's roller (namedCheck) is handed what
-// another builder made, by its name or as that builder's call: an object
-// written by hand there could say anything.
-function builtInFields(call) {
-  if (call.expression.text !== "namedCheck") {
+// another builder made: that builder's call, or a parameter of the function
+// it stands in, which the function's own callers are read for. An object
+// written by hand there, or a name the function made itself, could say
+// anything.
+// The one that names a save's roller (namedSave) is held the same way, in
+// either arm of a choice, and in a creature's forced save alone it may take
+// `record.save` (RECORD_SAVE).
+function builtInFields(call, key) {
+  const builder = { namedCheck: "checkSaid", namedSave: "saveSaid" }[call.expression.text];
+  if (!builder) {
     return true;
   }
+  const arms = (at) => (ts.isParenthesizedExpression(at) ? arms(at.expression) : ts.isConditionalExpression(at) ? [...arms(at.whenTrue), ...arms(at.whenFalse)] : [at]);
   const inner = call.arguments[0];
-  return Boolean(inner) && (ts.isIdentifier(inner) || (ts.isCallExpression(inner) && ts.isIdentifier(inner.expression) && inner.expression.text === "checkSaid"));
+  const recordSave = (arm) => builder === "saveSaid" && key === RECORD_SAVE && ts.isPropertyAccessExpression(arm) && arm.name.text === "save" && ts.isIdentifier(arm.expression) && arm.expression.text === "record";
+  return Boolean(inner) && arms(inner).every((arm) => handedIn(arm) || recordSave(arm) || (ts.isCallExpression(arm) && ts.isIdentifier(arm.expression) && arm.expression.text === builder));
 }
 // Words written in the code: a literal, a template, or a choice between
 // such (`cold ? "the cold" : "the heat"`), in brackets or not.
@@ -564,7 +668,7 @@ function sentencesIn(file, text, key) {
       if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text in BY_PLACE && node.arguments.length > BY_PLACE[node.expression.text]) {
         count += 1;
       }
-      if (ts.isCallExpression(node) && handsSentence(node)) {
+      if (ts.isCallExpression(node) && handsSentence(node, key)) {
         count += 1;
       }
       ts.forEachChild(node, visit);
@@ -573,16 +677,25 @@ function sentencesIn(file, text, key) {
     if (ts.isCallExpression(node)) {
       const callee = ts.isIdentifier(node.expression) ? node.expression.text : null;
       if (callee && BY_FIELD.has(callee) && node.arguments.some((argument) => ts.isObjectLiteralExpression(argument) && saysWithin(argument, "detail"))) {
-        count += 1;
+        const question = parkedFor(node);
+        if (question === "watch" || question === "opportunity") {
+          questionCards[key] = { ...questionCards[key], [question]: (questionCards[key]?.[question] ?? 0) + 1 };
+        } else {
+          count += 1;
+        }
       }
       if (callee && callee in BY_PLACE && node.arguments.length > BY_PLACE[callee]) {
         count += 1;
       }
-      if (handsSentence(node)) {
+      if (handsSentence(node, key)) {
         count += 1;
       }
       if (callee && BUILDERS.has(callee) && key !== BUILDERS_HOME) {
-        count += 1;
+        if (Object.hasOwn(OLD_ROW_READERS, key)) {
+          oldRowReaders[key] = (oldRowReaders[key] ?? 0) + 1;
+        } else {
+          count += 1;
+        }
       }
     }
     // A forced save's own record, whoever takes it.
@@ -595,12 +708,119 @@ function sentencesIn(file, text, key) {
   return count;
 }
 
+// The calls of saidOfCard, by file: a card parked and a card landed inside a
+// held call, and a card landed outside one.
+const SAID_OF_CARD = { "lib/dm/held-call.ts": 2, "lib/dm/pending-roll-land.ts": 1 };
+function saidOfCardIn(file, text) {
+  if (!text.includes("saidOfCard")) {
+    return 0;
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  let count = 0;
+  const visit = (node) => {
+    // Any use but its declaration and its import: a call, or the name
+    // handed on under another. An import under another name is a use, and
+    // so is a call handed anything but a name (an object written in place
+    // could say anything), which counts twice and so matches no listing.
+    const use = ts.isIdentifier(node) && node.text === "saidOfCard" && !ts.isFunctionDeclaration(node.parent);
+    if (use && (ts.isImportSpecifier(node.parent) ? node.parent.propertyName === node : true)) {
+      count += 1;
+    }
+    if (use && ts.isCallExpression(node.parent) && node.parent.expression === node && !(node.parent.arguments.length === 1 && ts.isIdentifier(node.parent.arguments[0]))) {
+      count += 1;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return count;
+}
+
+// Fields that make a roll's words carry a mark only the builders put on
+// (WordedParts, src/lib/roll-parts.ts `built`), so the type checker refuses
+// an object written where a door takes them, and a builder's fields spread
+// into a new object with others over them. Two things give the mark besides
+// a builder, and each is listed by file:
+//   told  a use of makesWords, which tells fields read back from a stored
+//         row or a waiting card by their version. It is for a reader; a site
+//         that ran its own object through it would hand a door anything.
+//   cast  a type assertion that names WordedParts. The one is `built`.
+// What neither the mark nor this list stops, and the reading of the sites
+// above is there for: a field set on a builder's return afterwards (or
+// through Object.assign), a sentence handed a builder where a name or a
+// base goes, an assertion through `any` or `unknown` that does not name
+// the type, makesWords reached by a string key, and `built` exported, which
+// a diff of roll-parts.ts shows.
+const MARKED = {
+  "lib/db/dm-turns.ts": { told: 1 },
+  "lib/dm/roll-record.ts": { told: 1 },
+  "lib/roll-labels.ts": { told: 3 },
+  "lib/roll-parts.ts": { cast: 1 },
+  "lib/roll-words.ts": { told: 5 },
+};
+function markedIn(file, text) {
+  if (!text.includes("makesWords") && !text.includes("WordedParts")) {
+    return null;
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const counts = {};
+  const visit = (node) => {
+    // Any use of makesWords but its declaration and its import under its own
+    // name: a call, the name handed on, an import under another name.
+    if (ts.isIdentifier(node) && node.text === "makesWords" && !ts.isFunctionDeclaration(node.parent) && (ts.isImportSpecifier(node.parent) ? node.parent.propertyName === node : true)) {
+      counts.told = (counts.told ?? 0) + 1;
+    }
+    if ((ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)) && /\bWordedParts\b/.test(node.type.getText(source))) {
+      counts.cast = (counts.cast ?? 0) + 1;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return Object.keys(counts).length ? counts : null;
+}
+// The mark itself, asked of the type checker: a door takes what a builder
+// returns, and refuses the same fields without the mark and a builder's
+// return spread into a new object. Fails if the mark is taken off the type,
+// or is made a property a spread carries along.
+function markHolds() {
+  const file = path.join(root, "lib", "roll-mark-proof.ts").split(path.sep).join("/");
+  const lines = [
+    `import { featureParts, type RollParts, type WordedParts } from "./roll-parts";`,
+    `declare function door(parts: WordedParts): void;`,
+    `declare const byHand: RollParts & Pick<WordedParts, "worded">;`,
+    `door(featureParts("Rage"));`,
+    `door(byHand);`,
+    `door({ ...featureParts("Rage") });`,
+  ];
+  const config = ts.parseJsonConfigFileContent(ts.readConfigFile(path.join(root, "..", "tsconfig.json"), ts.sys.readFile).config, ts.sys, path.join(root, ".."));
+  const options = { ...config.options, noEmit: true, incremental: false };
+  const host = ts.createCompilerHost(options);
+  const fallback = host.getSourceFile;
+  host.getSourceFile = (name, version) => (name === file ? ts.createSourceFile(name, lines.join("\n"), version, true) : fallback.call(host, name, version));
+  const exists = host.fileExists;
+  host.fileExists = (name) => name === file || exists.call(host, name);
+  const program = ts.createProgram([file], options, host);
+  const source = program.getSourceFile(file);
+  return program.getSemanticDiagnostics(source).map((found) => `line ${source.getLineAndCharacterOfPosition(found.start ?? 0).line + 1}: TS${found.code}`);
+}
+
+const sorted = (counts) => Object.fromEntries(Object.entries(counts).sort(([a], [b]) => (a < b ? -1 : 1)));
 const found = {};
+const again = {};
+const marked = {};
 for (const file of walk(root)) {
   const key = path.relative(root, file).split(path.sep).join("/");
-  const count = sentencesIn(file, fs.readFileSync(file, "utf8"), key);
+  const text = fs.readFileSync(file, "utf8");
+  const count = sentencesIn(file, text, key);
   if (count) {
     found[key] = count;
+  }
+  const uses = saidOfCardIn(file, text);
+  if (uses) {
+    again[key] = uses;
+  }
+  const marks = markedIn(file, text);
+  if (marks) {
+    marked[key] = marks;
   }
 }
 
@@ -610,6 +830,26 @@ if (process.argv.includes("--counts")) {
 }
 
 const problems = [];
+if (JSON.stringify(sorted(questionCards)) !== JSON.stringify(sorted(QUESTION_CARDS))) {
+  problems.push(`the cards that ask a question and are never a roll: the source holds ${JSON.stringify(sorted(questionCards))}, the guard lists ${JSON.stringify(sorted(QUESTION_CARDS))}. A card parked for "watch" or "opportunity" carries a title, not a roll's sentence; a roll says what it is in fields (src/lib/roll-parts.ts), and a new card that asks a question is listed here with a test that no roll comes of it.`);
+}
+if (JSON.stringify(sorted(oldRowReaders)) !== JSON.stringify(sorted(OLD_ROW_READERS))) {
+  problems.push(`the reader of rows stored before rolls had fields: the source calls a sentence builder ${JSON.stringify(sorted(oldRowReaders))} time(s) there, the guard lists ${JSON.stringify(sorted(OLD_ROW_READERS))}. A builder writes no new roll's sentence: a new roll says what it is in fields (src/lib/roll-parts.ts).`);
+}
+for (const file of new Set([...Object.keys(marked), ...Object.keys(MARKED)])) {
+  if (JSON.stringify(sorted(marked[file] ?? {})) !== JSON.stringify(sorted(MARKED[file] ?? {}))) {
+    problems.push(`${file}: gives fields the builders' mark ${JSON.stringify(marked[file] ?? {})}, the guard lists ${JSON.stringify(MARKED[file] ?? {})}. A door takes what a builder returns (src/lib/roll-parts.ts); makesWords (told) is for fields read back from a stored row or a waiting card, and nothing but \`built\` is asserted to be WordedParts (cast). If this is a reader, list it in MARKED and say why in the diff.`);
+  }
+}
+const proof = markHolds();
+if (JSON.stringify(proof) !== JSON.stringify(["line 5: TS2345", "line 6: TS2345"])) {
+  problems.push(`the builders' mark: the type checker should take a builder's fields at a door and refuse the same fields written by hand and a builder's fields spread into a new object (lines 5 and 6: TS2345), and it says ${JSON.stringify(proof)}. WordedParts (src/lib/roll-parts.ts) has lost its mark, or the proof no longer fits its builders.`);
+}
+for (const file of new Set([...Object.keys(again), ...Object.keys(SAID_OF_CARD)])) {
+  if ((again[file] ?? 0) !== (SAID_OF_CARD[file] ?? 0)) {
+    problems.push(`${file}: uses saidOfCard ${again[file] ?? 0} time(s), the guard lists ${SAID_OF_CARD[file] ?? 0}. It hands a door the sentence a waiting card kept, and is for a card as it is parked and as it lands; a new roll says what it is in fields (src/lib/roll-parts.ts).`);
+  }
+}
 const moved = Object.entries(ledger.moved).flatMap(([family, files]) => files.map((file) => [file, family]));
 for (const [file, family] of moved) {
   if (!fs.existsSync(path.join(root, file))) {
@@ -629,7 +869,7 @@ for (const [file, count] of Object.entries(found)) {
   }
   const listed = ledger.sites[file];
   if (listed === undefined) {
-    problems.push(`${file}: hands a roll's door a sentence written by hand (${count}), and is not on the ledger. A new roll says what it is in fields (src/lib/roll-parts.ts); if its family has not moved yet, list the file in scripts/roll-parts-sites.json with its count and raise the total, so the diff says so.`);
+    problems.push(`${file}: hands a roll's door a sentence written by hand (${count}), and is not on the ledger. A new roll says what it is in fields (src/lib/roll-parts.ts): every family has moved, and the ledger stays at zero.`);
   } else if (count > listed) {
     problems.push(`${file}: writes a roll's sentence by hand ${count} time(s), the ledger says ${listed}. The new one hands the door parts, or the diff raises the ledger and says why.`);
   } else if (count < listed) {

@@ -36,10 +36,11 @@ import { isFatePower } from "@/lib/dm/fate-turn-logic";
 import { spendForetold } from "@/lib/dm/foretold";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { getFoe } from "@/lib/dm/sheet-foe";
+import { says, WATCH_LINES, type WatchSay } from "@/lib/dm/watch-line";
 import { inPlay } from "@/lib/dm/roster";
 import { publishPersisted } from "@/lib/events";
 import { moreAbout } from "@/lib/dm/foresight-more";
-import { attackRiderFoes, foeRoll, holdsCondition, savesAbout, unseen, type About, type Seen } from "@/lib/dm/foresight-saves";
+import { attackRiderFoes, foeRoll, holdsCondition, savesAbout, savesSaid, unseen, type About, type Seen } from "@/lib/dm/foresight-saves";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { canTurnFate, inFateReach } from "@/lib/dm/fate-turn";
 import type { OpenedStop } from "@/lib/dm/held-call";
@@ -159,7 +160,7 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     // save to keep it (concentration.ts), inside the call as well.
     const forcesSave = Boolean(victim?.concentratingOn) || (named ? [named] : (enemy.stats.attacks ?? [])).some((attack) => attack.onHit?.save && attack.onHit.dc);
     return {
-      line: `${enemy.displayName} is about to attack${target ? ` ${target}` : ""}.`,
+      ...(target ? says(WATCH_LINES.attackTarget, { who: enemy.displayName, target }) : says(WATCH_LINES.attack, { who: enemy.displayName })),
       rollerId: enemy.id,
       // A hit it lands is answered on the reaction card (hand-react.ts), so
       // a Chronal Shift never stops here: only Portent's number does.
@@ -178,7 +179,7 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     // maneuver) is thrown inside the call: the watcher picks the swing or
     // that save.
     const riders = attackRiderFoes(args, hero).map((foe) => foeRoll(foe, "save"));
-    return { line: `${hero.name} is about to attack.`, rollerId: hero.id, rolls: [{ tag: { roller: "hero", kind: "attack", who: hero.name }, ref: hero.id, name: hero.name }, ...riders], perCreature: riders.length > 0, rollerWaits: rollsCanWait(hero) };
+    return { ...says(WATCH_LINES.attack, { who: hero.name }), rollerId: hero.id, rolls: [{ tag: { roller: "hero", kind: "attack", who: hero.name }, ref: hero.id, name: hero.name }, ...riders], perCreature: riders.length > 0, rollerWaits: rollsCanWait(hero) };
   }
   if (call.name === "cast_at_player") {
     // An enemy or a hazard forces one character's save, which the server rolls.
@@ -186,8 +187,8 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     if (!hero || unseen(hero)) {
       return null;
     }
-    const source = typeof args.source === "string" && args.source.trim() ? ` against ${args.source.trim().slice(0, 80)}` : "";
-    return { line: `${hero.name} is about to make a saving throw${source}.`, rollerId: hero.id, rolls: [{ tag: { roller: "hero", kind: "save", who: hero.name }, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: false };
+    const source = typeof args.source === "string" && args.source.trim() ? args.source.trim().slice(0, 80) : null;
+    return { ...savesSaid([hero.name], source, "heroSaves"), rollerId: hero.id, rolls: [{ tag: { roller: "hero", kind: "save", who: hero.name }, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: false };
   }
   if (call.name === "cast_at_enemy") {
     // A hero's spell at one creature: the caster's attack roll or the
@@ -210,7 +211,10 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     if (!hero || !enemies.length || (auto?.resolution === "auto" && !auto.save)) {
       return null;
     }
-    const spell = typeof args.spell === "string" && args.spell.trim() ? args.spell.trim().slice(0, 60) : "a spell";
+    // A cast that names no spell is rare, and stays the English line.
+    const named = typeof args.spell === "string" && args.spell.trim() ? args.spell.trim().slice(0, 60) : null;
+    const spell = named ?? "a spell";
+    const cast = (targets: string) => (named ? says(WATCH_LINES.cast, { who: hero.name, spell: named, targets }) : { line: `${hero.name} is about to cast ${spell} at ${targets}.` });
     if (enemies.length > 1) {
       // Each creature it reaches saves on its own, as in an area: the
       // watcher picks whose save the number answers.
@@ -218,7 +222,7 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
       if (!rolls.length) {
         return null;
       }
-      return { line: `${hero.name} is about to cast ${spell} at ${enemies.map((enemy) => enemy.displayName).join(", ")}.`, rollerId: hero.id, rolls, perCreature: true, rollerWaits: false };
+      return { ...cast(enemies.map((enemy) => enemy.displayName).join(", ")), rollerId: hero.id, rolls, perCreature: true, rollerWaits: false };
     }
     const [enemy] = enemies;
     const rolls: Seen[] = [
@@ -230,7 +234,7 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     }
     // A spell attack a player throws waits on their card (throwForChoice);
     // the creature's save does not, so the stop still answers that one.
-    return { line: `${hero.name} is about to cast ${spell} at ${enemy.displayName}.`, rollerId: hero.id, rolls, perCreature: false, rollerWaits: false };
+    return { ...cast(enemy.displayName), rollerId: hero.id, rolls, perCreature: false, rollerWaits: false };
   }
   if (call.name === "aoe_damage") {
     // Each creature caught saves on its own: the watcher picks whose save
@@ -243,9 +247,8 @@ function rollAbout(campaign: Campaign, call: HeldCall, sheets: readonly Characte
     if (!rolls.length) {
       return null;
     }
-    const spell = typeof args.spell === "string" && args.spell.trim() ? ` against ${args.spell.trim().slice(0, 60)}` : "";
-    const line = rolls.length === 1 ? `${rolls[0].name} is about to make a saving throw${spell}.` : `${rolls.length} creatures are about to make saving throws${spell}.`;
-    return { line, rollerId: rolls[0].ref, rolls, perCreature: true, rollerWaits: false };
+    const spell = typeof args.spell === "string" && args.spell.trim() ? args.spell.trim().slice(0, 60) : null;
+    return { ...savesSaid(rolls.map((roll) => roll.name), spell, "saves"), rollerId: rolls[0].ref, rolls, perCreature: true, rollerWaits: false };
   }
   if (call.name === "request_roll") {
     return requestRollAbout(args, sheets);
@@ -264,8 +267,11 @@ function requestRollAbout(args: Record<string, unknown>, sheets: readonly Charac
   if (!hero || !tag) {
     return null;
   }
-  return { line: `${hero.name} is about to roll a ${kind.replaceAll("_", " ")}.`, rollerId: hero.id, rolls: [{ tag, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: rollsCanWait(hero) };
+  return { ...says(REQUEST_WORDS[kind] ?? WATCH_LINES.rollAbility, { who: hero.name }), rollerId: hero.id, rolls: [{ tag, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: rollsCanWait(hero) };
 }
+
+// A roll the GM asks for, by its kind (after-roll-logic.ts canWaitOnRoll).
+const REQUEST_WORDS: Record<string, string> = { saving_throw: WATCH_LINES.rollSave, skill_check: WATCH_LINES.rollSkill, ability_check: WATCH_LINES.rollAbility };
 
 // "Within 30 feet" and "a creature you can see", for Chronal Shift: the
 // board's reach and sight (chronal-shift.ts inShiftReach).
@@ -407,7 +413,7 @@ export function parkForWatch(campaign: Campaign, turn: DmTurn, calls: readonly H
     const sheets = listSheets(campaign.id);
     const about = first.name === "request_roll" ? requestRollAbout(argsOf(first.rawArguments), sheets) : null;
     const found = about ? tableWatcherFor(campaign.id, about, sheets, (sheet) => canWatch(campaign.id, sheet, TABLE_WATCH)) : null;
-    return about && found ? Boolean(openStopFor(campaign, turn.id, calls, found, about.line)) : false;
+    return about && found ? Boolean(openStopFor(campaign, turn.id, calls, found, about.line, about.say)) : false;
   }
   const sheets = listSheets(campaign.id);
   const about = rollAbout(campaign, first, sheets, encounter);
@@ -435,7 +441,7 @@ export function openWatchStop(
   if (!found) {
     return null;
   }
-  return { id: openStopFor(campaign, turnId, calls, found, about.line), watcher: found.watcher };
+  return { id: openStopFor(campaign, turnId, calls, found, about.line, about.say), watcher: found.watcher };
 }
 
 // The stop itself: a card for the watcher holding the calls, let go on its own
@@ -446,6 +452,7 @@ function openStopFor(
   calls: readonly HeldCall[],
   found: OpenedStop,
   line: string,
+  say?: WatchSay,
 ): string {
   const about = { line };
   const { watcher, power, choices, hit, asks } = found;
@@ -472,6 +479,7 @@ function openStopFor(
     tag: lead ?? { roller: "enemy", kind: "attack" },
     ...(also.length ? { also } : {}),
     line: about.line,
+    ...(say ? { say } : {}),
     face: null,
     ...(deadline ? { deadline } : {}),
     power,
@@ -490,7 +498,7 @@ function openStopFor(
   return pending.id;
 }
 
-const ROLL_WORDS: Partial<Record<RollTag["kind"], string>> = { attack: "an attack roll", save: "a saving throw", check: "an ability check" };
+const ROLL_WORDS: Partial<Record<RollTag["kind"], string>> = { attack: WATCH_LINES.attackRoll, save: WATCH_LINES.save, check: WATCH_LINES.check };
 
 // The stop before one d20 a held call is about to throw (src/lib/dm/held-call.ts):
 // the watched tools are the ones whose rolls reach a roll site, read from the
@@ -504,7 +512,7 @@ const ROLL_WORDS: Partial<Record<RollTag["kind"], string>> = { attack: "an attac
 export function watchStopForRoll(campaign: Campaign, turn: DmTurn, call: HeldCall, tag: RollTag, open = true): string | null {
   const words = ROLL_WORDS[tag.kind];
   const encounter = words ? getActiveEncounter(campaign.id) : null;
-  if (!encounter) {
+  if (!encounter || !words) {
     return words ? tableStopForRoll(campaign, turn, call, tag, words, open) : null;
   }
   const sheets = listSheets(campaign.id);
@@ -526,12 +534,12 @@ export function watchStopForRoll(campaign: Campaign, turn: DmTurn, call: HeldCal
   // only Portent's number is asked here, and never of the roller themselves.
   const rollerWaits = hero ? rollsCanWait(hero) : tag.kind === "attack";
   const forcerId = forcerOfCall(call, encounter.id);
-  const about: About = { line: `${shown} is about to make ${words}.`, rollerId: creature.id, rolls: [{ tag, ref: creature.id, name: shown }], perCreature: false, rollerWaits, ...(forcerId ? { forcerId } : {}) };
+  const about: About = { ...says(words, { who: shown }), rollerId: creature.id, rolls: [{ tag, ref: creature.id, name: shown }], perCreature: false, rollerWaits, ...(forcerId ? { forcerId } : {}) };
   const found = watcherFor(campaign.id, encounter, about, rollerWaits, sheets);
   if (!found) {
     return null;
   }
-  return open ? openStopFor(campaign, turn.id, [call], found, about.line) : found.watcher.id;
+  return open ? openStopFor(campaign, turn.id, [call], found, about.line, about.say) : found.watcher.id;
 }
 
 // Out of a fight: the stop before a character's check or save, for a sheet
@@ -547,12 +555,12 @@ function tableStopForRoll(campaign: Campaign, turn: DmTurn, call: HeldCall, tag:
   if (!hero) {
     return null;
   }
-  const about: About = { line: `${hero.name} is about to make ${words}.`, rollerId: hero.id, rolls: [{ tag, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: rollsCanWait(hero) };
+  const about: About = { ...says(words, { who: hero.name }), rollerId: hero.id, rolls: [{ tag, ref: hero.id, name: hero.name }], perCreature: false, rollerWaits: rollsCanWait(hero) };
   const found = tableWatcherFor(campaign.id, about, sheets, (sheet) => canWatch(campaign.id, sheet, TABLE_WATCH));
   if (!found) {
     return null;
   }
-  return open ? openStopFor(campaign, turn.id, [call], found, about.line) : found.watcher.id;
+  return open ? openStopFor(campaign, turn.id, [call], found, about.line, about.say) : found.watcher.id;
 }
 
 // Whether anyone at the table is watching this fight at all, or the table

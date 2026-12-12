@@ -648,3 +648,48 @@ html[data-effects="low"] .dictate-dot { animation: none; }
   .party-card-departing { animation: party-card-depart-fade 600ms linear forwards; }
   .party-gone-arrive { animation: none; }
 }
+
+/* The pop scare (src/components/ScareFlash.tsx). One cut to black with the
+   picture already there, one lunge toward the viewer with a shudder as it
+   lands, then a slow push until it fades. Opacity never moves while it
+   plays, and nothing repeats: a flicker is the seizure risk, and it is not
+   what frightens. A device asking for less motion is never shown this at
+   all (the component stands down), so the blocks below are a second lock. */
+.scare-stage { opacity: 1; transition: opacity 450ms var(--ease-drift); }
+.scare-stage-out { opacity: 0; }
+.scare-picture {
+  transform-origin: center;
+  animation: scare-lunge 1900ms var(--ease-settle) both;
+  will-change: transform;
+}
+@keyframes scare-lunge {
+  0% { transform: scale(0.84); }
+  9% { transform: scale(1.14) translate(0, 0); }
+  13% { transform: scale(1.12) translate(-9px, 5px); }
+  17% { transform: scale(1.13) translate(8px, -6px); }
+  21% { transform: scale(1.12) translate(-6px, -3px); }
+  25% { transform: scale(1.12) translate(4px, 3px); }
+  30% { transform: scale(1.12) translate(0, 0); }
+  100% { transform: scale(1.2) translate(0, 0); }
+}
+/* A scare that changes: the calm picture is held still at full size, and the
+   one it turns into starts from that same size, so the cut reads as the
+   picture itself changing. Two cuts in all, the second a beat after the
+   first, and still nothing repeats. */
+.scare-picture-calm { animation: none; }
+.scare-picture-turn { animation-name: scare-turn; }
+@keyframes scare-turn {
+  0% { transform: scale(1); }
+  9% { transform: scale(1.14) translate(0, 0); }
+  13% { transform: scale(1.12) translate(-9px, 5px); }
+  17% { transform: scale(1.13) translate(8px, -6px); }
+  21% { transform: scale(1.12) translate(-6px, -3px); }
+  25% { transform: scale(1.12) translate(4px, 3px); }
+  30% { transform: scale(1.12) translate(0, 0); }
+  100% { transform: scale(1.2) translate(0, 0); }
+}
+[data-effects="low"] .scare-picture { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scare-picture { animation: none !important; }
+  .scare-stage { transition: none !important; }
+}

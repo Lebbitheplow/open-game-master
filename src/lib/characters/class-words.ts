@@ -8,6 +8,7 @@
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { contentName } from "@/lib/content/names";
 import type { Locale } from "@/lib/messages-logic";
+import { translate } from "@/lib/i18n/translate";
 
 export type ClassWordsSource = {
   class: string;
@@ -82,7 +83,14 @@ export function classDisplayNameFor(id: string, locale: Locale = "en"): string {
       return official;
     }
   }
-  return idAsName(id);
+  const plain = idAsName(id);
+  // Chinese also reads the catalog for a class the maps do not name; the
+  // other languages keep the id as a name they showed before.
+  if (locale === "zh") {
+    const official = contentName("classes", plain, locale);
+    return official === plain ? translate(locale, plain) : official;
+  }
+  return plain;
 }
 
 // A species' name: the homebrew name the server derived, else its id as a name.

@@ -1,8 +1,8 @@
-import { Anvil, Church, CircuitBoard, Cog, Eye, Flame, Flower2, Lamp, Leaf, Link, Shield, Snowflake, Sparkles, Waves, Wrench, type LucideIcon, type LucideProps } from "lucide-react";
+import { Anvil, Blinds, Bone, Church, CircuitBoard, Cog, Eye, Flame, Flower2, Ghost, Lamp, Leaf, Link, Shield, Snowflake, Sparkles, Waves, Wrench, Zap, type LucideIcon, type LucideProps } from "lucide-react";
 import type { AppearanceIcon } from "@/lib/appearance-themes";
 
 // One checked map serves both the picker and the lobby emblem.
-const ICONS = { anvil: Anvil, chain: Link, church: Church, circuit: CircuitBoard, cog: Cog, eye: Eye, flame: Flame, flower: Flower2, lamp: Lamp, leaf: Leaf, shield: Shield, snowflake: Snowflake, sparkles: Sparkles, waves: Waves, wrench: Wrench } satisfies Record<AppearanceIcon, LucideIcon>;
+const ICONS = { anvil: Anvil, blinds: Blinds, bone: Bone, chain: Link, church: Church, circuit: CircuitBoard, cog: Cog, eye: Eye, flame: Flame, flower: Flower2, ghost: Ghost, lamp: Lamp, leaf: Leaf, shield: Shield, snowflake: Snowflake, sparkles: Sparkles, waves: Waves, wrench: Wrench, zap: Zap } satisfies Record<AppearanceIcon, LucideIcon>;
 
 export function ThemeIcon({ icon, ...props }: LucideProps & { icon: AppearanceIcon }) {
   const Icon = ICONS[icon];

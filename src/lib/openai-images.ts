@@ -161,10 +161,7 @@ export async function generateOpenAiImage(
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), GENERATE_TIMEOUT_MS);
-  let payload: {
-    data?: Array<{ b64_json?: string; url?: string }>;
-    error?: { message?: string; param?: string; metadata?: { provider_name?: string } };
-  };
+  let payload: ImagesAnswer;
   const post = async (request: Record<string, unknown>) => {
     const response = await fetch(`${baseUrl}/images/generations`, {
       method: "POST",
@@ -178,25 +175,8 @@ export async function generateOpenAiImage(
     const answer = (await response.json().catch(() => ({}))) as typeof payload;
     return { ok: response.ok, status: response.status, answer, request };
   };
-  // Whether a refusal names a body field, in its words or its `param`.
-  const refused = (answer: typeof payload, field: RegExp) => field.test(answer.error?.message ?? "") || field.test(answer.error?.param ?? "");
   try {
-    let result = await post(body);
-    if (!result.ok && "output_format" in body && refused(result.answer, /output_(format|compression)/i)) {
-      // The PNG path, for an endpoint that does not know the WebP fields.
-      const plain = { ...body };
-      delete plain.output_format;
-      delete plain.output_compression;
-      result = await post(plain);
-    }
-    // A model that takes other quality tiers than these (a dall-e model
-    // behind a compatible proxy answers "standard" and "hd") is asked once
-    // more without the field, at its own default.
-    if (!result.ok && "quality" in result.request && refused(result.answer, /\bquality\b/i)) {
-      const plain = { ...result.request };
-      delete plain.quality;
-      result = await post(plain);
-    }
+    let result = await askPlainly(post, body);
     // A refused size names the sizes the model takes: one is picked from
     // that list for this shape, remembered, and asked for once more, without
     // whatever the tries above dropped.
@@ -246,6 +226,47 @@ export async function generateOpenAiImage(
     clearTimeout(timer);
   }
 
+  return keepPicture(payload, options, chosen, startedAt);
+}
+
+type ImagesAnswer = {
+  data?: Array<{ b64_json?: string; url?: string }>;
+  error?: { message?: string; param?: string; metadata?: { provider_name?: string } };
+};
+
+type Asked<R> = { ok: boolean; status: number; answer: ImagesAnswer; request: R };
+
+// Whether a refusal names a body field, in its words or its `param`.
+const refused = (answer: ImagesAnswer, field: RegExp) => field.test(answer.error?.message ?? "") || field.test(answer.error?.param ?? "");
+
+// A request to either endpoint, with the second tries both get.
+async function askPlainly<R extends Record<string, unknown>>(post: (request: R) => Promise<Asked<R>>, body: R): Promise<Asked<R>> {
+  let result = await post(body);
+  if (!result.ok && "output_format" in body && refused(result.answer, /output_(format|compression)/i)) {
+    // The PNG path, for an endpoint that does not know the WebP fields.
+    const plain = { ...body };
+    delete plain.output_format;
+    delete plain.output_compression;
+    result = await post(plain);
+  }
+  // A model that takes other quality tiers than these (a dall-e model
+  // behind a compatible proxy answers "standard" and "hd") is asked once
+  // more without the field, at its own default.
+  if (!result.ok && "quality" in result.request && refused(result.answer, /\bquality\b/i)) {
+    const plain = { ...result.request };
+    delete plain.quality;
+    result = await post(plain);
+  }
+  return result;
+}
+
+// What either endpoint answered, checked and saved where the tables load it.
+async function keepPicture(
+  payload: ImagesAnswer,
+  options: { prompt: string; mode: ImageMode; aspect: AspectPreset; hasReferences?: boolean },
+  chosen: ImageSize,
+  startedAt: number,
+): Promise<GeneratedImage> {
   const entry = payload.data?.[0];
   let bytes: Buffer | null = entry?.b64_json ? Buffer.from(entry.b64_json, "base64") : null;
   if (!bytes && entry?.url) {
@@ -286,6 +307,99 @@ export async function generateOpenAiImage(
       ? ["Character reference images are not used by the OpenAI backend."]
       : undefined,
   };
+}
+
+// Endpoints that answered they have no edit door (a compatible proxy that
+// only generates), kept for the life of the process so a table is asked for
+// a changing picture once, not every time.
+const noEdits = new Set<string>();
+
+// Whether a picture can be changed into another here: the images API's
+// edit endpoint, which OpenAI's own models all have. A proxy without it is
+// found out by its first refusal.
+export function openAiEditsReady(story?: TextBackendKey): boolean {
+  const config = resolveConfig(story);
+  return config.apiKey !== "" && config.model !== "" && !noEdits.has(`${config.baseUrl}::${config.model}`);
+}
+
+// A picture made from another: the source is sent with what should change,
+// and the answer keeps its framing (POST /images/edits). The pop scare's
+// second still is made this way (src/lib/dm/images.ts).
+export async function editOpenAiImage(
+  options: {
+    prompt: string;
+    mode: ImageMode;
+    aspect: AspectPreset;
+    // The picture to change, as its file's bytes.
+    source: Buffer;
+  },
+  story?: TextBackendKey,
+): Promise<GeneratedImage> {
+  const { baseUrl, model, apiKey } = resolveConfig(story);
+  if (!apiKey || !model) {
+    throw new Error("The OpenAI image backend has no key or no model picked.");
+  }
+  const kind = sniffImage(options.source);
+  if (!kind) {
+    throw new Error("OpenAI image editing failed: the picture to change is not a PNG, JPEG or WebP file.");
+  }
+  const startedAt = Date.now();
+  const sizesKey = `${baseUrl}::${model}`;
+  const chosen = sizeFor(options.aspect, sizesKey);
+  if (!chosen) {
+    throw new Error(`OpenAI image editing failed: ${model} offers no ${options.aspect} or square size.`);
+  }
+  const fields: Record<string, string> = {
+    model,
+    prompt: options.prompt,
+    size: chosen.size,
+    n: "1",
+    quality: options.mode === "slow" ? "high" : "medium",
+    output_format: "webp",
+    output_compression: "85",
+  };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), GENERATE_TIMEOUT_MS);
+  const post = async (request: Record<string, string>) => {
+    const form = new FormData();
+    for (const [name, value] of Object.entries(request)) {
+      form.set(name, value);
+    }
+    form.set("image[]", new Blob([new Uint8Array(options.source)], { type: kind.mime }), `source.${kind.ext}`);
+    const response = await fetch(`${baseUrl}/images/edits`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}` },
+      body: form,
+      signal: controller.signal,
+    });
+    const answer = (await response.json().catch(() => ({}))) as ImagesAnswer;
+    return { ok: response.ok, status: response.status, answer, request };
+  };
+  let payload: ImagesAnswer;
+  try {
+    // The same second tries as a new picture gets.
+    const result = await askPlainly(post, fields);
+    payload = result.answer;
+    if (!result.ok) {
+      // No such door here: not asked again until the server restarts.
+      if (result.status === 404 || result.status === 405 || result.status === 501) {
+        noEdits.add(sizesKey);
+      }
+      const detail = payload.error?.message || `the API answered ${result.status}`;
+      throw new Error(`OpenAI image editing failed: ${detail}`);
+    }
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") {
+      throw new Error("OpenAI image editing timed out.");
+    }
+    if (error instanceof Error && error.message.startsWith("OpenAI image")) {
+      throw error;
+    }
+    throw new Error(`Could not reach the OpenAI image API at ${baseUrl}.`);
+  } finally {
+    clearTimeout(timer);
+  }
+  return keepPicture(payload, options, chosen, startedAt);
 }
 
 // Far past any picture these models return (a 1536px PNG is a few MB), and

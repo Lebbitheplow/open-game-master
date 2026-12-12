@@ -177,6 +177,61 @@ await test("Words that do more than hear someone out still sway, and hearing a s
   }
 });
 
+// Issue 1320: a greeting and "we are not going in yet" around a question for
+// leave read as acts, so Persuasion rolled for an attendant the premise says
+// admits whoever asks. Each table language, with the push that still rolls.
+const ASKED_POLITELY = {
+  english: ['"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."', ["Good afternoon. Let us in, we are expected."]],
+  german: ["„Guten Tag. Dürfen wir hinein und uns das erste Bild ansehen? Wir gehen aber noch nicht hinein.“", ["Guten Tag. Lassen Sie uns sofort hinein."]],
+  french: ["« Bonjour, madame. Pouvons-nous entrer voir le premier tableau ? Nous n'entrons pas encore. »", ["Bonjour, madame. Laissez-nous entrer, on nous attend."]],
+  spanish: ["«¡Buenas tardes! ¿Podemos entrar a ver el primer cuadro? Todavía no entramos, solo queremos saber si podemos.»", ["Buenas tardes. Déjenos entrar, nos esperan."]],
+};
+for (const [language, [asked, [pressed]]] of Object.entries(ASKED_POLITELY)) {
+  await test(`A greeting and a "not yet" around a question for leave sway no one at a ${language} table (issue 1320), and a push beside the greeting still rolls.`, async () => {
+    setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: language });
+    try {
+      scene([asked]);
+      const before = rolls();
+      assert.equal(refusal(await persuade("Tamsin")), REFUSAL("Kara"), asked);
+      assert.equal(refusal(await skill("persuasion")), REFUSAL("Kara"), asked);
+      assert.equal(rolls(), before, "a refusal rolled dice");
+      scene([pressed]);
+      world.dice(14);
+      const out = await persuade("Tamsin");
+      world.clearDice();
+      resolved(out);
+    } finally {
+      setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+    }
+  });
+}
+
+// Issue 1320 asked for leave granted "without moving the party": a player
+// who asks and says they are not going yet stays where they stand, so the
+// AI's move_party is refused. A plain question for leave, a deed, and the
+// person at the console still move.
+await test('Asking leave and saying "not yet" keeps the party where it stands: the AI\'s move_party is refused (issue 1320), and a plain ask, a deed or the console still move.', async () => {
+  const HELD = /^Kara's player said they are not going yet, so the party did not move\. Answer where the party stands/;
+  const move = (name, by = ai) => by.invoke("move_party", { name, visionClear: true, layoutDescription: "A long hall hung with paintings." });
+  scene(['"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."']);
+  assert.match(refusal(await move("Gallery Hall")), HELD);
+  scene(["We are not going in yet."]);
+  assert.match(refusal(await move("Gallery Hall")), HELD);
+  setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "german" });
+  try {
+    scene(["„Dürfen wir hinein und uns das erste Bild ansehen? Wir gehen aber noch nicht hinein.“"]);
+    assert.match(refusal(await move("Gallery Hall")), HELD);
+  } finally {
+    setGame(world.campaignId, { ...world.campaign().gameSettings, tableLanguage: "english" });
+  }
+  scene(["Can we head inside?"]);
+  resolved(await move("Gallery Hall"));
+  scene(["We go in, to the first painting."]);
+  resolved(await move("First Painting Alcove"));
+  scene(["We are not going in yet."]);
+  resolved(await move("Gallery Steps", world));
+});
+
 // ---- what stays as it was ----
 
 await test("A player who said nothing is not this: the scene may force a check.", async () => {

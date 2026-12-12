@@ -9,6 +9,7 @@ import { parkReasonFor, readDiceChoices, type ParkReason } from "@/lib/dice/held
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { AfterRollId, WatchPower } from "@/lib/dm/after-roll-table";
 import type { RollTag } from "@/lib/dice-script-logic";
+import type { WatchSay } from "@/lib/dm/watch-line";
 import type { OpportunityAsk, OpportunityChoice } from "@/lib/dm/opportunity-ask-logic";
 import { writeTurnQuality } from "@/lib/db/turn-ledger";
 import { currentTurnId, releaseStandIn, standInFor } from "@/lib/dm/job-control";
@@ -70,7 +71,7 @@ export type DmTurn = {
   // roll spent, as it did when the roll's own row was stamped.
   askedRollIds: string[];
   paidRollIds: string[];
-  imageArgs: { prompt: string; reason?: string } | null;
+  imageArgs: { prompt: string; reason?: string; scare?: boolean; sting?: string } | null;
   locationId: string | null;
   mutationCount: number;
   encounterCount: number;
@@ -573,6 +574,10 @@ export type PendingCarry = {
   // The tool an ability check is made with (request_roll's `tool`), which
   // the roll's kind and detail do not say.
   tool?: string;
+  // The ability of a save request_roll asked with a DC: the roll that lands
+  // from the card goes on record with the foe whose turn it is
+  // (last-save.ts recordRequestedSave), as the server's throw does.
+  requestedSave?: string;
   // An AI GM's own request_roll dealt this card (src/lib/dm/invoke-roll.ts):
   // the roll it lands is marked as asked for (roll-record.ts `asked`), so
   // its total may pay for a number the GM sends. Said as the card is dealt
@@ -821,6 +826,9 @@ export type WatchStop = {
   // spell at a creature is the caster's attack or the creature's save.
   also?: RollTag[];
   line: string;
+  // The line as a template and its names, where it is a common sentence: the
+  // card words it in its reader's language (src/lib/dm/watch-line.ts).
+  say?: WatchSay;
   face: number | null;
   // When it goes ahead on its own. Absent on a reaction's stop while its
   // player is alone at the table (reaction-stop.ts): the game waits for them.
@@ -1043,18 +1051,31 @@ export function publicPendingRoll(pending: PendingRoll): Omit<PendingRoll, "atta
   // in words. Where the parts make those words, the fields that do ride the
   // card, so it reads in the player's language (src/lib/roll-words.ts).
   delete rest.parts;
-  const words = wordParts(pending.parts);
+  const words = wordParts(pending.parts, pending.characterId);
   if (words) {
     rest.parts = words;
+  }
+  // The call a roll stopped and what its run answered (held-call.ts) are the
+  // model's own words to the engine and the engine's to the model: the
+  // arguments name creatures by id, the table's unseen ones among them, in a
+  // string no reader of names or ids looks inside, and the dice the first
+  // run drew ride with them. The engine reads both off the stored card; no
+  // seat's card shows either.
+  if (rest.carry && ("call" in rest.carry || "answer" in rest.carry)) {
+    const carry = { ...rest.carry };
+    delete carry.call;
+    delete carry.answer;
+    rest.carry = Object.keys(carry).length ? carry : null;
   }
   // A stop's held calls are the model's own words, and may name what the table
   // has not seen: the card reads its line and its time.
   // The creatures to pick from are ones the table can see (foresight.ts
   // reads only those), so their names and the shift's words ride too.
   if (pending.watch) {
-    const { line, deadline, power, choices } = pending.watch;
+    const { line, say, deadline, power, choices } = pending.watch;
     rest.watch = {
       line,
+      ...(say ? { say } : {}),
       deadline,
       ...(power ? { power } : {}),
       ...(choices?.length ? { choices: choices.map((choice) => ({ name: choice.name, when: shiftWhen(choice) })) } : {}),

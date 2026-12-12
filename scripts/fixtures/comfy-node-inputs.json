@@ -99,6 +99,14 @@
    ],
    "optional": []
   },
+  "DifferentialDiffusion": {
+   "required": [
+    "model"
+   ],
+   "optional": [
+    "strength"
+   ]
+  },
   "DualCFGGuider": {
    "required": [
     "model",
@@ -214,6 +222,18 @@
    ],
    "optional": []
   },
+  "ImageCompositeMasked": {
+   "required": [
+    "destination",
+    "source",
+    "x",
+    "y",
+    "resize_source"
+   ],
+   "optional": [
+    "mask"
+   ]
+  },
   "KSampler": {
    "required": [
     "model",
@@ -232,6 +252,19 @@
   "KSamplerSelect": {
    "required": [
     "sampler_name"
+   ],
+   "optional": []
+  },
+  "LoadImage": {
+   "required": [
+    "image"
+   ],
+   "optional": []
+  },
+  "LoadImageMask": {
+   "required": [
+    "image",
+    "channel"
    ],
    "optional": []
   },
@@ -338,6 +371,13 @@
    ],
    "optional": []
   },
+  "SetLatentNoiseMask": {
+   "required": [
+    "samples",
+    "mask"
+   ],
+   "optional": []
+  },
   "T5TokenizerOptions": {
    "required": [
     "clip",
@@ -380,6 +420,13 @@
   "VAEDecode": {
    "required": [
     "samples",
+    "vae"
+   ],
+   "optional": []
+  },
+  "VAEEncode": {
+   "required": [
+    "pixels",
     "vae"
    ],
    "optional": []

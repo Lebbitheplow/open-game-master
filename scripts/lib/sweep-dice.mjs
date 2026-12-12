@@ -33,7 +33,7 @@ export function forceDice(faces, { record = false, creatureSites = null } = {}) 
 }
 
 // The roll site, and `via`: the two frames of src/ above it, for a site that
-// is a helper many callers roll through (roll-card.ts rollCard).
+// is a helper many callers roll through (roll-card.ts wordedCard).
 function siteOf(stack) {
   const frames = [];
   for (const line of String(stack).split("\n").slice(1)) {

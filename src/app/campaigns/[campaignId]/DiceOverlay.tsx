@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { rollToDiceBoxNotation } from "@/lib/dice-notation";
-import { diceLookKey, diceLookTheme } from "@/lib/dice/dice-look";
+import { DICE_TRAY_LIGHT, diceLookKey, diceLookTheme } from "@/lib/dice/dice-look";
+import { thickenNumberOutlines } from "@/lib/dice/dice-number-outline";
 import {
   captureListeners,
   DICE_IDLE_MS,
@@ -348,10 +349,11 @@ export function DiceOverlay({
           assetPath: "/dice-box/",
           sounds: false,
           shadows: true,
-          light_intensity: 0.8,
+          light_intensity: DICE_TRAY_LIGHT,
           baseScale: 85,
           ...diceLookTheme(lookRef.current),
         }) as unknown as DiceBoxInstance;
+        thickenNumberOutlines(box);
         themedRef.current = diceLookKey(lookRef.current);
         // The resize listener is added before initialize()'s first await,
         // so the capture only spans that synchronous stretch.

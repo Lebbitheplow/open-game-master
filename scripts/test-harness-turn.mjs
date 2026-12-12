@@ -22,7 +22,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 
 const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 const { createUser, getSessionUser, deleteSessionsForUser } = await import("../src/lib/db/users.ts");
-const { createCampaign, setCampaignStatus, updateStorySettings, allocateSeq, getFloor, setFloor } = await import(
+const { createCampaign, setCampaignStatus, updateStorySettings, updateGameSettings, allocateSeq, getFloor, setFloor } = await import(
   "../src/lib/db/campaigns.ts"
 );
 const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
@@ -327,6 +327,50 @@ await test("a reply that is only a mutation written as text is narrated by the t
   assert.ok(content.includes("Avery keeps her feet"), content);
   assert.ok(!/invoke|parameter/.test(content), `the written call reached the players: ${content}`);
   assert.equal(getSheetById(avery.id).currentHp, before, "the damage written as text landed");
+});
+
+// Issue 1308: at a table that does not play in English, every narrator call
+// carries the language reminder as a message of its own, after the turn's
+// conversation. The bridge found the live program by that array, so each
+// call after the first started another program, and the first held its slot
+// waiting on a tool result: the turn hung, and the next found every slot busy.
+await test("at a Dutch table one program runs the whole turn and is stopped when it ends", async () => {
+  updateGameSettings(campaign.id, { tableLanguage: "dutch" });
+  try {
+    script([[roll, { text: "Avery zet haar schouder tegen de deur en hij geeft mee." }]]);
+    say("Ik duw de deur open.");
+    await startDmTurn(campaign.id);
+    const log = fakeLog();
+    assert.equal(log.filter((entry) => entry.kind === "start" && entry.detail.mcp).length, 1, "a second program was started mid-turn");
+    assert.match(log.find((entry) => entry.kind === "prompt").detail, /TABLE LANGUAGE: The players read Dutch/);
+    assert.ok(getLatestDmMessage(campaign.id).content.includes("Avery zet haar schouder"));
+    assert.ok(log.some((entry) => entry.kind === "close"), "the program was not stopped when the turn ended");
+    assert.equal(activeBridgeSessions(), 0);
+
+    // The next turn finds a free slot.
+    script([[{ text: "De gang is stil." }]]);
+    say("Ik luister.");
+    await startDmTurn(campaign.id);
+    assert.ok(getLatestDmMessage(campaign.id).content.includes("De gang is stil."));
+    assert.equal(activeBridgeSessions(), 0);
+  } finally {
+    updateGameSettings(campaign.id, { tableLanguage: "english" });
+  }
+});
+
+await test("at a Dutch table the tools-closed call goes to the program that ran the turn", async () => {
+  updateGameSettings(campaign.id, { tableLanguage: "dutch" });
+  try {
+    script([[{ text: `<invoke name="mcp__odm__apply_damage">\n<parameter name="characterId">${avery.id}</parameter>\n<parameter name="amount">5</parameter>\n</invoke>` }], [{ text: "De stroming trekt aan het veer, en Avery blijft staan." }]]);
+    say("Ik stap op het veer.");
+    await startDmTurn(campaign.id);
+    const log = fakeLog();
+    assert.equal(log.filter((entry) => entry.kind === "start" && entry.detail.mcp).length, 1, "the tools-closed call started another program");
+    assert.ok(getLatestDmMessage(campaign.id).content.includes("Avery blijft staan"));
+    assert.equal(activeBridgeSessions(), 0);
+  } finally {
+    updateGameSettings(campaign.id, { tableLanguage: "english" });
+  }
 });
 
 await test("a signed-out program halts the turn with a message the table can act on", async () => {

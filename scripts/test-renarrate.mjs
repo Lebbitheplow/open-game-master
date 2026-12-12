@@ -227,7 +227,9 @@ console.log(`renarrate: ${passed} tests passed`);
     assert.ok("message" in rerolled, rerolled.error);
     assert.equal(rerolled.message.content, story);
     assert.equal(rerolled.message.variants.at(-1), story);
-    assert.match(asked(0), /^Ask: aside$/m, "the reader was asked for asides alone");
+    // And for the rests and hours it tells, which a turn that moved no clock
+    // never passed (test-enforce-untold-time.mjs).
+    assert.match(asked(0), /^Ask: aside, rested, elapsed$/m, "the reader was asked for asides and for time no tool passed");
   });
 
   await takes.test("A take that is only the model's plan is refused as an empty take, and no variant is stored.", async () => {

@@ -418,6 +418,12 @@ await test("A stop holds the attack unrolled; a number lands on its d20 and is p
   assert.equal((await answer(stop.id, { value: 3 })).status, 200);
   await settleQueue(fightWorld.campaignId);
   assert.equal(getDmTurn(stop.turnId).status, "done");
+  // The stop asks a question and is never a roll: answered, it has none of
+  // its own, and no roll on record says its line
+  // (scripts/test-roll-sentence-sites.mjs QUESTION_CARDS).
+  assert.ok(stop.detail, "the stop has no line");
+  assert.equal(getPendingRoll(stop.id).rollId, null, "a watch stop was answered with a roll of its own");
+  assert.ok(listRecentRolls(fightWorld.campaignId, 400).every((roll) => !roll.detail.startsWith(stop.detail)), "a watch stop's own line was stored as a roll");
   const all = hitRolls();
   assert.equal(all.length, before + 1);
   assert.equal(all.at(-1).breakdown.natural, 3, "the foretold 3 is the attack's d20");
@@ -568,6 +574,8 @@ await test("A rider whose mount is moved stops for the save to stay in the saddl
   const [stop] = stops();
   assert.ok(stop, "the save stops");
   assert.match(stop.reason, /Kara is about to make a saving throw to stay in the saddle\./);
+  // A rarer ending has no fields: every reader's card keeps the English line (watch-line.ts).
+  assert.equal(publicPendingRoll(stop).watch.say, undefined);
   assert.equal((await answer(stop.id, { value: 17 })).status, 200);
   await settleQueue(fightWorld.campaignId);
   assert.equal(saveRolls().at(-1)?.breakdown.natural, 17);
@@ -746,6 +754,8 @@ await test("Polymorph at a creature of the fight stops before its save.", async 
   const [stop] = stops();
   assert.ok(stop, "the spell stops before the creature's save");
   assert.match(stop.reason, /Kara is about to cast Polymorph at Goblin/);
+  // A common sentence rides in fields too, for a card in another language.
+  assert.deepEqual(publicPendingRoll(stop).watch.say, { text: "{who} is about to cast {spell} at {targets}.", vars: { who: "Kara", spell: "Polymorph", targets: goblin.displayName } });
   await answer(stop.id, { pass: true });
   await settleQueue(fightWorld.campaignId);
   assert.deepEqual(fightWorld.sheet(seer.id).foretold, [17, 3]);

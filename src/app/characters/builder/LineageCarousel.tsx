@@ -7,7 +7,8 @@ import { InfoButton, renderRules, type ContentRef } from "@/components/ui/InfoDi
 import { cn } from "@/lib/cn";
 import { textKey } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
-import { speciesTraitName } from "@/lib/content/names";
+import { contentName, speciesTraitName, trainingLanguageLabel } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { ui } from "@/lib/ui";
 import { lineageFits } from "./lineageFits";
 import { AbilityText } from "./AbilityText";
@@ -69,8 +70,11 @@ function Traits({ slide }: { slide: LineageSlide }) {
         // The trait's name reads in the reader's language where the official
         // maps carry it; the shorthand around it ("adv. vs poison", "60 ft")
         // is the app's own and stays as it was written.
-        const head = speciesTraitName(slide.id, parsed.head, locale);
-        const open = openTrait === index && Boolean(parsed.body);
+        const localized = locale === "zh" ? speciesTraitName(slide.id, line, locale) : line;
+        const split = parsed.body && localized !== line ? /^(.+?)[（(](.+)[）)]$/.exec(localized) : null;
+        const head = split?.[1].trim() ?? (localized !== line ? localized : speciesTraitName(slide.id, parsed.head, locale));
+        const body = split?.[2].trim() ?? (localized !== line && parsed.body ? localized : parsed.body);
+        const open = openTrait === index && Boolean(body);
         const bodyId = `${baseId}-trait-${index}`;
         const headEl = (
           <span className="flex w-full items-center gap-2.5 px-3 py-2">
@@ -81,7 +85,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
               {index + 1}
             </span>
             <span className="min-w-0 flex-1 font-display text-base font-semibold text-amber-200">{head}</span>
-            {parsed.body ? <ChevronDown className="creator-chevron size-3.5 shrink-0 text-stone-500" aria-hidden="true" /> : null}
+            {body ? <ChevronDown className="creator-chevron size-3.5 shrink-0 text-stone-500" aria-hidden="true" /> : null}
           </span>
         );
         // A trait with text has a toggle holding its name only, and its body
@@ -93,7 +97,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
             data-open={open || undefined}
             style={{ "--i": Math.min(index, 8) } as CSSProperties}
           >
-            {parsed.body ? (
+            {body ? (
               <button
                 type="button"
                 onClick={() => setOpenTrait(open ? null : index)}
@@ -108,7 +112,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
             )}
             {open ? (
               <div id={bodyId} className="creator-trait-body pb-2.5 pl-[42px] pr-3 font-serif text-base leading-normal text-stone-300">
-                {parsed.body}
+                {body}
               </div>
             ) : null}
           </div>
@@ -122,6 +126,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
 // its tongues, what it leaves to choose and its traits. The carousel shows it
 // for the lineage being browsed; the build math panel for the one chosen.
 export function LineageDetails({ slide }: { slide: LineageSlide }) {
+  const locale = useLocale();
   const srd = srdRaceFor(slide.id);
   const t = useT();
   const choices = lineageChoices(slide, t);
@@ -172,7 +177,9 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
             <span className="font-display font-semibold uppercase tracking-[0.12em] text-amber-400/90">{t("Good fits ")}</span>
             {fits.kind === "any"
               ? t("Any class: its bonuses are yours to place.")
-              : `${fits.names.join(", ")}.`}
+              : builderSpeaks(locale)
+                ? `${fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ")}.`
+                : `${fits.names.join(", ")}.`}
           </p>
         ) : null}
         {slide.packBlurb ? (
@@ -180,7 +187,7 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
         ) : null}
         <div className="rounded-[10px] border border-stone-700/60 bg-stone-950/60 px-3 py-2.5">
           <span className={sectionLabel}>{t("Tongues")}</span>
-          <span className="font-serif text-base leading-normal text-stone-300">{slide.languages.join(", ")}</span>
+          <span className="font-serif text-base leading-normal text-stone-300">{slide.languages.map((language) => trainingLanguageLabel(language, locale)).join(locale === "zh" ? "、" : ", ")}</span>
         </div>
         {choices.length ? (
           <div className="rounded-[10px] border border-amber-500/30 bg-amber-950/20 px-3 py-2.5">

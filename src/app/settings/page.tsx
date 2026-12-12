@@ -1,4 +1,5 @@
 "use client";
+import type { Locale } from "../../lib/i18n/translate.ts";
 
 import { Check, Link2, Loader2, Trash2, Undo2 } from "lucide-react";
 import Link from "next/link";
@@ -22,6 +23,7 @@ import { ChangePasswordForm } from "@/app/ChangePasswordForm";
 import { currentPathname, currentQuery, replaceAddress } from "@/lib/navigation";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
 import { MeLoadProblem } from "@/components/MeLoadProblem";
+import { StarOnGitHub } from "@/components/StarOnGitHub";
 import { useMe } from "@/lib/use-me";
 
 // window.odmShell is set once before any page script runs and never changes.
@@ -64,7 +66,7 @@ type Me = {
 };
 
 function dueDate(iso: string, locale: string): string {
-  return new Date(iso).toLocaleDateString(localeTag(locale as "en" | "fr" | "es" | "de"), {
+  return new Date(iso).toLocaleDateString(localeTag(locale as Locale), {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -462,14 +464,7 @@ export default function SettingsPage() {
           <Link href="/licenses" className={ui.btnSmall}>
             {t("Licenses and attribution", { context: "settings.about.licenses" })}
           </Link>
-          <a
-            href="https://github.com/Lebbitheplow/open-game-master"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={ui.btnSmall}
-          >
-            GitHub
-          </a>
+          <StarOnGitHub className={ui.btnSmall} />
         </div>
       </PageSection>
 

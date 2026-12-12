@@ -694,6 +694,20 @@ try {
     assert.match(sent("opening")[0].user, /^Act 1 \(the act to write\): "The Quiet Parish"/m, "and act 1 is written from it");
     assert.deepEqual(clean.arc().beats.map((beat) => beat.text), opening.beats.map((beat) => beat.text));
     assert.equal(clean.arc().saga.sketches.length, 4);
+    // Issue 1318: before the first scene the premise's own start and job are
+    // the plan's first quest, which is what the party's quest log shows.
+    for (const kind of ["plan", "opening"]) {
+      assert.match(sent(kind)[0].user, /The adventure has not begun yet\. When the premise says where the party starts or names a job they are given there, the story opens exactly there on exactly that job: the FIRST of the subArcs is that job/, `the ${kind} call is told the premise's job comes first`);
+    }
+    const { listQuests } = await import("../src/lib/db/quests.ts");
+    assert.deepEqual(listQuests(clean.id).map((quest) => [quest.title, quest.visibility, quest.status]), [["The Missing Sexton", "party", "active"]], "the first sub-arc is on the party's log");
+    // Once the story has been told a while (the arc failed at the start and is
+    // planned at a chapter close), the job may be done: the rule is not said.
+    const under = table("Planned late", null);
+    play(under.id, under.sheetId, 4);
+    requests.length = 0;
+    await generateStoryArc(under.id);
+    assert.doesNotMatch(sent("plan")[0].user, /The adventure has not begun yet/, "a plan written mid-story is not told to open on the premise's job");
 
     const waiting = boss("Vicar Osseth", "Waiting at the end of the errand");
     const errand = { ...plan, actPlan: actPlan.map((act, index) => (index < 3 ? { ...act, boss: waiting } : act)) };

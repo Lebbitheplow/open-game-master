@@ -52,6 +52,7 @@ export function BuildMathPanel({
   gender: BuilderState["gender"];
 }) {
   const t = useT();
+  const locale = useLocale();
   const headingId = useId();
   const bodyId = useId();
   const [open, setOpen] = useState(false);
@@ -184,6 +185,7 @@ export function BuildMathPanel({
               racialBonus: derived.racialBonus,
               proficientSkills: derived.proficientSkills,
               t,
+              locale,
             })}
             klass={klass}
             race={race}

@@ -91,7 +91,7 @@ export function DmActionForm({
   // The table's variant rules, for a field that only one of them lets matter
   // (the meal and the water, only under supplies). Every caller passes them:
   // the assist rail's suggestions showed a meal at a table without the rule.
-  variantRules: { supplies?: boolean };
+  variantRules: { supplies?: boolean; popScares?: boolean };
   onRan?: () => void;
   // The painted glyph the console gave this action's plate, so the open form
   // wears the same face the row did.

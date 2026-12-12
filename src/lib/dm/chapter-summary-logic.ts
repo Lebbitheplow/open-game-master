@@ -13,6 +13,20 @@
 // Pure, so scripts/test-chapter-memory.mjs can drive it.
 
 import { clipLine, estimateTokens } from "./context-budget.ts";
+import { SAID_IS_NOT_SHOWN } from "./fact-logic.ts";
+
+// The closing call and the call that condenses an earlier span of a long
+// chapter. Both carry SAID_IS_NOT_SHOWN (fact-logic.ts, issue 1314): a span
+// that turned a character's guess into an event handed the closing call the
+// guess as something that happened.
+export const CHAPTER_SYSTEM =
+  'You are closing a chapter of an ongoing D&D 5e campaign. Return STRICT JSON only, no code fences, shaped: {"title": string, "summary": string, "highlights": string[], "facts": [{"category": "location"|"npc"|"promise"|"world"|"party"|"lore", "subject": string, "fact": string}]}. title: evocative, at most 60 characters, no surrounding quotes. summary: past tense, at most 250 words, preserving plot threads, NPCs, promises, loot, and decisions. highlights: 3 to 6 one-sentence standout moments. facts: up to 8 durable world-state facts this chapter showed (who is where, who holds what, alliances, deaths, promises, debts); subject names who or what each fact is about; fact is one past-tense sentence under 300 characters; empty array if nothing durable changed. ' +
+  SAID_IS_NOT_SHOWN;
+
+export const SPAN_SYSTEM =
+  "You condense one part of a chapter of an ongoing D&D 5e campaign into a short past-tense account of at most 180 words. Keep every named person and place, promises and debts, loot, injuries and deaths, and the decisions the party made. " +
+  SAID_IS_NOT_SHOWN +
+  " Output only the account.";
 
 // The most raw play the closing call reads at once, whatever the window: the
 // same 24,000 characters the summarizer always read at the chapter's end.

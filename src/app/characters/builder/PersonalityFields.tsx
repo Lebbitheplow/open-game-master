@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 import { cn } from "@/lib/cn";
 import {
   PERSONA_HINTS,
@@ -36,6 +36,7 @@ export function PersonalityFields({
   backgroundName?: string;
 }) {
   const t = useT();
+  const locale = useLocale();
   const baseId = useId();
   // Lines the player chose to write, kept open while still blank.
   const [writing, setWriting] = useState<Partial<Record<PersonaKey, boolean>>>({});
@@ -51,7 +52,9 @@ export function PersonalityFields({
         const groups: PickerGroup[] = [
           {
             label: suggestions.fromBackground && backgroundName ? t("Suggested for {background}", { background: backgroundName }) : t("Suggestions"),
-            options: list.map((line) => ({ id: line, name: line })),
+            // The suggestions read in Chinese; the other languages show the
+            // English lines they did (the id stays the line the sheet keeps).
+            options: list.map((line) => ({ id: line, name: locale === "zh" ? t(line, { context: "builder.persona.suggestion" }) : line })),
           },
           {
             label: null,
@@ -89,7 +92,7 @@ export function PersonalityFields({
                 maxLength={PERSONA_ENTRY_MAX}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the focus moves in only when the player just picked writing their own and the box is still empty
                 autoFocus={writing[key] && current === ""}
-                placeholder={list[0] ?? ""}
+                placeholder={list[0] && locale === "zh" ? t(list[0], { context: "builder.persona.suggestion" }) : (list[0] ?? "")}
                 aria-label={t("{field}, in your own words", { field: t(PERSONA_LABELS[key]) })}
                 className={cn(ui.input, "reveal mt-2 min-h-10 w-full")}
               />
@@ -105,6 +108,7 @@ export function PersonalityFields({
 // given.
 export function PersonaLines({ persona }: { persona?: Partial<Persona> | null }) {
   const t = useT();
+  const locale = useLocale();
   const given = PERSONA_KEYS.filter((key) => (persona?.[key] ?? "").trim());
   if (!given.length) {
     return null;
@@ -114,7 +118,8 @@ export function PersonaLines({ persona }: { persona?: Partial<Persona> | null })
       {given.map((key) => (
         <div key={key}>
           <dt className="text-xs uppercase tracking-wide text-stone-500">{t(PERSONA_LABELS[key])}</dt>
-          <dd className="font-serif leading-relaxed text-stone-300">{persona?.[key]}</dd>
+          {/* A picked suggestion reads in Chinese; a line the player wrote, and every line in the other languages, shows as stored. */}
+          <dd className="font-serif leading-relaxed text-stone-300">{locale === "zh" ? t(persona?.[key] ?? "", { context: "builder.persona.suggestion" }) : persona?.[key]}</dd>
         </div>
       ))}
     </dl>

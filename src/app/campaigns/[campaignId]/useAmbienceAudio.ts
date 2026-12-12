@@ -49,6 +49,7 @@ const readVolume = () => readLevel("ambienceVolume", 0.6);
 const readBedLevel = () => readLevel("ambienceBedLevel", 1);
 const readMusicLevel = () => readLevel("ambienceMusicLevel", 1);
 const readMusicRepeat = () => readFlag("ambienceMusicRepeat");
+const readBedRepeat = () => readFlag("ambienceBedRepeat");
 
 // A take's loop points, in seconds, come only from a server that read them
 // from the file's tags (src/lib/ambience/loop-points-logic.ts).
@@ -65,6 +66,7 @@ export type AmbienceAudio = {
   // The music stays on its song until the scene changes it or Next is
   // pressed, rather than moving on to the cue's next take.
   musicRepeat: boolean;
+  bedRepeat: boolean;
   unlocked: boolean;
   // A scene this install can play is set, and the browser has not had the
   // gesture it needs to start it. The player waits in silence until then,
@@ -91,6 +93,7 @@ export type AmbienceAudio = {
   setBedLevel: (level: number) => void;
   setMusicLevel: (level: number) => void;
   setMusicRepeat: (repeat: boolean) => void;
+  setBedRepeat: (repeat: boolean) => void;
   unlock: () => void;
   // The next take of a layer, now.
   skip: (layer: AmbienceLayerName) => void;
@@ -108,12 +111,15 @@ export function useAmbienceAudio(
   ambience: AmbienceState,
   sting: { cue: string; at: number } | null,
   enabled: boolean,
+  // A sting about to sound at a set moment, "" for none (a pop scare's).
+  soon = "",
 ): AmbienceAudio {
   const muted = useSyncExternalStore(subscribePrefs, readMuted, () => true);
   const volume = useSyncExternalStore(subscribePrefs, readVolume, () => 0.6);
   const bedLevel = useSyncExternalStore(subscribePrefs, readBedLevel, () => 1);
   const musicLevel = useSyncExternalStore(subscribePrefs, readMusicLevel, () => 1);
   const musicRepeat = useSyncExternalStore(subscribePrefs, readMusicRepeat, () => false);
+  const bedRepeat = useSyncExternalStore(subscribePrefs, readBedRepeat, () => false);
   const [unlocked, setUnlocked] = useState(false);
   const [tracks, setTracks] = useState<AmbienceTracks | null>(null);
   const [counts, setCounts] = useState<AmbienceCounts | null>(null);
@@ -201,6 +207,10 @@ export function useAmbienceAudio(
   }, [musicRepeat]);
 
   useEffect(() => {
+    playerRef.current?.setRepeat("bed", bedRepeat);
+  }, [bedRepeat]);
+
+  useEffect(() => {
     playerRef.current?.setUnlocked(unlocked && enabled);
   }, [unlocked, enabled]);
 
@@ -209,6 +219,7 @@ export function useAmbienceAudio(
   const setBedLevel = useCallback((next: number) => writeAudioPref("ambienceBedLevel", Math.max(0, Math.min(1, next))), []);
   const setMusicLevel = useCallback((next: number) => writeAudioPref("ambienceMusicLevel", Math.max(0, Math.min(1, next))), []);
   const setMusicRepeat = useCallback((next: boolean) => writeAudioPref("ambienceMusicRepeat", next), []);
+  const setBedRepeat = useCallback((next: boolean) => writeAudioPref("ambienceBedRepeat", next), []);
   const unlock = useCallback(() => {
     setUnlocked(true);
     // Retry during the gesture itself, even when an earlier gesture already
@@ -246,6 +257,13 @@ export function useAmbienceAudio(
     }
   }, [sting, enabled]);
 
+  // Fetched ahead, once the list of files is in, so it starts on its moment.
+  useEffect(() => {
+    if (soon && enabled && tracks) {
+      playerRef.current?.prime(soon);
+    }
+  }, [soon, enabled, tracks]);
+
   const installed = Boolean(tracks && Object.keys(tracks).length);
   const waiting =
     enabled &&
@@ -261,6 +279,7 @@ export function useAmbienceAudio(
       bedLevel,
       musicLevel,
       musicRepeat,
+      bedRepeat,
       unlocked,
       waiting,
       installed,
@@ -274,10 +293,11 @@ export function useAmbienceAudio(
       setBedLevel,
       setMusicLevel,
       setMusicRepeat,
+      setBedRepeat,
       unlock,
       skip,
       setDucked,
     }),
-    [muted, volume, bedLevel, musicLevel, musicRepeat, unlocked, waiting, installed, tracks, counts, refresh, ambience, playing, setMuted, setVolume, setBedLevel, setMusicLevel, setMusicRepeat, unlock, skip, setDucked],
+    [muted, volume, bedLevel, musicLevel, musicRepeat, bedRepeat, unlocked, waiting, installed, tracks, counts, refresh, ambience, playing, setMuted, setVolume, setBedLevel, setMusicLevel, setMusicRepeat, setBedRepeat, unlock, skip, setDucked],
   );
 }

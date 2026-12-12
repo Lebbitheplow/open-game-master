@@ -30,6 +30,9 @@ export type TrackCredit = {
   // script resolved, a take generated here, or a file supplied by hand.
   origin?: "fetched" | "generated" | "local" | "pack";
   url?: string;
+  // The piece of the recording at `url` this file is, in seconds, when it
+  // is not the whole of it (scripts/lib/ambience-gate.mjs).
+  cut?: { from: number; seconds: number };
 };
 
 export type InstalledTrack = {
@@ -147,6 +150,7 @@ export function readLock(): AmbienceLock {
       license: text(entry.license),
       origin: entry.origin ?? "fetched",
       ...(text(entry.url) ? { url: text(entry.url) } : {}),
+      ...(entry.cut ? { cut: entry.cut } : {}),
     };
   }
   return lock;

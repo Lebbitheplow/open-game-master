@@ -16,16 +16,16 @@ export function useTurnHeld(encounter: PublicEncounter | null | undefined): Turn
   return offered ? (encounter?.turnHeld ?? null) : null;
 }
 
-// The sentence's own keying is the Hand/board's batch; this file owns only
-// the fallback word for a hold with no watcher named, which the note reads
-// in the reader's language when the renderer passes its translator.
+// The note reads in the reader's language when the renderer passes its
+// translator (the watch stop's line beside it does too, watch-line.ts); the
+// plain form, with no translator, is the English the suites match.
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
 
 // The line each End Turn control shows, the same words everywhere.
 export function turnHeldLine(held: TurnHeld, mine: boolean, t: T = enT): string {
   const who = held.watcher || t("a watching player");
-  return mine ? `Your turn is ending: it passes once ${who} has answered the roll it brings.` : `The turn is ending: it passes once ${who} has answered the roll it brings.`;
+  return mine ? t("Your turn is ending: it passes once {who} has answered the roll it brings.", { who }) : t("The turn is ending: it passes once {who} has answered the roll it brings.", { who });
 }
 
 // Said politely to a screen reader, and faded in as the banner's other lines.

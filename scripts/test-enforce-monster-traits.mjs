@@ -355,6 +355,41 @@ await test("Land's Stride: nonmagical difficult terrain costs a druid or ranger 
   assert.equal(strider.status, 200, "Land's Stride paid double for the rubble");
 });
 
+await test("Land's Stride: advantage on a save against plants that magic made to hold a creature, read from what the save is against and not from its words", async () => {
+  await stage();
+  const { rollCharacterSave } = await import("../src/lib/dm/forced-save.ts");
+  const { saveSaid } = await import("../src/lib/roll-parts.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const d20s = (said) => {
+    world.clearDice();
+    world.diceLog();
+    world.dice(9, 9);
+    rollCharacterSave(getCampaignById(world.campaignId), null, world.sheet(tank.id), "str", 5, said);
+    const thrown = world.diceLog().filter((die) => die.sides === 20).length;
+    world.clearDice();
+    return thrown;
+  };
+  assert.equal(d20s(saveSaid("against", "Entangle")), 1, "a save against Entangle was rolled twice without Land's Stride");
+  world.patch(tank.id, { features: [{ name: "Land's Stride", source: "class" }] });
+  const seen = [d20s(saveSaid("against", "Entangle")), d20s(saveSaid("against", "Wall of Thorns")), d20s(saveSaid("against", "Fireball")), d20s(saveSaid("plain"))];
+  // A save to keep concentration while the thorns cut is not made against
+  // the plants: the area is where it is made (zone-triggers.ts).
+  world.clearDice();
+  world.diceLog();
+  world.dice(9, 9);
+  rollCharacterSave(getCampaignById(world.campaignId), null, world.sheet(tank.id), "con", 5, saveSaid("keep_in", "Wall of Thorns"), undefined, null, null, false, { purpose: "concentration" });
+  const kept = world.diceLog().filter((die) => die.sides === 20).length;
+  world.clearDice();
+  assert.equal(kept, 1, "a save to keep concentration in Wall of Thorns had Land's Stride's advantage");
+  // A character whose own name is a plant spell's: named in the save's
+  // words, which the rule does not read.
+  const name = world.sheet(tank.id).name;
+  world.patch(tank.id, { name: "Entangle" });
+  const named = d20s(saveSaid("against", "Fireball", { named: true }));
+  world.patch(tank.id, { name, features: [] });
+  assert.deepEqual([seen, named], [[2, 2, 1, 1], 1], "Entangle, Wall of Thorns, Fireball, a save against nothing; then a character called Entangle saving against Fireball");
+});
+
 // ---- what a character's features and spells do to a creature's attack ----
 
 await test("Chill Touch: an undead the caster struck attacks the caster at disadvantage, anyone else on a straight roll", async () => {

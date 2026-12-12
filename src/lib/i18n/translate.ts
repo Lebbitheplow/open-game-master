@@ -1,11 +1,21 @@
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
-// de.json).
-const LOCALES = ["en", "fr", "es", "de"] as const;
+// de.json, zh.json).
+const LOCALES = ["en", "fr", "es", "de", "zh"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(raw: unknown): raw is Locale {
   return typeof raw === "string" && (LOCALES as readonly string[]).includes(raw);
+}
+
+// The languages whose catalogs and name tables carry the character builder's
+// own lines (play lines, spell desk sums, class and feature names). Spanish
+// and German carry only a few of the same English keys for other screens, so
+// there the builder would mix the two languages in one line or list ("Se
+// juega como Wizard", a German label before an English sum); it keeps its
+// English until their catalogs carry these lines too.
+export function builderSpeaks(locale: Locale): boolean {
+  return locale === "fr" || locale === "zh";
 }
 
 export type TranslateVars = Record<string, string | number> & {

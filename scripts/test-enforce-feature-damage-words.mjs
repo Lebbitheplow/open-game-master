@@ -95,6 +95,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
 import { rollHomes } from "./lib/roll-homes.mjs";
@@ -342,12 +343,12 @@ function holds(roll, { before, parts, kind = "damage", sheet, by = asSheet(sheet
   if (turn !== undefined) {
     assert.deepEqual(rollHomes(roll.id).turns, turn ? [turn] : [], `${what}: the turn it is on`);
   }
-  assert.equal(rollCardLabel(fr, roll, sheet.name), cardIn("fr", kind, by, french), `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet.name), cardIn("fr", kind, by, behindFront(translate, "fr", french, roll, sheet)), `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet.name), cardIn("es", kind, by, spanish), `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet.name), cardIn("es", kind, by, behindFront(translate, "es", spanish, roll, sheet)), `${what}: a Spanish table's card`);
   }
   if (german !== undefined) {
-    assert.equal(rollCardLabel(de, roll, sheet.name), cardIn("de", kind, by, german), `${what}: a German table's card`);
+    assert.equal(rollCardLabel(de, roll, sheet.name), cardIn("de", kind, by, behindFront(translate, "de", german, roll, sheet)), `${what}: a German table's card`);
   }
 }
 

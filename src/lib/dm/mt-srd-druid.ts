@@ -37,10 +37,12 @@ export function beastShapeMaterialProblem(sheet: Pick<CharacterSheet, "name" | "
 // Grasping Vine.
 const IMPEDING_PLANTS = /\b(entangle|wall of thorns|grasping vine)\b/i;
 
-// Land's Stride on a save the engine rolls: `what` is the save's own line
-// (the spell or effect it names).
-export function landsStrideClaim(sheet: { features?: ReadonlyArray<{ name: string }> }, what: string): { advantage: "advantage"; reason: string } | null {
-  if (!IMPEDING_PLANTS.test(what) || !holdsFeature({ features: [...(sheet.features ?? [])] }, "land's stride")) {
+// Land's Stride on a save the engine rolls: `from` is what the save is
+// against, as its site says it in fields (src/lib/roll-parts.ts saveSaid),
+// by the name it was cast under. The save's sentence names more than that
+// (its roller, a feature beside it), and is not read.
+export function landsStrideClaim(sheet: { features?: ReadonlyArray<{ name: string }> }, from: { name: string } | undefined): { advantage: "advantage"; reason: string } | null {
+  if (!from || !IMPEDING_PLANTS.test(from.name) || !holdsFeature({ features: [...(sheet.features ?? [])] }, "land's stride")) {
     return null;
   }
   return { advantage: "advantage", reason: "Land's Stride: advantage against plants magic made to impede movement" };

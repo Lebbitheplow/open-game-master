@@ -143,10 +143,11 @@ const ABILITY_SHORT: Record<PreparedSum["ability"], string> = { int: "INT", wis:
 // The prepared cap as its sum, the way the spell desk shows it (backlog
 // F13): "Wizard level 3 + INT +3 = 6", "Paladin level 5, halved (2) + CHA
 // +3 = 5". The total is the count the save enforces.
-export function preparedCapLine(className: string, sum: PreparedSum, count: number): string {
-  const levelWords =
-    sum.levelPart === sum.level ? `${className} level ${sum.level}` : `${className} level ${sum.level}, halved (${sum.levelPart})`;
-  const line = `${levelWords} + ${ABILITY_SHORT[sum.ability]} ${formatModifier(sum.mod)} = ${count}`;
+export function preparedCapLine(className: string, sum: PreparedSum, count: number, t?: (key: string, vars?: Record<string, string | number>) => string): string {
+  const level = t?.("{className} level {level}", { className, level: sum.level }) ?? `${className} level ${sum.level}`;
+  const half = t?.("halved ({count})", { count: sum.levelPart }) ?? `halved (${sum.levelPart})`;
+  const levelWords = sum.levelPart === sum.level ? level : `${level}, ${half}`;
+  const line = `${levelWords} + ${t?.(ABILITY_NAMES[sum.ability]) ?? ABILITY_SHORT[sum.ability]} ${formatModifier(sum.mod)} = ${count}`;
   return sum.mod + sum.levelPart < 1 ? `${line} (never fewer than 1)` : line;
 }
 

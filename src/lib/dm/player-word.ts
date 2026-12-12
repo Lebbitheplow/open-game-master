@@ -28,7 +28,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies } from "@/lib/db/encounters";
-import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
+import { askedDeedRefusal, askedSpendRefusal, askedSwayRefusal, deedCheck, heldOff, heldOffRefusal, heldRefusal, onlyAsked, onlyAskedAbout, onlySpoke, readPlayerWord, spokenDeedRefusal, unaskedRefusal, type PlayerWord } from "@/lib/dm/player-word-logic";
 import { keptWordReading, readWords } from "@/lib/dm/player-word-read";
 import { LEAD_NOTE_PREFIX } from "@/lib/campaign-types";
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
@@ -233,6 +233,28 @@ export function deedUnasked(campaignId: string, actor: Pick<DmTurn, "actor"> | n
   });
   const names = askers.map((sheet) => sheet.name);
   return askers.length ? { error: asked ? askedDeedRefusal(names) : spokenDeedRefusal(names), retry: true } : null;
+}
+
+// The refusal of the AI's move_party while every player line since the GM
+// spoke only asks, listens or greets and one says they are not going yet, or
+// null (player-word-logic.ts heldOff, issue 1320: "May we go in? We are not
+// going in just yet." had the party walked inside). The lead's direction is
+// the table's choice, and a person at the console keeps a free hand.
+export function moveHeldOff(campaignId: string, actor: Pick<DmTurn, "actor"> | null): ToolError | null {
+  if (actor?.actor !== "ai") {
+    return null;
+  }
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || leadDirected(campaignId)) {
+    return null;
+  }
+  const lines = wordsSinceDm(campaignId);
+  const english = (campaign.gameSettings.tableLanguage ?? "english") === "english";
+  if (!heldOff(lines.map((line) => ({ content: line.content, card: line.intent?.card ?? null })), english)) {
+    return null;
+  }
+  const names = [...new Set(lines.map((line) => (line.characterId ? getSheetById(line.characterId)?.name : undefined)).filter((name): name is string => Boolean(name)))];
+  return { error: heldOffRefusal(names), retry: true };
 }
 
 // The lead's direction since the DM last spoke: the party's choice, made.

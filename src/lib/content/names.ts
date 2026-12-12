@@ -11,9 +11,9 @@
 // (src/lib/srd/index.ts) already works for skills.
 
 import { textKey } from "@/lib/language/text-logic";
-type Locale = "en" | "fr" | "es" | "de";
 import { srdRaceId } from "@/lib/srd/race-id";
 import { frTables, nameTables } from "@/lib/i18n/fr-tables";
+import { translate, type Locale } from "../i18n/translate.ts";
 
 // The tables the maps carry, as the helper's callers name them.
 export type FrNamesTable =
@@ -88,6 +88,14 @@ const WEAPON_KEY_OVERRIDES = new Map<string, string>(
   }),
 );
 
+// Open5e drops the slash in these spell slugs. The rulebook and displayed
+// names use a hyphen, so both forms resolve to the same translation entry.
+const SPELL_KEY_OVERRIDES = new Map([
+  ["antipathysympathy", "antipathy-sympathy"],
+  ["blindnessdeafness", "blindness-deafness"],
+  ["enlargereduce", "enlarge-reduce"],
+]);
+
 // What a carried item is looked up as: the gear first (a rope, a backpack),
 // then the weapon and armor tables (a Mace carried is the weapon), and at
 // the end the magic items (an Adamantine Armor or a Bag of Holding, keyed by
@@ -111,7 +119,8 @@ function lookup(locale: Locale, table: FrNamesTable, key: string): string | null
     return null;
   }
   if (locale !== "fr") {
-    return nameTables(locale)?.[table]?.[key] ?? null;
+    const names = nameTables(locale)?.[table];
+    return names?.[key] ?? (table === "spells" ? names?.[SPELL_KEY_OVERRIDES.get(key) ?? key] : undefined) ?? null;
   }
   const names = frNames()[table];
   if (names) {
@@ -142,6 +151,18 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
     ];
   }
   return [...(row.slug ? [slugKey(row.slug)] : []), slugKey(row.name)];
+}
+
+// A language a lineage or background teaches, in the reader's words. Only
+// Chinese reads it through the catalog: French, Spanish and German showed
+// these English names here before Chinese came, and still do.
+export function trainingLanguageLabel(language: string, locale: Locale): string {
+  if (locale !== "zh") {
+    return language;
+  }
+  const canonical = language.trim().replace(/(^|\s)([a-z])/g, (_, prefix: string, letter: string) => prefix + letter.toUpperCase());
+  const label = translate(locale, canonical, { context: "sheet.training.language" });
+  return label === canonical ? language : label;
 }
 
 // An official name beside its English one. `ref` is a content row (matched
@@ -211,8 +232,11 @@ function localizeTraitTail(tail: string): string {
 }
 
 export function speciesTraitName(raceId: string, traitLine: string, locale: Locale): string {
+  // Chinese reads the trait through its catalog; Spanish and German keep the
+  // English line they had (their catalogs carry a few of these keys for
+  // other screens, which would translate a handful of traits and not the rest).
   if (locale !== "fr" || !traitLine) {
-    return traitLine;
+    return locale === "zh" && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
   }
   const traits = (frNames().speciesTraits ?? {});
   const extraTraits = frTranslated().speciesTraits ?? {};

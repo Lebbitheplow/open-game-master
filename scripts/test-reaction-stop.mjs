@@ -129,6 +129,8 @@ await test("A hit a player's Shield could answer stops the model's reply before 
   assert.equal(publicPendingRoll(stop).watch.power, "reaction");
   assert.equal(stop.characterId, mira.id);
   assert.ok(publicPendingRoll(stop).watch.choices.some((choice) => choice.name === "Shield"), JSON.stringify(publicPendingRoll(stop).watch));
+  // A hit's line is the Hand card's prompt: no fields, the English line (watch-line.ts).
+  assert.equal(publicPendingRoll(stop).watch.say, undefined);
   assert.equal(attacksSince().length, 1, "the second goblin's attack was rolled while the stop was open");
   assert.equal(getDmTurn(turnId).status, "awaiting_rolls");
   assert.equal(hp(mira), 35);
@@ -192,6 +194,9 @@ await test("A goblin's spell at Mira stops for her Counterspell before it is cas
   const [stop] = stops();
   assert.ok(stop, "the spell was cast before Mira's player could Counterspell it");
   assert.equal(publicPendingRoll(stop).watch.power, "reaction");
+  // The spell's sentence rides in fields too, so a French reader's card is not English.
+  assert.equal(stop.reason, `${shaman.displayName} is casting Sacred Flame.`);
+  assert.deepEqual(publicPendingRoll(stop).watch.say, { text: "{who} is casting {spell}.", vars: { who: shaman.displayName, spell: "Sacred Flame" } });
   const choices = publicPendingRoll(stop).watch.choices;
   const index = choices.findIndex((choice) => /Counterspell/.test(choice.name));
   assert.ok(index >= 0, JSON.stringify(choices));

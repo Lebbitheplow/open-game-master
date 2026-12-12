@@ -4,7 +4,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeSkill } from "@/lib/help";
-import { SRD_SKILLS } from "@/lib/srd";
+import { skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { expertiseAllowed, expertiseSlotsFor, THIEVES_TOOLS } from "@/lib/srd/features";
 import type { ClassOption } from "../useBuilderOptions";
 import type { BuilderActions, BuilderDerived } from "../useBuilderDerived";
@@ -13,6 +13,7 @@ import { PickPill, StepPanel } from "./shared";
 import { textKey } from "@/lib/language/text-logic";
 import { splitToolGrants, toolLabel } from "@/lib/srd/tool-choices";
 import { contentName } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { optionFeatureName, optionKindRule, optionPicksSpells } from "@/lib/srd/options";
 import { contentSlug } from "@/lib/help";
 import { useLocale, useT, useTp } from "@/lib/locale";
@@ -92,10 +93,11 @@ export function ClassChoices({
             {expertiseOptions.map((skillId) => {
               const skill = SRD_SKILLS.find((entry) => entry.id === skillId);
               const selected = expertiseChosen.includes(skillId);
+              const label = skill ? (builderSpeaks(locale) ? skillLabel(skill.id, locale) : skill.name) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
               return (
                 <PickPill
                   key={skillId}
-                  label={skill?.name ?? (skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId)}
+                  label={label}
                   selected={selected}
                   info={{ text: skill ? describeSkill(t, skillId, locale) : t("Your proficiency bonus is doubled for ability checks you make with thieves' tools.") }}
                   onClick={() =>
@@ -111,7 +113,7 @@ export function ClassChoices({
                     })
                   }
                 >
-                  {skill?.name ?? skillId}
+                  {label}
                 </PickPill>
               );
             })}
@@ -150,8 +152,8 @@ export function ClassChoices({
                   }
                   className={optionCard(selected)}
                 >
-                  <span className="block text-xs">{style.name}</span>
-                  <span className="block text-sm text-stone-500">{style.description}</span>
+                  <span className="block text-xs">{t(style.name, { context: "builder.fightingStyle.name" })}</span>
+                  <span className="block text-sm text-stone-500">{t(style.description, { context: "builder.fightingStyle.description" })}</span>
                 </button>
               );
             })}

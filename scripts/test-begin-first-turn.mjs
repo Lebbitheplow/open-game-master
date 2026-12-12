@@ -127,6 +127,13 @@ await test("Begin is refused until the table is ready, then runs setup, the arc,
   assert.doesNotMatch(kickoff[0].content, /Introduce the opening scene/, "the DM's instruction is in the table's note");
   const opening = model.requests.find(isTurnRequest);
   assert.match(JSON.stringify(opening?.messages ?? []), /The party is assembled and the adventure begins\. Introduce the opening scene/, "the opening turn was not asked for the opening scene");
+  // Issue 1318: a job the premise gives the party is where the story opens,
+  // and it goes on the quest log even when the arc's planner left it off.
+  assert.match(JSON.stringify(opening?.messages ?? []), /A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it/);
+  assert.match(JSON.stringify(opening?.messages ?? []), /when play finishes or fails a whole quest \(the job reported done, the captive freed, the chance lost\), set_quest it done or failed by its name in that same reply/, "the GM is told to settle a quest the story finished");
+  // Issue 1319: the opening starts where the premise puts the party and
+  // takes no step for them, not through the door it starts them before.
+  assert.match(JSON.stringify(opening?.messages ?? []), /Open where the premise puts the party[^"]*take no step for them[^"]*before a building is outside it, not inside/, "the opening turn was not held to where the premise starts the party");
   assert.equal(dm.length, 1, `expected one opening narration, found ${dm.length}`);
   assert.match(dm[0].content, OPENING, "the opening turn narrated nothing of its own");
   assert.ok(dm[0].seq > kickoff[0].seq, "the narration came before the kickoff");

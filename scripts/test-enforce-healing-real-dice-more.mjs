@@ -4,7 +4,7 @@
 // test-enforce-healing-real-dice.mjs holds the healing family #914 moved onto
 // the door for a character's other dice (src/lib/dm/character-roll.ts
 // rollOwnDice). The sweep wrote more healing at the same time, through
-// roll-card.ts rollCard, which throws the dice where it stands: a seat on
+// roll-card.ts rollCard (wordedCard now), which throws the dice where it stands: a seat on
 // physical dice that had been told it rolls its own had them rolled for it.
 // Held here:
 //   - Hand of Healing and Hand of Ultimate Mercy (Way of Mercy), the

@@ -108,7 +108,7 @@ export function aoeOnCharacters(input: {
       enemyUse?.enemy ?? null,
       null,
       false,
-      { cover: input.coverOf?.(sheet.id) ?? 0 },
+      { cover: input.coverOf?.(sheet.id) ?? 0, ...(input.spell ? { area: input.spell } : {}) },
     );
     // An automatic failure (a paralyzed creature's DEX save) is settled as
     // any failure: the spell's conditions land and Evasion still halves.

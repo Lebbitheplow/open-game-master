@@ -1,0 +1,163 @@
+/* galvanic: both brightness palettes, then its materials. See docs/appearance-themes.md.
+   Lightning caught and bottled. One frame serves both modes: each rail is
+   one long glass tube with a thread of blue-white lightning running its
+   length, and each corner is a coil of copper wire wound on red enamel,
+   bent through the turn, with a spark at its terminal. There is no
+   separate corner piece. Night is the workshop at work: brown-black
+   bakelite (hue about 20) under the panels and the lightning's electric
+   blue as the accent (hue about 222). Day is the same room with the coils
+   quiet: white ceramic panels on pale beech, the lightning still in its
+   tubes, and the same blue as ink.
+   Brassworks, the other theme that suits steampunk, is wine-red leather
+   under yellow brass pipe, with round pipe-end keys and gears; here there
+   is no brass, no pipe and no gear, the keys are squared bakelite, the
+   metal is copper wire and the rail is glass. Neon District is coloured
+   light too, but many colours of sign on black glass; here there is one
+   blue, on warm brown or white.
+   The blue sits more than 130 degrees of hue from the app's danger red,
+   warning amber and success green. Copper is kept to fittings and edges
+   and to the chosen key, which is a dull brown and never a saturated red.
+   The health bar keeps the shared green. */
+[data-appearance="galvanic"][data-theme="dark"] {
+  --background: #0e0b0a;
+  --foreground: #f0eae6;
+  --color-stone-950: #14100e;
+  --color-stone-900: #1d1714;
+  --color-stone-800: #2a211d;
+  --color-stone-700: #40332d;
+  --color-stone-600: #705f56;
+  --color-stone-500: #ae9f96;
+  --color-stone-400: #bfb1a8;
+  --color-stone-300: #d4c9c1;
+  --color-stone-200: #e4dcd6;
+  --color-stone-100: #f0eae6;
+  --color-stone-50: #f8f5f3;
+  --color-amber-950: #071230;
+  --color-amber-900: #0c1d4f;
+  --color-amber-800: #122c78;
+  --color-amber-700: #1a40a8;
+  --color-amber-600: #2b5bd6;
+  --color-amber-500: #4c7dee;
+  --color-amber-400: #79a2f7;
+  --color-amber-300: #a3c0fa;
+  --color-amber-200: #c8d9fc;
+  --color-amber-100: #e2ebfd;
+  --color-amber-50: #f2f6fe;
+  /* Reading surfaces are flat and opaque: the lightning's light never reaches them. */
+  --material-inset: #110d0c;
+  --material-paper: #1a1512;
+  --material-metal: #ecc0a0;
+  --material-edge: #a36a45;
+  --material-panel-wash: linear-gradient(#1d1714eb, #14100ef2);
+  --material-control-wash: linear-gradient(#352a25e0, #221b18f0);
+  /* The page: bakelite in shadow, with the faintest lift of blue at the
+     very top, above anything that is read. */
+  --material-body-wash: radial-gradient(ellipse 80% 40% at 50% 0%, #4c7dee12, transparent 70%), linear-gradient(#0e0b0af0, #120e0cf2);
+  --material-rail-wash: linear-gradient(#2a211dcc, #1d1714d9);
+  --material-send-edge: var(--color-amber-400);
+  --material-scrim: linear-gradient(#0e0b0a99, #0e0b0a33 45%, #0e0b0acc);
+}
+[data-appearance="galvanic"][data-theme="light"] {
+  --background: #e9e2d4;
+  --foreground: #221d1a;
+  --color-stone-950: #fbfaf6;
+  --color-stone-900: #f3f0e8;
+  --color-stone-800: #e5e0d4;
+  --color-stone-700: #c8c1b2;
+  --color-stone-600: #8a8274;
+  --color-stone-500: #565047;
+  --color-stone-400: #49443c;
+  --color-stone-300: #39352f;
+  --color-stone-200: #2a2723;
+  --color-stone-100: #1d1b18;
+  --color-stone-50: #121110;
+  --color-amber-950: #f0f5fe;
+  --color-amber-900: #dbe6fc;
+  --color-amber-800: #b9cef8;
+  --color-amber-700: #84a6ee;
+  --color-amber-600: #3f69cf;
+  --color-amber-500: #2c52b0;
+  --color-amber-400: #234394;
+  --color-amber-300: #1b3578;
+  --color-amber-200: #14295f;
+  --color-amber-100: #0e1d47;
+  --color-amber-50: #081230;
+  --material-inset: #fdfcf9;
+  --material-paper: #f6f3ec;
+  --material-metal: #4a2a18;
+  --material-edge: #a9785a;
+  /* White ceramic panels, close to opaque; the pale bench shows between
+     them, so the dark moulding has a page to stand against. */
+  --material-panel-wash: linear-gradient(#fbfaf6ee, #f3f0e8f0);
+  --material-control-wash: linear-gradient(#fdfcf9e6, #e8e2d6eb);
+  --material-body-wash: linear-gradient(#efe9ddc7, #e6dfd0d1);
+  --material-rail-wash: linear-gradient(#c8b79a59, #c8b79a59);
+  --material-send-edge: var(--material-edge);
+  --material-scrim: linear-gradient(#f6f3ec80, #f6f3ec26 45%, #e9e2d4b3);
+}
+
+/* Materials that hold in both brightness modes: copper fittings, keys in
+   blue enamel, and bakelite's small moulded radius. */
+[data-appearance="galvanic"] {
+  /* The night palette again, in either brightness: what a painting carries
+     (the title screen's top fold) stays night in the day theme too.
+     scripts/test-appearance.mjs holds it equal to the dark block. */
+  --theme-night-background: #0e0b0a;
+  --theme-night-foreground: #f0eae6;
+  --theme-night-stone-950: #14100e;
+  --theme-night-stone-900: #1d1714;
+  --theme-night-stone-800: #2a211d;
+  --theme-night-stone-700: #40332d;
+  --theme-night-stone-600: #705f56;
+  --theme-night-stone-500: #ae9f96;
+  --theme-night-stone-400: #bfb1a8;
+  --theme-night-stone-300: #d4c9c1;
+  --theme-night-stone-200: #e4dcd6;
+  --theme-night-stone-100: #f0eae6;
+  --theme-night-stone-50: #f8f5f3;
+  --theme-night-amber-950: #071230;
+  --theme-night-amber-900: #0c1d4f;
+  --theme-night-amber-800: #122c78;
+  --theme-night-amber-700: #1a40a8;
+  --theme-night-amber-600: #2b5bd6;
+  --theme-night-amber-500: #4c7dee;
+  --theme-night-amber-400: #79a2f7;
+  --theme-night-amber-300: #a3c0fa;
+  --theme-night-amber-200: #c8d9fc;
+  --theme-night-amber-100: #e2ebfd;
+  --theme-night-amber-50: #f2f6fe;
+  --material-metal-finish: linear-gradient(135deg, #f3cdb0, #b06f47 44%, #e2a984 52%, #7c4a2c);
+  --material-metal-ink: #2a160c;
+  /* Blue enamel under light labels, the same in day and night. */
+  --material-primary-wash: linear-gradient(#2f55c2f0, #1d3a8cf5);
+  --material-send-wash: linear-gradient(#2f55c2, #1d3a8c);
+  /* What is chosen is brown bakelite, so it never reads as one more blue
+     key, and it is too dull and too brown to be taken for danger red. */
+  --material-chosen-wash: linear-gradient(#6f5140, #4a3428);
+  /* A round terminal where a fitting is square, a pill where it carries a
+     label: half the width would squeeze a labelled key into an ellipse. */
+  --material-fitting-radius: 999px;
+  --material-control-radius: 7px;
+  --material-panel-radius: 8px;
+  --material-bubble-radius: 9px;
+  --material-tab-radius: 7px 7px 0 0;
+  --material-chip-radius: 7px;
+  --material-sigil-radius: 6px;
+  --appearance-corner: 0.45rem;
+}
+/* Copper wire corner brackets where a flat panel keeps the app's own. Each
+   bracket thickens its own two sides, so neither closes into a box. */
+html[data-appearance="galvanic"] .ornate::before,
+html[data-appearance="galvanic"] .ornate::after { width: 14px; height: 14px; }
+html[data-appearance="galvanic"] .ornate::before { border-width: 2px 0 0 2px; border-top-left-radius: 5px; }
+html[data-appearance="galvanic"] .ornate::after { border-width: 0 2px 2px 0; border-bottom-right-radius: 5px; }
+/* The coil at each corner takes 9% of the frame's side and the tube a
+   little over half of that, so the rails are drawn wider than the default
+   for the tube to be about 16px across at the table. One tile of a rail is
+   then about nine rail widths long and holds three different bolts. */
+[data-appearance="galvanic"] {
+  --theme-table-frame-width: 30px;
+  --theme-table-frame-width-small: 16px;
+  --theme-lobby-frame-width: 32px;
+  --theme-lobby-frame-width-small: 18px;
+}

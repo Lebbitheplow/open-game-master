@@ -15,7 +15,7 @@
 // Split from action-tools.ts, which re-exports the handler.
 
 import { wordedCard } from "@/lib/dm/roll-card";
-import { dieSaid, featureParts, foeTarget, ownDieParts, recordedUsed, rolledAgainParts, sheetTarget } from "@/lib/roll-parts";
+import { dieSaid, featureParts, foeTarget, ownDieParts, recordedNote, recordedUsed, rolledAgainParts, sheetTarget } from "@/lib/roll-parts";
 import { heldAuthored, authoredReactionNamed, heldReaction } from "@/lib/srd/authored-effects";
 import { catchProblem } from "@/lib/dm/mt-srd-monk";
 import { cuttingWordsImmunity } from "@/lib/dm/mt-srd-reach";
@@ -399,7 +399,7 @@ function protection(ctx: Ctx): ToolResult {
         ? first.natural
         : first.advantage === "advantage"
           ? first.faces[0]
-          : Math.min(first.natural, wordedCard(campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(record.attacker, first.attack ?? record.attack) }), "Protection", sheetTarget(ally)), "1d20", rerollAttacker(record)).total);
+          : Math.min(first.natural, wordedCard(campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(record, first) }), "Protection", sheetTarget(ally), recordedNote(record, first)), "1d20", rerollAttacker(record)).total);
     const total = first.total - first.natural + kept;
     const missed = kept !== 20 && (kept === 1 || total < first.vsAc);
     if (missed) {

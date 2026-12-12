@@ -17,7 +17,7 @@ import { entersReachAt, leavesReachAt, movesWithinReachAt, type MoverSpace } fro
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { recordRoll } from "@/lib/dm/roll-record";
-import { actionParts, sheetTarget } from "@/lib/roll-parts";
+import { actionParts, actionUsed, sheetTarget } from "@/lib/roll-parts";
 import { enemyFootprint, type Footprint } from "@/lib/battlemap/footprint";
 import { characterFootprint } from "@/lib/dm/board-reach";
 
@@ -478,7 +478,7 @@ export function resolveOpportunityAttacks(
     hitLog.retort(joinRetorts(psychicBack.retort, answered.retort));
     hitLog.laid(laid);
     hitLog.waiting([...(psychicBack.result.waiting ? [psychicBack.result.waiting] : []), ...answered.result.waiting]);
-    hitLog.close({ attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName }, attack: `${attack.name} (opportunity attack)`, type: attack.type, ranged: false });
+    hitLog.close({ attacker: { kind: "enemy", id: enemy.id, name: enemy.displayName }, attack: `${attack.name} (opportunity attack)`, used: actionUsed(attack), note: "opportunity", type: attack.type, ranged: false });
     // A feature's retaliation for a melee hit (Flames of Phlegethos, a
     // retaliate row), as enemy_attack's attack meets it.
     const retaliationWaits = waits ? ([] as WaitingAnswer[]) : undefined;

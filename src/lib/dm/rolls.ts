@@ -41,7 +41,7 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
-import { askedParts, checkParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
+import { askedParts, checkParts, deathSaveParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
 import type { StoredRoll } from "@/lib/db/rolls";
 import { authoredCheckFloor } from "@/lib/srd/authored-effects-more";
 import { authoredCheckSwap } from "@/lib/srd/authored-effects";
@@ -573,9 +573,9 @@ function resolveUnfloored(
       // their sheet): the same fields with how the roll is said beside them,
       // which make its words in the reader's language (issue #1064), or the
       // words a GM typed for a roll that has an expression of its own. A
-      // caller that writes a sentence of its own hands the door that sentence
-      // and `parts`, never this: `parts` alone make no words, so its roll is
-      // still shown by its sentence.
+      // caller that says its roll in fields of its own (a death save with
+      // what rode it, initiative as a fight opens) hands the door those,
+      // never this: the door takes no sentence.
       said: RollSaid<RollParts>;
       conditionNotes?: string[];
       // Condition name the caller must clear: an inspiration die was folded
@@ -927,9 +927,9 @@ function resolveUnfloored(
     return {
       expression: `${luckyBase}${bonusDie}`,
       detail: "death",
-      // A death save's one caller says it in fields of its own, with what
-      // rode it (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
-      said: { detail: "death" },
+      // In fields, as its one caller says it, which adds what rode it
+      // (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
+      said: { parts: deathSaveParts([]) },
       ...(deathNotes.length ? { conditionNotes: deathNotes } : {}),
       ...inspirationFields,
     };

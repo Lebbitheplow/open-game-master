@@ -6,6 +6,7 @@ import type { PendingRoll } from "@/app/campaigns/[campaignId]/useCampaignStream
 import { CheckFrame } from "@/app/campaigns/[campaignId]/SkillCheckCard";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
 import { useT } from "@/lib/locale";
+import { watchLineWords } from "@/lib/dm/watch-line";
 import { amountWords, stopPower, WATCH_FEATURES, WATCH_HINTS, watchRow, watchWords, type WatchPower } from "@/lib/dm/after-roll-table";
 import { OMEN_SIDES, OMEN_WORDS, TABLE_WATCH, watchFeatureOf } from "@/lib/dm/before-roll-logic";
 
@@ -64,6 +65,9 @@ export function WatchCard({
   const power: Power = pending.watch?.power ?? "portent";
   const feature = t(FEATURES[power] ?? "Portent");
   const choices = pending.watch?.choices ?? [];
+  // What is about to roll, in the reader's language where the stop said it
+  // in fields; the server's English line otherwise.
+  const about = watchLineWords(pending.watch?.say, pending.reason ?? "", t);
   // Whose roll, when there is more than one to answer (an area's saves).
   const [picked, setPicked] = useState<number | null>(null);
   const asking = choices.length > 1;
@@ -93,7 +97,7 @@ export function WatchCard({
     return (
       <CheckFrame className="mb-2 flex items-center justify-between gap-2 px-3 py-2 text-xs">
         <span className="min-w-0">
-          {pending.reason} {watcher?.name ?? t("A player")} {stopPower(power)?.words?.deciding ? t(stopPower(power)!.words!.deciding!) : t("is deciding whether to use {feature}", { feature })}.
+          {about} {watcher?.name ?? t("A player")} {stopPower(power)?.words?.deciding ? t(stopPower(power)!.words!.deciding!) : t("is deciding whether to use {feature}", { feature })}.
         </span>
         {steersStory || left === 0 ? (
           <button
@@ -130,7 +134,7 @@ export function WatchCard({
   const fill = (template: string, pickWord: string) => template.replace("{amount}", amount).replace("{when}", when).replace("{pick}", pickWord);
   return (
     <CheckFrame className="mb-2 animate-fade-up px-3 py-2.5">
-      <p className="text-sm">{pending.reason}</p>
+      <p className="text-sm">{about}</p>
       {asking ? (
         <div role="radiogroup" aria-label={own?.pickGroup ? t(own.pickGroup) : t("Whose roll it answers")} className="mt-2 flex flex-wrap items-center gap-2">
           <span className="text-xs">{own?.pickPrompt ? t(own.pickPrompt) : t("Whose roll:")}</span>

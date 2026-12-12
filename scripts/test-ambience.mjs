@@ -148,6 +148,33 @@ test("a track file names its cue and its take", () => {
   assert.equal(parseTrackFile("polka.mp3"), null, "a file for no cue belongs to nothing");
   assert.equal(parseTrackFile("../tavern.mp3"), null, "a path is not a track name");
   assert.equal(parseTrackFile("deep_forest-2.m4a").cueId, "deep_forest");
+  assert.equal(parseTrackFile("scream_close.opus").cueId, "scream_close", "not a take of the scream");
+});
+
+// One recording can serve two cues that want different moments of it.
+test("a pin can take a piece of its recording", async () => {
+  const { cutArgs, cutOf, pieceKey } = await import("./lib/ambience-gate.mjs");
+  const { default: shipped } = await import("../src/lib/ambience/sources.json", { with: { type: "json" } });
+  const whole = shipped["scream.opus"];
+  const piece = shipped["scream_close.opus"];
+  assert.equal(piece.url, whole.url, "the close scream is cut from the scream's own recording");
+  assert.equal(cutOf(whole), null);
+  assert.deepEqual(cutOf(piece), { from: 0.8, seconds: 3.5 });
+  assert.equal(pieceKey(whole), whole.url);
+  assert.notEqual(pieceKey(piece), pieceKey(whole), "so the whole being here does not stop the piece being fetched");
+  assert.match(piece.title, /\(excerpt\)$/, "and it is credited as part of the work");
+  // A cut nobody could make is no cut, and the file is taken whole.
+  assert.equal(cutOf({ url: "x", cut: { from: -1, seconds: 3 } }), null);
+  assert.equal(cutOf({ url: "x", cut: { from: 0, seconds: 0 } }), null);
+  const args = cutArgs({ from: 0.8, seconds: 3.5 });
+  assert.deepEqual(args.seek, ["-ss", "0.8"]);
+  assert.deepEqual(args.keep.slice(0, 2), ["-t", "3.5"]);
+  assert.match(args.keep[3], /afade=t=out:st=2\.625:d=0\.875$/, "it fades out over its last quarter");
+  assert.match(cutArgs({ from: 0, seconds: 60 }).keep[3], /afade=t=out:st=59:d=1$/, "a second at most");
+  // The sting it was cut for is one the catalog has, and one that makes a
+  // picture played with it a pop scare.
+  assert.equal(cueById("scream_close")?.layer, "sting");
+  assert.equal(cueById("scream_close")?.startle, true);
 });
 
 test("the next take takes the lowest free number", () => {
@@ -524,6 +551,50 @@ await (async () => {
   assert.equal(fake.made.length, 1, "retry keeps the same take");
   assert.equal(player.snapshot().blocked, false);
   assert.equal(player.snapshot().bed.playing, true);
+  player.dispose();
+  passed += 1;
+})();
+
+// A sting primed ahead of its moment is fetched once and played from the
+// element that fetched it.
+await (async () => {
+  const { player, fake } = makePlayer();
+  player.setTracks({ scream_close: ["/ambience/scream_close.opus"], thunder: ["/ambience/thunder.ogg"] });
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.prime("roar");
+  assert.equal(fake.made.length, 0, "no file, nothing to prime");
+  player.prime("scream_close");
+  player.prime("scream_close");
+  assert.equal(fake.made.length, 1, "primed once, before any gesture");
+  const primed = fake.made[0];
+  assert.equal(primed.src, "/ambience/scream_close.opus");
+  assert.equal(primed.preload, "auto");
+  assert.equal(primed.playCalls, 0, "priming plays nothing");
+  let handed = 0;
+  let src = primed.src;
+  Object.defineProperty(primed, "src", { get: () => src, set: (value) => { handed += 1; src = value; } });
+  player.setUnlocked(true);
+  player.sting("scream_close");
+  await flush();
+  assert.equal(fake.made.length, 1, "the sting plays from the primed element");
+  assert.equal(primed.playCalls, 1);
+  assert.equal(handed, 0, "and is not handed its file again, which would fetch it again");
+  // Another sound takes a primed element that is idle; the scare's sting
+  // then loads as it plays.
+  primed.paused = true;
+  player.prime("scream_close");
+  player.sting("thunder");
+  await flush();
+  assert.equal(fake.made.length, 2, "another sound is made its own element while the pool has room");
+  assert.equal(fake.made[1].src, "/ambience/thunder.ogg");
+  assert.equal(primed.playCalls, 1, "and leaves the primed one waiting");
+  player.sting("scream_close");
+  await flush();
+  assert.equal(fake.made.length, 2);
+  assert.equal(primed.playCalls, 2, "which then plays its own sting");
+  player.setLevels({ muted: true });
+  player.prime("thunder");
+  assert.equal(fake.made.length, 2, "a muted listener fetches nothing ahead");
   player.dispose();
   passed += 1;
 })();

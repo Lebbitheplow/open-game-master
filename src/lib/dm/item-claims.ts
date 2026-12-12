@@ -22,6 +22,7 @@ import {
   itemNote,
   itemNoteSubject,
   itemMoves,
+  tradeHalves,
   unrecordedItems,
   wordsName,
   wordsNameHead,
@@ -247,6 +248,9 @@ export function openItems(
     return open;
   }
   const said = new Map(exchangeWords(campaign.id, input.sheets, input.turn?.createdAt).map((entry) => [entry.characterId, entry.text]));
+  // A buy or a sale told with neither half recorded is the narrator's to
+  // settle whole with purchase (item-claims-logic.ts tradeHalves).
+  const trade = tradeHalves(unrecorded);
   for (const claim of unrecorded) {
     const sheet = getSheetById(claim.character);
     if (!sheet) {
@@ -261,7 +265,7 @@ export function openItems(
       continue;
     }
     const receiver = input.claims.find((other) => other.change === "gains" && other.character !== claim.character && other.copper === undefined && lineNamed([{ name: claim.item }], other.item) >= 0);
-    const call = engineItemCall(claim, {
+    const call = trade.has(claim) ? null : engineItemCall(claim, {
       said: said.get(claim.character) ?? "",
       language: campaign.gameSettings.tableLanguage,
       others: input.sheets.filter((other) => other.id !== claim.character && !other.summon).map((other) => ({ id: other.id, name: other.name })),

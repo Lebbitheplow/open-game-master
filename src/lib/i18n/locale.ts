@@ -7,8 +7,9 @@ export function parseLocale(raw: string | null | undefined): Locale | null {
 }
 
 // The menus' language a table language asks for, where the menus have it:
-// French, Spanish and German, the translations the menus have besides
-// English.
+// French, Spanish and German. The menus read Simplified Chinese too, but no
+// table plays in Chinese yet: a table's language is one the server's Snowball
+// stemmer reads (TABLE_LANGUAGES), and Snowball has no Chinese.
 const LOCALE_OF_LANGUAGE: Record<string, Locale> = { french: "fr", spanish: "es", german: "de" };
 
 // The menus' language a server's own language asks for (global config
@@ -27,7 +28,8 @@ export function localeOfTableLanguage(language: string | null | undefined): Loca
 }
 
 // The interface language a BCP 47 tag names ("fr-CA" is French, "es-419"
-// Spanish, "de-AT" German), or null for a language the menus do not have.
+// Spanish, "de-AT" German, "zh-CN" Simplified Chinese), or null for a
+// language the menus do not have.
 export function localeOfTag(tag: string): Locale | null {
   const language = tag.trim().toLowerCase().split("-")[0];
   return isLocale(language) ? language : null;

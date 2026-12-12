@@ -52,6 +52,7 @@ export default function CampaignPage({
     markFxPlayed,
     markCameraDone,
     markTitleCardShown,
+    markScareDone,
     playSting,
   } = useCampaignStream(campaignId);
 
@@ -128,6 +129,7 @@ export default function CampaignPage({
             markFxPlayed,
             markCameraDone,
             markTitleCardShown,
+            markScareDone,
             playSting,
           }}
         />

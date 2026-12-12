@@ -445,7 +445,11 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   }
   const line = findStockLine(shop.stock, args.item);
   if (!line) {
-    return { error: `${shop.name} does not stock "${args.item}". On the shelf: ${shop.stock.map((entry) => entry.itemName).join(", ") || "nothing"}.`, refused: "rules" };
+    // The GM's call is told where else the goods come from (issue 1317): a
+    // peddler's wares were sent at the one shop standing here, refused, and
+    // paid for with modify_gold alone. The Market's counter sells its shelf.
+    const elsewhere = at.atCounter ? "" : " Goods a seller who is no shop here sells are bought with purchase, no shop named, and price for goods no list has. Nothing was bought.";
+    return { error: `${shop.name} does not stock "${args.item}". On the shelf: ${shop.stock.map((entry) => entry.itemName).join(", ") || "nothing"}.${elsewhere}`, refused: "rules" };
   }
   if (line.qty < args.qty) {
     return { error: `${shop.name} has only ${line.qty} of ${line.itemName}.`, retry: true };
@@ -499,7 +503,7 @@ export function handleSellItem(campaign: Campaign, rawArguments: string, at: Tra
     return refused;
   }
   if (!shop.buys) {
-    return { error: `${shop.name} does not buy.`, refused: "rules" };
+    return { error: `${shop.name} does not buy.${at.atCounter ? "" : " A buyer the story provides is settled with purchase, no shop named. Nothing was sold."}`, refused: "rules" };
   }
   const removal = removeItemMath(sheet.equipment, args.item, args.qty);
   if (!removal) {

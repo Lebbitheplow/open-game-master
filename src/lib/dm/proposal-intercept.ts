@@ -16,10 +16,12 @@ import {
   SETTLED_OFFERS_MAX,
   SETTLED_OFFERS_WINDOW_MS,
   shouldProposeChange,
+  storedOfferArgs,
   VITALS_PROPOSAL_TOOL_NAMES,
   type OfferArgs,
   type OfferLine,
 } from "@/lib/dm/proposal-logic";
+import { offerArgsRefusal } from "@/lib/dm/mutations";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError, ToolResult } from "@/lib/dm/tool-errors";
 import { listPriceCp, saleValueCp } from "@/lib/dm/trade-value";
@@ -36,7 +38,7 @@ function quotedPurchase(args: OfferArgs, sheet: CharacterSheet): OfferArgs | Too
   const item = sold ?? { name, srdName: typeof (args as { srdName?: unknown }).srdName === "string" ? String((args as { srdName?: unknown }).srdName) : undefined };
   const listCp = listPriceCp(item);
   if (listCp === null) {
-    return args.price === undefined ? { error: `Nothing prices "${name}": send price, the gold one is worth. No offer was made.`, retry: true } : args;
+    return args.price === undefined ? { error: `Nothing prices "${name}": send this purchase again with price on the item, the gold each one costs as the story agreed (10 gold for two is price 5), so the goods and the coin are one offer; never move the coin apart with modify_gold. No offer was made.`, retry: true } : args;
   }
   return { ...args, price: (args.action === "sell" ? saleValueCp(item, listCp) : listCp) / 100 };
 }
@@ -86,6 +88,12 @@ export function maybeProposeItemChange(
   }
   if (toolName === "purchase" && (!String(args.item ?? "").trim() || (args.action !== "buy" && args.action !== "sell"))) {
     return { error: "purchase needs item and action buy|sell.", retry: true };
+  }
+  // The arguments as approval replays them (the item-proposals route): an
+  // offer applyDmMutation would refuse could never be accepted.
+  const invalid = offerArgsRefusal(campaign, toolName, storedOfferArgs(toolName, rawArguments));
+  if (invalid) {
+    return invalid;
   }
 
   if (toolName === "apply_damage" && !(Number(args.amount ?? 0) >= 1)) {

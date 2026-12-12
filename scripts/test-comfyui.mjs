@@ -76,7 +76,7 @@ function fakeComfy(overrides = {}) {
       return new Response("AWS_SECRET_ACCESS_KEY=hunter2");
     }
     const route = routes[url.pathname];
-    return route ? route(url) : new Response("not found", { status: 404 });
+    return route ? route(url, init) : new Response("not found", { status: 404 });
   };
   return { fetchStub, seen };
 }
@@ -455,6 +455,56 @@ await test(
     assert.ok(seen.some((call) => call.url.endsWith("/prompt")));
   },
 );
+
+// Issue 1343: a pop scare that changes turns the scene's own picture. The
+// picture and the region's mask go up first, and the graph repaints at the
+// picture's size, whatever size the model paints a new one.
+const { turnMaskPng } = await import("../src/lib/image-models/turn-mask.ts");
+const scene = turnMaskPng(64, 48);
+const uploads = (seen) => seen.filter((call) => call.url.endsWith("/upload/image")).map((call) => call.body.get("image"));
+// ComfyUI files an upload under the name it was sent with.
+const filed = (_url, init) => json({ name: init.body.get("image").name, subfolder: "", type: "input" });
+const turning = () =>
+  generateComfyImage({ url: COMFY, checkpoint: "model.safetensors", prompt: "a face in the water", mode: "fast", aspect: "square", seed: 5, source: scene });
+
+await test(
+  "a turn sends the scene's picture and its region, and repaints at the picture's size",
+  fakeComfy({ "/upload/image": filed }),
+  async ({ seen }) => {
+    const image = await turning();
+    const [picture, mask] = uploads(seen);
+    assert.match(picture.name, /^ogm-turn-[0-9a-f-]+\.png$/);
+    assert.deepEqual(Buffer.from(await picture.arrayBuffer()), scene);
+    assert.equal(mask.name, "ogm-turn-mask-64x48.png", "the region at the picture's own size");
+    const sent = JSON.parse(seen.find((call) => call.url.endsWith("/prompt")).body).prompt;
+    const nodes = Object.values(sent);
+    assert.equal(nodes.find((node) => node.class_type === "LoadImage").inputs.image, picture.name);
+    assert.equal(nodes.find((node) => node.class_type === "LoadImageMask").inputs.image, mask.name);
+    assert.ok(nodes.some((node) => node.class_type === "SetLatentNoiseMask"));
+    assert.equal(image.width, 64);
+    assert.equal(image.height, 48);
+    assert.ok(seen.every((call) => call.redirect === "manual"));
+  },
+);
+
+await test(
+  "an upload redirected to an internal address is refused, and nothing is queued",
+  fakeComfy({ "/upload/image": () => redirectTo(METADATA) }),
+  async ({ seen }) => {
+    const before = generatedFiles();
+    await assert.rejects(turning(), /redirect/);
+    assert.ok(!seen.some((call) => call.url.endsWith("/prompt")));
+    assertNothingLeaked(seen, before);
+  },
+);
+
+await test("something that is not a picture is never sent to be changed", fakeComfy(), async ({ seen }) => {
+  await assert.rejects(
+    generateComfyImage({ url: COMFY, checkpoint: "model.safetensors", prompt: "x", mode: "fast", aspect: "square", source: Buffer.from("not a picture") }),
+    /not one ComfyUI can read/,
+  );
+  assert.ok(!seen.some((call) => call.url.endsWith("/upload/image") || call.url.endsWith("/prompt")));
+});
 
 await imageVariantsSettled();
 process.chdir(repoCwd);

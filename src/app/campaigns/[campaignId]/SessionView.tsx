@@ -92,6 +92,7 @@ import Link from "next/link";
 import { SidePanel } from "@/app/campaigns/[campaignId]/SidePanel";
 import { useChatChime } from "@/app/campaigns/[campaignId]/useChatChime";
 import { useTableAudio } from "@/app/campaigns/[campaignId]/useTableAudio";
+import { ScareFlash } from "@/components/ScareFlash";
 import type { SoundSteering } from "@/app/campaigns/[campaignId]/SoundPanel";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { InitiativeRibbon, PartyRail, QuestGlance, RollToast, SceneBackdrop, TabletopChronicle } from "@/app/campaigns/[campaignId]/CinematicParts";
@@ -234,6 +235,7 @@ export function SessionView({
   markFxPlayed = NOOP_IDS,
   markCameraDone = NOOP,
   markTitleCardShown = NOOP_ID,
+  markScareDone = NOOP_ID,
   playSting = NOOP_CUE,
   prep,
 }: {
@@ -249,6 +251,7 @@ export function SessionView({
   markFxPlayed?: (ids: string[]) => void;
   markCameraDone?: () => void;
   markTitleCardShown?: (id: string) => void;
+  markScareDone?: (id: string) => void;
   playSting?: (cue: string) => void;
   // The campaign's prep while the adventure runs (issue 530, page.tsx): for
   // whoever steers the story, the header's way there and back, and the
@@ -1697,6 +1700,7 @@ export function SessionView({
 
       <DiceOverlay rolls={state.recentRolls} enabled={dice3d} onStage={setStagedRoll} />
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <TableBreakBanner tableBreak={tableBreak} meUserId={me.id} mayResume={mayResumeTable} onResume={resumeTable} />
       <SessionHoldBanner
         hold={campaign.status === "active" ? sessionHold : null}

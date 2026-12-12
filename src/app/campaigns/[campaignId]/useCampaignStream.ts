@@ -2,6 +2,7 @@
 
 import type { ThrownRoll } from "@/lib/dm/after-roll-logic";
 import type { WatchPower } from "@/lib/dm/after-roll-table";
+import type { WatchSay } from "@/lib/dm/watch-line";
 import type { OpportunityAsk } from "@/lib/dm/opportunity-ask-logic";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { isHaltedTurnNotice, type CampaignMember, type SessionUser } from "@/lib/campaign-types";
@@ -42,7 +43,7 @@ import type { SideThread } from "@/lib/db/side-chat";
 import { EMPTY_AMBIENCE, type AmbienceState } from "@/lib/ambience/logic";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { redactFx, type FxEvent } from "@/lib/battlemap/fx-plan";
-import type { CameraEvent, HandoutShown, SceneState, TitleCard } from "@/lib/scene/state";
+import type { CameraEvent, HandoutShown, ScareEvent, SceneState, TitleCard } from "@/lib/scene/state";
 import type { MapPing } from "@/lib/dm/board-logic";
 import { capsForRole, type ViewerCaps } from "@/lib/dm/viewer";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -95,7 +96,9 @@ export type PendingRoll = {
   // A watch stop (src/lib/dm/foresight.ts): what it waits on, which feature
   // it is for, and whose roll it may answer when there is more than one
   // (`when`: the words a Chronal Shift waits for, "if it succeeds").
-  watch?: { line: string; deadline: string; power?: WatchPower; choices?: Array<{ name: string; when: string }> } | null;
+  // `say`: the line's template and names, worded in the reader's language
+  // (src/lib/dm/watch-line.ts); absent, the card shows the English line.
+  watch?: { line: string; say?: WatchSay; deadline: string; power?: WatchPower; choices?: Array<{ name: string; when: string }> } | null;
   // What the roll carries that its card reads: the before-the-roll features
   // already used on it (src/lib/dm/before-roll-logic.ts).
   // `ask`: the question before an opportunity attack (src/lib/dm/opportunity-ask-logic.ts).
@@ -323,6 +326,9 @@ export type CampaignState = {
   // A chapter, encounter or DM title card. Persisted so it lands in the
   // log; the overlay shows each once, in order.
   titleCard: TitleCard | null;
+  // A pop scare's picture, just painted (src/lib/dm/scare.ts). Ephemeral
+  // like a sting: never replayed, dropped once the overlay has played it.
+  scare: ScareEvent | null;
   // Cards that arrived while one was playing (an act's end, the new act,
   // then the chapter, all from one close): shown one after another rather
   // than the newest replacing the rest mid-flight.
@@ -462,6 +468,7 @@ const initialState: CampaignState = {
   fx: [],
   scene: null,
   titleCard: null,
+  scare: null,
   titleCardQueue: [],
   camera: null,
   handout: null,
@@ -500,6 +507,7 @@ type Action =
   | { type: "fxPlayed"; ids: string[] }
   | { type: "sting"; cue: string }
   | { type: "titleCardShown"; id: string }
+  | { type: "scareDone"; id: string }
   | { type: "cameraDone" }
   | { type: "encounter"; encounter: PublicEncounter | null }
   | { type: "rolls"; rolls: StoredRoll[] }
@@ -588,6 +596,8 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
       const played = new Set(action.ids);
       return { ...state, fx: state.fx.filter((entry) => !played.has(entry.id)) };
     }
+    case "scareDone":
+      return state.scare?.id === action.id ? { ...state, scare: null } : state;
     case "titleCardShown": {
       if (state.titleCard?.id !== action.id) {
         return state;
@@ -783,6 +793,19 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           }
           if (card.sting) {
             next.ambienceSting = { cue: card.sting, at: card.at };
+          }
+          return next;
+        }
+        case "scare": {
+          const url = typeof payload.url === "string" ? payload.url : "";
+          if (url) {
+            next.scare = {
+              id: String(payload.id ?? url),
+              url,
+              ...(typeof payload.from === "string" && payload.from ? { from: payload.from } : {}),
+              ...(typeof payload.sting === "string" && payload.sting ? { sting: payload.sting } : {}),
+              at: Number(payload.at ?? Date.now()),
+            };
           }
           return next;
         }
@@ -1323,6 +1346,8 @@ const EPHEMERAL_EVENTS = [
   "map_ping",
   // One sound, once. Worthless after the fact, so never replayed.
   "ambience_sting",
+  // A pop scare is a moment: late is worse than never.
+  "scare",
   // Who is on the call right now. Worthless after the fact, so it is never
   // replayed to a reconnecting client.
   "voice_roster",
@@ -1934,6 +1959,7 @@ export function useCampaignStream(campaignId: string) {
     (id: string) => dispatch({ type: "titleCardShown", id }),
     [],
   );
+  const markScareDone = useCallback((id: string) => dispatch({ type: "scareDone", id }), []);
   const markCameraDone = useCallback(() => dispatch({ type: "cameraDone" }), []);
   // A sting this client decided to play (your-turn chime); goes through the
   // same channel as the server's so volume and muting apply.
@@ -1943,6 +1969,7 @@ export function useCampaignStream(campaignId: string) {
     state,
     markFxPlayed,
     markTitleCardShown,
+    markScareDone,
     markCameraDone,
     playSting,
     refresh,

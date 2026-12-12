@@ -36,6 +36,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
+import { approachProp, propLeadAttack } from "@/lib/dm/enemy-prop-approach";
 import { attackNamed } from "@/lib/dm/enemy-profile";
 import { critDamageExpression } from "@/lib/dm/encounter-logic";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
@@ -126,9 +127,15 @@ export function enemyStrikesBody(
   if (attackName && !named) {
     return noneNamed(`${enemy.displayName} has no attack called`, attackName, enemy.stats.attacks.map((entry) => entry.name));
   }
-  const attack = named ?? enemy.stats.attacks[0];
+  // The call named none: the one enemy_attack would lead with (enemy-prop-approach.ts).
+  const attack = named ?? propLeadAttack(campaign, encounter, enemy, body);
   if (!attack) {
     return { error: `${enemy.displayName} has no attack on its block to make at ${body.name}.`, retry: true };
+  }
+  // It gets to the body as it would to anyone (enemy-prop-approach.ts).
+  const reach = approachProp(campaign, encounter, enemy, body, attack);
+  if (reach.stop) {
+    return reach.stop;
   }
   const ac = effectiveAcFor(owner);
   // Attacks against an unconscious creature have advantage (SRD 5.1,
@@ -140,10 +147,10 @@ export function enemyStrikesBody(
   spendEnemyAction(live, enemy.id);
   saveEncounter(live);
   if (!hit) {
-    return { hit: false, toHit: rolled.total, applied: `${enemy.displayName}'s ${attack.name} (${rolled.total}) misses ${body.name} (AC ${ac}).` };
+    return { hit: false, toHit: rolled.total, applied: `${enemy.displayName}'s ${attack.name} (${rolled.total}) misses ${body.name} (AC ${ac}).`, ...reach.walk };
   }
   // "Any attack that hits the creature is a critical hit if the attacker is
-  // within 5 feet of the creature" (Unconscious).
+  // within 5 feet of the creature" (Unconscious): read where its walk left it.
   const striker = listStandings(map.id).find((token) => token.kind === "enemy" && token.refId === enemy.id);
   const critical = natural === 20 || Boolean(striker && apart(striker, body) <= 1);
   const damage = wordedCard(campaign, turn, null, "damage", dieParts(dieSaid(critical ? "at_critical" : "at", { from: actionUsed(attack) }), foeTarget(enemy), [tokenTarget(body)]), critical ? critDamageExpression(attack.damage) : attack.damage, enemyAttacker(enemy));
@@ -158,6 +165,7 @@ export function enemyStrikesBody(
     damage: amount,
     applied: `${enemy.displayName}'s ${attack.name} (${rolled.total}) hits ${body.name} (AC ${ac})${critical ? ", a critical hit on the unconscious body" : ""}: ${amount} ${attack.type ?? ""} damage to ${owner.name}.`.replace("  ", " "),
     ...(hurt && !("error" in hurt) ? { target: hurt } : {}),
+    ...reach.walk,
   };
 }
 

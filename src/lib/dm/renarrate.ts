@@ -8,7 +8,8 @@ import {
   setMessageVariants,
   type CampaignMessage,
 } from "@/lib/db/messages";
-import { withoutAsides } from "@/lib/dm/claims-logic";
+import { withoutAsides, withoutUntoldTime } from "@/lib/dm/claims-logic";
+import { takeWithoutUnconfirmedArrival } from "@/lib/dm/confirmed-travel-arrival";
 import { fightNames } from "@/lib/db/encounters";
 import { tableNarrationParts, withoutCombatBookkeeping, withoutOrphanClosers, withoutRepeatedSentences, withoutToolTalk } from "@/lib/dm/narration-tidy-logic";
 import { readAsides } from "@/lib/dm/claims";
@@ -164,12 +165,17 @@ export async function runRenarrate(input: {
   // sentences the reader quotes, and a take that was only the model's plan
   // is no take at all.
   if (narration) {
-    narration = withoutAsides(narration, await readAsides(campaign, listSheets(campaign.id), turn, narration), language);
+    // So are the rests and hours it tells over a turn that moved no clock:
+    // a take has no tools to rest or pass time with.
+    const read = await readAsides(campaign, listSheets(campaign.id), turn, narration, true);
+    narration = withoutUntoldTime(withoutAsides(narration, read, language), read);
     // And the fight's bookkeeping and tool talk, as a turn's own parts lose
     // them before the table reads them (turn.ts, narration-tidy-logic.ts),
     // and a sentence the parts ahead of it already said.
     narration = withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(narration, names, language)));
     narration = withoutRepeatedSentences([...parts.slice(0, -1), narration]).slice(parts.length - 1).join("\n\n").trim();
+    // And an arrival the turn never made: a take has no tools to move with.
+    narration = takeWithoutUnconfirmedArrival(campaign, message, turn.conversation, narration);
   }
   if (!narration) {
     return { error: "The GM returned nothing; try again.", status: 502 };

@@ -975,6 +975,18 @@ await test("the Hand reads the light on its square only from a host that offers 
     await ask("athletics", 2);
     assert.deepEqual(card.offered(), [], "an Athletics check is none of its two");
     await card.keepAll(dragon);
+    // The same check thrown by a tool where it stands, not asked for by
+    // name: its card says "Intimidation check to improvise", and the rule
+    // reads the skill from the roll's fields, not from those words.
+    await stage(dragon);
+    r.setUsed(dragon, "sub_draconic_presence", 0);
+    world.clearDice();
+    world.dice(2);
+    const improvised = await world.invoke("take_action", { characterId: dragon.id, action: "improvise", skill: "intimidation", difficulty: "moderate", reason: "a roar across the hall" });
+    world.clearDice();
+    assert.ok(improvised.ok || card.open().length, improvised.error);
+    assert.deepEqual(card.offered(), ["draconic_presence"], "a failed Intimidation check a tool threw waits on the monk");
+    await card.keepAll(dragon);
   });
 
   // "Once per long rest or for 3 ki."

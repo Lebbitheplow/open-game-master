@@ -618,6 +618,11 @@ export function handleCastAtEnemy(
     const to = tokenPosition(campaign.id, enemy.id);
     if (from && to) {
       recordEncounterTarget(encounter.id, encounter.round, sheet.id, enemy.id);
+    }
+    // No beam at a creature the GM keeps off the board: it would draw every
+    // seat its square and hand them its token's id (attack-swing.ts
+    // attackStage).
+    if (from && to && !to.hidden) {
       publishFx(
         campaign.id,
         planSpellFx({

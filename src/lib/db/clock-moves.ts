@@ -43,6 +43,13 @@ export function liveClockMoves(campaignId: string, turnId: string): RecordedCloc
   return rows.map(asMove);
 }
 
+// How far the turn's live moves put the clock forward, in minutes: a turn
+// that passed an hour or more told its time on the clock (turn.ts reads it
+// before asking the prose for a rest or hours told with no clock).
+export function turnClockMinutes(campaignId: string, turnId: string): number {
+  return liveClockMoves(campaignId, turnId).reduce((sum, move) => sum + (move.afterInstant - move.before.instant), 0);
+}
+
 // One turn's live moves as the event log lists them: at its latest move,
 // with the time from its first move's start to its last move's end.
 function asClockTurn(turnId: string, rows: MoveRow[]): ClockTurn {

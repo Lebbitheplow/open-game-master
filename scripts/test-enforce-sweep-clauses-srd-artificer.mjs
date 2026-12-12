@@ -306,7 +306,8 @@ P["artificer.infuse-item.rules"] = async () => {
   // Armor of Magical Strength: Intelligence 18 lifts a Strength save of 9 + 3 to 16.
   t.world.clearDice();
   t.world.dice(9);
-  const save = rollCharacterSave(campaign(), null, t.sheet(b), "str", 15, "a shove");
+  const { saveSaid } = await import("../src/lib/roll-parts.ts");
+  const save = rollCharacterSave(campaign(), null, t.sheet(b), "str", 15, saveSaid("plain"));
   t.world.clearDice();
   assert.deepEqual([save.success, charges("Chain Mail")], [true, 5], `the armor's charge on a failing Strength save: ${JSON.stringify(save)}`);
   // Radiant Weapon and Repulsion Shield answer a hit (Bless let go, so no

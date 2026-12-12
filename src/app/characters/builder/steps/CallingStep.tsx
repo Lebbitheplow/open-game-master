@@ -5,7 +5,8 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { textKey } from "@/lib/language/text-logic";
 import { InfoButton, InfoDialog } from "@/components/ui/InfoDialog";
 import { describeFeature, describeSkill } from "@/lib/help";
-import { contentName } from "@/lib/content/names";
+import { classFeatureName, contentName } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
 import { firstSentence } from "@/lib/help/rules-text";
 import { CLASS_ROLES, classRoles, type ClassRole } from "@/lib/srd/class-roles";
@@ -166,10 +167,11 @@ export function CallingStep({
             reading: readings.get(option.id),
             gender,
             numbers,
+            locale,
           }),
         ),
       })),
-    [classGroups, classes, gender, readings, numbers],
+    [classGroups, classes, gender, readings, numbers, locale],
   );
   // The class grid's filters (OptionCardGrid): its job in a fight, how much
   // magic it has, which of the core four it plays like, and its book or
@@ -401,9 +403,9 @@ export function CallingStep({
                 key={`${feature.name}-${feature.level ?? 0}`}
                 className="flex items-center gap-1 text-xs text-stone-300"
               >
-                {displayName(pack, "features", feature.name)}
+                {builderSpeaks(locale) ? t(classFeatureName(klass?.id ?? "", displayName(pack, "features", feature.name), locale)) : displayName(pack, "features", feature.name)}
                 <InfoButton
-                  label={feature.name}
+                  label={builderSpeaks(locale) ? t(classFeatureName(klass?.id ?? "", feature.name, locale)) : feature.name}
                   meta={feature.level ? t("Level {level}", { level: feature.level }) : undefined}
                   text={klass ? describeFeature(klass.id, subclass, feature.name, locale) : null}
                 />

@@ -18,7 +18,7 @@ import { recordExtractedFacts, retireFacts } from "@/lib/db/facts";
 import { listSheets, sheetNamesById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
-import { normalizeCandidate, type FactCandidate } from "@/lib/dm/fact-logic";
+import { normalizeCandidate, SAID_IS_NOT_SHOWN, type FactCandidate } from "@/lib/dm/fact-logic";
 import { CONSOLIDATION_INSTRUCTIONS, consolidationRetirements } from "@/lib/dm/fact-consolidation-logic";
 import { factsOnFileFor } from "@/lib/dm/fact-consolidation";
 import { transcriptLine, type ChunkableMessage } from "@/lib/dm/scene-logic";
@@ -78,7 +78,7 @@ const SUMMARY_MAX_CHARS = 8_000;
 // had scouted, and how many stood in it, reached the storyteller only through
 // this summary, which kept the place and lost the number.
 export const COMPACTION_SYSTEM =
-  "You maintain the canonical campaign memory for an ongoing D&D 5e game. Merge the existing summary with the new passages into one updated summary. Preserve plot threads, NPCs met, promises, injuries, loot, locations, and party decisions, and who and how many were at each place the party found (a camp of five: a captain, two soldiers, two archers) with what became of each of them. Compact past-tense prose, at most 500 words. Output only the summary.";
+  `You maintain the canonical campaign memory for an ongoing D&D 5e game. Merge the existing summary with the new passages into one updated summary. Preserve plot threads, NPCs met, promises, injuries, loot, locations, and party decisions, and who and how many were at each place the party found (a camp of five: a captain, two soldiers, two archers) with what became of each of them. ${SAID_IS_NOT_SHOWN} Compact past-tense prose, at most 500 words. Output only the summary.`;
 const MILESTONE_BLOCK_MAX = 1_500;
 const MILESTONE_HEADING = "Recorded milestones (verbatim from the server's record):";
 
@@ -282,7 +282,8 @@ async function extractCharacterEvents(campaign: Campaign, transcript: string, ba
         {
           role: "system",
           content: withLanguage(
-            'Extract durable memory from this D&D transcript as JSON only, shaped: {"events": [{"characterName": string, "kind": "achievement"|"item"|"relationship"|"death"|"level_up"|"story", "summary": string}], "facts": [{"category": "location"|"npc"|"promise"|"world"|"party"|"lore", "subject": string, "fact": string}]}. events: lasting per-character milestones worth remembering months later (victories, treasures, bonds, deaths, oaths), one past-tense sentence each. facts: up to 6 world-state facts the passages established (who is where, who holds what, alliances, deaths, promises, debts); subject names who or what each fact is about. Empty arrays if none. No code fences.' +
+            'Extract durable memory from this D&D transcript as JSON only, shaped: {"events": [{"characterName": string, "kind": "achievement"|"item"|"relationship"|"death"|"level_up"|"story", "summary": string}], "facts": [{"category": "location"|"npc"|"promise"|"world"|"party"|"lore", "subject": string, "fact": string}]}. events: lasting per-character milestones worth remembering months later (victories, treasures, bonds, deaths, oaths), one past-tense sentence each. facts: up to 6 world-state facts the passages showed (who is where, who holds what, alliances, deaths, promises, debts); subject names who or what each fact is about. Empty arrays if none. No code fences. ' +
+              SAID_IS_NOT_SHOWN +
             (onFile.shown.length ? ` ${CONSOLIDATION_INSTRUCTIONS}` : ""),
             campaign.gameSettings.tableLanguage,
           ),

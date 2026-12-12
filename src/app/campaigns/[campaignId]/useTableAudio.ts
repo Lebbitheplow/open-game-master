@@ -18,6 +18,7 @@ export function useTableAudio(state: CampaignState) {
     state.ambience,
     state.ambienceSting,
     Boolean(state.campaign?.gameSettings?.ambienceEnabled),
+    state.scare?.sting ?? "",
   );
   const duckAmbience = ambience.setDucked;
   useEffect(() => {

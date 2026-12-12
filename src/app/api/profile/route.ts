@@ -32,6 +32,7 @@ const settingsSchema = z.object({
   ambienceBedLevel: volumeSchema.optional(),
   ambienceMusicLevel: volumeSchema.optional(),
   ambienceMusicRepeat: z.boolean().optional(),
+  ambienceBedRepeat: z.boolean().optional(),
   chimeMuted: z.boolean().optional(),
   diceLook: diceLookSchema.optional(),
   skipHeroPage: z.boolean().optional(),

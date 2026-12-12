@@ -92,6 +92,7 @@ import fs from "node:fs";
 import { call } from "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { behindFront } from "./lib/roll-front.mjs";
 import { combatKit, DUMMY, TRAINED } from "./lib/enforce-combat.mjs";
 import { settleQueue } from "./lib/enforce-narrator.mjs";
 import { FULL_CASTER_SLOTS, slotsOf } from "./lib/enforce-spells.mjs";
@@ -302,9 +303,9 @@ function holdsCheck(roll, { before, kind = "skill_check", skill, ability, say, f
     assert.ok(getDmTurn(turn).rollIds.includes(roll.id), `${what}: it is not on the turn of the call that made it`);
   }
   const label = kind === "skill_check" ? "Skill check" : "Ability check";
-  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", label)} (${french})`, `${what}: a French table's card`);
+  assert.equal(rollCardLabel(fr, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("fr", label)} (${behindFront(translate, "fr", french, roll, sheet)})`, `${what}: a French table's card`);
   if (spanish !== undefined) {
-    assert.equal(rollCardLabel(es, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("es", label)} (${spanish})`, `${what}: a Spanish table's card`);
+    assert.equal(rollCardLabel(es, roll, sheet?.name), `${sheet ? `${sheet.name} · ` : ""}${translate("es", label)} (${behindFront(translate, "es", spanish, roll, sheet)})`, `${what}: a Spanish table's card`);
   }
 }
 
@@ -325,7 +326,7 @@ await test("a Hide: the Stealth names the character in front and says its skill 
     spanish: "Aria: Stealth para esconderse: Stealth",
   });
   assert.equal(made[0].detail, "Aria: Stealth to hide: stealth");
-  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de compétence (Aria : Discrétion pour se cacher : Discrétion)");
+  assert.equal(rollCardLabel(fr, made[0], aria.name), "Aria · Test de compétence (Discrétion pour se cacher : Discrétion)");
 });
 
 await test("a shove and a grapple: the character's Athletics says the creature it is aimed at, by its id, and the creature's side names the creature in front and no skill, since it takes the better of two; the creature's side is on no sheet and the table's to see, as before", async () => {
@@ -666,7 +667,7 @@ await test("an improvised action: against a DC the check says its skill by its n
     spanish: `Aria: ${translate("es", "Strength")} para improvisar: ${codeEs("str")}`,
   });
   assert.equal(bare.made[0].detail, "Aria: Strength to improvise: str");
-  assert.equal(rollCardLabel(fr, bare.made[0], aria.name), "Aria · Test de caractéristique (Aria : Force pour improviser : FOR)");
+  assert.equal(rollCardLabel(fr, bare.made[0], aria.name), "Aria · Test de caractéristique (Force pour improviser : FOR)");
 
   // Against a creature: its d20 first, then the character's.
   turnOf(kit, aria);
@@ -1299,7 +1300,7 @@ await test("a creature the GM keeps off the board that a character shoves, or wh
   const unseen = ([shove, side], where) => {
     assert.equal(shove.detail, "Aria: Athletics to shove someone unseen: athletics", `${where}: the shove's sentence`);
     assert.deepEqual(shove.parts.check, { say: "shove", of: { kind: "unseen" }, who: asSheet(aria), tail: true }, `${where}: the shove's own words`);
-    assert.equal(rollCardLabel(fr, shove, aria.name), "Aria · Test de compétence (Aria : Athlétisme pour bousculer quelqu’un hors de vue : Athlétisme)", `${where}: a French table's card of the shove`);
+    assert.equal(rollCardLabel(fr, shove, aria.name), "Aria · Test de compétence (Athlétisme pour bousculer quelqu’un hors de vue : Athlétisme)", `${where}: a French table's card of the shove`);
     // The creature's own side opens with the words, which take their capital.
     assert.equal(side.detail, "Someone unseen: contest against the shove", `${where}: the other side's sentence`);
     assert.deepEqual(side.parts.check, { say: "against_shove", who: { kind: "unseen" } }, `${where}: the other side's own words`);
@@ -1335,7 +1336,7 @@ await test("a creature the GM keeps off the board that a character shoves, or wh
   const shown = sent(escaped.made[0]);
   assert.equal(shown.detail, "Aria: athletics to escape someone unseen's grapple (DC 12): athletics");
   assert.deepEqual(shown.parts.check, { say: "escape_from", of: { kind: "unseen" }, who: asSheet(aria), dc: 12, tail: true });
-  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Test de compétence (Aria : Athlétisme pour se libérer de l’empoignade de quelqu’un hors de vue (DD 12) : Athlétisme)");
+  assert.equal(rollCardLabel(fr, shown, aria.name), "Aria · Test de compétence (Athlétisme pour se libérer de l’empoignade de quelqu’un hors de vue (DD 12) : Athlétisme)");
   assert.equal(leaks(shown), false, "the escape names the hidden creature");
 
   // The captain, whom the table sees, is still the captain: the bandit's
@@ -1371,9 +1372,11 @@ await test("a Hide on a seat that rolls its own dice: the card that waits says t
   assert.equal(card.detail, before, "the card's sentence is not the one the site wrote before");
   assert.equal(card.reason, before);
   assert.deepEqual(card.parts, { used: bySkill("stealth"), check: hides, worded: CHECK_WORDS_VERSION }, "the card does not say the check in fields");
-  // What the seat is sent of it: the fields that make its words, and no id.
-  assert.deepEqual(publicPendingRoll(card).parts, { used: bySkill("stealth"), check: { ...hides, who: { kind: "sheet", name: aria.name } }, worded: CHECK_WORDS_VERSION });
-  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Test de compétence (Aria : Discrétion pour se cacher : Discrétion)");
+  // What the seat is sent of it: the fields that make its words, and no id
+  // but the one the card is dealt to, who rolls: the card says whose it is,
+  // and names them once, in front.
+  assert.deepEqual(publicPendingRoll(card).parts, { used: bySkill("stealth"), check: hides, worded: CHECK_WORDS_VERSION });
+  assert.equal(rollCardLabel(fr, { kind: card.kind, detail: card.detail, attacker: null, characterId: card.characterId, parts: publicPendingRoll(card).parts }, aria.name), "Aria · Test de compétence (Discrétion pour se cacher : Discrétion)");
 
   // The player enters their d20.
   world.signIn({ id: aria.userId });
@@ -1390,7 +1393,7 @@ await test("a Hide on a seat that rolls its own dice: the card that waits says t
   assert.equal(roll.characterId, aria.id);
   assert.equal(roll.visibility, "public");
   assert.equal(roll.total, 12);
-  assert.equal(rollCardLabel(fr, roll, aria.name), `Aria · Test de compétence (Aria : Discrétion pour se cacher : Discrétion (${translate("fr", "physical", { context: "roll.dice" })}))`);
+  assert.equal(rollCardLabel(fr, roll, aria.name), `Aria · Test de compétence (Discrétion pour se cacher : Discrétion (${translate("fr", "physical", { context: "roll.dice" })}))`);
 });
 
 await test("a feature that rolls a character's last failed check again still takes the character's own: a creature's check of the same skill, which now says that skill in a field, rolled in the same call and in a later one, is never the check it rolls again", async () => {

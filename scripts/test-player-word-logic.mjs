@@ -9,7 +9,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { englishHold, englishActs, englishDeclines, onlyAsks, onlyAsksOrListens, onlyAsked, onlySpoke, spokenDeedRefusal, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
+const { englishHold, englishActs, englishDeclines, heldOff, heldOffRefusal, onlyAsks, onlyAsksOrListens, onlyAsked, onlySpoke, spokenDeedRefusal, askedSwayRefusal, readPlayerWord, unaskedRefusal, heldRefusal } = await import("../src/lib/dm/player-word-logic.ts");
 const { parseWordReading } = await import("../src/lib/dm/player-word-read.ts");
 
 const FIGHT = "2026-11-08T12:00:00.000Z";
@@ -174,6 +174,76 @@ assert.equal(onlyAsksOrListens("Continúa.", false), true, "another language hea
 assert.equal(onlyAsksOrListens("Sigo adelante.", false), false, "another language reads nothing else as listening");
 assert.equal(onlyAsksOrListens("I listen to her story.", false), false, "the English words are read at an English table only");
 assert.match(askedSwayRefusal("Kara"), /^Kara's player only asked a question or listened, .*nothing was rolled\. Answer in character/);
+
+// A greeting, a thank-you, and words that say the asker is not doing it yet
+// or only wants to know leave a question only asking (issue 1320: they read
+// as acts, and Persuasion rolled for an attendant who admits whoever asks).
+for (const text of [
+  '"Good afternoon. May we go in and look at the first painting? We are not going in just yet, we only want to know if we may."',
+  "Hello! Can we come in?",
+  "Thank you, Ilse. Is the hall open today?",
+  "Excuse me, sir. Where is the first painting?",
+  "Hello there. Do you know the road?",
+  "May we enter? Not yet, we're just asking.",
+  "Could we go inside? We won't go in yet.",
+  "Is the gallery open? I'd just like to know.",
+  "Good morning, Ilse! Good morning. Is it far?",
+]) {
+  assert.equal(onlyAsksOrListens(text), true, text);
+  assert.equal(onlyAsked([{ content: text, card: null }], true), true, text);
+}
+for (const text of [
+  "Good afternoon.",
+  "Good afternoon. Let us in now.",
+  "Hello. We go in.",
+  "May we go in? We are not going in yet, but we will force the door if you refuse.",
+  "Thanks, now open the door.",
+  "Please, open the door.",
+  "Not yet. I draw my sword.",
+  "Can we come in? We only want to know if you'll open it, or we break it down.",
+  "Thank you, Ilse. Give me the key.",
+]) {
+  assert.equal(onlyAsksOrListens(text), false, text);
+}
+for (const text of [
+  "„Guten Tag. Dürfen wir hinein und uns das erste Bild ansehen? Wir gehen aber noch nicht hinein.“",
+  "Danke, Frau Varn. Ist die Galerie heute offen?",
+  "Wir wollen nur wissen, ob wir dürfen. Dürfen wir rein?",
+  "Bonjour, madame. Pouvons-nous entrer ? Nous n'entrons pas encore.",
+  "Merci. Où est le premier tableau ? Je demande juste.",
+  "¡Hola! ¿Podemos entrar? Todavía no entramos, solo queremos saber si podemos.",
+  "Gracias, señora. ¿Dónde está el cuadro? No entramos todavía.",
+]) {
+  assert.equal(onlyAsksOrListens(text, false), true, text);
+}
+for (const text of [
+  "Guten Tag. Wir gehen hinein.",
+  "Danke. Und jetzt gib mir den Schlüssel.",
+  "Noch nicht. Ich ziehe mein Schwert.",
+  "Bonjour. Nous entrons.",
+  "Merci, maintenant ouvrez la porte.",
+  "Hola. Entramos.",
+  "Todavía no, pero te vamos a obligar.",
+]) {
+  assert.equal(onlyAsksOrListens(text, false), false, text);
+}
+assert.equal(onlyAsksOrListens("Good afternoon. Is it far?", false), false, "the English courtesies are read at an English table only");
+assert.equal(onlyAsks("Good afternoon. Is it far?"), false, "the fight-turn reader keeps questions only");
+// Lines that only ask or greet, one of which says they are not going yet,
+// hold the party where it stands (heldOff, issue 1320).
+const said = (...texts) => texts.map((content) => ({ content, card: null }));
+assert.equal(heldOff(said('"Good afternoon. May we go in? We are not going in just yet, we only want to know if we may."'), true), true);
+assert.equal(heldOff(said("May we go in?", "Not yet."), true), true, "one line asks, another holds off");
+assert.equal(heldOff(said("We are not going in yet."), true), true);
+assert.equal(heldOff(said("„Dürfen wir hinein? Wir gehen aber noch nicht hinein.“"), false), true);
+assert.equal(heldOff(said("¿Podemos entrar? Todavía no entramos."), false), true);
+assert.equal(heldOff(said("May we go in?"), true), false, "a plain question for leave says nothing of waiting");
+assert.equal(heldOff(said("Good afternoon. May we go in?"), true), false);
+assert.equal(heldOff(said("Not yet.", "We go in."), true), false, "a line that goes is a choice made");
+assert.equal(heldOff(said("We are not going in yet, but Bram picks the lock."), true), false);
+assert.equal(heldOff([{ content: "Not yet.", card: "help" }], true), false, "a Hand card is a choice made");
+assert.equal(heldOff([], true), false);
+assert.equal(heldOffRefusal(["Kara", "Brom"]), "Kara and Brom's players said they are not going yet, so the party did not move. Answer where the party stands, and do not narrate them arriving: they go when a player says so.");
 
 // ---- the reading ----
 

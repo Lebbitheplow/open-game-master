@@ -45,6 +45,12 @@
 //           A roll nobody made names its source (src/lib/roll-sources.ts),
 //           which goes in front of its card: its words do not say the source
 //           a second time, and they name the character it lands on.
+//           And on every roll whose fields make its words: a save, a check
+//           or a die that names who rolls (`who`) names the creature in
+//           front of its card by kind and id, so the card leaves the name
+//           out of the words and says it once (issue #1064, step 3,
+//           src/lib/roll-words.ts rollWords `front`). One named there by
+//           name alone would be said twice, and nothing could tell.
 //   asked   it is marked as a roll an AI GM asked for only where that GM's
 //           own request_roll made it (issue #1073). The gate that holds an
 //           AI GM's damage and healing numbers takes a total from the turn's
@@ -116,6 +122,8 @@ const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const { ABILITIES, rollAbility, rollKeepsConcentration, rollPhysical, rollSkill, rollWeaponRow } = await import("../src/lib/roll-parts.ts");
+const { rollCardLabel, rollerName, rollFront } = await import("../src/lib/roll-labels.ts");
+const { translate } = await import("../src/lib/messages-logic.ts");
 const { makesWords, ROLL_CONDITIONS, ROLL_EFFECTS, ROLL_NOTES, rollSentence, THROWN_WORDS, THROWN_WORDS_VERSION } = await import("../src/lib/roll-words.ts");
 const { matchWeapon, UNARMED_STRIKE_KEY, weaponNamed } = await import("../src/lib/srd/weapons.ts");
 const { matchArmor } = await import("../src/lib/srd/armor.ts");
@@ -417,9 +425,7 @@ const UNTAGGED_HERO_SITES = new Set([]);
 const UNTAGGED_OTHER_SITES = new Set([
   "lib/dm/roll-gates.ts#rollContest",
   "lib/dm/action-common.ts#rollEnemyContest",
-  "lib/dm/roll-card.ts#rollCard",
   "lib/dm/roll-card.ts#wordedCard",
-  "lib/dm/roll-card.ts#dmRoll",
   "lib/dm/roll-card.ts#wordedDmRoll",
   "lib/dm/social-tools.ts#handleNpcReaction",
 ]);
@@ -726,6 +732,8 @@ function wordsGaps(said, family) {
   return gaps;
 }
 
+const EN = (key, vars) => translate("en", key, vars);
+
 function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, family = null, sourcedRow = false) {
   const rolls = rollsAfter(world.campaignId, mark);
   const problems = { home: [], sent: [], roller: [], asked: [], parts: [], words: [] };
@@ -803,6 +811,20 @@ function recordProblems(mark, seq, cards, hazardRow = false, askedRow = false, f
       problems.roller.push(`${what}: names nobody`);
     }
     const lands = roll.characterId ? world.sheet(roll.characterId)?.name : null;
+    // Who rolls, where the fields say so, against who the card shows in
+    // front. Several that roll as one keep their name with their number.
+    const thrower = makesWords(roll.parts) ? (roll.parts.save ?? roll.parts.check ?? roll.parts.die)?.who : null;
+    const front = rollFront(roll, lands ?? undefined);
+    const shown = rollerName(roll, lands ?? undefined);
+    if (thrower?.name && front && typeof roll.parts.check?.count !== "number") {
+      const told = thrower.id === front.id && thrower.kind === front.kind;
+      const label = rollCardLabel(EN, roll, lands ?? undefined);
+      if (!told && thrower.name === shown) {
+        problems.roller.push(`${what}: its fields name ${shown} as who rolls with no id the card can tell them by (${JSON.stringify(thrower)} against ${JSON.stringify(front)}), so the card says the name twice: "${label}"`);
+      } else if (told && label.includes(`${thrower.name}: `)) {
+        problems.roller.push(`${what}: ${thrower.name} is in front of the card and its words say who rolls again: "${label}"`);
+      }
+    }
     if (roll.attacker?.kind === "hazard") {
       const by = roll.attacker;
       if (!HAZARDS.has(by.hazard)) {
@@ -1083,7 +1105,7 @@ const SITES = {
   "lib/dm/pc-attack-resolve.ts#throwToHit": "H",
   "lib/dm/pet-tools.ts#handlePetAttack": "H a bound creature's attack, which its player rolls",
   "lib/dm/prismatic.ts#rollRays": "D",
-  "lib/dm/roll-card.ts#dmRoll": "F the GM's dice", "lib/dm/roll-card.ts#wordedDmRoll": "F the same for a creature's check that says its words in fields", "lib/dm/roll-card.ts#rollCard": "D a helper for damage, healing and creature dice", "lib/dm/roll-card.ts#wordedCard": "D the same helper for a roll that says its words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
+  "lib/dm/roll-card.ts#wordedDmRoll": "F the GM's dice and a creature's check, which say their words in fields", "lib/dm/roll-card.ts#wordedCard": "D a helper for damage, healing and creature dice, which say their words in fields", "lib/dm/roll-card.ts#secretRoll": "F",
   "lib/dm/roll-gates.ts#rollContest": "F",
   "lib/dm/slow-cast.ts#slowHoldsCast": "H the d20 a slowed caster rolls",
   "lib/dm/social-tools.ts#handleNpcReaction": "F",

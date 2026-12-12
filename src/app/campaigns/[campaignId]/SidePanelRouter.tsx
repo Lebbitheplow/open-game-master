@@ -52,6 +52,7 @@ import type { LeadPanel as LeadPanelComponent } from "@/app/campaigns/[campaignI
 import type { SessionSettings as SessionSettingsComponent } from "@/app/campaigns/[campaignId]/SessionSettings";
 import { PanelLoading, panels } from "@/app/campaigns/[campaignId]/side-panel-loaders";
 import { mayWritePartyBackstory } from "@/lib/dm/party-story";
+import { scaresOn } from "@/lib/dm/scare-logic";
 
 // Every panel but the party roster (the tab a table opens on) is its own
 // download, fetched when its tab is first opened or, sooner, when the
@@ -396,6 +397,9 @@ export function SidePanelRouter({
           powerfulCritical: campaign?.gameSettings?.variantRules?.powerfulCritical ?? false,
           criticalDamageMods: campaign?.gameSettings?.variantRules?.criticalDamageMods ?? false,
           supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+          // Not a variant rule, but read like one by the console's forms: the
+          // Illustrate form's scare fields only where a scare can land.
+          popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
         }}
       />
 </Suspense>

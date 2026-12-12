@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
+import { StarOnGitHub } from "@/components/StarOnGitHub";
 import type { BuildInfo, UpdateStatus } from "@/lib/build-info";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
@@ -240,6 +241,7 @@ export function AboutDialog({ open, onOpenChange, isAdmin = false }: { open: boo
             <a href={`${about.repositoryUrl}/releases`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-stone-400 underline-offset-2 hover:text-amber-200 hover:underline">
               Release notes <ExternalLink className="size-3" />
             </a>
+            <StarOnGitHub className="text-stone-400 underline-offset-2 hover:text-amber-200 hover:underline" />
             {isAdmin ? (
               <a href={`${about.repositoryUrl}/issues`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-stone-400 underline-offset-2 hover:text-amber-200 hover:underline">
                 Report a problem <ExternalLink className="size-3" />

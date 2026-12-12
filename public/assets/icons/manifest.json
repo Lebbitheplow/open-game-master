@@ -15892,6 +15892,17 @@
       "seed": 1500551471
     },
     {
+      "id": "glyph-cue-scream-close",
+      "group": "glyph",
+      "key": "cue-scream-close",
+      "label": "Scream, close",
+      "src": "/assets/icons/glyph/cue-scream-close.webp",
+      "bytes": 4358,
+      "generator": "image_gen",
+      "width": 128,
+      "height": 128
+    },
+    {
       "id": "glyph-cue-sword-clash",
       "group": "glyph",
       "key": "cue-sword-clash",

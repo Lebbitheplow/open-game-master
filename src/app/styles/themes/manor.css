@@ -1,0 +1,164 @@
+/* manor: both brightness palettes, then its materials. See docs/appearance-themes.md.
+   A family house nobody lives in, and it is watching. The neutral ramp is
+   the house itself: plum-black timber and shadow by night, faded cream
+   wallpaper under grey daylight by day. The accent ramp is the wallpaper's
+   dusty rose (hue about 345, low in chroma): greyer and paler than the app's
+   danger red, nowhere near its warning amber or success green, so a rose key
+   is never read as a warning. The blood is only in the painted rail, round its eyes.
+   Gothic, Unquiet Depths and Ossuary also suit horror: those are cathedral
+   stone, drowned stone, and bone and cloth. This one is domestic: wood and
+   paper, with no stone anywhere. */
+[data-appearance="manor"][data-theme="dark"] {
+  --background: #120d0f;
+  --foreground: #ece3e0;
+  --color-stone-950: #1a1316;
+  --color-stone-900: #231a1e;
+  --color-stone-800: #30252a;
+  --color-stone-700: #47383e;
+  --color-stone-600: #75636a;
+  --color-stone-500: #b3a3a8;
+  --color-stone-400: #c5b8bb;
+  --color-stone-300: #d6cccd;
+  --color-stone-200: #e5dddc;
+  --color-stone-100: #f0eae8;
+  --color-stone-50: #f9f5f3;
+  --color-amber-950: #2a161c;
+  --color-amber-900: #3d2029;
+  --color-amber-800: #572f3b;
+  --color-amber-700: #76424f;
+  --color-amber-600: #975a69;
+  --color-amber-500: #b97a88;
+  --color-amber-400: #cf99a4;
+  --color-amber-300: #dfb5bd;
+  --color-amber-200: #ecd0d5;
+  --color-amber-100: #f5e5e8;
+  --color-amber-50: #fbf3f4;
+  --material-inset: #150f12;
+  --material-paper: #1e161a;
+  --material-metal: #ecd0d5;
+  --material-edge: #76424f;
+  /* Panels lie over the dark wallpaper nearly opaque: its roses are a
+     rumour at the edges of a panel, never under a line of text. */
+  --material-panel-wash: linear-gradient(#231a1ef2, #1a1316f5);
+  --material-control-wash: linear-gradient(#3a2c32c7, #241a1edb);
+  /* The page: one bar of cold moonlight from the top, shadow below. */
+  --material-body-wash: radial-gradient(ellipse 80% 50% at 50% 0%, #8fa3c62b, transparent 70%), linear-gradient(#120d0f99, #0b0709d1);
+  --material-rail-wash: linear-gradient(#2a1f2366, #150f128c);
+  --material-send-edge: #cf99a4;
+  --material-scrim: linear-gradient(#1d24389c, #120d0f52 45%, #120d0fcc);
+}
+[data-appearance="manor"][data-theme="light"] {
+  --background: #d8d2c8;
+  --foreground: #241b1d;
+  --color-stone-950: #f4efe4;
+  --color-stone-900: #e9e2d5;
+  --color-stone-800: #dcd3c5;
+  --color-stone-700: #bfb3a6;
+  --color-stone-600: #85776f;
+  --color-stone-500: #584c49;
+  --color-stone-400: #4b403e;
+  --color-stone-300: #3c3231;
+  --color-stone-200: #2d2526;
+  --color-stone-100: #20191b;
+  --color-stone-50: #150f11;
+  --color-amber-950: #f8ecee;
+  --color-amber-900: #f0d9dd;
+  --color-amber-800: #e2bcc4;
+  --color-amber-700: #c9929e;
+  --color-amber-600: #9a5568;
+  --color-amber-500: #7c4053;
+  --color-amber-400: #683445;
+  --color-amber-300: #542a38;
+  --color-amber-200: #42202c;
+  --color-amber-100: #30171f;
+  --color-amber-50: #200e14;
+  --material-inset: #f7f3ea;
+  --material-paper: #ece5d8;
+  --material-metal: #542a38;
+  --material-edge: #9a5568;
+  /* Grey daylight on faded paper: the panels are plain cream, the page
+     between them lets the wallpaper through. */
+  --material-panel-wash: linear-gradient(#f4efe4eb, #e9e2d5ee);
+  --material-control-wash: linear-gradient(#ebe4d7db, #d3c9bbe6);
+  --material-body-wash: linear-gradient(#d8d2c8b3, #cbc4b9c2);
+  --material-rail-wash: linear-gradient(#3a2c3266, #3a2c3266);
+  --material-send-edge: #c9929e;
+  --material-scrim: linear-gradient(#e3dfd899, #e3dfd840 45%, #d8d2c8bb);
+}
+
+/* Materials that hold in both brightness modes: tarnished fittings, keys in
+   the wallpaper's faded rose gone dark, and round sockets like the corners'. */
+[data-appearance="manor"] {
+  /* The night palette again, in either brightness: what a painting carries
+     (the title screen's top fold) stays night in the day theme too.
+     scripts/test-appearance.mjs holds it equal to the dark block. */
+  --theme-night-background: #120d0f;
+  --theme-night-foreground: #ece3e0;
+  --theme-night-stone-950: #1a1316;
+  --theme-night-stone-900: #231a1e;
+  --theme-night-stone-800: #30252a;
+  --theme-night-stone-700: #47383e;
+  --theme-night-stone-600: #75636a;
+  --theme-night-stone-500: #b3a3a8;
+  --theme-night-stone-400: #c5b8bb;
+  --theme-night-stone-300: #d6cccd;
+  --theme-night-stone-200: #e5dddc;
+  --theme-night-stone-100: #f0eae8;
+  --theme-night-stone-50: #f9f5f3;
+  --theme-night-amber-950: #2a161c;
+  --theme-night-amber-900: #3d2029;
+  --theme-night-amber-800: #572f3b;
+  --theme-night-amber-700: #76424f;
+  --theme-night-amber-600: #975a69;
+  --theme-night-amber-500: #b97a88;
+  --theme-night-amber-400: #cf99a4;
+  --theme-night-amber-300: #dfb5bd;
+  --theme-night-amber-200: #ecd0d5;
+  --theme-night-amber-100: #f5e5e8;
+  --theme-night-amber-50: #fbf3f4;
+  /* Tarnished silver plate: a candlestick nobody has polished. */
+  --material-metal-finish: linear-gradient(135deg, #d9d2cf, #7f7477 46%, #bdb3b3 52%, #4f4649);
+  --material-metal-ink: #1c1417;
+  /* Faded rose gone dark, under light labels, the same in day and night. */
+  --material-primary-wash: linear-gradient(#6f3a4af0, #4a2431f5);
+  --material-send-wash: linear-gradient(#6f3a4a, #4a2431);
+  /* What is chosen is the house's own dark timber, so it never reads as one more rose key. */
+  --material-chosen-wash: linear-gradient(#5b4a41, #3b2e28);
+  --material-fitting-radius: 999px;
+  --material-control-radius: 3px;
+  --material-panel-radius: 4px;
+  --material-bubble-radius: 4px;
+  --material-tab-radius: 4px 4px 0 0;
+  --material-chip-radius: 3px;
+  --material-sigil-radius: 3px;
+  --appearance-corner: 0.2rem;
+}
+/* The frame's corner block is a face in cloth, half as wide again as the
+   rail of eyes beside it. The painting is drawn at the block's width, so the
+   rail is about two thirds of that: 35px on the table, 42px on a lobby
+   card, 11px and 18px on a phone. The layout keeps room for the rail, not
+   the block, so only a face reaches into a corner, where no text starts;
+   the table keeps 46px, which also holds the enlarged map's heading clear
+   of the whole block. */
+[data-appearance="manor"] {
+  --theme-table-frame-width: 46px;
+  --theme-table-frame-width-small: 16px;
+  --theme-lobby-frame-width: 42px;
+  --theme-lobby-frame-width-small: 18px;
+}
+[data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 52px; }
+[data-appearance="manor"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 62px; }
+@media (max-width: 1023px) {
+  [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 16px; }
+}
+@media (max-width: 540px) {
+  [data-appearance="manor"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 27px; }
+}
+/* Dark timber on a dark wall: a soft shadow seats it on the page. */
+[data-appearance="manor"] .theme-ornaments::before { filter: drop-shadow(0 2px 3px #0009); }
+/* A phone keeps 12px for the rail and nothing for a shadow: under the top
+   rail it fell on the table's name, and beside the left one on the bar's
+   first icon (scenario phone-frame). */
+@media (max-width: 1023px) {
+  [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { filter: none; }
+}

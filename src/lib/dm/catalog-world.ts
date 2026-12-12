@@ -783,6 +783,25 @@ export const STORY_ADJUDICATIONS: CatalogEntry[] = [
         kind: "characters",
         help: "Two at most: their portraits are passed as references.",
       },
+      {
+        name: "scare",
+        label: "Pop scare",
+        kind: "boolean",
+        help: "Lands on every screen at once when it is painted, with no warning under the passage.",
+        // Only at a table that plays them (scare-logic.ts scaresOn), and only
+        // on a host that reads the field: an older one paints it quietly.
+        variant: "popScares",
+        host: { feature: "popScares" },
+      },
+      {
+        name: "sting",
+        label: "Sound with the scare",
+        kind: "select",
+        options: cueOptions("sting"),
+        variant: "popScares",
+        host: { feature: "popScares" },
+        onlyWhen: { field: "scare", equals: ["true"] },
+      },
     ],
   },
 ];

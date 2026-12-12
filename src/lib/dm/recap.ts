@@ -1,4 +1,5 @@
 import { withLanguage } from "@/lib/dm/table-language-logic";
+import { SAID_IS_NOT_SHOWN } from "@/lib/dm/fact-logic";
 import { RECAP_PREFIX } from "@/lib/campaign-types";
 import {
   allocateSeq,
@@ -88,8 +89,8 @@ export async function runResumeRecap(campaignId: string, session?: RecapSession)
         role: "system",
         content: withLanguage(
           lastSession
-            ? `Write a short 'Previously, on...' recap of session ${session?.number} for a D&D table returning after a break. 4-6 sentences, past tense, second person plural: what the party did in that session, in order, ending on where the party stands now. Output only the recap.`
-            : "Write a short 'Previously, on...' recap for a D&D table returning after a break. 3-5 sentences, past tense, second person plural, ending on where the party stands now. Output only the recap.",
+            ? `Write a short 'Previously, on...' recap of session ${session?.number} for a D&D table returning after a break. 4-6 sentences, past tense, second person plural: what the party did in that session, in order, ending on where the party stands now. ${SAID_IS_NOT_SHOWN} Output only the recap.`
+            : `Write a short 'Previously, on...' recap for a D&D table returning after a break. 3-5 sentences, past tense, second person plural, ending on where the party stands now. ${SAID_IS_NOT_SHOWN} Output only the recap.`,
           campaign.gameSettings.tableLanguage,
         ),
       },

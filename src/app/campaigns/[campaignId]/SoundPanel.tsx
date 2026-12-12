@@ -44,6 +44,12 @@ const LAYER_LABEL: Record<AmbienceLayerName, string> = { bed: "Room", music: "Mu
 // The layer's level slider, said whole ("Room level"), so French keeps its
 // elisions without composing.
 const LAYER_LEVEL: Record<AmbienceLayerName, string> = { bed: "Room level", music: "Music level" };
+// What Repeat keeps on each row, said whole for the same reason.
+const LAYER_REPEAT_HINT: Record<AmbienceLayerName, string> = {
+  bed: "Keep playing this room sound until the room changes. Next picks another, which then repeats.",
+  music: "Keep playing this song until the music changes. Next picks another, which then repeats.",
+};
+const LAYER_REPEAT_LABEL: Record<AmbienceLayerName, string> = { bed: "Repeat the room sound", music: "Repeat the song" };
 
 async function steer(t: T, campaignId: string, body: Record<string, unknown>): Promise<string | null> {
   try {
@@ -76,9 +82,12 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
   const level = layer === "bed" ? ambience.bedLevel : ambience.musicLevel;
   const setLevel = layer === "bed" ? ambience.setBedLevel : ambience.setMusicLevel;
   // Repeat only matters where there is another take to move on to: a cue
-  // with one take loops it already (issue 1262).
-  const canRepeat = layer === "music" && takes.length > 1;
-  const repeating = canRepeat && ambience.musicRepeat;
+  // with one take loops it already (issue 1262). Every shipped room has one
+  // take, so the Room row shows it only where a table added room takes.
+  const repeatOn = layer === "bed" ? ambience.bedRepeat : ambience.musicRepeat;
+  const setRepeat = layer === "bed" ? ambience.setBedRepeat : ambience.setMusicRepeat;
+  const canRepeat = takes.length > 1;
+  const repeating = canRepeat && repeatOn;
   return (
     <div className="sound-layer" data-playing={snapshot.playing ? "" : undefined}>
       <div className="flex items-center gap-3">
@@ -110,13 +119,14 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
           </div>
         </div>
         {canRepeat ? (
-          <Tooltip content={t("Keep playing this song until the music changes. Next picks another, which then repeats.")}>
+          <Tooltip content={t(LAYER_REPEAT_HINT[layer])}>
             <button
               type="button"
-              onClick={() => ambience.setMusicRepeat(!ambience.musicRepeat)}
-              aria-pressed={ambience.musicRepeat}
-              data-on={ambience.musicRepeat ? "" : undefined}
-              className={cn(ui.btnSmall, ambience.musicRepeat && "border-amber-500/70 bg-amber-400/10 text-amber-100")}
+              onClick={() => setRepeat(!repeatOn)}
+              aria-pressed={repeatOn}
+              aria-label={t(LAYER_REPEAT_LABEL[layer])}
+              data-on={repeatOn ? "" : undefined}
+              className={cn(ui.btnSmall, repeatOn && "border-amber-500/70 bg-amber-400/10 text-amber-100")}
             >
               <Repeat1 className="size-4" aria-hidden="true" />
               {/* The icon alone on a phone, where the word squeezed the song's name off the row. */}

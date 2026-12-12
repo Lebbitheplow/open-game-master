@@ -12,7 +12,7 @@
 // reaction was spent and the effect was "resolved from its own text".
 
 import { wordedCard } from "@/lib/dm/roll-card";
-import { dieSaid, featureParts, featureUsed, foeTarget, ownDieParts, recordedUsed, rolledAgainParts, saveSaid, sheetTarget } from "@/lib/roll-parts";
+import { dieSaid, featureParts, featureUsed, foeTarget, ownDieParts, recordedNote, recordedUsed, rolledAgainParts, saveSaid, sheetTarget } from "@/lib/roll-parts";
 import { bothBonded, teleportBeside } from "@/lib/dm/protective-bond";
 import { SOUL_TRINKET, gainTrinket } from "@/lib/dm/mt-mr-trinkets";
 import { rollSurge } from "@/lib/dm/mt-fb-wild-surge";
@@ -227,7 +227,7 @@ export function rollHitAgainAtDisadvantage(
       ? swing.natural
       : swing.advantage === "advantage"
         ? (swing.faces[0] ?? swing.natural)
-        : Math.min(swing.natural, wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hit.record.attacker, swing.attack ?? hit.record.attack) }), name, sheetTarget(ctx.sheet)), "1d20", rerollAttacker(hit.record)).total);
+        : Math.min(swing.natural, wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again_disadvantage", { from: recordedUsed(hit.record, swing) }), name, sheetTarget(ctx.sheet), recordedNote(hit.record, swing)), "1d20", rerollAttacker(hit.record)).total);
   const total = swing.total - swing.natural + kept;
   const missed = kept !== 20 && (kept === 1 || total < swing.vsAc);
   if (!missed) {
@@ -698,7 +698,7 @@ function resolve(ctx: Ctx, found: Found): ToolResult | ToolError {
       }
       // One d20 in place of the die that counted, even from a roll with advantage:
       // the new roll is the one used, so the other die does not save the hit.
-      const natural = wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again", { from: recordedUsed(hit.record.attacker, swing.attack ?? hit.record.attack) }), reaction.name, sheetTarget(ally)), "1d20", rerollAttacker(hit.record)).total;
+      const natural = wordedCard(ctx.campaign, ctx.turn, null, "attack", rolledAgainParts(dieSaid("again", { from: recordedUsed(hit.record, swing) }), reaction.name, sheetTarget(ally), recordedNote(hit.record, swing)), "1d20", rerollAttacker(hit.record)).total;
       const total = swing.total - swing.natural + natural;
       const lands = natural === 20 || (natural !== 1 && total >= swing.vsAc);
       if (!lands) {

@@ -13,16 +13,19 @@ import { useT } from "@/lib/locale";
 import {
   DEFAULT_DICE_LOOK,
   DICE_LOOK_PRESETS,
+  DICE_TRAY_LIGHT,
   DICE_MATERIALS,
   DICE_TEXTURES,
   diceLookKey,
   diceLookTheme,
+  numberOutline,
   sameDiceLook,
   type DiceLook,
   type DiceMaterial,
   type DiceTexture,
 } from "@/lib/dice/dice-look";
 import { hydrateDiceLook, useDiceLook, writeDiceLook } from "@/lib/dice/dice-look-store";
+import { thickenNumberOutlines } from "@/lib/dice/dice-number-outline";
 
 // The player's own dice: a live 3D tray showing the current look, presets
 // to start from, and the colours, outline, texture and finish to tweak.
@@ -80,11 +83,12 @@ function DiceLookPreview({ look }: { look: DiceLook }) {
           assetPath: "/dice-box/",
           sounds: false,
           shadows: true,
-          light_intensity: 0.9,
+          light_intensity: DICE_TRAY_LIGHT,
           baseScale: 70,
           gravity_multiplier: 300,
           ...diceLookTheme(look),
         }) as unknown as PreviewBox;
+        thickenNumberOutlines(box);
         await box.initialize();
         if (cancelled) {
           dispose(box);
@@ -200,14 +204,15 @@ function ColorField({
 }
 
 // Two-tone swatch: the face colour with the number colour as a dot, and the
-// outline as a ring when there is one.
+// outline as a ring when the tray draws one, chosen or added for contrast.
 function Swatch({ look, className }: { look: DiceLook; className?: string }) {
+  const outline = numberOutline(look);
   return (
     <span
       className={cn("relative inline-flex size-7 items-center justify-center rounded-full", className)}
       style={{
         backgroundColor: look.face,
-        boxShadow: look.outline ? `0 0 0 2px ${look.outline} inset` : undefined,
+        boxShadow: outline ? `0 0 0 2px ${outline} inset` : undefined,
       }}
     >
       <span className="size-2.5 rounded-full" style={{ backgroundColor: look.numbers }} />
@@ -286,6 +291,15 @@ export function DiceLookEditor({ className }: { className?: string }) {
               <Switch on={outlined} onChange={(next) => set({ outline: next ? "#000000" : "" })} label={t("Outline the numbers")} />
             </span>
           </div>
+          {/* With the switch off the tray still outlines numbers too close to
+              their face colour (numberOutline); say so, or the switch looks
+              broken. With it on, a colour too close to the numbers' own is
+              set aside, and the picker would look broken in the same way. */}
+          {!outlined && numberOutline(look) ? (
+            <p className="text-xs text-stone-500">{t("These numbers get an outline anyway, so they can be read.")}</p>
+          ) : outlined && numberOutline(look) !== look.outline ? (
+            <p className="text-xs text-stone-500">{t("This outline is too close to the number colour to see, so the dice leave it out.")}</p>
+          ) : null}
         </div>
         <div className="space-y-3">
           <div>

@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n/translate.ts";
 // Pure damage arithmetic: what resistance, vulnerability and immunity do to
 // a number, how a damage type is read out of a stat block's line, and the
 // two conditions that change what a creature resists (petrified, and a rage
@@ -39,7 +40,7 @@ export const DAMAGE_TYPE_WORDS_FR: Record<string, string> = {
   thunder: "Tonnerre",
 };
 
-export type DamageLocale = "en" | "fr" | "es" | "de";
+export type DamageLocale = Locale;
 
 // A damage type as a word on screen ("Slashing", « Tranchants »): the French
 // SRD's own capitalized list heading; a type the maps do not carry stays as

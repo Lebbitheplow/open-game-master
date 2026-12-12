@@ -85,7 +85,7 @@ export type RollRecord = RollInsert & {
   // Null for dice the site threw where it stands. Left out, it is read off
   // the held call: dice the player entered for this character and kind.
   landing?: RollLanded | null;
-  // False for a roll no seat is sent as it is made (roll-card.ts dmRoll).
+  // False for a roll no seat is sent as it is made (roll-card.ts wordedDmRoll).
   send?: boolean;
   // The roll card these dice answer (pending-roll-land.ts): each screen takes
   // the card down as it is told of the roll.
