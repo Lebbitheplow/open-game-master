@@ -24,8 +24,10 @@ const { editQuest } = await import("../src/lib/db/quest-arc.ts");
 const { handleSetQuest, handleTickObjective } = await import("../src/lib/dm/binder-tools.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { ADVENTURE_BEGINS_NOTE, OPENING_SCENE_CUE, openingSceneCue } = await import("../src/lib/campaign-types.ts");
 const {
   arcQuestStatus,
+  fillerLine,
   normalizeObjectives,
   questGlanceOf,
   questLogForExport,
@@ -358,7 +360,7 @@ test("a copied campaign keeps its quest log, ticks and all", () => {
 // left out every unticked arc quest as "in the arc render", so a fifth open
 // thread was on the party's log while the GM saw it nowhere and could never
 // settle it.
-const { buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
+const { buildDmMessages, buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
 test("an open arc quest past the arc render's four is listed in the quest block", () => {
   const table = createCampaign(dm.id, { title: "Five threads", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
   const threads = ["Find the bell", "Calm the miller", "Map the weir", "Burn the nest", "Ask Tom the time"];
@@ -372,6 +374,53 @@ test("an open arc quest past the arc render's four is listed in the quest block"
   for (const name of threads.slice(0, 4)) {
     assert.ok(!questBlock.includes(`- ${name} (`), `${name} is listed twice`);
   }
+});
+
+test("a list of filler lines never replaces a quest's steps, and a new quest keeps only its real lines", () => {
+  // A live table's opening turn (2026-12-12): gpt-oss-20b restated the arc's
+  // quest with {"objectives":["Accept the job … … ……","We ... ....?",".. …..?"]},
+  // and the party's log showed those three lines in place of its goal.
+  const made = handleSetQuest(live(), JSON.stringify({ title: "The Missing Miller", objectives: ["Find out what took the miller"] }));
+  const garbled = handleSetQuest(live(), JSON.stringify({ title: "The Missing Miller", objectives: ["Accept the job … … ……", "We ... ....?", ".. …..?"] }));
+  assert.equal(garbled.ok, true);
+  assert.deepEqual(garbled.quest.objectives.map((objective) => objective.text), ["Find out what took the miller"], "the steps it had stand");
+  assert.match(garbled.note, /keeps the steps it had/);
+  assert.equal(garbled.quest.id, made.quest.id);
+  // Named by quest, the same.
+  const named = handleSetQuest(live(), JSON.stringify({ quest: "The Missing Miller", objectives: ["...", "…"] }));
+  assert.deepEqual(named.quest.objectives.map((objective) => objective.text), ["Find out what took the miller"]);
+  assert.match(named.note, /keeps the steps it had/);
+  // A new quest has no steps to keep: the real lines are its steps, each
+  // without the dots it trailed off into.
+  const fresh = handleSetQuest(live(), JSON.stringify({ title: "The Crystal Sheep", objectives: ["Look at a carcass … ……", ".. …..?", "Ask the shepherd"] }));
+  assert.deepEqual(fresh.quest.objectives.map((objective) => objective.text), ["Look at a carcass", "Ask the shepherd"]);
+  // A line that only pauses, or ends on an ellipsis after real words, is a line.
+  assert.equal(fillerLine("Find out who... or what took the sheep"), false);
+  assert.equal(fillerLine("Wait..."), false);
+  assert.equal(fillerLine("We ... ....?"), true);
+  assert.equal(fillerLine(".. …..?"), true);
+  assert.equal(fillerLine("Search the mill."), false);
+  const whole = handleSetQuest(live(), JSON.stringify({ quest: "The Crystal Sheep", objectives: ["Look at a carcass", "Find out who... or what took the sheep"] }));
+  assert.deepEqual(whole.quest.objectives.map((objective) => objective.text), ["Look at a carcass", "Find out who... or what took the sheep"]);
+  assert.equal(whole.note, undefined);
+});
+
+test("the opening cue asks for the premise's job on the log only while the log holds no open quest", () => {
+  assert.equal(openingSceneCue(false), OPENING_SCENE_CUE);
+  assert.match(openingSceneCue(false), /add it with set_quest/);
+  assert.ok(!openingSceneCue(true).includes("set_quest"), "a log that holds the job is not asked about one");
+  assert.ok(OPENING_SCENE_CUE.startsWith(openingSceneCue(true)), "the rest of the cue is the same either way");
+  // As the opening turn reads it: the note the adventure begins on carries
+  // the cue, with the quest sentence only at a table whose log is empty.
+  const noteOf = (campaignId) => {
+    const begins = { id: "m1", seq: 1, authorType: "system", content: ADVENTURE_BEGINS_NOTE, characterId: null, userId: null, createdAt: new Date().toISOString() };
+    const rendered = buildDmMessages({ campaign: getCampaignById(campaignId), members: [], sheets: [], recentRolls: [], storySummary: "" }, [begins]);
+    return rendered.findLast((message) => message.role === "user" && message.content.includes(ADVENTURE_BEGINS_NOTE)).content;
+  };
+  const empty = createCampaign(dm.id, { title: "No plan yet", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: {} });
+  assert.match(noteOf(empty.id), /add it with set_quest/);
+  insertQuest({ campaignId: empty.id, title: "The job", objectives: [], status: "active", visibility: "party", source: "dm" });
+  assert.ok(!noteOf(empty.id).includes("set_quest"));
 });
 
 stopHearing();

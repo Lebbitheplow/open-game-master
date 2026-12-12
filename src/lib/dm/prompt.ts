@@ -10,7 +10,7 @@ import { sceneIds } from "@/lib/ambience/catalog";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, OPENING_SCENE_CUE, type CampaignMember } from "@/lib/campaign-types";
+import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, openingSceneCue, type CampaignMember } from "@/lib/campaign-types";
 import { heldHandsOf } from "@/lib/dice/held-rolls";
 import { computeSheetDerived, findClass, findSkill, formatModifier, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
@@ -2143,6 +2143,11 @@ export function buildDmMessages(
   // table, not the story: a turn started over by Retry read it as a table
   // note and could narrate the server's trouble into the scene.
   const told = history.filter((message) => !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))));
+  // Whether the party's log already holds an open quest, for the opening
+  // cue (campaign-types.ts openingSceneCue). Read only where the cue is.
+  const logHoldsQuest =
+    told.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE) &&
+    listQuests(state.campaign.id).some((quest) => quest.status === "active" && quest.visibility === "party");
   const rendered = told.map((message) => {
     const name = message.characterId
       ? sheetsById.get(message.characterId)?.name ?? "Unknown"
@@ -2159,7 +2164,7 @@ export function buildDmMessages(
             : message.content.startsWith(OFFER_NOTE_PREFIX)
               ? `[An offer was settled by the player's own answer; authoritative, and never to be offered or asked again] ${message.content.slice(OFFER_NOTE_PREFIX.length)}`
               : message.content === ADVENTURE_BEGINS_NOTE
-                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${OPENING_SCENE_CUE}`
+                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${openingSceneCue(logHoldsQuest)}`
                 : `[Table note] ${message.content}`
           : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`
