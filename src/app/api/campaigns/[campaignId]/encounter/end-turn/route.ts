@@ -1,6 +1,7 @@
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { endOwnTurn, endTurnRefusal } from "@/lib/dm/encounter-tools";
 import { requestDmTurn } from "@/lib/dm/loop";
+import { fightMoment, passedStraightToPlayer } from "@/lib/dm/quiet-handoff";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { requestT } from "@/lib/request-locale";
 
@@ -10,7 +11,8 @@ export const dynamic = "force-dynamic";
 // The current player ends their own combat turn. Attacks no longer advance
 // the initiative by themselves (movement and bonus actions stay open), so
 // this button is the player's reliable way to say "done"; the DM wakes so
-// intervening enemies and companions still act.
+// intervening enemies and companions still act, and sleeps on when the turn
+// goes straight to another player's hero.
 
 // endTurnRefusal's words (src/lib/dm/encounter-tools.ts, the engine's own)
 // carried into the reader's keys at this boundary — the source rides the
@@ -61,6 +63,7 @@ export async function POST(
   if (paused) {
     return paused;
   }
+  const before = fightMoment(campaignId);
   const ended = endOwnTurn(campaignId, context.user.id);
   if (!ended) {
     return Response.json({ error: endTurnKey(endTurnRefusal(campaignId, context.user.id), t) }, { status: 409 });
@@ -70,6 +73,11 @@ export async function POST(
   if (ended === "held") {
     return Response.json({ ok: true, held: true });
   }
-  requestDmTurn(campaignId);
+  // The next hero is another player's and nothing waits to be told
+  // (src/lib/dm/quiet-handoff-logic.ts): the storyteller sleeps on, and that
+  // player acts at once instead of waiting out a turn of filler.
+  if (!passedStraightToPlayer(campaignId, before)) {
+    requestDmTurn(campaignId);
+  }
   return Response.json({ ok: true });
 }
