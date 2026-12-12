@@ -326,11 +326,17 @@ function resolvePart(
     return { result: { ...result, secondTarget: again, [twin.feature]: `${twin.spell} also strikes ${twin.secondName}.` }, notes };
   }
   // A feature of theirs that makes no attack of its own (Sneak Attack, a
-  // rider on the swing) is no part's feature: sent back
-  // with the names a part takes, so the swing is made in the next call
-  // instead of read as barred by the rules.
+  // fighting style, a rider on the swing) is no part's feature. The part is
+  // still a swing its player declared, so it is made as one of the Attack
+  // action's, on the turn's own count of them, and the result says the
+  // feature bought nothing. It used to be sent back for the feature to be
+  // left out: a small narrator sent "Fighting Style: Defense" on a fighter's
+  // charge, sent it again unchanged when told, and the table read a swing
+  // with "no impact" that no die had been rolled for (live table of
+  // 2026-12-12). A swing the action has no room for is refused as any is.
   if (kind === "feature" && typeof result.error === "string" && result.error.includes(NO_BONUS_ATTACK_FEATURE)) {
-    return { result: { error: `${named} makes no attack of its own. ${FEATURE_NAMES}`, retry: true }, notes };
+    const plain = handlePcAttack(campaign, turn, JSON.stringify(partAttackArgs(sheet.id, { ...part, feature: undefined }, null)), sheets, sheetsById, realDiceUserIds, toolCallId, { mayWait: true });
+    return { result: plain, notes: [...notes, `${named} makes no attack of its own: this swing is one of the Attack action's, and the feature added nothing to it.`] };
   }
   return { result, notes };
 }
