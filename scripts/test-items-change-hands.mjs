@@ -84,6 +84,15 @@ await test("A thing leaves only the pack that holds it, by its ref or its own na
   assert.equal(read(text, [{ kind: "item", who: "j", change: "gives", item: "i1", to: "mira", quote: "Mira takes the ration" }])[0].to, undefined);
   // A thing the world takes was never the player's word, whatever the reader ticked.
   assert.equal(read(text, [{ kind: "item", who: "j", change: "loses", item: "i1", said: true, quote: "Mira takes the ration" }])[0].said, undefined);
+  // A quote copied with a word changed still stands when most of it is the
+  // narration's, in a row: the claim keeps the narration's own sentence. A
+  // quote of a few stray words, or of words the narration never wrote, does not.
+  const relic = "\"The relic I mentioned is that little iron disk you just pulled out of that hidden panel. It is an old family heirloom.\"";
+  const disk = read(relic, [{ kind: "item", who: "j", change: "gains", item: "little iron disk", quote: "the little iron disk you just pulled out of that hidden panel" }]);
+  assert.deepEqual(disk.map((claim) => [claim.item, claim.quote]), [["little iron disk", "\"The relic I mentioned is that little iron disk you just pulled out of that hidden panel."]]);
+  assert.deepEqual(read(relic, [{ kind: "item", who: "j", change: "gains", item: "disk", quote: "you take the iron disk and pocket it" }]), []);
+  assert.deepEqual(read(relic, [{ kind: "item", who: "j", change: "gains", item: "disk", quote: "the iron disk" }]), []);
+  assert.equal(logic.standingQuote(relic, "that little iron disk"), "that little iron disk", "a quote that is there whole is kept as written");
   // A reply that is no reading at all is told apart from one that found nothing.
   assert.equal(logic.checkItemMoves("I could not say.", { ...CONTEXT, text }), null);
   assert.deepEqual(logic.checkItemMoves('{"claims":[]}', { ...CONTEXT, text }), []);
