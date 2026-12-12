@@ -103,7 +103,15 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
 // loseFiles() forgets the files, and cached is what each reply reports reused.
-export async function fakeModel({ slots = 0 } = {}) {
+//
+// fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
+// request by its template and counts it (src/lib/dm/tool-cost.ts): it answers
+// /props, /apply-template and /tokenize. Its template writes the tools at
+// `share` of their JSON, each by name (not at all with ignoreTools), and it
+// counts four characters a token. model.counted lists the counting paths it
+// was asked; model.counts is the same object, for a test to change.
+export async function fakeModel({ slots = 0, counts = null } = {}) {
+  const counted = [];
   let script = [];
   const slotLog = [];
   const slotState = { files: new Set(), restarted: false, cached: 20_000 };
@@ -189,6 +197,32 @@ export async function fakeModel({ slots = 0 } = {}) {
     res.writeHead(404).end();
   }
 
+  // The counting endpoints of a llama-server. True when the request was one.
+  function countEndpoints(req, res, body) {
+    const url = new URL(req.url, "http://fake");
+    const json = (value) => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(value));
+      return true;
+    };
+    if (req.method === "GET" && url.pathname === "/props" && !slots) {
+      return json({ n_ctx: 65536 });
+    }
+    if (req.method === "POST" && url.pathname === "/apply-template") {
+      counted.push("/apply-template");
+      const said = (body?.messages ?? []).map((message) => String(message.content ?? "")).join("\n");
+      const tools = Array.isArray(body?.tools) && !counts.ignoreTools ? body.tools : [];
+      const names = tools.map((tool) => tool.function.name).join(" ");
+      const size = Math.round(JSON.stringify(tools).length * counts.share);
+      return json({ prompt: tools.length ? `${said}\n${names}${"x".repeat(Math.max(0, size - names.length))}` : said });
+    }
+    if (req.method === "POST" && url.pathname === "/tokenize") {
+      counted.push("/tokenize");
+      return json({ tokens: Array.from({ length: Math.ceil(String(body?.content ?? "").length / 4) }, () => 1) });
+    }
+    return false;
+  }
+
   // A call made without streaming (the guard's rewrite, the whisper
   // backstop) takes one JSON completion, held like a streamed one.
   function completion(res, entry) {
@@ -227,8 +261,11 @@ export async function fakeModel({ slots = 0 } = {}) {
     req.on("data", (chunk) => chunks.push(chunk));
     req.on("end", () => {
       if (!req.url.endsWith("/chat/completions")) {
+        const text = Buffer.concat(chunks).toString("utf8");
+        if (counts && countEndpoints(req, res, text ? JSON.parse(text) : null)) {
+          return;
+        }
         if (slots) {
-          const text = Buffer.concat(chunks).toString("utf8");
           slotEndpoints(req, res, text ? JSON.parse(text) : null);
           return;
         }
@@ -328,6 +365,8 @@ export async function fakeModel({ slots = 0 } = {}) {
 
   return {
     requests,
+    counted,
+    counts,
     readerRequests,
     // What the read for hand-offs answers, one list of item claims per read
     // (none once they run out), and the reads it was sent.

@@ -292,7 +292,8 @@ import { takeDirectorArm } from "@/lib/db/director-arms";
 import { listPins } from "@/lib/db/pins";
 import { isStageEnabled } from "@/lib/dm/stages";
 import { renderVariantRules } from "@/lib/dm/rules-logic";
-import { storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
+import { knownCustomModel, storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
+import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
@@ -944,6 +945,7 @@ async function openTurn(
   // budgeted (issue #120), so they come off the window before any block is
   // packed, here and in the retrieval budget. The window was asked for at
   // the top of the turn.
+  await measureTurnTools(campaign);
   const toolTokens = dmTurnToolTokens(campaign);
   // Variant rules always ride; house rules and world lore are retrieved
   // against the current moment (one local embed, keyword fallback).
@@ -2054,40 +2056,81 @@ function tableHasPets(sheets: readonly CharacterSheet[]): boolean {
 // is packed once, before the first call, and has to leave room for either.
 // An agent program is handed the whole catalogue once, in and out of a fight
 // alike (dmTurnToolCatalogue), so that is what it is charged.
+// Counted by the narrator's own server where it has been asked
+// (src/lib/dm/tool-cost.ts measureTurnTools, as the turn opens): the room the
+// prompt's blocks get is what the window really has left.
 export function dmTurnToolTokens(campaign: Campaign): number {
-  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile);
+  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile, countedOrEstimated(campaign));
+}
+
+const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
+
+function storyToolEndpoint(campaign: Campaign) {
+  const { customBaseUrl, customApiKey, customModel } = campaign.settings;
+  return { baseUrl: customBaseUrl, apiKey: customApiKey, model: knownCustomModel(customBaseUrl, customModel) };
+}
+
+function countedOrEstimated(campaign: Campaign): (tools: readonly unknown[]) => number {
+  if (campaign.settings.textProvider !== "custom") {
+    return estimatedToolCost;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  return (tools) => measuredToolTokens(endpoint, tools) ?? estimatedToolCost(tools);
+}
+
+// Asks the narrator's server what this turn's tool sets cost, before the
+// prompt is packed against them. Each set is asked once and kept, so only
+// the first turn after a start waits on it, and a server that cannot count
+// leaves the estimate in place.
+export async function measureTurnTools(campaign: Campaign): Promise<void> {
+  if (campaign.settings.textProvider !== "custom") {
+    return;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  await Promise.all(turnToolSets(campaign, dmTurnTuning(campaign).toolProfile).map((tools) => measureToolTokens(endpoint, tools)));
 }
 
 // What the turn changes for the table's model: the trimmed or the compact
 // tool set on a window the full set would crowd, no thinking request for a
 // model that does not reason (src/lib/dm/model-tuning-logic.ts). Judged
-// against the full and the trimmed sets.
+// against the full and the trimmed sets, by the estimate: which profile a
+// window gets is the same on every server and from the first turn, whatever
+// a server later counts.
 export function dmTurnTuning(campaign: Campaign): ModelTuning {
-  return modelTuningFor(campaign, toolSetTokens(campaign, "full"), toolSetTokens(campaign, "lean"));
+  return modelTuningFor(campaign, toolSetTokens(campaign, "full", estimatedToolCost), toolSetTokens(campaign, "lean", estimatedToolCost));
 }
 
-function toolSetTokens(campaign: Campaign, profile: ToolProfile): number {
+// The tool lists a turn on this profile may send, of which the larger is
+// charged. An agent program's catalogue is not among them: it is handed over
+// once and never rendered by a chat template.
+function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
+  if (profile === "compact") {
+    // The compact set the table's state offers now.
+    const sheets = listSheets(campaign.id);
+    const inEncounter = Boolean(getActiveEncounter(campaign.id));
+    return [compactTurnTools(campaign, inEncounter, imageEnabled, profileSignals(campaign, sheets, inEncounter), []).tools];
+  }
   const leanTools = profile === "lean";
+  return [dmTurnTools(campaign, false, imageEnabled, leanTools), dmTurnTools(campaign, true, imageEnabled, leanTools)];
+}
+
+function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number): number {
+  const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
   // A program on the compact profile (HarnessAdapter.reducedTools) is
   // served each call's compact set, so it is charged like any compact call.
   if (campaign.settings.textProvider === "harness" && profile !== "compact") {
-    return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, leanTools))));
+    return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, profile === "lean"))));
   }
+  const sets = turnToolSets(campaign, profile).map(cost);
   if (profile === "compact") {
-    // The compact set the table's state offers now, and room for the largest
-    // group a more_tools call could open. A fight that starts mid-turn grows
-    // the set; the call after it is fitted again (src/lib/dm/turn-fit.ts),
-    // so the transcript gives way then rather than on every quiet turn.
-    const sheets = listSheets(campaign.id);
-    const inEncounter = Boolean(getActiveEncounter(campaign.id));
-    const set = compactTurnTools(campaign, inEncounter, imageEnabled, profileSignals(campaign, sheets, inEncounter), []).tools;
-    return estimateTokens(JSON.stringify(set)) + largestGroupTokens(campaign, imageEnabled);
+    // And room for the largest group a more_tools call could open. A fight
+    // that starts mid-turn grows the set; the call after it is fitted again
+    // (src/lib/dm/turn-fit.ts), so the transcript gives way then rather than
+    // on every quiet turn.
+    return sets[0] + largestGroupTokens(campaign, imageEnabled);
   }
-  return Math.max(
-    estimateTokens(JSON.stringify(dmTurnTools(campaign, false, imageEnabled, leanTools))),
-    estimateTokens(JSON.stringify(dmTurnTools(campaign, true, imageEnabled, leanTools))),
-  );
+  return Math.max(...sets);
 }
 
 // ---- the compact profile (src/lib/dm/tool-profiles.ts) ----

@@ -82,8 +82,10 @@ export function toolDefinitionTokens(tools: readonly unknown[] | undefined): num
   return tools?.length ? estimateTokens(JSON.stringify(tools)) : 0;
 }
 
-export function requestTokens(messages: readonly FitMessage[], tools?: readonly unknown[]): number {
-  return messages.reduce((sum, message) => sum + messageTokens(message), 0) + toolDefinitionTokens(tools) + REQUEST_FRAMING_TOKENS;
+// `toolTokens`: what the tools cost when the backend itself counted them
+// (src/lib/dm/tool-cost.ts), in place of the estimate of their JSON.
+export function requestTokens(messages: readonly FitMessage[], tools?: readonly unknown[], toolTokens?: number): number {
+  return messages.reduce((sum, message) => sum + messageTokens(message), 0) + (toolTokens ?? toolDefinitionTokens(tools)) + REQUEST_FRAMING_TOKENS;
 }
 
 export type FitOptions = {
@@ -106,6 +108,10 @@ export type FitOptions = {
   // Above 1 when the backend has reported more tokens than the estimate
   // counted (src/lib/dm/token-calibration.ts); the estimate is scaled by it.
   calibration?: number;
+  // What `tools` cost by the backend's own count (src/lib/dm/tool-cost.ts):
+  // taken as it stands, never scaled, since it is no estimate. Absent, the
+  // tools are estimated from their JSON and scaled like the messages.
+  toolTokens?: number;
   // The transcript lines an earlier call of the same turn left out: left out
   // again whatever the request now costs. A turn's calls each grow the
   // conversation, and a cut that moved by a line on each one had the server
@@ -215,7 +221,8 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
   const messages = [...input];
   let dropped = 0;
   let clipped = 0;
-  const cost = () => scaled(requestTokens(messages, options.tools), calibration);
+  const counted = typeof options.toolTokens === "number" && Number.isFinite(options.toolTokens) && options.toolTokens >= 0 && options.tools?.length ? Math.ceil(options.toolTokens) : null;
+  const cost = () => (counted === null ? scaled(requestTokens(messages, options.tools), calibration) : scaled(requestTokens(messages), calibration) + counted);
   const room = () => window - minOutput;
   const done = (): FitResult | null => {
     const promptTokens = cost();
@@ -346,7 +353,7 @@ export function fitRequest(input: readonly FitMessage[], options: FitOptions): F
 
   const promptTokens = cost();
   const needTokens = promptTokens + minOutput;
-  const tools = scaled(toolDefinitionTokens(options.tools), calibration);
+  const tools = counted ?? scaled(toolDefinitionTokens(options.tools), calibration);
   return {
     ok: false,
     messages,

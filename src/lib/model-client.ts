@@ -426,6 +426,13 @@ const PROBE_HIT_TTL_MS = 30 * 60_000;
 const PROBE_MISS_TTL_MS = 2 * 60_000;
 const probedContextWindows = new Map<string, ProbedWindow>();
 const probesInFlight = new Map<string, Promise<number | null>>();
+// The endpoints whose /props named a window in this process: a llama-server
+// (or llama-swap in front of one), which can also render a request by the
+// model's template and count it (countingServer). Dropped with the windows,
+// and each drop starts a new generation, so what was counted for a server
+// before the settings changed is counted again (src/lib/dm/tool-cost.ts).
+const propsAnswered = new Set<string>();
+let probeGeneration = 0;
 
 // Each endpoint's last reported window, in the database, so a restart does
 // not forget it (issue #925): the app starts its own llama-server after the
@@ -494,6 +501,8 @@ export function learnContextWindow(baseUrl: string, model: string, window: numbe
 // The model sizes go with them: a miss is otherwise kept two minutes.
 export function forgetContextWindows(): void {
   probedContextWindows.clear();
+  propsAnswered.clear();
+  probeGeneration += 1;
   reasoningKnobs.clear();
   probedModelParams.clear();
   soleModelNames.clear();
@@ -606,6 +615,9 @@ export async function probeCustomContextWindow(
       // (readContextWindow): a window known before is kept.
       const window = readContextWindow(props) ?? 0;
       probedContextWindows.set(cacheKey, { window: window || cached?.window || 0, at: Date.now() });
+      if (window) {
+        propsAnswered.add(cacheKey);
+      }
       reasoningKnobs.set(cacheKey, readReasoningKnob(props));
       if (window) {
         saveRememberedWindow(cacheKey, window);
@@ -621,6 +633,21 @@ export async function probeCustomContextWindow(
   })();
   probesInFlight.set(cacheKey, probe);
   return probe;
+}
+
+// A server that can count its own prompts: the root its /apply-template and
+// /tokenize live under, the key its chat calls go out with, and what its
+// answers are filed by. Null for a vendor API and for a server whose /props
+// has not named a window for this model: nothing is posted to a path that a
+// server gave no sign of having.
+export function countingServer(baseUrl: string, apiKey: string, model: string): { root: string; key: string; id: string } | null {
+  const cacheKey = contextCacheKey(baseUrl, model);
+  if (endpointKind(baseUrl) !== "local" || !propsAnswered.has(cacheKey)) {
+    return null;
+  }
+  const trimmedBase = baseUrl.trim();
+  const root = normalizeBaseUrl(trimmedBase);
+  return root ? { root, key: resolveCustomKey(trimmedBase, apiKey, customChatEndpoint(trimmedBase)).resolvedKey, id: `${probeGeneration}|${cacheKey}` } : null;
 }
 
 // How many parameters the model behind a custom endpoint has, from its
