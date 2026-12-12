@@ -242,7 +242,7 @@ import { pactLinesForPrompt } from "@/lib/dm/pacts";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
-import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
+import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
@@ -2540,6 +2540,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     partItems.set(text, read);
     return read;
   };
+  // What of the narrator's share stands on a second look, against the
+  // narration it was read in.
+  const itemsStanding = (text: string, owed: readonly ItemClaim[]): Promise<ItemClaim[]> =>
+    owed.length
+      ? standingClaims(campaign, { label: `turn ${turn.id}`, text, words: (saidThisTurn ??= exchangeWords(campaignId, sheets, turn.createdAt)), claims: owed })
+      : Promise.resolve([]);
   // Every complete card from the Hand is resolved by the engine as the turn's
   // first step, with no model call to choose the tool (directCards), on a
   // turn that has run nothing yet.
@@ -3692,15 +3698,20 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // player's own words declared the engine carries out itself once the
       // turn is told (settleItemClaims below), with no call spent here; for
       // the rest the prose is held back and the model is sent once to its
-      // tools, or to say that nothing changed hands.
+      // tools, or to say that nothing changed hands. A gain or a payment is
+      // looked at once more first (standingClaims): a lantern only held out
+      // sends nobody back.
       const itemsOwed =
         !finalCall && toolsLeft && !itemNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? openItems(campaign, {
-              turn,
-              sheets,
-              claims: await itemsIn(narration),
-              pending: toolCalls.map((toolCall) => ({ name: toolCall.name, args: argsObject(toolCall.rawArguments), result: null })),
-            }).owed
+          ? await itemsStanding(
+              narration,
+              openItems(campaign, {
+                turn,
+                sheets,
+                claims: await itemsIn(narration),
+                pending: toolCalls.map((toolCall) => ({ name: toolCall.name, args: argsObject(toolCall.rawArguments), result: null })),
+              }).owed,
+            )
           : [];
       if (itemsOwed.length) {
         itemNudged = true;
@@ -4129,7 +4140,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...(await Promise.all(turn.narrationParts.flatMap((part) => partItems.get(part) ?? []))).flat(),
       ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
     ];
-    const transfers = await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
+    const transfers = await settleItemClaims(campaign, {
+      turn,
+      sheets,
+      claims: itemClaims,
+      run: (call) => runItemCall(context, turn, call),
+      look: (owed) => itemsStanding(turn.narrationParts.join("\n\n"), owed),
+    });
     if (campaign.gameSettings.inventoryApprovals) {
       // If the offer was never made, the player had no chance to accept.
       // Keep neither a success sentence nor its spoken copy on the table.

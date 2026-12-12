@@ -29,7 +29,7 @@
 // the readings the server kept (src/lib/dm/claims.ts answers a passage it has
 // read before from memory), so every passage a script holds is read.
 import http from "node:http";
-import { answerReader, isItemRead, isReaderRequest } from "./claims-reader.mjs";
+import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest } from "./claims-reader.mjs";
 
 // The first words of the read that asks the players' words whether the party
 // parts (party-split-logic.ts PARTING_PROMPT_START), spelled here so this
@@ -121,6 +121,8 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
   const readerRequests = [];
   let itemScript = [];
   const itemRequests = [];
+  let lookScript = [];
+  const lookRequests = [];
   let partingScript = [];
   const partingRequests = [];
   let wordScript = [];
@@ -281,6 +283,13 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
         answerReader(res, itemScript.shift() ?? []);
         return;
       }
+      // The second look at a gain or a payment that read found: it stands,
+      // unless the test says otherwise with model.looks([false, ...]).
+      if (isItemLook(body)) {
+        lookRequests.push(body);
+        answerItemLook(res, lookScript.shift() ?? true);
+        return;
+      }
       // The read of a player's own words (player-word-read.ts) takes the
       // next entry of model.words([...]) when the test scripted one; with
       // none it is answered as the claims reader is, which that read cannot
@@ -375,6 +384,16 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
       itemScript = [...entries];
       itemRequests.length = 0;
       globalThis.__odmItemReadings?.clear();
+      globalThis.__odmItemLooks?.clear();
+    },
+    // What the second look at a gain or a payment answers, one per look:
+    // true when the hand-off stands (the default), false when the thing was
+    // not taken or the money not paid; and the looks it was sent.
+    lookRequests,
+    looks: (entries) => {
+      lookScript = [...entries];
+      lookRequests.length = 0;
+      globalThis.__odmItemLooks?.clear();
     },
     // What the read of a player's words answers, one per read:
     // { acts, holds, declines, ends } (player-word-read.ts), and the reads

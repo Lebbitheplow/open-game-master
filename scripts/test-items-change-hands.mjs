@@ -55,6 +55,38 @@ await test("The read's message names its one kind, the packs by ref, the players
   assert.ok(!readerSystem(["stealth"], false).includes('"kind":"item"'));
 });
 
+// The live table of 2026-12-12: a relic only promised, a key set on a counter
+// and a lantern held out at a price were each read as the hero's gain, and
+// each sent the narrator back to grant what nobody had taken.
+await test("A gain and an amount of money are asked about once more, each on its own: has the character got it, have they parted with it.", () => {
+  const gain = { kind: "item", character: "j", name: "Jason", change: "gains", item: "lantern", quote: "holds the lantern out" };
+  const coin = { kind: "item", character: "j", name: "Jason", change: "loses", item: "2 sp", copper: 20, quote: "Two silver" };
+  assert.equal(logic.needsSecondLook(gain), true);
+  assert.equal(logic.needsSecondLook(coin), true);
+  assert.equal(logic.needsSecondLook({ ...coin, change: "gains" }), true);
+  assert.equal(logic.needsSecondLook({ ...gain, change: "gives", item: "Rations (1 day)", carried: true }), false, "a carried thing is held to the pack that holds it");
+  assert.equal(logic.needsSecondLook({ ...gain, change: "uses", item: "Potion of Healing", carried: true }), false);
+  const taken = logic.secondLookRequest({ ...gain, qty: 2 }, "Jason: What does he want for it?", "The pedlar holds the lantern out.");
+  assert.ok(taken.startsWith(logic.ITEM_LOOK_STARTS[0]), "the harness and the reader both know it by its first line");
+  assert.match(taken, /Say whether Jason has that thing in their keeping when the narration ends\./);
+  assert.match(taken, /\{"has":"yes"\|"no"\}/);
+  assert.match(taken, /Thing: 2 lantern\nCharacter: Jason\n\nPlayer's words:\n<<<\nJason: What does he want for it\?\n>>>\n\nNarration:\n<<<\nThe pedlar holds the lantern out\.\n>>>$/);
+  const paid = logic.secondLookRequest(coin, "", "\"Two silver, and it is yours.\"");
+  assert.ok(paid.startsWith(logic.ITEM_LOOK_STARTS[1]));
+  assert.match(paid, /Say whether Jason has parted with that money when the narration ends\./);
+  assert.match(paid, /\{"paid":"yes"\|"no"\}/);
+  assert.match(paid, /Money: 2 sp\nCharacter: Jason\n\nPlayer's words:\n<<<\n\(none\)\n>>>/);
+  // It rides the claims reader's prompt as the read does, so neither is a prompt of its own.
+  assert.ok(!readerSystem(["stealth"], false).includes("Ask: taken"));
+  assert.equal(logic.secondLookAnswer('{"has":"no"}'), false);
+  assert.equal(logic.secondLookAnswer('Here: {"has":"Yes"}'), true);
+  assert.equal(logic.secondLookAnswer('{"paid":"no"}'), false);
+  assert.equal(logic.secondLookAnswer('{"paid":true}'), true);
+  assert.equal(logic.secondLookAnswer('{"has":"maybe"}'), null, "an answer that is neither leaves the claim as it was read");
+  assert.equal(logic.secondLookAnswer('{"claims":[]}'), null);
+  assert.equal(logic.secondLookAnswer("not json"), null);
+});
+
 await test("A thing leaves only the pack that holds it, by its ref or its own name; a thing nobody carries is no claim, and money is read by its codes.", () => {
   const text = "Mira takes the ration and the three silver, and presses a soot-stained ledger into your hands.";
   const gives = read(text, [{ kind: "item", who: "j", change: "gives", item: "i1", said: true, quote: "Mira takes the ration" }]);
@@ -343,6 +375,62 @@ await test("A narrator that answers nothing changed hands keeps its story, nothi
   model.items([[]]);
   await model.turn(world, "I leave it with her.", jason.id, jason.userId);
   assert.equal(notes().length, 0, "a note lasts one exchange");
+});
+
+await test("A thing only held out, which the second look says nobody took, sends the narrator nowhere and leaves no note; one it says was taken is granted as before.", async () => {
+  fresh();
+  const held = `The pedlar holds a brass lantern out across his tray. "Two silver, and it is yours," he says.${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "brass lantern", quote: "holds a brass lantern out across his tray" };
+  const price = { kind: "item", who: jason.id, change: "loses", item: "2 sp", quote: "Two silver, and it is yours" };
+  model.script([reply({ text: held })]);
+  model.items([[gains, price], [gains, price]]);
+  model.looks([false, false]);
+  const message = await model.turn(world, "What does he want for the lantern?", jason.id, jason.userId);
+  assert.equal(model.requests.length, 1, "one narrator call: nothing was sent back");
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)));
+  assert.match(message?.content ?? "", /holds a brass lantern out/);
+  assert.equal(pack("brass lantern"), 0);
+  assert.equal(world.sheet(jason.id).gold, 12, "and no price was paid");
+  assert.equal(notes().length, 0, "nothing is left for the GM to settle");
+  // Each was asked about once, alone, and the end of the turn asked nothing again.
+  const looks = model.lookRequests.map((body) => String(body.messages[1].content));
+  assert.equal(looks.length, 2);
+  assert.match(looks[0], /^Ask: taken\n[\s\S]*Thing: brass lantern\nCharacter: Jason\n\nPlayer's words:\n<<<\nJason: What does he want for the lantern\?\n>>>/);
+  assert.match(looks[1], /^Ask: paid\n[\s\S]*Money: 2 sp\nCharacter: Jason/);
+  assert.equal(String(model.lookRequests[0].messages[0].content), readerSystem((await import("../src/lib/srd/index.ts")).SRD_SKILLS.map((skill) => skill.id), false), "on the claims reader's own system prompt");
+  // The same passage with a look that says he took it: sent back, as ever.
+  fresh();
+  // (Told in words of its own: a passage that repeats an earlier one is sent
+  // back for that alone.)
+  const took = `A tinker on the road puts a dented brass lantern into your hands and waves your thanks away.${LONG}`;
+  const taken = { ...gains, quote: "puts a dented brass lantern into your hands" };
+  model.script([reply({ text: took }), reply({ calls: [call("grant_item", { characterId: jason.id, items: [{ item: "Brass Lantern", tags: [] }] })] }), reply({ text: took.replace("dented", "battered") })]);
+  model.items([[taken], [taken], [taken]]);
+  model.looks([true]);
+  await model.turn(world, "I hold out my hands.", jason.id, jason.userId);
+  assert.ok(asked().some((text) => /no tool moved this turn/.test(text) && /Jason gains brass lantern/.test(text)));
+  assert.equal(pack("Brass Lantern"), 1);
+  assert.equal(model.lookRequests.length, 1, "what a tool then recorded is not asked about again");
+});
+
+await test("The second look is asked only of what would send the narrator back: not of a thing a player's own words handed over, and a look that cannot be read leaves the claim standing.", async () => {
+  fresh();
+  const folded = `Mira folds the ration into her shawl with a nod, and for a moment the fire seems warmer.${LONG}`;
+  model.script([reply({ text: folded })]);
+  model.items([[given("Mira folds the ration into her shawl")], [given("Mira folds the ration into her shawl")]]);
+  model.looks([]);
+  await model.turn(world, "I hand her another of my rations.", jason.id, jason.userId);
+  assert.equal(pack("Rations (1 day)"), 9);
+  assert.equal(model.lookRequests.length, 0, "the pack and the player's words settled it");
+  fresh();
+  const held = `Mira holds a tarnished locket out over the embers, saying nothing at all.${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "tarnished locket", quote: "holds a tarnished locket out over the embers" };
+  model.script([reply({ text: held }), reply({ text: held })]);
+  model.items([[gains], [gains], [gains]]);
+  model.looks(["perhaps", "perhaps"]);
+  await model.turn(world, "What is that in her hand?", jason.id, jason.userId);
+  assert.equal(asked().filter((text) => /no tool moved this turn/.test(text)).length, 1, "the narrator is asked, as it was before there was a second look");
+  assert.equal(notes().length, 1);
 });
 
 await test("A reply held back for a thing it moved stands when the narrator then tells nothing, and the move is left as a note (issues 1097 and 1100 together).", async () => {
