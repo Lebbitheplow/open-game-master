@@ -47,5 +47,9 @@ export function leftOut(narration: string, lines: readonly TurnLine[], stopWords
 export function leftOutPrompt(lines: readonly TurnLine[]): string {
   const names = lines.map((line) => line.name).join(" and ");
   const said = lines.map((line) => `${line.name}: ${line.content.replace(/\s+/g, " ").trim().slice(0, LINE_CHARS)}`).join("\n");
-  return `[System] Your narration passes over ${names}, who also acted this turn:\n${said}\nEvery player who acted is owed what their words or their deed brings. Tell the moment again, in the same scene, with ${names} answered by name as well: make any roll or call their deed needs first, and keep what this turn's dice and calls already decided.`;
+  // "Answered by name" alone was read as a cue to write the passed-over
+  // hero's next line for them, and one of two was still left out (the same
+  // live table): the telling is asked for what the world answers each, and
+  // told whose words are not its to write.
+  return `[System] Your narration passes over ${names}, who also acted this turn:\n${said}\nEvery player who acted is owed what their words or their deed brings. Tell the moment again in the same scene: keep what you told, and add what the world answers ${lines.length === 1 ? names : "each of them"} (the one they spoke to replies, their deed finds or changes something), naming ${lines.length === 1 ? "them" : "each"}. Make any roll or call a deed needs first, keep what this turn's dice and calls already decided, and never write a player character's words or choices.`;
 }

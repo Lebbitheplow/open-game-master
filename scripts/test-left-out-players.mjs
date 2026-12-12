@@ -41,7 +41,9 @@ await test("A telling that answers one who acted and not the others leaves those
   assert.deepEqual(leftOut(KITCHEN, [VEX, { ...BRAKK, content: "first" }, BRAKK], STOP), [BRAKK], "one line a character, their newest");
   const prompt = leftOutPrompt([BRAKK, SERA]);
   assert.match(prompt, /^\[System\] Your narration passes over Brakk and Sera of the Dawn, who also acted this turn:\nBrakk: "Mara, what is this relic/);
-  assert.match(prompt, /answered by name as well/);
+  assert.match(prompt, /add what the world answers each of them .*, naming each\./);
+  assert.match(prompt, /never write a player character's words or choices\.$/);
+  assert.match(leftOutPrompt([BRAKK]), /add what the world answers Brakk .*, naming them\./);
 });
 
 const world = await openWorld({ gameSettings: { ttsEnabled: false, dmMode: "ai" } });
