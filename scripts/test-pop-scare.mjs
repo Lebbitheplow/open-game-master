@@ -15,7 +15,9 @@
 // - where a picture can be changed (the OpenAI backend, here a stand-in
 //   server), a scare turns the scene's last picture of the same place into
 //   the frightening one, naming the picture it turns from; an endpoint with
-//   no edit door, or no earlier picture there, gets the one still instead.
+//   no edit door, or no earlier picture there, gets the one still instead;
+// - on ComfyUI (a stand-in here) any model turns it, repainting one region
+//   of the picture the table saw from the scare picture's own description.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -38,7 +40,7 @@ const home = process.cwd();
 process.chdir(dir);
 register("./lib/register-alias.mjs", new URL(`file://${path.join(home, "scripts", "x.mjs")}`));
 
-const { scaresOn, scareReady, scareFresh, swapPrompt, calmPicture, CALM_LOOKBACK, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
+const { scaresOn, scareReady, scareFresh, swapPrompt, repaintPrompt, calmPicture, CALM_LOOKBACK, SCARE_COOLDOWN_MS, SCARE_FRESH_MS } = await import("../src/lib/dm/scare-logic.ts");
 const { generateImageTool, imageToolArgsSchema } = await import("../src/lib/image-tool.ts");
 const { cueById } = await import("../src/lib/ambience/catalog.ts");
 const { isStartleSting } = await import("../src/lib/dm/scare.ts");
@@ -94,9 +96,37 @@ const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
   assert.deepEqual(Object.keys(plain).sort(), ["characterIds", "prompt", "reason"], "a scare costs a model's window nothing");
   assert.doesNotMatch(JSON.stringify(generateImageTool), /scare/i);
   assert.match(swapPrompt("a face in the water"), /^Keep this exact picture.*a face in the water$/);
+  // A ComfyUI repaint is told the whole scene, the picture's own words first,
+  // so a hero standing where the scare goes is painted again, not over.
+  assert.equal(repaintPrompt("Kell leans on the ferry rail, lantern light.", "a face bursts up out of the water"), "Kell leans on the ferry rail, lantern light. a face bursts up out of the water");
+  assert.equal(repaintPrompt("", " a face "), "a face", "a picture hung by hand may have no words of its own");
   // The console's form still sends them.
   assert.equal(imageToolArgsSchema.parse({ prompt: "x" }).scare, undefined, "not a scare unless asked");
   assert.deepEqual(imageToolArgsSchema.parse({ prompt: "x", scare: true, sting: "scream" }), { prompt: "x", scare: true, sting: "scream" });
+}
+
+// ---- the read of a model's turn for a scare (scare-judge.ts) ----
+{
+  const { parseScareReading, fightBegan, scareReadMessages, SCARE_PROMPT_START } = await import("../src/lib/dm/scare-judge.ts");
+  const sounds = ["scream", "scream_close", "roar"];
+  assert.deepEqual(parseScareReading('<think>hm</think>{"scare":true,"sound":"roar","picture":"A hag rises."}', sounds), { scare: true, sound: "roar", picture: "A hag rises." });
+  assert.equal(parseScareReading('{"scare":true,"sound":"kazoo","picture":"x"}', sounds).sound, "scream", "a sound the catalog lacks is the first startling one");
+  assert.equal(parseScareReading('{"sound":"roar"}', sounds), null, "no verdict, no reading");
+  assert.equal(parseScareReading("no", sounds), null);
+  // A fight the turn began is told to the reader; one the server refused,
+  // or another call, is not.
+  const began = fightBegan([
+    { name: "start_encounter", args: { enemies: [{ monster: "sea-hag" }, { monster: "ghoul", name: "The Drowned Man" }], ambush: "enemies", summary: "It rises from the river." }, result: { ok: true } },
+    { name: "start_encounter", args: { enemies: [{ monster: "dragon" }] }, result: { error: "Too strong for this party." } },
+    { name: "add_enemies", args: { enemies: [{ monster: "skeleton" }] }, result: { ok: true } },
+    { name: "move_party", args: { to: "the dock" }, result: { ok: true } },
+  ]);
+  assert.equal(began, "A fight began in this turn against sea-hag, The Drowned Man (they jumped the characters): It rises from the river.\nMore joined the fight in this turn against skeleton");
+  assert.equal(fightBegan([{ name: "attack", args: {}, result: { ok: true } }]), "");
+  const [system, user] = scareReadMessages("[roll:abc]\n\nThe water heaves.", "a hag at the rail", sounds, began);
+  assert.ok(system.content.startsWith(SCARE_PROMPT_START));
+  assert.doesNotMatch(user.content, /\[roll:/, "the transcript's markup is not the story");
+  assert.match(user.content, /The water heaves\.[^]*a hag at the rail[^]*A fight began in this turn against sea-hag/);
 }
 
 // ---- the console's Illustrate form: the scare fields only where they matter ----
@@ -404,6 +434,77 @@ try {
     assert.equal(imageEditsReady(campaign.settings), false, "and the edit door is not asked of this server again");
   } finally {
     await new Promise((resolve) => api.close(resolve));
+  }
+
+  // ---- a scare that changes, on a stand-in ComfyUI (issue 1343) ----
+  // Any model turns a picture: the scene's picture goes up with the region's
+  // mask, and the graph repaints that region from the scare picture's own
+  // description, not an instruction.
+  const comfyCalls = [];
+  const comfy = http.createServer((request, response) => {
+    const parts = [];
+    request.on("data", (part) => parts.push(part));
+    request.on("end", () => {
+      const body = Buffer.concat(parts);
+      const route = new URL(request.url, "http://comfy").pathname;
+      comfyCalls.push({ route, body });
+      const reply = (value) => {
+        response.setHeader("Content-Type", "application/json");
+        response.end(JSON.stringify(value));
+      };
+      if (route === "/system_stats") return reply({ system: {} });
+      if (route === "/object_info/CheckpointLoaderSimple") return reply({ CheckpointLoaderSimple: { input: { required: { ckpt_name: [["model.safetensors"]] } } } });
+      if (route.startsWith("/object_info/")) return reply({});
+      if (route === "/upload/image") return reply({ name: /filename="([^"]+)"/.exec(body.toString("latin1"))[1], subfolder: "", type: "input" });
+      if (route === "/prompt") return reply({ prompt_id: `job-${comfyCalls.length}` });
+      if (route.startsWith("/history/")) {
+        const job = route.slice("/history/".length);
+        return reply({ [job]: { status: { completed: true }, outputs: { 9: { images: [{ filename: "out.png", subfolder: "", type: "output" }] } } } });
+      }
+      if (route === "/view") {
+        response.setHeader("Content-Type", "image/png");
+        return response.end(png(Math.min(250, comfyCalls.filter((call) => call.route === "/prompt").length * 50)));
+      }
+      response.statusCode = 404;
+      response.end();
+    });
+  });
+  await new Promise((resolve) => comfy.listen(0, "127.0.0.1", resolve));
+  try {
+    // ComfyUI's address is the server's alone (db/settings.ts serverBackend).
+    saveGlobalConfig({ images: { defaultBackend: "comfyui", comfyWorkflowPreset: "checkpoint", comfyUrl: `http://127.0.0.1:${comfy.address().port}` } });
+    campaign = set({ imageBackend: "comfyui", comfyCheckpoint: "model.safetensors" });
+    assert.equal(campaign.settings.comfyUrl, `http://127.0.0.1:${comfy.address().port}`, "the stand-in, not a real ComfyUI");
+    const { imageEditsReady } = await import("../src/lib/image-generate.ts");
+    assert.equal(imageEditsReady(campaign.settings), true, "any model can turn a picture");
+    upsertCurrentLocation({ campaignId: made.id, name: "The Crypt", followers: false });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const before = narrate();
+    assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "an empty crypt corridor" })).ok, true);
+    await queueDrained();
+    const calmShown = getCampaignMessage(before.id).generatedImage;
+    assert.ok(calmShown?.url);
+    comfyCalls.length = 0;
+    seen.length = 0;
+    const turning = narrate();
+    assert.equal(handleGenerateImage(campaign, JSON.stringify({ prompt: "a corpse lunging down the corridor", scare: true })).ok, true);
+    await queueDrained();
+    const uploaded = comfyCalls.filter((call) => call.route === "/upload/image");
+    assert.equal(uploaded.length, 2, "the scene's picture and the region's mask");
+    const shown = fs.readFileSync(path.join(dir, "public", calmShown.url));
+    assert.ok(uploaded[0].body.includes(shown), "the picture sent is the one the table saw");
+    const graph = JSON.parse(comfyCalls.find((call) => call.route === "/prompt").body).prompt;
+    const nodes = Object.values(graph);
+    assert.ok(nodes.some((node) => node.class_type === "SetLatentNoiseMask"), "only the region is repainted");
+    const text = JSON.stringify(graph);
+    assert.match(text, /an empty crypt corridor[^"]*\. a corpse lunging down the corridor/, "the scene's own words, then the scare's");
+    assert.doesNotMatch(text, /Keep this exact picture/, "a repaint is given the picture's description, not an instruction");
+    assert.equal(scares().length, 1);
+    assert.equal(scares()[0].data.from, calmShown.url, "the scare turns the picture the table saw");
+    assert.equal(scares()[0].data.url, getCampaignMessage(turning.id).generatedImage.url);
+    assert.notEqual(scares()[0].data.url, calmShown.url);
+  } finally {
+    await new Promise((resolve) => comfy.close(resolve));
   }
   stop();
   console.log("pop scare: ok");

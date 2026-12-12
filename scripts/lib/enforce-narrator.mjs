@@ -35,6 +35,9 @@ import { answerReader, isItemRead, isReaderRequest } from "./claims-reader.mjs";
 // parts (party-split-logic.ts PARTING_PROMPT_START), spelled here so this
 // helper loads before src/.
 const PARTING_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether the party parts ways";
+// The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
+// SCARE_PROMPT_START), spelled here as the parting read's is.
+const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
 
 // The AI's door into the engine: an AI turn and actor kind "ai", the way a
 // delegated turn or an AI share of an assisted session reaches it.
@@ -114,6 +117,8 @@ export async function fakeModel({ slots = 0 } = {}) {
   const partingRequests = [];
   let wordScript = [];
   const wordRequests = [];
+  let scareScript = [];
+  const scareRequests = [];
   let partingGate = null;
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
@@ -249,6 +254,14 @@ export async function fakeModel({ slots = 0 } = {}) {
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
         return;
       }
+      // The read of a turn for a pop scare: no scare, unless the test says
+      // what the reader saw with model.scares([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(SCARE_PROMPT_START)) {
+        scareRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(scareScript.shift() ?? { scare: false, sound: "none", picture: "" }) } }] }));
+        return;
+      }
       if (isReaderRequest(body)) {
         readerRequests.push(body);
         // An entry given as { for, claims } answers only the read of a
@@ -329,6 +342,12 @@ export async function fakeModel({ slots = 0 } = {}) {
     // it was sent. A reading is kept by its words, so a test words each
     // line it wants read afresh differently.
     wordRequests,
+    // What the pop scare read of each turn answers, in order.
+    scares: (entries) => {
+      scareScript = [...entries];
+      scareRequests.length = 0;
+    },
+    scareRequests,
     words: (entries) => {
       wordScript = [...entries];
       wordRequests.length = 0;

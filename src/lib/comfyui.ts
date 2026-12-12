@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { configValue, getGlobalConfig } from "@/lib/app-config";
-import { sniffImage } from "@/lib/image-format";
+import { imageSize, pixelBudget, sniffImage } from "@/lib/image-format";
+import { turnMaskPng } from "@/lib/image-models/turn-mask";
 import { scheduleImageVariants } from "@/lib/image-variants";
 import { ANY_CHECKPOINT, CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
 import {
@@ -382,6 +383,31 @@ async function queueWorkflow(url: string, workflow: unknown): Promise<string> {
   return jobId;
 }
 
+// Puts a picture in ComfyUI's input folder for a LoadImage node to read, and
+// returns the name ComfyUI filed it under. Overwrites a file of the same name,
+// so the mask for one size is one file however many scares use it.
+async function uploadToComfy(url: string, bytes: Buffer, name: string, mime: string): Promise<string> {
+  try {
+    return await within(ANSWER_MS * 4, async (signal) => {
+      const form = new FormData();
+      form.append("image", new Blob([new Uint8Array(bytes)], { type: mime }), name);
+      form.append("overwrite", "true");
+      const answer = await comfyFetch(`${url}/upload/image`, { method: "POST", body: form, signal });
+      if (!answer.ok) {
+        const refusal = (await readCapped(answer, MAX_COMFY_JSON_BYTES)).toString("utf8");
+        throw new Error(`ComfyUI refused the picture to change (${answer.status}): ${refusal.slice(0, 300)}`);
+      }
+      const filed = await readJson<{ name?: unknown; subfolder?: unknown }>(answer);
+      if (typeof filed?.name !== "string" || !filed.name) {
+        throw new Error("ComfyUI did not say where it put the picture to change.");
+      }
+      return typeof filed.subfolder === "string" && filed.subfolder ? `${filed.subfolder}/${filed.name}` : filed.name;
+    });
+  } catch (error) {
+    throw error instanceof Error && !error.message.startsWith("ComfyUI") ? new Error(unreachableAt(url)) : error;
+  }
+}
+
 // The job's entry in ComfyUI's history, or undefined while there is none to
 // read. A slow or briefly unreachable ComfyUI is asked again by the caller;
 // one that redirects or floods is not going to start behaving, so that
@@ -462,17 +488,36 @@ export async function generateComfyImage(options: {
   seed?: number;
   hasReferences?: boolean;
   negative?: string;
+  // A pop scare that changes (issue 1343): the scene's picture, which the
+  // model repaints in one region (src/lib/image-models/turn-mask.ts) and
+  // otherwise keeps. The prompt is the picture's own description, not an
+  // instruction: a repaint reads no instructions.
+  source?: Buffer;
 }): Promise<GeneratedImage> {
   const url = resolveComfyUrl(options.url);
   const startedAt = Date.now();
   const { model, files } = await modelToPaintWith(url, options.checkpoint);
 
   const seed = options.seed ?? Math.floor(Math.random() * 2_147_483_647);
-  const { width, height } = modelDimensions(model, options.mode, options.aspect);
+  let { width, height } = modelDimensions(model, options.mode, options.aspect);
+  let turn: { image: string; mask: string } | undefined;
+  if (options.source) {
+    const kind = sniffImage(options.source);
+    if (!kind || pixelBudget(options.source) !== "ok") {
+      throw new Error("The picture to change is not one ComfyUI can read.");
+    }
+    // The turn keeps the scene's picture as it is, at its own size, whatever
+    // size this model would paint a new one.
+    ({ width, height } = imageSize(options.source));
+    turn = {
+      image: await uploadToComfy(url, options.source, `ogm-turn-${crypto.randomUUID()}.${kind.ext}`, kind.mime),
+      mask: await uploadToComfy(url, turnMaskPng(width, height), `ogm-turn-mask-${width}x${height}.png`, "image/png"),
+    };
+  }
   // A model that runs without a negative prompt has nowhere to put a table
   // boundary's picture negatives, and they are not folded into the prompt:
   // "Leave out: blood, wounds" in a positive prompt paints blood and wounds.
-  const workflow = buildModelWorkflow(model, { prompt: options.prompt, negative: options.negative, width, height, seed, files });
+  const workflow = buildModelWorkflow(model, { prompt: options.prompt, negative: options.negative, width, height, seed, files, turn });
 
   const jobId = await queueWorkflow(url, workflow);
   const bytes = await downloadPicture(url, await finishedPicture(url, jobId, startedAt + PICTURE_MS));

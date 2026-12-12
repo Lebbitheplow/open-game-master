@@ -17,7 +17,7 @@ import { presetFor } from "@/lib/worlds/preset";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { calmPictureFor, noteAgentPicture, publishScare, scareForRequest, scaresStillOn } from "@/lib/dm/scare";
-import { SWAP_SETTLE_MS, scaresOn, swapPrompt } from "@/lib/dm/scare-logic";
+import { SWAP_SETTLE_MS, repaintPrompt, scaresOn, swapPrompt } from "@/lib/dm/scare-logic";
 
 // Ephemeral progress refinements for the pending-media placeholders. The
 // durable truth stays derivable (a message with imageRequest and no
@@ -104,7 +104,10 @@ export function fulfillMessageImage(
         try {
           after = await editStoryImage(settings, {
             source: calm,
-            prompt: swapPrompt(english.prompt),
+            // ComfyUI repaints a region from a description of the whole
+            // scene, the picture's own and then the scare; an editing model
+            // is told what to keep.
+            prompt: settings.imageBackend === "comfyui" ? repaintPrompt(calm.prompt, english.prompt) : swapPrompt(english.prompt),
             mode: request.mode ?? settings.imageMode,
             aspect: request.aspect ?? settings.aspect,
             negative: boundaryNegativeTerms(boundaries),

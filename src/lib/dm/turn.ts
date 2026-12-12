@@ -116,7 +116,9 @@ import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
 import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
-import { playHeldSting, scareForRequest } from "@/lib/dm/scare";
+import { playHeldSting, scareCouldLand, scareForRequest } from "@/lib/dm/scare";
+import { fightBegan, judgeTurnScare } from "@/lib/dm/scare-judge";
+import type { ImageRequest } from "@/lib/types";
 import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -5562,25 +5564,30 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   if (!scare && turn.imageArgs?.scare && turn.imageArgs.sting) {
     playHeldSting(campaignId, turn.imageArgs.sting);
   }
+  const pictureRequest: ImageRequest | undefined =
+    imageEnabled && turn.imageArgs?.prompt
+      ? {
+          needed: true,
+          prompt: turn.imageArgs.prompt,
+          mode: context.campaign.settings.imageMode,
+          backend: context.campaign.settings.imageBackend,
+          aspect: context.campaign.settings.aspect,
+          reason: turn.imageArgs.reason,
+          characterIds: [],
+          ...(scare ? { scare } : {}),
+        }
+      : undefined;
+  // A model that made no scare of its own leaves the moment to be read once
+  // it is told (scare-judge.ts): its picture is held off the passage until
+  // then, so a scare shows no placeholder first.
+  const judging = !scare && imageEnabled && turn.actor === "ai" && scareCouldLand(context.campaign);
   const seq = claimed ?? allocateSeq(campaignId);
   const message = insertCampaignMessage({
     campaignId,
     seq,
     authorType: "dm",
     content,
-    imageRequest:
-      imageEnabled && turn.imageArgs?.prompt
-        ? {
-            needed: true,
-            prompt: turn.imageArgs.prompt,
-            mode: context.campaign.settings.imageMode,
-            backend: context.campaign.settings.imageBackend,
-            aspect: context.campaign.settings.aspect,
-            reason: turn.imageArgs.reason,
-            characterIds: [],
-            ...(scare ? { scare } : {}),
-          }
-        : undefined,
+    imageRequest: judging ? undefined : pictureRequest,
     locationId: turn.locationId ?? undefined,
     // Links the narration back to the conversation it came from so the lead
     // can reroll its prose (src/lib/dm/renarrate.ts) without re-running the
@@ -5649,7 +5656,9 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     wakeDm(campaignId);
   }
 
-  if (message.imageRequest && imageProducerReady(context.campaign.settings)) {
+  if (judging) {
+    void judgeTurnScare(context.campaign, message.id, content, pictureRequest ?? null, fightBegan(turnCalls(turn.conversation, [])));
+  } else if (message.imageRequest && imageProducerReady(context.campaign.settings)) {
     void fulfillAutoImage(campaignId, message.id, message.imageRequest, context.campaign.settings);
   }
   if (context.campaign.gameSettings.ttsEnabled) {

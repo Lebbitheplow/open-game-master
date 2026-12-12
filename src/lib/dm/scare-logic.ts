@@ -81,3 +81,15 @@ export const SWAP_SETTLE_MS = 1_500;
 export function swapPrompt(prompt: string): string {
   return `Keep this exact picture: the same view, framing, setting, light and style. Nothing already in it moves. Change only this: ${prompt}`;
 }
+
+// What a ComfyUI turn repaints its region from (issue 1343): the scene
+// picture's own prompt, which says who and what is in it, then the scare's
+// words. A repaint reads a description, not an instruction. Told only the
+// scare, it painted over the hero standing in the region and left his head
+// on the lantern (the first table test); told the scene as well, it painted
+// him again beside the thing rising from the water, in thirteen scenes of
+// thirteen. A narrator's scare need not repeat the party.
+export function repaintPrompt(scene: string, scare: string): string {
+  const said = scene.trim().replace(/[\s.]+$/, "");
+  return said ? `${said}. ${scare.trim()}` : scare.trim();
+}

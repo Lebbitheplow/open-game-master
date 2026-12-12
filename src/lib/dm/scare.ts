@@ -33,6 +33,13 @@ export function scareForRequest(
   return named?.layer === "sting" ? { sting: named.id } : {};
 }
 
+// Whether a scare asked for now would land: the table plays them and has not
+// just had one. Asked before anything is spent on deciding one
+// (scare-judge.ts).
+export function scareCouldLand(campaign: Campaign): boolean {
+  return scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries) && scareReady(lastScareAt.get(campaign.id), Date.now());
+}
+
 // Whether a sting makes a picture played with it a scare: the catalog's
 // own mark on it (catalog.ts AmbienceCue.startle). Here, not in the pure
 // scare-logic.ts, which the client imports without the catalog.
