@@ -54,6 +54,12 @@ const samePlaceName = (one: string, other: string) => Boolean(one) && textKey(on
 // back to them by the place's name.
 const UNNAMED_PLACE = "The Starting Point";
 
+// The stand-in is no place of the story: nothing is written up there
+// (turn.ts handleLocationCall).
+export function isUnnamedPlace(name: string): boolean {
+  return textKey(name) === textKey(UNNAMED_PLACE);
+}
+
 // The party in play, as a split counts it: its fielded, living characters
 // and the companions with them (party-budget.ts). A summoned creature goes
 // with whoever called it.
