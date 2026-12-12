@@ -145,6 +145,30 @@ export function asleepOnFailure(rider: Pick<OnHitRider, "dc" | "unconsciousFailB
   return rider.unconsciousAtMost !== undefined && (total === null || total <= rider.unconsciousAtMost);
 }
 
+// How a sleeper is woken by hand: the one part of a poisoned hit's sleep
+// that is the GM's (clear_condition), the rest being the engine's.
+const SHAKE_AWAKE = /\bshake (?:the target|it|them) awake\b/i;
+
+// What a hit leaves to the GM, as its tool result says it. The sentence that
+// tells how a sleeper is shaken awake is said only when this hit put someone
+// to sleep, and as what is left to do: a sprite's arrow told the narrator
+// "the server does not model this part of Shortbow; resolve it by hand: If
+// its saving throw result is 5 or lower, the poisoned target falls
+// unconscious" beside a save the target had made, of a sleep the server lays
+// itself (live table of 2026-12-12).
+export function manualNote(attackName: string, rider: Pick<OnHitRider, "manual" | "wakesOnDamage">, asleep: boolean): string | null {
+  const manual = rider.manual ?? [];
+  const byHand = manual.filter((sentence) => !SHAKE_AWAKE.test(sentence));
+  const parts: string[] = [];
+  if (byHand.length) {
+    parts.push(`The server does not model this part of ${attackName}; resolve it by hand: ${byHand.join(" ")}`);
+  }
+  if (asleep && byHand.length < manual.length) {
+    parts.push(`The server laid the sleep${rider.wakesOnDamage ? " and ends it on damage" : ""}. A creature that spends its action to shake the sleeper awake ends it: call clear_condition then.`);
+  }
+  return parts.length ? parts.join(" ") : null;
+}
+
 // The kind of the target a rider passes over ("a creature other than an elf
 // or undead"), of the target's own kinds (its species, its creature type),
 // or null when the rider reaches it.
@@ -512,7 +536,7 @@ function readOnHit(hit: string, effectOnly: boolean): OnHitRider | null {
   // Shaking a sleeper awake is the GM's to do (clear_condition) when the
   // story has someone spend the action on it.
   if (asleep) {
-    manual = [...manual, ...sentences.filter((sentence) => /\bshake (?:the target|it|them) awake\b/i.test(sentence) && !manual.includes(sentence))];
+    manual = [...manual, ...sentences.filter((sentence) => SHAKE_AWAKE.test(sentence) && !manual.includes(sentence))];
   }
   // A hit that only lays an effect: the condition its first sentence names
   // ("The target is restrained by webbing", "it is knocked prone"), and what

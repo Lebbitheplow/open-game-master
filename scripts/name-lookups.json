@@ -1305,7 +1305,7 @@
     "lib/bestiary/attack-parse.ts#whole": [["parse",3,"dice terms of the pack's damage fields"]],
     "lib/bestiary/attack-text.ts#first": [["key",1,"the SRD's English attack and multiattack text parsed (a workshop monster's text: authoring)"]],
     "lib/bestiary/attack-text.ts#number": [["key",12,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "lib/bestiary/attack-text.ts#partial": [["pattern",32,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",36,"the SRD's English attack and multiattack text parsed (a workshop monster's text: authoring)"],["parse",2,"the Hit: clause's own damage, read before any saving-throw clause"]],
+    "lib/bestiary/attack-text.ts#partial": [["pattern",33,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",36,"the SRD's English attack and multiattack text parsed (a workshop monster's text: authoring)"],["parse",2,"the Hit: clause's own damage, read before any saving-throw clause"]],
     "lib/bestiary/attack-text.ts#whole": [["key",2,"damage types"],["identity",1,"the kinds a rider spares against the target's species and creature type, textKey on both sides"]],
     "lib/bestiary/block-check.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/bestiary/block-check.ts#partial": [["key",2,"size words and dedupe keys in the workshop's block check"]],
