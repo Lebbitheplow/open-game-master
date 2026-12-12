@@ -2900,7 +2900,14 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
       cues,
       (event) => eventLine(event).length,
     );
-    for (const event of selection.included) {
+    // Shown in the arc's own order, whichever of them the scene matched:
+    // which events are shown follows the scene, but listed scene-first the
+    // same four events changed places from one turn to the next, and a
+    // narrator that keeps the prompt it has read (llama.cpp) read the rest of
+    // GAME STATE and the whole transcript again each time they did (live
+    // table of 2026-12-12: 8,000 tokens, over twenty seconds a turn).
+    const arcOrder = new Map(pending.map((event, index) => [event.id, index]));
+    for (const event of [...selection.included].sort((a, b) => (arcOrder.get(a.id) ?? 0) - (arcOrder.get(b.id) ?? 0))) {
       lines.push(eventLine(event));
     }
     trace.events = selection.picks;
