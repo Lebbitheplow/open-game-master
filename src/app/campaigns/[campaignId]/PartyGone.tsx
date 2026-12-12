@@ -135,7 +135,7 @@ export function PartyGone({
           />
           <span className="min-w-0">
             <span className="block truncate font-medium">{sheet.name}</span>
-            <span className="block text-xs text-stone-400">{how || "Leaves the party"}</span>
+            <span className="block text-xs text-stone-400">{how || t("Leaves the party")}</span>
           </span>
         </div>
       ))}
@@ -170,7 +170,7 @@ export function PartyGone({
                   ) : null}
                   {entry.caresFor?.length ? (
                     <span className="block text-xs text-stone-400" data-gone-cares="">
-                      Still cares for {entry.caresFor.join(" and ")}
+                      {t("Still cares for")} {entry.caresFor.join(t(" and "))}
                     </span>
                   ) : null}
                 </span>

@@ -3,6 +3,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { embeddingVerdict } from "@/lib/embedding-language";
 import type { EmbeddingLanguageCheck } from "@/lib/embedding-language-logic";
 import { TABLE_LANGUAGES } from "@/lib/schemas/game-settings-options";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,9 +20,10 @@ export async function GET(request: Request) {
   if (!user) {
     return unauthorized();
   }
+  const t = requestT(request);
   const parsed = querySchema.safeParse({ language: new URL(request.url).searchParams.get("language") });
   if (!parsed.success) {
-    return Response.json({ error: "Unknown table language." }, { status: 400 });
+    return Response.json({ error: t("Unknown table language.") }, { status: 400 });
   }
   const { language } = parsed.data;
   const check: EmbeddingLanguageCheck = { language, verdict: await embeddingVerdict(language) };

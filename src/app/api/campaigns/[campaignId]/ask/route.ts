@@ -49,6 +49,7 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   // Between sessions the storyteller's queue runs nothing: answered now
   // rather than left hanging until the next session (session-hold.ts).
   const between = refuseBetweenSessions(campaignId);
@@ -60,7 +61,7 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = askSchema.safeParse(raw);
   if (!parsed.success) {
-    return Response.json({ error: "Invalid question." }, { status: 400 });
+    return Response.json({ error: t("Invalid question.") }, { status: 400 });
   }
   const problem = questionProblem(parsed.data.question);
   if (problem) {
@@ -73,7 +74,7 @@ export async function POST(
     // may not plan leaves no row and costs no call.
     const refusal = planRefusal(capsFor(context), context.campaign.gameSettings.dmMode);
     if (refusal) {
-      return Response.json({ error: requestT(request)(refusal) }, { status: 403 });
+      return Response.json({ error: t(refusal) }, { status: 403 });
     }
   }
 
@@ -146,11 +147,11 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const parsed = markSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid proposal." }, { status: 400 });
+    return Response.json({ error: t("Invalid proposal.") }, { status: 400 });
   }
-  const t = requestT(request);
   const refusal = planRefusal(capsFor(context), context.campaign.gameSettings.dmMode);
   if (refusal) {
     return Response.json({ error: t(refusal) }, { status: 403 });
@@ -159,7 +160,7 @@ export async function PATCH(
   const ask = getAskById(parsed.data.askId);
   const proposal = ask && ask.campaignId === campaignId && ask.userId === context.user.id ? ask.proposals[parsed.data.proposal] : undefined;
   if (!ask || !proposal) {
-    return Response.json({ error: "Proposal not found." }, { status: 404 });
+    return Response.json({ error: t("Proposal not found.") }, { status: 404 });
   }
   if (proposal.state !== "open") {
     return Response.json({ error: t("That proposal is already settled.") }, { status: 409 });

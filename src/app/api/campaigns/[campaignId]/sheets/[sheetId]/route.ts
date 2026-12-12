@@ -10,6 +10,7 @@ import { auditRowCorrected, recordTurnCorrection } from "@/lib/db/turn-ledger";
 import { fullPatchSheetSchema } from "@/lib/schemas/sheet";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { publishPersisted } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,10 +27,11 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
 
   const sheet = getSheetById(sheetId);
   if (!sheet || sheet.campaignId !== campaignId) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: t("Character not found.") }, { status: 404 });
   }
 
   const raw = await request.json().catch(() => ({}));
@@ -90,7 +92,7 @@ export async function PATCH(
     return { updated, entry, correctionId };
   })();
   if (!saved) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: t("Character not found.") }, { status: 404 });
   }
   const { updated, entry, correctionId } = saved;
   publishPersisted(campaignId, "sheet_audit", { entry, characterName: sheet.name });

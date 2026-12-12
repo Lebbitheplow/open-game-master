@@ -4,6 +4,7 @@ import { getCharacter, updateCharacterPortrait } from "@/lib/db/characters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { portraitStatus, queueCompanionPortrait } from "@/lib/portrait";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
 // runs the story sets a companion's portrait, so they paint it. The old
 // picture goes first, so the card shows its stand-in while the queue works.
 export async function POST(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string; characterId: string }> },
 ) {
   const { campaignId, characterId } = await params;
@@ -23,13 +24,14 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const sheet = getSheetById(characterId);
   if (!sheet || sheet.campaignId !== campaignId || !sheet.isCompanion) {
-    return Response.json({ error: "That is not a companion at this table." }, { status: 404 });
+    return Response.json({ error: t("That is not a companion at this table.") }, { status: 404 });
   }
   if (!(await imagesAvailable())) {
     return Response.json(
-      { error: "This server has no image model to paint with. Upload a portrait instead." },
+      { error: t("This server has no image model to paint with. Upload a portrait instead.") },
       { status: 409 },
     );
   }

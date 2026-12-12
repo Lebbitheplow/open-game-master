@@ -402,9 +402,9 @@ export function CallingStep({
                 key={`${feature.name}-${feature.level ?? 0}`}
                 className="flex items-center gap-1 text-xs text-stone-300"
               >
-                {locale === "zh" ? t(displayName(pack, "features", feature.name)) : displayName(pack, "features", feature.name)}
+                {t(displayName(pack, "features", feature.name))}
                 <InfoButton
-                  label={locale === "zh" ? t(feature.name) : feature.name}
+                  label={t(feature.name)}
                   meta={feature.level ? t("Level {level}", { level: feature.level }) : undefined}
                   text={klass ? describeFeature(klass.id, subclass, feature.name, locale) : null}
                 />

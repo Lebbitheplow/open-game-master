@@ -22,6 +22,7 @@ import { createCompanionUser } from "@/lib/db/users";
 import { lastingCompanionProblem } from "@/lib/dm/companion-tools";
 import { companionPersonality } from "@/lib/backgrounds/persona-logic";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,15 +48,16 @@ export async function POST(
   if (isErrorResponse(context)) {
     return context;
   }
+  const t = requestT(request);
   const campaign = context.campaign;
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Say which character." }, { status: 400 });
+    return Response.json({ error: t("Say which character.") }, { status: 400 });
   }
   const sheet = getSheetById(parsed.data.sheetId);
   if (!sheet || sheet.campaignId !== campaignId) {
-    return Response.json({ error: "That character is not at this table." }, { status: 404 });
+    return Response.json({ error: t("That character is not at this table.") }, { status: 404 });
   }
   if (sheet.isCompanion) {
     return Response.json({ error: `${sheet.name} is already an ally the GM plays.` }, { status: 409 });
@@ -98,7 +100,7 @@ export async function POST(
   const handed = adoptSheetAsCompanion(sheet.id, bot.id, sheet.personality || companionPersonality(sheet));
   const adopted = handed ? setCompanionCommander(handed.id, defaultCommander(campaign, "party")) ?? handed : null;
   if (!adopted) {
-    return Response.json({ error: "Could not hand the character to the GM." }, { status: 500 });
+    return Response.json({ error: t("Could not hand the character to the GM.") }, { status: 500 });
   }
   // The person behind the companion's sheet (#503 Phase 0.1). A character
   // the DM now plays answers no advance any more: their opt-in goes with

@@ -25,7 +25,7 @@ export function playLine(reading: ClassRoleReading | undefined, id: string, loca
     return "";
   }
   const like = reading.playsLike.split(/\s*\+\s*/).filter(Boolean);
-  if (locale === "zh") {
+  if (locale !== "en") {
     if (textKey(reading.playsLike) === textKey(id)) return translate(locale, "Core class");
     const names = like.map((name) => contentName("classes", name, locale)).join(" / ");
     return translate(locale, "Plays like {like}", { like: names }) + (reading.suggested ? translate(locale, " (suggested)") : "");
@@ -119,8 +119,10 @@ function suitsLine(slide: LineageEntry, locale: Locale): string {
   if (!fits) {
     return "";
   }
-  if (locale === "zh") {
-    return fits.kind === "any" ? translate(locale, "Suits any class") : translate(locale, "Suits {list}", { list: fits.names.map((name) => contentName("classes", name, locale)).join("、") });
+  if (locale !== "en") {
+    return fits.kind === "any"
+      ? translate(locale, "Suits any class")
+      : translate(locale, "Suits {list}", { list: fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ") });
   }
   return fits.kind === "any" ? "Suits any class" : `Suits ${fits.names.join(", ")}`;
 }

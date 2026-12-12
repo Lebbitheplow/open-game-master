@@ -11861,7 +11861,283 @@
     "Month": "Monat",
     "month {number}": "Monat {number}",
     "Remove {title}": "{title} entfernen",
-    "The portrait couldn't be painted. You can paint or upload one from the sheet.": "Das Porträt konnte nicht erstellt werden. Auf dem Charakterbogen kannst du ein neues erstellen oder hochladen."
+    "The portrait couldn't be painted. You can paint or upload one from the sheet.": "Das Porträt konnte nicht erstellt werden. Auf dem Charakterbogen kannst du ein neues erstellen oder hochladen.",
+    "Invalid test request.": "Invalid test request.",
+    "Narration is switched off, so there is nothing to test.": "Narration is switched off, so there is nothing to test.",
+    "This server did not list any voices. Type a default voice it knows, then test again.": "This server did not list any voices. Type a default voice it knows, then test again.",
+    "Invalid upload.": "Invalid upload.",
+    "PDF is empty or larger than 25MB.": "PDF is empty or larger than 25MB.",
+    "That is not a PDF.": "That is not a PDF.",
+    "That PDF is password protected.": "That PDF is password protected.",
+    "Image is empty or larger than 8MB.": "Image is empty or larger than 8MB.",
+    "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).": "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).",
+    "More: limits, follow-ups and immunity": "More: limits, follow-ups and immunity",
+    "Limit": "Limit",
+    "How often it can be used": "How often it can be used",
+    "No limit": "No limit",
+    "Once a turn": "Once a turn",
+    "Once a round": "Once a round",
+    "Shares its uses with": "Shares its uses with",
+    "An ability whose recharge or uses this one shares": "An ability whose recharge or uses this one shares",
+    "A second save of": "A second save of",
+    "The ability this save comes with, on the same use": "The ability this save comes with, on the same use",
+    "Immune after a success": "Immune after a success",
+    "How long a creature that saves is immune": "How long a creature that saves is immune",
+    "Fails by": "Fails by",
+    "A save failed by this much or more lays a worse condition": "A save failed by this much or more lays a worse condition",
+    "Then also": "Then also",
+    "The condition a save failed by that much lays": "The condition a save failed by that much lays",
+    "Also lays": "Also lays",
+    "Damage ends it": "Damage ends it",
+    "The condition ends when the target takes damage": "The condition ends when the target takes damage",
+    "It uses this as its bonus action, beside its action": "It uses this as its bonus action, beside its action",
+    "Regenerates only while it has half its hit points or fewer": "Regenerates only while it has half its hit points or fewer",
+    "Only while it has half its hit points or fewer": "Only while it has half its hit points or fewer",
+    "A number of rounds": "A number of rounds",
+    "Until the start of its next turn": "Until the start of its next turn",
+    "Until the end of its next turn": "Until the end of its next turn",
+    "Until the start of the target's next turn": "Until the start of the target's next turn",
+    "Until the end of the target's next turn": "Until the end of the target's next turn",
+    "Until the target finishes a long rest": "Until the target finishes a long rest",
+    "Lasts": "Lasts",
+    "How long the condition lasts": "How long the condition lasts",
+    "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.": "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.",
+    "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.": "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.",
+    "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.": "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.",
+    "Always on": "Always on",
+    "none: words for the GM": "none: words for the GM",
+    "The engine applies these while the character has this feature, from the level it is gained. No attunement.": "The engine applies these while the character has this feature, from the level it is gained. No attunement.",
+    "A short or long rest": "A short or long rest",
+    "A long rest": "A long rest",
+    "An action": "An action",
+    "A bonus action": "A bonus action",
+    "A reaction": "A reaction",
+    "No action": "No action",
+    "The GM reads its words": "The GM reads its words",
+    "Heals its user": "Heals its user",
+    "Heals a creature it touches": "Heals a creature it touches",
+    "Temporary hit points": "Temporary hit points",
+    "Damage, a save for half": "Damage, a save for half",
+    "A condition on a failed save": "A condition on a failed save",
+    "{count} a {rest} rest": "{count} a {rest} rest",
+    "Limited use": "Limited use",
+    "Has limited uses": "Has limited uses",
+    "A card in a fight, its uses counted and given back on a rest.": "A card in a fight, its uses counted and given back on a rest.",
+    "Comes back after": "Comes back after",
+    "Takes": "Takes",
+    "Effect when used": "Effect when used",
+    "Counted and dealt as a card; the GM resolves it from the feature's words.": "Counted and dealt as a card; the GM resolves it from the feature's words.",
+    "Die": "Die",
+    "For a minute.": "For a minute.",
+    "For the GM's narration: the GM springs it when this happens.": "For the GM's narration: the GM springs it when this happens.",
+    "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.": "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.",
+    "A note for the GM, who asks for the check: the table rolls no disarm by itself.": "A note for the GM, who asks for the check: the table rolls no disarm by itself.",
+    "Damage nobody saves against holds four kinds: remove one before taking the save away.": "Damage nobody saves against holds four kinds: remove one before taking the save away.",
+    "Everyone it catches already has four conditions: remove one before taking the save away.": "Everyone it catches already has four conditions: remove one before taking the save away.",
+    "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.": "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.",
+    "10 rounds a minute; empty until they break free.": "10 rounds a minute; empty until they break free.",
+    "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.": "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.",
+    "A note for the GM: no shop stocks it and nothing charges it.": "A note for the GM: no shop stocks it and nothing charges it.",
+    "Shots past the range and up to this are at disadvantage. Empty: twice the range.": "Shots past the range and up to this are at disadvantage. Empty: twice the range.",
+    "Save on a hit, or a condition": "Save on a hit, or a condition",
+    "Remove this save": "Remove this save",
+    "Save on a hit": "Save on a hit",
+    "DC {dc} or {condition}": "DC {dc} or {condition}",
+    "Used up when cast": "Used up when cast",
+    "Cast as a bonus action": "Cast as a bonus action",
+    "These take effect only when the item requires attunement: tick \"Requires attunement\" above.": "These take effect only when the item requires attunement: tick \"Requires attunement\" above.",
+    "Heals when used": "Heals when used",
+    "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.": "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.",
+    "The spell it holds": "The spell it holds",
+    "Find the spell the scroll holds": "Find the spell the scroll holds",
+    "Pick the spell it holds...": "Pick the spell it holds...",
+    "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.": "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.",
+    "Find the published item it runs as": "Find the published item it runs as",
+    "Pick a published item...": "Pick a published item...",
+    "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.": "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.",
+    "{count} weapons of the player's choice, from {list}": "{count} weapons of the player's choice, from {list}",
+    "{count} skills or tools of the player's choice": "{count} skills or tools of the player's choice",
+    "Expertise in {count} of its skills, the player's choice": "Expertise in {count} of its skills, the player's choice",
+    "A living origin: the player picks the people it was in life": "A living origin: the player picks the people it was in life",
+    "Also asks the player, from the species it was copied from": "Also asks the player, from the species it was copied from",
+    "flies": "flies",
+    "swims": "swims",
+    "climbs": "climbs",
+    "Moves at the table: walks, and {list}.": "Moves at the table: walks, and {list}.",
+    "Only walks at the table.": "Only walks at the table.",
+    "Add a speed": "Add a speed",
+    "Flying": "Flying",
+    "Swimming": "Swimming",
+    "Climbing": "Climbing",
+    "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.": "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.",
+    "Area shape": "Area shape",
+    "from the description": "from the description",
+    "sphere": "sphere",
+    "cube": "cube",
+    "cone, from the caster": "cone, from the caster",
+    "line, from the caster": "line, from the caster",
+    "cylinder": "cylinder",
+    "With the size, lays the area on the board and on the card.": "With the size, lays the area on the board and on the card.",
+    "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.": "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.",
+    "Temp HP per slot level": "Temp HP per slot level",
+    "Added for each slot level above the spell's own.": "Added for each slot level above the spell's own.",
+    "What it ends": "What it ends",
+    "When used": "When used",
+    "Nothing the rules run": "Nothing the rules run",
+    "What drinking, eating or using it does, as the potions do. It is used up.": "What drinking, eating or using it does, as the potions do. It is used up.",
+    "Lasts (minutes)": "Lasts (minutes)",
+    "Strength score": "Strength score",
+    "A hill giant's is 21, a storm giant's 29.": "A hill giant's is 21, a storm giant's 29.",
+    "Use a healing item": "Use a healing item",
+    "An action, for you or an ally within reach: it is used up, and heals what it says.": "An action, for you or an ally within reach: it is used up, and heals what it says.",
+    "I use my {item} on {who}.": "I use my {item} on {who}.",
+    "I use my {item}.": "I use my {item}.",
+    "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.": "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.",
+    "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.": "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.",
+    "thieves' tools": "thieves' tools",
+    "5 or 2d4+2": "5 or 2d4+2",
+    "Cast through a melee weapon, and you carry none.": "Cast through a melee weapon, and you carry none.",
+    "Cast through a ranged weapon, and you carry none.": "Cast through a ranged weapon, and you carry none.",
+    "Cast through your {weapon}.": "Cast through your {weapon}.",
+    "No active battle map.": "No active battle map.",
+    "You have no token on this map.": "You have no token on this map.",
+    "That move stands: something has happened since it was made, so it cannot be taken back.": "That move stands: something has happened since it was made, so it cannot be taken back.",
+    "This server has no image model to paint with. Upload a portrait instead.": "This server has no image model to paint with. Upload a portrait instead.",
+    "Invalid roll request.": "Invalid roll request.",
+    "remove": "remove",
+    "Leaves the party": "Leaves the party",
+    "Still cares for": "Still cares for",
+    "Invalid question.": "Invalid question.",
+    "Invalid proposal.": "Invalid proposal.",
+    "Proposal not found.": "Proposal not found.",
+    "That is not a companion at this table.": "That is not a companion at this table.",
+    "Say which character.": "Say which character.",
+    "Romance is off at this table, so there is no Romance cue.": "Romance is off at this table, so there is no Romance cue.",
+    "Already settled.": "Already settled.",
+    "That dispute is already settled.": "That dispute is already settled.",
+    "Only whoever raised it can withdraw it.": "Only whoever raised it can withdraw it.",
+    "There is no vote open on that dispute.": "There is no vote open on that dispute.",
+    "Say uphold or overrule.": "Say uphold or overrule.",
+    "You have no vote on this one.": "You have no vote on this one.",
+    "Only whoever steers the story can rule on that.": "Only whoever steers the story can rule on that.",
+    "There is no vote to count.": "There is no vote to count.",
+    "Invalid fact.": "Invalid fact.",
+    "Unknown table language.": "Unknown table language.",
+    "Pack it away": "Pack it away",
+    "Take it in hand": "Take it in hand",
+    "Take it off your mount": "Take it off your mount",
+    "Put it on your mount": "Put it on your mount",
+    "Nothing to arm.": "Nothing to arm.",
+    "Dispute not found.": "Dispute not found.",
+    "The vote is already open.": "The vote is already open.",
+    "Invalid message.": "Invalid message.",
+    "That is not one of your characters at this table.": "That is not one of your characters at this table.",
+    "You need a character to whisper to the GM.": "You need a character to whisper to the GM.",
+    "The GM has not answered your last private messages yet.": "The GM has not answered your last private messages yet.",
+    "The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.": "The GM replied in English, so that narration is not shown. Rolls and changes from this turn still stand.",
+    "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.": "A GM personality also sets the narrator's voice, except at a table in another language Kokoro has voices of its own for{tail}. Lines and veils are separated by commas.",
+    "Share online and friends anywhere can join with the link below.": "Share online and friends anywhere can join with the link below.",
+    "Menu": "Menu",
+    "Back home": "Back home",
+    "Home": "Home",
+    "Close settings": "Close settings",
+    "User guide": "User guide",
+    "Close the guide": "Close the guide",
+    "Add a server": "Add a server",
+    "Begin your world": "Begin your world",
+    "Start playing": "Start playing",
+    "Story AI for this device's world": "Story AI for this device's world",
+    "No AI": "No AI",
+    "Your OpenAI API key": "Your OpenAI API key",
+    "An agent you already have": "An agent you already have",
+    "Local AI on this machine": "Local AI on this machine",
+    "Pick your storyteller": "Pick your storyteller",
+    "Could not change the app language.": "Could not change the app language.",
+    "Your world on this computer": "Your world on this computer",
+    "This computer": "This computer",
+    "Hide offline": "Hide offline",
+    "Campaign settings": "Campaign settings",
+    "Start adventure": "Start adventure",
+    "Server language": "Server language",
+    "No": "No",
+    "Import": "Import",
+    "Filter": "Filter",
+    "Start session": "Start session",
+    "Dice tray": "Dice tray",
+    "Difficulty Class": "Difficulty Class",
+    "Start combat": "Start combat",
+    "End combat": "End combat",
+    "Next turn": "Next turn",
+    "Movement": "Movement",
+    "Distance": "Distance",
+    "Short rest": "Short rest",
+    "Long rest": "Long rest",
+    "Rest": "Rest",
+    "Maximum hit points": "Maximum hit points",
+    "Armour class": "Armour class",
+    "Armor Class": "Armor Class",
+    "Character sheet": "Character sheet",
+    "Inventory": "Inventory",
+    "Currency": "Currency",
+    "Acrobatics": "Acrobatics",
+    "Animal Handling": "Animal Handling",
+    "Arcana": "Arcana",
+    "Athletics": "Athletics",
+    "Insight": "Insight",
+    "Intimidation": "Intimidation",
+    "Medicine": "Medicine",
+    "Performance": "Performance",
+    "Persuasion": "Persuasion",
+    "Survival": "Survival",
+    "Barbarian": "Barbarian",
+    "Bard": "Bard",
+    "Cleric": "Cleric",
+    "Druid": "Druid",
+    "Fighter": "Fighter",
+    "Monk": "Monk",
+    "Paladin": "Paladin",
+    "Ranger": "Ranger",
+    "Rogue": "Rogue",
+    "Sorcerer": "Sorcerer",
+    "Warlock": "Warlock",
+    "Wizard": "Wizard",
+    "Human": "Human",
+    "Elf": "Elf",
+    "Dwarf": "Dwarf",
+    "Gnome": "Gnome",
+    "Dragonborn": "Dragonborn",
+    "Tiefling": "Tiefling",
+    "Half-Elf": "Half-Elf",
+    "Half-Orc": "Half-Orc",
+    "NPCs": "NPCs",
+    "Fog of war": "Fog of war",
+    "Tokens": "Tokens",
+    "Select": "Select",
+    "Pan": "Pan",
+    "Centre map": "Centre map",
+    "Chapter": "Chapter",
+    "Logs": "Logs",
+    "Handouts": "Handouts",
+    "World map": "World map",
+    "Settings saved.": "Settings saved.",
+    "What does {character} do?": "What does {character} do?",
+    "Playing as {name}": "Playing as {name}",
+    "My dice: {label}": "My dice: {label}",
+    "Natural 1!": "Natural 1!",
+    "contest": "contest",
+    "{className} level {level}": "{className} level {level}",
+    "halved ({count})": "halved ({count})",
+    "from the {className} table at level {level}": "from the {className} table at level {level}",
+    "Personality (optional)": "Personality (optional)",
+    "Pick from the {background}'s suggestions or write your own.": "Pick from the {background}'s suggestions or write your own.",
+    "Pick from the suggestions or write your own.": "Pick from the suggestions or write your own.",
+    "Leave any of them blank. The party can read these, and you can change them later from your character sheet.": "Leave any of them blank. The party can read these, and you can change them later from your character sheet.",
+    "Lay on Hands": "Lay on Hands",
+    "Lay on Hands (HP pool)": "Lay on Hands (HP pool)",
+    "Great Weapon Fighting": "Great Weapon Fighting",
+    "Artificer": "Artificer",
+    "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.",
+    "Magical Tinkering": "Magical Tinkering"
   },
   "contexts": {
     "autumn": {
@@ -12985,6 +13261,741 @@
     },
     "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
       "tour": "Unter „Hilfe“ findest du Erklärungen zu den Bedienelementen und kannst diesen Rundgang wiederholen. Auf dem Handy liegt die Hilfe im Spieltischmenü neben Erzählung, Ton und Regelbuch. Im Kontomenü findest du deine Einstellungen und kannst dich abmelden oder in der App zur Startseite zurückkehren."
+    },
+    "Archery": {
+      "builder.fightingStyle.name": "Archery"
+    },
+    "+2 to attack rolls with ranged weapons.": {
+      "builder.fightingStyle.description": "+2 to attack rolls with ranged weapons."
+    },
+    "Defense": {
+      "builder.fightingStyle.name": "Defense"
+    },
+    "+1 AC while wearing armor.": {
+      "builder.fightingStyle.description": "+1 AC while wearing armor."
+    },
+    "Dueling": {
+      "builder.fightingStyle.name": "Dueling"
+    },
+    "+2 damage with a one-handed melee weapon and no other weapon in hand.": {
+      "builder.fightingStyle.description": "+2 damage with a one-handed melee weapon and no other weapon in hand."
+    },
+    "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon.": {
+      "builder.fightingStyle.description": "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon."
+    },
+    "Protection": {
+      "builder.fightingStyle.name": "Protection"
+    },
+    "Reaction: impose disadvantage on an attack against an ally within 5 ft, using your shield.": {
+      "builder.fightingStyle.description": "Reaction: impose disadvantage on an attack against an ally within 5 ft, using your shield."
+    },
+    "Two-Weapon Fighting": {
+      "builder.fightingStyle.name": "Two-Weapon Fighting"
+    },
+    "Add your ability modifier to the damage of your off-hand attack.": {
+      "builder.fightingStyle.description": "Add your ability modifier to the damage of your off-hand attack."
+    },
+    "I find a lesson from scripture in almost everything that happens.": {
+      "builder.persona.suggestion": "I find a lesson from scripture in almost everything that happens."
+    },
+    "I keep my voice low and my hands folded, the way the temple taught me.": {
+      "builder.persona.suggestion": "I keep my voice low and my hands folded, the way the temple taught me."
+    },
+    "I offer a blessing to strangers whether they want one or not.": {
+      "builder.persona.suggestion": "I offer a blessing to strangers whether they want one or not."
+    },
+    "Quiet unsettles me, so I fill it with prayer.": {
+      "builder.persona.suggestion": "Quiet unsettles me, so I fill it with prayer."
+    },
+    "Devotion. The rites matter, and I will keep them even on the road. (Lawful)": {
+      "builder.persona.suggestion": "Devotion. The rites matter, and I will keep them even on the road. (Lawful)"
+    },
+    "Compassion. My faith means nothing if I walk past someone in need. (Good)": {
+      "builder.persona.suggestion": "Compassion. My faith means nothing if I walk past someone in need. (Good)"
+    },
+    "Renewal. The old order of the temple must change, and I will help change it. (Chaotic)": {
+      "builder.persona.suggestion": "Renewal. The old order of the temple must change, and I will help change it. (Chaotic)"
+    },
+    "Purpose. I trust that my god has a task for me, and I mean to find it. (Any)": {
+      "builder.persona.suggestion": "Purpose. I trust that my god has a task for me, and I mean to find it. (Any)"
+    },
+    "I carry a relic from my temple and would die before letting it be defiled.": {
+      "builder.persona.suggestion": "I carry a relic from my temple and would die before letting it be defiled."
+    },
+    "The priest who raised me vanished, and I am searching for them.": {
+      "builder.persona.suggestion": "The priest who raised me vanished, and I am searching for them."
+    },
+    "I owe my life to a stranger who shared my faith, and I mean to repay it.": {
+      "builder.persona.suggestion": "I owe my life to a stranger who shared my faith, and I mean to repay it."
+    },
+    "A rival temple slandered mine, and I will clear its name.": {
+      "builder.persona.suggestion": "A rival temple slandered mine, and I will clear its name."
+    },
+    "I judge those who do not share my faith more harshly than I should.": {
+      "builder.persona.suggestion": "I judge those who do not share my faith more harshly than I should."
+    },
+    "I trust anyone who wears the holy symbol of my god.": {
+      "builder.persona.suggestion": "I trust anyone who wears the holy symbol of my god."
+    },
+    "I hide a doubt about my god that I have never spoken aloud.": {
+      "builder.persona.suggestion": "I hide a doubt about my god that I have never spoken aloud."
+    },
+    "Once I decide something is sacred, I will not bend on it.": {
+      "builder.persona.suggestion": "Once I decide something is sacred, I will not bend on it."
+    },
+    "I have a new name and a new story for every town.": {
+      "builder.persona.suggestion": "I have a new name and a new story for every town."
+    },
+    "I flatter people out of habit, even when I want nothing from them.": {
+      "builder.persona.suggestion": "I flatter people out of habit, even when I want nothing from them."
+    },
+    "I always know where the nearest exit is.": {
+      "builder.persona.suggestion": "I always know where the nearest exit is."
+    },
+    "I laugh at my own jokes before anyone else can.": {
+      "builder.persona.suggestion": "I laugh at my own jokes before anyone else can."
+    },
+    "Freedom. Nobody gets to tell me who I am. (Chaotic)": {
+      "builder.persona.suggestion": "Freedom. Nobody gets to tell me who I am. (Chaotic)"
+    },
+    "Fairness. I only fleece people who can afford it, or who deserve it. (Good)": {
+      "builder.persona.suggestion": "Fairness. I only fleece people who can afford it, or who deserve it. (Good)"
+    },
+    "Comfort. A soft bed and a full purse are worth a few lies. (Neutral)": {
+      "builder.persona.suggestion": "Comfort. A soft bed and a full purse are worth a few lies. (Neutral)"
+    },
+    "Craft. A con done well is a work of art. (Any)": {
+      "builder.persona.suggestion": "Craft. A con done well is a work of art. (Any)"
+    },
+    "I once swindled the wrong person, and they are still looking for me.": {
+      "builder.persona.suggestion": "I once swindled the wrong person, and they are still looking for me."
+    },
+    "My old partner went to prison in my place. I owe them everything.": {
+      "builder.persona.suggestion": "My old partner went to prison in my place. I owe them everything."
+    },
+    "I send part of every take to a family who thinks I am a merchant.": {
+      "builder.persona.suggestion": "I send part of every take to a family who thinks I am a merchant."
+    },
+    "There is one mark I could never fool, and I will try again.": {
+      "builder.persona.suggestion": "There is one mark I could never fool, and I will try again."
+    },
+    "I cannot pass up a gullible target, even when it puts us all at risk.": {
+      "builder.persona.suggestion": "I cannot pass up a gullible target, even when it puts us all at risk."
+    },
+    "I lie when the truth would serve me better.": {
+      "builder.persona.suggestion": "I lie when the truth would serve me better."
+    },
+    "Coin in front of me is coin I already think of as mine.": {
+      "builder.persona.suggestion": "Coin in front of me is coin I already think of as mine."
+    },
+    "I panic when someone sees through one of my stories.": {
+      "builder.persona.suggestion": "I panic when someone sees through one of my stories."
+    },
+    "I size up every room for what is worth taking.": {
+      "builder.persona.suggestion": "I size up every room for what is worth taking."
+    },
+    "I keep my back to the wall and my voice down.": {
+      "builder.persona.suggestion": "I keep my back to the wall and my voice down."
+    },
+    "I talk my way around a problem before I reach for a knife.": {
+      "builder.persona.suggestion": "I talk my way around a problem before I reach for a knife."
+    },
+    "I never forget a face, or a debt.": {
+      "builder.persona.suggestion": "I never forget a face, or a debt."
+    },
+    "Loyalty. I do not sell out my crew, ever. (Lawful)": {
+      "builder.persona.suggestion": "Loyalty. I do not sell out my crew, ever. (Lawful)"
+    },
+    "Freedom. Laws are chains made by rich people. (Chaotic)": {
+      "builder.persona.suggestion": "Freedom. Laws are chains made by rich people. (Chaotic)"
+    },
+    "Redemption. I want to be more than what I have done. (Good)": {
+      "builder.persona.suggestion": "Redemption. I want to be more than what I have done. (Good)"
+    },
+    "Greed. I will do whatever it takes to get rich. (Evil)": {
+      "builder.persona.suggestion": "Greed. I will do whatever it takes to get rich. (Evil)"
+    },
+    "My old gang is in trouble, and I am the only one who got out.": {
+      "builder.persona.suggestion": "My old gang is in trouble, and I am the only one who got out."
+    },
+    "I am saving every coin to buy a better life for someone I love.": {
+      "builder.persona.suggestion": "I am saving every coin to buy a better life for someone I love."
+    },
+    "A guard captain ruined my life, and one day I will return the favor.": {
+      "builder.persona.suggestion": "A guard captain ruined my life, and one day I will return the favor."
+    },
+    "I stole something I should not have, and its owner wants it back.": {
+      "builder.persona.suggestion": "I stole something I should not have, and its owner wants it back."
+    },
+    "When I see something valuable, I start planning how to take it.": {
+      "builder.persona.suggestion": "When I see something valuable, I start planning how to take it."
+    },
+    "I would rather run than fight fair.": {
+      "builder.persona.suggestion": "I would rather run than fight fair."
+    },
+    "I assume everyone is working an angle, because I always am.": {
+      "builder.persona.suggestion": "I assume everyone is working an angle, because I always am."
+    },
+    "An innocent died because of a job I did, and I hide it.": {
+      "builder.persona.suggestion": "An innocent died because of a job I did, and I hide it."
+    },
+    "I turn every meal into an audience.": {
+      "builder.persona.suggestion": "I turn every meal into an audience."
+    },
+    "I know a song for every occasion, and some for no occasion at all.": {
+      "builder.persona.suggestion": "I know a song for every occasion, and some for no occasion at all."
+    },
+    "I change my voice to fit whoever I am talking to.": {
+      "builder.persona.suggestion": "I change my voice to fit whoever I am talking to."
+    },
+    "Applause is the best thing in the world, and silence the worst.": {
+      "builder.persona.suggestion": "Applause is the best thing in the world, and silence the worst."
+    },
+    "Joy. The world is grim enough; people need something to smile about. (Good)": {
+      "builder.persona.suggestion": "Joy. The world is grim enough; people need something to smile about. (Good)"
+    },
+    "Expression. Art should say what others are afraid to. (Chaotic)": {
+      "builder.persona.suggestion": "Expression. Art should say what others are afraid to. (Chaotic)"
+    },
+    "Fame. I will be remembered long after I am gone. (Any)": {
+      "builder.persona.suggestion": "Fame. I will be remembered long after I am gone. (Any)"
+    },
+    "Tradition. The old songs keep the old truths alive. (Lawful)": {
+      "builder.persona.suggestion": "Tradition. The old songs keep the old truths alive. (Lawful)"
+    },
+    "My first instrument belonged to my teacher, and I would never part with it.": {
+      "builder.persona.suggestion": "My first instrument belonged to my teacher, and I would never part with it."
+    },
+    "A rival performer stole my best work, and I want it back.": {
+      "builder.persona.suggestion": "A rival performer stole my best work, and I want it back."
+    },
+    "I perform to honor a troupe that was lost on the road.": {
+      "builder.persona.suggestion": "I perform to honor a troupe that was lost on the road."
+    },
+    "Someone in my audience once saved my life. I still look for their face.": {
+      "builder.persona.suggestion": "Someone in my audience once saved my life. I still look for their face."
+    },
+    "I cannot resist a dramatic gesture, however badly timed.": {
+      "builder.persona.suggestion": "I cannot resist a dramatic gesture, however badly timed."
+    },
+    "I need to be the center of attention, and I sulk when I am not.": {
+      "builder.persona.suggestion": "I need to be the center of attention, and I sulk when I am not."
+    },
+    "I spend money as fast as I earn it.": {
+      "builder.persona.suggestion": "I spend money as fast as I earn it."
+    },
+    "I fall in love with someone new in every town.": {
+      "builder.persona.suggestion": "I fall in love with someone new in every town."
+    },
+    "I judge people by what they do, not who their parents were.": {
+      "builder.persona.suggestion": "I judge people by what they do, not who their parents were."
+    },
+    "When someone is in trouble, I step in before I think.": {
+      "builder.persona.suggestion": "When someone is in trouble, I step in before I think."
+    },
+    "I speak plainly and expect others to do the same.": {
+      "builder.persona.suggestion": "I speak plainly and expect others to do the same."
+    },
+    "I still work with my hands to keep them honest.": {
+      "builder.persona.suggestion": "I still work with my hands to keep them honest."
+    },
+    "Justice. The powerful should answer for what they do. (Good)": {
+      "builder.persona.suggestion": "Justice. The powerful should answer for what they do. (Good)"
+    },
+    "Independence. Common folk can rule themselves. (Chaotic)": {
+      "builder.persona.suggestion": "Independence. Common folk can rule themselves. (Chaotic)"
+    },
+    "Duty. My village trusted me, and I will not let them down. (Lawful)": {
+      "builder.persona.suggestion": "Duty. My village trusted me, and I will not let them down. (Lawful)"
+    },
+    "Destiny. I was meant for something more than the fields. (Any)": {
+      "builder.persona.suggestion": "Destiny. I was meant for something more than the fields. (Any)"
+    },
+    "My home village still tells the story of what I did, and I mean to deserve it.": {
+      "builder.persona.suggestion": "My home village still tells the story of what I did, and I mean to deserve it."
+    },
+    "A lord took everything from my family, and I will see it returned.": {
+      "builder.persona.suggestion": "A lord took everything from my family, and I will see it returned."
+    },
+    "I protect the people who cannot protect themselves.": {
+      "builder.persona.suggestion": "I protect the people who cannot protect themselves."
+    },
+    "I carry a token from the first person I saved.": {
+      "builder.persona.suggestion": "I carry a token from the first person I saved."
+    },
+    "I am convinced I can win any fight, however bad the odds.": {
+      "builder.persona.suggestion": "I am convinced I can win any fight, however bad the odds."
+    },
+    "I do not trust anyone with fine clothes and soft hands.": {
+      "builder.persona.suggestion": "I do not trust anyone with fine clothes and soft hands."
+    },
+    "My stubborn pride keeps me from asking for help.": {
+      "builder.persona.suggestion": "My stubborn pride keeps me from asking for help."
+    },
+    "I believe my own legend a little too much.": {
+      "builder.persona.suggestion": "I believe my own legend a little too much."
+    },
+    "I judge everything by how well it was made.": {
+      "builder.persona.suggestion": "I judge everything by how well it was made."
+    },
+    "I always have a price in mind, even for a kindness.": {
+      "builder.persona.suggestion": "I always have a price in mind, even for a kindness."
+    },
+    "I talk shop with anyone who stands still long enough.": {
+      "builder.persona.suggestion": "I talk shop with anyone who stands still long enough."
+    },
+    "I keep careful records of every deal I make.": {
+      "builder.persona.suggestion": "I keep careful records of every deal I make."
+    },
+    "Community. A guild protects its own, and so do I. (Lawful)": {
+      "builder.persona.suggestion": "Community. A guild protects its own, and so do I. (Lawful)"
+    },
+    "Excellence. Good enough never is. (Any)": {
+      "builder.persona.suggestion": "Excellence. Good enough never is. (Any)"
+    },
+    "Generosity. My skill is a gift I should share. (Good)": {
+      "builder.persona.suggestion": "Generosity. My skill is a gift I should share. (Good)"
+    },
+    "Ambition. One day I will run the guild. (Evil)": {
+      "builder.persona.suggestion": "Ambition. One day I will run the guild. (Evil)"
+    },
+    "The workshop where I learned my craft means everything to me.": {
+      "builder.persona.suggestion": "The workshop where I learned my craft means everything to me."
+    },
+    "I made something for a patron who never paid, and I will collect.": {
+      "builder.persona.suggestion": "I made something for a patron who never paid, and I will collect."
+    },
+    "My guild sponsored my travels, and I owe them a return.": {
+      "builder.persona.suggestion": "My guild sponsored my travels, and I owe them a return."
+    },
+    "I am searching for a lost technique my master spoke of.": {
+      "builder.persona.suggestion": "I am searching for a lost technique my master spoke of."
+    },
+    "I will do almost anything to get my hands on something rare.": {
+      "builder.persona.suggestion": "I will do almost anything to get my hands on something rare."
+    },
+    "I look down on anyone who works carelessly.": {
+      "builder.persona.suggestion": "I look down on anyone who works carelessly."
+    },
+    "I cannot let an insult to my work pass.": {
+      "builder.persona.suggestion": "I cannot let an insult to my work pass."
+    },
+    "I am sure there is a better deal around the next corner.": {
+      "builder.persona.suggestion": "I am sure there is a better deal around the next corner."
+    },
+    "I am comfortable with long silences, and other people are not.": {
+      "builder.persona.suggestion": "I am comfortable with long silences, and other people are not."
+    },
+    "I talk to animals as if they were old friends.": {
+      "builder.persona.suggestion": "I talk to animals as if they were old friends."
+    },
+    "I take my time before I answer anything.": {
+      "builder.persona.suggestion": "I take my time before I answer anything."
+    },
+    "Crowds and noise wear on me quickly.": {
+      "builder.persona.suggestion": "Crowds and noise wear on me quickly."
+    },
+    "Knowledge. The truth I found in solitude must be understood. (Neutral)": {
+      "builder.persona.suggestion": "Knowledge. The truth I found in solitude must be understood. (Neutral)"
+    },
+    "Peace. Most quarrels are not worth having. (Good)": {
+      "builder.persona.suggestion": "Peace. Most quarrels are not worth having. (Good)"
+    },
+    "Self-reliance. I answer to no one but my own conscience. (Chaotic)": {
+      "builder.persona.suggestion": "Self-reliance. I answer to no one but my own conscience. (Chaotic)"
+    },
+    "Discipline. Mind and body must be kept in order. (Lawful)": {
+      "builder.persona.suggestion": "Discipline. Mind and body must be kept in order. (Lawful)"
+    },
+    "The discovery I made in isolation must reach the right ears.": {
+      "builder.persona.suggestion": "The discovery I made in isolation must reach the right ears."
+    },
+    "I left my retreat to find the one person I still care about.": {
+      "builder.persona.suggestion": "I left my retreat to find the one person I still care about."
+    },
+    "I keep a journal of everything I have seen since I came back to the world.": {
+      "builder.persona.suggestion": "I keep a journal of everything I have seen since I came back to the world."
+    },
+    "Something terrible drove me into hiding, and I mean to face it.": {
+      "builder.persona.suggestion": "Something terrible drove me into hiding, and I mean to face it."
+    },
+    "I forget the manners other people expect.": {
+      "builder.persona.suggestion": "I forget the manners other people expect."
+    },
+    "I hold secrets so tightly that I hurt those around me.": {
+      "builder.persona.suggestion": "I hold secrets so tightly that I hurt those around me."
+    },
+    "I am sure my insight puts me above ordinary concerns.": {
+      "builder.persona.suggestion": "I am sure my insight puts me above ordinary concerns."
+    },
+    "I let my curiosity lead me into danger.": {
+      "builder.persona.suggestion": "I let my curiosity lead me into danger."
+    },
+    "My manners are flawless, even in a muddy tavern.": {
+      "builder.persona.suggestion": "My manners are flawless, even in a muddy tavern."
+    },
+    "I expect to be listened to, and I usually am.": {
+      "builder.persona.suggestion": "I expect to be listened to, and I usually am."
+    },
+    "I am quick to praise good service and slow to forgive bad.": {
+      "builder.persona.suggestion": "I am quick to praise good service and slow to forgive bad."
+    },
+    "I hide my worries behind a polite smile.": {
+      "builder.persona.suggestion": "I hide my worries behind a polite smile."
+    },
+    "Responsibility. Privilege means duty to those below me. (Lawful)": {
+      "builder.persona.suggestion": "Responsibility. Privilege means duty to those below me. (Lawful)"
+    },
+    "Nobility. True worth is shown by deeds, not by birth. (Good)": {
+      "builder.persona.suggestion": "Nobility. True worth is shown by deeds, not by birth. (Good)"
+    },
+    "Power. Influence is the only thing that lasts. (Evil)": {
+      "builder.persona.suggestion": "Power. Influence is the only thing that lasts. (Evil)"
+    },
+    "Family. The honor of my house comes first. (Any)": {
+      "builder.persona.suggestion": "Family. The honor of my house comes first. (Any)"
+    },
+    "My house has fallen on hard times, and I will restore it.": {
+      "builder.persona.suggestion": "My house has fallen on hard times, and I will restore it."
+    },
+    "I am promised in marriage to someone I have never met.": {
+      "builder.persona.suggestion": "I am promised in marriage to someone I have never met."
+    },
+    "A servant raised me more than my parents did, and I would do anything for them.": {
+      "builder.persona.suggestion": "A servant raised me more than my parents did, and I would do anything for them."
+    },
+    "A rival house wronged mine, and I will see it humbled.": {
+      "builder.persona.suggestion": "A rival house wronged mine, and I will see it humbled."
+    },
+    "I secretly think I am better than everyone else.": {
+      "builder.persona.suggestion": "I secretly think I am better than everyone else."
+    },
+    "I cannot stand to be seen doing menial work.": {
+      "builder.persona.suggestion": "I cannot stand to be seen doing menial work."
+    },
+    "I hide a scandal that could ruin my family.": {
+      "builder.persona.suggestion": "I hide a scandal that could ruin my family."
+    },
+    "I spend coin as if it will never run out.": {
+      "builder.persona.suggestion": "I spend coin as if it will never run out."
+    },
+    "I am more at home under the stars than under a roof.": {
+      "builder.persona.suggestion": "I am more at home under the stars than under a roof."
+    },
+    "I measure people by how they treat the land.": {
+      "builder.persona.suggestion": "I measure people by how they treat the land."
+    },
+    "I would rather track a beast than make small talk.": {
+      "builder.persona.suggestion": "I would rather track a beast than make small talk."
+    },
+    "I eat whatever is put in front of me and ask what else there is.": {
+      "builder.persona.suggestion": "I eat whatever is put in front of me and ask what else there is."
+    },
+    "Change. Life is a river, and I go where it carries me. (Chaotic)": {
+      "builder.persona.suggestion": "Change. Life is a river, and I go where it carries me. (Chaotic)"
+    },
+    "Harmony. Take only what the wild can spare. (Good)": {
+      "builder.persona.suggestion": "Harmony. Take only what the wild can spare. (Good)"
+    },
+    "Strength. The weak are protected by the strong, or they perish. (Evil)": {
+      "builder.persona.suggestion": "Strength. The weak are protected by the strong, or they perish. (Evil)"
+    },
+    "Kin. My people's ways must survive. (Lawful)": {
+      "builder.persona.suggestion": "Kin. My people's ways must survive. (Lawful)"
+    },
+    "My tribe was scattered, and I will bring them back together.": {
+      "builder.persona.suggestion": "My tribe was scattered, and I will bring them back together."
+    },
+    "I carry the bones of an ancestor to their proper resting place.": {
+      "builder.persona.suggestion": "I carry the bones of an ancestor to their proper resting place."
+    },
+    "A beast I raised was taken from me, and I will find it.": {
+      "builder.persona.suggestion": "A beast I raised was taken from me, and I will find it."
+    },
+    "I swore to guard a sacred place in the wild.": {
+      "builder.persona.suggestion": "I swore to guard a sacred place in the wild."
+    },
+    "I do not trust towns, or the people who live in them.": {
+      "builder.persona.suggestion": "I do not trust towns, or the people who live in them."
+    },
+    "I solve problems with force when patience would do.": {
+      "builder.persona.suggestion": "I solve problems with force when patience would do."
+    },
+    "I drink too deeply when the hunt is over.": {
+      "builder.persona.suggestion": "I drink too deeply when the hunt is over."
+    },
+    "I will not back down from a challenge, however foolish.": {
+      "builder.persona.suggestion": "I will not back down from a challenge, however foolish."
+    },
+    "I quote books that nobody else has read.": {
+      "builder.persona.suggestion": "I quote books that nobody else has read."
+    },
+    "I lose track of time whenever I find something new to study.": {
+      "builder.persona.suggestion": "I lose track of time whenever I find something new to study."
+    },
+    "I correct other people's facts, kindly but always.": {
+      "builder.persona.suggestion": "I correct other people's facts, kindly but always."
+    },
+    "I take notes on everything, including conversations.": {
+      "builder.persona.suggestion": "I take notes on everything, including conversations."
+    },
+    "Knowledge. Understanding is the path to everything worth having. (Neutral)": {
+      "builder.persona.suggestion": "Knowledge. Understanding is the path to everything worth having. (Neutral)"
+    },
+    "Sharing. Knowledge locked away does no good. (Good)": {
+      "builder.persona.suggestion": "Sharing. Knowledge locked away does no good. (Good)"
+    },
+    "Order. The world makes sense once it is properly catalogued. (Lawful)": {
+      "builder.persona.suggestion": "Order. The world makes sense once it is properly catalogued. (Lawful)"
+    },
+    "Mastery. Knowing more than others is power over them. (Evil)": {
+      "builder.persona.suggestion": "Mastery. Knowing more than others is power over them. (Evil)"
+    },
+    "I am searching for a book that may not exist.": {
+      "builder.persona.suggestion": "I am searching for a book that may not exist."
+    },
+    "My old library burned, and I will learn what started the fire.": {
+      "builder.persona.suggestion": "My old library burned, and I will learn what started the fire."
+    },
+    "My mentor left a question unanswered, and I will answer it.": {
+      "builder.persona.suggestion": "My mentor left a question unanswered, and I will answer it."
+    },
+    "I guard a secret that scholars would kill for.": {
+      "builder.persona.suggestion": "I guard a secret that scholars would kill for."
+    },
+    "I overlook obvious answers while I chase clever ones.": {
+      "builder.persona.suggestion": "I overlook obvious answers while I chase clever ones."
+    },
+    "I am easily distracted by the promise of new knowledge.": {
+      "builder.persona.suggestion": "I am easily distracted by the promise of new knowledge."
+    },
+    "I talk down to people who know less than I do.": {
+      "builder.persona.suggestion": "I talk down to people who know less than I do."
+    },
+    "I would risk a great deal to read a forbidden text.": {
+      "builder.persona.suggestion": "I would risk a great deal to read a forbidden text."
+    },
+    "I have a sea story for every situation, and most are true.": {
+      "builder.persona.suggestion": "I have a sea story for every situation, and most are true."
+    },
+    "I work hard and play harder.": {
+      "builder.persona.suggestion": "I work hard and play harder."
+    },
+    "Storms do not frighten me; still water does.": {
+      "builder.persona.suggestion": "Storms do not frighten me; still water does."
+    },
+    "I curse like a deckhand when I am angry, and often when I am not.": {
+      "builder.persona.suggestion": "I curse like a deckhand when I am angry, and often when I am not."
+    },
+    "Crew. We live or drown together. (Lawful)": {
+      "builder.persona.suggestion": "Crew. We live or drown together. (Lawful)"
+    },
+    "Freedom. The open sea answers to no king. (Chaotic)": {
+      "builder.persona.suggestion": "Freedom. The open sea answers to no king. (Chaotic)"
+    },
+    "Mastery. I will captain my own ship one day. (Any)": {
+      "builder.persona.suggestion": "Mastery. I will captain my own ship one day. (Any)"
+    },
+    "Fairness. Every hand gets an honest share. (Good)": {
+      "builder.persona.suggestion": "Fairness. Every hand gets an honest share. (Good)"
+    },
+    "My first ship sank, and I want to know why.": {
+      "builder.persona.suggestion": "My first ship sank, and I want to know why."
+    },
+    "I left someone waiting in a port, and I mean to go back.": {
+      "builder.persona.suggestion": "I left someone waiting in a port, and I mean to go back."
+    },
+    "A captain once spared me when they should not have, and I owe them.": {
+      "builder.persona.suggestion": "A captain once spared me when they should not have, and I owe them."
+    },
+    "I am hunting the pirates who took my shipmates.": {
+      "builder.persona.suggestion": "I am hunting the pirates who took my shipmates."
+    },
+    "I follow orders only when I like who gives them.": {
+      "builder.persona.suggestion": "I follow orders only when I like who gives them."
+    },
+    "I gamble away my wages faster than I earn them.": {
+      "builder.persona.suggestion": "I gamble away my wages faster than I earn them."
+    },
+    "I cannot resist a bet, or a dare.": {
+      "builder.persona.suggestion": "I cannot resist a bet, or a dare."
+    },
+    "I believe every sailor's superstition and act on them.": {
+      "builder.persona.suggestion": "I believe every sailor's superstition and act on them."
+    },
+    "I keep my gear clean and ready, even when we are resting.": {
+      "builder.persona.suggestion": "I keep my gear clean and ready, even when we are resting."
+    },
+    "I am polite to officers and blunt with everyone else.": {
+      "builder.persona.suggestion": "I am polite to officers and blunt with everyone else."
+    },
+    "I can sleep anywhere and wake at the smallest sound.": {
+      "builder.persona.suggestion": "I can sleep anywhere and wake at the smallest sound."
+    },
+    "I tell war stories that make the battles sound smaller than they were.": {
+      "builder.persona.suggestion": "I tell war stories that make the battles sound smaller than they were."
+    },
+    "Duty. Orders exist for a reason. (Lawful)": {
+      "builder.persona.suggestion": "Duty. Orders exist for a reason. (Lawful)"
+    },
+    "Protection. I fight so others do not have to. (Good)": {
+      "builder.persona.suggestion": "Protection. I fight so others do not have to. (Good)"
+    },
+    "Glory. A soldier's name should be remembered. (Any)": {
+      "builder.persona.suggestion": "Glory. A soldier's name should be remembered. (Any)"
+    },
+    "Might. The strong decide, and I intend to be strong. (Evil)": {
+      "builder.persona.suggestion": "Might. The strong decide, and I intend to be strong. (Evil)"
+    },
+    "I will never forget the comrade who died beside me.": {
+      "builder.persona.suggestion": "I will never forget the comrade who died beside me."
+    },
+    "My old unit still counts on me, wherever I am.": {
+      "builder.persona.suggestion": "My old unit still counts on me, wherever I am."
+    },
+    "I carry the banner of a company that no longer exists.": {
+      "builder.persona.suggestion": "I carry the banner of a company that no longer exists."
+    },
+    "An officer sent us into a slaughter, and I will see them answer for it.": {
+      "builder.persona.suggestion": "An officer sent us into a slaughter, and I will see them answer for it."
+    },
+    "Nightmares of a battle long past still keep me up.": {
+      "builder.persona.suggestion": "Nightmares of a battle long past still keep me up."
+    },
+    "I obey anyone who sounds like they are in command.": {
+      "builder.persona.suggestion": "I obey anyone who sounds like they are in command."
+    },
+    "I cannot admit when I am beaten.": {
+      "builder.persona.suggestion": "I cannot admit when I am beaten."
+    },
+    "I have little patience for those who have never seen a fight.": {
+      "builder.persona.suggestion": "I have little patience for those who have never seen a fight."
+    },
+    "I keep a little food hidden, just in case.": {
+      "builder.persona.suggestion": "I keep a little food hidden, just in case."
+    },
+    "I fidget when I have to sit still.": {
+      "builder.persona.suggestion": "I fidget when I have to sit still."
+    },
+    "I know the shortcuts through every alley in town.": {
+      "builder.persona.suggestion": "I know the shortcuts through every alley in town."
+    },
+    "I trust kids and animals more than grown folk.": {
+      "builder.persona.suggestion": "I trust kids and animals more than grown folk."
+    },
+    "Respect. Everyone deserves dignity, especially the poor. (Good)": {
+      "builder.persona.suggestion": "Respect. Everyone deserves dignity, especially the poor. (Good)"
+    },
+    "Community. The street looks after its own. (Lawful)": {
+      "builder.persona.suggestion": "Community. The street looks after its own. (Lawful)"
+    },
+    "Change. The city's rich should know what hunger feels like. (Chaotic)": {
+      "builder.persona.suggestion": "Change. The city's rich should know what hunger feels like. (Chaotic)"
+    },
+    "Survival. I do what I must to see tomorrow. (Neutral)": {
+      "builder.persona.suggestion": "Survival. I do what I must to see tomorrow. (Neutral)"
+    },
+    "I look after the street kids who are still where I was.": {
+      "builder.persona.suggestion": "I look after the street kids who are still where I was."
+    },
+    "A kind stranger fed me once, and I want to find them.": {
+      "builder.persona.suggestion": "A kind stranger fed me once, and I want to find them."
+    },
+    "I am saving to buy a home of my own.": {
+      "builder.persona.suggestion": "I am saving to buy a home of my own."
+    },
+    "A gang boss still thinks I owe them, and maybe I do.": {
+      "builder.persona.suggestion": "A gang boss still thinks I owe them, and maybe I do."
+    },
+    "I take things that are not mine without thinking.": {
+      "builder.persona.suggestion": "I take things that are not mine without thinking."
+    },
+    "I run from a fight I cannot win, and leave others behind.": {
+      "builder.persona.suggestion": "I run from a fight I cannot win, and leave others behind."
+    },
+    "I do not trust anyone who offers help for free.": {
+      "builder.persona.suggestion": "I do not trust anyone who offers help for free."
+    },
+    "I would sell out a stranger to keep my friends fed.": {
+      "builder.persona.suggestion": "I would sell out a stranger to keep my friends fed."
+    },
+    "I am curious about everything, and I ask too many questions.": {
+      "builder.persona.suggestion": "I am curious about everything, and I ask too many questions."
+    },
+    "I keep calm when everyone else is shouting.": {
+      "builder.persona.suggestion": "I keep calm when everyone else is shouting."
+    },
+    "I make friends quickly and remember every one of them.": {
+      "builder.persona.suggestion": "I make friends quickly and remember every one of them."
+    },
+    "I speak little, but I mean every word.": {
+      "builder.persona.suggestion": "I speak little, but I mean every word."
+    },
+    "I always have a joke ready, especially when things look grim.": {
+      "builder.persona.suggestion": "I always have a joke ready, especially when things look grim."
+    },
+    "I am fiercely organized, down to how I pack my bag.": {
+      "builder.persona.suggestion": "I am fiercely organized, down to how I pack my bag."
+    },
+    "I tell the truth even when it costs me.": {
+      "builder.persona.suggestion": "I tell the truth even when it costs me."
+    },
+    "I hum or whistle when I think nobody is listening.": {
+      "builder.persona.suggestion": "I hum or whistle when I think nobody is listening."
+    },
+    "Kindness. A little help changes more than people think. (Good)": {
+      "builder.persona.suggestion": "Kindness. A little help changes more than people think. (Good)"
+    },
+    "Honor. My word is the one thing nobody can take from me. (Lawful)": {
+      "builder.persona.suggestion": "Honor. My word is the one thing nobody can take from me. (Lawful)"
+    },
+    "Freedom. Everyone should choose their own road. (Chaotic)": {
+      "builder.persona.suggestion": "Freedom. Everyone should choose their own road. (Chaotic)"
+    },
+    "Balance. Extremes break things; the middle path holds. (Neutral)": {
+      "builder.persona.suggestion": "Balance. Extremes break things; the middle path holds. (Neutral)"
+    },
+    "Ambition. I will make something of myself, whatever it takes. (Any)": {
+      "builder.persona.suggestion": "Ambition. I will make something of myself, whatever it takes. (Any)"
+    },
+    "Knowledge. Understanding the world is worth any risk. (Neutral)": {
+      "builder.persona.suggestion": "Knowledge. Understanding the world is worth any risk. (Neutral)"
+    },
+    "My family is everything to me, even the ones I fight with.": {
+      "builder.persona.suggestion": "My family is everything to me, even the ones I fight with."
+    },
+    "I owe a debt to someone who saved my life.": {
+      "builder.persona.suggestion": "I owe a debt to someone who saved my life."
+    },
+    "I am searching for someone I lost long ago.": {
+      "builder.persona.suggestion": "I am searching for someone I lost long ago."
+    },
+    "My hometown is in danger, and I left to find a way to save it.": {
+      "builder.persona.suggestion": "My hometown is in danger, and I left to find a way to save it."
+    },
+    "I made a promise to a dying friend, and I will keep it.": {
+      "builder.persona.suggestion": "I made a promise to a dying friend, and I will keep it."
+    },
+    "An enemy from my past is hunting me.": {
+      "builder.persona.suggestion": "An enemy from my past is hunting me."
+    },
+    "I am quick to anger and slow to forgive.": {
+      "builder.persona.suggestion": "I am quick to anger and slow to forgive."
+    },
+    "I cannot keep a secret to save my life.": {
+      "builder.persona.suggestion": "I cannot keep a secret to save my life."
+    },
+    "I trust too easily, and I have paid for it before.": {
+      "builder.persona.suggestion": "I trust too easily, and I have paid for it before."
+    },
+    "I am too proud to admit when I am wrong.": {
+      "builder.persona.suggestion": "I am too proud to admit when I am wrong."
+    },
+    "I take foolish risks to prove that I am brave.": {
+      "builder.persona.suggestion": "I take foolish risks to prove that I am brave."
+    },
+    "Greed gets the better of me when there is treasure in sight.": {
+      "builder.persona.suggestion": "Greed gets the better of me when there is treasure in sight."
     }
   },
   "plurals": {

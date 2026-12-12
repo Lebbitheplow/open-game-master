@@ -136,7 +136,7 @@ export function AncestryStep({
               <span className="text-amber-200">{contentName("species", race.name, locale)}</span>
               {race.source ? <span className="font-mono text-[0.875rem] text-stone-500"> · {race.source}</span> : null}
               <span className="text-amber-200">: </span>
-              {locale === "zh" ? race.note.split(" · ").map((trait) => speciesTraitName(race.id, trait, locale)).join(" · ") : race.note}
+              {race.note.split(" · ").map((trait) => speciesTraitName(race.id, trait, locale)).join(" · ")}
             </span>
             <InfoButton
               label={contentName("species", race.name, locale)}

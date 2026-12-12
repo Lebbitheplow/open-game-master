@@ -314,7 +314,7 @@ export function HealsField({ data, set }: Props) {
       label={t("Heals when used")}
       value={String(data.heals ?? "")}
       onChange={(heals) => set({ heals: heals.trim() ? heals : undefined })}
-      placeholder="5 or 2d4+2"
+      placeholder={t("5 or 2d4+2")}
       maxLength={20}
       hint={t("A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.")}
       className="col-span-2"

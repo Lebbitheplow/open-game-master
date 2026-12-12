@@ -92,10 +92,7 @@ export function ClassChoices({
             {expertiseOptions.map((skillId) => {
               const skill = SRD_SKILLS.find((entry) => entry.id === skillId);
               const selected = expertiseChosen.includes(skillId);
-              // Chinese names the skill; the other languages keep the
-              // English name (and the bare tool id) the pill showed before.
-              const zh = locale === "zh";
-              const label = skill ? (zh ? skillLabel(skill.id, locale) : skill.name) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
+              const label = skill ? skillLabel(skill.id, locale) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
               return (
                 <PickPill
                   key={skillId}
@@ -115,7 +112,7 @@ export function ClassChoices({
                     })
                   }
                 >
-                  {zh || skill ? label : skillId}
+                  {label}
                 </PickPill>
               );
             })}
@@ -154,8 +151,8 @@ export function ClassChoices({
                   }
                   className={optionCard(selected)}
                 >
-                  <span className="block text-xs">{locale === "zh" ? t(style.name, { context: "builder.fightingStyle.name" }) : style.name}</span>
-                  <span className="block text-sm text-stone-500">{locale === "zh" ? t(style.description, { context: "builder.fightingStyle.description" }) : style.description}</span>
+                  <span className="block text-xs">{t(style.name, { context: "builder.fightingStyle.name" })}</span>
+                  <span className="block text-sm text-stone-500">{t(style.description, { context: "builder.fightingStyle.description" })}</span>
                 </button>
               );
             })}
