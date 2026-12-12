@@ -327,7 +327,7 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
         gate?.reached();
         Promise.resolve(gate?.released).then(() => {
           res.writeHead(200, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { stays: [], to: "" }) } }] }));
+          res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { who: [], done: false }) } }] }));
         });
         return;
       }
@@ -392,7 +392,7 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
       wordRequests.length = 0;
     },
     // What the parting read answers, one per read:
-    // { stays: [{ name, quote }], to }.
+    // { who: [{ name, way, to, near, quote }], done }.
     partingRequests,
     parting: (entries) => {
       partingScript = [...entries];
