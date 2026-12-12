@@ -12,7 +12,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-left-out-players");
 const { leftOut, leftOutPrompt } = await import("../src/lib/dm/left-out-logic.ts");
@@ -71,6 +71,23 @@ await test("Two players act, the telling answers one: it stands, the storyteller
   assert.ok(told().includes("silver bell"), `what Brakk was owed did not reach the table: ${told()}`);
   assert.ok(told().includes("barrels of grain"), `the first telling, with Vex's find, was lost: ${told()}`);
   assert.ok(told().indexOf("barrels of grain") < told().indexOf("silver bell"), "the addition comes after the telling it adds to");
+});
+
+await test("The reply needs no tool, so it is asked for even when only the turn's last call is left", async () => {
+  const second = "\"The key hangs behind the bar,\" Mara tells Brakk.";
+  model.script([
+    reply({ calls: [call("request_roll", { kind: "skill_check", characterId: vex.id, skill: "investigation", difficulty: "easy", reason: "the hatch" })] }),
+    reply({ calls: [call("request_roll", { kind: "skill_check", characterId: vex.id, skill: "perception", difficulty: "easy", reason: "the hatch again" })] }),
+    reply({ text: "Vex runs his fingers round the hatch and finds its hinges rusted through." }),
+    reply({ text: second }),
+  ]);
+  model.claims([]);
+  say(brakk, "\"Mara, where do you keep the spare?\"");
+  say(vex, "I look the hatch over.");
+  await startDmTurn(world.campaignId);
+  assert.equal(model.served(), 4, "the fourth and last call was not spent on the reply Brakk was owed");
+  assert.ok(told().includes("behind the bar"), told());
+  assert.ok(told().includes("rusted through"), told());
 });
 
 await test("Asked once only: an addition that still passes a player over stands", async () => {

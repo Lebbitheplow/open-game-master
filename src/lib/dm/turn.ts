@@ -3579,7 +3579,8 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // (left-out-logic.ts). The telling stands, and the storyteller is
       // asked once to add the reply those words are owed.
       const passedOver =
-        !finalCall && toolsLeft && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
+        // The reply it asks for needs no tool, so the turn's last call will do.
+        !finalCall && turn.callIndex < MAX_MODEL_CALLS && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
           ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage))
           : [];
       if (passedOver.length) {
