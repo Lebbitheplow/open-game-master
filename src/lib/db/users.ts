@@ -156,8 +156,10 @@ export type UserSettings = {
   ambienceMuted?: boolean;
   ambienceBedLevel?: number;
   ambienceMusicLevel?: number;
-  // The music repeats its song instead of moving on (issue 1262).
+  // The music repeats its song, and the room its sound, instead of moving
+  // on to the cue's next take (issue 1262).
   ambienceMusicRepeat?: boolean;
+  ambienceBedRepeat?: boolean;
   chimeMuted?: boolean;
   // The player's virtual dice (src/lib/dice/dice-look.ts); absent means
   // the tray's original look.
