@@ -1,0 +1,44 @@
+import { textKey } from "@/lib/language/text-logic";
+
+// Players a telling passes over. Three players each wrote a line in one beat
+// (a question to the innkeeper, a look round the kitchen, a question to the
+// guests by the fire); the storyteller rolled the look round the kitchen and
+// told it alone, and the other two were never answered: their lines sat above
+// the narration as if it had replied to them, so nothing brought them back
+// (live table of 2026-12-12, a 20B local narrator, twice in two tables). The
+// check is the server's and costs the prompt nothing: a telling that names
+// one of the characters who acted and not another is sent back once to answer
+// them all. Pure; turn.ts reads the lines and sends the telling back.
+
+export type TurnLine = { name: string; content: string };
+
+const WORD_BREAK = /[^\p{L}\p{N}]+/u;
+const LINE_CHARS = 240;
+
+// The words a telling calls a character by: the first and the last of their
+// name ("Sera" or "Dawn" of "Sera of the Dawn"), never the particles between,
+// which every passage holds.
+function nameWords(name: string): string[] {
+  const words = textKey(name).split(WORD_BREAK).filter(Boolean);
+  return words.length ? [...new Set([words[0], words[words.length - 1]])] : [];
+}
+
+// The lines of the characters this telling never names, when it names at
+// least one other who acted: a telling that names nobody speaks to "you", and
+// is left alone. One line per character, their newest.
+export function leftOut(narration: string, lines: readonly TurnLine[]): TurnLine[] {
+  const told = new Set(textKey(narration).split(WORD_BREAK));
+  const newest = new Map<string, TurnLine>();
+  for (const line of lines) {
+    newest.set(textKey(line.name), line);
+  }
+  const named = (line: TurnLine) => nameWords(line.name).some((word) => told.has(word));
+  const acted = [...newest.values()];
+  return acted.some(named) ? acted.filter((line) => !named(line)) : [];
+}
+
+export function leftOutPrompt(lines: readonly TurnLine[]): string {
+  const names = lines.map((line) => line.name).join(" and ");
+  const said = lines.map((line) => `${line.name}: ${line.content.replace(/\s+/g, " ").trim().slice(0, LINE_CHARS)}`).join("\n");
+  return `[System] Your narration passes over ${names}, who also acted this turn:\n${said}\nEvery player who acted is owed what their words or their deed brings. Tell the moment again, in the same scene, with ${names} answered by name as well: make any roll or call their deed needs first, and keep what this turn's dice and calls already decided.`;
+}

@@ -9,6 +9,8 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/left-out-logic.ts#first": [["search",1,"the first of the characters who acted that the narration mentions (some), a search of prose for a mention by the name's first or last word as whole words"]],
+    "lib/dm/left-out-logic.ts#partial": [["search",3,"whether a passage of narration calls a character by the first or last word of their name, as whole words, textKey on both sides: a search of prose for a mention, never a record picked by part of its name"]],
     "lib/dm/opening-logic.ts#partial": [["pattern",1,"a sentence break inside the setup reply's start place, which marks a description where a place name was asked for: punctuation, never a name being found"]],
     "lib/dm/opening-logic.ts#keyed": [["key",2,"the season and time-of-day tables read by the setup reply's fixed English choice, never a record a person named"]],
     "lib/dm/opening-logic.ts#normalizer": [["key",1,"the setup reply's season and time-of-day words lowercased to read them as the fixed choices they were asked for"]],

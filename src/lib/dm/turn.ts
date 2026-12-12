@@ -128,7 +128,8 @@ import { imageProducerReady } from "@/lib/image-generate";
 import { enqueueNarrationAudio } from "@/lib/tts";
 import { fitsStoryWindow, requestDmMessage, type DmCallResult } from "@/lib/dm/model";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
-import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
+import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, isOocAnswer, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
+import { leftOut, leftOutPrompt, type TurnLine } from "@/lib/dm/left-out-logic";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { toMcpTools } from "@/lib/harness/render";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
@@ -2451,6 +2452,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And for a rest or hours the prose tells passing while the clock stands:
   // a night slept with no take_rest gave back no slot and brought no dawn.
   let clockNudged = false;
+  // And for a player whose line the telling passes over while it answers
+  // another's (left-out-logic.ts).
+  let leftOutNudged = false;
   // What each kept reply was read for, by its persisted text, so the guard
   // at the end of the turn reads only what no read covered.
   const partReads = new Map<string, PartRead>();
@@ -3568,6 +3572,28 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         saveDmTurn(turn);
         continue;
       }
+      // A player the telling passes over while it answers another: three
+      // wrote a line each, one was rolled for and told, and the other two
+      // were never answered (left-out-logic.ts). Held back and sent once to
+      // answer them all.
+      const passedOver =
+        !finalCall && toolsLeft && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
+          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn))
+          : [];
+      if (passedOver.length) {
+        leftOutNudged = true;
+        holdBack();
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: leftOutPrompt(passedOver) });
+        saveDmTurn(turn);
+        continue;
+      }
       // A cast the reply narrated with no tool behind it, which its caster's
       // player asked for, has not happened either: the prose is held back
       // and the model is sent once to the spell's tool (issue 570,
@@ -4520,6 +4546,17 @@ function cardsToSettle(context: TurnContext, turn: DmTurn): PlayedCard[] {
       return [];
     }
     return intentNeedsTool(message.intent) || direct.has(cardCallKey(message.id)) ? [playedCard(context, { ...message, intent: message.intent })] : [];
+  });
+}
+
+// What each character's player wrote in character this turn, before it
+// began, under the character's name (left-out-logic.ts). Table talk is no
+// move, and a card is the engine's to answer.
+function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
+  const began = Date.parse(turn.createdAt);
+  return playerLinesSinceDm(context.campaign.id).flatMap((message) => {
+    const sheet = message.characterId ? context.sheetsById.get(message.characterId) : undefined;
+    return sheet && !message.intent && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began ? [{ name: sheet.name, content: message.content }] : [];
   });
 }
 
