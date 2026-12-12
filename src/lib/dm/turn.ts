@@ -130,6 +130,7 @@ import { fitsStoryWindow, requestDmMessage, type DmCallResult } from "@/lib/dm/m
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
 import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, isOocAnswer, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
 import { leftOut, leftOutPrompt, type TurnLine } from "@/lib/dm/left-out-logic";
+import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { toMcpTools } from "@/lib/harness/render";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
@@ -3578,7 +3579,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // answer them all.
       const passedOver =
         !finalCall && toolsLeft && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
-          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn))
+          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage))
           : [];
       if (passedOver.length) {
         leftOutNudged = true;

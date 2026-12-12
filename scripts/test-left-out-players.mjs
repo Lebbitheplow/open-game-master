@@ -24,12 +24,21 @@ const VEX = { name: "Vex", content: "I slip into the kitchen after Mara and look
 const SERA = { name: "Sera of the Dawn", content: "\"You by the fire: what did you see up at the tower?\"" };
 const KITCHEN = "The kitchen is a modest space. Vex moves past the barrels of grain and notices a smear of soot on a wall panel. Several mugs clatter.";
 
-await test("A telling that names one who acted and not the others leaves those others out; names are whole words", () => {
-  assert.deepEqual(leftOut(KITCHEN, [BRAKK, VEX, SERA]), [BRAKK, SERA], "\"Several\" is not Sera");
-  assert.deepEqual(leftOut(`${KITCHEN} Mara turns to Brakk. Sera's question hangs by the fire.`, [BRAKK, VEX, SERA]), []);
-  assert.deepEqual(leftOut("You push the door open, and the three of you step inside.", [BRAKK, VEX, SERA]), [], "a telling that names nobody speaks to everyone");
-  assert.deepEqual(leftOut(KITCHEN, [VEX]), [], "one player's turn");
-  assert.deepEqual(leftOut(KITCHEN, [VEX, { ...BRAKK, content: "first" }, BRAKK]), [BRAKK], "one line a character, their newest");
+const { stopWordsFor } = await import("../src/lib/language/language.ts");
+const STOP = stopWordsFor("english");
+
+await test("A telling that answers one who acted and not the others leaves those others out: by name as a whole word, or by a word of the line itself", () => {
+  assert.deepEqual(leftOut(KITCHEN, [BRAKK, VEX, SERA], STOP), [BRAKK, SERA], "\"Several\" is not Sera");
+  assert.deepEqual(leftOut(`${KITCHEN} Mara turns to Brakk. Sera's question hangs by the fire.`, [BRAKK, VEX, SERA], STOP), []);
+  // The second live turn: told to "you", naming nobody, about the panel alone.
+  const panel = "You press on the sooty panel, feeling the slight give of the wood. The panel swings inward a few inches.";
+  const pressed = { name: "Vex", content: "I press on the sooty wall panel in the kitchen and see whether it moves." };
+  assert.deepEqual(leftOut(panel, [BRAKK, SERA, pressed], STOP), [BRAKK, SERA], "the one whose words the telling takes up is answered, the others are not");
+  assert.deepEqual(leftOut("You push the door open, and the three of you step inside.", [BRAKK, VEX, SERA], STOP), [], "a telling that takes up nobody's line is left alone");
+  const tower = (name) => ({ name, content: "We climb to the watchtower together." });
+  assert.deepEqual(leftOut("The climb to the watchtower is steep, and the wind bites.", [tower("Brakk"), tower("Vex")], STOP), [], "one deed done together is answered for all");
+  assert.deepEqual(leftOut(KITCHEN, [VEX], STOP), [], "one player's turn");
+  assert.deepEqual(leftOut(KITCHEN, [VEX, { ...BRAKK, content: "first" }, BRAKK], STOP), [BRAKK], "one line a character, their newest");
   const prompt = leftOutPrompt([BRAKK, SERA]);
   assert.match(prompt, /^\[System\] Your narration passes over Brakk and Sera of the Dawn, who also acted this turn:\nBrakk: "Mara, what is this relic/);
   assert.match(prompt, /answered by name as well/);
@@ -62,7 +71,7 @@ await test("Two players act, the telling answers one: it is held back and sent o
 await test("Sent back once only: a second telling that still passes a player over stands", async () => {
   model.script([reply({ text: "Vex tries the cellar hatch. It is locked." }), reply({ text: "Vex rattles the cellar hatch again." })]);
   model.claims([]);
-  say(brakk, "\"Mara, where is the cellar key?\"");
+  say(brakk, "\"Mara, who else took a room this week?\"");
   say(vex, "I try the cellar hatch.");
   await startDmTurn(world.campaignId);
   assert.equal(model.served(), 2, "the model was sent back twice");

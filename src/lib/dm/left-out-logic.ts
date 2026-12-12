@@ -1,3 +1,4 @@
+import { keyWords } from "@/lib/dm/conscience-voice-logic";
 import { textKey } from "@/lib/language/text-logic";
 
 // Players a telling passes over. Three players each wrote a line in one beat
@@ -6,9 +7,12 @@ import { textKey } from "@/lib/language/text-logic";
 // told it alone, and the other two were never answered: their lines sat above
 // the narration as if it had replied to them, so nothing brought them back
 // (live table of 2026-12-12, a 20B local narrator, twice in two tables). The
-// check is the server's and costs the prompt nothing: a telling that names
+// check is the server's and costs the prompt nothing: a telling that answers
 // one of the characters who acted and not another is sent back once to answer
-// them all. Pure; turn.ts reads the lines and sends the telling back.
+// them all. A line is answered when the telling names its character or takes
+// up one of the line's own words ("You press on the sooty panel" names nobody
+// and answers the one who pressed on it). Pure; turn.ts reads the lines and
+// sends the telling back.
 
 export type TurnLine = { name: string; content: string };
 
@@ -23,18 +27,21 @@ function nameWords(name: string): string[] {
   return words.length ? [...new Set([words[0], words[words.length - 1]])] : [];
 }
 
-// The lines of the characters this telling never names, when it names at
-// least one other who acted: a telling that names nobody speaks to "you", and
-// is left alone. One line per character, their newest.
-export function leftOut(narration: string, lines: readonly TurnLine[]): TurnLine[] {
+// The lines this telling answers neither by their character's name nor by a
+// word of their own, when it answers at least one other who acted: a telling
+// that takes up nobody's line (a scene told over everyone's head) is left
+// alone. One line per character, their newest. `stopWords`: the table
+// language's (language.ts stopWordsFor), so "what" and "the" answer nothing.
+export function leftOut(narration: string, lines: readonly TurnLine[], stopWords: ReadonlySet<string>): TurnLine[] {
   const told = new Set(textKey(narration).split(WORD_BREAK));
+  const toldKeys = new Set(keyWords(narration, stopWords));
   const newest = new Map<string, TurnLine>();
   for (const line of lines) {
     newest.set(textKey(line.name), line);
   }
-  const named = (line: TurnLine) => nameWords(line.name).some((word) => told.has(word));
+  const answered = (line: TurnLine) => nameWords(line.name).some((word) => told.has(word)) || keyWords(line.content, stopWords).some((word) => toldKeys.has(word));
   const acted = [...newest.values()];
-  return acted.some(named) ? acted.filter((line) => !named(line)) : [];
+  return acted.some(answered) ? acted.filter((line) => !answered(line)) : [];
 }
 
 export function leftOutPrompt(lines: readonly TurnLine[]): string {
