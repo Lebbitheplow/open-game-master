@@ -36,6 +36,7 @@ import {
   renderSagaPlan,
   sagaPlanProblems,
   holdSpoilerThreads,
+  withoutScriptedSteps,
   sagaWithOpeningAct,
   applyArcEnrichment,
   applyArcExtension,
@@ -491,7 +492,9 @@ export async function generateStoryArc(
     }
     // Threads that name what the plan is keeping stay off the party's log
     // until the story says it (arc-logic.ts holdSpoilerThreads).
-    const arc = holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n"));
+    // And a step that scripts one hero's own act is no step of the plan.
+    const heroes = listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.name);
+    const arc = withoutScriptedSteps(holdSpoilerThreads(plotted.arc, [campaign.title, campaign.description, campaign.theme].join("\n")), heroes);
     // A regenerated arc numbers its threads from the start again.
     const retired = retireArcQuests(campaignId);
     if (!storeArc(campaignId, arc) && retired) {

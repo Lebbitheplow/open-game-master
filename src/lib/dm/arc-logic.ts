@@ -2638,6 +2638,38 @@ export function holdSpoilerThreads(arc: StoryArc, publicText: string): StoryArc 
   return changed ? { ...arc, subArcs } : arc;
 }
 
+// A step that scripts what one hero does: "Kara salutes the elder's request"
+// stood among the first beat's waypoints at a live table (2026-12-12), kind
+// narrative, and a beat cannot land until every step is ticked. Nothing
+// ticks a step like that unless that player happens to play it, so the
+// opening beat waits on a salute nobody knows is owed. What a hero does is
+// their player's: the step is dropped where the plan is read, and the beat
+// lands on its other steps. Only a step that opens on the hero's bare name,
+// so "Kara's old captain" (a person to meet) stays.
+export function withoutScriptedSteps(arc: StoryArc, heroes: readonly string[]): StoryArc {
+  const names = heroes.map((name) => name.trim()).filter((name) => name.length >= 2);
+  if (!names.length) {
+    return arc;
+  }
+  const scripted = (waypoint: Waypoint) =>
+    waypoint.kind === "narrative" &&
+    names.some((name) => {
+      const text = waypoint.text.trim();
+      return textKey(text.slice(0, name.length)) === textKey(name) && /^\s+\p{L}/u.test(text.slice(name.length));
+    });
+  let changed = false;
+  const beats = arc.beats.map((beat) => {
+    const kept = (beat.waypoints ?? []).filter((waypoint) => !scripted(waypoint));
+    if (kept.length === (beat.waypoints ?? []).length) {
+      return beat;
+    }
+    changed = true;
+    const { waypoints: _waypoints, ...rest } = beat;
+    return kept.length ? { ...rest, waypoints: kept } : rest;
+  });
+  return changed ? { ...arc, beats } : arc;
+}
+
 // Whether a thread is held off the quest log.
 export function threadHeld(subArc: Pick<SubArc, "status" | "heldFor">): boolean {
   return subArc.status === "pending" && Boolean(subArc.heldFor?.length);
