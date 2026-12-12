@@ -182,7 +182,8 @@ await test("The setup pass keeps the start and the first job a premise names.", 
 await test("The opening scene's season, time of day and spot are laid on the clock and the map before the first narration.", async () => {
   const { runStorySetup } = await import("../src/lib/dm/setup.ts");
   const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
-  const { breakDown, seasonOf, isDark, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { breakDown, seasonOf, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { skyMomentOf, sunLight } = await import("../src/lib/dm/sun-logic.ts");
   const { getCurrentLocation, listLocations } = await import("../src/lib/db/locations.ts");
   const setup = (fields) =>
     reply({ text: JSON.stringify({ premise: "The miller is missing.", openingScene: "The edge of the village, beside the old mill, as the moon rises.", secretOutline: "1. The wheel turns at night.", ...fields }) });
@@ -196,7 +197,7 @@ await test("The opening scene's season, time of day and spot are laid on the clo
   const date = breakDown(clock.calendar, clock.instant);
   assert.equal(seasonOf(clock.calendar, date.month), "autumn");
   assert.equal(date.day, 1);
-  assert.equal(isDark(date.hour), true, "the moon is up");
+  assert.equal(sunLight(skyMomentOf(clock)), "dark", "the moon is up");
   assert.equal(getCurrentLocation(table.campaignId)?.name, "The Old Mill Gate");
   assert.equal(campaigns.getCampaignById(table.campaignId).scene, "The edge of the village, beside the old mill, as the moon rises.", "the scene's sentence is still the current scene");
   model.close();
@@ -229,7 +230,8 @@ await test("The opening scene's season, time of day and spot are laid on the clo
 
 await test("The opening's words are read loosely and its hours fall in the part of the day they name.", async () => {
   const { openingInstant, openingPlace, openingSeason, openingTime } = await import("../src/lib/dm/opening-logic.ts");
-  const { SEASONS_CALENDAR, DAYCOUNT_CALENDAR, breakDown, dayPart, isDark, seasonOf, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { SEASONS_CALENDAR, DAYCOUNT_CALENDAR, breakDown, dayPart, seasonOf, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { skyMomentAt, sunLight } = await import("../src/lib/dm/sun-logic.ts");
   assert.equal(openingSeason(" Fall "), "autumn");
   assert.equal(openingSeason("monsoon"), null);
   assert.equal(openingSeason(3), null);
@@ -240,10 +242,13 @@ await test("The opening's words are read loosely and its hours fall in the part 
   assert.equal(openingPlace("x"), null);
   assert.equal(openingPlace("a".repeat(61)), null);
   const start = defaultClock().instant;
-  for (const [time, dark, part] of [["dawn", false, "morning"], ["morning", false, "morning"], ["midday", false, "midday"], ["afternoon", false, "afternoon"], ["dusk", false, "evening"], ["evening", false, "evening"], ["night", true, "night"]]) {
-    const hour = breakDown(SEASONS_CALENDAR, openingInstant(SEASONS_CALENDAR, start, { season: null, time })).hour;
-    assert.equal(isDark(hour), dark, time);
-    assert.equal(dayPart(hour), part, time);
+  // The table's clock is in spring: up at six, down at seven. The hour is the
+  // one the sun gives the word (dawn and dusk are its twilights), and the
+  // clock's own word for that hour is the one people keep.
+  for (const [time, light, part] of [["dawn", "dim", "before dawn"], ["morning", "bright", "morning"], ["midday", "bright", "midday"], ["afternoon", "bright", "afternoon"], ["dusk", "dim", "evening"], ["evening", "dark", "evening"], ["night", "dark", "night"]]) {
+    const opened = openingInstant(SEASONS_CALENDAR, start, { season: null, time });
+    assert.equal(sunLight(skyMomentAt(SEASONS_CALENDAR, opened)), light, time);
+    assert.equal(dayPart(breakDown(SEASONS_CALENDAR, opened).hour), part, time);
   }
   for (const season of ["winter", "spring", "summer", "autumn"]) {
     const date = breakDown(SEASONS_CALENDAR, openingInstant(SEASONS_CALENDAR, start, { season, time: null }));

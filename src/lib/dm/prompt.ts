@@ -61,7 +61,8 @@ import type { SouredLeaving } from "@/lib/dm/relationship-logic";
 import { conscienceRules } from "@/lib/dm/conscience-logic";
 import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { commanderOf } from "@/lib/dm/companion-command";
-import { breakDown, describeInstant, isDark, normalizeClock } from "@/lib/dm/calendar";
+import { describeInstant, normalizeClock } from "@/lib/dm/calendar";
+import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
@@ -1103,11 +1104,17 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // Normalized rather than read straight off the campaign: this block is
   // built from fixtures in several tests as well as from a real row, and a
   // missing clock should cost the prompt a line, not throw.
+  // The light is the one the engine rolls in, by the sun of the season
+  // (sun-logic.ts): a winter evening is dark from five, and the twilight
+  // hour is said as the dim light it is checked in.
   const clock = normalizeClock(campaign.clock);
+  const sun = sunLight(skyMomentOf(clock));
   state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${
-    isDark(breakDown(clock.calendar, clock.instant).hour)
+    sun === "dark"
       ? "It is dark; light sources, darkvision and stealth apply."
-      : "It is daylight."
+      : sun === "dim"
+        ? "It is twilight: dim light under the open sky."
+        : "It is daylight."
   }${clock.weather ? ` ${describeWeather(clock.weather)} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
   sections.push(state.skyLine);
   // The selected world's own nouns, and the alias table that lets the DM

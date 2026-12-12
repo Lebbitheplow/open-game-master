@@ -25,7 +25,6 @@ const {
   normalizeCalendarDefinition,
   GENERIC_CALENDAR,
   HOURS_PER_DAY,
-  isDark,
   MAX_ADVANCE_DAYS,
   MINUTES_PER_DAY,
   normalizeClock,
@@ -93,12 +92,6 @@ test("the time of day is named the way a table would say it", () => {
   assert.equal(dayPart(23), "night");
   // Wraps rather than throwing on an out-of-range hour.
   assert.equal(dayPart(HOURS_PER_DAY + 9), "morning");
-});
-
-test("darkness is what darkvision and stealth ask about", () => {
-  assert.equal(isDark(2), true);
-  assert.equal(isDark(12), false);
-  assert.equal(isDark(22), true);
 });
 
 test("seasons divide the year, whatever its month count", () => {

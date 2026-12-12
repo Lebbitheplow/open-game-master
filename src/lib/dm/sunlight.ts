@@ -5,7 +5,7 @@
 import { getClock } from "@/lib/db/clock";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { getActiveBattleMap } from "@/lib/battlemap/view";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 
 export function inDirectSunlight(campaignId: string): boolean {
   const map = getActiveBattleMap(campaignId);
@@ -13,6 +13,5 @@ export function inDirectSunlight(campaignId: string): boolean {
     return false;
   }
   const clock = getClock(campaignId);
-  const hour = breakDown(clock.calendar, clock.instant).hour;
-  return effectiveAmbient(map.ambient, true, hour, clock.weather) === "bright";
+  return effectiveAmbient(map.ambient, true, skyMomentOf(clock), clock.weather) === "bright";
 }

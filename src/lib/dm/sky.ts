@@ -7,7 +7,8 @@
 // ambience follow a storm.
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getClock, setClock } from "@/lib/db/clock";
-import { breakDown, isDark, seasonOf, type CampaignClock } from "@/lib/dm/calendar";
+import { breakDown, seasonOf, type CampaignClock } from "@/lib/dm/calendar";
+import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
 import { publishSceneState } from "@/lib/dm/scene-state";
 import { followWeatherAmbience } from "@/lib/dm/ambience-tools";
 import { climateForGenre, describeWeather, rollWeather, type Climate } from "@/lib/srd/weather";
@@ -20,11 +21,13 @@ export function campaignClimate(campaign: Pick<Campaign, "gameSettings">): Clima
 // The scene state as the clock stands now. Pure over the clock and the
 // climate, so the snapshot and the publisher agree.
 export function sceneFromClock(clock: CampaignClock, climate: Climate): SceneState {
-  const date = breakDown(clock.calendar, clock.instant);
+  // By the sun of the season, as the board and the checks read it
+  // (sun-logic.ts): the screens draw the light the engine rolls in.
+  const sky = skyMomentOf(clock);
   return {
-    hour: date.hour,
-    dayPart: dayPartOf(date.hour),
-    isDark: isDark(date.hour),
+    hour: sky.hour,
+    dayPart: dayPartOf(sky.hour, sky.sun),
+    isDark: sunLight(sky) === "dark",
     weather: clock.weather,
     climate,
     summary: describeWeather(clock.weather),

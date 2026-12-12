@@ -10,21 +10,9 @@
 import { isConditionNamed } from "../srd/feature-names.ts";
 import { paceEffect, type TravelPace } from "../srd/travel.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
+import { sunLight, type SkyMoment } from "./sun-logic.ts";
 
 export type Light = "bright" | "dim" | "dark";
-
-// The light under the open sky at an hour of the day: twilight either side
-// of the night, darkness through it.
-export function skyLight(hour: number): Light {
-  const value = ((Math.floor(hour) % 24) + 24) % 24;
-  if (value >= 21 || value < 5) {
-    return "dark";
-  }
-  if (value < 7 || value >= 19) {
-    return "dim";
-  }
-  return "bright";
-}
 
 // Where the party is, off the board, as far as light goes. SRD 5.1, Vision
 // and Light: darkness outdoors at night, and "within the confines of an
@@ -100,12 +88,12 @@ export function englishPlaceKind(text: string): PlaceKind | null {
 
 // The light off the board. A light the DM names wins; then the place: an
 // unlit underground place is dark, a building is lit, the open sky follows
-// the hour. With no location recorded the party is taken to be under the
+// the hour and the season's sun (sun-logic.ts). With no location recorded the party is taken to be under the
 // sky, as before; a place whose scene does not settle it (and, at an English
 // table, whose words do not either) gives no light shift at all (null), for
 // the DM to name.
 export function offBoardLight(input: {
-  hour: number;
+  sky: SkyMoment;
   named?: Light | null;
   place?: { scene: string | null; outdoors?: boolean | null; name?: string; description?: string } | null;
   language?: TableLanguage;
@@ -114,10 +102,10 @@ export function offBoardLight(input: {
     return input.named;
   }
   if (!input.place) {
-    return skyLight(input.hour);
+    return sunLight(input.sky);
   }
   if (input.place.outdoors === true) {
-    return skyLight(input.hour);
+    return sunLight(input.sky);
   }
   // A bed that is no scene (a sound picked for the place, "wind", "night")
   // has no row, and settles nothing.
@@ -131,7 +119,7 @@ export function offBoardLight(input: {
     return "bright";
   }
   if (kind === "outdoors") {
-    return skyLight(input.hour);
+    return sunLight(input.sky);
   }
   return null;
 }
