@@ -77,7 +77,7 @@ const TOOL_NAME = new RegExp(`\\b(?:${DM_TOOL_NAME_PATTERN.split("|").filter((na
 // is the model's own thought, which it thinks in English. Only words no
 // story says of itself: nobody in a scene "narrates" it or "has the result".
 const SELF_TALK =
-  /\b(?:we|i)\s+(?:now\s+)?(?:should|need\s+to|must|have\s+to|will|can|could)\s+(?:now\s+|then\s+|just\s+)?narrate\b|\b(?:now|next|let'?s|let\s+us|time\s+to)\s+narrate\b|\bwe\s+have\s+the\s+[\w ]{0,30}\bresult\b|\bthe\s+tool\s+(?:call|result)s?\b/i;
+  /\b(?:we|i)\s+(?:now\s+)?(?:should|need\s+to|must|have\s+to|will|can|could)\s+(?:now\s+|then\s+|just\s+)?narrate\b|\b(?:now|next|let'?s|let\s+us|time\s+to)\s+narrate\b|\bwe\s+have\s+the\s+[a-z_ ]{0,30}\bresult\b|\bthe\s+tool\s+(?:call|result)s?\b/i;
 
 export function withoutToolTalk(text: string): string {
   const talk = (piece: string) => TOOL_NAME.test(piece) || ARC_MARKER.test(piece) || SELF_TALK.test(piece);
