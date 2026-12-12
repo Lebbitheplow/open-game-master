@@ -44,6 +44,12 @@ export type AmbienceCue = {
   // and singing). Under a fight's music it falls silent, because two tunes
   // at once is what #929 heard: the tavern still playing under the battle.
   tune?: boolean;
+  // Stings only: the sudden sound of something that is suddenly there. A
+  // Game Master's picture played with one in the same turn is a pop scare
+  // at a table that plays them (src/lib/dm/scare.ts). A thunderclap or a
+  // slammed door with a picture is weather or a house, not a face at the
+  // glass.
+  startle?: boolean;
 };
 
 // ---- beds: where the party is ----
@@ -567,6 +573,7 @@ const STINGS: AmbienceCue[] = [
     keywords: ["roar", "bellow", "shriek", "screech"],
     search: ["monster roar sound effect", "beast roar sound"],
     gain: 0.7,
+    startle: true,
   },
   {
     id: "wolf_howl",
@@ -612,6 +619,7 @@ const STINGS: AmbienceCue[] = [
     keywords: ["scream", "screamed", "cry out", "shriek"],
     search: ["distant scream sound effect", "human scream sound"],
     gain: 0.6,
+    startle: true,
   },
   {
     // The same recording as "scream", from where it is already loud
@@ -624,6 +632,7 @@ const STINGS: AmbienceCue[] = [
     keywords: ["scream", "shriek", "in their face", "jump"],
     search: ["sudden scream sound effect", "jump scare scream"],
     gain: 0.7,
+    startle: true,
   },
   {
     id: "sword_clash",

@@ -186,7 +186,8 @@ export type HarnessAdapter = {
   paints: boolean;
   // Whether that tool can also change a picture it is handed and keep the
   // rest of it as it was (Grok's image_edit, seen to hold a scene when told
-  // what to keep). The pop scare's second still is made that way.
+  // what to keep). A pop scare that turns the scene's last picture is made
+  // that way.
   edits?: boolean;
   // Whether the older transcript may join the system prompt in whole chunks
   // (src/lib/harness/render.ts renderTurn): only a program that reads its

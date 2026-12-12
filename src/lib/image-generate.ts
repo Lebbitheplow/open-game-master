@@ -93,10 +93,16 @@ export async function generateStoryImage(
 
 // Whether this campaign's backend can make one picture out of another, the
 // same view with something changed: the OpenAI images API's edit endpoint,
-// or an agent program whose image tool edits (Grok's). ComfyUI paints from
-// words alone here. The pop scare's two stills need it
-// (src/lib/dm/images.ts); a table without it gets the one.
-export function imageEditsReady(settings: Pick<StorySettings, "imageBackend" | "customBaseUrl" | "customApiKey">): boolean {
+// an agent program whose image tool edits (Grok's), or ComfyUI with any
+// model, which repaints one region of the picture (issue 1343). The pop
+// scare's two stills need it (src/lib/dm/images.ts); a table without it gets
+// the one.
+export function imageEditsReady(
+  settings: Pick<StorySettings, "imageBackend" | "customBaseUrl" | "customApiKey" | "comfyCheckpoint">,
+): boolean {
+  if (settings.imageBackend === "comfyui") {
+    return comfyModelPicked(settings.comfyCheckpoint);
+  }
   return settings.imageBackend === "openai" ? openAiEditsReady(settings) : settings.imageBackend === "harness" && harnessEditsReady();
 }
 
@@ -113,15 +119,33 @@ export async function editStoryImage(
   if (!isGeneratedImagePath(options.source.url)) {
     throw new Error("Only a picture this server painted can be changed.");
   }
-  const backend = settings.imageBackend === "harness" ? "harness" : "openai";
-  const paid = backend === "harness" || openAiImagesPaid(settings);
+  const backend = settings.imageBackend === "harness" ? "harness" : settings.imageBackend === "comfyui" ? "comfyui" : "openai";
+  // ComfyUI is the host's own GPU, as for a new picture.
+  const paid = backend === "harness" || (backend === "openai" && openAiImagesPaid(settings));
   if (paid && !paidAiAllowedNow()) {
     throw new PaidAiRefusedError("images");
   }
   const started = Date.now();
   const source = readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), "public", options.source.url));
   const request = { prompt: options.prompt, mode: options.mode, aspect: options.aspect, source };
-  const image = await (backend === "harness" ? generateHarnessImage({ ...request, negative: options.negative }) : editOpenAiImage(request, settings));
-  recordUsage({ kind: "image", role: options.mode, backend, model: "", paid, units: 1, durationMs: Date.now() - started });
+  const image = await (backend === "harness"
+    ? generateHarnessImage({ ...request, negative: options.negative })
+    : backend === "comfyui"
+      ? generateComfyImage({
+          url: settings.comfyUrl || undefined,
+          checkpoint: settings.comfyCheckpoint || undefined,
+          ...request,
+          negative: options.negative,
+        })
+      : editOpenAiImage(request, settings));
+  recordUsage({
+    kind: "image",
+    role: options.mode,
+    backend,
+    model: backend === "comfyui" ? (comfyModel(getGlobalConfig().images.comfyWorkflowPreset)?.label ?? settings.comfyCheckpoint) : "",
+    paid,
+    units: 1,
+    durationMs: Date.now() - started,
+  });
   return image;
 }

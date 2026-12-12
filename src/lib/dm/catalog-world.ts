@@ -802,15 +802,6 @@ export const STORY_ADJUDICATIONS: CatalogEntry[] = [
         host: { feature: "popScares" },
         onlyWhen: { field: "scare", equals: ["true"] },
       },
-      {
-        name: "calm",
-        label: "Calm view first",
-        kind: "text",
-        variant: "popScares",
-        host: { feature: "popScares" },
-        onlyWhen: { field: "scare", equals: ["true"] },
-        help: "With a pop scare, where the picture backend can change a picture (OpenAI, or Grok as the server's agent program): the same view with nothing wrong in it. It is shown first, then turns into the picture above.",
-      },
     ],
   },
 ];

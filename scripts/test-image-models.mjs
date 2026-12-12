@@ -1,15 +1,18 @@
 // The ComfyUI image model catalog (src/lib/image-models): every entry is
-// complete and builds a graph ComfyUI 0.39.2 accepts, files are found under
+// complete and builds a graph ComfyUI 0.39.2 accepts (a pop scare's turn
+// too, the same on every model), files are found under
 // whatever names and folders a ComfyUI lists without one model claiming
 // another's weights, the hardware a ComfyUI runs on is recognised, and the
 // verified.json rows (one per model and hardware) are well formed.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import zlib from "node:zlib";
 
 const { ANY_CHECKPOINT, COMFY_MODELS, comfyModel, isComfyPreset } = await import("../src/lib/image-models/catalog.ts");
 const curate = await import("../src/lib/image-models/curate.ts");
 const { buildModelWorkflow, honoursNegative, modelDimensions } = await import("../src/lib/image-models/workflow.ts");
 const { FOLDER_LOADER } = await import("../src/lib/image-models/types.ts");
+const { TURN_REGION, turnMaskPng } = await import("../src/lib/image-models/turn-mask.ts");
 const { listWords, measuredLine, seconds } = await import("../src/lib/image-models/describe.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 // The wording is the dictionary's; the tests read it in English, the source.
@@ -47,29 +50,81 @@ await test("every catalog entry is complete, with one id each", () => {
   assert.equal(comfyModel("qwen_image_21")?.label, "Qwen Image 2.1");
 });
 
+// The nodes a graph uses exist in ComfyUI with the inputs given, every link
+// points at a node, every file slot the entry lists feeds it, and it saves
+// one picture of the prompt.
+function assertWellFormed(model, graph, files) {
+  const nodes = Object.entries(graph);
+  assert.equal(nodes.filter(([, node]) => node.class_type === "SaveImage").length, 1, `${model.id} saves one picture`);
+  const used = new Set();
+  for (const [id, node] of nodes) {
+    const declared = NODE_INPUTS[node.class_type];
+    assert.ok(declared, `${model.id} #${id}: ComfyUI has no ${node.class_type}`);
+    for (const input of declared.required) assert.ok(input in node.inputs, `${model.id} ${node.class_type} lacks ${input}`);
+    for (const [input, value] of Object.entries(node.inputs)) {
+      assert.ok(declared.required.includes(input) || declared.optional.includes(input), `${model.id} ${node.class_type}.${input} is not an input`);
+      if (Array.isArray(value)) assert.ok(graph[value[0]], `${model.id} ${node.class_type}.${input} points at nothing`);
+      if (typeof value === "string" && value.endsWith("-file.safetensors")) used.add(value);
+      assert.ok(value !== undefined && value !== "" || input === "negative_prompt", `${model.id} ${node.class_type}.${input} is empty`);
+    }
+  }
+  // Every file slot the entry lists feeds the graph.
+  assert.deepEqual([...used].sort(), Object.values(files).sort(), `${model.id} uses every file it lists`);
+  assert.ok(JSON.stringify(graph).includes("a tavern"), `${model.id} paints the prompt`);
+}
+
 await test("every graph wires its own slots and only inputs ComfyUI 0.39.2 declares", () => {
   for (const model of [...COMFY_MODELS, ANY_CHECKPOINT]) {
     const files = dummyFiles(model);
     const graph = buildModelWorkflow(model, { prompt: "a tavern", negative: "no swords", width: 1024, height: 768, seed: 7, files });
-    const nodes = Object.entries(graph);
-    assert.equal(nodes.filter(([, node]) => node.class_type === "SaveImage").length, 1, `${model.id} saves one picture`);
-    const used = new Set();
-    for (const [id, node] of nodes) {
-      const declared = NODE_INPUTS[node.class_type];
-      assert.ok(declared, `${model.id} #${id}: ComfyUI has no ${node.class_type}`);
-      for (const input of declared.required) assert.ok(input in node.inputs, `${model.id} ${node.class_type} lacks ${input}`);
-      for (const [input, value] of Object.entries(node.inputs)) {
-        assert.ok(declared.required.includes(input) || declared.optional.includes(input), `${model.id} ${node.class_type}.${input} is not an input`);
-        if (Array.isArray(value)) assert.ok(graph[value[0]], `${model.id} ${node.class_type}.${input} points at nothing`);
-        if (typeof value === "string" && value.endsWith("-file.safetensors")) used.add(value);
-        assert.ok(value !== undefined && value !== "" || input === "negative_prompt", `${model.id} ${node.class_type}.${input} is empty`);
-      }
-    }
-    // Every file slot the entry lists feeds the graph.
-    assert.deepEqual([...used].sort(), Object.values(files).sort(), `${model.id} uses every file it lists`);
-    assert.ok(JSON.stringify(graph).includes("a tavern"), `${model.id} paints the prompt`);
+    assertWellFormed(model, graph, files);
     assert.equal(JSON.stringify(graph).includes("no swords"), honoursNegative(model) || model.graph.negative === "text", `${model.id} negative`);
   }
+});
+
+// Issue 1343: the same turn on every model, with nothing to set per model.
+await test("a pop scare's turn repaints one region of the scene's picture on every model and keeps the rest", () => {
+  const turn = { image: "scene.png", mask: "region.png" };
+  for (const model of [...COMFY_MODELS, ANY_CHECKPOINT]) {
+    const files = dummyFiles(model);
+    const graph = buildModelWorkflow(model, { prompt: "a tavern", width: 1024, height: 768, seed: 7, files, turn });
+    assertWellFormed(model, graph, files);
+    const at = (ref) => graph[ref[0]];
+    const sampler = Object.values(graph).find((node) => ["KSampler", "SamplerCustomAdvanced", "SamplerCustom"].includes(node.class_type));
+    // It starts from the picture, with noise only under the mask.
+    const start = at(sampler.inputs.latent_image);
+    assert.equal(start.class_type, "SetLatentNoiseMask", `${model.id} starts from the masked picture`);
+    assert.deepEqual(at(at(start.inputs.samples).inputs.pixels).inputs, { image: "scene.png" }, `${model.id} encodes the scene's picture`);
+    assert.deepEqual(at(start.inputs.mask).inputs, { image: "region.png", channel: "red" });
+    assert.ok(!Object.values(graph).some((node) => node.class_type.startsWith("Empty")), `${model.id} paints no new picture`);
+    if (sampler.class_type === "KSampler") assert.equal(sampler.inputs.denoise, 1, `${model.id} at full strength, the same for every model`);
+    // The soft edge decides how much each pixel may change.
+    const modelInput = sampler.inputs.model ?? at(sampler.inputs.guider).inputs.model;
+    assert.equal(at(modelInput).class_type, "DifferentialDiffusion", `${model.id} blends the edge`);
+    // What is saved is the repaint pasted back through the mask.
+    const saved = at(Object.values(graph).find((node) => node.class_type === "SaveImage").inputs.images);
+    assert.equal(saved.class_type, "ImageCompositeMasked", `${model.id} keeps the rest exactly`);
+    assert.deepEqual(saved.inputs.destination, at(start.inputs.samples).inputs.pixels);
+    assert.deepEqual(saved.inputs.mask, start.inputs.mask);
+    assert.equal(at(saved.inputs.source).class_type, "VAEDecode");
+  }
+});
+
+await test("the region a turn repaints is a soft ellipse in the lower middle", () => {
+  const png = turnMaskPng(64, 48);
+  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(png.readUInt32BE(16), 64);
+  assert.equal(png.readUInt32BE(20), 48);
+  assert.equal(png[25], 0, "greyscale, as LoadImageMask reads its red channel");
+  // The image data: one filter byte, then a byte a pixel, row by row.
+  const start = png.indexOf("IDAT") + 4;
+  const rows = zlib.inflateSync(png.subarray(start, start + png.readUInt32BE(start - 8)));
+  const pixel = (x, y) => rows[y * 65 + 1 + x];
+  const middle = { x: Math.floor(64 * TURN_REGION.centerX), y: Math.floor(48 * TURN_REGION.centerY) };
+  assert.equal(pixel(middle.x, middle.y), 255, "the middle is repainted");
+  for (const [x, y] of [[0, 0], [63, 0], [0, 47], [63, 47]]) assert.equal(pixel(x, y), 0, "the corners are kept");
+  const across = Array.from({ length: 64 }, (_, x) => pixel(x, middle.y));
+  assert.ok(across.some((value) => value > 0 && value < 255), "the edge is soft");
 });
 
 await test("each model's own downloads are found, and no model claims another's weights", () => {

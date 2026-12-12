@@ -171,11 +171,10 @@ test("a pin can take a piece of its recording", async () => {
   assert.deepEqual(args.keep.slice(0, 2), ["-t", "3.5"]);
   assert.match(args.keep[3], /afade=t=out:st=2\.625:d=0\.875$/, "it fades out over its last quarter");
   assert.match(cutArgs({ from: 0, seconds: 60 }).keep[3], /afade=t=out:st=59:d=1$/, "a second at most");
-  // The sting it was cut for is one the catalog has, and is what a scare
-  // with no sound named lands with.
-  const { DEFAULT_SCARE_STING } = await import("../src/lib/dm/scare-logic.ts");
-  assert.equal(cueById(DEFAULT_SCARE_STING)?.layer, "sting");
-  assert.equal(DEFAULT_SCARE_STING, "scream_close");
+  // The sting it was cut for is one the catalog has, and one that makes a
+  // picture played with it a pop scare.
+  assert.equal(cueById("scream_close")?.layer, "sting");
+  assert.equal(cueById("scream_close")?.startle, true);
 });
 
 test("the next take takes the lowest free number", () => {

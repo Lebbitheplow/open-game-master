@@ -115,10 +115,10 @@ import { canAct } from "@/lib/dm/can-act";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { heldRollUserIds } from "@/lib/dice/held-rolls";
 import { publishEphemeral, publishPersisted, publishWithSeq } from "@/lib/events";
-import { generateImageTool, parseGenerateImageToolCall, scareImageTool, swapImageTool } from "@/lib/image-tool";
-import { imageEditsReady } from "@/lib/image-generate";
-import { scaresOn } from "@/lib/dm/scare-logic";
-import { scareForRequest } from "@/lib/dm/scare";
+import { generateImageTool, parseGenerateImageToolCall } from "@/lib/image-tool";
+import { playHeldSting, scareCouldLand, scareForRequest } from "@/lib/dm/scare";
+import { fightBegan, judgeTurnScare } from "@/lib/dm/scare-judge";
+import type { ImageRequest } from "@/lib/types";
 import { createStreamingArtifactFilter, extractReplyText, extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { salvageJsonToolCalls, salvageWrittenCalls } from "@/lib/dm/json-salvage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -2025,19 +2025,10 @@ export function dmTurnTools(
     ...(inEncounter ? [] : restTools),
     ...companionTools(campaign, inEncounter),
     ...(leanTools ? mutationTools.filter((tool) => keptWhenTrimmed(tool.function.name, inEncounter)) : mutationTools),
-    // A table that switched pop scares on is shown the picture tool with
-    // its scare fields (src/lib/dm/scare-logic.ts); every other table's
-    // prompt carries none of their words. The calm view of a scare that
-    // changes is offered only where a picture can be changed.
-    ...(imageEnabled && !(leanTools && inEncounter)
-      ? [
-          !scaresOn(campaign.settings, campaign.gameSettings.safety?.boundaries)
-            ? generateImageTool
-            : imageEditsReady(campaign.settings)
-              ? swapImageTool
-              : scareImageTool,
-        ]
-      : []),
+    // The same picture tool at every table: a pop scare is made by the
+    // server from a picture and a startling sting (src/lib/dm/scare.ts), so
+    // a table that plays them pays nothing more for it (issue 1343).
+    ...(imageEnabled && !(leanTools && inEncounter) ? [generateImageTool] : []),
     ];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
   // COMPACT_PET_FIELDS), on every profile: request_roll's petName (issue
@@ -3193,13 +3184,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     if (!turn.imageArgs) {
       const parsedImage = parseGenerateImageToolCall(echoedToolCalls);
       if (parsedImage?.prompt) {
-        turn.imageArgs = {
-          prompt: parsedImage.prompt,
-          reason: parsedImage.reason,
-          ...(parsedImage.scare
-            ? { scare: true, ...(parsedImage.sting ? { sting: parsedImage.sting } : {}), ...(parsedImage.calm ? { calm: parsedImage.calm } : {}) }
-            : {}),
-        };
+        // A scare is the server's to make (scare.ts takeStartleSting), so
+        // a scare field a model sends anyway is not read.
+        turn.imageArgs = { prompt: parsedImage.prompt, reason: parsedImage.reason };
       }
     }
 
@@ -5570,28 +5557,37 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   );
   const imageEnabled =
     context.campaign.settings.imageGenerationEnabled && context.campaign.settings.autoImages;
-  // Asked for as a pop scare, and this table plays them, and has not just
-  // had one (src/lib/dm/scare.ts): otherwise an ordinary picture.
+  // Made a pop scare by a startling sting in this turn, and this table
+  // plays them, and has not just had one (src/lib/dm/scare.ts): otherwise
+  // an ordinary picture, and the sting the scare took plays now.
   const scare = imageEnabled && turn.imageArgs?.prompt ? scareForRequest(context.campaign, turn.imageArgs) : undefined;
+  if (!scare && turn.imageArgs?.scare && turn.imageArgs.sting) {
+    playHeldSting(campaignId, turn.imageArgs.sting);
+  }
+  const pictureRequest: ImageRequest | undefined =
+    imageEnabled && turn.imageArgs?.prompt
+      ? {
+          needed: true,
+          prompt: turn.imageArgs.prompt,
+          mode: context.campaign.settings.imageMode,
+          backend: context.campaign.settings.imageBackend,
+          aspect: context.campaign.settings.aspect,
+          reason: turn.imageArgs.reason,
+          characterIds: [],
+          ...(scare ? { scare } : {}),
+        }
+      : undefined;
+  // A model that made no scare of its own leaves the moment to be read once
+  // it is told (scare-judge.ts): its picture is held off the passage until
+  // then, so a scare shows no placeholder first.
+  const judging = !scare && imageEnabled && turn.actor === "ai" && scareCouldLand(context.campaign);
   const seq = claimed ?? allocateSeq(campaignId);
   const message = insertCampaignMessage({
     campaignId,
     seq,
     authorType: "dm",
     content,
-    imageRequest:
-      imageEnabled && turn.imageArgs?.prompt
-        ? {
-            needed: true,
-            prompt: turn.imageArgs.prompt,
-            mode: context.campaign.settings.imageMode,
-            backend: context.campaign.settings.imageBackend,
-            aspect: context.campaign.settings.aspect,
-            reason: turn.imageArgs.reason,
-            characterIds: [],
-            ...(scare ? { scare } : {}),
-          }
-        : undefined,
+    imageRequest: judging ? undefined : pictureRequest,
     locationId: turn.locationId ?? undefined,
     // Links the narration back to the conversation it came from so the lead
     // can reroll its prose (src/lib/dm/renarrate.ts) without re-running the
@@ -5660,7 +5656,9 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     wakeDm(campaignId);
   }
 
-  if (message.imageRequest && imageProducerReady(context.campaign.settings)) {
+  if (judging) {
+    void judgeTurnScare(context.campaign, message.id, content, pictureRequest ?? null, fightBegan(turnCalls(turn.conversation, [])));
+  } else if (message.imageRequest && imageProducerReady(context.campaign.settings)) {
     void fulfillAutoImage(campaignId, message.id, message.imageRequest, context.campaign.settings);
   }
   if (context.campaign.gameSettings.ttsEnabled) {

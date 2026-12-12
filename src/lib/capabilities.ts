@@ -63,7 +63,7 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
-  // Pop scares: story-settings' `popScares`, the picture tool's scare
+  // Pop scares: story-settings' `popScares`, the Illustrate form's scare
   // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
   // drops the field unread, so its switch would never stay on.
   popScares: true,

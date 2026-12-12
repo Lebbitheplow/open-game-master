@@ -181,6 +181,9 @@ export function handleSetAmbience(
 export function handlePlaySting(
   campaign: Campaign,
   rawArguments: string,
+  // A pop scare that takes this sting to land with its picture
+  // (src/lib/dm/scare.ts takeStartleSting): it plays then, not now.
+  takenByScare?: (cueId: string) => boolean,
 ): ToolResult {
   if (!enabled(campaign)) {
     return { error: "This table has the sound library switched off.", retry: true };
@@ -194,6 +197,9 @@ export function handlePlaySting(
   const cue = cueById(args.cue);
   if (!cue || cue.layer !== "sting") {
     return { error: `"${args.cue}" is not a sting. Use one from the list.`, retry: true };
+  }
+  if (takenByScare?.(cue.id)) {
+    return { ok: true, played: cue.label };
   }
   // Ephemeral by nature: a sting is only true while it is happening, so a
   // client that reconnects a minute later must not be made to jump.

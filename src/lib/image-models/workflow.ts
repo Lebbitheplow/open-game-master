@@ -52,6 +52,11 @@ export type WorkflowRequest = {
   // A benchmark trying other settings than the catalog's.
   steps?: number;
   cfg?: number;
+  // A pop scare that changes (issue 1343): the names ComfyUI stored the
+  // scene's picture and the turn's mask under (/upload/image). The model
+  // repaints only the masked region, at full strength, and the rest is put
+  // back exactly as it was.
+  turn?: { image: string; mask: string };
 };
 
 // "4:3" for 1024x768.
@@ -110,6 +115,12 @@ export function buildModelWorkflow(model: ComfyModel, request: WorkflowRequest):
   for (const patch of recipe.modelPatches ?? []) {
     diffusion = [add(patch.node, { ...patchInputs(patch), model: diffusion }), 0];
   }
+  // A turn's mask is soft at its edge; DifferentialDiffusion reads that
+  // softness as how much each pixel may change, so the new thing blends into
+  // the old picture instead of sitting in a hard-edged hole.
+  if (request.turn) {
+    diffusion = [add("DifferentialDiffusion", { model: diffusion }), 0];
+  }
 
   const text =
     recipe.promptFormat === "ideogram4-json"
@@ -151,6 +162,19 @@ export function buildModelWorkflow(model: ComfyModel, request: WorkflowRequest):
     }
   }
 
+  // A turn starts from the scene's own picture with noise only under the
+  // mask, instead of an empty latent. Full strength there and none outside,
+  // the same on every model: a partial strength over the whole picture had to
+  // be found model by model and still moved the rail and the shore.
+  let source: { image: Ref; mask: Ref } | null = null;
+  if (request.turn) {
+    source = {
+      image: [add("LoadImage", { image: request.turn.image }), 0],
+      mask: [add("LoadImageMask", { image: request.turn.mask, channel: "red" }), 0],
+    };
+    const encoded: Ref = [add("VAEEncode", { pixels: source.image, vae }), 0];
+    latent = [add("SetLatentNoiseMask", { samples: encoded, mask: source.mask }), 0];
+  }
   latent ??= [
     add(
       recipe.latent,
@@ -243,7 +267,15 @@ export function buildModelWorkflow(model: ComfyModel, request: WorkflowRequest):
     ];
   }
 
-  const decoded = add("VAEDecode", { samples, vae });
-  add("SaveImage", { images: [decoded, 0], filename_prefix: "open-game-master" });
+  let decoded: Ref = [add("VAEDecode", { samples, vae }), 0];
+  // The VAE round trip shifts every pixel a little; pasting the repaint back
+  // through the mask keeps everything outside it the picture the table saw.
+  if (source) {
+    decoded = [
+      add("ImageCompositeMasked", { destination: source.image, source: decoded, x: 0, y: 0, resize_source: false, mask: source.mask }),
+      0,
+    ];
+  }
+  add("SaveImage", { images: decoded, filename_prefix: "open-game-master" });
   return graph;
 }
