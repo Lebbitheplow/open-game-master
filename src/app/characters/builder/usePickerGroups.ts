@@ -5,7 +5,8 @@ import { classGenres } from "@/lib/classes";
 import { GENRE_PRESETS } from "@/lib/genres";
 import { describeRace } from "@/lib/help";
 import type { Genre } from "@/lib/schemas/game-settings";
-import { skillLabel } from "@/lib/srd";
+import { builderSpeaks } from "@/lib/i18n/translate";
+import { skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { subclassBlurb, subclassGate, subclassNamesFor } from "@/lib/srd/features";
 import { packRecommends, type Reskinned } from "@/lib/worlds/reskin-logic";
 import type { WorldPack } from "@/lib/worlds/types";
@@ -414,7 +415,7 @@ export function usePickerGroups({
       id: entry.id,
       name: shownOption(entry, "backgrounds", locale),
       meta: entry.skills
-        .map((skillId) => skillLabel(skillId, locale))
+        .map((skillId) => (builderSpeaks(locale) ? skillLabel(skillId, locale) : (SRD_SKILLS.find((skill) => skill.id === skillId)?.name ?? skillId)))
         .join(", "),
       ...(showSource && entry.source && !isCoreDocument(entry.documentSlug) ? { source: entry.source } : {}),
       infoText: backgroundInfoText(entry),

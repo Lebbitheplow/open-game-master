@@ -510,4 +510,24 @@ test("only Chinese reads the builder's new names; the other languages keep their
   assert.notEqual(skillLabel("stealth", "zh"), "Stealth");
 });
 
+const { playLine, lineageCard } = await import("../src/app/characters/builder/cardFaces.ts");
+const { builderSpeaks } = await import("../src/lib/i18n/translate.ts");
+const { classRoles } = await import("../src/lib/srd/class-roles.ts");
+const { SRD_CLASSES, SRD_RACES } = await import("../src/lib/srd/index.ts");
+
+test("the class and lineage cards speak French and Chinese, and keep English in Spanish and German", () => {
+  const dwarf = SRD_RACES.find((race) => race.id === "hill_dwarf");
+  const suits = (locale) => lineageCard({ slide: { ...dwarf, art: "/a.webp" }, locale }).tagline;
+  for (const locale of ["es", "de"]) {
+    assert.equal(builderSpeaks(locale), false, locale);
+    // Spanish has no class names, so its "Plays like" read "Se juega como Wizard / Fighter".
+    for (const klass of SRD_CLASSES) assert.equal(playLine(classRoles(klass), klass.id, locale), playLine(classRoles(klass), klass.id, "en"), `${locale} ${klass.id}`);
+    assert.equal(suits(locale), suits("en"), locale);
+  }
+  for (const locale of ["fr", "zh"]) {
+    assert.equal(builderSpeaks(locale), true, locale);
+    assert.notEqual(suits(locale), suits("en"), locale);
+  }
+});
+
 console.log(`\n${passed} build math checks passed`);

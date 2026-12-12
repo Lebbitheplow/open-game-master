@@ -13,6 +13,7 @@ import { PickPill, StepPanel } from "./shared";
 import { textKey } from "@/lib/language/text-logic";
 import { splitToolGrants, toolLabel } from "@/lib/srd/tool-choices";
 import { contentName } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { optionFeatureName, optionKindRule, optionPicksSpells } from "@/lib/srd/options";
 import { contentSlug } from "@/lib/help";
 import { useLocale, useT, useTp } from "@/lib/locale";
@@ -92,7 +93,7 @@ export function ClassChoices({
             {expertiseOptions.map((skillId) => {
               const skill = SRD_SKILLS.find((entry) => entry.id === skillId);
               const selected = expertiseChosen.includes(skillId);
-              const label = skill ? skillLabel(skill.id, locale) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
+              const label = skill ? (builderSpeaks(locale) ? skillLabel(skill.id, locale) : skill.name) : skillId === THIEVES_TOOLS ? t("Thieves' tools") : skillId;
               return (
                 <PickPill
                   key={skillId}

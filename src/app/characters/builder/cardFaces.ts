@@ -8,7 +8,7 @@
 // scripts/test-builder-plain-cards.mjs reads every bundled class and lineage
 // through the same code the steps render.
 import { contentName } from "@/lib/content/names";
-import { translate, type Locale } from "@/lib/i18n/translate";
+import { builderSpeaks, translate, type Locale } from "@/lib/i18n/translate";
 import { textKey } from "@/lib/language/text-logic";
 import type { ClassRoleReading } from "@/lib/srd/class-roles";
 import { abilityName, asiChips, asiChoiceChip, casterChip, classArt, hitDieChip, type LineageEntry } from "./lineage";
@@ -25,7 +25,7 @@ export function playLine(reading: ClassRoleReading | undefined, id: string, loca
     return "";
   }
   const like = reading.playsLike.split(/\s*\+\s*/).filter(Boolean);
-  if (locale !== "en") {
+  if (builderSpeaks(locale)) {
     if (textKey(reading.playsLike) === textKey(id)) return translate(locale, "Core class");
     const names = like.map((name) => contentName("classes", name, locale)).join(" / ");
     return translate(locale, "Plays like {like}", { like: names }) + (reading.suggested ? translate(locale, " (suggested)") : "");
@@ -119,7 +119,7 @@ function suitsLine(slide: LineageEntry, locale: Locale): string {
   if (!fits) {
     return "";
   }
-  if (locale !== "en") {
+  if (builderSpeaks(locale)) {
     return fits.kind === "any"
       ? translate(locale, "Suits any class")
       : translate(locale, "Suits {list}", { list: fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ") });

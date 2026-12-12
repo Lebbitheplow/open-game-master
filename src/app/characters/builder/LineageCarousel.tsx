@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { textKey } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName, speciesTraitName, trainingLanguageLabel } from "@/lib/content/names";
+import { builderSpeaks } from "@/lib/i18n/translate";
 import { ui } from "@/lib/ui";
 import { lineageFits } from "./lineageFits";
 import { AbilityText } from "./AbilityText";
@@ -176,7 +177,9 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
             <span className="font-display font-semibold uppercase tracking-[0.12em] text-amber-400/90">{t("Good fits ")}</span>
             {fits.kind === "any"
               ? t("Any class: its bonuses are yours to place.")
-              : `${fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ")}.`}
+              : builderSpeaks(locale)
+                ? `${fits.names.map((name) => contentName("classes", name, locale)).join(locale === "zh" ? "、" : ", ")}.`
+                : `${fits.names.join(", ")}.`}
           </p>
         ) : null}
         {slide.packBlurb ? (
