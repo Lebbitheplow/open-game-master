@@ -52,10 +52,27 @@ export const STARTER_ONE_SHOT_FR = {
   ].join("\n\n"),
 };
 
+const STARTER_ONE_SHOT_TR = {
+  title: "Marrow Geçidi’nin Sessiz Çanı",
+  tagline: "Yeni başlayanlar için hazır kahramanlarla bir akşamlık macera.",
+  description: "Marrow Geçidi, kırk kişinin yaşadığı bir nehir köyü. Şapelin çanı iki yüz yıldır her saat başı çalardı. Üç gece önce sustu. O günden beri çancı ortalıkta yok, sandal hava karardıktan sonra karşıya geçmiyor. Köy meclisi çanın neden sustuğunu öğrenenlere kişi başı yirmi altın verecek. Sudan sis yükselirken, gün batımında köye varıyorsunuz.",
+  theme: "Sise gömülmüş bir nehir köyü, tepedeki şapel ve altındaki mahzen",
+  outline: [
+    "Tek akşamlık macera, üç aşama. Sahneleri kısa tut, gruba birkaç anlatımda bir karar verdir ve üçüncü aşamada bitir. Karakterler macera boyunca 1. seviyede kalır.",
+    "Gerçek: Çancı Aldo Merrin, kaçakçılara olan borcunu kapatmak için şapelin çanını çaldı. Kayıkçı Tam Rill, akrabası Aldo’ya çanı nehrin aşağısında satmak üzere şapelin altındaki su basmış mahzene indirmesinde yardım etti. Aldo ertesi gece çanı taşımak için tek başına dönünce kadim ölüleri uyandırdı ve öldürüldü. Şimdi mahzende bir Ghoul olarak dolaşıyor. Tam hem suçlu hem korkuyor ve gerçeği saklıyor.",
+    "Birinci aşama, gün batımında köy. Yorgun ve sivri dilli Hesk Ana meclisin teklifini iletir. Çancının boş evindeki defterde üstü çizili borçlar ve balık kancası biçiminde bir kaçakçı işareti vardır. Sandalın başındaki Tam kimseyle göz göze gelmez. Tam’a karşı başarılı bir Persuasion veya Insight testi borcu ortaya çıkarır. Başarısızlıkta grup elindeki defterle şapele gider. Merakı ödüllendir ve yolu kapatma.",
+    "İkinci aşama, şapel ve mahzen. Çan ipi temizce kesilmiş, merdivene kadar sürükleme izleri var. Alt mahzende diz boyu kara su birikmiş. Sırayla kemiklikte dev sıçan sürüsü, merdivende bir kapan (fark etmek için ZS 12 Perception, tetiklenirse 1d6 hasar) ve çan odasında Aldo’dan dönüşen Ghoul bekler. Dört 1. seviye kahraman Ghoul ile baş edebilir. İki veya üç kahramana onu suya çekme veya kapıyı barikatla kapatma fırsatı ver. Aldo çancının anahtarını boynunda taşır. Ghoul’un felç tehlikesini önceden sezdir.",
+    "Üçüncü aşama, hesaplaşma. Kahramanlar çanı bulur ve ne söyleyeceklerine karar verir. Tam’ı ele verirlerse meclis onu sürer ve yeni bir kayıkçı aranır. Onu korurlarsa çan yeniden çalar ve borcun ucu bir sonraki macera için nehrin aşağısına uzanır. Her durumda çan şafakta çalar. Suyun üzerinde yankılanan sesle bitir ve her oyuncuya kahramanının yirmi altınla ne yapacağını sor.",
+    "Ton: nehir kıyısında hafif gotik korku, sis ve lamba ışığı. Kanlı tasvirlerden kaçın. Karakterler: meclisten Hesk Ana, kayıkçı Tam Rill, çancı Aldo Merrin, köyün dedikodularını bilen ve ocakta yardım karşılığında anlatan hancı Dul Pell.",
+  ].join("\n\n"),
+};
+
 // The seed the creator reads: the request’s language, English by default,
 // so an English table’s stored premise and spine stay English.
 export function starterSeedFor(locale: Locale) {
-  return locale === "fr" ? { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_FR } : STARTER_ONE_SHOT;
+  if (locale === "fr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_FR };
+  if (locale === "tr") return { ...STARTER_ONE_SHOT, ...STARTER_ONE_SHOT_TR };
+  return STARTER_ONE_SHOT;
 }
 
 // narration: whether the server can read aloud (narrationAvailable in
@@ -73,6 +90,7 @@ export function createStarterCampaign(userId: string, options: { solo: boolean; 
       dmMode: "ai",
       genre: "high_fantasy",
       campaignLength: "short",
+      ...(options.locale === "tr" ? { tableLanguage: "turkish" } : {}),
       ttsEnabled: options.narration ?? true,
       // The outline is written below, before anyone presses Begin, so the
       // setup pass stands aside (src/lib/dm/setup.ts runs only for a table

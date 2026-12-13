@@ -18,17 +18,17 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { compareNames, splitWords, textKey, words as textWords } from "../language/text-logic";
 
 export function stem(word: string, language: TableLanguage = "english"): string {
-  return stemWord(word.toLowerCase(), language);
+  return stemWord(word, language);
 }
 
-export function words(text: string): string[] {
-  return stemmerWords(text);
+export function words(text: string, language: TableLanguage = "english"): string[] {
+  return stemmerWords(text, language);
 }
 
 // The query as the stems it will be matched by, stop words dropped unless
 // they are all there is.
 export function queryTerms(query: string, language: TableLanguage = "english"): string[] {
-  const all = words(query);
+  const all = words(query, language);
   const stop = stopWordsFor(language);
   const kept = all.filter((word) => !stop.has(word));
   return [...new Set((kept.length ? kept : all).map((word) => stem(word, language)))];
@@ -63,7 +63,7 @@ export type RulebookIndex = {
 
 function countStems(text: string, language: TableLanguage): Map<string, number> {
   const counts = new Map<string, number>();
-  for (const word of words(text)) {
+  for (const word of words(text, language)) {
     const key = stem(word, language);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
@@ -79,7 +79,7 @@ function passage(page: RulebookPage, heading: string | undefined, at: string | u
     text,
     lower: textKey(text),
     counts: countStems(`${heading ?? ""} ${text}`, language),
-    headingStems: new Set(words(heading ?? "").map((word) => stem(word, language))),
+    headingStems: new Set(words(heading ?? "", language).map((word) => stem(word, language))),
   };
 }
 
@@ -115,14 +115,14 @@ function indexPage(page: RulebookPage, language: TableLanguage) {
   const passages = passagesOf(page, parseBook(page.md), language);
   const wordStems = new Map<string, string>();
   for (const text of [page.title, ...passages.flatMap((item) => [item.heading ?? "", item.text])]) {
-    for (const word of words(text)) {
+    for (const word of words(text, language)) {
       if (!wordStems.has(word)) wordStems.set(word, stem(word, language));
     }
   }
   return {
     page,
     wordStems,
-    titleStems: new Set(words(page.title).map((word) => stem(word, language))),
+    titleStems: new Set(words(page.title, language).map((word) => stem(word, language))),
     titleLower: textKey(page.title),
     passages,
   };

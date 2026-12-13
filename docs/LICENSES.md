@@ -130,6 +130,14 @@ The interface's own Chinese (`src/lib/i18n/zh.json`) began as the same
 contributor's translation and was corrected by a machine pass; it is under
 the project's own license.
 
+The Turkish edition (`src/lib/rulebook/srd-5.1-tr.json`) translates selected
+chapters, rules passages and entries from the bundled English SRD 5.1. It
+keeps the English text where a translation is pending. The translated
+rules and SRD names are distributed under the same CC-BY-4.0 license. The
+rulebook's Turkish legal page credits the original publisher and links to
+the source and license. The Turkish interface catalog follows this project's
+license.
+
 ### The SRD 5.1 goods in the content pack
 
 The seven equipment packs, ammunition bundles, mounts and tack the Open5e v1

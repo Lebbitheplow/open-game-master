@@ -2683,9 +2683,9 @@
     "lib/language/player-text.ts#partial": [["parse",9,"the engine's own rules lines: finding the GM tool names (snake_case) they carry, so a player's chip leaves them out; no record is named (issue 659)"]],
     "lib/language/text-logic.ts#first": [["search",1,"the records whose name holds a word, listed in a refusal"]],
     "lib/language/text-logic.ts#helper": [["search",1,"the records whose name holds a word, listed in a refusal"],["search",1,"the phrase finder itself"],["search",2,"nameSearch: a word typed with an ending the name's word lacks (typedLonger)"],["parse",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
-    "lib/language/text-logic.ts#normalizer": [["identity",1,"textKey itself"],["parse",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#normalizer": [["identity",1,"textKey itself"],["parse",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["parse",1,"lowercase Turkish prose while retaining its dotted and dotless I"]],
     "lib/language/text-logic.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "lib/language/text-logic.ts#partial": [["parse",12,"the text helpers themselves (clipText, unquoted and asSentence among them)"],["search",1,"searchWords: words for a search"],["search",1,"searchWords: stop words dropped"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a digit-group mark checked against the table's grouping"],["parse",1,"splitWords"],["search",7,"nameSearch: a search box's words looked for in a name's words, and the finds put in order"],["parse",5,"test localized question, action-request (French \"est-ce que tu peux\" among them) and hypothetical forms without resolving a name"],["parse",2,"language-specific advice forms without resolving a name"],["parse",7,"Bounded quest-log syntax and localized display of stored state"],["parse",17,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["parse",13,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#partial": [["parse",12,"the text helpers themselves (clipText, unquoted and asSentence among them)"],["search",1,"searchWords: words for a search"],["search",1,"searchWords: stop words dropped"],["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a digit-group mark checked against the table's grouping"],["parse",1,"splitWords"],["search",7,"nameSearch: a search box's words looked for in a name's words, and the finds put in order"],["parse",5,"test localized question, action-request (French \"est-ce que tu peux\" among them) and hypothetical forms without resolving a name"],["parse",2,"language-specific advice forms without resolving a name"],["parse",7,"Bounded quest-log syntax and localized display of stored state"],["parse",17,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["parse",13,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"],["parse",6,"read Turkish question and action phrasing without looking up a record"]],
     "lib/language/text-logic.ts#whole": [["identity",1,"a record by any of its whole spellings"]],
     "lib/language/text-logic.ts#whole-single": [["search",1,"nameSearch: the name is what was typed, by searchKey"]],
     "lib/lent-character-logic.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
@@ -2794,7 +2794,6 @@
     "lib/rulebook/markdown.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/rulebook/markdown.ts#partial": [["pattern",17,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",6,"markdown"]],
     "lib/rulebook/search.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "lib/rulebook/search.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/rulebook/search.ts#partial": [["search",9,"the rulebook search"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/rulebook/search.ts#whole": [["search",2,"the rulebook search"]],
     "lib/rulesets/validate-options.ts#first": [["key",1,"whether a class id has a published subclass"]],
@@ -3601,24 +3600,12 @@
     ],
     "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"]],
     "lib/content/names.ts#keyed": [
-      [
-        "key",
-        10,
-        "official SRD table lookups into FR_NAMES_BY_TABLE using normalized keys"
-      ],
-      [
-        "key",
-        1,
-        "another language's installed names table (German's core names) by the same normalized keys"
-      ],
-      [
-        "key",
-        2,
-        "Open5e's slashless spell slug to the hyphenated key (SPELL_KEY_OVERRIDES) and that key's read in the installed spell table"
-      ]
+      ["key",7,"French SRD name tables use canonical content keys"],
+      ["key",1,"installed language name tables use the same content keys"],
+      ["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"]
     ],
     "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"]],
-    "lib/content/names.ts#whole-single": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"]],
+    "lib/content/names.ts#whole-single": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"],["key",1,"an unchanged background feature keeps its complete stored label"]],
     "lib/content/names.ts#fallback": [["key",1,"another language's spell table read by Open5e's slashless slug, else by the hyphenated key the same spell holds there (antipathysympathy, antipathy-sympathy): the same row's other key, never another record"]],
     "lib/dm/charge-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"the attacks a Charge or Pounce line names, split on its \"or\""]],
     "lib/dm/charge-logic.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],

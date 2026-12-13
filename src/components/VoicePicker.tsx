@@ -7,6 +7,7 @@ import { ui } from "@/lib/ui";
 import { NARRATOR_DEFAULTS, voicesFirstIn } from "@/lib/tts-voices";
 import { SHIPPED_VOICES, heldTtsVoices, loadTtsVoices, type VoiceList } from "@/lib/tts-voice-list";
 import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "@/lib/schemas/game-settings-options";
+import { useT } from "@/lib/locale";
 
 // The narrator voice pickers (campaign settings, the campaign creator, the
 // cast editor) offer what this server's speech backend really has, asked of
@@ -135,12 +136,13 @@ export function VoicePicker({
 // sounds. Nothing on an OpenAI backend, whose voices are not by language.
 export function NarratorLanguageNote({ language }: { language: TableLanguage }) {
   const list = useTtsVoices();
+  const t = useT();
   if (list.provider === "openai" || NARRATOR_DEFAULTS[language]) {
     return null;
   }
   return (
     <p className="text-xs text-stone-500">
-      Kokoro has no {TABLE_LANGUAGE_NAMES[language].english} voice, so the narration is read by a voice of another language.
+      {t("Kokoro has no {language} voice, so the narration is read by a voice of another language.", { language: t(TABLE_LANGUAGE_NAMES[language].english) })}
     </p>
   );
 }

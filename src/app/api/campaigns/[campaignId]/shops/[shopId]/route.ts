@@ -5,7 +5,7 @@ import { getLocation } from "@/lib/db/locations";
 import { deleteShop, getShop, normalizeStock, shopRefProblem, stockLineSchema, updateShop, type ShopInput } from "@/lib/db/shops";
 import { restockShop } from "@/lib/dm/shop-tools";
 import { publishEphemeral } from "@/lib/events";
-import { shopView } from "@/app/api/campaigns/[campaignId]/shops/route";
+import { shopView } from "@/lib/db/shop-view";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

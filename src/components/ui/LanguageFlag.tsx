@@ -41,6 +41,14 @@ const FLAGS: Record<string, React.ReactNode> = {
     </>
   ),
   fr: vertical("#0055A4", "#fff", "#EF4135"),
+  tr: (
+    <>
+      <rect width="30" height="20" fill="#E30A17" />
+      <circle cx="10" cy="10" r="5" fill="#fff" />
+      <circle cx="11.25" cy="10" r="4" fill="#E30A17" />
+      <path fill="#fff" d="m17.7 7.5.6 1.9h2l-1.6 1.2.6 1.9-1.6-1.2-1.6 1.2.6-1.9-1.6-1.2h2z" />
+    </>
+  ),
   ie: vertical("#169B62", "#fff", "#FF883E"),
   it: vertical("#009246", "#fff", "#CE2B37"),
   de: horizontal("#000", "#DD0000", "#FFCE00"),

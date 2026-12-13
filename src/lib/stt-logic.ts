@@ -45,6 +45,7 @@ const WHISPER_CODES: Record<TableLanguage, string | null> = {
   russian: "ru",
   spanish: "es",
   swedish: "sv",
+  turkish: "tr",
 };
 
 export function whisperLanguageCode(language: TableLanguage): string | null {
@@ -71,6 +72,7 @@ const DEVICE_SPEECH_TAGS: Record<TableLanguage, string> = {
   russian: "ru",
   spanish: "es",
   swedish: "sv",
+  turkish: "tr-TR",
 };
 
 export function deviceSpeechLanguage(language: TableLanguage | null): string | null {

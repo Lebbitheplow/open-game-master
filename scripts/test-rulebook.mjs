@@ -44,6 +44,20 @@ function anchorsOf(blocks, out = []) {
 }
 
 try {
+  await test("Turkish contents keep page ids, rule anchors and Turkish search", () => {
+    assert.equal(rulebookContents("tr").pageCount, rulebookContents("en").pageCount);
+    assert.equal(localeFromAcceptLanguage("tr-TR,en;q=0.8"), "tr");
+    const fireball = rulebookPage("fireball", "tr");
+    assert.equal(fireball.page.title, "Ateş Topu");
+    assert.match(fireball.page.md, /8d6 ateş hasarı/);
+    assert.equal(fireball.page.folio, rulebookPage("fireball").page.folio);
+    for (const { at, page } of QUICK_LINKS) {
+      if (at) assert.ok(anchorsOf(parseBook(rulebookPage(page, "tr").page.md)).includes(at), `${page}#${at}`);
+    }
+    assert.equal(rulebookSearch("ATEŞ TOPU", 1, "tr").hits[0]?.page, "fireball");
+    assert.equal(rulebookSearch("Fırsat saldırıları", 1, "tr").hits[0]?.at, "opportunity-attacks");
+    assert.match(rulebookPage("legal-information", "tr").page.md, /Wizards of the Coast LLC/);
+  });
   // ---- the book ----
   await test("the book holds every chapter of the SRD in order", () => {
     const { chapters, pageCount } = rulebookContents();

@@ -7,6 +7,7 @@
 // Pure: the routes and the composer both read it.
 import { MAX_ABSOLUTE_COMMAND_LENGTH } from "@/lib/dm/director-logic";
 import type { InputKind } from "@/lib/campaign-types";
+import { localeTag, type Locale } from "@/lib/messages-logic";
 
 // A move, a line spoken, or table talk (actions/route.ts).
 export const ACTION_MAX_CHARS = 2_000;
@@ -28,8 +29,8 @@ export function textLength(text: string): number {
   return text.trim().length;
 }
 
-export function formatCount(count: number): string {
-  return count.toLocaleString("en-US");
+export function formatCount(count: number, locale: Locale = "en"): string {
+  return count.toLocaleString(localeTag(locale));
 }
 
 // The refusal a route gives a text over its limit, with both numbers.

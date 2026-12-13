@@ -410,6 +410,7 @@ export const SERVER_FEATURES = {
   // with a 404, so the screens ask nothing there.
   embeddingLanguage: true,
   embeddingEnglishAvailability: true,
+  turkishTableLanguage: true,
   // Take back and rewrite the newest move: POST
   // /api/campaigns/[id]/messages/[messageId]/take-back, which an older host
   // answers with a 404, so the screens offer nothing there.

@@ -206,9 +206,9 @@ async function haggle(shop, who, face, skill) {
 
 // What one character is asked for the Rope (list 1 gp) at a shop, as the
 // shops route shows it to that character's player in the Market.
-const listing = await world.route("campaigns/[campaignId]/shops");
+const { shopView } = await import("../src/lib/db/shop-view.ts");
 async function ropeAsks(shop, who) {
-  return listing.shopView(shops.getShop(shop.id), false, who.hero.id).stock.find((line) => line.itemName === "Rope").askingCp;
+  return shopView(shops.getShop(shop.id), false, who.hero.id).stock.find((line) => line.itemName === "Rope").askingCp;
 }
 
 await test("a won haggle drops the haggler's prices a step; the shop's own price and everyone else's stay", async () => {
@@ -299,7 +299,7 @@ await test("at an end of the ladder a haggle says the price is already there, ne
   assert.equal(won.body.result.prices, "already at their lowest");
   assert.match(won.body.result.outcome, /talked the keeper down, but their prices here are already at their lowest: they stay where they were/);
   assert.doesNotMatch(won.body.result.outcome, /a step lower/);
-  assert.equal(listing.shopView(shops.getShop(cheap.id), false, ann.hero.id).yourPrices, "already at their lowest", "the Market's line says the same");
+  assert.equal(shopView(shops.getShop(cheap.id), false, ann.hero.id).yourPrices, "already at their lowest", "the Market's line says the same");
   const dear = openShop(2);
   const bad = await haggle(dear, ann, 2);
   assert.equal(bad.body.result.prices, "already at their highest");

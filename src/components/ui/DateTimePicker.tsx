@@ -5,6 +5,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { useT } from "@/lib/locale";
+import { localeTag } from "@/lib/messages-logic";
 import { cn } from "@/lib/cn";
 
 // The kit's date and time picker (docs/visual-overhaul-plan.md 8c.4), a
@@ -49,6 +50,7 @@ export function DateTimePicker({
   className?: string;
 }) {
   const t = useT();
+  const tag = localeTag(t.locale);
   const chosen = parse(value);
   const earliest = min ? parse(min) : null;
   const [shown, setShown] = useState(() => {
@@ -76,7 +78,7 @@ export function DateTimePicker({
     !!a && a.getFullYear() === year && a.getMonth() === month && a.getDate() === day;
 
   const reads = chosen
-    ? chosen.toLocaleString(undefined, dateOnly ? { dateStyle: "medium" } : { dateStyle: "medium", timeStyle: "short" })
+    ? chosen.toLocaleString(tag, dateOnly ? { dateStyle: "medium" } : { dateStyle: "medium", timeStyle: "short" })
     : (placeholder ?? t("Pick a date"));
 
   return (
@@ -101,7 +103,7 @@ export function DateTimePicker({
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
-            <span className="kit-date-month">{shown.toLocaleString(undefined, { month: "long", year: "numeric" })}</span>
+            <span className="kit-date-month">{shown.toLocaleString(tag, { month: "long", year: "numeric" })}</span>
             <button
               type="button"
               aria-label={t("Later month")}
@@ -116,7 +118,7 @@ export function DateTimePicker({
           </div>
           <div className="kit-date-week" aria-hidden="true">
             {WEEKDAYS.map((day) => (
-              <span key={day}>{day}</span>
+              <span key={day}>{t(day)}</span>
             ))}
           </div>
           <div key={`${shown.getFullYear()}-${shown.getMonth()}`} className="kit-date-grid" data-turn={turn ?? undefined}>

@@ -42,6 +42,12 @@ export function words(text: string): string[] {
   return straight(text).match(WORD) ?? [];
 }
 
+// Turkish has two different I pairs. Apply the locale only to prose being
+// read in Turkish, so saved identifiers and English rules names still match.
+export function tableLowerCase(text: string, language: string): string {
+  return language === "turkish" ? text.normalize("NFC").toLocaleLowerCase("tr") : text.toLowerCase();
+}
+
 // The text as written, cut at its words: the gaps at even indexes, the words
 // at odd ones, so a view can mark words without moving a character.
 export function splitWords(text: string): string[] {
@@ -392,6 +398,7 @@ const INFORMATION: Record<string, RegExp> = {
   german: /^(?:(?:(?:an|auf|bei|in|mit|von|vor|zu)\s+)?(?:was|wer|wen|wem|wessen|wie|wo|woher|wohin|warum|wann|welch[\p{L}]*|ist|sind|war|waren|hat|hast|haben)(?![\p{L}\p{M}\p{N}_]))/iu,
   french: /^(?:(?:qui|que|quoi|quand|comment|pourquoi|quel[\p{L}]*|où|est-ce|est|sont|a-t|as-tu)(?![\p{L}]))/iu,
   spanish: /^(?:¿\s*)?(?:(?:qu[ée]|qui[ée]n(?:es)?|cu[áa]l(?:es)?|cu[áa]ndo|d[óo]nde|c[óo]mo|por qu[ée]|hay|es|son|ha)(?![\p{L}]))/iu,
+  turkish: /(?:^|\s)(?:ne(?:yi|nin|ye|den|rede|reye|reden|re|ler)?|kim(?:i|in|e|den|ler)?|nasıl|niye|hangi|kaç|m[ıiuü](?:yd[ıiuü])?)(?![\p{L}])/u,
 };
 
 // Explicit requests for the whole party's opinion. A bare "can you" could
@@ -401,6 +408,7 @@ const PARTY_OPINION: Record<string, RegExp> = {
   german: /^(?:was (?:meint ihr|denkt ihr|ratet ihr|haltet ihr davon|ist eure meinung|würdet ihr tun|für möglichkeiten haben wir|sollen wir tun)|wie seht ihr das|welche möglichkeiten haben wir|habt ihr (?:eine idee|ideen))(?=$|[\s,?:])/iu,
   french: /^(?:qu['’]en pensez-vous|que pensez-vous|vous en pensez quoi|qu['’]est-ce que vous en pensez|que (?:devrions-nous|devons-nous|doit-on|devrait-on) faire|qu['’]est-ce qu['’]on fait|quelles sont nos options|(?:vous avez|avez-vous) (?:une idée|des idées))(?=$|[\s,?:])/iu,
   spanish: /^(?:¿\s*)?(?:qué (?:pensáis|opináis|piensan|opinan|hacemos|deberíamos hacer|opciones tenemos)|alguna idea|tenéis (?:alguna idea|ideas))(?=$|[\s,?:])/iu,
+  turkish: /^(?:sizce ne yapmalıyız|ne düşünüyorsunuz|seçeneklerimiz neler|fikri olan var mı)(?=$|[\s,?:])/u,
 };
 
 // Asked of one named companion, these first-person questions request
@@ -410,11 +418,26 @@ const NAMED_ADVICE: Record<string, RegExp> = {
   german: /^(?:soll ich|sollen wir|sollte ich|sollten wir|was (?:meinst|denkst|rätst|empfiehlst|hältst) du|wie siehst du das)(?=$|[\s,?:])/iu,
   french: /^(?:dois-je|devrais-je|devons-nous|devrions-nous|(?:qu['’]en|que) penses-tu|tu en penses quoi|qu['’]est-ce que tu en penses|que me (?:conseilles|recommandes|suggères)-tu)(?=$|[\s,?:])/iu,
   spanish: /^(?:¿\s*)?(?:debo|debería|deberíamos|debemos|qué (?:piensas|opinas|me recomiendas|sugieres|harías))(?=$|[\s,?:])/iu,
+  turkish: /^(?:sence ne yapmalıy(?:ım|ız)|ne düşünüyorsun|ne önerirsin|ne tavsiye edersin)(?=$|[\s,?:])/u,
 };
+
+const TURKISH_ACTION_REQUEST = /(?:^|\s)lütfen(?=$|[,.?!\s])|(?:^|\s)zar at\p{L}*|\p{L}+(?:ebilir|abilir) misin(?=$|[,.?!\s])/u;
+const TURKISH_HYPOTHETICAL = /(?:^|\s)eğer(?=$|\s)|\p{L}+(?:saydı|seydi)(?=$|[,.?!\s])/u;
 
 export function directQuestionTextRules(language: string) {
   const pattern = Object.hasOwn(INFORMATION, language) ? INFORMATION[language] : undefined;
   if (!pattern) return null;
+  if (language === "turkish") {
+    return {
+      isPartyOpinion: (question: string) => PARTY_OPINION.turkish.test(tableLowerCase(question, language)),
+      isNamedAdvice: (question: string) => NAMED_ADVICE.turkish.test(tableLowerCase(question, language)),
+      requestsAction: (question: string) => TURKISH_ACTION_REQUEST.test(tableLowerCase(question, language)),
+      isInformationQuestion: (question: string) => {
+        const text = tableLowerCase(question, language);
+        return pattern.test(text) && !TURKISH_HYPOTHETICAL.test(text);
+      },
+    };
+  }
   return {
     isPartyOpinion: (question: string) => Object.hasOwn(PARTY_OPINION, language) && PARTY_OPINION[language].test(question),
     isNamedAdvice: (question: string) => Object.hasOwn(NAMED_ADVICE, language) && NAMED_ADVICE[language].test(question),
@@ -596,12 +619,13 @@ const TABLE_NARRATION_SIGNALS: Record<string, Set<string>> = {
   german: new Set("der die das den dem des ein eine einer einen und oder ihr euch dein dich sie sich ist sind mit über nicht sagt fragt während haben hat zurück".split(" ")),
   french: new Set("le la les un une des du et ou vous tu il elle ils elles est sont avec dans sur pour pas dit demande pendant ont mais".split(" ")),
   spanish: new Set("el la los las un una unos unas y o vosotros tú él ella ellos ellas es son con en sobre para no dice pregunta mientras han pero".split(" ")),
+  turkish: new Set("ve bir bu şu o ile için ama gibi diye var yok sonra önce şimdi doğru değil siz sen olduğunu dedi diye sordu boyunca".split(" ")),
 };
 
 export function mostlyEnglishNarration(text: string, language: string): boolean {
   const own = Object.hasOwn(TABLE_NARRATION_SIGNALS, language) ? TABLE_NARRATION_SIGNALS[language] : null;
   if (!own) return false;
-  const tokens = words(text).map((token) => textKey(token));
+  const tokens = words(text).map((token) => language === "turkish" ? tableLowerCase(token, language) : textKey(token));
   if (tokens.length < 24) return false;
   const en = tokens.filter((token) => EN_NARRATION_SIGNALS.has(token)).length;
   const table = tokens.filter((token) => own.has(token)).length;

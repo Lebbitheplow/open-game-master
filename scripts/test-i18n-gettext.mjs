@@ -15,15 +15,16 @@ assert.equal(catalogInstalled("fr"), false);
 assert.equal(catalogInstalled("es"), false);
 assert.equal(catalogInstalled("de"), false);
 assert.equal(catalogInstalled("zh"), false);
+assert.equal(catalogInstalled("tr"), false);
 assert.equal(translate("fr", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("es", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("de", "Loading…"), "Loading…", "no catalog yet: the English source");
 assert.equal(translate("zh", "Loading…"), "Loading…", "no catalog yet: the English source");
 for (const file of ["../src/lib/i18n/translate.ts", "../src/lib/messages-logic.ts", "../src/lib/locale.tsx"]) {
   const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
-  assert.doesNotMatch(source, /^import[^;]*(?:fr|es|de|zh)\.json/m, `${file} imports a catalog into every page`);
+  assert.doesNotMatch(source, /^import[^;]*(?:fr|es|de|zh|tr)\.json/m, `${file} imports a catalog into every page`);
 }
-for (const locale of ["fr", "es", "de", "zh"]) {
+for (const locale of ["fr", "es", "de", "zh", "tr"]) {
   assert.ok(fs.readFileSync(new URL("../src/lib/i18n/catalog-loader.ts", import.meta.url), "utf8").includes(`import("./${locale}.json")`), `the browser fetches the ${locale} catalog on demand`);
   for (const file of ["../src/lib/request-locale.ts", "../src/app/layout.tsx", "../src/instrumentation.ts"]) {
     assert.ok(fs.readFileSync(new URL(file, import.meta.url), "utf8").includes(`i18n/${locale}-catalog`), `${file} installs the ${locale} catalog on the server`);
@@ -40,17 +41,21 @@ assert.equal(catalogInstalled("de"), true);
 assert.equal(catalogInstalled("zh"), false);
 await import("../src/lib/i18n/zh-catalog.ts");
 assert.equal(catalogInstalled("zh"), true);
+await import("../src/lib/i18n/tr-catalog.ts");
+assert.equal(catalogInstalled("tr"), true);
 const { localeFromAcceptLanguage, localeOfServerLanguage, localeOfTableLanguage, resolveLocale, resolveRequestLocale } = await import("../src/lib/i18n/locale.ts");
 const { localeTag } = await import("../src/lib/messages-logic.ts");
+const { formatCount } = await import("../src/lib/text-limits.ts");
 const frCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/fr.json", import.meta.url), "utf8"));
 const esCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/es.json", import.meta.url), "utf8"));
 const deCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/de.json", import.meta.url), "utf8"));
 const zhCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/zh.json", import.meta.url), "utf8"));
+const trCatalog = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/tr.json", import.meta.url), "utf8"));
 
 // JSON.parse keeps the last of two equal keys without a word, so a key that
 // two branches each add merges cleanly and one translation silently wins.
 // Walk the text itself: within each object every key is said once.
-for (const file of ["fr.json", "es.json", "de.json", "zh.json"]) {
+for (const file of ["fr.json", "es.json", "de.json", "zh.json", "tr.json"]) {
   const text = fs.readFileSync(new URL(`../src/lib/i18n/${file}`, import.meta.url), "utf8");
   const seen = [new Set()];
   const repeated = [];
@@ -124,6 +129,16 @@ assert.equal(translate("zh", "Loading…"), "正在加载…");
 assert.equal(translate("zh", "Cancel"), "取消");
 assert.equal(translate("zh", "Some brand new untranslated UI string"), "Some brand new untranslated UI string");
 assert.equal(translate("zh", "Level {level}", { level: 5 }), "5 级");
+assert.equal(translate("tr", "Level {level}", { level: 5 }), "5. seviye");
+assert.equal(translate("tr", "Cover"), "Kapak");
+assert.equal(translate("tr", "Cover", { context: "rulebook.quick" }), "Siper");
+assert.equal(localeTag("tr"), "tr-TR");
+assert.equal(formatCount(2345, "tr"), "2.345");
+assert.equal(localeOfTableLanguage("turkish"), "tr");
+assert.equal(localeOfServerLanguage("turkish"), "tr");
+assert.equal(localeFromAcceptLanguage("tr-TR,tr;q=0.9,en;q=0.8"), "tr");
+assert.equal(resolveLocale({ cookieHeader: "odm_locale=tr", serverLocale: "de", acceptLanguage: "en-US" }), "tr");
+assert.equal(translatePlural("tr", "{count} item", "{count} items", { count: 2 }), "2 eşya");
 
 // These builder labels preserve the original English and translate as a unit.
 for (const [source, german] of [["Don't show this again", "Nicht mehr anzeigen"], ["Slots", "Zauberplätze"]]) {
@@ -222,7 +237,7 @@ const varsOf = (s) =>
     .map((m) => m[1])
     .filter((v) => v !== "article")
     .sort();
-for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog]]) {
+for (const [name, catalog] of [["fr.json", frCatalog], ["es.json", esCatalog], ["de.json", deCatalog], ["zh.json", zhCatalog], ["tr.json", trCatalog]]) {
   for (const [en, said] of Object.entries(catalog.messages)) {
     assert.deepEqual(varsOf(said), varsOf(en), `${name}: placeholder mismatch in messages for: ${en}`);
   }

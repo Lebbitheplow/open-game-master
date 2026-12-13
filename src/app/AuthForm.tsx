@@ -9,7 +9,7 @@ import { ChangePasswordForm } from "@/app/ChangePasswordForm";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { currentPathname, currentQuery, navigateTo, replaceAddress } from "@/lib/navigation";
-import { useT } from "@/lib/locale";
+import { odmLocaleHeaders, useT } from "@/lib/locale";
 
 type AuthMode = "login" | "register";
 
@@ -208,7 +208,7 @@ export default function AuthForm({
       }
       let response = await fetch(`/api/auth/${effectiveMode}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...odmLocaleHeaders() },
         body: JSON.stringify(payload),
       });
       // The same name joining the same world again from this browser: the
@@ -216,7 +216,7 @@ export default function AuthForm({
       if (seatJoin && response.status === 409 && kept) {
         response = await fetch("/api/auth/login", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...odmLocaleHeaders() },
           body: JSON.stringify({ username: name, password: kept }),
         });
       }
