@@ -3,6 +3,10 @@ import { getClock } from "@/lib/db/clock";
 import type { OriginKind } from "@/lib/db/content-origins";
 import { dedupeName, type ImportKind } from "@/lib/workshop/import";
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { NEVER_COPIED, insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
+import { realmFor, realmsFor } from "@/lib/db/content-copy-realms";
+
+export { insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
 
 // Copying prep rows from one campaign into another, column for column.
 //
@@ -24,14 +28,6 @@ import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic
 
 type Row = Record<string, unknown>;
 
-// Columns that never travel, because they are worked out again at the
-// target rather than copied: a lore entry's vector is recomputed by
-// embedPendingLore, and who it was written for names the source table's
-// people.
-const NEVER_COPIED: Record<string, readonly string[]> = {
-  lore_entries: ["embedding", "audience_json"],
-};
-
 // The columns a copy sets itself, per table, for the reasons in the copy
 // functions below. Exported so the round-trip test can tell a column that
 // was deliberately reset from one that was dropped.
@@ -39,57 +35,28 @@ export const COPY_OVERRIDES: Record<string, readonly string[]> = {
   prepared_maps: ["id", "campaign_id", "name", "created_at", "updated_at"],
   encounter_templates: ["id", "campaign_id", "name", "map_json", "cued", "setup_json", "created_at", "updated_at"],
   locations: [
-    "id", "campaign_id", "name", "visited", "is_current", "prepared_map_id", "created_at", "updated_at",
+    "id", "campaign_id", "name", "visited", "is_current", "prepared_map_id", "realm_id", "created_at", "updated_at",
   ],
   npcs: [
     "id", "campaign_id", "name", "last_shift_turn", "bonds_json", "arc_cast_id", "faction_id",
     "companion_sheet_id", "conscience_json", "companion_snapshot_json", "departure_json", "conduct_json", "agenda_json",
     "met_at", "heard_at", "state_json", "created_at", "updated_at",
   ],
-  factions: ["id", "campaign_id", "created_at", "updated_at"],
-  lore_entries: ["id", "campaign_id", "title", "created_at", "updated_at", ...NEVER_COPIED.lore_entries],
+  factions: ["id", "campaign_id", "realm_ids_json", "created_at", "updated_at"],
+  lore_entries: ["id", "campaign_id", "title", "realm_id", "created_at", "updated_at", ...NEVER_COPIED.lore_entries],
   roll_tables: ["id", "campaign_id", "name", "drawn_json", "created_at", "updated_at"],
   overworld_maps: ["campaign_id", "anchors_json", "party_xy_json", "created_at", "updated_at"],
+  // The lands (src/lib/db/content-copy-realms.ts): a realm keeps its id
+  // where it is free, takes a free name, its parent as copied, its anchors
+  // as the places are called here and no party marker; a crossing joins
+  // the realms its ends became.
+  realms: ["campaign_id", "id", "name", "parent_id", "anchors_json", "party_xy_json", "created_at", "updated_at"],
+  crossings: ["id", "campaign_id", "from_realm", "to_realm", "created_at", "updated_at"],
   shops: [
     "id", "campaign_id", "name", "location_id", "location_name", "keeper_npc_id", "stock_json",
     "restocked_at", "haggled_json", "created_at", "updated_at",
   ],
 };
-
-const columnCache = new Map<string, string[]>();
-
-function columnsOf(table: string): string[] {
-  const cached = columnCache.get(table);
-  if (cached) {
-    return cached;
-  }
-  const columns = (
-    getDatabase().prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>
-  ).map((column) => column.name);
-  // A table that has not got every column yet (a schema mid-migration) is
-  // not cached, so the next copy sees the finished table.
-  if (columns.length) {
-    columnCache.set(table, columns);
-  }
-  return columns;
-}
-
-// One INSERT with every column of `row`, `values` winning where given.
-export function insertCopy(table: string, row: Row, values: Row) {
-  const skip = new Set(NEVER_COPIED[table] ?? []);
-  const columns = columnsOf(table).filter((column) => !skip.has(column));
-  getDatabase()
-    .prepare(
-      `INSERT INTO ${table} (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`,
-    )
-    .run(...columns.map((column) => (column in values ? values[column] : row[column] ?? null)));
-}
-
-export function sourceRows(table: string, sourceId: string, order = "created_at"): Row[] {
-  return getDatabase()
-    .prepare(`SELECT * FROM ${table} WHERE campaign_id = ? ORDER BY ${order}`)
-    .all(sourceId) as Row[];
-}
 
 // What every copy function needs from the import that is running it.
 export type CopyContext = {
@@ -99,8 +66,9 @@ export type CopyContext = {
   // The name a row lands under, after the planner numbered collisions.
   nameFor: (kind: ImportKind, id: string, fallback: string) => string;
   // A fresh id for a row about to be copied, recorded in the import's id map
-  // and as the copy's origin.
-  track: (kind: OriginKind, sourceRowId: string) => string;
+  // and as the copy's origin. `id` is the copy's id when it keeps one of its
+  // own (a realm keeps the id its rows name, issue 1352).
+  track: (kind: OriginKind, sourceRowId: string, id?: string) => string;
   // The copy in this campaign of a source row: travelling in this import,
   // or brought by an earlier one. Null when it is in neither.
   resolve: (kind: OriginKind, sourceRowId: string) => string | null;
@@ -113,6 +81,10 @@ export type CopyContext = {
   // and the planner said so.
   bring?: (kind: OriginKind, sourceRowId: string) => string | null;
   counts: { copied: number; kept: number; unbound: number };
+  // The realm the source's home became here (src/lib/db/content-copy-realms.ts
+  // homeLandFor): "" for this campaign's own home, which it is unless a
+  // region map was already here when this source's arrived.
+  home?: string;
 };
 
 // Rewrites an id-valued reference through the copy. A reference whose
@@ -160,6 +132,8 @@ function copyLocationRow(context: CopyContext, row: Row, name: string): string {
     is_current: 0,
     // The map this place stands on, so arriving offers a one-tap deploy.
     prepared_map_id: remap(context, "maps", row.prepared_map_id),
+    // The land it lies in, as that land is here (issue 1352).
+    realm_id: realmFor(context, row.realm_id),
     created_at: context.now,
     updated_at: context.now,
   });
@@ -174,6 +148,9 @@ function copyLoreRow(context: CopyContext, row: Row, name: string): string {
     id,
     campaign_id: context.campaignId,
     title: name,
+    // World-wide stays world-wide; an entry of one land belongs to that
+    // land as it is here (issue 1352).
+    realm_id: row.realm_id ? realmFor(context, row.realm_id) : "",
     created_at: context.now,
     updated_at: context.now,
   });
@@ -248,6 +225,7 @@ function factionFor(context: CopyContext, factionId: unknown): string {
     id,
     campaign_id: context.campaignId,
     name: context.nameFor("factions", factionId, String(row.name ?? "")),
+    realm_ids_json: realmsFor(context, row.realm_ids_json),
     created_at: context.now,
     updated_at: context.now,
   });
@@ -379,38 +357,4 @@ export function copyOneRow(context: CopyContext, kind: RowKind, rowId: string, t
   const id = copy(context, row, dedupeName(String(row[label] ?? ""), taken));
   context.counts.copied += 1;
   return id;
-}
-
-// The region map replaces the target's, which the planner warned about.
-// Anchors are {locationId: {x, y}}; an anchor whose place did not travel is
-// dropped, and src/lib/db/overworld.ts re-places it lazily.
-export function copyOverworld(context: CopyContext, keepAnchors: boolean): boolean {
-  const [map] = sourceRows("overworld_maps", context.sourceId, "campaign_id");
-  if (!map) {
-    return false;
-  }
-  const anchors: Record<string, unknown> = {};
-  if (keepAnchors) {
-    for (const [oldId, xy] of Object.entries(
-      parseJson<Record<string, unknown>>(String(map.anchors_json ?? "{}"), {}),
-    )) {
-      const newId = context.resolve("locations", oldId);
-      if (newId) {
-        anchors[newId] = xy;
-      }
-    }
-  }
-  const db = getDatabase();
-  db.prepare(`DELETE FROM overworld_maps WHERE campaign_id = ?`).run(context.campaignId);
-  insertCopy("overworld_maps", map, {
-    campaign_id: context.campaignId,
-    anchors_json: JSON.stringify(anchors),
-    // The party marker is where the DM stood them at the source, which says
-    // nothing about a campaign that has not started.
-    party_xy_json: "",
-    created_at: context.now,
-    updated_at: context.now,
-  });
-  context.counts.copied += 1;
-  return true;
 }

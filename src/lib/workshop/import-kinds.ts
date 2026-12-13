@@ -44,9 +44,10 @@ export const IMPORT_KIND_LABELS: Record<ImportKind, string> = {
   houseRules: "House rules and variant rules",
 };
 
-// Kinds that are one-per-campaign rather than a list. Importing one of these
-// does not add, it replaces, and that is worth saying before the button is
-// pressed rather than after.
+// Kinds that come as one piece rather than a list, so the picker shows no
+// count. House rules replace what is there unless the DM adds them; a region
+// map no longer replaces one (issue 1352): it arrives beside the map already
+// here as a realm of its own, and the planner says which.
 export const SINGULAR_KINDS: ReadonlySet<ImportKind> = new Set([
   "overworld",
   "houseRules",

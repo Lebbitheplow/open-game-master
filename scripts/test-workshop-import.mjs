@@ -197,14 +197,34 @@ test("each kind has its own namespace, so a lore title never bumps a place", () 
 
 // ---- the singular kinds ----
 
-test("importing a region map onto a campaign that has one warns that it replaces", () => {
+test("a region map onto a campaign that has one lands beside it as a new realm, and says so (issue 1352)", () => {
   const plan = scenario({
     selection: ["overworld"],
     source: { overworld: named("Region map") },
     existing: { overworld: ["Region map"] },
   });
   assert.equal(plan.counts.overworld, 1);
-  assert.match(plan.warnings[0].message, /replaces it/i);
+  assert.deepEqual(plan.warnings, [], "nothing is lost, so nothing is warned");
+  assert.match(plan.notes[0].message, /already has a region map, and it stays/i);
+  assert.match(plan.notes[0].message, /new realm/i);
+  assert.ok(!plan.notes.some((note) => /replaces/i.test(note.message)), "no map is replaced");
+  const named_ = planImport({
+    selection: ["overworld"],
+    source: { ...emptySource(), overworld: named("Region map") },
+    existing: { ...emptyExisting(), overworld: ["Region map"] },
+    regionLand: { again: false, name: "The Ember Isles" },
+    sourceRealms: 2,
+  });
+  assert.match(named_.notes[0].message, /new realm, The Ember Isles/);
+  assert.match(named_.notes[1].message, /2 more lands come with it/);
+  const again = planImport({
+    selection: ["overworld"],
+    source: { ...emptySource(), overworld: named("Region map") },
+    existing: { ...emptyExisting(), overworld: ["Region map"] },
+    regionLand: { again: true, name: "The Ember Isles" },
+  });
+  assert.match(again.notes[0].message, /came in from here before/i);
+  assert.match(again.notes[0].message, /redraws The Ember Isles/);
 });
 
 test("importing a region map onto a campaign without one is silent", () => {
