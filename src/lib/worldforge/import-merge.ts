@@ -214,10 +214,12 @@ export function remapEntryIds(entry: Entry, plan: IdPlan): Entry {
 
 // ---- rows ----
 
-// A map's Region role and frame and a pin's Region binding are this
-// campaign's own (src/lib/db/atlas-region.ts): a new row brings them, and a
-// later import neither compares nor overwrites them.
-const LOCAL_ONLY = new Set(["id", "role", "frame", "regionLink"]);
+// A map's Region role, realm and frame, a pin's Region binding and the
+// realm whose Region it opens are this campaign's own
+// (src/lib/db/atlas-region.ts; realm ids mean nothing in another campaign):
+// a new row brings them, and a later import neither compares nor
+// overwrites them.
+const LOCAL_ONLY = new Set(["id", "role", "regionRealm", "frame", "regionLink", "opensRealm"]);
 const withoutId = (row: Row): Record<string, unknown> => Object.fromEntries(Object.entries(row).filter(([key]) => !LOCAL_ONLY.has(key)));
 
 export type RowMerge = { added: number; updated: number; conflicts: string[]; pending: Array<{ origin: string; key: string; source: string }> };

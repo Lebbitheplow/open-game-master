@@ -1,21 +1,24 @@
 "use client";
 
-import { ChevronLeft, Eye, EyeOff, Map as MapIcon, MapPin, X } from "lucide-react";
+import { ChevronLeft, Eye, EyeOff, Globe2, Map as MapIcon, MapPin, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { polygonCentroid } from "@/lib/worldforge/tree";
 import type { ShowPlan } from "@/lib/db/party-atlas";
-import type { PartyAtlas, PartyMap } from "@/lib/worldforge/party-atlas";
+import { OPEN_REALM_MAP_EVENT, type OpenRealmMapDetail, type PartyAtlas, type PartyMap, type PartyPin } from "@/lib/worldforge/party-atlas";
 import type { AtlasMap } from "@/lib/worldforge/model";
 import type { AtlasRegion } from "./AtlasRegion";
 import type { WorldApi } from "./useWorld";
+import { useT } from "@/lib/locale";
 
 // The party's Atlas (src/lib/worldforge/party-atlas.ts holds the policy):
 // on the DM's side, showing a map to the party after seeing exactly what the
 // players will see, and hiding it again; on everyone's Map tab, the maps
-// shown, read-only.
+// shown, read-only. A pin that opens a realm's Region map (issue 1352)
+// shows it on the same Map tab: it sends OPEN_REALM_MAP_EVENT, which the
+// Region map above listens for.
 
 // ---- the DM's side ----
 
@@ -156,12 +159,35 @@ export function PartyAtlasPanel({ campaignId, refreshKey = 0 }: { campaignId: st
           <ChevronLeft className="size-3.5" /> Back to {parent.name}
         </KitButton>
       ) : null}
-      <PartySurface map={current} onOpen={setMapId} />
+      <PartySurface map={current} onOpen={setMapId} onOpenRealm={(realmId) => openRealmMap(campaignId, realmId)} />
+      <RealmDoors pins={current.pins} onOpenRealm={(realmId) => openRealmMap(campaignId, realmId)} />
     </section>
   );
 }
 
-function PartySurface({ map, onOpen }: { map: PartyMap; onOpen: (id: string) => void }) {
+// Asks the Map tab's Region map to show a realm's map.
+function openRealmMap(campaignId: string, realmId: string) {
+  window.dispatchEvent(new CustomEvent<OpenRealmMapDetail>(OPEN_REALM_MAP_EVENT, { detail: { campaignId, realmId } }));
+}
+
+// The realm Region maps this map's pins open, as buttons: the way in by
+// keyboard and for a pin that opens an Atlas map as well.
+function RealmDoors({ pins, onOpenRealm }: { pins: PartyPin[]; onOpenRealm: (realmId: string) => void }) {
+  const t = useT();
+  const doors = pins.filter((pin): pin is PartyPin & { opensRealm: NonNullable<PartyPin["opensRealm"]> } => Boolean(pin.opensRealm));
+  if (!doors.length) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5" data-testid="party-atlas-realms">
+      {doors.map((pin) => (
+        <KitButton key={pin.id} tone="small" onClick={() => onOpenRealm(pin.opensRealm.id)}>
+          <Globe2 className="size-3.5" /> {t("Open the Region map of {realm}", { realm: pin.opensRealm.name || (pin.opensRealm.id ? t("An unnamed realm") : t("The home realm")) })}
+        </KitButton>
+      ))}
+    </div>
+  );
+}
+
+function PartySurface({ map, onOpen, onOpenRealm }: { map: PartyMap; onOpen: (id: string) => void; onOpenRealm: (realmId: string) => void }) {
   return (
     <div className="relative w-full overflow-hidden rounded-lg border border-stone-800" style={{ aspectRatio: String(map.frame.surface) }} data-testid="party-atlas-surface">
       {map.image ? (
@@ -193,6 +219,12 @@ function PartySurface({ map, onOpen }: { map: PartyMap; onOpen: (id: string) => 
         const style = { left: `${pin.x * 100}%`, top: `${pin.y * 100}%` };
         return pin.opens ? (
           <button key={pin.id} type="button" className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} onClick={() => onOpen(pin.opens!)} aria-label={`${pin.label || "A pin"}: open its map`}>
+            {marker}
+          </button>
+        ) : pin.opensRealm ? (
+          // Reached by keyboard through RealmDoors below the picture, which
+          // names the realm; this is the same door for a pointer.
+          <button key={pin.id} type="button" tabIndex={-1} className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} onClick={() => onOpenRealm(pin.opensRealm!.id)} aria-hidden="true">
             {marker}
           </button>
         ) : (
