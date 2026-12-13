@@ -10783,6 +10783,7 @@
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Laca negra y níquel, la luz a través de las persianas y una sola rosa roja.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Madera oscura cubierta de ojos inyectados en sangre, rostros que gritan tras una tela negra clavada y papel pintado de rosas desvaídas.",
     "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Paño negro, velas de sebo y una soga de brazos muertos que aferran calaveras que gritan, con un fuego verde enfermizo en los ojos.",
+    "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.": "Tuberías del refugio que se agrietan bajo la pintura desconchada, con el resplandor verde del reactor en cada grieta.",
     "Rolls {expression}": "Tira {expression}",
     "{duration} passes:": "{duration} pasa:",
     "{duration} passes.": "{duration} pasa.",
@@ -12196,6 +12197,9 @@
     },
     "Ossuary": {
       "appearance.theme.ossuary": "Osario"
+    },
+    "Meltdown": {
+      "appearance.theme.meltdown": "Fusión del núcleo"
     },
     "Light": {
       "appearance.brightness.light": "Claro"

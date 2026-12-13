@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone", "radiation"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -295,6 +295,27 @@ export const APPEARANCE_THEMES = [
     artDay: {
       texture: "/assets/themes/ossuary/undyed-linen-v1.webp",
       backdrop: "/assets/themes/ossuary/ossuary-by-daylight-v1.webp",
+    },
+  },
+  {
+    id: "meltdown", name: "Meltdown", description: "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.", icon: "radiation", suits: ["post_apocalyptic"],
+    // Each rail is one fat shelter pipe, its grey-blue enamel peeling to
+    // rust, split in long cracks that glow green and drip. Each corner is the
+    // pipe's own elbow, painted in the frame, so the theme has no corner
+    // piece. The slice falls through the middle of the clamp beside each
+    // elbow, at 17.5% of the side, so two half clamps meet as one where the
+    // rail repeats.
+    frameSlice: 17.5,
+    art: {
+      texture: "/assets/themes/meltdown/dark-concrete-v1.webp",
+      frame: "/assets/themes/meltdown/leaking-pipe-frame-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
+    },
+    // The same corridor with the strip lights on: pale enamel walls, and the
+    // leak faint in the white light. The pipe does not change.
+    artDay: {
+      texture: "/assets/themes/meltdown/shelter-enamel-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-lit-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
