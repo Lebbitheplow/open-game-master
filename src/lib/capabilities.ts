@@ -483,6 +483,11 @@ export const SERVER_FEATURES = {
   // a scroll's spell (issue 1317): purchase's tags and spell, which an older
   // host's purchase drops unread, so the fields are not drawn there.
   purchaseGoods: true,
+  // The chasm, the unseen platform and wall and the two mirrors (docs/
+  // mirror-canyon-audit-2026-12-13.md): brushes an older host refuses as no
+  // brush at all, and a map's drop depth it drops unread, so neither is
+  // drawn there.
+  chasmTerrain: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

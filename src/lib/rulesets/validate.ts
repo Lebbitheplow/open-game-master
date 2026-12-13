@@ -12,7 +12,7 @@ import type { ItemSpell } from "@/lib/srd/item-spells";
 import { conditionEffectsFor } from "@/lib/srd/condition-effects";
 import { CONDITIONS } from "@/lib/bestiary/kit";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
-import { TERRAIN, blocksMove, inBounds, tileIndex, type MapLight } from "@/lib/battlemap/types";
+import { TERRAIN, inBounds, sealsPassage, tileIndex, type MapLight } from "@/lib/battlemap/types";
 
 // "Is this legal at this table?"
 //
@@ -425,7 +425,9 @@ function mapFindings(map: MapDraft): Finding[] {
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const index = tileIndex(width, x, y);
-      if (blocksMove(terrain[index]) || seen.has(index)) {
+      // A chasm is crossed (a jump, a flight, its platforms), so a canyon
+      // between two rims is one field, not two.
+      if (sealsPassage(terrain[index]) || seen.has(index)) {
         continue;
       }
       open += 1;
@@ -442,7 +444,7 @@ function mapFindings(map: MapDraft): Finding[] {
             continue;
           }
           const next = tileIndex(width, nx, ny);
-          if (seen.has(next) || blocksMove(terrain[next])) {
+          if (seen.has(next) || sealsPassage(terrain[next])) {
             continue;
           }
           seen.add(next);

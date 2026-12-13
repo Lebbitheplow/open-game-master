@@ -8,6 +8,7 @@
 // thrown or brought down with the mount (mount-tools.ts), and the eagle's
 // fall at the turn's end (eagleBurstFalls, turn-end.ts).
 
+import { settleDrops } from "@/lib/dm/drops";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, setTokenMovement } from "@/lib/db/battle-maps";
@@ -52,6 +53,10 @@ export function eagleBurstFalls(campaign: Campaign, combatantIds: string[]): str
       if (updated) publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
     }
     lines.push(`${sheet.name} ends their turn in the air on the eagle's burst of flight alone: they fall and land prone.`);
+  }
+  // Over the drop there is nothing to land on (drops.ts).
+  if (lines.length) {
+    lines.push(...settleDrops(campaign));
   }
   return lines;
 }

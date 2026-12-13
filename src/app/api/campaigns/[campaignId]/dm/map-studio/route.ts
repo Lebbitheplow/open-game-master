@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_DROP_FEET, MIN_DROP_FEET } from "@/lib/battlemap/drop-logic";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { MAP_SIZE, MAP_THEMES } from "@/lib/battlemap/generate";
@@ -9,6 +10,7 @@ import {
   openScene,
   previewStudioMap,
   setStudioBackdrop,
+  setStudioDropFeet,
   studioState,
 } from "@/lib/dm/map-studio";
 
@@ -30,7 +32,9 @@ const settingsSchema = z.object({
 });
 
 const bodySchema = settingsSchema.extend({
-  do: z.enum(["preview", "apply", "open-scene", "close-scene", "backdrop"]),
+  do: z.enum(["preview", "apply", "open-scene", "close-scene", "backdrop", "drop"]),
+  // How deep the board's chasm is, for "drop" (src/lib/battlemap/drop-logic.ts).
+  dropFeet: z.number().int().min(MIN_DROP_FEET).max(MAX_DROP_FEET).nullable().optional(),
   // The picture under the grid. "" takes it away; anything else has to be a
   // file this app wrote through /api/upload, which is the one place that
   // turns uploaded bytes into a file on disk.
@@ -73,7 +77,7 @@ export async function POST(
   if (!parsed.success) {
     return Response.json({ error: "Invalid map settings." }, { status: 400 });
   }
-  const { do: action, backdropPath, backdropTransform, ...raw } = parsed.data;
+  const { do: action, backdropPath, backdropTransform, dropFeet, ...raw } = parsed.data;
   // zod has already narrowed these to the generator's own unions; the cast
   // is only because z.enum over a readonly array widens back to string.
   const settings = raw as Parameters<typeof previewStudioMap>[1] & { summary?: string };
@@ -90,6 +94,12 @@ export async function POST(
       backdropPath ?? "",
       backdropTransform ?? null,
     );
+    return "error" in outcome
+      ? Response.json({ error: outcome.error }, { status: 409 })
+      : Response.json({ ok: true, ...studioState(context.campaign) });
+  }
+  if (action === "drop") {
+    const outcome = setStudioDropFeet(context.campaign, dropFeet ?? null);
     return "error" in outcome
       ? Response.json({ error: outcome.error }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });

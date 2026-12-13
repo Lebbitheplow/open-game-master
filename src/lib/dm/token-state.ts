@@ -3,6 +3,7 @@
 // into a space one size too small. Split from map-tools.ts, which re-exports
 // landTheFlightless for its callers.
 
+import { settleDrops } from "@/lib/dm/drops";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getActiveBoard, getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, listTokens, setTokenMovement } from "@/lib/db/battle-maps";
@@ -80,6 +81,8 @@ export function landTheFlightless(campaign: Campaign, encounterId: string): stri
   if (lines.length) {
     // The contentless ping map-tools.ts publishBattleMapUpdate sends.
     publishEphemeral(campaign.id, "battle_map_updated", {});
+    // A flyer that comes down over the drop keeps falling (drops.ts).
+    lines.push(...settleDrops(campaign));
   }
   return lines;
 }

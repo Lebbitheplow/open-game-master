@@ -1927,6 +1927,14 @@ function ensureSchema(db: SqliteDatabase) {
   // and on both tables for the same reason.
   addColumns("prepared_maps", [["addon_view_json", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("battle_maps", [["addon_view_json", `TEXT NOT NULL DEFAULT ''`]]);
+  // How deep a map's chasm is, in feet: what a creature that falls into it
+  // takes (src/lib/dm/drops.ts). NULL is the default depth. On both tables,
+  // as a prepared map's drop is the deployed board's.
+  addColumns("prepared_maps", [["drop_feet", `INTEGER`]]);
+  addColumns("battle_maps", [["drop_feet", `INTEGER`]]);
+  // The unseen platforms and walls the party has found on a live board
+  // (src/lib/battlemap/unseen.ts): square indexes, shared by the party.
+  addColumns("battle_maps", [["found_json", `TEXT NOT NULL DEFAULT '[]'`]]);
 
   const placesHadParents = (db.prepare(`PRAGMA table_info(locations)`).all() as Array<{ name: string }>).some(
     (column) => column.name === "parent_name",

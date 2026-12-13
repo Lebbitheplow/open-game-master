@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { encodeImageForUpload } from "@/lib/image-encode";
 import {
   BRUSHES,
+  CHASM_BRUSHES,
   brushEffect,
   brushLabel,
   MAX_BRUSH_RADIUS,
@@ -29,6 +30,11 @@ import {
 import { TERRAIN, TILE_FEET } from "@/lib/battlemap/types";
 import { FLAT_TONES, FinePrint, RangeRow, Swatch, brushChar, mapButton, mapDanger } from "@/app/campaigns/[campaignId]/mapUi";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { BRUSH_KEYS } from "@/app/campaigns/[campaignId]/mapToolState";
+
+// The key that picks each brush (mapToolState.ts BRUSH_KEYS), for its hint.
+const KEY_OF = new Map(Object.entries(BRUSH_KEYS).map(([key, brush]) => [brush, key]));
 
 // The three paint dials a map editor needs, shared by the studio (which edits
 // the board on the table) and the library (which edits maps in a drawer).
@@ -56,18 +62,21 @@ export function BrushPalette({
   swatches?: Record<string, string>;
 }) {
   const t = useT();
+  const chasms = hostOffers(useCapabilities(), "chasmTerrain");
+  const brushes = chasms ? BRUSHES : BRUSHES.filter((option) => !CHASM_BRUSHES.includes(option));
   return (
     <div className="space-y-2">
       <ul data-pill-group="" className="space-y-1">
-        {BRUSHES.map((option, index) => {
+        {brushes.map((option) => {
           const active = brush === option;
+          const key = KEY_OF.get(option) ?? "";
           return (
             <li key={option}>
               <button
                 type="button"
                 aria-pressed={active}
                 data-on={active ? "" : undefined}
-                title={`${brushEffect(t, option)} (${index + 1})`}
+                title={key ? `${brushEffect(t, option)} (${key})` : brushEffect(t, option)}
                 onClick={() => onPick(active ? "" : option)}
                 className={cn(
                   "flex w-full items-start gap-2 rounded-lg border px-2 py-1.5 text-left motion-press",
@@ -80,7 +89,7 @@ export function BrushPalette({
                 <span className="min-w-0 flex-1">
                   <span className={cn("flex items-center justify-between text-[12px]", active ? "text-amber-100" : "text-stone-200")}>
                     {brushLabel(t, option)}
-                    <span className="font-mono text-[8px] text-stone-600">{index + 1}</span>
+                    <span className="font-mono text-[8px] text-stone-600">{key}</span>
                   </span>
                   <span className="block font-mono text-[9px] leading-tight text-stone-500">{brushEffect(t, option)}</span>
                 </span>

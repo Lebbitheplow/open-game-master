@@ -546,6 +546,7 @@
     "app/campaigns/[campaignId]/mapCatalogue.ts#toLowerCase": [["key",1,"genre id"]],
     "app/campaigns/[campaignId]/mapCatalogue.ts#toUpperCase": [["display",1,"a set id shown title-cased"]],
     "app/campaigns/[campaignId]/mapToolState.ts#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/mapToolState.ts#toUpperCase": [["key",1,"a keyboard letter that picks a brush, in either case (BRUSH_KEYS)"]],
     "app/campaigns/[campaignId]/overworldDraw.ts#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/overworldDraw.ts#toUpperCase": [["display",1,"large map label"]],
     "app/campaigns/[campaignId]/page.tsx#str-eq": [["key",1,"a campaign's status and the address's view (?view=prep): fixed choices"]],

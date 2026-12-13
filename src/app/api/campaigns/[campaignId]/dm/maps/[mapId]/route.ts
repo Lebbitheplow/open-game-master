@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_DROP_FEET, MIN_DROP_FEET } from "@/lib/battlemap/drop-logic";
 import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
 import { MAP_THEMES } from "@/lib/battlemap/generate";
 import { normalizeStamp } from "@/lib/battlemap/stamp";
@@ -63,6 +64,9 @@ const patchSchema = paintRequestSchema
   tags: z.array(z.string().max(24)).max(8).optional(),
   theme: z.enum(MAP_THEMES as [string, ...string[]]).optional(),
   ambient: z.enum(["bright", "dim", "dark"]).optional(),
+  // How deep the map's chasm is, in feet; null is the default depth
+  // (src/lib/battlemap/drop-logic.ts).
+  dropFeet: z.number().int().min(MIN_DROP_FEET).max(MAX_DROP_FEET).nullable().optional(),
   // "" removes the picture. Any other value must be a file this app wrote.
   backdropPath: z
     .string()
@@ -177,6 +181,7 @@ export async function PATCH(
     tags: body.tags,
     theme: body.theme as Parameters<typeof updatePreparedMap>[2]["theme"],
     ambient: body.ambient,
+    dropFeet: body.dropFeet,
   });
   return updated
     ? Response.json({ ok: true, map: updated, ...(door !== undefined ? { door } : {}) })

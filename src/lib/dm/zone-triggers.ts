@@ -22,7 +22,9 @@ import { getMounts } from "@/lib/db/mounts";
 import { forcedEnemyMove } from "@/lib/dm/enemy-rider-falls";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
-import type { Campaign } from "@/lib/db/campaigns";
+import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
+import { overDrop } from "@/lib/battlemap/drop-logic";
+import { settleDrops } from "@/lib/dm/drops";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import type { RollAttacker } from "@/lib/db/rolls";
@@ -133,14 +135,29 @@ function pushAlong(map: BattleMap, zone: SpellZone, token: BattleToken, feet: nu
   let at: XY = { x: token.x, y: token.y };
   for (let step = 0; step < Math.floor(feet / 5); step += 1) {
     const next = { x: at.x + ux, y: at.y + uy };
-    if (spaceRefusal(map, taken, next, wide)) {
+    if (spaceRefusal(map, taken, next, wide, true)) {
       break;
     }
     at = next;
+    // Pushed out over the drop, it goes no farther: it falls there, once
+    // the push is done (drops.ts settleDrops, asked by every area's strike).
+    if (overDrop(map.terrain, map.width, map.height, at, wide)) {
+      break;
+    }
   }
   if (at.x === token.x && at.y === token.y) {
     return null;
   }
+  const moved = pushedTo(map, token, at, enemy, saddle);
+  // Pushed out over the drop, it falls there (drops.ts).
+  const campaign = moved ? getCampaignById(map.campaignId) : null;
+  if (campaign) {
+    settleDrops(campaign);
+  }
+  return moved;
+}
+
+function pushedTo(map: BattleMap, token: BattleToken, at: XY, enemy: EncounterEnemy | null, saddle: Campaign | null): XY | null {
   // An enemy is moved as the pair it may be half of (enemy-rider-falls.ts): a
   // rider the area caught goes alone, out of the saddle, and a mount goes with
   // its rider on it.

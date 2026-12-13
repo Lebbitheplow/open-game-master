@@ -13,6 +13,8 @@
 //                    can see within 30 feet of you. A creature left in the air
 //                    falls and lands prone." It was a line asking the GM to
 //                    move the token.
+import { overDrop } from "@/lib/battlemap/drop-logic";
+import { settleDrops } from "@/lib/dm/drops";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, type BattleMap } from "@/lib/db/battle-maps";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, type EncounterEnemy } from "@/lib/db/encounters";
@@ -93,11 +95,16 @@ export function throwFoe(ctx: SpendContext, enemy: EncounterEnemy, feet: number)
   const start = tilesApart(holder, token);
   for (let step = Math.floor(feet / 5) - start; step >= 1; step -= 1) {
     const at = { x: token.x + (dx || (dy ? 0 : 1)) * step, y: token.y + dy * step };
-    if (spaceRefusal(map, taken, at, wide)) continue;
+    if (spaceRefusal(map, taken, at, wide, true)) continue;
     if (tilesApart(holder, { ...token, x: at.x, y: at.y }) * 5 > feet) continue;
     // As the pair it may be half of: a rider thrown goes alone (enemy-rider-falls.ts).
     forcedEnemyMove(ctx.campaign, map.id, enemy, at);
     publishEphemeral(ctx.campaign.id, "battle_map_updated", {});
+    // Thrown out over the drop, it falls (drops.ts).
+    const fell = settleDrops(ctx.campaign);
+    if (fell.length) {
+      return { thrown: `${name} is thrown out over the drop at (${at.x},${at.y}).`, fell };
+    }
     return { thrown: `${name} is thrown to (${at.x},${at.y}), ${tilesApart(holder, { ...token, x: at.x, y: at.y }) * 5} feet from ${ctx.sheet.name}. Another unoccupied space within ${feet} feet of them is a move_token (forced); variant "up" throws it into the air to fall.` };
   }
   return { thrown: `${name} has no open square to be thrown to along that line and stays where it is; another unoccupied space within ${feet} feet of ${ctx.sheet.name} is a move_token (forced).` };
@@ -131,8 +138,10 @@ export function pushFoe(ctx: SpendContext, enemy: EncounterEnemy, feet: number):
   let at = { x: token.x, y: token.y };
   for (let step = 0; step < Math.floor(feet / 5); step += 1) {
     const next = { x: at.x + (dx || (dy ? 0 : 1)), y: at.y + dy };
-    if (spaceRefusal(map, taken, next, wide)) break;
+    if (spaceRefusal(map, taken, next, wide, true)) break;
     at = next;
+    // Over the drop it goes no farther, and falls (drops.ts).
+    if (overDrop(map.terrain, map.width, map.height, at, wide)) break;
   }
   if (at.x === token.x && at.y === token.y) {
     return { pushed: `${name} has no open square behind it and stays where it is.` };
@@ -140,6 +149,10 @@ export function pushFoe(ctx: SpendContext, enemy: EncounterEnemy, feet: number):
   // As the pair it may be half of: a rider pushed goes alone (enemy-rider-falls.ts).
   forcedEnemyMove(ctx.campaign, map.id, enemy, at);
   publishEphemeral(ctx.campaign.id, "battle_map_updated", {});
+  const fell = settleDrops(ctx.campaign);
+  if (fell.length) {
+    return { pushed: `${name} is pushed out over the drop at (${at.x},${at.y}).`, fell };
+  }
   return { pushed: `${name} is pushed ${Math.max(Math.abs(at.x - token.x), Math.abs(at.y - token.y)) * 5} feet, to (${at.x},${at.y}).` };
 }
 

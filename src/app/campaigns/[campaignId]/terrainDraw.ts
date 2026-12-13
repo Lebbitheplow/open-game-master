@@ -5,6 +5,7 @@ import type { DoorStates, LightZone, MapLabel, MapProp } from "@/lib/battlemap/s
 import { parseDoorKey } from "@/lib/battlemap/scene";
 import { TERRAIN, type MapLight, type XY } from "@/lib/battlemap/types";
 import type { CanvasTool } from "@/app/campaigns/[campaignId]/TerrainCanvas";
+import { canyonGround, drawCanyonMarks, groundChar } from "@/app/campaigns/[campaignId]/canyonDraw";
 
 // The drawing passes behind TerrainCanvas, as plain functions over a 2D
 // context so the component keeps only its pointer logic. Nothing here
@@ -18,6 +19,14 @@ const TILE_FILL: Record<string, string> = {
   [TERRAIN.door]: "#6b4f2a",
   [TERRAIN.lowwall]: "#5a5147",
   [TERRAIN.climb]: "#5b4a33",
+  // The canyon's kinds are drawn whole by canyonDraw.ts (the gorge, the
+  // slab, the pane, the framed mirror, the pool); these are what sits under
+  // them: the dark of the drop, a mirror's wall, a pane's floor.
+  [TERRAIN.chasm]: "#070a11",
+  [TERRAIN.platform]: "#070a11",
+  [TERRAIN.unseenwall]: "#3f3a33",
+  [TERRAIN.mirrorwall]: "#1b1815",
+  [TERRAIN.mirrorpool]: "#0b1626",
 };
 
 // Over a backdrop the terrain stops being the surface and becomes the
@@ -31,6 +40,10 @@ const TILE_TINT: Record<string, { fill: string; alpha: number }> = {
   [TERRAIN.door]: { fill: "#6b4f2a", alpha: 0.5 },
   [TERRAIN.lowwall]: { fill: "#8a7f70", alpha: 0.5 },
   [TERRAIN.climb]: { fill: "#b08a4a", alpha: 0.45 },
+  [TERRAIN.chasm]: { fill: "#05070d", alpha: 0.6 },
+  [TERRAIN.platform]: { fill: "#05070d", alpha: 0.6 },
+  [TERRAIN.mirrorwall]: { fill: "#9fb2c8", alpha: 0.45 },
+  [TERRAIN.mirrorpool]: { fill: "#9fb2c8", alpha: 0.4 },
 };
 
 const BRUSH_PREVIEW: Record<string, string> = {
@@ -41,6 +54,11 @@ const BRUSH_PREVIEW: Record<string, string> = {
   [TERRAIN.door]: "rgba(220, 150, 70, 0.6)",
   [TERRAIN.lowwall]: "rgba(190, 180, 160, 0.6)",
   [TERRAIN.climb]: "rgba(232, 200, 130, 0.6)",
+  [TERRAIN.chasm]: "rgba(10, 13, 22, 0.78)",
+  [TERRAIN.platform]: "rgba(165, 235, 255, 0.55)",
+  [TERRAIN.unseenwall]: "rgba(214, 243, 255, 0.5)",
+  [TERRAIN.mirrorwall]: "rgba(190, 205, 225, 0.7)",
+  [TERRAIN.mirrorpool]: "rgba(170, 190, 210, 0.6)",
 };
 
 const ZONE_TINT: Record<LightZone["ambient"], string> = {
@@ -85,28 +103,30 @@ export function drawGround(
   if (input.showTerrain === false) {
     return;
   }
+  const under = canyonGround(terrain, width, height);
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
-      const ch = terrain[y * width + x];
+      const index = y * width + x;
+      const ch = terrain[index];
+      // An unseen wall is filled as the ground it stands over, its pane drawn
+      // on top, so the GM sees both what it is and what players see there.
+      const ground = groundChar(ch, index, under);
       if (art) {
-        const tint = TILE_TINT[ch];
-        if (!tint) {
-          continue;
+        const tint = TILE_TINT[ground];
+        if (tint) {
+          context.globalAlpha = tint.alpha;
+          context.fillStyle = tint.fill;
+          context.fillRect(x * tile, y * tile, tile, tile);
+          context.globalAlpha = 1;
         }
-        context.globalAlpha = tint.alpha;
-        context.fillStyle = tint.fill;
+      } else {
+        context.fillStyle = TILE_FILL[ground] ?? "#2a2724";
         context.fillRect(x * tile, y * tile, tile, tile);
-        context.globalAlpha = 1;
-        if (ch === TERRAIN.climb) {
-          drawClimbMarks(context, x * tile, y * tile, tile);
-        }
-        continue;
       }
-      context.fillStyle = TILE_FILL[ch] ?? "#2a2724";
-      context.fillRect(x * tile, y * tile, tile, tile);
       if (ch === TERRAIN.climb) {
         drawClimbMarks(context, x * tile, y * tile, tile);
       }
+      drawCanyonMarks(context, { terrain, width, height, x, y, tile, under });
     }
   }
 }
@@ -142,17 +162,26 @@ export function drawPaintedGround(
   context.imageSmoothingEnabled = true;
   context.imageSmoothingQuality = "high";
   context.drawImage(picture, 0, 0, width * tile, height * tile);
-  if (paintedFrom === terrain) {
+  // The picture never paints an unseen platform or wall (render/painted.ts:
+  // one picture serves the GM and the players), so their slabs and panes go
+  // on top, where the GM painting them can see them.
+  const canyon = /[=*]/.test(terrain);
+  const under = canyon ? canyonGround(terrain, width, height) : new Map<number, string>();
+  if (paintedFrom === terrain && !canyon) {
     return;
   }
   for (let index = 0; index < terrain.length; index += 1) {
-    if (terrain[index] === paintedFrom[index]) {
-      continue;
-    }
     const x = index % width;
     const y = Math.floor(index / width);
-    context.fillStyle = TILE_FILL[terrain[index]] ?? "#2a2724";
-    context.fillRect(x * tile, y * tile, tile, tile);
+    const ch = terrain[index];
+    const changed = ch !== paintedFrom[index];
+    if (changed) {
+      context.fillStyle = TILE_FILL[groundChar(ch, index, under)] ?? "#2a2724";
+      context.fillRect(x * tile, y * tile, tile, tile);
+    }
+    if (changed || ch === TERRAIN.platform || ch === TERRAIN.unseenwall) {
+      drawCanyonMarks(context, { terrain, width, height, x, y, tile, under, overPicture: !changed });
+    }
   }
 }
 

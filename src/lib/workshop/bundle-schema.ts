@@ -239,6 +239,9 @@ const mapSchema = z.object({
   // the sound, plus whether the sky lights it. Each normalised on import
   // against the map's own grid.
   outdoors: z.boolean().nullable().default(null),
+  // How deep the map's chasm is, in feet (src/lib/battlemap/drop-logic.ts);
+  // absent in a bundle written before chasms, which is the default depth.
+  dropFeet: z.number().int().min(0).max(10_000).nullable().default(null),
   labels: z.array(z.unknown()).max(400).default([]),
   props: z.array(z.unknown()).max(400).default([]),
   doors: z.record(z.string(), z.unknown()).default({}),

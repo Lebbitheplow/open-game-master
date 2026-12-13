@@ -195,4 +195,16 @@ export const BRUSH_KEYS: Record<string, BrushName> = {
   "5": "door",
   "6": "lowwall",
   "7": "climb",
+  "8": "chasm",
+  "9": "platform",
+  // 0, - and = move the board's camera (useBoardCamera.ts), so the last
+  // three take a letter no tool holds: Unseen wall, mirror Wall, mirror pOol.
+  U: "unseenwall",
+  W: "mirrorwall",
+  O: "mirrorpool",
 };
+
+// The brush a key picks: a digit as typed, a letter in either case.
+export function brushForKey(key: string): BrushName | undefined {
+  return BRUSH_KEYS[key] ?? (key.length === 1 ? BRUSH_KEYS[key.toUpperCase()] : undefined);
+}

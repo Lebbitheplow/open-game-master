@@ -8,6 +8,7 @@
 // Off the map there are no areas: every answer is "nothing to add".
 // Must not import encounter-tools, map-tools, pc-attack or mutations.
 
+import { seeThroughUnseenWalls } from "@/lib/battlemap/unseen";
 import { getBattleMapForEncounter, getTokenByRef, type BattleMap } from "@/lib/db/battle-maps";
 import { getActiveBoard, getActiveEncounter, getEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
@@ -123,11 +124,15 @@ export function lightSourcesWithZones(map: BattleMap): MapLight[] {
 // The terrain a viewer's sight is cast over: clouds and opaque walls stop
 // it, a wall of force does not, magical darkness does unless the viewer
 // sees into it.
+// An unseen wall stops no line of sight (as a wall of force does not): it is
+// rock to the engine and the ground it looks like to the eye
+// (src/lib/battlemap/unseen.ts).
 export function sightTerrainFor(map: BattleMap, senses: ZoneSenses = {}): string {
   const zones = zonesOf(map);
-  return zones.length
+  const sight = zones.length
     ? zoneSightTerrain(map.terrain, effectiveTerrain(map.drawnTerrain, map.width, map.doors), zones, senses)
     : map.terrain;
+  return seeThroughUnseenWalls(sight, map.drawnTerrain, map.width, map.height);
 }
 
 // Silence around a caster: no spell with a verbal component (SRD 5.1).

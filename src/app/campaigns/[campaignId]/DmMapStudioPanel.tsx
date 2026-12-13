@@ -14,7 +14,7 @@ import type { Backdrop, BackdropTransform } from "@/lib/battlemap/backdrop";
 import { TerrainCanvas, type CanvasControls } from "@/app/campaigns/[campaignId]/TerrainCanvas";
 import type { HiddenLayers, MapLayer } from "@/app/campaigns/[campaignId]/terrainDraw";
 import { BackdropControls } from "@/app/campaigns/[campaignId]/MapTools";
-import { OverlayControls } from "@/app/campaigns/[campaignId]/MapSceneTools";
+import { OverlayControls, DropDepthControl } from "@/app/campaigns/[campaignId]/MapSceneTools";
 import { MapEditorShell } from "@/app/campaigns/[campaignId]/MapEditorShell";
 import { MapOptions } from "@/app/campaigns/[campaignId]/MapOptions";
 import { MapLayersPanel } from "@/app/campaigns/[campaignId]/MapLayersPanel";
@@ -73,6 +73,7 @@ type StudioMap = {
   zones?: LightZone[];
   overlayPath?: string;
   skin?: MapSkin;
+  dropFeet?: number | null;
 };
 
 type StudioState = {
@@ -290,6 +291,14 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
     }
     if (tools.label.text.trim()) {
       void mark({ labels: [...rest, { x, y, text: tools.label.text.trim(), dmOnly: tools.label.dmOnly }] });
+    }
+  }
+
+  // How deep the live board's chasm is (drop-logic.ts): the next fall uses it.
+  async function setDropFeet(dropFeet: number) {
+    const payload = await post({ do: "drop", dropFeet });
+    if (payload) {
+      await load();
     }
   }
 
@@ -516,6 +525,7 @@ export function DmMapStudioPanel({ campaignId }: { campaignId: string }) {
                   selectionTitle={selection.title}
                   selectionBar={selection.bar}
                 />
+                <DropDepthControl terrain={board.terrain} value={board.dropFeet} onChange={(feet) => void setDropFeet(feet)} />
               </>
             }
           />

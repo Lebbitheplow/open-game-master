@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import {
@@ -9,6 +9,7 @@ import {
   shade,
   TILE,
 } from "@/app/campaigns/[campaignId]/battleMapCells";
+import { BrinkStep } from "@/app/campaigns/[campaignId]/battleMapCanyon";
 import {
   AuraLayer,
   DrawingLayer,
@@ -41,6 +42,26 @@ import { textKey } from "@/lib/language/text-logic";
 
 const NO_FX: FxEvent[] = [];
 const NOOP = () => {};
+const NO_FOUND: ReadonlySet<number> = new Set();
+
+// The squares that became a found platform (`=`) or unseen wall (`*`) between
+// two terrain strings, added to those already shimmering. A square keeps its
+// place while it stays found: its animation has played once, and dropping
+// the class would only replay it the next time it was found. One that is no
+// longer `=` or `*` (painted over, or a new map) is let go.
+function foundSince(before: string, after: string, kept: ReadonlySet<number>): ReadonlySet<number> {
+  const out = new Set<number>();
+  for (let index = 0; index < after.length; index += 1) {
+    const ch = after[index];
+    if (ch !== "=" && ch !== "*") {
+      continue;
+    }
+    if (kept.has(index) || (before.length === after.length && before[index] !== ch)) {
+      out.add(index);
+    }
+  }
+  return out.size === 0 && kept.size === 0 ? kept : out;
+}
 
 // Pure SVG renderer for a player's fogged battle-map view, themed by the
 // environment the generator picked. All game rules live server-side; this
@@ -70,6 +91,9 @@ export type MapOverlay = {
   aim?: AimOverlay | null;
   // A spell's area being aimed: the squares it would lay (BoardAreaAim.tsx).
   area?: AreaAimOverlay | null;
+  // The step off the edge under the pointer or the aimed tap. The cells keep
+  // every such square quiet, so only this one is marked (battleMapCanyon.tsx).
+  brink?: { x: number; y: number } | null;
 };
 
 // Memoized: the session view re-renders on every SSE event (including each
@@ -272,7 +296,22 @@ export const BattleMapGrid = memo(
     // The terrain/fog/reachable cell layer only changes when the view
     // projection itself changes; token/light layers below stay cheap.
     const isPainted = Boolean(painted) && !view.backdrop;
-    const cells = useMemo(() => buildCells(view, palette, isPainted), [view, palette, isPainted]);
+    // The unseen squares found while this board was up, so each shimmers in
+    // as it appears (battleMapCanyon.tsx, board.css board-unseen-reveal). Read
+    // from one terrain string to the next, the way a ping is adjusted in
+    // BattleMapPanel: set while rendering because the prop changed. A board
+    // just opened, or a new map, starts with none, so what the party found
+    // before stands still instead of flashing.
+    const [reveal, setReveal] = useState({ mapId: view.mapId, terrain: view.terrain, found: NO_FOUND });
+    if (reveal.mapId !== view.mapId || reveal.terrain !== view.terrain) {
+      setReveal({
+        mapId: view.mapId,
+        terrain: view.terrain,
+        found: reveal.mapId === view.mapId ? foundSince(reveal.terrain, view.terrain, reveal.found) : NO_FOUND,
+      });
+    }
+    const revealed = reveal.mapId === view.mapId ? reveal.found : NO_FOUND;
+    const cells = useMemo(() => buildCells(view, palette, isPainted, revealed), [view, palette, isPainted, revealed]);
 
     // A transparent grid that makes every tile a click and hover target.
     // It sits UNDER the tokens so that clicking a figure still reaches the
@@ -459,6 +498,7 @@ export const BattleMapGrid = memo(
           </foreignObject>
         ) : null}
         {cells}
+        {overlay?.brink ? <BrinkStep key={`brink-${overlay.brink.x}-${overlay.brink.y}`} x={overlay.brink.x} y={overlay.brink.y} /> : null}
         {/* The DM's overlay, the annotated picture, in the backdrop's
             register. Only the DM's projection carries it. */}
         {view.overlayPath ? (

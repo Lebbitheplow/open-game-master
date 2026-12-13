@@ -19,7 +19,7 @@ export const GROUND_LIMITS = {
 // (src/lib/battlemap/paint.ts BRUSHES), named again here because this module
 // stays free of "@/" imports. scripts/test-fight-events.mjs holds the two
 // lists equal, so a brush added there fails until it is added here.
-export const GROUND_KINDS = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb"] as const;
+export const GROUND_KINDS = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"] as const;
 export type GroundKind = (typeof GROUND_KINDS)[number];
 
 export type GroundTile = { x: number; y: number };
@@ -85,6 +85,11 @@ const GROUND_NOUNS: Record<GroundKind, string> = {
   door: "a door",
   lowwall: "a low wall or ledge",
   climb: "ground to climb",
+  chasm: "a chasm",
+  platform: "an unseen platform",
+  unseenwall: "an unseen wall",
+  mirrorwall: "a mirror wall",
+  mirrorpool: "a mirror pool",
 };
 
 const GROUND_LINES: Record<GroundKind, string> = {
@@ -95,6 +100,14 @@ const GROUND_LINES: Record<GroundKind, string> = {
   door: "A doorway opens.",
   lowwall: "The ground gives way.",
   climb: "The ground heaves up, steep enough to climb.",
+  // A bridge that falls, a floor that opens into the dark below.
+  chasm: "The ground falls away into a chasm.",
+  // What the party cannot see is not named to them: the table hears that
+  // something changed, never where the unseen footing or wall now is.
+  platform: "Something shimmers over the drop and is gone.",
+  unseenwall: "The air thickens, and nothing shows.",
+  mirrorwall: "The stone turns to polished mirror.",
+  mirrorpool: "A still pool spreads, bright as a mirror.",
 };
 
 const listWords = (names: string[]) =>
