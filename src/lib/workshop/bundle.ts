@@ -131,7 +131,10 @@ export function pickBundleKinds(bundle: WorkshopBundle, kinds: string[]): Worksh
     picked.plugin = null;
   }
   if (!wanted.has("overworld")) {
+    // Every realm's map goes with the home one. The realms themselves stay:
+    // the places, lore and factions that arrive are filed in them.
     picked.overworld = null;
+    picked.realms = (bundle.realms ?? []).map((realm) => ({ ...realm, map: null }));
   }
   return picked;
 }
@@ -162,7 +165,7 @@ export function bundleDependencies(bundle: WorkshopBundle): BundleDependency[] {
   for (const location of bundle.locations) {
     add("locations", "maps", location.map, bundle.maps);
   }
-  for (const anchor of bundle.overworld?.anchors ?? []) {
+  for (const anchor of [...(bundle.overworld?.anchors ?? []), ...(bundle.realms ?? []).flatMap((realm) => realm.map?.anchors ?? [])]) {
     add("overworld", "locations", anchor.location, bundle.locations);
   }
   for (const shop of bundle.shops) {
@@ -295,7 +298,8 @@ export function bundleImageCount(bundle: WorkshopBundle): number {
     bundle.npcs.filter((npc) => npc.portrait !== "").length +
     Object.keys(bundle.world?.images ?? {}).length +
     Object.keys(bundle.world?.entryImages ?? {}).length +
-    (bundle.overworld?.backdrop ? 1 : 0)
+    (bundle.overworld?.backdrop ? 1 : 0) +
+    (bundle.realms ?? []).filter((realm) => realm.map?.backdrop).length
   );
 }
 

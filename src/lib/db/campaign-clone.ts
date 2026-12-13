@@ -9,7 +9,7 @@ import { runContentImport } from "@/lib/db/content-import";
 import { copyBeats } from "@/lib/db/workshop-beats";
 import { copyPackDraft } from "@/lib/db/world-pack-drafts";
 import { getCommonWorkshop, setCommonWorkshop } from "@/lib/db/workshop-common";
-import { dedupeName, IMPORT_KINDS, type ImportKind } from "@/lib/workshop/import";
+import { dedupeName, PREP_KINDS, type ImportKind } from "@/lib/workshop/import";
 import { textKey } from "@/lib/language/text-logic";
 
 // Cloning a whole campaign or workshop.
@@ -28,7 +28,7 @@ import { textKey } from "@/lib/language/text-logic";
 
 // Everything except the storyboard, which a workshop clone handles itself.
 // See copyBeats: a board reaching another workshop must stay a board.
-const BOARDLESS_KINDS = IMPORT_KINDS.filter(
+const BOARDLESS_KINDS = PREP_KINDS.filter(
   (kind): kind is ImportKind => kind !== "storyboard",
 );
 
@@ -100,7 +100,8 @@ export function cloneCampaign(
   const result = runContentImport({
     sourceId: source.id,
     campaignId: created.id,
-    selection: source.kind === "workshop" ? BOARDLESS_KINDS : IMPORT_KINDS,
+    // A copy is the world, never the table's play: no story continues in it.
+    selection: source.kind === "workshop" ? BOARDLESS_KINDS : PREP_KINDS,
     houseRulesMode: "replace",
   });
   if ("error" in result) {

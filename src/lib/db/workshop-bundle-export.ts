@@ -37,6 +37,7 @@ import { isWorkshop, normalizeTargetParty } from "@/lib/workshop/kind";
 import { portableEntryData, portableSheet, portableStatBlock, shelfForBundle, type ShelfReport } from "@/lib/db/workshop-bundle-shelf";
 import { exportMapAddonView } from "@/lib/db/map-addon-view-bundle";
 import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
+import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 
 // Reading a workshop out to a bundle. Split from src/lib/db/workshop-bundle.ts
 // (the import half, which re-exports this) to keep both under the project's
@@ -145,8 +146,8 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, created_by_user_id: "the importer", cued: "a lead's cue is the source table's play" },
   },
   locations: {
-    carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name"],
-    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads", realm_id: "a bundle carries one region map, so its places land in the home realm" },
+    carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name", "realm_id"],
+    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads" },
   },
   npcs: {
     carried: ["name", "attitude", "trait", "location", "role", "gender", "race", "attraction_json", "aliases_json", "personality_json", "goals_json", "relations_json", "portrait_url", "voice_json", "faction_id", "stat_block", "known_before_json"],
@@ -171,13 +172,12 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     },
   },
   lore_entries: {
-    carried: ["category", "title", "body", "tags_json", "pinned", "visibility", "image_path", "style"],
+    carried: ["category", "title", "body", "tags_json", "pinned", "visibility", "image_path", "style", "realm_id"],
     left: {
       ...IDENTITY,
       embedding: "recomputed on import",
       audience_json: "names the source table's people",
       attachment_path: "an attached PDF stays behind; bundles carry pictures only",
-      realm_id: "a bundle carries one region map, so its lore is world-wide",
     },
   },
   roll_tables: {
@@ -185,8 +185,8 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, created_by_user_id: "the importer", drawn_json: "what was drawn is the source table's play" },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path"],
-    left: { ...IDENTITY, realm_ids_json: "a bundle carries one region map, so a faction holds no realm of it" },
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json"],
+    left: { ...IDENTITY },
   },
   workshop_beats: {
     carried: ["kind", "title", "body", "links_json", "edges_json", "routes_json", "x", "y"],
@@ -195,6 +195,22 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   overworld_maps: {
     carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
     left: { campaign_id: "the new workshop", created_at: "now", updated_at: "now", party_xy_json: "where the party stood is play" },
+  },
+  // Every land but home, with its own region map (issue 1352,
+  // src/lib/db/workshop-bundle-realms.ts). The id travels as the realm's ref.
+  realms: {
+    carried: ["id", "name", "kind", "parent_id", "climate", "danger", "flavor", "discovered", "seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
+    left: {
+      campaign_id: "the new workshop",
+      created_at: "now",
+      updated_at: "now",
+      party_xy_json: "where the party stood is play",
+      pack_id: "a world pack is installed per server, so the importer picks the realm's pack on their own",
+    },
+  },
+  crossings: {
+    carried: ["id", "kind", "from_realm", "to_realm", "from_place", "to_place", "miles", "requirement", "known"],
+    left: { campaign_id: "the new workshop", created_at: "now", updated_at: "now" },
   },
   shops: {
     carried: ["name", "kind", "size", "location_id", "location_name", "keeper_npc_id", "stock_json", "prepared_stock_json", "markup", "buys", "restock_days"],
@@ -299,11 +315,11 @@ export function exportWorkshopBundle(
   });
 
   const loreRows = allRows(
-    `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
+    `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
   );
   const factionRows = allRows(
-    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path FROM factions WHERE campaign_id = ?`,
+    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json FROM factions WHERE campaign_id = ?`,
     workshopId,
   ).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
@@ -377,6 +393,7 @@ export function exportWorkshopBundle(
       image: loadImage(row.image_path, budget),
       // How it is dressed (docs/vtt-parity-implementation-plan.md 5.6).
       style: (str(row.style) === "parchment" || str(row.style) === "notice" ? str(row.style) : "plain") as "plain" | "parchment" | "notice",
+      realm: str(row.realm_id),
     })),
     locations: locationRows.map((row) => ({
       name: str(row.name),
@@ -385,6 +402,9 @@ export function exportWorkshopBundle(
       map: at(mapIndex, row.prepared_map_id),
       ambience: row.ambience_json ? parseJson<Record<string, unknown> | null>(str(row.ambience_json), null) : null,
       partOf: typeof row.parent_name === "string" ? row.parent_name : null,
+      // A shared workshop's place lies in a realm of that workshop, which
+      // this bundle does not carry: it lands at home.
+      realm: row.home === workshopId ? str(row.realm_id) : "",
       ref: refFor(row.home, "locations", str(row.id)),
       shared: row.home !== workshopId,
     })),
@@ -423,6 +443,7 @@ export function exportWorkshopBundle(
       tags: parseJson<string[]>(str(row.tags_json, "[]"), []),
       members: allRows(`SELECT name FROM npcs WHERE campaign_id = ? AND faction_id = ?`, workshopId, String(row.id)).map((npc) => str(npc.name)),
       portrait: loadImage(row.portrait_path, budget),
+      realms: parseJson<unknown[]>(str(row.realm_ids_json, "[]"), []).filter((id): id is string => typeof id === "string").slice(0, 20),
     })),
     encounters: encounterRows.map((row) => {
       const map = parseJson<Record<string, unknown>>(str(row.map_json, "{}"), {});
@@ -560,35 +581,23 @@ export function exportWorkshopBundle(
       },
     ),
     overworld: null,
+    realms: [],
+    crossings: [],
     dependsOn: common ? { name: common.title.slice(0, 80) } : null,
     // The workshop's own mark, or the mark of a book's creature or item
     // it takes along from the shelf.
     privateSource: privateSourceOf(workshopId) || privateSourceOfEntries([...shelf.monsters.map((monster) => monster.id), ...shelf.homebrew.map((entry) => entry.id)]),
   };
 
-  // The region map, with its anchors as indexes into the places.
+  // The region maps, with their anchors as indexes into the places: the
+  // home realm's as `overworld`, every other realm's on its own entry, and
+  // the crossings between them (src/lib/db/workshop-bundle-realms.ts).
+  const image = (relPath: unknown) => loadImage(relPath, budget);
   const [region] = allRows(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, workshopId);
   if (region) {
-    bundle.overworld = {
-      seed: Number(region.seed) || 0,
-      width: Number(region.width) || 1,
-      height: Number(region.height) || 1,
-      terrain: str(region.terrain),
-      params: parseJson<Record<string, unknown>>(str(region.params_json, "{}"), {}),
-      notes: str(region.notes),
-      pins: parseJson<unknown[]>(str(region.pins_json, "[]"), []),
-      paths: parseJson<unknown[]>(str(region.paths_json, "[]"), []),
-      labels: parseJson<unknown[]>(str(region.labels_json, "[]"), []),
-      anchors: Object.entries(parseJson<Record<string, { x?: unknown; y?: unknown }>>(str(region.anchors_json, "{}"), {}))
-        .map(([locationId, xy]) => ({
-          location: locationIndex.get(locationId) ?? -1,
-          x: Math.round(Number(xy?.x) || 0),
-          y: Math.round(Number(xy?.y) || 0),
-        }))
-        .filter((anchor) => anchor.location >= 0),
-      backdrop: loadImage(region.backdrop_path, budget),
-    };
+    bundle.overworld = regionForBundle(region, locationIndex, image);
   }
+  Object.assign(bundle, realmsForBundle(workshopId, locationIndex, image));
 
   // The board last, because its arrows have to become indexes into the
   // array that is being built, and that array has to exist first.

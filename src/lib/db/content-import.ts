@@ -23,10 +23,12 @@ import {
   copyFactions,
   copyKind,
   copyOneRow,
-  copyOverworld,
   type CopyContext,
   type RowKind,
 } from "@/lib/db/content-copy";
+import { copyRegionMaps, homeLandFor } from "@/lib/db/content-copy-realms";
+import { bindSequelRelationships, copySequel, storyToContinue } from "@/lib/db/sequel";
+import { listSheets } from "@/lib/db/sheets";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
 import { arrivingShelf, bringItems, bringMonsters } from "@/lib/db/import-monsters";
@@ -151,6 +153,9 @@ export function readImportSource(sourceId: string): ImportSource {
 
   source.world = hasWorldDoc(sourceId) ? [{ id: sourceId, name: "WorldForge" }] : [];
 
+  // A played campaign's story, to continue in a new one (src/lib/db/sequel.ts).
+  source.story = storyToContinue(sourceId) ? [{ id: sourceId, name: "The story so far" }] : [];
+
   return source;
 }
 
@@ -179,6 +184,7 @@ export function readTargetExisting(campaignId: string): ImportExisting {
     : [];
   existing.houseRules = getHouseRulesText(campaignId).trim() ? ["House rules"] : [];
   existing.world = hasWorldDoc(campaignId) ? ["WorldForge"] : [];
+  existing.story = [];
   return existing;
 }
 
@@ -328,7 +334,26 @@ export function planContentImport(
     tableRowsLeft: chosen.includes("tables")
       ? tableRowsLeftBehind(sourceId, (kind, id) => chosen.includes(kind) || Boolean(alreadyHere[kind]?.includes(id)))
       : 0,
+    ...(chosen.includes("overworld") ? regionLandOf(sourceId, campaignId) : {}),
   });
+}
+
+// Where the source's region map lands here (issue 1352): over the land an
+// earlier import of it made, or beside a map already here as a new realm
+// named after the source's home (src/lib/db/content-copy-realms.ts), and
+// how many other lands with maps of their own come with it.
+function regionLandOf(sourceId: string, campaignId: string): { regionLand?: { again: boolean; name: string }; sourceRealms: number } {
+  const sourceRealms = (allRows(`SELECT COUNT(*) AS n FROM realms WHERE campaign_id = ? AND id <> '' AND terrain <> ''`, sourceId)[0]?.n as number) ?? 0;
+  const earlier = copiesFrom(campaignId, sourceId).get("realms:");
+  if (earlier !== undefined) {
+    const name = earlier ? String(allRows(`SELECT name FROM realms WHERE campaign_id = ? AND id = ?`, campaignId, earlier)[0]?.name ?? "") : "";
+    return { regionLand: { again: true, name }, sourceRealms };
+  }
+  if (!allRows(`SELECT 1 FROM overworld_maps WHERE campaign_id = ?`, campaignId).length) {
+    return { sourceRealms };
+  }
+  const home = String(allRows(`SELECT name FROM realms WHERE campaign_id = ? AND id = ''`, sourceId)[0]?.name ?? "");
+  return { regionLand: { again: false, name: home || getCampaignById(sourceId)?.title || "" }, sourceRealms };
 }
 
 // The battle maps and encounters a world's places link to, counted once each.
@@ -458,8 +483,8 @@ export function runContentImport(input: {
     campaignId,
     now,
     nameFor: (kind, id, fallback) => finalNames.get(`${kind}:${id}`) ?? fallback,
-    track: (kind: OriginKind, sourceRowId: string) => {
-      const id = crypto.randomUUID();
+    track: (kind: OriginKind, sourceRowId: string, wanted?: string) => {
+      const id = wanted ?? crypto.randomUUID();
       idMap.set(`${kind}:${sourceRowId}`, id);
       recordOrigin(campaignId, kind, id, originId, sourceRowId);
       // A row from the shared workshop draws on it too.
@@ -505,6 +530,11 @@ export function runContentImport(input: {
     if (source.kind === "workshop") {
       link(source.id);
     }
+    // Which land the source's home is here, before any place is filed in
+    // it: a region map arriving where one already is lands beside it as a
+    // new realm (issue 1352), so one workshop per land works.
+    main.home = homeLandFor(main, selected.has("overworld"));
+    main.story = selected.has("story");
     // Maps first: places and fights bind to them by id, and the binding is
     // rewritten through the copy only if the copy already exists.
     if (selected.has("maps")) {
@@ -530,6 +560,10 @@ export function runContentImport(input: {
     if (selected.has("npcs")) {
       copyKind(main, "npcs");
     }
+    // The story's half of a sequel, once its cast and places are here.
+    if (selected.has("story")) {
+      counts.copied += copySequel(main);
+    }
     // After the places and the cast, so a shop finds its place and keeper
     // when they travel with it (#171).
     if (selected.has("shops")) {
@@ -544,7 +578,7 @@ export function runContentImport(input: {
       fights = rows.fights;
     }
     if (selected.has("overworld")) {
-      copyOverworld(main, true);
+      copyRegionMaps(main, true);
     }
   })();
 
@@ -581,7 +615,13 @@ export function runContentImport(input: {
     worldConflicts = world.conflicts;
   }
 
-  if (selected.has("lore") || storyboard) {
+  // A hero already seated here takes the standing its library character
+  // carried in (src/lib/db/sequel.ts); one who sits down later takes it then.
+  if (selected.has("story")) {
+    for (const sheet of listSheets(campaignId)) bindSequelRelationships(campaignId, sheet);
+  }
+
+  if (selected.has("lore") || storyboard || selected.has("story")) {
     void embedPendingLore(campaignId).catch(() => {
       // A missing vector only means keyword fallback for that entry.
     });
