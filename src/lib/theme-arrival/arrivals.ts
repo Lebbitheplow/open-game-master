@@ -46,6 +46,7 @@ export const THEME_ARRIVALS: Record<AppearanceTheme, ArrivalId> = {
   noir: "pour",
   manor: "pour",
   ossuary: "burn",
+  mecha: "hex",
   meltdown: "ink",
 };
 
