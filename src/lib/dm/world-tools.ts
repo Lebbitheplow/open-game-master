@@ -194,7 +194,7 @@ export const worldTools: ToolDef[] = [
           hours: { type: "integer", description: "Hours on the road for one stretch; the server adds the hours already marched that day. A halt between legs is take_rest or pass_time." },
           miles: {
             type: "number",
-            description: "Miles to cover instead of hours, up to one day's leg; the server works out the hours from the pace, ground and weather.",
+            description: "Miles to cover instead of hours, up to one day's leg. The server works out the hours from the pace, ground and weather.",
           },
           terrain: {
             type: "string",
@@ -210,14 +210,14 @@ export const worldTools: ToolDef[] = [
           aboard: {
             type: "string",
             enum: [...CONVEYANCES],
-            description: "What the travellers ride in, if not on foot or horse: riders aboard are not marching (no forced march). A boat makes its own speed at any pace; big ships sail through the night on a journey of days.",
+            description: "What the travellers ride in, if not on foot or horse. Riders aboard are not marching (no forced march); a boat makes its own speed at any pace; big ships sail through the night on a journey of days.",
           },
           characterIds: {
             type: "array",
             items: { type: "string" },
             description: "Who is travelling: exact characterIds from GAME STATE. Omit for the whole party.",
           },
-          to: { type: "string", description: "A place in another land: the server charts the crossing, charges passage and lands the party at its end." },
+          to: { type: "string", description: "A place in another land. The server charts the crossing, charges passage and lands the party at its end." },
           realm: { type: "string", description: "The land to lies in, when to is new." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
