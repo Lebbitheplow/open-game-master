@@ -1982,6 +1982,7 @@ function dmMutation(
             ...(args.units ? { units: args.units } : {}),
             ...(args.swapType ? { swapType: args.swapType } : {}),
             ...(args.revives ? { revives: args.revives } : {}),
+            ...(reason ? { reason } : {}),
             ...zonePlacement(args),
           },
           {

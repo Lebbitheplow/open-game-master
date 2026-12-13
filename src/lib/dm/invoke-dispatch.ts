@@ -77,6 +77,7 @@ import { strictBooleanArgs } from "@/lib/dm/arg-coerce";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
 import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { sceneSheets } from "@/lib/dm/party-split";
+import { afterArrival, hurtBy, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { conductGate } from "@/lib/dm/party-conduct";
 import { characterCallUnasked, moveHeldOff, prepareWordFor } from "@/lib/dm/player-word";
 import { EXPLORE_TOOL_NAMES, handleExploreCall } from "@/lib/dm/explore-tools";
@@ -308,6 +309,9 @@ function engineCall(
       // voyage.
       if (typeof travelled.arriveAt === "string" && typeof travelled.error !== "string") {
         const landed = handleLocationCall(campaign, "move_party", JSON.stringify({ name: travelled.arriveAt, visionClear: false }), false);
+        if (typeof landed.location === "string") {
+          afterArrival(campaign, landed.location, sheets);
+        }
         const { arriveAt: _arriveAt, ...rest } = travelled;
         void _arriveAt;
         return {
@@ -386,7 +390,14 @@ function engineCall(
           campaign.gameSettings.mapsEnabled &&
           imageProducerReady(campaign.settings) &&
           (await imagesAvailable(campaign.settings));
-        const result = handleLocationCall(campaign, name, rawArguments, pictures, turn.actor !== "ai");
+        // A travel spell cast this turn lands the AI's move where the spell
+        // takes it (src/lib/dm/magic-arrival.ts): Teleport's d100, a plane
+        // the rod names, a ward in the way. A person at the console moves the
+        // party where they say.
+        const result =
+          name === "move_party"
+            ? moveWithSpell(campaign, rawArguments, { sheets, sheetsById }, turn.actor === "ai", (raw) => handleLocationCall(campaign, name, raw, pictures, turn.actor !== "ai"), hurtBy(campaign, turn.id, sheets, sheetsById))
+            : handleLocationCall(campaign, name, rawArguments, pictures, turn.actor !== "ai");
         // Bookkeeping the model's turn uses to link its narration to a map;
         // a person's narration is a separate message, so it goes no further.
         delete result.movedToNewLocation;

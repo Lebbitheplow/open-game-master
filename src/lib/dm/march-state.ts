@@ -55,6 +55,18 @@ export type MarchState = {
   // move_party may make. `place` "" lets it land anywhere in the realm
   // ("in or near" a place, as Plane Shift lands without a circle).
   arrival?: { realm: string; place: string };
+  // A travel spell cast and not yet used (src/lib/dm/magic-passage.ts): the
+  // spell, its caster, the instant and the place it was cast at, the plane a
+  // Plane Shift rod or a Gate names, and Word of Recall's sanctuary. The next
+  // move_party lands the party by it; it lapses when the clock or the party
+  // moves on without one.
+  passage?: { spell: string; casterId: string; caster: string; at: number; from: string; plane?: string; to?: string };
+  // Forbiddance laid at a place, until an instant: no teleport, circle,
+  // Plane Shift or Gate lands there.
+  wards?: Array<{ place: string; until: number }>;
+  // Arrivals at each place, by location id, for how well the party knows it
+  // (Teleport's familiarity, src/lib/realms/passage-logic.ts).
+  visits?: Record<string, number>;
 };
 
 // One named object as the clock keeps it. A clock written before the
@@ -175,9 +187,34 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
     arrivalRaw && typeof arrivalRaw === "object" && typeof arrivalRaw.realm === "string"
       ? { realm: text(arrivalRaw.realm, 40), place: text(arrivalRaw.place, 80) }
       : undefined;
+  const passageRaw = record.passage as Record<string, unknown> | undefined;
+  const passage =
+    passageRaw && typeof passageRaw === "object" && text(passageRaw.spell, 40) && text(passageRaw.casterId, 80)
+      ? {
+          spell: text(passageRaw.spell, 40),
+          casterId: text(passageRaw.casterId, 80),
+          caster: text(passageRaw.caster, 80),
+          at: bounded(passageRaw.at, 0, Number.MAX_SAFE_INTEGER) ?? 0,
+          from: text(passageRaw.from, 80),
+          ...(text(passageRaw.plane, 80) ? { plane: text(passageRaw.plane, 80) } : {}),
+          ...(text(passageRaw.to, 80) ? { to: text(passageRaw.to, 80) } : {}),
+        }
+      : undefined;
+  const wards = (Array.isArray(record.wards) ? record.wards : [])
+    .map((ward: { place?: unknown; until?: unknown } | null) => ({ place: text(ward?.place, 80), until: bounded(ward?.until, 0, Number.MAX_SAFE_INTEGER) }))
+    .filter((ward): ward is { place: string; until: number } => ward.place !== "" && ward.until !== undefined)
+    .slice(-20);
+  const visitEntries = (record.visits && typeof record.visits === "object" ? Object.entries(record.visits as Record<string, unknown>) : [])
+    .filter(([id]) => id.length <= 80)
+    .map(([id, count]): [string, number | undefined] => [id, bounded(count, 1, 100_000)])
+    .filter((entry): entry is [string, number] => entry[1] !== undefined)
+    .slice(-300);
   return {
     ...(journey ? { journey } : {}),
     ...(arrival ? { arrival } : {}),
+    ...(passage ? { passage } : {}),
+    ...(wards.length ? { wards } : {}),
+    ...(visitEntries.length ? { visits: Object.fromEntries(visitEntries) } : {}),
     ...(travelPace ? { travelPace } : {}),
     ...(supplies ? { supplies } : {}),
     ...(waterRation ? { waterRation } : {}),
