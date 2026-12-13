@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, Minus, Plus } from "lucide-react";
+import { OPEN_REALM_MAP_EVENT } from "@/lib/worldforge/party-atlas";
 import { useUndoRing } from "@/lib/use-undo-ring";
 import { terrainDiffStrokes } from "@/lib/overworld/undo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -70,10 +71,9 @@ type Stranded = Array<{ id: string; name: string }>;
 // where the place stood, so the move can be undone.
 type PinsFollowed = { locationId: string; name: string; pins: string[]; before: XY | null };
 
-// Asks the region map to show one realm (issue 1352): the party's Atlas and
-// the GM's pin card send it with { campaignId, realmId } ("" is the home
-// realm). The name is src/lib/worldforge/party-atlas.ts OPEN_REALM_MAP_EVENT.
-const OPEN_REALM_MAP_EVENT = "odm:open-realm-map";
+// OPEN_REALM_MAP_EVENT asks the region map to show one realm (issue 1352):
+// the party's Atlas and the GM's pin card send it with { campaignId,
+// realmId } ("" is the home realm).
 
 // How close to a dot a pointer has to be to mean it, in CSS pixels: a mouse
 // is precise, a finger is not.

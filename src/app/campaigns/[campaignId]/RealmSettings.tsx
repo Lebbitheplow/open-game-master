@@ -106,6 +106,8 @@ export function RealmSettings({
   const [draft, setDraft] = useState<{ name?: string; flavor?: string }>({});
   const [custom, setCustom] = useState(false);
   const [error, setError] = useState("");
+  // Removing a realm asks once more before it goes: its ways out go with it.
+  const [removing, setRemoving] = useState(false);
   const realm = view?.realms.find((entry) => entry.id === realmId) ?? null;
   if (!view || !realm) {
     return null;
@@ -120,6 +122,20 @@ export function RealmSettings({
     }
     setReread((count) => count + 1);
     return true;
+  }
+
+  // The server refuses while a place still lies in the realm or another
+  // realm is part of it, and says which; the map then falls back to the
+  // party's realm on the realms_updated ping.
+  async function remove() {
+    setError("");
+    const removed = await realmRequest(realmPath(campaignId, realmId), "DELETE");
+    setRemoving(false);
+    if ("error" in removed) {
+      setError(removed.error);
+      return;
+    }
+    setReread((count) => count + 1);
   }
 
   const danger = realm.danger ?? 100;
@@ -248,6 +264,21 @@ export function RealmSettings({
             placeNames={placeNames}
             onChanged={() => setReread((count) => count + 1)}
           />
+          {realm.id !== "" ? (
+            removing ? (
+              <div className="reveal flex flex-wrap items-center gap-1.5 text-xs text-stone-300" role="group" aria-label={t("Remove {realm}?", { realm: realmLabel(t, realm) })}>
+                <span>{t("Remove {realm}? Its ways out go with it. A realm with places in it stays until they are moved.", { realm: realmLabel(t, realm) })}</span>
+                <KitButton tone="danger" onClick={() => void remove()}>
+                  {t("Remove")}
+                </KitButton>
+                <KitButton onClick={() => setRemoving(false)}>{t("Keep it")}</KitButton>
+              </div>
+            ) : (
+              <KitButton tone="danger" onClick={() => setRemoving(true)}>
+                {t("Remove this realm")}
+              </KitButton>
+            )
+          ) : null}
           {error ? <PanelError className="reveal">{error}</PanelError> : null}
         </div>
       ) : null}
