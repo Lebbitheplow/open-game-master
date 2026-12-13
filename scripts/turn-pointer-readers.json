@@ -149,6 +149,10 @@
       "count": 3,
       "why": "the character whose player's word the AI's call waits on: the floor's slot (the GM is shown the enemies due beside it)"
     },
+    "lib/dm/quiet-handoff.ts": {
+      "count": 1,
+      "why": "names who the pointer landed on after a player's End Turn, to ask whether that seat is a player's own hero; the held turn is asked beside it (enemiesAheadOf, enemiesOwedTurn), so a hero waiting on enemies is never read as up"
+    },
     "lib/dm/reaction-counters.ts": {
       "count": 1,
       "why": "splices an extra turn after the pointer: the pointer's own mechanics: advancing it, splicing the order, the turn's key"

@@ -7,6 +7,7 @@ import { featTwinOf, holdsFeat } from "@/lib/srd/feat-effects";
 import { armorOfRow, isWorn, type WornItem } from "@/lib/srd/armor";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { isNamed } from "@/lib/srd/feature-names";
 import { keyFits, type RollKey } from "@/lib/srd/roll-keys";
 import type { CheckAbout, SaveAgainstValue } from "@/lib/dm/roll-about";
 import { magicWeaponOfRow } from "@/lib/dm/gear-attack";
@@ -197,6 +198,14 @@ export function featBonusAttackHint(sheet: FeatHolder): string {
   if (holdsFeat(sheet, "Crossbow Expert")) hints.push("Crossbow Expert's hand crossbow shot follows an Attack action with a one-handed weapon, with a hand crossbow in hand.");
   if (holdsFeat(sheet, "Charger")) hints.push("Charger's bonus attack follows a Dash this turn.");
   return hints.length ? ` ${hints.join(" ")}` : "";
+}
+
+// Whether a name is one of the feats whose bonus-action attack the turn must
+// first earn (the hints above, and Great Weapon Master's crit or kill): sent
+// before it is earned, the attack is refused with its hint and never made as
+// a plain swing in its place.
+export function earnsBonusAttack(name: string): boolean {
+  return isNamed(name, "Polearm Master", "Crossbow Expert", "Charger", "Great Weapon Master");
 }
 
 // Polearm Master's butt end: 1d4 bludgeoning with the weapon's modifier.

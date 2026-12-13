@@ -33,6 +33,13 @@ export function normalizeAbility(value: unknown): unknown {
   return value;
 }
 
+// An optional figure a small model fills in with nothing (0, "0", "", null)
+// is the field left out: the call says nothing by it, and a schema that
+// refused the filler refused the whole call (mutations.ts worth).
+export function unsetWhenNothing(value: unknown): unknown {
+  return value === 0 || value === null || (typeof value === "string" && (value.trim() === "" || value.trim() === "0")) ? undefined : value;
+}
+
 // "Wisdom (Perception)", as the SRD writes a skill check and so as a model
 // sends one, is the skill in the brackets: request_roll answered it with
 // 'Unknown skill "Wisdom (Perception)"' (audit 2026-12-06, A4). Only where

@@ -272,15 +272,21 @@ await test("goods no list has, bought at an agreed price, are one offer that mov
 
 await test("an offer its tool would refuse is never made, so the player is never shown one that cannot be accepted (issue 1317)", async () => {
   // The live run's scroll: grant_item with worth 0, staged, then refused on
-  // approval as "Invalid arguments (worth: Too small)".
+  // approval as "Invalid arguments (worth: Too small)". A worth of nothing is
+  // no worth sent (the test below), so what stops this one is its srdName,
+  // which no list holds: refused now, not when the player accepts.
   const before = pending().length;
   const made = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 0, spell: "Shield", reason: "bought from Wenna" });
   assert.equal(made.ok, undefined);
   assert.equal(made.retry, true);
-  assert.match(made.error, /^Invalid arguments\. No offer was made\. \(worth: /);
+  assert.match(made.error, /no SRD or pack item is called "Scroll of Shield"/);
   assert.equal(pending().length, before, "no offer staged");
-  // With a worth, the srdName no list holds is what applying would refuse:
-  // it is refused now, not when the player accepts.
+  // A figure the schema has no room for is still refused before any offer.
+  const negative = offer("grant_item", { item: "Shield Scroll", qty: 1, tags: ["scroll"], worth: -5, spell: "Shield", reason: "bought from Wenna" });
+  assert.equal(negative.retry, true);
+  assert.match(negative.error, /^Invalid arguments\. No offer was made\. \(worth: /);
+  assert.equal(pending().length, before, "no offer staged");
+  // With a worth, the srdName no list holds is refused the same way.
   const unlisted = offer("grant_item", { item: "Shield Scroll", qty: 1, srdName: "Scroll of Shield", tags: ["scroll"], worth: 50, spell: "Shield", reason: "bought from Wenna" });
   assert.equal(unlisted.retry, true);
   assert.match(unlisted.error, /no SRD or pack item is called "Scroll of Shield"/);
@@ -291,6 +297,39 @@ await test("an offer its tool would refuse is never made, so the player is never
   const accepted = await answer(nysaUser, lastPending().id, "approve");
   assert.equal(accepted.status, 200, accepted.body.error);
   assert.equal(sheet().equipment.find((item) => item.name === "Shield Scroll")?.spell, "Shield");
+});
+
+await test("a grant filled in with nothing (worth 0, its own name as srdName, no tags) is the plain grant it means", async () => {
+  // A live table's rusted key (2026-12-12): the elder handed it over, the
+  // narrator sent {"item":"Rusted Key","srdName":"Rusted Key","tags":[],"worth":0},
+  // the call was refused for its worth, and the key the hero had taken never
+  // reached the sheet. Sent again, it would have been refused for its srdName.
+  const other = await openWorld({ gameSettings: { inventoryApprovals: false } });
+  const hero = other.addHero({ class: "rogue", level: 1 });
+  const { applyDmMutation } = await import("../src/lib/dm/mutations.ts");
+  const grant = (args) => {
+    const sheets = other.sheets();
+    return applyDmMutation(other.campaign(), "", "grant_item", JSON.stringify({ characterId: hero.id, ...args }), sheets, new Map(sheets.map((entry) => [entry.id, entry]))).result;
+  };
+  const key = grant({ item: "Rusted Key", qty: 1, srdName: "Rusted Key", tags: [], worth: 0, reason: "Elder Marlowe gives the key" });
+  assert.equal(key.ok, true, key.error);
+  const line = other.sheet(hero.id).equipment.find((item) => item.name === "Rusted Key");
+  assert.ok(line, "the key is on the sheet");
+  assert.equal(line.worth, undefined, "no worth recorded for a thing worth nothing");
+  assert.equal(line.srdName, undefined, "a name no list holds is no list row");
+  // The same fillers as text, as a model that quotes its numbers sends them.
+  const quoted = grant({ item: "Bent Nail", worth: "0" });
+  assert.equal(quoted.ok, true, quoted.error);
+  // A list name that is not the item's own name and that no list holds still
+  // asks again: it says the item is something, and nothing by that name is.
+  const wrong = grant({ item: "Rusted Key", srdName: "Moonforged Widget" });
+  assert.equal(wrong.retry, true);
+  assert.match(wrong.error, /no SRD or pack item is called "Moonforged Widget"/);
+  // And a real worth is kept.
+  const gem = grant({ item: "Cloudy Quartz", worth: 10, tags: ["gem"] });
+  assert.equal(gem.ok, true, gem.error);
+  assert.equal(other.sheet(hero.id).equipment.find((item) => item.name === "Cloudy Quartz")?.worth, 10);
+  other.close();
 });
 
 await test("with item offers off, a grant applies at once and nothing here runs", async () => {

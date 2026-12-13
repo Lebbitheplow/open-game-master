@@ -535,12 +535,22 @@ export function normalizeParting(raw: unknown): PartyParting | null {
   return ids.length ? { ids, to: String(record.to ?? "").trim().slice(0, PLACE_MAX), at: whole(record.at) } : null;
 }
 
+// `within_call`: the read also says whether the place gone to is a room of
+// the building the others are in. A rogue who said "I go to the office and go
+// through the desk" was read as leaving the two who stood in that office: the
+// party was recorded as split, each half was answered in a turn of its own
+// for three beats, and a ledger was read out twice with different entries
+// (live table of 2026-12-12). Asked as a field of its own, a 20B local reader
+// kept that party together 4 times in 4 and still parted a scout sent to a
+// camp down the road and a watch left on a quay 4 in 4; told the same as a
+// rule in prose, or shown the GM's last passage, it parted a look into the
+// kitchen and a watch at a chapel door that it had left alone before.
 export function partingReading(input: { party: readonly string[]; place: string; words: readonly string[] }): { role: "system" | "user"; content: string }[] {
   const system = [
     `${PARTING_PROMPT_START}. You never judge the story or the rules.`,
     "The party parts when some of the listed characters go to another place and others do not go with them: they stay behind, wait, keep watch where they are, are left or sent elsewhere, or go a different way.",
     "Nobody parts when everyone goes together, when nobody leaves the place, or when someone only does something else in the same place. A character nobody says anything about goes with the others. When in doubt, nobody parts.",
-    'Reply with JSON only: {"stays":[{"name":"who does not go","quote":"the exact words from the players that say so"}],"to":"the place the others go to, in a few words, or empty"}. Nobody parts: {"stays":[],"to":""}.',
+    'Reply with JSON only: {"stays":[{"name":"who does not go","quote":"the exact words from the players that say so"}],"to":"the place the others go to, in a few words, or empty","within_call":true or false}. within_call is true when that place is a room, floor, corner or doorway of the same building or site, where those who stay can still see or hear the ones who went; false when it is somewhere else (down the road, across town, another building). Nobody parts: {"stays":[],"to":"","within_call":true}.',
   ].join("\n");
   const user = [`The party: ${input.party.join(", ")}`, input.place ? `They are at: ${input.place}` : "", `The players' words:\n${input.words.join("\n")}`].filter(Boolean).join("\n");
   return [
@@ -551,7 +561,8 @@ export function partingReading(input: { party: readonly string[]; place: string;
 
 // Who stays and where the others go, each stayer held to a listed character
 // and to words the players really wrote. Null when the reply cannot be read,
-// names nobody, or leaves nobody to go.
+// names nobody, leaves nobody to go, or says the ones who went are still
+// within call of the ones who stayed.
 export function parseParting(reply: string, party: readonly Named[], words: string, place: string): { ids: string[]; to: string } | null {
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
@@ -564,8 +575,12 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
   } catch {
     return null;
   }
-  const record = parsed && typeof parsed === "object" ? (parsed as { stays?: unknown; to?: unknown }) : null;
+  const record = parsed && typeof parsed === "object" ? (parsed as { stays?: unknown; to?: unknown; within_call?: unknown }) : null;
   if (!record || !Array.isArray(record.stays)) {
+    return null;
+  }
+  // Gone no further than the next room: everyone is still in the one scene.
+  if (record.within_call === true) {
     return null;
   }
   const said = textKey(words);

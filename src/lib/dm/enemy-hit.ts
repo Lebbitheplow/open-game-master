@@ -17,7 +17,7 @@ import { sizeRank } from "@/lib/bestiary/enemy-numbers";
 import { sheetCreatureType } from "@/lib/dm/summon-rules";
 import type { EnemyAttack, TypedDice } from "@/lib/bestiary/statblock";
 import { conditionWeaponSize } from "@/lib/srd/condition-effect-queries";
-import { asleepOnFailure, riderSpares } from "@/lib/bestiary/attack-text";
+import { asleepOnFailure, manualNote, riderSpares } from "@/lib/bestiary/attack-text";
 import { durationArgsFor, effectiveMaxHp, instancesOf, maxHpRiders, packInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { swallowCreature } from "@/lib/dm/swallow";
@@ -357,8 +357,9 @@ export function resolveOnHit(
       out.notSwallowed = swallowed.notSwallowed;
     }
   }
-  if (rider.manual?.length) {
-    out.manual = `The server does not model this part of ${attack.name}; resolve it by hand: ${rider.manual.join(" ")}`;
+  const manual = manualNote(attack.name, rider, conditions.includes("unconscious"));
+  if (manual) {
+    out.manual = manual;
   }
   return Object.keys(out).length ? out : null;
 }

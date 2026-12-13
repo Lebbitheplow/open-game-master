@@ -128,7 +128,9 @@ import { imageProducerReady } from "@/lib/image-generate";
 import { enqueueNarrationAudio } from "@/lib/tts";
 import { fitsStoryWindow, requestDmMessage, type DmCallResult } from "@/lib/dm/model";
 import { requestTokens, sharedPrefixTokens } from "@/lib/dm/request-fit";
-import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
+import { OOC_ANSWER_INSTRUCTION, OOC_UNANSWERED_PREFIX, isOocAnswer, oocAnswer, oocQuestionPending } from "@/lib/dm/ooc-question";
+import { leftOut, leftOutPrompt, type TurnLine } from "@/lib/dm/left-out-logic";
+import { stopWordsFor } from "@/lib/language/language";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { toMcpTools } from "@/lib/harness/render";
 import { getDmStatus, setDmStatus } from "@/lib/dm/status";
@@ -178,6 +180,7 @@ import {
   REPEATED_NARRATION_PROMPT,
   repeatsEarlierNarration,
   withoutEarlierPassages,
+  withoutPlayerEchoes,
   tableNarrationParts,
   withoutOrphanClosers,
 } from "@/lib/dm/narration-tidy-logic";
@@ -231,7 +234,8 @@ import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTa
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
 import { companionMomentBlock, settleCompanionLeaving } from "@/lib/dm/departure-turn";
 import { intentLinesForPrompt } from "@/lib/dm/departure";
-import { clearParting, elsewhereBySheet, followersOf, noteWalk, partingOwed, planPartyMove, readParting, sceneCutDue, sceneHistory, settlePartyMove, splitBlockFor } from "@/lib/dm/party-split";
+import { releaseHeldThreads } from "@/lib/dm/held-threads";
+import { clearParting, elsewhereBySheet, followersOf, isUnnamedPlace, noteWalk, partingOwed, planPartyMove, readParting, sceneCutDue, sceneHistory, settlePartyMove, splitBlockFor } from "@/lib/dm/party-split";
 import { ridingAboard } from "@/lib/dm/march-state";
 import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
 import { pactLinesForPrompt } from "@/lib/dm/pacts";
@@ -2449,6 +2453,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   // And for a rest or hours the prose tells passing while the clock stands:
   // a night slept with no take_rest gave back no slot and brought no dawn.
   let clockNudged = false;
+  // And for words a player said aloud that the telling passes over while it
+  // answers another's line (left-out-logic.ts).
+  let leftOutNudged = false;
   // What each kept reply was read for, by its persisted text, so the guard
   // at the end of the turn reads only what no read covered.
   const partReads = new Map<string, PartRead>();
@@ -3566,6 +3573,29 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         saveDmTurn(turn);
         continue;
       }
+      // Words a player said aloud that the telling passes over while it
+      // answers another: three wrote a line each, one was rolled for and
+      // told, and the two who had spoken were never answered
+      // (left-out-logic.ts). The telling stands, and the storyteller is
+      // asked once to add the reply those words are owed.
+      const passedOver =
+        // The reply it asks for needs no tool, so the turn's last call will do.
+        !finalCall && turn.callIndex < MAX_MODEL_CALLS && !leftOutNudged && !inEncounter && !getActiveEncounter(campaignId) && keptProse()
+          ? leftOut(turn.narrationParts.join("\n"), turnLines(context, turn), stopWordsFor(campaign.gameSettings.tableLanguage))
+          : [];
+      if (passedOver.length) {
+        leftOutNudged = true;
+        turn.conversation.push({
+          role: "assistant",
+          ...carried,
+          content: visibleText || "",
+          tool_calls: echoedToolCalls,
+        });
+        answerRanAbove(fightOwnsFloor(campaignId), false);
+        turn.conversation.push({ role: "user", content: leftOutPrompt(passedOver) });
+        saveDmTurn(turn);
+        continue;
+      }
       // A cast the reply narrated with no tool behind it, which its caster's
       // player asked for, has not happened either: the prose is held back
       // and the model is sent once to the spell's tool (issue 570,
@@ -4521,6 +4551,20 @@ function cardsToSettle(context: TurnContext, turn: DmTurn): PlayedCard[] {
   });
 }
 
+// What each character's player wrote in character this turn, before it
+// began, under the character's name, and whether it was said aloud
+// (left-out-logic.ts). Table talk is no move, and a card is the engine's to
+// answer.
+function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
+  const began = Date.parse(turn.createdAt);
+  return playerLinesSinceDm(context.campaign.id).flatMap((message) => {
+    const sheet = message.characterId ? context.sheetsById.get(message.characterId) : undefined;
+    return sheet && !message.intent && !isOocAnswer(message.content) && Date.parse(message.createdAt) <= began
+      ? [{ name: sheet.name, content: message.content, spoken: saidAloud(message.content) }]
+      : [];
+  });
+}
+
 // The lines a character's player posted this turn, before it began.
 function linesOf(context: TurnContext, turn: DmTurn, characterId: string): CampaignMessage[] {
   const began = Date.parse(turn.createdAt);
@@ -5223,7 +5267,16 @@ export function handleLocationCall(
     // (src/lib/overworld/settlement.ts UNSETTLED_SCENES). The kind is the
     // one this call sends, else the one the place already has.
     const kind = scene ?? location.ambience?.bed;
-    if (movedToNewLocation && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
+    // Only a place the whole party walks into: where some of them slip off
+    // to while the others stay (the mill's office, a warehouse down the
+    // quay) is a spot in the scene, not a village, and nor is the scene
+    // cutting between two groups an arrival. A live table's rogue went
+    // through the office door, the server recorded the parting itself, and
+    // "Office" was written up as a village of a hundred roofs with six
+    // people and two shops; so was the stand-in place it left the others at
+    // (2026-12-12).
+    const wholeParty = !move || (!move.outcome.split && !move.outcome.wasSplit);
+    if (movedToNewLocation && wholeParty && !isUnnamedPlace(location.name) && campaign.gameSettings.worldSimulation && !location.layoutDescription.trim() && !placeIsWritten(campaign, location)) {
       if (sceneHoldsSettlement(kind)) {
         const outcome = populateSettlement(campaign, location, {});
         if (!("error" in outcome)) {
@@ -5485,12 +5538,16 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
   // guard's rewrite included), never one of the real ones placed below.
   // A paragraph pasted from one of the GM's newest passages is not told
   // again (issues 1104 and 1109).
+  // Nor is a player's own line of this beat, copied out as a paragraph.
   const narrationParts = withoutEarlierPassages(
-    tableNarrationParts(
-      turn.narrationParts,
-      fightNames(campaignId, turn.createdAt),
-      campaignLanguage(campaignId),
-      listSheets(campaignId).map((sheet) => sheet.name),
+    withoutPlayerEchoes(
+      tableNarrationParts(
+        turn.narrationParts,
+        fightNames(campaignId, turn.createdAt),
+        campaignLanguage(campaignId),
+        listSheets(campaignId).map((sheet) => sheet.name),
+      ),
+      playerLinesSinceDm(campaignId).map((line) => line.content),
     ),
     recentGmNarrations(campaignId),
   );
@@ -5604,6 +5661,9 @@ function finalize(context: TurnContext, turn: DmTurn, failed: string, spoken: re
     publishWithSeq(campaignId, reportSeq, "message_added", { message: report });
   }
   setDmStatus(campaignId, "idle");
+  // A quest held back for a name the story has now said goes on the log
+  // (src/lib/dm/held-threads.ts).
+  releaseHeldThreads(campaignId, content);
   // Whoever spoke to the party in it has met them (issue 580).
   if (meetSpeakers(context.campaign, message.speech ?? [])) {
     publishEphemeral(campaignId, "relationships_updated", {});

@@ -95,7 +95,7 @@ import {
   effectiveMaxHp,
   pruneMeta,
 } from "@/lib/dm/condition-logic";
-import { normalizeAbility } from "@/lib/dm/arg-coerce";
+import { normalizeAbility, unsetWhenNothing } from "@/lib/dm/arg-coerce";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { CASTING, castingHeldBy } from "@/lib/dm/long-casting-logic";
 import {
@@ -525,8 +525,11 @@ const argsSchema = z.object({
   srdName: z.string().max(80).optional(),
   // grant_item, reveal_item: what the item is (src/lib/srd/item-tags.ts).
   tags: z.array(z.enum(ITEM_TAGS)).max(12).optional(),
-  // grant_item, reveal_item: what one is worth, in gold pieces.
-  worth: z.coerce.number().positive().max(100000).optional(),
+  // grant_item, reveal_item: what one is worth, in gold pieces. A worth of
+  // nothing is no worth sent: a small model writes "worth":0 for a thing of
+  // no value (a rusted key, live table of 2026-12-12), and refused for it the
+  // item never reached the sheet.
+  worth: z.preprocess(unsetWhenNothing, z.coerce.number().positive().max(100000).optional()),
   qty: z.coerce.number().int().optional(),
   // use_item / purchase / use_resource.
   item: z.string().optional(),
@@ -660,7 +663,7 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
   }
-  const listed = srdNameFor(args.srdName, toolName);
+  const listed = srdNameFor(args.srdName, toolName, name);
   if ("error" in listed) {
     return listed;
   }
@@ -1244,7 +1247,7 @@ function dmMutation(
       if (badQty) {
         return { result: badQty };
       }
-      const listed = srdNameFor(args.srdName, "grant_item");
+      const listed = srdNameFor(args.srdName, "grant_item", name);
       if ("error" in listed) {
         return { result: listed };
       }
@@ -1283,7 +1286,7 @@ function dmMutation(
         return { result: { error: "reveal_item needs the description the sheet carries now.", retry: true } };
       }
       const revealed = args.revealedName?.trim() || name;
-      const listed = srdNameFor(args.srdName, "reveal_item");
+      const listed = srdNameFor(args.srdName, "reveal_item", revealed);
       if ("error" in listed) {
         return { result: listed };
       }
@@ -1460,7 +1463,7 @@ function dmMutation(
       }
       // The row a bought item is, as grant_item takes it; a sold one is the
       // carried line.
-      const listed = action === "buy" ? srdNameFor(args.srdName, "purchase") : {};
+      const listed = action === "buy" ? srdNameFor(args.srdName, "purchase", (args.item ?? "").trim()) : {};
       if ("error" in listed) {
         return { result: listed };
       }

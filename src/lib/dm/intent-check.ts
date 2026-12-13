@@ -27,7 +27,10 @@ import { listSheets } from "@/lib/db/sheets";
 import { withHitAim } from "@/lib/dm/last-hit";
 import { freshBudget, spendAction } from "@/lib/dm/action-budget";
 import { castSpell } from "@/lib/dm/cast-guard";
-import { isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
+import { directCardCalls, isStoredCast, type MessageIntent } from "@/lib/dm/intent-logic";
+import { directContextFor } from "@/lib/dm/direct-context";
+import { spellReachProblem } from "@/lib/dm/cast-reach";
+import { factsAsCast } from "@/lib/dm/mt-srd-metamagic";
 import { reactionTriggerProblem } from "@/lib/dm/reaction-spells";
 import { releaseStoredSpell } from "@/lib/dm/spell-storing";
 import { consumableRefusal } from "@/lib/dm/consumables";
@@ -39,7 +42,7 @@ import type { ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { hasItemTag } from "@/lib/srd/item-tags";
 import { scrollSpell } from "@/lib/srd/scrolls";
-import { spellEngineName } from "@/lib/content";
+import { spellEngineName, spellFactsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { reassertsControl, summonMixPlan, summonPlan, summonSpellFor } from "@/lib/srd/summon-spells";
 import { familiarKindOf, isFindFamiliar } from "@/lib/srd/familiar-forms";
@@ -94,6 +97,37 @@ function outOfReach(campaign: Campaign, encounter: ReturnType<typeof getActiveEn
       longRangeTiles: profile.longRangeTiles,
     })?.error ?? null
   );
+}
+
+// A spell card aimed at one foe the spell cannot reach from where its caster
+// stands, in the tool's own words: asked here as the attack card's reach is,
+// so the card is refused before it is posted and its player moves first. A
+// cleric's Sacred Flame at a sprite 70 feet off went through, the tool
+// refused it for its 60-foot range, and the table was told a prayer that
+// "does not come to life", eighty seconds on, with the action still unspent
+// and nothing to say so (live table of 2026-12-12). Only the plain casting
+// one creature takes by a save or with none, the engine's cast_at_enemy: a
+// spell sent again while it is held is measured from where it stands, an
+// attack-roll spell is the attack tool's to measure, and anything the card
+// carries that could change the range is left to the tool.
+function outOfSpellRange(campaign: Campaign, encounter: ReturnType<typeof getActiveEncounter>, sheet: CharacterSheet, intent: MessageIntent): string | null {
+  if (intent.card !== "spell" || !intent.spell || isStoredCast(intent) || intent.targetKind !== "enemy" || !intent.targetId || !encounter?.orderReady || !ownTurnOf(encounter, sheet.id)) {
+    return null;
+  }
+  if (textKey(sheet.concentratingOn ?? "") === textKey(intent.spell)) {
+    return null;
+  }
+  const authors = spellAuthorsFor(campaign);
+  const calls = directCardCalls(intent, sheet.id, directContextFor(campaign.id, intent, authors, sheet.id));
+  if (calls?.length !== 1 || calls[0].name !== "cast_at_enemy") {
+    return null;
+  }
+  const found = resolveTargetFoe(campaign.id, encounter, intent.targetId);
+  if (!found || found.status !== "alive") {
+    return null;
+  }
+  const facts = factsAsCast(sheet, spellFactsFor(intent.spell, authors));
+  return spellReachProblem({ encounterId: encounter.id, casterId: sheet.id, casterName: sheet.name, targetId: found.id, targetName: found.displayName, facts })?.error ?? null;
 }
 
 // Where the fight stands now, as a card is stamped with it when played and
@@ -232,7 +266,7 @@ export function intentRefusal(
       return verdict.error;
     }
     if (intent.card === "spell") {
-      return summonCardRefusal(campaign, sheet, intent);
+      return summonCardRefusal(campaign, sheet, intent) ?? outOfSpellRange(campaign, getActiveEncounter(campaign.id), sheet, intent);
     }
   }
   const encounter = getActiveEncounter(campaign.id);

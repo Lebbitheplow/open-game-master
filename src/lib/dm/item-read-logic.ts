@@ -163,12 +163,55 @@ function lineWritten(own: readonly Line[], written: string, language: TableLangu
 // the pack that holds it: one nobody listed carries (a strip of dried meat
 // the prose made up) is no claim, and what a character already carries is no
 // gain. null when the reply cannot be read at all.
+// How much of a quote must stand in the narration, word for word and in a
+// row, when it is not there whole.
+const QUOTE_RUN = 4;
+const QUOTE_SHARE = 0.6;
+
+// The narration's own words for a quote the reader copied: the quote, when it
+// is there whole; else the sentence that holds most of it in a row. A small
+// reader copies with one word changed: "the little iron disk you just pulled
+// out of that hidden panel" for the narration's "that little iron disk ...",
+// and the hand-off it had found was thrown away for it, so a disk a rogue
+// took never reached his pack (live table of 2026-12-12). Null when the
+// narration does not say it.
+export function standingQuote(text: string, quote: string): string | null {
+  const words = (part: string) => squash(part).split(/\s+/).filter(Boolean);
+  const asked = words(quote);
+  const told = words(text);
+  if (!asked.length) {
+    return null;
+  }
+  if (told.join(" ").includes(asked.join(" "))) {
+    return quote;
+  }
+  let best = 0;
+  let from = 0;
+  for (let start = 0; start < asked.length; start += 1) {
+    for (let at = 0; at < told.length; at += 1) {
+      let run = 0;
+      while (start + run < asked.length && at + run < told.length && asked[start + run] === told[at + run]) {
+        run += 1;
+      }
+      if (run > best) {
+        best = run;
+        from = start;
+      }
+    }
+  }
+  if (best < QUOTE_RUN || best < asked.length * QUOTE_SHARE) {
+    return null;
+  }
+  const kept = asked.slice(from, from + best).join(" ");
+  const sentence = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).find((part) => words(part).join(" ").includes(kept));
+  return sentence?.trim() ?? null;
+}
+
 export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[] | null {
   const raw = parseReaderReply(reply);
   if (!raw) {
     return null;
   }
-  const narration = squash(context.text);
   const lines: Line[] = [...context.carried].map(([ref, line]) => ({ ref, ...line }));
   const kept: ItemClaim[] = [];
   for (const entry of raw) {
@@ -178,10 +221,11 @@ export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[]
     }
     const claim = parsed.data;
     const name = context.party.get(claim.who);
-    if (!name || !narration.includes(squash(claim.quote))) {
+    const quote = name ? standingQuote(context.text, claim.quote) : null;
+    if (!name || !quote) {
       continue;
     }
-    const base = { kind: "item" as const, character: claim.who, name, quote: claim.quote, ...(claim.said === true && claim.change !== "gains" && claim.change !== "loses" ? { said: true as const } : {}) };
+    const base = { kind: "item" as const, character: claim.who, name, quote, ...(claim.said === true && claim.change !== "gains" && claim.change !== "loses" ? { said: true as const } : {}) };
     const copper = copperOf(claim.item);
     if (copper !== null) {
       if (copper > 0) {

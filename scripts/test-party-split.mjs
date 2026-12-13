@@ -335,6 +335,17 @@ test("who stays is held to the party and to words the players wrote, and the pla
   assert.deepEqual(parseParting(reply([{ name: "Bram", quote: "Bram stays on the quay" }], "the quay"), party, said, "The Quay"), { ids: ["b"], to: "" }, "the place they are leaving is no destination");
 });
 
+// The live table of 2026-12-12: "I go to the office and go through the desk"
+// was read as the rogue leaving the two who stood in that office.
+test("a place within call of those who stay parts nobody: the read says so in a field of its own", () => {
+  const [system] = partingReading({ party: ["Avery", "Bram"], place: "The Quay", words: [`[Avery] ${said}`] });
+  assert.match(system.content, /"within_call":true or false/);
+  const stays = [{ name: "Bram", quote: "Bram stays on the quay" }];
+  assert.equal(parseParting(JSON.stringify({ stays, to: "the office", within_call: true }), party, said, "The Quay"), null);
+  assert.deepEqual(parseParting(JSON.stringify({ stays, to: "the chandler's warehouse", within_call: false }), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" });
+  assert.deepEqual(parseParting(JSON.stringify({ stays, to: "the chandler's warehouse", within_call: "no" }), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "only a plain true keeps the party together");
+});
+
 test("the storyteller is told who is not going, and the call that says so", () => {
   const block = partingBlock({ ids: ["b"], to: "", at: 0 }, [party[0], party[2]]);
   assert.equal(

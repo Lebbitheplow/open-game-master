@@ -5,7 +5,7 @@ import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { getQuest, insertQuest, listQuests } from "@/lib/db/quests";
 import { editQuest } from "@/lib/db/quest-arc";
 import { publishEphemeral } from "@/lib/events";
-import { DM_ONLY_MARK, normalizeObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
+import { DM_ONLY_MARK, garbledObjectives, normalizeObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
 import { dismissHandout, publishHandout } from "@/lib/dm/scene-state";
 import { isUploadedImagePath } from "@/lib/uploads";
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
@@ -194,6 +194,8 @@ function questFor(campaignId: string, ref: { quest?: string }): Quest | ToolErro
   return named.find((quest) => quest.status === "active") ?? named[0] ?? noneNamed("No quest is titled", ref.quest, quests.map((quest) => quest.title));
 }
 
+const UNREAD_OBJECTIVES_NOTE = "The objectives sent were not whole lines, so the quest keeps the steps it had.";
+
 const questSchema = z.object({
   quest: z.string().trim().optional(),
   title: z.string().trim().max(120).optional(),
@@ -213,11 +215,15 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   } catch (error) {
     return badArguments("Invalid arguments: set_quest takes a title, objectives and a status.", error, rawArguments);
   }
+  // A list with filler lines in it (quest-logic.ts garbledObjectives) is no
+  // restatement of a quest that has its steps: they stand as they were.
+  const garbled = garbledObjectives(args.objectives);
+  const unread = (quest: Quest) => garbled && quest.objectives.length > 0;
   const update = (quest: Quest, retitle: boolean) =>
     editQuest(quest.id, {
       ...(args.title && retitle ? { title: args.title } : {}),
       // The steps already ticked stay ticked when the list is restated.
-      ...(args.objectives ? { objectives: normalizeObjectives(args.objectives, quest.objectives) } : {}),
+      ...(args.objectives && !unread(quest) ? { objectives: normalizeObjectives(args.objectives, quest.objectives) } : {}),
       ...(args.status ? { status: args.status as QuestStatus } : {}),
       ...(args.visibility ? { visibility: args.visibility } : {}),
     });
@@ -228,7 +234,7 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
     }
     const updated = update(quest, true);
     questsChanged(campaign.id);
-    return { ok: true, quest: updated };
+    return { ok: true, quest: updated, ...(unread(quest) ? { note: UNREAD_OBJECTIVES_NOTE } : {}) };
   }
   if (!args.title) {
     return { error: "A new quest needs a title.", retry: true };
@@ -246,7 +252,7 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
     return {
       ok: true,
       quest: updated,
-      note: `"${open.title}" was already in the log, so it was updated rather than added again.`,
+      note: `"${open.title}" was already in the log, so it was updated rather than added again.${unread(open) ? ` ${UNREAD_OBJECTIVES_NOTE}` : ""}`,
     };
   }
   if (listQuests(campaign.id).filter((quest) => quest.status === "active").length >= 40) {
