@@ -139,9 +139,15 @@
    is drawn wide: at the shared 24px the light channel is a hair. */
 [data-appearance="mecha"] {
   --theme-table-frame-width: 42px;
-  --theme-table-frame-width-small: 18px;
+  --theme-table-frame-width-small: 12px;
   --theme-lobby-frame-width: 48px;
   --theme-lobby-frame-width-small: 20px;
 }
 /* Dark metal on a dark deck: a soft shadow seats it on the page. */
 [data-appearance="mecha"] .theme-ornaments::before { filter: drop-shadow(0 2px 3px #0009); }
+/* A phone keeps 12px for the rail and nothing for a shadow: under the top
+   rail it fell on the table's name, and beside the side rails on the bar's
+   first icon and Ask the GM (scenario phone-frame), as in Haunted Manor. */
+@media (max-width: 1023px) {
+  [data-appearance="mecha"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { filter: none; }
+}

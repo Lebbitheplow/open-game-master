@@ -147,7 +147,7 @@
    at the shared 24px a crack is a hair and its glow is lost. */
 [data-appearance="meltdown"] {
   --theme-table-frame-width: 42px;
-  --theme-table-frame-width-small: 18px;
+  --theme-table-frame-width-small: 16px;
   --theme-lobby-frame-width: 48px;
   --theme-lobby-frame-width-small: 20px;
 }
@@ -170,8 +170,14 @@ html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-
 /* On a phone: 22px on the table let the drips cover the first line of a
    long title in large text. */
 @media (max-width: 1023px) {
-  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 18px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 16px; }
 }
 @media (max-width: 540px) {
   [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 24px; }
+}
+/* A phone keeps nothing for the leak's glow or the shadow: under the top
+   rail they fell on the table's name, and beside the left one on the bar's
+   first icon (scenario phone-frame), as in Haunted Manor. */
+@media (max-width: 1023px) {
+  html[data-appearance="meltdown"][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { filter: none; }
 }
