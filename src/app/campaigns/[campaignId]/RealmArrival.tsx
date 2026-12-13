@@ -70,6 +70,27 @@ export function RealmArrival({
   }, [campaignId, card, named, realmsVersion, t]);
 
   const shown = card && named?.n === card.n && leaving !== card.n ? card.n : null;
+  // Under the session header, whatever its height, as a break's banner sits
+  // (TableBreakBanner.tsx): over it, the card hid the header's own buttons.
+  const [top, setTop] = useState<number | null>(null);
+  useEffect(() => {
+    if (shown === null) {
+      return;
+    }
+    const header = document.querySelector<HTMLElement>(".session-header");
+    if (!header) {
+      return;
+    }
+    const place = () => setTop(Math.round(header.getBoundingClientRect().bottom) + 8);
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(header);
+    window.addEventListener("resize", place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [shown]);
   // Held long enough to read, then it goes on its own.
   useEffect(() => {
     if (shown === null) {
@@ -92,7 +113,7 @@ export function RealmArrival({
   }
   const home = card.realmId === "" && named.name === realmLabel(t, { id: "", name: "" });
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-16 z-[65] flex justify-center px-4">
+    <div className={cn("pointer-events-none fixed inset-x-0 z-[65] flex justify-center px-4", top === null && "top-16")} style={top === null ? undefined : { top }}>
       <div
         role="status"
         aria-live="polite"

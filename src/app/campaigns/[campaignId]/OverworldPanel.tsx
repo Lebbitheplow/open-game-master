@@ -70,6 +70,11 @@ type Stranded = Array<{ id: string; name: string }>;
 // where the place stood, so the move can be undone.
 type PinsFollowed = { locationId: string; name: string; pins: string[]; before: XY | null };
 
+// Asks the region map to show one realm (issue 1352): the party's Atlas and
+// the GM's pin card send it with { campaignId, realmId } ("" is the home
+// realm). The name is src/lib/worldforge/party-atlas.ts OPEN_REALM_MAP_EVENT.
+const OPEN_REALM_MAP_EVENT = "odm:open-realm-map";
+
 // How close to a dot a pointer has to be to mean it, in CSS pixels: a mouse
 // is precise, a finger is not.
 const REACH = { mouse: 12, touch: 22 };
@@ -207,6 +212,22 @@ export function OverworldPanel({
       cancelled = true;
     };
   }, [campaignId, placesKey, realmView, realmsKey, regionVersion]);
+
+  // A pin on the Atlas that stands for a realm opens that realm's map here,
+  // and brings the map into view.
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent<{ campaignId?: string; realmId?: string }>).detail;
+      if (!detail || detail.campaignId !== campaignId || typeof detail.realmId !== "string") {
+        return;
+      }
+      setRealmView(detail.realmId);
+      setChosenExit(null);
+      containerRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+    window.addEventListener(OPEN_REALM_MAP_EVENT, open);
+    return () => window.removeEventListener(OPEN_REALM_MAP_EVENT, open);
+  }, [campaignId]);
 
   const places = useMemo(() => (data ? regionPlaces(data.locations) : []), [data]);
   const multiRealm = offersRealms && spansRealms(data?.realms);
@@ -845,9 +866,9 @@ export function OverworldPanel({
             mapSize={{ width: data.map.width, height: data.map.height }}
           />
           {error ? <PanelError>{error}</PanelError> : null}
-          <OverworldAuthoring key={shownRealm ?? ""} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} />
+          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} />
           {multiRealm && data.realm ? (
-            <RealmSettings key={data.realm.id} campaignId={campaignId} realmId={data.realm.id} realmsKey={realmsKey} placeNames={data.locations.map((location) => location.name)} />
+            <RealmSettings key={`realm:${data.realm.id}`} campaignId={campaignId} realmId={data.realm.id} realmsKey={realmsKey} placeNames={data.locations.map((location) => location.name)} />
           ) : null}
         </>
       ) : null}

@@ -6,12 +6,13 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { NumberStepper } from "@/components/ui/NumberStepper";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Select } from "@/components/ui/Select";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import type { RealmKind } from "@/lib/realms/realm-logic";
 import { DANGER_PRESETS, dangerPresetOf, partOfChoices, type DangerPreset } from "@/lib/realms/realm-screen-logic";
-import { KitButton, PanelError, SettingToggle, kitButtonClass, panelField } from "./PanelKit";
+import { KitButton, PanelError, SettingToggle, panelField } from "./PanelKit";
 import { climateOptions, realmKindOptions, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { RealmCrossings } from "@/app/campaigns/[campaignId]/RealmCrossings";
 import { realmPath, realmRequest, useRealms } from "@/app/campaigns/[campaignId]/useRealms";
@@ -185,27 +186,24 @@ export function RealmSettings({
           </div>
           <div className={field}>
             <span className={caption}>{t("Danger on the road")}</span>
-            <div role="radiogroup" aria-label={t("Danger on the road")} data-pill-group="" className="flex flex-wrap items-center gap-1">
-              {([...DANGER_PRESETS.map((entry) => entry.id), "custom"] as DangerPreset[]).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={preset === id}
-                  data-on={preset === id ? "" : undefined}
-                  onClick={() => {
-                    setCustom(id === "custom");
-                    const value = DANGER_PRESETS.find((entry) => entry.id === id)?.value;
-                    if (value !== undefined && value !== danger) {
-                      void save({ danger: value });
-                    }
-                  }}
-                  className={kitButtonClass("small", preset === id ? "border-amber-500/60 bg-amber-400/10 text-amber-100" : "")}
-                >
-                  {presetLabel[id]}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              size="sm"
+              label={t("Danger on the road")}
+              // Five words do not fit the side panel's width on one line in
+              // the control's capitals: they wrap rather than hide two
+              // choices behind a scroll.
+              className="w-full flex-wrap"
+              optionClassName="pk-tap"
+              value={preset}
+              options={([...DANGER_PRESETS.map((entry) => entry.id), "custom"] as DangerPreset[]).map((id) => ({ value: id, label: presetLabel[id] }))}
+              onChange={(id) => {
+                setCustom(id === "custom");
+                const value = DANGER_PRESETS.find((entry) => entry.id === id)?.value;
+                if (value !== undefined && value !== danger) {
+                  void save({ danger: value });
+                }
+              }}
+            />
             {preset === "custom" ? (
               <NumberStepper value={danger} min={0} max={400} step={10} size="sm" suffix="%" label={t("Danger, against the campaign's usual")} onChange={(value) => void save({ danger: value })} className="reveal mt-1" />
             ) : null}
