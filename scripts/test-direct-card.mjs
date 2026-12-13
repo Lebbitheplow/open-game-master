@@ -848,5 +848,51 @@ await test("A weapon card at a foe out of the weapon's reach is refused as it is
   assert.equal(world.encounter().turnBudget?.actionUsed, true, "the card in reach was not played");
 });
 
+// Live table of 2026-12-12: a cleric's Sacred Flame card at a sprite 70 feet
+// off was posted, the engine refused it for the spell's 60-foot range, and the
+// table read a prayer that "does not come to life" eighty seconds later, with
+// nothing to say the action was still theirs. The spell's own range is asked
+// before the card is posted, as a weapon's reach is.
+await test("A spell card at a foe beyond the spell's range is refused as it is played, in the engine's words, and is taken once they are in range.", async () => {
+  const enemy = await stage(sefa);
+  floorOnTurn();
+  kit.openField();
+  kit.place(sefa.id, 2, 2);
+  kit.place(enemy.id, 16, 2);
+  const before = playerLines().length;
+  const intent = { card: "spell", spell: "Sacred Flame", slotLevel: 0, targetKind: "enemy", targetId: enemy.id, targetName: enemy.displayName };
+  const refused = await postCard(sefa, "I call down Sacred Flame on the dummy.", intent);
+  assert.equal(refused.status, 409, JSON.stringify(refused.json));
+  assert.match(String(refused.json?.error ?? ""), /is 70 ft from Sefa, beyond Sacred Flame's reach of 60 ft\. They must move closer or pick another target\./, JSON.stringify(refused.json));
+  assert.equal(playerLines().length, before, "the refused card was posted all the same");
+  assert.equal(world.encounter().turnBudget?.actionUsed ?? false, false, "the refused card spent the action");
+  // Sixty feet off, the same card is the cast it always was.
+  kit.place(enemy.id, 14, 2);
+  model.script([reply({ text: "Radiance falls on the dummy." })]);
+  const played = await postCard(sefa, "I call down Sacred Flame on the dummy.", intent);
+  assert.equal(played.status, 202, JSON.stringify(played.json));
+  const { dmQueueDepth } = await import("../src/lib/dm/queue.ts");
+  const until = Date.now() + 30_000;
+  while (dmQueueDepth(world.campaignId) > 0 && Date.now() < until) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  assert.equal(world.encounter().turnBudget?.actionUsed, true, "the card in range was not cast");
+  // An attack-roll spell is the attack's own to measure, and stays so.
+  const far = await stage(iris);
+  floorOnTurn();
+  kit.openField();
+  kit.place(iris.id, 2, 2);
+  kit.place(far.id, 16, 2);
+  model.script([reply({ text: "The bolt streaks across the field." })]);
+  world.dice(15, 4);
+  const bolt = await postCard(iris, "I hurl a Fire Bolt at the dummy.", { card: "spell", spell: "Fire Bolt", slotLevel: 0, targetKind: "enemy", targetId: far.id, targetName: far.displayName });
+  assert.equal(bolt.status, 202, JSON.stringify(bolt.json));
+  const wait = Date.now() + 30_000;
+  while (dmQueueDepth(world.campaignId) > 0 && Date.now() < wait) {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+  world.clearDice();
+});
+
 model.close();
 await finish();

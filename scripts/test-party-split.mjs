@@ -320,19 +320,78 @@ test("the players' words are asked whether the party parts, in few words", () =>
   assert.ok(system.content.startsWith(PARTING_PROMPT_START));
   assert.match(system.content, /When in doubt, nobody parts\./);
   assert.equal(user.content, `The party: Avery, Bram\nThey are at: The Quay\nThe players' words:\n[Avery] ${said}`);
-  assert.ok((system.content.length + user.content.length) / 4 < 330, `${Math.ceil((system.content.length + user.content.length) / 4)} tokens: a small read`);
+  // The ask itself never changes, so a local server reads it once and keeps it.
+  assert.ok(system.content.length / 4 < 420, `${Math.ceil(system.content.length / 4)} tokens of ask: a small read`);
+  assert.ok(user.content.length / 4 < 60, "and only the party, the place and the words are new each turn");
 });
 
-test("who stays is held to the party and to words the players wrote, and the place to one they are not at", () => {
-  const reply = (stays, to = "") => JSON.stringify({ stays, to });
-  assert.deepEqual(parseParting(reply([{ name: "Bram", quote: "Bram stays on the quay" }], "the chandler's warehouse."), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" });
-  assert.deepEqual(parseParting(`Here: ${reply([{ name: "bram", quote: "I leave him there" }])}`, party, said, "The Quay"), { ids: ["b"], to: "" });
-  assert.equal(parseParting(reply([]), party, said, "The Quay"), null);
-  assert.equal(parseParting(reply([{ name: "Bram", quote: "Bram waits outside" }]), party, said, "The Quay"), null, "words nobody wrote");
-  assert.equal(parseParting(reply([{ name: "The innkeeper", quote: "Bram stays on the quay" }]), party, said, "The Quay"), null, "nobody of the party");
+// One character as the reply places them.
+const goes = (name, quote, to = "", more = {}) => ({ name, way: 1, to, near: false, quote, ...more });
+const stays = (name, quote) => ({ name, way: 0, to: "", near: false, quote });
+const reading = (who, done = true) => JSON.stringify({ who, done });
+const kael = goes("Kael", "slip off alone to the chandler's warehouse", "the chandler's warehouse.");
+const bram = stays("Bram", "Bram stays on the quay");
+
+test("who does not go is held to the party and to words the players wrote, and the place to one they are not at", () => {
+  assert.deepEqual(parseParting(reading([kael, bram]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" });
+  assert.deepEqual(parseParting(`Here: ${reading([goes("kael", "slip off alone"), stays("bram", "I leave him there")])}`, party, said, "The Quay"), { ids: ["b"], to: "" });
+  assert.equal(parseParting(reading([], false), party, said, "The Quay"), null);
+  assert.equal(parseParting(reading([kael, stays("Bram", "Bram waits outside")]), party, said, "The Quay"), null, "words nobody wrote");
+  assert.equal(parseParting(reading([kael, stays("The innkeeper", "Bram stays on the quay")]), party, said, "The Quay"), null, "nobody of the party");
   assert.equal(parseParting("not json", party, said, "The Quay"), null);
-  assert.equal(parseParting(reply(party.map((sheet) => ({ name: sheet.name, quote: "slip off alone" }))), party, said, "The Quay"), null, "somebody has to go");
-  assert.deepEqual(parseParting(reply([{ name: "Bram", quote: "Bram stays on the quay" }], "the quay"), party, said, "The Quay"), { ids: ["b"], to: "" }, "the place they are leaving is no destination");
+  assert.equal(parseParting(reading(party.map((sheet) => stays(sheet.name, "Bram stays on the quay"))), party, said, "The Quay"), null, "somebody has to go");
+  assert.equal(parseParting(reading([bram]), party, said, "The Quay"), null, "and the words have to say who");
+  assert.equal(parseParting(reading(party.map((sheet) => goes(sheet.name, "slip off alone"))), party, said, "The Quay"), null, "somebody has to be left out of it");
+  assert.deepEqual(parseParting(reading([{ ...kael, to: "the quay" }, bram]), party, said, "The Quay"), { ids: ["b"], to: "" }, "the place they are leaving is no destination");
+  assert.deepEqual(parseParting(reading([{ ...kael, way: "1" }, { ...bram, way: "0" }]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "a way written as text is still the way");
+  assert.equal(parseParting(reading([{ ...kael, way: "first" }, bram]), party, said, "The Quay"), null, "and one that is no number places nobody");
+});
+
+// The live table of 2026-12-12: "I go to the office and go through the desk"
+// was read as the rogue leaving the two who stood in that office.
+test("a place within call of those who stay parts nobody: the read says so in a field of its own", () => {
+  const [system] = partingReading({ party: ["Avery", "Bram"], place: "The Quay", words: [`[Avery] ${said}`] });
+  assert.match(system.content, /"near":true or false/);
+  assert.equal(parseParting(reading([{ ...kael, to: "the office", near: true }, bram]), party, said, "The Quay"), null);
+  assert.deepEqual(parseParting(reading([{ ...kael, near: false }, bram]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" });
+  assert.deepEqual(parseParting(reading([{ ...kael, near: "no" }, bram]), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "only a plain true keeps the party together");
+  // One within call and one gone: only the one gone has left.
+  const words = "I look into the kitchen. Tovin rides back to the village.";
+  assert.deepEqual(parseParting(reading([goes("Kael", "I look into the kitchen", "the kitchen", { near: true }), goes("Tovin", "Tovin rides back to the village", "the village", { way: 2 })]), party, words, "The Inn"), { ids: ["k"], to: "The village" });
+});
+
+// The same table: "I scout ahead. Bram, wait here with Tovin." kept only Bram
+// back, since the old reply had one list of stayers with one quote each and
+// Tovin's place is said in a line about Bram.
+test("one told to wait with another keeps both back, though only one line says so", () => {
+  const words = "I scout ahead to the mill. Bram, wait here with Tovin.";
+  const scout = goes("Kael", "I scout ahead to the mill", "the mill");
+  assert.deepEqual(parseParting(reading([scout, stays("Bram", "Bram, wait here with Tovin"), stays("Tovin", "Bram, wait here with Tovin")]), party, words, "The Quay"), { ids: ["b", "t"], to: "The mill" });
+  // A small reader turns the line round for the second one, into words nobody
+  // wrote: the line that is there names them, going the same way.
+  assert.deepEqual(parseParting(reading([scout, stays("Bram", "wait here with Tovin"), stays("Tovin", "Tovin, wait here with Bram")]), party, words, "The Quay"), { ids: ["b", "t"], to: "The mill" });
+  assert.deepEqual(parseParting(reading([scout, stays("Bram", "wait here with Tovin"), goes("Tovin", "Tovin goes too", "", { way: 2 })]), party, words, "The Quay"), { ids: ["b"], to: "The mill" }, "but not one the reply sends another way");
+  assert.equal(parseParting(reading([scout, stays("Tovin", "Tovin waits")]), party, words, "The Quay"), null, "nor one no line of the players' names at all");
+});
+
+// And two players each off on an errand of their own were read as nobody
+// parting: nobody "stays".
+test("two who each go their own way part, and the story follows the larger group, or of two alike the first to go", () => {
+  const words = "I head to the temple to ask about the curse. Then I will go down to the docks and find the smuggler. Tovin comes with me.";
+  const temple = goes("Kael", "I head to the temple", "the temple");
+  const docks = goes("Bram", "go down to the docks", "the docks", { way: 2 });
+  assert.deepEqual(parseParting(reading([temple, docks]), party, words, "The Inn"), { ids: ["b"], to: "The temple" });
+  assert.deepEqual(parseParting(reading([temple, docks, goes("Tovin", "Tovin comes with me", "the docks", { way: 2 })]), party, words, "The Inn"), { ids: ["k"], to: "The docks" });
+});
+
+// And a plan, a suggestion and an order nobody took up were read as done.
+test("a parting only asked about, planned or suggested parts nobody", () => {
+  const [system] = partingReading({ party: ["Avery", "Bram"], place: "The Quay", words: [`[Avery] ${said}`] });
+  assert.match(system.content, /"done":true or false/);
+  assert.equal(parseParting(reading([kael, bram], false), party, said, "The Quay"), null);
+  assert.deepEqual(parseParting(JSON.stringify({ who: [kael, bram] }), party, said, "The Quay"), { ids: ["b"], to: "The chandler's warehouse" }, "only a plain false holds them: a reply without the field still named who goes");
+  const asked = "Should I slip off alone to the warehouse? Bram stays on the quay.";
+  assert.equal(parseParting(reading([goes("Kael", "Should I slip off alone to the warehouse?", "the warehouse"), bram]), party, asked, "The Quay"), null, "words that end as a question place nobody");
 });
 
 test("the storyteller is told who is not going, and the call that says so", () => {

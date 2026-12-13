@@ -19,6 +19,7 @@ import {
   withoutOrphanClosers,
   withoutRepeatedSentences,
   withoutToolTalk,
+  withoutPlayerEchoes,
 } from "../src/lib/dm/narration-tidy-logic.ts";
 
 let passed = 0;
@@ -272,6 +273,56 @@ check("a sentence naming a DM tool is the model thinking aloud and goes; tool na
   assert.equal(withoutToolTalk(leaked), "Bram presses forward through the mud. So we interpret: he intends to close in. The goblin snarls.");
   const story = "You travel north for a day, then heal at the shrine before you lift the gate.";
   assert.equal(withoutToolTalk(story), story);
+});
+
+// Live table of 2026-12-12, an End turn card: the reply was "We have the
+// end_turn result. Now we should narrate Sera's turn.Sera's turn begins. ..."
+// and the table read "Now we should narrate Sera's turn." above the story.
+check("the narrator planning its reply aloud is cut with the sentence that names the tool, and the story around it stays", () => {
+  const leaked = "We have the end_turn result. Now we should narrate Sera's turn.Sera’s turn begins. She steadies herself, her mace poised.";
+  assert.equal(withoutToolTalk(leaked), "Sera’s turn begins. She steadies herself, her mace poised.");
+  assert.equal(withoutToolTalk("Now narrate the result. The goblin falls."), "The goblin falls.");
+  assert.equal(withoutToolTalk("I should narrate this briefly. Rain hammers the roof."), "Rain hammers the roof.");
+  assert.equal(withoutToolTalk("The tool call succeeded. Kara's blade bites deep."), "Kara's blade bites deep.");
+  // A story's own sentences that share a word with them are left alone.
+  for (const story of [
+    "“We should tell the elder what we saw,” Kara says. The result of the vote is plain on every face.",
+    "The bard narrates the fall of the old king while the fire burns low.",
+    "We have the key now, and the door stands open.",
+    "Now the sprites wheel away over the water.",
+  ]) {
+    assert.equal(withoutToolTalk(story), story);
+  }
+});
+
+
+// Live table of 2026-12-12: three players posted in one beat, and the reply
+// opened on each of their lines under its transcript label before it told
+// anything. The labels are cut (withoutLineLabels), which left the table its
+// own words as the GM's first paragraphs.
+check("a player's own line copied out as a paragraph of the reply is cut, and what the story says of it stays", () => {
+  const lines = [
+    "\"We'll take the job, Elder. Before we go in: what does it pay, and who saw the miller last?\"",
+    "While Kara talks, I take the rusted key off its hook and look over the gate's lock.",
+    "\"Elder, may I see one of the sheep that was found?\"",
+  ];
+  const reply = [
+    "[Kara] “We’ll take the job, Elder. Before we go in: what does it pay, and who saw the miller last?”",
+    "[Vex] *grabs the rusted key* “Nothing seems out of place.”",
+    "[Sera] “Elder, may I see one of the sheep that was found?”",
+    "Elder Marlowe’s face softens with a weary smile. “The miller was last seen at the mill,” he says.",
+  ].join("\n\n");
+  const told = withoutPlayerEchoes(tableNarrationParts([reply], [], "english", ["Kara", "Vex", "Sera"]), lines);
+  assert.deepEqual(told, ["*grabs the rusted key* “Nothing seems out of place.”\n\nElder Marlowe’s face softens with a weary smile. “The miller was last seen at the mill,” he says."]);
+  // A line quoted inside the story is the story's, and so is a short cry taken up.
+  const woven = "Kara squares her shoulders. “We'll take the job, Elder,” she says, and the old man nods.";
+  assert.deepEqual(withoutPlayerEchoes([woven], lines), [woven]);
+  assert.deepEqual(withoutPlayerEchoes(["“Run!”\n\nThe bridge gives way behind you."], ["\"Run!\""]), ["“Run!”\n\nThe bridge gives way behind you."]);
+  // A reply that is nothing but the players' lines is left for the checks
+  // that send an empty reply back.
+  const only = "“Elder, may I see one of the sheep that was found?”";
+  assert.deepEqual(withoutPlayerEchoes([only], lines), [only]);
+  assert.deepEqual(withoutPlayerEchoes([reply], []), [reply]);
 });
 
 check("the same closing question two replies running is found, word for word only", () => {

@@ -186,6 +186,25 @@ test("a match never fires an event: the render still calls them opportunities", 
   assert.ok(text.includes("opportunities, NOT a schedule"));
 });
 
+// Live table of 2026-12-12: four planned events, all shown every turn, changed
+// places as the newest line matched one or another of them. The lines were the
+// same and their order was not, so a narrator that keeps the prompt it has read
+// read the rest of GAME STATE and the transcript again on each of those turns.
+test("the events shown are listed in the arc's own order, so the same events read the same whatever the scene matched", () => {
+  const arc = bigArc({ beats: 4, events: 4 });
+  const render = (cues) => renderArcForPrompt(arc, { stopWords: stopWordsFor("english"), ...cues });
+  const lines = (text) => text.split("\n").filter((line) => /^- \[ev\d+\] /.test(line));
+  const quiet = lines(render({}));
+  assert.equal(quiet.length, 4);
+  for (const scene of ["Scene 1", "Scene 2", "Scene 3", "Scene 4"]) {
+    assert.deepEqual(lines(render({ location: scene, recent: `We head for ${scene}.` })), quiet, `the list moved when the scene was ${scene}`);
+  }
+  // Which events are shown still follows the scene when not all fit.
+  const crowded = bigArc({ beats: 4, events: 20 });
+  const { trace } = renderArcPrompt(crowded, { stopWords: stopWordsFor("english"), location: "Scene 12" });
+  assert.ok(trace.events.find((pick) => pick.id === "ev12")?.included, "a scene's own event is shown first, however far down the plan");
+});
+
 // ---- the beat window ----
 
 test("a long act renders a window around [NOW] and counts the rest", () => {

@@ -66,7 +66,17 @@ await test("the whole party moving, named or not, keeps nothing and says nothing
   void world;
 });
 
-const STAYS = { stays: [{ name: "Bram", quote: "I wait on the quay" }, { name: "Mira", quote: "Mira and Tovin stay with Bram" }, { name: "Tovin", quote: "Mira and Tovin stay with Bram" }], to: "the old mill" };
+// The read's reply: each character the words place, the way they go (0 stays) and where.
+const parted = (to) => ({
+  who: [
+    { name: "Kael", way: 1, to, near: false, quote: "I go on alone" },
+    { name: "Bram", way: 0, to: "", near: false, quote: "I wait on the quay" },
+    { name: "Mira", way: 0, to: "", near: false, quote: "Mira and Tovin stay with Bram" },
+    { name: "Tovin", way: 0, to: "", near: false, quote: "Mira and Tovin stay with Bram" },
+  ],
+  done: true,
+});
+const STAYS = parted("the old mill");
 
 await test("the players' own words part the party: the storyteller is told, and its move of everyone is a move of those who go", async () => {
   const { world, kael, bram, away, lines, here } = await table({ split: false });
@@ -107,7 +117,7 @@ await test("a storyteller that records no move at all is put right by the server
   // With no place named there is nowhere to put the scene: the party stays as it was.
   const unnamed = await table({ split: false });
   model.script([reply({ text: "Kael slips off into the dusk." })]);
-  model.parting([{ ...STAYS, to: "" }]);
+  model.parting([parted("")]);
   await model.turn(unnamed.world, "Mira and Tovin stay with Bram, I wait on the quay he says. I go on alone.", unnamed.kael.id, unnamed.kael.userId);
   assert.deepEqual(unnamed.away(), []);
   assert.equal(getParty(unnamed.world.campaignId).parting, null);

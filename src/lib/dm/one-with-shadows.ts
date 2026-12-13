@@ -21,7 +21,7 @@ import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { cachedLitTiles } from "@/lib/battlemap/lit-cache";
 import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
 import { tileIndex } from "@/lib/battlemap/types";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { lightsWithZones } from "@/lib/dm/zone-rules";
 import { weatherObscurementTiles } from "@/lib/srd/weather";
 import { removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -54,7 +54,7 @@ export function brightSquare(campaignId: string, sheet: Pick<CharacterSheet, "id
   }
   const spot = at ?? token;
   const clock = getClock(campaignId);
-  const ambient = effectiveAmbient(map.ambient, map.outdoors, breakDown(clock.calendar, clock.instant).hour, clock.weather);
+  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   const zones = lightsWithZones(map);
   if (zones.length && magicalDarknessAt(zones, spot.x, spot.y)) {
     return null;

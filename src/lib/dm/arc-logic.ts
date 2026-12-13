@@ -76,6 +76,10 @@ export type SubArc = {
   beats: string[];
   status: "pending" | "active" | "resolved" | "abandoned";
   resolution?: string;
+  // A thread kept off the party's quest log until the story says one of
+  // these words (holdSpoilerThreads below): the villain's name, a later
+  // act's boss or place. Pending while it is held.
+  heldFor?: string[];
 };
 
 export type ArcEventKind =
@@ -586,6 +590,10 @@ function normalizeSubArc(raw: unknown, fallbackId: string): SubArc | null {
   const resolution = str(record.resolution, 200);
   if (resolution) {
     subArc.resolution = resolution;
+  }
+  const heldFor = strList(record.heldFor, 8, 80);
+  if (heldFor.length && status === "pending") {
+    subArc.heldFor = heldFor;
   }
   return subArc;
 }
@@ -2540,6 +2548,149 @@ function antagonistName(antagonist: string): string {
 
 type PlanShape = Pick<SagaPlan, "antagonist" | "sketches" | "finaleBoss">;
 
+// ---- threads the quest log does not show yet ----
+//
+// The planner's threads are the party's quest log from the first minute
+// (db/quests.ts syncArcQuests), and it is asked for opening threads whose
+// names and goals are safe to show. A small model wrote the whole saga's
+// quests instead: a table read "The River Spirit: Stop Malin and the summoned
+// river spirit before the flood" and "The Hidden Tower: Descend into the
+// underground tower" in its log before the opening narration, the villain's
+// name and the last act's place with them (live table of 2026-12-12). A
+// thread past the first whose name or goal says what the plan is still
+// keeping (the antagonist, the final boss, a later act's boss or place) is
+// held: pending, with the words it is held for, and on no log. The first
+// narration that says one of those words opens it (releaseThreadsNamedIn),
+// and so does the arc's own refresh when it marks the thread active.
+
+// A name's leading article, in the table languages.
+const ARTICLE = /^(?:the|an?|der|die|das|den|le|la|les|l'|el|los|las|il|lo|gli|i)\s+/i;
+// Words a name opens with that are not the name: said of half the cast.
+const TITLE_WORDS = new Set(["lord", "lady", "captain", "elder", "master", "mistress", "king", "queen", "prince", "princess", "baron", "count", "duke", "father", "mother", "brother", "sister", "doctor", "saint", "high", "great", "young"]);
+
+// The words one name is known by: the name whole, and each capitalised word
+// of it a line might use alone ("Malin" for "Malin Thorne").
+function nameTerms(name: string): string[] {
+  const whole = name.trim().replace(ARTICLE, "");
+  const key = textKey(whole);
+  if (key.length < 4) {
+    return [];
+  }
+  const words = whole
+    .split(/\s+/)
+    .filter((word) => /^\p{Lu}/u.test(word))
+    .map((word) => textKey(word))
+    .filter((word) => word.length >= 4 && !TITLE_WORDS.has(word));
+  return [...new Set([key, ...words])];
+}
+
+// What the plan is still keeping from the party, as the words a quest line
+// would give it away by. `publicText` is what the table has already read
+// (its own title, premise and setting): a word in it is no secret.
+export function spoilerTerms(plan: PlanShape, publicText: string): string[] {
+  const later = plan.sketches.filter((sketch) => sketch.act > 1);
+  const people = [antagonistName(plan.antagonist), plan.finaleBoss?.name ?? "", ...later.map((sketch) => sketch.boss?.name ?? "")];
+  const places = later.map((sketch) => textKey((sketch.place ?? "").trim().replace(ARTICLE, ""))).filter((place) => place.length >= 4);
+  return [...new Set([...people.flatMap(nameTerms), ...places])].filter((term) => !containsPhrase(publicText, term));
+}
+
+const significant = (text: string) => textKey(text.trim().replace(ARTICLE, "")).split(" ").filter((word) => word.length >= 4);
+
+// The words a thread is held for, or none: the terms its name or goal say,
+// and its own name when that is a later act's place cut short ("The Hidden
+// Tower" for "Hidden Tower Beneath the Mill").
+function heldTermsOf(subArc: Pick<SubArc, "name" | "goal">, plan: PlanShape, terms: readonly string[], publicText: string): string[] {
+  const said = `${subArc.name}\n${subArc.goal}`;
+  const found = terms.filter((term) => containsPhrase(said, term));
+  const nameWords = significant(subArc.name);
+  const short = nameWords.join(" ");
+  if (nameWords.length >= 2 && !containsPhrase(publicText, short)) {
+    for (const sketch of plan.sketches) {
+      const placeWords = new Set(significant(sketch.place ?? ""));
+      if (sketch.act > 1 && nameWords.every((word) => placeWords.has(word))) {
+        found.push(short);
+      }
+    }
+  }
+  return [...new Set(found)];
+}
+
+// The arc with those threads held. The first thread is the job the story
+// opens on and is never held; nor is one already settled.
+export function holdSpoilerThreads(arc: StoryArc, publicText: string): StoryArc {
+  if (!arc.saga) {
+    return arc;
+  }
+  const plan: PlanShape = { antagonist: arc.antagonist, sketches: arc.saga.sketches, finaleBoss: arc.saga.finaleBoss };
+  const terms = spoilerTerms(plan, publicText);
+  let changed = false;
+  const subArcs = arc.subArcs.map((subArc, index) => {
+    if (index === 0 || (subArc.status !== "active" && subArc.status !== "pending")) {
+      return subArc;
+    }
+    const heldFor = heldTermsOf(subArc, plan, terms, publicText);
+    if (!heldFor.length) {
+      return subArc;
+    }
+    changed = true;
+    return { ...subArc, status: "pending" as const, heldFor };
+  });
+  return changed ? { ...arc, subArcs } : arc;
+}
+
+// A step that scripts what one hero does: "Kara salutes the elder's request"
+// stood among the first beat's waypoints at a live table (2026-12-12), kind
+// narrative, and a beat cannot land until every step is ticked. Nothing
+// ticks a step like that unless that player happens to play it, so the
+// opening beat waits on a salute nobody knows is owed. What a hero does is
+// their player's: the step is dropped where the plan is read, and the beat
+// lands on its other steps. Only a step that opens on the hero's bare name,
+// so "Kara's old captain" (a person to meet) stays.
+export function withoutScriptedSteps(arc: StoryArc, heroes: readonly string[]): StoryArc {
+  const names = heroes.map((name) => name.trim()).filter((name) => name.length >= 2);
+  if (!names.length) {
+    return arc;
+  }
+  const scripted = (waypoint: Waypoint) =>
+    waypoint.kind === "narrative" &&
+    names.some((name) => {
+      const text = waypoint.text.trim();
+      return textKey(text.slice(0, name.length)) === textKey(name) && /^\s+\p{L}/u.test(text.slice(name.length));
+    });
+  let changed = false;
+  const beats = arc.beats.map((beat) => {
+    const kept = (beat.waypoints ?? []).filter((waypoint) => !scripted(waypoint));
+    if (kept.length === (beat.waypoints ?? []).length) {
+      return beat;
+    }
+    changed = true;
+    const { waypoints: _waypoints, ...rest } = beat;
+    return kept.length ? { ...rest, waypoints: kept } : rest;
+  });
+  return changed ? { ...arc, beats } : arc;
+}
+
+// Whether a thread is held off the quest log.
+export function threadHeld(subArc: Pick<SubArc, "status" | "heldFor">): boolean {
+  return subArc.status === "pending" && Boolean(subArc.heldFor?.length);
+}
+
+// The arc with every held thread opened that `told` names, or null when it
+// names none: the story has said the word, so the quest it spoils is no
+// secret any more.
+export function releaseThreadsNamedIn(arc: StoryArc, told: string): StoryArc | null {
+  let changed = false;
+  const subArcs = arc.subArcs.map((subArc) => {
+    if (!threadHeld(subArc) || !(subArc.heldFor ?? []).some((term) => containsPhrase(told, term))) {
+      return subArc;
+    }
+    changed = true;
+    const { heldFor: _heldFor, ...open } = subArc;
+    return { ...open, status: "active" as const };
+  });
+  return changed ? { ...arc, subArcs, updatedAt: new Date().toISOString() } : null;
+}
+
 // What is wrong with the shape of a freshly plotted saga's acts, in words
 // its planner can act on (arc.ts asks for one more plot when there is
 // any). These are the marks of the saga that was one errand cut in four:
@@ -2900,7 +3051,14 @@ export function renderArcPrompt(arc: StoryArc, cues?: SceneCues): { text: string
       cues,
       (event) => eventLine(event).length,
     );
-    for (const event of selection.included) {
+    // Shown in the arc's own order, whichever of them the scene matched:
+    // which events are shown follows the scene, but listed scene-first the
+    // same four events changed places from one turn to the next, and a
+    // narrator that keeps the prompt it has read (llama.cpp) read the rest of
+    // GAME STATE and the whole transcript again each time they did (live
+    // table of 2026-12-12: 8,000 tokens, over twenty seconds a turn).
+    const arcOrder = new Map(pending.map((event, index) => [event.id, index]));
+    for (const event of [...selection.included].sort((a, b) => (arcOrder.get(a.id) ?? 0) - (arcOrder.get(b.id) ?? 0))) {
       lines.push(eventLine(event));
     }
     trace.events = selection.picks;

@@ -160,7 +160,12 @@ export function notCarried(who: string, carried: string[], name: string, known: 
 // +1" would be the Longsword, and the +1 lost. A row the lists name with a
 // bonus ("Weapon +1", which a bare "Weapon" finds) is a family of items,
 // not one.
-export function srdNameFor(srdName: string | undefined, what: string): { srdName?: string } | ToolError {
+// `itemName`: the item's own name in the same call. A small model fills the
+// field with it ("item":"Rusted Key","srdName":"Rusted Key", live table of
+// 2026-12-12): where no list holds that name the field says nothing, and the
+// item is the thing its name says, as if srdName had been left out. Refused,
+// the key a hero had just been handed never reached their sheet.
+export function srdNameFor(srdName: string | undefined, what: string, itemName?: string): { srdName?: string } | ToolError {
   const listed = srdName?.trim();
   if (!listed) {
     return {};
@@ -172,6 +177,9 @@ export function srdNameFor(srdName: string | undefined, what: string): { srdName
   const canonical = ITEM_EN_BY_FR[textKey(listed)] ?? listed;
   const row = compositeGearNamed(canonical)?.name ?? magicItemNamed(canonical)?.name ?? itemRow({ name: canonical })?.name;
   if (!row) {
+    if (itemName && textKey(itemName) === textKey(listed)) {
+      return {};
+    }
     return { error: `${what}: no SRD or pack item is called "${listed}". Send srdName exactly as the item lists name it in English, or leave it out and name what it is in tags. Nothing changed.`, retry: true };
   }
   if (magicItemBonus(row)) {

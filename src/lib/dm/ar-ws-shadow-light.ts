@@ -28,7 +28,7 @@ import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { computeFov } from "@/lib/battlemap/los";
 import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
 import { carriedDimRadius, tileIndex, type AmbientLight, type BattleToken, type MapLight, type XY } from "@/lib/battlemap/types";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { lightSourcesWithZones, lightsWithZones } from "@/lib/dm/zone-rules";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -37,7 +37,7 @@ import { authoredSpendFor } from "@/lib/srd/authored-effects";
 // The light on a square of the board: bright, dim or dark.
 export function lightAt(campaignId: string, map: BattleMap, at: XY): AmbientLight {
   const clock = getClock(campaignId);
-  const ambient = effectiveAmbient(map.ambient, map.outdoors, breakDown(clock.calendar, clock.instant).hour, clock.weather);
+  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   const zones = lightsWithZones(map);
   if (zones.length && magicalDarknessAt(zones, at.x, at.y)) {
     return "dark";

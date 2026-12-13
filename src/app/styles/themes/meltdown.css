@@ -1,0 +1,183 @@
+/* meltdown: both brightness palettes, then its materials. See docs/appearance-themes.md.
+   A sealed shelter whose reactor lines are failing. The neutral ramp is the
+   shelter's own wall: dark poured concrete with the lights out by night,
+   pale grey-blue enamel under strip lights by day. The painted rail is one
+   fat service pipe, its enamel peeling to rust, split in long cracks with
+   the reactor's sludge glowing green inside them and hanging in drips.
+   That green is one small light outside the frame, --meltdown-glow: the
+   focus ring and the send key's edge. It is a yellow-green (hue about 125)
+   by night and a grey moss by day, both yellower and greyer than the app's
+   emerald (hue about 155), which keeps success, healing and poison their
+   own colour. The accent ramp is the pipe's enamel, a greyed blue (hue
+   about 215), clear of warning amber, the orange low-health bar and danger
+   red. Wasteland, which also suits post-apocalyptic, is the open road:
+   roll-cage tube, tyre and chain in desert rust. This is the shelter
+   underneath it, and nothing here is warm. */
+[data-appearance="meltdown"][data-theme="dark"] {
+  --background: #0a0c0c;
+  --foreground: #e2e7e6;
+  --color-stone-950: #0f1212;
+  --color-stone-900: #161a1a;
+  --color-stone-800: #212626;
+  --color-stone-700: #343b3b;
+  --color-stone-600: #687271;
+  --color-stone-500: #a4adac;
+  --color-stone-400: #b7bfbe;
+  --color-stone-300: #cbd2d1;
+  --color-stone-200: #dde2e1;
+  --color-stone-100: #eaeeed;
+  --color-stone-50: #f5f7f6;
+  --color-amber-950: #111a22;
+  --color-amber-900: #182633;
+  --color-amber-800: #223749;
+  --color-amber-700: #314d64;
+  --color-amber-600: #466a86;
+  --color-amber-500: #638aa7;
+  --color-amber-400: #86a8c1;
+  --color-amber-300: #a8c2d5;
+  --color-amber-200: #c8d9e6;
+  --color-amber-100: #e1ebf2;
+  --color-amber-50: #f1f6f9;
+  --material-inset: #0b0e0e;
+  --material-paper: #131717;
+  --material-metal: #c8d9e6;
+  --material-edge: #314d64;
+  /* Panels lie over the concrete nearly opaque: its grain shows at the edges
+     of a panel, never under a line of text. */
+  --material-panel-wash: linear-gradient(#161a1af2, #0f1212f5);
+  --material-control-wash: linear-gradient(#2a3131c7, #181d1ddb);
+  /* The page: the leak's glow rising from the floor, dark above. It lies
+     behind the panels, never on a reading surface. */
+  --material-body-wash: radial-gradient(ellipse 80% 45% at 50% 100%, #6dff2a14, transparent 70%), linear-gradient(#0a0c0c99, #060808d1);
+  --material-rail-wash: linear-gradient(#21262666, #0b0e0e8c);
+  --material-send-edge: #a6e36a;
+  --material-scrim: linear-gradient(#0d1a0f8c, #0a0c0c52 45%, #0a0c0ccc);
+  --meltdown-glow: #a6e36a;
+}
+[data-appearance="meltdown"][data-theme="light"] {
+  --background: #c9d1d6;
+  --foreground: #161c20;
+  --color-stone-950: #f0f3f5;
+  --color-stone-900: #e3e8eb;
+  --color-stone-800: #d3dade;
+  --color-stone-700: #b3bcc2;
+  --color-stone-600: #75808a;
+  --color-stone-500: #48525b;
+  --color-stone-400: #3c454d;
+  --color-stone-300: #2f373e;
+  --color-stone-200: #242a30;
+  --color-stone-100: #191e23;
+  --color-stone-50: #0f1317;
+  --color-amber-950: #eaf1f6;
+  --color-amber-900: #d7e3ec;
+  --color-amber-800: #b9cddc;
+  --color-amber-700: #8eaec6;
+  --color-amber-600: #436d8e;
+  --color-amber-500: #335976;
+  --color-amber-400: #294a63;
+  --color-amber-300: #203c51;
+  --color-amber-200: #182e3e;
+  --color-amber-100: #11212d;
+  --color-amber-50: #0b161e;
+  --material-inset: #f5f7f8;
+  --material-paper: #e7ebee;
+  --material-metal: #203c51;
+  --material-edge: #436d8e;
+  /* The strip lights on: panels are plain pale enamel, and the page between
+     them lets the painted wall through. */
+  --material-panel-wash: linear-gradient(#f0f3f5eb, #e3e8ebee);
+  --material-control-wash: linear-gradient(#e5e9ecdb, #ced5dae6);
+  --material-body-wash: linear-gradient(#c9d1d6b3, #bcc5cbc2);
+  --material-rail-wash: linear-gradient(#2a313166, #2a313166);
+  --material-send-edge: #8eaec6;
+  --material-scrim: linear-gradient(#e1e6e999, #e1e6e940 45%, #c9d1d6bb);
+  --meltdown-glow: #4d6b2c;
+}
+
+/* Materials that hold in both brightness modes: galvanised steel like the
+   pipe clamps, keys in the enamel's blue, and corners eased like a pipe
+   flange. */
+[data-appearance="meltdown"] {
+  /* The night palette again, in either brightness: what a painting carries
+     (the title screen's top fold) stays night in the day theme too.
+     scripts/test-appearance.mjs holds it equal to the dark block. */
+  --theme-night-background: #0a0c0c;
+  --theme-night-foreground: #e2e7e6;
+  --theme-night-stone-950: #0f1212;
+  --theme-night-stone-900: #161a1a;
+  --theme-night-stone-800: #212626;
+  --theme-night-stone-700: #343b3b;
+  --theme-night-stone-600: #687271;
+  --theme-night-stone-500: #a4adac;
+  --theme-night-stone-400: #b7bfbe;
+  --theme-night-stone-300: #cbd2d1;
+  --theme-night-stone-200: #dde2e1;
+  --theme-night-stone-100: #eaeeed;
+  --theme-night-stone-50: #f5f7f6;
+  --theme-night-amber-950: #111a22;
+  --theme-night-amber-900: #182633;
+  --theme-night-amber-800: #223749;
+  --theme-night-amber-700: #314d64;
+  --theme-night-amber-600: #466a86;
+  --theme-night-amber-500: #638aa7;
+  --theme-night-amber-400: #86a8c1;
+  --theme-night-amber-300: #a8c2d5;
+  --theme-night-amber-200: #c8d9e6;
+  --theme-night-amber-100: #e1ebf2;
+  --theme-night-amber-50: #f1f6f9;
+  /* Galvanised steel: a pipe clamp. */
+  --material-metal-finish: linear-gradient(135deg, #e9eef0, #8b9699 46%, #c6ced1 52%, #525c60);
+  --material-metal-ink: #10151a;
+  /* Enamel blue under light labels, the same in day and night. */
+  --material-primary-wash: linear-gradient(#335976f0, #203c51f5);
+  --material-send-wash: linear-gradient(#335976, #203c51);
+  /* What is chosen is bare concrete grey, so it never reads as one more blue key. */
+  --material-chosen-wash: linear-gradient(#4b5555, #2d3434);
+  --material-fitting-radius: 6px;
+  --material-fitting-wide-radius: 6px;
+  --material-control-radius: 4px;
+  --material-panel-radius: 5px;
+  --material-bubble-radius: 5px;
+  --material-tab-radius: 5px 5px 0 0;
+  --material-chip-radius: 4px;
+  --material-sigil-radius: 4px;
+  --appearance-corner: 0.25rem;
+}
+/* The rail is one fat pipe with cracks along it, so the frame is drawn wide:
+   at the shared 24px a crack is a hair and its glow is lost. */
+[data-appearance="meltdown"] {
+  --theme-table-frame-width: 42px;
+  --theme-table-frame-width-small: 14px;
+  --theme-lobby-frame-width: 48px;
+  --theme-lobby-frame-width-small: 20px;
+}
+/* A soft shadow seats the pipe on the page; by night the leak lights the
+   wall behind it a little. */
+[data-appearance="meltdown"][data-theme="dark"] .theme-ornaments::before {
+  filter: drop-shadow(0 0 5px #6dff2a2e) drop-shadow(0 2px 3px #000b);
+}
+[data-appearance="meltdown"][data-theme="light"] .theme-ornaments::before {
+  filter: drop-shadow(0 1px 2px #1e262c80);
+}
+/* Focus is the leak's own light, never one more blue edge. */
+html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-glow) !important; }
+/* The painting's corner block (elbow and half a clamp) is 17.5% of its side
+   and the pipe is about 0.7 of that block, with drips hanging a little
+   past it. So the painting is drawn wider than the room the layout keeps
+   for it, and the pipe itself comes out near that room's width. */
+[data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 48px; }
+[data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 56px; }
+/* On a phone: 22px on the table let the drips cover the first line of a
+   long title in large text. */
+@media (max-width: 1023px) {
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 14px; }
+}
+@media (max-width: 540px) {
+  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 24px; }
+}
+/* A phone keeps nothing for the leak's glow or the shadow: under the top
+   rail they fell on the table's name, and beside the left one on the bar's
+   first icon (scenario phone-frame), as in Haunted Manor. */
+@media (max-width: 1023px) {
+  html[data-appearance="meltdown"][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { filter: none; }
+}

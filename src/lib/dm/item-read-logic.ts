@@ -25,6 +25,7 @@
 
 import { z } from "zod";
 import { parseReaderReply, squash } from "./claims-logic.ts";
+import { replyJsonObject } from "../reply-json-logic.ts";
 import { stems } from "../language/language.ts";
 import { textKey } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
@@ -163,12 +164,55 @@ function lineWritten(own: readonly Line[], written: string, language: TableLangu
 // the pack that holds it: one nobody listed carries (a strip of dried meat
 // the prose made up) is no claim, and what a character already carries is no
 // gain. null when the reply cannot be read at all.
+// How much of a quote must stand in the narration, word for word and in a
+// row, when it is not there whole.
+const QUOTE_RUN = 4;
+const QUOTE_SHARE = 0.6;
+
+// The narration's own words for a quote the reader copied: the quote, when it
+// is there whole; else the sentence that holds most of it in a row. A small
+// reader copies with one word changed: "the little iron disk you just pulled
+// out of that hidden panel" for the narration's "that little iron disk ...",
+// and the hand-off it had found was thrown away for it, so a disk a rogue
+// took never reached his pack (live table of 2026-12-12). Null when the
+// narration does not say it.
+export function standingQuote(text: string, quote: string): string | null {
+  const words = (part: string) => squash(part).split(/\s+/).filter(Boolean);
+  const asked = words(quote);
+  const told = words(text);
+  if (!asked.length) {
+    return null;
+  }
+  if (told.join(" ").includes(asked.join(" "))) {
+    return quote;
+  }
+  let best = 0;
+  let from = 0;
+  for (let start = 0; start < asked.length; start += 1) {
+    for (let at = 0; at < told.length; at += 1) {
+      let run = 0;
+      while (start + run < asked.length && at + run < told.length && asked[start + run] === told[at + run]) {
+        run += 1;
+      }
+      if (run > best) {
+        best = run;
+        from = start;
+      }
+    }
+  }
+  if (best < QUOTE_RUN || best < asked.length * QUOTE_SHARE) {
+    return null;
+  }
+  const kept = asked.slice(from, from + best).join(" ");
+  const sentence = (text.match(/[^.!?\n]+[.!?]*/g) ?? []).find((part) => words(part).join(" ").includes(kept));
+  return sentence?.trim() ?? null;
+}
+
 export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[] | null {
   const raw = parseReaderReply(reply);
   if (!raw) {
     return null;
   }
-  const narration = squash(context.text);
   const lines: Line[] = [...context.carried].map(([ref, line]) => ({ ref, ...line }));
   const kept: ItemClaim[] = [];
   for (const entry of raw) {
@@ -178,10 +222,11 @@ export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[]
     }
     const claim = parsed.data;
     const name = context.party.get(claim.who);
-    if (!name || !narration.includes(squash(claim.quote))) {
+    const quote = name ? standingQuote(context.text, claim.quote) : null;
+    if (!name || !quote) {
       continue;
     }
-    const base = { kind: "item" as const, character: claim.who, name, quote: claim.quote, ...(claim.said === true && claim.change !== "gains" && claim.change !== "loses" ? { said: true as const } : {}) };
+    const base = { kind: "item" as const, character: claim.who, name, quote, ...(claim.said === true && claim.change !== "gains" && claim.change !== "loses" ? { said: true as const } : {}) };
     const copper = copperOf(claim.item);
     if (copper !== null) {
       if (copper > 0) {
@@ -206,4 +251,89 @@ export function checkItemMoves(reply: string, context: ItemContext): ItemClaim[]
     kept.push({ ...base, change: claim.change, item: line.name, carried: true, ...qty, ...to });
   }
   return kept;
+}
+
+// ---- the second look ----
+
+// A thing held out is not a thing taken, and the read above cannot be told
+// so. On a 20B local reader (the 16 GB minimum, 2026-12-12) a pedlar holding
+// a lantern out at a price, a key set on a counter "if you want it" and a
+// pouch slid across a table on a condition were each read as the hero's
+// gain, 25 times in 290 readings of 29 passages, and each sent the narrator
+// back to grant what nobody had taken. The rule against it is in the ask
+// already; said harder there, as one more rule, as a field for whether it is
+// done, for who holds the thing at the end, or as a change of its own for
+// what is only offered, it stopped at most half of them and cost real
+// hand-offs: a ration given away turned into one lost, and a disk the hero
+// had pulled from a panel was no longer found.
+//
+// So the read stays as it is, and what it found is asked about once more,
+// one thing at a time and nothing else: has this character got it; have they
+// parted with this money. Asked that alone, the same reader invented nothing
+// in the same 290 readings and lost no real hand-off to it; asked instead
+// whether "the hand-off has happened", it let the lantern through 8 times in
+// 10. It is asked only of
+// what would otherwise send the narrator back or leave it a note (a gain,
+// and money, that no call recorded and the engine does not settle itself),
+// so a turn that moves nothing, or moves it with its tools, asks nothing
+// more. Like the read it rides the claims reader's system prompt, with its
+// own job in the message.
+
+// Whether a claim is one the second look is asked about: a thing or money a
+// party character is read as gaining, and money they are read as paying or
+// losing. A carried thing handed over, used or lost is held to the pack that
+// holds it and needs no second look.
+export function needsSecondLook(claim: ItemClaim): boolean {
+  return claim.change === "gains" || claim.copper !== undefined;
+}
+
+// The first line of each of the two questions, for what answers the reader
+// in a test (scripts/lib/claims-reader.mjs).
+export const ITEM_LOOK_STARTS = ["Ask: taken\n", "Ask: paid\n"] as const;
+
+const LOOK_HEAD = "This message is a different job from the one described above. The claim kinds and the rules above do not apply to it: follow only what this message says.";
+
+// The question for one claim: whether the character has the thing in their
+// keeping when the narration ends, or, for money leaving them, whether they
+// have parted with it.
+export function secondLookRequest(claim: Pick<ItemClaim, "name" | "change" | "item" | "qty">, said: string, narration: string): string {
+  const name = claim.name;
+  const thing = `${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item}`;
+  const passage = `Character: ${name}\n\nPlayer's words:\n<<<\n${said.trim() || "(none)"}\n>>>\n\nNarration:\n<<<\n${narration}\n>>>`;
+  if (claim.change === "gains") {
+    return `${ITEM_LOOK_STARTS[0]}${LOOK_HEAD} Below are what the players wrote, the narration that answered them, and one thing in it. Say whether ${name} has that thing in their keeping when the narration ends.
+
+Answer with exactly one JSON object: {"has":"yes"|"no"}
+- "yes": ${name} took it, picked it up, pocketed it or was handed it: it is in their hand, pack or purse now, however the narration tells it, a character's spoken words included.
+- "no": it is only held out or slid toward them, set down for the taking, shown, named at a price, promised or offered on a condition, and ${name} has not yet taken it up, paid or agreed; or the one offering still has a hand on it.
+
+Thing: ${thing}
+${passage}`;
+  }
+  return `${ITEM_LOOK_STARTS[1]}${LOOK_HEAD} Below are what the players wrote, the narration that answered them, and an amount of money in it. Say whether ${name} has parted with that money when the narration ends.
+
+Answer with exactly one JSON object: {"paid":"yes"|"no"}
+- "yes": ${name} handed it over, counted it out or paid it, or it was taken from them: it is out of their purse now, however the narration tells it, a character's spoken words included.
+- "no": it is only a price named, asked for, demanded or offered, and ${name} has not yet paid it or agreed to.
+
+Money: ${thing}
+${passage}`;
+}
+
+// What the second look answered: true when the hand-off stands, false when
+// the thing was not taken or the money not paid, null when the reply says
+// neither (the claim then stands as it was read: the narrator is asked, as
+// it always was).
+export function secondLookAnswer(reply: string): boolean | null {
+  const record = replyJsonObject(reply);
+  if (!record || typeof record !== "object") {
+    return null;
+  }
+  const { has, paid } = record as { has?: unknown; paid?: unknown };
+  const answer = has ?? paid;
+  if (answer === true || answer === false) {
+    return answer;
+  }
+  const word = typeof answer === "string" ? textKey(answer) : "";
+  return word === "yes" ? true : word === "no" ? false : null;
 }

@@ -26,7 +26,7 @@ import { cachedLitTiles } from "@/lib/battlemap/lit-cache";
 import { darkvisionTilesFromText, hasLineOfSight, hasLineOfSightBetween } from "@/lib/battlemap/los";
 import { ambientAt, magicalDarknessAt } from "@/lib/battlemap/scene";
 import { chebyshev, tileIndex, type BattleToken, type XY } from "@/lib/battlemap/types";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { sensesFromBlock, sensesFromText, type Senses } from "@/lib/srd/senses";
 import { formSenses } from "@/lib/srd/mt-srd-form-senses";
 import { weatherObscurementTiles } from "@/lib/srd/weather";
@@ -167,12 +167,7 @@ function sightByLight(input: {
     return null;
   }
   const clock = getClock(input.campaignId);
-  const ambient = effectiveAmbient(
-    map.ambient,
-    map.outdoors,
-    breakDown(clock.calendar, clock.instant).hour,
-    clock.weather,
-  );
+  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   // A spell area on the sight line (a fog cloud, magical darkness, an opaque
   // wall) blinds as darkness does, and Daylight lights: zone-rules.ts.
   // `self`: an area its own caster sees through (a Darkness paid for through
@@ -247,7 +242,7 @@ export function standsInDarkness(campaignId: string, encounterId: string, refId:
     return null;
   }
   const clock = getClock(campaignId);
-  const ambient = effectiveAmbient(map.ambient, map.outdoors, breakDown(clock.calendar, clock.instant).hour, clock.weather);
+  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   const zones = lightsWithZones(map);
   if (zones.length && magicalDarknessAt(zones, at.x, at.y)) {
     return true;
