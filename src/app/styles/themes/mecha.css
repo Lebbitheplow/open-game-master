@@ -1,0 +1,147 @@
+/* mecha: both brightness palettes, then its materials. See docs/appearance-themes.md.
+   A battle suit in its hangar. The neutral ramp is the suit's own armor:
+   blue-black gunmetal by night, pale ceramic plate under flat daylight by
+   day. The orange in this theme is only in the painted frame, where the
+   light channel on each piston and the visor at each corner are lit; it
+   never joins a ramp, because the app's warnings are amber, its low-health
+   bar is orange and danger is red, and an orange key would sit beside each.
+   The accent ramp is the blue of visor glass and cockpit instruments (hue
+   about 212, held low in chroma), clear of all three and of success green.
+   Neon District and Noir also suit cyberpunk: those are lit tube on black
+   glass, and no colour at all. This one is heavy plate and moving parts. */
+[data-appearance="mecha"][data-theme="dark"] {
+  --background: #0b0e12;
+  --foreground: #e4e9ef;
+  --color-stone-950: #0f1318;
+  --color-stone-900: #161b22;
+  --color-stone-800: #20262f;
+  --color-stone-700: #323a46;
+  --color-stone-600: #667281;
+  --color-stone-500: #a3adb9;
+  --color-stone-400: #b6bec8;
+  --color-stone-300: #cbd1d9;
+  --color-stone-200: #dde1e7;
+  --color-stone-100: #eaedf1;
+  --color-stone-50: #f5f6f8;
+  --color-amber-950: #101c2b;
+  --color-amber-900: #16283d;
+  --color-amber-800: #1f3a57;
+  --color-amber-700: #2c5078;
+  --color-amber-600: #3f6c9c;
+  --color-amber-500: #5b8cbd;
+  --color-amber-400: #80a9d3;
+  --color-amber-300: #a4c2e2;
+  --color-amber-200: #c6d9ee;
+  --color-amber-100: #e0ebf6;
+  --color-amber-50: #f1f6fb;
+  --material-inset: #0c0f14;
+  --material-paper: #131820;
+  --material-metal: #c6d9ee;
+  --material-edge: #2c5078;
+  /* Panels lie over the deck plate nearly opaque: its cells show at the
+     edges of a panel, never under a line of text. */
+  --material-panel-wash: linear-gradient(#161b22f2, #0f1318f5);
+  --material-control-wash: linear-gradient(#2a323dc7, #181d25db);
+  /* The page: one work lamp's warm pool at the top, hangar shadow below. */
+  --material-body-wash: radial-gradient(ellipse 80% 45% at 50% 0%, #ff8a1f17, transparent 70%), linear-gradient(#0b0e1299, #07090cd1);
+  --material-rail-wash: linear-gradient(#20262f66, #0c0f148c);
+  --material-send-edge: #80a9d3;
+  --material-scrim: linear-gradient(#0e16229c, #0b0e1252 45%, #0b0e12cc);
+}
+[data-appearance="mecha"][data-theme="light"] {
+  --background: #cdd2d8;
+  --foreground: #171c22;
+  --color-stone-950: #f1f3f5;
+  --color-stone-900: #e4e7eb;
+  --color-stone-800: #d5d9de;
+  --color-stone-700: #b5bbc3;
+  --color-stone-600: #77808b;
+  --color-stone-500: #4a525c;
+  --color-stone-400: #3e454e;
+  --color-stone-300: #31373f;
+  --color-stone-200: #252a31;
+  --color-stone-100: #1a1e24;
+  --color-stone-50: #101318;
+  --color-amber-950: #eaf1f9;
+  --color-amber-900: #d6e3f1;
+  --color-amber-800: #b7cde5;
+  --color-amber-700: #8aaed3;
+  --color-amber-600: #3f6d9f;
+  --color-amber-500: #2f5884;
+  --color-amber-400: #26496f;
+  --color-amber-300: #1e3b5a;
+  --color-amber-200: #172d45;
+  --color-amber-100: #102031;
+  --color-amber-50: #0a1520;
+  --material-inset: #f6f7f9;
+  --material-paper: #e8ebee;
+  --material-metal: #1e3b5a;
+  --material-edge: #3f6d9f;
+  /* The bay doors open: panels are plain pale plate, and the page between
+     them lets the ceramic cells through. */
+  --material-panel-wash: linear-gradient(#f1f3f5eb, #e4e7ebee);
+  --material-control-wash: linear-gradient(#e6e9eddb, #cfd4dae6);
+  --material-body-wash: linear-gradient(#cdd2d8b3, #c0c6cdc2);
+  --material-rail-wash: linear-gradient(#2a323d66, #2a323d66);
+  --material-send-edge: #8aaed3;
+  --material-scrim: linear-gradient(#e2e5e999, #e2e5e940 45%, #cdd2d8bb);
+}
+
+/* Materials that hold in both brightness modes: chrome like the piston rods,
+   keys in visor blue, and corners cut square like armor plate. */
+[data-appearance="mecha"] {
+  /* The night palette again, in either brightness: what a painting carries
+     (the title screen's top fold) stays night in the day theme too.
+     scripts/test-appearance.mjs holds it equal to the dark block. */
+  --theme-night-background: #0b0e12;
+  --theme-night-foreground: #e4e9ef;
+  --theme-night-stone-950: #0f1318;
+  --theme-night-stone-900: #161b22;
+  --theme-night-stone-800: #20262f;
+  --theme-night-stone-700: #323a46;
+  --theme-night-stone-600: #667281;
+  --theme-night-stone-500: #a3adb9;
+  --theme-night-stone-400: #b6bec8;
+  --theme-night-stone-300: #cbd1d9;
+  --theme-night-stone-200: #dde1e7;
+  --theme-night-stone-100: #eaedf1;
+  --theme-night-stone-50: #f5f6f8;
+  --theme-night-amber-950: #101c2b;
+  --theme-night-amber-900: #16283d;
+  --theme-night-amber-800: #1f3a57;
+  --theme-night-amber-700: #2c5078;
+  --theme-night-amber-600: #3f6c9c;
+  --theme-night-amber-500: #5b8cbd;
+  --theme-night-amber-400: #80a9d3;
+  --theme-night-amber-300: #a4c2e2;
+  --theme-night-amber-200: #c6d9ee;
+  --theme-night-amber-100: #e0ebf6;
+  --theme-night-amber-50: #f1f6fb;
+  /* Polished chrome: a piston rod. */
+  --material-metal-finish: linear-gradient(135deg, #eef2f6, #8a949f 46%, #c9d0d8 52%, #4d5661);
+  --material-metal-ink: #10141a;
+  /* Visor blue under light labels, the same in day and night. */
+  --material-primary-wash: linear-gradient(#2f5884f0, #1e3b5af5);
+  --material-send-wash: linear-gradient(#2f5884, #1e3b5a);
+  /* What is chosen is the suit's own gunmetal, so it never reads as one more blue key. */
+  --material-chosen-wash: linear-gradient(#4a535f, #2c333c);
+  --material-fitting-radius: 4px;
+  --material-fitting-wide-radius: 4px;
+  --material-control-radius: 2px;
+  --material-panel-radius: 3px;
+  --material-bubble-radius: 3px;
+  --material-tab-radius: 3px 3px 0 0;
+  --material-chip-radius: 2px;
+  --material-sigil-radius: 2px;
+  --appearance-corner: 0.15rem;
+}
+/* The rail is a piston as thick as the corner block beside it, so the frame
+   is drawn wide: at the shared 24px the light channel is a hair. */
+[data-appearance="mecha"] {
+  --theme-table-frame-width: 42px;
+  --theme-table-frame-width-small: 18px;
+  --theme-lobby-frame-width: 48px;
+  --theme-lobby-frame-width-small: 20px;
+}
+/* Dark metal on a dark deck: a soft shadow seats it on the page. */
+[data-appearance="mecha"] .theme-ornaments::before { filter: drop-shadow(0 2px 3px #0009); }

@@ -2,7 +2,7 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone", "bot", "radiation"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
@@ -295,6 +295,48 @@ export const APPEARANCE_THEMES = [
     artDay: {
       texture: "/assets/themes/ossuary/undyed-linen-v1.webp",
       backdrop: "/assets/themes/ossuary/ossuary-by-daylight-v1.webp",
+    },
+  },
+  {
+    id: "mecha", name: "Mecha", description: "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.", icon: "bot", suits: ["cyberpunk"],
+    // Each rail is one hydraulic piston: a gunmetal cylinder with a channel of
+    // orange light along it and a chrome rod out of each end. Each corner is
+    // an armor block with a lit visor slit, painted in the frame, so the
+    // theme has no corner piece. The rail is as thick as the block, which
+    // ends at 11.03% of the side: the build repeats one length of each
+    // cylinder three times over, so a rail shows a few long pistons.
+    frameSlice: 11.03,
+    art: {
+      texture: "/assets/themes/mecha/deck-plate-v1.webp",
+      frame: "/assets/themes/mecha/piston-rail-frame-v1.webp",
+      backdrop: "/assets/themes/mecha/night-hangar-v1.webp",
+    },
+    // The same hangar with the bay doors open: pale ceramic plate and flat
+    // daylight. The suit's frame does not change.
+    artDay: {
+      texture: "/assets/themes/mecha/ceramic-plate-v1.webp",
+      backdrop: "/assets/themes/mecha/open-bay-v1.webp",
+    },
+  },
+  {
+    id: "meltdown", name: "Meltdown", description: "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.", icon: "radiation", suits: ["post_apocalyptic"],
+    // Each rail is one fat shelter pipe, its grey-blue enamel peeling to
+    // rust, split in long cracks that glow green and drip. Each corner is the
+    // pipe's own elbow, painted in the frame, so the theme has no corner
+    // piece. The slice falls through the middle of the clamp beside each
+    // elbow, at 17.5% of the side, so two half clamps meet as one where the
+    // rail repeats.
+    frameSlice: 17.5,
+    art: {
+      texture: "/assets/themes/meltdown/dark-concrete-v1.webp",
+      frame: "/assets/themes/meltdown/leaking-pipe-frame-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
+    },
+    // The same corridor with the strip lights on: pale enamel walls, and the
+    // leak faint in the white light. The pipe does not change.
+    artDay: {
+      texture: "/assets/themes/meltdown/shelter-enamel-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-lit-v1.webp",
     },
   },
 ] as const satisfies readonly AppearanceDefinition[];
