@@ -4,6 +4,8 @@ import { leadOf } from "@/lib/worldforge/account";
 import { PLAY_WORDS } from "@/lib/worldforge/play-fields";
 import { packOmissions, type PackOmission } from "@/lib/workshop/to-pack-omissions";
 import { accountOfRow, readBundleWorld, type WorldRow } from "@/lib/workshop/to-pack-world";
+import { CLIMATES } from "@/lib/srd/weather";
+import { PACK_REALMS_MAX, type PackRealm } from "@/lib/worlds/pack-realms";
 
 export type { PackOmission } from "@/lib/workshop/to-pack-omissions";
 
@@ -161,12 +163,43 @@ function factionLine(summary: string, homes: string[], members: string[]): { blu
   return { blurb: line, cut, homes: 0, members: 0 };
 }
 
+// The lands of a workshop that spans more than one, as a pack names them
+// (src/lib/worlds/pack-realms.ts): the home realm first, under its own name
+// or the workshop's, then the rest, and each realm's name by its ref. Empty
+// for a workshop of one land, whose pack names no realm.
+function packLands(bundle: WorkshopBundle): { realms: PackRealm[]; nameOf: Map<string, string> } {
+  const all = bundle.realms ?? [];
+  if (!all.some((realm) => realm.ref !== "")) {
+    return { realms: [], nameOf: new Map() };
+  }
+  const home = all.find((realm) => realm.ref === "");
+  const climateOf = (climate: string) => ((CLIMATES as readonly string[]).includes(climate) ? { climate: climate as PackRealm["climate"] } : {});
+  const realms: PackRealm[] = [
+    { name: clip(home?.name || bundle.manifest.name, 60) || "Home", kind: home?.kind ?? "realm", blurb: clip(home?.flavor ?? "", 200), ...climateOf(home?.climate ?? "") },
+  ];
+  const nameOf = new Map<string, string>([["", realms[0].name]]);
+  for (const realm of all) {
+    if (realm.ref === "" || realms.length >= PACK_REALMS_MAX) continue;
+    const name = clip(realm.name, 60);
+    if (!name || realms.some((entry) => textKey(entry.name) === textKey(name))) continue;
+    realms.push({ name, kind: realm.kind, blurb: clip(realm.flavor, 200), ...climateOf(realm.climate) });
+    nameOf.set(realm.ref, name);
+  }
+  return { realms, nameOf };
+}
+
+function filedIn(lands: { nameOf: Map<string, string> }, ref: string | undefined): { realm?: string } {
+  const name = lands.nameOf.get(ref ?? "");
+  return lands.nameOf.size && name ? { realm: name } : {};
+}
+
 export function compileToPack(bundle: WorkshopBundle): CompiledPack {
   const warnings: string[] = [];
   const world = readBundleWorld(bundle);
   const { doc, rows } = world;
   const carried: Carried = { links: new Set(), fields: new Set(), shortened: [] };
   const open = (row: WorldRow) => !row.held;
+  const lands = packLands(bundle);
 
   // ---- factions ----
 
@@ -205,7 +238,7 @@ export function compileToPack(bundle: WorkshopBundle): CompiledPack {
     for (const link of memberLinks) {
       if (shownMembers.has(textKey(world.nameOf(link.from)))) carried.links.add(link.id);
     }
-    return { name: clip(row.name, FACTION_NAME_MAX), blurb: line.blurb };
+    return { name: clip(row.name, FACTION_NAME_MAX), blurb: line.blurb, ...filedIn(lands, bundle.factions[index].realms?.[0]) };
   });
   // Older lore filed under "factions", for a workshop written before the
   // Factions tool; a native faction of the same name wins.
@@ -233,7 +266,8 @@ export function compileToPack(bundle: WorkshopBundle): CompiledPack {
   const locations = rows.location.filter(open).map((row) => {
     const { line, cut } = lineOf(accountOfRow(row), LOCATION_BLURB_MAX);
     if (cut) carried.shortened.push(row.name);
-    return { name: clip(row.name, LOCATION_NAME_MAX), blurb: line };
+    const place = bundle.locations[Number(row.ref.slice("location:#".length))];
+    return { name: clip(row.name, LOCATION_NAME_MAX), blurb: line, ...filedIn(lands, place?.realm ?? "") };
   });
 
   // Hooks are the storyboard's hook cards, which is the one beat kind that
@@ -300,6 +334,8 @@ export function compileToPack(bundle: WorkshopBundle): CompiledPack {
     monsters: [],
     alignments: [],
     nameSeeds: { people, places },
+    // A workshop of several lands names them, home first (issue 1352).
+    ...(lands.realms.length ? { realms: lands.realms } : {}),
     factions,
     locations,
     hooks,

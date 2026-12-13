@@ -27,6 +27,7 @@ const { SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const { SRD_ARMOR } = await import("../src/lib/srd/armor.ts");
 const { normalizeCreatureType } = await import("../src/lib/bestiary/statblock.ts");
 const { packArtSlots, MAX_PACK_ART_BYTES } = await import("../src/lib/worlds/art.ts");
+const { packRealmProblems } = await import("../src/lib/worlds/pack-realms.ts");
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
 const target = path.resolve(process.argv[2] ?? path.join(scriptsDir, "..", "data", "worlds"));
@@ -132,6 +133,12 @@ for (const { file, pack } of packs) {
   }
   const slugs = pack.monsters.map((entry) => entry.slug);
   check(file, new Set(slugs).size === slugs.length, "duplicate monster slugs");
+
+  // A world of several lands (issue 1352): every realm a place or faction
+  // names is one the pack lists, and no two share a name.
+  for (const problem of packRealmProblems(pack)) {
+    check(file, false, problem);
+  }
 
   const codes = new Set(["LG", "NG", "CG", "LN", "N", "CN", "LE", "NE", "CE"]);
   for (const code of pack.alignments) {
