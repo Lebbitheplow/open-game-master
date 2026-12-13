@@ -17,6 +17,10 @@ import { KitButton, PanelError, RowMenu } from "./PanelKit";
 import { SkyLayer } from "@/components/SkyLayer";
 import { TheatreInserts } from "@/app/campaigns/[campaignId]/TheatreInserts";
 import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
+import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
+import { realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { useRealms } from "@/app/campaigns/[campaignId]/useRealms";
+import { groupByRealm, spansRealms } from "@/lib/realms/realm-screen-logic";
 import type { CastMember } from "@/lib/dm/cast";
 import type { Speaker } from "@/lib/dm/speech";
 import type { SceneState } from "@/lib/scene/state";
@@ -39,6 +43,10 @@ import type {
 // entrance, a village's hall) indented beneath it by their short names.
 // Whoever runs the story files an area under a bigger place, or lifts it
 // out, from the area's menu.
+//
+// On a table that spans several realms (issue 1352) the list is grouped by
+// realm, and whoever runs the story can move a place to another realm's map
+// from the same menu.
 export function MapPanel({
   campaignId,
   locations,
@@ -47,6 +55,7 @@ export function MapPanel({
   genre,
   scene = null,
   inserts = null,
+  realmsKey = 0,
 }: {
   campaignId: string;
   locations: CampaignLocation[];
@@ -59,6 +68,8 @@ export function MapPanel({
   // Theatre inserts (docs/vtt-parity-implementation-plan.md 8.3): who is
   // speaking in the latest passage, and the faces to show for them.
   inserts?: { speakers: Speaker[]; cast: CastMember[]; messageId: string } | null;
+  // Bumped on realms_updated, so the realm groups read their names again.
+  realmsKey?: number;
 }) {
   const current = locations.find((location) => location.isCurrent) ?? null;
   const t = useT();
@@ -88,6 +99,11 @@ export function MapPanel({
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const canPaint = offersImages(useCapabilities());
+  const realms = useRealms(campaignId, realmsKey)?.realms ?? [];
+  const severalRealms = spansRealms(realms);
+  // The area the "Which realm" picker was opened for, held by id as below.
+  const [movingId, setMovingId] = useState<string | null>(null);
+  const movingPlace = movingId ? (locations.find((location) => location.id === movingId) ?? null) : null;
 
   const shown = (selectedId ? locations.find((l) => l.id === selectedId) : null) ?? current;
 
@@ -219,10 +235,49 @@ export function MapPanel({
           ...(shown.mapImage ? [{ id: "clear", label: t("Use the placeholder instead"), glyph: "ui-placeholder", disabled: uploading || regenerating, onSelect: () => void clearToPlaceholder() }] : []),
           { id: "populate", label: t("Populate"), glyph: "system-party", separated: true, disabled: populating, onSelect: () => void populate(shown.id) },
           { id: "part-of", label: parentOfShown ? t("Part of another place") : t("Part of a bigger place"), glyph: "system-region", onSelect: () => setFilingId(shown.id) },
+          ...(severalRealms ? [{ id: "realm", label: t("Move to another realm"), glyph: "system-world", onSelect: () => setMovingId(shown.id) }] : []),
         ]
       : shown?.mapImage
         ? [{ id: "enlarge", label: t("Enlarge the map"), glyph: "ui-zoom", onSelect: () => setEnlarged(true) }]
         : [];
+
+  // One row of the area list: a place, or a part indented under its place.
+  const chartedRow = ({ location, depth, label }: { location: CampaignLocation; depth: number; label: string }) => (
+    <li
+      key={location.id}
+      className={cn("live-in", depth ? "border-l border-stone-700/70 pl-2" : "")}
+      style={depth ? { marginLeft: `${depth * 0.75}rem` } : undefined}
+    >
+      <button
+        type="button"
+        onClick={() =>
+          setSelectedId(location.id === shown?.id ? null : location.id)
+        }
+        aria-pressed={location.id === shown?.id}
+        aria-label={
+          label === location.name
+            ? undefined
+            : `${location.name}${location.isCurrent ? ` ${t("(here)")}` : ""}${location.mapImage ? "" : t(", unmapped")}`
+        }
+        className={cn(
+          "pk-tap flex w-full items-center gap-1.5 rounded-md border border-transparent px-2 py-1.5 text-left text-xs motion-press",
+          location.id === shown?.id
+            ? "border-amber-500/40 bg-amber-400/10 text-amber-200"
+            : "text-stone-400 hover:bg-stone-900/70 hover:text-stone-200",
+        )}
+      >
+        <GameIcon icon={{ kind: "glyph", key: location.mapImage ? "tab-map" : "quest-hidden" }} size="size-4" className="shrink-0" />
+        {label}
+        {location.isCurrent ? ` ${t("(here)")}` : ""}
+        {location.mapImage ? "" : ` · ${t("unmapped")}`}
+        {!depth && tree.childrenOf.get(location.id)?.length ? (
+          <span className="ml-auto shrink-0 rounded-full border border-stone-700 px-1.5 text-[10px] text-stone-500">
+            {tp("{n} inside", "{n} inside", { count: tree.descendantsOf(location.id).length, n: tree.descendantsOf(location.id).length })}
+          </span>
+        ) : null}
+      </button>
+    </li>
+  );
 
   return (
     <div className="space-y-3">
@@ -382,44 +437,19 @@ export function MapPanel({
       {locations.length > 1 ? (
         <div>
           <SectionHead title={t("Charted areas")} glyph="system-region" level="h4" aside={locations.length} />
-          <ul className="space-y-1">
-            {rows.map(({ location, depth, label }) => (
-              <li
-                key={location.id}
-                className={cn("live-in", depth ? "border-l border-stone-700/70 pl-2" : "")}
-                style={depth ? { marginLeft: `${depth * 0.75}rem` } : undefined}
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedId(location.id === shown?.id ? null : location.id)
-                  }
-                  aria-pressed={location.id === shown?.id}
-                  aria-label={
-                    label === location.name
-                      ? undefined
-                      : `${location.name}${location.isCurrent ? ` ${t("(here)")}` : ""}${location.mapImage ? "" : t(", unmapped")}`
-                  }
-                  className={cn(
-                    "pk-tap flex w-full items-center gap-1.5 rounded-md border border-transparent px-2 py-1.5 text-left text-xs motion-press",
-                    location.id === shown?.id
-                      ? "border-amber-500/40 bg-amber-400/10 text-amber-200"
-                      : "text-stone-400 hover:bg-stone-900/70 hover:text-stone-200",
-                  )}
-                >
-                  <GameIcon icon={{ kind: "glyph", key: location.mapImage ? "tab-map" : "quest-hidden" }} size="size-4" className="shrink-0" />
-                  {label}
-                  {location.isCurrent ? ` ${t("(here)")}` : ""}
-                  {location.mapImage ? "" : ` · ${t("unmapped")}`}
-                  {!depth && tree.childrenOf.get(location.id)?.length ? (
-                    <span className="ml-auto shrink-0 rounded-full border border-stone-700 px-1.5 text-[10px] text-stone-500">
-                      {tp("{n} inside", "{n} inside", { count: tree.descendantsOf(location.id).length, n: tree.descendantsOf(location.id).length })}
-                    </span>
-                  ) : null}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {severalRealms ? (
+            groupByRealm(rows, (row) => row.location.realmId ?? "", realms).map((group) => (
+              <section key={group.known ? group.realmId || "home" : "elsewhere"} className="live-in mb-2" data-testid="charted-realm">
+                <h5 className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                  <GameIcon icon={{ kind: "glyph", key: "system-world" }} size="size-4" className="shrink-0" />
+                  {group.known ? realmLabel(t, realms.find((realm) => realm.id === group.realmId)) : t("Elsewhere")}
+                </h5>
+                <ul className="space-y-1">{group.rows.map(chartedRow)}</ul>
+              </section>
+            ))
+          ) : (
+            <ul className="space-y-1">{rows.map(chartedRow)}</ul>
+          )}
         </div>
       ) : null}
 
@@ -439,6 +469,20 @@ export function MapPanel({
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
+      ) : null}
+
+      {movingPlace && steersStory ? (
+        <PlaceRealmDialog
+          campaignId={campaignId}
+          place={movingPlace}
+          realms={realms}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setMovingId(null);
+            }
+          }}
+        />
       ) : null}
 
       {filingPlace && steersStory ? (

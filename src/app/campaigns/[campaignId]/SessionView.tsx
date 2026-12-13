@@ -21,6 +21,7 @@ import { askConcentrationSwap, isConcentrationQuestion } from "@/components/conc
 import { HandoutStage } from "@/components/HandoutStage";
 import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
+import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -1382,6 +1383,8 @@ export function SessionView({
     factionsVersion: state.factionsVersion,
     worldVersion: state.worldVersion,
     loreVersion: state.loreVersion,
+    realmsVersion: state.realmsVersion,
+    regionVersions: state.regionVersions,
     shopsVersion: state.shopsVersion,
     marketRequest,
     questsRequest,
@@ -1700,6 +1703,7 @@ export function SessionView({
 
       <DiceOverlay rolls={state.recentRolls} enabled={dice3d} onStage={setStagedRoll} />
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      <RealmArrival campaignId={campaign.id} locations={state.locations} realmsVersion={state.realmsVersion} />
       <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <TableBreakBanner tableBreak={tableBreak} meUserId={me.id} mayResume={mayResumeTable} onResume={resumeTable} />
       <SessionHoldBanner
