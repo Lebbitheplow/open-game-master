@@ -10,7 +10,10 @@ import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
 import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
 import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
-import { getClock, justRested } from "@/lib/db/clock";
+import { getClock, justRested, setArrival } from "@/lib/db/clock";
+import { HOME_REALM } from "@/lib/realms/realm-logic";
+import { discoverRealm } from "@/lib/db/realms";
+import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { carryDroppedItems } from "@/lib/db/dropped-items";
@@ -5293,6 +5296,21 @@ export function handleLocationCall(
     // stands.
     const move = previous || byPerson ? planPartyMove(campaign, args.characterIds, name, previous?.name ?? "", byPerson) : null;
     cutTo = Boolean(move) && !move?.outcome.followed;
+    // Another realm is reached by a crossing, never by a step (issue 1352):
+    // a place across the sea or on another plane needs the arrival a
+    // finished voyage or a travel spell grants (src/lib/dm/realm-travel.ts),
+    // and the far end of a crossing still under way is not there yet. A
+    // scene cutting to the rest of a split party crosses nothing, and a
+    // person at the console is the table's own authority on where it goes.
+    const here = previous?.realmId ?? HOME_REALM;
+    const credit = getClock(campaign.id).arrival;
+    if (!byPerson && previous && !cutTo && onRecord && onRecord.realmId !== here && !arrivalAllows(campaign.id, onRecord.realmId, onRecord.name)) {
+      return { error: crossingNeeded(campaign.id, onRecord.name, onRecord.realmId), refused: "rules" };
+    }
+    // A spell that lands "in or near" a place of another realm (Plane Shift
+    // with no circle) lets the GM name where: a new place made now lies in
+    // that realm, not the one the party left.
+    const landsIn = !onRecord && credit && !credit.place && credit.realm !== here ? credit.realm : undefined;
     location = upsertCurrentLocation({
       campaignId: campaign.id,
       name,
@@ -5300,7 +5318,16 @@ export function handleLocationCall(
       connections,
       // Some of the party going on: whoever travels with it stays put.
       followers: followersOf(move),
+      ...(landsIn !== undefined ? { realmId: landsIn } : {}),
     });
+    // The crossing is spent the moment the party stands in its realm; the
+    // realm is the table's to know from now on.
+    if (location.realmId !== here) {
+      setArrival(campaign.id, null);
+      if (discoverRealm(campaign.id, location.realmId)) {
+        publishEphemeral(campaign.id, "realms_updated", { at: Date.now() });
+      }
+    }
     if (!onRecord) {
       madeIds.push(location.id);
     }

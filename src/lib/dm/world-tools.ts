@@ -38,6 +38,7 @@ import { advance, ADVANCE_UNITS, describeDuration, describeInstant, restMinutes 
 import { passRestingDays, restingDaysLine, restingDaysResult } from "@/lib/dm/rest-benefits";
 import { handleTakeRest } from "@/lib/dm/rest-tools";
 import { insertCampaignMessage } from "@/lib/db/messages";
+import { planCrossing, settleCrossing } from "@/lib/dm/realm-travel";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
@@ -179,7 +180,7 @@ export const worldTools: ToolDef[] = [
     function: {
       name: "travel",
       description:
-        "Resolve overland travel: a journey of several days in one call (days), or one stretch of marching (hours or miles). Each day is the pace's 8 hours and the night's camp, a rest through take_rest's rules. Hours marched past 8 in a day are a forced march; hours riding aboard a wagon, carriage or ship (aboard) are not. Snow or a storm slows the march further; fast travellers take -5 passive Perception; only a slow pace allows stealth, so Stealth checks are refused while the party marches at a normal or fast pace; a failed forced-march save costs a level of exhaustion. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
+        "Resolve overland travel: a journey of several days in one call (days), or one stretch of marching (hours or miles). Each day is the pace's 8 hours and the night's camp, a rest by take_rest's rules. Hours marched past 8 in a day are a forced march (a failed save is a level of exhaustion); hours riding aboard are not. Snow or a storm slows the march; a fast pace is -5 passive Perception; only a slow pace allows stealth, so Stealth checks are refused at a normal or fast pace. It moves no one on the map: when the leg ends somewhere the story names, that place is a move_party call.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -190,15 +191,15 @@ export const worldTools: ToolDef[] = [
             maximum: MAX_TRAVEL_DAYS,
             description: "A journey of this many days: each day 8 hours on the road, each night in camp. Give this, hours or miles.",
           },
-          hours: { type: "integer", description: "One stretch of marching, in hours on the road only. The server counts it with the hours already marched that day; a halt on the way is take_rest or pass_time between two legs." },
+          hours: { type: "integer", description: "Hours on the road for one stretch; the server adds the hours already marched that day. A halt between legs is take_rest or pass_time." },
           miles: {
             type: "number",
-            description: "Miles to cover instead of hours, one day's leg of 24 hours at most. The server works out the hours the pace, the ground and the weather need.",
+            description: "Miles to cover instead of hours, up to one day's leg; the server works out the hours from the pace, ground and weather.",
           },
           terrain: {
             type: "string",
             enum: ["normal", "difficult"],
-            description: "Difficult terrain (dense forest, deep swamp, steep mountains, ice) halves the distance covered. Default: 'normal'.",
+            description: "Difficult ground (dense forest, deep swamp, steep mountains, ice) halves the distance. Default: 'normal'.",
           },
           land: { type: "string", enum: [...NATURAL_TERRAINS], description: "The kind of land crossed, for Natural Explorer." },
           pace: {
@@ -209,13 +210,15 @@ export const worldTools: ToolDef[] = [
           aboard: {
             type: "string",
             enum: [...CONVEYANCES],
-            description: "What the travellers ride in, when they are not on foot or horseback. Riders aboard are not marching: no forced march. A boat or ship makes its own speed whatever the pace; the bigger ships sail through the night on a journey of days.",
+            description: "What the travellers ride in, if not on foot or horse: riders aboard are not marching (no forced march). A boat makes its own speed at any pace; big ships sail through the night on a journey of days.",
           },
           characterIds: {
             type: "array",
             items: { type: "string" },
             description: "Who is travelling: exact characterIds from GAME STATE. Omit for the whole party.",
           },
+          to: { type: "string", description: "A place in another land: the server charts the crossing, charges passage and lands the party at its end." },
+          realm: { type: "string", description: "The land to lies in, when to is new." },
           water: WATER_PROPERTY,
           meal: MEAL_PROPERTY,
           reason: { type: "string", description: "Short note on the journey." },
@@ -530,7 +533,9 @@ export function handleDamageObject(
 
 const travelSchema = z.object({
   days: z.coerce.number().int().min(1).max(MAX_TRAVEL_DAYS).optional(),
-  hours: z.coerce.number().int().min(0).max(48).optional(),
+  // At least an hour: a leg of none moved no clock and still answered as
+  // time spent on the road, which the untold-time check took for travel.
+  hours: z.coerce.number().int().min(1).max(48).optional(),
   miles: z.coerce.number().min(0.1).max(200).optional(),
   terrain: z.enum(["normal", "difficult"]).optional(),
   land: z.enum(NATURAL_TERRAINS).optional(),
@@ -540,6 +545,12 @@ const travelSchema = z.object({
   water: z.enum(["plenty", "half", "none"]).optional(),
   meal: mealArg.optional(),
   reason: z.string().optional(),
+  to: z.string().trim().max(80).optional(),
+  realm: z.string().trim().max(80).optional(),
+  // Offered to nobody (the 48K tool budget): a known crossing has its own
+  // kind, a new one is a sea route, and a pass or a portal is charted from
+  // the realms screen. Kept for a caller that knows the way it means.
+  by: z.enum(["sea", "road", "portal"]).optional(),
 });
 
 // A system line in the transcript, the same shape every other engine uses to
@@ -595,6 +606,16 @@ export function handlePassTime(
   const span = advance(0, args.amount, args.unit);
   if ("error" in span) {
     return span;
+  }
+  // Mid-crossing, the days at sea are the voyage's (issue 1352): waiting
+  // them out would skip its weather, its disturbances and its camp, and
+  // used to be the cheaper way to cross an ocean.
+  const underway = getClock(campaign.id).journey;
+  if (underway && span.minutes >= 8 * 60) {
+    return {
+      error: `The party is crossing to ${underway.to} with ${Math.ceil(underway.milesLeft)} miles to go: days on that crossing are travel (to "${underway.to}"), not time waited out. Nothing moved: the clock is as it was.`,
+      refused: "rules",
+    };
   }
   if (args.water) {
     setWaterRation(campaign.id, args.water);
@@ -676,10 +697,34 @@ export function handleTravel(
       ? { error: "No traveller: characterIds names nobody at this table. Use characterIds from GAME STATE, or leave it out for the whole party. Nothing moved: the clock and the march are as they were.", retry: true }
       : { error: "Nobody at this table can travel: it has no characters yet. Nothing moved: the clock and the march are as they were.", refused: "rules" };
   }
-  if (args.days !== undefined) {
-    if (args.hours !== undefined || args.miles !== undefined) {
-      return { error: "travel takes days, hours or miles: one of them. Nothing moved: the clock and the march are as they were.", retry: true };
+  if (args.days !== undefined && (args.hours !== undefined || args.miles !== undefined)) {
+    return { error: "travel takes days, hours or miles: one of them. Nothing moved: the clock and the march are as they were.", retry: true };
+  }
+  // A crossing to another realm, or the rest of one under way (issue 1352,
+  // src/lib/dm/realm-travel.ts): its days run through the same day-and-camp
+  // chain as any journey, and the party lands only when the miles are gone.
+  const crossing = planCrossing(campaign, args, travellers);
+  if (crossing && "error" in crossing) {
+    return crossing;
+  }
+  if (crossing) {
+    if (crossing.days === 0) {
+      const settled = settleCrossing(campaign, crossing, 0);
+      return { ok: true, crossed: true, ...(settled.arriveAt ? { arriveAt: settled.arriveAt } : {}), note: settled.note };
     }
+    const { to: _to, realm: _realm, by: _by, hours: _hours, miles: _miles, ...rest } = args;
+    void [_to, _realm, _by, _hours, _miles];
+    const voyage = travelDays(campaign, turn, { ...rest, days: crossing.days, aboard: crossing.aboard ?? args.aboard }, travellers, sheets, sheetsById);
+    const travelled = typeof voyage.days === "number" ? voyage.days : 0;
+    const settled = settleCrossing(campaign, crossing, travelled);
+    return {
+      ...voyage,
+      milesLeft: settled.milesLeft,
+      ...(settled.arriveAt ? { arriveAt: settled.arriveAt } : {}),
+      note: `${typeof voyage.note === "string" ? `${voyage.note} ` : ""}${settled.note}`,
+    };
+  }
+  if (args.days !== undefined) {
     return travelDays(campaign, turn, { ...args, days: args.days }, travellers, sheets, sheetsById);
   }
   return travelStretch(campaign, turn, args, travellers, sheets, sheetsById);

@@ -44,6 +44,17 @@ export type MarchState = {
   // the first hour, 1 more for each further hour) instead of starting at 5
   // again with each call or leg (src/lib/srd/hazards.ts heatHoursSoFar).
   heat?: Record<string, { hours: number; until: number }>;
+  // A crossing to another realm under way (issue 1352,
+  // src/lib/dm/realm-travel.ts): where it ends, by which crossing, aboard
+  // what, and the miles still to go. A storm or an attack stops the days
+  // short; the next travel call goes on from here, and nothing reaches the
+  // far shore until the miles are gone.
+  journey?: { to: string; toRealm: string; crossing: string; milesLeft: number; vessel?: string };
+  // A crossing the party has just finished, or a spell that carried it
+  // (Teleport, Plane Shift): the one move into another realm the next
+  // move_party may make. `place` "" lets it land anywhere in the realm
+  // ("in or near" a place, as Plane Shift lands without a circle).
+  arrival?: { realm: string; place: string };
 };
 
 // One named object as the clock keeps it. A clock written before the
@@ -147,7 +158,26 @@ export function normalizeMarch(record: Record<string, unknown>): MarchState {
     })
     .filter((entry): entry is [string, { hours: number; until: number }] => entry[1] !== null)
     .slice(-50);
+  const journeyRaw = record.journey as Record<string, unknown> | undefined;
+  const text = (value: unknown, max: number) => (typeof value === "string" ? value.slice(0, max) : "");
+  const journey =
+    journeyRaw && typeof journeyRaw === "object" && text(journeyRaw.to, 80) && typeof journeyRaw.toRealm === "string"
+      ? {
+          to: text(journeyRaw.to, 80),
+          toRealm: text(journeyRaw.toRealm, 40),
+          crossing: text(journeyRaw.crossing, 40),
+          milesLeft: Math.max(0, Math.min(100_000, Number(journeyRaw.milesLeft) || 0)),
+          ...(text(journeyRaw.vessel, 40) ? { vessel: text(journeyRaw.vessel, 40) } : {}),
+        }
+      : undefined;
+  const arrivalRaw = record.arrival as Record<string, unknown> | undefined;
+  const arrival =
+    arrivalRaw && typeof arrivalRaw === "object" && typeof arrivalRaw.realm === "string"
+      ? { realm: text(arrivalRaw.realm, 40), place: text(arrivalRaw.place, 80) }
+      : undefined;
   return {
+    ...(journey ? { journey } : {}),
+    ...(arrival ? { arrival } : {}),
     ...(travelPace ? { travelPace } : {}),
     ...(supplies ? { supplies } : {}),
     ...(waterRation ? { waterRation } : {}),

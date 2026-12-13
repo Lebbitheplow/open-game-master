@@ -63,6 +63,11 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
+  // `?realm=` and `realmId` on /overworld, and the realm fields of its
+  // answer. An older host has one region map, so the realm switcher and the
+  // "New realm" control hide there.
+  realms: true,
   // Pop scares: story-settings' `popScares`, the Illustrate form's scare
   // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
   // drops the field unread, so its switch would never stay on.

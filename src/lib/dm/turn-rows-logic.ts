@@ -201,6 +201,8 @@ const WORDS: Readonly<Record<string, readonly [string, string]>> = {
   character_events: ["timeline entry", "timeline entries"],
   locations: ["place", "places"],
   overworld_maps: ["the map", "the map"],
+  realms: ["realm", "realms"],
+  crossings: ["route between realms", "routes between realms"],
   shops: ["shop", "shops"],
   dm_whispers: ["whisper", "whispers"],
   campaign_notes: ["note", "notes"],

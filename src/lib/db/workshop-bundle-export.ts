@@ -146,7 +146,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   locations: {
     carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name"],
-    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads" },
+    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads", realm_id: "a bundle carries one region map, so its places land in the home realm" },
   },
   npcs: {
     carried: ["name", "attitude", "trait", "location", "role", "gender", "race", "attraction_json", "aliases_json", "personality_json", "goals_json", "relations_json", "portrait_url", "voice_json", "faction_id", "stat_block", "known_before_json"],

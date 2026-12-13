@@ -38,14 +38,19 @@ import {
   OVERWORLD_BRUSHES,
 } from "@/lib/overworld/paint";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { getRealm, partyRealm } from "@/lib/db/realms";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // The overworld view lives in the rim (overworldView) so the Azgaar import
 // route can answer with the same shape.
+//
+// `?realm=` picks a realm's map (issue 1352); without it, the realm the party
+// stands in, which is what every screen built before realms asks for. A
+// player may only open a realm the table has discovered.
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -53,12 +58,23 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json(overworldView(campaignId, capsFor(context).steersStory));
+  const secrets = capsFor(context).steersStory;
+  const asked = new URL(request.url).searchParams.get("realm");
+  if (asked !== null) {
+    const realm = getRealm(campaignId, asked);
+    if (!realm || (!secrets && !realm.discovered)) {
+      return Response.json({ error: "There is no such realm on this table's map." }, { status: 404 });
+    }
+  }
+  return Response.json(overworldView(campaignId, secrets, asked ?? undefined));
 }
 
 const xySchema = z.object({ x: z.number(), y: z.number() });
 
 const patchSchema = z.object({
+  // Whose map this changes (issue 1352): a realm id, "" for the home realm.
+  // Absent, the realm the party stands in, as GET reads.
+  realmId: z.string().max(40).optional(),
   regenerate: z.boolean().optional(),
   // A named seed makes the preview and the map the table ends up with the
   // same map; without one a reroll is a fresh roll, as it always was.
@@ -156,6 +172,10 @@ export async function PATCH(
     return Response.json({ error: "Invalid overworld update." }, { status: 400 });
   }
   const patch = parsed.data;
+  if (patch.realmId !== undefined && !getRealm(campaignId, patch.realmId)) {
+    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+  }
+  const realmId = patch.realmId ?? partyRealm(campaignId);
   // Where the party stands is play, and a workshop has no party (issue 553):
   // an import would leave the marker behind without a word. Clearing an old
   // one stays allowed.
@@ -167,7 +187,7 @@ export async function PATCH(
   // the same request happened to carry.
   let stranded: Array<{ id: string; name: string }> = [];
   if (patch.strokes?.length) {
-    const painted = paintOverworldTerrain(campaignId, patch.strokes);
+    const painted = paintOverworldTerrain(campaignId, patch.strokes, realmId);
     if ("error" in painted) {
       return Response.json({ error: painted.error }, { status: 400 });
     }
@@ -179,23 +199,24 @@ export async function PATCH(
       params: patch.params === undefined ? undefined : normalizeOverworldParams(patch.params),
       width: patch.width,
       height: patch.height,
+      realmId,
     });
   }
   if (patch.backdropPath !== undefined) {
     if (patch.backdropPath !== "" && !isUploadedImagePath(patch.backdropPath)) {
       return Response.json({ error: "That is not an uploaded image." }, { status: 400 });
     }
-    setOverworldBackdrop(campaignId, patch.backdropPath);
+    setOverworldBackdrop(campaignId, patch.backdropPath, realmId);
   }
   if (patch.paths) {
-    setOverworldPaths(campaignId, patch.paths);
+    setOverworldPaths(campaignId, patch.paths, realmId);
   }
   if (patch.labels) {
-    setOverworldLabels(campaignId, patch.labels);
+    setOverworldLabels(campaignId, patch.labels, realmId);
   }
   if (patch.places) {
     const added = patch.places.flatMap((place) => {
-      const location = insertKnownLocation({ campaignId, name: place.name, layoutDescription: place.blurb });
+      const location = insertKnownLocation({ campaignId, name: place.name, layoutDescription: place.blurb, realmId });
       return location ? [location.id] : [];
     });
     announcePlaces(campaignId, added);
@@ -217,10 +238,10 @@ export async function PATCH(
     announcePlaces(campaignId, [filed.id]);
   }
   if (patch.pins) {
-    setOverworldPins(campaignId, patch.pins);
+    setOverworldPins(campaignId, patch.pins, realmId);
   }
   if (patch.partyXy !== undefined) {
-    setOverworldParty(campaignId, patch.partyXy);
+    setOverworldParty(campaignId, patch.partyXy, realmId);
   }
   // A place bound to an Atlas pin (src/lib/db/atlas-region.ts) takes the
   // pin with it; `atlas` names each pin that moved and where it stood.
@@ -229,7 +250,7 @@ export async function PATCH(
     setOverworldAnchor(campaignId, patch.anchor.locationId, {
       x: patch.anchor.x,
       y: patch.anchor.y,
-    });
+    }, realmId);
     const world = getWorldDoc(campaignId);
     atlas = followAnchor(campaignId, patch.anchor.locationId);
     if (atlas.length) {
@@ -239,12 +260,15 @@ export async function PATCH(
     }
   }
   if (patch.notes !== undefined) {
-    setOverworldNotes(campaignId, patch.notes);
+    setOverworldNotes(campaignId, patch.notes, realmId);
   }
   // `stranded` names the places the paint left standing in sea or on a peak.
   // Reported, never moved: setOverworldAnchor accepts both on the grounds
   // that a DM who puts a lighthouse on a reef means it.
   // Only places and their names are records; paint and pins are the map's.
   if (patch.places || patch.rename || patch.parent) recordsChanged(campaignId, "location", "world");
-  return Response.json({ ...overworldView(campaignId, true), stranded, ...(atlas.length ? { atlas } : {}) });
+  // Every other seat refetches this realm's map: paint, pins, the party
+  // marker and the rest used to reach the table only when a place changed.
+  publishEphemeral(campaignId, "region_updated", { realmId });
+  return Response.json({ ...overworldView(campaignId, true, realmId), stranded, ...(atlas.length ? { atlas } : {}) });
 }

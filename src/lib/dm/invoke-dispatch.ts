@@ -299,8 +299,25 @@ function engineCall(
       return handleRelationshipScheme(campaign, rawArguments, sheets, sheetsById);
     case "roll_treasure":
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
-    case "travel":
-      return handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+    case "travel": {
+      const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      // A crossing that reached the far shore lands the party there itself
+      // (issue 1352): the arrival is the server's, through the same gated
+      // move a move_party call makes, so a small model that forgets the
+      // move_party never leaves the party at sea, and none other can skip the
+      // voyage.
+      if (typeof travelled.arriveAt === "string" && typeof travelled.error !== "string") {
+        const landed = handleLocationCall(campaign, "move_party", JSON.stringify({ name: travelled.arriveAt, visionClear: false }), false);
+        const { arriveAt: _arriveAt, ...rest } = travelled;
+        void _arriveAt;
+        return {
+          ...rest,
+          arrived: typeof landed.error === "string" ? undefined : landed.location,
+          note: `${typeof rest.note === "string" ? rest.note : ""}${typeof landed.error === "string" ? ` The landing failed: ${landed.error}` : ` The party is now at ${String(landed.location)}; no move_party is needed.`}`,
+        };
+      }
+      return travelled;
+    }
     case "pass_time":
       return handlePassTime(campaign, turn.id, rawArguments, sheets);
     case "set_weather":
