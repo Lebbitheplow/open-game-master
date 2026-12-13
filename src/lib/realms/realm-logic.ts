@@ -37,6 +37,10 @@ export type Realm = {
   // A line the GM and the pictures read while the party is here: what this
   // land looks and feels like.
   flavor: string;
+  // The world pack this realm plays in when it is not the campaign's own
+  // (src/lib/worlds), or "" for the campaign's: its names, its narrator
+  // brief and its sky while the party is here (src/lib/realms/realm-here.ts).
+  packId: string;
   // Whether the players know this realm exists. Undiscovered realms are the
   // GM's alone until the party reaches or hears of them.
   discovered: boolean;

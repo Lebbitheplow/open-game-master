@@ -14,6 +14,10 @@ import { getClock, justRested, setArrival } from "@/lib/db/clock";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
+import { climateOfRealm, placeAcrossRealms, placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
+import { inRealm } from "@/lib/realms/realm-scope-logic";
+import { awayFrom, realmLineFor } from "@/lib/realms/realm-prompt";
+import { refreshSky } from "@/lib/dm/sky";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { carryDroppedItems } from "@/lib/db/dropped-items";
@@ -1010,6 +1014,11 @@ async function openTurn(
   const knownTree = placeTree(knownPlaces);
   const currentParentId = currentLocation ? knownTree.parentOf.get(currentLocation.id) : null;
   const currentPartOf = currentParentId ? (knownPlaces.find((place) => place.id === currentParentId)?.name ?? "") : "";
+  // The party's realm on a table of several, null on a table of one (issue
+  // 1352): memory of other realms stays out of the prompt, and the realm's
+  // own setting and ways onward come in. Null changes nothing below.
+  const scope = realmScope(campaignId);
+  const realmOfPlaceKey = scope === null ? null : placeRealms(campaignId);
   // Naming an archived NPC brings them back before the prompt is built, so
   // the DM sees them on the very turn the party asks after them rather than
   // one turn late.
@@ -1089,6 +1098,7 @@ async function openTurn(
   // The table's WorldForge: what it says of who and what the newest messages
   // and the scene put in play, then hidden truths, ties and secrets.
   const world = worldForPrompt(campaignId, {
+    ...(realmOfPlaceKey && scope !== null ? { realm: { party: scope, ofPlace: (name: string) => realmOfPlaceKey.get(textKey(name)) } } : {}),
     // The newest message whole (to a bound) and the end of each older one:
     // what a passage ends on is what is in play now, and the first 600
     // characters of each left out a figure the narration introduced last
@@ -1213,12 +1223,16 @@ async function openTurn(
             layoutDescription: currentLocation.layoutDescription,
             connections: currentLocation.connections,
             partOf: currentPartOf,
+            ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
           }
         : null,
+      ...(scope !== null ? { setting: settingHere(campaign) } : {}),
       recentPlayerLine: [...history].reverse().find((message) => message.authorType === "player")?.content.slice(0, 400) ?? "",
       npcMomentText: history.slice(-6).map((entry) => clipKeepingEnds(entry.content, 600, 150, () => " ")).join("\n"),
+      // Only this realm's places on a table of several: the GM is not
+      // reminded of a harbour an ocean away as somewhere to walk to.
       visitedLocationNames: knownPlaces
-        .filter((location) => location.visited)
+        .filter((location) => location.visited && (scope === null || realmOfPlaceKey?.get(textKey(location.name)) === scope))
         .map((location) => location.name)
         .slice(0, 15),
       recentEventsByCharacter: new Map(
@@ -1254,7 +1268,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => !oocOnly || !isStorytellerFact(fact.knownBy))
+        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
@@ -1291,7 +1305,11 @@ async function openTurn(
           ],
       withholdStorytellerSecrets: oocOnly,
       directorBlock,
-      npcs: npcRosterForPrompt(campaignId, { romance: romanceEnabled(campaign) }).map((npc) => ({ ...npc, world: world.npcNotes.get(npc.name) })),
+      npcs: npcRosterForPrompt(campaignId, { romance: romanceEnabled(campaign) }).map((npc) => ({
+        ...npc,
+        world: world.npcNotes.get(npc.name),
+        ...(realmOfPlaceKey && scope !== null && awayFrom(scope, realmOfPlaceKey, npc.location) ? { away: true } : {}),
+      })),
       relationships:
         campaign.gameSettings.relationships === "off"
           ? []
@@ -3602,7 +3620,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
           tool_calls: echoedToolCalls,
         });
         answerRanAbove(fightOwnsFloor(campaignId), false);
-        turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrival, here) });
+        turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrival, here, placeAcrossRealms(campaignId, arrival.place)) });
         saveDmTurn(turn);
         continue;
       }
@@ -4030,7 +4048,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     } else if (arrivalOwed && here) {
       arrivalNudged = true;
       withdraw();
-      turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrivalOwed, here) });
+      turn.conversation.push({ role: "user", content: unmovedArrivalPrompt(arrivalOwed, here, placeAcrossRealms(campaignId, arrivalOwed.place)) });
     } else if (timeOwed) {
       clockNudged = true;
       withdraw();
@@ -5326,6 +5344,11 @@ export function handleLocationCall(
       setArrival(campaign.id, null);
       if (discoverRealm(campaign.id, location.realmId)) {
         publishEphemeral(campaign.id, "realms_updated", { at: Date.now() });
+      }
+      // Another realm, another sky (issue 1352): a land under another
+      // climate shows its own weather on arrival, not the sea's until dawn.
+      if (climateOfRealm(campaign, here) !== climateOfRealm(campaign, location.realmId)) {
+        refreshSky(campaign.id, { fresh: true });
       }
     }
     if (!onRecord) {

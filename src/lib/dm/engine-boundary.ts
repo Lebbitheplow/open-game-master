@@ -1050,7 +1050,17 @@ export function unmovedArrival(claims: readonly NarrationClaim[]): Extract<Narra
 // the signpost on the map, before and after a reload (issue 1315). The way out
 // when they are not there yet, or the place is part of where they stand, is
 // to tell the moment again without the arrival.
-export function unmovedArrivalPrompt(arrival: Extract<NarrationClaim, { kind: "arrived" }>, here: string): string {
+// A place of another realm (issue 1352) is reached by a crossing, never by
+// move_party, which refuses it: the way out named there is travel with `to`,
+// which runs the voyage's days and lands the party when they are done.
+export function unmovedArrivalPrompt(
+  arrival: Extract<NarrationClaim, { kind: "arrived" }>,
+  here: string,
+  across: { place: string; realm: string } | null = null,
+): string {
+  if (across) {
+    return `[System] Your narration has the party arrive at ${across.place} ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, and ${across.place} lies in ${across.realm}, another realm. move_party cannot take them there. If they set out, call travel with to "${across.place}", which runs the crossing's days and lands them only when it is done, then narrate from its result. If they are not there yet, tell the moment again as it is, without the arrival.`;
+  }
   const named = arrival.place ? ` (${arrival.place})` : "";
   return `[System] Your narration has the party arrive somewhere new ("${arrival.quote}"), but nothing moved them: the map still has them at ${here}, so the map and the story disagree. If they did get there, call move_party with the place's name${named} (characterIds for only those who went, when the party splits up), then narrate the arrival from its result. If they are not there yet (still on the way, held up, turned back), or the place is only a part of ${here}, tell the moment again as it is, without the arrival.`;
 }

@@ -30,6 +30,7 @@ type RealmRow = {
   climate: string;
   danger: number;
   flavor: string;
+  pack_id?: string;
   discovered: number;
   created_at: string;
   updated_at: string;
@@ -60,6 +61,7 @@ function mapRealm(row: RealmRow): Realm {
     climate: row.climate,
     danger: clampDanger(row.danger),
     flavor: row.flavor,
+    packId: row.pack_id ?? "",
     // The home realm is where the table starts: never a secret.
     discovered: row.id === HOME_REALM || Boolean(row.discovered),
     createdAt: row.created_at,
@@ -96,6 +98,7 @@ function unnamedHome(campaignId: string): Realm {
     climate: "",
     danger: 100,
     flavor: "",
+    packId: "",
     discovered: true,
     createdAt: "",
     updatedAt: "",
@@ -144,6 +147,7 @@ export type RealmInput = {
   climate?: string;
   danger?: number;
   flavor?: string;
+  packId?: string;
   discovered?: boolean;
 };
 
@@ -170,8 +174,8 @@ export function createRealm(campaignId: string, input: RealmInput & { id?: strin
   const now = nowIso();
   getDatabase()
     .prepare(
-      `INSERT INTO realms (campaign_id, id, name, kind, parent_id, climate, danger, flavor, discovered, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO realms (campaign_id, id, name, kind, parent_id, climate, danger, flavor, pack_id, discovered, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       campaignId,
@@ -182,6 +186,7 @@ export function createRealm(campaignId: string, input: RealmInput & { id?: strin
       String(input.climate ?? "").slice(0, 40),
       clampDanger(input.danger ?? 100),
       String(input.flavor ?? "").trim().slice(0, 600),
+      String(input.packId ?? "").trim().slice(0, 50),
       input.discovered ? 1 : 0,
       now,
       now,
@@ -232,16 +237,17 @@ export function updateRealm(campaignId: string, id: string, patch: Partial<Realm
     String(patch.climate ?? current.climate).slice(0, 40),
     clampDanger(patch.danger ?? current.danger),
     String(patch.flavor ?? current.flavor).trim().slice(0, 600),
+    String(patch.packId ?? current.packId).trim().slice(0, 50),
     (patch.discovered ?? current.discovered) ? 1 : 0,
   ];
   getDatabase()
     .prepare(
-      `INSERT INTO realms (campaign_id, id, name, kind, parent_id, climate, danger, flavor, discovered, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO realms (campaign_id, id, name, kind, parent_id, climate, danger, flavor, pack_id, discovered, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (campaign_id, id) DO UPDATE SET
          name = excluded.name, kind = excluded.kind, parent_id = excluded.parent_id,
          climate = excluded.climate, danger = excluded.danger, flavor = excluded.flavor,
-         discovered = excluded.discovered, updated_at = excluded.updated_at`,
+         pack_id = excluded.pack_id, discovered = excluded.discovered, updated_at = excluded.updated_at`,
     )
     .run(campaignId, id, ...values, now, now);
   return getRealm(campaignId, id)!;
