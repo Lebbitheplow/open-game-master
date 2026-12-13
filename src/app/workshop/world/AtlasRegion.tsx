@@ -4,11 +4,12 @@ import { Check, Globe2, Link2, Undo2, Unlink, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
+import { Select } from "@/components/ui/Select";
 import type { BackdropPlan, PlacePlan, Placement, RegionBridge } from "@/lib/db/atlas-region";
-import type { Cell } from "@/lib/worldforge/atlas-frame";
+import { regionMapOf, regionRealmOf, type Cell } from "@/lib/worldforge/atlas-frame";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { parseRef, type AtlasMap, type Pin } from "@/lib/worldforge/model";
-import type { WorldApi, WorldState } from "./useWorld";
+import type { RealmChoice, WorldApi, WorldState } from "./useWorld";
 import { useT, useTp } from "@/lib/locale";
 
 // The Atlas's side of the bridge to the playable Region map (audit finding
@@ -25,6 +26,10 @@ import { useT, useTp } from "@/lib/locale";
 // A move that took the other side with it says so, with an Undo, and a
 // bound pin whose place was moved elsewhere (a Region reroll, another
 // picture) is listed as out of step until someone puts it back.
+//
+// A campaign of several realms (issue 1352) has a Region map per realm. A
+// map over one works on that realm's Region; a map over none picks the
+// realm it would stand over, and only where there is more than one to pick.
 
 export type RegionStep =
   | { kind: "backdrop"; plan: BackdropPlan }
@@ -41,27 +46,44 @@ export const cellText = (cell: Cell | null, t?: (key: string, vars?: Record<stri
 export const namesPlace = (pin: Pick<Pin, "ref">) => parseRef(pin.ref)?.shelf === "location";
 export const isBound = (pin: Pin, atlas: AtlasMap | null) => Boolean(atlas?.role === "region" && pin.mapId === atlas.id && pin.regionLink && pin.regionLink === pin.ref);
 
-export function useAtlasRegion(api: WorldApi, world: WorldState) {
+// What a realm is called on screen: its name, or the home realm's plain
+// word while nobody has named it.
+export function realmLabel(realm: Pick<RealmChoice, "id" | "name"> | undefined, t: (key: string) => string): string {
+  return realm?.name || (realm && realm.id ? t("An unnamed realm") : t("The home realm"));
+}
+
+export function useAtlasRegion(api: WorldApi, world: WorldState, atlas: AtlasMap | null) {
   const t = useT();
   const tp = useTp();
   const [bridge, setBridge] = useState<RegionBridge | null>(null);
   const [step, setStep] = useState<RegionStep | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<RegionNotice | null>(null);
-  const { readRegion, region } = api;
+  const { readRegion, region, realms } = api;
   const { maps, pins } = world.doc;
+  // Whose Region the current map works on: the realm it stands over, else
+  // the one picked for it, else the first realm with no map over it yet
+  // (the home realm on a campaign of one).
+  const [picked, setPicked] = useState<string | null>(null);
+  const several = realms.length > 1;
+  const free = realms.find((entry) => !regionMapOf(world.doc, entry.id))?.id ?? "";
+  const realmId = atlas?.role === "region" ? regionRealmOf(atlas) : several ? (picked !== null && realms.some((entry) => entry.id === picked) ? picked : free) : "";
+  // Named only for a realm other than home: what a request sends is then
+  // exactly what an older server reads.
+  const named = realmId ? { realmId } : {};
 
   // Read again whenever the maps or pins change, here or from the Region's
-  // side (a marker dragged there moves its pin, and the world is read again).
+  // side (a marker dragged there moves its pin, and the world is read
+  // again), or another realm is picked.
   useEffect(() => {
     let cancelled = false;
-    void readRegion().then((answer) => {
+    void readRegion(realmId).then((answer) => {
       if (!cancelled) setBridge(answer);
     });
     return () => {
       cancelled = true;
     };
-  }, [readRegion, maps, pins]);
+  }, [readRegion, maps, pins, realmId]);
 
   const run = useCallback(async <T,>(work: () => Promise<T>) => {
     setBusy(true);
@@ -75,14 +97,14 @@ export function useAtlasRegion(api: WorldApi, world: WorldState) {
   const reviewBackdrop = (mapId: string) =>
     run(async () => {
       setNotice(null);
-      const plan = (await region("POST", "backdrop", { mapId })) as BackdropPlan | null;
+      const plan = (await region("POST", "backdrop", { mapId, ...named })) as BackdropPlan | null;
       if (plan) setStep({ kind: "backdrop", plan });
     });
 
   const reviewPlaces = (pinIds: string[] | null) =>
     run(async () => {
       setNotice(null);
-      const plan = (await region("POST", "places", pinIds ? { pinIds } : {})) as PlacePlan | null;
+      const plan = (await region("POST", "places", { ...(pinIds ? { pinIds } : {}), ...named })) as PlacePlan | null;
       if (plan) setStep({ kind: "places", plan, pinIds });
     });
 
@@ -95,14 +117,16 @@ export function useAtlasRegion(api: WorldApi, world: WorldState) {
     run(async () => {
       if (!step) return;
       if (step.kind === "backdrop") {
-        const done = (await region("POST", "backdrop", { mapId: step.plan.map.id, apply: true })) as BackdropPlan | null;
+        // The realm the review was for, even if another was picked since.
+        const reviewed = step.plan.realmId ? { realmId: step.plan.realmId } : {};
+        const done = (await region("POST", "backdrop", { mapId: step.plan.map.id, apply: true, ...reviewed })) as BackdropPlan | null;
         if (!done) return;
         setNotice({ text: t("{name} is now the Region's picture.", { name: done.map.name }) + (done.placements.length ? ` ${movedText(done.placements, t)}` : "") });
       } else if (step.kind === "places") {
         // Undo is for pins this step bound: they are released, then their
         // places go back. A pin that was bound already stays bound.
         const fresh = new Set(pins.filter((pin) => !pin.regionLink).map((pin) => pin.id));
-        const done = (await region("POST", "places", { ...(step.pinIds ? { pinIds: step.pinIds } : {}), apply: true })) as PlacePlan | null;
+        const done = (await region("POST", "places", { ...(step.pinIds ? { pinIds: step.pinIds } : {}), apply: true, ...named })) as PlacePlan | null;
         if (!done) return;
         const undone = done.placements.filter((placement) => fresh.has(placement.pinId));
         setNotice({
@@ -110,7 +134,8 @@ export function useAtlasRegion(api: WorldApi, world: WorldState) {
           undo: undone.length && undone.length === done.placements.length ? () => unplace(undone) : undefined,
         });
       } else {
-        const done = await region("DELETE", "backdrop", undefined, choice?.clear ? "?clear=1" : "");
+        const query = new URLSearchParams({ ...(choice?.clear ? { clear: "1" } : {}), ...(realmId ? { realm: realmId } : {}) }).toString();
+        const done = await region("DELETE", "backdrop", undefined, query ? `?${query}` : "");
         if (!done) return;
         setNotice({ text: t("{name} no longer stands over the Region. Every place stayed where it is.", { name: step.map.name }) });
       }
@@ -122,23 +147,23 @@ export function useAtlasRegion(api: WorldApi, world: WorldState) {
   // to where it stood through the Region's own route. A place that had no
   // Region spot before keeps the new one.
   const unplace = async (placements: Placement[]) => {
-    await region("DELETE", "places", { pinIds: placements.map((placement) => placement.pinId) });
+    await region("DELETE", "places", { pinIds: placements.map((placement) => placement.pinId), ...named });
     for (const placement of placements) {
-      if (placement.before && !sameCell(placement.before, placement.after)) await moveAnchor(api.campaignId, placement.locationId, placement.before);
+      if (placement.before && !sameCell(placement.before, placement.after)) await moveAnchor(api.campaignId, placement.locationId, placement.before, realmId);
     }
     api.refresh();
   };
 
   const release = (pinIds: string[]) =>
     run(async () => {
-      const done = (await region("DELETE", "places", { pinIds })) as { released?: unknown[] } | null;
+      const done = (await region("DELETE", "places", { pinIds, ...named })) as { released?: unknown[] } | null;
       if (done?.released?.length) setNotice({ text: t("Released from the Region. The place stays where it is, and the pin no longer moves it.") });
     });
 
   // An out-of-step pin: the review of its place going back under it.
   const putInStep = (pinId: string) => reviewPlaces([pinId]);
 
-  return { bridge, step, busy, notice, setNotice, reviewBackdrop, reviewPlaces, askUnlink, apply, cancel: () => setStep(null), release, putInStep };
+  return { bridge, step, busy, notice, setNotice, reviewBackdrop, reviewPlaces, askUnlink, apply, cancel: () => setStep(null), release, putInStep, realmId, realms, several, pickRealm: setPicked };
 }
 
 export type AtlasRegion = ReturnType<typeof useAtlasRegion>;
@@ -146,12 +171,14 @@ export type AtlasRegion = ReturnType<typeof useAtlasRegion>;
 const sameCell = (a: Cell | null, b: Cell | null) => Boolean(a && b && a.x === b.x && a.y === b.y);
 
 // A place's Region marker moved through the Region's own route, as a drag
-// on the Region map does. A pin still bound to the place follows it.
-export async function moveAnchor(campaignId: string, locationId: string, at: Cell) {
+// on the Region map does. A pin still bound to the place follows it. The
+// place's realm is named when it is not home: the route otherwise reads the
+// realm the party stands in.
+export async function moveAnchor(campaignId: string, locationId: string, at: Cell, realmId = "") {
   const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ anchor: { locationId, x: at.x, y: at.y } }),
+    body: JSON.stringify({ anchor: { locationId, x: at.x, y: at.y }, ...(realmId ? { realmId } : {}) }),
   }).catch(() => null);
   return Boolean(response?.ok);
 }
@@ -169,11 +196,12 @@ export function RegionBar({ region, atlas, pins }: { region: AtlasRegion; atlas:
   const t = useT();
   const over = atlas.role === "region";
   const placeable = pins.filter(namesPlace);
+  const realmName = realmLabel(region.realms.find((entry) => entry.id === region.realmId), t);
   if (over) {
     return (
       <div className="flex flex-wrap items-center gap-1.5" data-testid="atlas-region-bar">
         <span className="pk-chip text-[11px] text-emerald-200" data-testid="atlas-over-region">
-          <Globe2 className="size-3.5" /> {t("Over the Region")}
+          <Globe2 className="size-3.5" /> {region.several ? t("Over the Region of {realm}", { realm: realmName }) : t("Over the Region")}
         </span>
         {region.bridge && !region.bridge.backdropIsMap ? (
           <span className="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500">
@@ -201,6 +229,17 @@ export function RegionBar({ region, atlas, pins }: { region: AtlasRegion; atlas:
   if (!atlas.image || !isUploadedImagePath(atlas.image)) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-testid="atlas-region-bar">
+      {region.several ? (
+        // Which realm's Region this map would stand over: a realm that has
+        // a map over it already shows which, as the review will say again.
+        <Select
+          label={t("The Region map of")}
+          size="sm"
+          value={region.realmId || "~home"}
+          onChange={(value) => region.pickRealm(value === "~home" ? "" : value)}
+          options={region.realms.map((entry) => ({ value: entry.id || "~home", label: realmLabel(entry, t) }))}
+        />
+      ) : null}
       <KitButton tone="small" busy={region.busy} disabled={region.busy} onClick={() => void region.reviewBackdrop(atlas.id)} data-testid="atlas-use-as-region">
         {region.busy ? null : <Globe2 className="size-3.5" />} {t("Use as Region backdrop")}
       </KitButton>
@@ -229,8 +268,17 @@ export function RegionReview({ region }: { region: AtlasRegion }) {
   const [clear, setClear] = useState(false);
   const { step } = region;
   if (!step) return null;
+  const realmName = realmLabel(region.realms.find((entry) => entry.id === region.realmId), t);
   const title =
-    step.kind === "backdrop" ? t("Use {name} as the Region's picture?", { name: step.plan.map.name }) : step.kind === "places" ? t("Place in the Region?") : t("Stop using {name} as the Region?", { name: step.map.name });
+    step.kind === "backdrop"
+      ? region.several
+        ? t("Use {name} as the picture of {realm}'s Region?", { name: step.plan.map.name, realm: realmName })
+        : t("Use {name} as the Region's picture?", { name: step.plan.map.name })
+      : step.kind === "places"
+        ? region.several
+          ? t("Place in the Region of {realm}?", { realm: realmName })
+          : t("Place in the Region?")
+        : t("Stop using {name} as the Region?", { name: step.map.name });
   const nothing = step.kind === "places" && !step.plan.placements.length;
   return (
     <div className="panel motion-pop flex flex-col gap-2 rounded-lg p-3 text-xs text-stone-300" role="dialog" aria-label={title} data-testid="atlas-region-review">

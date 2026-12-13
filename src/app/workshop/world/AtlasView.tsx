@@ -8,11 +8,12 @@ import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
 import { LoreImageField } from "@/app/workshop/lore/LoreFields";
 import { newId, type AtlasMap, type Pin, type Region, type XY } from "@/lib/worldforge/model";
 import { mapBreadcrumbs, mapTree, nextRegionColor, polygonCentroid } from "@/lib/worldforge/tree";
-import { frameOf } from "@/lib/worldforge/atlas-frame";
+import { frameOf, regionRealmOf } from "@/lib/worldforge/atlas-frame";
+import { OPEN_REALM_MAP_EVENT, type OpenRealmMapDetail } from "@/lib/worldforge/party-atlas";
 import type { Placement } from "@/lib/db/atlas-region";
 import type { WorldApi, WorldState } from "./useWorld";
 import { AtlasCard } from "./AtlasCard";
-import { isBound, movedText, OutOfStep, PinRegionActions, RegionBar, RegionNoticeLine, RegionReview, useAtlasRegion } from "./AtlasRegion";
+import { isBound, movedText, OutOfStep, PinRegionActions, realmLabel, RegionBar, RegionNoticeLine, RegionReview, useAtlasRegion } from "./AtlasRegion";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { CornerEditor, DeleteReview, MapSettings, NotSaved, PointFields, useAtlasDelete } from "./AtlasEdit";
 import { PartyBar } from "./AtlasParty";
@@ -25,8 +26,9 @@ import type { WorldEntity } from "@/lib/db/world-forge";
 // shapes drawn over a map: a kingdom's border, a forest's edge.
 //
 // One map may stand over the campaign's playable Region map (AtlasRegion,
-// audit WF-09): its pins can place their places there, and a bound pin and
-// its place then move together. Each map is drawn in the box its pins were
+// audit WF-09), one per realm in a campaign of several (issue 1352): its
+// pins can place their places there, and a bound pin and its place then
+// move together. A pin may also open a realm's Region map (AtlasCard). Each map is drawn in the box its pins were
 // placed in (its frame), so a picture that is not 16:10 keeps its pins and
 // regions where they were put.
 //
@@ -74,7 +76,7 @@ export function AtlasView({
   const surface = useRef<HTMLDivElement>(null);
   const atlas = doc.maps.find((entry) => entry.id === mapId) ?? doc.maps[0] ?? null;
   const pins = atlas ? doc.pins.filter((pin) => pin.mapId === atlas.id) : [];
-  const region = useAtlasRegion(api, world);
+  const region = useAtlasRegion(api, world, atlas);
   const remover = useAtlasDelete(api, region);
   // An Undo offered after a save runs later, against the world as it is
   // then: a save computed from an older copy would put back other rows too.
@@ -213,7 +215,12 @@ export function AtlasView({
         {mapTree(doc.maps, doc.pins).map(({ map: entry, depth }) => (
           <button key={entry.id} type="button" onClick={() => { setMapId(entry.id); setSelected(null); setDrawing([]); }} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press", entry.id === atlas.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + depth * 0.75}rem` }}>
             <MapIcon className="size-3.5 shrink-0" /> {entry.name}
-            {entry.role === "region" ? <Globe2 className="ml-auto size-3 shrink-0 text-emerald-300" aria-label="Over the Region" /> : null}
+            {entry.role === "region" ? (
+              <Globe2
+                className="ml-auto size-3 shrink-0 text-emerald-300"
+                aria-label={region.several ? t("Over the Region of {realm}", { realm: realmLabel(api.realms.find((realm) => realm.id === regionRealmOf(entry)), t) }) : t("Over the Region")}
+              />
+            ) : null}
           </button>
         ))}
         {making && !selectedPin ? newMapForm() : <KitButton tone="link" onClick={() => setMaking({ name: "", image: "" })}><Plus className="size-3.5" /> New map</KitButton>}
@@ -381,6 +388,10 @@ export function AtlasView({
             }
             onMakeSubMap={() => setMaking({ name: "", image: "" })}
             onOpenMap={(id) => { setMapId(id); setSelected(null); }}
+            realms={region.several ? api.realms : []}
+            // The table's Map tab shows the realm (OverworldPanel listens);
+            // in a workshop nothing listens and nothing happens.
+            onOpenRealm={(realmId) => window.dispatchEvent(new CustomEvent<OpenRealmMapDetail>(OPEN_REALM_MAP_EVENT, { detail: { campaignId, realmId } }))}
             onOpenEntry={onOpen}
             onSavePin={(pin) => savePins(doc.pins.map((entry) => (entry.id === pin.id ? pin : entry)))}
             onDeletePin={(pin) => void remover.review({ kind: "pin", pinId: pin.id })}
