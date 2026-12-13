@@ -7,6 +7,8 @@ import { BEAT_KINDS, BODY_MAX, ROUTE_KINDS, ROUTE_LABEL_MAX } from "@/lib/worksh
 import { LORE_BODY_MAX } from "@/lib/dm/world-lore-logic";
 import { worldPackDraftSchema } from "@/lib/worlds/draft";
 import { viewDataProblem } from "@/lib/addons/view-data";
+import { MAX_BUNDLE_BYTES, bundleImageSchema } from "@/lib/workshop/bundle-image-schema";
+import { BUNDLE_REALM_LIMITS, bundleCrossingSchema, bundleRealmSchema, overworldSchema } from "@/lib/workshop/bundle-realm-schema";
 
 // The shape of a workshop bundle: every field, its length and its ceiling.
 // Split from src/lib/workshop/bundle.ts (which re-exports all of it) to keep
@@ -16,37 +18,16 @@ import { viewDataProblem } from "@/lib/addons/view-data";
 export const WORKSHOP_BUNDLE_KIND = "odm.workshop";
 export const WORKSHOP_BUNDLE_VERSION = 1;
 
-// Sixty-four megabytes: still one in-memory JSON parse, but with room for a
-// workshop's art. Prose alone never gets near this (four megabytes is
-// roughly a novel); the budget exists for base64-encoded backdrops and
-// portraits, each individually capped below at the same 8 MB the upload
-// route enforces.
-export const MAX_BUNDLE_BYTES = 64 * 1024 * 1024;
-
-// A bundle an importer addon made on this server (src/lib/addons/run-importer.ts):
-// it never crosses a request, and its pictures are files the addon wrote
-// rather than uploads, so a whole adventure's art fits. Each picture is
-// still held to MAX_BUNDLE_IMAGE_BYTES.
-export const MAX_ADDON_BUNDLE_BYTES = 256 * 1024 * 1024;
-
-// Per-image binary cap, matching /api/upload's MAX_FILE_SIZE so nothing can
-// arrive by bundle that could not have been uploaded by hand.
-export const MAX_BUNDLE_IMAGE_BYTES = 8 * 1024 * 1024;
-
-// A little over MAX_BUNDLE_IMAGE_BYTES * 4/3: base64 overhead plus header.
-export const MAX_IMAGE_DATA_URL_CHARS = 11_300_000;
-
-export const IMAGE_DATA_URL = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
-
-// "" means "no image": absent art is an empty string rather than a missing
-// key so a bundle diff shows the field either way.
-const bundleImageSchema = z
-  .string()
-  .max(MAX_IMAGE_DATA_URL_CHARS)
-  .refine((value) => value === "" || IMAGE_DATA_URL.test(value), {
-    message: "Images must be PNG, JPEG or WebP data URLs.",
-  })
-  .default("");
+// The byte budgets and the picture field live in ./bundle-image-schema.ts,
+// re-exported here, so the region map schemas (./bundle-realm-schema.ts) can
+// share them without an import cycle.
+export {
+  IMAGE_DATA_URL,
+  MAX_ADDON_BUNDLE_BYTES,
+  MAX_BUNDLE_BYTES,
+  MAX_BUNDLE_IMAGE_BYTES,
+  MAX_IMAGE_DATA_URL_CHARS,
+} from "@/lib/workshop/bundle-image-schema";
 
 export const BUNDLE_LIMITS = {
   lore: 500,
@@ -105,6 +86,9 @@ const loreSchema = z.object({
   pinned: z.boolean().default(false),
   style: z.enum(["plain", "parchment", "notice"]).default("plain"),
   image: bundleImageSchema,
+  // The realm it belongs to, by the bundle's realm ref (issue 1352); "" is
+  // world-wide. Absent in bundles from before realms.
+  realm: z.string().trim().max(64).default(""),
 });
 
 const locationSchema = z.object({
@@ -118,6 +102,9 @@ const locationSchema = z.object({
   // The bigger place it is part of, by name like its connections (issue
   // 548): absent or null when nobody said, "" when it stands on its own.
   partOf: z.string().trim().max(120).nullable().default(null),
+  // The realm it lies in, by the bundle's realm ref (issue 1352); "" is the
+  // home realm, which every place of a bundle from before realms lands in.
+  realm: z.string().trim().max(64).default(""),
   ref: refSchema,
   shared: sharedSchema,
 });
@@ -178,6 +165,8 @@ const factionSchema = z.object({
   tags: z.array(z.string().trim().max(40)).max(8).default([]),
   members: z.array(z.string().trim().max(120)).max(40).default([]),
   portrait: bundleImageSchema,
+  // The realms it holds, by the bundle's realm refs (issue 1352).
+  realms: z.array(z.string().trim().max(64)).max(20).default([]),
 });
 
 const encounterSchema = z.object({
@@ -314,26 +303,6 @@ const beatSchema = z.object({
   ref: refSchema,
 });
 
-// The region map (it never travelled before). Terrain is one character per
-// tile, checked against its size and its tile alphabet on import; anchors
-// name places by index into `locations`.
-const overworldSchema = z.object({
-  seed: z.number().int().default(0),
-  width: z.number().int().min(1).max(400),
-  height: z.number().int().min(1).max(400),
-  terrain: z.string().max(160_000),
-  params: z.record(z.string(), z.unknown()).default({}),
-  notes: z.string().max(4_000).default(""),
-  pins: z.array(z.unknown()).max(40).default([]),
-  paths: z.array(z.unknown()).max(400).default([]),
-  labels: z.array(z.unknown()).max(400).default([]),
-  anchors: z
-    .array(z.object({ location: z.number().int().min(0), x: z.number().int(), y: z.number().int() }))
-    .max(300)
-    .default([]),
-  backdrop: bundleImageSchema,
-});
-
 // A shelf line as the Market writes it. Lines are held to the same 60 per
 // shelf the editor allows; an empty one (no name, or none in stock) is
 // accepted here and left out on import, and the preview says how many.
@@ -438,7 +407,15 @@ export const workshopBundleSchema = z.object({
     })
     .nullable()
     .default(null),
+  // The home realm's region map. Kept as the one map it always was, so a
+  // server from before realms still reads it.
   overworld: overworldSchema.nullable().default(null),
+  // Every other land the workshop spans, each with its own region map, and
+  // the crossings between them (src/lib/workshop/bundle-realm-schema.ts). A
+  // realm with ref "" names the home realm and carries no map. Empty in
+  // bundles from before realms.
+  realms: z.array(bundleRealmSchema).max(BUNDLE_REALM_LIMITS.realms).default([]),
+  crossings: z.array(bundleCrossingSchema).max(BUNDLE_REALM_LIMITS.crossings).default([]),
   // A chapter's shared workshop, by name, when the chapter draws on one
   // (#159). The rows its cards pick from it ride along marked `shared`, so
   // the bundle stands on its own; on import they either link to a workshop

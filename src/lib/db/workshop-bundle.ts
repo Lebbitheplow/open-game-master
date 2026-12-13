@@ -13,7 +13,6 @@ import { BUNDLE_ORIGIN, recordOrigin, type OriginKind } from "@/lib/db/content-o
 import { setCommonWorkshop } from "@/lib/db/workshop-common";
 import {
   insertBundleMap,
-  insertBundleOverworld,
   insertBundleShop,
   refIndex,
   writeBundleShelf,
@@ -49,6 +48,7 @@ import { decodeBundleAddonView, landAddonView } from "@/lib/db/map-addon-view-bu
 import { writeMapAddonView } from "@/lib/db/map-addon-view";
 import { landLabels } from "@/lib/db/workshop-bundle-refs";
 import { dedupeName } from "@/lib/workshop/import";
+import { insertBundleOverworld, writeBundleCrossings, writeBundleRealmMaps, writeBundleRealms } from "@/lib/db/workshop-bundle-realms";
 import type { MapAddonView } from "@/lib/addons/map-view";
 
 export { exportWorkshopBundle } from "@/lib/db/workshop-bundle-export";
@@ -117,6 +117,8 @@ type BundleArtPaths = {
   loreImages: string[];
   factionPortraits: string[];
   regionBackdrop: string;
+  // Each realm's own region map backdrop, by its place in `realms`.
+  realmBackdrops: string[];
   // What a map addon left on each map, its files already written.
   mapAddonViews: Array<MapAddonView | null>;
   // Writes one of the world's pictures, sharing files with the art above.
@@ -149,6 +151,7 @@ export function importWorkshopBundle(
     lore: bundle.lore.map((entry) => decodeBundleImage(entry.image)),
     factions: bundle.factions.map((faction) => decodeBundleImage(faction.portrait)),
     region: [bundle.overworld ? decodeBundleImage(bundle.overworld.backdrop) : null],
+    realms: (bundle.realms ?? []).map((realm) => (realm.map ? decodeBundleImage(realm.map.backdrop) : null)),
     world: [...Object.values(bundle.world?.images ?? {}), ...Object.values(bundle.world?.entryImages ?? {})].map((image) => decodeBundleImage(image)),
   };
   // Each distinct picture once: that is what lands on disk.
@@ -186,6 +189,7 @@ export function importWorkshopBundle(
       loreImages: art.lore.map(save),
       factionPortraits: art.factions.map(save),
       regionBackdrop: save(art.region[0]),
+      realmBackdrops: art.realms.map(save),
       mapAddonViews: addonViews.map((view) => landAddonView(view, uploadDir, written)),
       saveWorldImage: (dataUrl) => save(decodeBundleImage(dataUrl ?? "")),
     };
@@ -201,7 +205,7 @@ const AMBIENTS = ["bright", "dim", "dark"];
 function writeBundleRows(
   userId: string,
   bundle: WorkshopBundle,
-  { npcPortraits, mapBackdrops, mapOverlays, loreImages, factionPortraits, regionBackdrop, mapAddonViews, saveWorldImage }: BundleArtPaths,
+  { npcPortraits, mapBackdrops, mapOverlays, loreImages, factionPortraits, regionBackdrop, realmBackdrops, mapAddonViews, saveWorldImage }: BundleArtPaths,
   sharedWorkshopId: string,
 ): BundleImportResult {
   const workshop = createCampaign(userId, {
@@ -271,11 +275,17 @@ function writeBundleRows(
 
   const tableIds: string[] = [];
   db.transaction(() => {
+    // The lands first (issue 1352): every place, lore entry and faction is
+    // filed in the realm its ref became.
+    // A bundle an addon built by hand may leave the newer lists out.
+    const realms = bundle.realms ?? [];
+    const lands = writeBundleRealms(workshop.id, realms);
+    copied += lands.written;
     bundle.lore.forEach((entry, index) => {
       ids.lore.push(crypto.randomUUID());
       db.prepare(
-        `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, style, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         ids.lore[index],
         workshop.id,
@@ -287,6 +297,7 @@ function writeBundleRows(
         entry.visibility,
         loreImages[index],
         entry.style ?? "plain",
+        lands.realmFor(entry.realm ?? ""),
         now,
         now,
       );
@@ -338,8 +349,8 @@ function writeBundleRows(
       db.prepare(
         `INSERT INTO locations
            (id, campaign_id, name, layout_description, connections_json, visited, is_current,
-            prepared_map_id, ambience_json, parent_name, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?)`,
+            prepared_map_id, ambience_json, parent_name, realm_id, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?)`,
       ).run(
         id,
         workshop.id,
@@ -349,6 +360,7 @@ function writeBundleRows(
         idAt(ids.maps, location.map),
         location.ambience ? JSON.stringify(normalizeAmbience(location.ambience)) : null,
         location.partOf ?? null,
+        lands.realmFor(location.realm ?? ""),
         now,
         now,
       );
@@ -425,9 +437,23 @@ function writeBundleRows(
     for (const [index, faction] of bundle.factions.entries()) {
       const factionId = crypto.randomUUID();
       db.prepare(
-        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).run(factionId, workshop.id, faction.name, faction.blurb, faction.goal, faction.attitude, faction.power, JSON.stringify(faction.tags), factionPortraits[index], now, now);
+        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
+        factionId,
+        workshop.id,
+        faction.name,
+        faction.blurb,
+        faction.goal,
+        faction.attitude,
+        faction.power,
+        JSON.stringify(faction.tags),
+        factionPortraits[index],
+        // Only realms that landed: a ref the bundle never defined is no land.
+        JSON.stringify([...new Set((faction.realms ?? []).filter((ref) => ref && lands.landed.has(ref)).map(lands.realmFor))]),
+        now,
+        now,
+      );
       ids.factions.push(factionId);
       for (const member of faction.members) {
         const memberId = npcIdByName.get(textKey(member));
@@ -565,6 +591,10 @@ function writeBundleRows(
     if (bundle.overworld && insertBundleOverworld(workshop.id, bundle.overworld, ids.locations, regionBackdrop, now)) {
       copied += 1;
     }
+    copied += writeBundleRealmMaps(workshop.id, realms, lands.realmFor, ids.locations, realmBackdrops, now);
+    const ways = writeBundleCrossings(workshop.id, bundle.crossings ?? [], lands.realmFor, lands.landed);
+    copied += ways.written;
+    droppedLinks += ways.dropped;
     // Map pins open the rows they named, as those rows are here.
     droppedLinks += landLabels(workshop.id, ids.maps, { lore: ids.lore, npc: ids.npcs, table: tableIds });
   })();
