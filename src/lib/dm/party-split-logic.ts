@@ -1,5 +1,5 @@
 import { LIST_REF, SINGLE_REF } from "@/lib/dm/arg-coerce";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 
 // The party split up, kept as a state (issue 951). A table split up and the
 // GM folded both groups into one passage: nothing said who stood where once
@@ -514,16 +514,16 @@ export function sceneRefusal(name: string, args: Record<string, unknown>, away: 
 // it called no move_party at all: the rule was in the tool's description and
 // then in the tool's result, and it moved "the party" all the same. So the
 // players' own words are read once as the turn opens, by the utility model:
-// who does not go, and where the others are going. The storyteller is told
+// who goes which way, and where. The storyteller is told
 // before it writes, its move_party of "everyone" is read as a move of those
 // who go, and a turn that still records nothing is put right by the server.
 // Nobody is left behind on a guess: each name comes with the words that say
-// so, and those words must be in what the players wrote.
+// so (parseParting).
 export const PARTING_PROMPT_START = "You read what the players at a tabletop RPG table just said, and tell whether the party parts ways";
 
 // What a read found, kept on the party record for the turn it was read for:
-// who stays, where the others go ("" when the words name no place), and the
-// newest line it read.
+// who does not go with the ones the story follows, where those go ("" when
+// the words name no place), and the newest line it read.
 export type PartyParting = { ids: string[]; to: string; at: number };
 
 export function normalizeParting(raw: unknown): PartyParting | null {
@@ -535,22 +535,50 @@ export function normalizeParting(raw: unknown): PartyParting | null {
   return ids.length ? { ids, to: String(record.to ?? "").trim().slice(0, PLACE_MAX), at: whole(record.at) } : null;
 }
 
-// `within_call`: the read also says whether the place gone to is a room of
-// the building the others are in. A rogue who said "I go to the office and go
-// through the desk" was read as leaving the two who stood in that office: the
-// party was recorded as split, each half was answered in a turn of its own
-// for three beats, and a ledger was read out twice with different entries
-// (live table of 2026-12-12). Asked as a field of its own, a 20B local reader
-// kept that party together 4 times in 4 and still parted a scout sent to a
-// camp down the road and a watch left on a quay 4 in 4; told the same as a
-// rule in prose, or shown the GM's last passage, it parted a look into the
-// kitchen and a watch at a chapel door that it had left alone before.
+// What the read is asked for: every character the words place, each with the
+// way they go, where to, whether that is within call of the others, and the
+// words that say so; and whether anyone really sets off. It used to be asked
+// only who stays, with one place for "the others", and on a 20B local reader
+// that shape lost three kinds of turn:
+//   - "I scout ahead. Kara, wait here with Sera." kept only Kara back, every
+//     time: Sera's place is said in Kara's line, and one list of stayers with
+//     one quote each had no room for it;
+//   - two players each off on an errand of their own were read as nobody
+//     parting, every time: nobody "stays";
+//   - a plan ("Should Vex scout ahead while we wait?"), a suggestion and an
+//     order nobody took up were read as done, most times.
+// Measured on 35 passages in English, German and Spanish, 10 readings each
+// (2026-12-12), the old shape read 293 of 350 right: it parted a party that
+// had not parted 27 times, missed a parting 10 times and kept the wrong ones
+// back 20 times. Asked per character, with `done` beside it, the same reader
+// read 346 right and parted nobody who had not left. The readings were taken
+// in one shuffled order: a local server that keeps what it read answers the
+// same prompt alike when it is asked back to back, and a passage on the
+// edge then scores 8 of 8 in one batch and 4 of 8 in the next.
+//
+// `near`: a rogue who said "I go to the office and go through the desk" was
+// read as leaving the two who stood in that office: the party was recorded as
+// split, each half was answered in a turn of its own for three beats, and a
+// ledger was read out twice with different entries (live table of
+// 2026-12-12). Asked as a field of its own, the reader keeps that party
+// together and still parts a scout sent to a camp down the road; told the
+// same as a rule in prose, or shown the GM's last passage, it parted a look
+// into the kitchen and a watch at a chapel door that it had left alone
+// before. Its wording is the one of five that read every passage on the edge
+// right, 156 of 156: with no parts of a building named, a stable yard behind
+// the inn read as away six times in eight; with them named and "away" left
+// loose, a smithy across the square read as near one time in four; and said
+// as "they do not leave" or as a field "leaves", the yard and a roof parted
+// the party again.
+const PARTING_REPLY =
+  'Reply with JSON only: {"who":[{"name":"a listed character","way":0,"to":"where they go, in a few words; empty when they stay","near":true or false,"quote":"the exact words from the players that place them"}],"done":true or false}. When they part, who holds every listed character the words place, each once: way is 0 for one who stays where they are, 1 for one who leaves with the first to go, 2 for one who leaves for a different place again. near is true when the place they go to is part of the building or camp the others are in (another room or floor of it, its doorway, roof, steps or yard), where they can still see or hear one another; false when they leave it for anywhere else, however close: the next building, across the street or square, down the road. done is true when someone really sets off this turn; false when the words only ask about, plan or suggest it and nobody has yet acted on it. Nobody parts: {"who":[],"done":false}.';
+
 export function partingReading(input: { party: readonly string[]; place: string; words: readonly string[] }): { role: "system" | "user"; content: string }[] {
   const system = [
     `${PARTING_PROMPT_START}. You never judge the story or the rules.`,
     "The party parts when some of the listed characters go to another place and others do not go with them: they stay behind, wait, keep watch where they are, are left or sent elsewhere, or go a different way.",
     "Nobody parts when everyone goes together, when nobody leaves the place, or when someone only does something else in the same place. A character nobody says anything about goes with the others. When in doubt, nobody parts.",
-    'Reply with JSON only: {"stays":[{"name":"who does not go","quote":"the exact words from the players that say so"}],"to":"the place the others go to, in a few words, or empty","within_call":true or false}. within_call is true when that place is a room, floor, corner or doorway of the same building or site, where those who stay can still see or hear the ones who went; false when it is somewhere else (down the road, across town, another building). Nobody parts: {"stays":[],"to":"","within_call":true}.',
+    PARTING_REPLY,
   ].join("\n");
   const user = [`The party: ${input.party.join(", ")}`, input.place ? `They are at: ${input.place}` : "", `The players' words:\n${input.words.join("\n")}`].filter(Boolean).join("\n");
   return [
@@ -559,10 +587,28 @@ export function partingReading(input: { party: readonly string[]; place: string;
   ];
 }
 
-// Who stays and where the others go, each stayer held to a listed character
-// and to words the players really wrote. Null when the reply cannot be read,
-// names nobody, leaves nobody to go, or says the ones who went are still
-// within call of the ones who stayed.
+// Words that end as a question: what is asked has not been done. The mark is
+// the same in every language the tables write in (the Greek one is ";",
+// which ends too much else to read).
+const ASKED = /[?？]["'”’»)\]\s]*$/u;
+
+// One character the reply places: which way they go (0 stays), where to, and
+// whether the players' own words say so.
+type Placed = { id: string; name: string; way: number; to: string; quote: string; held: boolean };
+
+// Who does not go with the ones the story follows, and where those go. The
+// story follows the larger group that leaves and, of two alike, the first to
+// go; everyone the words place anywhere else is left out of that move, a
+// stayer and one off on a different errand alike.
+//
+// Nobody is left behind on a guess. Each one is held to a listed character
+// and to words the players really wrote, with one allowance: a small reader
+// copies "I wait here with Sera" for Kara and writes Sera's own quote as "I
+// wait here with Kara", words nobody wrote, so one whose quote is not there
+// is still placed when the quote of another going the same way is there and
+// names them. Null when the reply cannot be read, says nobody has set off,
+// places nobody away from the rest, or leaves nobody to go; one gone no
+// further than within call of the others has not left.
 export function parseParting(reply: string, party: readonly Named[], words: string, place: string): { ids: string[]; to: string } | null {
   const start = reply.indexOf("{");
   const end = reply.lastIndexOf("}");
@@ -575,31 +621,48 @@ export function parseParting(reply: string, party: readonly Named[], words: stri
   } catch {
     return null;
   }
-  const record = parsed && typeof parsed === "object" ? (parsed as { stays?: unknown; to?: unknown; within_call?: unknown }) : null;
-  if (!record || !Array.isArray(record.stays)) {
-    return null;
-  }
-  // Gone no further than the next room: everyone is still in the one scene.
-  if (record.within_call === true) {
+  const record = parsed && typeof parsed === "object" ? (parsed as { who?: unknown; done?: unknown }) : null;
+  // Only a plain false holds the party together: a reply that leaves the
+  // field out has still named who goes, in words the players wrote.
+  if (!record || !Array.isArray(record.who) || record.done === false) {
     return null;
   }
   const said = textKey(words);
-  const ids = new Set<string>();
-  for (const entry of record.stays) {
-    const { name, quote } = (entry ?? {}) as { name?: unknown; quote?: unknown };
+  const entries: Placed[] = [];
+  for (const entry of record.who) {
+    const { name, way, to, near, quote } = (entry ?? {}) as { name?: unknown; way?: unknown; to?: unknown; near?: unknown; quote?: unknown };
     const sheet = typeof name === "string" ? party.find((member) => textKey(member.name) === textKey(name)) : undefined;
-    if (sheet && typeof quote === "string" && textKey(quote).length >= 3 && said.includes(textKey(quote))) {
-      ids.add(sheet.id);
+    const step = typeof way === "number" || (typeof way === "string" && way.trim() !== "") ? Number(way) : Number.NaN;
+    if (!sheet || !Number.isInteger(step) || step < 0 || typeof quote !== "string" || ASKED.test(quote)) {
+      continue;
     }
+    entries.push({
+      id: sheet.id,
+      name: sheet.name,
+      // Gone no further than the next room: still with those who stay.
+      way: step >= 1 && near === true ? 0 : step,
+      to: typeof to === "string" ? to : "",
+      quote,
+      held: textKey(quote).length >= 3 && said.includes(textKey(quote)),
+    });
   }
-  if (!ids.size || ids.size >= party.length) {
+  const held = entries.filter((entry) => entry.held);
+  const placed = [...held, ...entries.filter((entry) => !entry.held && held.some((other) => other.way === entry.way && other.id !== entry.id && containsPhrase(other.quote, entry.name)))];
+  const size = (way: number) => new Set(placed.filter((entry) => entry.way === way).map((entry) => entry.id)).size;
+  const [followed] = [...new Set(placed.filter((entry) => entry.way >= 1).map((entry) => entry.way))].sort((a, b) => size(b) - size(a) || a - b);
+  if (followed === undefined) {
+    return null;
+  }
+  const goes = new Set(placed.filter((entry) => entry.way === followed).map((entry) => entry.id));
+  const ids = [...new Set(placed.filter((entry) => !goes.has(entry.id)).map((entry) => entry.id))];
+  if (!ids.length || ids.length >= party.length) {
     return null;
   }
   // The place as the players named it, said as a place is: no sentence, and
   // never the place they are leaving.
-  const named = typeof record.to === "string" ? record.to.replace(/[.!?\s]+$/, "").trim().slice(0, 60) : "";
-  const to = named && !samePlace(named, place) ? `${named.charAt(0).toUpperCase()}${named.slice(1)}` : "";
-  return { ids: [...ids], to };
+  const named = placed.filter((entry) => entry.way === followed).map((entry) => entry.to.replace(/[.!?\s]+$/, "").trim().slice(0, 60));
+  const there = named.find((name) => name && !samePlace(name, place)) ?? "";
+  return { ids, to: there ? `${there.charAt(0).toUpperCase()}${there.slice(1)}` : "" };
 }
 
 // What the storyteller is told as the turn opens, when the players' words

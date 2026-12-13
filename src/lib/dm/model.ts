@@ -14,6 +14,7 @@ import {
   probeCustomContextWindow,
   resolveCustomModel,
   endpointUnreachable,
+  knownCustomModel,
 } from "@/lib/model-client";
 import { requestHarnessMessage } from "@/lib/harness/bridge";
 import { harnessConfig, harnessContextTokens } from "@/lib/harness/status";
@@ -24,6 +25,7 @@ import { recordUsage } from "@/lib/usage/ledger";
 import { recordModelCall, type ModelCallOutcome } from "@/lib/usage/model-calls";
 import { fitRequest, requestTokens, toolDefinitionTokens, type FitMessage } from "@/lib/dm/request-fit";
 import { calibrationFor, noteRefusedInput, noteReportedInput } from "@/lib/dm/token-calibration";
+import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { slotForOtherCall } from "@/lib/dm/prompt-snapshot";
 import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
 import { currentModelTask } from "@/lib/usage/task-scope";
@@ -294,8 +296,30 @@ async function attempt(
 ): Promise<DmCallResult> {
   const scope = currentModelTask();
   const task = options.meta?.task ?? scope?.task ?? ledgerRole;
-  const toolTokens = toolDefinitionTokens(options.tools);
   const calibration = calibrationFor(route.key);
+  // The backend's /props, once per route (cached in model-client): the
+  // first calls of a process (a campaign's setup, the first turn after a
+  // restart) otherwise go out before the template's reasoning knob is
+  // known, without the effort the later calls carry, and on a local
+  // narrator that is a different prompt start and a whole prompt read again.
+  // Asked under the name the server runs the model by, which is where the
+  // call reads the knob: a table that names no model had it filed under the
+  // blank name and never got the effort (resolveCustomModel).
+  // Only a server on this machine or the LAN has a /props to ask.
+  let served = route.model;
+  if (route.provider === "custom" && endpointKind(route.baseUrl) === "local") {
+    served = (await resolveCustomModel(route.baseUrl, route.model, route.apiKey)).id || route.model;
+    await probeCustomContextWindow(route.baseUrl, route.apiKey, served);
+  }
+  // The tools as the server itself counts them, where it can
+  // (src/lib/dm/tool-cost.ts): its template decides their size, and the
+  // estimate of their JSON ran 8,000 tokens high on the full set. Null keeps
+  // the estimate, as every backend that cannot be asked does.
+  const countedTools = route.provider === "custom" ? await measureToolTokens({ baseUrl: route.baseUrl, apiKey: route.apiKey, model: served }, options.tools) : null;
+  const toolTokens = countedTools ?? toolDefinitionTokens(options.tools);
+  // The tools in a sizing shown to the table: counted, or the estimate as
+  // the fit scales it.
+  const sizedToolTokens = countedTools ?? Math.ceil(toolTokens * calibration);
   let sent = messages;
   let sizing: CallSizing | undefined;
   // An agent program keeps its own context (its CLI compacts it), so it is
@@ -311,6 +335,7 @@ async function attempt(
       alreadyDropped: options.fit?.dropped,
       dropHeadroomTokens: options.fit?.headroomTokens,
       calibration,
+      ...(countedTools !== null ? { toolTokens: countedTools } : {}),
     });
     if (!fit.ok && route.windowAssumed) {
       // Only a guess at the window: send what fitting made of it, uncapped,
@@ -328,7 +353,7 @@ async function attempt(
       sizing = {
         windowTokens: route.windowTokens,
         promptTokens: fit.promptTokens,
-        toolTokens: Math.ceil(toolTokens * calibration),
+        toolTokens: sizedToolTokens,
         outputTokens: 0,
         dropped: fit.dropped,
         clipped: fit.clipped,
@@ -365,7 +390,7 @@ async function attempt(
       sizing = {
         windowTokens: route.windowTokens,
         promptTokens: fit.promptTokens,
-        toolTokens: Math.ceil(toolTokens * calibration),
+        toolTokens: sizedToolTokens,
         outputTokens: fit.outputTokens,
         dropped: fit.dropped,
         clipped: fit.clipped,
@@ -393,20 +418,6 @@ async function attempt(
   // a BC-250 (2026-10-25): the default effort thought up to the 1,024-token
   // budget on calls that only narrate, about 12 seconds each.
   const leastThought = { reasoningEffort: "low" as const };
-  // The backend's /props, once per route (cached in model-client): the
-  // first calls of a process (a campaign's setup, the first turn after a
-  // restart) otherwise go out before the template's reasoning knob is
-  // known, without the effort the later calls carry, and on a local
-  // narrator that is a different prompt start and a whole prompt read again.
-  // Asked under the name the server runs the model by, which is where the
-  // call reads the knob: a table that names no model had it filed under the
-  // blank name and never got the effort (resolveCustomModel).
-  // Only a server on this machine or the LAN has a /props to ask.
-  let served = route.model;
-  if (route.provider === "custom" && endpointKind(route.baseUrl) === "local") {
-    served = (await resolveCustomModel(route.baseUrl, route.model, route.apiKey)).id || route.model;
-    await probeCustomContextWindow(route.baseUrl, route.apiKey, served);
-  }
   // A narrator that keeps prompt snapshots gives its tables' turns a slot of
   // their own (src/lib/dm/prompt-snapshot.ts). A call that names none goes
   // to the slot holding its first message (a turn's rescue, the guard's
@@ -446,9 +457,11 @@ async function attempt(
       durationMs,
     });
     // What the backend counted against what was estimated for the same
-    // request, before calibration scaled it.
+    // request, before calibration scaled it. Tools the server counted are
+    // no estimate: they come off both sides, and what is compared is the
+    // messages alone, which is all the calibration then scales.
     if (route.provider !== "harness" && result.usage.inputTokens) {
-      noteReportedInput(route.key, requestTokens(sent as FitMessage[], options.tools), result.usage.inputTokens, {
+      noteReportedInput(route.key, requestTokens(sent as FitMessage[], countedTools === null ? options.tools : undefined), result.usage.inputTokens - (countedTools ?? 0), {
         partialReport: route.provider === "local",
       });
     }
@@ -462,7 +475,11 @@ async function attempt(
   const recalibrated =
     refused !== undefined &&
     (refused.promptTokens !== null || (refused.window !== null && refused.window >= route.windowTokens)) &&
-    noteRefusedInput(route.key, requestTokens(sent as FitMessage[], options.tools), refused.promptTokens) > calibration;
+    noteRefusedInput(
+      route.key,
+      requestTokens(sent as FitMessage[], countedTools === null ? options.tools : undefined),
+      refused.promptTokens === null ? null : refused.promptTokens - (countedTools ?? 0),
+    ) > calibration;
   recordModelCall({
     task,
     role: ledgerRole,
@@ -471,7 +488,7 @@ async function attempt(
     turnId: options.meta?.turnId,
     callIndex: options.meta?.callIndex,
     windowTokens: route.windowTokens,
-    plannedInputTokens: sizing?.promptTokens ?? requestTokens(sent as FitMessage[], options.tools),
+    plannedInputTokens: sizing?.promptTokens ?? requestTokens(sent as FitMessage[], options.tools, countedTools ?? undefined),
     inputTokens: result.usage?.inputTokens,
     cachedInputTokens: result.usage?.cachedInputTokens,
     cacheWriteTokens: result.usage?.cacheWriteTokens,
@@ -503,6 +520,10 @@ export function fitsStoryWindow(settings: StorySettings, messages: ChatMessage[]
   if (route.provider === "harness" || route.windowAssumed) {
     return true;
   }
+  const counted =
+    route.provider === "custom"
+      ? measuredToolTokens({ baseUrl: route.baseUrl, apiKey: route.apiKey, model: knownCustomModel(route.baseUrl, route.model) }, options.tools)
+      : null;
   return fitRequest(messages as FitMessage[], {
     windowTokens: route.windowTokens,
     tools: options.tools,
@@ -513,6 +534,9 @@ export function fitsStoryWindow(settings: StorySettings, messages: ChatMessage[]
     alreadyDropped: options.fit?.dropped,
     dropHeadroomTokens: options.fit?.headroomTokens,
     calibration: calibrationFor(route.key),
+    // As the call itself would be sized: by the server's count of the tools
+    // where it has given one.
+    ...(counted !== null ? { toolTokens: counted } : {}),
   }).ok;
 }
 

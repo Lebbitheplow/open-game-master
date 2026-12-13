@@ -12,21 +12,37 @@
 //
 // Pure, so scripts/test-opening.mjs imports it directly.
 import { breakDown, seasonOf, toInstant, type CalendarDefinition, type Instant, type Season } from "./calendar.ts";
+import { sunFor, type Sun } from "./sun-logic.ts";
 
 export const OPENING_TIMES = ["dawn", "morning", "midday", "afternoon", "dusk", "evening", "night"] as const;
 export type OpeningTime = (typeof OPENING_TIMES)[number];
 
-// The hour each stands for, inside the part of the day the clock's own words
-// give it (calendar.ts dayPart): dawn and dusk are still light, night is dark.
-const HOUR_OF: Record<OpeningTime, number> = {
-  dawn: 6,
-  morning: 8,
-  midday: 12,
-  afternoon: 15,
-  dusk: 19,
-  evening: 20,
-  night: 22,
-};
+// The hour each stands for under the sun of the season the story opens in
+// (sun-logic.ts): dawn is the twilight before sunrise and dusk the one after
+// sunset, wherever the season puts them, so a story that opens "as dusk
+// falls" in midwinter opens at four and not at seven in the dark. Evening is
+// the first dark hour where that falls between seven and nine, and the
+// nearer of the two otherwise (a winter's is long dark by seven, a summer's
+// is still twilight at nine); morning and afternoon are daylight in every
+// season, and night is dark in every one.
+export function openingHour(time: OpeningTime, sun: Sun): number {
+  switch (time) {
+    case "dawn":
+      return sun.sunrise - 1;
+    case "morning":
+      return Math.max(8, sun.sunrise);
+    case "midday":
+      return 12;
+    case "afternoon":
+      return Math.min(15, sun.sunset - 1);
+    case "dusk":
+      return sun.sunset;
+    case "evening":
+      return Math.min(21, Math.max(19, sun.sunset + 1));
+    case "night":
+      return 22;
+  }
+}
 
 const SEASON_WORDS: Record<string, Season> = {
   winter: "winter",
@@ -94,7 +110,7 @@ export function openingInstant(calendar: CalendarDefinition, current: Instant, o
     year: date.year,
     month,
     day: moved ? 1 : date.day,
-    hour: opening.time ? HOUR_OF[opening.time] : date.hour,
+    hour: opening.time ? openingHour(opening.time, sunFor(calendar, month)) : date.hour,
     minute: opening.time ? 0 : date.minute,
   });
 }

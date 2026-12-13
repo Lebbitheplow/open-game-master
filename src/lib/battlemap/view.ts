@@ -8,7 +8,7 @@ import { getCampaignById, getFloor } from "@/lib/db/campaigns";
 import { actingSheetFor } from "@/lib/character-seat";
 import { getClock } from "@/lib/db/clock";
 import { lightRemaining } from "@/lib/dm/light-timers";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { effectiveAmbient } from "@/lib/battlemap/daylight";
 import { weatherObscurementTiles } from "@/lib/srd/weather";
 import { listEffects } from "@/lib/db/active-effects";
@@ -327,12 +327,7 @@ export function buildPlayerMapView(
   // anyone sees; under a roof, the author does (src/lib/battlemap/daylight.ts).
   const clock = getClock(campaignId);
   const clockInstant = clock.instant;
-  const ambient = effectiveAmbient(
-    map.ambient,
-    map.outdoors,
-    breakDown(clock.calendar, clock.instant).hour,
-    clock.weather,
-  );
+  const ambient = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   // Spectators (no sheet/token) see only ally positions on a dark field.
   // Spell areas stop sight (a fog cloud, magical darkness) and light it
   // (Daylight): src/lib/dm/zone-rules.ts.

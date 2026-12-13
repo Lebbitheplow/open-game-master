@@ -331,7 +331,7 @@ export function handleSetWeather(campaign: Campaign, rawArguments: string): Tool
   return {
     ok: true,
     weather: sentence,
-    ...(scene ? { light: scene.isDark ? "dark" : "daylight" } : {}),
+    ...(scene ? { light: scene.isDark ? "dark" : scene.dayPart === "dawn" || scene.dayPart === "dusk" ? "twilight" : "daylight" } : {}),
     note: "The board's light, Perception, ranged attacks and travel now follow this sky.",
   };
 }

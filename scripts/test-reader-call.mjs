@@ -44,7 +44,7 @@ function kindOf(body) {
 const answers = {
   claims: { claims: [] },
   items: { claims: [] },
-  parting: { stays: [], to: "" },
+  parting: { who: [], done: false },
   npc_state: { clashes: [], unrecorded: [] },
   player_word: { acts: true, holds: false, declines: false, ends: false },
 };

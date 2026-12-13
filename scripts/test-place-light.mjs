@@ -20,6 +20,9 @@ process.env.DB_ENCRYPTION_KEY = randomBytes(32).toString("hex");
 register("./lib/register-alias.mjs", import.meta.url);
 
 const { PLACE_KIND_OF_SCENE, offBoardLight } = await import("../src/lib/dm/notice-logic.ts");
+const { SUN_BY_SEASON } = await import("../src/lib/dm/sun-logic.ts");
+// An hour of a spring day.
+const sky = (hour) => ({ hour, sun: SUN_BY_SEASON.spring });
 const { offBoardAmbient } = await import("../src/lib/dm/place-light.ts");
 const { sceneIds } = await import("../src/lib/ambience/catalog.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
@@ -74,12 +77,13 @@ test("a tavern is lit at midnight, in every language", () => {
   }
 });
 
+// The table's clock is in spring (calendar.ts defaultClock): down at seven.
 test("a forest follows the hour: bright at noon, dim at dusk, dark at midnight, in every language", () => {
   for (const name of PLACES.forest) {
     goTo(name, "forest");
     atHour(12);
     assert.equal(offBoardAmbient(campaign.id), "bright", name);
-    atHour(20);
+    atHour(19);
     assert.equal(offBoardAmbient(campaign.id), "dim", name);
     atHour(23);
     assert.equal(offBoardAmbient(campaign.id), "dark", name);
@@ -142,15 +146,15 @@ test("a light the DM names wins over the scene", () => {
 });
 
 test("a prepared map's open sky wins over the scene; a roofed map with no scene is lit", () => {
-  assert.equal(offBoardLight({ hour: 12, place: { scene: "crypt", outdoors: true } }), "bright");
-  assert.equal(offBoardLight({ hour: 23, place: { scene: "tavern", outdoors: true } }), "dark");
-  assert.equal(offBoardLight({ hour: 23, place: { scene: null, outdoors: false } }), "bright");
-  assert.equal(offBoardLight({ hour: 12, place: { scene: "cave", outdoors: false } }), "dark");
+  assert.equal(offBoardLight({ sky: sky(12), place: { scene: "crypt", outdoors: true } }), "bright");
+  assert.equal(offBoardLight({ sky: sky(23), place: { scene: "tavern", outdoors: true } }), "dark");
+  assert.equal(offBoardLight({ sky: sky(23), place: { scene: null, outdoors: false } }), "bright");
+  assert.equal(offBoardLight({ sky: sky(12), place: { scene: "cave", outdoors: false } }), "dark");
 });
 
 test("with no place recorded the party is under the sky, as before", () => {
-  assert.equal(offBoardLight({ hour: 12, place: null }), "bright");
-  assert.equal(offBoardLight({ hour: 23, place: null }), "dark");
+  assert.equal(offBoardLight({ sky: sky(12), place: null }), "bright");
+  assert.equal(offBoardLight({ sky: sky(23), place: null }), "dark");
 });
 
 process.chdir(os.tmpdir());

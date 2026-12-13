@@ -242,7 +242,7 @@ import { pactLinesForPrompt } from "@/lib/dm/pacts";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
 import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
-import { itemsReadable, openItems, readItemMoves, settleItemClaims } from "@/lib/dm/item-claims";
+import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
 import type { ItemClaim } from "@/lib/dm/item-read-logic";
@@ -292,7 +292,8 @@ import { takeDirectorArm } from "@/lib/db/director-arms";
 import { listPins } from "@/lib/db/pins";
 import { isStageEnabled } from "@/lib/dm/stages";
 import { renderVariantRules } from "@/lib/dm/rules-logic";
-import { storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
+import { knownCustomModel, storyContextTokens, storyEndpointUnreachable, storyWindowAssumed } from "@/lib/model-client";
+import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
@@ -944,6 +945,7 @@ async function openTurn(
   // budgeted (issue #120), so they come off the window before any block is
   // packed, here and in the retrieval budget. The window was asked for at
   // the top of the turn.
+  await measureTurnTools(campaign);
   const toolTokens = dmTurnToolTokens(campaign);
   // Variant rules always ride; house rules and world lore are retrieved
   // against the current moment (one local embed, keyword fallback).
@@ -2054,40 +2056,81 @@ function tableHasPets(sheets: readonly CharacterSheet[]): boolean {
 // is packed once, before the first call, and has to leave room for either.
 // An agent program is handed the whole catalogue once, in and out of a fight
 // alike (dmTurnToolCatalogue), so that is what it is charged.
+// Counted by the narrator's own server where it has been asked
+// (src/lib/dm/tool-cost.ts measureTurnTools, as the turn opens): the room the
+// prompt's blocks get is what the window really has left.
 export function dmTurnToolTokens(campaign: Campaign): number {
-  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile);
+  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile, countedOrEstimated(campaign));
+}
+
+const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
+
+function storyToolEndpoint(campaign: Campaign) {
+  const { customBaseUrl, customApiKey, customModel } = campaign.settings;
+  return { baseUrl: customBaseUrl, apiKey: customApiKey, model: knownCustomModel(customBaseUrl, customModel) };
+}
+
+function countedOrEstimated(campaign: Campaign): (tools: readonly unknown[]) => number {
+  if (campaign.settings.textProvider !== "custom") {
+    return estimatedToolCost;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  return (tools) => measuredToolTokens(endpoint, tools) ?? estimatedToolCost(tools);
+}
+
+// Asks the narrator's server what this turn's tool sets cost, before the
+// prompt is packed against them. Each set is asked once and kept, so only
+// the first turn after a start waits on it, and a server that cannot count
+// leaves the estimate in place.
+export async function measureTurnTools(campaign: Campaign): Promise<void> {
+  if (campaign.settings.textProvider !== "custom") {
+    return;
+  }
+  const endpoint = storyToolEndpoint(campaign);
+  await Promise.all(turnToolSets(campaign, dmTurnTuning(campaign).toolProfile).map((tools) => measureToolTokens(endpoint, tools)));
 }
 
 // What the turn changes for the table's model: the trimmed or the compact
 // tool set on a window the full set would crowd, no thinking request for a
 // model that does not reason (src/lib/dm/model-tuning-logic.ts). Judged
-// against the full and the trimmed sets.
+// against the full and the trimmed sets, by the estimate: which profile a
+// window gets is the same on every server and from the first turn, whatever
+// a server later counts.
 export function dmTurnTuning(campaign: Campaign): ModelTuning {
-  return modelTuningFor(campaign, toolSetTokens(campaign, "full"), toolSetTokens(campaign, "lean"));
+  return modelTuningFor(campaign, toolSetTokens(campaign, "full", estimatedToolCost), toolSetTokens(campaign, "lean", estimatedToolCost));
 }
 
-function toolSetTokens(campaign: Campaign, profile: ToolProfile): number {
+// The tool lists a turn on this profile may send, of which the larger is
+// charged. An agent program's catalogue is not among them: it is handed over
+// once and never rendered by a chat template.
+function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
+  if (profile === "compact") {
+    // The compact set the table's state offers now.
+    const sheets = listSheets(campaign.id);
+    const inEncounter = Boolean(getActiveEncounter(campaign.id));
+    return [compactTurnTools(campaign, inEncounter, imageEnabled, profileSignals(campaign, sheets, inEncounter), []).tools];
+  }
   const leanTools = profile === "lean";
+  return [dmTurnTools(campaign, false, imageEnabled, leanTools), dmTurnTools(campaign, true, imageEnabled, leanTools)];
+}
+
+function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number): number {
+  const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
   // A program on the compact profile (HarnessAdapter.reducedTools) is
   // served each call's compact set, so it is charged like any compact call.
   if (campaign.settings.textProvider === "harness" && profile !== "compact") {
-    return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, leanTools))));
+    return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, profile === "lean"))));
   }
+  const sets = turnToolSets(campaign, profile).map(cost);
   if (profile === "compact") {
-    // The compact set the table's state offers now, and room for the largest
-    // group a more_tools call could open. A fight that starts mid-turn grows
-    // the set; the call after it is fitted again (src/lib/dm/turn-fit.ts),
-    // so the transcript gives way then rather than on every quiet turn.
-    const sheets = listSheets(campaign.id);
-    const inEncounter = Boolean(getActiveEncounter(campaign.id));
-    const set = compactTurnTools(campaign, inEncounter, imageEnabled, profileSignals(campaign, sheets, inEncounter), []).tools;
-    return estimateTokens(JSON.stringify(set)) + largestGroupTokens(campaign, imageEnabled);
+    // And room for the largest group a more_tools call could open. A fight
+    // that starts mid-turn grows the set; the call after it is fitted again
+    // (src/lib/dm/turn-fit.ts), so the transcript gives way then rather than
+    // on every quiet turn.
+    return sets[0] + largestGroupTokens(campaign, imageEnabled);
   }
-  return Math.max(
-    estimateTokens(JSON.stringify(dmTurnTools(campaign, false, imageEnabled, leanTools))),
-    estimateTokens(JSON.stringify(dmTurnTools(campaign, true, imageEnabled, leanTools))),
-  );
+  return Math.max(...sets);
 }
 
 // ---- the compact profile (src/lib/dm/tool-profiles.ts) ----
@@ -2497,6 +2540,12 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     partItems.set(text, read);
     return read;
   };
+  // What of the narrator's share stands on a second look, against the
+  // narration it was read in.
+  const itemsStanding = (text: string, owed: readonly ItemClaim[]): Promise<ItemClaim[]> =>
+    owed.length
+      ? standingClaims(campaign, { label: `turn ${turn.id}`, text, words: (saidThisTurn ??= exchangeWords(campaignId, sheets, turn.createdAt)), claims: owed })
+      : Promise.resolve([]);
   // Every complete card from the Hand is resolved by the engine as the turn's
   // first step, with no model call to choose the tool (directCards), on a
   // turn that has run nothing yet.
@@ -3649,15 +3698,20 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // player's own words declared the engine carries out itself once the
       // turn is told (settleItemClaims below), with no call spent here; for
       // the rest the prose is held back and the model is sent once to its
-      // tools, or to say that nothing changed hands.
+      // tools, or to say that nothing changed hands. A gain or a payment is
+      // looked at once more first (standingClaims): a lantern only held out
+      // sends nobody back.
       const itemsOwed =
         !finalCall && toolsLeft && !itemNudged && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
-          ? openItems(campaign, {
-              turn,
-              sheets,
-              claims: await itemsIn(narration),
-              pending: toolCalls.map((toolCall) => ({ name: toolCall.name, args: argsObject(toolCall.rawArguments), result: null })),
-            }).owed
+          ? await itemsStanding(
+              narration,
+              openItems(campaign, {
+                turn,
+                sheets,
+                claims: await itemsIn(narration),
+                pending: toolCalls.map((toolCall) => ({ name: toolCall.name, args: argsObject(toolCall.rawArguments), result: null })),
+              }).owed,
+            )
           : [];
       if (itemsOwed.length) {
         itemNudged = true;
@@ -4086,7 +4140,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ...(await Promise.all(turn.narrationParts.flatMap((part) => partItems.get(part) ?? []))).flat(),
       ...(unreadParts.length ? await itemsIn(unreadParts.join("\n\n")) : []),
     ];
-    const transfers = await settleItemClaims(campaign, { turn, sheets, claims: itemClaims, run: (call) => runItemCall(context, turn, call) });
+    const transfers = await settleItemClaims(campaign, {
+      turn,
+      sheets,
+      claims: itemClaims,
+      run: (call) => runItemCall(context, turn, call),
+      look: (owed) => itemsStanding(turn.narrationParts.join("\n\n"), owed),
+    });
     if (campaign.gameSettings.inventoryApprovals) {
       // If the offer was never made, the player had no chance to accept.
       // Keep neither a success sentence nor its spoken copy on the table.
