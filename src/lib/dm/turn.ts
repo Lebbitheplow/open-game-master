@@ -18,6 +18,7 @@ import { climateOfRealm, placeAcrossRealms, placeRealms, realmScope, settingHere
 import { inRealm } from "@/lib/realms/realm-scope-logic";
 import { awayFrom, realmLineFor } from "@/lib/realms/realm-prompt";
 import { refreshSky } from "@/lib/dm/sky";
+import { hurtBy, moveBesideSpell, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
 import { mountOf, riderOf } from "@/lib/dm/enemy-riders";
 import { carryDroppedItems } from "@/lib/db/dropped-items";
@@ -3118,7 +3119,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (heldAfterRoll.has(locationCall)) {
         continue;
       }
-      const result = handleLocationCall(campaign, locationCall.name, locationCall.rawArguments, picturesAvailable);
+      // A move_party lands where a travel spell cast earlier takes it, and
+      // one sent beside that spell's cast waits for it (issue 1352,
+      // src/lib/dm/magic-arrival.ts).
+      const result: ReturnType<typeof handleLocationCall> =
+        locationCall.name !== "move_party"
+          ? handleLocationCall(campaign, locationCall.name, locationCall.rawArguments, picturesAvailable)
+          : (moveBesideSpell(toolCalls) ??
+            moveWithSpell(campaign, locationCall.rawArguments, { sheets, sheetsById }, true, (raw) => handleLocationCall(campaign, "move_party", raw, picturesAvailable), hurtBy(campaign, turn.id, sheets, sheetsById)));
       if (result.movedToNewLocation) {
         delete result.movedToNewLocation;
         // Link the narration message finalize() writes to the new area so

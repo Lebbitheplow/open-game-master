@@ -9843,8 +9843,8 @@
    "page": "teleportation-circle",
    "anchor": null,
    "heading": "Teleportation Circle",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: the circle reached must be one whose sigil the caster knows (learned by standing at it), on the same plane; the 50 gp is paid, or refused where nothing is sold (scripts/test-enforce-magic-travel.mjs); the two starting sigils are a gap there.",
    "finding": null
   },
   {
@@ -9853,7 +9853,7 @@
    "anchor": null,
    "heading": "Tree Stride",
    "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "evidence": "Utility: tree to tree within 500 feet is the GM's to narrate on the board; the result says it reaches no other place, so no move_party follows it (scripts/test-enforce-magic-travel.mjs). facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
    "finding": null
   },
   {
@@ -9952,7 +9952,7 @@
    "anchor": null,
    "heading": "Find the Path",
    "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "evidence": "Partly the GM's: a place on record on another plane is refused before the slot is spent (scripts/test-enforce-magic-travel.mjs); the distance, the direction and the forks are narrated. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
    "finding": null
   },
   {
@@ -9969,8 +9969,8 @@
    "page": "forbiddance",
    "anchor": null,
    "heading": "Forbiddance",
-   "status": "narrated",
-   "evidence": "Partly the GM's: The 5d10 radiant or necrotic to the chosen creature types entering or starting a turn there is the GM's to deal. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: for its day the warded place turns aside a teleport, a circle, Plane Shift or Gate, the spell spent (scripts/test-enforce-magic-travel.mjs); portals are a gap there, and the 5d10 to the chosen creature types is the GM's to deal.",
    "finding": null
   },
   {
@@ -10104,8 +10104,8 @@
    "page": "transport-via-plants",
    "anchor": null,
    "heading": "Transport via Plants",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: the destination must be a place the caster has been, on the same plane (scripts/test-enforce-magic-travel.mjs).",
    "finding": null
   },
   {
@@ -10149,8 +10149,8 @@
    "page": "word-of-recall",
    "anchor": null,
    "heading": "Word of Recall",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: the first casting sets the sanctuary, a later one goes there and nowhere else, with up to five others (scripts/test-enforce-magic-travel.mjs); the deity's place is a gap there.",
    "finding": null
   },
   {
@@ -10329,8 +10329,8 @@
    "page": "teleport",
    "anchor": null,
    "heading": "Teleport",
-   "status": "narrated",
-   "evidence": "Partly the GM's: The familiarity table's d100, a mishap's 3d10 force and reroll, and an off-target or similar-area arrival are the GM's. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: the server rolls the familiarity table when move_party names the destination, deals a mishap's 3d10 force through the damage path and rolls again, lands off target or in a similar area elsewhere in the realm, and keeps it on the plane and to eight others (scripts/test-enforce-magic-travel.mjs); an associated object's six months, a false destination and the miles off target are gaps there.",
    "finding": null
   },
   {
@@ -10500,8 +10500,8 @@
    "page": "gate",
    "anchor": null,
    "heading": "Gate",
-   "status": "narrated",
-   "evidence": "Utility: narration is its resolution (docs/rules-coverage.md, Narrated by design, the pure utility spells); the slot, legality and concentration are held. facts held: scripts/test-enforce-srd-spells.mjs:61-117 (level, ritual, concentration, casting time, components, materials, range, duration)",
+   "status": "held",
+   "evidence": "Held: the portal opens on the plane the reason or the place names, never this one, the diamond carried or bought where sold (scripts/test-enforce-magic-travel.mjs); planar rulers barring it are a gap there.",
    "finding": null
   },
   {

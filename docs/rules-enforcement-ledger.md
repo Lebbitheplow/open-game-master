@@ -6,10 +6,17 @@ gap leaves this list by being fixed and turned into a `test()`. What the
 suites are, which ruleset they hold ODM to and the order of repair are in
 `docs/rules-enforcement-audit.md`.
 
-145 suites, 3110 rules enforced, 0 known gaps (0 high, 0 medium, 0 low).
+146 suites, 3127 rules enforced, 7 known gaps (0 high, 1 medium, 6 low).
 
 | Severity | Gap | Rule | Where | Observed |
 |---|---|---|---|---|
+| medium | `forbiddance-portals` | Forbiddance also stops creatures entering the area through portals and by way of the Ethereal or Astral Plane (SRD 5.1). | `src/lib/dm/realm-travel.ts planCrossing` | a portal still opens into a warded place |
+| low | `circle-starting-sigils` | A caster who first gains Teleportation Circle learns the sigil sequences of two circles on the Material Plane, chosen by the GM (SRD 5.1). | `src/lib/dm/magic-arrival.ts afterArrival` | the two starting sigils are the GM's to grant (a story feature or a found item naming the circle) |
+| low | `gate-planar-rulers` | A deity or planar ruler can keep a Gate from opening in their presence or their domain (SRD 5.1, Gate). | `src/lib/dm/magic-arrival.ts passageMove` | a realm records no ruler who bars Gate |
+| low | `recall-sanctuary-deity` | Word of Recall's sanctuary must be a place dedicated to or strongly linked to the caster's deity (SRD 5.1). | `src/lib/dm/magic-passage.ts openPassage` | any place becomes a sanctuary: nothing records which places are a deity's |
+| low | `teleport-false-destination` | A place that no longer exists, or was only an illusion, is a false destination for Teleport (SRD 5.1). | `src/lib/dm/magic-arrival.ts teleportFamiliarity` | a place has no mark that it is gone, so it reads as known by description |
+| low | `teleport-object-six-months` | An associated object counts for Teleport only if it was taken from the place within the last six months (SRD 5.1, Teleport). | `src/lib/dm/magic-arrival.ts teleportFamiliarity` | an item keeps no record of when it was taken, so a years-old keepsake counts as an associated object |
+| low | `teleport-off-target-distance` | Off target, Teleport lands 1d10 x 1d10 percent of the distance away in a d8 direction (SRD 5.1); the server lands at another place of the realm and reports the share, since the region map keeps no scale. | `src/lib/dm/magic-arrival.ts elsewhereIn` | places keep no distances between them to measure the miss by |
 
 | Suite | Enforced | Gaps |
 |---|---|---|
@@ -85,6 +92,7 @@ suites are, which ruleset they hold ODM to and the order of repair are in
 | `test-enforce-look-fixes` | 7 | 0 |
 | `test-enforce-magic-gear` | 20 | 0 |
 | `test-enforce-magic-items` | 20 | 0 |
+| `test-enforce-magic-travel` | 17 | 7 |
 | `test-enforce-maneuvers` | 16 | 0 |
 | `test-enforce-monster-actions` | 14 | 0 |
 | `test-enforce-monster-blocks` | 13 | 0 |
