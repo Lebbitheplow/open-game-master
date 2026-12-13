@@ -147,7 +147,7 @@
    at the shared 24px a crack is a hair and its glow is lost. */
 [data-appearance="meltdown"] {
   --theme-table-frame-width: 42px;
-  --theme-table-frame-width-small: 16px;
+  --theme-table-frame-width-small: 14px;
   --theme-lobby-frame-width: 48px;
   --theme-lobby-frame-width-small: 20px;
 }
@@ -170,7 +170,7 @@ html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-
 /* On a phone: 22px on the table let the drips cover the first line of a
    long title in large text. */
 @media (max-width: 1023px) {
-  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 16px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 14px; }
 }
 @media (max-width: 540px) {
   [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 24px; }
