@@ -181,6 +181,10 @@ export type SidePanelRouterProps = {
   worldVersion?: number;
   // Bumped on lore_updated, so the lore list reads itself again.
   loreVersion?: number;
+  // Bumped on realms_updated, and per realm on region_updated (issue 1352):
+  // the region map and the area list read their realms and maps again.
+  realmsVersion?: number;
+  regionVersions?: Record<string, number>;
   shopsVersion?: number;
   // A Browse wares pressed in the chat: open the Market on that shop.
   marketRequest?: MarketRequest | null;
@@ -268,6 +272,8 @@ export function SidePanelRouter({
   factionsVersion = 0,
   worldVersion = 0,
   loreVersion = 0,
+  realmsVersion = 0,
+  regionVersions,
   shopsVersion = 0,
   marketRequest = null,
   questsRequest = 0,
@@ -636,8 +642,10 @@ export function SidePanelRouter({
           steersStory={steersStory}
           visible={visible}
           placesKey={locations
-            .map((location) => `${location.id}:${location.name}:${location.parentName ?? "-"}:${Number(location.isCurrent)}${Number(location.visited)}:${location.connections.length}`)
+            .map((location) => `${location.id}:${location.name}:${location.parentName ?? "-"}:${location.realmId ?? ""}:${Number(location.isCurrent)}${Number(location.visited)}:${location.connections.length}`)
             .join("|")}
+          realmsKey={realmsVersion}
+          regionVersions={regionVersions}
         />
         <MapPanel
           campaignId={campaignId}
@@ -647,6 +655,7 @@ export function SidePanelRouter({
           genre={campaign?.gameSettings?.genre}
           scene={scene ?? null}
           inserts={theatreInserts}
+          realmsKey={realmsVersion}
         />
         {/* The Atlas maps the DM has shown to the party (WorldForge). */}
         <PartyAtlasPanel campaignId={campaignId} refreshKey={worldVersion} />

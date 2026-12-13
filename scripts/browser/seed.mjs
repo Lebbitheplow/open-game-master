@@ -1007,6 +1007,53 @@ const regionTables = {};
   }
 }
 
+// Issue 1352: a table that spans three realms. The party stands at home on
+// Saltmarsh Quay, whose ship sails 420 miles to Cinder Harbour in the
+// Ashlands (a continent the players know); from Millbrook a portal the
+// players have not found leads to the Glass Deep, a plane they have never
+// heard of. The player is seated, so the realms scenario can read what a
+// player sees. One table per viewport: the scenario moves the party.
+const REALMS_TITLE = "Realms Table";
+const realmTables = {};
+{
+  const { upsertCurrentLocation, insertKnownLocation, getLocationByName } = await import("../../src/lib/db/locations.ts");
+  const { regenerateOverworld } = await import("../../src/lib/db/overworld.ts");
+  const { createCrossing, createRealm } = await import("../../src/lib/db/realms.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${REALMS_TITLE} (${viewport})`,
+      description: "Three lands, one sea route and a hidden portal.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) {
+      throw new Error(`could not seat the player at ${REALMS_TITLE}: ${joined.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "ranger", level: 3 }));
+    insertKnownLocation({ campaignId: table.id, name: "Millbrook", layoutDescription: "A mill town up the river.", realmId: "" });
+    upsertCurrentLocation({ campaignId: table.id, name: "Saltmarsh Quay", layoutDescription: "Tarred piers and gulls.", connections: ["Millbrook"], realmId: "" });
+    regenerateOverworld(table.id, { seed: 1352, realmId: "" });
+    const ashlands = createRealm(table.id, { name: "The Ashlands", kind: "continent", discovered: true, danger: 150 });
+    const deep = createRealm(table.id, { name: "The Glass Deep", kind: "plane" });
+    if ("error" in ashlands || "error" in deep) {
+      throw new Error("could not make the realms table's realms");
+    }
+    insertKnownLocation({ campaignId: table.id, name: "Cinder Harbour", layoutDescription: "Black sand and ash-grey sails.", realmId: ashlands.id });
+    insertKnownLocation({ campaignId: table.id, name: "Ember Steps", layoutDescription: "Terraces over a cooling flow.", connections: ["Cinder Harbour"], realmId: ashlands.id });
+    insertKnownLocation({ campaignId: table.id, name: "Glass Spire", layoutDescription: "A tower of clear stone.", realmId: deep.id });
+    regenerateOverworld(table.id, { seed: 1353, realmId: ashlands.id });
+    regenerateOverworld(table.id, { seed: 1354, realmId: deep.id });
+    createCrossing(table.id, { kind: "sea", fromRealm: "", toRealm: ashlands.id, fromPlace: "Saltmarsh Quay", toPlace: "Cinder Harbour", miles: 420, known: true });
+    createCrossing(table.id, { kind: "portal", fromRealm: "", toRealm: deep.id, fromPlace: "Millbrook", toPlace: "Glass Spire", requirement: "a shard of moon glass", known: false });
+    realmTables[viewport] = { id: table.id, ashlands: ashlands.id, deep: deep.id, quay: getLocationByName(table.id, "Saltmarsh Quay").id };
+  }
+}
+
 // A table of three whose third player is away (scenario lent-character,
 // issue 997): the lead's Ilse, the player's Kara, and Dunmore, whose own
 // player never signs in. The lead hands Dunmore to somebody for the night.
@@ -5407,6 +5454,8 @@ const ids = {
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
   regionTables,
+  // Issue 1352's three realms, one table per viewport.
+  realmTables,
   // Issue 643's courting companion with a scene due, one per viewport.
   romancePace,
   // Every campaign a scenario opens, by id, for the app's home tiles.
@@ -5478,6 +5527,7 @@ const ids = {
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(realmTables).map(([viewport, table]) => [table.id, `${REALMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(romancePace).map(([viewport, table]) => [table.id, `${ROMANCE_PACE_TITLE} (${viewport})`])),
     [prepared.id]: PREP_TITLE,
     [tourTable.id]: TOUR_TITLE,

@@ -97,11 +97,15 @@ export async function importAzgaarFiles<Data extends { map: { width: number; hei
   campaignId: string,
   files: string[],
   size: OverworldSize,
+  // The realm whose map the import replaces (issue 1352): the one on screen.
+  // Left out when the map named none (a host from before realms), so the
+  // import lands where it always did.
+  realmId?: string,
 ): Promise<{ data: Data; note: string } | { error: string }> {
   const response = await fetch(`/api/campaigns/${campaignId}/overworld/import`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ files, ...size }),
+    body: JSON.stringify({ files, ...size, ...(realmId === undefined ? {} : { realmId }) }),
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {

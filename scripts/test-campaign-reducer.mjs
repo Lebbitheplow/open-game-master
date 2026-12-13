@@ -255,6 +255,20 @@ test("a secret revealed to the party reads every seat's lore again (WF-10)", () 
   assert.equal(next.loreVersion, loaded.loreVersion + 1);
 });
 
+test("a realm's map changed reaches the seats viewing that realm, and a realm list change reaches every seat (issue 1352)", () => {
+  for (const type of ["region_updated", "realms_updated"]) {
+    assert.ok(STREAMED_EVENTS.includes(type), `${type} is not streamed`);
+    assert.deepEqual(EVENT_AUDIENCE[type], { kind: "table" }, `${type} reaches every seat`);
+  }
+  const painted = campaignReducer(loaded, event("region_updated", { realmId: "r_east" }));
+  assert.deepEqual(painted.regionVersions, { r_east: 1 });
+  const again = campaignReducer(painted, event("region_updated", { realmId: "r_east" }));
+  const home = campaignReducer(again, event("region_updated", { realmId: "" }));
+  assert.deepEqual(home.regionVersions, { r_east: 2, "": 1 }, "each realm counts its own changes; the home realm is the empty id");
+  const listed = campaignReducer(home, event("realms_updated", { at: 1 }));
+  assert.equal(listed.realmsVersion, home.realmsVersion + 1);
+});
+
 test("every table event the reducer handles is one the stream listens for", () => {
   // A case for a type the EventSource never subscribes to is dead: the
   // travel formation (issue 230) saved but showed nothing until a reload.

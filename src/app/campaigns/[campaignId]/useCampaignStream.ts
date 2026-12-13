@@ -197,6 +197,9 @@ export type CampaignLocation = {
   // The bigger place it is part of (src/lib/db/locations.ts); absent from
   // an older server.
   parentName?: string | null;
+  // The realm it lies in (issue 1352), "" for the campaign's home realm;
+  // absent from a server from before realms.
+  realmId?: string;
   updatedAt: string;
 };
 
@@ -287,6 +290,12 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on realms_updated (issue 1352): a realm or a crossing was made,
+  // changed or removed, so the map's switcher and the area list read again.
+  realmsVersion: number;
+  // Bumped per realm on region_updated: someone painted, pinned or moved the
+  // party on that realm's map, so a seat viewing it reads it again.
+  regionVersions: Record<string, number>;
   // Bumped on shops_updated so the market refetches (11.1).
   shopsVersion: number;
   // The last coin movement, for the purse FX.
@@ -451,6 +460,8 @@ const initialState: CampaignState = {
   factionsVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  realmsVersion: 0,
+  regionVersions: {},
   shopsVersion: 0,
   coins: null,
   questsVersion: 0,
@@ -883,6 +894,14 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
           return next;
+        case "realms_updated":
+          next.realmsVersion = state.realmsVersion + 1;
+          return next;
+        case "region_updated": {
+          const realmId = typeof payload.realmId === "string" ? payload.realmId : "";
+          next.regionVersions = { ...state.regionVersions, [realmId]: (state.regionVersions[realmId] ?? 0) + 1 };
+          return next;
+        }
         case "calendar_updated":
           next.questsVersion = state.questsVersion + 1;
           return next;
@@ -1376,6 +1395,10 @@ const EPHEMERAL_EVENTS = [
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
+  // A realm's region map changed ({ realmId }), or the realms and crossings
+  // did (issue 1352). Contentless: each seat reads its own view of the map.
+  "region_updated",
+  "realms_updated",
 ];
 const EPHEMERAL_EVENT_SET = new Set(EPHEMERAL_EVENTS);
 // Every type the stream listens for; an event outside it never reaches the
