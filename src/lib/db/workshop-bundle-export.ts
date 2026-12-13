@@ -177,6 +177,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
       embedding: "recomputed on import",
       audience_json: "names the source table's people",
       attachment_path: "an attached PDF stays behind; bundles carry pictures only",
+      realm_id: "a bundle carries one region map, so its lore is world-wide",
     },
   },
   roll_tables: {
@@ -185,7 +186,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   factions: {
     carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path"],
-    left: { ...IDENTITY },
+    left: { ...IDENTITY, realm_ids_json: "a bundle carries one region map, so a faction holds no realm of it" },
   },
   workshop_beats: {
     carried: ["kind", "title", "body", "links_json", "edges_json", "routes_json", "x", "y"],

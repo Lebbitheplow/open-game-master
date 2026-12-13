@@ -2500,6 +2500,19 @@ function ensureSchema(db: SqliteDatabase) {
     ["backdrop_path", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
+  // What belongs to one realm of a campaign that spans several (issue 1352,
+  // src/lib/realms/realm-logic.ts). '' is world-wide, which every row made
+  // before realms is: a fact, a lore entry, a quest or a calendar event
+  // tagged with a realm reaches the GM only while the party is there.
+  // A faction's territory is the realms it holds ('[]' for none named).
+  // A realm's own world pack, when it is not the campaign's.
+  addColumns("lore_entries", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
+
   addColumns("npcs", [
     // Their own voice for read-aloud (docs/vtt-parity-implementation-plan.md
     // 8.2): { voiceId, speed }. NULL reads in the narrator's voice.
