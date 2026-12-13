@@ -201,6 +201,36 @@ function table(title, lines) {
   console.log("ok: authoritative visible quest status accompanies contradictory dialogue");
 }
 
+// ---- a table of several realms pays one short line, a table of one nothing ----
+// Issue 1352: the GM reads the realm the party is in and its ways onward
+// only when the campaign has more than its home realm. The same table with
+// and without an island across the sea differs by that line alone.
+{
+  mode = "narrate";
+  const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+  const { createRealm, createCrossing } = await import("../src/lib/db/realms.ts");
+  const stateOf = async (several) => {
+    const campaign = table("Realm cost", 0);
+    const isle = several ? createRealm(campaign.id, { name: "Isle of Vey", kind: "island" }) : null;
+    upsertCurrentLocation({ campaignId: campaign.id, name: "Port Vey", ...(isle ? { realmId: isle.id } : {}) });
+    if (isle) {
+      createCrossing(campaign.id, { kind: "sea", fromRealm: "", toRealm: isle.id, fromPlace: "Gullhaven", toPlace: "Port Vey", miles: 120 });
+    }
+    insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: "player", userId: lead.id, characterId: null, content: "We look along the quay." });
+    const first = requests.length;
+    await startDmTurn(campaign.id);
+    return requests.slice(first)[0].messages.map(({ content }) => String(content ?? "")).join("\n");
+  };
+  const one = await stateOf(false);
+  const several = await stateOf(true);
+  assert.doesNotMatch(one, /Realm:/, "a table of one realm was told of realms");
+  const line = /Realm: Isle of Vey \(island\)\. Ways onward: ship to home from Port Vey\./.exec(several)?.[0];
+  assert.ok(line, "a table of several realms was not told where the party is");
+  const extra = estimateTokens(several) - estimateTokens(one);
+  assert.ok(extra > 0 && extra <= 40, `the realm state costs ${extra} tokens on a table of several realms (keep it under 40)`);
+  console.log(`ok: the realm state costs ${extra} tokens on a table of several realms and none on a table of one`);
+}
+
 server.close();
 // ---- 3. an agent program is charged for the catalogue it is handed -------------
 {

@@ -182,6 +182,26 @@ export function pacedTickConfig(config: TickConfig, pace: CombatPace | undefined
       };
 }
 
+// A d1000 chance scaled by a realm's danger (100 = the campaign's usual
+// odds, 200 twice as often, 0 never), kept inside the die.
+export function scaleByDanger(permille: number, danger: number): number {
+  const share = Number.isFinite(danger) ? Math.max(0, danger) / 100 : 1;
+  return Math.max(0, Math.min(1000, Math.round(permille * share)));
+}
+
+// A realm's danger (issue 1352; 100 = the campaign's usual odds, 200 twice
+// as often, 0 never) on the per-turn encounter dice: the climb and the cap
+// scale together, so a quiet demiplane finds the party less often and a
+// plane of fire more, at any combat pace. The surprise and stall dice are
+// the story's, not the land's, and stay as they are.
+export function dangerTickConfig(config: TickConfig, danger: number): TickConfig {
+  if (danger === 100) {
+    return config;
+  }
+  const { slope, cap } = config.encounter;
+  return { ...config, encounter: { ...config.encounter, slope: scaleByDanger(slope, danger), cap: scaleByDanger(cap, danger) } };
+}
+
 function pushSpark(sparks: Spark[], spark: Spark): Spark[] {
   // One pending spark per kind; newest wins, queue stays bounded.
   return [...sparks.filter((entry) => entry.kind !== spark.kind), spark].slice(-MAX_SPARKS);
@@ -314,8 +334,10 @@ export function timeskipDisturbance(
   stretches: number,
   pace: CombatPace | undefined,
   rng: Rng,
+  // The realm's danger, as dangerTickConfig reads it (issue 1352).
+  danger = 100,
 ): string | null {
-  const chance = TIMESKIP_ENCOUNTER_PERMILLE[pace ?? "balanced"];
+  const chance = scaleByDanger(TIMESKIP_ENCOUNTER_PERMILLE[pace ?? "balanced"], danger);
   const count = Math.max(0, Math.min(stretches, 12));
   for (let index = 0; index < count; index += 1) {
     if (Math.floor(rng() * 1000) < chance) {
