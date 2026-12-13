@@ -130,6 +130,10 @@ export type CompanionSpellInput = {
   firstLevel: boolean;
   // Cantrips the race gave, known on top of the class's own.
   freeCantrips: number;
+  // Spells and cantrips the feats already held teach, by name
+  // (feat-spells.ts heldFeatSpellNames): on the lists, never counted
+  // against the class's own.
+  freeSpells?: string[];
   // The class's list as the save reads it (src/lib/content/index.ts
   // classSpellPool: the checklist, the pack and the table's homebrew).
   candidates: Array<{ name: string; level: number }>;
@@ -143,6 +147,7 @@ export type CompanionSpellInput = {
 export function companionSpellPicks(input: CompanionSpellInput): string[] {
   const after: CasterView = { ...input.before, level: input.level };
   const granted = new Set(grantedSpellsOf(after).map(textKey));
+  const fromFeats = new Set((input.freeSpells ?? []).map(textKey));
   const held = new Set(
     [
       ...after.cantrips,
@@ -176,7 +181,7 @@ export function companionSpellPicks(input: CompanionSpellInput): string[] {
   const cantripRoom =
     cantripCap === null
       ? 0
-      : Math.max(0, cantripCap + grants.extraCantrips + input.freeCantrips - dedupeNames(after.cantrips).length);
+      : Math.max(0, cantripCap + grants.extraCantrips + input.freeCantrips - dedupeNames(after.cantrips).filter((name) => !fromFeats.has(textKey(name))).length);
   const cantrips = ordered.filter((spell) => spell.level === 0).slice(0, cantripRoom);
 
   let room = 0;
@@ -189,7 +194,7 @@ export function companionSpellPicks(input: CompanionSpellInput): string[] {
       const cap = spellCapOf(after, input.abilities);
       const count =
         after.style === "known"
-          ? dedupeNames(heldSpells(after)).filter((name) => !granted.has(textKey(name)) && !arcanumLevels.includes(levelOf(name) ?? 0)).length
+          ? dedupeNames(heldSpells(after)).filter((name) => !granted.has(textKey(name)) && !fromFeats.has(textKey(name)) && !arcanumLevels.includes(levelOf(name) ?? 0)).length
           : preparedCount(after);
       room = cap ? Math.max(0, cap.count + grants.extraSpells - count) : 0;
     }

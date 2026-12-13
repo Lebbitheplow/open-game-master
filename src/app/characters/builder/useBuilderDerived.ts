@@ -1172,10 +1172,18 @@ export function useBuilderDerived({
     () => (arcanumLevels.length && casterKlass ? arcanumSplit({ classId: casterKlass.id, level: casterLevel }, spells).arcanum : []),
     [arcanumLevels, casterKlass, casterLevel, spells],
   );
+  // A feat's spells (Fey Touched's misty step and its pick) are known on top
+  // of the class's count, as the creation check counts them (spell-prep.ts
+  // spellListProblems freeSpells). The stored sheet lists them with the
+  // class's known spells, so an edit or a level-up reads them back into
+  // `spells`. Both of featSpells' lists: with no spell lookup here a named
+  // spell the feat hands over (misty step) is filed with the cantrips.
   const chosenSpells = useMemo(() => {
-    const free = new Set([...subclassSpells, ...chosenArcanum].map((spellName) => textKey(spellName)));
+    const free = new Set(
+      [...subclassSpells, ...chosenArcanum, ...featSpells.spells, ...featSpells.cantrips].map((spellName) => textKey(spellName)),
+    );
     return spells.filter((spellName) => !free.has(textKey(spellName)));
-  }, [spells, subclassSpells, chosenArcanum]);
+  }, [spells, subclassSpells, chosenArcanum, featSpells]);
   const chosenPrepared = useMemo(() => {
     if (spellStyle !== "spellbook") {
       return chosenSpells;
