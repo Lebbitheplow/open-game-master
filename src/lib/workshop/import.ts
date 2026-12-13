@@ -15,6 +15,7 @@ import {
   IMPORT_KINDS,
   IMPORT_KIND_LABELS,
   SINGULAR_KINDS,
+  STORY_NEEDS,
   WORLD_RECORD_KINDS,
   withRequired,
   type AgainMode,
@@ -208,6 +209,16 @@ export function planImport(input: PlanInput): ImportPlan {
         if (!count || selected.has(other) || !(input.source[other] ?? []).length) continue;
         warnings.push({ kind, message: `World places link to ${count} ${count === 1 ? one : many}. Without ${IMPORT_KIND_LABELS[other].toLowerCase()}, those links stay behind unless an earlier import brought them.` });
       }
+      items.push({ kind, sourceId: rows[0].id, name: rows[0].name, finalName: rows[0].name, renamed: false });
+      continue;
+    }
+
+    if (kind === "story") {
+      const brought = STORY_NEEDS.filter((other) => !input.selection.includes(other) && (input.source[other] ?? []).length);
+      notes.push({
+        kind,
+        message: `The story continues here: the NPCs arrive as the party met them, what the party knows comes as facts, and the story so far is written as a pinned prologue.${brought.length ? ` It brings ${brought.map((other) => IMPORT_KIND_LABELS[other].toLowerCase()).join(", ")} with it.` : ""} Each hero's standing with the cast and earlier deeds follow when its player brings the same character from their library.`,
+      });
       items.push({ kind, sourceId: rows[0].id, name: rows[0].name, finalName: rows[0].name, renamed: false });
       continue;
     }

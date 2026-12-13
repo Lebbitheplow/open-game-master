@@ -6,8 +6,6 @@ import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic
 import { NEVER_COPIED, insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
 import { realmFor, realmsFor } from "@/lib/db/content-copy-realms";
 
-export { insertCopy, sourceRows } from "@/lib/db/content-copy-rows";
-
 // Copying prep rows from one campaign into another, column for column.
 //
 // The copies in src/lib/db/content-import.ts used to name their columns,
@@ -85,6 +83,9 @@ export type CopyContext = {
   // homeLandFor): "" for this campaign's own home, which it is unless a
   // region map was already here when this source's arrived.
   home?: string;
+  // The import continues the source's story (src/lib/db/sequel.ts): the
+  // cast arrives as the party met them.
+  story?: boolean;
 };
 
 // Rewrites an id-valued reference through the copy. A reference whose
@@ -267,9 +268,10 @@ function copyNpcRow(context: CopyContext, row: Row, name: string): string {
     conduct_json: "",
     agenda_json: "",
     // The party at the target has met nobody yet (Npc.metAt), nor heard
-    // anyone named (Npc.heardAt).
-    met_at: "",
-    heard_at: "",
+    // anyone named (Npc.heardAt), unless it is the same party continuing
+    // the story, which met them all (issue 1352).
+    met_at: context.story ? String(row.met_at ?? "") : "",
+    heard_at: context.story ? String(row.heard_at ?? "") : "",
     // Who is a prisoner, bound or down is the source table's play.
     state_json: "",
     // Bonds are keyed by character id, and those characters do not exist

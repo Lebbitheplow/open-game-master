@@ -27,6 +27,8 @@ import {
   type RowKind,
 } from "@/lib/db/content-copy";
 import { copyRegionMaps, homeLandFor } from "@/lib/db/content-copy-realms";
+import { bindSequelRelationships, copySequel, storyToContinue } from "@/lib/db/sequel";
+import { listSheets } from "@/lib/db/sheets";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
 import { arrivingShelf, bringItems, bringMonsters } from "@/lib/db/import-monsters";
@@ -151,6 +153,9 @@ export function readImportSource(sourceId: string): ImportSource {
 
   source.world = hasWorldDoc(sourceId) ? [{ id: sourceId, name: "WorldForge" }] : [];
 
+  // A played campaign's story, to continue in a new one (src/lib/db/sequel.ts).
+  source.story = storyToContinue(sourceId) ? [{ id: sourceId, name: "The story so far" }] : [];
+
   return source;
 }
 
@@ -179,6 +184,7 @@ export function readTargetExisting(campaignId: string): ImportExisting {
     : [];
   existing.houseRules = getHouseRulesText(campaignId).trim() ? ["House rules"] : [];
   existing.world = hasWorldDoc(campaignId) ? ["WorldForge"] : [];
+  existing.story = [];
   return existing;
 }
 
@@ -528,6 +534,7 @@ export function runContentImport(input: {
     // it: a region map arriving where one already is lands beside it as a
     // new realm (issue 1352), so one workshop per land works.
     main.home = homeLandFor(main, selected.has("overworld"));
+    main.story = selected.has("story");
     // Maps first: places and fights bind to them by id, and the binding is
     // rewritten through the copy only if the copy already exists.
     if (selected.has("maps")) {
@@ -552,6 +559,10 @@ export function runContentImport(input: {
     }
     if (selected.has("npcs")) {
       copyKind(main, "npcs");
+    }
+    // The story's half of a sequel, once its cast and places are here.
+    if (selected.has("story")) {
+      counts.copied += copySequel(main);
     }
     // After the places and the cast, so a shop finds its place and keeper
     // when they travel with it (#171).
@@ -604,7 +615,13 @@ export function runContentImport(input: {
     worldConflicts = world.conflicts;
   }
 
-  if (selected.has("lore") || storyboard) {
+  // A hero already seated here takes the standing its library character
+  // carried in (src/lib/db/sequel.ts); one who sits down later takes it then.
+  if (selected.has("story")) {
+    for (const sheet of listSheets(campaignId)) bindSequelRelationships(campaignId, sheet);
+  }
+
+  if (selected.has("lore") || storyboard || selected.has("story")) {
     void embedPendingLore(campaignId).catch(() => {
       // A missing vector only means keyword fallback for that entry.
     });

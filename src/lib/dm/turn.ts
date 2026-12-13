@@ -311,7 +311,7 @@ import { maybeCloseChapter } from "@/lib/dm/chapter-close";
 import {
   hasRecentIdenticalEvent,
   insertCharacterEvent,
-  listRecentEventsForCampaign,
+  eventsForPrompt,
   CHARACTER_EVENT_KINDS,
 } from "@/lib/db/character-events";
 import { enqueueLocationMap } from "@/lib/dm/maps";
@@ -1221,12 +1221,9 @@ async function openTurn(
         .filter((location) => location.visited)
         .map((location) => location.name)
         .slice(0, 15),
-      recentEventsByCharacter: new Map(
-        [...listRecentEventsForCampaign(campaignId, 3)].map(([characterId, events]) => [
-          characterId,
-          events.map((event) => event.summary),
-        ]),
-      ),
+      // This table's recent events per hero, topped up with its earlier
+      // deeds from the campaigns before (a sequel's heroes, issue 1352).
+      recentEventsByCharacter: eventsForPrompt(campaignId, context.sheets, 3),
       // Afflictions, lifestyle and downtime (src/lib/dm/between-lines.ts).
       betweenBySheet: betweenLinesBySheet(campaignId, context.sheets),
       pins: listPins(campaignId).map((pin) => ({ text: pin.text })),

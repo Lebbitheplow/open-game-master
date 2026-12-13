@@ -26,8 +26,22 @@ export const IMPORT_KINDS = [
   // above. One document, so singular.
   "world",
   "houseRules",
+  // Continuing a played campaign in a new one (issue 1352,
+  // src/lib/db/sequel.ts): the cast as the party met them, what the party
+  // knows, the story so far as a prologue, each hero's standing and earlier
+  // deeds. Offered only by a played campaign, and never ticked for you:
+  // copying last year's prep is not the same as continuing its story.
+  "story",
 ] as const;
 export type ImportKind = (typeof IMPORT_KINDS)[number];
+
+// Every kind but the story: what "everything" means for a clone and a
+// preview that names no kinds, which copy a table's prep, never its play.
+export const PREP_KINDS: readonly ImportKind[] = IMPORT_KINDS.filter((kind) => kind !== "story");
+
+// What continuing the story brings with it, because the story stands on it:
+// the cast it met, the places it went and the lands it crossed.
+export const STORY_NEEDS = ["npcs", "locations", "overworld"] as const satisfies readonly ImportKind[];
 
 export const IMPORT_KIND_LABELS: Record<ImportKind, string> = {
   lore: "World lore",
@@ -42,6 +56,7 @@ export const IMPORT_KIND_LABELS: Record<ImportKind, string> = {
   storyboard: "The storyboard",
   world: "WorldForge: links, timeline, secrets and atlas",
   houseRules: "House rules and variant rules",
+  story: "Continue the story: the cast as you met them, what the party knows, and the story so far",
 };
 
 // Kinds that come as one piece rather than a list, so the picker shows no
@@ -57,6 +72,7 @@ export const SINGULAR_KINDS: ReadonlySet<ImportKind> = new Set([
   // makes it singular for planning purposes even though it creates plenty.
   "storyboard",
   "world",
+  "story",
 ]);
 
 // Only encounter rows carry `monsters`: the roster's monster references, so
@@ -203,6 +219,10 @@ export function withRequired(selection: readonly ImportKind[], exclude: readonly
   const out = new Set(selection);
   if (out.has("world")) {
     for (const kind of WORLD_RECORD_KINDS) if (!exclude.includes(kind)) out.add(kind);
+  }
+  // A story continues with the people, places and lands it stands on.
+  if (out.has("story")) {
+    for (const kind of STORY_NEEDS) out.add(kind);
   }
   return IMPORT_KINDS.filter((kind) => out.has(kind));
 }
