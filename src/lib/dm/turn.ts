@@ -12,7 +12,7 @@ import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
 import { getClock, justRested, setArrival } from "@/lib/db/clock";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
-import { discoverRealm } from "@/lib/db/realms";
+import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
 import { climateOfRealm, placeAcrossRealms, placeRealms, realmScope, settingHere } from "@/lib/realms/realm-here";
 import { inRealm } from "@/lib/realms/realm-scope-logic";
@@ -5327,13 +5327,23 @@ export function handleLocationCall(
     // person at the console is the table's own authority on where it goes.
     const here = previous?.realmId ?? HOME_REALM;
     const credit = getClock(campaign.id).arrival;
-    if (!byPerson && previous && !cutTo && onRecord && onRecord.realmId !== here && !arrivalAllows(campaign.id, onRecord.realmId, onRecord.name)) {
-      return { error: crossingNeeded(campaign.id, onRecord.name, onRecord.realmId), refused: "rules" };
+    // Where a move goes: a place on record lies in its own realm. A new place
+    // lies in the party's realm, unless the call names another realm for it:
+    // the realm's own name as the place, or a partOf that is a place or a
+    // realm across the water. A live table on the 20B model landed with
+    // move_party "Isle of Vey" (partOf "Isle of Vey") when the GM had made
+    // the Isle a realm, and a new place of that name was made at home, so
+    // the step crossed the sea for free.
+    const namedRealm = onRecord ? null : getRealmByName(campaign.id, name);
+    const parentRealm = onRecord || !partOf ? undefined : (getLocationByName(campaign.id, partOf)?.realmId ?? getRealmByName(campaign.id, partOf)?.id);
+    const intoRealm = onRecord?.realmId ?? (namedRealm && namedRealm.id !== here ? namedRealm.id : parentRealm !== undefined && parentRealm !== here ? parentRealm : here);
+    if (!byPerson && previous && !cutTo && intoRealm !== here && !arrivalAllows(campaign.id, intoRealm, onRecord?.name ?? name)) {
+      return { error: crossingNeeded(campaign.id, onRecord?.name ?? name, intoRealm), refused: "rules" };
     }
-    // A spell that lands "in or near" a place of another realm (Plane Shift
-    // with no circle) lets the GM name where: a new place made now lies in
-    // that realm, not the one the party left.
-    const landsIn = !onRecord && credit && !credit.place && credit.realm !== here ? credit.realm : undefined;
+    // A new place made in another realm lies there: one a crossing or a
+    // spell let the party into by name, or where a spell that lands "in or
+    // near" a place (Plane Shift with no circle) lets the GM say where.
+    const landsIn = onRecord ? undefined : intoRealm !== here ? intoRealm : credit && !credit.place && credit.realm !== here ? credit.realm : undefined;
     location = upsertCurrentLocation({
       campaignId: campaign.id,
       name,

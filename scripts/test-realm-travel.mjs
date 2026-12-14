@@ -239,6 +239,30 @@ await test("setting sail for a land the call names only in `to` is a crossing to
   assert.equal(realms.listCrossings(world.campaignId).length, 1);
 });
 
+// The live table's second slip (2026-12-13): the GM had made the Isle a
+// realm with Port Vey on it, and the 20B model landed with move_party
+// "Isle of Vey" partOf "Isle of Vey", a new place, made at home for free.
+await test("a new place named after another realm, or filed under a place or realm across the water, is a step into that realm and refused without a crossing; travel to the realm's name lands at its port", async () => {
+  const { world, asAi, here } = await table();
+  const isle = realms.createRealm(world.campaignId, { name: "Isle of Vey", kind: "island", discovered: true });
+  insertKnownLocation({ campaignId: world.campaignId, name: "Port Vey", realmId: isle.id });
+  realms.createCrossing(world.campaignId, { kind: "sea", fromRealm: "", toRealm: isle.id, fromPlace: "Gullhaven", toPlace: "Port Vey", miles: 40, known: true });
+  for (const call of [{ name: "Isle of Vey", partOf: "Isle of Vey" }, { name: "The Lighthouse Steps", partOf: "Port Vey" }, { name: "Vey Harbour", partOf: "Isle of Vey" }]) {
+    const stepped = await asAi("move_party", { ...call, visionClear: false });
+    assert.equal(stepped.ok, false, `${call.name} crossed the sea for free`);
+    assert.equal(here().name, "Gullhaven");
+  }
+  assert.equal(getLocationByName(world.campaignId, "Isle of Vey"), null, "a refused step still made a place at home");
+  const sailed = await asAi("travel", { to: "Isle of Vey" });
+  assert.equal(sailed.ok, true, sailed.error);
+  assert.equal(here().name, "Port Vey");
+  assert.equal(here().realmId, isle.id);
+  // Ashore, a new place of the isle is an ordinary step there.
+  const walked = await asAi("move_party", { name: "The Lighthouse Steps", partOf: "Port Vey", visionClear: false });
+  assert.equal(walked.ok, true, walked.error);
+  assert.equal(here().realmId, isle.id);
+});
+
 await test("a leg of no hours is refused as a mistake rather than answered as time on the road", async () => {
   const { asAi } = await table();
   const nothing = await asAi("travel", { hours: 0 });
