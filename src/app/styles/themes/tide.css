@@ -131,9 +131,17 @@ html[data-appearance="tide"] .ornate::after { border-radius: 50%; width: 18px; h
   --material-chosen-wash: linear-gradient(#27726f, #164d4e);
   --material-scrim: linear-gradient(#d6eaea99, #d6eaea40 45%, #d6eaeabb);
 }
-/* By night the pale driftwood rails and clasps are dimmed to wet wood and
-   pick up the glow of the water, so they do not glare on the soaked grain. */
+/* The clasp is mostly open: a shell in the corner and two thin arms. At the
+   shared 36px phone size the shell was a 12px smudge, so the phone table gets
+   56px, which makes the shell about 18px and still short of the back arrow
+   and the bottom bar's end labels. */
+[data-appearance="tide"] {
+  --theme-table-corner-size-small: 56px;
+}
+/* By night the rails and clasps are their own painting, soaked timber with a
+   lit pearl. A thin rim of the water's glow lifts the dark wood off the dark
+   page; the pieces themselves are not recoloured. */
 [data-appearance="tide"][data-theme="dark"] .theme-ornaments::before,
 [data-appearance="tide"][data-theme="dark"] .theme-ornaments > span {
-  filter: brightness(.74) saturate(1.2) drop-shadow(0 0 7px #55e0cf66) drop-shadow(0 calc(2px * var(--ornament-shadow-flip, 1)) 3px #0008);
+  filter: drop-shadow(0 0 5px #55e0cf4d) drop-shadow(0 calc(2px * var(--ornament-shadow-flip, 1)) 3px #0008);
 }
