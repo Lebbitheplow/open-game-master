@@ -63,6 +63,14 @@
 [data-appearance="arcane"][data-theme="light"] {
   --material-send-wash: linear-gradient(#755c24, #493716);
   --material-primary-wash: linear-gradient(#755c24f0, #493716f0);
+  /* Day is the same terrace at morning (artDay in the catalog): the washes
+     are thin and lavender so the pale marble shows through them, and the
+     scrim leaves the sunlit painting clear. Reading insets stay cream. */
+  --material-body-wash: linear-gradient(#efe8f4b3, #e7dff0bf);
+  --material-panel-wash: linear-gradient(#f8f4f9d1, #f0e9f4db);
+  --material-control-wash: linear-gradient(#ebe2f2b8, #ddd0e9c7);
+  --material-rail-wash: linear-gradient(#4b3d7a38, #4b3d7a38);
+  --material-scrim: linear-gradient(#f4efe466, #f4efe41f 45%, #f4efe48c);
   --background: #f4efe4;
   --foreground: #221a10;
   --color-stone-950: #fbf8f1;

@@ -43,6 +43,10 @@ export const APPEARANCE_THEMES = [
       corner: "/assets/themes/arcane/astral-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/astral-observatory-v1.webp",
     },
+    artDay: {
+      texture: "/assets/themes/arcane/lavender-marble-v1.webp",
+      backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
+    },
   },
   {
     id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
