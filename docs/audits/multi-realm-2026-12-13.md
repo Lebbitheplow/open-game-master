@@ -9,6 +9,26 @@ This document has four parts: what other tools and the rules do (research),
 the design we recommend, what the app does today (audit, every area), and the
 work in phases with the tests each phase needs.
 
+**As built (same day, branch `realms`).** Every phase below shipped, with
+these differences from the plan:
+
+- `travel` gained `to` and `realm` only. How a crossing goes is not a model
+  field: a known crossing keeps its own kind, a new one is a sea route, and
+  a pass or a portal is charted from the realm settings. The 48K trimmed
+  tool set still keeps its 1,500 spare (the fields were paid for by tighter
+  wording in `travel` itself).
+- The finished crossing lands the party itself, through the same gated
+  `move_party` path (`invoke-dispatch.ts`), so a model that forgets the move
+  never leaves the party at sea.
+- Travel spells add no fields either: a cast through the slot path leaves a
+  passage on the clock, and the next `move_party` is resolved by it (the
+  Teleport table, Plane Shift's "in or near", a known circle).
+- The realm line in the GM's state costs 17 tokens on a multi-realm table
+  and none on a single-realm one.
+- Sequels are one switch, "Continue the story", in the picker that already
+  existed; character events are copied into the sequel (seq -1) rather than
+  the table rebuilt, so deleting the old campaign keeps them.
+
 Line numbers come from two trees: `origin/main` at 0.46.0 (f3d6e765e) where
 marked `main:`, otherwise the 0.43.0 checkout the audit ran in. They drift by
 a few lines between the two; the function names are stable.

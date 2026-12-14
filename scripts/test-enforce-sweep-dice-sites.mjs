@@ -1056,6 +1056,13 @@ const SITES = {
   "lib/dm/mummy-rot.ts#mummyRotClock": "F the curse's daily 3d6 off the hit point maximum (test-enforce-mummy-rot.mjs): the disease's dice, not a throw of the cursed",
   "lib/dm/after-roll.ts#rerollD20s": "H an extra d20 on the after-the-roll card (Lucky, Chronal Shift)",
   "lib/dm/after-roll.ts#spendAfterRoll": "H the die or d20 a choice on the after-the-roll card adds",
+  // Travel magic between realms (issue 1352): the spell's own tables, not a
+  // throw of the caster's. Teleport's d100 on the familiarity table, the
+  // d10 x d10 percent and d8 bearing of an off-target landing, and which
+  // other place of the realm a similar area or a miss lands at; a mishap's
+  // 3d10 force goes through apply_damage, classified with it.
+  "lib/dm/magic-arrival.ts#die": "F which other place of the realm an off-target or similar-area Teleport lands at",
+  "lib/dm/magic-arrival.ts#passageMove": "F Teleport's d100 familiarity roll and an off-target landing's d10 x d10 percent and d8 bearing (test-enforce-magic-travel.mjs)",
   "lib/dm/mt-fb-runes.ts#spendPropheticState": "H the d20 the Storm Rune's prophetic state adds on the after-the-roll card",
   "lib/dm/aoe-damage.ts#handleAoeDamage": "D area damage",
   "lib/dm/pending-roll-land.ts#settleSkippedStages": "D a hit's owed damage, thrown as the Roll digitally fallback when the lead skips the turn (test-enforce-after-roll-attacks.mjs)",
