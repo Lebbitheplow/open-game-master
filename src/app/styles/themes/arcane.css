@@ -96,6 +96,12 @@
   --color-amber-100: #352808;
   --color-amber-50: #241a05;
 }
+html[data-appearance="arcane"][data-theme-ornaments="true"][data-theme="light"] .theme-table .cine-backdrop[data-placeholder] {
+  /* What shows beside the story at the table is the painting's edge. By day
+     that is the colonnade: a starred banner and hanging amethyst, the frame's
+     own gold and violet, where the shared 60% leaves only far hills. */
+  background-position: 7% center;
+}
 [data-appearance="arcane"] .theme-ornaments[data-surface="lobby"] {
   /* The corner's arms lie on the rail, so on a phone the piece keeps the
      desktop's proportion to it: 196px on a 26px rail is 90px on a 12px one. */
