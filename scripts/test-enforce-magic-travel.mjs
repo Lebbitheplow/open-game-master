@@ -306,6 +306,31 @@ await test("a rod given with no worth is not Plane Shift's 250 gp component, and
   assert.equal(slotsUsed(world.sheet(mage.id), 7), 0);
 });
 
+// The live table's exact grant: the temple's rod given with no worth. It now
+// takes Plane Shift's SRD price, the audit line says whose price it is, and
+// the spell the story set up goes.
+await test("a rod granted with no worth takes Plane Shift's SRD price, the audit says so, and the spell goes", async () => {
+  const { world, mage, asAi } = await table();
+  world.patch(mage.id, { gold: 0, copper: 0 });
+  const granted = await asAi("grant_item", { characterId: mage.id, items: [{ item: "Forked Brass Rod", qty: 1, tags: [] }], reason: "Gift from the high priest" });
+  assert.equal(granted.ok, true, granted.error);
+  const rod = world.sheet(mage.id).equipment.find((item) => item.name === "Forked Brass Rod");
+  assert.equal(rod?.worth, 250, "the rod took no worth");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const line = getDatabase().prepare(`SELECT reason FROM sheet_audit WHERE character_id = ? AND kind = 'grant_item' ORDER BY rowid DESC LIMIT 1`).get(mage.id);
+  assert.match(String(line?.reason ?? ""), /the SRD price of the component of Plane Shift/);
+  const cast = await world.invoke("cast_buff", { characterId: mage.id, spell: "Plane Shift", level: 7, targetCharacterIds: [mage.id], reason: "to the Plane of Fire" });
+  assert.equal(cast.ok, true, cast.error);
+  assert.match(String(cast.result.passage), /Plane of Fire/);
+});
+
+await test("a diamond granted with no worth stays unpriced: several spells price it differently", async () => {
+  const { world, mage, asAi } = await table();
+  const granted = await asAi("grant_item", { characterId: mage.id, items: [{ item: "Diamond", qty: 1, tags: [] }], reason: "found in the vault" });
+  assert.equal(granted.ok, true, granted.error);
+  assert.equal(world.sheet(mage.id).equipment.find((item) => item.name === "Diamond")?.worth, undefined);
+});
+
 await test("Plane Shift carries its caster and eight others, no more", async () => {
   const { world, mage, others, asAi, cast, here } = await table({ heroes: 9 });
   world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked rod attuned to the Feywild", qty: 1, worth: 250 }] });

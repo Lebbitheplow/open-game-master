@@ -1768,6 +1768,7 @@
     "lib/dm/cast-materials.ts#first": [["parse",1,"a material component's first word, for a short label"]],
     "lib/dm/cast-materials.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/cast-materials.ts#partial": [["authoring",4,"material words"],["authoring",1,"a spell's material words matched in item names"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/srd/component-worth-logic.ts#partial": [["search",5,"a granted item's words matched against the SRD's priced material components, to give an unpriced component its printed worth: only an unambiguous match prices it, and a miss leaves the worth unset, as before"]],
     "lib/dm/cast-reach.ts#partial": [["parse",1,"damage expressions"]],
     "lib/dm/cast-reach.ts#whole-single": [["identity",1,"a spell by its whole name"]],
     "lib/dm/cast-rules.ts#number": [["key",6,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
