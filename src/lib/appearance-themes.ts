@@ -45,6 +45,8 @@ export const APPEARANCE_THEMES = [
     },
     artDay: {
       texture: "/assets/themes/arcane/lavender-marble-v1.webp",
+      frame: "/assets/themes/arcane/morning-brass-frame-v1.webp",
+      corner: "/assets/themes/arcane/morning-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
     },
   },

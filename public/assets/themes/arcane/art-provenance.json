@@ -57,6 +57,30 @@
       "rights": "Generated for this project from the text prompt below, with no reference image. Shipped under the project's licence like the rest of the theme artwork.",
       "edits": "Edge cross-fade for a seamless repeat only. Not altered since.",
       "prompt": "An original painting, do not reproduce a published illustration. A seamless square material tile for a fantasy wizard observatory game interface, filling the image to every edge and corner. Extreme close-up, front-facing orthographic, of polished pale lavender marble in soft clear daylight: very light lilac-cream stone with subtle flowing mauve and pale violet mineral veins, faint fine etched abstract celestial geometry of thin arcs and tiny compass points barely cut into the surface, occasional tiny warm brass flecks. Hand-painted strategy-game material, gentle shallow relief, perfectly evenly lit from edge to edge, low contrast, calm enough to sit beneath dark readable interface text. Uniform density of detail everywhere so it tiles and repeats in both directions. No perspective, no frame, no border, no objects, no large emblems, no strong highlights, no shadows, no vignette, no gradient across the tile, no readable symbols, no letters, no numerals, no logos."
+    },
+    {
+      "source": "celestial-brass-frame-v1.webp",
+      "file": "morning-brass-frame-v1.webp",
+      "set": "artDay.frame",
+      "transparent": true,
+      "generator": "None. Recoloured in code from the night file with sharp, 2026-12-14; the night file's own generator is recorded in its entry above.",
+      "encoding": "Lossless WebP with alpha, as the night frame.",
+      "dimensions": "1254x1254",
+      "rights": "Derived from this theme's own night artwork. Shipped under the project's licence like the rest of the theme artwork.",
+      "edits": "Pixel-for-pixel recolour only: the indigo stone inlay, chosen by its blue-violet hue and by darkness where it sits in shadow, is moved to pale lavender marble while keeping its own veining, and the brass mid tones are lifted slightly. The crystals, the outline and the alpha channel are the night file's, so the size and slice are unchanged.",
+      "prompt": "None. No image was generated for this file."
+    },
+    {
+      "source": "astral-brass-clasp-v1.webp",
+      "file": "morning-brass-clasp-v1.webp",
+      "set": "artDay.corner",
+      "transparent": true,
+      "generator": "None. Recoloured in code from the night file with sharp, 2026-12-14; the night file's own generator is recorded in its entry above.",
+      "encoding": "WebP quality 90 with lossless alpha.",
+      "dimensions": "1024x1024",
+      "rights": "Derived from this theme's own night artwork. Shipped under the project's licence like the rest of the theme artwork.",
+      "edits": "Pixel-for-pixel recolour only: the indigo stone inlay, chosen by its blue-violet hue and by darkness where it sits in shadow, is moved to pale lavender marble while keeping its own veining, and the brass mid tones are lifted slightly. The crystals, the outline and the alpha channel are the night file's, so the size and slice are unchanged.",
+      "prompt": "None. No image was generated for this file."
     }
   ]
 }
