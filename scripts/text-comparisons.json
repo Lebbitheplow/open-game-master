@@ -3563,13 +3563,6 @@
     "lib/battlemap/zones-genre-gh.ts#str-list": [["key",1,"zone trigger events (engine vocabulary)"]],
     "lib/dm/genre-gh-last-one-out.ts#str-list": [["key",1,"move action ids (dash, disengage)"]],
     "lib/srd/genre-gh-warded.ts#str-list": [["key",1,"creature types (engine vocabulary)"]],
-    "lib/starter/pregens.ts#str-key": [
-      [
-        "key",
-        1,
-        "starter pregen key lookup"
-      ]
-    ],
     "lib/content/names.ts#toLowerCase": [["key",4,"official SRD table key normalizers (slugKey, canonicalKey, classId) for FR_NAMES_BY_TABLE lookup"]],
     "lib/content/names.ts#str-list": [["key",3,"Open5e's slashless spell slugs mapped to the hyphenated keys the spell tables hold (SPELL_KEY_OVERRIDES)"]],
     "lib/content/names.ts#str-key": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"]],
