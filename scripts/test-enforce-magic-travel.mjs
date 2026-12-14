@@ -261,6 +261,26 @@ await test("Plane Shift needs a rod attuned to a plane; with one it lands in or 
   assert.equal(fire.discovered, true);
 });
 
+// A live table's GM granted "Forked Brass Rod" for the rod the player took
+// "attuned to the Plane of Fire" (2026-12-13), and the spell the story set up
+// was refused.
+await test("a bare rod is attuned by its first Plane Shift to the plane the cast names, for good; with no plane named the cast asks which", async () => {
+  const { world, mage, cast } = await table();
+  world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked Brass Rod", qty: 1, worth: 250 }] });
+  const unsaid = await cast(mage, "Plane Shift", { reason: "away from here" });
+  assert.equal(unsaid.ok, false);
+  assert.match(unsaid.error, /which plane/);
+  assert.equal(slotsUsed(world.sheet(mage.id), 7), 0, "a Plane Shift with no plane spent the slot");
+  const first = await cast(mage, "Plane Shift", { reason: "Plane Shift to the Plane of Fire" });
+  assert.equal(first.ok, true, first.error);
+  assert.match(String(first.result.passage), /Plane of Fire/);
+  assert.ok(world.sheet(mage.id).equipment.some((item) => item.name === "Forked Brass Rod (attuned to the Plane of Fire)"), "the rod's plane was not written into its name");
+  // Attuned now: the same rod does not go to the Feywild.
+  const again = await cast(mage, "Plane Shift", { reason: "to the Feywild", level: 8 });
+  assert.equal(again.ok, true, again.error);
+  assert.match(String(again.result.passage), /Plane of Fire/);
+});
+
 await test("Plane Shift carries its caster and eight others, no more", async () => {
   const { world, mage, others, asAi, cast, here } = await table({ heroes: 9 });
   world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked rod attuned to the Feywild", qty: 1, worth: 250 }] });

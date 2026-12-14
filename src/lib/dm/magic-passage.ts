@@ -65,7 +65,24 @@ export function planeOfPlace(campaignId: string, realmId: string): string {
 export function passageCastProblem(campaign: Campaign, sheet: CharacterSheet, spell: string, reason: string): ToolError | null {
   const key = textKey(spell);
   if (key === "plane shift") {
-    const rods = rodPlanes((sheet.equipment ?? []).map((item) => item.name), planeRealmNames(campaign.id));
+    const known = planeRealmNames(campaign.id);
+    const rods = rodPlanes((sheet.equipment ?? []).map((item) => item.name), known);
+    // A bare rod is attuned the first time it carries anyone: to the plane
+    // the cast names, written into its name for good, so it never goes
+    // anywhere else. A live table's GM granted "Forked Brass Rod" for the
+    // rod the player took "attuned to the Plane of Fire", and the spell the
+    // story set up was refused.
+    const bare = (sheet.equipment ?? []).findIndex((item) => containsPhrase(item.name, "rod") && rodPlanes([item.name], known).length === 0);
+    const asked = planeNamed(reason, known);
+    if (!rods.length && bare >= 0 && asked) {
+      const equipment = [...(sheet.equipment ?? [])];
+      equipment[bare] = { ...equipment[bare], name: `${equipment[bare].name} (attuned to the ${asked})` };
+      patchSheetAudited(campaign.id, sheet.id, { equipment }, { kind: "gear", reason: `the rod is attuned to the ${asked} by its first Plane Shift` });
+      return null;
+    }
+    if (!rods.length && bare >= 0) {
+      return { error: `${sheet.name}'s rod is attuned to no plane yet: say in reason which plane Plane Shift goes to, and the rod is attuned to it for good. Nothing was spent.`, retry: true };
+    }
     if (!rods.length) {
       return {
         error: `Plane Shift needs a forked metal rod attuned to the plane it goes to (SRD 5.1: worth at least 250 gp, attuned to a particular plane of existence), and ${sheet.name} carries none that names its plane. A rod on the sheet named for its plane is the component; a bare rod is attuned to nothing. Its banishing mode at a creature is pc_attack. Nothing was spent.`,
