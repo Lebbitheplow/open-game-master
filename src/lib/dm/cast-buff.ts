@@ -277,7 +277,10 @@ export function handleCastBuff(
   // live table's 20B model cast Plane Shift through cast_buff with the
   // willing travellers named, and the attack redirect below sent the
   // party's journey to pc_attack, the spell's banishing mode.
-  if (!args.targetEnemyId && passageRuleFor(resolvedMech.name)) {
+  // A party member named as the "enemy" is a willing traveller all the
+  // same: the live table's next try put Kara in targetEnemyId.
+  const foeNamed = Boolean(args.targetEnemyId) && !resolveSheetRef(args.targetEnemyId!, sheets, sheetsById);
+  if (!foeNamed && passageRuleFor(resolvedMech.name)) {
     return applyDmMutation(
       campaign,
       turn.id,
