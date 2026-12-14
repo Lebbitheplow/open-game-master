@@ -8,6 +8,9 @@ export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
   frame: "--theme-art-frame",
   corner: "--theme-art-corner",
+  // Optional: the bottom-left corner as painted, for a piece with an up in
+  // it. Without it the lower corners are `corner` flipped top to bottom.
+  cornerLower: "--theme-art-corner-lower",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -368,11 +371,26 @@ export function modeArt({ art, artDay }: Pick<AppearanceDefinition, "art" | "art
 // a picker thumbnail is nested inside a different theme. Safe during SSR too.
 export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark"): Record<`--theme-${string}`, string> {
   const definition = appearanceDefinition(id);
+  const art = themeArt(id, mode);
   return {
-    ...artSlotStyle(themeArt(id, mode)),
+    ...artSlotStyle(art),
     "--theme-frame-slice": `${definition.frameSlice ?? 22}%`,
     "--theme-corner-background-size": definition.cornerScale ? `${definition.cornerScale * 100}%` : "contain",
     ...cornerStyle(definition),
+    ...lowerCornerStyle(definition, art),
+  };
+}
+
+// The two lower corners. A theme with a lower piece shows it the right way
+// up, mirrored only left to right; any other theme shows its corner there,
+// a separate piece flipped top to bottom and a crop as painted. Both values
+// are written in full on every change, so a picker preview never takes the
+// page's lower piece.
+function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Record<`--theme-${string}`, string> {
+  const slots = artSlotStyle(art);
+  return {
+    "--theme-corner-lower-image": slots[art?.cornerLower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner],
+    "--theme-corner-lower-flip": art?.cornerLower || definition.cornerScale ? "1" : "-1",
   };
 }
 
