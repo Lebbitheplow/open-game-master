@@ -35,6 +35,10 @@ const FETCH: Record<Locale, () => Promise<unknown>> = {
     installNameTables("tr", names.default);
     return catalog;
   }),
+  ru: () => Promise.all([import("./ru.json"), import("../content/names-ru.json")]).then(([catalog, names]) => {
+    installNameTables("ru", names.default);
+    return catalog;
+  }),
 };
 
 export function loadCatalog(locale: Locale): Promise<void> {

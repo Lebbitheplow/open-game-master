@@ -70,7 +70,7 @@ function Traits({ slide }: { slide: LineageSlide }) {
         // The trait's name reads in the reader's language where the official
         // maps carry it; the shorthand around it ("adv. vs poison", "60 ft")
         // is the app's own and stays as it was written.
-        const localized = locale === "zh" || locale === "tr" ? speciesTraitName(slide.id, line, locale) : line;
+        const localized = locale === "zh" || locale === "tr" || locale === "ru" ? speciesTraitName(slide.id, line, locale) : line;
         const split = parsed.body && localized !== line ? /^(.+?)[（(](.+)[）)]$/.exec(localized) : null;
         const head = split?.[1].trim() ?? (localized !== line ? localized : speciesTraitName(slide.id, parsed.head, locale));
         const body = split?.[2].trim() ?? (localized !== line && parsed.body ? localized : parsed.body);

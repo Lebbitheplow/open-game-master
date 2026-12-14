@@ -20,6 +20,7 @@ import esData from "./srd-5.1-es.json";
 import deData from "./srd-5.1-de.json";
 import zhData from "./srd-5.1-zh.json";
 import trData from "./srd-5.1-tr.json";
+import ruData from "./srd-5.1-ru.json";
 import trNames from "../content/names-tr.json";
 import { blockText, parseBook } from "./markdown";
 import { isLocale, type Locale } from "../i18n/translate.ts";
@@ -113,10 +114,10 @@ function merged(book: RulebookData): RulebookData {
   return { ...book, pages: enBook.pages.map((page) => printed.get(page.id) ?? page) };
 }
 
-const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData), zh: merged(zhData as RulebookData), tr: turkishBook() };
+const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData), zh: merged(zhData as RulebookData), tr: turkishBook(), ru: merged(ruData as RulebookData) };
 
 // A book's search stems as the language the book is written in.
-const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german", zh: "english", tr: "turkish" };
+const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german", zh: "english", tr: "turkish", ru: "russian" };
 
 // The rules a table reaches for in the middle of a session. Every anchor is
 // asserted to exist by scripts/test-rulebook.mjs. The labels are the

@@ -84,9 +84,9 @@ export function classDisplayNameFor(id: string, locale: Locale = "en"): string {
     }
   }
   const plain = idAsName(id);
-  // Chinese also reads the catalog for a class the maps do not name; the
-  // other languages keep the id as a name they showed before.
-  if (locale === "zh" || locale === "tr") {
+  // Chinese, Turkish and Russian also read the catalog for a class the maps
+  // do not name; the other languages keep the id as a name they showed before.
+  if (locale === "zh" || locale === "tr" || locale === "ru") {
     const official = contentName("classes", plain, locale);
     return official === plain ? translate(locale, plain) : official;
   }
@@ -104,7 +104,7 @@ export function speciesName(source: { race: string; raceLabel?: string | null })
 // capitalized id the plain reading gives.
 export function speciesNameFor(source: { race: string; raceLabel?: string | null }, locale: Locale = "en"): string {
   const plain = speciesName(source);
-  if (locale !== "fr" && locale !== "tr") {
+  if (locale !== "fr" && locale !== "tr" && locale !== "ru") {
     return plain;
   }
   const ref = source.raceLabel || spaced(source.race);

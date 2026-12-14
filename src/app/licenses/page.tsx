@@ -98,6 +98,11 @@ export default function LicensesPage() {
           5.1’in Türkçe çevirisini içerir. Çeviri, kaynak metinle aynı Creative Commons Atıf 4.0 Uluslararası
           Lisansı kapsamında sunulur.
         </p>
+        <p lang="ru">
+          Русские тексты правил содержат перевод Документа системных правил 5.1 (SRD 5.1) от Wizards of the
+          Coast LLC. Перевод распространяется на тех же условиях, что и исходный текст: по лицензии Creative
+          Commons «Атрибуция» 4.0 Международная.
+        </p>
         <p>
           Expanded character options, spells, items, and monsters are imported from the{" "}
           <span className="text-stone-100">Open5e</span> dataset (open5e.com), which

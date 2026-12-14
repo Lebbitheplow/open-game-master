@@ -58,6 +58,20 @@ try {
     assert.equal(rulebookSearch("Fırsat saldırıları", 1, "tr").hits[0]?.at, "opportunity-attacks");
     assert.match(rulebookPage("legal-information", "tr").page.md, /Wizards of the Coast LLC/);
   });
+  await test("Russian contents keep page ids, rule anchors and Russian search", () => {
+    assert.equal(rulebookContents("ru").pageCount, rulebookContents("en").pageCount);
+    assert.equal(localeFromAcceptLanguage("ru-RU,en;q=0.8"), "ru");
+    const fireball = rulebookPage("fireball", "ru");
+    assert.equal(fireball.page.title, "Огненный шар");
+    assert.match(fireball.page.md, /8d6 урона огнём/);
+    assert.equal(fireball.page.folio, rulebookPage("fireball").page.folio);
+    for (const { at, page } of QUICK_LINKS) {
+      if (at) assert.ok(anchorsOf(parseBook(rulebookPage(page, "ru").page.md)).includes(at), `${page}#${at}`);
+    }
+    assert.equal(rulebookSearch("ОГНЕННЫЙ ШАР", 1, "ru").hits[0]?.page, "fireball");
+    assert.equal(rulebookSearch("Провоцированные атаки", 1, "ru").hits[0]?.at, "opportunity-attacks");
+    assert.match(rulebookPage("legal-information", "ru").page.md, /Wizards of the Coast LLC/);
+  });
   // ---- the book ----
   await test("the book holds every chapter of the SRD in order", () => {
     const { chapters, pageCount } = rulebookContents();
