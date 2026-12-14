@@ -90,18 +90,18 @@
 html[data-appearance="tide"] .ornate::before,
 html[data-appearance="tide"] .ornate::after { border-radius: 50%; width: 18px; height: 18px; }
 
-/* Driftwood is a pale grain, so the night washes are nearly opaque: enough
-   shows through to read as wood without lifting the surface under the text.
+/* Night is the same driftwood soaked near black, so its washes are thin and
+   the grain shows; day is the pale dry grain under nearly opaque washes.
    Fittings are verdigris bronze with one warm glint; keys and panels are
    rounded like sea-worn pebbles, unlike Woodland's leaf or Gothic's arch. */
 [data-appearance="tide"] {
-  --material-panel-wash: linear-gradient(#0b2129e0, #081b22eb);
-  --material-control-wash: linear-gradient(#1a424edb, #10303aeb);
+  --material-panel-wash: linear-gradient(#0b212985, #081b2299);
+  --material-control-wash: linear-gradient(#1a424eb3, #10303ac7);
   --material-inset: #0b2027;
   --material-paper: #10272f;
   --material-metal: #a6d9cf;
   --material-edge: #4f8b88;
-  --material-body-wash: linear-gradient(#05141af2, #071a21f2);
+  --material-body-wash: linear-gradient(#05141ab8, #071a21c7);
   --material-rail-wash: linear-gradient(#12303a9e, #12303a9e);
   --material-primary-wash: linear-gradient(#236b69eb, #154a4cf2);
   --material-send-wash: linear-gradient(#236b69, #154a4c);
@@ -130,4 +130,10 @@ html[data-appearance="tide"] .ornate::after { border-radius: 50%; width: 18px; h
   --material-send-edge: var(--material-edge);
   --material-chosen-wash: linear-gradient(#27726f, #164d4e);
   --material-scrim: linear-gradient(#d6eaea99, #d6eaea40 45%, #d6eaeabb);
+}
+/* By night the pale driftwood rails and clasps are dimmed to wet wood and
+   pick up the glow of the water, so they do not glare on the soaked grain. */
+[data-appearance="tide"][data-theme="dark"] .theme-ornaments::before,
+[data-appearance="tide"][data-theme="dark"] .theme-ornaments > span {
+  filter: brightness(.74) saturate(1.2) drop-shadow(0 0 7px #55e0cf66) drop-shadow(0 calc(2px * var(--ornament-shadow-flip, 1)) 3px #0008);
 }
