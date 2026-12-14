@@ -73,7 +73,7 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum, royal blue, and illuminated heraldry.", icon: "shield", suits: ["high_fantasy"],
+    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum and gilt heraldry by day; royal blue damask by candlelight at night.", icon: "shield", suits: ["high_fantasy"],
     art: {
       texture: "/assets/themes/kingdoms/royal-blue-damask-v1.webp",
       frame: "/assets/themes/kingdoms/illuminated-heraldry-frame-v1.webp",
