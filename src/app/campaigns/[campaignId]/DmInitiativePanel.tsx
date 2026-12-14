@@ -5,8 +5,6 @@ import { ChevronDown, ChevronUp, Clock, ListRestart, Plus, SkipBack, SkipForward
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { Suspense, useMemo, useState } from "react";
 import { useGmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
-import { GmTableBar } from "@/app/campaigns/[campaignId]/GmTableBar";
-import { TrackerStats } from "@/app/campaigns/[campaignId]/GmTrackerRow";
 import { preloadable } from "@/lib/preloadable";
 import { conditionCall, trackerRows } from "@/lib/dm/gm-tracker-logic";
 import { NumberStepper } from "@/components/ui/NumberStepper";
@@ -22,6 +20,10 @@ import { useT } from "@/lib/locale";
 // card builders; loaded when a row opens, so the board (and the TV view,
 // which draws this panel's dialog) keeps them out of its first load.
 const GmQuickActions = preloadable(() => import("@/app/campaigns/[campaignId]/GmQuickActions").then((module) => module.GmQuickActions));
+// The tracker's own pieces: only the seat that runs the fight draws them, and
+// this panel rides in every board's order dialog, the TV view's included.
+const GmTableBar = preloadable(() => import("@/app/campaigns/[campaignId]/GmTableBar").then((module) => module.GmTableBar));
+const TrackerStats = preloadable(() => import("@/app/campaigns/[campaignId]/GmTrackerRow").then((module) => module.TrackerStats));
 
 // The kinds' words by entry kind; the keys live with the board group.
 const KIND_LABEL_KEYS: Record<string, string> = {
@@ -130,7 +132,7 @@ export function DmInitiativePanel({
   if (!encounter.orderReady) {
     return (
       <div className="mt-2 space-y-1 text-[11px] text-stone-500">
-        {desk ? <GmTableBar campaignId={campaignId} encounter={encounter} /> : null}
+        {desk ? <Suspense fallback={null}><GmTableBar campaignId={campaignId} encounter={encounter} /></Suspense> : null}
         <p>
           {t("Every player has been asked for initiative; the order locks once the last roll is in. The monsters have already rolled.")}
         </p>
@@ -149,7 +151,7 @@ export function DmInitiativePanel({
 
   return (
     <section className="mt-2 space-y-1.5 rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2" data-gm-tracker={desk ? "" : undefined}>
-      {desk ? <GmTableBar campaignId={campaignId} encounter={encounter} /> : null}
+      {desk ? <Suspense fallback={null}><GmTableBar campaignId={campaignId} encounter={encounter} /></Suspense> : null}
       <div className="flex flex-wrap items-center gap-1">
         <p className="mr-auto text-xs font-medium uppercase tracking-wide text-stone-500">
           {t("The order")}
@@ -389,7 +391,7 @@ export function DmInitiativePanel({
                   <SideBadge side={side} />
                 </span>
               ) : null}
-              {row ? <TrackerStats row={row} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /> : null}
+              {row ? <Suspense fallback={null}><TrackerStats row={row} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /></Suspense> : null}
               {row && open && desk ? (
                 <Suspense fallback={null}>
                 <GmQuickActions
