@@ -227,7 +227,8 @@ A piece that cannot read upside down can register a second painting as
 `cornerLower`: the bottom-left corner as painted, with its arms along the
 bottom and left. The two lower corners then show that piece the right way up,
 the right-hand one mirrored left to right, and `corner` serves the top two
-only. `artDay` may replace it like any other slot. It
+only. Gaslight does this: its street lantern hangs from the top rail and
+stands on the bottom one. `artDay` may replace it like any other slot. It
 needs a `corner` beside it and cannot be combined with `cornerScale`; the
 contract check holds it to the same size, emptiness and transparency rules
 as a corner, with the clear interior at the upper right. Paint both pieces

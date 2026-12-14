@@ -196,24 +196,28 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "gaslight", name: "Gaslight", description: "Dark walnut, polished brass, and green baize by gaslight.", icon: "lamp", suits: ["mystery"],
-    // The rail is one plain walnut bead with a brass line, painted in the
-    // outer 8% of the frame; a wider slice would leave it a thread.
+    id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
+    // The rail is one plain bar of black railing iron with a gilt line, painted
+    // in the outer 6% of the frame with a collar block at each corner that ends
+    // at 6.5%; the slice sits just past the block.
     frameSlice: 8,
-    // Night is the room itself: walnut for the page, with baize kept for the
-    // panels by the palette.
+    // Night is the street itself: wet slate for the page and the lamps burning
+    // in the fog. A street lantern has an up, so the theme paints two corner
+    // pieces: one hanging from the top rail, one standing on the bottom rail.
     art: {
-      texture: "/assets/themes/gaslight/walnut-panel-v1.webp",
-      frame: "/assets/themes/gaslight/walnut-brass-frame-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-lit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-walnut-v1.webp",
+      texture: "/assets/themes/gaslight/wet-slate-v1.webp",
+      frame: "/assets/themes/gaslight/iron-rail-frame-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-lit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-lit-v2.webp",
+      backdrop: "/assets/themes/gaslight/lamplit-street-v1.webp",
     },
-    // The same room on a grey morning with the gas turned off: the green
-    // cloth under pale paper, the bracket lamp unlit, cream walls behind.
+    // The same street on a grey morning with the gas turned off: pale stone
+    // for the page, the lanterns unlit, the terraces fading into white fog.
     artDay: {
-      texture: "/assets/themes/gaslight/green-baize-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+      texture: "/assets/themes/gaslight/fog-stone-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-unlit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v2.webp",
+      backdrop: "/assets/themes/gaslight/fog-morning-street-v1.webp",
     },
   },
   {
