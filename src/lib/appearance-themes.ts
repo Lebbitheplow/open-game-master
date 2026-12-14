@@ -78,7 +78,7 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/kingdoms/royal-blue-damask-v1.webp",
       frame: "/assets/themes/kingdoms/illuminated-heraldry-frame-v1.webp",
       corner: "/assets/themes/kingdoms/wheat-rosette-gilt-scroll-v1.webp",
-      backdrop: "/assets/themes/kingdoms/candlelit-council-hall-v1.webp",
+      backdrop: "/assets/themes/kingdoms/candlelit-council-hall-v2.webp",
     },
     artDay: {
       texture: "/assets/themes/kingdoms/ivory-vellum-v1.webp",

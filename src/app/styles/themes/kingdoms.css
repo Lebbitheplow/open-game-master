@@ -67,8 +67,8 @@
   --color-amber-100: #e7efff;
   --color-amber-50: #f5f8ff;
   --material-metal: #ebd49b;
-  --material-panel-wash: linear-gradient(#142a62d1, #0c1c48e0);
-  --material-control-wash: linear-gradient(#1f3c7fc7, #132c63d9);
+  --material-panel-wash: linear-gradient(#142a62c2, #0c1c48d1);
+  --material-control-wash: linear-gradient(#1f3c7fd9, #132c63e6);
   --material-body-wash: linear-gradient(#0a1536db, #081230e6);
 }
 [data-appearance="kingdoms"][data-theme="light"] {
