@@ -4,6 +4,8 @@ import { insertFact } from "@/lib/db/facts";
 import { formatDate, type CalendarDefinition, type Instant } from "@/lib/dm/calendar";
 import { publishTitleCard } from "@/lib/dm/scene-state";
 import { publishEphemeral } from "@/lib/events";
+import { realmScope } from "@/lib/realms/realm-here";
+import { inRealm } from "@/lib/realms/realm-scope-logic";
 
 // Firing calendar events the clock crossed (docs/vtt-parity-implementation-plan.md
 // 7.2). A party-visible event becomes a world fact and a title card; a
@@ -12,7 +14,11 @@ import { publishEphemeral } from "@/lib/events";
 // reminder.
 export function fireCalendarEvents(campaignId: string, calendar: CalendarDefinition, from: Instant, to: Instant): number {
   try {
-    const due = dueCalendarEvents(campaignId, calendar, from, to);
+    // An event of another realm than the party's happens where they are not
+    // (issue 1352): it is not news here, so it neither fires nor becomes a
+    // fact the GM reads.
+    const scope = realmScope(campaignId);
+    const due = dueCalendarEvents(campaignId, calendar, from, to).filter(({ event }) => inRealm(event.realmId, scope));
     if (!due.length) {
       return 0;
     }
@@ -27,6 +33,7 @@ export function fireCalendarEvents(campaignId: string, calendar: CalendarDefinit
         knownBy: event.visibility === "dm" ? "dm" : "party",
         source: "manual",
         sourceSeq: seq,
+        realmId: event.realmId ?? "",
       });
       markCalendarEventFired(event.id, at, seq);
       if (event.visibility === "party") {

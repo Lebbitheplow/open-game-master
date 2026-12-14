@@ -1,4 +1,5 @@
 import { studiedRecords } from "@/lib/srd/studied-books";
+import { componentWorthFor } from "@/lib/dm/component-worth";
 import { ABILITIES } from "@/lib/schemas/abilities";
 import { markPaidOption } from "@/lib/dm/mt-srd-metamagic";
 import { healerKitStabilize, healerKitUse } from "@/lib/dm/stabilize";
@@ -1262,13 +1263,20 @@ function dmMutation(
       if ("error" in scroll) {
         return { result: scroll };
       }
-      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth: args.worth, ...scroll });
+      // A spell component granted with no worth takes the SRD price printed
+      // for it (src/lib/srd/component-worth-logic.ts), and the audit line says
+      // whose: a live table's GM gave "Forked Brass Rod" for Plane Shift with
+      // no worth, and the spell the story set up was refused at cast time.
+      const component = args.worth === undefined && !listed.srdName ? componentWorthFor(name) : null;
+      const worth = args.worth ?? component?.gp;
+      const componentNote = component ? `worth ${component.gp} gp: the SRD price of the component of ${component.spells.join(", ")}` : "";
+      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, ...scroll });
       const noRoom = grantProblem(sheet.name, sheet.equipment, math.equipment, name) ?? capacityProblem(sheet, math.equipment, name);
       if (noRoom) {
         return { result: noRoom };
       }
       patchSheet(sheet.id, { equipment: math.equipment });
-      audit(campaign, turnId, sheet, "grant_item", { name, qty: args.qty ?? 1 }, reason, {
+      audit(campaign, turnId, sheet, "grant_item", { name, qty: args.qty ?? 1, ...(component ? { worth: component.gp } : {}) }, componentNote ? `${reason ? `${reason} ` : ""}(${componentNote})` : reason, {
         equipment: math.equipment,
       });
       publishSheet(campaign, sheet.id);
@@ -1280,7 +1288,7 @@ function dmMutation(
         kind: "item",
         summary: `Acquired ${name}${(args.qty ?? 1) > 1 ? ` x${args.qty}` : ""}.`,
       });
-      return { result: { ok: true, granted: name } };
+      return { result: { ok: true, granted: name, ...(component ? { worth: component.gp, note: `${name} is ${componentNote}.` } : {}) } };
     }
     case "reveal_item": {
       const name = (args.item ?? "").trim();
@@ -1984,6 +1992,7 @@ function dmMutation(
             ...(args.units ? { units: args.units } : {}),
             ...(args.swapType ? { swapType: args.swapType } : {}),
             ...(args.revives ? { revives: args.revives } : {}),
+            ...(reason ? { reason } : {}),
             ...zonePlacement(args),
           },
           {

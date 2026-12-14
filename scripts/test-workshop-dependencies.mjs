@@ -108,6 +108,9 @@ const copyOf = (campaignId, kind, originRowId) =>
     }),
     // The Market (#171): a shop at the place, kept by the NPC.
     shops: fill("shops", { id: crypto.randomUUID(), campaign_id: source.id, location_id: ids.location, keeper_npc_id: ids.npc, haggled_json: '["somebody"]' }),
+    // A second land with its own map, and the way to it (issue 1352).
+    realms: fill("realms", { campaign_id: source.id, id: "r_fill0001", kind: "island", parent_id: "" }),
+    crossings: fill("crossings", { id: "x_fill0001", campaign_id: source.id, kind: "portal", from_realm: "", to_realm: "r_fill0001", miles: 5 }),
   };
   runContentImport({
     sourceId: source.id,
@@ -115,14 +118,14 @@ const copyOf = (campaignId, kind, originRowId) =>
     selection: ["maps", "locations", "npcs", "lore", "tables", "encounters", "overworld", "shops"],
     houseRulesMode: "replace",
   });
-  const kindOf = { prepared_maps: "maps", locations: "locations", factions: "factions", npcs: "npcs", lore_entries: "lore", roll_tables: "tables", encounter_templates: "encounters", shops: "shops" };
+  const kindOf = { prepared_maps: "maps", locations: "locations", factions: "factions", npcs: "npcs", lore_entries: "lore", roll_tables: "tables", encounter_templates: "encounters", shops: "shops", realms: "realms", crossings: "crossings" };
 
   test("every column of every copied table travels, or is a named override", () => {
     for (const [tableName, source_] of Object.entries(filled)) {
       const copy =
         tableName === "overworld_maps"
           ? one(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, target.id)
-          : one(`SELECT * FROM ${tableName} WHERE id = ?`, copyOf(target.id, kindOf[tableName], source_.id));
+          : one(`SELECT * FROM ${tableName} WHERE campaign_id = ? AND id = ?`, target.id, copyOf(target.id, kindOf[tableName], source_.id));
       assert.ok(copy, `${tableName} did not copy`);
       const overridden = new Set(COPY_OVERRIDES[tableName] ?? []);
       for (const [column, value] of Object.entries(source_)) {
@@ -149,6 +152,11 @@ const copyOf = (campaignId, kind, originRowId) =>
     assert.equal(one(`SELECT embedding FROM lore_entries WHERE campaign_id = ?`, target.id).embedding, null);
     const region = one(`SELECT * FROM overworld_maps WHERE campaign_id = ?`, target.id);
     assert.deepEqual(JSON.parse(region.anchors_json), { [place.id]: { x: 1, y: 1 } });
+    const realm = one(`SELECT * FROM realms WHERE campaign_id = ? AND id = 'r_fill0001'`, target.id);
+    assert.ok(realm, "the second land kept the id its rows name");
+    assert.equal(realm.party_xy_json, "", "the party marker on the source's land came along");
+    const way = one(`SELECT * FROM crossings WHERE campaign_id = ?`, target.id);
+    assert.deepEqual([way.from_realm, way.to_realm], ["", "r_fill0001"], "the crossing lost its ends");
     const shop = one(`SELECT * FROM shops WHERE campaign_id = ?`, target.id);
     assert.equal(shop.location_id, place.id, "a shop lost its place");
     assert.equal(shop.location_name, place.name);

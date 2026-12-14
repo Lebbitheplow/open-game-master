@@ -36,6 +36,11 @@ const RELEVANT_MAX = 5;
 export type WorldPromptContext = {
   // The newest messages and the scene label, newest last.
   text?: string;
+  // On a table of several realms (issue 1352): the party's realm and the
+  // realm of a place by its name (undefined for a place nobody recorded).
+  // The secrets and hidden truths of the party's own realm come before
+  // those of lands across the sea; nothing is dropped for it.
+  realm?: { party: string; ofPlace: (name: string) => string | undefined };
 };
 
 // "Rank: Captain; Born: 61 TR": the entry's fields with something in them,
@@ -61,6 +66,21 @@ function mentionScore(entity: WorldEntity, text: string): number {
     }
   }
   return score;
+}
+
+// Whether an entry lies in another realm than the party's: a place by its
+// own name, a person by the place they call home. Anything else (a faction,
+// lore, a place no row records) is nowhere in particular and never away.
+function realmAway(byRef: ReadonlyMap<string, WorldEntity>, realm: WorldPromptContext["realm"]): (ref: string) => boolean {
+  if (!realm) {
+    return () => false;
+  }
+  return (ref) => {
+    const entity = byRef.get(ref);
+    const place = entity?.shelf === "location" ? entity.name : entity?.shelf === "npc" ? String(entity.table.home ?? "") : "";
+    const of = place ? realm.ofPlace(place) : undefined;
+    return of !== undefined && of !== realm.party;
+  };
 }
 
 export function worldForPrompt(campaignId: string, context: WorldPromptContext = {}): { npcNotes: Map<string, string>; block: string } {
@@ -130,9 +150,16 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     }
   }
 
-  // Secrets and hidden truths, the ones about what is in play first.
+  // Secrets and hidden truths, the ones about what is in play first, then
+  // the ones of the party's own realm before those of another.
   const aboutPlay = (refs: string[]) => refs.some((ref) => relevant.has(ref));
-  const secrets = [...open].sort((a, b) => Number(aboutPlay([b.subject, ...b.knownBy])) - Number(aboutPlay([a.subject, ...a.knownBy])));
+  const awayOf = realmAway(byRef, context.realm);
+  const away = (refs: string[]) => refs.some(awayOf) && !refs.some((ref) => !awayOf(ref) && byRef.has(ref));
+  const secrets = [...open].sort(
+    (a, b) =>
+      Number(aboutPlay([b.subject, ...b.knownBy])) - Number(aboutPlay([a.subject, ...a.knownBy])) ||
+      Number(away([a.subject, ...a.knownBy])) - Number(away([b.subject, ...b.knownBy])),
+  );
   const lines: string[] = [];
   for (const secret of secrets.slice(0, 8)) {
     const about = secret.subject ? ` (about ${nameOf(secret.subject)})` : "";
@@ -141,7 +168,7 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
   }
   const truths = entities
     .filter((entry) => entry.shelf !== "npc" && entry.entry.hiddenTruth && !scored.slice(0, RELEVANT_MAX).some((row) => row.entity.ref === entry.ref))
-    .sort((a, b) => Number(relevant.has(b.ref)) - Number(relevant.has(a.ref)));
+    .sort((a, b) => Number(relevant.has(b.ref)) - Number(relevant.has(a.ref)) || Number(awayOf(a.ref)) - Number(awayOf(b.ref)));
   for (const entity of truths.slice(0, 6)) {
     lines.push(`- ${entity.name}${canonTag(entity.entry.canon)}: ${cut(entity.entry.hiddenTruth, 140)}`);
     tagged.push(entity.entry.canon);

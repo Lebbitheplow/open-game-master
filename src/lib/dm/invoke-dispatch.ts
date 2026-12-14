@@ -77,6 +77,7 @@ import { strictBooleanArgs } from "@/lib/dm/arg-coerce";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
 import { awayCall, gateAiCall } from "@/lib/dm/ai-gate";
 import { sceneSheets } from "@/lib/dm/party-split";
+import { afterArrival, hurtBy, moveWithSpell } from "@/lib/dm/magic-arrival";
 import { conductGate } from "@/lib/dm/party-conduct";
 import { characterCallUnasked, moveHeldOff, prepareWordFor } from "@/lib/dm/player-word";
 import { EXPLORE_TOOL_NAMES, handleExploreCall } from "@/lib/dm/explore-tools";
@@ -299,8 +300,28 @@ function engineCall(
       return handleRelationshipScheme(campaign, rawArguments, sheets, sheetsById);
     case "roll_treasure":
       return handleRollTreasure(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
-    case "travel":
-      return handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+    case "travel": {
+      const travelled = handleTravel(campaign, turn, rawArguments, sceneSheets(campaign.id, sheets), sheetsById);
+      // A crossing that reached the far shore lands the party there itself
+      // (issue 1352): the arrival is the server's, through the same gated
+      // move a move_party call makes, so a small model that forgets the
+      // move_party never leaves the party at sea, and none other can skip the
+      // voyage.
+      if (typeof travelled.arriveAt === "string" && typeof travelled.error !== "string") {
+        const landed = handleLocationCall(campaign, "move_party", JSON.stringify({ name: travelled.arriveAt, visionClear: false }), false);
+        if (typeof landed.location === "string") {
+          afterArrival(campaign, landed.location, sheets);
+        }
+        const { arriveAt: _arriveAt, ...rest } = travelled;
+        void _arriveAt;
+        return {
+          ...rest,
+          arrived: typeof landed.error === "string" ? undefined : landed.location,
+          note: `${typeof rest.note === "string" ? rest.note : ""}${typeof landed.error === "string" ? ` The landing failed: ${landed.error}` : ` The party is now at ${String(landed.location)}; no move_party is needed.`}`,
+        };
+      }
+      return travelled;
+    }
     case "pass_time":
       return handlePassTime(campaign, turn.id, rawArguments, sheets);
     case "set_weather":
@@ -369,7 +390,14 @@ function engineCall(
           campaign.gameSettings.mapsEnabled &&
           imageProducerReady(campaign.settings) &&
           (await imagesAvailable(campaign.settings));
-        const result = handleLocationCall(campaign, name, rawArguments, pictures, turn.actor !== "ai");
+        // A travel spell cast this turn lands the AI's move where the spell
+        // takes it (src/lib/dm/magic-arrival.ts): Teleport's d100, a plane
+        // the rod names, a ward in the way. A person at the console moves the
+        // party where they say.
+        const result =
+          name === "move_party"
+            ? moveWithSpell(campaign, rawArguments, { sheets, sheetsById }, turn.actor === "ai", (raw) => handleLocationCall(campaign, name, raw, pictures, turn.actor !== "ai"), hurtBy(campaign, turn.id, sheets, sheetsById))
+            : handleLocationCall(campaign, name, rawArguments, pictures, turn.actor !== "ai");
         // Bookkeeping the model's turn uses to link its narration to a map;
         // a person's narration is a separate message, so it goes no further.
         delete result.movedToNewLocation;

@@ -11,6 +11,8 @@ import { personaLine } from "@/lib/backgrounds/persona-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { backgroundWords, classWords, raceWords } from "@/lib/sheet-words";
 import { presetFor, packWorldHints } from "@/lib/worlds/preset";
+// The realm the party is in may carry its own world pack and look (issue 1352).
+import { settingHere } from "@/lib/realms/realm-here";
 import { nameRegisterHint } from "@/lib/genres";
 import {
   activeBeatNumber,
@@ -105,7 +107,7 @@ function worldContext(campaignId: string): string {
   if (!campaign) {
     return "";
   }
-  const preset = presetFor(campaign.gameSettings);
+  const preset = presetFor(settingHere(campaign));
   const party = listSheets(campaignId)
     .map(
       (sheet) =>
@@ -122,7 +124,7 @@ function worldContext(campaignId: string): string {
       : `Genre: ${preset.name}. ${preset.dmFlavor} ${nameRegisterHint(preset.nameHints)}`,
     // The pack's factions and hooks give the saga real named powers to plan
     // against instead of inventing a pantheon the world does not have.
-    packWorldHints(campaign.gameSettings),
+    packWorldHints(settingHere(campaign)),
     // The table's combat pace (issue #432) shapes how many beats are fights.
     pacingLine(campaign.gameSettings.combatPace),
   ]

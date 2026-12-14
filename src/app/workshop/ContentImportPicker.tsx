@@ -13,6 +13,7 @@ import {
   WORLD_RECORD_KINDS,
   IMPORT_KIND_LABELS,
   SINGULAR_KINDS,
+  STORY_NEEDS,
   standingUnsaid,
   type ImportKind,
   type ImportPlan,
@@ -218,11 +219,13 @@ export function ContentImportPicker({
       return;
     }
     // Everything the source has, ticked. Bringing all of it is the common
-    // case, and unticking is easier than hunting for what exists.
+    // case, and unticking is easier than hunting for what exists. Continuing
+    // its story is the one thing never ticked for you: last year's prep is
+    // often wanted without last year's party (src/lib/db/sequel.ts).
     onChange({
       ...selection,
       sourceId: source.id,
-      select: IMPORT_KINDS.filter((kind) => (source.contents?.[kind] ?? 0) > 0),
+      select: IMPORT_KINDS.filter((kind) => kind !== "story" && (source.contents?.[kind] ?? 0) > 0),
       offersParty: source.kind === "workshop" && Boolean(source.offeredPregens?.length),
     });
   }
@@ -232,7 +235,10 @@ export function ContentImportPicker({
   // deliberate exclusion, and the plan says what it loses.
   function toggle(kind: ImportKind) {
     const on = !selection.select.includes(kind);
-    const brought = on && kind === "world" ? WORLD_RECORD_KINDS.filter((other) => available.includes(other)) : [];
+    // Continuing the story brings the cast, places and region maps it
+    // stands on, the same way.
+    const needs: readonly ImportKind[] = kind === "world" ? WORLD_RECORD_KINDS : kind === "story" ? STORY_NEEDS : [];
+    const brought = on ? needs.filter((other) => available.includes(other)) : [];
     const select = on ? [...new Set([...selection.select, kind, ...brought])] : selection.select.filter((entry) => entry !== kind);
     onChange({ ...selection, select: IMPORT_KINDS.filter((entry) => select.includes(entry)) });
   }

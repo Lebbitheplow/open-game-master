@@ -301,6 +301,22 @@ export function setTravelPace(campaignId: string, pace: CampaignClock["travelPac
   setClock(campaignId, pace ? { ...rest, travelPace: pace } : rest);
 }
 
+// A crossing to another realm under way, or (null) none (issue 1352,
+// src/lib/dm/realm-travel.ts).
+export function setJourney(campaignId: string, journey: CampaignClock["journey"] | null) {
+  const { journey: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, journey ? { ...rest, journey } : rest);
+}
+
+// The one move into another realm a finished crossing or a travel spell
+// allows, or (null) none.
+export function setArrival(campaignId: string, arrival: CampaignClock["arrival"] | null) {
+  const { arrival: _was, ...rest } = getClock(campaignId);
+  void _was;
+  setClock(campaignId, arrival ? { ...rest, arrival } : rest);
+}
+
 // A stretch of travel that just ended and who travelled it, kept for the
 // day after it (src/lib/srd/travel.ts forcedMarchSpan). `carried`: ridden
 // aboard a vehicle, no hour of it marched.

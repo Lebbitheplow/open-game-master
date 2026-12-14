@@ -140,6 +140,12 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
   party_atlas_updated: TABLE,
+  // Contentless pings (issue 1352): a realm's region map changed
+  // ({ realmId }), or the list of realms and crossings did. Each seat
+  // refetches through its own route, which shows a player only the realms
+  // the table has discovered.
+  region_updated: TABLE,
+  realms_updated: TABLE,
   factions_updated: TABLE,
   // The table's WorldForge changed (src/lib/worldforge/model.ts). The ping
   // carries nothing, but the document is the DM's, so only DM seats refetch.

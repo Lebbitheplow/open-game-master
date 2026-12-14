@@ -13,9 +13,14 @@ import { publishSceneState } from "@/lib/dm/scene-state";
 import { followWeatherAmbience } from "@/lib/dm/ambience-tools";
 import { climateForGenre, describeWeather, rollWeather, type Climate } from "@/lib/srd/weather";
 import { dayPartOf, type SceneState, type Weather } from "@/lib/scene/state";
+import { climateOfRealm, realmScope } from "@/lib/realms/realm-here";
 
-export function campaignClimate(campaign: Pick<Campaign, "gameSettings">): Climate {
-  return climateForGenre(campaign.gameSettings?.genre);
+// The climate over the party: on a table of several realms, the climate of
+// the one they stand in (its own, its world pack's, else the genre's; issue
+// 1352), so an Elemental Plane is not temperate because home is.
+export function campaignClimate(campaign: Pick<Campaign, "gameSettings"> & { id?: string }): Climate {
+  const scope = campaign.id ? realmScope(campaign.id) : null;
+  return scope === null ? climateForGenre(campaign.gameSettings?.genre) : climateOfRealm({ id: campaign.id!, gameSettings: campaign.gameSettings }, scope);
 }
 
 // The scene state as the clock stands now. Pure over the clock and the
@@ -61,7 +66,10 @@ export function skyIsDue(before: CampaignClock, after: CampaignClock, minutes: n
 
 export function refreshSky(
   campaignId: string,
-  input: { before?: CampaignClock; minutes?: number; force?: Weather | null } = {},
+  // `fresh`: roll a sky that owes nothing to the last one, as on arriving in
+  // a realm under another climate (the sky over the sea is not the sky over
+  // the plane of fire the party just stepped into).
+  input: { before?: CampaignClock; minutes?: number; force?: Weather | null; fresh?: boolean } = {},
 ): SceneState | null {
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
@@ -73,9 +81,9 @@ export function refreshSky(
   const previous = clock.weather;
   if (input.force !== undefined) {
     weather = input.force;
-  } else if (skyIsDue(input.before ?? clock, clock, input.minutes ?? 0)) {
+  } else if (input.fresh || skyIsDue(input.before ?? clock, clock, input.minutes ?? 0)) {
     const season = seasonOf(clock.calendar, breakDown(clock.calendar, clock.instant).month);
-    weather = rollWeather(climate, season, clock.weather);
+    weather = rollWeather(climate, season, input.fresh ? null : clock.weather);
   }
   if (weather !== clock.weather) {
     setClock(campaignId, { ...clock, weather });

@@ -1,4 +1,4 @@
-import { regionMapOf } from "@/lib/worldforge/atlas-frame";
+import { regionMaps, regionRealmOf } from "@/lib/worldforge/atlas-frame";
 import type { AtlasMap, Pin, Region, WorldDoc } from "@/lib/worldforge/model";
 
 // Deleting from the Atlas, and taking a delete back (audit finding WF-20).
@@ -34,6 +34,9 @@ export type DeleteImpact = {
   // Bound pins that go: their places stay where they are on the Region.
   bound: number;
   overRegion: boolean;
+  // The realm whose Region the map stands over (issue 1352): "" for the
+  // home realm, null for a map over none.
+  regionRealm: string | null;
 };
 
 const pinName = (pin: Pin, names: Map<string, string>) => pin.name || names.get(pin.ref) || "an unnamed pin";
@@ -46,10 +49,10 @@ function pinsOf(doc: Pick<WorldDoc, "pins">, target: AtlasTarget): Pin[] {
 }
 
 export function deleteImpact(doc: Pick<WorldDoc, "maps" | "pins">, target: AtlasTarget, names: Map<string, string> = new Map()): DeleteImpact | null {
-  const over = regionMapOf(doc);
+  const over = new Set(regionMaps(doc).map((atlas) => atlas.id));
   if (target.kind === "region") {
     const region = doc.maps.find((atlas) => atlas.id === target.mapId)?.regions.find((entry) => entry.id === target.regionId);
-    return region ? { kind: "region", name: region.name, pins: 0, openers: [], nested: [], bound: 0, overRegion: false } : null;
+    return region ? { kind: "region", name: region.name, pins: 0, openers: [], nested: [], bound: 0, overRegion: false, regionRealm: null } : null;
   }
   const atlas = target.kind === "map" ? doc.maps.find((entry) => entry.id === target.mapId) : null;
   const pin = target.kind === "pin" ? doc.pins.find((entry) => entry.id === target.pinId) : null;
@@ -64,8 +67,9 @@ export function deleteImpact(doc: Pick<WorldDoc, "maps" | "pins">, target: Atlas
     pins: atlas ? gone.length : 0,
     openers,
     nested,
-    bound: gone.filter((entry) => entry.regionLink && over && entry.mapId === over.id).length,
+    bound: gone.filter((entry) => entry.regionLink && over.has(entry.mapId)).length,
     overRegion: Boolean(atlas && atlas.role === "region"),
+    regionRealm: atlas && atlas.role === "region" ? regionRealmOf(atlas) : null,
   };
 }
 
@@ -99,25 +103,27 @@ export function removeFromDoc<D extends Pick<WorldDoc, "maps" | "pins">>(doc: D,
 // The rows put back, as far as the world still has room for them: a row
 // whose id is in use again stays out, a pin whose map is gone stays out,
 // and a pin that opens another map since keeps it. Only one map stands
-// over the Region: a restored map takes the role back only while no other
-// map holds it.
+// over each realm's Region: a restored map takes the role back only while
+// no other map holds it for the same realm.
 export function restoreIntoDoc<D extends Pick<WorldDoc, "maps" | "pins">>(doc: D, removed: Removed): { doc: D; restored: number; skipped: string[] } {
   const skipped: string[] = [];
   let restored = 0;
   const mapIds = new Set(doc.maps.map((atlas) => atlas.id));
-  let roleTaken = Boolean(regionMapOf(doc));
+  const taken = new Set(regionMaps(doc).map(regionRealmOf));
   const maps = [...doc.maps];
   for (const atlas of removed.maps) {
     if (mapIds.has(atlas.id)) {
       skipped.push(`The map ${atlas.name} is back already.`);
       continue;
     }
-    const keepsRole = atlas.role === "region" && !roleTaken;
+    const realm = regionRealmOf(atlas);
+    const keepsRole = atlas.role === "region" && !taken.has(realm);
     if (atlas.role === "region" && !keepsRole) skipped.push(`${atlas.name} is back, but another map now stands over the Region, so it does not.`);
-    const { role: _role, ...rest } = atlas;
+    const { role: _role, regionRealm: _realm, ...rest } = atlas;
     void _role;
-    maps.push(keepsRole ? { ...rest, role: "region" } : rest);
-    if (keepsRole) roleTaken = true;
+    void _realm;
+    maps.push(keepsRole ? { ...rest, role: "region", ...(realm ? { regionRealm: realm } : {}) } : rest);
+    if (keepsRole) taken.add(realm);
     mapIds.add(atlas.id);
     restored += 1;
   }

@@ -28,14 +28,20 @@ import { isUploadedImagePath } from "@/lib/uploads";
 import { translate } from "@/lib/messages-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { drawnAnchors, placeTree } from "@/lib/overworld/places";
+import { HOME_REALM } from "@/lib/realms/realm-logic";
+import { crossingsFrom, getRealm, listRealms, partyRealm } from "@/lib/db/realms";
 
 // English-bound: the paint's refusals travel through the API's error field,
 // which is protocol text; the UI that shows them lends its own t where it
 // can (OverworldPanel's fallback), as it does for every route refusal.
 const enT = (key: string, vars?: Record<string, string | number>) => translate("en", key, vars);
 
-// Overworld region map storage: one seeded terrain grid per campaign, with
-// known locations anchored at tile coordinates and lead-placed pins.
+// Overworld region map storage: one seeded terrain grid per realm (issue
+// 1352; a campaign of one realm has exactly one), with known locations
+// anchored at tile coordinates and lead-placed pins. The home realm's map is
+// the overworld_maps row every campaign has had; any other realm's lives in
+// its realms row (src/lib/db/core.ts), and every read and write below goes
+// through mapTable to the right one.
 // Anchors reconcile lazily at read time: any place of its own without one
 // gets placed near its first connected anchor, so the map grows as the party
 // travels without hooks in the location write path. A place that is part of
@@ -46,6 +52,8 @@ export type OverworldPin = { id: string; x: number; y: number; label: string };
 
 export type OverworldMap = {
   campaignId: string;
+  // The realm this map is of: HOME_REALM ("") for the campaign's own.
+  realmId: string;
   seed: number;
   width: number;
   height: number;
@@ -73,6 +81,8 @@ export type OverworldMap = {
 
 type OverworldRow = {
   campaign_id: string;
+  // Present on a realms row, which is keyed by it; overworld_maps has none.
+  id?: string;
   seed: number;
   width: number;
   height: number;
@@ -89,9 +99,10 @@ type OverworldRow = {
   updated_at: string;
 };
 
-function mapRow(row: OverworldRow): OverworldMap {
+function mapRow(row: OverworldRow, realmId: string): OverworldMap {
   return {
     campaignId: row.campaign_id,
+    realmId,
     seed: row.seed,
     width: row.width,
     height: row.height,
@@ -111,17 +122,34 @@ function mapRow(row: OverworldRow): OverworldMap {
   };
 }
 
-function readRow(campaignId: string): OverworldMap | null {
-  const row = getDatabase()
-    .prepare(`SELECT * FROM overworld_maps WHERE campaign_id = ?`)
-    .get(campaignId) as OverworldRow | undefined;
-  return row ? mapRow(row) : null;
+// Where a realm's map is kept, and the WHERE that finds it. A realm id that
+// is not one of the campaign's falls to the home map: every caller checks
+// the realm first, and a map write must never land nowhere.
+function mapTable(campaignId: string, realmId: string): { table: string; where: string; keys: string[]; realmId: string } {
+  if (realmId !== HOME_REALM && getRealm(campaignId, realmId)) {
+    return { table: "realms", where: "campaign_id = ? AND id = ?", keys: [campaignId, realmId], realmId };
+  }
+  return { table: "overworld_maps", where: "campaign_id = ?", keys: [campaignId], realmId: HOME_REALM };
 }
 
-function saveAnchors(campaignId: string, anchors: Record<string, XY>) {
+function updateMap(campaignId: string, realmId: string, set: string, values: unknown[]) {
+  const at = mapTable(campaignId, realmId);
   getDatabase()
-    .prepare(`UPDATE overworld_maps SET anchors_json = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(JSON.stringify(anchors), nowIso(), campaignId);
+    .prepare(`UPDATE ${at.table} SET ${set}, updated_at = ? WHERE ${at.where}`)
+    .run(...values, nowIso(), ...at.keys);
+}
+
+// A realm's row with no terrain is a realm whose map is not drawn yet.
+function readRow(campaignId: string, realmId: string = HOME_REALM): OverworldMap | null {
+  const at = mapTable(campaignId, realmId);
+  const row = getDatabase()
+    .prepare(`SELECT * FROM ${at.table} WHERE ${at.where}`)
+    .get(...at.keys) as OverworldRow | undefined;
+  return row && row.terrain ? mapRow(row, at.realmId) : null;
+}
+
+function saveAnchors(campaignId: string, realmId: string, anchors: Record<string, XY>) {
+  updateMap(campaignId, realmId, "anchors_json = ?", [JSON.stringify(anchors)]);
 }
 
 const DEFAULT_SIZE: OverworldSize = { width: OVERWORLD_WIDTH, height: OVERWORLD_HEIGHT };
@@ -132,30 +160,36 @@ const DEFAULT_SIZE: OverworldSize = { width: OVERWORLD_WIDTH, height: OVERWORLD_
 // only place the DM's own writing survives a reroll.
 function createMap(
   campaignId: string,
+  realmId: string,
   seed: number,
   params: OverworldParams = DEFAULT_OVERWORLD_PARAMS,
   size: OverworldSize = DEFAULT_SIZE,
   terrain?: string,
 ): OverworldMap {
   const now = nowIso();
-  getDatabase()
-    .prepare(
-      `INSERT OR REPLACE INTO overworld_maps
-         (campaign_id, seed, width, height, terrain, anchors_json, pins_json,
-          params_json, party_xy_json, notes, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, '{}', '[]', ?, '', '', ?, ?)`,
-    )
-    .run(
+  const ground = terrain ?? generateOverworldTerrain(seed, size.width, size.height, params);
+  const at = mapTable(campaignId, realmId);
+  if (at.table === "overworld_maps") {
+    getDatabase()
+      .prepare(
+        `INSERT OR REPLACE INTO overworld_maps
+           (campaign_id, seed, width, height, terrain, anchors_json, pins_json,
+            params_json, party_xy_json, notes, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, '{}', '[]', ?, '', '', ?, ?)`,
+      )
+      .run(campaignId, seed, size.width, size.height, ground, JSON.stringify(params), now, now);
+  } else {
+    // The realm's own row keeps its name and the rest; only the map columns
+    // start again, as INSERT OR REPLACE starts the home map's.
+    updateMap(
       campaignId,
-      seed,
-      size.width,
-      size.height,
-      terrain ?? generateOverworldTerrain(seed, size.width, size.height, params),
-      JSON.stringify(params),
-      now,
-      now,
+      at.realmId,
+      `seed = ?, width = ?, height = ?, terrain = ?, anchors_json = '{}', pins_json = '[]',
+       params_json = ?, party_xy_json = '', notes = '', paths_json = '[]', labels_json = '[]', backdrop_path = ''`,
+      [seed, size.width, size.height, ground, JSON.stringify(params)],
     );
-  return readRow(campaignId)!;
+  }
+  return readRow(campaignId, at.realmId)!;
 }
 
 // After the ground has been replaced: everything the DM wrote on the old
@@ -165,6 +199,7 @@ function createMap(
 // notes and the backdrop are kept as they were.
 function carryAuthoring(
   campaignId: string,
+  realmId: string,
   previous: OverworldMap | null,
   fresh: OverworldMap,
   paths: OverworldPath[],
@@ -184,28 +219,19 @@ function carryAuthoring(
       carried[locationId] = anchor;
     }
   }
-  saveAnchors(campaignId, carried);
+  saveAnchors(campaignId, realmId, carried);
   const pins = previous.pins.filter(
     (pin) => pin.x >= 0 && pin.y >= 0 && pin.x < fresh.width && pin.y < fresh.height,
   );
   const party = previous.partyXy && onLand(previous.partyXy) ? previous.partyXy : null;
-  getDatabase()
-    .prepare(
-      `UPDATE overworld_maps
-         SET pins_json = ?, party_xy_json = ?, notes = ?, paths_json = ?, labels_json = ?,
-             backdrop_path = ?, updated_at = ?
-       WHERE campaign_id = ?`,
-    )
-    .run(
-      JSON.stringify(pins),
-      party ? JSON.stringify(party) : "",
-      previous.notes,
-      JSON.stringify(normalizePaths(paths, fresh.width, fresh.height)),
-      JSON.stringify(normalizeLabels(previous.labels, fresh.width, fresh.height)),
-      previous.backdropPath,
-      nowIso(),
-      campaignId,
-    );
+  updateMap(campaignId, realmId, "pins_json = ?, party_xy_json = ?, notes = ?, paths_json = ?, labels_json = ?, backdrop_path = ?", [
+    JSON.stringify(pins),
+    party ? JSON.stringify(party) : "",
+    previous.notes,
+    JSON.stringify(normalizePaths(paths, fresh.width, fresh.height)),
+    JSON.stringify(normalizeLabels(previous.labels, fresh.width, fresh.height)),
+    previous.backdropPath,
+  ]);
 }
 
 // Places anchors for any place of its own that lacks one, oldest first so a
@@ -213,7 +239,10 @@ function carryAuthoring(
 // part counts as one to its place. A place made as the parent of parts that
 // already stood on the map takes the spot of the first of them, so the
 // story's geography survives the fold.
-function reconcileAnchors(map: OverworldMap, locations: CampaignLocation[]): OverworldMap {
+// Only the map's own realm's places: a place across the sea is not a dot on
+// this map, and a road to it is no reason to put it here (issue 1352).
+function reconcileAnchors(map: OverworldMap, everywhere: CampaignLocation[]): OverworldMap {
+  const locations = everywhere.filter((location) => (location.realmId ?? HOME_REALM) === map.realmId);
   const anchorsByLocationId = { ...map.anchors };
   const idByName = new Map(locations.map((location) => [textKey(location.name), location.id]));
   const tree = placeTree(locations);
@@ -259,7 +288,7 @@ function reconcileAnchors(map: OverworldMap, locations: CampaignLocation[]): Ove
     }
   }
   if (changed) {
-    saveAnchors(map.campaignId, anchorsByLocationId);
+    saveAnchors(map.campaignId, map.realmId, anchorsByLocationId);
     return { ...map, anchors: anchorsByLocationId };
   }
   return map;
@@ -267,9 +296,9 @@ function reconcileAnchors(map: OverworldMap, locations: CampaignLocation[]): Ove
 
 // The campaign's overworld, created on first read and reconciled with the
 // known locations on every read.
-export function getOverworld(campaignId: string): OverworldMap {
+export function getOverworld(campaignId: string, realmId: string = HOME_REALM): OverworldMap {
   const map =
-    readRow(campaignId) ?? createMap(campaignId, (Math.random() * 0xffffffff) >>> 0);
+    readRow(campaignId, realmId) ?? createMap(campaignId, realmId, (Math.random() * 0xffffffff) >>> 0);
   return reconcileAnchors(map, listLocations(campaignId));
 }
 
@@ -280,21 +309,23 @@ export function getOverworld(campaignId: string): OverworldMap {
 // with the same map.
 export function regenerateOverworld(
   campaignId: string,
-  options: { seed?: number; params?: OverworldParams; width?: number; height?: number } = {},
+  options: { seed?: number; params?: OverworldParams; width?: number; height?: number; realmId?: string } = {},
 ): OverworldMap {
-  const previous = readRow(campaignId);
+  const realmId = options.realmId ?? HOME_REALM;
+  const previous = readRow(campaignId, realmId);
   const size = normalizeSize(
     { width: options.width, height: options.height },
     previous ? { width: previous.width, height: previous.height } : DEFAULT_SIZE,
   );
   const fresh = createMap(
     campaignId,
+    realmId,
     options.seed ?? (Math.random() * 0xffffffff) >>> 0,
     options.params ?? previous?.params ?? DEFAULT_OVERWORLD_PARAMS,
     size,
   );
-  carryAuthoring(campaignId, previous, fresh, previous?.paths ?? []);
-  return getOverworld(campaignId);
+  carryAuthoring(campaignId, fresh.realmId, previous, fresh, previous?.paths ?? []);
+  return getOverworld(campaignId, fresh.realmId);
 }
 
 // Ground drawn elsewhere (src/lib/overworld/azgaar.ts) takes the place of
@@ -304,21 +335,23 @@ export function regenerateOverworld(
 export function replaceOverworldTerrain(
   campaignId: string,
   input: { terrain: string; width: number; height: number; paths: OverworldPath[] },
+  realmId: string = HOME_REALM,
 ): OverworldMap | { error: string } {
   const size = normalizeSize(input, DEFAULT_SIZE);
   if (input.terrain.length !== size.width * size.height) {
     return { error: "That terrain does not fit the size it claims." };
   }
-  const previous = readRow(campaignId);
+  const previous = readRow(campaignId, realmId);
   const fresh = createMap(
     campaignId,
+    realmId,
     (Math.random() * 0xffffffff) >>> 0,
     previous?.params ?? DEFAULT_OVERWORLD_PARAMS,
     size,
     input.terrain,
   );
-  carryAuthoring(campaignId, previous ?? { ...fresh, paths: [] }, fresh, input.paths);
-  return getOverworld(campaignId);
+  carryAuthoring(campaignId, fresh.realmId, previous ?? { ...fresh, paths: [] }, fresh, input.paths);
+  return getOverworld(campaignId, fresh.realmId);
 }
 
 // One brush pass over the region map. The validation that matters is in
@@ -332,9 +365,10 @@ export function replaceOverworldTerrain(
 export function paintOverworldTerrain(
   campaignId: string,
   strokes: OverworldStroke[],
+  realmId: string = HOME_REALM,
 ): { map: OverworldMap; stranded: AnchorRef[]; changed: number } | { error: string } {
-  const map = getOverworld(campaignId);
-  const locations = listLocations(campaignId);
+  const map = getOverworld(campaignId, realmId);
+  const locations = listLocations(campaignId).filter((location) => location.realmId === map.realmId);
   const locationNames = new Map(locations.map((location) => [location.id, location.name]));
   const tree = placeTree(locations);
   const painted = paintOverworld(enT, {
@@ -354,9 +388,7 @@ export function paintOverworldTerrain(
   if ("error" in painted) {
     return { error: painted.error };
   }
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET terrain = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(painted.terrain, nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "terrain = ?", [painted.terrain]);
   return {
     map: { ...map, terrain: painted.terrain },
     stranded: painted.stranded,
@@ -367,8 +399,10 @@ export function paintOverworldTerrain(
 // The DM drags a location's marker. Clamped to the grid; unlike the
 // automatic placement this accepts water and mountains, because a DM who
 // puts a lighthouse on a reef means it.
-export function setOverworldAnchor(campaignId: string, locationId: string, at: XY): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldAnchor(campaignId: string, locationId: string, at: XY, realmId?: string): OverworldMap {
+  // The place's own realm's map unless one is named: an anchor is only ever
+  // on the map of the realm the place lies in.
+  const map = getOverworld(campaignId, realmId ?? listLocations(campaignId).find((location) => location.id === locationId)?.realmId ?? HOME_REALM);
   if (!map.anchors[locationId]) {
     return map;
   }
@@ -379,76 +413,64 @@ export function setOverworldAnchor(campaignId: string, locationId: string, at: X
       y: Math.min(map.height - 1, Math.max(0, Math.round(at.y))),
     },
   };
-  saveAnchors(campaignId, anchors);
+  saveAnchors(campaignId, map.realmId, anchors);
   return { ...map, anchors };
 }
 
 // Null clears the marker, which is the honest state for a party in transit.
-export function setOverworldParty(campaignId: string, at: XY | null): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldParty(campaignId: string, at: XY | null, realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const partyXy = at
     ? {
         x: Math.min(map.width - 1, Math.max(0, Math.round(at.x))),
         y: Math.min(map.height - 1, Math.max(0, Math.round(at.y))),
       }
     : null;
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET party_xy_json = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(partyXy ? JSON.stringify(partyXy) : "", nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "party_xy_json = ?", [partyXy ? JSON.stringify(partyXy) : ""]);
   return { ...map, partyXy };
 }
 
-export function setOverworldNotes(campaignId: string, notes: string): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldNotes(campaignId: string, notes: string, realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const trimmed = notes.slice(0, 4_000);
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET notes = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(trimmed, nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "notes = ?", [trimmed]);
   return { ...map, notes: trimmed };
 }
 
-export function setOverworldPins(campaignId: string, pins: OverworldPin[]): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldPins(campaignId: string, pins: OverworldPin[], realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const cleaned = pins.slice(0, 40).map((pin) => ({
     id: pin.id || crypto.randomUUID(),
     x: Math.min(map.width - 1, Math.max(0, Math.round(pin.x))),
     y: Math.min(map.height - 1, Math.max(0, Math.round(pin.y))),
     label: String(pin.label ?? "").slice(0, 60),
   }));
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET pins_json = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(JSON.stringify(cleaned), nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "pins_json = ?", [JSON.stringify(cleaned)]);
   return { ...map, pins: cleaned };
 }
 
 // The lines and words over the map, each written whole: the client sends
 // the list it now wants, the way pins are sent.
-export function setOverworldPaths(campaignId: string, raw: unknown): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldPaths(campaignId: string, raw: unknown, realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const paths = normalizePaths(raw, map.width, map.height);
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET paths_json = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(JSON.stringify(paths), nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "paths_json = ?", [JSON.stringify(paths)]);
   return { ...map, paths };
 }
 
-export function setOverworldLabels(campaignId: string, raw: unknown): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldLabels(campaignId: string, raw: unknown, realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const labels = normalizeLabels(raw, map.width, map.height);
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET labels_json = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(JSON.stringify(labels), nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "labels_json = ?", [JSON.stringify(labels)]);
   return { ...map, labels };
 }
 
 // Only a path /api/upload produced, or nothing. The same rule lore images
 // and battle map backdrops live under.
-export function setOverworldBackdrop(campaignId: string, path: string): OverworldMap {
-  const map = getOverworld(campaignId);
+export function setOverworldBackdrop(campaignId: string, path: string, realmId: string = HOME_REALM): OverworldMap {
+  const map = getOverworld(campaignId, realmId);
   const backdropPath = isUploadedImagePath(path) ? path : "";
-  getDatabase()
-    .prepare(`UPDATE overworld_maps SET backdrop_path = ?, updated_at = ? WHERE campaign_id = ?`)
-    .run(backdropPath, nowIso(), campaignId);
+  updateMap(campaignId, map.realmId, "backdrop_path = ?", [backdropPath]);
   return { ...map, backdropPath };
 }
 
@@ -456,9 +478,36 @@ export function setOverworldBackdrop(campaignId: string, path: string): Overworl
 // location state (visited/current names), lead pins, the party marker, the
 // lines and words over the map, and the DM's own notes only for whoever
 // holds the story's secrets (src/lib/dm/viewer.ts).
-export function overworldView(campaignId: string, secrets: boolean) {
-  const map = getOverworld(campaignId);
-  const locations = listLocations(campaignId).map((location) => ({
+export function overworldView(campaignId: string, secrets: boolean, realmId?: string) {
+  // The realm asked for, else the one the party stands in: an older screen
+  // that names no realm keeps showing where the table is.
+  const here = partyRealm(campaignId);
+  const map = getOverworld(campaignId, realmId ?? here);
+  const realms = listRealms(campaignId);
+  // A player hears of a realm only once it is discovered; the GM sees all.
+  const shown = realms.filter((realm) => secrets || realm.discovered);
+  const shownIds = new Set(shown.map((realm) => realm.id));
+  const realmName = (id: string) => realms.find((realm) => realm.id === id)?.name ?? "";
+  // The ways off this map, each drawn at its place's edge rather than as a
+  // road across the sea. A player sees a way only when they know it or know
+  // where it goes.
+  const exits = crossingsFrom(campaignId, map.realmId)
+    .map((crossing) => {
+      const outbound = crossing.fromRealm === map.realmId;
+      const to = outbound ? crossing.toRealm : crossing.fromRealm;
+      return {
+        id: crossing.id,
+        kind: crossing.kind,
+        place: outbound ? crossing.fromPlace : crossing.toPlace,
+        toRealm: to,
+        toRealmName: realmName(to),
+        toPlace: outbound ? crossing.toPlace : crossing.fromPlace,
+        miles: crossing.miles,
+        known: crossing.known,
+      };
+    })
+    .filter((exit) => secrets || exit.known || shownIds.has(exit.toRealm));
+  const locations = listLocations(campaignId).filter((location) => location.realmId === map.realmId).map((location) => ({
     id: location.id,
     name: location.name,
     visited: location.visited,
@@ -482,5 +531,22 @@ export function overworldView(campaignId: string, secrets: boolean) {
       ...(secrets ? { notes: map.notes } : {}),
     },
     locations,
+    // The realm this map is of and where the party stands, so a screen can
+    // say "the party is elsewhere"; the realms a viewer may switch to; and
+    // the ways off this map. Older screens read none of these.
+    realm: {
+      id: map.realmId,
+      name: realmName(map.realmId),
+      kind: realms.find((realm) => realm.id === map.realmId)?.kind ?? "realm",
+    },
+    partyRealm: shownIds.has(here) ? here : null,
+    realms: shown.map((realm) => ({
+      id: realm.id,
+      name: realm.name,
+      kind: realm.kind,
+      parentId: realm.parentId,
+      ...(secrets ? { discovered: realm.discovered } : {}),
+    })),
+    exits,
   };
 }

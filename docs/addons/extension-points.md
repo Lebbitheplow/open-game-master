@@ -93,6 +93,7 @@ the file. What a rulebook importer typically fills:
 | `lore` | `{ category, title, body, visibility: "party" \| "dm" }`: setting text, the book's chapters as reference |
 | `npcs`, `locations`, `encounters`, `tables`, `maps` | When the book has them. An adventure's battle maps go in `maps`, with the picture as `backdrop` and the walls, doors and water as `terrain` (the [map generator](#map-generators) table explains the alphabet) |
 | `manifest` | `name`, `blurb`, `inspiredBy`, `rightsHolder`. Missing ones are filled from the file name, but set them: `inspiredBy` is the book's title and `rightsHolder` its publisher, which the preview shows in its notice |
+| `overworld`, `realms`, `crossings` | A setting of several lands: the home region map as `overworld`, every other continent, island or plane as a `realms` entry with its own `map`, and the ways between them as `crossings`. A place or lore entry names its land with `realm`, a faction with `realms`. There is no extension point of its own for lands: an importer gets them through the bundle ([docs/workshop-portability.md](../workshop-portability.md#lands-realms-crossings-and-one-workshop-per-land-issue-1352)) |
 
 The server fills in `kind` and `version`, then reads the bundle with the same
 reader a bundle file goes through (every field, length and array size), and

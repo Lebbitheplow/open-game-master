@@ -1,5 +1,7 @@
 import { skinForGenre, tileJitter, type OverworldTile, type XY } from "@/lib/overworld/logic";
 import type { OverworldLabel, OverworldPath, PathKind } from "@/lib/overworld/features";
+import type { CrossingKind, RealmKind } from "@/lib/realms/realm-logic";
+import type { RealmEntry, RealmExit } from "@/lib/realms/realm-screen-logic";
 import {
   drawNames,
   drawPlaceMarks,
@@ -47,7 +49,19 @@ export type OverworldData = {
     notes?: string;
   };
   locations: OverworldLocation[];
+  // Which realm this map is of, where the party is, the realms this seat may
+  // switch to and the ways off this map (issue 1352). Absent from a server
+  // from before realms.
+  realm?: { id: string; name: string; kind: RealmKind };
+  partyRealm?: string | null;
+  realms?: RealmEntry[];
+  exits?: RealmExit[];
 };
+
+// A way to another realm as the map draws it: where its marker stands and
+// the place it leaves from, in tiles (src/lib/realms/realm-screen-logic.ts
+// exitMarks), and the words beside it.
+export type DrawnExit = { id: string; kind: CrossingKind; label: string; x: number; y: number; from: XY | null };
 
 export type DrawOptions = {
   genre: string;
@@ -70,7 +84,58 @@ export type DrawOptions = {
   // Every name printed, as near its dot as room allows: the exported picture,
   // where nobody can point at a dot to read one that waited.
   allNames?: boolean;
+  // The ways to other realms, and the one last chosen.
+  exits?: DrawnExit[];
+  chosenExitId?: string | null;
 };
+
+const EXIT_COLOURS: Record<CrossingKind, string> = {
+  sea: "rgba(120, 190, 250, 0.95)",
+  road: "rgba(214, 178, 110, 0.95)",
+  portal: "rgba(200, 150, 250, 0.95)",
+  circle: "rgba(110, 220, 200, 0.95)",
+};
+
+// Each way to another realm: a short tether from its place to a marker by
+// the place, leaning toward the map's edge. Never a road across the map: the
+// land it leads to is on another map.
+function drawExitMarks(context: CanvasRenderingContext2D, exits: DrawnExit[], px: number, chosen: string | null) {
+  const tile = OVERWORLD_TILE;
+  for (const exit of exits) {
+    const at = { x: exit.x * tile, y: exit.y * tile };
+    const colour = EXIT_COLOURS[exit.kind];
+    if (exit.from) {
+      context.strokeStyle = colour;
+      context.lineWidth = 1.5 * px;
+      context.setLineDash([3 * px, 3 * px]);
+      context.beginPath();
+      context.moveTo(exit.from.x * tile, exit.from.y * tile);
+      context.lineTo(at.x, at.y);
+      context.stroke();
+      context.setLineDash([]);
+    }
+    if (exit.id === chosen) {
+      context.strokeStyle = "rgba(250, 240, 220, 0.9)";
+      context.lineWidth = 2 * px;
+      context.beginPath();
+      context.arc(at.x, at.y, 10 * px, 0, Math.PI * 2);
+      context.stroke();
+    }
+    // A diamond for a crossing, so it never reads as a place's round dot.
+    const r = 6 * px;
+    context.fillStyle = colour;
+    context.beginPath();
+    context.moveTo(at.x, at.y - r);
+    context.lineTo(at.x + r, at.y);
+    context.lineTo(at.x, at.y + r);
+    context.lineTo(at.x - r, at.y);
+    context.closePath();
+    context.fill();
+    context.strokeStyle = "rgba(15, 20, 30, 0.9)";
+    context.lineWidth = 1.2 * px;
+    context.stroke();
+  }
+}
 
 const PATH_STYLES: Record<PathKind, { stroke: string; width: number; dash: number[] }> = {
   road: { stroke: "rgba(214, 178, 110, 0.95)", width: 1.8, dash: [] },
@@ -194,6 +259,7 @@ export function drawOverworld(
   // the DM wrote on the map.
   const { places, lit, px } = drawPlaceMarks(context, data, options);
   const centre = (at: XY): XY => ({ x: at.x * tile + tile / 2, y: at.y * tile + tile / 2 });
+  drawExitMarks(context, options.exits ?? [], px, options.chosenExitId ?? null);
 
   drawLabels(context, data.map.labels ?? [], tile);
 

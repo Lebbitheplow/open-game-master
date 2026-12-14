@@ -24,6 +24,8 @@ test("snapshot table set covers the in-place world state", () => {
     "encounters",
     "battle_maps",
     "overworld_maps",
+    "realms",
+    "crossings",
   ]) {
     assert.ok(SNAPSHOT_TABLES.includes(table), `${table} missing from snapshot set`);
   }
