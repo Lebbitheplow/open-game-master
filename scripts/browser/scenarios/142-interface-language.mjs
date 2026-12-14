@@ -60,8 +60,10 @@ export default {
     await eventually(async () => /Idioma/.test(await page.locator(root || "body").first().innerText()), { timeoutMs: 20_000, label: "the section heading reads Idioma" });
     check(!/Langue/.test(await page.locator(root || "body").first().innerText()), "no French left on a Spanish page");
     // Each language choice sits on one even grid, at a phone's width too.
+    // Layout sizes, not the drawn box: the button just tapped can still be
+    // pressed in (motion-press scales it to 0.97) on a busy machine.
     await spanish.scrollIntoViewIfNeeded();
-    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文|Türkçe/ }).evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()).map((box) => ({ width: Math.round(box.width), height: Math.round(box.height) })));
+    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文|Türkçe/ }).evaluateAll((buttons) => buttons.map((button) => ({ width: button.offsetWidth, height: button.offsetHeight })));
     check(boxes.length === 7 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `seven language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
     await t.shot("spanish-live");
     if (!t.app) {
