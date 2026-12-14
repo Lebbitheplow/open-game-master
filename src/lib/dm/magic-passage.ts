@@ -1,7 +1,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import { getClock, setClock } from "@/lib/db/clock";
 import { getCurrentLocation, listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { getSheetById } from "@/lib/db/sheets";
@@ -42,10 +42,9 @@ export function planeRealmNames(campaignId: string): string[] {
 // The place on record a text names, the longest name first ("the Old Mill
 // Road" before "the Old Mill").
 export function placeNamedIn(campaignId: string, text: string): CampaignLocation | null {
-  const said = ` ${textKey(text)} `;
   return (
     listLocations(campaignId)
-      .filter((place) => textKey(place.name) !== "" && said.includes(` ${textKey(place.name)} `))
+      .filter((place) => containsPhrase(text, place.name))
       .sort((a, b) => b.name.length - a.name.length)[0] ?? null
   );
 }

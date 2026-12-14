@@ -5,6 +5,7 @@
 // presets, and when the party has just arrived somewhere new. Pure: no
 // database, no network, no translation (the screens put the words on).
 
+import { textKey } from "@/lib/language/text-logic";
 import type { CrossingKind, RealmKind } from "@/lib/realms/realm-logic";
 
 // A realm as the screens read it: the overworld view and GET /realms send
@@ -150,7 +151,8 @@ export function exitMarks(
   places: ReadonlyArray<{ name: string; anchor: XY }>,
   size: { width: number; height: number },
 ): ExitMark[] {
-  const key = (name: string) => name.trim().toLowerCase();
+  // A place by its whole name, folded as every place name is.
+  const key = textKey;
   const anchors = new Map(places.map((place) => [key(place.name), place.anchor]));
   const clampX = (x: number) => Math.min(size.width - 0.5, Math.max(0.5, x));
   const clampY = (y: number) => Math.min(size.height - 0.5, Math.max(0.5, y));

@@ -189,6 +189,34 @@ await test("a portal the GM charted is a step: it asks what it asks, and takes n
   assert.equal(getClock(world.campaignId).instant, before, "a portal took time");
 });
 
+await test("a portal that asks for a key opens to a key and never to a word that holds one, and of two portals to one realm the party steps through the one it named", async () => {
+  const { world, heroes, asAi, here } = await table();
+  const glade = realms.createRealm(world.campaignId, { name: "The Feywild", kind: "plane" });
+  realms.createCrossing(world.campaignId, { kind: "portal", fromRealm: "", toRealm: glade.id, fromPlace: "Gullhaven", toPlace: "The Thorn Arch", requirement: "key" });
+  realms.createCrossing(world.campaignId, { kind: "portal", fromRealm: "", toRealm: glade.id, fromPlace: "Gullhaven", toPlace: "The Moon Pool" });
+  world.patch(heroes[0].id, { equipment: [...world.sheet(heroes[0].id).equipment, { name: "Monkey wrench", qty: 1 }] });
+  const locked = await asAi("travel", { to: "The Thorn Arch", by: "portal" });
+  assert.equal(locked.ok, false, "a monkey wrench opened a portal that asks for a key");
+  assert.match(locked.error, /asks for key/);
+  assert.equal(here().name, "Gullhaven");
+  // The Moon Pool asks nothing: the step lands there, not at the first
+  // portal charted to the same realm.
+  const pool = await asAi("travel", { to: "The Moon Pool", by: "portal" });
+  assert.equal(pool.ok, true, pool.error);
+  assert.equal(here().name, "The Moon Pool", "the party stepped through another portal than the one it named");
+  assert.equal(here().realmId, glade.id);
+});
+
+await test("a ship of the party's own is the SRD vessel its line stands for: no fare is charged aboard her", async () => {
+  const { world, heroes, asAi } = await table();
+  world.patch(heroes[0].id, { equipment: [...world.sheet(heroes[0].id).equipment, { name: "Barque", srdName: "Rowboat", qty: 1 }] });
+  const out = await asAi("travel", { to: "Port Vey", realm: "Isle of Vey", by: "sea", aboard: "rowboat", days: 1 });
+  assert.equal(out.ok, true, out.error);
+  for (const hero of heroes) {
+    assert.equal(world.sheet(hero.id).gold, 100, `${hero.name} paid passage aboard the party's own boat`);
+  }
+});
+
 await test("a leg of no hours is refused as a mistake rather than answered as time on the road", async () => {
   const { asAi } = await table();
   const nothing = await asAi("travel", { hours: 0 });

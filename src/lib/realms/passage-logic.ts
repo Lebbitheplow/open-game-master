@@ -8,7 +8,7 @@
 //
 // Pure: the rules and the words, no database and no dice of its own.
 
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 
 export const PASSAGE_SPELLS = [
   "teleport",
@@ -189,17 +189,12 @@ export const SRD_PLANES = [
   "Pandemonium",
 ] as const;
 
-const within = (text: string, words: string) => {
-  const key = textKey(words);
-  return key !== "" && ` ${textKey(text)} `.includes(` ${key} `);
-};
-
 // The plane a text names, the longest name first so "Elemental Plane of
 // Fire" is the Plane of Fire and not a word of it. `known` are the
 // campaign's own plane realms.
 export function planeNamed(text: string, known: readonly string[] = []): string | null {
   const names = [...known, ...SRD_PLANES].filter(Boolean).sort((a, b) => b.length - a.length);
-  return names.find((name) => within(text, name)) ?? null;
+  return names.find((name) => containsPhrase(text, name)) ?? null;
 }
 
 // SRD 5.1 Plane Shift's component: "a forked, metal rod worth at least 250
@@ -208,7 +203,7 @@ export function planeNamed(text: string, known: readonly string[] = []): string 
 // the spell) is attuned to nothing yet.
 export function rodPlanes(itemNames: readonly string[], known: readonly string[] = []): string[] {
   const planes = itemNames
-    .filter((name) => within(name, "rod"))
+    .filter((name) => containsPhrase(name, "rod"))
     .map((name) => planeNamed(name, known))
     .filter((plane): plane is string => plane !== null);
   return [...new Set(planes)];
@@ -233,7 +228,7 @@ export function sanctuaryLine(place: string): string {
 // Whether lines from a sheet (its features and its items) hold the sigil of
 // the circle at a place, or the sigil a circle crossing names.
 export function knowsSigil(lines: readonly string[], place: string, sigil = ""): boolean {
-  return lines.some((line) => within(line, "sigil") && ((place && within(line, place)) || (sigil !== "" && within(line, sigil))));
+  return lines.some((line) => containsPhrase(line, "sigil") && ((place && containsPhrase(line, place)) || (sigil !== "" && containsPhrase(line, sigil))));
 }
 
 // The sanctuary a caster set, the last one written.
@@ -245,7 +240,7 @@ export function sanctuaryOf(featureNames: readonly string[]): string | null {
 // "An object taken from the desired destination": an item whose name says
 // it came from the place ("Bed linen from the Royal Suite").
 export function carriesObjectFrom(itemNames: readonly string[], place: string): boolean {
-  return itemNames.some((name) => within(name, "from") && within(name, place) && !within(name, "sigil"));
+  return itemNames.some((name) => containsPhrase(name, "from") && containsPhrase(name, place) && !containsPhrase(name, "sigil"));
 }
 
 // A casting of Word of Recall that sets the sanctuary rather than going to

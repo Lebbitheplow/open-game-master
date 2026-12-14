@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
+import { compareNames } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { NumberStepper } from "@/components/ui/NumberStepper";
@@ -190,7 +191,7 @@ function CrossingForm({
   );
   const placeOptions = (names: string[]) => [
     { value: "", label: t("No place named yet") },
-    ...[...new Set(names)].sort((a, b) => a.localeCompare(b)).map((name) => ({ value: name, label: name })),
+    ...[...new Set(names)].sort(compareNames).map((name) => ({ value: name, label: name })),
   ];
 
   async function save() {

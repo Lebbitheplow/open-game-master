@@ -1,4 +1,5 @@
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { rowName } from "@/lib/srd/item-row";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
@@ -74,20 +75,29 @@ type Refusal = ToolError;
 
 const NOTHING_MOVED = "Nothing moved: the clock and the march are as they were.";
 
-// The vessel one of the travellers owns, named in their equipment.
+// The vessel one of the travellers owns: a line of their equipment whose row
+// (its srdName, else its own name) holds the vessel's name as whole words, so
+// a "Barque" the GM filed as the SRD's Rowboat is one and "Galleyware" is no
+// galley.
 function ownVessel(travellers: CharacterSheet[], asked: Conveyance | undefined): Conveyance | null {
   if (!asked || !vesselMph(asked)) {
     return null;
   }
-  const owns = travellers.some((sheet) => (sheet.equipment ?? []).some((item) => textKey(item.name).includes(textKey(asked))));
+  const owns = travellers.some((sheet) => (sheet.equipment ?? []).some((item) => containsPhrase(rowName(item), asked)));
   return owns ? asked : null;
 }
 
 // Whether the travellers carry what a portal asks: an item whose name holds
-// the words of the requirement.
+// the words of the requirement as whole words, so a "key" is the "Iron key"
+// and never a "Monkey wrench".
 function meetsRequirement(travellers: CharacterSheet[], requirement: string): boolean {
-  const wanted = textKey(requirement);
-  return !wanted || travellers.some((sheet) => (sheet.equipment ?? []).some((item) => textKey(item.name).includes(wanted)));
+  return !textKey(requirement) || travellers.some((sheet) => (sheet.equipment ?? []).some((item) => containsPhrase(item.name, requirement)));
+}
+
+// The end of a crossing away from a realm: where it lands a party setting out
+// from that realm.
+function farEndFrom(crossing: Crossing, realm: string): string {
+  return crossing.fromRealm === realm ? crossing.toPlace : crossing.fromPlace;
 }
 
 function pay(campaignId: string, sheet: CharacterSheet, copper: number, why: string) {
@@ -168,8 +178,8 @@ export function planCrossing(campaign: Campaign, args: CrossingArgs, travellers:
   // A far end named only on a crossing (a portal's arch the GM charted, a
   // port at the end of a known route) is found through the crossing.
   if (!dest && destRealm === here) {
-    const far = listCrossings(campaign.id).find((crossing) =>
-      crossing.fromRealm === here ? textKey(crossing.toPlace) === textKey(to) : crossing.toRealm === here && textKey(crossing.fromPlace) === textKey(to),
+    const far = listCrossings(campaign.id).find(
+      (crossing) => (crossing.fromRealm === here || crossing.toRealm === here) && textKey(farEndFrom(crossing, here)) === textKey(to),
     );
     if (far) {
       destRealm = far.fromRealm === here ? far.toRealm : far.fromRealm;
@@ -181,7 +191,11 @@ export function planCrossing(campaign: Campaign, args: CrossingArgs, travellers:
   const realms = listRealms(campaign.id);
   const destName = getRealm(campaign.id, destRealm)?.name || "the far realm";
   const asked = crossingKindOf(args.by);
-  let crossing = crossingsBetween(campaign.id, here, destRealm, asked ?? undefined)[0] ?? null;
+  // Of several ways between the two realms, the one that ends at the place
+  // asked for, by its whole name; else the first (a known one first), which
+  // lands at its own far end.
+  const between = crossingsBetween(campaign.id, here, destRealm, asked ?? undefined);
+  let crossing = between.find((entry) => textKey(farEndFrom(entry, here)) === textKey(dest?.name ?? to)) ?? between[0] ?? null;
   if (!crossing) {
     const kind = asked ?? "sea";
     if (kind === "portal" || kind === "circle") {
