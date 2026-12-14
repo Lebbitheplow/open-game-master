@@ -120,7 +120,8 @@ function lookup(locale: Locale, table: FrNamesTable, key: string): string | null
   }
   if (locale !== "fr") {
     const names = nameTables(locale)?.[table];
-    return names?.[key] ?? (table === "spells" ? names?.[SPELL_KEY_OVERRIDES.get(key) ?? key] : undefined) ?? null;
+    const alias = table === "spells" ? SPELL_KEY_OVERRIDES.get(key) : table === "weapons" ? WEAPON_KEY_OVERRIDES.get(key) : undefined;
+    return names?.[key] ?? (alias ? names?.[alias] : undefined) ?? null;
   }
   const names = frNames()[table];
   if (names) {
@@ -157,7 +158,7 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
 // Chinese reads it through the catalog: French, Spanish and German showed
 // these English names here before Chinese came, and still do.
 export function trainingLanguageLabel(language: string, locale: Locale): string {
-  if (locale !== "zh") {
+  if (locale !== "zh" && locale !== "tr") {
     return language;
   }
   const canonical = language.trim().replace(/(^|\s)([a-z])/g, (_, prefix: string, letter: string) => prefix + letter.toUpperCase());
@@ -199,11 +200,11 @@ export function contentName(
 // not carry (an artificer's, as the French SRD does not print the class, or a
 // workshop class's) stays English.
 export function classFeatureName(classId: string, featureName: string, locale: Locale): string {
-  if (locale !== "fr" || !featureName) {
+  if (!featureName) {
     return featureName;
   }
   const key = `${classId.trim().toLowerCase()}:${canonicalKey(featureName)}`;
-  return frNames().classFeatures?.[key] ?? featureName;
+  return (locale === "fr" ? frNames().classFeatures?.[key] : lookup(locale, "classFeatures", key)) ?? featureName;
 }
 
 // A species trait line ("Darkvision 60 ft", "Perception proficiency (Keen
@@ -236,7 +237,7 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
   // English line they had (their catalogs carry a few of these keys for
   // other screens, which would translate a handful of traits and not the rest).
   if (locale !== "fr" || !traitLine) {
-    return locale === "zh" && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
+    return (locale === "zh" || locale === "tr") && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
   }
   const traits = (frNames().speciesTraits ?? {});
   const extraTraits = frTranslated().speciesTraits ?? {};
@@ -281,7 +282,7 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
 // feature the map does not carry (the French SRD prints one background as an
 // example) stays English.
 export function backgroundFeatureName(featureName: string, locale: Locale): string {
-  if (locale !== "fr" || !featureName) {
+  if (!featureName) {
     return featureName;
   }
   const bracketed = /\s*\(([^()]*)\)\s*$/.exec(featureName);
@@ -290,28 +291,21 @@ export function backgroundFeatureName(featureName: string, locale: Locale): stri
   }
   const feature = featureName.slice(0, bracketed.index);
   const background = bracketed[1];
-  const bgKey = `${canonicalKey(background)}:${canonicalKey(feature)}`;
-  const hit =
-    frNames().backgroundFeatures?.[bgKey] ??
-    frTranslated().backgroundFeatures?.[bgKey];
-  if (!hit) {
+  const label = backgroundFeatureLabel(background, feature, locale);
+  if (label === feature) {
     return featureName;
   }
-  return `${hit} (${contentName("backgrounds", background, locale)})`;
+  return `${label} (${contentName("backgrounds", background, locale)})`;
 }
 
 // A background feature's translated name when the background is already known
 // from surrounding context (e.g. BackgroundPanel).
 export function backgroundFeatureLabel(backgroundName: string, feature: string, locale: Locale): string {
-  if (locale !== "fr" || !feature) {
+  if (!feature) {
     return feature;
   }
   const bgKey = `${canonicalKey(backgroundName)}:${canonicalKey(feature)}`;
-  return (
-    frNames().backgroundFeatures?.[bgKey] ??
-    frTranslated().backgroundFeatures?.[bgKey] ??
-    feature
-  );
+  return lookup(locale, "backgroundFeatures", bgKey) ?? feature;
 }
 
 // A subclass as the sheet stores it ("Life Domain", "life", "Evocation")
@@ -319,9 +313,9 @@ export function backgroundFeatureLabel(backgroundName: string, feature: string, 
 // name, whole or bare ("cleric:life-domain", "cleric:life"). A subclass the
 // map does not carry (a workshop or pack archetype) stays as it was stored.
 export function subclassName(classId: string, subclass: string, locale: Locale): string {
-  if (locale !== "fr" || !subclass) {
+  if (!subclass) {
     return subclass;
   }
   const key = `${classId.trim().toLowerCase()}:${canonicalKey(subclass)}`;
-  return frNames().subclasses?.[key] ?? subclass;
+  return (locale === "fr" ? frNames().subclasses?.[key] : lookup(locale, "subclasses", key)) ?? subclass;
 }

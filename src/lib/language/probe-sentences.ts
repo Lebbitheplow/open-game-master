@@ -151,6 +151,16 @@ export const PROBE_SENTENCES: Record<ProbedLanguage, readonly string[]> = {
     "Nuestro caballo está cansado y necesita agua.",
     "Esta noche el viento es frío y el cielo está despejado.",
   ],
+  turkish: [
+    "Yaşlı kadın dün sabah bize ekmek sattı.",
+    "Erkek kardeşim karanlık ormandan korkuyor.",
+    "Yağmur başlamadan önce nehri geçtik.",
+    "Anahtarı kapının yanındaki bir taşın altına sakladı.",
+    "Köpek kuyruğunu kovalarken çocuklar güldü.",
+    "Çizmelerini kaybetti ve eve yalınayak yürüdü.",
+    "Atımız yorgun ve suya ihtiyacı var.",
+    "Bu gece rüzgâr soğuk, gökyüzü açık.",
+  ],
   swedish: [
     "Den gamla kvinnan sålde bröd till oss i går morse.",
     "Min bror är rädd för den mörka skogen.",

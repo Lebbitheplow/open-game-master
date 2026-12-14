@@ -55,7 +55,7 @@
     "lib/dm/ritual-outcome.ts#str-eq": [["key",3,"server receipt kinds and tool/refusal codes, never narrative or user text"]],
     "lib/db/table-uses.ts#str-eq": [["key",2,"a workshop entry's kind, the homebrew schema's own enum"]],
     "lib/embedding-language-logic.ts#str-eq": [["key",1,"the host platform id (android), as node:os names it: a protocol token"]],
-    "lib/language/text-logic.ts#re-word": [["human",8,"recognize question phrases and exclude action requests (French \"est-ce que tu peux\" among them) or hypotheticals in the four supported languages"],["human",8,"openings in the four supported languages ask for group or named companion advice; no name resolved"],["human",6,"Bounded quest-log syntax and localized display of stored state"],["human",15,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",12,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
+    "lib/language/text-logic.ts#re-word": [["human",8,"recognize question phrases and exclude action requests (French \"est-ce que tu peux\" among them) or hypotheticals in the four supported languages"],["human",8,"openings in the four supported languages ask for group or named companion advice; no name resolved"],["human",6,"Bounded quest-log syntax and localized display of stored state"],["human",15,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",12,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"],["human",5,"Read Turkish questions and distinguish action requests and hypotheticals"]],
     "lib/language/text-logic.ts#str-key": [["key",1,"choose lexical hints by a fixed table-language identifier"],["key",2,"fixed locale identifiers select the advice grammar"],["key",3,"a fixed table-language id picks that language's travel and arrival words (MOVE, POTENTIAL, ARRIVE)"],["key",2,"a fixed table-language id picks that language's narration signals and combat words (TABLE_NARRATION_SIGNALS, COMBAT_RESULT)"]],
     "lib/tts-segments.ts#re-word": [["key",1,"the [roll:...] marker a narration carries for its dice: markup the server writes, never words a person types"]],
     "lib/workshop/species-traits.ts#str-list": [["key",1,"the speeds besides walking a species can have (engine vocabulary)"]],
@@ -2417,12 +2417,11 @@
     "lib/image-models/workflow.ts#str-key": [["key",1,"speed tiers (fixed choice)"]],
     "lib/jobs.ts#str-eq": [["key",1,"campaign status"]],
     "lib/language/language.ts#.normalize(": [["human",1,"the language helper"]],
-    "lib/language/language.ts#toLowerCase": [["human",2,"the language helper"]],
-    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"],["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#.normalize(": [["human",5,"the shared helpers themselves"],["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",1,"Compose equivalent Turkish text before applying the dotted-I casing rules"]],
     "lib/language/text-logic.ts#Intl.Collator": [["human",1,"the shared helpers themselves"]],
     "lib/language/text-logic.ts#RegExp i": [["human",1,"the shared helpers themselves"],["human",2,"Bounded quest-log syntax and localized display of stored state"]],
     "lib/language/text-logic.ts#[a-z]": [["human",1,"the shared helpers themselves"]],
-    "lib/language/text-logic.ts#toLowerCase": [["human",1,"the shared helpers themselves"]],
+    "lib/language/text-logic.ts#toLowerCase": [["human",1,"the shared helpers themselves"],["human",1,"Keep the shared default lowercasing for other table languages"]],
     "lib/language/text-logic.ts#toUpperCase": [["human",1,"the shared helpers themselves"]],
     "lib/lent-character-logic.ts#str-case": [["key",1,"the tool names whose calls carry a lent hero's gear away (issue 997): engine vocabulary"]],
     "lib/lent-character-logic.ts#str-eq": [["key",5,"tool schema enums (purchase's action, handle_item's action, party_stash's do): which calls carry a lent hero's gear away"]],
@@ -2568,7 +2567,6 @@
     "lib/rulebook/markdown.ts#[a-z]": [["key",2,"anchor slug, and a heading's explicit {#anchor} a translated book carries"]],
     "lib/rulebook/markdown.ts#re-word": [["english-source",2,"the bundled SRD rulebook's own table captions"]],
     "lib/rulebook/markdown.ts#toLowerCase": [["key",1,"anchor slug"]],
-    "lib/rulebook/search.ts#toLowerCase": [["english-source",1,"rulebook search: the query is stemmed as the English SRD text it is matched against is (the rulebook is English)"]],
     "lib/rulesets/validate-options.ts#re-word": [["table-language",1,"meaning reader: \"increase ... by 2\" read in a homebrew feat's description (author text) for a validation warning"],["english-source",1,"reference: Elemental Affinity, the SRD feature that reads a workshop choice's element, matched whole"]],
     "lib/rulesets/validate-options.ts#str-eq": [["key",5,"ability ids, hazard kinds and armour categories"]],
     "lib/rulesets/validate-options.ts#str-includes": [["key",1,"engine vocabulary"]],
@@ -3565,13 +3563,6 @@
     "lib/battlemap/zones-genre-gh.ts#str-list": [["key",1,"zone trigger events (engine vocabulary)"]],
     "lib/dm/genre-gh-last-one-out.ts#str-list": [["key",1,"move action ids (dash, disengage)"]],
     "lib/srd/genre-gh-warded.ts#str-list": [["key",1,"creature types (engine vocabulary)"]],
-    "lib/starter/pregens.ts#str-key": [
-      [
-        "key",
-        1,
-        "starter pregen key lookup"
-      ]
-    ],
     "lib/content/names.ts#toLowerCase": [["key",4,"official SRD table key normalizers (slugKey, canonicalKey, classId) for FR_NAMES_BY_TABLE lookup"]],
     "lib/content/names.ts#str-list": [["key",3,"Open5e's slashless spell slugs mapped to the hyphenated keys the spell tables hold (SPELL_KEY_OVERRIDES)"]],
     "lib/content/names.ts#str-key": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"]],
@@ -4116,9 +4107,9 @@
       ]
     ],
     "lib/dm/quest-logic.ts#str-key": [["key",1,"JOURNAL_STATUS: a quest's stored status picks the catalog key its line is shown with"]],
-    "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
+    "lib/language/text-logic.ts#toLocaleLowerCase": [["human",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["human",1,"Apply Turkish case to Turkish prose"]],
     "lib/language/text-logic.ts#\\b": [["human",20,"An explicit arrival in the four table languages checked against the committed map; no record resolved"]],
-    "lib/language/text-logic.ts#str-eq": [["key",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
-    "lib/language/text-logic.ts#str-split-list": [["human",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]]
+    "lib/language/text-logic.ts#str-eq": [["key",1,"An explicit arrival in the four table languages checked against the committed map; no record resolved"],["key",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"],["key",3,"Use the Turkish case and question rules only for the Turkish table identifier"]],
+    "lib/language/text-logic.ts#str-split-list": [["human",4,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"],["human",1,"Identify Turkish prose signals when checking the narrator language"]]
   }
 }

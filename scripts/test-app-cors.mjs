@@ -43,6 +43,12 @@ test("responses name the origin, allow the bearer header, and never credentials"
   assert.equal(headers.has("access-control-allow-credentials"), false);
 });
 
+test("Android can request packed Wiki data across origins", () => {
+  const headers = new Map(appCorsHeaders("https://localhost"));
+  const allowed = headers.get("access-control-allow-headers").split(/,\s*/);
+  assert.ok(allowed.includes("x-odm-packed"));
+});
+
 test("a preflight is OPTIONS with a requested method", () => {
   assert.equal(isPreflight("OPTIONS", "POST"), true);
   assert.equal(isPreflight("options", "GET"), true);

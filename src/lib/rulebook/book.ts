@@ -19,6 +19,8 @@ import frData from "./srd-5.1-fr.json";
 import esData from "./srd-5.1-es.json";
 import deData from "./srd-5.1-de.json";
 import zhData from "./srd-5.1-zh.json";
+import trData from "./srd-5.1-tr.json";
+import trNames from "../content/names-tr.json";
 import { blockText, parseBook } from "./markdown";
 import { isLocale, type Locale } from "../i18n/translate.ts";
 import { localeOfTag } from "../i18n/locale.ts";
@@ -76,6 +78,33 @@ export function bookLocaleOf(request: Request): BookLocale {
 
 const enBook = data as RulebookData;
 
+// Turkish keeps the source binding while translations are added in place.
+// The same term labels the rulebook entry and the object on a character sheet.
+function turkishBook(): RulebookData {
+  const localized = trData as {
+    parts: Record<string, { title: string; blurb: string }>;
+    chapters: Record<string, { title: string; blurb: string }>;
+    pages: Record<string, Partial<Pick<RulebookPage, "title" | "md" | "meta">>>;
+  };
+  const names: Partial<Record<RulebookPage["kind"], Record<string, string>>> = {
+    spell: trNames.spells,
+    item: trNames.magicitems,
+    class: trNames.classes,
+    race: trNames.species,
+    monster: trNames.monsters,
+  };
+  return {
+    source: { ...enBook.source, title: "Sistem Başvuru Belgesi 5.1" },
+    parts: enBook.parts.map((part) => ({ ...part, ...localized.parts[part.id] })),
+    chapters: enBook.chapters.map((chapter) => ({ ...chapter, ...localized.chapters[chapter.id] })),
+    pages: enBook.pages.map((page) => ({
+      ...page,
+      title: names[page.kind]?.[page.id] ?? page.title,
+      ...localized.pages[page.id],
+    })),
+  };
+}
+
 // A translated book's pages, with the English page substituted where the
 // print has none, so its folio count and page order match the English
 // book's exactly.
@@ -84,10 +113,10 @@ function merged(book: RulebookData): RulebookData {
   return { ...book, pages: enBook.pages.map((page) => printed.get(page.id) ?? page) };
 }
 
-const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData), zh: merged(zhData as RulebookData) };
+const books: Record<BookLocale, RulebookData> = { en: enBook, fr: merged(frData as RulebookData), es: merged(esData as RulebookData), de: merged(deData as RulebookData), zh: merged(zhData as RulebookData), tr: turkishBook() };
 
 // A book's search stems as the language the book is written in.
-const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german", zh: "english" };
+const INDEX_LANGUAGE: Record<BookLocale, TableLanguage> = { en: "english", fr: "french", es: "spanish", de: "german", zh: "english", tr: "turkish" };
 
 // The rules a table reaches for in the middle of a session. Every anchor is
 // asserted to exist by scripts/test-rulebook.mjs. The labels are the

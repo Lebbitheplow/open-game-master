@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { call, fakeModel, reply, settleQueue } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-table-language-calls");
 
@@ -91,6 +91,53 @@ await test("The claims reader, which only a machine reads, never carries the dir
   );
   assert.equal(sent.italian.length, 1);
   assert.ok(!sent.italian[0].includes("TABLE LANGUAGE"));
+});
+
+await test("A Turkish player message reaches the narrator and both seats read it as written", async () => {
+  const world = await openWorld({ gameSettings: { tableLanguage: "turkish", ttsEnabled: false } });
+  const hero = world.addHero({ name: "Işıl" });
+  const guest = world.addUser();
+  world.addHero({ name: "Çağrı", user: guest });
+  const { campaignId } = world;
+  const model = await fakeModel();
+  const send = (body, headers = {}) => new Request("http://test/", {
+    method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body),
+  });
+  const params = (more = {}) => ({ params: Promise.resolve({ campaignId, ...more }) });
+  const action = "Işıl, güçlü bir büyüyle kapıyı açıyor.";
+  const answer = "Kapının ardında mavi bir ışık titreşiyor.";
+  try {
+    model.pointAt(world);
+    model.script([reply({ text: answer })]);
+    world.signIn(world.owner);
+    const actions = await world.route("campaigns/[campaignId]/actions");
+    const sent = await actions.POST(send({ characterId: hero.id, kind: "do", content: action }, { "X-Odm-Locale": "tr" }), params());
+    assert.equal(sent.status, 202, await sent.text());
+    await settleQueue(campaignId);
+    assert.ok(model.requests.some((request) => request.messages.some((message) => message.content?.includes(languageDirective("turkish")))));
+    assert.ok(model.requests.some((request) => request.messages.some((message) => message.content?.includes(action))));
+
+    const threads = await world.route("campaigns/[campaignId]/side-chat");
+    const threadResponse = await threads.POST(send({ kind: "dm", memberUserIds: [guest.id] }), params());
+    assert.equal(threadResponse.status, 201);
+    const { thread } = await threadResponse.json();
+    const side = await world.route("campaigns/[campaignId]/side-chat/[threadId]/messages");
+    const privateLine = "Çığlık duydun mu, Çağrı?";
+    const privateSent = await side.POST(send({ content: privateLine }), params({ threadId: thread.id }));
+    assert.equal(privateSent.status, 201);
+
+    world.signIn(guest);
+    const fromEnglish = new Request("http://test/", { headers: { "X-Odm-Locale": "en" } });
+    const historyRoute = await world.route("campaigns/[campaignId]/messages");
+    const history = await (await historyRoute.GET(fromEnglish, params())).json();
+    assert.ok(history.messages.some((message) => message.content === action));
+    assert.ok(history.messages.some((message) => message.content === answer));
+    assert.ok(!history.messages.some((message) => message.content === privateLine));
+    const inbox = await (await side.GET(fromEnglish, params({ threadId: thread.id }))).json();
+    assert.ok(inbox.messages.some((message) => message.content === privateLine));
+  } finally {
+    model.close();
+  }
 });
 
 await test("An Italian question needs no English word to reach the rules, the sheet and the archive.", async () => {

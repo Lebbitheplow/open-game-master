@@ -5,7 +5,7 @@ import { campaignCreationRefusal, canCreateCampaigns } from "@/lib/shared-host";
 import { createStarterCampaign, starterSeedFor } from "@/lib/starter/one-shot";
 import { narrationAvailable, NO_STORYTELLER_MESSAGE, storytellerConfigured } from "@/lib/capabilities";
 import { pregenSummaries } from "@/lib/starter/pregens";
-import { bookLocaleOf } from "@/lib/rulebook/book";
+import { bookLocaleOf, requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,19 +41,19 @@ export async function POST(request: Request) {
     return unauthorized();
   }
   if (user.mustChangePassword) {
-    return Response.json({ error: "Set a new password to continue." }, { status: 403 });
+    return Response.json({ error: requestT(request)("Set a new password to continue.") }, { status: 403 });
   }
   if (!canCreateCampaigns(user)) {
     return campaignCreationRefusal();
   }
   const parsed = startSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: requestT(request)("Invalid request.") }, { status: 400 });
   }
   // The one-shot is the AI's to run: without a storyteller there is nothing
   // to start (the shells hide Quick start on the same answer, offersStory).
   if (!(await storytellerConfigured())) {
-    return Response.json({ error: NO_STORYTELLER_MESSAGE, reason: "no_storyteller" }, { status: 409 });
+    return Response.json({ error: requestT(request)(NO_STORYTELLER_MESSAGE), reason: "no_storyteller" }, { status: 409 });
   }
   // Narration starts on only where the server can read aloud (issue 275).
   // The premise and the DM's spine are written in the creator's language.

@@ -1,13 +1,12 @@
 // Reading text in the table's language: Snowball's stemmer and stop list for
 // it, English included, so every lexical reader (retrieval, waypoints, goal
 // collisions, safety lines, the rulebook) compares words the same way at
-// every table. No hand-written vocabulary: the stemmers are Snowball's own
-// algorithms (multilingual-stemmer), the stop lists Snowball's own files
-// (./stop-words). Pure apart from that package, so scripts load it directly.
+// every table. The stemmers come from Snowball (multilingual-stemmer).
+// Pure apart from that package, so scripts load it directly.
 
 import * as snowball from "multilingual-stemmer";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
-import { words } from "./text-logic.ts";
+import { tableLowerCase, words } from "./text-logic.ts";
 import { STOP_LIST as danish } from "./stop-words/danish.ts";
 import { STOP_LIST as dutch } from "./stop-words/dutch.ts";
 import { STOP_LIST as english } from "./stop-words/english.ts";
@@ -23,6 +22,7 @@ import { STOP_LIST as portuguese } from "./stop-words/portuguese.ts";
 import { STOP_LIST as russian } from "./stop-words/russian.ts";
 import { STOP_LIST as spanish } from "./stop-words/spanish.ts";
 import { STOP_LIST as swedish } from "./stop-words/swedish.ts";
+import { STOP_LIST as turkish } from "./stop-words/turkish.ts";
 
 const STEMMERS: Record<TableLanguage, (word: string) => string> = {
   danish: snowball.danish,
@@ -40,6 +40,7 @@ const STEMMERS: Record<TableLanguage, (word: string) => string> = {
   russian: snowball.russian,
   spanish: snowball.spanish,
   swedish: snowball.swedish,
+  turkish: snowball.turkish,
 };
 
 const STOP_LISTS: Record<TableLanguage, string> = {
@@ -58,6 +59,7 @@ const STOP_LISTS: Record<TableLanguage, string> = {
   russian,
   spanish,
   swedish,
+  turkish,
 };
 
 const stopSets = new Map<TableLanguage, ReadonlySet<string>>();
@@ -74,7 +76,7 @@ export function stopWordsFor(language: TableLanguage): ReadonlySet<string> {
         // As written, not keyed: a few entries carry an elision's apostrophe
         // or a full stop ("d'", "ill."), which no word token ever equals, and
         // keying them would make "d" a stop word.
-        .map((word) => word.normalize("NFKC").toLowerCase()),
+        .map((word) => tableLowerCase(word.normalize("NFKC"), language)),
     );
     stopSets.set(language, set);
   }
@@ -85,7 +87,7 @@ export function stopWordsFor(language: TableLanguage): ReadonlySet<string> {
 // search stems a passage word by word to cut each hit's snippet, the same
 // few thousand words every time.
 export function stemWord(word: string, language: TableLanguage): string {
-  return memoStem(word, language);
+  return memoStem(tableLowerCase(word, language), language);
 }
 
 // The text as the stems it is compared by: its words, lower-cased, minus the
@@ -117,13 +119,13 @@ function memoStem(word: string, language: TableLanguage): string {
 
 // A text's words in lower case, each whole ("dell'oracolo", "don't"): what a
 // stemmer and a stop list read.
-export function stemmerWords(text: string): string[] {
-  return words(text).map((word) => word.toLowerCase());
+export function stemmerWords(text: string, language: TableLanguage = "english"): string[] {
+  return words(text).map((word) => tableLowerCase(word, language));
 }
 
 export function stems(text: string, language: TableLanguage): string[] {
   const stop = stopWordsFor(language);
-  return stemmerWords(text)
+  return stemmerWords(text, language)
     .filter((word) => !stop.has(word))
     .map((word) => memoStem(word, language));
 }

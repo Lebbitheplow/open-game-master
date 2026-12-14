@@ -199,7 +199,11 @@ export function useTp() {
 // choice before the first paint settles and again whenever it changes.
 export function LocaleApplier() {
   useEffect(() => {
-    applyLocale();
+    // The server already set <html lang>. Wait for the catalog before
+    // applying the reader's client choice, even when the first render
+    // suspended and no useLocale subscriber ever asked for the chunk.
+    const wanted = resolveLocale(readLocaleChoice());
+    void loadCatalog(wanted).then(applyLocale);
     return subscribe(applyLocale);
   }, []);
   return null;

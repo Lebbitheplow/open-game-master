@@ -25,6 +25,7 @@ const { mintSession } = await import("../src/lib/auth.ts");
 const { createCampaign, getCampaignById, updateGameSettings } = await import("../src/lib/db/campaigns.ts");
 const { closeDatabaseForRestore, getDatabase } = await import("../src/lib/db/core.ts");
 const { getUserSettings, setCampaignDefaults } = await import("../src/lib/db/users.ts");
+const { saveGlobalConfig } = await import("../src/lib/db/app-settings.ts");
 
 const route = (name) => import(new URL(`../src/app/api/${name}/route.ts`, import.meta.url).href);
 const campaignsRoute = await route("campaigns");
@@ -59,6 +60,16 @@ async function newCampaign(gameSettings) {
   assert.equal(created.status, 201, JSON.stringify(created.json));
   return created.json.campaign.id;
 }
+
+await test("new campaigns inherit the Turkish server language or keep an explicit choice", async () => {
+  saveGlobalConfig({ serverLanguage: "turkish" });
+  try {
+    assert.equal(getCampaignById(await newCampaign(undefined)).gameSettings.tableLanguage, "turkish");
+    assert.equal(getCampaignById(await newCampaign({ tableLanguage: "english" })).gameSettings.tableLanguage, "english");
+  } finally {
+    saveGlobalConfig({ serverLanguage: "english" });
+  }
+});
 
 await test("a new campaign starts on its table language's narrator when it names no voice, and keeps the voice its creator picked", async () => {
   for (const [tableLanguage, voice] of [["english", "af_heart"], ["italian", "if_sara"], ["french", "ff_siwis"], ["spanish", "ef_dora"], ["portuguese", "pf_dora"], ["german", "af_heart"]]) {

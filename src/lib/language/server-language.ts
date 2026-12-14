@@ -62,6 +62,7 @@ export const LANGUAGE_FLAGS: Record<TableLanguage, string> = {
   russian: "ru",
   spanish: "es",
   swedish: "se",
+  turkish: "tr",
 };
 
 // A table language from a BCP 47 tag ("fr-FR", "nb"), for the setup wizard's
@@ -70,7 +71,7 @@ export const LANGUAGE_FLAGS: Record<TableLanguage, string> = {
 const BY_CODE: Record<string, TableLanguage> = {
   en: "english", da: "danish", nl: "dutch", fi: "finnish", fr: "french", de: "german",
   hu: "hungarian", id: "indonesian", ga: "irish", it: "italian", no: "norwegian",
-  nb: "norwegian", nn: "norwegian", pt: "portuguese", ru: "russian", es: "spanish", sv: "swedish",
+  nb: "norwegian", nn: "norwegian", pt: "portuguese", ru: "russian", es: "spanish", sv: "swedish", tr: "turkish",
 };
 
 export function languageFromLocale(tag: string | null | undefined): TableLanguage | null {

@@ -22,6 +22,20 @@ export default {
     const french = page.locator(`${root}button[aria-pressed]`).filter({ hasText: "Français" }).first();
     await eventually(() => french.count(), { timeoutMs: 30_000, label: "the Language section" });
     check(/en/.test(await page.evaluate(() => document.documentElement.lang)), "English to start");
+    if (!t.app) {
+      const turkishDevice = await page.context().browser().newContext({
+        locale: "tr-TR",
+        storageState: await page.context().storageState(),
+      });
+      try {
+        const automatic = await turkishDevice.newPage();
+        await automatic.goto(page.url());
+        await automatic.getByRole("group", { name: "Dil", exact: true }).waitFor();
+        await eventually(async () => (await automatic.locator("html").getAttribute("lang")) === "tr-TR", { timeoutMs: 20_000, label: "Automatic follows the Turkish device language" });
+      } finally {
+        await turkishDevice.close();
+      }
+    }
     await t.tap(french);
     await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "fr-FR", { timeoutMs: 20_000, label: "html lang turns fr-FR once the catalog is in" });
     await eventually(async () => /Langue/.test(await page.locator(root || "body").first().innerText()), { timeoutMs: 20_000, label: "the section heading reads Langue" });
@@ -45,10 +59,10 @@ export default {
     await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "es", { timeoutMs: 20_000, label: "html lang turns es once the catalog is in" });
     await eventually(async () => /Idioma/.test(await page.locator(root || "body").first().innerText()), { timeoutMs: 20_000, label: "the section heading reads Idioma" });
     check(!/Langue/.test(await page.locator(root || "body").first().innerText()), "no French left on a Spanish page");
-    // The six choices sit on one even grid, at a phone's width too.
+    // Each language choice sits on one even grid, at a phone's width too.
     await spanish.scrollIntoViewIfNeeded();
-    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文/ }).evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()).map((box) => ({ width: Math.round(box.width), height: Math.round(box.height) })));
-    check(boxes.length === 6 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `six language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
+    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文|Türkçe/ }).evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()).map((box) => ({ width: Math.round(box.width), height: Math.round(box.height) })));
+    check(boxes.length === 7 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `seven language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
     await t.shot("spanish-live");
     if (!t.app) {
       await page.reload();
@@ -99,5 +113,17 @@ export default {
     check(hydrationZh.length === 0, `no hydration error in Chinese: ${hydrationZh.join(" | ")}`);
     await t.tap(page.locator(`${root}button[aria-pressed]`).filter({ hasText: /自动|Automatic/ }).first());
     await eventually(async () => /^en/.test(await page.evaluate(() => document.documentElement.lang)), { timeoutMs: 20_000, label: "English back on Automatic after Chinese" });
+
+    const turkish = page.locator(`${root}button[aria-pressed]`).filter({ hasText: "Türkçe" }).first();
+    await t.tap(turkish);
+    await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "tr-TR", { timeoutMs: 20_000, label: "the Turkish catalog sets the document language" });
+    await eventually(async () => (await page.getByRole("group", { name: "Dil", exact: true }).count()) > 0, { timeoutMs: 20_000, label: "the settings language group reads Dil" });
+    await t.shot("turkish-live");
+    if (!t.app) {
+      await page.reload();
+      await eventually(async () => (await page.getByRole("group", { name: "Dil", exact: true }).count()) > 0, { timeoutMs: 20_000, label: "Turkish stays selected after reload" });
+      const ssr = await (await page.request.get(page.url())).text();
+      check(/lang="tr-TR"/.test(ssr), "server-rendered Turkish from the locale cookie");
+    }
   },
 };

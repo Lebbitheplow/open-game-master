@@ -62,18 +62,18 @@ export function WelcomeStep({
       {draft.serverLanguage ? (
         <div>
           <span id="setup-language-label" className="mb-1 block text-xs font-medium text-stone-400">
-            The language your tables play in
+            {t("The language your tables play in")}
           </span>
           <LanguageSelect
             value={draft.serverLanguage}
             onChange={(serverLanguage) => update((current) => ({ ...current, serverLanguage }))}
-            label="The language your tables play in"
+            label={t("The language your tables play in")}
             className="w-full sm:max-w-xs"
           />
           <span className="mt-1 block text-[11px] text-stone-500">
             {draft.serverLanguage === "english"
-              ? "New campaigns start in it. Each campaign can still pick another."
-              : "New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another."}
+              ? t("New campaigns start in it. Each campaign can still pick another.")
+              : t("New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another.")}
           </span>
         </div>
       ) : null}
