@@ -70,6 +70,8 @@
   --material-panel-wash: linear-gradient(#142a62c2, #0c1c48d1);
   --material-control-wash: linear-gradient(#1f3c7fd9, #132c63e6);
   --material-body-wash: linear-gradient(#0a1536db, #081230e6);
+  /* Reading panels keep a whisper of the cloth; the colour holds if the image fails. */
+  --material-inset: linear-gradient(#0e1c40c7, #0c1838d1), var(--theme-art-texture) center / 620px #0e1c40;
 }
 [data-appearance="kingdoms"][data-theme="light"] {
   --background: #f3eddd;
