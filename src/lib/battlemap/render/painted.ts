@@ -13,6 +13,8 @@
 import { ODMRender, type RenderAssets, type SceneryPlacement } from "@/lib/battlemap/render/renderer.js";
 import { mapSkinKey, resolveSkin, type MapSkin, type Skin } from "@/lib/battlemap/skins";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
+import { TERRAIN } from "@/lib/battlemap/types";
+import { apparentWalls } from "@/lib/battlemap/unseen";
 
 export type TileEntry = {
   id: string;
@@ -132,10 +134,15 @@ function decalDrawn(decal: DecalEntry, skin: Skin, quality: PaintQuality): boole
   return families.some(([family, ids]) => Boolean(family) && decal.family === family && (!ids || (ids as string[]).includes(decal.id)));
 }
 
-async function assetsFor(skin: Skin, all: Manifests, stamps: PaintStamp[] = [], quality: PaintQuality = "full"): Promise<RenderAssets> {
+// The rock the renderer cuts a canyon's cliff faces from (renderer.js
+// CANYON_ROCK): layered strata, whatever the place's walls are made of.
+const CANYON_ROCK = "chasm-rocky-crevasse";
+
+async function assetsFor(skin: Skin, all: Manifests, stamps: PaintStamp[] = [], quality: PaintQuality = "full", drop = false): Promise<RenderAssets> {
   const assets: RenderAssets = { tiles: {}, objects: {}, decals: {}, catalogue: { objects: all.objects, decals: all.decals } };
   const tileIds = new Set<string>(Object.values(skin.bind));
   if (skin.patch) tileIds.add(skin.patch.id);
+  if (drop) tileIds.add(CANYON_ROCK);
   const jobs: Promise<void>[] = [];
   for (const id of tileIds) {
     const entry = all.tiles.get(id);
@@ -168,8 +175,39 @@ function seedOf(key: string): number {
   return (h >>> 0) % 100000;
 }
 
+// The rows the renderer paints from. An unseen platform is painted as the
+// drop it hangs over and an unseen wall as the ground it looks like (the
+// server's own apparentWalls), because one picture serves the GM and every
+// player, and a player's terrain shows the same squares that way until the
+// party finds them (unseen.ts shownTerrain). So the picture, and the dressing
+// laid from these rows, are the same before a square is found and after, and
+// for the GM's board too. The play board draws the found slabs and panes
+// over it (battleMapCanyon.tsx).
 function terrainRows({ terrain, width, height }: Pick<PaintRequest, "terrain" | "width" | "height">): string[] {
-  return Array.from({ length: height }, (_, y) => terrain.slice(y * width, (y + 1) * width).padEnd(width, " "));
+  const shown = paintedGround(terrain, width, height);
+  return Array.from({ length: height }, (_, y) => shown.slice(y * width, (y + 1) * width).padEnd(width, " "));
+}
+
+function paintedGround(terrain: string, width: number, height: number): string {
+  if (!terrain.includes(TERRAIN.platform) && !terrain.includes(TERRAIN.unseenwall)) {
+    return terrain;
+  }
+  const looks = apparentWalls(terrain, width, height);
+  let out = "";
+  for (let index = 0; index < terrain.length; index += 1) {
+    const ch = terrain[index];
+    if (ch === TERRAIN.platform) {
+      out += TERRAIN.chasm;
+    } else if (ch === TERRAIN.unseenwall) {
+      // An unexplored neighbour is no ground to copy: floor, as unseen.ts
+      // reads a wall with nothing to vote for.
+      const ground = looks.get(index) ?? TERRAIN.floor;
+      out += ground === " " ? TERRAIN.floor : ground;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
 }
 
 export function boardScenery(view: Pick<PlayerMapView, "mapId" | "terrain" | "width" | "height" | "theme" | "skin" | "backdrop">,
@@ -213,9 +251,11 @@ export async function paintCanvas(request: PaintRequest): Promise<HTMLCanvasElem
   if (!all) return null;
   const skin = resolveSkin(request.genre, request.theme, request.skin, all.categories);
   const stamps = (request.stamps ?? []).filter((stamp) => all.objects.some((object) => object.id === stamp.id));
-  const assets = await assetsFor(skin, all, stamps, request.quality);
-  if (!Object.keys(assets.tiles).length) return null;
   const rows = terrainRows(request);
+  // Only a board with a drop fetches the cliff rock.
+  const drop = rows.some((row) => row.includes(TERRAIN.chasm));
+  const assets = await assetsFor(skin, all, stamps, request.quality, drop);
+  if (!Object.keys(assets.tiles).length) return null;
   const canvas = document.createElement("canvas");
   ODMRender.render(
     {

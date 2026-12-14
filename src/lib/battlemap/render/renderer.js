@@ -8,14 +8,20 @@
 // inlines this same file (scripts/build-map-preview.mjs). It depends on
 // nothing but a canvas, so it runs only in a browser.
 //
-// Layers, in order: ground, rough and hazards, water and lava and chasms,
-// low walls, ambient occlusion, walls with their edge decals, fittings,
+// Layers, in order: ground, rough and hazards, water and lava, mirror pools
+// and the drop, low walls, ambient occlusion, walls with their edge decals, fittings,
 // dressing (automatic props and placed stamps), scatter decals, light, grade,
 // grid, fog.
 //
 // An unexplored tile arrives as a space. It paints as bare ground and is never
 // dressed; the board covers it with fog, so nothing here can leak a room.
 const ODMRender = {};
+
+// The rock a canyon's cliff faces are cut from: layered strata, whatever the
+// place's own walls are (a forest's walls are trees). render/painted.ts loads
+// it for a board with a drop (its CANYON_ROCK); without it the faces use the
+// skin's wall.
+const CANYON_ROCK = "chasm-rocky-crevasse";
 
 // ---- noise ----
 function hash(x, y, s) {
@@ -105,6 +111,23 @@ function outline(m, r, color) {
   x.fillRect(0, 0, c.width, c.height);
   return c;
 }
+// A shape's inside shaded from its edge: the color outside the shape,
+// blurred in across the border and kept only within it. What makes a pit
+// read as deep: the ground's color falls away into the dark below the rim.
+function inner(m, blurPx, color) {
+  const o = mk(m.width, m.height), ox = o.getContext("2d");
+  ox.fillStyle = color;
+  ox.fillRect(0, 0, o.width, o.height);
+  ox.globalCompositeOperation = "destination-out";
+  ox.drawImage(m, 0, 0);
+  const b = mk(m.width, m.height), bx = b.getContext("2d");
+  bx.filter = `blur(${blurPx}px)`;
+  bx.drawImage(o, 0, 0);
+  bx.filter = "none";
+  bx.globalCompositeOperation = "destination-in";
+  bx.drawImage(m, 0, 0);
+  return b;
+}
 function fieldCanvas(w, h, field, fn) {
   const c = mk(w, h), x = c.getContext("2d"), d = x.createImageData(w, h);
   for (let i = 0; i < w * h; i++) {
@@ -138,6 +161,28 @@ ODMRender.render = function render(spec, cv) {
   const W = rows[0].length, H = rows.length, w = W * CELL, h = H * CELL;
   const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? "#" : rows[y][x]);
   const rnd = (x, y, s) => hash(x + seed * 7, y + seed * 13, s);
+  // The mirror canyon's kinds (docs/mirror-canyon-audit-2026-12-13.md). The
+  // picture is drawn once from a terrain string and shown under the board,
+  // so it must never tell an unseen square from what it looks like: an
+  // unseen platform ("=") paints as the drop it hangs over, and an unseen
+  // wall ("*") as the drop when it borders the drop and as floor otherwise.
+  // The play board draws found slabs and panes over the picture in SVG
+  // (battleMapCanyon.tsx). render/painted.ts hands the renderer the exact
+  // ground an unseen wall looks like (unseen.ts apparentWalls), so this
+  // neighbour test is only the fallback for a caller that does not, such as
+  // the preview page; it agrees with it on any wall hung in open air.
+  const dropChar = (c) => c === "_" || c === "=";
+  const touchesDrop = (x, y) => {
+    for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if ((a || b) && dropChar(at(x + a, y + b))) return true;
+    return false;
+  };
+  const isDrop = (c, x, y) => dropChar(c) || (c === "*" && touchesDrop(x, y));
+  const hasDrop = rows.some((r) => r.includes("_") || r.includes("="));
+  const hasMirrorWall = rows.some((r) => r.includes("%"));
+  const hasMirrorPool = rows.some((r) => r.includes(":"));
+  // A mirror wall is a wall and a mirror pool is water, with a sheen on top.
+  const isWall = (c) => c === "#" || c === "%";
+  const isWater = (c) => c === "~" || c === ":";
 
   cv.width = w;
   cv.height = h;
@@ -334,7 +379,7 @@ ODMRender.render = function render(spec, cv) {
   layEdgeDecals(rough, (c) => c === ",", decalsFor(skin.roughDecals, skin.fringe), { size: 0.7, thick: 0.28, shift: 0.02, density: 0.5, alpha: 0.85 });
 
   // 3. Water, lava, chasm.
-  const water = mask((c) => c === "~", { blur: 16, amp: 0.38, soft: 0.06 }, EDGE_SOFT);
+  const water = mask(isWater, { blur: 16, amp: 0.38, soft: 0.06 }, EDGE_SOFT);
   if (skin.glow) {
     blit(ctx, solid(water, "#ff7a1a"), { blur: 18, alpha: 0.75, op: "lighter" });
   } else {
@@ -350,7 +395,175 @@ ODMRender.render = function render(spec, cv) {
   }
   blit(ctx, edgeBand(water, 5, 7, "#000"), { blur: 4, alpha: skin.glow ? 0.25 : 0.45 });
   blit(ctx, outline(water, 2, skin.glow ? "#2a0d04" : "#15110d"), { alpha: 0.55 });
-  layEdgeDecals(water, (c) => c === "~", decalsFor(skin.shoreDecals, skin.shore), { size: 0.75, thick: 0.3, shift: 0.04, density: 0.6, alpha: 0.8 });
+  layEdgeDecals(water, isWater, decalsFor(skin.shoreDecals, skin.shore), { size: 0.75, thick: 0.3, shift: 0.04, density: 0.6, alpha: 0.8 });
+  if (hasMirrorPool) {
+    // A mirror pool: dark, still, glassy water, not the ripples of the pool
+    // under it; the sky caught across it as one bright band (one gradient
+    // over the pool's whole box, so it never repeats square by square), two
+    // crisp streaks, and a crisp silver rim on a dark stone lip.
+    const pool = mask((c) => c === ":", { blur: 16, amp: 0.38, soft: 0.06 }, EDGE_SOFT);
+    blit(ctx, solid(pool, "#07101b"), { alpha: 0.95 });
+    let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (rows[y][x] !== ":") continue;
+        x0 = Math.min(x0, x);
+        y0 = Math.min(y0, y);
+        x1 = Math.max(x1, x + 1);
+        y1 = Math.max(y1, y + 1);
+      }
+    }
+    const sheen = mk(w, h), sx = sheen.getContext("2d");
+    const deep = sx.createLinearGradient(0, y0 * CELL, 0, y1 * CELL);
+    deep.addColorStop(0, "rgba(40,66,104,.55)");
+    deep.addColorStop(1, "rgba(4,8,16,0)");
+    sx.fillStyle = deep;
+    sx.fillRect(0, 0, w, h);
+    const sky = sx.createLinearGradient(x0 * CELL, y0 * CELL, x1 * CELL, y1 * CELL);
+    sky.addColorStop(0, "rgba(220,232,244,.04)");
+    sky.addColorStop(0.28, "rgba(220,232,244,.1)");
+    sky.addColorStop(0.38, "rgba(238,245,252,.72)");
+    sky.addColorStop(0.46, "rgba(255,255,255,.18)");
+    sky.addColorStop(0.56, "rgba(205,220,236,.45)");
+    sky.addColorStop(0.68, "rgba(205,220,236,0)");
+    sx.fillStyle = sky;
+    sx.fillRect(0, 0, w, h);
+    sx.strokeStyle = "rgba(255,255,255,.75)";
+    sx.lineCap = "round";
+    for (const [t, lw] of [[0.3, Math.max(1, CELL * 0.025)], [0.62, Math.max(1, CELL * 0.018)]]) {
+      const cx = (x0 + (x1 - x0) * t) * CELL, cy = (y0 + (y1 - y0) * t) * CELL, len = CELL * 0.45;
+      sx.lineWidth = lw;
+      sx.beginPath();
+      sx.moveTo(cx - len, cy + len * 0.35);
+      sx.lineTo(cx + len, cy - len * 0.35);
+      sx.stroke();
+    }
+    blit(ctx, cut(sheen, pool));
+    blit(ctx, inner(pool, CELL * 0.08, "#000"), { alpha: 0.6 });
+    blit(ctx, outline(pool, 4, "#1d1913"), { alpha: 0.6 });
+    blit(ctx, outline(pool, 1.6, "#eef3f8"), { alpha: 0.9 });
+  }
+  if (hasDrop) {
+    // The drop, as a gorge seen from above.
+    const drop = mask(isDrop, { blur: 5, amp: 0.18, soft: 0.05 }, EDGE_C);
+    const ground = mk(w, h), gx = ground.getContext("2d");
+    gx.fillStyle = "#fff";
+    gx.fillRect(0, 0, w, h);
+    gx.globalCompositeOperation = "destination-out";
+    gx.drawImage(drop, 0, 0);
+    // How far below each rim its cliff face is seen: the ground smeared
+    // across the edge, strongest at the lip and gone at `len`, kept inside
+    // the drop. Linear, so the rock fades evenly into the dark.
+    const fall = (dx, dy, len) => {
+      const c = mk(w, h), x = c.getContext("2d"), steps = low ? 8 : 16;
+      x.globalCompositeOperation = "lighter";
+      x.globalAlpha = 1 / steps;
+      for (let i = 0; i < steps; i++) x.drawImage(ground, dx * (len * i) / steps, dy * (len * i) / steps);
+      x.globalAlpha = 1;
+      x.globalCompositeOperation = "destination-in";
+      x.drawImage(drop, 0, 0);
+      return c;
+    };
+    // 1. The ground far below: rock and the place's own floor at a small
+    // scale, near black, grey and soft, so it reads as distance and not as a
+    // flat fill (a flat blue read as a lake).
+    const rockImg = (assets.tiles[CANYON_ROCK] && assets.tiles[CANYON_ROCK][0]) || pickVariant(skin.bind["#"], 0);
+    const far = mk(w, h), fx = far.getContext("2d");
+    fx.filter = low ? "saturate(.3) brightness(.24)" : "blur(2px) saturate(.3) brightness(.24)";
+    fx.drawImage(tex(rockImg, 1.15, 57, 30), 0, 0);
+    fx.globalAlpha = 0.4;
+    fx.drawImage(tex(pickVariant(skin.bind["."], 0), skin.floorSpan * 0.3, 83, 60), 0, 0);
+    fx.globalAlpha = 1;
+    fx.filter = "none";
+    fx.globalCompositeOperation = "source-atop";
+    fx.fillStyle = "rgba(18,28,48,.3)";
+    fx.fillRect(0, 0, w, h);
+    ctx.drawImage(cut(far, drop), 0, 0);
+    if (!low) {
+      // One thin dim river winding down the gorge's long way, far below.
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isDrop(rows[y][x], x, y)) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      const along = y1 - y0 >= x1 - x0;
+      const points = [];
+      for (let k = along ? y0 : x0; k <= (along ? y1 : x1); k++) {
+        let sum = 0, n = 0;
+        for (let j = along ? x0 : y0; j <= (along ? x1 : y1); j++) {
+          const x = along ? j : k, y = along ? k : j;
+          if (isDrop(rows[y][x], x, y)) { sum += j; n++; }
+        }
+        if (!n) continue;
+        const mid = sum / n + 0.5 + Math.sin(k * 1.1 + seed) * Math.min(1.2, n * 0.18);
+        points.push(along ? [mid * CELL, (k + 0.5) * CELL] : [(k + 0.5) * CELL, mid * CELL]);
+      }
+      if (points.length > 1) {
+        const river = mk(w, h), rv = river.getContext("2d");
+        rv.lineCap = "round";
+        rv.lineJoin = "round";
+        rv.beginPath();
+        rv.moveTo(points[0][0], points[0][1]);
+        for (let i = 1; i < points.length - 1; i++) {
+          rv.quadraticCurveTo(points[i][0], points[i][1], (points[i][0] + points[i + 1][0]) / 2, (points[i][1] + points[i + 1][1]) / 2);
+        }
+        rv.lineTo(points[points.length - 1][0], points[points.length - 1][1]);
+        rv.strokeStyle = "rgba(70,96,124,.18)";
+        rv.lineWidth = CELL * 0.22;
+        rv.stroke();
+        rv.strokeStyle = "rgba(118,146,176,.26)";
+        rv.lineWidth = Math.max(1, CELL * 0.05);
+        rv.stroke();
+        blit(ctx, cut(river, drop), { blur: 1.4 });
+      }
+    }
+    // 2. The foot of every cliff in shadow, and a cold haze over the depth.
+    blit(ctx, inner(drop, CELL * 1.1, "#000"), { alpha: 0.9 });
+    blit(ctx, cut(fieldCanvas(w, h, MACRO, (v) => [24, 34, 56, 10 + smooth(0.3, 0.7, v) * 26]), drop));
+    // 3. The cliff faces: rock in layers, widest under the north rim (the far
+    // wall, which we look down at) and narrow under the west and east rims.
+    const faces = mk(w, h), fc = faces.getContext("2d");
+    fc.globalCompositeOperation = "lighten";
+    const north = fall(0, 1, CELL * 0.9), west = fall(1, 0, CELL * 0.5), east = fall(-1, 0, CELL * 0.5);
+    fc.drawImage(north, 0, 0);
+    fc.drawImage(west, 0, 0);
+    fc.drawImage(east, 0, 0);
+    const rock = mk(w, h), rx2 = rock.getContext("2d");
+    rx2.filter = "saturate(.75) brightness(.85)";
+    rx2.drawImage(tex(rockImg, 1.5, 19), 0, 0);
+    rx2.filter = "none";
+    // The strata: thin dark lines across the north face and down the sides,
+    // bent a little by the noise so they read as rock and not as rulings.
+    const strata = (field, horizontal) => {
+      const c = mk(w, h), x = c.getContext("2d"), d = x.createImageData(w, h), period = CELL * 0.13;
+      for (let py = 0; py < h; py++) {
+        for (let px = 0; px < w; px++) {
+          const i = py * w + px, at = (horizontal ? py : px) + (field[i] - 0.5) * CELL * 0.35;
+          const wave = Math.sin((at / period) * Math.PI * 2);
+          d.data[i * 4 + 3] = smooth(0.78, 0.97, wave) * 150;
+        }
+      }
+      x.putImageData(d, 0, 0);
+      return c;
+    };
+    const lines = strata(EDGE_B, true), upright = strata(EDGE_B, false);
+    const layered = mk(w, h), lx2 = layered.getContext("2d");
+    lx2.drawImage(cut(lines, north), 0, 0);
+    lx2.globalCompositeOperation = "lighten";
+    lx2.drawImage(cut(upright, west), 0, 0);
+    lx2.drawImage(cut(upright, east), 0, 0);
+    rx2.globalCompositeOperation = "source-over";
+    rx2.drawImage(solid(layered, "#000"), 0, 0);
+    rx2.globalCompositeOperation = "destination-in";
+    rx2.drawImage(faces, 0, 0);
+    ctx.drawImage(rock, 0, 0);
+    // The light falls from the north west: the east face, turned to it, a
+    // little brighter.
+    blit(ctx, cut(solid(east, "#f3dcae"), east), { alpha: 0.12, op: "overlay" });
+    // 4. The near (south) rim throws its shadow into the drop.
+    blit(ctx, solid(fall(0, -1, CELL * 0.4), "#000"), { alpha: 0.7 });
+    // 5. The lit rocky lip along every edge.
+    blit(ctx, edgeBand(drop, 0, 3, "#000"), { blur: 1, alpha: 0.4 });
+    blit(ctx, outline(drop, 2.2, "#e4d7bd"), { alpha: 0.7 });
+    blit(ctx, outline(drop, 4.5, "#14100b"), { alpha: 0.35 });
+  }
 
   // 4. Low walls.
   const lowW = mask((c) => c === "|", { blur: 4, amp: 0.12, soft: 0.05 }, EDGE_C);
@@ -366,7 +579,7 @@ ODMRender.render = function render(spec, cv) {
   // Masonry keeps a crisp edge; a tree clump, a hedge or an earth bank is a
   // blob, so nature skins soften the wall mask and bend it on the long noise.
   const wallEdge = skin.wallEdge || { blur: 4, amp: 0.16 };
-  const walls = mask((c) => c === "#", { blur: wallEdge.blur, amp: wallEdge.amp, soft: 0.05 }, wallEdge.blur > 6 ? EDGE_SOFT : EDGE_C);
+  const walls = mask(isWall, { blur: wallEdge.blur, amp: wallEdge.amp, soft: 0.05 }, wallEdge.blur > 6 ? EDGE_SOFT : EDGE_C);
   if (!low) {
     blit(ctx, solid(walls, "#000"), { blur: CELL * 0.45, alpha: 0.3, op: "multiply" });
   }
@@ -385,14 +598,120 @@ ODMRender.render = function render(spec, cv) {
   const wo = outline(walls, 2, "#0d0b09");
   blit(ctx, wo);
   blit(ctx, wo, { alpha: 0.6 });
-  layEdgeDecals(walls, (c) => c === "#", decalsFor(skin.wallDecals, skin.lip), { size: 0.8, thick: 0.24, shift: 0.14, density: 0.45, alpha: 0.75 });
+  layEdgeDecals(walls, isWall, decalsFor(skin.wallDecals, skin.lip), { size: 0.8, thick: 0.24, shift: 0.14, density: 0.45, alpha: 0.75 });
+  if (hasMirrorWall) {
+    // A mirror wall: the wall stays stone, and on each side that faces open
+    // ground it carries a pane of polished silver-blue glass in a thin dark
+    // frame, with crisp diagonal glints. A run of mirror squares facing the
+    // same way is one long pane, framed only at its ends.
+    const open = (x, y) => {
+      const c = at(x, y);
+      return c !== "#" && c !== "%" && c !== " ";
+    };
+    const depth = CELL * 0.4, inset = CELL * 0.05, end = CELL * 0.08;
+    const panes = mk(w, h), px2 = panes.getContext("2d"), frames = [];
+    px2.fillStyle = "#fff";
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        if (rows[y][x] !== "%") continue;
+        // A run's ends face open ground too, but a pane round the end of a
+        // run read as a rail: the glass goes only along the run's long side.
+        const runX = at(x - 1, y) === "%" || at(x + 1, y) === "%", runY = at(x, y - 1) === "%" || at(x, y + 1) === "%";
+        for (const [nx, ny] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+          if (!open(x + nx, y + ny)) continue;
+          const horizontal = nx === 0;
+          if (horizontal ? runY && !runX : runX && !runY) continue;
+          // The run goes on where the next square is a mirror facing this way.
+          const before = horizontal ? at(x - 1, y) === "%" && open(x - 1, y + ny) : at(x, y - 1) === "%" && open(x + nx, y - 1);
+          const after = horizontal ? at(x + 1, y) === "%" && open(x + 1, y + ny) : at(x, y + 1) === "%" && open(x + nx, y + 1);
+          const a = before ? 0 : end, b = after ? CELL : CELL - end;
+          let r;
+          if (horizontal) {
+            const top = ny > 0 ? (y + 1) * CELL - inset - depth : y * CELL + inset;
+            r = [x * CELL + a, top, b - a, depth];
+          } else {
+            const left = nx > 0 ? (x + 1) * CELL - inset - depth : x * CELL + inset;
+            r = [left, y * CELL + a, depth, b - a];
+          }
+          px2.fillRect(r[0], r[1], r[2], r[3]);
+          frames.push({ r, horizontal, outer: nx + ny > 0, before, after });
+        }
+      }
+    }
+    if (frames.length) {
+      // The frame: a dark band round every pane, under the glass.
+      blit(ctx, outline(panes, Math.max(1.5, CELL * 0.035), "#120e0a"), { alpha: 0.95 });
+      const glass = mk(w, h), gl = glass.getContext("2d");
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (rows[y][x] === "%") { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + 1); y1 = Math.max(y1, y + 1); }
+      const g = gl.createLinearGradient(x0 * CELL, y0 * CELL, x1 * CELL, (y1 + (x1 - x0) * 0.25) * CELL);
+      g.addColorStop(0, "#eef4fa");
+      g.addColorStop(0.25, "#a9bdd2");
+      g.addColorStop(0.5, "#6a83a0");
+      g.addColorStop(0.75, "#c3d2e2");
+      g.addColorStop(1, "#8ea4bd");
+      gl.fillStyle = g;
+      gl.fillRect(0, 0, w, h);
+      // Glints: crisp thin white diagonals, each with a soft wider twin.
+      gl.lineCap = "round";
+      const step = CELL * 0.9;
+      for (let k = -H * 2; k < (W + H) * 2; k++) {
+        const base = k * step + rnd(k, 3, 611) * CELL * 0.3;
+        gl.strokeStyle = "rgba(255,255,255,.9)";
+        gl.lineWidth = Math.max(1, CELL * 0.022);
+        gl.beginPath();
+        gl.moveTo(base, h);
+        gl.lineTo(base + h, 0);
+        gl.stroke();
+        gl.strokeStyle = "rgba(255,255,255,.35)";
+        gl.lineWidth = Math.max(1.5, CELL * 0.06);
+        gl.beginPath();
+        gl.moveTo(base + CELL * 0.16, h);
+        gl.lineTo(base + CELL * 0.16 + h, 0);
+        gl.stroke();
+      }
+      ctx.drawImage(cut(glass, panes), 0, 0);
+      // The edge toward open ground catches the light; the edge into the
+      // wall lies in the frame's shadow.
+      ctx.save();
+      for (const f of frames) {
+        const [x, y, fw, fh] = f.r;
+        ctx.lineWidth = Math.max(1, CELL * 0.025);
+        ctx.strokeStyle = "rgba(255,255,255,.92)";
+        ctx.beginPath();
+        if (f.horizontal) {
+          const ey = f.outer ? y + fh - 0.5 : y + 0.5;
+          ctx.moveTo(x, ey);
+          ctx.lineTo(x + fw, ey);
+        } else {
+          const ex = f.outer ? x + fw - 0.5 : x + 0.5;
+          ctx.moveTo(ex, y);
+          ctx.lineTo(ex, y + fh);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(10,14,22,.6)";
+        ctx.beginPath();
+        if (f.horizontal) {
+          const ey = f.outer ? y + 0.8 : y + fh - 0.8;
+          ctx.moveTo(x, ey);
+          ctx.lineTo(x + fw, ey);
+        } else {
+          const ex = f.outer ? x + 0.8 : x + fw - 0.8;
+          ctx.moveTo(ex, y);
+          ctx.lineTo(ex, y + fh);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
 
   // 7. Fittings: a door is a slab set into the wall run and rotated to it.
   const doorImg = pickVariant(skin.bind["+"], 0);
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       if (rows[y][x] !== "+") continue;
-      const horiz = at(x - 1, y) === "#" || at(x + 1, y) === "#", t = CELL * 0.36, len = CELL + 6;
+      const horiz = isWall(at(x - 1, y)) || isWall(at(x + 1, y)), t = CELL * 0.36, len = CELL + 6;
       ctx.save();
       ctx.translate((x + 0.5) * CELL, (y + 0.5) * CELL);
       if (!horiz) ctx.rotate(Math.PI / 2);

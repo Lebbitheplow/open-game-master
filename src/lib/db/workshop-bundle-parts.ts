@@ -1,4 +1,5 @@
 import { getDatabase } from "@/lib/db/core";
+import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
 import { getWorkshopForUser, listWorkshopsForUser } from "@/lib/db/workshops";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { refFor } from "@/lib/db/workshop-bundle-export";
@@ -47,9 +48,9 @@ export function insertBundleMap(
       `INSERT INTO prepared_maps
          (id, campaign_id, name, notes, tags_json, width, height, terrain, ambient,
           theme, lights_json, seed, backdrop_path, backdrop_transform_json, skin_json,
-          outdoors, labels_json, props_json, doors_json, zones_json, drawings_json,
+          outdoors, drop_feet, labels_json, props_json, doors_json, zones_json, drawings_json,
           overlay_path, ambience_json, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -69,6 +70,7 @@ export function insertBundleMap(
       art.backdrop ? JSON.stringify(map.backdropTransform) : "{}",
       JSON.stringify(normalizeMapSkin(map.skin)),
       map.outdoors === null ? null : map.outdoors ? 1 : 0,
+      normalizeDropFeet(map.dropFeet),
       JSON.stringify(normalizeLabels(map.labels, width, height)),
       JSON.stringify(normalizeProps(map.props, terrain, width, height)),
       JSON.stringify(normalizeDoors(map.doors, terrain, width, height)),

@@ -9,7 +9,9 @@
 // jumper where it reaches, on the same line.
 
 import type { Campaign } from "@/lib/db/campaigns";
-import { getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
+import { addFound, getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
+import { knownTerrain } from "@/lib/battlemap/unseen";
+import { settleDrops } from "@/lib/dm/drops";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import type { Encounter } from "@/lib/db/encounters";
 import { listEnemies } from "@/lib/db/encounters";
@@ -17,7 +19,7 @@ import { publishPersisted } from "@/lib/events";
 import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import type { BattleToken, XY } from "@/lib/battlemap/types";
 import { landingWithin, longJumpFeet, planLongJump } from "@/lib/srd/jump";
-import { chebyshev } from "@/lib/battlemap/types";
+import { TERRAIN, chebyshev, tileIndex } from "@/lib/battlemap/types";
 import { rollOwnDice } from "@/lib/dm/character-roll";
 import { jumpReach, windStepOn } from "@/lib/dm/jump-reach";
 import { runUpTiles } from "@/lib/srd/feat-moves";
@@ -61,9 +63,13 @@ export function jumpMove(input: {
   // the Wind's doubling for the turn: the reach the board view shows, from
   // the same helper (jump-reach.ts).
   const reach = jumpReach(sheet, runningStart, !scene && windStepOn(encounter, sheet.id));
+  // Planned on the ground the party knows (unseen.ts): a jump onto what
+  // looks like the drop is theirs to try, and an unseen wall is only met in
+  // the air.
+  const known = knownTerrain({ engine: map.terrain, drawn: map.drawnTerrain, width: map.width, height: map.height, found: new Set(map.found) });
   const planTo = (target: XY, dieFeet: number) =>
     planLongJump({
-      terrain: map.terrain,
+      terrain: known,
       width: map.width,
       height: map.height,
       occupied,
@@ -106,10 +112,28 @@ export function jumpMove(input: {
     return { error: plan.error, status: 400 };
   }
   const from = { x: token.x, y: token.y };
-  moveToken(token.id, landing.x, landing.y, scene ? 0 : token.movedThisRound + plan.cost);
+  // The true ground answers in the air: an unseen wall the jump meets stops
+  // it there, and the jumper comes down on the square before it (over the
+  // drop, they fall); a platform landed on is found.
+  const met = metInTheAir(map, plan.path);
+  const bumpNote = met.bumped ? `${sheet.name} leaps into something unseen at (${met.bumped.x},${met.bumped.y})` : null;
+  if (met.bumped) {
+    if (!met.stop) {
+      addFound(map.id, met.felt);
+      publishBattleMapUpdate(campaign.id);
+      return { error: `${bumpNote} and cannot jump that way.`, status: 409 };
+    }
+    landing = met.stop;
+  }
+  const spent = met.bumped ? plan.path.indexOf(landing) + 1 : plan.cost;
+  addFound(map.id, met.felt);
+  moveToken(token.id, landing.x, landing.y, scene ? 0 : token.movedThisRound + spent);
   const letGo = releaseGrapplesOutOfReach(campaign);
   let landed = "on their feet";
-  if (plan.landsInDifficult) {
+  // Brought down short by an unseen wall, the ground it lands on is the one
+  // that asks for the Acrobatics check.
+  const landsInDifficult = met.bumped ? map.terrain[tileIndex(map.width, landing.x, landing.y)] === TERRAIN.difficult : plan.landsInDifficult;
+  if (landsInDifficult) {
     const check = rollCharacterCheck(campaign, sheet, { skill: "acrobatics" }, checkSaid("land_jump", { dc: 10, named: true }));
     if (check.autoFailed || check.total < 10) {
       const fresh = getSheetById(sheet.id) ?? sheet;
@@ -132,6 +156,12 @@ export function jumpMove(input: {
     moveToken(token.id, opportunity.downedAt.x, opportunity.downedAt.y, moved?.movedThisRound ?? token.movedThisRound);
     publishBattleMapUpdate(campaign.id);
   }
+  if (bumpNote) {
+    zoneEffects.unshift(`${bumpNote} and comes down at (${landing.x},${landing.y}).`);
+  }
+  // A landing on open air is a fall (drops.ts).
+  const fell = settleDrops(campaign);
+  zoneEffects.push(...fell);
   return {
     ok: true,
     // Mirthful Leaps adds its d8 to "each long or high jump": the high jump
@@ -140,6 +170,21 @@ export function jumpMove(input: {
     jump: { feet: plan.feet, highJumpFeet: reach.highFeet + leapRolled, ...(reach.leapDie ? { highJumpDie: reach.leapDie } : {}), landed: leapNote ? `${landed} (${leapNote})` : landed },
     opportunity,
     zoneEffects,
-    lasting: plan.landsInDifficult || letGo.length > 0 || leapNote !== null,
+    lasting: landsInDifficult || letGo.length > 0 || leapNote !== null || met.felt.length > 0 || fell.length > 0,
   };
+}
+
+// What a jump meets on the true ground: the first unseen wall along its line
+// (the jumper comes down on the square before it, or stays put when it is the
+// first), and an unseen platform at the landing.
+function metInTheAir(map: BattleMap, path: XY[]): { bumped: XY | null; stop: XY | null; felt: number[] } {
+  for (let step = 0; step < path.length; step += 1) {
+    const index = tileIndex(map.width, path[step].x, path[step].y);
+    if (map.drawnTerrain[index] === TERRAIN.unseenwall && map.terrain[index] === TERRAIN.wall) {
+      return { bumped: path[step], stop: step > 0 ? path[step - 1] : null, felt: [index] };
+    }
+  }
+  const last = path[path.length - 1];
+  const index = last ? tileIndex(map.width, last.x, last.y) : -1;
+  return { bumped: null, stop: last ?? null, felt: index >= 0 && map.drawnTerrain[index] === TERRAIN.platform ? [index] : [] };
 }

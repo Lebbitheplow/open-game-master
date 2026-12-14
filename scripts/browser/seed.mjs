@@ -5269,7 +5269,86 @@ const creatorAudit = {};
   });
 }
 
+// The mirror canyon (docs/mirror-canyon-audit-2026-12-13.md): a human-GM
+// table on a canyon with rims either side, a zig-zag of unseen platforms
+// across the drop, unseen walls hanging in its air and a goblin standing on
+// one platform mid-air. The Mirror Canyon has a polished cliff face and a
+// still pool, so the party has found every platform the mirrors show; the
+// Blind Canyon is the same ground with plain rock and water, so the party has
+// found only the square the goblin stands on. The player runs both; the lead
+// plays a fighter at the west rim (153-mirror-canyon-look).
+const canyonTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const canyonGround = (width, height, mirrors) => {
+    const tiles = [...".".repeat(width * height)];
+    const set = (x, y, ch) => {
+      if (x > 0 && y > 0 && x < width - 1 && y < height - 1) tiles[y * width + x] = ch;
+    };
+    for (let x = 0; x < width; x += 1) {
+      tiles[x] = "#";
+      tiles[(height - 1) * width + x] = "#";
+    }
+    for (let y = 0; y < height; y += 1) {
+      tiles[y * width] = "#";
+      tiles[y * width + width - 1] = "#";
+    }
+    // The drop, with a ragged rim: the west rim juts out at the top, the east
+    // one at the bottom.
+    for (let y = 1; y < height - 1; y += 1) {
+      const west = y <= 3 ? 6 : 5;
+      const east = y >= height - 4 ? 13 : 14;
+      for (let x = west; x <= east; x += 1) set(x, y, "_");
+    }
+    // A cliff face along the north side of the drop, and a pool on the west rim.
+    for (let x = 7; x <= 12; x += 1) set(x, 1, mirrors ? "%" : "#");
+    for (const [x, y] of [[2, 11], [3, 11], [2, 12], [3, 12]]) set(x, y, mirrors ? ":" : "~");
+    // Rough ground on the rims.
+    for (const [x, y] of [[1, 2], [2, 2], [17, 11], [18, 12], [16, 3]]) set(x, y, ",");
+    // The way across, one hop at a time.
+    for (const [x, y] of [[5, 7], [6, 8], [7, 7], [8, 6], [9, 7], [10, 8], [11, 7], [12, 6], [13, 7], [14, 7]]) set(x, y, "=");
+    // Walls in the air: a flyer cutting across bumps into them.
+    for (const [x, y] of [[9, 10], [9, 11], [10, 11], [11, 3], [12, 3]]) set(x, y, "*");
+    return tiles.join("");
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    canyonTables[viewport] = {};
+    for (const [key, title, mirrors] of [["mirror", "Mirror Canyon", true], ["blind", "Blind Canyon", false]]) {
+      const table = campaigns.createCampaign(player.id, {
+        title: `${title} (${viewport})`,
+        description: "A canyon crossed on footing nobody can see.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 5,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const joined = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in joined) throw new Error(`could not seat the lead at ${title}: ${joined.error}`);
+      campaigns.setCampaignStatus(table.id, "active");
+      const hero = sheets.createSheet(table.id, world.owner.id, 5, heroInput({ name: "Kael Drummond", class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, dex: 14, con: 14, int: 10, wis: 12, cha: 10 } }));
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 2 }] } });
+      if (!started.ok) throw new Error(`${title}'s start_encounter failed: ${started.error}`);
+      await keepOpeningRolls(table.id);
+      const encounter = encounterRows.getActiveEncounter(table.id);
+      const board = maps.getBattleMapForEncounter(encounter.id);
+      maps.setBattleMapTerrain(board.id, canyonGround(board.width, board.height, mirrors));
+      getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}', lights_json = '[]', ambient = 'bright' WHERE id = ?").run(board.id);
+      maps.setBattleMapDropFeet(board.id, 300);
+      const [near, far] = encounterRows.listEnemies(encounter.id);
+      maps.moveToken(maps.getTokenByRef(board.id, hero.id).id, 3, 7, 0);
+      maps.moveToken(maps.getTokenByRef(board.id, near.id).id, 10, 8, 0);
+      maps.moveToken(maps.getTokenByRef(board.id, far.id).id, 16, 7, 0);
+      campaigns.setFloor(table.id, { mode: "open" });
+      canyonTables[viewport][key] = { id: table.id, hero: hero.id, mapId: board.id, width: board.width, height: board.height };
+    }
+  }
+}
+
 const ids = {
+  canyonTables,
   creatorAudit,
   fallenTables,
   storySoFarTableId: storySoFarTable.id,

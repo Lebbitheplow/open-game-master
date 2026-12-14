@@ -1,4 +1,4 @@
-import { blocksMove, chebyshev, inBounds, tileIndex, type XY } from "@/lib/battlemap/types";
+import { chebyshev, inBounds, sealsPassage, tileIndex, type XY } from "@/lib/battlemap/types";
 import { hasLineOfSight } from "@/lib/battlemap/los";
 
 // Measured templates: the cone, sphere, line and cube a spell is written in,
@@ -128,7 +128,9 @@ function lineTiles(map: TemplateMap, origin: XY, target: XY, reach: number): num
     if (!inBounds(map.width, map.height, x, y)) {
       break;
     }
-    if (blocksMove(map.terrain[tileIndex(map.width, x, y)] ?? "#")) {
+    // A drop stops no spell: a line of lightning crosses the canyon, and a
+    // sphere over it catches whoever flies there.
+    if (sealsPassage(map.terrain[tileIndex(map.width, x, y)] ?? "#")) {
       break;
     }
     const idx = tileIndex(map.width, x, y);
@@ -191,7 +193,7 @@ export function templateTiles(map: TemplateMap, spec: TemplateSpec): number[] {
       continue;
     }
     const idx = tileIndex(map.width, x, y);
-    if (seen.has(idx) || blocksMove(map.terrain[idx] ?? "#")) {
+    if (seen.has(idx) || sealsPassage(map.terrain[idx] ?? "#")) {
       continue;
     }
     if (!hasLineOfSight(map.terrain, map.width, origin.x, origin.y, x, y)) {

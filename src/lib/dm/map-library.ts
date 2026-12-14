@@ -453,6 +453,7 @@ export function deployPreparedMap(campaign: Campaign, mapId: string): LibraryOut
     },
     skin: prepared.skin,
     addonView: prepared.addonView,
+    dropFeet: prepared.dropFeet,
   });
   setBattleMapBackdrop(live.id, prepared.backdrop?.path ?? "", prepared.backdrop?.transform ?? null);
   restandOnPrepared(live.id, prepared);
@@ -539,6 +540,7 @@ export function openSceneOnPreparedMap(
     outdoors: prepared.outdoors,
     skin: prepared.skin,
     addonView: prepared.addonView,
+    dropFeet: prepared.dropFeet,
   });
   const spawns = partySpawnTiles(prepared.terrain, prepared.width, prepared.height, sheets.length);
   const fallback: XY = spawns[0] ?? { x: 1, y: 1 };

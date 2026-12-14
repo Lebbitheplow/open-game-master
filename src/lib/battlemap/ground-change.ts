@@ -1,6 +1,6 @@
 import { paintTerrain, type Brush } from "@/lib/battlemap/paint";
 import { footprintFits, footprintIndexes, type Footprint } from "@/lib/battlemap/footprint";
-import { blocksMove, inBounds, type XY } from "@/lib/battlemap/types";
+import { blocksMove, inBounds, isDrop, type XY } from "@/lib/battlemap/types";
 
 // The ground changing under a running fight on purpose: a prepared fight's
 // event turns squares of its map to another kind of ground (issue 685,
@@ -21,7 +21,10 @@ import { blocksMove, inBounds, type XY } from "@/lib/battlemap/types";
 //
 // Pure (no database), so the suites drive it directly.
 
-export type Standing = { id: string; x: number; y: number; footprint: Footprint };
+// `falls`: a creature on foot, which ground opening into the drop under it
+// drops (src/lib/dm/drops.ts) rather than shuffles aside; a prop, a figure
+// the GM placed and a flyer are set down beside it as before.
+export type Standing = { id: string; x: number; y: number; footprint: Footprint; falls?: boolean };
 
 export type GroundPlan =
   | { terrain: string; moves: Array<{ id: string; x: number; y: number }> }
@@ -102,7 +105,8 @@ export function restandOn(
   const moves: Array<{ id: string; x: number; y: number }> = [];
   for (const token of standing) {
     const own = footprintIndexes(width, token, token.footprint);
-    if (!own.some((index) => blocksMove(ground[index] ?? ""))) {
+    const holdsThem = (ch: string) => !blocksMove(ch) || (token.falls === true && isDrop(ch));
+    if (own.every((index) => holdsThem(ground[index] ?? ""))) {
       continue;
     }
     own.forEach((index) => taken.delete(index));

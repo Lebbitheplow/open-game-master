@@ -17,6 +17,7 @@ import { fitEventsToBoard, outcomeLine, type FightAction, type FightEvent } from
 import { sameBoard, type BoardStamp } from "@/lib/dm/fight-ground-logic";
 import { isDefeated } from "@/lib/dm/knockout";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
+import { settleDrops } from "@/lib/dm/drops";
 
 // "The ground changes" at the table (issue 685; what it is:
 // src/lib/dm/fight-ground-logic.ts). The squares name the fight's prepared
@@ -71,7 +72,7 @@ export function changeGround(
     height: map.height,
     tiles: action.tiles,
     terrain: action.terrain,
-    standing: tokens.map((token) => ({ id: token.id, x: token.x, y: token.y, footprint: footprint(token) })),
+    standing: tokens.map((token) => ({ id: token.id, x: token.x, y: token.y, footprint: footprint(token), falls: (token.kind === "pc" || token.kind === "enemy") && token.movement !== "fly" })),
   });
   if ("error" in plan) {
     return { refused: plan.error };
@@ -84,7 +85,10 @@ export function changeGround(
   // so the fog memory goes, as it does for a GM's painted wall.
   clearExplored(map.id);
   publishBattleMapUpdate(campaign.id);
-  return { line: outcomeLine({ kind: "ground", terrain: action.terrain, moved: movedNames(campaign, tokens, plan.moves, enemies) }) };
+  // Ground that opened into the drop under someone on foot drops them.
+  const fell = settleDrops(campaign);
+  const line = outcomeLine({ kind: "ground", terrain: action.terrain, moved: movedNames(campaign, tokens, plan.moves, enemies) });
+  return { line: fell.length ? `${line} ${fell.join(" ")}` : line };
 }
 
 // Who the table is told was pushed clear: the people it can see standing

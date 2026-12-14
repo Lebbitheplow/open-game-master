@@ -121,10 +121,11 @@ export function ConfirmHost() {
       width="w-[min(92vw,26rem)]"
     >
       <p className="text-sm leading-relaxed text-stone-300">{current.message}</p>
+      {/* Every answer is a finger-sized target (40px), as AGENTS.md asks of a control on a phone. */}
       <div className="mt-5 flex justify-end gap-2">
         {current.kind === "confirm" ? (
           <>
-            <button type="button" onClick={() => close(false)} className={ui.btnSmall}>
+            <button type="button" onClick={() => close(false)} className={`${ui.btnSmall} min-h-10`}>
               {t("Cancel")}
             </button>
             <button
@@ -134,8 +135,8 @@ export function ConfirmHost() {
               onClick={() => close(true)}
               className={
                 current.tone === "danger"
-                  ? "rounded-md border border-red-800/70 bg-red-950/50 px-3 py-1.5 text-sm text-red-200 hover:bg-red-950/80"
-                  : ui.btnPrimary
+                  ? "min-h-10 rounded-md border border-red-800/70 bg-red-950/50 px-3 py-1.5 text-sm text-red-200 hover:bg-red-950/80"
+                  : `${ui.btnPrimary} min-h-10`
               }
             >
               {current.actionLabel ?? t("Yes")}
@@ -143,7 +144,7 @@ export function ConfirmHost() {
           </>
         ) : (
           // eslint-disable-next-line jsx-a11y/no-autofocus -- the notice just opened, so the focus starts on its one button, as the browser's own alert does
-          <button type="button" autoFocus onClick={() => close(true)} className={ui.btnPrimary}>
+          <button type="button" autoFocus onClick={() => close(true)} className={`${ui.btnPrimary} min-h-10`}>
             {t("OK")}
           </button>
         )}

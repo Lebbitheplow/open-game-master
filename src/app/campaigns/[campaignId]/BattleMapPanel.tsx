@@ -45,7 +45,8 @@ import { PromptDialog } from "@/components/ui/PromptDialog";
 import { cn } from "@/lib/cn";
 import { jumpRulerFor, moveNotesFrom, rulerFor } from "@/lib/battlemap/board-move";
 import { BoardMoveHints, JumpArc, useBoardMoveModes, moveModeHint } from "@/app/campaigns/[campaignId]/BoardMoveModes";
-import { TILE_FEET } from "@/lib/battlemap/types";
+import { TERRAIN, TILE_FEET } from "@/lib/battlemap/types";
+import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { footprintDistance } from "@/lib/battlemap/footprint";
 
 import { useAreaAim } from "@/app/campaigns/[campaignId]/BoardAreaAim";
@@ -82,6 +83,7 @@ import {
   type TurnHudBudget,
 } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { IntentLayer } from "@/app/campaigns/[campaignId]/BoardIntent";
+import { BoardMapKey } from "@/app/campaigns/[campaignId]/BoardMapKey";
 import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
 import type { TokenIntent } from "@/lib/battlemap/intent";
@@ -539,6 +541,22 @@ export function BattleMapPanel({
 
   async function moveTo(x: number, y: number) {
     const start = view.tokens.find((token) => token.id === view.myTokenId);
+    // A walker's step onto what looks like the drop is one off the edge: an
+    // unseen platform the party has not found may hold them, or they fall
+    // the map's depth (src/lib/dm/drops.ts). The board lights the square in
+    // red (battleMapCanyon.tsx BrinkStep); this asks before it is taken. A
+    // flyer hovers over the drop, so nothing is asked of one.
+    const flying = view.myTokenId ? view.tokenElevation[view.myTokenId] === "flying" : false;
+    if (
+      !flying &&
+      view.terrain[y * view.width + x] === TERRAIN.chasm &&
+      !(await appConfirm(t("Step off the edge? If nothing unseen holds you, you fall."), {
+        title: t("Step off the edge"),
+        actionLabel: t("Step off"),
+      }))
+    ) {
+      return;
+    }
     const moved = await post("/battle-map/move", { x, y, ...moveBody });
     if (moved) {
       setHover(null);
@@ -670,6 +688,23 @@ export function BattleMapPanel({
     };
   }, [targeting, myToken, aimTargets, aimHoverId]);
 
+  // The step off the edge the pointer rests on, or a tap has aimed: the one
+  // drop square marked as a step off (battleMapCanyon.tsx BrinkStep). The
+  // cells keep the rest quiet, so the rim is not one long red column. The
+  // same squares the cells give a step-off target: a walker's lit drop.
+  const brinkAt = livePending ?? hover;
+  const brink = useMemo(() => {
+    if (!brinkAt || held || aimingArea) {
+      return null;
+    }
+    const index = brinkAt.y * gridView.width + brinkAt.x;
+    const flying = gridView.myTokenId ? gridView.tokenElevation[gridView.myTokenId] === "flying" : false;
+    if (flying || gridView.terrain[index] !== TERRAIN.chasm || !gridView.reachable.includes(index)) {
+      return null;
+    }
+    return { x: brinkAt.x, y: brinkAt.y };
+  }, [brinkAt, held, aimingArea, gridView]);
+
   const overlay = useMemo<MapOverlay>(
     () => ({
       template: liveMeasure?.tiles,
@@ -679,8 +714,9 @@ export function BattleMapPanel({
       sketch: sketch ? { kind: drawKind, points: sketch, tone: drawTone } : null,
       aim,
       area: areaAim.overlay,
+      brink,
     }),
-    [liveMeasure, ruler, pings, held, teleporting, sketch, drawKind, drawTone, aim, areaAim.overlay],
+    [liveMeasure, ruler, pings, held, teleporting, sketch, drawKind, drawTone, aim, areaAim.overlay, brink],
   );
 
   async function endTurn() {
@@ -1715,6 +1751,9 @@ export function BattleMapPanel({
       />
       </div>
       {cam.locked ? null : <BoardKeyStrip />}
+      {/* What the canyon's ground means, on a board that has any (BoardMapKey.tsx).
+          An addon's own view draws its board its own way, so it has no key here. */}
+      {addonView ? null : <BoardMapKey terrain={gridView.terrain} gm={view.fullVision} theme={view.theme} raised={cam.locked} />}
       {cam.locked ? (
         <div className="board-foot-note absolute bottom-2 left-2 z-10 flex items-center gap-2 rounded-md border border-amber-800/60 bg-stone-950/90 px-2 py-1 text-[11px] text-amber-200 shadow-elev-1">
           <Lock className="size-3" />

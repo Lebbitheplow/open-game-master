@@ -3,7 +3,7 @@
 // and the renderer all ask this module rather than each guessing from the
 // size word. Pure and dependency-free.
 
-import { blocksMove, tileAt, tileIndex, type XY } from "@/lib/battlemap/types";
+import { blocksMove, isDrop, tileAt, tileIndex, type XY } from "@/lib/battlemap/types";
 
 export type Footprint = 1 | 2 | 3 | 4;
 
@@ -117,17 +117,23 @@ export function footprintSide(spot: XY, spotFootprint: Footprint, at: XY, footpr
 // (`occupied`, every other token's whole space). Null when it fits. A push
 // or a throw that read the corner alone set a Large creature, or a rider on
 // a Large mount, half inside whoever stood past its far squares.
+//
+// `forced`: a shove, a push, a pull or a throw, which may carry a creature
+// out over the drop; it falls there (src/lib/dm/drops.ts). A creature placed
+// of its own accord (a teleport beside an ally) never lands on open air.
 export function spaceRefusal(
   board: { terrain: string; width: number; height: number },
   occupied: ReadonlySet<number>,
   at: XY,
   footprint: Footprint,
+  forced = false,
 ): "edge" | "wall" | "taken" | null {
   const squares = footprintTiles(at, footprint);
   if (squares.some((square) => square.x < 0 || square.y < 0 || square.x >= board.width || square.y >= board.height)) {
     return "edge";
   }
-  if (squares.some((square) => blocksMove(tileAt(board.terrain, board.width, square.x, square.y)))) {
+  const solid = (ch: string) => blocksMove(ch) && !(forced && isDrop(ch));
+  if (squares.some((square) => solid(tileAt(board.terrain, board.width, square.x, square.y)))) {
     return "wall";
   }
   return squares.some((square) => occupied.has(tileIndex(board.width, square.x, square.y))) ? "taken" : null;

@@ -169,6 +169,11 @@ Result:
   | `+` | door | a door the GM can open, lock or hide |
   | `\|` | low wall | blocks movement, not sight; half cover behind it |
   | `^` | climb | climbing (doubled cost without a climb speed) |
+  | `_` | chasm | a drop: flyers cross it, anyone else who ends up there falls the map's drop depth and leaves the board |
+  | `=` | unseen platform | open ground over the drop; players see the drop until the party finds it |
+  | `*` | unseen wall | blocks movement, flying and attacks, not sight; players see the ground around it until found |
+  | `%` | mirror wall | a wall that shows players every unseen square in its line of sight |
+  | `:` | mirror pool | water that shows players every unseen square in its line of sight |
 
   Movement, sight, cover and fog read nothing else. A wall in your model that
   is not a `#` in the terrain is decoration a creature walks through; make
