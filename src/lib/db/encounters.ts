@@ -137,6 +137,10 @@ export type Encounter = {
   // (src/lib/dm/foe-return.ts, issue #667). Null while it runs, and on a
   // fight that ended before it was kept.
   endedInstant: number | null;
+  // When the turn under way began, in ms (saveEncounter keeps it): what a
+  // turn timer counts from. Absent on a fight no save has touched since the
+  // column came.
+  turnSince?: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -226,6 +230,7 @@ type EncounterRow = {
   legendary_json: string | null;
   summary_json: string | null;
   ended_instant?: number | null;
+  turn_since?: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -328,6 +333,7 @@ function mapEncounter(row: EncounterRow): Encounter {
     summary: row.summary,
     summaryCard: parseJson<EncounterSummary | null>(row.summary_json ?? "null", null),
     endedInstant: typeof row.ended_instant === "number" ? row.ended_instant : null,
+    ...(typeof row.turn_since === "number" ? { turnSince: row.turn_since } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -484,14 +490,28 @@ export function getActiveBoard(campaignId: string): Encounter | null {
   return getActiveEncounter(campaignId) ?? getActiveScene(campaignId);
 }
 
+// The turn a turn timer runs for: the turn under way, and the enemies' pass
+// held before it as a turn of its own (enemies-due.ts), so the player's time
+// starts when the GM hands the turn on, not while the monsters act. Empty
+// while the order is still collected.
+export function timedTurnKey(encounter: Pick<Encounter, "round" | "order" | "turnIndex" | "orderReady" | "legendary">): string {
+  if (!encounter.orderReady) {
+    return "";
+  }
+  return `${turnKey(encounter)}${encounter.legendary.due?.length ? ":enemies" : ""}`;
+}
+
 export function saveEncounter(encounter: Encounter) {
   // The fight as the GM turn found it, kept for its revert (issue 685).
   keepRow("encounters", encounter.id);
+  const key = timedTurnKey(encounter);
   getDatabase()
     .prepare(
       `UPDATE encounters SET status = ?, round = ?, turn_index = ?, order_ready = ?,
        order_json = ?, waiting_seq = ?, turn_budget_json = ?, surprised_ids_json = ?,
-       reactions_used_json = ?, ammo_spent_json = ?, legendary_json = ?, outcome = ?, updated_at = ? WHERE id = ?`,
+       reactions_used_json = ?, ammo_spent_json = ?, legendary_json = ?, outcome = ?, updated_at = ?,
+       turn_since = CASE WHEN turn_key IS ? AND turn_since IS NOT NULL THEN turn_since ELSE ? END,
+       turn_key = ? WHERE id = ?`,
     )
     .run(
       encounter.status,
@@ -507,6 +527,9 @@ export function saveEncounter(encounter: Encounter) {
       JSON.stringify(encounter.legendary),
       encounter.outcome,
       nowIso(),
+      key,
+      Date.now(),
+      key,
       encounter.id,
     );
 }

@@ -9,6 +9,8 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "app/campaigns/[campaignId]/DmInitiativePanel.tsx#whole-single": [["key",1,"the round:index key of the turn a row was opened in (UI state, not a name)"]],
+    "lib/dm/gm-tracker-logic.ts#keyed": [["key",6,"ids: sheets and enemies by id, and a sheet's conditionMeta by the condition key it was written under"]],
     "lib/dm/tool-cost.ts#keyed": [["key",2,"the kept counts, the probes in flight and the tools-free baseline, each by a server's id and a hash of the tool list (cache keys)"]],
     "lib/dm/tool-cost-logic.ts#partial": [["key",1,"whether a server's render of a request holds each tool's own name (a tool name, engine vocabulary), which proves the template wrote the tools out: no record a person named"]],
     "lib/dm/item-read-logic.ts#helper": [["search",1,"the narration's sentence that holds a reader's quote (find over its sentences), a passage found in prose"]],

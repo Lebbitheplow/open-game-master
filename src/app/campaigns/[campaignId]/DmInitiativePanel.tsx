@@ -1,9 +1,14 @@
 "use client";
 
 import { extraTurnTagT } from "@/lib/battlemap/initiative-rows";
-import { ChevronDown, ChevronUp, Clock, ListRestart, Plus, SkipBack, SkipForward, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Clock, ListRestart, Plus, SkipBack, SkipForward, Trash2, Zap } from "lucide-react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
-import { useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useGmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
+import { GmTableBar } from "@/app/campaigns/[campaignId]/GmTableBar";
+import { TrackerStats } from "@/app/campaigns/[campaignId]/GmTrackerRow";
+import { preloadable } from "@/lib/preloadable";
+import { conditionCall, trackerRows } from "@/lib/dm/gm-tracker-logic";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
@@ -12,6 +17,11 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TokenFace, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { useT } from "@/lib/locale";
+
+// The quick buttons open the console's own forms, which carry the Hand's
+// card builders; loaded when a row opens, so the board (and the TV view,
+// which draws this panel's dialog) keeps them out of its first load.
+const GmQuickActions = preloadable(() => import("@/app/campaigns/[campaignId]/GmQuickActions").then((module) => module.GmQuickActions));
 
 // The kinds' words by entry kind; the keys live with the board group.
 const KIND_LABEL_KEYS: Record<string, string> = {
@@ -53,6 +63,22 @@ export function DmInitiativePanel({
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [initiative, setInitiative] = useState(12);
+  // The fight tracker (GmDesk.tsx): every row's hit points, conditions and
+  // quick buttons, where the table handed this panel the party's sheets.
+  const desk = useGmDesk();
+  const rows = useMemo(() => (desk ? trackerRows(encounter, desk.sheets) : null), [desk, encounter]);
+  // Whose quick buttons are open: the turn's own by default, and again each
+  // time the turn passes; the GM opens any other row by hand.
+  // A choice is kept with the turn it was made in, so the turn passing falls
+  // back to the new turn's own row.
+  // The turn's own stamp (saveEncounter keeps it), or for an older host the
+  // round and who is up, never the slot number (turnKey in encounters.ts).
+  const turnKey = encounter.turnSince !== undefined
+    ? String(encounter.turnSince)
+    : `${encounter.round}:${encounter.order[encounter.turnIndex]?.id ?? ""}`;
+  const [choice, setChoice] = useState<{ turn: string; key: string | null } | null>(null);
+  const opened = choice && choice.turn === turnKey ? choice.key : undefined;
+  const setOpened = (key: string | null) => setChoice({ turn: turnKey, key });
 
   async function send(body: unknown) {
     if (busy) {
@@ -81,9 +107,30 @@ export function DmInitiativePanel({
     }
   }
 
+  async function clearCondition(row: NonNullable<typeof rows>[number], condition: string) {
+    const call = conditionCall(row, condition, false);
+    if (!call || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/campaigns/${campaignId}/dm/invoke`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(call),
+      });
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) setError(data.error ?? t("The engine refused that."));
+    } catch {
+      setError(t("Could not reach the table."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (!encounter.orderReady) {
     return (
       <div className="mt-2 space-y-1 text-[11px] text-stone-500">
+        {desk ? <GmTableBar campaignId={campaignId} encounter={encounter} /> : null}
         <p>
           {t("Every player has been asked for initiative; the order locks once the last roll is in. The monsters have already rolled.")}
         </p>
@@ -101,7 +148,8 @@ export function DmInitiativePanel({
   const due = encounter.enemiesDue ?? [];
 
   return (
-    <section className="mt-2 space-y-1.5 rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2">
+    <section className="mt-2 space-y-1.5 rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2" data-gm-tracker={desk ? "" : undefined}>
+      {desk ? <GmTableBar campaignId={campaignId} encounter={encounter} /> : null}
       <div className="flex flex-wrap items-center gap-1">
         <p className="mr-auto text-xs font-medium uppercase tracking-wide text-stone-500">
           {t("The order")}
@@ -219,6 +267,8 @@ export function DmInitiativePanel({
           // A combatant on the side its kind does not fight on wears that
           // side's colour down the row's edge and says it (SideBadge.tsx).
           const side = offSide(encounter, entry.id, entry.kind);
+          const row = rows?.[index] ?? null;
+          const open = row ? (opened === undefined ? index === encounter.turnIndex : opened === row.key) : false;
           return (
             <li
               key={`${entry.id}-${index}`}
@@ -231,6 +281,7 @@ export function DmInitiativePanel({
                   : "border-stone-800",
                 side === "foe" && "border-l-4 border-l-red-500",
                 side === "party" && "border-l-4 border-l-stone-400",
+                row?.out && "opacity-60",
               )}
             >
               <span className="w-6 shrink-0 text-right font-mono text-[10px] text-stone-500">
@@ -274,6 +325,18 @@ export function DmInitiativePanel({
               {/* The row's four buttons travel together: on the name's line when
                   they fit, all on the next when they do not, never one left behind. */}
               <span role="group" aria-label={t("Order controls for {name}", { name: entry.name })} className="ml-auto flex shrink-0 items-center">
+                {row ? (
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpened(open ? null : row.key)}
+                    aria-label={t("Quick actions for {name}", { name: entry.name })}
+                    title={t("Quick actions: damage, healing, conditions")}
+                    className={cn(ROW_ICON, open && "text-amber-300")}
+                  >
+                    <Zap className="size-3.5" />
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   disabled={busy}
@@ -325,6 +388,20 @@ export function DmInitiativePanel({
                 <span className="basis-full pl-14">
                   <SideBadge side={side} />
                 </span>
+              ) : null}
+              {row ? <TrackerStats row={row} busy={busy} onClear={(condition) => void clearCondition(row, condition)} /> : null}
+              {row && open && desk ? (
+                <Suspense fallback={null}>
+                <GmQuickActions
+                  campaignId={campaignId}
+                  row={row}
+                  current={index === encounter.turnIndex && !encounter.enemyTurns}
+                  encounter={encounter}
+                  sheets={desk.sheets}
+                  variantRules={desk.variantRules}
+                  onBoard={desk.onBoard.has(entry.id)}
+                />
+                </Suspense>
               ) : null}
             </li>
           );

@@ -2177,6 +2177,12 @@ function ensureSchema(db: SqliteDatabase) {
     // the seventy-odd places that ask it. Scenes are fetched by name instead
     // (getActiveScene), so no combat rule ever sees one.
     ["kind", `TEXT NOT NULL DEFAULT 'fight'`],
+    // The turn under way (turnKey, with the enemies' pass before it as a turn
+    // of its own) and the instant in ms it began. Written by saveEncounter
+    // only when the key changes, so every screen counts a turn timer from the
+    // same moment and a reload does not restart it (src/lib/dm/table-timer-logic.ts).
+    ["turn_key", `TEXT`],
+    ["turn_since", `INTEGER`],
   ]);
 
   // The binder (docs/workshop-parity-audit.md phase 14). A lore entry is

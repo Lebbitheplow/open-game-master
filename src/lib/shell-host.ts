@@ -124,6 +124,11 @@ export interface ShellHost {
   // does, which both apps already take.
   reportFacts?(): Promise<ShellReportFacts>;
   saveReport?(input: { name: string; text: string }): Promise<ShellReportSaved>;
+  // The table's TV view in a second window, on the display the app is not
+  // on (the desktop app's table screen). False when it could not open one.
+  // Absent on Android and in apps that do not offer it; the page then shows
+  // the view in place (GmTableBar.tsx).
+  openTableScreen?(campaignId: string): Promise<boolean>;
 }
 
 export type NativeBoardRect = { x: number; y: number; width: number; height: number };

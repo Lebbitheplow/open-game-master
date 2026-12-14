@@ -1,5 +1,6 @@
 "use client";
 
+import { GmTableBar } from "@/app/campaigns/[campaignId]/GmTableBar";
 import { EmptyState } from "@/components/EmptyState";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -331,6 +332,10 @@ export function DmConsolePanel({
           commands={commands}
         />
       </div>
+
+      {/* The timer and the standby screen, at a reach in and out of a fight
+          (GmTableBar.tsx); the fight tracker carries the same pair. */}
+      <GmTableBar campaignId={campaignId} encounter={encounter} />
 
       <div data-tour="dm-floor">
         <FloorControl campaignId={campaignId} mode={floorMode} />

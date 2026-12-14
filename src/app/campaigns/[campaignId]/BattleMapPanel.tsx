@@ -1,5 +1,8 @@
 "use client";
 
+import { TableTimerBadge } from "@/app/campaigns/[campaignId]/TableTimerFace";
+import { TableStandby } from "@/app/campaigns/[campaignId]/TableStandby";
+import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
 import { ThemeOrnaments } from "@/components/ThemeOrnaments";
@@ -163,8 +166,15 @@ export function BattleMapPanel({
   meUserId = "",
   activeSheetId = "",
   multiCharacter = "off",
+  tableTimer = null,
+  curtain = false,
 }: {
   campaignId: string;
+  // The GM's table timer, shown on the board for the table, and the GM's
+  // standby screen, laid over the board for everyone but the GM
+  // (src/lib/dm/table-timer-logic.ts, table-curtain.ts).
+  tableTimer?: TableTimer | null;
+  curtain?: boolean;
   // Who is looking, which of their characters they play, and whether the
   // table lets a player field several: the enlarged tabletop offers the
   // switch, since it covers the Party panel that usually does.
@@ -1624,6 +1634,14 @@ export function BattleMapPanel({
       {/* The chrome of the stage (BoardChrome.tsx), fixed to the frame so it
           stays put while the camera moves under it. */}
       {!nativeHudActive ? <>
+      {!scene && encounter && tableTimer ? (
+        // The GM's timer, top centre of the board: the turn's time left,
+        // where every seat is already looking. The GM's own tracker rings
+        // its bell, so the GM's board stays quiet.
+        <div className="pointer-events-none absolute left-1/2 top-2 z-10 -translate-x-1/2 @md:top-3.5">
+          <TableTimerBadge timer={tableTimer} encounter={encounter} quiet={canDirect} />
+        </div>
+      ) : null}
       {!scene && encounter && !orderAbove ? (
         <InitiativeRail
           namesOnly={addonViewport}
@@ -1847,7 +1865,7 @@ export function BattleMapPanel({
     // board-panel: where the panel is given a fixed window (the fight stage,
     // the shared screen, the side panel and the phone) its header and footer
     // stay put and the board takes what is left (world.css, issue 87).
-    <div className="board-panel space-y-2">
+    <div className={cn("board-panel space-y-2", curtain && !canDirect && "relative")}>
       {/* board-head: on the fight stage the heading is read off the frame
           (the order rail names the round, the turn HUD names whose turn) and
           the tools ride on the board, so the row is the board's (world.css). */}
@@ -2044,9 +2062,12 @@ export function BattleMapPanel({
               {!scene && !nativeBattlefieldActive ? <TabletopOrder encounter={encounter} faceOf={faceOfEntry} /> : null}
             </div>
 
+            {/* The enlarged board is the same board: the standby covers it too. */}
+            {curtain && !canDirect ? <TableStandby /> : null}
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+      {curtain && !canDirect ? <TableStandby /> : null}
     </div>
   );
 }

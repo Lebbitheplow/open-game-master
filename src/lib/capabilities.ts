@@ -271,6 +271,11 @@ export const SERVER_FEATURES = {
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
   resolveAsPlayed: true,
+  // The GM's table timer and standby screen: /dm/timer, /dm/curtain, the
+  // snapshot's tableTimer and curtain, and their events
+  // (src/lib/dm/table-timer.ts, table-curtain.ts). An older host has neither
+  // route, so its GM is not offered the buttons.
+  gmTableTools: true,
   // A prepared fight's Events (issue 685): the extras' `events`, which an
   // older host drops while saving the rest of the plan and never runs, so
   // the Events section of the fight's plan stays hidden there.
