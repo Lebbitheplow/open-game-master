@@ -62,10 +62,11 @@
   --material-paper: #eeebe5;
   --material-metal: #3a3334;
   --material-edge: #8d8782;
-  --material-panel-wash: linear-gradient(#f7f4eeeb, #eae7e1eb);
-  --material-control-wash: linear-gradient(#f2efe9de, #d8d4cede);
-  --material-body-wash: linear-gradient(#e9e7e3eb, #dbd8d3eb);
-  --material-scrim: linear-gradient(#ebe8e399, #ebe8e340 45%, #ebe8e3bb);
+  /* Thinner than night's: the day texture is pale ash, so its cracks may show. */
+  --material-panel-wash: linear-gradient(#f7f4eec2, #eae7e1cc);
+  --material-control-wash: linear-gradient(#f2efe9b3, #d8d4cec7);
+  --material-body-wash: linear-gradient(#e9e7e3ad, #dbd8d3b8);
+  --material-scrim: linear-gradient(#ebe8e380, #ebe8e31f 45%, #ebe8e399);
 }
 
 /* Materials that hold in both brightness modes: black iron fittings, oxblood

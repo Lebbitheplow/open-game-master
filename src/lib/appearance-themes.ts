@@ -134,6 +134,12 @@ export const APPEARANCE_THEMES = [
       corner: "/assets/themes/inferno/gem-ring-corner-v1.webp",
       backdrop: "/assets/themes/inferno/brimstone-cavern-v1.webp",
     },
+    // The same ground the morning after: white ash over the black glass, a
+    // dull red sun, and crimson left only in the cracks. The iron holds.
+    artDay: {
+      texture: "/assets/themes/inferno/cracked-ash-v1.webp",
+      backdrop: "/assets/themes/inferno/ash-waste-v1.webp",
+    },
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
