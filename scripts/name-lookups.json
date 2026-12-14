@@ -30,6 +30,7 @@
     "lib/dm/item-logic.ts#whole-single": [["search",1,"srdNameFor: the item's own name against the srdName sent beside it, textKey on both sides, to read a name sent twice as no list name; a miss asks for the call again as before, and no row is chosen by it"]],
     "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"]],
     "app/characters/builder/buildMath.ts#bypass": [["key",1,"a receipt weapon's name shown by its official Chinese name (contentName), display only; the math reads the receipt row itself"]],
+    "lib/content/russian-text.ts#keyed": [["key",1,"a creature's Russian description by its book and slug, with the English it replaces"]],
     "lib/content/item-labels.ts#bypass": [["parse",2,"Read the displayed item name solely to preserve a custom spelling or extract its printed magic bonus; no rule lookup bypasses rowName."]],
     "lib/content/item-labels.ts#whole-single": [["identity",1,"Compare the whole name with the canonical row through textKey to preserve custom item names."],["key",1,"Recognize a translation-table miss by its unchanged fallback display label."]],
     "app/campaigns/[campaignId]/PushToTalk.tsx#whole-single": [["key",1,"the hint line already shown and the draft as it stood at the mark: ODM's own strings, no record's name"]],

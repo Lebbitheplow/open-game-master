@@ -228,6 +228,7 @@
     "lib/dm/deploy-opening-logic.ts#str-eq": [["key",1,"start_encounter's own field name distanceFeet (a tool argument name)"]],
     "lib/dm/last-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
     "lib/srd/trigger-table.ts#str-list": [["key",1,"trigger kinds (engine vocabulary)"]],
+    "lib/content/russian-text.ts#str-eq": [["key",2,"a content kind (the route's key) and a row's source (homebrew) as stored"]],
     "lib/content/subclass-choices.ts#[a-z]": [["key",3,"ODM's own pick ids (choice/option) and a choice id made from its label"]],
     "lib/content/subclass-choices.ts#toLowerCase": [["key",1,"a choice id made from its label"]],
     "lib/dm/attack-damage-riders.ts#re-word": [["table-language",1,"meaning reader: the damage type read from a Divine Strike feature's text (authored, pack and workshop subclasses)"]],

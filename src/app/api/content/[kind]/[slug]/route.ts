@@ -2,6 +2,8 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { getEntryDetail } from "@/lib/content";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { localizeItemEntryFr } from "@/lib/content/item-descriptions-fr";
+import { russianEntry } from "@/lib/content/russian-text";
+import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { bookLocaleOf } from "@/lib/rulebook/book";
 import { bundledItemRows, bundledSpellRows } from "@/lib/rulebook/catalog-rows";
 import { bundledGearRow } from "@/lib/workshop/bundled-gear-rows";
@@ -62,10 +64,15 @@ export async function GET(
   }
 
   const french = bookLocaleOf(request) === "fr";
+  // A Russian reader reads a creature's description in Russian where the
+  // translator's table carries it (russian-text.ts), by the language they
+  // picked (the odm_locale cookie) as well as by the header.
+  const russian = readerLocaleOf(request) === "ru";
+  const inReadersWords = <T,>(row: T): Promise<T> | T => (russian ? russianEntry(kind, row) : row);
   const entry = getEntryDetail(kind as Parameters<typeof getEntryDetail>[0], decoded);
   if (entry) {
     const withLabel = withBestEffort(kind, entry, { classSlug: String(entry.data.class_slug ?? "") || undefined });
-    return Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(withLabel) : withLabel });
+    return Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(withLabel) : await inReadersWords(withLabel) });
   }
   // The bundled book's rows the search serves with no pack ("srd:web",
   // "srd-gear:longsword"), so their info reads with no pack too.
@@ -78,7 +85,7 @@ export async function GET(
           ? bundledGearRow(decoded)
           : null;
   if (bundled) {
-    return Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(bundled) : bundled });
+    return Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(bundled) : await inReadersWords(bundled) });
   }
   const brewed = homebrewKind ? findHomebrewBySlug(scope.userIds, homebrewKind, decoded) : null;
   return brewed ? asEntry(brewed) : Response.json({ error: "Not found." }, { status: 404 });

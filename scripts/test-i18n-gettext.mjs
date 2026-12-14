@@ -157,6 +157,32 @@ assert.equal(resolveLocale({ cookieHeader: "odm_locale=ru", serverLocale: "de", 
 for (const [count, said] of [[1, "1 предмет"], [3, "3 предмета"], [5, "5 предметов"], [11, "11 предметов"], [21, "21 предмет"], [22, "22 предмета"]]) {
   assert.equal(translatePlural("ru", "{count} item", "{count} items", { count }), said);
 }
+// The class resources ride in the Russian name tables (class-resources-fr.ts):
+// the stored English def stays the engine's, a language with no table reads it.
+{
+  const { resourceDisplayName, resourceGuidance } = await import("../src/lib/srd/class-resources-fr.ts");
+  assert.equal(resourceDisplayName("rage", "ru"), "Ярость");
+  assert.match(resourceGuidance("rage", "ru") ?? "", /^Бонусное действие/);
+  assert.equal(resourceDisplayName("rage", "tr"), null, "no table: the caller's English def");
+  assert.equal(resourceDisplayName("no_such_pool", "ru"), null);
+}
+// A Russian reader's creature descriptions (russian-text.ts): the pack's
+// English is the key, so a changed description, another book's creature and
+// homebrew all stay as they were.
+{
+  const { russianEntries } = await import("../src/lib/content/russian-text.ts");
+  const english = "Bulky quadrupeds with vicious horns, bulls are territorial beasts known to charge creatures that they perceive as challenges.";
+  // The pack's spacing may differ from the translator's source.
+  const bull = { slug: "bull", name: "Bull", source: "open5e", documentSlug: "tob2", data: { desc: english.replace("horns, ", "horns,  "), armor_class: 11 } };
+  const [read] = await russianEntries("monsters", [bull]);
+  assert.match(read.data.desc, /^Быки/);
+  assert.equal(read.data.armor_class, 11);
+  assert.equal((await russianEntries("monsters", [{ ...bull, data: { desc: "A newer pack's text." } }]))[0].data.desc, "A newer pack's text.");
+  assert.equal((await russianEntries("monsters", [{ ...bull, documentSlug: "tob3" }]))[0].data.desc, bull.data.desc, "another book's Bull is not this one");
+  assert.equal((await russianEntries("monsters", [{ ...bull, source: "homebrew" }]))[0].data.desc, bull.data.desc, "homebrew is the author's own words");
+  const spells = [{ name: "Acid Rain", data: { desc: "Acid." } }];
+  assert.equal(await russianEntries("spells", spells), spells, "other kinds pass through");
+}
 
 // These builder labels preserve the original English and translate as a unit.
 for (const [source, german] of [["Don't show this again", "Nicht mehr anzeigen"], ["Slots", "Zauberplätze"]]) {
