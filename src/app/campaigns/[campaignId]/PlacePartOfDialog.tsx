@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
 import type { PlaceTree } from "@/lib/overworld/places";
 import { PanelError } from "./PanelKit";
@@ -31,6 +32,7 @@ export function PlacePartOfDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useT();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -48,7 +50,7 @@ export function PlacePartOfDialog({
         locations?: Array<{ id: string; parentName?: string | null }>;
       };
       if (!response.ok) {
-        setError(data.error ?? "Could not file it there.");
+        setError(data.error ?? t("Could not file it there."));
         return;
       }
       // A host from before places had parents answers this without filing
@@ -56,12 +58,12 @@ export function PlacePartOfDialog({
       // parentName, so say so rather than close as if it worked.
       const answered = data.locations?.find((location) => location.id === place.id);
       if (answered && !("parentName" in answered)) {
-        setError("This server is too old to file places. Updating it adds this.");
+        setError(t("This server is too old to file places. Updating it adds this."));
         return;
       }
       onOpenChange(false);
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server."));
     } finally {
       setBusy(false);
     }
@@ -72,7 +74,7 @@ export function PlacePartOfDialog({
   // town across the sea, and the server refuses it.
   const realm = place.realmId ?? "";
   const choices = [
-    { id: "", label: "Its own place on the region map", depth: 0, name: "" },
+    { id: "", label: t("Its own place on the region map"), depth: 0, name: "" },
     ...rows
       .filter(({ location }) => location.id !== place.id && !inside.has(location.id) && (location.realmId ?? "") === realm)
       .map(({ location, depth, label }) => ({ id: location.id, label, depth, name: location.name })),
@@ -85,12 +87,12 @@ export function PlacePartOfDialog({
         setError("");
         onOpenChange(next);
       }}
-      title={`Where is ${place.name}?`}
+      title={t("Where is {name}?", { name: place.name })}
     >
       <p className="mb-2 text-xs leading-5 text-stone-400">
         A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here.
       </p>
-      <div role="radiogroup" aria-label={`Where ${place.name} belongs`} className="space-y-1" data-testid="place-part-of">
+      <div role="radiogroup" aria-label={t("Where {name} belongs", { name: place.name })} className="space-y-1" data-testid="place-part-of">
         {choices.map((choice) => {
           const chosen = choice.id ? parentId === choice.id : !parentId;
           return (
@@ -111,7 +113,7 @@ export function PlacePartOfDialog({
                 <Check className={cn("size-4 shrink-0", chosen ? "text-amber-300" : "invisible")} />
                 {choice.id ? (
                   <span>
-                    Part of <span className="font-semibold">{choice.name}</span>
+                    {t("Part of")} <span className="font-semibold">{choice.name}</span>
                   </span>
                 ) : (
                   choice.label

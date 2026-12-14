@@ -205,7 +205,7 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = moveSchema.safeParse(raw);
   if (!parsed.success || parsed.data.x >= map.width || parsed.data.y >= map.height) {
-    return Response.json({ error: "Invalid destination." }, { status: 400 });
+    return Response.json({ error: t("Invalid destination.") }, { status: 400 });
   }
   // Where the walk is headed; an unseen wall on the way stops it short.
   let { x, y } = parsed.data;
@@ -297,7 +297,7 @@ export async function POST(
     }
     const line = jumpLine(token, { x, y });
     if (awayFromFear(token, line, feared).length < line.length) {
-      return Response.json({ error: "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground." }, { status: 409 });
+      return Response.json({ error: t("You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.") }, { status: 409 });
     }
     const leap = jumpMove({ campaign, encounter, map, sheet, token, to: { x, y }, budgetTiles: budget, scene, disengaged: turnState?.disengaged ?? false });
     if ("error" in leap) {
@@ -446,7 +446,7 @@ export async function POST(
   // fear than where it began (SRD 5.1, Frightened).
   if (path && awayFromFear(token, path, feared).length < path.length) {
     return Response.json(
-      { error: "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground." },
+      { error: t("You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.") },
       { status: 409 },
     );
   }

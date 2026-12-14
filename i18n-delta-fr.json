@@ -1,0 +1,993 @@
+{
+  "messages": {
+    "Song of Rest {dice}": "Chant de repos {dice}",
+    "The language your tables play in": "La langue de jeu de tes tables",
+    "New campaigns start in it, and the Game Master's memory reads the story in it. Each campaign can still pick its own under Table language. The buttons and menus follow each reader's browser, or the language they pick under Settings > Language.": "Les nouvelles campagnes commencent dans cette langue, et la mémoire du Maître du Jeu lit l’histoire dans celle-ci. Chaque campagne peut tout de même choisir la sienne sous Langue de la table. Les boutons et menus suivent le navigateur de chaque personne, ou la langue choisie sous Paramètres > Langue.",
+    "Memory search reads with {model}, set by EMBEDDING_MODEL in .env.server. Remove that line to let the language choose.": "La recherche en mémoire utilise {model}, défini par EMBEDDING_MODEL dans .env.server. Supprime cette ligne pour laisser la langue choisir.",
+    "Saving switches memory search to the English model and re-reads every campaign's story in the background.": "Enregistrer fait passer la recherche en mémoire au modèle anglais et relit l’histoire de chaque campagne en arrière-plan.",
+    "Saving switches memory search to a model that reads every language and re-reads every campaign's story in the background. It is downloaded once (about 120 MB); until it is ready, the Game Master finds things by their words.": "Enregistrer fait passer la recherche en mémoire à un modèle qui lit toutes les langues et relit l’histoire de chaque campagne en arrière-plan. Il est téléchargé une seule fois (environ 120 Mo) ; tant qu’il n’est pas prêt, le Maître du Jeu retrouve les éléments par leurs mots.",
+    "Memory search reads with {model}, which reads English.": "La recherche en mémoire utilise {model}, qui lit l’anglais.",
+    "Memory search reads with {model}, which reads every table language.": "La recherche en mémoire utilise {model}, qui lit toutes les langues de table.",
+    "Step off the edge? If nothing unseen holds you, you fall.": "Franchir le bord ? Si rien d’invisible ne te retient, tu tombes.",
+    "Step off the edge": "Franchir le bord",
+    "Step off": "Franchir",
+    "Chasm": "Gouffre",
+    "A deep drop. Anyone who steps off falls.": "Une chute profonde. Quiconque franchit le bord tombe.",
+    "Platform": "Plateforme",
+    "Solid footing over the drop.": "Un appui solide au-dessus du vide.",
+    "Unseen wall": "Mur invisible",
+    "Blocks the way, not sight.": "Bloque le passage, pas la vue.",
+    "Mirror": "Miroir",
+    "Shows hidden platforms and walls it faces.": "Révèle les plateformes et murs cachés auxquels il fait face.",
+    "Mirror pool": "Bassin miroir",
+    "Still water that works like a mirror.": "Eau immobile qui agit comme un miroir.",
+    "Dashed and faded": "En pointillés et estompé",
+    "Hidden from players.": "Caché aux joueurs.",
+    "Hide the map key": "Masquer la légende de la carte",
+    "Show the map key": "Afficher la légende de la carte",
+    "Map key": "Légende de la carte",
+    "Quick actions for {name}": "Actions rapides pour {name}",
+    "Quick actions: damage, healing, conditions": "Actions rapides : dégâts, soins, états",
+    "{name} is at {hp} hit points.": "{name} a {hp} points de vie.",
+    "Hit points for {name}": "Points de vie de {name}",
+    "Temporary hit points: they do not stack, the larger stays": "Points de vie temporaires : ils ne se cumulent pas, le plus élevé reste",
+    "Any type": "Tout type",
+    "A slot of your own has no stat block: run it from the console's forms, or narrate it.": "Un emplacement personnalisé n’a pas de bloc de statistiques : gère-le depuis les formulaires de la console, ou narre-le.",
+    "Condition to add": "État à ajouter",
+    "Rounds (0 until cleared)": "Rounds (0 jusqu’à dissipation)",
+    "rd": "rd",
+    "Ready an action": "Se tenir prêt",
+    "Their readied move: walk their figure on the board when the trigger comes. It takes their reaction.": "Son déplacement préparé : déplace sa figurine sur le plateau quand le déclencheur survient. Cela consomme sa réaction.",
+    "Trigger: release it": "Déclencheur : libérer",
+    "{name} is revealed to the table.": "{name} est révélé à la table.",
+    "{name} is hidden from the table.": "{name} est caché à la table.",
+    "Reveal to the table": "Révéler à la table",
+    "Hide from the table": "Cacher à la table",
+    "{n} sec": "{n} s",
+    "{m} min {s} sec": "{m} min {s} s",
+    "{n} min": "{n} min",
+    "The timer would not take that.": "Le minuteur n’a pas accepté cela.",
+    "Timer controls": "Contrôles du minuteur",
+    "Let the timer run": "Lancer le minuteur",
+    "Hold the timer": "Mettre le minuteur en pause",
+    "{n} seconds more": "{n} secondes de plus",
+    "Start the timer over": "Redémarrer le minuteur",
+    "Put the timer away": "Ranger le minuteur",
+    "Timer": "Minuteur",
+    "Show the table again": "Réafficher la table",
+    "Hide the board and scene from the table while you set up": "Cacher le plateau et la scène à la table pendant que tu prépares",
+    "Show the table": "Afficher la table",
+    "Standby screen": "Écran d’attente",
+    "Open the table view for a TV: the board, the turn order and the timer, as the players see them": "Ouvrir la vue table pour un téléviseur : le plateau, l’ordre d’initiative et le minuteur, tels que les joueurs les voient",
+    "TV view": "Vue TV",
+    "The players and the TV see a standby screen in place of the board and the scene. Hidden creatures stay hidden either way.": "Les joueurs et la TV voient un écran d’attente à la place du plateau et de la scène. Les créatures cachées le restent dans tous les cas.",
+    "Start a timer": "Lancer un minuteur",
+    "Kind of timer": "Type de minuteur",
+    "Each turn": "Chaque tour",
+    "Countdown": "Compte à rebours",
+    "Starts over each time the turn passes, and waits while the enemies act. When it runs out the table hears a bell; the turn is still yours to end.": "Redémarre à chaque changement de tour et attend pendant que les ennemis agissent. À la fin, la table entend une cloche ; c’est toujours à toi de clore le tour.",
+    "Runs once, for a scene: the ritual completes, the bridge burns through. Everyone sees it count down.": "Tourne une fois, pour une scène : le rituel s’achève, le pont s’effondre. Tout le monde voit le décompte.",
+    "What it counts down to (shown with it)": "Ce qu’il décompte (affiché avec)",
+    "The ritual completes": "Le rituel s’achève",
+    "Start {length}": "Lancer {length}",
+    "{current} of {max}, {temp} temporary": "{current} sur {max}, {temp} temporaires",
+    "{current} of {max}": "{current} sur {max}",
+    "Death saves: {s} successes, {f} failures": "Jets de sauvegarde contre la mort : {s} réussites, {f} échecs",
+    "Stable at 0": "Stable à 0",
+    "Concentrating": "Concentration",
+    "Readied: released with their reaction when the trigger comes": "Préparé : déclenché avec sa réaction quand le déclencheur survient",
+    "Readied: {what}": "Préparé : {what}",
+    "{n} rd": "{n} rd",
+    "Clear {condition} from {name}": "Retirer {condition} à {name}",
+    "Move to another realm": "Déplacer vers un autre royaume",
+    "Drop depth": "Hauteur de chute",
+    "ft": "pi",
+    "Anyone who falls into the chasm takes {dice} and leaves the fight.": "Quiconque tombe dans le gouffre subit {dice} et quitte le combat.",
+    "Which realm is {name} in?": "Dans quel royaume se trouve {name} ?",
+    "The place moves to that realm's map with everything inside it.": "Le lieu est déplacé sur la carte de ce royaume avec tout ce qu’il contient.",
+    "The realm {name} lies in": "Le royaume où se trouve {name}",
+    "You return to": "Tu retournes vers",
+    "You arrive in": "Tu arrives dans",
+    "The party is here": "Le groupe est ici",
+    "Realms": "Royaumes",
+    "Show the map of": "Afficher la carte de",
+    "The party is in the home realm, not on this map.": "Le groupe se trouve dans le royaume d’origine, pas sur cette carte.",
+    "The party is in {realm}, not on this map.": "Le groupe se trouve dans {realm}, pas sur cette carte.",
+    "Back to the party": "Revenir au groupe",
+    "Ways to other realms": "Voies vers d’autres royaumes",
+    "Leaves from {place}": "Part de {place}",
+    "No place of departure named yet": "Aucun lieu de départ nommé",
+    "arrives at {place}": "arrive à {place}",
+    "{miles} miles": "{miles} miles",
+    "Open the map of {realm}": "Ouvrir la carte de {realm}",
+    "no place here yet": "aucun lieu ici pour l’instant",
+    "no place there yet": "aucun lieu là-bas pour l’instant",
+    "known to the party": "connu du groupe",
+    "No way leads from here to another realm yet.": "Aucune voie ne mène d’ici à un autre royaume pour l’instant.",
+    "Add a way to another realm": "Ajouter une voie vers un autre royaume",
+    "No place named yet": "Aucun lieu nommé",
+    "Kind of way": "Type de voie",
+    "The place it leaves from here": "Le lieu d’où elle part ici",
+    "The place it arrives at there": "Le lieu où elle arrive là-bas",
+    "Miles": "Miles",
+    "At least {miles} miles for this kind of way. Every voyage on it takes these miles.": "Au moins {miles} miles pour ce type de voie. Chaque traversée parcourt cette distance.",
+    "What it asks of travellers (optional)": "Ce qu’elle exige des voyageurs (facultatif)",
+    "The party knows this way": "Le groupe connaît cette voie",
+    "Add the way": "Ajouter la voie",
+    "New realm": "Nouveau royaume",
+    "Another land with a map of its own: a continent over the sea, an island, a plane. The players learn of it when the party gets there, or when you mark it known.": "Une autre terre avec sa propre carte : un continent par-delà les mers, une île, un plan. Les joueurs la découvrent quand le groupe y arrive, ou quand tu la marques comme connue.",
+    "What kind of land": "Type de terre",
+    "Make the realm": "Créer le royaume",
+    "Usual": "Habituel",
+    "Perilous": "Périlleux",
+    "Settings of {realm}": "Paramètres de {realm}",
+    "Stands on its own": "Existant à part entière",
+    "Weather": "Météo",
+    "Danger on the road": "Danger sur la route",
+    "Danger, against the campaign's usual": "Danger, par rapport à l’habitude de la campagne",
+    "How often trouble finds the party on the road here, against the campaign's usual.": "À quelle fréquence les ennuis trouvent le groupe sur la route ici, par rapport à l’habitude de la campagne.",
+    "What this land looks and feels like": "À quoi ressemble cette terre et ce qu’on y ressent",
+    "The GM and the pictures read this while the party is here.": "Le MJ et les illustrations s’y réfèrent tant que le groupe est ici.",
+    "Known to the players": "Connu des joueurs",
+    "Remove {realm}?": "Supprimer {realm} ?",
+    "Remove {realm}? Its ways out go with it. A realm with places in it stays until they are moved.": "Supprimer {realm} ? Ses voies de sortie disparaîtront avec lui. Un royaume contenant des lieux reste jusqu’à ce qu’ils soient déplacés.",
+    "Remove this realm": "Supprimer ce royaume",
+    "The GM is setting the scene": "Le MJ prépare la scène",
+    "Turn timer": "Minuteur de tour",
+    "{name} learns the sigil sequence of a teleportation circle": "{name} apprend la séquence de sceaux d’un cercle de téléportation",
+    "{name} sets a sanctuary for Word of Recall": "{name} définit un sanctuaire pour Mot de rappel",
+    "A nameless land": "Une terre sans nom",
+    "A continent": "Un continent",
+    "A great land across the sea from the others": "Une grande terre par-delà la mer",
+    "An island": "Une île",
+    "A smaller land, reached by boat": "Une terre plus petite, accessible par bateau",
+    "A land": "Une terre",
+    "Any other land with a map of its own": "Toute autre terre dotée de sa propre carte",
+    "A world": "Un monde",
+    "A whole world, holding lands of its own": "Un monde entier, abritant ses propres terres",
+    "A plane": "Un plan",
+    "Another plane of existence: no ship sails there": "Un autre plan d’existence : aucun navire n’y navigue",
+    "A demiplane": "Un demi-plan",
+    "A small plane of its own, reached by magic": "Un petit plan à part, accessible par magie",
+    "Sea route": "Route maritime",
+    "A ship between two ports, 1 sp a mile a head": "Un navire entre deux ports, 1 pa par mile et par personne",
+    "Overland pass": "Col terrestre",
+    "A road over to another land of the same world": "Une route vers une autre terre du même monde",
+    "Portal": "Portail",
+    "A fixed door between two places, anywhere": "Une porte fixe entre deux lieux, n’importe où",
+    "Teleportation circle": "Cercle de téléportation",
+    "A permanent circle, on the same plane": "Un cercle permanent, sur le même plan",
+    "Ship to {realm}": "Navire vers {realm}",
+    "Road to {realm}": "Route vers {realm}",
+    "Portal to {realm}": "Portail vers {realm}",
+    "Circle to {realm}": "Cercle vers {realm}",
+    "Same as the campaign": "Comme la campagne",
+    "Temperate": "Tempéré",
+    "Four seasons, rain and snow": "Quatre saisons, pluie et neige",
+    "Arid": "Aride",
+    "Desert: clear skies, wind and dust": "Désert : ciel clair, vent et poussière",
+    "Boreal": "Boréal",
+    "Cold north: long winters, snow": "Nord froid : longs hivers, neige",
+    "Tropical": "Tropical",
+    "Hot and wet: rain and storms": "Chaud et humide : pluie et tempêtes",
+    "Blighted": "Flétri",
+    "A sick land under a strange sky": "Une terre malade sous un ciel étrange",
+    "New campaigns start in it. Each campaign can still pick another.": "Les nouvelles campagnes commencent dans cette langue. Chaque campagne peut tout de même en choisir une autre.",
+    "New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another.": "Les nouvelles campagnes commencent dans cette langue, et la mémoire du Maître du Jeu passe à un modèle qui la lit (téléchargé une fois, environ 120 Mo). Chaque campagne peut tout de même en choisir une autre.",
+    "Region map": "Carte régionale",
+    "Opens the Region map of {realm}": "Ouvre la carte régionale de {realm}",
+    "a realm that is gone": "un royaume disparu",
+    "Opens the Region map of a realm": "Ouvre la carte régionale d’un royaume",
+    "Open the Region map of {realm}": "Ouvrir la carte régionale de {realm}",
+    "An unnamed realm": "Un royaume sans nom",
+    "The home realm": "Le royaume d’origine",
+    "Over the Region of {realm}": "Sur la région de {realm}",
+    "The Region map of": "La carte régionale de",
+    "Use {name} as the picture of {realm}'s Region?": "Utiliser {name} comme illustration de la région de {realm} ?",
+    "Place in the Region of {realm}?": "Placer dans la région de {realm} ?",
+    "In a fight the GM's turn order is a ": "En combat, l’ordre d’initiative du MJ est un ",
+    "fight tracker": "suivi de combat",
+    ": every combatant's hit points, armor class, conditions, death saves and readied action on one list. The lightning button on a row (open on its own for whoever's turn it is) holds the quick buttons: damage and healing, a condition, Ready on the character's turn and the release when their trigger comes, and hiding a creature from the players. Each is the console's own ruling with the details filled in, so resistances, temporary hit points and concentration still apply.": " : points de vie, classe d’armure, états, jets de sauvegarde contre la mort et action préparée de chaque combattant sur une même liste. Le bouton éclair d’une ligne (ouvert automatiquement pour celui dont c’est le tour) contient les boutons rapides : dégâts et soins, un état, Se tenir prêt au tour du personnage et son déclenchement quand le déclencheur survient, et cacher une créature aux joueurs. Chacun suit les règles de la console avec les détails remplis, donc résistances, points de vie temporaires et concentration s’appliquent toujours.",
+    "Above it, and at the top of the console, sit two table tools. The ": "Au-dessus, et en haut de la console, se trouvent deux outils de table. Le ",
+    "timer": "minuteur",
+    " is off until the GM starts one: a turn timer that starts over each time the turn passes and waits while the enemies act, or a countdown for a scene. Everyone sees it, and a bell sounds when it runs out; the GM still ends the turn. The ": " est éteint tant que le MJ n’en lance pas un : un minuteur de tour qui redémarre à chaque changement de tour et attend pendant que les ennemis agissent, ou un compte à rebours pour une scène. Tout le monde le voit et une cloche sonne quand il expire ; c’est toujours au MJ de clore le tour. L’",
+    "standby screen": "écran d’attente",
+    " covers the board on the players' screens and on the table view while the GM sets up the next scene. Creatures the GM hides stay hidden either way.": " couvre le plateau sur les écrans des joueurs et sur la vue table pendant que le MJ prépare la scène suivante. Les créatures que le MJ cache restent cachées dans tous les cas.",
+    "For a table in one room, the table view (the TV view button beside the standby screen) puts the board on a television with the turn order along the bottom, the turn under way in the middle, and the timer in the corner drawn as the setting's own clock. It shows the players' view even when the GM opens it.": "Pour une table dans une même pièce, la vue table (le bouton Vue TV à côté de l’écran d’attente) affiche le plateau sur un téléviseur avec l’ordre d’initiative en bas, le tour en cours au milieu et le minuteur dans le coin dessiné comme l’horloge de l’univers. Elle affiche la vue des joueurs même quand le MJ l’ouvre.",
+    "Kokoro has no {language} voice, so the narration is read by a voice of another language.": "Kokoro n’a pas de voix en {language}, la narration est donc lue par une voix d’une autre langue.",
+    "Female": "Femme",
+    "Male": "Homme",
+    "Nonbinary": "Non-binaire",
+    ", ": ", ",
+    "{count} at level 1": "{count} au niveau 1",
+    "6 at level 1 + 2 a level after = {count}": "6 au niveau 1 + 2 par niveau suivant = {count}",
+    "Maps": "Cartes",
+    "New map": "Nouvelle carte",
+    "Where in the atlas": "Emplacement dans l’atlas",
+    "What a click does": "Action au clic",
+    "Map name": "Nom de la carte",
+    "Cancel": "Annuler",
+    "Make the map": "Créer la carte",
+    "No picture yet: pins still work.": "Pas encore d’image : les épingles fonctionnent quand même.",
+    "Battle maps and encounters belong to places.": "Les cartes tactiques et rencontres appartiennent à des lieux.",
+    "Pick the place this pin stands for to make or link its battle map.": "Choisis le lieu que représente cette épingle pour créer ou lier sa carte tactique.",
+    "Open battle map": "Ouvrir la carte tactique",
+    "Open encounter": "Ouvrir la rencontre",
+    "This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.": "Cette image sert à s’orienter. Les murs, portes et lumières se dessinent sur une carte tactique, jamais depuis une image.",
+    "Shown to the party": "Affichée au groupe",
+    "Hide from the party": "Cacher au groupe",
+    "Show to the party": "Afficher au groupe",
+    "Review": "Aperçu",
+    "Show {name} to the party?": "Afficher {name} au groupe ?",
+    "Show it": "Afficher",
+    "The party's Atlas": "L’Atlas du groupe",
+    "Atlas": "Atlas",
+    "Back to {name}": "Retour à {name}",
+    "{label}: open its map": "{label} : ouvrir sa carte",
+    "A pin": "Une épingle",
+    "That did not work.": "Cela n’a pas fonctionné.",
+    "The model had nothing for that.": "Le modèle n’a rien proposé pour cela.",
+    "A chain of islands off a storm coast, pine forest inland.": "Un chapelet d’îles au large d’une côte battue par les tempêtes, une forêt de pins à l’intérieur des terres.",
+    "Read it into the dials": "Traduire dans les réglages",
+    "Roll a world": "Générer un monde",
+    "Size of the next roll": "Taille de la prochaine génération",
+    "Add a place": "Ajouter un lieu",
+    "What a traveller would say about it (optional)": "Ce qu’un voyageur en dirait (facultatif)",
+    "Put it on the map": "Placer sur la carte",
+    "Notes on the region": "Notes sur la région",
+    "What lies past the edge. Which roads are watched.": "Ce qui s’étend au-delà de la frontière. Quelles routes sont surveillées.",
+    "Yours alone; players never see this.": "Pour toi seul ; les joueurs ne voient jamais ceci.",
+    "Its own place on the region map": "Son propre lieu sur la carte régionale",
+    "Where is {name}?": "Où se trouve {name} ?",
+    "Where {name} belongs": "Où appartient {name}",
+    "Could not file it there.": "Impossible de le classer là.",
+    "This server is too old to file places. Updating it adds this.": "Ce serveur est trop ancien pour classer les lieux. Une mise à jour ajoute cette fonction.",
+    "Could not reach the server.": "Impossible de joindre le serveur.",
+    "Part of": "Fait partie de",
+    "Invalid destination.": "Destination invalide.",
+    "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.": "Tu es effrayé et ne peux pas te rapprocher de ce que tu crains. Éloigne-toi ou tiens ta position."
+  },
+  "contexts": {
+    "Enemies' turn": {
+      "timer.held": "Tour des ennemis"
+    },
+    "On hold": {
+      "timer.paused": "En pause"
+    },
+    "Time!": {
+      "timer.done": "Temps écoulé !"
+    },
+    " and ": {
+      "builder.languageList": " et "
+    },
+    "Common": {
+      "sheet.training.language": "Commun"
+    },
+    "Dwarvish": {
+      "sheet.training.language": "Nain"
+    },
+    "Elvish": {
+      "sheet.training.language": "Elfique"
+    },
+    "Draconic": {
+      "sheet.training.language": "Draconique"
+    },
+    "Giant": {
+      "sheet.training.language": "Géant"
+    },
+    "Halfling": {
+      "sheet.training.language": "Halfelin"
+    },
+    "Gnomish": {
+      "sheet.training.language": "Gnome"
+    },
+    "Goblin": {
+      "sheet.training.language": "Gobelin"
+    },
+    "Orc": {
+      "sheet.training.language": "Orc"
+    },
+    "Abyssal": {
+      "sheet.training.language": "Abyssal"
+    },
+    "Celestial": {
+      "sheet.training.language": "Céleste"
+    },
+    "Deep Speech": {
+      "sheet.training.language": "Profond"
+    },
+    "Infernal": {
+      "sheet.training.language": "Infernal"
+    },
+    "Primordial": {
+      "sheet.training.language": "Primordial"
+    },
+    "Sylvan": {
+      "sheet.training.language": "Sylvestre"
+    },
+    "Undercommon": {
+      "sheet.training.language": "Commun des profondeurs"
+    },
+    "Auran": {
+      "sheet.training.language": "Auran"
+    },
+    "Aquan": {
+      "sheet.training.language": "Aquan"
+    },
+    "Ignan": {
+      "sheet.training.language": "Ignan"
+    },
+    "Terran": {
+      "sheet.training.language": "Terran"
+    },
+    "Darkvision 60 ft": {
+      "builder.lineage.trait": "Vision dans le noir 60 pi"
+    },
+    "Dwarven Resilience (adv. vs poison)": {
+      "builder.lineage.trait": "Résistance naine (avant. contre le poison)"
+    },
+    "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)": {
+      "builder.lineage.trait": "Entraînement aux armes naines (hache d’armes, hachette, marteau léger, marteau de guerre)"
+    },
+    "Stonecunning": {
+      "builder.lineage.trait": "Connaissance de la pierre"
+    },
+    "+1 HP per level (Dwarven Toughness)": {
+      "builder.lineage.trait": "+1 PV par niveau (Ténacité naine)"
+    },
+    "Dwarven Armor Training (light and medium armor)": {
+      "builder.lineage.trait": "Entraînement aux armures naines (armures légères et intermédiaires)"
+    },
+    "Superior Darkvision 120 ft": {
+      "builder.lineage.trait": "Vision dans le noir supérieure 120 pi"
+    },
+    "Duergar Resilience (adv. vs illusions, charmed and paralyzed)": {
+      "builder.lineage.trait": "Résistance duergar (avant. contre illusions, charmé et paralysé)"
+    },
+    "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)": {
+      "builder.lineage.trait": "Magie duergar (agrandissement sur soi au niv. 3, invisibilité sur soi au niv. 5, 1/repos long chacun, sans composantes matérielles)"
+    },
+    "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)": {
+      "builder.lineage.trait": "Sensibilité à la lumière du soleil (désavantage aux attaques et à la Perception basée sur la vue en plein soleil)"
+    },
+    "Fey Ancestry (adv. vs charm, immune to magical sleep)": {
+      "builder.lineage.trait": "Ascendance féerique (avant. contre le charme, immunisé contre le sommeil magique)"
+    },
+    "Trance": {
+      "builder.lineage.trait": "Transe"
+    },
+    "Elf Weapon Training (longsword, shortsword, shortbow, longbow)": {
+      "builder.lineage.trait": "Entraînement aux armes elfiques (épée longue, épée courte, arc court, arc long)"
+    },
+    "One wizard cantrip": {
+      "builder.lineage.trait": "Un sort mineur de magicien"
+    },
+    "Perception proficiency (Keen Senses)": {
+      "builder.lineage.trait": "Maîtrise de Perception (Sens aiguisés)"
+    },
+    "Fleet of Foot (35 ft speed)": {
+      "builder.lineage.trait": "Pied léger (vitesse 35 pi)"
+    },
+    "Mask of the Wild (hide when lightly obscured by nature)": {
+      "builder.lineage.trait": "Cachette naturelle (se cacher dans une visibilité réduite naturelle)"
+    },
+    "Drow Magic (dancing lights cantrip)": {
+      "builder.lineage.trait": "Magie drow (sort mineur lumières dansantes)"
+    },
+    "Fey Step (misty step, 1/short rest)": {
+      "builder.lineage.trait": "Pas féerique (foulée brumeuse, 1/repos court)"
+    },
+    "Sea Elf Training (spear, trident, light crossbow, net)": {
+      "builder.lineage.trait": "Entraînement des elfes des mers (lance, trident, arbalète légère, filet)"
+    },
+    "30 ft swim speed": {
+      "builder.lineage.trait": "Vitesse de nage 30 pi"
+    },
+    "Amphibious (breathe air and water)": {
+      "builder.lineage.trait": "Amphibie (respire l’air et l’eau)"
+    },
+    "Friend of the Sea (share simple ideas with beasts that have a swimming speed)": {
+      "builder.lineage.trait": "Ami des mers (communique des idées simples aux bêtes ayant une vitesse de nage)"
+    },
+    "Lucky (reroll nat 1 on d20)": {
+      "builder.lineage.trait": "Chanceux (relance les 1 naturels au d20)"
+    },
+    "Brave (adv. vs frightened)": {
+      "builder.lineage.trait": "Brave (avant. contre l’état effrayé)"
+    },
+    "Halfling Nimbleness": {
+      "builder.lineage.trait": "Agilité halfeline"
+    },
+    "Naturally Stealthy": {
+      "builder.lineage.trait": "Discrétion naturelle"
+    },
+    "Stout Resilience (adv. vs poison, resistance to poison damage)": {
+      "builder.lineage.trait": "Résistance des robustes (avant. contre le poison, résistance aux dégâts de poison)"
+    },
+    "One extra language": {
+      "builder.lineage.trait": "Une langue supplémentaire"
+    },
+    "One feat of your choice (pick it in the feats section)": {
+      "builder.lineage.trait": "Un don au choix (à choisir dans la section des dons)"
+    },
+    "One skill proficiency of your choice": {
+      "builder.lineage.trait": "Une maîtrise de compétence au choix"
+    },
+    "Draconic Ancestry": {
+      "builder.lineage.trait": "Ascendance draconique"
+    },
+    "Breath Weapon (2d6, DC 8 + CON mod + PB)": {
+      "builder.lineage.trait": "Souffle (2d6, DD 8 + mod. CON + bonus de maîtrise)"
+    },
+    "Damage Resistance (ancestry type)": {
+      "builder.lineage.trait": "Résistance aux dégâts (type d’ascendance)"
+    },
+    "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)": {
+      "builder.lineage.trait": "Ruse gnome (avant. aux jets de sauvegarde d’INT/SAG/CHA contre la magie)"
+    },
+    "Artificer's Lore": {
+      "builder.lineage.trait": "Connaissances d’artificier"
+    },
+    "Tinker": {
+      "builder.lineage.trait": "Bricoleur"
+    },
+    "Natural Illusionist (minor illusion cantrip)": {
+      "builder.lineage.trait": "Illusionniste né (sort mineur illusion mineure)"
+    },
+    "Speak with Small Beasts": {
+      "builder.lineage.trait": "Communication avec les petits animaux"
+    },
+    "Stone Camouflage (adv. on Stealth in rocky terrain)": {
+      "builder.lineage.trait": "Camouflage minéral (avant. en Discrétion en terrain rocheux)"
+    },
+    "Fey Ancestry": {
+      "builder.lineage.trait": "Ascendance féerique"
+    },
+    "Two skill proficiencies of your choice (Skill Versatility)": {
+      "builder.lineage.trait": "Deux maîtrises de compétence au choix (Polyvalence)"
+    },
+    "Intimidation proficiency (Menacing)": {
+      "builder.lineage.trait": "Maîtrise d’Intimidation (Menaçant)"
+    },
+    "Relentless Endurance": {
+      "builder.lineage.trait": "Endurance implacable"
+    },
+    "Savage Attacks": {
+      "builder.lineage.trait": "Attaques sauvages"
+    },
+    "Hellish Resistance (fire)": {
+      "builder.lineage.trait": "Résistance infernale (feu)"
+    },
+    "Infernal Legacy (thaumaturgy cantrip)": {
+      "builder.lineage.trait": "Héritage infernal (sort mineur thaumaturgie)"
+    },
+    "Celestial Resistance (necrotic and radiant)": {
+      "builder.lineage.trait": "Résistance céleste (nécrotique et radiant)"
+    },
+    "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)": {
+      "builder.lineage.trait": "Mains guérisseuses (action : une créature touchée récupère autant de d4 que ton bonus de maîtrise, 1/repos long)"
+    },
+    "Light Bearer (the light cantrip)": {
+      "builder.lineage.trait": "Porteur de lumière (sort mineur lumière)"
+    },
+    "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)": {
+      "builder.lineage.trait": "Révélation céleste (dès le niv. 3, action bonus : Ailes célestes, Radiance intérieure ou Linceul nécrotique pendant 1 min, dégâts supplémentaires égaux au bonus de maîtrise 1/tour, 1/repos long)"
+    },
+    "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)": {
+      "builder.lineage.trait": "Endurance de la pierre (réduit les dégâts de 1d12 + CON, 1/repos court)"
+    },
+    "Powerful Build (count as one size larger for carrying)": {
+      "builder.lineage.trait": "Carrure imposante (compte comme une taille au-dessus pour la charge)"
+    },
+    "Mountain Born (cold and altitude adapted)": {
+      "builder.lineage.trait": "Enfant des montagnes (adapté au froid et à l’altitude)"
+    },
+    "Athletics proficiency (Natural Athlete)": {
+      "builder.lineage.trait": "Maîtrise d’Athlétisme (Athlète naturel)"
+    },
+    "Firbolg Magic (detect magic and disguise self, 1/short rest each)": {
+      "builder.lineage.trait": "Magie firbolg (détection de la magie et déguisement, 1/repos court chacun)"
+    },
+    "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)": {
+      "builder.lineage.trait": "Pas caché (devient invisible jusqu’au prochain tour en action bonus, 1/repos court)"
+    },
+    "Speech of Beast and Leaf (beasts and plants understand you)": {
+      "builder.lineage.trait": "Parole des bêtes et des feuilles (les bêtes et plantes te comprennent)"
+    },
+    "Feline Agility (double your speed for a turn, refreshed by not moving)": {
+      "builder.lineage.trait": "Agilité féline (double la vitesse pour un tour, rechargée en restant immobile)"
+    },
+    "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Griffes du chat (escalade 20 pi, attaque à mains nues 1d4 tranchant)"
+    },
+    "Perception proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "Maîtrise de Perception (Talent félin)"
+    },
+    "Stealth proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "Maîtrise de Discrétion (Talent félin)"
+    },
+    "Expert Forgery (advantage on checks to duplicate writing and craftwork)": {
+      "builder.lineage.trait": "Faussaire expert (avantage aux tests pour reproduire écriture et artisanat)"
+    },
+    "Mimicry (reproduce any sound you have heard)": {
+      "builder.lineage.trait": "Mimétisme (reproduit tout son déjà entendu)"
+    },
+    "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)": {
+      "builder.lineage.trait": "Entraînement kenku (deux compétences parmi Acrobaties, Tromperie, Escamotage, Discrétion)"
+    },
+    "Natural Armor (AC 17, unmodified by Dexterity)": {
+      "builder.lineage.trait": "Armure naturelle (CA 17, non modifiée par la Dextérité)"
+    },
+    "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)": {
+      "builder.lineage.trait": "Défense de carapace (se replie pour +4 CA et avantage aux JdS, sans mouvement ni actions)"
+    },
+    "Hold Breath (up to 1 hour)": {
+      "builder.lineage.trait": "Apnée (jusqu’à 1 heure)"
+    },
+    "Claws (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Griffes (attaque à mains nues 1d4 tranchant)"
+    },
+    "Survival proficiency (Tortle Instinct)": {
+      "builder.lineage.trait": "Maîtrise de Survie (Instinct tortle)"
+    },
+    "Fire Resistance": {
+      "builder.lineage.trait": "Résistance au feu"
+    },
+    "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Appel des flammes (flammes, puis mains brûlantes 1/repos long dès le niv. 3)"
+    },
+    "Acid Resistance": {
+      "builder.lineage.trait": "Résistance à l’acide"
+    },
+    "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Appel de la vague (façonnage de l’eau, puis création ou destruction d’eau 1/repos long dès le niv. 3)"
+    },
+    "Lightning Resistance": {
+      "builder.lineage.trait": "Résistance à la foudre"
+    },
+    "Unending Breath (hold your breath indefinitely)": {
+      "builder.lineage.trait": "Souffle inépuisable (retient son souffle indéfiniment)"
+    },
+    "Mingle with the Wind (levitate 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Mêlé au vent (lévitation 1/repos long dès le niv. 3)"
+    },
+    "Earth Walk (difficult terrain of earth or stone costs no extra movement)": {
+      "builder.lineage.trait": "Marche de la terre (le terrain difficile de terre ou pierre ne coûte pas de mouvement supplémentaire)"
+    },
+    "Merge with Stone (pass without trace 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Fusion avec la pierre (passage sans trace 1/repos long dès le niv. 3)"
+    },
+    "Shapechanger (alter your appearance as an action, no action economy cost to revert)": {
+      "builder.lineage.trait": "Métamorphe (modifie son apparence en une action, sans coût pour reprendre sa forme)"
+    },
+    "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)": {
+      "builder.lineage.trait": "Instincts de changelin (deux compétences parmi Tromperie, Intuition, Intimidation, Persuasion)"
+    },
+    "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)": {
+      "builder.lineage.trait": "Résilience artificielle (pas besoin de manger, boire ou dormir ; immunisé aux maladies, poison et sommeil magique)"
+    },
+    "Integrated Protection (+1 AC)": {
+      "builder.lineage.trait": "Protection intégrée (+1 CA)"
+    },
+    "Sentry's Rest (6 hours of inactive alertness in place of sleep)": {
+      "builder.lineage.trait": "Repos de sentinelle (6 h de veille inactive au lieu de dormir)"
+    },
+    "One skill and one tool of your choice (Specialized Design)": {
+      "builder.lineage.trait": "Une compétence et un outil au choix (Conception spécialisée)"
+    },
+    "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)": {
+      "builder.lineage.trait": "Fureur du petit (dégâts supplémentaires égaux au niveau 1/repos court contre une créature plus grande)"
+    },
+    "Nimble Escape (Disengage or Hide as a bonus action)": {
+      "builder.lineage.trait": "Évasion agile (Se désengager ou Se cacher en action bonus)"
+    },
+    "Long-Limbed (5 extra feet of reach on melee attacks on your turn)": {
+      "builder.lineage.trait": "Membres allongés (+5 pi d’allonge aux attaques de mêlée pendant ton tour)"
+    },
+    "Surprise Attack (2d6 extra damage on a surprised creature in the first round)": {
+      "builder.lineage.trait": "Attaque surprise (2d6 dégâts supplémentaires sur une créature surprise au 1er round)"
+    },
+    "Stealth proficiency (Sneaky)": {
+      "builder.lineage.trait": "Maîtrise de Discrétion (Furtif)"
+    },
+    "Natural Armor (AC 13 + DEX)": {
+      "builder.lineage.trait": "Armure naturelle (CA 13 + DEX)"
+    },
+    "Bite (1d6 piercing unarmed strike)": {
+      "builder.lineage.trait": "Morsure (attaque à mains nues 1d6 perforant)"
+    },
+    "Hold Breath (up to 15 minutes)": {
+      "builder.lineage.trait": "Apnée (jusqu’à 15 minutes)"
+    },
+    "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)": {
+      "builder.lineage.trait": "Mâchoire vorace (morsure en action bonus octroyant des PV temporaires, 1/repos court)"
+    },
+    "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)": {
+      "builder.lineage.trait": "Savoir du chasseur (deux compétences parmi Dressage, Nature, Perception, Discrétion, Survie)"
+    },
+    "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)": {
+      "builder.lineage.trait": "Artisan ingénieux (en repos court, façonne bouclier, gourdin, javeline ou fléchettes avec os et peau d’une créature abattue)"
+    },
+    "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)": {
+      "builder.lineage.trait": "Agressif (action bonus : se déplace jusqu’à sa vitesse vers un ennemi visible)"
+    },
+    "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)": {
+      "builder.lineage.trait": "Intuition primordiale (deux compétences parmi Dressage, Intuition, Intimidation, Médecine, Nature, Perception, Survie)"
+    },
+    "Cold Resistance": {
+      "builder.lineage.trait": "Résistance au froid"
+    },
+    "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)": {
+      "builder.lineage.trait": "Contrôle de l’air et de l’eau (nappe de brouillard, puis bourrasque au niv. 3 et mur d’eau au niv. 5, 1/repos long chacun)"
+    },
+    "Emissary of the Sea (share simple ideas with beasts that breathe water)": {
+      "builder.lineage.trait": "Émissaire des mers (communique des idées simples aux bêtes aquatiques)"
+    },
+    "Magic Resistance (adv. on saves against spells and other magic)": {
+      "builder.lineage.trait": "Résistance à la magie (avant. aux JdS contre sorts et effets magiques)"
+    },
+    "Poison Immunity (immune to poison damage and the poisoned condition)": {
+      "builder.lineage.trait": "Immunité au poison (immunisé aux dégâts de poison et à l’état empoisonné)"
+    },
+    "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)": {
+      "builder.lineage.trait": "Magie serpentine (bouffée de poison à volonté, amitié avec les animaux sur serpents, puis suggestion dès le niv. 3, 1/repos long)"
+    },
+    "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)": {
+      "builder.lineage.trait": "Ramper et supplier (action : jusqu’à la fin du prochain tour, les alliés ont l’avantage sur les ennemis à 10 pi de toi, 1/repos court)"
+    },
+    "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)": {
+      "builder.lineage.trait": "Tactique de meute (avantage à l’attaque contre une créature à 5 pi d’un allié)"
+    },
+    "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "Vol (vitesse de vol 50 pi, sans armure intermédiaire ni lourde)"
+    },
+    "Talons (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Serres (attaque à mains nues 1d4 tranchant)"
+    },
+    "Martial Training (light armor and two martial weapons of your choice)": {
+      "builder.lineage.trait": "Formation martiale (armures légères et deux armes de guerre au choix)"
+    },
+    "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": {
+      "builder.lineage.trait": "Sauver la face (1/repos court, après un échec, +1 au jet par allié visible à 30 pi, max +5)"
+    },
+    "Fey (your creature type is fey, not humanoid)": {
+      "builder.lineage.trait": "Fée (type de créature fée, pas humanoïde)"
+    },
+    "Ram (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "Bélier (attaque à mains nues 1d4 contondant)"
+    },
+    "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)": {
+      "builder.lineage.trait": "Fêtard (maîtrise de Représentation et Persuasion, et d’un instrument de musique au choix)"
+    },
+    "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)": {
+      "builder.lineage.trait": "Bonds joyeux (lance 1d8 et ajoute le résultat en pieds à chaque saut en longueur ou en hauteur)"
+    },
+    "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "Vol (vitesse de vol égale à la vitesse de marche, sans armure intermédiaire ni lourde)"
+    },
+    "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)": {
+      "builder.lineage.trait": "Magie féerique (druidisme, puis lueur féerique au niv. 3 et agrandissement/rapetissement au niv. 5, 1/repos long chacun ou via emplacements, INT/SAG/CHA au choix)"
+    },
+    "Stealth proficiency (Silent Feathers)": {
+      "builder.lineage.trait": "Maîtrise de Discrétion (Plumes silencieuses)"
+    },
+    "Hooves (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "Sabots (attaque à mains nues 1d4 contondant)"
+    },
+    "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": {
+      "builder.lineage.trait": "Charge (après une course de 30 pi en ligne droite et une touche en mêlée, une attaque de Sabots en action bonus)"
+    },
+    "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": {
+      "builder.lineage.trait": "Morphologie équine (compte comme une taille au-dessus pour porter/pousser/traîner, chaque pied d’escalade coûte 4 pi de plus)"
+    },
+    "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)": {
+      "builder.lineage.trait": "Survivant (une compétence parmi Dressage, Médecine, Nature, Survie)"
+    },
+    "Hare-Trigger (add your proficiency bonus to initiative)": {
+      "builder.lineage.trait": "Réflexes de lièvre (ajoute le bonus de maîtrise à l’initiative)"
+    },
+    "Perception proficiency (Leporine Senses)": {
+      "builder.lineage.trait": "Maîtrise de Perception (Sens léporins)"
+    },
+    "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": {
+      "builder.lineage.trait": "Bond du lapin (saut en action bonus de 5 pi × bonus de maîtrise, utilisations par repos long égales au bonus de maîtrise)"
+    },
+    "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)": {
+      "builder.lineage.trait": "Jeu de jambes chanceux (sur un JdS de DEX raté, réaction pour ajouter 1d4 ; sauf à terre ou vitesse 0)"
+    },
+    "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)": {
+      "builder.lineage.trait": "Transformation (action bonus pour 1 min de PV temporaires égaux au niveau + mod. CON, 1/repos court)"
+    },
+    "Dwarven Resilience": {
+      "builder.lineage.trait": "Résistance naine"
+    },
+    "Dwarven Combat Training": {
+      "builder.lineage.trait": "Entraînement aux armes naines"
+    },
+    "+1 HP per level": {
+      "builder.lineage.trait": "+1 PV par niveau"
+    },
+    "Dwarven Armor Training": {
+      "builder.lineage.trait": "Entraînement aux armures naines"
+    },
+    "Duergar Resilience": {
+      "builder.lineage.trait": "Résistance duergar"
+    },
+    "Duergar Magic": {
+      "builder.lineage.trait": "Magie duergar"
+    },
+    "Sunlight Sensitivity": {
+      "builder.lineage.trait": "Sensibilité à la lumière du soleil"
+    },
+    "Elf Weapon Training": {
+      "builder.lineage.trait": "Entraînement aux armes elfiques"
+    },
+    "Perception proficiency": {
+      "builder.lineage.trait": "Maîtrise de Perception"
+    },
+    "Fleet of Foot": {
+      "builder.lineage.trait": "Pied léger"
+    },
+    "Mask of the Wild": {
+      "builder.lineage.trait": "Cachette naturelle"
+    },
+    "Drow Magic": {
+      "builder.lineage.trait": "Magie drow"
+    },
+    "Fey Step": {
+      "builder.lineage.trait": "Pas féerique"
+    },
+    "Sea Elf Training": {
+      "builder.lineage.trait": "Entraînement des elfes des mers"
+    },
+    "Amphibious": {
+      "builder.lineage.trait": "Amphibie"
+    },
+    "Friend of the Sea": {
+      "builder.lineage.trait": "Ami des mers"
+    },
+    "Lucky": {
+      "builder.lineage.trait": "Chanceux"
+    },
+    "Brave": {
+      "builder.lineage.trait": "Brave"
+    },
+    "Stout Resilience": {
+      "builder.lineage.trait": "Résistance des robustes"
+    },
+    "One feat of your choice": {
+      "builder.lineage.trait": "Un don au choix"
+    },
+    "Breath Weapon": {
+      "builder.lineage.trait": "Souffle"
+    },
+    "Damage Resistance": {
+      "builder.lineage.trait": "Résistance aux dégâts"
+    },
+    "Gnome Cunning": {
+      "builder.lineage.trait": "Ruse gnome"
+    },
+    "Natural Illusionist": {
+      "builder.lineage.trait": "Illusionniste né"
+    },
+    "Stone Camouflage": {
+      "builder.lineage.trait": "Camouflage minéral"
+    },
+    "Two skill proficiencies of your choice": {
+      "builder.lineage.trait": "Deux maîtrises de compétence au choix"
+    },
+    "Intimidation proficiency": {
+      "builder.lineage.trait": "Maîtrise d’Intimidation"
+    },
+    "Hellish Resistance": {
+      "builder.lineage.trait": "Résistance infernale"
+    },
+    "Infernal Legacy": {
+      "builder.lineage.trait": "Héritage infernal"
+    },
+    "Celestial Resistance": {
+      "builder.lineage.trait": "Résistance céleste"
+    },
+    "Healing Hands": {
+      "builder.lineage.trait": "Mains guérisseuses"
+    },
+    "Light Bearer": {
+      "builder.lineage.trait": "Porteur de lumière"
+    },
+    "Celestial Revelation": {
+      "builder.lineage.trait": "Révélation céleste"
+    },
+    "Stone's Endurance": {
+      "builder.lineage.trait": "Endurance de la pierre"
+    },
+    "Powerful Build": {
+      "builder.lineage.trait": "Carrure imposante"
+    },
+    "Mountain Born": {
+      "builder.lineage.trait": "Enfant des montagnes"
+    },
+    "Athletics proficiency": {
+      "builder.lineage.trait": "Maîtrise d’Athlétisme"
+    },
+    "Firbolg Magic": {
+      "builder.lineage.trait": "Magie firbolg"
+    },
+    "Hidden Step": {
+      "builder.lineage.trait": "Pas caché"
+    },
+    "Speech of Beast and Leaf": {
+      "builder.lineage.trait": "Parole des bêtes et des feuilles"
+    },
+    "Feline Agility": {
+      "builder.lineage.trait": "Agilité féline"
+    },
+    "Cat's Claws": {
+      "builder.lineage.trait": "Griffes du chat"
+    },
+    "Stealth proficiency": {
+      "builder.lineage.trait": "Maîtrise de Discrétion"
+    },
+    "Expert Forgery": {
+      "builder.lineage.trait": "Faussaire expert"
+    },
+    "Mimicry": {
+      "builder.lineage.trait": "Mimétisme"
+    },
+    "Kenku Training": {
+      "builder.lineage.trait": "Entraînement kenku"
+    },
+    "Natural Armor": {
+      "builder.lineage.trait": "Armure naturelle"
+    },
+    "Shell Defense": {
+      "builder.lineage.trait": "Défense de carapace"
+    },
+    "Hold Breath": {
+      "builder.lineage.trait": "Apnée"
+    },
+    "Claws": {
+      "builder.lineage.trait": "Griffes"
+    },
+    "Survival proficiency": {
+      "builder.lineage.trait": "Maîtrise de Survie"
+    },
+    "Reach to the Blaze": {
+      "builder.lineage.trait": "Appel des flammes"
+    },
+    "Call to the Wave": {
+      "builder.lineage.trait": "Appel de la vague"
+    },
+    "Unending Breath": {
+      "builder.lineage.trait": "Souffle inépuisable"
+    },
+    "Mingle with the Wind": {
+      "builder.lineage.trait": "Mêlé au vent"
+    },
+    "Earth Walk": {
+      "builder.lineage.trait": "Marche de la terre"
+    },
+    "Merge with Stone": {
+      "builder.lineage.trait": "Fusion avec la pierre"
+    },
+    "Shapechanger": {
+      "builder.lineage.trait": "Métamorphe"
+    },
+    "Changeling Instincts": {
+      "builder.lineage.trait": "Instincts de changelin"
+    },
+    "Constructed Resilience": {
+      "builder.lineage.trait": "Résilience artificielle"
+    },
+    "Integrated Protection": {
+      "builder.lineage.trait": "Protection intégrée"
+    },
+    "Sentry's Rest": {
+      "builder.lineage.trait": "Repos de sentinelle"
+    },
+    "One skill and one tool of your choice": {
+      "builder.lineage.trait": "Une compétence et un outil au choix"
+    },
+    "Fury of the Small": {
+      "builder.lineage.trait": "Fureur du petit"
+    },
+    "Nimble Escape": {
+      "builder.lineage.trait": "Évasion agile"
+    },
+    "Long-Limbed": {
+      "builder.lineage.trait": "Membres allongés"
+    },
+    "Surprise Attack": {
+      "builder.lineage.trait": "Attaque surprise"
+    },
+    "Bite": {
+      "builder.lineage.trait": "Morsure"
+    },
+    "Hungry Jaws": {
+      "builder.lineage.trait": "Mâchoire vorace"
+    },
+    "Hunter's Lore": {
+      "builder.lineage.trait": "Savoir du chasseur"
+    },
+    "Cunning Artisan": {
+      "builder.lineage.trait": "Artisan ingénieux"
+    },
+    "Aggressive": {
+      "builder.lineage.trait": "Agressif"
+    },
+    "Primal Intuition": {
+      "builder.lineage.trait": "Intuition primordiale"
+    },
+    "Control Air and Water": {
+      "builder.lineage.trait": "Contrôle de l’air et de l’eau"
+    },
+    "Emissary of the Sea": {
+      "builder.lineage.trait": "Émissaire des mers"
+    },
+    "Magic Resistance": {
+      "builder.lineage.trait": "Résistance à la magie"
+    },
+    "Poison Immunity": {
+      "builder.lineage.trait": "Immunité au poison"
+    },
+    "Serpent Magic": {
+      "builder.lineage.trait": "Magie serpentine"
+    },
+    "Grovel, Cower, and Beg": {
+      "builder.lineage.trait": "Ramper et supplier"
+    },
+    "Pack Tactics": {
+      "builder.lineage.trait": "Tactique de meute"
+    },
+    "Flight": {
+      "builder.lineage.trait": "Vol"
+    },
+    "Talons": {
+      "builder.lineage.trait": "Serres"
+    },
+    "Martial Training": {
+      "builder.lineage.trait": "Formation martiale"
+    },
+    "Saving Face": {
+      "builder.lineage.trait": "Sauver la face"
+    },
+    "Fey": {
+      "builder.lineage.trait": "Fée"
+    },
+    "Ram": {
+      "builder.lineage.trait": "Bélier"
+    },
+    "Reveler": {
+      "builder.lineage.trait": "Fêtard"
+    },
+    "Mirthful Leaps": {
+      "builder.lineage.trait": "Bonds joyeux"
+    },
+    "Fairy Magic": {
+      "builder.lineage.trait": "Magie féerique"
+    },
+    "Hooves": {
+      "builder.lineage.trait": "Sabots"
+    },
+    "Charge": {
+      "builder.lineage.trait": "Charge"
+    },
+    "Equine Build": {
+      "builder.lineage.trait": "Morphologie équine"
+    },
+    "Survivor": {
+      "builder.lineage.trait": "Survivant"
+    },
+    "Hare-Trigger": {
+      "builder.lineage.trait": "Réflexes de lièvre"
+    },
+    "Rabbit Hop": {
+      "builder.lineage.trait": "Bond du lapin"
+    },
+    "Lucky Footwork": {
+      "builder.lineage.trait": "Jeu de jambes chanceux"
+    },
+    "Shifting": {
+      "builder.lineage.trait": "Transformation"
+    }
+  }
+}
