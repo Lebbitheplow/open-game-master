@@ -295,6 +295,17 @@ await test("Plane Shift cast through cast_buff reads its reason too: a bare rod 
   assert.match(String(ally.result.passage), /Plane of Fire/);
 });
 
+// The live table's GM granted the temple's rod with no worth on its line, and
+// told only "carries none" it narrated the spell failing.
+await test("a rod given with no worth is not Plane Shift's 250 gp component, and the refusal says to grant it again with its worth", async () => {
+  const { world, mage } = await table();
+  world.patch(mage.id, { gold: 0, copper: 0, equipment: [...world.sheet(mage.id).equipment, { name: "Forked Brass Rod", qty: 1 }] });
+  const cast = await world.invoke("cast_buff", { characterId: mage.id, spell: "Plane Shift", level: 7, targetCharacterIds: [mage.id], reason: "to the Plane of Fire" });
+  assert.equal(cast.ok, false);
+  assert.match(cast.error, /grant_item it again with worth 250/);
+  assert.equal(slotsUsed(world.sheet(mage.id), 7), 0);
+});
+
 await test("Plane Shift carries its caster and eight others, no more", async () => {
   const { world, mage, others, asAi, cast, here } = await table({ heroes: 9 });
   world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked rod attuned to the Feywild", qty: 1, worth: 250 }] });

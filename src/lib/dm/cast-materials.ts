@@ -207,21 +207,26 @@ export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: Mater
     // gp" read as if a word had fallen out.
     const what = component.what.replace(/\.$/, "") || "a material component";
     const printed = `${pieces > 1 ? `${pieces} × ` : ""}${what}${stated ? "" : ` worth ${component.gp} gp${pieces > 1 ? " each" : ""}`}${component.consumed && !/consum/i.test(component.what) ? ", which the spell consumes" : ""}`;
+    // A component the story handed over with no worth on its line (a live
+    // table's GM granted "Forked Brass Rod" as a temple's gift for Plane
+    // Shift) is put right by granting it again with its worth: said, since
+    // a model told only "carries none" narrated the spell failing.
+    const given = ` If the story already gave ${sheet.name} this, grant_item it again with worth ${missing.gp} so its line counts.`;
     if (ctx.inFight) {
       return {
-        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). There is no buying one in the middle of a fight. Nothing was spent.`,
+        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). There is no buying one in the middle of a fight.${given} Nothing was spent.`,
         refused: "rules",
       };
     }
     if (ctx.noMarket) {
       return {
-        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). Nobody sells one at ${ctx.noMarket}: it has no shop and is no settlement. Carry it here, or buy it where it is sold. Nothing was spent.`,
+        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). Nobody sells one at ${ctx.noMarket}: it has no shop and is no settlement. Carry it here, or buy it where it is sold.${given} Nothing was spent.`,
         refused: "rules",
       };
     }
     if (purse < copper) {
       return {
-        error: `${facts.name} needs ${printed}. ${sheet.name} carries none (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}) and has not the gold to buy it. Nothing was spent.`,
+        error: `${facts.name} needs ${printed}. ${sheet.name} carries none (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}) and has not the gold to buy it.${given} Nothing was spent.`,
         refused: "rules",
       };
     }
