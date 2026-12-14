@@ -795,6 +795,134 @@ await test("a Fey Touched fighter knows misty step and the spell picked, each ca
   assert.match(none.error, /Fey Touched: pick 1 1st-level divination or enchantment spell/);
 });
 
+await test("a Fey Touched sorcerer's feat spells sit on top of the two spells a 1st-level sorcerer knows, read back from the stored sheet too", async () => {
+  // The stored sheet lists the feat's spells with the class's known spells,
+  // so an edit or a level-up reads them back into the builder's list. They
+  // were counted there: a sorcerer with Gift of Alacrity from the feat was
+  // left one sorcerer spell instead of two.
+  const sorcerer = (level, spells) =>
+    builder.build({
+      race: "variant_human",
+      class: "sorcerer",
+      background: "sage",
+      level,
+      subclass: "Draconic Bloodline",
+      racialAsi: ["cha", "con"],
+      racialSkills: ["arcana"],
+      chosenSkills: ["insight", "persuasion"],
+      feats: ["Fey Touched"],
+      racialFeatAbility: "cha",
+      featChoices: { "fey touched": { spells: ["Gift of Alacrity"] } },
+      cantrips: ["Fire Bolt", "Light", "Mage Hand", "Prestidigitation"],
+      spells,
+    });
+  const { translate } = await import("../src/lib/messages-logic.ts");
+  const enT = (key, vars) => translate("en", key, vars);
+  const klass = builder.classes.find((entry) => entry.id === "sorcerer");
+  const spellsOwed = (built) => builder.submit.spellsBlocks(enT, built.derived, klass).map((block) => block.message);
+  const fresh = sorcerer(1, ["Shield", "Magic Missile"]);
+  assert.deepEqual(fresh.derived.chosenSpells, ["Shield", "Magic Missile"]);
+  assert.deepEqual(spellsOwed(fresh), []);
+  // Reopened: misty step is past a 1st-level sorcerer's slots and the
+  // builder's reconcile drops it, Gift of Alacrity stays in the list.
+  const reopened = sorcerer(1, ["Shield", "Magic Missile", "Gift of Alacrity"]);
+  assert.deepEqual(reopened.derived.chosenSpells, ["Shield", "Magic Missile"], "Gift of Alacrity was counted as a sorcerer spell");
+  assert.deepEqual(spellsOwed(reopened), [], JSON.stringify(spellsOwed(reopened)));
+  // At 3rd level misty step is within reach and stays in the list too.
+  const third = sorcerer(3, ["Shield", "Magic Missile", "Sleep", "Scorching Ray", "Misty Step", "Gift of Alacrity"]);
+  assert.deepEqual(third.derived.chosenSpells, ["Shield", "Magic Missile", "Sleep", "Scorching Ray"], "the feat's spells were counted as sorcerer spells");
+  assert.deepEqual(spellsOwed(third), [], JSON.stringify(spellsOwed(third)));
+});
+
+await test("a Fey Touched sorcerer learns the third spell of 2nd level: the feat's spells on the sheet are not counted against the class's", async () => {
+  // Seeded as the judge stores a Fey Touched sorcerer of 1st level: the
+  // feat's spells listed with the class's two known spells.
+  const sorcerer = await table(
+    {
+      class: "sorcerer",
+      level: 1,
+      maxHp: 8,
+      abilities: { str: 8, dex: 14, con: 14, int: 10, wis: 12, cha: 16 },
+      feats: ["Fey Touched"],
+      featChoices: { "fey touched": { spells: ["Gift of Alacrity"], ability: "cha" } },
+      spellcasting: {
+        ability: "cha",
+        slots: { 1: { max: 2, used: 0 } },
+        known: ["Shield", "Magic Missile", "Misty Step", "Gift of Alacrity"],
+        prepared: [],
+        cantrips: ["Fire Bolt", "Light", "Mage Hand", "Prestidigitation"],
+      },
+      features: [
+        { name: "Free cast: Misty Step (Fey Touched)", source: "story" },
+        { name: "Free cast: Gift of Alacrity (Fey Touched)", source: "story" },
+      ],
+    },
+    2,
+  );
+  const level = { ...oneLevel(sorcerer.sheet()), maxHp: 14, currentHp: 14 };
+  // A fourth sorcerer spell is still one too many.
+  const extra = await sorcerer.patch({ ...level, levelUpSpells: ["Sleep", "Charm Person"] });
+  assert.equal(extra.status, 400, "a 2nd-level sorcerer took four sorcerer spells");
+  assert.match(extra.json.error, /may hold 3 spells known; that list would have 4/);
+  // Nor is a feat's spell one to give up for a class spell.
+  const traded = await sorcerer.patch({ ...level, levelUpSpells: ["Sleep", "Charm Person"], levelUpForget: "Misty Step" });
+  assert.equal(traded.status, 400, "Misty Step was traded for a sorcerer spell");
+  assert.match(traded.json.error, /known from a feat/);
+  const learned = await sorcerer.patch({ ...level, levelUpSpells: ["Sleep"] });
+  assert.equal(learned.status, 200, learned.json.error);
+  assert.deepEqual(sorcerer.sheet().spellcasting.known, ["Shield", "Magic Missile", "Misty Step", "Gift of Alacrity", "Sleep"]);
+});
+
+await test("learn_spell leaves a feat's spells out of a known caster's count, and still stops at the class's own", async () => {
+  const world = await openWorld();
+  // A 2nd-level sorcerer knows three spells: two of its own and the feat's two.
+  const hero = world.addHero({
+    class: "sorcerer",
+    level: 2,
+    abilities: { str: 8, dex: 14, con: 14, int: 10, wis: 12, cha: 16 },
+    feats: ["Fey Touched"],
+    featChoices: { "fey touched": { spells: ["Gift of Alacrity"], ability: "cha" } },
+    spellcasting: { ability: "cha", slots: { 1: { max: 3, used: 0 } }, known: ["Shield", "Magic Missile", "Misty Step", "Gift of Alacrity"], prepared: [], cantrips: ["Fire Bolt"] },
+    features: [
+      { name: "Free cast: Misty Step (Fey Touched)", source: "story" },
+      { name: "Free cast: Gift of Alacrity (Fey Touched)", source: "story" },
+    ],
+  });
+  const third = await world.invoke("learn_spell", { characterId: hero.id, spell: "Sleep", action: "add" });
+  assert.equal(third.ok, true, JSON.stringify(third.result ?? third).slice(0, 300));
+  assert.ok(world.sheet(hero.id).spellcasting.known.includes("Sleep"));
+  const fourth = await world.invoke("learn_spell", { characterId: hero.id, spell: "Charm Person", action: "add" });
+  assert.match(String(fourth.result?.error ?? fourth.error ?? ""), /the most a level 2 sorcerer may hold/, JSON.stringify(fourth).slice(0, 300));
+  world.close();
+});
+
+await test("a Magic Initiate wizard learns the cantrip of 4th level: the feat's two cantrips are not the class's", async () => {
+  const mage = await table(
+    {
+      class: "wizard",
+      level: 3,
+      maxHp: 20,
+      abilities: { int: 16, con: 14, dex: 14, str: 8, wis: 12, cha: 10 },
+      feats: ["Magic Initiate"],
+      featChoices: { "magic initiate": { list: "cleric", cantrips: ["Guidance", "Sacred Flame"], spells: ["Bless"] } },
+      spellcasting: {
+        ability: "int",
+        slots: { 1: { max: 4, used: 0 }, 2: { max: 2, used: 0 } },
+        known: ["Bless"],
+        prepared: ["Magic Missile", "Shield", "Mage Armor", "Burning Hands"],
+        cantrips: ["Ray of Frost", "Mage Hand", "Light", "Guidance", "Sacred Flame"],
+        spellbook: ["Magic Missile", "Shield", "Mage Armor", "Burning Hands", "Detect Magic", "Sleep"],
+      },
+      features: [{ name: "Free cast: Bless (Magic Initiate)", source: "story" }],
+    },
+    4,
+  );
+  const before = mage.sheet();
+  const learned = await mage.patch({ ...oneLevel(before), asiChoices: [{ mode: "plus2", ability: "int" }], levelUpSpells: ["Fire Bolt", "Blur", "Web"] });
+  assert.equal(learned.status, 200, learned.json.error);
+  assert.ok(mage.sheet().spellcasting.cantrips.includes("Fire Bolt"));
+});
+
 await test("the free cast spends its counter instead of a slot, is refused once spent, and comes back with a long rest (issue #125)", async () => {
   const world = await openWorld();
   // Seeded as the judge stores a Fey Touched fighter (the first test above

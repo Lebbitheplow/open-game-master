@@ -72,6 +72,10 @@ export type SpellLevelUp = {
   abilities: AbilityScores;
   // Cantrips the race gave, known on top of the class's own.
   freeCantrips: number;
+  // Spells and cantrips the feats already held teach, by name
+  // (feat-spells.ts heldFeatSpellNames): on the sheet's lists, never
+  // counted against the class's own, nor one to give up for a class spell.
+  freeSpells?: string[];
   // The sheet's features after the level, for the picks a feature widens
   // (a pact boon taken with this level, src/lib/srd/class-spell-grants.ts).
   features?: Array<{ name: string }>;
@@ -100,6 +104,8 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
   };
   let granted = grantedSpellsOf(after);
   const isGranted = (name: string) => has(granted, name);
+  const freeSpells = input.freeSpells ?? [];
+  const isFree = (name: string) => has(freeSpells, name);
   // The Mystic Arcanum reaches past pact slots for a class that holds one
   // (src/lib/srd/mystic-arcanum.ts); a setting pact caster stops at 5th.
   const top = Math.max(maxSpellLevelOf(after), mysticArcanumTop(before.classId, input.level));
@@ -142,6 +148,9 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
       if (after.style !== "known" || !has(before.known, forget)) {
         return { error: `${forget} is not a spell this character knows, so it cannot be given up for another.` };
       }
+      if (isFree(forget)) {
+        return { error: `${forget} is known from a feat, not from the class, so a level-up cannot trade it for a class spell.` };
+      }
       after.known = after.known.filter((name) => textKey(name) !== textKey(forget));
       removed = [forget];
     }
@@ -169,7 +178,7 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
     }
     const heldBefore = after.style === "known" ? (before.known.length ? before.known : before.prepared) : [];
     const heldAfter = after.known.length ? after.known : after.prepared;
-    removed = heldBefore.filter((name) => !has(heldAfter, name) && !isGranted(name));
+    removed = heldBefore.filter((name) => !has(heldAfter, name) && !isGranted(name) && !isFree(name));
     if (after.style === "spellbook") {
       const torn = spellbookOf(before).filter(
         (name) => !has(spellbookOf(after), name),
@@ -264,7 +273,7 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
     const keptNow = new Set([...after.cantrips, ...after.known, ...after.prepared, ...after.pending, ...after.spellbook].map(textKey));
     const offBefore = (names: string[]) =>
       dedupeNames(names).filter((name) => {
-        const spell = keptNow.has(textKey(name)) && !isGranted(name) ? input.spellOf(name) : null;
+        const spell = keptNow.has(textKey(name)) && !isGranted(name) && !isFree(name) ? input.spellOf(name) : null;
         return Boolean(spell && !onList(spell));
       }).length;
     const keptCantrips = grants.anyList ? Math.max(0, offBefore(before.cantrips) - input.freeCantrips) : 0;
@@ -320,7 +329,7 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
   const tableCantrips = cantripCapOf(after);
   const cantripCap = tableCantrips === null ? null : tableCantrips + grants.extraCantrips;
   // A subclass's own cantrips are known on top of the column.
-  const cantrips = dedupeNames(after.cantrips).filter((name) => !isGranted(name));
+  const cantrips = dedupeNames(after.cantrips).filter((name) => !isGranted(name) && !isFree(name));
   if (newCantrips.length && cantripCap === null) {
     return { error: `A ${label} knows no cantrips.` };
   }
@@ -384,13 +393,13 @@ export function levelUpSpells(input: SpellLevelUp): SpellLevelUpResult {
   } else if (cap) {
     const held =
       after.style === "known"
-        ? dedupeNames(after.known.length ? after.known : after.prepared).filter((name) => !isGranted(name)).filter(notArcanum(arcanaAfter)).length
+        ? dedupeNames(after.known.length ? after.known : after.prepared).filter((name) => !isGranted(name) && !isFree(name)).filter(notArcanum(arcanaAfter)).length
         : preparedCount(after);
     const grew =
       newSpells.length > 0 ||
       held >
         (after.style === "known"
-          ? dedupeNames(before.known.length ? before.known : before.prepared).filter((name) => !isGranted(name)).filter(notArcanum(arcanaBefore)).length
+          ? dedupeNames(before.known.length ? before.known : before.prepared).filter((name) => !isGranted(name) && !isFree(name)).filter(notArcanum(arcanaBefore)).length
           : preparedCount(before));
     if (grew && held > cap.count) {
       return {

@@ -8,6 +8,7 @@ import {
   spellFactsFor,
   subclassIsOffered,
 } from "@/lib/characters/catalog";
+import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { insertCharacterEvent } from "@/lib/db/character-events";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -263,6 +264,12 @@ function levelOnce(campaign: Campaign, sheet: CharacterSheet): CharacterSheet | 
       abilities,
       firstLevel: !held,
       freeCantrips: 0,
+      // A feat's spells (Fey Touched's misty step) sit on top of the class's.
+      freeSpells: heldFeatSpellNames(
+        sheet,
+        (feat) => featFactsFor(feat, tableAuthors(campaign.id))?.desc ?? "",
+        (name) => spellFactsFor(name, tableAuthors(campaign.id)),
+      ),
       candidates: withoutGranted(
         classSpellPool(casting.list, tableAuthors(campaign.id)),
         subclassSpellsFor(leading.id, companionSubclass(leading.id, leading.level + 1, leading.subclass), leading.level + 1, extras),

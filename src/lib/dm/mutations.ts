@@ -113,6 +113,8 @@ import { resourceTools } from "@/lib/dm/resource-tool-defs";
 import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/merged-tool-defs";
 import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { featFactsFor } from "@/lib/characters/catalog";
+import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
 import { spellRulesClassFor } from "@/lib/classes";
@@ -2194,6 +2196,14 @@ function dmMutation(
         // no second, and the arcana held are left out of the count
         // (src/lib/srd/spell-prep.ts arcanumSplit).
         const learnLevelOf = (name: string) => spellFactsFor(name, spellAuthorsFor(campaign))?.level ?? null;
+        // The spells the feats teach (Fey Touched's misty step and its pick)
+        // are known on top of the class's own and are left out of the count,
+        // as the creation check and a level-up count them.
+        const featTaught = heldFeatSpellNames(
+          sheet,
+          (feat) => featFactsFor(feat, spellAuthorsFor(campaign))?.desc ?? "",
+          (name) => spellFactsFor(name, spellAuthorsFor(campaign)),
+        );
         const arcanumFor = (classId: string, level: number, list: string[]) => {
           const split = arcanumSplit({ classId, level }, list, learnLevelOf);
           const levels = mysticArcanumLevels({ classId, level });
@@ -2227,7 +2237,7 @@ function dmMutation(
             }
             const held = spellsAgainstLimit(
               caster.known.length ? caster.known : caster.prepared,
-              [...subclassSpellsFor(caster.classId, classEntry?.subclass ?? "", level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held],
+              [...subclassSpellsFor(caster.classId, classEntry?.subclass ?? "", level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held, ...featTaught],
             );
             if (!cap || arcana.asArcanum || held < cap.count) {
               targetCaster = caster;
@@ -2252,7 +2262,7 @@ function dmMutation(
           }
           const current = spellsAgainstLimit(
             intoKnown ? known : prepared,
-            [...subclassSpellsFor(sheet.class, sheet.subclass, sheet.level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held],
+            [...subclassSpellsFor(sheet.class, sheet.subclass, sheet.level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held, ...featTaught],
           );
           if (ceiling && !arcana.asArcanum && current >= ceiling.count) {
             return {

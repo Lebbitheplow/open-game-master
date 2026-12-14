@@ -37,7 +37,7 @@ import { applyFeatIncrease, featSaveProficiency, featsAsRun } from "@/lib/srd/fe
 import { applyFeatGrants, featGrantSpec } from "@/lib/srd/feat-grants";
 import { elementalAdeptFeatureName } from "@/lib/srd/feat-combat";
 import { featRepeatRefusal } from "@/lib/srd/feat-repeat";
-import { featSpellGrants, freeCastFeatures, withFeatSpells } from "@/lib/srd/feat-spells";
+import { featSpellGrants, freeCastFeatures, heldFeatSpellNames, withFeatSpells } from "@/lib/srd/feat-spells";
 import { chosenFightingStyles, fightingStyleChoices, newStyleFits } from "@/lib/srd/feature-effects";
 import { styleSlotFeatures } from "@/lib/srd/style-slots";
 import {
@@ -681,6 +681,9 @@ export function buildLevelUp(
         // The new scores as worn items leave them (spell-prep.ts countingScores).
         abilities: countingScores(sheet, abilities),
         freeCantrips: context.racialCantrips,
+        // The feats already held teach spells known on top of the class's
+        // (Fey Touched's misty step and its pick, Magic Initiate's cantrips).
+        freeSpells: heldFeatSpellNames(sheet, (feat) => context.featOf(feat)?.desc ?? "", context.spellOf),
         // A pact boon picked with this level widens its lists now.
         features,
         spellOf: context.spellOf,
