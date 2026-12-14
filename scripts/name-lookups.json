@@ -92,6 +92,7 @@
     "lib/theme-arrival/shapes.ts#number": [["key",1,"a six-digit hex colour read to its three channels"]],
     "lib/theme-mode.ts#keyed": [["key",2,"browser preference cache entries are addressed by fixed storage keys, never by player-written names"]],
     "lib/theme-mode.ts#whole": [["key",1,"stored preference and artwork sentinel values select display behavior, not game records named by people"]],
+    "components/T.tsx#partial": [["parse",1,"a translated line cut at its {slot} placeholders, where the page sets a link or a bold lead"]],
     "components/ui/LobbyIcon.tsx#fallback": [["key",1,"a fixed heading-glyph key selects a decorative icon; an unknown key gets a generic settings fitting and changes no game identity"]],
     "lib/dm/aoe-spell.ts#whole": [["identity",1,"a spell row's damage type choice by textKey on both sides (Destructive Wave's radiant or necrotic)"]],
     "lib/dm/genre-cc-a-squire.ts#whole": [["identity",1,"a record by its whole name (textKey on both sides): the creature size the foe's block names"]],

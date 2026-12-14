@@ -345,4 +345,31 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   }
 }
 
+// The legal pages read whole in Russian: every line they hand <T> has a
+// Russian entry, and it keeps each {slot} the English has, so a link or a
+// bold lead the page puts in it still shows. A sentence stays one line,
+// never fragments around a link that a translation cannot reorder.
+{
+  const keys = new Set();
+  for (const page of ["terms", "privacy", "licenses"]) {
+    const source = fs.readFileSync(new URL(`../src/app/${page}/page.tsx`, import.meta.url), "utf8");
+    for (const m of source.matchAll(/\bk=(?:"([^"]*)"|\{"((?:[^"\\]|\\.)*)"\})/g)) {
+      keys.add(m[1] ?? JSON.parse(`"${m[2]}"`));
+    }
+  }
+  assert.ok(keys.size > 100, "the legal pages hand their text to <T>");
+  const slots = (text) => (text.match(/\{\w+\}/g) ?? []).sort().join();
+  for (const key of keys) {
+    const russian = key === "this" ? ruCatalog.contexts.this?.["privacy.this-server"] : ruCatalog.messages[key];
+    assert.ok(russian, `ru.json lacks a legal page line: ${key}`);
+    assert.equal(slots(russian), slots(key), `the Russian keeps the slots of: ${key}`);
+  }
+  assert.equal(
+    translate("ru", "The {terms} cover who is responsible for what on a given server."),
+    "Кто за что отвечает на конкретном сервере, определяют {terms}.",
+    "a slot moves where Russian puts it",
+  );
+  assert.equal(translate("fr", "No cookies or tracking technologies."), "No cookies or tracking technologies.", "a language without the line reads English");
+}
+
 console.log("test-i18n-gettext: all assertions and catalog placeholder checks passed");
