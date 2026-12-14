@@ -31,10 +31,6 @@ const CANYON_CHARS: ReadonlySet<string> = new Set([
   TERRAIN.mirrorpool,
 ]);
 
-export function isCanyonChar(ch: string): boolean {
-  return CANYON_CHARS.has(ch);
-}
-
 // Which sides of a drop square border ground a creature stands on, so the
 // cliff is drawn there and nowhere else. The two upper corners matter too: a
 // north face runs on round an inside corner of the rim.
@@ -711,7 +707,7 @@ export function CanyonSwatch({ kind, floor, wall }: { kind: SwatchKind; floor: s
   const ids = idsFor(prefix);
   // A neighbourhood that shows each kind at its best: a run of wall or
   // mirror either side, open ground below a mirror, shore round a pool.
-  const near = (dx: number, dy: number) => {
+  const near = (_dx: number, dy: number) => {
     if (kind === "unseenwall") return dy === 0 ? TERRAIN.unseenwall : TERRAIN.floor;
     if (kind === "mirrorwall") return dy === 0 ? TERRAIN.mirrorwall : dy > 0 ? TERRAIN.floor : TERRAIN.wall;
     if (kind === "mirrorpool") return TERRAIN.floor;
