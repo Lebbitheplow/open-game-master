@@ -39,6 +39,7 @@ import { neutralizeOnePoison, neutralizesPoison } from "@/lib/dm/poison-neutrali
 import { castToNoEffect, spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
 import { castShares } from "@/lib/srd/spell-mechanics";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { passageRuleFor } from "@/lib/realms/passage-logic";
 import { castElsewhere } from "@/lib/dm/sheet-name-logic";
 import { castCure } from "@/lib/dm/cure-spell";
 import { handleSetCondition } from "@/lib/dm/set-condition";
@@ -193,7 +194,10 @@ export function handleCastBuff(
       characterId: sheet.id, spell: spellFacts.name, ...(args.level ? { level: args.level } : {}), ...(args.ritual ? { ritual: true } : {}), reason: (args.reason ?? "").slice(0, 200), ...placementArgs(args),
     }), sheets, sheetsById).result;
   }
-  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff", ...(asRitual ? { ritual: true } : {}) }, sheets, sheetsById);
+  // The reason goes to the check too: a travel spell reads its plane there
+  // (Plane Shift attunes a bare rod to the plane it names), and without it a
+  // live table's three casts naming the Plane of Fire were asked which plane.
+  const barred = castBarred(campaign, turn.id, { characterId: sheet.id, spell: args.spell, ...(args.level ? { level: args.level } : {}), via: "buff", ...(asRitual ? { ritual: true } : {}), ...(args.reason ? { reason: args.reason.slice(0, 200) } : {}) }, sheets, sheetsById);
   if (barred) {
     return barred;
   }
@@ -267,6 +271,21 @@ export function handleCastBuff(
       { caster: sheet as CastingSheet<CharacterSheet>, enemy, spell: resolvedMech.name, runsAs: engine, variant: args.variant, level: args.level, reason: args.reason, authors },
       (cast) => applyDmMutation(campaign, turn.id, "use_spell_slot", JSON.stringify(cast), sheets, sheetsById).result,
     );
+  }
+  // A travel spell sent here with no enemy is its travel mode (issue 1352):
+  // the slot path spends it and leaves the passage the next move lands. A
+  // live table's 20B model cast Plane Shift through cast_buff with the
+  // willing travellers named, and the attack redirect below sent the
+  // party's journey to pc_attack, the spell's banishing mode.
+  if (!args.targetEnemyId && passageRuleFor(resolvedMech.name)) {
+    return applyDmMutation(
+      campaign,
+      turn.id,
+      "use_spell_slot",
+      JSON.stringify({ characterId: sheet.id, spell: resolvedMech.name, ...(args.level ? { level: args.level } : {}), reason: (args.reason ?? "").slice(0, 200) }),
+      sheets,
+      sheetsById,
+    ).result;
   }
   const redirect = castRedirect(resolvedMech, "buff");
   if (redirect) {

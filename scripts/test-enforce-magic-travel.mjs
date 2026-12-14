@@ -281,6 +281,16 @@ await test("a bare rod is attuned by its first Plane Shift to the plane the cast
   assert.match(String(again.result.passage), /Plane of Fire/);
 });
 
+// The live table cast it through cast_buff, whose pre-check never saw the
+// reason: three casts naming the Plane of Fire were each asked which plane.
+await test("Plane Shift cast through cast_buff reads its reason too: a bare rod is attuned to the plane the cast names", async () => {
+  const { world, mage } = await table();
+  world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked Brass Rod", qty: 1, worth: 250 }] });
+  const cast = await world.invoke("cast_buff", { characterId: mage.id, spell: "Plane Shift", level: 7, targetCharacterIds: [mage.id], reason: "casting to travel to Plane of Fire" });
+  assert.equal(cast.ok, true, cast.error);
+  assert.ok(world.sheet(mage.id).equipment.some((item) => item.name === "Forked Brass Rod (attuned to the Plane of Fire)"), "cast_buff did not attune the rod");
+});
+
 await test("Plane Shift carries its caster and eight others, no more", async () => {
   const { world, mage, others, asAi, cast, here } = await table({ heroes: 9 });
   world.patch(mage.id, { equipment: [...world.sheet(mage.id).equipment, { name: "Forked rod attuned to the Feywild", qty: 1, worth: 250 }] });
