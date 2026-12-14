@@ -571,8 +571,6 @@
     "app/campaigns/[campaignId]/MapLayersPanel.tsx#partial": [["key",2,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/MapLayersPanel.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/MapPanel.tsx#helper": [["parse",1,"a part's short name under its place for the area list (nameWithin): display, no record decided"]],
-    "app/campaigns/[campaignId]/MapPanel.tsx#whole": [["key",1,"whether a row's short name differs from its whole name, for its accessible name (display)"]],
-    "app/campaigns/[campaignId]/MapToolbox.tsx#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/campaigns/[campaignId]/MapToolbox.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/MarketPanel.tsx#bypass": [["identity",1,"selling a carried line by its own name (the line itself)"]],
     "app/campaigns/[campaignId]/MarketPanel.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
