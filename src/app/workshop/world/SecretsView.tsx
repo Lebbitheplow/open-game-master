@@ -66,7 +66,9 @@ export function SecretsView({
 
   const card = (secret: Secret) =>
     editing?.id === secret.id ? (
-      <SecretForm key={secret.id} secret={editing} world={world} onSave={save} onCancel={() => setEditing(null)} />
+      <li key={secret.id}>
+        <SecretForm secret={editing} world={world} onSave={save} onCancel={() => setEditing(null)} />
+      </li>
     ) : (
       <li key={`${secret.id}-${secret.partyKnows}`} className={cn("panel wf-flip rounded-lg p-3", secret.partyKnows && "opacity-75")}>
         <div className="flex flex-wrap items-start gap-2">
@@ -94,10 +96,12 @@ export function SecretsView({
               <Megaphone className="size-3.5" /> {t("Reveal to the party")}
             </KitButton>
           ) : null}
-          <KitButton tone="icon" aria-label={t("Duplicate {name}", { name: secret.title })} onClick={() => setEditing(secret)}>
+          {/* The only doors to changing or removing a secret, so on show
+              for a mouse too, not faded in on hover (issue 1365). */}
+          <KitButton tone="icon" always aria-label={t("Edit {name}", { name: secret.title })} title={t("Edit {name}", { name: secret.title })} onClick={() => setEditing(secret)} data-testid="secret-edit">
             <Pencil className="size-3.5" />
           </KitButton>
-          <KitButton tone="iconDanger" aria-label={t("Delete {name}", { name: secret.title })} onClick={() => api.patch({ secrets: doc.secrets.filter((entry) => entry.id !== secret.id) })}>
+          <KitButton tone="iconDanger" always aria-label={t("Delete {name}", { name: secret.title })} title={t("Delete {name}", { name: secret.title })} onClick={() => api.patch({ secrets: doc.secrets.filter((entry) => entry.id !== secret.id) })} data-testid="secret-delete">
             <Trash2 className="size-3.5" />
           </KitButton>
         </div>
