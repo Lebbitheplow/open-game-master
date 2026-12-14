@@ -308,13 +308,20 @@ await test("a rod given with no worth is not Plane Shift's 250 gp component, and
 
 // The live table's exact grant: the temple's rod given with no worth. It now
 // takes Plane Shift's SRD price, the audit line says whose price it is, and
-// the spell the story set up goes.
+// the spell the story set up goes. The component's words ("a forked, metal
+// rod") come from the content pack, so a server without it prices nothing
+// and the grant stays unpriced, as src/lib/dm/component-worth.ts says.
+const { contentPackInstalled } = await import("../src/lib/content/db.ts");
 await test("a rod granted with no worth takes Plane Shift's SRD price, the audit says so, and the spell goes", async () => {
   const { world, mage, asAi } = await table();
   world.patch(mage.id, { gold: 0, copper: 0 });
   const granted = await asAi("grant_item", { characterId: mage.id, items: [{ item: "Forked Brass Rod", qty: 1, tags: [] }], reason: "Gift from the high priest" });
   assert.equal(granted.ok, true, granted.error);
   const rod = world.sheet(mage.id).equipment.find((item) => item.name === "Forked Brass Rod");
+  if (!contentPackInstalled()) {
+    assert.equal(rod?.worth, undefined, "without the pack the rod was priced");
+    return;
+  }
   assert.equal(rod?.worth, 250, "the rod took no worth");
   const { getDatabase } = await import("../src/lib/db/core.ts");
   const line = getDatabase().prepare(`SELECT reason FROM sheet_audit WHERE character_id = ? AND kind = 'grant_item' ORDER BY rowid DESC LIMIT 1`).get(mage.id);
