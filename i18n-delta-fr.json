@@ -1,6 +1,5 @@
 {
   "messages": {
-    "Song of Rest {dice}": "Chant de repos {dice}",
     "The language your tables play in": "La langue de jeu de tes tables",
     "New campaigns start in it, and the Game Master's memory reads the story in it. Each campaign can still pick its own under Table language. The buttons and menus follow each reader's browser, or the language they pick under Settings > Language.": "Les nouvelles campagnes commencent dans cette langue, et la mémoire du Maître du Jeu lit l’histoire dans celle-ci. Chaque campagne peut tout de même choisir la sienne sous Langue de la table. Les boutons et menus suivent le navigateur de chaque personne, ou la langue choisie sous Paramètres > Langue.",
     "Memory search reads with {model}, set by EMBEDDING_MODEL in .env.server. Remove that line to let the language choose.": "La recherche en mémoire utilise {model}, défini par EMBEDDING_MODEL dans .env.server. Supprime cette ligne pour laisser la langue choisir.",
