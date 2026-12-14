@@ -1,0 +1,155 @@
+/* The GM's table tools: the table timer's faces, the standby screen and the
+   TV view's initiative ribbon (GmTableBar.tsx, TableTimerFace.tsx,
+   TableStandby.tsx, TvInitiative.tsx). Every loop here is decorative and
+   rests under reduced motion (globals.css) and low effects. */
+
+@keyframes gm-timer-done {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+  40% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.28); transform: scale(1.04); }
+}
+@keyframes gm-sand-fall {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -12; }
+}
+@keyframes gm-flame {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  30% { transform: scale(0.94, 1.08) rotate(-2deg); opacity: 0.92; }
+  60% { transform: scale(1.05, 0.95) rotate(2deg); opacity: 1; }
+}
+@keyframes gm-standby-drift {
+  0% { transform: translate3d(-12%, -6%, 0) scale(1); }
+  50% { transform: translate3d(10%, 6%, 0) scale(1.12); }
+  100% { transform: translate3d(-12%, -6%, 0) scale(1); }
+}
+@keyframes gm-standby-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-4px); }
+}
+@keyframes gm-plate-breathe {
+  0%, 100% { box-shadow: 0 0 0 2px #d4ab3a, 0 0 18px 2px rgba(212, 171, 58, 0.35); }
+  50% { box-shadow: 0 0 0 2px #e9c65a, 0 0 30px 6px rgba(212, 171, 58, 0.55); }
+}
+@keyframes gm-standby-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.timer-done { animation: gm-timer-done 1.1s var(--ease-settle, ease-out) infinite; }
+
+/* The TV's timer: the setting's clock and the time beside it. */
+.tv-timer {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: clamp(0.5rem, 1.2vh, 1rem) clamp(0.75rem, 1.6vw, 1.5rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(227, 193, 92, 0.3);
+  background: linear-gradient(180deg, rgba(20, 16, 36, 0.82), rgba(12, 10, 24, 0.9));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #f1e3b8;
+}
+.tv-timer-art { width: clamp(3.5rem, 8vh, 6.5rem); height: auto; overflow: visible; }
+.tv-timer-ring { width: clamp(4rem, 10vh, 7.5rem); transform: rotate(-90deg); }
+.tv-timer-text { display: flex; flex-direction: column; line-height: 1; }
+.tv-timer-time { font-family: var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: clamp(2rem, 7vh, 4.5rem); }
+.tv-timer-label { margin-top: 0.35em; font-size: clamp(0.85rem, 2vh, 1.25rem); color: rgba(241, 227, 184, 0.7); }
+.tv-timer-urgent { color: #fca5a5; border-color: rgba(248, 113, 113, 0.55); }
+.tv-timer.timer-done { color: #fecaca; border-color: rgba(248, 113, 113, 0.8); }
+
+.tv-hourglass-frame { fill: #7c5a2a; }
+.tv-hourglass-glass { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 2.5; }
+.tv-hourglass-sand { fill: #e9c46a; transition: y 320ms linear, height 320ms linear; }
+.tv-hourglass-stream { stroke: #e9c46a; stroke-width: 2; stroke-dasharray: 3 3; animation: gm-sand-fall 0.5s linear infinite; }
+
+.tv-candle-dish { fill: #4b3a26; }
+.tv-candle-wax { fill: #efe6cf; transition: y 320ms linear, height 320ms linear; }
+.tv-candle-drip { fill: none; stroke: #e2d6b5; stroke-width: 3; stroke-linecap: round; }
+.tv-candle-wick { stroke: #2b2118; stroke-width: 2; }
+.tv-candle-flame path { fill: #ffb347; filter: drop-shadow(0 0 8px rgba(255, 170, 60, 0.85)); }
+.tv-candle-flame { animation: gm-flame 1.4s ease-in-out infinite; }
+
+.tv-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 8; }
+.tv-ring-fill { fill: none; stroke: #5eead4; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.7)); transition: stroke-dashoffset 320ms linear, stroke 420ms ease; }
+.tv-timer-urgent .tv-ring-fill { stroke: #f87171; filter: drop-shadow(0 0 6px rgba(248, 113, 113, 0.8)); }
+
+/* The standby screen. */
+.table-standby {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #1d1638 0%, #0c0a18 70%);
+  animation: gm-standby-in 420ms var(--ease-settle, ease-out) both;
+}
+.table-standby-glow {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(40% 35% at 30% 40%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(35% 30% at 70% 60%, rgba(212, 171, 58, 0.16), transparent 70%);
+  animation: gm-standby-drift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+.table-standby-card { position: relative; text-align: center; padding: 1.5rem; }
+.table-standby-title {
+  font-family: var(--font-display, serif);
+  font-size: clamp(1.25rem, 4.5vh, 3.25rem);
+  color: #f1e3b8;
+  letter-spacing: 0.02em;
+}
+.table-standby-words { margin-top: 0.5rem; font-size: clamp(0.9rem, 2.4vh, 1.5rem); color: rgba(221, 214, 254, 0.8); }
+.table-standby-dots { display: inline-flex; gap: 0.4rem; margin-top: 0.9rem; }
+.table-standby-dots > span { width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: #d4ab3a; animation: gm-standby-dot 1.4s ease-in-out infinite; }
+.table-standby-dots > span:nth-child(2) { animation-delay: 0.18s; }
+.table-standby-dots > span:nth-child(3) { animation-delay: 0.36s; }
+
+/* The TV's initiative ribbon. While it shows, the board's own small order
+   rail and the strip under the board would say the same thing a third time. */
+[data-tv-ribbon] [data-tour="battle-initiative"],
+[data-tv-ribbon] .board-order-strip { display: none; }
+
+/* The TV's initiative ribbon. */
+.tv-initiative {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding: clamp(0.5rem, 1.4vh, 1.1rem) clamp(0.75rem, 2vw, 2rem) max(clamp(0.6rem, 1.8vh, 1.3rem), env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(8, 6, 18, 0.96), rgba(8, 6, 18, 0.65) 70%, transparent);
+  color: #e7e2f5;
+}
+.tv-initiative-round { display: flex; flex-direction: column; align-items: center; line-height: 1; color: rgba(241, 227, 184, 0.75); font-size: clamp(0.7rem, 1.6vh, 1rem); text-transform: uppercase; letter-spacing: 0.12em; }
+.tv-initiative-round-n { margin-top: 0.2em; font-family: var(--font-display, serif); font-size: clamp(1.6rem, 5vh, 3rem); color: #f1e3b8; letter-spacing: 0; }
+.tv-initiative-viewport { position: relative; flex: 1; min-width: 0; overflow: hidden; padding: clamp(0.5rem, 1.6vh, 1rem) 0; }
+.tv-initiative-strip { display: flex; gap: clamp(0.6rem, 1.4vw, 1.25rem); width: max-content; transition: transform 640ms var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1)); will-change: transform; }
+.tv-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: clamp(4.5rem, 8.5vw, 8rem);
+  opacity: 0.78;
+  transform: scale(0.94);
+  transition: transform 480ms var(--ease-settle, ease-out), opacity 480ms ease, filter 480ms ease;
+}
+.tv-plate-face { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 1rem; border: 2px solid rgba(227, 193, 92, 0.25); background: #0d0b1c; }
+.tv-plate-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(0.75rem, 1.7vh, 1.15rem); }
+.tv-plate-bar { display: block; width: 80%; height: 0.35rem; overflow: hidden; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); }
+.tv-plate-bar > span { display: block; height: 100%; border-radius: inherit; }
+.tv-plate-health { font-size: clamp(0.65rem, 1.4vh, 0.95rem); color: rgba(231, 226, 245, 0.7); text-transform: capitalize; }
+.tv-plate-current { opacity: 1; transform: scale(1.12); }
+.tv-plate-current .tv-plate-face { border-color: transparent; animation: gm-plate-breathe 2.4s ease-in-out infinite; }
+.tv-plate-current .tv-plate-name { color: #f1e3b8; font-weight: 600; }
+.tv-plate-out { opacity: 0.4; filter: grayscale(1); }
+
+html[data-effects="low"] .table-standby-glow,
+html[data-effects="low"] .tv-candle-flame,
+html[data-effects="low"] .tv-plate-current .tv-plate-face { animation: none; }
+
+/* A narrow screen (a phone driving the TV, a small window): the ribbon keeps
+   its room for the faces, and the timer there is the time and nothing else. */
+@media (max-width: 640px) {
+  .tv-initiative .tv-timer { padding: 0.4rem 0.6rem; gap: 0.4rem; }
+  .tv-initiative .tv-timer-art { display: none; }
+  .tv-initiative .tv-timer-time { font-size: 1.6rem; }
+  .tv-initiative .tv-timer-label { font-size: 0.7rem; }
+}

@@ -7,6 +7,7 @@ import {
   getToken,
   insertToken,
   listStandings,
+  getTokenByRef,
   listTokens,
   placeToken,
   setTokenHidden,
@@ -200,6 +201,22 @@ export function setTokenVisibility(
     : `${token.name} is revealed.`;
   recordBoardAction(campaign, note);
   return { ok: true, note };
+}
+
+// The same, by the combatant the token stands for: the GM's fight tracker
+// hides a row without knowing its token. Hiding is the token's flag, so a
+// combatant with no figure on the board has nothing to hide.
+export function setCombatantVisibility(
+  campaign: Campaign,
+  refId: string,
+  hidden: boolean,
+): BoardOutcome {
+  const map = boardMap(campaign);
+  const token = map ? getTokenByRef(map.id, refId) : null;
+  if (!map || !token) {
+    return { error: "They have no figure on the board, so there is nothing to hide: hiding keeps a figure off the players' board and order." };
+  }
+  return setTokenVisibility(campaign, token.id, hidden);
 }
 
 export type TemplateReadout = {

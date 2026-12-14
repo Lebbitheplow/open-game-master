@@ -191,6 +191,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A table break names who paused: everyone is told, as at a real table.
   table_paused: TABLE,
   table_resumed: TABLE,
+  // The GM's table timer and standby screen: shown to everyone at the table
+  // by design (src/lib/dm/table-timer.ts, table-curtain.ts).
+  table_timer: TABLE,
+  table_curtain: TABLE,
   // A session ended and the next one started (issue 586): every seat leaves
   // play together and comes back together.
   session_ended: TABLE,

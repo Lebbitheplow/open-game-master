@@ -1354,6 +1354,42 @@ const directed = {};
   }
 }
 
+// A table a person runs, in a fight, for the GM's table tools (the fight
+// tracker, the timer, the standby screen and the TV view's ribbon), per
+// viewport: its own table, so a timer or a lowered standby screen left by a
+// failed run never reaches another scenario's board.
+const gmTools = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `GM Tools Table (${viewport})`,
+      description: "A table whose storyteller is a person at the table, mid-fight.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the GM tools table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Ilse Marr", class: "fighter", level: 3 }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count: 2 }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the GM tools table's fight did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    gmTools[viewport] = { id: table.id, hero: hero.id, goblins: encounterRows.listEnemies(encounter.id).map((enemy) => enemy.id) };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -5500,6 +5536,7 @@ const ids = {
   tackTables,
   spotlightTables,
   directed,
+  gmTools,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -5624,6 +5661,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(tackTables).map(([viewport, id]) => [id, `Tack (${viewport})`])),
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),

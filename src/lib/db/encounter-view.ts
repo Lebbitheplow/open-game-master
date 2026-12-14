@@ -165,6 +165,10 @@ export type PublicEncounter = {
   }>;
   // Whether the lair acts on initiative 20, and whether it has this round.
   lair?: { active: boolean; usedThisRound: boolean };
+  // Every view: when the turn under way began, in ms, the enemies' pass
+  // before a player counting as its own turn (encounters.ts timedTurnKey).
+  // What the GM's turn timer counts from. Absent from an older server.
+  turnSince?: number;
   // What the character whose turn it is has spent (src/lib/dm/action-budget.ts),
   // so the Hand and the board's turn pips show the engine's count rather than
   // a guess. Only ever a player character's: nothing here is hidden from the
@@ -538,6 +542,10 @@ export function publicEncounter(
       ? { lair: { active: true, usedThisRound: encounter.legendary.lairUsedRound === encounter.round } }
       : {}),
     ...turnView(encounter),
+    // When the turn under way began (saveEncounter): every screen counts the
+    // GM's turn timer from it, so a reload or a late joiner reads the same
+    // time left (src/lib/dm/table-timer-logic.ts).
+    ...(encounter.turnSince !== undefined ? { turnSince: encounter.turnSince } : {}),
     ...actingView(encounter, hidden, showNumbers),
     ...(showNumbers ? dmTurnView(encounter, enemies) : {}),
     ...(options.lastHits?.length

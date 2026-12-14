@@ -57,6 +57,8 @@ import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/su
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
+import { timerFrom, type TableTimer } from "@/lib/dm/table-timer-logic";
+import { curtainFrom, type TableCurtain } from "@/lib/dm/table-curtain-logic";
 import { sessionHoldFrom, type SessionHold } from "@/lib/dm/session-hold-logic";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
 import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-class-registry";
@@ -351,6 +353,10 @@ export type CampaignState = {
   safetyPause: { at: number; reason: "x_card" } | null;
   // A table break: who paused and since when (src/lib/dm/table-break.ts).
   tableBreak: TableBreak | null;
+  // The GM's table timer (src/lib/dm/table-timer-logic.ts) and standby
+  // screen (src/lib/dm/table-curtain.ts); null when there is none.
+  tableTimer: TableTimer | null;
+  curtain: TableCurtain | null;
   // Between sessions: which one ended, when and by whom
   // (src/lib/dm/session-hold.ts); null while the table plays.
   sessionHold: SessionHold | null;
@@ -485,6 +491,8 @@ const initialState: CampaignState = {
   handout: null,
   safetyPause: null,
   tableBreak: null,
+  tableTimer: null,
+  curtain: null,
   sessionHold: null,
   narrationAudio: {},
   latestTts: null,
@@ -863,6 +871,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         case "table_resumed":
           next.tableBreak = null;
+          return next;
+        case "table_timer":
+          next.tableTimer = timerFrom(payload);
+          return next;
+        case "table_curtain":
+          next.curtain = curtainFrom(payload);
           return next;
         case "session_ended":
           next.sessionHold = sessionHoldFrom(payload);
@@ -1313,6 +1327,9 @@ const PERSISTED_EVENTS = [
   "safety_resumed",
   "table_paused",
   "table_resumed",
+  // The GM's table timer and standby screen.
+  "table_timer",
+  "table_curtain",
   "session_ended",
   "session_started",
   // Each of these has a case above and was published for the table, but was
@@ -1587,6 +1604,8 @@ export function useCampaignStream(campaignId: string) {
           handout: data.handout ?? null,
           safetyPause: data.safetyPause ?? null,
           tableBreak: data.tableBreak ?? null,
+          tableTimer: timerFrom({ timer: data.tableTimer ?? null }),
+          curtain: data.curtain ? curtainFrom({ ...data.curtain, down: true }) : null,
           sessionHold: data.sessionHold ?? null,
           titleCard: data.titleCard ?? null,
           titleCardQueue: [],

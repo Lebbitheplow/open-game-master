@@ -38,9 +38,14 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/campaigns/[campaignId]/GmQuickActions.tsx#str-eq": [["key",1,"adjudication tool names (catalog ids): which console form is open"]],
+    "app/campaigns/[campaignId]/GmTableBar.tsx#str-eq": [["key",1,"the timer kind this device stored for its last pick (engine vocabulary)"]],
+    "app/campaigns/[campaignId]/TvInitiative.tsx#str-key": [["key",1,"health states as the engine names them (engine vocabulary)"]],
+    "app/campaigns/[campaignId]/order-faces.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "lib/dm/opening-logic.ts#str-key": [["key",2,"the season and time-of-day tables the setup reply's fixed English choices are read from, keyed by those words: the reply's own vocabulary, never text a person writes"]],
     "lib/dm/opening-logic.ts#str-list": [["key",1,"the season and time-of-day words the setup pass is asked for as fixed English choices, with the near words a model writes for them (fall, noon, midnight): the reply's own vocabulary"]],
     "lib/dm/opening-logic.ts#toLowerCase": [["key",1,"the season and the time of day the setup pass is asked for as fixed English choices (\"autumn\", \"dusk\"), lowercased to read them: the reply's own vocabulary, never text a person writes"]],
+    "lib/dm/table-timer-logic.ts#str-eq": [["key",4,"timer kinds from the stored event and genre ids from the table's settings (engine vocabulary)"]],
     "lib/dm/turn-end-words-logic.ts#RegExp i": [["english-extra",5,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
     "lib/dm/turn-end-words-logic.ts#str-alt": [["english-extra",3,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
     "lib/dm/turn-end-words-logic.ts#re-word": [["english-extra",2,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
@@ -443,7 +448,6 @@
         "UI: ids, fixed choices, DOM and keyboard names, stored values"
       ]
     ],
-    "app/campaigns/[campaignId]/EncounterPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-case": [["key",13,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-eq": [["key",5,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/FactionsPanel.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

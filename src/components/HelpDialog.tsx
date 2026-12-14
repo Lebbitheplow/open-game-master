@@ -377,6 +377,19 @@ export function HelpDialog({
           <span className="text-stone-300">{t("story beat")}</span>
           {t(", a line or two about what just happened. Beats are what chapter summaries, recaps and the exported story are built from, so a table that never writes any ends up with a transcript of intents and no tale. Players can help by keeping their actions in the composer rather than only in the call.")}
         </p>
+        <p>
+          {t("In a fight the GM's turn order is a ")}
+          <span className="text-stone-300">{t("fight tracker")}</span>
+          {t(": every combatant's hit points, armor class, conditions, death saves and readied action on one list. The lightning button on a row (open on its own for whoever's turn it is) holds the quick buttons: damage and healing, a condition, Ready on the character's turn and the release when their trigger comes, and hiding a creature from the players. Each is the console's own ruling with the details filled in, so resistances, temporary hit points and concentration still apply.")}
+        </p>
+        <p>
+          {t("Above it, and at the top of the console, sit two table tools. The ")}
+          <span className="text-stone-300">{t("timer")}</span>
+          {t(" is off until the GM starts one: a turn timer that starts over each time the turn passes and waits while the enemies act, or a countdown for a scene. Everyone sees it, and a bell sounds when it runs out; the GM still ends the turn. The ")}
+          <span className="text-stone-300">{t("standby screen")}</span>
+          {t(" covers the board on the players' screens and on the table view while the GM sets up the next scene. Creatures the GM hides stay hidden either way.")}
+        </p>
+        <p>{t("For a table in one room, the table view (the TV view button beside the standby screen) puts the board on a television with the turn order along the bottom, the turn under way in the middle, and the timer in the corner drawn as the setting's own clock. It shows the players' view even when the GM opens it.")}</p>
       </Section>
 
       <Section icon={Crown} title={t("Party lead")} id="Party lead">
