@@ -71,6 +71,18 @@ try {
     assert.equal(rulebookSearch("ОГНЕННЫЙ ШАР", 1, "ru").hits[0]?.page, "fireball");
     assert.equal(rulebookSearch("Провоцированные атаки", 1, "ru").hits[0]?.at, "opportunity-attacks");
     assert.match(rulebookPage("legal-information", "ru").page.md, /Wizards of the Coast LLC/);
+    // Twelve boxed sidebars carry their English anchor in a bold title: the
+    // marker becomes the anchor and never shows in the title.
+    const sidebars = [];
+    const walk = (blocks) => {
+      for (const block of blocks) {
+        if (block.kind === "sidebar") sidebars.push(block);
+        if (block.blocks) walk(block.blocks);
+      }
+    };
+    for (const page of rulebookPages("ru")) walk(parseBook(page.md));
+    assert.deepEqual(sidebars.filter((box) => box.title?.includes("{#")).map((box) => box.title), []);
+    assert.equal(sidebars.find((box) => box.anchor === "hiding")?.title, "Скрытность");
   });
   // ---- the book ----
   await test("the book holds every chapter of the SRD in order", () => {
