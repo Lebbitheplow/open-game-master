@@ -10,6 +10,7 @@ import { byName } from "@/lib/language/text-logic";
 import type { Editable, EntryConflict } from "@/lib/worldforge/entry-merge";
 import type { Placement, RegionBridge } from "@/lib/db/atlas-region";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The workshop's WorldForge on the client: one load of the document and the
 // records it describes, slice saves that show at once and settle when the
@@ -24,6 +25,9 @@ import { useT } from "@/lib/locale";
 // changed is kept as the first saved it and named in `error`.
 
 export type WorldState = { doc: WorldDoc; entities: WorldEntity[] };
+// A realm the Atlas may stand a map over or open from a pin (issue 1352):
+// "" is the home realm, whose name may be "".
+export type RealmChoice = { id: string; name: string; kind: string };
 export type UpdateOutcome = { entity: WorldEntity } | { conflicts: EntryConflict[]; entity: WorldEntity } | null;
 
 export type EntryInput = Partial<Omit<WorldEntity["entry"], "wfId">> & {
@@ -78,6 +82,25 @@ export function useWorld(campaignId: string) {
     };
   }, [ lean, reload, settle, withPending, t ]);
   const refresh = useCallback(() => setReload((value) => value + 1), []);
+
+  // The campaign's realms, read only where the host keeps them: an older
+  // server, or a campaign of one realm, leaves the Atlas as it always was
+  // (every realm control waits for a second realm).
+  const offersRealms = hostOffers(useCapabilities(), "realms");
+  const [realms, setRealms] = useState<RealmChoice[]>([]);
+  useEffect(() => {
+    if (!offersRealms) return;
+    let cancelled = false;
+    fetch(`/api/campaigns/${campaignId}/realms`)
+      .then((response) => (response.ok ? (response.json() as Promise<{ realms?: RealmChoice[] }>) : null))
+      .catch(() => null)
+      .then((answer) => {
+        if (!cancelled) setRealms(Array.isArray(answer?.realms) ? answer.realms.map(({ id, name, kind }) => ({ id, name, kind })) : []);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [campaignId, offersRealms, reload]);
 
   const send = useCallback(async (url: string, init: RequestInit) => {
     setInFlight((count) => count + 1);
@@ -233,9 +256,13 @@ export function useWorld(campaignId: string) {
   // `readRegion` says where things stand, quietly: it is read again after
   // every change, and a failed read shows nothing rather than an error. The
   // steps answer with their review, or with what they did once applied, and
-  // a step that changed anything reads the world again.
+  // a step that changed anything reads the world again. A realm other than
+  // home is named (issue 1352); home is asked as every older server knows it.
   const readRegion = useCallback(
-    () => fetch(`${base}/region`).then((response) => (response.ok ? (response.json() as Promise<RegionBridge>) : null)).catch(() => null),
+    (realmId = "") =>
+      fetch(`${base}/region${realmId ? `?realm=${encodeURIComponent(realmId)}` : ""}`)
+        .then((response) => (response.ok ? (response.json() as Promise<RegionBridge>) : null))
+        .catch(() => null),
     [base],
   );
   const region = useCallback(
@@ -299,7 +326,7 @@ export function useWorld(campaignId: string) {
     [base, send, refresh],
   );
 
-  return { campaignId, world, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
+  return { campaignId, world, realms, loaded, loadError, error, saving, refresh, patch, create, update, remove, importFile, ai, reveal, readRegion, region, makeForPlace, settleKept, atlasStep, party, clearError: () => setError("") };
 }
 
 export type WorldApi = ReturnType<typeof useWorld>;

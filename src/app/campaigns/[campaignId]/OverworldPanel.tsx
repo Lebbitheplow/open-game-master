@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, Minus, Plus } from "lucide-react";
+import { OPEN_REALM_MAP_EVENT } from "@/lib/worldforge/party-atlas";
 import { useUndoRing } from "@/lib/use-undo-ring";
 import { terrainDiffStrokes } from "@/lib/overworld/undo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -34,10 +35,16 @@ import {
   drawOverworld,
   saveOverworldPng,
   OVERWORLD_TILE as TILE,
+  type DrawnExit,
   type OverworldData,
 } from "@/app/campaigns/[campaignId]/overworldDraw";
 import { regionPlaceAt, regionPlaces } from "@/app/campaigns/[campaignId]/regionPlaces";
 import { useOverworldView } from "@/app/campaigns/[campaignId]/useOverworldView";
+import { RealmBar, RealmExits } from "@/app/campaigns/[campaignId]/RealmBar";
+import { RealmSettings } from "@/app/campaigns/[campaignId]/RealmSettings";
+import { exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { exitAt, exitMarks, spansRealms } from "@/lib/realms/realm-screen-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The overworld region map: seeded terrain canvas (or a picture in its
 // place), known locations as anchors with routes from the connections
@@ -52,12 +59,21 @@ import { useOverworldView } from "@/app/campaigns/[campaignId]/useOverworldView"
 // Pointing at a dot, or tapping it, names it whatever else is in the way and
 // says what is inside it (issue 548): a name with no room beside its dot
 // waits for that, or for a zoom that spreads the dots apart.
+//
+// A table that spans several realms (issue 1352) shows one realm's map at a
+// time: where the party is unless someone picks another (RealmBar), with the
+// ways to other realms marked at their places' edges. A single-realm table
+// sees none of that.
 
 type Stranded = Array<{ id: string; name: string }>;
 // A place dragged here that took its bound Atlas pin along (WorldForge's
 // Atlas, src/lib/db/atlas-region.ts followAnchor): the pins that moved, and
 // where the place stood, so the move can be undone.
 type PinsFollowed = { locationId: string; name: string; pins: string[]; before: XY | null };
+
+// OPEN_REALM_MAP_EVENT asks the region map to show one realm (issue 1352):
+// the party's Atlas and the GM's pin card send it with { campaignId,
+// realmId } ("" is the home realm).
 
 // How close to a dot a pointer has to be to mean it, in CSS pixels: a mouse
 // is precise, a finger is not.
@@ -70,6 +86,8 @@ export function OverworldPanel({
   visible = true,
   placesKey = "",
   workshop = false,
+  realmsKey = 0,
+  regionVersions,
 }: {
   campaignId: string;
   genre: string;
@@ -83,6 +101,10 @@ export function OverworldPanel({
   // Changes when the table's places do (an arrival, a rename, a part filed
   // under its place), so a map left open during play follows the story.
   placesKey?: string;
+  // Bumped when the realms or crossings change, and per realm when someone
+  // changes that realm's map (issue 1352), so this seat reads it again.
+  realmsKey?: number;
+  regionVersions?: Record<string, number>;
 }) {
   const t = useT();
   const tp = useTp();
@@ -114,6 +136,11 @@ export function OverworldPanel({
   const [importNote, setImportNote] = useState("");
   const [error, setError] = useState("");
   const [followed, setFollowed] = useState<PinsFollowed | null>(null);
+  // The realm on screen when someone picked one, or null to follow the party
+  // (issue 1352); and the way to another realm last chosen on the map.
+  const [realmView, setRealmView] = useState<string | null>(null);
+  const [chosenExit, setChosenExit] = useState<string | null>(null);
+  const offersRealms = hostOffers(useCapabilities(), "realms");
   // The dot under a mouse, and the one last tapped or clicked.
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
@@ -130,7 +157,10 @@ export function OverworldPanel({
   const strokeRef = useRef<{ tiles: Map<string, XY> } | null>(null);
   const [strokeCount, setStrokeCount] = useState(0);
   // Painted terrain before each paint, so undo can put it back as strokes.
-  const paintUndo = useUndoRing<string>(`${campaignId}:overworld`, {
+  // Each realm's map keeps its own ring: an undo after switching realms must
+  // never paint one land's old ground over another's.
+  const shownRealm = data?.realm?.id;
+  const paintUndo = useUndoRing<string>(`${campaignId}:overworld:${shownRealm ?? ""}`, {
     hotkeys: mode === "paint",
     replace: async (previous) => {
       if (!data) {
@@ -151,11 +181,20 @@ export function OverworldPanel({
   // newest one's answer is shown: a reload still in flight when a paint is
   // saved must not land after it with the ground as it was.
   const answerRef = useRef(0);
+  const regionVersion = regionVersions?.[realmView ?? shownRealm ?? ""] ?? 0;
   useEffect(() => {
     let cancelled = false;
     const asked = ++answerRef.current;
-    fetch(`/api/campaigns/${campaignId}/overworld`)
-      .then((response) => (response.ok ? response.json() : null))
+    const query = realmView === null ? "" : `?realm=${encodeURIComponent(realmView)}`;
+    fetch(`/api/campaigns/${campaignId}/overworld${query}`)
+      .then((response) => {
+        // A realm taken away, or hidden from players again, while it was on
+        // screen: back to wherever the party is.
+        if (!response.ok && realmView !== null && !cancelled) {
+          setRealmView(null);
+        }
+        return response.ok ? response.json() : null;
+      })
       .then((payload) => {
         if (!cancelled && payload && asked === answerRef.current) {
           setData(payload);
@@ -172,9 +211,37 @@ export function OverworldPanel({
     return () => {
       cancelled = true;
     };
-  }, [campaignId, placesKey]);
+  }, [campaignId, placesKey, realmView, realmsKey, regionVersion]);
+
+  // A pin on the Atlas that stands for a realm opens that realm's map here,
+  // and brings the map into view.
+  useEffect(() => {
+    const open = (event: Event) => {
+      const detail = (event as CustomEvent<{ campaignId?: string; realmId?: string }>).detail;
+      if (!detail || detail.campaignId !== campaignId || typeof detail.realmId !== "string") {
+        return;
+      }
+      setRealmView(detail.realmId);
+      setChosenExit(null);
+      containerRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+    window.addEventListener(OPEN_REALM_MAP_EVENT, open);
+    return () => window.removeEventListener(OPEN_REALM_MAP_EVENT, open);
+  }, [campaignId]);
 
   const places = useMemo(() => (data ? regionPlaces(data.locations) : []), [data]);
+  const multiRealm = offersRealms && spansRealms(data?.realms);
+  // The ways off this map, each a marker by its place (issue 1352).
+  const exits = useMemo<DrawnExit[]>(() => {
+    if (!offersRealms || !data?.exits?.length) {
+      return [];
+    }
+    const byId = new Map(data.exits.map((exit) => [exit.id, exit]));
+    return exitMarks(data.exits, places, { width: data.map.width, height: data.map.height }).map((mark) => {
+      const exit = byId.get(mark.id)!;
+      return { ...mark, kind: exit.kind, label: exitLabel(t, exit) };
+    });
+  }, [data, offersRealms, places, t]);
 
   const backdropPath = data?.map.backdropPath ?? "";
   useEffect(() => {
@@ -222,6 +289,8 @@ export function OverworldPanel({
       zoom: view.zoom,
       hoveredLocationId: hovered,
       focusedLocationId: focused,
+      exits,
+      chosenExitId: chosenExit,
       visible: {
         x: -view.x / view.zoom,
         y: -view.y / view.zoom,
@@ -236,7 +305,7 @@ export function OverworldPanel({
     canvas.dataset.namesHidden = String(names.hidden.length);
     canvas.dataset.places = String(places.length);
     canvas.dataset.view = `${view.x},${view.y},${view.zoom}`;
-  }, [backdropImage, data, focused, genre, held, hovered, pathKind, pending, places.length, view]);
+  }, [backdropImage, chosenExit, data, exits, focused, genre, held, hovered, pathKind, pending, places.length, view]);
 
   useEffect(() => {
     draw();
@@ -320,7 +389,8 @@ export function OverworldPanel({
         canvas.width = deviceWidth;
         canvas.height = deviceHeight;
       }
-      const key = `${mapWidth}x${mapHeight}`;
+      // Another realm is another map: it is framed afresh, as a resize is.
+      const key = `${shownRealm ?? ""}:${mapWidth}x${mapHeight}`;
       const changed = sizeRef.current !== "" && sizeRef.current !== key;
       sizeRef.current = key;
       fit(canvas, mapWidth * TILE, mapHeight * TILE, changed, focus);
@@ -331,7 +401,7 @@ export function OverworldPanel({
     observer.observe(container);
     return () => observer.disconnect();
     // `loading` because the canvas only exists once it is over.
-  }, [fit, focus, loading, mapHeight, mapWidth]);
+  }, [fit, focus, loading, mapHeight, mapWidth, shownRealm]);
 
   // Returns the payload as well as storing it, because a paint answers with
   // more than the new map: it names the places it left in the sea.
@@ -341,7 +411,10 @@ export function OverworldPanel({
     const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      // The realm on screen, so a paint never lands on the map of a realm the
+      // party moved to while it was being made. A host from before realms
+      // named none and is sent none.
+      body: JSON.stringify(shownRealm === undefined ? body : { realmId: shownRealm, ...body }),
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
@@ -380,6 +453,29 @@ export function OverworldPanel({
       { x: (clientX - rect.left - view.x) / view.zoom, y: (clientY - rect.top - view.y) / view.zoom },
       reach / view.zoom,
     );
+  }
+
+  // The way to another realm whose marker is under the pointer, if any.
+  function exitUnder(clientX: number, clientY: number, pointerType = "mouse") {
+    const canvas = canvasRef.current;
+    if (!canvas || !exits.length) {
+      return null;
+    }
+    const rect = canvas.getBoundingClientRect();
+    const reach = pointerType === "mouse" ? REACH.mouse : REACH.touch;
+    return exitAt(
+      exits,
+      { x: (clientX - rect.left - view.x) / view.zoom / TILE, y: (clientY - rect.top - view.y) / view.zoom / TILE },
+      reach / view.zoom / TILE,
+    );
+  }
+
+  // Another realm's map, or (null) wherever the party is.
+  function viewRealm(next: string | null) {
+    setRealmView(next);
+    setChosenExit(null);
+    setFollowed(null);
+    changeMode("look");
   }
 
   async function erase(at: XY) {
@@ -558,7 +654,7 @@ export function OverworldPanel({
     setImportNote("");
     setError("");
     try {
-      const result = await importAzgaarFiles<OverworldData>(t, campaignId, files, size);
+      const result = await importAzgaarFiles<OverworldData>(t, campaignId, files, size, shownRealm);
       if ("error" in result) {
         setError(result.error);
         return;
@@ -578,7 +674,10 @@ export function OverworldPanel({
 
   return (
     <div className="space-y-2">
-      <SectionHead title={t("The region")} glyph="system-region" />
+      <SectionHead title={multiRealm ? realmLabel(t, data?.realm) : t("The region")} glyph={multiRealm ? "system-world" : "system-region"} />
+      {multiRealm && data?.realm && data.realms ? (
+        <RealmBar realms={data.realms} shownId={data.realm.id} partyRealm={data.partyRealm ?? null} workshop={workshop} onView={viewRealm} />
+      ) : null}
       <div
         ref={containerRef}
         className="panel relative overflow-hidden rounded-lg"
@@ -632,7 +731,9 @@ export function OverworldPanel({
               const press = pressRef.current;
               pressRef.current = null;
               if (mode === "look" && press && !press.moved) {
-                setFocused(placeAt(event.clientX, event.clientY, event.pointerType)?.id ?? null);
+                const exit = exitUnder(event.clientX, event.clientY, event.pointerType);
+                setChosenExit(exit?.id ?? null);
+                setFocused(exit ? null : (placeAt(event.clientX, event.clientY, event.pointerType)?.id ?? null));
               }
               up(event);
             }}
@@ -680,6 +781,9 @@ export function OverworldPanel({
         ) : null}
       </div>
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
+      {exits.length && data?.exits ? (
+        <RealmExits exits={data.exits} realms={data.realms ?? []} chosen={chosenExit} onChoose={setChosenExit} onView={(id) => viewRealm(id === data.partyRealm && !workshop ? null : id)} />
+      ) : null}
       {steersStory && data ? (
         <>
           <ModeBar
@@ -762,7 +866,10 @@ export function OverworldPanel({
             mapSize={{ width: data.map.width, height: data.map.height }}
           />
           {error ? <PanelError>{error}</PanelError> : null}
-          <OverworldAuthoring campaignId={campaignId} data={data} onData={setData} />
+          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} />
+          {multiRealm && data.realm ? (
+            <RealmSettings key={`realm:${data.realm.id}`} campaignId={campaignId} realmId={data.realm.id} realmsKey={realmsKey} placeNames={data.locations.map((location) => location.name)} />
+          ) : null}
         </>
       ) : null}
       <p className="text-[11px] text-stone-500">

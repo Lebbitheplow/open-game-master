@@ -1,21 +1,24 @@
 "use client";
 
-import { ExternalLink, Map as MapIcon, Trash2, X } from "lucide-react";
+import { ExternalLink, Globe2, Map as MapIcon, Trash2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
-import type { Pin, Region } from "@/lib/worldforge/model";
+import { opensRealmValue, pinOpensRealm, type Pin, type Region } from "@/lib/worldforge/model";
 import { mapWouldLoop, REGION_COLORS } from "@/lib/worldforge/tree";
-import type { WorldState } from "./useWorld";
+import type { RealmChoice, WorldState } from "./useWorld";
+import { realmLabel } from "./AtlasRegion";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
 import { NotSaved } from "./AtlasEdit";
 import { useT } from "@/lib/locale";
 
 // What a pin or a region on the atlas is: its name, the entry it stands for,
 // notes, and for a pin the map it opens (a map made inside it, or a jump to
-// another map that keeps its own place in the tree).
+// another map that keeps its own place in the tree). In a campaign of
+// several realms (issue 1352) a pin may also open a realm's Region map, the
+// way the party follows it from their Atlas once they know that realm.
 
 export function AtlasCard({
   world,
@@ -28,6 +31,8 @@ export function AtlasCard({
   position,
   onMakeSubMap,
   onOpenMap,
+  realms = [],
+  onOpenRealm,
   onOpenEntry,
   onSavePin,
   onDeletePin,
@@ -50,6 +55,10 @@ export function AtlasCard({
   position?: ReactNode;
   onMakeSubMap: () => void;
   onOpenMap: (id: string) => void;
+  // The realms a pin may open the Region map of; empty (no control at all)
+  // while the campaign has one realm or the host keeps none.
+  realms?: RealmChoice[];
+  onOpenRealm?: (realmId: string) => void;
   onOpenEntry: (ref: string) => void;
   // Each resolves false when the save was refused.
   onSavePin: (pin: Pin) => Promise<boolean> | void;
@@ -73,6 +82,8 @@ export function AtlasCard({
   };
   const linked = pin?.linkedMapId ? doc.maps.find((atlas) => atlas.id === pin.linkedMapId) : null;
   const portals = pin ? doc.maps.filter((atlas) => atlas.id !== pin.mapId && !mapWouldLoop(doc.maps, doc.pins, pin, atlas.id)) : [];
+  const opensRealm = pin ? pinOpensRealm(pin) : null;
+  const realm = opensRealm === null ? undefined : realms.find((entry) => entry.id === opensRealm);
 
   return (
     <div className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" data-tour="world-atlas-card">
@@ -131,6 +142,28 @@ export function AtlasCard({
                 <Select label={t("Or jump to a map")} size="sm" value="" placeholder={t("or jump to...")} onChange={(id) => save({ linkedMapId: id })} options={portals.map((atlas) => ({ value: atlas.id, label: atlas.name }))} />
               ) : null}
             </>
+          )}
+        </div>
+      ) : null}
+      {pin && realms.length > 1 ? (
+        <div className="flex flex-wrap items-center gap-1.5" data-testid="atlas-card-realm">
+          <span className="text-[11px] text-stone-500">{t("Region map")}</span>
+          {opensRealm !== null ? (
+            <>
+              <KitButton tone="small" onClick={() => onOpenRealm?.(opensRealm)} data-testid="atlas-card-realm-open">
+                <Globe2 className="size-3.5" /> {t("Opens the Region map of {realm}", { realm: realm ? realmLabel(realm, t) : t("a realm that is gone") })}
+              </KitButton>
+              <button type="button" onClick={() => save({ opensRealm: undefined })} className="text-[11px] text-stone-500 hover:text-red-300">{t("unlink")}</button>
+            </>
+          ) : (
+            <Select
+              label={t("Opens the Region map of a realm")}
+              size="sm"
+              value=""
+              placeholder={t("none")}
+              onChange={(value) => save({ opensRealm: value })}
+              options={realms.map((entry) => ({ value: opensRealmValue(entry.id), label: realmLabel(entry, t) }))}
+            />
           )}
         </div>
       ) : null}

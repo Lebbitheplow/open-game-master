@@ -21,6 +21,7 @@ import {
   setBattleMapScene,
   setBattleMapTerrain,
   type BattleMap,
+  setBattleMapDropFeet,
 } from "@/lib/db/battle-maps";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { listSheets } from "@/lib/db/sheets";
@@ -347,9 +348,21 @@ export function studioState(campaign: Campaign) {
           zones: map.zones,
           overlayPath: map.overlayPath,
           skin: map.skin,
+          dropFeet: map.dropFeet,
         }
       : null,
   };
+}
+
+// How deep the live board's chasm is (src/lib/battlemap/drop-logic.ts).
+export function setStudioDropFeet(campaign: Campaign, feet: number | null): { ok: true } | { error: string } {
+  const board = getActiveBoard(campaign.id);
+  const map = board ? getBattleMapForEncounter(board.id) : null;
+  if (!map) {
+    return { error: "There is no board on the table." };
+  }
+  setBattleMapDropFeet(map.id, feet);
+  return { ok: true };
 }
 
 // The scene layer on the live board: a door tapped round its states, or

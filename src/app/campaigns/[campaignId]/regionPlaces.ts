@@ -256,6 +256,13 @@ export function drawNames(
       return { owner: `pin:${pin.id}`, x: at.x - 4 * px, y: at.y - 4 * px, width: 8 * px, height: 8 * px };
     }),
     ...(look.party ? [{ x: look.party.x - 6 * px, y: look.party.y - 7 * px, width: 12 * px, height: 13 * px }] : []),
+    ...(options.exits ?? []).map((exit) => ({
+      owner: `exit:${exit.id}`,
+      x: exit.x * tile - 7 * px,
+      y: exit.y * tile - 7 * px,
+      width: 14 * px,
+      height: 14 * px,
+    })),
   ];
   const requests: LabelRequest[] = [
     ...places.filter((place) => onScreen(centre(place.anchor))).map((place) => {
@@ -275,6 +282,19 @@ export function drawNames(
     ...data.map.pins
       .filter((pin) => pin.label && onScreen(centre(pin)))
       .map((pin) => ({ id: `pin:${pin.id}`, text: pin.label, ...centre(pin), radius: 4 * px, rank: 2, force: Boolean(options.allNames) })),
+    // "Ship to the Ashlands" beside its marker (issue 1352), after the
+    // places the party has seen and before the ones it has not.
+    ...(options.exits ?? [])
+      .filter((exit) => onScreen({ x: exit.x * tile, y: exit.y * tile }))
+      .map((exit) => ({
+        id: `exit:${exit.id}`,
+        text: exit.label,
+        x: exit.x * tile,
+        y: exit.y * tile,
+        radius: 6 * px,
+        rank: 2,
+        force: exit.id === options.chosenExitId || Boolean(options.allNames),
+      })),
   ];
   context.font = `600 ${NAME_FONT * px}px sans-serif`;
   const { placed, hidden } = layoutLabels(requests, {
@@ -305,7 +325,9 @@ export function drawNames(
     context.lineWidth = 3 * px;
     context.strokeStyle = "rgba(20, 16, 10, 0.8)";
     context.strokeText(label.text, label.box.x, middleY);
-    context.fillStyle = !place
+    context.fillStyle = label.id.startsWith("exit:")
+      ? "rgba(185, 225, 250, 0.98)"
+      : !place
       ? "rgba(220, 190, 250, 0.95)"
       : place.isCurrent
         ? "rgba(255, 214, 130, 1)"

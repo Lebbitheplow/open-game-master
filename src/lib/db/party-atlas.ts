@@ -2,6 +2,7 @@ import type { Failure } from "@/lib/db/atlas-region";
 import { publishEphemeral } from "@/lib/events";
 import { listLocations } from "@/lib/db/locations";
 import { listLoreEntries } from "@/lib/db/lore";
+import { listRealms } from "@/lib/db/realms";
 import { getWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { loreReadableBy } from "@/lib/dm/world-lore-logic";
 import { parseRef, type WorldDoc } from "@/lib/worldforge/model";
@@ -29,10 +30,16 @@ function labeller(campaignId: string, userId: string | null, steers: boolean): (
   };
 }
 
+// The realms the party knows of, by id, with their names: the only ones a
+// pin on the party's Atlas may open (issue 1352).
+function knownRealms(campaignId: string): Map<string, string> {
+  return new Map(listRealms(campaignId).filter((realm) => realm.discovered).map((realm) => [realm.id, realm.name]));
+}
+
 // What this member sees. Whoever runs the story reads the same projection,
 // as the party sees it, never the DM's own fields.
 export function partyAtlasFor(campaignId: string, userId: string, steers: boolean): PartyAtlas {
-  return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, steers ? null : userId, false));
+  return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, steers ? null : userId, false), new Set(), knownRealms(campaignId));
 }
 
 export type ShowPlan = {
@@ -53,7 +60,7 @@ export function showToParty(campaignId: string, mapId: string, apply: boolean): 
   const atlas = doc.maps.find((entry) => entry.id === mapId);
   if (!atlas) return { error: "That map is not in this world.", status: 404 };
   // An ordinary player: one with no lore written for them by name.
-  const seen = partyAtlas(doc, labeller(campaignId, null, false), new Set([mapId])).maps.find((entry) => entry.id === mapId)!;
+  const seen = partyAtlas(doc, labeller(campaignId, null, false), new Set([mapId]), knownRealms(campaignId)).maps.find((entry) => entry.id === mapId)!;
   const pins = doc.pins.filter((pin) => pin.mapId === mapId);
   const plan: ShowPlan = {
     map: { id: atlas.id, name: atlas.name },
@@ -78,7 +85,8 @@ export function showToParty(campaignId: string, mapId: string, apply: boolean): 
 // next read rather than through this.
 export function partyAtlasChanged(campaignId: string, before: Pick<WorldDoc, "maps" | "pins">) {
   const plain = () => "";
-  if (JSON.stringify(partyAtlas(before, plain)) !== JSON.stringify(partyAtlas(getWorldDoc(campaignId), plain))) {
+  const realms = knownRealms(campaignId);
+  if (JSON.stringify(partyAtlas(before, plain, new Set(), realms)) !== JSON.stringify(partyAtlas(getWorldDoc(campaignId), plain, new Set(), realms))) {
     publishEphemeral(campaignId, "party_atlas_updated", { at: Date.now() });
   }
 }

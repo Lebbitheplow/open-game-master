@@ -1,0 +1,47 @@
+// The TV view shows the table's view of the fight, whoever's seat opened it.
+// A player's screen is never sent a hidden creature or a monster's numbers,
+// but the GM often drives the TV from their own seat, and their stream
+// carries both, marked, because they are the one hiding them. These strip
+// what the players' own projection would not have (encounter-view.ts), so a
+// GM's TV shows exactly what a player's would.
+//
+// Pure: the TV page applies them in the browser.
+import type { PublicEncounter } from "@/lib/db/encounter-view";
+
+export function tableEncounter(encounter: PublicEncounter | null | undefined): PublicEncounter | null {
+  if (!encounter) {
+    return null;
+  }
+  const kept = encounter.order.map((entry, at) => ({ entry, at })).filter(({ entry }) => !entry.hidden);
+  // The pointer stays on the same combatant, or the next one the table sees.
+  const pointer = kept.findIndex(({ at }) => at >= encounter.turnIndex);
+  const shown: PublicEncounter = {
+    ...encounter,
+    turnIndex: pointer < 0 ? 0 : pointer,
+    order: kept.map(({ entry }) => {
+      const plain = { ...entry };
+      delete plain.initiative;
+      return plain;
+    }),
+    enemies: encounter.enemies
+      .filter((enemy) => !enemy.hidden)
+      .map((enemy) => {
+        const plain = { ...enemy };
+        delete plain.currentHp;
+        delete plain.maxHp;
+        delete plain.ac;
+        delete plain.initiative;
+        delete plain.legendary;
+        delete plain.actions;
+        return plain;
+      }),
+  };
+  delete shown.staged;
+  delete shown.enemiesDue;
+  delete shown.companionTurn;
+  return shown;
+}
+
+export function tableTokens<T extends { hidden: boolean }>(tokens: T[]): T[] {
+  return tokens.filter((token) => !token.hidden);
+}

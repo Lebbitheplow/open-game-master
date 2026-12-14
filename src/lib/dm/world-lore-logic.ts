@@ -60,6 +60,10 @@ export type WorldLoreEntry = {
   // model (src/lib/worldforge/canon.ts): a draft is marked, an alternate is
   // marked as another telling, a retired one is left out. Absent when canon.
   canon?: Exclude<Canon, "canon">;
+  // The realm the entry belongs to on a table of several (issue 1352):
+  // retrieved for the GM only while the party is there. Absent for an entry
+  // of the whole world, which every entry made before realms is.
+  realmId?: string;
   style: LoreStyle;
   createdAt: string;
   updatedAt: string;

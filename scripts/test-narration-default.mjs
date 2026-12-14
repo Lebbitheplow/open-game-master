@@ -36,7 +36,7 @@ world.signIn(world.owner);
 assert.equal(gameSettingsSchema.partial().parse({}).ttsEnabled, true, "partial alone would say on for a caller that said nothing");
 assert.equal(gameSettingsSchema.parse({}).ttsEnabled, true, "the schema's own default is still on");
 assert.equal(gameSettingsSchema.partial().parse({}).ttsVoice, "af_heart", "and would name the English voice for a caller that named none");
-assert.match(read("src/app/api/campaigns/route.ts"), /gameSettingsSchema\s*\.partial\(\)\s*\.extend\(\{ ttsEnabled: z\.boolean\(\)\.optional\(\), ttsVoice: [^}]*\.optional\(\) \}\)/, "the route leaves the switch and the voice unsaid until it decides");
+assert.match(read("src/app/api/campaigns/route.ts"), /gameSettingsSchema\s*\.partial\(\)\s*\.extend\(\{\s*ttsEnabled: z\.boolean\(\)\.optional\(\),\s*ttsVoice: gameSettingsSchema\.shape\.ttsVoice\.unwrap\(\)\.optional\(\)/, "the route leaves the switch and the voice unsaid until it decides");
 
 const campaigns = await world.route("campaigns");
 const starter = await world.route("starter");

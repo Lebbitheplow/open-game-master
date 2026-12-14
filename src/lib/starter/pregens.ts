@@ -191,11 +191,8 @@ export const PREGENS: Pregen[] = [
 
 export function pregenById(id: string, locale: Locale = "en"): Pregen | null {
   const pregen = PREGENS.find((pregen) => pregen.id === id) ?? null;
-  if (!pregen || locale !== "fr") {
-    return pregen;
-  }
-  const fr = PREGEN_TEXT_FR[id];
-  return fr ? { ...pregen, tagline: fr.tagline, blurb: fr.blurb, sheet: { ...pregen.sheet, backstory: fr.backstory } } : pregen;
+  const text = PREGEN_TEXT[locale]?.[id];
+  return pregen && text ? { ...pregen, tagline: text.tagline, blurb: text.blurb, sheet: { ...pregen.sheet, backstory: text.backstory } } : pregen;
 }
 
 // The heroes' own words in French: the picker's line, the card's pitch and
@@ -226,15 +223,41 @@ const PREGEN_TEXT_FR: Record<string, { tagline: string; blurb: string; backstory
   },
 };
 
+const PREGEN_TEXT: Partial<Record<Locale, typeof PREGEN_TEXT_FR>> = {
+  fr: PREGEN_TEXT_FR,
+  tr: {
+    brakk: {
+      tagline: "Brakk, insan barbar",
+      blurb: "Önce vurur, sonra sorar. Büyük baltanı savur, darbeleri savuştur ve arkadaşlarının önünde durarak onları koru.",
+      backstory: "Dağ geçitlerinde büyüyen Brakk, sürüler telef olunca ovaya indi. O günden beri dönmek için bir neden bulamadı.",
+    },
+    kara: {
+      tagline: "Kara, insan savaşçı",
+      blurb: "Kalkan, kılıç ve zincir zırh. Vurması zor, yerinden oynatması daha da zor. Bir kapıya varınca mutlaka bir planı vardır.",
+      backstory: "On yıl boyunca nehir baronunun muhafızlığını yaptı. Baronun parası tükenince terhis edildi. Hâlâ alışkanlıktan selam verir.",
+    },
+    vex: {
+      tagline: "Vex, insan düzenbaz",
+      blurb: "Kilitler, gölgeler ve bir meç. Önden keşfe çık, tuzak seni bulmadan onu bul ve en zayıf noktaya vur.",
+      backstory: "Borcu yüzünden başı derde girmeden hemen önce şehir loncasından ayrıldı. Alacaklı olanların listesini ve kendisinin borçlu olduğu kişilerin daha kısa bir listesini tutar.",
+    },
+    sera: {
+      tagline: "Sera, Yaşam Alanından insan rahip",
+      blurb: "Gürz, kalkan ve şifacı elleri. Yaraları İyileştir ve Kutsa büyüleriyle grubu ayakta tutar, gerekirse ön safta da dayanır.",
+      backstory: "Şapelde büyüyen bir yetim. Sakin bir sesle sağlam bir elin, uzun bir vaazdan daha çok işe yaradığını öğrendi.",
+    },
+  },
+};
+
 // What the picker shows: no sheet, nothing to tamper with.
 export function pregenSummaries(locale: Locale = "en") {
   return PREGENS.map((pregen) => {
-    const fr = locale === "fr" ? PREGEN_TEXT_FR[pregen.id] : undefined;
+    const text = PREGEN_TEXT[locale]?.[pregen.id];
     return {
       id: pregen.id,
       name: pregen.sheet.name,
-      tagline: fr ? fr.tagline : pregen.tagline,
-      blurb: fr ? fr.blurb : pregen.blurb,
+      tagline: text?.tagline ?? pregen.tagline,
+      blurb: text?.blurb ?? pregen.blurb,
       race: pregen.sheet.race,
       class: pregen.sheet.class,
     };

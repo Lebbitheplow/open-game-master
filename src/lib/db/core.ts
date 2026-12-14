@@ -1086,6 +1086,59 @@ function ensureSchema(db: SqliteDatabase) {
       updated_at TEXT NOT NULL
     );
 
+    -- Realms (issue 1352, src/lib/realms/realm-logic.ts): the separate lands
+    -- one campaign spans, each with a region map of its own. The home realm
+    -- is id '' and keeps its map in overworld_maps, so a campaign made before
+    -- realms needs nothing moved; its row here, when there is one, only names
+    -- it. Every other realm keeps its map in the columns below, which mirror
+    -- overworld_maps; an empty terrain is a map not drawn yet.
+    CREATE TABLE IF NOT EXISTS realms (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      kind TEXT NOT NULL DEFAULT 'realm',
+      parent_id TEXT NOT NULL DEFAULT '',
+      climate TEXT NOT NULL DEFAULT '',
+      danger INTEGER NOT NULL DEFAULT 100,
+      flavor TEXT NOT NULL DEFAULT '',
+      discovered INTEGER NOT NULL DEFAULT 0,
+      seed INTEGER NOT NULL DEFAULT 0,
+      width INTEGER NOT NULL DEFAULT 0,
+      height INTEGER NOT NULL DEFAULT 0,
+      terrain TEXT NOT NULL DEFAULT '',
+      anchors_json TEXT NOT NULL DEFAULT '{}',
+      pins_json TEXT NOT NULL DEFAULT '[]',
+      params_json TEXT NOT NULL DEFAULT '',
+      party_xy_json TEXT NOT NULL DEFAULT '',
+      notes TEXT NOT NULL DEFAULT '',
+      paths_json TEXT NOT NULL DEFAULT '[]',
+      labels_json TEXT NOT NULL DEFAULT '[]',
+      backdrop_path TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, id)
+    );
+
+    -- The known ways between two realms: a sea route, a pass, a portal or a
+    -- permanent teleportation circle, each with a place at either end
+    -- (src/lib/realms/realm-logic.ts). The miles are fixed by the first
+    -- voyage, so the same route always costs the same.
+    CREATE TABLE IF NOT EXISTS crossings (
+      id TEXT NOT NULL,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      from_realm TEXT NOT NULL,
+      to_realm TEXT NOT NULL,
+      from_place TEXT NOT NULL DEFAULT '',
+      to_place TEXT NOT NULL DEFAULT '',
+      miles REAL NOT NULL DEFAULT 0,
+      requirement TEXT NOT NULL DEFAULT '',
+      known INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, id)
+    );
+
     -- Ask: a player's out-of-character question to the DM and its grounded
     -- answer. Deliberately NOT a campaign_messages row and deliberately
     -- without a seq, because an ask must not progress the story: no message
@@ -1927,6 +1980,14 @@ function ensureSchema(db: SqliteDatabase) {
   // and on both tables for the same reason.
   addColumns("prepared_maps", [["addon_view_json", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("battle_maps", [["addon_view_json", `TEXT NOT NULL DEFAULT ''`]]);
+  // How deep a map's chasm is, in feet: what a creature that falls into it
+  // takes (src/lib/dm/drops.ts). NULL is the default depth. On both tables,
+  // as a prepared map's drop is the deployed board's.
+  addColumns("prepared_maps", [["drop_feet", `INTEGER`]]);
+  addColumns("battle_maps", [["drop_feet", `INTEGER`]]);
+  // The unseen platforms and walls the party has found on a live board
+  // (src/lib/battlemap/unseen.ts): square indexes, shared by the party.
+  addColumns("battle_maps", [["found_json", `TEXT NOT NULL DEFAULT '[]'`]]);
 
   const placesHadParents = (db.prepare(`PRAGMA table_info(locations)`).all() as Array<{ name: string }>).some(
     (column) => column.name === "parent_name",
@@ -1940,6 +2001,10 @@ function ensureSchema(db: SqliteDatabase) {
     // (issue 548): a name, or NULL or '' for a place of its own ('' when the
     // DM said so) (src/lib/overworld/places.ts).
     ["parent_name", `TEXT`],
+    // The realm the place lies in (issue 1352, src/lib/realms/realm-logic.ts):
+    // '' for the campaign's home realm, which is every place made before
+    // realms existed and every place of a single-realm table.
+    ["realm_id", `TEXT NOT NULL DEFAULT ''`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
@@ -2177,6 +2242,12 @@ function ensureSchema(db: SqliteDatabase) {
     // the seventy-odd places that ask it. Scenes are fetched by name instead
     // (getActiveScene), so no combat rule ever sees one.
     ["kind", `TEXT NOT NULL DEFAULT 'fight'`],
+    // The turn under way (turnKey, with the enemies' pass before it as a turn
+    // of its own) and the instant in ms it began. Written by saveEncounter
+    // only when the key changes, so every screen counts a turn timer from the
+    // same moment and a reload does not restart it (src/lib/dm/table-timer-logic.ts).
+    ["turn_key", `TEXT`],
+    ["turn_since", `INTEGER`],
   ]);
 
   // The binder (docs/workshop-parity-audit.md phase 14). A lore entry is
@@ -2442,6 +2513,19 @@ function ensureSchema(db: SqliteDatabase) {
     // tiles stay underneath it and still decide where a place may land.
     ["backdrop_path", `TEXT NOT NULL DEFAULT ''`],
   ]);
+
+  // What belongs to one realm of a campaign that spans several (issue 1352,
+  // src/lib/realms/realm-logic.ts). '' is world-wide, which every row made
+  // before realms is: a fact, a lore entry, a quest or a calendar event
+  // tagged with a realm reaches the GM only while the party is there.
+  // A faction's territory is the realms it holds ('[]' for none named).
+  // A realm's own world pack, when it is not the campaign's.
+  addColumns("lore_entries", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("npcs", [
     // Their own voice for read-aloud (docs/vtt-parity-implementation-plan.md

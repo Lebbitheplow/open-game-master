@@ -15,6 +15,7 @@
 //     tool releases it off their turn for the reaction (readied-release.ts;
 //     a readied attack through pc_attack, src/lib/dm/pc-attack-plan.ts).
 
+import { feelForUnseen } from "@/lib/dm/unseen-search";
 import { revealSetTraps } from "@/lib/dm/set-traps";
 import { usedAsName } from "@/lib/srd/item-row";
 import { coatsAsBonusAction, drinksAsBonusAction } from "@/lib/srd/feat-combat";
@@ -240,12 +241,16 @@ export function searchAction(
   );
   // A hidden trap set on the board that the check meets (set-traps.ts).
   const traps = revealSetTraps(campaign, sheet, skill, check.total);
+  // Unseen platforms and walls within reach are felt, with no roll
+  // (unseen-search.ts).
+  const felt = feelForUnseen(campaign, sheet);
   return {
     ok: true,
     action: "Search",
     skill,
     total: check.total,
     ...(traps ? { found: traps } : {}),
+    ...(felt ? { felt } : {}),
     ...(check.notes.length ? { notes: check.notes } : {}),
     note: `${sheet.name} searches: ${skill} ${check.total}. Compare it with what is there to find: a hidden creature's Stealth must be beaten (a tie keeps it hidden), a trap's or a clue's DC only met.`,
   };

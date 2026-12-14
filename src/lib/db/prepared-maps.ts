@@ -1,4 +1,5 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
 import { normalizeBackdrop, type Backdrop, type BackdropTransform } from "@/lib/battlemap/backdrop";
 import type { AmbientLight, MapLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
@@ -73,6 +74,9 @@ export type PreparedMap = {
   skin: MapSkin;
   // What a map addon left for its board view (src/lib/addons/map-view.ts).
   addonView: MapAddonView | null;
+  // How deep its chasm is, in feet; null is the default depth
+  // (src/lib/battlemap/drop-logic.ts). Carried onto the board it deploys to.
+  dropFeet: number | null;
   updatedAt: string;
 };
 
@@ -101,6 +105,7 @@ type Row = {
   drawings_json: string | null;
   skin_json: string | null;
   addon_view_json: string | null;
+  drop_feet?: number | null;
   updated_at: string;
 };
 
@@ -133,6 +138,7 @@ function mapRow(row: Row): PreparedMap {
     drawings: normalizeDrawings(parseJson<unknown>(row.drawings_json ?? "[]", []), row.width, row.height),
     skin: normalizeMapSkin(parseJson<unknown>(row.skin_json ?? "{}", {})),
     addonView: parseMapAddonView(row.addon_view_json),
+    dropFeet: normalizeDropFeet(row.drop_feet),
     updatedAt: row.updated_at,
   };
 }
@@ -178,6 +184,7 @@ export type PreparedMapInput = {
   outdoors?: boolean | null;
   skin?: MapSkin | null;
   addonView?: MapAddonView | null;
+  dropFeet?: number | null;
 };
 
 // Every scene column written through one normalizer, so a prepared map can
@@ -255,6 +262,9 @@ export function createPreparedMap(input: PreparedMapInput): PreparedMap {
   if (input.outdoors !== undefined) {
     setPreparedMapOutdoors(id, input.outdoors);
   }
+  if (input.dropFeet !== undefined && input.dropFeet !== null) {
+    setPreparedMapDropFeet(id, input.dropFeet);
+  }
   if (scene.drawings !== "[]") {
     setPreparedMapDrawings(id, scene.drawings);
   }
@@ -301,12 +311,18 @@ export type PreparedMapPatch = {
   outdoors?: boolean | null;
   // Replaces the whole skin; an empty one returns the map to its default.
   skin?: MapSkin;
+  // Null returns the chasm to the default depth.
+  dropFeet?: number | null;
 };
 
 function setPreparedMapOutdoors(mapId: string, outdoors: boolean | null) {
   getDatabase()
     .prepare(`UPDATE prepared_maps SET outdoors = ? WHERE id = ?`)
     .run(outdoors === null ? null : outdoors ? 1 : 0, mapId);
+}
+
+function setPreparedMapDropFeet(mapId: string, feet: number | null) {
+  getDatabase().prepare(`UPDATE prepared_maps SET drop_feet = ? WHERE id = ?`).run(normalizeDropFeet(feet), mapId);
 }
 
 export function updatePreparedMap(
@@ -395,6 +411,9 @@ export function updatePreparedMap(
   if (patch.outdoors !== undefined) {
     setPreparedMapOutdoors(mapId, patch.outdoors);
   }
+  if (patch.dropFeet !== undefined) {
+    setPreparedMapDropFeet(mapId, patch.dropFeet);
+  }
   if (patch.scene?.drawings !== undefined) {
     setPreparedMapDrawings(mapId, scene.drawings);
   }
@@ -462,6 +481,9 @@ export function copyPreparedMaps(fromCampaignId: string, toCampaignId: string): 
       );
       if (map.outdoors !== null) {
         setPreparedMapOutdoors(copyId, map.outdoors);
+      }
+      if (map.dropFeet !== null) {
+        setPreparedMapDropFeet(copyId, map.dropFeet);
       }
       if (map.drawings.length) {
         setPreparedMapDrawings(copyId, JSON.stringify(map.drawings));

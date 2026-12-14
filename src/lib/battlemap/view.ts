@@ -53,7 +53,7 @@ import { sensesFromText, type Senses } from "@/lib/srd/senses";
 import { mrSensesOver } from "@/lib/srd/mt-mr-senses";
 import { reachableTiles, speedToTiles } from "@/lib/battlemap/movement";
 import { pcMoveTraits } from "@/lib/battlemap/passage";
-import { crawlingTraits, flyingSpeedOf, tileIndex, type BattleToken, type TokenMovement } from "@/lib/battlemap/types";
+import { crawlingTraits, flyingSpeedOf, tileIndex, withBrink, type BattleToken, type TokenMovement } from "@/lib/battlemap/types";
 import { itemSpeeds } from "@/lib/srd/magic-items";
 import { drawingsFor, labelsFor } from "@/lib/battlemap/scene";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -69,6 +69,8 @@ import { viewZones } from "@/lib/dm/zone-view";
 import { addSilenceChips, movesProne, viewerMoves } from "@/lib/battlemap/view-moves";
 import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
+import { knownTerrain, shownTerrain } from "@/lib/battlemap/unseen";
+import { partyFinds } from "@/lib/battlemap/view-unseen";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
 import { ENEMY_TURN_NAME, turnOwner } from "@/lib/dm/turn-owner";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -371,19 +373,26 @@ export function buildPlayerMapView(
     explored = getExplored(map.id, sheet.id, tileCount);
   }
 
+  const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
+  const sheetsById = new Map(listSheets(campaignId).map((entry) => [entry.id, entry]));
+  // What the party has found of the unseen platforms and walls, this look
+  // included (view-unseen.ts), and the ground it plans its walks on: an
+  // unseen square not found is what it looks like (unseen.ts).
+  const found = partyFinds({ campaignId, map, tokens, sheetsById, vision, sources, lit, sensesOf: sheetSenses, footprintOf: footprintLookup(enemiesById) });
+  const ground = { engine: map.terrain, drawn: map.drawnTerrain, width: map.width, height: map.height, found };
+  const knownGround = knownTerrain(ground);
+
   // Terrain memory: what the character has explored, blanked elsewhere.
   // The DM's projection is the DRAWN board, door glyphs and all, with the
   // states beside it; a player's is the engine's, where a locked or secret
-  // door is the wall it currently is.
-  const terrainChars = (fullVision ? map.drawnTerrain : map.terrain).split("");
+  // door is the wall it currently is, and an unseen square the party has
+  // not found is what it looks like.
+  const terrainChars = (fullVision ? map.drawnTerrain : shownTerrain(ground)).split("");
   for (let i = 0; i < tileCount; i += 1) {
     if (!explored.has(i)) {
       terrainChars[i] = " ";
     }
   }
-
-  const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
-  const sheetsById = new Map(listSheets(campaignId).map((entry) => [entry.id, entry]));
   // Sides (src/lib/dm/combatant.ts): who is an ally of this viewer, and the
   // rim of a creature fighting on the side its kind does not.
   const sides = tokenSides(encounter);
@@ -479,8 +488,10 @@ export function buildPlayerMapView(
       const occupied = occupiedTiles(map, tokens, myToken, footprintLookup(enemiesById));
       // The same passage the move route allows (src/lib/battlemap/passage.ts).
       const traits = withZoneSteps(pcMoveTraits({ width: map.width, theme: map.theme, drawnTerrain: map.drawnTerrain, tokens, mover: myToken, sheet, footprintOf: footprintLookup(enemiesById), enemySize: (refId) => enemiesById.get(refId)?.stats.size, sideOf: tokenSides(encounter), anyGround: crossesAnyGround(encounter, sheet) }), map, "pc");
+      // Lit on the ground the party knows, with one step off the edge onto
+      // what looks like the drop, as the move route takes the walk.
       const reach = (limit: number, moveTraits: typeof traits) =>
-        [...reachableTiles(map.terrain, map.width, map.height, occupied, myToken, limit, characterFootprint(sheet.id), myToken.movement === "fly", moveTraits).entries()];
+        [...reachableTiles(knownGround, map.width, map.height, occupied, myToken, limit, characterFootprint(sheet.id), myToken.movement === "fly", withBrink(moveTraits)).entries()];
       const costs = reach(budgetLeft, traits);
       // A prone character's crawl, every square one extra, priced on the
       // movement in hand as the move route prices it (SRD 5.1, Being Prone).

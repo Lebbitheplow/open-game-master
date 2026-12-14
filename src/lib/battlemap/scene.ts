@@ -1,4 +1,4 @@
-import { TERRAIN, inBounds, tileIndex, type AmbientLight, type XY } from "@/lib/battlemap/types";
+import { ENGINE_GROUND, TERRAIN, inBounds, tileIndex, type AmbientLight, type XY } from "@/lib/battlemap/types";
 
 // The scene layer: what a map carries beyond its ground and its lights.
 //
@@ -384,12 +384,18 @@ export function normalizeAmbience(raw: unknown): SceneAmbience {
 // secret door is a wall to everyone until the DM reveals it. The DM's own
 // drawing keeps the door glyphs and a badge (see the projection), because
 // the DM has to be able to find the door to open it.
+//
+// The unseen platforms and walls and the mirrors are turned into the ground
+// they are the same way (types.ts ENGINE_GROUND): a platform is floor, an
+// unseen wall and a mirror wall are rock, a mirror pool is water. What the
+// party has found of them is the projection's business, never the engine's.
 export function effectiveTerrain(terrain: string, width: number, doors: DoorStates): string {
   const keys = Object.keys(doors);
-  if (!keys.length) {
+  const painted = /[=*%:]/.test(terrain);
+  if (!keys.length && !painted) {
     return terrain;
   }
-  const tiles = terrain.split("");
+  const tiles = painted ? terrain.split("").map((ch) => ENGINE_GROUND[ch] ?? ch) : terrain.split("");
   for (const key of keys) {
     const at = parseDoorKey(key);
     if (!at) {

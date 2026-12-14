@@ -1,4 +1,4 @@
-import { TERRAIN, blocksMove, inBounds, tileIndex, type XY } from "@/lib/battlemap/types";
+import { TERRAIN, blocksMove, inBounds, isDrop, sealsPassage, tileIndex, type XY } from "@/lib/battlemap/types";
 
 // Painting terrain by hand. Terrain is one char per tile, so a brush stroke
 // is a string edit; what this module adds is the part that is not a string
@@ -10,8 +10,13 @@ import { TERRAIN, blocksMove, inBounds, tileIndex, type XY } from "@/lib/battlem
 // Pure by design: no DB and no "@/" imports beyond the shared tile
 // primitives, so scripts/test-map-paint.mjs can drive it directly.
 
-export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb"] as const;
+export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"] as const;
 export type Brush = (typeof BRUSHES)[number];
+
+// The brushes of the mirror canyon (types.ts TERRAIN.chasm onward): a
+// palette on a host without them (capabilities.ts chasmTerrain) leaves them
+// out, as that host refuses them.
+export const CHASM_BRUSHES: readonly Brush[] = ["chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"];
 
 // The palette's words are the dictionaries' (maptools.brush.* and
 // maptools.brushEffect.*); the surface that shows them passes its
@@ -24,6 +29,11 @@ export const BRUSH_LABEL_KEYS: Record<Brush, string> = {
   door: "Door",
   lowwall: "Low wall",
   climb: "Climb",
+  chasm: "Chasm",
+  platform: "Unseen platform",
+  unseenwall: "Unseen wall",
+  mirrorwall: "Mirror wall",
+  mirrorpool: "Mirror pool",
 };
 
 // The shape of a translator, as the pure sentence builders take it.
@@ -42,6 +52,11 @@ export const BRUSH_EFFECT_KEYS: Record<Brush, string> = {
   door: "Walk through it; it does not block sight.",
   lowwall: "A fence or ledge: blocks walking (not flying), not sight, and gives half cover behind it.",
   climb: "A ladder, rope or rough wall: costs double to climb, unless the mover has a climbing speed or Second-Story Work.",
+  chasm: "A drop too deep to climb: flyers cross it, and anyone else who steps, is pushed or lands there falls the map's drop depth.",
+  platform: "Solid footing over a chasm that players see as the drop until they find it in a mirror, feel it or search for it.",
+  unseenwall: "Blocks movement, flying and attacks but not sight; players see the ground around it until they bump into it or find it.",
+  mirrorwall: "A wall that shows players every unseen platform and wall in its line of sight.",
+  mirrorpool: "Water that shows players every unseen platform and wall in its line of sight.",
 };
 
 export function brushEffect(t: T, brush: Brush): string {
@@ -56,6 +71,11 @@ const BRUSH_CHARS: Record<Brush, string> = {
   door: TERRAIN.door,
   lowwall: TERRAIN.lowwall,
   climb: TERRAIN.climb,
+  chasm: TERRAIN.chasm,
+  platform: TERRAIN.platform,
+  unseenwall: TERRAIN.unseenwall,
+  mirrorwall: TERRAIN.mirrorwall,
+  mirrorpool: TERRAIN.mirrorpool,
 };
 
 export type Stroke = {
@@ -101,7 +121,7 @@ function reachableFrom(tiles: string[], width: number, height: number, start: XY
         continue;
       }
       const index = tileIndex(width, nx, ny);
-      if (seen.has(index) || blocksMove(tiles[index])) {
+      if (seen.has(index) || sealsPassage(tiles[index])) {
         continue;
       }
       seen.add(index);
@@ -154,7 +174,7 @@ export function paintTerrain(input: PaintInput): PaintOutcome {
         }
         const index = tileIndex(width, x, y);
         if (blocksMove(char) && occupiedIndices.has(index)) {
-          return { error: "Someone is standing there; a wall cannot be painted over them." };
+          return { error: isDrop(char) ? "Someone is standing there; a chasm cannot open under them from the painter (a fight's ground change can drop them)." : "Someone is standing there; a wall cannot be painted over them." };
         }
         tiles[index] = char;
       }
@@ -179,7 +199,7 @@ export function paintTerrain(input: PaintInput): PaintOutcome {
       const open = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => {
         const nx = spot.x + dx;
         const ny = spot.y + dy;
-        return inBounds(width, height, nx, ny) && !blocksMove(tiles[tileIndex(width, nx, ny)]);
+        return inBounds(width, height, nx, ny) && !sealsPassage(tiles[tileIndex(width, nx, ny)]);
       });
       if (!open) {
         return { error: "That would seal a combatant in on every side." };

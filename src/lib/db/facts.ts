@@ -1,6 +1,7 @@
 import { latestSeq } from "@/lib/db/campaigns";
 import { parseWitnesses, serializeWitnesses } from "@/lib/dm/witness-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
   factVisibleTo,
@@ -38,6 +39,10 @@ export type WorldFact = {
   status: WorldFactStatus;
   source: WorldFactSource;
   sourceSeq: number | null;
+  // The realm this fact belongs to on a table of several (issue 1352), or ""
+  // for world-wide, which every fact made before realms is. A fact of a
+  // realm reaches the GM only while the party is there. Absent when "".
+  realmId?: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -54,6 +59,7 @@ type WorldFactRow = {
   status: WorldFactStatus;
   source: WorldFactSource;
   source_seq: number | null;
+  realm_id?: string;
   created_at: string;
   updated_at: string;
 };
@@ -71,13 +77,14 @@ function mapFact(row: WorldFactRow): WorldFact {
     status: row.status,
     source: row.source,
     sourceSeq: row.source_seq,
+    ...(row.realm_id ? { realmId: row.realm_id } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
 }
 
 const FACT_COLUMNS =
-  "id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned, status, source, source_seq, created_at, updated_at";
+  "id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned, status, source, source_seq, realm_id, created_at, updated_at";
 
 export function getFactById(factId: string): WorldFact | null {
   const row = getDatabase()
@@ -146,6 +153,7 @@ export function insertFact(input: {
   pinned?: boolean;
   source: WorldFactSource;
   sourceSeq?: number | null;
+  realmId?: string;
 }): WorldFact {
   const id = crypto.randomUUID();
   const now = nowIso();
@@ -154,9 +162,9 @@ export function insertFact(input: {
       `
         INSERT INTO world_facts (
           id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned,
-          status, source, source_seq, created_at, updated_at
+          status, source, source_seq, realm_id, created_at, updated_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -172,6 +180,7 @@ export function insertFact(input: {
       // Every fact carries the campaign position it was learned at, so
       // rollback tooling can reason about when a fact entered the world.
       input.sourceSeq ?? latestSeq(input.campaignId),
+      input.realmId ?? "",
       now,
       now,
     );
@@ -275,6 +284,10 @@ export function recordExtractedFacts(
         witnessedBy: options.witnessedBy ?? [],
         source,
         sourceSeq: options.sourceSeq ?? null,
+        // What the GM's story establishes about a place of the realm the
+        // party is in belongs to that realm (src/lib/realms/realm-here.ts
+        // realmTagFor); everything else stays world-wide.
+        realmId: realmTagFor(campaignId, candidate.subject),
       }),
     );
   }

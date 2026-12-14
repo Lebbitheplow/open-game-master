@@ -117,8 +117,11 @@ async function ambush(name) {
     reply({ text: "The goblin's blade whistles past Alden's ear." }),
   ]);
   const turn = model.turn(world, "I climb into the loft.", alden.id, alden.userId);
-  const until = Date.now() + 10_000;
-  while (model.requests.length < 2 && Date.now() < until) {
+  // Wait for the fight itself, as long as a slow runner needs: the turn's
+  // first call can sit behind a warm-up still restoring the prompt, and on a
+  // Windows runner 10 seconds ran out with no fight begun.
+  const until = Date.now() + 30_000;
+  while ((model.requests.length < 2 || world.enemies().length === 0) && Date.now() < until) {
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
   const [goblin] = world.enemies();

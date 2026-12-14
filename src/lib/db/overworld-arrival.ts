@@ -27,10 +27,16 @@ export function placeArrival(
   },
 ): XY | null {
   // Read first, so the new place already has the spot reconciling gave it,
-  // which is the anchor moved below.
-  const map = getOverworld(campaignId);
-  const locations = listLocations(campaignId);
+  // which is the anchor moved below. Only the arrival's own realm: a place
+  // reached by crossing the sea lies no bearing from where the party set
+  // out, so it lands the way any new place of that map does (issue 1352).
+  const realmId = listLocations(campaignId).find((entry) => entry.id === input.locationId)?.realmId ?? "";
+  const map = getOverworld(campaignId, realmId);
+  const locations = listLocations(campaignId).filter((entry) => entry.realmId === realmId);
   const tree = placeTree(locations);
+  if (input.fromId && !locations.some((entry) => entry.id === input.fromId)) {
+    return null;
+  }
   const place = tree.topOf(input.locationId);
   const from = input.fromId ? tree.topOf(input.fromId) : null;
   const origin = from ? map.anchors[from] : null;
@@ -53,6 +59,6 @@ export function placeArrival(
     name: location.name,
     target: said ? spotFrom(origin, { direction: input.direction, distance: input.distance }, location.name) : null,
   });
-  setOverworldAnchor(campaignId, place, at);
+  setOverworldAnchor(campaignId, place, at, realmId);
   return at;
 }

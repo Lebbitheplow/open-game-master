@@ -33,7 +33,7 @@ export function LengthNote({
   if (over <= 0 && length < max * from) {
     return (
       <span id={id} className="sr-only">
-        {t("Up to {max} characters.", { max: formatCount(max) })}
+        {t("Up to {max} characters.", { max: formatCount(max, t.locale) })}
       </span>
     );
   }
@@ -50,13 +50,13 @@ export function LengthNote({
         <span>{idle}</span>
       ) : (
         <span className="tabular-nums">
-          {formatCount(length)} / {formatCount(max)}
+          {formatCount(length, t.locale)} / {formatCount(max, t.locale)}
         </span>
       )}
       <span aria-live="polite">
         {over > 0 ? (
           <span key="over" className="live-in font-medium">
-            {tp("{over} over the limit: shorten it to send.", "{over} over the limit: shorten it to send.", { count: over, over: formatCount(over) })}
+            {tp("{over} over the limit: shorten it to send.", "{over} over the limit: shorten it to send.", { count: over, over: formatCount(over, t.locale) })}
           </span>
         ) : null}
       </span>

@@ -71,8 +71,8 @@ export async function POST(
       {
         error: t("{what} can be up to {max} characters; this one has {length}. Shorten it and send it again.", {
           what: t("A passage"),
-          max: formatCount(NARRATION_MAX_CHARS),
-          length: formatCount(textLength(parsed.data.content)),
+          max: formatCount(NARRATION_MAX_CHARS, t.locale),
+          length: formatCount(textLength(parsed.data.content), t.locale),
         }),
         maxChars: NARRATION_MAX_CHARS,
       },

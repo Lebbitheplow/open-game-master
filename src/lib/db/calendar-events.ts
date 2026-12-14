@@ -18,6 +18,9 @@ export type CalendarEvent = {
   repeat: EventRepeat;
   firedAt: Instant;
   firedSeq: number;
+  // The realm it happens in on a table of several (issue 1352): it fires
+  // only while the party is there. Absent for the whole world.
+  realmId?: string;
   createdAt: string;
 };
 
@@ -31,6 +34,7 @@ type Row = {
   repeat: string;
   fired_at: number;
   fired_seq: number;
+  realm_id?: string;
   created_at: string;
 };
 
@@ -45,6 +49,7 @@ function map(row: Row): CalendarEvent {
     repeat: row.repeat === "yearly" || row.repeat === "monthly" ? row.repeat : "none",
     firedAt: row.fired_at,
     firedSeq: row.fired_seq,
+    ...(row.realm_id ? { realmId: row.realm_id } : {}),
     createdAt: row.created_at,
   };
 }
@@ -67,12 +72,13 @@ export function insertCalendarEvent(input: {
   body?: string;
   visibility?: EventVisibility;
   repeat?: EventRepeat;
+  realmId?: string;
 }): CalendarEvent {
   const id = crypto.randomUUID();
   getDatabase()
     .prepare(
-      `INSERT INTO calendar_events (id, campaign_id, at_instant, title, body, visibility, repeat, fired_at, fired_seq, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, -1, 0, ?)`,
+      `INSERT INTO calendar_events (id, campaign_id, at_instant, title, body, visibility, repeat, fired_at, fired_seq, realm_id, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, -1, 0, ?, ?)`,
     )
     .run(
       id,
@@ -82,6 +88,7 @@ export function insertCalendarEvent(input: {
       (input.body ?? "").trim().slice(0, 600),
       input.visibility === "dm" ? "dm" : "party",
       input.repeat === "yearly" || input.repeat === "monthly" ? input.repeat : "none",
+      input.realmId ?? "",
       nowIso(),
     );
   return map(getDatabase().prepare(`SELECT * FROM calendar_events WHERE id = ?`).get(id) as Row);

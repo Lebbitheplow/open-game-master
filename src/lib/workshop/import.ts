@@ -15,6 +15,7 @@ import {
   IMPORT_KINDS,
   IMPORT_KIND_LABELS,
   SINGULAR_KINDS,
+  STORY_NEEDS,
   WORLD_RECORD_KINDS,
   withRequired,
   type AgainMode,
@@ -103,6 +104,14 @@ export type PlanInput = {
   // Roll-table rows that name an NPC, a lore entry or a table that will not
   // be at the target (src/lib/db/content-import-refs.ts tableRowsLeftBehind).
   tableRowsLeft?: number;
+  // Where the source's region map lands when the target has one already
+  // (issue 1352, src/lib/db/content-copy-realms.ts homeLandFor): beside it
+  // as a new realm of this name, or again over the land an earlier import
+  // of this source made. Absent when the caller did not look; a target map
+  // then still stays, and the note says the new one lands beside it.
+  regionLand?: { again: boolean; name: string };
+  // How many other lands the source spans, each with its own map.
+  sourceRealms?: number;
 };
 
 export function planImport(input: PlanInput): ImportPlan {
@@ -204,11 +213,37 @@ export function planImport(input: PlanInput): ImportPlan {
       continue;
     }
 
+    if (kind === "story") {
+      const brought = STORY_NEEDS.filter((other) => !input.selection.includes(other) && (input.source[other] ?? []).length);
+      notes.push({
+        kind,
+        message: `The story continues here: the NPCs arrive as the party met them, what the party knows comes as facts, and the story so far is written as a pinned prologue.${brought.length ? ` It brings ${brought.map((other) => IMPORT_KIND_LABELS[other].toLowerCase()).join(", ")} with it.` : ""} Each hero's standing with the cast and earlier deeds follow when its player brings the same character from their library.`,
+      });
+      items.push({ kind, sourceId: rows[0].id, name: rows[0].name, finalName: rows[0].name, renamed: false });
+      continue;
+    }
+
     if (kind === "overworld") {
-      if (input.existing.overworld.length) {
-        warnings.push({
+      // A second land never replaces the first (issue 1352): the map lands
+      // beside the one already here, as a realm of its own, so one workshop
+      // per land works. Nothing is lost, so it is a note.
+      const land = input.regionLand;
+      if (land?.again) {
+        notes.push({
           kind,
-          message: "This campaign already has a region map. Importing replaces it.",
+          message: `This region map came in from here before. Importing it again redraws ${land.name ? land.name : "it"}; every other map here stays as it is.`,
+        });
+      } else if (input.existing.overworld.length) {
+        notes.push({
+          kind,
+          message: `This campaign already has a region map, and it stays. This one arrives beside it as a new realm${land?.name ? `, ${land.name}` : ""}, which the party reaches by sea, by road or through a portal.`,
+        });
+      }
+      const others = input.sourceRealms ?? 0;
+      if (others) {
+        notes.push({
+          kind,
+          message: `${others} more land${others === 1 ? "" : "s"} come${others === 1 ? "s" : ""} with it, each with its own map, and the ways between them.`,
         });
       }
       items.push({

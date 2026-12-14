@@ -140,6 +140,12 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
   party_atlas_updated: TABLE,
+  // Contentless pings (issue 1352): a realm's region map changed
+  // ({ realmId }), or the list of realms and crossings did. Each seat
+  // refetches through its own route, which shows a player only the realms
+  // the table has discovered.
+  region_updated: TABLE,
+  realms_updated: TABLE,
   factions_updated: TABLE,
   // The table's WorldForge changed (src/lib/worldforge/model.ts). The ping
   // carries nothing, but the document is the DM's, so only DM seats refetch.
@@ -185,6 +191,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A table break names who paused: everyone is told, as at a real table.
   table_paused: TABLE,
   table_resumed: TABLE,
+  // The GM's table timer and standby screen: shown to everyone at the table
+  // by design (src/lib/dm/table-timer.ts, table-curtain.ts).
+  table_timer: TABLE,
+  table_curtain: TABLE,
   // A session ended and the next one started (issue 586): every seat leaves
   // play together and comes back together.
   session_ended: TABLE,

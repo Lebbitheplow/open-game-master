@@ -14,6 +14,8 @@ import { enqueueMediaJob } from "@/lib/media-queue";
 import { toEnglishForImage } from "@/lib/image-english";
 import { artDirection, scenePrompt, typedStyle } from "@/lib/art-direction";
 import { presetFor } from "@/lib/worlds/preset";
+// The realm the party is in may carry its own world pack and look (issue 1352).
+import { settingHere } from "@/lib/realms/realm-here";
 import type { AspectPreset, GeneratedImage, ImageRequest, StorySettings } from "@/lib/types";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { calmPictureFor, noteAgentPicture, publishScare, scareForRequest, scaresStillOn } from "@/lib/dm/scare";
@@ -80,7 +82,7 @@ export function fulfillMessageImage(
       const boundaries = campaign.gameSettings.safety?.boundaries ?? "standard";
       // The look the campaign has now (src/lib/art-direction.ts), leading
       // the subject the DM wrote. A typed style may need English too.
-      const look = artDirection(campaign.settings, presetFor(campaign.gameSettings));
+      const look = artDirection(campaign.settings, presetFor(settingHere(campaign)));
       const typed = typedStyle(campaign.settings, "scene");
       // The AI DM writes its prompt in English, a human DM may not.
       const english = await toEnglishForImage(campaign, { prompt, style: typed });

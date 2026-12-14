@@ -38,6 +38,8 @@ export type PreparedMap = {
   ambience: SceneAmbience;
   // Marks made at the table that came back with a captured board.
   drawings?: MapDrawing[];
+  // How deep its chasm is, in feet; null is the default depth.
+  dropFeet?: number | null;
   // What it is painted with; empty means the setting and theme decide.
   skin?: MapSkin;
 };

@@ -7,6 +7,7 @@
 @import "./styles/moments.css";
 @import "./styles/account.css";
 @import "./styles/panels.css";
+@import "./styles/gm-table.css";
 @import "./styles/lobby.css";
 @import "./styles/hand.css";
 @import "./styles/maps.css";
@@ -731,17 +732,23 @@ body::before {
      devices have no hover at all, so there they stay visible permanently:
      otherwise delete, replay narration and pin are unreachable on a phone.
      Keyboard focus reveals them too. Written as plain CSS rather than
-     Tailwind variants so the hover/no-hover ordering is deterministic. */
+     Tailwind variants so the hover/no-hover ordering is deterministic.
+     Only an action inside a .group (the card that is hovered) fades: one
+     with no such card stayed at opacity 0 for every mouse, so a workshop
+     secret's edit and delete, and rows of fields across the workshop and
+     the table, were never seen (issue 1365). :where() keeps the hiding
+     rule as weak as one class, so .pk-always still outranks it. */
   .reveal-on-hover {
     transition:
       opacity 150ms var(--ease-snap),
       color 150ms var(--ease-snap);
   }
   @media (hover: hover) and (pointer: fine) {
-    .reveal-on-hover {
+    :where(.group) .reveal-on-hover {
       opacity: 0;
     }
     .group:hover .reveal-on-hover,
+    .group:focus-within .reveal-on-hover,
     .reveal-on-hover:focus-visible {
       opacity: 1;
     }

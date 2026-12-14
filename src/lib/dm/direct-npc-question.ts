@@ -72,6 +72,7 @@ const NO_ANSWER = {
   fr: "Je ne peux pas en être certain.",
   es: "No puedo asegurarlo.",
   zh: "我不能确定。",
+  tr: "Kesin bir şey söyleyemem.",
 } as const;
 
 export function dialogueFallback(language: Campaign["gameSettings"]["tableLanguage"]): string {

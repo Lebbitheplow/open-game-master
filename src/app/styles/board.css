@@ -135,6 +135,127 @@
 .board-drop-reach {
   animation: board-drop-reach 1.8s var(--ease-drift) infinite;
 }
+/* Mirror canyon (docs/mirror-canyon-audit-2026-12-13.md). A platform or an
+   unseen wall the party has just found shimmers into being: a cold flash
+   that settles to the glass it is. It ends at full opacity and size, so the
+   reduced-motion collapse to the last frame still shows the found square. */
+@keyframes board-unseen-reveal {
+  0% { opacity: 0; transform: scale(0.82); filter: drop-shadow(0 0 0 rgba(186, 230, 253, 0)); }
+  45% { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.95)); }
+  100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 0 rgba(186, 230, 253, 0)); }
+}
+.board-unseen-reveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: board-unseen-reveal 760ms var(--ease-settle) both;
+}
+/* A found unseen wall's pane keeps a slow shimmer, so it reads as a thing in
+   the air rather than a mark on the ground. */
+@keyframes board-unseen-shimmer {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.board-unseen-shimmer {
+  animation: board-unseen-shimmer 3.2s var(--ease-drift) infinite;
+}
+/* A square one step off the edge: the walk ends there and the mover either
+   finds an unseen platform or falls, so its hazard tint breathes. */
+@keyframes board-brink-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.board-brink {
+  animation: board-brink-pulse 1.6s var(--ease-drift) infinite;
+}
+/* It is marked only under the pointer, so it arrives with a small drop, the
+   way the square it warns about falls away. */
+@keyframes board-brink-in {
+  from { opacity: 0; transform: translateY(-3px) scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+.board-brink-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: board-brink-in var(--dur-quick) var(--ease-snap) both;
+}
+
+/* The map key (BoardMapKey.tsx): bottom left of the frame, where the board
+   rarely has play, over the corner buttons' row. The card rises out of the
+   button and sinks back into it; folded, it is only the button. */
+.board-map-key {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  pointer-events: none;
+  transition: bottom var(--dur-move) var(--ease-settle);
+}
+.board-map-key-raised { bottom: 2.75rem; }
+.board-map-key > * { pointer-events: auto; }
+.board-map-key-card {
+  max-width: min(16.5rem, calc(100cqw - 4.5rem));
+  border-radius: 0.6rem;
+  border: 1px solid rgba(212, 171, 58, 0.4);
+  background: rgba(13, 11, 28, 0.94);
+  padding: 0.45rem 0.6rem;
+  color: #e9e6f4;
+  box-shadow: 0 10px 28px rgba(4, 2, 12, 0.65);
+  transform-origin: bottom left;
+  transition:
+    opacity var(--dur-move) var(--ease-settle),
+    transform var(--dur-move) var(--ease-settle),
+    visibility 0s linear 0s;
+}
+.board-map-key:not([data-open]) .board-map-key-card {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-quick) var(--ease-snap),
+    transform var(--dur-quick) var(--ease-snap),
+    visibility 0s linear var(--dur-quick);
+}
+.board-map-key-card ul { display: grid; gap: 0.4rem; }
+.board-map-key-card li { display: flex; align-items: center; gap: 0.55rem; }
+.board-map-key-card li > span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.board-map-key-card strong { font-size: 11px; font-weight: 600; color: #f4e0a6; }
+.board-map-key-card li > span > span { font-size: 11px; color: #c9c6db; }
+.board-map-key-swatch {
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  border-radius: 0.3rem;
+  box-shadow: 0 0 0 1px rgba(233, 230, 244, 0.18);
+  overflow: hidden;
+}
+.board-map-key-button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(120, 113, 108, 0.8);
+  background: rgba(12, 10, 9, 0.88);
+  padding: 0 0.6rem;
+  color: #e7e5e4;
+  box-shadow: 0 4px 12px rgba(4, 2, 12, 0.5);
+}
+.board-map-key-button:hover { border-color: rgba(212, 171, 58, 0.6); color: #f9ecc8; }
+.board-map-key-button:focus-visible { outline: 2px solid rgba(244, 224, 166, 0.95); outline-offset: 2px; }
+.board-map-key[data-open] .board-map-key-button { border-color: rgba(212, 171, 58, 0.55); color: #f4e0a6; }
+.board-map-key-chevron { transition: transform var(--dur-move) var(--ease-settle); }
+.board-map-key[data-open] .board-map-key-chevron { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .board-map-key-button { min-height: 2rem; }
+}
+/* The keys strip says its piece in the same corner; with a key there it says
+   it at the bottom's middle instead. */
+.board-view:has(> .board-map-key) > .board-keys-strip { left: 50%; translate: -50% 0; }
 
 /* The chrome sits over painted, lit terrain, which is dark in both themes,
    so its plates are fixed dark glass rather than theme surfaces. */
@@ -609,6 +730,9 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
 [data-effects="low"] .board-torch,
 [data-effects="low"] .board-drop,
 [data-effects="low"] .board-drop-reach,
+[data-effects="low"] .board-unseen-shimmer,
+[data-effects="low"] .board-brink,
+[data-effects="low"] .board-brink-in,
 [data-effects="low"] .board-arrow,
 [data-effects="low"] .board-reticle,
 [data-effects="low"] .board-plate-current,
@@ -638,6 +762,9 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
     display: none;
   }
   .board-torch,
+  .board-unseen-shimmer,
+  .board-brink,
+  .board-brink-in,
   .board-plate-current,
   .intent-badge,
   .check-halo,
@@ -646,3 +773,13 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
     animation: none !important;
   }
 }
+
+/* The map key still fades open and shut under reduced motion and low effects,
+   so the change is seen, but it no longer rises or turns. */
+@media (prefers-reduced-motion: reduce) {
+  .board-map-key-card,
+  .board-map-key:not([data-open]) .board-map-key-card { transform: none; }
+  .board-map-key-chevron { transition: none; }
+}
+[data-effects="low"] .board-map-key-card,
+[data-effects="low"] .board-map-key:not([data-open]) .board-map-key-card { transform: none; }

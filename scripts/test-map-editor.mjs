@@ -58,12 +58,21 @@ test("all fifteen tool modes and Roll are on the rail, with the app's keys and n
 });
 
 // Seven since the climbable tile (TERRAIN.climb "^", which the engine charges
-// double to cross without a climbing speed) got its brush.
-test("digits one to seven pick the seven brushes", () => {
-  assert.deepEqual(Object.keys(state.BRUSH_KEYS), ["1", "2", "3", "4", "5", "6", "7"]);
+// double to cross without a climbing speed) got its brush; twelve since the
+// mirror canyon's five (docs/mirror-canyon-audit-2026-12-13.md). 0, - and =
+// move the board's camera, so the last three take letters no tool holds.
+test("digits one to nine and three free letters pick the twelve brushes", () => {
+  assert.deepEqual(Object.keys(state.BRUSH_KEYS), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "U", "W", "O"]);
   assert.deepEqual(Object.values(state.BRUSH_KEYS), [...BRUSHES]);
-  assert.equal(BRUSHES.length, 7);
+  assert.equal(BRUSHES.length, 12);
   assert.equal(STAMPS.length, 6);
+  const toolKeys = new Set(state.MODES.map((entry) => entry.key.toUpperCase()));
+  for (const key of Object.keys(state.BRUSH_KEYS)) {
+    assert.ok(!toolKeys.has(key.toUpperCase()), `the brush key ${key} is also a tool's`);
+    assert.ok(!["0", "-", "=", "+"].includes(key), `the brush key ${key} moves the camera`);
+  }
+  assert.equal(state.brushForKey("u"), "unseenwall");
+  assert.equal(state.brushForKey("8"), "chasm");
 });
 
 test("the live board hides lights and props, the library holds everything", () => {

@@ -107,7 +107,8 @@ export function toggleLight(
   if (existing >= 0) {
     return { lights: lights.filter((_, index) => index !== existing), placed: false };
   }
-  if (terrain[tileIndex(width, x, y)] === TERRAIN.wall) {
+  // A mirror wall is as solid as any other (types.ts blocksSight).
+  if (terrain[tileIndex(width, x, y)] === TERRAIN.wall || terrain[tileIndex(width, x, y)] === TERRAIN.mirrorwall) {
     return { error: "A light needs somewhere to burn; that tile is wall." };
   }
   if (lights.length >= LIGHT_LIMITS.max) {

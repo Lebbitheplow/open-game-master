@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getOverworld } from "@/lib/db/overworld";
+import { getRealm, partyRealm } from "@/lib/db/realms";
 import { normalizeSize } from "@/lib/overworld/features";
 import { generateOverworldTerrain, normalizeOverworldParams } from "@/lib/overworld/logic";
 
@@ -17,6 +18,9 @@ const previewSchema = z.object({
   // The size to preview at; the map's own size when absent.
   width: z.number().int().optional(),
   height: z.number().int().optional(),
+  // Whose map gives that size (issue 1352): absent, the realm the party
+  // stands in, as GET /overworld reads.
+  realmId: z.string().max(40).optional(),
 });
 
 export async function POST(
@@ -34,7 +38,10 @@ export async function POST(
   }
   const seed = parsed.data.seed ?? (Math.random() * 0xffffffff) >>> 0;
   const dials = normalizeOverworldParams(parsed.data.params);
-  const current = getOverworld(campaignId);
+  if (parsed.data.realmId !== undefined && !getRealm(campaignId, parsed.data.realmId)) {
+    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+  }
+  const current = getOverworld(campaignId, parsed.data.realmId ?? partyRealm(campaignId));
   const size = normalizeSize(parsed.data, { width: current.width, height: current.height });
   return Response.json({
     seed,

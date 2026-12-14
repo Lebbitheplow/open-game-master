@@ -77,6 +77,7 @@ import { beginHeldCasting, clearCompletedCasting, registerCastingCompletion } fr
 import {
   casterStateProblem,
   castComponents,
+  materialComponents,
   materialPlan,
   openCastOf,
   ritualProblem,
@@ -118,6 +119,8 @@ import { summonSlotProblem } from "@/lib/srd/summon-spells";
 import { spellSupportLine } from "@/lib/srd/spell-support";
 import { wardOnCast } from "@/lib/dm/arcane-ward";
 import { casterCost } from "@/lib/dm/spell-self";
+import { openPassage, passageCastProblem } from "@/lib/dm/magic-passage";
+import { noMarketHere } from "@/lib/dm/market-here";
 import { toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { holdsFeature, isConditionNamed } from "@/lib/srd/feature-names";
@@ -159,6 +162,9 @@ export type CastInput = {
   swapType?: string;
   // The dead character this casting returns to life (heal-spell.ts revive).
   revives?: string;
+  // The cast's own reason, which a travel spell reads for the plane or the
+  // place it names (src/lib/dm/magic-passage.ts).
+  reason?: string;
 };
 
 export type CastStoring = { ring: string; holderId: string };
@@ -490,6 +496,10 @@ export function castSpell(
       if (live) {
         itemCast = { ...itemCast, ...openItemShares(live, sheet, name, mech, facts, fromItem, input, via) };
       }
+      // A scroll of Teleport carries the party as a slot's casting does.
+      if (via === "slot" || via === "buff") {
+        itemCast = { ...itemCast, ...openPassage(campaign, sheet, engine, input.reason ?? "") };
+      }
       if (completing) {
         clearCompletedCasting(campaign, sheet.id);
       } else if (fromItem.storedIn && typeof facts?.castingTime === "number") {
@@ -616,9 +626,18 @@ export function castSpell(
   // raise dead, has the sole effect of restoring you to life (but not
   // undeath), the caster doesn't need material components to cast that
   // spell on you."
+  // A travel spell's own demands before anything is spent: Plane Shift's
+  // attuned rod, Find the Path's plane (src/lib/dm/magic-passage.ts).
+  const travelBar = input.storing || (via !== "slot" && via !== "buff") ? null : passageCastProblem(campaign, sheet, engine, input.reason ?? "");
+  if (travelBar) {
+    return travelBar;
+  }
+  // Out of a fight a missing component is bought, where something is sold
+  // (src/lib/dm/market-here.ts).
+  const noMarket = inFight || !materialComponents(castFacts).length ? null : noMarketHere(campaign.id);
   const material = input.revives && warriorOfTheGods(input.revives)
     ? ({ kind: "none" } as const)
-    : materialPlan(sheet, castFacts, { inFight, units: input.units, slotLevel: input.level ?? facts?.level ?? null });
+    : materialPlan(sheet, castFacts, { inFight, noMarket, units: input.units, slotLevel: input.level ?? facts?.level ?? null });
   if ("error" in material) {
     return material;
   }
@@ -1009,6 +1028,11 @@ export function castSpell(
   }
   // Contact Other Plane's toll on its caster (spell-self.ts).
   Object.assign(result, casterCost(campaign, sheet, engine, name));
+  // A travel spell leaves its passage for the next move_party, a ward or a
+  // sanctuary (src/lib/dm/magic-passage.ts).
+  if (!input.storing && (via === "slot" || via === "buff")) {
+    Object.assign(result, openPassage(campaign, sheet, engine, input.reason ?? ""));
+  }
   // An abjurer's Arcane Ward rises or recovers with an abjuration spell (arcane-ward.ts).
   Object.assign(result, wardOnCast(campaign, sheet.id, spellSchoolFor(name, authors), slotLevel ?? (facts?.level || null)));
   // Grasping Tentacles: casting the guarded spell gives temporary hit points

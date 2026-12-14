@@ -7,6 +7,8 @@ import {
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { listSheets } from "@/lib/db/sheets";
 import { presetFor, packWorldHints } from "@/lib/worlds/preset";
+// The realm the party is in may carry its own world pack and look (issue 1352).
+import { settingHere } from "@/lib/realms/realm-here";
 import { nameRegisterHint } from "@/lib/genres";
 import { publishPersisted } from "@/lib/events";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
@@ -37,7 +39,7 @@ export async function runStorySetup(campaignId: string) {
   if (!campaign || !campaign.gameSettings.aiStorySetup || campaign.dmOutline) {
     return;
   }
-  const preset = presetFor(campaign.gameSettings);
+  const preset = presetFor(settingHere(campaign));
   const sheets = listSheets(campaignId);
   const party = sheets
     .map((sheet) => `- ${sheet.name}: level ${sheet.level} ${raceWords(sheet)} ${classWords(sheet.class)}${sheet.subclass ? ` (${sheet.subclass})` : ""}, background ${backgroundWords(sheet) || "unknown"}${sheet.hopes ? `; their player hopes the story holds: ${sheet.hopes}` : ""}`)
@@ -54,7 +56,7 @@ export async function runStorySetup(campaignId: string) {
       : `Genre: ${preset.name}. ${preset.dmFlavor} ${nameRegisterHint(preset.nameHints)}`,
     // A selected world pack brings its own factions, places and hooks, which
     // is exactly the raw material this pass is trying to invent.
-    packWorldHints(campaign.gameSettings),
+    packWorldHints(settingHere(campaign)),
   ]
     .filter(Boolean)
     .join("\n");

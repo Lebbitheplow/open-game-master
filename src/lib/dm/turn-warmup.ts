@@ -15,6 +15,7 @@
 // never competes with play: it runs as background work, and stops the moment
 // any table's turn calls the same narrator (a two-slot server shares one
 // cache, and two long prompts do not fit it together).
+import { settingHere } from "@/lib/realms/realm-here";
 import { campaignSeats, getCampaignById } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
@@ -209,6 +210,8 @@ function rulesNow(campaignId: string, inFight: boolean): string | null {
     ruleContext: null,
     // Only whether a fight runs is read (turnRuleParts).
     encounter: inFight ? ({} as never) : null,
+    // The realm's own setting, as the turn reads it (issue 1352).
+    setting: settingHere(campaign),
   });
 }
 

@@ -40,7 +40,9 @@ means the words only. **No** means not carried, with the reason.
 | Roll tables (entries, without replacement) | Yes | Yes. What was drawn resets. | Tables panel | Through its roll tools |
 | Market shops (kind, size, place, keeper, shelf, prices, notes, markup, buying, restock days) | Yes. New since #171. Who haggled and when it last restocked stay behind. | Yes, as the `Market` tick. It starts from the shelf its author wrote, nobody has haggled, and its restock cycle starts on arrival. | Market tab: open, edit the shelf line by line, restock now | SHOPS HERE at the party's place. `open_shop` reopens a shop that stands there as it is. |
 | Battle maps (terrain, lights, backdrop, skin, doors, labels, props, zones, drawings, overlay, sound) | Yes | Yes, every layer | Map library | Through a prepared fight's or a place's map |
-| Region map (terrain, pins, roads, labels, notes, backdrop, anchors) | Yes. New since #158. | Yes. Replaces the target's, as the preview warns. | Region panel | Travel tools |
+| Region map (terrain, pins, roads, labels, notes, backdrop, anchors) | Yes. New since #158. The home realm's map is still the bundle's one `overworld`. | Yes. A campaign with no map takes it as its own; one that has a map keeps it and gets this one as a new realm (see Lands below). | Region panel | Travel tools |
+| Realms (name, kind, part of, climate, danger, look, discovered, own region map and backdrop) | Yes, as `realms`, each under its own id as its ref. The home realm's entry carries only its name and nature. | Yes, with the region maps, or as soon as a place, lore entry or faction names one. Ids kept where free, names numbered on a clash. | Map tab | Realm line and crossings |
+| Crossings (sea route, pass, portal, circle, both ends, miles, requirement, known) | Yes, as `crossings`. One whose end is missing, or that the SRD has no such way for, is dropped and counted. | Yes, between the realms its ends became | Map tab | `travel` |
 | Storyboard cards | Yes, with picks, arrows and routes | Compiled, see below | | |
 | House rules and variant flags | Yes, as one tick | Yes, as one tick | | Rules retrieval |
 | Hand-built monsters and homebrew | Yes: the whole shelf, or only what the workshop uses. Your own entry of the same name wins; a different one arrives beside it under the bundle's name. | Not a kind of its own. A monster an NPC, a fight or a World entry names, and an item a World entry links to, is copied into the table owner's Bestiary or Homebrew, or the owner's identical one reused (`src/lib/db/import-monsters.ts`). The import's result names each. | | Resolved by slug or name for the table's authors |
@@ -53,6 +55,7 @@ means the words only. **No** means not carried, with the reason.
 | Fight drawn on a map | Index | Link | Link to the map's copy. Unbound, with a warning, when the map is not coming. | Deploy and the storyteller lay it down |
 | Place stands on a map | Index | Link | Same as a fight | One-tap deploy |
 | Region map anchors a place | Index | Link | Link to the place's copy, or the place re-placed | Markers |
+| Place, lore entry or faction belongs to a realm | Realm ref (`realm`, `realms`) | Link to the realm, which keeps its id | Link to the realm's copy. A place of the source's home lands in whatever the source's home became; world-wide lore stays world-wide. | Realm-scoped play |
 | Shop stands at a place | Index, plus the place's name | Link | Link to the place's copy. Unplaced, with a warning, when the place is not coming; it still opens at a place of that name. | SHOPS HERE |
 | Shop kept by an NPC | Index | Link | Link to the NPC's copy. No keeper, with a warning, when the NPC is not coming. | Named in SHOPS HERE |
 | NPC belongs to a faction | Members by name | Link | Link | Faction standing |
@@ -119,6 +122,57 @@ means the words only. **No** means not carried, with the reason.
   campaign end binds a map to a scene.
 - **The faction of a shared NPC in a chapter bundle.** The faction belongs to
   the shared workshop.
+
+## Lands: realms, crossings and one workshop per land (issue 1352)
+
+A campaign may span several realms, each with its own region map, joined by
+crossings (`src/lib/realms/realm-logic.ts`). Prep carries them everywhere a
+region map goes:
+
+- **Bundles** stay version 1. The home realm's map is still `overworld`, so
+  a server from before realms reads the home map of a bundle with several and
+  ignores the rest. `realms[]` carries every other land with its own map and
+  backdrop inline, and the home realm's name; `crossings[]` the ways between
+  them; places and lore carry `realm`, factions `realms`. A bundle from before
+  realms has none of these and imports as it always did, every place at home.
+- **A second land never replaces the first.** The first region map a
+  campaign gets is its own home map. A source whose region map arrives where
+  a map already is lands beside it as a new realm, named after the source's
+  home realm or, unnamed, after the workshop, undiscovered until the party
+  reaches or hears of it. That source's places, lore and factions are filed
+  in it, and its other realms, their maps and its crossings come too. The
+  import preview says so in a note before the button ("already has a region
+  map, and it stays"). Which land a source's home became is remembered, so
+  importing the same workshop again redraws its own land rather than making a
+  second one, and a land the GM has drawn on since is kept.
+- So **one workshop per land** works: build the mainland in one workshop and
+  the isles in another, start the campaign from the first and bring the
+  second in from the lobby or the Setup tab. The party reaches it by a
+  crossing the GM opens: a voyage, a road or a portal.
+- **World packs** may name realms too (`docs/worlds.md`, Fields).
+
+## Sequels: continuing a campaign in a new one
+
+Choosing a played campaign under **Start from** offers one more switch,
+**Continue the story** (`src/lib/db/sequel.ts`). It is never ticked for you,
+because copying last year's prep is often wanted without last year's party.
+Ticked, it brings the cast, places and region maps it stands on, and:
+
+- the NPCs as the party met them (who was met, whose name was heard);
+- every active fact the party holds, and none the GM kept secret;
+- the story so far, as a pinned, party-visible prologue lore entry, built
+  from the chapters and act recaps the Story tab already shows;
+- each hero's standing with the cast, held for its library character and
+  moved onto its sheet when the player brings the same character;
+- each hero's earlier deeds (its character events), which the new GM reads
+  on that hero's line while the hero has few of its own yet.
+
+The deeds are copied into the new campaign, marked as before this story,
+rather than read from the old one: a campaign's rows go when it is deleted,
+and the sequel should not lose its heroes' past when the first campaign is
+cleaned up. The copy never counts as the new table's own events: its
+rollback, compaction and session log skip it. A plain copy of a campaign
+(Duplicate) is its world and never its play, so it continues no story.
 
 ## Shared workshops (#159)
 

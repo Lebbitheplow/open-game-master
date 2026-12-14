@@ -41,7 +41,7 @@ export type MapGeometry = { walls: boolean; lights: number; picture: boolean };
 // library's own (src/lib/dm/map-library.ts blankTerrain), so only a wall
 // inside it counts as one somebody drew.
 export function mapGeometry(map: Pick<PreparedMap, "terrain" | "width" | "height" | "lights" | "zones" | "backdrop" | "overlayPath">): MapGeometry {
-  const solid = new Set<string>([TERRAIN.wall, TERRAIN.door, TERRAIN.lowwall]);
+  const solid = new Set<string>([TERRAIN.wall, TERRAIN.door, TERRAIN.lowwall, TERRAIN.mirrorwall, TERRAIN.unseenwall]);
   let walls = false;
   for (let y = 1; y < map.height - 1 && !walls; y += 1) {
     for (let x = 1; x < map.width - 1; x += 1) {

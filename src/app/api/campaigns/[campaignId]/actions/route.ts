@@ -319,7 +319,7 @@ export async function POST(
     const what = parsed.data.kind === "say" ? t("A line") : parsed.data.kind === "ooc" ? t("Table talk") : t("A move");
     return Response.json(
       {
-        error: t("{what} can be up to {max} characters; this one has {length}. Shorten it and send it again.", { what, max: formatCount(ACTION_MAX_CHARS), length: formatCount(textLength(parsed.data.content)) }),
+        error: t("{what} can be up to {max} characters; this one has {length}. Shorten it and send it again.", { what, max: formatCount(ACTION_MAX_CHARS, t.locale), length: formatCount(textLength(parsed.data.content), t.locale) }),
         maxChars: ACTION_MAX_CHARS,
       },
       { status: 400 },

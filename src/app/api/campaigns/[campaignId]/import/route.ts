@@ -5,7 +5,7 @@ import { planContentImport, runContentImport } from "@/lib/db/content-import";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { keptNotes } from "@/lib/db/world-forge-io";
 import { listOfferedPregens } from "@/lib/db/pregen-offers";
-import { IMPORT_KINDS } from "@/lib/workshop/import";
+import { IMPORT_KINDS, PREP_KINDS } from "@/lib/workshop/import";
 import { publishEphemeral } from "@/lib/events";
 
 export const runtime = "nodejs";
@@ -84,7 +84,8 @@ export async function GET(
   if (!source || source.id === campaignId) {
     return Response.json({ error: "Source not found." }, { status: 404 });
   }
-  const selection = parsed.data.select?.length ? parsed.data.select : IMPORT_KINDS;
+  // Nothing named previews the prep, never the story (src/lib/db/sequel.ts).
+  const selection = parsed.data.select?.length ? parsed.data.select : PREP_KINDS;
   return Response.json({
     plan: planContentImport(source.id, campaignId, selection, {
       again: parsed.data.again,

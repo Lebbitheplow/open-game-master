@@ -1,5 +1,6 @@
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import type { Campaign } from "@/lib/db/campaigns";
+import type { Realm } from "@/lib/realms/realm-logic";
 import { arcTextTimeoutMs } from "@/lib/model-client";
 import { requestUtilityMessage } from "@/lib/dm/model";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
@@ -29,9 +30,20 @@ const SYSTEM = [
 
 export type DescribeOutcome = { plan: OverworldPlan } | { error: string };
 
+// The land the map is of, for a realm with a name or a look of its own
+// (issue 1352). The home realm nobody named adds nothing, so a campaign of
+// one realm asks exactly what it always asked.
+function realmLine(realm?: Pick<Realm, "name" | "kind" | "flavor">): string[] {
+  if (!realm || (!realm.name && !realm.flavor)) return [];
+  const kind = `${/^[aeiou]/.test(realm.kind) ? "an" : "a"} ${realm.kind}`;
+  const named = realm.name ? `${realm.name}, ${kind}` : kind.charAt(0).toUpperCase() + kind.slice(1);
+  return [`Land: ${named}${realm.flavor ? `. ${realm.flavor.replace(/\s+/g, " ").trim()}` : ""}`];
+}
+
 export async function describeOverworld(
   campaign: Campaign,
   description: string,
+  realm?: Pick<Realm, "name" | "kind" | "flavor">,
 ): Promise<DescribeOutcome> {
   const text = description.trim().slice(0, 1_000);
   if (!text) {
@@ -45,6 +57,7 @@ export async function describeOverworld(
         role: "user",
         content: [
           `Setting: ${campaign.theme || campaign.gameSettings.genre.replace(/_/g, " ")}`,
+          ...realmLine(realm),
           `Region: ${text}`,
           `The dials, in order: ${Object.values(OVERWORLD_PARAM_LABELS).join(", ")}.`,
         ].join("\n"),

@@ -57,6 +57,8 @@ import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/su
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
+import { timerFrom, type TableTimer } from "@/lib/dm/table-timer-logic";
+import { curtainFrom, type TableCurtain } from "@/lib/dm/table-curtain-logic";
 import { sessionHoldFrom, type SessionHold } from "@/lib/dm/session-hold-logic";
 import { registerWorkshopClasses } from "@/lib/classes/workshop-registry";
 import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-class-registry";
@@ -197,6 +199,9 @@ export type CampaignLocation = {
   // The bigger place it is part of (src/lib/db/locations.ts); absent from
   // an older server.
   parentName?: string | null;
+  // The realm it lies in (issue 1352), "" for the campaign's home realm;
+  // absent from a server from before realms.
+  realmId?: string;
   updatedAt: string;
 };
 
@@ -287,6 +292,12 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on realms_updated (issue 1352): a realm or a crossing was made,
+  // changed or removed, so the map's switcher and the area list read again.
+  realmsVersion: number;
+  // Bumped per realm on region_updated: someone painted, pinned or moved the
+  // party on that realm's map, so a seat viewing it reads it again.
+  regionVersions: Record<string, number>;
   // Bumped on shops_updated so the market refetches (11.1).
   shopsVersion: number;
   // The last coin movement, for the purse FX.
@@ -342,6 +353,10 @@ export type CampaignState = {
   safetyPause: { at: number; reason: "x_card" } | null;
   // A table break: who paused and since when (src/lib/dm/table-break.ts).
   tableBreak: TableBreak | null;
+  // The GM's table timer (src/lib/dm/table-timer-logic.ts) and standby
+  // screen (src/lib/dm/table-curtain.ts); null when there is none.
+  tableTimer: TableTimer | null;
+  curtain: TableCurtain | null;
   // Between sessions: which one ended, when and by whom
   // (src/lib/dm/session-hold.ts); null while the table plays.
   sessionHold: SessionHold | null;
@@ -451,6 +466,8 @@ const initialState: CampaignState = {
   factionsVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  realmsVersion: 0,
+  regionVersions: {},
   shopsVersion: 0,
   coins: null,
   questsVersion: 0,
@@ -474,6 +491,8 @@ const initialState: CampaignState = {
   handout: null,
   safetyPause: null,
   tableBreak: null,
+  tableTimer: null,
+  curtain: null,
   sessionHold: null,
   narrationAudio: {},
   latestTts: null,
@@ -853,6 +872,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "table_resumed":
           next.tableBreak = null;
           return next;
+        case "table_timer":
+          next.tableTimer = timerFrom(payload);
+          return next;
+        case "table_curtain":
+          next.curtain = curtainFrom(payload);
+          return next;
         case "session_ended":
           next.sessionHold = sessionHoldFrom(payload);
           return next;
@@ -883,6 +908,14 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
           return next;
+        case "realms_updated":
+          next.realmsVersion = state.realmsVersion + 1;
+          return next;
+        case "region_updated": {
+          const realmId = typeof payload.realmId === "string" ? payload.realmId : "";
+          next.regionVersions = { ...state.regionVersions, [realmId]: (state.regionVersions[realmId] ?? 0) + 1 };
+          return next;
+        }
         case "calendar_updated":
           next.questsVersion = state.questsVersion + 1;
           return next;
@@ -1294,6 +1327,9 @@ const PERSISTED_EVENTS = [
   "safety_resumed",
   "table_paused",
   "table_resumed",
+  // The GM's table timer and standby screen.
+  "table_timer",
+  "table_curtain",
   "session_ended",
   "session_started",
   // Each of these has a case above and was published for the table, but was
@@ -1376,6 +1412,10 @@ const EPHEMERAL_EVENTS = [
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
+  // A realm's region map changed ({ realmId }), or the realms and crossings
+  // did (issue 1352). Contentless: each seat reads its own view of the map.
+  "region_updated",
+  "realms_updated",
 ];
 const EPHEMERAL_EVENT_SET = new Set(EPHEMERAL_EVENTS);
 // Every type the stream listens for; an event outside it never reaches the
@@ -1564,6 +1604,8 @@ export function useCampaignStream(campaignId: string) {
           handout: data.handout ?? null,
           safetyPause: data.safetyPause ?? null,
           tableBreak: data.tableBreak ?? null,
+          tableTimer: timerFrom({ timer: data.tableTimer ?? null }),
+          curtain: data.curtain ? curtainFrom({ ...data.curtain, down: true }) : null,
           sessionHold: data.sessionHold ?? null,
           titleCard: data.titleCard ?? null,
           titleCardQueue: [],

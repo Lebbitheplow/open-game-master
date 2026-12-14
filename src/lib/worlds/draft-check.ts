@@ -21,6 +21,7 @@ import { MAX_PACK_ART_BYTES, packArtSlots } from "@/lib/worlds/art";
 import { finishDraft, type WorldPackDraft } from "@/lib/worlds/draft";
 import { textKey } from "@/lib/language/text-logic";
 import { srdRaceId } from "@/lib/srd/race-id";
+import { packRealmProblems } from "@/lib/worlds/pack-realms";
 
 export type DraftCheck = {
   // Blocks export.
@@ -197,6 +198,9 @@ export function checkDraft(draft: WorldPackDraft): DraftCheck {
   for (const code of pack.alignments) {
     if (!ALIGNMENT_CODES.has(code)) problems.push(`"${code}" is not an alignment code.`);
   }
+
+  // ---- lands (issue 1352) ----
+  problems.push(...packRealmProblems(pack as Parameters<typeof packRealmProblems>[0]));
 
   // ---- art ----
   const slotKeys = new Set<string>();

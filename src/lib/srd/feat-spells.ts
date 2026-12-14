@@ -615,6 +615,29 @@ export function withoutFeatSpells<T extends SpellLists>(lists: T | null, grants:
   };
 }
 
+// The spells and cantrips the feats a sheet already holds teach, by name,
+// as its featChoices recorded the picks: known on top of the class's own
+// wherever a level-up counts them (the route's levelUpSpells and the
+// dialog's room). The stored sheet lists them with the class's spells, so
+// counted there they ate a known caster's room: a Fey Touched sorcerer had
+// none left to learn the spell of 2nd level. A feat whose text is unknown
+// teaches nothing here.
+export function heldFeatSpellNames(
+  sheet: { feats?: ReadonlyArray<string> | null; featChoices?: Record<string, FeatSpellPicks | undefined> | null },
+  descOf: (feat: string) => string,
+  spellOf?: (name: string) => KnownSpell | null,
+): string[] {
+  const grants = featSpellGrants({
+    feats: (sheet.feats ?? []).map((name) => ({ name, desc: descOf(name) })),
+    choices: sheet.featChoices ?? {},
+    raisedAbility: () => null,
+    ...(spellOf ? { spellOf } : {}),
+    strict: false,
+  }).grants;
+  const { cantrips, spells } = featSpellNames(grants);
+  return [...cantrips, ...spells];
+}
+
 // Every spell name the grants hold, for the counts that leave them out.
 export function featSpellNames(grants: FeatSpellGrant[]): { cantrips: string[]; spells: string[] } {
   return {

@@ -35,7 +35,7 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { getBattleMapForEncounter, getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import { footprintLookup, occupiedTiles, pcMoveBudget } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
-import { chebyshev, inBounds, tileIndex, type BattleToken } from "@/lib/battlemap/types";
+import { blocksMove, chebyshev, inBounds, tileAt, tileIndex, type BattleToken } from "@/lib/battlemap/types";
 import { addConditionInstance, instancesOf, removeConditionInstances, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { swallowRuleOf, type SwallowRule } from "@/lib/dm/swallow-logic";
 import { swallowMarkOf, type RiderMark } from "@/lib/dm/retort-logic";
@@ -420,7 +420,9 @@ function besideSquare(encounterId: string, map: BattleMap, mover: BattleToken, b
   for (let x = beside.x - 1; x <= beside.x + size; x += 1) {
     for (let y = beside.y - 1; y <= beside.y + size; y += 1) {
       const under = x >= beside.x && x < beside.x + size && y >= beside.y && y < beside.y + size;
-      if (under || !inBounds(map.width, map.height, x, y) || occupied.has(tileIndex(map.width, x, y))) {
+      // Not inside a wall, and not over the drop: whoever comes out stands
+      // on ground (types.ts blocksMove).
+      if (under || !inBounds(map.width, map.height, x, y) || occupied.has(tileIndex(map.width, x, y)) || blocksMove(tileAt(map.terrain, map.width, x, y))) {
         continue;
       }
       if (!best || chebyshev(mover.x, mover.y, x, y) < chebyshev(mover.x, mover.y, best.x, best.y)) {

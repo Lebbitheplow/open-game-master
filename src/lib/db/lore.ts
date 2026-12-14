@@ -30,12 +30,13 @@ type LoreRow = {
   audience_json: string | null;
   attachment_path: string | null;
   style: string | null;
+  realm_id?: string;
   created_at: string;
   updated_at: string;
 };
 
 const LORE_COLUMNS =
-  "id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, created_at, updated_at";
+  "id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, created_at, updated_at";
 
 function mapEntry(row: LoreRow): WorldLoreEntry {
   const image = row.image_path ?? "";
@@ -54,6 +55,7 @@ function mapEntry(row: LoreRow): WorldLoreEntry {
     audience: normalizeLoreAudience(parseJson<unknown>(row.audience_json ?? "null", null)),
     attachmentPath: isUploadedPdfPath(row.attachment_path) ? row.attachment_path : "",
     style: normalizeLoreStyle(row.style),
+    ...(row.realm_id ? { realmId: row.realm_id } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -112,13 +114,15 @@ export function insertLoreEntry(input: {
   audience?: string[] | null;
   attachmentPath?: string;
   style?: LoreStyle;
+  // The realm it belongs to (issue 1352), "" or absent for the whole world.
+  realmId?: string;
 }): WorldLoreEntry {
   const now = nowIso();
   const id = crypto.randomUUID();
   getDatabase()
     .prepare(
-      `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -132,6 +136,7 @@ export function insertLoreEntry(input: {
       input.audience ? JSON.stringify(normalizeLoreAudience(input.audience)) : null,
       input.attachmentPath && isUploadedPdfPath(input.attachmentPath) ? input.attachmentPath : "",
       normalizeLoreStyle(input.style),
+      input.realmId ?? "",
       now,
       now,
     );

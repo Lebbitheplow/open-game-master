@@ -1,5 +1,7 @@
 import { listLocations } from "@/lib/db/locations";
 import { getOverworld, setOverworldAnchor, setOverworldBackdrop } from "@/lib/db/overworld";
+import { getRealm, partyRealm } from "@/lib/db/realms";
+import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { getWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
 import { imageSize } from "@/lib/image-format";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -10,6 +12,8 @@ import {
   pinToRegion,
   placeIdOf,
   regionMapOf,
+  regionMaps,
+  regionRealmOf,
   regionToPin,
   type Cell,
   type GridSize,
@@ -34,6 +38,12 @@ import { readFrame, without, type AtlasMap, type MapFrame, type Pin, type WorldD
 // place. The picture is only ever a picture: the Region's tiles still
 // decide where a place may stand, and nothing about walls, terrain or
 // light is read from it.
+//
+// A campaign of several realms (issue 1352) has a Region map per realm, and
+// one Atlas map may stand over each. Every step works on one realm's Region:
+// the one asked for (the home realm when none is, as every caller before
+// realms asked), and a pin follows the realm of the map it stands on while
+// a place is only ever moved on the map of the realm it lies in.
 
 export type Failure = { error: string; status: number };
 
@@ -69,8 +79,20 @@ export const PICTURE_ONLY =
 const gridOf = (region: { width: number; height: number }): GridSize => ({ width: region.width, height: region.height });
 const sameCell = (a: Cell | null | undefined, b: Cell | null | undefined) => Boolean(a && b && a.x === b.x && a.y === b.y);
 
-function placeNames(campaignId: string): Map<string, string> {
-  return new Map(listLocations(campaignId).map((location) => [location.id, location.name]));
+// The places of one realm, by id, with their names.
+function placeNames(campaignId: string, realmId: string): Map<string, string> {
+  return new Map(listLocations(campaignId).filter((location) => (location.realmId ?? HOME_REALM) === realmId).map((location) => [location.id, location.name]));
+}
+
+// A realm a route was asked for: absent means the home realm, which is all
+// a client from before realms knows; a realm the campaign does not have is
+// refused rather than read as home.
+export function askedRealm(campaignId: string, raw: unknown): { realmId: string } | Failure {
+  if (raw === undefined || raw === null) return { realmId: HOME_REALM };
+  if (typeof raw !== "string" || raw.length > 40 || !getRealm(campaignId, raw)) {
+    return { error: "There is no such realm in this campaign.", status: 400 };
+  }
+  return { realmId: raw };
 }
 
 // The width over height of an uploaded picture, or 0 when it cannot be read.
@@ -82,6 +104,8 @@ export async function pictureAspect(path: string): Promise<number> {
 // ---- where things stand ----
 
 export type RegionBridge = {
+  // The realm whose Region this is: "" for the home realm.
+  realmId: string;
   map: { id: string; name: string; image: string; frame: MapFrame } | null;
   backdropPath: string;
   // Whether the Region still shows that map's own picture. A DM may since
@@ -93,18 +117,19 @@ export type RegionBridge = {
   notes: string[];
 };
 
-export function regionBridge(campaignId: string): RegionBridge {
+export function regionBridge(campaignId: string, realmId: string = HOME_REALM): RegionBridge {
   const doc = getWorldDoc(campaignId);
-  const region = getOverworld(campaignId);
-  const atlas = regionMapOf(doc);
-  const names = placeNames(campaignId);
+  const region = getOverworld(campaignId, realmId);
+  const atlas = regionMapOf(doc, realmId);
+  const names = placeNames(campaignId, realmId);
   const frame = frameOf(atlas);
   return {
+    realmId,
     map: atlas ? { id: atlas.id, name: atlas.name, image: atlas.image, frame } : null,
     backdropPath: region.backdropPath,
     backdropIsMap: Boolean(atlas?.image && atlas.image === region.backdropPath),
     grid: gridOf(region),
-    pins: boundPins(doc).flatMap((pin) => {
+    pins: boundPins(doc, realmId).flatMap((pin) => {
       const locationId = placeIdOf(pin);
       if (!names.has(locationId)) return [];
       const expected = pinToRegion(frame, pin, gridOf(region)).cell;
@@ -118,6 +143,8 @@ export function regionBridge(campaignId: string): RegionBridge {
 // ---- "Use this Atlas map as the Region backdrop" ----
 
 export type BackdropPlan = {
+  // The realm whose Region shows the picture: "" for the home realm.
+  realmId: string;
   map: { id: string; name: string; image: string };
   before: { backdropPath: string; mapId: string | null };
   after: { backdropPath: string; mapId: string };
@@ -132,17 +159,29 @@ export type BackdropPlan = {
   applied: boolean;
 };
 
-// The map made the one over the Region, in a document: every other map
-// gives up the role and its pins their bindings.
-function standOverRegion(doc: WorldDoc, mapId: string, frame: MapFrame | undefined): { doc: WorldDoc; released: Pin[] } {
+// The map made the one over a realm's Region, in a document: the map that
+// stood over that realm's Region gives up the role and its pins their
+// bindings. So does the map itself, when it stood over another realm's
+// until now: its pins were bound to places on that other map. The maps over
+// other realms keep theirs.
+function standOverRegion(doc: WorldDoc, mapId: string, frame: MapFrame | undefined, realmId: string): { doc: WorldDoc; released: Pin[] } {
   const released: Pin[] = [];
+  const loses = new Set<string>();
   const maps = doc.maps.map((atlas): AtlasMap => {
-    const rest = without(atlas, "role", "frame");
-    if (atlas.id === mapId) return { ...rest, role: "region", ...(frame ? { frame } : {}) };
-    return { ...rest, ...(atlas.frame ? { frame: atlas.frame } : {}) };
+    const over = atlas.role === "region";
+    const realm = regionRealmOf(atlas);
+    if (atlas.id === mapId) {
+      if (over && realm !== realmId) loses.add(atlas.id);
+      return { ...without(atlas, "role", "regionRealm", "frame"), role: "region", ...(realmId ? { regionRealm: realmId } : {}), ...(frame ? { frame } : {}) };
+    }
+    if (over && realm === realmId) {
+      loses.add(atlas.id);
+      return without(atlas, "role", "regionRealm");
+    }
+    return atlas;
   });
   const pins = doc.pins.map((pin) => {
-    if (!pin.regionLink || pin.mapId === mapId) return pin;
+    if (!pin.regionLink || !loses.has(pin.mapId)) return pin;
     released.push(pin);
     return without(pin, "regionLink");
   });
@@ -155,7 +194,7 @@ function measured(atlas: AtlasMap, aspect: number): MapFrame | undefined {
   return aspect ? readFrame({ ...frameOf(atlas), image: aspect }) : atlas.frame;
 }
 
-export async function backdropFromAtlas(campaignId: string, mapId: string, apply: boolean): Promise<BackdropPlan | Failure> {
+export async function backdropFromAtlas(campaignId: string, mapId: string, apply: boolean, realmId: string = HOME_REALM): Promise<BackdropPlan | Failure> {
   const image = getWorldDoc(campaignId).maps.find((entry) => entry.id === mapId)?.image ?? "";
   // The picture is measured before the document is read for writing, so
   // nothing saved while the file is read is lost.
@@ -166,12 +205,13 @@ export async function backdropFromAtlas(campaignId: string, mapId: string, apply
   if (!atlas.image || !isUploadedImagePath(atlas.image)) {
     return { error: "This map has no picture to show yet. Give it one first.", status: 400 };
   }
-  const region = getOverworld(campaignId);
-  const current = regionMapOf(doc);
+  const region = getOverworld(campaignId, realmId);
+  const current = regionMapOf(doc, realmId);
   const frame = measured(atlas, atlas.image === image ? aspect : 0);
-  const next = standOverRegion(doc, atlas.id, frame);
+  const next = standOverRegion(doc, atlas.id, frame, realmId);
   const placements = followPins(campaignId, doc, next.doc, false);
   const plan: BackdropPlan = {
+    realmId,
     map: { id: atlas.id, name: atlas.name, image: atlas.image },
     before: { backdropPath: region.backdropPath, mapId: current?.id ?? null },
     after: { backdropPath: atlas.image, mapId: atlas.id },
@@ -183,7 +223,7 @@ export async function backdropFromAtlas(campaignId: string, mapId: string, apply
   };
   if (!apply) return plan;
   saveWorldDoc(campaignId, next.doc);
-  setOverworldBackdrop(campaignId, atlas.image);
+  setOverworldBackdrop(campaignId, atlas.image, realmId);
   followPins(campaignId, doc, next.doc, true);
   return { ...plan, applied: true };
 }
@@ -195,23 +235,24 @@ export type UnlinkResult = {
   after: { backdropPath: string };
 };
 
-// The map stops standing over the Region. Every place stays where it is;
-// the Region keeps the picture unless `clearBackdrop` asks, and then only
-// while it is still this map's own.
-export function unlinkRegionMap(campaignId: string, clearBackdrop: boolean): UnlinkResult {
+// The map stops standing over a realm's Region. Every place stays where it
+// is; the Region keeps the picture unless `clearBackdrop` asks, and then
+// only while it is still this map's own. The maps over other realms' Regions
+// keep standing.
+export function unlinkRegionMap(campaignId: string, clearBackdrop: boolean, realmId: string = HOME_REALM): UnlinkResult {
   const doc = getWorldDoc(campaignId);
-  const atlas = regionMapOf(doc);
-  const region = getOverworld(campaignId);
+  const atlas = regionMapOf(doc, realmId);
+  const region = getOverworld(campaignId, realmId);
   const before = { backdropPath: region.backdropPath };
   if (!atlas) return { map: null, released: [], before, after: before };
-  const released = doc.pins.filter((pin) => pin.regionLink);
+  const released = doc.pins.filter((pin) => pin.regionLink && pin.mapId === atlas.id);
   saveWorldDoc(campaignId, {
     ...doc,
-    maps: doc.maps.map((entry) => without(entry, "role")),
-    pins: doc.pins.map((pin) => without(pin, "regionLink")),
+    maps: doc.maps.map((entry) => (entry.id === atlas.id ? without(entry, "role", "regionRealm") : entry)),
+    pins: doc.pins.map((pin) => (pin.mapId === atlas.id ? without(pin, "regionLink") : pin)),
   });
   const clears = clearBackdrop && region.backdropPath && region.backdropPath === atlas.image;
-  if (clears) setOverworldBackdrop(campaignId, "");
+  if (clears) setOverworldBackdrop(campaignId, "", realmId);
   return {
     map: { id: atlas.id, name: atlas.name },
     released: released.map((pin) => ({ pinId: pin.id, pin: pin.name })),
@@ -229,16 +270,18 @@ export type PlacePlan = {
   applied: boolean;
 };
 
-// Pins on the map over the Region that name a place: the ones asked for,
-// or every one. Without `apply` this only says what would move.
-export function placeInRegion(campaignId: string, pinIds: string[] | null, apply: boolean): PlacePlan | Failure {
+// Pins on the map over a realm's Region that name a place of that realm:
+// the ones asked for, or every one. Without `apply` this only says what
+// would move.
+export function placeInRegion(campaignId: string, pinIds: string[] | null, apply: boolean, realmId: string = HOME_REALM): PlacePlan | Failure {
   const doc = getWorldDoc(campaignId);
-  const atlas = regionMapOf(doc);
+  const atlas = regionMapOf(doc, realmId);
   if (!atlas) {
     return { error: "No Atlas map stands over the Region yet. Use one as the Region backdrop first.", status: 409 };
   }
-  const region = getOverworld(campaignId);
-  const names = placeNames(campaignId);
+  const region = getOverworld(campaignId, realmId);
+  const names = placeNames(campaignId, realmId);
+  const elsewhere = new Set(listLocations(campaignId).map((location) => location.id));
   const frame = frameOf(atlas);
   const wanted = pinIds ? new Set(pinIds) : null;
   const skipped: PlacePlan["skipped"] = [];
@@ -246,7 +289,7 @@ export function placeInRegion(campaignId: string, pinIds: string[] | null, apply
     const pin = doc.pins.find((entry) => entry.id === id);
     if (!pin) skipped.push({ pinId: id, reason: "There is no such pin." });
     else if (pin.mapId !== atlas.id) skipped.push({ pinId: id, reason: `It is not on ${atlas.name}, the map over the Region.` });
-    else if (!names.has(placeIdOf(pin))) skipped.push({ pinId: id, reason: "It does not name a place." });
+    else if (!names.has(placeIdOf(pin))) skipped.push({ pinId: id, reason: elsewhere.has(placeIdOf(pin)) ? "It names a place in another realm." : "It does not name a place." });
   }
   const chosen = doc.pins.filter((pin) => pin.mapId === atlas.id && names.has(placeIdOf(pin)) && (!wanted || wanted.has(pin.id)));
   const placements = chosen.map((pin): Placement => {
@@ -258,16 +301,19 @@ export function placeInRegion(campaignId: string, pinIds: string[] | null, apply
   const bound = new Set(chosen.map((pin) => pin.id));
   saveWorldDoc(campaignId, { ...doc, pins: doc.pins.map((pin) => (bound.has(pin.id) ? { ...pin, regionLink: pin.ref } : pin)) });
   for (const placement of placements) {
-    if (!sameCell(placement.before, placement.after)) setOverworldAnchor(campaignId, placement.locationId, placement.after);
+    if (!sameCell(placement.before, placement.after)) setOverworldAnchor(campaignId, placement.locationId, placement.after, realmId);
   }
   return { placements, skipped, applied: true };
 }
 
-// The pins stop moving their places; nothing moves.
-export function releaseFromRegion(campaignId: string, pinIds: string[] | null): Array<{ pinId: string; pin: string }> {
+// The pins stop moving their places; nothing moves. Pins named by id are
+// released wherever they are bound; with none named, every bound pin on the
+// map over this realm's Region.
+export function releaseFromRegion(campaignId: string, pinIds: string[] | null, realmId: string = HOME_REALM): Array<{ pinId: string; pin: string }> {
   const doc = getWorldDoc(campaignId);
   const wanted = pinIds ? new Set(pinIds) : null;
-  const released = doc.pins.filter((pin) => pin.regionLink && (!wanted || wanted.has(pin.id)));
+  const over = regionMapOf(doc, realmId)?.id;
+  const released = doc.pins.filter((pin) => pin.regionLink && (wanted ? wanted.has(pin.id) : pin.mapId === over));
   if (!released.length) return [];
   const ids = new Set(released.map((pin) => pin.id));
   saveWorldDoc(campaignId, {
@@ -305,12 +351,17 @@ export function aspectOfBytes(bytes: Buffer): number {
 //     "Place this location" would. A place that was here before keeps its
 //     Region spot until the DM places it.
 //   - A bound pin the file moved takes its place's marker with it.
+//
+// The places an import makes land in the realm the party stands in
+// (insertKnownLocation), so that realm's Region is the one dressed and
+// placed on, unless `realmId` names another.
 export function importBridge(
   campaignId: string,
   before: Pick<WorldDoc, "maps" | "pins">,
   doc: WorldDoc,
-  input: { rootId: string; fresh: Set<string>; aspects: Map<string, number> },
+  input: { rootId: string; fresh: Set<string>; aspects: Map<string, number>; realmId?: string },
 ): { notes: string[]; finish: () => Placement[] } {
+  const realmId = input.realmId ?? partyRealm(campaignId);
   const notes: string[] = [];
   const known = new Set(before.maps.map((atlas) => atlas.id));
   doc.maps = doc.maps.map((atlas) => {
@@ -318,19 +369,20 @@ export function importBridge(
     const frame = !known.has(atlas.id) && !atlas.frame && aspect ? readFrame({ surface: aspect, image: aspect, fit: "cover" }) : atlas.frame;
     return frame ? { ...atlas, frame } : atlas;
   });
-  const region = getOverworld(campaignId);
+  const region = getOverworld(campaignId, realmId);
   let backdrop = "";
-  let target = regionMapOf(doc);
+  let target = regionMapOf(doc, realmId);
   const root = doc.maps.find((atlas) => atlas.id === input.rootId) ?? null;
-  if (!target && root && !region.backdropPath) {
-    const stood = standOverRegion(doc, root.id, root.frame);
+  // A top map already over another realm's Region stays there.
+  if (!target && root && !region.backdropPath && root.role !== "region") {
+    const stood = standOverRegion(doc, root.id, root.frame, realmId);
     doc.maps = stood.doc.maps;
     doc.pins = stood.doc.pins;
-    target = regionMapOf(doc);
+    target = regionMapOf(doc, realmId);
     backdrop = isUploadedImagePath(root.image) ? root.image : "";
     notes.push(`${root.name} now stands over the Region map${backdrop ? " as its picture" : ""}, and the places pinned on it are placed there.`);
   }
-  const names = placeNames(campaignId);
+  const names = placeNames(campaignId, realmId);
   if (target) {
     const over = target;
     let waiting = 0;
@@ -351,7 +403,7 @@ export function importBridge(
   return {
     notes,
     finish: () => {
-      if (backdrop) setOverworldBackdrop(campaignId, backdrop);
+      if (backdrop) setOverworldBackdrop(campaignId, backdrop, realmId);
       return followPins(campaignId, before, doc);
     },
   };
@@ -361,46 +413,55 @@ export function importBridge(
 
 // After the document changed from `before` to `after`: every bound pin
 // whose cell is now a different one (the pin was moved, or the map's frame
-// was) moves its place's marker there. A bound pin whose cell did not
-// change leaves its marker alone, even where the two had drifted apart
-// (regionBridge reports that). Says what moved and from where, so the
-// change can be reviewed or undone; `apply` false only says.
+// was) moves its place's marker there, on the Region of the realm its map
+// stands over. A bound pin whose cell did not change leaves its marker
+// alone, even where the two had drifted apart (regionBridge reports that).
+// A pin whose place has since moved to another realm moves nothing. Says
+// what moved and from where, so the change can be reviewed or undone;
+// `apply` false only says.
 export function followPins(campaignId: string, before: Pick<WorldDoc, "maps" | "pins">, after: Pick<WorldDoc, "maps" | "pins">, apply = true): Placement[] {
-  const pins = boundPins(after);
-  if (!pins.length) return [];
-  const region = getOverworld(campaignId);
-  const grid = gridOf(region);
-  const was = new Map(boundPins(before).map((pin) => [pin.id, pin]));
-  const oldFrame = frameOf(regionMapOf(before));
-  const newFrame = frameOf(regionMapOf(after));
-  const names = placeNames(campaignId);
   const moved: Placement[] = [];
-  for (const pin of pins) {
-    const locationId = placeIdOf(pin);
-    if (!names.has(locationId)) continue;
-    const next = pinToRegion(newFrame, pin, grid);
-    const prior = was.get(pin.id);
-    if (prior && sameCell(pinToRegion(oldFrame, prior, grid).cell, next.cell)) continue;
-    const anchor = region.anchors[locationId] ?? null;
-    if (sameCell(anchor, next.cell)) continue;
-    moved.push({ pinId: pin.id, pin: pin.name, locationId, name: names.get(locationId)!, before: anchor, after: next.cell, onPicture: next.onPicture });
-    if (apply) setOverworldAnchor(campaignId, locationId, next.cell);
+  for (const atlas of regionMaps(after)) {
+    const realmId = regionRealmOf(atlas);
+    const pins = boundPins(after, realmId);
+    if (!pins.length) continue;
+    const region = getOverworld(campaignId, realmId);
+    const grid = gridOf(region);
+    const was = new Map(boundPins(before, realmId).map((pin) => [pin.id, pin]));
+    const oldFrame = frameOf(regionMapOf(before, realmId));
+    const newFrame = frameOf(atlas);
+    const names = placeNames(campaignId, realmId);
+    for (const pin of pins) {
+      const locationId = placeIdOf(pin);
+      if (!names.has(locationId)) continue;
+      const next = pinToRegion(newFrame, pin, grid);
+      const prior = was.get(pin.id);
+      if (prior && sameCell(pinToRegion(oldFrame, prior, grid).cell, next.cell)) continue;
+      const anchor = region.anchors[locationId] ?? null;
+      if (sameCell(anchor, next.cell)) continue;
+      moved.push({ pinId: pin.id, pin: pin.name, locationId, name: names.get(locationId)!, before: anchor, after: next.cell, onPicture: next.onPicture });
+      if (apply) setOverworldAnchor(campaignId, locationId, next.cell, realmId);
+    }
   }
   return moved;
 }
 
 // After a place's Region marker was moved: its bound pin goes to the
-// middle of the marker's cell, unless it already stands in that cell.
+// middle of the marker's cell, unless it already stands in that cell. The
+// place's own realm decides which Region and which map over it.
 export function followAnchor(campaignId: string, locationId: string): PinMove[] {
+  const place = listLocations(campaignId).find((location) => location.id === locationId);
+  if (!place) return [];
+  const realmId = place.realmId ?? HOME_REALM;
   const doc = getWorldDoc(campaignId);
-  const pins = boundPins(doc).filter((pin) => placeIdOf(pin) === locationId);
+  const pins = boundPins(doc, realmId).filter((pin) => placeIdOf(pin) === locationId);
   if (!pins.length) return [];
-  const region = getOverworld(campaignId);
+  const region = getOverworld(campaignId, realmId);
   const anchor = region.anchors[locationId];
   if (!anchor) return [];
   const grid = gridOf(region);
-  const frame = frameOf(regionMapOf(doc));
-  const name = placeNames(campaignId).get(locationId) ?? "";
+  const frame = frameOf(regionMapOf(doc, realmId));
+  const name = place.name;
   const moves: PinMove[] = [];
   const at = new Map<string, XY>();
   for (const pin of pins) {

@@ -40,7 +40,7 @@ import { describeConditionDuration, describeExhaustion, effectiveMaxHp } from "@
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { acWithEffects } from "@/lib/dm/ac-effects";
 import { describeConditionEffects } from "@/lib/srd/condition-effects";
-import { presetFor, packFor } from "@/lib/worlds/preset";
+import { presetFor, packFor, type SettingRef } from "@/lib/worlds/preset";
 import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
@@ -143,8 +143,11 @@ export function buildDmSystem(
   // A compact call's rules: only the lines its tools and party need
   // (src/lib/dm/prompt-rules.ts). Absent: every rule, as always.
   ruleContext: RuleContext | null = null,
+  // The realm's own setting while the party is in one that has it (issue
+  // 1352); the campaign's otherwise.
+  setting: SettingRef = campaign.gameSettings,
 ): string {
-  const preset = presetFor(campaign.gameSettings);
+  const preset = presetFor(setting);
   // The engine-boundary contract leads: one labelled statement of which facts
   // the runtime owns, which the numbered rules below it then apply tool by
   // tool (src/lib/dm/engine-boundary.ts).
@@ -310,7 +313,14 @@ export type DmGameState = {
     connections: string[];
     // The bigger place it is part of, "" for a place of its own (issue 548).
     partOf?: string;
+    // On a table of several realms only (issue 1352): the realm the party
+    // is in and the ways out of it (src/lib/realms/realm-scope-logic.ts).
+    realmLine?: string;
   } | null;
+  // The setting the party plays in now, when a realm of several gives it one
+  // of its own (src/lib/realms/realm-here.ts settingHere); else the
+  // campaign's.
+  setting?: SettingRef;
   visitedLocationNames?: string[];
   // Recent lasting milestones per campaign character id.
   recentEventsByCharacter?: Map<string, string[]>;
@@ -366,6 +376,9 @@ export type DmGameState = {
     state?: string;
     // Kept near the roster's head wherever the record puts them (a prisoner).
     inView?: boolean;
+    // Their place lies in another realm than the party's (issue 1352): ranked
+    // after everyone of this realm.
+    away?: boolean;
   }>;
   // Server-tracked standing between each character and each NPC/companion,
   // one bounded line each (src/lib/dm/relationship-logic.ts).
@@ -1119,7 +1132,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   sections.push(state.skyLine);
   // The selected world's own nouns, and the alias table that lets the DM
   // narrate "Curaga" while still calling use_spell_slot with "Cure Wounds".
-  const worldPrimer = renderWorldPrimer(packFor(campaign.gameSettings));
+  const worldPrimer = renderWorldPrimer(packFor(state.setting ?? campaign.gameSettings));
   if (worldPrimer) {
     sections.push(worldPrimer);
   }
@@ -1229,6 +1242,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.currentLocation) {
     const location = state.currentLocation;
     const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}`];
+    if (location.realmLine) {
+      lines.push(location.realmLine);
+    }
     if (location.layoutDescription) {
       lines.push(`Layout: ${location.layoutDescription}`);
     }
@@ -2075,7 +2091,7 @@ export const updateLocationTool = {
 // sent and what got cut.
 // What a turn's rules are made of: the DM's rules with this table's settings
 // rules, and the fight's own while one runs.
-type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter">;
+type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting">;
 
 function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: string } {
   // The settings-only rules: what the table's owner set, which a player
@@ -2100,7 +2116,7 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
       tableConscienceRules(state.campaign, state.sheets),
     );
   }
-  const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null);
+  const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null, state.setting);
   const fightRules = state.encounter
     ? `${encounterRulesText(tracksAmmunition(state.campaign), state.ruleContext ?? null)}\n${fightNarrationRule(state.campaign.gameSettings?.narrationLength)}`
     : "";

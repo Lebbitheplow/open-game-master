@@ -93,6 +93,11 @@ export default function LicensesPage() {
           the English book, contributed by a player and mostly machine-made (Wizards of the Coast publishes
           no Chinese SRD 5.1), under the same license.
         </p>
+        <p lang="tr">
+          Türkçe kural metinleri, Wizards of the Coast LLC tarafından hazırlanan Sistem Başvuru Belgesi
+          5.1’in Türkçe çevirisini içerir. Çeviri, kaynak metinle aynı Creative Commons Atıf 4.0 Uluslararası
+          Lisansı kapsamında sunulur.
+        </p>
         <p>
           Expanded character options, spells, items, and monsters are imported from the{" "}
           <span className="text-stone-100">Open5e</span> dataset (open5e.com), which

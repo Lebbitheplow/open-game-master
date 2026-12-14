@@ -84,6 +84,7 @@ import { spellLevelOf } from "@/lib/srd/spell-lists";
 import AsiFeatEditor from "@/app/characters/builder/AsiFeatEditor";
 import { useFeatDescs } from "@/app/characters/builder/useFeatDescs";
 import { authoredFeatDesc, featAbilityIncrease } from "@/lib/srd/feat-effects";
+import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { featGrantSpec, featOwed, type FeatChoices, type FeatPicks } from "@/lib/srd/feat-grants";
 import { grantsForHeldTraining, subclassGrants } from "@/lib/srd/subclass-training";
 import { expertiseOptionsAfter, sheetSpellbook } from "@/lib/srd/owed-picks-logic";
@@ -183,7 +184,8 @@ export function LevelUpDialog({
   // by feat name; the server applies them (src/lib/srd/feat-grants.ts).
   const [featChoices, setFeatChoices] = useState<FeatChoices>({});
   const featsPicked = asiChoices.flatMap((choice) => (choice?.mode === "feat" ? [choice.feat] : []));
-  const featDescs = useFeatDescs(featsPicked);
+  // The feats already held too, for the spells they teach (grantedFree).
+  const featDescs = useFeatDescs([...(sheet.feats ?? []), ...featsPicked]);
   const featDescOf = (name: string) => featDescs[textKey(name)] ?? authoredFeatDesc(name) ?? "";
   const featSpecOf = (name: string) => featGrantSpec(featDescOf(name));
   // A half-feat with a choice of score raises the first it offers when the
@@ -671,8 +673,12 @@ export function LevelUpDialog({
   // Read with the scores after this level's improvement (U:UB6).
   const allowance = showSpells ? caster.spellCap : null;
   // The subclass's always-prepared spells never count against the allowance,
-  // nor does a chain warlock's find familiar.
+  // nor does a chain warlock's find familiar, nor what the feats already
+  // held teach (Fey Touched's misty step and its pick, Magic Initiate's
+  // cantrips), as the route counts them (level-up-spells.ts freeSpells).
   const learnedKey = spellGrants.learned.join("|");
+  // Joined, so the set below is rebuilt only when the names change.
+  const featSpellKey = heldFeatSpellNames(sheet, featDescOf).join("|");
   const grantedFree = useMemo(
     () =>
       new Set(
@@ -680,9 +686,10 @@ export function LevelUpDialog({
           // With a workshop choice made here: its option's spells (issue #833).
           ...subclassSpellsFor(classChoice, effectiveSubclass, classLevelAfter, undefined, [...sheet.features, ...optionPicks.map((name) => ({ name, source: "choice" as const }))]),
           ...(learnedKey ? learnedKey.split("|") : []),
+          ...(featSpellKey ? featSpellKey.split("|") : []),
         ].map((name) => textKey(name)),
       ),
-    [classChoice, effectiveSubclass, classLevelAfter, sheet.features, learnedKey, optionPicks],
+    [classChoice, effectiveSubclass, classLevelAfter, sheet.features, learnedKey, featSpellKey, optionPicks],
   );
   // A warlock's Mystic Arcanum: one spell of each level from 6th, learned
   // beside the spells known and never counted in them (mystic-arcanum.ts

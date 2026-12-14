@@ -21,6 +21,7 @@ import { questLogLines, rebaseSubArcs, sameThread } from "@/lib/dm/quest-logic";
 import { normalizeCover, type DmCover } from "@/lib/dm/delegation";
 import { MINUTES_PER_DAY, daysPerYear, defaultClock, normalizeCalendarDefinition, normalizeClock, type CampaignClock } from "@/lib/dm/calendar";
 import { packFor } from "@/lib/worlds/preset";
+import { seedPackRealms } from "@/lib/db/pack-realms";
 import { closeStreamsForCampaign } from "@/lib/live-streams";
 import { dropDmQueue } from "@/lib/dm/queue";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
@@ -370,6 +371,13 @@ export function createCampaign(
         id,
       );
     }
+  }
+
+  // A world of several lands hands the table its realms and files its
+  // places in them (issue 1352, src/lib/db/pack-realms.ts).
+  const pack = gameSettings.worldPack ? packFor(gameSettings) : null;
+  if (pack) {
+    seedPackRealms(id, pack);
   }
 
   const campaign = getCampaignForUser(id, ownerUserId);

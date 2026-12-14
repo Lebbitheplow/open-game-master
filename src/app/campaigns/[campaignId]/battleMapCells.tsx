@@ -1,5 +1,6 @@
 import type { MapTheme } from "@/lib/battlemap/generate";
 import type { PlayerMapView } from "@/lib/battlemap/view";
+import { BrinkHit, CanyonDefs, canyonArtTile, canyonLooks, canyonTile } from "@/app/campaigns/[campaignId]/battleMapCanyon";
 
 // The terrain layer of the battle map: palettes, textures, wall decoration
 // and the three stacked passes that make a row-major string of tile
@@ -232,7 +233,26 @@ function ClimbMarks({ px, py }: { px: number; py: number }) {
   );
 }
 
-export function buildCells(view: PlayerMapView, palette: Palette, painted = false) {
+// Floor: tri-tone base, faint grout seam, occasional crack or speck.
+function FloorTile({ x, y, px, py, palette }: { x: number; y: number; px: number; py: number; palette: Palette }) {
+  const n = tileNoise(x, y);
+  const flBase = n > 0.66 ? shade(palette.floor, 6) : n > 0.33 ? palette.floor : palette.floorAlt;
+  return (
+    <>
+      <rect x={px} y={py} width={TILE} height={TILE} fill={flBase} />
+      <rect x={px} y={py} width={TILE} height={TILE} fill="none" stroke="#00000022" strokeWidth={1} />
+      {n > 0.86 ? (
+        <path d={`M ${px + 8} ${py + 7} l 6 5 l -3 6`} stroke="#00000030" strokeWidth={1} fill="none" />
+      ) : n < 0.08 ? (
+        <circle cx={px + n * 96 + 6} cy={py + 18} r={1.2} fill="#ffffff10" />
+      ) : null}
+    </>
+  );
+}
+
+// `revealed`: the squares found since this board last drew, which shimmer in
+// (BattleMapGrid.tsx tracks them from one terrain string to the next).
+export function buildCells(view: PlayerMapView, palette: Palette, painted = false, revealed: ReadonlySet<number> = new Set()) {
   const { width, height } = view;
   // Either kind of picture turns the terrain layer into markings. A painted
   // board is drawn from this very terrain, so it needs no markings at all.
@@ -243,6 +263,10 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
   const terrain = view.terrain;
   const charAt = (x: number, y: number) =>
     x < 0 || y < 0 || x >= width || y >= height ? " " : terrain[y * width + x];
+  const canyon = canyonLooks({ terrain, width, height, gm: view.fullVision, painted, revealed, floor: palette.floor, wall: palette.wall });
+  // A flyer crosses the drop and may hover over it, so its steps there are
+  // ordinary ones; only a walker's step onto the drop is off the edge.
+  const flying = view.myTokenId ? view.tokenElevation[view.myTokenId] === "flying" : false;
 
   // Three stacked passes: terrain (with textures, cast shadows, decorations),
   // then the fractal grain, then fog dimming and the reachable overlay on top.
@@ -260,8 +284,17 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
     const isVisible = visible.has(idx);
     const isReachable = reachable.has(idx);
 
+    const look = canyon.lookAt(idx, ch);
+
     if (!isExplored) {
       base.push(<rect key={idx} x={px} y={py} width={TILE} height={TILE} fill="#050505" />);
+    } else if (look && art) {
+      // The drop, the mirrors and the found glass over a picture
+      // (battleMapCanyon.tsx).
+      const tile = canyonArtTile(idx, px, py, ch, look);
+      if (tile) {
+        base.push(tile);
+      }
     } else if (art) {
       // The painter has no climbable material, so a painted board still
       // marks the climb tiles.
@@ -269,6 +302,17 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
       if (tile) {
         base.push(tile);
       }
+    } else if (look) {
+      base.push(
+        canyonTile({
+          idx,
+          x,
+          y,
+          ch,
+          look,
+          floor: <FloorTile x={x} y={y} px={px} py={py} palette={palette} />,
+        }),
+      );
     } else if (ch === "#") {
       // Beveled wall block: dark base, lit inset, highlight on faces that
       // border explored floor so the wall reads as raised.
@@ -379,29 +423,22 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
         </g>,
       );
     } else {
-      // Floor: tri-tone base, faint grout seam, occasional crack or speck.
-      const n = tileNoise(x, y);
-      const flBase = n > 0.66 ? shade(palette.floor, 6) : n > 0.33 ? palette.floor : palette.floorAlt;
       base.push(
         <g key={idx} pointerEvents="none">
-          <rect x={px} y={py} width={TILE} height={TILE} fill={flBase} />
-          <rect x={px} y={py} width={TILE} height={TILE} fill="none" stroke="#00000022" strokeWidth={1} />
-          {n > 0.86 ? (
-            <path d={`M ${px + 8} ${py + 7} l 6 5 l -3 6`} stroke="#00000030" strokeWidth={1} fill="none" />
-          ) : n < 0.08 ? (
-            <circle cx={px + n * 96 + 6} cy={py + 18} r={1.2} fill="#ffffff10" />
-          ) : null}
+          <FloorTile x={x} y={y} px={px} py={py} palette={palette} />
         </g>,
       );
     }
 
     // Directional shadow cast onto explored floor from a wall to the N / W.
     // Skipped over a backdrop: the picture already has its own light, and a
-    // second set of shadows on top of it reads as smudging.
-    if (isExplored && !art && ch !== "#") {
-      if (charAt(x, y - 1) === "#")
+    // second set of shadows on top of it reads as smudging. A mirror wall is
+    // a wall and casts one too.
+    const castsShadow = (c: string) => c === "#" || c === "%";
+    if (isExplored && !art && !castsShadow(ch)) {
+      if (castsShadow(charAt(x, y - 1)))
         base.push(<rect key={`sn-${idx}`} x={px} y={py} width={TILE} height={TILE * 0.55} fill="url(#castN)" pointerEvents="none" />);
-      if (charAt(x - 1, y) === "#")
+      if (castsShadow(charAt(x - 1, y)))
         base.push(<rect key={`sw-${idx}`} x={px} y={py} width={TILE * 0.5} height={TILE} fill="url(#castW)" pointerEvents="none" />);
     }
 
@@ -411,7 +448,11 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
       );
     }
 
-    if (isReachable) {
+    if (isReachable && ch === "_" && !flying) {
+      // A step off the edge: a quiet target here, marked only under the
+      // pointer (BattleMapGrid's overlay) and asked apart (battleMapCanyon.tsx).
+      reach.push(<BrinkHit key={`r-${idx}`} x={x} y={y} />);
+    } else if (isReachable) {
       reach.push(
         <rect
           key={`r-${idx}`}
@@ -434,6 +475,7 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
 
   return (
     <>
+      {canyon.has ? <CanyonDefs pool={canyon.pool} /> : null}
       {base}
       {art ? null : (
         <rect

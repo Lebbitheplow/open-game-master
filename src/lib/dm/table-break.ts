@@ -6,6 +6,7 @@ import { sessionRefusal } from "@/lib/dm/session-hold-logic";
 import { latestEventOfType, publishPersisted } from "@/lib/events";
 import { translate } from "@/lib/messages-logic";
 import { requestT } from "@/lib/request-locale";
+import { holdTimerForBreak, releaseTimerAfterBreak } from "@/lib/dm/table-timer";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
@@ -90,6 +91,8 @@ export function pauseTable(campaignId: string, by: { id: string; username: strin
   const tableBreak: TableBreak = { at: Date.now(), userId: by.id, name: by.username };
   pauseDmQueue(campaignId, BREAK_REASON);
   publishPersisted(campaignId, "table_paused", tableBreak);
+  // Nobody's turn runs out while the table is away.
+  holdTimerForBreak(campaignId, tableBreak.at);
   return { tableBreak, already: false };
 }
 
@@ -107,6 +110,7 @@ export function resumeTable(campaignId: string, by: { id: string; username: stri
     name: by.username,
     pausedBy: current.userId,
   });
+  releaseTimerAfterBreak(campaignId);
   return true;
 }
 

@@ -31,6 +31,9 @@ export type CampaignLocation = {
   // the place is made (src/lib/dm/place-filing.ts), by the DM, or once by the
   // upgrade; read through src/lib/overworld/places.ts.
   parentName: string | null;
+  // The realm the place lies in (issue 1352, src/lib/realms/realm-logic.ts):
+  // "" for the campaign's home realm. A part lies in its place's realm.
+  realmId: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -47,6 +50,7 @@ type LocationRow = {
   prepared_map_id: string | null;
   ambience_json: string | null;
   parent_name: string | null;
+  realm_id?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -82,6 +86,7 @@ function mapLocation(row: LocationRow): CampaignLocation {
     preparedMapId: row.prepared_map_id ?? null,
     ambience: parseJson<{ bed: string; music: string } | null>(row.ambience_json ?? "", null),
     parentName: typeof row.parent_name === "string" ? row.parent_name : null,
+    realmId: row.realm_id ?? "",
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -144,10 +149,14 @@ export function upsertCurrentLocation(input: {
   // named here, the ones the move leaves nobody of the party at: none of
   // them when a scout goes ahead or the scene cuts to the others.
   followers?: boolean | string[];
+  // The realm a place made here lies in. Absent: the realm the party stood
+  // in, so a walk never leaves the realm it started in.
+  realmId?: string;
 }): CampaignLocation {
   const db = getDatabase();
   const now = nowIso();
   const existing = getLocationByName(input.campaignId, input.name);
+  const realmId = input.realmId ?? getCurrentLocation(input.campaignId)?.realmId ?? "";
 
   const apply = db.transaction(() => {
     db.prepare(`UPDATE locations SET is_current = 0 WHERE campaign_id = ?`).run(input.campaignId);
@@ -174,9 +183,9 @@ export function upsertCurrentLocation(input: {
       `
         INSERT INTO locations (
           id, campaign_id, name, layout_description, connections_json,
-          visited, is_current, created_at, updated_at
+          visited, is_current, realm_id, created_at, updated_at
         )
-        VALUES (?, ?, ?, ?, ?, 1, 1, ?, ?)
+        VALUES (?, ?, ?, ?, ?, 1, 1, ?, ?, ?)
       `,
     ).run(
       id,
@@ -184,6 +193,7 @@ export function upsertCurrentLocation(input: {
       input.name.trim().slice(0, 80),
       (input.layoutDescription ?? "").trim().slice(0, 2_000),
       JSON.stringify(input.connections ?? []),
+      realmId,
       now,
       now,
     );
@@ -232,6 +242,8 @@ export function insertKnownLocation(input: {
   name: string;
   layoutDescription?: string;
   connections?: string[];
+  // The realm it lies in; absent, the realm the party stands in.
+  realmId?: string;
 }): CampaignLocation | null {
   const name = input.name.trim().slice(0, 80);
   if (!name) {
@@ -247,9 +259,9 @@ export function insertKnownLocation(input: {
     .prepare(
       `INSERT INTO locations (
          id, campaign_id, name, layout_description, connections_json,
-         visited, is_current, created_at, updated_at
+         visited, is_current, realm_id, created_at, updated_at
        )
-       VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?)`,
     )
     .run(
       id,
@@ -257,6 +269,7 @@ export function insertKnownLocation(input: {
       name,
       (input.layoutDescription ?? "").trim().slice(0, 2_000),
       JSON.stringify(input.connections ?? []),
+      input.realmId ?? getCurrentLocation(input.campaignId)?.realmId ?? "",
       now,
       now,
     );
@@ -341,6 +354,11 @@ export function setLocationParent(
     if (placeTree(places).descendantsOf(location.id).includes(parent.id)) {
       return { error: `${parent.name} is already part of ${location.name}.` };
     }
+    // A room cannot sit in a town across the sea (issue 1352): a part lies in
+    // its place's realm, so the two must already share one.
+    if ((parent.realmId ?? "") !== (location.realmId ?? "")) {
+      return { error: `${parent.name} lies in another realm than ${location.name}.` };
+    }
     stored = parent.name;
   }
   getDatabase()
@@ -369,7 +387,7 @@ export function fileUnderPlace(
     return { error: "A place cannot be part of itself." };
   }
   const known = getLocationByName(campaignId, name);
-  const parent = known ?? insertKnownLocation({ campaignId, name });
+  const parent = known ?? insertKnownLocation({ campaignId, name, realmId: location.realmId });
   if (!parent) {
     return { error: "No bigger place was named." };
   }

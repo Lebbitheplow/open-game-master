@@ -26,6 +26,9 @@ import {
 import { worldPackSchema, type WorldPack } from "@/lib/worlds/types";
 import { packIdFrom } from "@/lib/workshop/to-pack";
 import { textKey } from "@/lib/language/text-logic";
+import { CLIMATES } from "@/lib/srd/weather";
+import { REALM_KINDS } from "@/lib/realms/realm-logic";
+import { PACK_REALMS_MAX } from "@/lib/worlds/pack-realms";
 
 // The caps mirror worldPackSchema; the mins are gone.
 const idReskinDraft = z.object({
@@ -43,6 +46,17 @@ const nameReskinDraft = z.object({
 const pairDraft = z.object({
   name: z.string().max(60).default(""),
   blurb: z.string().max(200).default(""),
+  // The realm a place or faction belongs to, by name; "" for none.
+  realm: z.string().max(60).default(""),
+});
+
+const climateDraft = z.enum(["", ...CLIMATES]).catch("").default("");
+
+const realmDraft = z.object({
+  name: z.string().max(60).default(""),
+  kind: z.enum(REALM_KINDS).catch("realm").default("realm"),
+  blurb: z.string().max(200).default(""),
+  climate: climateDraft,
 });
 
 // Ceilings a pack does not state but a draft needs, so a runaway paste
@@ -108,6 +122,8 @@ export const worldPackDraftSchema = z.object({
       places: z.array(z.string().max(40)).max(DRAFT_SEEDS_MAX).default([]),
     })
     .default({ people: [], places: [] }),
+  climate: climateDraft,
+  realms: z.array(realmDraft).max(PACK_REALMS_MAX).default([]),
   factions: z.array(pairDraft).max(DRAFT_LIST_MAX).default([]),
   locations: z.array(pairDraft).max(DRAFT_LIST_MAX).default([]),
   hooks: z.array(z.string().max(240)).max(DRAFT_LIST_MAX).default([]),
@@ -177,8 +193,18 @@ export function finishDraft(draft: WorldPackDraft): Record<string, unknown> {
     .filter((entry) => isFilled(entry, ["id", "name"]));
   const backgrounds = draft.backgrounds.map(trimAll).filter((entry) => isFilled(entry, ["id", "name"]));
   const monsters = draft.monsters.map(trimAll).filter((entry) => isFilled(entry, ["slug", "name"]));
-  const locations = draft.locations.map(trimAll).filter((entry) => isFilled(entry, ["name"]));
-  const factions = draft.factions.map(trimAll).filter((entry) => isFilled(entry, ["name"]));
+  // A place or faction filed in no realm carries no realm key, as a pack
+  // written before realms has none.
+  const filed = <T extends { realm: string }>(entry: T) => {
+    const { realm, ...rest } = entry;
+    return realm ? { ...rest, realm } : rest;
+  };
+  const locations = draft.locations.map(trimAll).filter((entry) => isFilled(entry, ["name"])).map(filed);
+  const factions = draft.factions.map(trimAll).filter((entry) => isFilled(entry, ["name"])).map(filed);
+  const realms = draft.realms
+    .map(trimAll)
+    .filter((entry) => isFilled(entry, ["name"]))
+    .map(({ climate, ...rest }) => (climate ? { ...rest, climate } : rest));
   const named = { races, classes, backgrounds, monsters, locations, factions };
   const slotKeys = new Set(packArtSlots(named).map((slot) => slot.key));
   const art = Object.fromEntries(Object.entries(draft.art).filter(([key]) => slotKeys.has(key)));
@@ -205,6 +231,10 @@ export function finishDraft(draft: WorldPackDraft): Record<string, unknown> {
     companionRaces: draft.companionRaces.map((id) => id.trim()).filter(Boolean),
     theme: draft.theme.trim(),
     premise: draft.premise.trim(),
+    // Only a pack that names them carries them, so a pack of one land reads
+    // exactly as it did before realms.
+    ...(draft.climate ? { climate: draft.climate } : {}),
+    ...(realms.length ? { realms } : {}),
     ...named,
     spells: draft.spells.map(trimAll).filter((entry) => isFilled(entry, ["from", "name"])),
     items: draft.items.map(trimAll).filter((entry) => isFilled(entry, ["from", "name"])),
@@ -249,6 +279,7 @@ export function draftCount(draft: WorldPackDraft): number {
     draft.items.length +
     draft.features.length +
     draft.monsters.length +
+    draft.realms.length +
     draft.factions.length +
     draft.locations.length +
     draft.hooks.length +
@@ -269,8 +300,9 @@ export type PulledFlavour = {
   baseGenre?: string;
   theme?: string;
   premise?: string;
-  factions?: Array<{ name: string; blurb: string }>;
-  locations?: Array<{ name: string; blurb: string }>;
+  realms?: Array<{ name: string; kind: WorldPackDraft["realms"][number]["kind"]; blurb: string; climate?: string }>;
+  factions?: Array<{ name: string; blurb: string; realm?: string }>;
+  locations?: Array<{ name: string; blurb: string; realm?: string }>;
   hooks?: string[];
   glossary?: Array<{ term: string; meaning: string }>;
   nameSeeds?: { people?: string[]; places?: string[] };
@@ -307,8 +339,15 @@ export function mergePulled(
   draft: WorldPackDraft,
   pulled: PulledFlavour,
 ): { draft: WorldPackDraft; added: number } {
-  const factions = appendUnique(draft.factions, pulled.factions ?? [], (entry) => textKey(entry.name), DRAFT_LIST_MAX);
-  const locations = appendUnique(draft.locations, pulled.locations ?? [], (entry) => textKey(entry.name), DRAFT_LIST_MAX);
+  const filed = (entry: { name: string; blurb: string; realm?: string }) => ({ name: entry.name, blurb: entry.blurb, realm: entry.realm ?? "" });
+  const realms = appendUnique(
+    draft.realms,
+    (pulled.realms ?? []).map((entry) => ({ ...entry, climate: (CLIMATES as readonly string[]).includes(entry.climate ?? "") ? (entry.climate as WorldPackDraft["climate"]) : "" })),
+    (entry) => textKey(entry.name),
+    PACK_REALMS_MAX,
+  );
+  const factions = appendUnique(draft.factions, (pulled.factions ?? []).map(filed), (entry) => textKey(entry.name), DRAFT_LIST_MAX);
+  const locations = appendUnique(draft.locations, (pulled.locations ?? []).map(filed), (entry) => textKey(entry.name), DRAFT_LIST_MAX);
   const hooks = appendUnique(draft.hooks, pulled.hooks ?? [], textKey, DRAFT_LIST_MAX);
   const glossary = appendUnique(draft.glossary, pulled.glossary ?? [], (entry) => textKey(entry.term), DRAFT_LIST_MAX);
   const people = appendUnique(draft.nameSeeds.people, pulled.nameSeeds?.people ?? [], textKey, DRAFT_SEEDS_MAX);
@@ -317,6 +356,7 @@ export function mergePulled(
     ...draft,
     theme: draft.theme.trim() ? draft.theme : (pulled.theme ?? "").slice(0, 120),
     premise: draft.premise.trim() ? draft.premise : (pulled.premise ?? "").slice(0, 500),
+    realms: realms.list,
     factions: factions.list,
     locations: locations.list,
     hooks: hooks.list,
@@ -325,6 +365,6 @@ export function mergePulled(
   };
   return {
     draft: next,
-    added: factions.added + locations.added + hooks.added + glossary.added + people.added + places.added,
+    added: realms.added + factions.added + locations.added + hooks.added + glossary.added + people.added + places.added,
   };
 }

@@ -1,4 +1,5 @@
 import { getDatabase } from "@/lib/db/core";
+import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
 import { getWorkshopForUser, listWorkshopsForUser } from "@/lib/db/workshops";
 import { getCommonWorkshop } from "@/lib/db/workshop-common";
 import { refFor } from "@/lib/db/workshop-bundle-export";
@@ -12,8 +13,6 @@ import {
   normalizeZones,
 } from "@/lib/battlemap/scene";
 import { normalizeMapSkin } from "@/lib/battlemap/skins";
-import { normalizeOverworldParams } from "@/lib/overworld/logic";
-import { normalizeLabels as normalizeOverworldLabels, normalizePaths, normalizeSize } from "@/lib/overworld/features";
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { createCharacter } from "@/lib/db/characters";
 import { savePackDraft } from "@/lib/db/world-pack-drafts";
@@ -22,7 +21,7 @@ import { insertShop } from "@/lib/db/shops";
 import { getClock } from "@/lib/db/clock";
 
 // The parts of writing a bundle back in that need more than one line each:
-// a prepared map's scene layer, the region map, and finding the shared
+// a prepared map's scene layer, a shop, and finding the shared
 // workshop a chapter bundle was written against (#159). Split from
 // src/lib/db/workshop-bundle.ts to keep it under the project's 500-line cap.
 // Everything here runs inside that module's transaction (one singleton
@@ -47,9 +46,9 @@ export function insertBundleMap(
       `INSERT INTO prepared_maps
          (id, campaign_id, name, notes, tags_json, width, height, terrain, ambient,
           theme, lights_json, seed, backdrop_path, backdrop_transform_json, skin_json,
-          outdoors, labels_json, props_json, doors_json, zones_json, drawings_json,
+          outdoors, drop_feet, labels_json, props_json, doors_json, zones_json, drawings_json,
           overlay_path, ambience_json, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -69,6 +68,7 @@ export function insertBundleMap(
       art.backdrop ? JSON.stringify(map.backdropTransform) : "{}",
       JSON.stringify(normalizeMapSkin(map.skin)),
       map.outdoors === null ? null : map.outdoors ? 1 : 0,
+      normalizeDropFeet(map.dropFeet),
       JSON.stringify(normalizeLabels(map.labels, width, height)),
       JSON.stringify(normalizeProps(map.props, terrain, width, height)),
       JSON.stringify(normalizeDoors(map.doors, terrain, width, height)),
@@ -123,76 +123,6 @@ export function insertBundleShop(
     restockedAt: getClock(workshopId).instant,
   });
   return dropped;
-}
-
-const OVERWORLD_TILES = /^[wpfhms]*$/;
-
-// The region map. Its size is held to what the map tools accept, its
-// terrain to that size and to the tile alphabet, and everything drawn over
-// it is normalised against it; an anchor names a place by index, and one
-// that lands nowhere is dropped (src/lib/db/overworld.ts places it again).
-// Returns whether a map was written: a malformed one is skipped, not fatal.
-export function insertBundleOverworld(
-  workshopId: string,
-  region: NonNullable<WorkshopBundle["overworld"]>,
-  locationIds: string[],
-  backdrop: string,
-  now: string,
-): boolean {
-  const size = normalizeSize(region, { width: region.width, height: region.height });
-  if (
-    size.width !== region.width ||
-    size.height !== region.height ||
-    region.terrain.length !== size.width * size.height ||
-    !OVERWORLD_TILES.test(region.terrain)
-  ) {
-    return false;
-  }
-  const anchors: Record<string, { x: number; y: number }> = {};
-  for (const anchor of region.anchors) {
-    const id = locationIds[anchor.location];
-    if (id && anchor.x >= 0 && anchor.y >= 0 && anchor.x < size.width && anchor.y < size.height) {
-      anchors[id] = { x: anchor.x, y: anchor.y };
-    }
-  }
-  const pins = region.pins.slice(0, 40).flatMap((raw) => {
-    const pin = (raw ?? {}) as { id?: unknown; x?: unknown; y?: unknown; label?: unknown };
-    const x = Math.round(Number(pin.x));
-    const y = Math.round(Number(pin.y));
-    if (!Number.isFinite(x) || !Number.isFinite(y)) {
-      return [];
-    }
-    return [{
-      id: crypto.randomUUID(),
-      x: Math.min(size.width - 1, Math.max(0, x)),
-      y: Math.min(size.height - 1, Math.max(0, y)),
-      label: String(pin.label ?? "").slice(0, 60),
-    }];
-  });
-  getDatabase()
-    .prepare(
-      `INSERT OR REPLACE INTO overworld_maps
-         (campaign_id, seed, width, height, terrain, anchors_json, pins_json, params_json,
-          party_xy_json, notes, paths_json, labels_json, backdrop_path, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?)`,
-    )
-    .run(
-      workshopId,
-      region.seed >>> 0,
-      size.width,
-      size.height,
-      region.terrain,
-      JSON.stringify(anchors),
-      JSON.stringify(pins),
-      JSON.stringify(normalizeOverworldParams(region.params)),
-      region.notes.slice(0, 4_000),
-      JSON.stringify(normalizePaths(region.paths, size.width, size.height)),
-      JSON.stringify(normalizeOverworldLabels(region.labels, size.width, size.height)),
-      backdrop,
-      now,
-      now,
-    );
-  return true;
 }
 
 // ---- the shared workshop a chapter was written against ----

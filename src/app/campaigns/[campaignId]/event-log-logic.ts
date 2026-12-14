@@ -422,6 +422,12 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       return delta.hitDice ? t("{name} spends hit dice on a short rest", { name }) : t("{name} recovers on a short rest", { name });
     case "attune":
       return t("{name} attunes to an item over a rest", { name });
+    // Travel magic between realms (src/lib/dm/magic-arrival.ts,
+    // magic-passage.ts): a circle's sigil learned, a sanctuary set.
+    case "learn_sigil":
+      return t("{name} learns the sigil sequence of a teleportation circle", { name });
+    case "word_of_recall":
+      return t("{name} sets a sanctuary for Word of Recall", { name });
     case "update_sheet": {
       const changed = Object.keys(delta);
       return t("The GM rewrites {name}'s sheet{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changed.join(", ") }) : "" });

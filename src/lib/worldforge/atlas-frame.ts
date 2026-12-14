@@ -1,3 +1,4 @@
+import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { DEFAULT_FRAME, parseRef, readFrame, without, type AtlasMap, type MapFrame, type Pin, type WorldDoc, type XY } from "@/lib/worldforge/model";
 
 // Where an Atlas pin stands on the playable Region map, and back (audit
@@ -61,17 +62,30 @@ export function regionToPin(frame: MapFrame, cell: Cell, grid: GridSize): { at: 
   return { at: { x: fit(surface.x), y: fit(surface.y) }, onSurface: inside(surface) };
 }
 
-// The map that stands over the Region, if one does.
-export function regionMapOf(doc: Pick<WorldDoc, "maps">): AtlasMap | null {
-  return doc.maps.find((atlas) => atlas.role === "region") ?? null;
+// The realm whose Region a map stands over: the home realm unless it names
+// another (issue 1352). Meaningful only for a map whose role is "region".
+export function regionRealmOf(atlas: Pick<AtlasMap, "regionRealm">): string {
+  return atlas.regionRealm ?? HOME_REALM;
 }
 
-// The pins bound to a place on the Region: on the Region's map, and still
-// naming the place they were bound for.
-export function boundPins(doc: Pick<WorldDoc, "maps" | "pins">): Pin[] {
-  const atlas = regionMapOf(doc);
-  if (!atlas) return [];
-  return doc.pins.filter((pin) => pin.mapId === atlas.id && pin.regionLink && pin.regionLink === pin.ref && parseRef(pin.ref)?.shelf === "location");
+// Every map that stands over a Region, one per realm at most.
+export function regionMaps(doc: Pick<WorldDoc, "maps">): AtlasMap[] {
+  return doc.maps.filter((atlas) => atlas.role === "region");
+}
+
+// The map that stands over a realm's Region, if one does: the home realm's
+// unless another is named.
+export function regionMapOf(doc: Pick<WorldDoc, "maps">, realmId: string = HOME_REALM): AtlasMap | null {
+  return doc.maps.find((atlas) => atlas.role === "region" && regionRealmOf(atlas) === realmId) ?? null;
+}
+
+// The pins bound to a place on a Region: on a map that stands over one,
+// and still naming the place they were bound for. One realm's, or, with
+// none named, every realm's.
+export function boundPins(doc: Pick<WorldDoc, "maps" | "pins">, realmId?: string): Pin[] {
+  const over = new Set((realmId === undefined ? regionMaps(doc) : [regionMapOf(doc, realmId)]).flatMap((atlas) => (atlas ? [atlas.id] : [])));
+  if (!over.size) return [];
+  return doc.pins.filter((pin) => over.has(pin.mapId) && pin.regionLink && pin.regionLink === pin.ref && parseRef(pin.ref)?.shelf === "location");
 }
 
 // The pin's place, as a location id.
@@ -80,8 +94,8 @@ export function placeIdOf(pin: Pick<Pin, "ref">): string {
   return parsed?.shelf === "location" ? parsed.id : "";
 }
 
-// A map's role and frame and a pin's binding belong to the explicit Region
-// steps (src/lib/db/atlas-region.ts), not to the editor's saves: whatever a
+// A map's role, the realm it stands over and its frame, and a pin's
+// binding, belong to the explicit Region steps (src/lib/db/atlas-region.ts), not to the editor's saves: whatever a
 // save sends for them, each row keeps what it had. A pin that now names
 // another place, or has moved to another map, loses its binding; a map
 // whose picture was replaced keeps its frame but forgets the old picture's
@@ -92,10 +106,11 @@ export function keepRegionFields(before: Pick<WorldDoc, "maps" | "pins">, after:
   return {
     ...after,
     maps: after.maps.map((atlas) => {
-      const rest = without(atlas, "role", "frame");
+      const rest = without(atlas, "role", "regionRealm", "frame");
       const was = maps.get(atlas.id);
       const frame = was?.frame && was.image !== atlas.image ? readFrame({ ...was.frame, image: 0 }) : was?.frame;
-      return { ...rest, ...(was?.role === "region" ? { role: "region" as const } : {}), ...(frame ? { frame } : {}) };
+      const role = was?.role === "region" ? { role: "region" as const, ...(was.regionRealm ? { regionRealm: was.regionRealm } : {}) } : {};
+      return { ...rest, ...role, ...(frame ? { frame } : {}) };
     }),
     pins: after.pins.map((pin) => {
       const rest = without(pin, "regionLink");
