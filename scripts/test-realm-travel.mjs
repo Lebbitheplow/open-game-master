@@ -217,6 +217,28 @@ await test("a ship of the party's own is the SRD vessel its line stands for: no 
   }
 });
 
+// The call a live table's 20B model made (2026-12-13): `to` the land itself,
+// no `realm`, aboard a ship it did not own. Before, the three days passed as
+// a walk at home: no route, no fare, no landing.
+await test("setting sail for a land the call names only in `to` is a crossing to a realm of that name, fare and all; walking to an unknown place stays a journey here", async () => {
+  const { world, heroes, asAi, here } = await table();
+  const sailed = await asAi("travel", { to: "Isle of Vey", aboard: "longship", days: 3, reason: "Cross the Grey Sea" });
+  assert.equal(sailed.ok, true, sailed.error);
+  const isle = realms.getRealmByName(world.campaignId, "Isle of Vey");
+  assert.ok(isle, "no realm was made for the land the call named");
+  assert.equal(here().realmId, isle.id, "the party did not land in the new realm");
+  assert.equal(here().name, "Isle of Vey");
+  const [route] = realms.listCrossings(world.campaignId);
+  assert.ok(route.miles >= 100, `a route of ${route.miles} miles is under the floor`);
+  for (const hero of heroes) {
+    assert.ok(world.sheet(hero.id).gold < 100, `${hero.name} sailed a hired ship for nothing`);
+  }
+  const walked = await asAi("travel", { to: "The Old Mill", hours: 2 });
+  assert.equal(walked.ok, true, walked.error);
+  assert.equal(realms.getRealmByName(world.campaignId, "The Old Mill"), null, "a walk made a realm");
+  assert.equal(realms.listCrossings(world.campaignId).length, 1);
+});
+
 await test("a leg of no hours is refused as a mistake rather than answered as time on the road", async () => {
   const { asAi } = await table();
   const nothing = await asAi("travel", { hours: 0 });

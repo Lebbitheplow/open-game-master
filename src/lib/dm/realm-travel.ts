@@ -185,6 +185,26 @@ export function planCrossing(campaign: Campaign, args: CrossingArgs, travellers:
       destRealm = far.fromRealm === here ? far.toRealm : far.fromRealm;
     }
   }
+  // `to` names a place in another land, as the tool says, but a small model
+  // leaves out `realm`: a live table on the 20B model sent
+  // { to: "Isle of Vey", aboard: "longship", days: 3 }, and the three days
+  // passed as a walk at home with no fare and no landing. An unknown `to`
+  // that is a realm's own name, or one the party sets sail for aboard a
+  // vessel, is a land of that name, landed at a place named the same. A walk
+  // to an unknown `to` stays a journey in this land.
+  if (!dest && destRealm === here) {
+    const named = getRealmByName(campaign.id, to);
+    if (named && named.id !== here) {
+      destRealm = named.id;
+    } else if (!named && vesselMph(args.aboard)) {
+      const made = createRealm(campaign.id, { name: to, kind: "realm" });
+      if ("error" in made) {
+        return { error: `${made.error} ${NOTHING_MOVED}`, retry: true };
+      }
+      destRealm = made.id;
+      lines.push(`${made.name} is a new realm on the table's map.`);
+    }
+  }
   if (destRealm === here) {
     return null;
   }
