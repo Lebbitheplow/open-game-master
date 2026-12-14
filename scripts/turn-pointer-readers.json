@@ -30,8 +30,8 @@
       "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), asking nothing of the turn"
     },
     "app/campaigns/[campaignId]/DmInitiativePanel.tsx": {
-      "count": 1,
-      "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), asking nothing of the turn"
+      "count": 2,
+      "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), and keys the tracker row a GM opened to the turn it was opened in (UI state), asking nothing of the turn"
     },
     "app/campaigns/[campaignId]/MonsterHand.tsx": {
       "count": 1,
