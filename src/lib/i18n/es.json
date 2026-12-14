@@ -12140,7 +12140,240 @@
     "Great Weapon Fighting": "Great Weapon Fighting",
     "Artificer": "Artificer",
     "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.",
-    "Magical Tinkering": "Magical Tinkering"
+    "Magical Tinkering": "Magical Tinkering",
+    "The language your tables play in": "The language your tables play in",
+    "New campaigns start in it, and the Game Master's memory reads the story in it. Each campaign can still pick its own under Table language. The buttons and menus follow each reader's browser, or the language they pick under Settings > Language.": "New campaigns start in it, and the Game Master's memory reads the story in it. Each campaign can still pick its own under Table language. The buttons and menus follow each reader's browser, or the language they pick under Settings > Language.",
+    "Memory search reads with {model}, set by EMBEDDING_MODEL in .env.server. Remove that line to let the language choose.": "Memory search reads with {model}, set by EMBEDDING_MODEL in .env.server. Remove that line to let the language choose.",
+    "Saving switches memory search to the English model and re-reads every campaign's story in the background.": "Saving switches memory search to the English model and re-reads every campaign's story in the background.",
+    "Saving switches memory search to a model that reads every language and re-reads every campaign's story in the background. It is downloaded once (about 120 MB); until it is ready, the Game Master finds things by their words.": "Saving switches memory search to a model that reads every language and re-reads every campaign's story in the background. It is downloaded once (about 120 MB); until it is ready, the Game Master finds things by their words.",
+    "Memory search reads with {model}, which reads English.": "Memory search reads with {model}, which reads English.",
+    "Memory search reads with {model}, which reads every table language.": "Memory search reads with {model}, which reads every table language.",
+    "Step off the edge? If nothing unseen holds you, you fall.": "Step off the edge? If nothing unseen holds you, you fall.",
+    "Step off the edge": "Step off the edge",
+    "Step off": "Step off",
+    "Chasm": "Chasm",
+    "A deep drop. Anyone who steps off falls.": "A deep drop. Anyone who steps off falls.",
+    "Platform": "Platform",
+    "Solid footing over the drop.": "Solid footing over the drop.",
+    "Unseen wall": "Unseen wall",
+    "Blocks the way, not sight.": "Blocks the way, not sight.",
+    "Mirror": "Mirror",
+    "Shows hidden platforms and walls it faces.": "Shows hidden platforms and walls it faces.",
+    "Mirror pool": "Mirror pool",
+    "Still water that works like a mirror.": "Still water that works like a mirror.",
+    "Dashed and faded": "Dashed and faded",
+    "Hidden from players.": "Hidden from players.",
+    "Hide the map key": "Hide the map key",
+    "Show the map key": "Show the map key",
+    "Map key": "Map key",
+    "Quick actions for {name}": "Quick actions for {name}",
+    "Quick actions: damage, healing, conditions": "Quick actions: damage, healing, conditions",
+    "{name} is at {hp} hit points.": "{name} is at {hp} hit points.",
+    "Hit points for {name}": "Hit points for {name}",
+    "Temporary hit points: they do not stack, the larger stays": "Temporary hit points: they do not stack, the larger stays",
+    "Any type": "Any type",
+    "A slot of your own has no stat block: run it from the console's forms, or narrate it.": "A slot of your own has no stat block: run it from the console's forms, or narrate it.",
+    "Condition to add": "Condition to add",
+    "Rounds (0 until cleared)": "Rounds (0 until cleared)",
+    "rd": "rd",
+    "Ready an action": "Ready an action",
+    "Their readied move: walk their figure on the board when the trigger comes. It takes their reaction.": "Their readied move: walk their figure on the board when the trigger comes. It takes their reaction.",
+    "Trigger: release it": "Trigger: release it",
+    "{name} is revealed to the table.": "{name} is revealed to the table.",
+    "{name} is hidden from the table.": "{name} is hidden from the table.",
+    "Reveal to the table": "Reveal to the table",
+    "Hide from the table": "Hide from the table",
+    "{n} sec": "{n} sec",
+    "{m} min {s} sec": "{m} min {s} sec",
+    "{n} min": "{n} min",
+    "The timer would not take that.": "The timer would not take that.",
+    "Timer controls": "Timer controls",
+    "Let the timer run": "Let the timer run",
+    "Hold the timer": "Hold the timer",
+    "{n} seconds more": "{n} seconds more",
+    "Start the timer over": "Start the timer over",
+    "Put the timer away": "Put the timer away",
+    "Timer": "Timer",
+    "Show the table again": "Show the table again",
+    "Hide the board and scene from the table while you set up": "Hide the board and scene from the table while you set up",
+    "Show the table": "Show the table",
+    "Standby screen": "Standby screen",
+    "Open the table view for a TV: the board, the turn order and the timer, as the players see them": "Open the table view for a TV: the board, the turn order and the timer, as the players see them",
+    "TV view": "TV view",
+    "The players and the TV see a standby screen in place of the board and the scene. Hidden creatures stay hidden either way.": "The players and the TV see a standby screen in place of the board and the scene. Hidden creatures stay hidden either way.",
+    "Start a timer": "Start a timer",
+    "Kind of timer": "Kind of timer",
+    "Each turn": "Each turn",
+    "Countdown": "Countdown",
+    "Starts over each time the turn passes, and waits while the enemies act. When it runs out the table hears a bell; the turn is still yours to end.": "Starts over each time the turn passes, and waits while the enemies act. When it runs out the table hears a bell; the turn is still yours to end.",
+    "Runs once, for a scene: the ritual completes, the bridge burns through. Everyone sees it count down.": "Runs once, for a scene: the ritual completes, the bridge burns through. Everyone sees it count down.",
+    "What it counts down to (shown with it)": "What it counts down to (shown with it)",
+    "The ritual completes": "The ritual completes",
+    "Start {length}": "Start {length}",
+    "{current} of {max}, {temp} temporary": "{current} of {max}, {temp} temporary",
+    "{current} of {max}": "{current} of {max}",
+    "Death saves: {s} successes, {f} failures": "Death saves: {s} successes, {f} failures",
+    "Stable at 0": "Stable at 0",
+    "Concentrating": "Concentrating",
+    "Readied: released with their reaction when the trigger comes": "Readied: released with their reaction when the trigger comes",
+    "Readied: {what}": "Readied: {what}",
+    "{n} rd": "{n} rd",
+    "Clear {condition} from {name}": "Clear {condition} from {name}",
+    "Move to another realm": "Move to another realm",
+    "Drop depth": "Drop depth",
+    "ft": "ft",
+    "Anyone who falls into the chasm takes {dice} and leaves the fight.": "Anyone who falls into the chasm takes {dice} and leaves the fight.",
+    "Which realm is {name} in?": "Which realm is {name} in?",
+    "The place moves to that realm's map with everything inside it.": "The place moves to that realm's map with everything inside it.",
+    "The realm {name} lies in": "The realm {name} lies in",
+    "You return to": "You return to",
+    "You arrive in": "You arrive in",
+    "The party is here": "The party is here",
+    "Realms": "Realms",
+    "Show the map of": "Show the map of",
+    "The party is in the home realm, not on this map.": "The party is in the home realm, not on this map.",
+    "The party is in {realm}, not on this map.": "The party is in {realm}, not on this map.",
+    "Back to the party": "Back to the party",
+    "Ways to other realms": "Ways to other realms",
+    "Leaves from {place}": "Leaves from {place}",
+    "No place of departure named yet": "No place of departure named yet",
+    "arrives at {place}": "arrives at {place}",
+    "{miles} miles": "{miles} miles",
+    "Open the map of {realm}": "Open the map of {realm}",
+    "no place here yet": "no place here yet",
+    "no place there yet": "no place there yet",
+    "known to the party": "known to the party",
+    "No way leads from here to another realm yet.": "No way leads from here to another realm yet.",
+    "Add a way to another realm": "Add a way to another realm",
+    "No place named yet": "No place named yet",
+    "Kind of way": "Kind of way",
+    "The place it leaves from here": "The place it leaves from here",
+    "The place it arrives at there": "The place it arrives at there",
+    "Miles": "Miles",
+    "At least {miles} miles for this kind of way. Every voyage on it takes these miles.": "At least {miles} miles for this kind of way. Every voyage on it takes these miles.",
+    "What it asks of travellers (optional)": "What it asks of travellers (optional)",
+    "The party knows this way": "The party knows this way",
+    "Add the way": "Add the way",
+    "New realm": "New realm",
+    "Another land with a map of its own: a continent over the sea, an island, a plane. The players learn of it when the party gets there, or when you mark it known.": "Another land with a map of its own: a continent over the sea, an island, a plane. The players learn of it when the party gets there, or when you mark it known.",
+    "What kind of land": "What kind of land",
+    "Make the realm": "Make the realm",
+    "Usual": "Usual",
+    "Perilous": "Perilous",
+    "Settings of {realm}": "Settings of {realm}",
+    "Stands on its own": "Stands on its own",
+    "Weather": "Weather",
+    "Danger on the road": "Danger on the road",
+    "Danger, against the campaign's usual": "Danger, against the campaign's usual",
+    "How often trouble finds the party on the road here, against the campaign's usual.": "How often trouble finds the party on the road here, against the campaign's usual.",
+    "What this land looks and feels like": "What this land looks and feels like",
+    "The GM and the pictures read this while the party is here.": "The GM and the pictures read this while the party is here.",
+    "Known to the players": "Known to the players",
+    "Remove {realm}?": "Remove {realm}?",
+    "Remove {realm}? Its ways out go with it. A realm with places in it stays until they are moved.": "Remove {realm}? Its ways out go with it. A realm with places in it stays until they are moved.",
+    "Remove this realm": "Remove this realm",
+    "The GM is setting the scene": "The GM is setting the scene",
+    "Turn timer": "Turn timer",
+    "{name} learns the sigil sequence of a teleportation circle": "{name} learns the sigil sequence of a teleportation circle",
+    "{name} sets a sanctuary for Word of Recall": "{name} sets a sanctuary for Word of Recall",
+    "A nameless land": "A nameless land",
+    "A continent": "A continent",
+    "A great land across the sea from the others": "A great land across the sea from the others",
+    "An island": "An island",
+    "A smaller land, reached by boat": "A smaller land, reached by boat",
+    "A land": "A land",
+    "Any other land with a map of its own": "Any other land with a map of its own",
+    "A world": "A world",
+    "A whole world, holding lands of its own": "A whole world, holding lands of its own",
+    "A plane": "A plane",
+    "Another plane of existence: no ship sails there": "Another plane of existence: no ship sails there",
+    "A demiplane": "A demiplane",
+    "A small plane of its own, reached by magic": "A small plane of its own, reached by magic",
+    "Sea route": "Sea route",
+    "A ship between two ports, 1 sp a mile a head": "A ship between two ports, 1 sp a mile a head",
+    "Overland pass": "Overland pass",
+    "A road over to another land of the same world": "A road over to another land of the same world",
+    "Portal": "Portal",
+    "A fixed door between two places, anywhere": "A fixed door between two places, anywhere",
+    "Teleportation circle": "Teleportation circle",
+    "A permanent circle, on the same plane": "A permanent circle, on the same plane",
+    "Ship to {realm}": "Ship to {realm}",
+    "Road to {realm}": "Road to {realm}",
+    "Portal to {realm}": "Portal to {realm}",
+    "Circle to {realm}": "Circle to {realm}",
+    "Same as the campaign": "Same as the campaign",
+    "Temperate": "Temperate",
+    "Four seasons, rain and snow": "Four seasons, rain and snow",
+    "Arid": "Arid",
+    "Desert: clear skies, wind and dust": "Desert: clear skies, wind and dust",
+    "Boreal": "Boreal",
+    "Cold north: long winters, snow": "Cold north: long winters, snow",
+    "Tropical": "Tropical",
+    "Hot and wet: rain and storms": "Hot and wet: rain and storms",
+    "Blighted": "Blighted",
+    "A sick land under a strange sky": "A sick land under a strange sky",
+    "New campaigns start in it. Each campaign can still pick another.": "New campaigns start in it. Each campaign can still pick another.",
+    "New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another.": "New campaigns start in it, and the Game Master's memory switches to a model that reads it (downloaded once, about 120 MB). Each campaign can still pick another.",
+    "Region map": "Region map",
+    "Opens the Region map of {realm}": "Opens the Region map of {realm}",
+    "a realm that is gone": "a realm that is gone",
+    "Opens the Region map of a realm": "Opens the Region map of a realm",
+    "Open the Region map of {realm}": "Open the Region map of {realm}",
+    "An unnamed realm": "An unnamed realm",
+    "The home realm": "The home realm",
+    "Over the Region of {realm}": "Over the Region of {realm}",
+    "The Region map of": "The Region map of",
+    "Use {name} as the picture of {realm}'s Region?": "Use {name} as the picture of {realm}'s Region?",
+    "Place in the Region of {realm}?": "Place in the Region of {realm}?",
+    "In a fight the GM's turn order is a ": "In a fight the GM's turn order is a ",
+    "fight tracker": "fight tracker",
+    ": every combatant's hit points, armor class, conditions, death saves and readied action on one list. The lightning button on a row (open on its own for whoever's turn it is) holds the quick buttons: damage and healing, a condition, Ready on the character's turn and the release when their trigger comes, and hiding a creature from the players. Each is the console's own ruling with the details filled in, so resistances, temporary hit points and concentration still apply.": ": every combatant's hit points, armor class, conditions, death saves and readied action on one list. The lightning button on a row (open on its own for whoever's turn it is) holds the quick buttons: damage and healing, a condition, Ready on the character's turn and the release when their trigger comes, and hiding a creature from the players. Each is the console's own ruling with the details filled in, so resistances, temporary hit points and concentration still apply.",
+    "Above it, and at the top of the console, sit two table tools. The ": "Above it, and at the top of the console, sit two table tools. The ",
+    "timer": "timer",
+    " is off until the GM starts one: a turn timer that starts over each time the turn passes and waits while the enemies act, or a countdown for a scene. Everyone sees it, and a bell sounds when it runs out; the GM still ends the turn. The ": " is off until the GM starts one: a turn timer that starts over each time the turn passes and waits while the enemies act, or a countdown for a scene. Everyone sees it, and a bell sounds when it runs out; the GM still ends the turn. The ",
+    "standby screen": "standby screen",
+    " covers the board on the players' screens and on the table view while the GM sets up the next scene. Creatures the GM hides stay hidden either way.": " covers the board on the players' screens and on the table view while the GM sets up the next scene. Creatures the GM hides stay hidden either way.",
+    "For a table in one room, the table view (the TV view button beside the standby screen) puts the board on a television with the turn order along the bottom, the turn under way in the middle, and the timer in the corner drawn as the setting's own clock. It shows the players' view even when the GM opens it.": "For a table in one room, the table view (the TV view button beside the standby screen) puts the board on a television with the turn order along the bottom, the turn under way in the middle, and the timer in the corner drawn as the setting's own clock. It shows the players' view even when the GM opens it.",
+    "Kokoro has no {language} voice, so the narration is read by a voice of another language.": "Kokoro has no {language} voice, so the narration is read by a voice of another language.",
+    "Female": "Female",
+    "Male": "Male",
+    "Nonbinary": "Nonbinary",
+    ", ": ", ",
+    "{count} at level 1": "{count} at level 1",
+    "6 at level 1 + 2 a level after = {count}": "6 at level 1 + 2 a level after = {count}",
+    "Where in the atlas": "Where in the atlas",
+    "What a click does": "What a click does",
+    "Make the map": "Make the map",
+    "No picture yet: pins still work.": "No picture yet: pins still work.",
+    "Battle maps and encounters belong to places.": "Battle maps and encounters belong to places.",
+    "Pick the place this pin stands for to make or link its battle map.": "Pick the place this pin stands for to make or link its battle map.",
+    "This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.": "This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.",
+    "Shown to the party": "Shown to the party",
+    "Hide from the party": "Hide from the party",
+    "Show to the party": "Show to the party",
+    "Show {name} to the party?": "Show {name} to the party?",
+    "Show it": "Show it",
+    "The party's Atlas": "The party's Atlas",
+    "Back to {name}": "Back to {name}",
+    "{label}: open its map": "{label}: open its map",
+    "A pin": "A pin",
+    "The model had nothing for that.": "The model had nothing for that.",
+    "A chain of islands off a storm coast, pine forest inland.": "A chain of islands off a storm coast, pine forest inland.",
+    "Read it into the dials": "Read it into the dials",
+    "Roll a world": "Roll a world",
+    "Size of the next roll": "Size of the next roll",
+    "What a traveller would say about it (optional)": "What a traveller would say about it (optional)",
+    "Put it on the map": "Put it on the map",
+    "Notes on the region": "Notes on the region",
+    "What lies past the edge. Which roads are watched.": "What lies past the edge. Which roads are watched.",
+    "Yours alone; players never see this.": "Yours alone; players never see this.",
+    "Its own place on the region map": "Its own place on the region map",
+    "Where is {name}?": "Where is {name}?",
+    "Where {name} belongs": "Where {name} belongs",
+    "Could not file it there.": "Could not file it there.",
+    "This server is too old to file places. Updating it adds this.": "This server is too old to file places. Updating it adds this.",
+    "Invalid destination.": "Invalid destination.",
+    "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.": "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground."
   },
   "contexts": {
     "Arcane": {
@@ -12815,7 +13048,8 @@
       "workshop.bestiary.attack.typePlaceholder": "cortante"
     },
     " and ": {
-      "auth.legal.and": " y "
+      "auth.legal.and": " y ",
+      "builder.languageList": " and "
     },
     "Type": {
       "table.hand.tutorial.typeTag": "Escribir",
@@ -14005,6 +14239,744 @@
     },
     "Greed gets the better of me when there is treasure in sight.": {
       "builder.persona.suggestion": "Greed gets the better of me when there is treasure in sight."
+    },
+    "Enemies' turn": {
+      "timer.held": "Enemies' turn"
+    },
+    "On hold": {
+      "timer.paused": "On hold"
+    },
+    "Time!": {
+      "timer.done": "Time!"
+    },
+    "Common": {
+      "sheet.training.language": "Common"
+    },
+    "Dwarvish": {
+      "sheet.training.language": "Dwarvish"
+    },
+    "Elvish": {
+      "sheet.training.language": "Elvish"
+    },
+    "Draconic": {
+      "sheet.training.language": "Draconic"
+    },
+    "Giant": {
+      "sheet.training.language": "Giant"
+    },
+    "Halfling": {
+      "sheet.training.language": "Halfling"
+    },
+    "Gnomish": {
+      "sheet.training.language": "Gnomish"
+    },
+    "Goblin": {
+      "sheet.training.language": "Goblin"
+    },
+    "Orc": {
+      "sheet.training.language": "Orc"
+    },
+    "Abyssal": {
+      "sheet.training.language": "Abyssal"
+    },
+    "Celestial": {
+      "sheet.training.language": "Celestial"
+    },
+    "Deep Speech": {
+      "sheet.training.language": "Deep Speech"
+    },
+    "Infernal": {
+      "sheet.training.language": "Infernal"
+    },
+    "Primordial": {
+      "sheet.training.language": "Primordial"
+    },
+    "Sylvan": {
+      "sheet.training.language": "Sylvan"
+    },
+    "Undercommon": {
+      "sheet.training.language": "Undercommon"
+    },
+    "Auran": {
+      "sheet.training.language": "Auran"
+    },
+    "Aquan": {
+      "sheet.training.language": "Aquan"
+    },
+    "Ignan": {
+      "sheet.training.language": "Ignan"
+    },
+    "Terran": {
+      "sheet.training.language": "Terran"
+    },
+    "Darkvision 60 ft": {
+      "builder.lineage.trait": "Darkvision 60 ft"
+    },
+    "Dwarven Resilience (adv. vs poison)": {
+      "builder.lineage.trait": "Dwarven Resilience (adv. vs poison)"
+    },
+    "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)": {
+      "builder.lineage.trait": "Dwarven Combat Training (battleaxe, handaxe, light hammer, warhammer)"
+    },
+    "Stonecunning": {
+      "builder.lineage.trait": "Stonecunning"
+    },
+    "+1 HP per level (Dwarven Toughness)": {
+      "builder.lineage.trait": "+1 HP per level (Dwarven Toughness)"
+    },
+    "Dwarven Armor Training (light and medium armor)": {
+      "builder.lineage.trait": "Dwarven Armor Training (light and medium armor)"
+    },
+    "Superior Darkvision 120 ft": {
+      "builder.lineage.trait": "Superior Darkvision 120 ft"
+    },
+    "Duergar Resilience (adv. vs illusions, charmed and paralyzed)": {
+      "builder.lineage.trait": "Duergar Resilience (adv. vs illusions, charmed and paralyzed)"
+    },
+    "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)": {
+      "builder.lineage.trait": "Duergar Magic (enlarge on yourself from 3rd level, invisibility on yourself from 5th, 1/long rest each, no material components)"
+    },
+    "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)": {
+      "builder.lineage.trait": "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)"
+    },
+    "Fey Ancestry (adv. vs charm, immune to magical sleep)": {
+      "builder.lineage.trait": "Fey Ancestry (adv. vs charm, immune to magical sleep)"
+    },
+    "Trance": {
+      "builder.lineage.trait": "Trance"
+    },
+    "Elf Weapon Training (longsword, shortsword, shortbow, longbow)": {
+      "builder.lineage.trait": "Elf Weapon Training (longsword, shortsword, shortbow, longbow)"
+    },
+    "One wizard cantrip": {
+      "builder.lineage.trait": "One wizard cantrip"
+    },
+    "Perception proficiency (Keen Senses)": {
+      "builder.lineage.trait": "Perception proficiency (Keen Senses)"
+    },
+    "Fleet of Foot (35 ft speed)": {
+      "builder.lineage.trait": "Fleet of Foot (35 ft speed)"
+    },
+    "Mask of the Wild (hide when lightly obscured by nature)": {
+      "builder.lineage.trait": "Mask of the Wild (hide when lightly obscured by nature)"
+    },
+    "Drow Magic (dancing lights cantrip)": {
+      "builder.lineage.trait": "Drow Magic (dancing lights cantrip)"
+    },
+    "Fey Step (misty step, 1/short rest)": {
+      "builder.lineage.trait": "Fey Step (misty step, 1/short rest)"
+    },
+    "Sea Elf Training (spear, trident, light crossbow, net)": {
+      "builder.lineage.trait": "Sea Elf Training (spear, trident, light crossbow, net)"
+    },
+    "30 ft swim speed": {
+      "builder.lineage.trait": "30 ft swim speed"
+    },
+    "Amphibious (breathe air and water)": {
+      "builder.lineage.trait": "Amphibious (breathe air and water)"
+    },
+    "Friend of the Sea (share simple ideas with beasts that have a swimming speed)": {
+      "builder.lineage.trait": "Friend of the Sea (share simple ideas with beasts that have a swimming speed)"
+    },
+    "Lucky (reroll nat 1 on d20)": {
+      "builder.lineage.trait": "Lucky (reroll nat 1 on d20)"
+    },
+    "Brave (adv. vs frightened)": {
+      "builder.lineage.trait": "Brave (adv. vs frightened)"
+    },
+    "Halfling Nimbleness": {
+      "builder.lineage.trait": "Halfling Nimbleness"
+    },
+    "Naturally Stealthy": {
+      "builder.lineage.trait": "Naturally Stealthy"
+    },
+    "Stout Resilience (adv. vs poison, resistance to poison damage)": {
+      "builder.lineage.trait": "Stout Resilience (adv. vs poison, resistance to poison damage)"
+    },
+    "One extra language": {
+      "builder.lineage.trait": "One extra language"
+    },
+    "One feat of your choice (pick it in the feats section)": {
+      "builder.lineage.trait": "One feat of your choice (pick it in the feats section)"
+    },
+    "One skill proficiency of your choice": {
+      "builder.lineage.trait": "One skill proficiency of your choice"
+    },
+    "Draconic Ancestry": {
+      "builder.lineage.trait": "Draconic Ancestry"
+    },
+    "Breath Weapon (2d6, DC 8 + CON mod + PB)": {
+      "builder.lineage.trait": "Breath Weapon (2d6, DC 8 + CON mod + PB)"
+    },
+    "Damage Resistance (ancestry type)": {
+      "builder.lineage.trait": "Damage Resistance (ancestry type)"
+    },
+    "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)": {
+      "builder.lineage.trait": "Gnome Cunning (adv. on INT/WIS/CHA saves vs magic)"
+    },
+    "Artificer's Lore": {
+      "builder.lineage.trait": "Artificer's Lore"
+    },
+    "Tinker": {
+      "builder.lineage.trait": "Tinker"
+    },
+    "Natural Illusionist (minor illusion cantrip)": {
+      "builder.lineage.trait": "Natural Illusionist (minor illusion cantrip)"
+    },
+    "Speak with Small Beasts": {
+      "builder.lineage.trait": "Speak with Small Beasts"
+    },
+    "Stone Camouflage (adv. on Stealth in rocky terrain)": {
+      "builder.lineage.trait": "Stone Camouflage (adv. on Stealth in rocky terrain)"
+    },
+    "Fey Ancestry": {
+      "builder.lineage.trait": "Fey Ancestry"
+    },
+    "Two skill proficiencies of your choice (Skill Versatility)": {
+      "builder.lineage.trait": "Two skill proficiencies of your choice (Skill Versatility)"
+    },
+    "Intimidation proficiency (Menacing)": {
+      "builder.lineage.trait": "Intimidation proficiency (Menacing)"
+    },
+    "Relentless Endurance": {
+      "builder.lineage.trait": "Relentless Endurance"
+    },
+    "Savage Attacks": {
+      "builder.lineage.trait": "Savage Attacks"
+    },
+    "Hellish Resistance (fire)": {
+      "builder.lineage.trait": "Hellish Resistance (fire)"
+    },
+    "Infernal Legacy (thaumaturgy cantrip)": {
+      "builder.lineage.trait": "Infernal Legacy (thaumaturgy cantrip)"
+    },
+    "Celestial Resistance (necrotic and radiant)": {
+      "builder.lineage.trait": "Celestial Resistance (necrotic and radiant)"
+    },
+    "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)": {
+      "builder.lineage.trait": "Healing Hands (an action: a touched creature regains a number of d4s equal to your proficiency bonus, 1/long rest)"
+    },
+    "Light Bearer (the light cantrip)": {
+      "builder.lineage.trait": "Light Bearer (the light cantrip)"
+    },
+    "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)": {
+      "builder.lineage.trait": "Celestial Revelation (from 3rd level, a bonus action: Heavenly Wings, Inner Radiance or Necrotic Shroud for a minute, with extra damage equal to your proficiency bonus once a turn, 1/long rest)"
+    },
+    "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)": {
+      "builder.lineage.trait": "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)"
+    },
+    "Powerful Build (count as one size larger for carrying)": {
+      "builder.lineage.trait": "Powerful Build (count as one size larger for carrying)"
+    },
+    "Mountain Born (cold and altitude adapted)": {
+      "builder.lineage.trait": "Mountain Born (cold and altitude adapted)"
+    },
+    "Athletics proficiency (Natural Athlete)": {
+      "builder.lineage.trait": "Athletics proficiency (Natural Athlete)"
+    },
+    "Firbolg Magic (detect magic and disguise self, 1/short rest each)": {
+      "builder.lineage.trait": "Firbolg Magic (detect magic and disguise self, 1/short rest each)"
+    },
+    "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)": {
+      "builder.lineage.trait": "Hidden Step (turn invisible until your next turn as a bonus action, 1/short rest)"
+    },
+    "Speech of Beast and Leaf (beasts and plants understand you)": {
+      "builder.lineage.trait": "Speech of Beast and Leaf (beasts and plants understand you)"
+    },
+    "Feline Agility (double your speed for a turn, refreshed by not moving)": {
+      "builder.lineage.trait": "Feline Agility (double your speed for a turn, refreshed by not moving)"
+    },
+    "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)"
+    },
+    "Perception proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "Perception proficiency (Cat's Talent)"
+    },
+    "Stealth proficiency (Cat's Talent)": {
+      "builder.lineage.trait": "Stealth proficiency (Cat's Talent)"
+    },
+    "Expert Forgery (advantage on checks to duplicate writing and craftwork)": {
+      "builder.lineage.trait": "Expert Forgery (advantage on checks to duplicate writing and craftwork)"
+    },
+    "Mimicry (reproduce any sound you have heard)": {
+      "builder.lineage.trait": "Mimicry (reproduce any sound you have heard)"
+    },
+    "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)": {
+      "builder.lineage.trait": "Kenku Training (two skills from Acrobatics, Deception, Sleight of Hand, Stealth)"
+    },
+    "Natural Armor (AC 17, unmodified by Dexterity)": {
+      "builder.lineage.trait": "Natural Armor (AC 17, unmodified by Dexterity)"
+    },
+    "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)": {
+      "builder.lineage.trait": "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)"
+    },
+    "Hold Breath (up to 1 hour)": {
+      "builder.lineage.trait": "Hold Breath (up to 1 hour)"
+    },
+    "Claws (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Claws (1d4 slashing unarmed strike)"
+    },
+    "Survival proficiency (Tortle Instinct)": {
+      "builder.lineage.trait": "Survival proficiency (Tortle Instinct)"
+    },
+    "Fire Resistance": {
+      "builder.lineage.trait": "Fire Resistance"
+    },
+    "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)"
+    },
+    "Acid Resistance": {
+      "builder.lineage.trait": "Acid Resistance"
+    },
+    "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)"
+    },
+    "Lightning Resistance": {
+      "builder.lineage.trait": "Lightning Resistance"
+    },
+    "Unending Breath (hold your breath indefinitely)": {
+      "builder.lineage.trait": "Unending Breath (hold your breath indefinitely)"
+    },
+    "Mingle with the Wind (levitate 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Mingle with the Wind (levitate 1/long rest from 3rd level)"
+    },
+    "Earth Walk (difficult terrain of earth or stone costs no extra movement)": {
+      "builder.lineage.trait": "Earth Walk (difficult terrain of earth or stone costs no extra movement)"
+    },
+    "Merge with Stone (pass without trace 1/long rest from 3rd level)": {
+      "builder.lineage.trait": "Merge with Stone (pass without trace 1/long rest from 3rd level)"
+    },
+    "Shapechanger (alter your appearance as an action, no action economy cost to revert)": {
+      "builder.lineage.trait": "Shapechanger (alter your appearance as an action, no action economy cost to revert)"
+    },
+    "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)": {
+      "builder.lineage.trait": "Changeling Instincts (two skills from Deception, Insight, Intimidation, Persuasion)"
+    },
+    "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)": {
+      "builder.lineage.trait": "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)"
+    },
+    "Integrated Protection (+1 AC)": {
+      "builder.lineage.trait": "Integrated Protection (+1 AC)"
+    },
+    "Sentry's Rest (6 hours of inactive alertness in place of sleep)": {
+      "builder.lineage.trait": "Sentry's Rest (6 hours of inactive alertness in place of sleep)"
+    },
+    "One skill and one tool of your choice (Specialized Design)": {
+      "builder.lineage.trait": "One skill and one tool of your choice (Specialized Design)"
+    },
+    "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)": {
+      "builder.lineage.trait": "Fury of the Small (extra damage equal to your level once per short rest against a larger creature)"
+    },
+    "Nimble Escape (Disengage or Hide as a bonus action)": {
+      "builder.lineage.trait": "Nimble Escape (Disengage or Hide as a bonus action)"
+    },
+    "Long-Limbed (5 extra feet of reach on melee attacks on your turn)": {
+      "builder.lineage.trait": "Long-Limbed (5 extra feet of reach on melee attacks on your turn)"
+    },
+    "Surprise Attack (2d6 extra damage on a surprised creature in the first round)": {
+      "builder.lineage.trait": "Surprise Attack (2d6 extra damage on a surprised creature in the first round)"
+    },
+    "Stealth proficiency (Sneaky)": {
+      "builder.lineage.trait": "Stealth proficiency (Sneaky)"
+    },
+    "Natural Armor (AC 13 + DEX)": {
+      "builder.lineage.trait": "Natural Armor (AC 13 + DEX)"
+    },
+    "Bite (1d6 piercing unarmed strike)": {
+      "builder.lineage.trait": "Bite (1d6 piercing unarmed strike)"
+    },
+    "Hold Breath (up to 15 minutes)": {
+      "builder.lineage.trait": "Hold Breath (up to 15 minutes)"
+    },
+    "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)": {
+      "builder.lineage.trait": "Hungry Jaws (a bonus-action bite granting temporary hit points, 1/short rest)"
+    },
+    "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)": {
+      "builder.lineage.trait": "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)"
+    },
+    "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)": {
+      "builder.lineage.trait": "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)"
+    },
+    "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)": {
+      "builder.lineage.trait": "Aggressive (bonus action: move up to your speed toward a hostile creature you can see)"
+    },
+    "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)": {
+      "builder.lineage.trait": "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)"
+    },
+    "Cold Resistance": {
+      "builder.lineage.trait": "Cold Resistance"
+    },
+    "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)": {
+      "builder.lineage.trait": "Control Air and Water (fog cloud, then gust of wind from 3rd level and wall of water from 5th, 1/long rest each)"
+    },
+    "Emissary of the Sea (share simple ideas with beasts that breathe water)": {
+      "builder.lineage.trait": "Emissary of the Sea (share simple ideas with beasts that breathe water)"
+    },
+    "Magic Resistance (adv. on saves against spells and other magic)": {
+      "builder.lineage.trait": "Magic Resistance (adv. on saves against spells and other magic)"
+    },
+    "Poison Immunity (immune to poison damage and the poisoned condition)": {
+      "builder.lineage.trait": "Poison Immunity (immune to poison damage and the poisoned condition)"
+    },
+    "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)": {
+      "builder.lineage.trait": "Serpent Magic (poison spray cantrip and animal friendship at will on snakes only, then suggestion from 3rd level, 1/long rest)"
+    },
+    "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)": {
+      "builder.lineage.trait": "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)"
+    },
+    "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)": {
+      "builder.lineage.trait": "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)"
+    },
+    "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)"
+    },
+    "Talons (1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Talons (1d4 slashing unarmed strike)"
+    },
+    "Martial Training (light armor and two martial weapons of your choice)": {
+      "builder.lineage.trait": "Martial Training (light armor and two martial weapons of your choice)"
+    },
+    "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": {
+      "builder.lineage.trait": "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)"
+    },
+    "Fey (your creature type is fey, not humanoid)": {
+      "builder.lineage.trait": "Fey (your creature type is fey, not humanoid)"
+    },
+    "Ram (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "Ram (1d4 bludgeoning unarmed strike)"
+    },
+    "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)": {
+      "builder.lineage.trait": "Reveler (Performance and Persuasion proficiency, and one musical instrument of your choice)"
+    },
+    "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)": {
+      "builder.lineage.trait": "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)"
+    },
+    "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "Flight (flying speed equal to your walking speed, not while wearing medium or heavy armor)"
+    },
+    "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)": {
+      "builder.lineage.trait": "Fairy Magic (druidcraft cantrip, then faerie fire from 3rd level and enlarge/reduce from 5th, each free once a long rest or cast with your spell slots, using Intelligence, Wisdom or Charisma as you pick)"
+    },
+    "Stealth proficiency (Silent Feathers)": {
+      "builder.lineage.trait": "Stealth proficiency (Silent Feathers)"
+    },
+    "Hooves (1d4 bludgeoning unarmed strike)": {
+      "builder.lineage.trait": "Hooves (1d4 bludgeoning unarmed strike)"
+    },
+    "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": {
+      "builder.lineage.trait": "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)"
+    },
+    "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": {
+      "builder.lineage.trait": "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)"
+    },
+    "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)": {
+      "builder.lineage.trait": "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)"
+    },
+    "Hare-Trigger (add your proficiency bonus to initiative)": {
+      "builder.lineage.trait": "Hare-Trigger (add your proficiency bonus to initiative)"
+    },
+    "Perception proficiency (Leporine Senses)": {
+      "builder.lineage.trait": "Perception proficiency (Leporine Senses)"
+    },
+    "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": {
+      "builder.lineage.trait": "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)"
+    },
+    "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)": {
+      "builder.lineage.trait": "Lucky Footwork (on a failed Dexterity save, use your reaction to add 1d4; not while prone or at speed 0)"
+    },
+    "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)": {
+      "builder.lineage.trait": "Shifting (a bonus action for 1 minute of temporary hit points equal to your level plus your Constitution modifier, once a short rest)"
+    },
+    "Dwarven Resilience": {
+      "builder.lineage.trait": "Dwarven Resilience"
+    },
+    "Dwarven Combat Training": {
+      "builder.lineage.trait": "Dwarven Combat Training"
+    },
+    "+1 HP per level": {
+      "builder.lineage.trait": "+1 HP per level"
+    },
+    "Dwarven Armor Training": {
+      "builder.lineage.trait": "Dwarven Armor Training"
+    },
+    "Duergar Resilience": {
+      "builder.lineage.trait": "Duergar Resilience"
+    },
+    "Duergar Magic": {
+      "builder.lineage.trait": "Duergar Magic"
+    },
+    "Sunlight Sensitivity": {
+      "builder.lineage.trait": "Sunlight Sensitivity"
+    },
+    "Elf Weapon Training": {
+      "builder.lineage.trait": "Elf Weapon Training"
+    },
+    "Perception proficiency": {
+      "builder.lineage.trait": "Perception proficiency"
+    },
+    "Fleet of Foot": {
+      "builder.lineage.trait": "Fleet of Foot"
+    },
+    "Mask of the Wild": {
+      "builder.lineage.trait": "Mask of the Wild"
+    },
+    "Drow Magic": {
+      "builder.lineage.trait": "Drow Magic"
+    },
+    "Fey Step": {
+      "builder.lineage.trait": "Fey Step"
+    },
+    "Sea Elf Training": {
+      "builder.lineage.trait": "Sea Elf Training"
+    },
+    "Amphibious": {
+      "builder.lineage.trait": "Amphibious"
+    },
+    "Friend of the Sea": {
+      "builder.lineage.trait": "Friend of the Sea"
+    },
+    "Lucky": {
+      "builder.lineage.trait": "Lucky"
+    },
+    "Brave": {
+      "builder.lineage.trait": "Brave"
+    },
+    "Stout Resilience": {
+      "builder.lineage.trait": "Stout Resilience"
+    },
+    "One feat of your choice": {
+      "builder.lineage.trait": "One feat of your choice"
+    },
+    "Breath Weapon": {
+      "builder.lineage.trait": "Breath Weapon"
+    },
+    "Damage Resistance": {
+      "builder.lineage.trait": "Damage Resistance"
+    },
+    "Gnome Cunning": {
+      "builder.lineage.trait": "Gnome Cunning"
+    },
+    "Natural Illusionist": {
+      "builder.lineage.trait": "Natural Illusionist"
+    },
+    "Stone Camouflage": {
+      "builder.lineage.trait": "Stone Camouflage"
+    },
+    "Two skill proficiencies of your choice": {
+      "builder.lineage.trait": "Two skill proficiencies of your choice"
+    },
+    "Intimidation proficiency": {
+      "builder.lineage.trait": "Intimidation proficiency"
+    },
+    "Hellish Resistance": {
+      "builder.lineage.trait": "Hellish Resistance"
+    },
+    "Infernal Legacy": {
+      "builder.lineage.trait": "Infernal Legacy"
+    },
+    "Celestial Resistance": {
+      "builder.lineage.trait": "Celestial Resistance"
+    },
+    "Healing Hands": {
+      "builder.lineage.trait": "Healing Hands"
+    },
+    "Light Bearer": {
+      "builder.lineage.trait": "Light Bearer"
+    },
+    "Celestial Revelation": {
+      "builder.lineage.trait": "Celestial Revelation"
+    },
+    "Stone's Endurance": {
+      "builder.lineage.trait": "Stone's Endurance"
+    },
+    "Powerful Build": {
+      "builder.lineage.trait": "Powerful Build"
+    },
+    "Mountain Born": {
+      "builder.lineage.trait": "Mountain Born"
+    },
+    "Athletics proficiency": {
+      "builder.lineage.trait": "Athletics proficiency"
+    },
+    "Firbolg Magic": {
+      "builder.lineage.trait": "Firbolg Magic"
+    },
+    "Hidden Step": {
+      "builder.lineage.trait": "Hidden Step"
+    },
+    "Speech of Beast and Leaf": {
+      "builder.lineage.trait": "Speech of Beast and Leaf"
+    },
+    "Feline Agility": {
+      "builder.lineage.trait": "Feline Agility"
+    },
+    "Cat's Claws": {
+      "builder.lineage.trait": "Cat's Claws"
+    },
+    "Stealth proficiency": {
+      "builder.lineage.trait": "Stealth proficiency"
+    },
+    "Expert Forgery": {
+      "builder.lineage.trait": "Expert Forgery"
+    },
+    "Mimicry": {
+      "builder.lineage.trait": "Mimicry"
+    },
+    "Kenku Training": {
+      "builder.lineage.trait": "Kenku Training"
+    },
+    "Natural Armor": {
+      "builder.lineage.trait": "Natural Armor"
+    },
+    "Shell Defense": {
+      "builder.lineage.trait": "Shell Defense"
+    },
+    "Hold Breath": {
+      "builder.lineage.trait": "Hold Breath"
+    },
+    "Claws": {
+      "builder.lineage.trait": "Claws"
+    },
+    "Survival proficiency": {
+      "builder.lineage.trait": "Survival proficiency"
+    },
+    "Reach to the Blaze": {
+      "builder.lineage.trait": "Reach to the Blaze"
+    },
+    "Call to the Wave": {
+      "builder.lineage.trait": "Call to the Wave"
+    },
+    "Unending Breath": {
+      "builder.lineage.trait": "Unending Breath"
+    },
+    "Mingle with the Wind": {
+      "builder.lineage.trait": "Mingle with the Wind"
+    },
+    "Earth Walk": {
+      "builder.lineage.trait": "Earth Walk"
+    },
+    "Merge with Stone": {
+      "builder.lineage.trait": "Merge with Stone"
+    },
+    "Shapechanger": {
+      "builder.lineage.trait": "Shapechanger"
+    },
+    "Changeling Instincts": {
+      "builder.lineage.trait": "Changeling Instincts"
+    },
+    "Constructed Resilience": {
+      "builder.lineage.trait": "Constructed Resilience"
+    },
+    "Integrated Protection": {
+      "builder.lineage.trait": "Integrated Protection"
+    },
+    "Sentry's Rest": {
+      "builder.lineage.trait": "Sentry's Rest"
+    },
+    "One skill and one tool of your choice": {
+      "builder.lineage.trait": "One skill and one tool of your choice"
+    },
+    "Fury of the Small": {
+      "builder.lineage.trait": "Fury of the Small"
+    },
+    "Nimble Escape": {
+      "builder.lineage.trait": "Nimble Escape"
+    },
+    "Long-Limbed": {
+      "builder.lineage.trait": "Long-Limbed"
+    },
+    "Surprise Attack": {
+      "builder.lineage.trait": "Surprise Attack"
+    },
+    "Bite": {
+      "builder.lineage.trait": "Bite"
+    },
+    "Hungry Jaws": {
+      "builder.lineage.trait": "Hungry Jaws"
+    },
+    "Hunter's Lore": {
+      "builder.lineage.trait": "Hunter's Lore"
+    },
+    "Cunning Artisan": {
+      "builder.lineage.trait": "Cunning Artisan"
+    },
+    "Aggressive": {
+      "builder.lineage.trait": "Aggressive"
+    },
+    "Primal Intuition": {
+      "builder.lineage.trait": "Primal Intuition"
+    },
+    "Control Air and Water": {
+      "builder.lineage.trait": "Control Air and Water"
+    },
+    "Emissary of the Sea": {
+      "builder.lineage.trait": "Emissary of the Sea"
+    },
+    "Magic Resistance": {
+      "builder.lineage.trait": "Magic Resistance"
+    },
+    "Poison Immunity": {
+      "builder.lineage.trait": "Poison Immunity"
+    },
+    "Serpent Magic": {
+      "builder.lineage.trait": "Serpent Magic"
+    },
+    "Grovel, Cower, and Beg": {
+      "builder.lineage.trait": "Grovel, Cower, and Beg"
+    },
+    "Pack Tactics": {
+      "builder.lineage.trait": "Pack Tactics"
+    },
+    "Flight": {
+      "builder.lineage.trait": "Flight"
+    },
+    "Talons": {
+      "builder.lineage.trait": "Talons"
+    },
+    "Martial Training": {
+      "builder.lineage.trait": "Martial Training"
+    },
+    "Saving Face": {
+      "builder.lineage.trait": "Saving Face"
+    },
+    "Fey": {
+      "builder.lineage.trait": "Fey"
+    },
+    "Ram": {
+      "builder.lineage.trait": "Ram"
+    },
+    "Reveler": {
+      "builder.lineage.trait": "Reveler"
+    },
+    "Mirthful Leaps": {
+      "builder.lineage.trait": "Mirthful Leaps"
+    },
+    "Fairy Magic": {
+      "builder.lineage.trait": "Fairy Magic"
+    },
+    "Hooves": {
+      "builder.lineage.trait": "Hooves"
+    },
+    "Charge": {
+      "builder.lineage.trait": "Charge"
+    },
+    "Equine Build": {
+      "builder.lineage.trait": "Equine Build"
+    },
+    "Survivor": {
+      "builder.lineage.trait": "Survivor"
+    },
+    "Hare-Trigger": {
+      "builder.lineage.trait": "Hare-Trigger"
+    },
+    "Rabbit Hop": {
+      "builder.lineage.trait": "Rabbit Hop"
+    },
+    "Lucky Footwork": {
+      "builder.lineage.trait": "Lucky Footwork"
+    },
+    "Shifting": {
+      "builder.lineage.trait": "Shifting"
     }
   },
   "plurals": {
